@@ -15,16 +15,28 @@ import tempfile
 import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "extensions/qa"))
+sys.dont_write_bytecode = True
+from _sdk_cache import (add_cache_arguments, split_cache_arguments, load_cache_config, cache_identity,
+                        check_source_cache, check_cache_receipt, render_cache_remote, cache_forward_arguments, preflight_cache)
+CACHE_ARGS, remaining = split_cache_arguments(sys.argv[1:], base_image=True)
+sys.argv = [sys.argv[0], *remaining]
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod"]
 CONTAINER = "tadazz-phase2-20261116"
 SHA = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+CACHE_CONFIG = load_cache_config(CACHE_ARGS, ROOT, SHA)
 SUITE = sys.argv[1] if len(sys.argv) > 1 else "recovery"
 if SUITE not in ("recovery", "native-consent", "native-proxy", "native-launch", "full-show-assets", "full-show-selection"):
     raise SystemExit("Expected recovery, native-consent, native-proxy, native-launch, full-show-assets or full-show-selection")
+if CACHE_ARGS.base_image is not None and not re.fullmatch(r"sha256:[a-f0-9]{64}", CACHE_ARGS.base_image):
+    raise SystemExit("--base-image must be an exact immutable sha256 image ID")
+if SUITE in ("native-launch", "native-proxy") and CACHE_ARGS.base_image is None:
+    raise SystemExit("This suite requires an explicit immutable --base-image")
 REUSE = len(sys.argv) == 4 and sys.argv[2] == "--reuse-run"
 RUN = sys.argv[3] if REUSE else f"tadazz-codex-{SHA[:12]}-{uuid.uuid4().hex[:8]}"
 if not re.fullmatch(r"tadazz-codex-" + SHA[:12] + r"-[a-f0-9]{8}", RUN):
     raise SystemExit("Reuse source must belong to this exact immutable SHA")
+preflight_cache(CACHE_CONFIG)
 EVIDENCE_BASE = ROOT / "docs/extensions/plans/phase3-takeover-20261117"
 EVIDENCE = EVIDENCE_BASE / (RUN + "-retry-" + uuid.uuid4().hex[:8] if REUSE else RUN)
 EVIDENCE.mkdir()
@@ -62,6 +74,9 @@ if SUITE in ("native-launch", "full-show-selection"):
 if REUSE:
     previous_input = json.loads((EVIDENCE_BASE / RUN / "input-manifest.json").read_text(encoding="utf8"))
     assert previous_input["sha"] == SHA
+    check_source_cache(CACHE_CONFIG, previous_input)
+    if SUITE in ("native-launch", "native-proxy"):
+        assert previous_input.get("baseImage") == CACHE_ARGS.base_image
     manifest = previous_input["files"]
 else:
     subprocess.run(["git", "archive", "--format=tar.gz", "-o", str(ARCHIVE), SHA,
@@ -75,7 +90,12 @@ else:
                 source_bytes += member.size
             elif not member.isdir():
                 raise RuntimeError(f"Unexpected archive member: {member.name}")
-(EVIDENCE / "input-manifest.json").write_text(json.dumps({"sha": SHA, "files": manifest}, indent=2) + "\n", encoding="utf8", newline="\n")
+source_packet = {"sha": SHA, "files": manifest}
+if CACHE_CONFIG is not None:
+    source_packet["sdkCache"] = cache_identity(CACHE_CONFIG)
+if CACHE_ARGS.base_image is not None:
+    source_packet["baseImage"] = CACHE_ARGS.base_image
+(EVIDENCE / "input-manifest.json").write_text(json.dumps(source_packet, indent=2) + "\n", encoding="utf8", newline="\n")
 if not REUSE:
     inspected = json.loads(subprocess.check_output([*SSH, "sudo -n docker inspect " + CONTAINER]))[0]
     assert inspected["State"]["Running"] and inspected["HostConfig"]["NetworkMode"] == "none"
@@ -119,6 +139,7 @@ container = "tadazz-phase2-20261116"
 def execute(argv, **kw):
     return subprocess.run(argv, capture_output=True, text=True, **kw)
 inspection = json.loads(subprocess.check_output(["docker", "inspect", container]))[0]
+sdk_cache_container(inspection)
 assert inspection["State"]["Running"]
 assert inspection["HostConfig"]["NetworkMode"] == "none"
 assert not inspection["HostConfig"].get("PortBindings")
@@ -177,7 +198,7 @@ if c["lintBaseline"]:
     assert baseline_original_source.is_dir() and baseline_original_source.resolve()==baseline_original_source
 rootfs=pathlib.Path("/var/lib/docker/rootfs/overlayfs")/inspection["Id"]
 assert (rootfs/"cleanup").is_dir()
-original_deps=pathlib.Path("/proc")/str(inspection["State"]["Pid"])/"root/tmp/phase3-999ed90c/deps"
+original_deps=pathlib.Path(c["sdkCache"]["path"]) if c.get("sdkCache") else pathlib.Path("/proc")/str(inspection["State"]["Pid"])/"root/tmp/phase3-999ed90c/deps"
 def dependency_hashes(root):
     return {p.relative_to(root).as_posix():("link:"+p.readlink().as_posix() if p.is_symlink() else hashlib.sha256(p.read_bytes()).hexdigest()) for p in root.rglob("*") if p.is_symlink() or p.is_file()}
 expected_deps=dependency_hashes(original_deps)
@@ -408,11 +429,13 @@ if baseline_before is not None:
     assert baseline_original_after==baseline_original_before, "Historical lint baseline changed"
     policy_after=policy_hashes()
     assert policy_after==policy_before, "Pinned effective lint policy changed"
-print(json.dumps({"sha": c["sha"], "suite": c["suite"], "run": c["run"], "source": source, "fixture": fixture, "sdkVersions": sdk_versions, "matrixContainer": matrix, "runnerImage": inspection["Image"], "network": "none", "sourceWriteScope": base, "sourceFileCount": len(before), "allHashesVerifiedBeforeAfter": not changed_source, "changedSourcePaths": changed_source, "hashesBefore": before, "hashesAfter": after, "lintBaseline": None if baseline_before is None else {"sha":c["lintBaseline"]["sha"],"run":c["lintBaseline"]["run"],"sourceReadOnly":True,"sourceFileCount":len(baseline_before),"allHashesVerifiedBeforeAfter":baseline_after==baseline_before,"hashesBefore":baseline_before,"hashesAfter":baseline_after,"privateSource":str(baseline_source),"originalSource":str(baseline_original_source),"originalHashesBefore":baseline_original_before,"originalHashesAfter":baseline_original_after}, "lintPolicy": None if policy_before is None else dict(c["lintPolicy"],sourceReadOnly=True,hashesBefore=policy_before,hashesAfter=policy_after), "checks": checks, "customerMountAccessed": False, "productionChanged": False}, indent=2))
+print(json.dumps(sdk_cache_receipt({"sha": c["sha"], "suite": c["suite"], "run": c["run"], "source": source, "fixture": fixture, "sdkVersions": sdk_versions, "matrixContainer": matrix, "runnerImage": inspection["Image"], "network": "none", "sourceWriteScope": base, "sourceFileCount": len(before), "allHashesVerifiedBeforeAfter": not changed_source, "changedSourcePaths": changed_source, "hashesBefore": before, "hashesAfter": after, "lintBaseline": None if baseline_before is None else {"sha":c["lintBaseline"]["sha"],"run":c["lintBaseline"]["run"],"sourceReadOnly":True,"sourceFileCount":len(baseline_before),"allHashesVerifiedBeforeAfter":baseline_after==baseline_before,"hashesBefore":baseline_before,"hashesAfter":baseline_after,"privateSource":str(baseline_source),"originalSource":str(baseline_original_source),"originalHashesBefore":baseline_original_before,"originalHashesAfter":baseline_original_after}, "lintPolicy": None if policy_before is None else dict(c["lintPolicy"],sourceReadOnly=True,hashesBefore=policy_before,hashesAfter=policy_after), "checks": checks, "customerMountAccessed": False, "productionChanged": False}), indent=2))
 '''
 configuration = {"sha": SHA, "suite": SUITE, "run": RUN, "reuse": REUSE, "manifest": manifest, "lintBaseline": LINT_BASELINE,
                  "lintPolicy": None if LINT_BASELINE is None else {"configFile":"tadazz-lint-policy.config.ts","sourcePath":"oxlint.config.ts","sha256":manifest["oxlint.config.ts"],"sourceSha":SHA}}
-script = REMOTE.replace("c = CONFIG", "c = " + repr(configuration))
+if CACHE_CONFIG is not None:
+    configuration["sdkCache"] = CACHE_CONFIG
+script = render_cache_remote(REMOTE, configuration)
 result = subprocess.run([*SSH, "sudo -n python3 -"], input=script, text=True, encoding="utf8", capture_output=True, timeout=1400 if SUITE == "native-launch" else 900 if SUITE == "full-show-selection" else 950 if SUITE == "native-consent" else 650)
 (EVIDENCE / "controller.stdout.log").write_text(result.stdout, encoding="utf8")
 (EVIDENCE / "controller.stderr.log").write_text(result.stderr, encoding="utf8")
@@ -421,6 +444,7 @@ if result.returncode != 0:
     print(f"Controller failed; preserved evidence: {EVIDENCE}")
     sys.exit(result.returncode)
 receipt = json.loads(result.stdout)
+check_cache_receipt(CACHE_CONFIG, receipt)
 (EVIDENCE / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8", newline="\n")
 print(json.dumps({"sha": SHA, "evidence": str(EVIDENCE), "sourceFilesVerified": receipt["sourceFileCount"], "checks": [{"label": item["label"], "exit": item["exit"], "seconds": item["seconds"]} for item in receipt["checks"]]}, indent=2))
 required_gate = SUITE if SUITE.startswith("full-show-") else "ext4-full8" if SUITE == "recovery" else "native-http" if SUITE == "native-proxy" else "native-launch-build" if SUITE == "native-launch" else "native-site-build"
@@ -435,11 +459,11 @@ if SUITE == "native-consent":
     passed = passed and {"native-widget-build", "native-application-preview-build", "native-application-package"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
 if passed and SUITE == "native-consent":
     browser = ROOT / "extensions/qa/phase3-native-consent/browser-verify.py"
-    sys.exit(subprocess.run([sys.executable, str(browser), RUN], cwd=ROOT).returncode)
+    sys.exit(subprocess.run([sys.executable, str(browser), RUN, *cache_forward_arguments(CACHE_ARGS)], cwd=ROOT).returncode)
 if passed and SUITE == "native-proxy":
     proxy = ROOT / "extensions/qa/phase3-native-consent/proxy-verify.py"
-    sys.exit(subprocess.run([sys.executable, str(proxy), "--source-run", RUN, "--immutable"], cwd=ROOT).returncode)
+    sys.exit(subprocess.run([sys.executable, str(proxy), "--source-run", RUN, "--immutable", "--base-image", CACHE_ARGS.base_image, *cache_forward_arguments(CACHE_ARGS)], cwd=ROOT).returncode)
 if passed and SUITE == "native-launch":
     launcher = ROOT / "extensions/qa/phase3-native-consent/production-launch-verify.py"
-    sys.exit(subprocess.run([sys.executable, str(launcher), RUN], cwd=ROOT).returncode)
+    sys.exit(subprocess.run([sys.executable, str(launcher), RUN, "--base-image", CACHE_ARGS.base_image, *cache_forward_arguments(CACHE_ARGS)], cwd=ROOT).returncode)
 sys.exit(0 if passed else 1)
