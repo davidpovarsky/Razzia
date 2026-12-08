@@ -50,6 +50,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { StudioCardKindBar } from "./header-controls"
 import { useStudioEditor } from "./studio-editor-context"
+import { StudioQuestionShuffleControls } from "./studio-question-shuffle-controls"
 import { useStudioNextUi } from "./studio-next-ui"
 import { useStudioPreviewSource } from "./studio-preview-source"
 import { StudioThemeThumbnail } from "./studio-theme-thumbnail"
@@ -812,6 +813,9 @@ export function SimpleStudioEditor() {
           <span className="studio-simple-count">
             {cards.length} {label("screens", "מסכים")}
           </span>
+        </div>
+        <div className="studio-simple-question-actions">
+          <StudioQuestionShuffleControls />
         </div>
         <DndContext
           sensors={sensors}
