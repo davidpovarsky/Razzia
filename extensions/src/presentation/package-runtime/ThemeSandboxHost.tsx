@@ -3,6 +3,7 @@ import {
   useEffect,
   useCallback,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -20,10 +21,13 @@ import {
   runtimeSnapshotSchema,
   type RuntimeSnapshot,
 } from "../../core/packages/protocol"
+import { projectThemePresentationCopy } from "../../core/presentation-copy"
+import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 
 export function ThemeSandboxHost({
   url,
-  snapshot,
+  snapshot: sourceSnapshot,
+  themeDefinition,
   onAnswer,
   onEstimation,
   onSelectElement,
@@ -41,6 +45,7 @@ export function ThemeSandboxHost({
 }: {
   url: string
   snapshot: RuntimeSnapshot
+  themeDefinition?: Pick<ShowThemeDefinition, "localizations">
   onAnswer: (ids: string[]) => void
   onEstimation?: (value: number) => void
   onResolveStoryTie?: (candidateIndex: number) => void
@@ -63,6 +68,19 @@ export function ThemeSandboxHost({
   title: string
   onFallback?: () => void
 }) {
+  const snapshot = useMemo(() => {
+    if (!themeDefinition) {
+      return sourceSnapshot
+    }
+
+    const { presentationCopy: _oldCopy, ...state } = sourceSnapshot
+    const presentationCopy = projectThemePresentationCopy(
+      themeDefinition,
+      sourceSnapshot.locale,
+    )
+
+    return presentationCopy ? { ...state, presentationCopy } : state
+  }, [sourceSnapshot, themeDefinition])
   const frame = useRef<HTMLIFrameElement>(null)
   const current = useRef({
     snapshot,
@@ -315,7 +333,7 @@ export function ThemeSandboxHost({
         }
 
         if (
-          connectionState.snapshotMetadataVersion !== 3 ||
+          (connectionState.snapshotMetadataVersion ?? 0) < 3 ||
           activeSnapshot.phase !== "lobby" ||
           !activeSnapshot.joinUrl ||
           !userActivation?.isActive
@@ -353,21 +371,21 @@ export function ThemeSandboxHost({
         }
       } else if (data.type === "ESTIMATION_ANSWER_INTENT") {
         if (
-          connectionState.snapshotMetadataVersion === 3 &&
+          (connectionState.snapshotMetadataVersion ?? 0) >= 3 &&
           packageEstimationAnswerAllowed(current.current.snapshot, data.value)
         ) {
           current.current.onEstimation?.(data.value)
         }
       } else if (data.type === "STORY_TIE_INTENT") {
         if (
-          connectionState.snapshotMetadataVersion === 3 &&
+          (connectionState.snapshotMetadataVersion ?? 0) >= 3 &&
           packageStoryTieAllowed(current.current.snapshot, data.candidateIndex)
         ) {
           current.current.onResolveStoryTie?.(data.candidateIndex)
         }
       } else if (data.type === "ELEMENT_SELECT") {
         if (
-          connectionState.snapshotMetadataVersion === 3 &&
+          (connectionState.snapshotMetadataVersion ?? 0) >= 3 &&
           packageEditableElementAllowed(
             current.current.snapshot,
             data.elementId,
@@ -383,7 +401,7 @@ export function ThemeSandboxHost({
         data.type === "MEDIA_LAYOUT" ||
         data.type === "MEDIA_LAYOUT_BATCH"
       ) {
-        if (connectionState.snapshotMetadataVersion !== 3) {
+        if ((connectionState.snapshotMetadataVersion ?? 0) < 3) {
           return
         }
 

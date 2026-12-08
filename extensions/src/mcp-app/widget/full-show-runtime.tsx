@@ -145,7 +145,7 @@ function RuntimeDemoControls({
 }) {
   const [selected, setSelected] = useState<string[]>([])
   const [estimate, setEstimate] = useState<number | null>(null)
-  const control = themeControlLabels(snapshot.locale)
+  const control = themeControlLabels(snapshot.locale, snapshot.presentationCopy)
   const choosing =
     snapshot.phase === "answerCards" || snapshot.phase === "voting"
   const results =
@@ -483,6 +483,7 @@ export function FullShowRuntimeStageV3({
             url={url.current}
             title={snapshot.title}
             snapshot={snapshot}
+            themeDefinition={input.theme.definition}
             minimumSnapshotMetadataVersion={3}
             onReady={onReady}
             onFallback={onUnavailable}

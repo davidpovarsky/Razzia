@@ -58,7 +58,7 @@ export {
   ANSWER_ENTRANCE_PRESETS,
 } from "../../core/answer-entrances"
 
-export { themeControlLabels } from "./sdk-labels"
+export { themeControlLabels, themePresentationLabels } from "./sdk-labels"
 
 export { STAGE_ANIMATION_PRESETS } from "../../core/stage-animation-presets"
 
@@ -310,6 +310,7 @@ export function mount(
       send({ type: "RUNTIME_CAPABILITIES", snapshotMetadataVersion: 1 })
       send({ type: "RUNTIME_CAPABILITIES", snapshotMetadataVersion: 2 })
       send({ type: "RUNTIME_CAPABILITIES", snapshotMetadataVersion: 3 })
+      send({ type: "RUNTIME_CAPABILITIES", snapshotMetadataVersion: 4 })
     }
 
     latest = value.snapshot

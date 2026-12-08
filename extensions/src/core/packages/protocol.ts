@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { presentationCopySchema } from "../presentation-copy"
 import { backgroundPresentationSchema } from "../background-settings"
 import { packageDigestSchema } from "./manifest"
 import { answerEntrancePresetSchema } from "../answer-entrances"
@@ -131,7 +132,7 @@ export type RuntimeMediaRect = z.infer<typeof runtimeMediaRectSchema>
 
 export type RuntimePresentation = z.infer<typeof runtimePresentationSchema>
 
-export type RuntimeSnapshotMetadataVersion = 1 | 2 | 3
+export type RuntimeSnapshotMetadataVersion = 1 | 2 | 3 | 4
 
 export const runtimeMediaDescriptorSchema = z.strictObject({
   key: text,
@@ -189,6 +190,8 @@ export const runtimeSnapshotSchema = z.strictObject({
   role: z.enum(["manager", "player", "spectator"]),
   phase: z.enum(RUNTIME_PHASES),
   locale: z.string().max(16),
+  // V4 negotiated public copy only. Older SDKs must never receive this field.
+  presentationCopy: presentationCopySchema.optional(),
   reducedMotion: z.boolean(),
   title: text,
   question: text,
@@ -440,11 +443,24 @@ export function runtimeSnapshotForCapabilities(
   snapshot: RuntimeSnapshot,
   snapshotMetadataVersion?: RuntimeSnapshotMetadataVersion,
 ): RuntimeSnapshot {
-  if (snapshotMetadataVersion === 3) {
+  if (snapshotMetadataVersion === 4) {
+    return snapshot
+  }
+
+  if (
+    snapshotMetadataVersion === 3 &&
+    !Object.hasOwn(snapshot, "presentationCopy")
+  ) {
     return snapshot
   }
 
   const legacy = { ...snapshot }
+  delete legacy.presentationCopy
+
+  if (snapshotMetadataVersion === 3) {
+    return legacy
+  }
+
   delete legacy.questionType
   delete legacy.questionNote
   delete legacy.questionImageAlt
@@ -522,6 +538,7 @@ export const rendererMessageSchema = z.discriminatedUnion("type", [
       z.literal(1),
       z.literal(2),
       z.literal(3),
+      z.literal(4),
     ]),
   }),
   z.strictObject({

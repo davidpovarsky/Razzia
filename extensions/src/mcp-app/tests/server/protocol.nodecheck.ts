@@ -44,7 +44,7 @@ test("real SDK discovery keeps UI absent without an actual reviewed artifact", a
     const content = guide.contents.at(0)
     assert.ok(content && "text" in content)
     assert.match(content.text, /@tadazz\/theme-sdk/u)
-    assert.match(content.text, /snapshot metadata version 3/u)
+    assert.match(content.text, /snapshot metadata version 4/u)
     assert.match(content.text, /same shared entrances/u)
     assert.match(content.text, /existing account,/iu)
     await assert.rejects(

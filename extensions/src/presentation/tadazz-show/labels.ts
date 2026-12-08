@@ -1,4 +1,4 @@
-import { normalizePresentationLocale } from "../../core/presentation-language"
+import { exactThemePresentationText } from "../../core/presentation-copy"
 import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 import { TADAZZ_V4_LABELS, type TadazzV4Labels } from "../tadazz-v4/types"
 
@@ -108,19 +108,14 @@ function staticStageText(
   key: string,
   fallback: string,
 ): string {
-  const language = normalizePresentationLocale(locale)
-  const labels = language ? theme?.localizations?.[language] : undefined
   const manifestKey = `tadazzShow.${key}`
-  const override =
-    labels && Object.hasOwn(labels, manifestKey)
-      ? labels[manifestKey]
-      : undefined
 
   // Missing overrides inherit the current language, never another language's
-  // theme-specific copy. Reject placeholder-bearing static overrides.
-  return override?.trim() && !/\{\{|\}\}/u.test(override)
-    ? override
-    : translate(`extensions:${manifestKey}`, fallback)
+  // theme-specific copy.
+  return (
+    exactThemePresentationText(theme, locale, manifestKey) ??
+    translate(`extensions:${manifestKey}`, fallback)
+  )
 }
 
 export function createLocalizedStageLabels(

@@ -2,6 +2,12 @@ import {
   normalizePresentationLocale,
   type PresentationLocaleId,
 } from "../../core/presentation-language"
+import {
+  PRESENTATION_COPY_KEYS,
+  type PresentationCopyKey,
+  type PresentationCopy,
+} from "../../core/presentation-copy"
+import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import enGame from "../../../../packages/web/src/locales/en/game.json"
 import { result as enResult } from "../../../../packages/web/src/locales/en/manager.json"
 import {
@@ -171,8 +177,33 @@ function localeFormatters(locale: string) {
   }
 }
 
+/** Public static presentation labels, with only negotiated exact-locale overrides. */
+export function themePresentationLabels(
+  snapshot: Pick<RuntimeSnapshot, "locale" | "presentationCopy">,
+): Record<PresentationCopyKey, string> {
+  const selected =
+    resources[normalizePresentationLocale(snapshot.locale) ?? "en"]
+
+  return Object.fromEntries(
+    PRESENTATION_COPY_KEYS.map((key) => {
+      const path = key.split(".").slice(1)
+
+      return [
+        key,
+        snapshot.presentationCopy?.[key] ??
+          valueAt(selected.show, path) ??
+          valueAt(resources.en.show, path) ??
+          "",
+      ]
+    }),
+  ) as Record<PresentationCopyKey, string>
+}
+
 /** The same source strings as native controls; no independent translation copy. */
-export function themeControlLabels(locale: string) {
+export function themeControlLabels(
+  locale: string,
+  presentationCopy?: PresentationCopy,
+) {
   const language = normalizePresentationLocale(locale) ?? "en"
   const selected = resources[language]
   const text = (group: keyof NativeLabels, ...path: string[]) =>
@@ -191,7 +222,9 @@ export function themeControlLabels(locale: string) {
     pin: text("game", "pinLabel"),
     phone: text("roster", "phoneLabel"),
     leaderboard: text("game", "leaderboard"),
-    selected: text("show", "v4", "choiceSelected"),
+    selected:
+      presentationCopy?.["tadazzShow.v4.choiceSelected"] ??
+      text("show", "v4", "choiceSelected"),
     seconds: (seconds: number) =>
       text("interludes", "secondsRemaining").replaceAll(
         "{{seconds}}",

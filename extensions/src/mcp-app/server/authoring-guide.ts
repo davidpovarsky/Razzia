@@ -23,7 +23,7 @@ existing library-write scope; an additional human reviewer is not required for
 private installation. No package code executes in the MCP server.
 
 The archive manifest, sandbox.runtimeApi and bridge envelope remain version 1.
-The current trusted SDK negotiates snapshot metadata version 3. Existing installed
+The current trusted SDK negotiates snapshot metadata version 4. Existing installed
 source/build pins are immutable. To adopt new SDK behavior, build and install a
 new package version; never replace an already installed build under its digest.
 
@@ -50,7 +50,12 @@ ThemeQuestionDecoration and ThemeDecorations apply authored decorations.
 For custom markup use useThemeSDK, useThemeSnapshot, useAnswerSelection,
 useThemeElement and useThemeAnimation. ThemeMotion accepts a shared stage preset,
 duration/delay and optional host identity/time. themeControlLabels(locale)
-provides the native localized control labels. A custom visual component does not
+provides the native localized control labels. themePresentationLabels(snapshot)
+provides the shared static presentation text; optional semantic overrides such as
+tadazzShow.v4.questionLabel come from the exact active language in the theme
+descriptor. The v4 host sends only allowlisted static text; v0-v3 builds retain
+the old snapshot shape. Use the SDK controls for actions and numeric counters.
+A custom visual component does not
 need to reimplement voting, clocks, result timing or animation lifecycle.
 
 Shared answer entrances are cascade-drop, magnetic-flip and snap-build; native

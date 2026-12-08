@@ -648,6 +648,7 @@ export function PackageStage({
         key={frameKey}
         url={url}
         snapshot={snapshot}
+        themeDefinition={theme.definition}
         title={t("extensions:packages.theme")}
         onAnswer={(ids) => onSubmit(ids.map(Number))}
         onEstimation={(value) => onSubmit([value])}
