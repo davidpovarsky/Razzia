@@ -11,9 +11,11 @@ const defaultPoster = "/tadazz-design-reference/marketing-stage.webp"
 export function GamePoster({
   game,
   className,
+  fallbackToAccount = true,
 }: {
   game: Pick<QuizMeta, "id" | "updatedAt" | "posterUrl">
   className?: string
+  fallbackToAccount?: boolean
 }) {
   const { id, updatedAt, posterUrl } = game
   const page = useGamePreviewPage()
@@ -30,6 +32,7 @@ export function GamePoster({
       id,
       updatedAt,
       page?.preferences.locale,
+      fallbackToAccount,
     ],
     enabled: Boolean(page?.enabled && page.provider && inRange && !poster),
     staleTime: Infinity,
@@ -50,13 +53,15 @@ export function GamePoster({
 
       return (
         captured ??
-        captureGamePoster(
-          {
-            ...request,
-            provider: createAccountPreviewProvider(accountId, "poster"),
-          },
-          signal,
-        )
+        (fallbackToAccount
+          ? captureGamePoster(
+              {
+                ...request,
+                provider: createAccountPreviewProvider(accountId, "poster"),
+              },
+              signal,
+            )
+          : null)
       )
     },
   })

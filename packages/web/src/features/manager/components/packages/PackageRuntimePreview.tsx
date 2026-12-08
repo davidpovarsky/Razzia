@@ -7,14 +7,17 @@ import { GamePreviewSurface } from "../../../../../../../extensions/src/site/com
 import { createPackagePreviewProvider } from "../../../../../../../extensions/src/site/components/game-preview/package-provider"
 import { sha256 } from "../../../../../../../extensions/src/core/show-library/digest"
 import { packageJson, type PackageReceipt } from "./package-api"
+import { GamePoster } from "../../../../../../../extensions/src/site/web/studio/GamePoster"
 import { PackageThemeProbe } from "./PackageThemeProbe"
 
 export function PackageRuntimePreview({
   receipt,
   initialGameId,
+  compact = false,
 }: {
   receipt: PackageReceipt
   initialGameId?: string
+  compact?: boolean
 }) {
   const { t } = useTranslation()
   const games = receipt.manifest.contents.filter(
@@ -63,6 +66,30 @@ export function PackageRuntimePreview({
 
   if (!gameId || !games.some((game) => game.id === gameId)) {
     return <p role="status">{t("extensions:packages.runtimeFailed")}</p>
+  }
+
+  if (compact) {
+    return (
+      <InlineGamePreviewBoundary
+        enabled
+        isolate
+        provider={provider}
+        routeKey={`${accountId}:${receipt.uploadId}:${receipt.revision}:${gameId}`}
+      >
+        <div className="site-game-media" data-testid="package-preview">
+          <GamePreviewSurface
+            selection={{ kind: "account-owned", quizId: selectionId }}
+            label={receipt.manifest.displayName}
+          >
+            <GamePoster
+              className="site-game-cover"
+              game={{ id: selectionId, updatedAt: String(receipt.revision) }}
+              fallbackToAccount={false}
+            />
+          </GamePreviewSurface>
+        </div>
+      </InlineGamePreviewBoundary>
+    )
   }
 
   return (
