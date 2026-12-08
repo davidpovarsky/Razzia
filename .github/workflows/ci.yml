@@ -300,9 +300,13 @@ jobs:
 
       - name: Verify real fixture shutdown and genuine Activity persistence
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        env:
+          TQL_SHUTDOWN_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          TQL_SHUTDOWN_TEST_EVIDENCE: ${{ runner.temp }}/tql-production-major-runtime/fixture-shutdown-observation
         shell: bash
         run: |
           set -o pipefail
+          mkdir -m 700 -- "$TQL_SHUTDOWN_TEST_EVIDENCE"
           pnpm --dir extensions exec vitest run src/server/tql-fixture-shutdown.test.ts --maxWorkers=1 2>&1 | tee "$RUNNER_TEMP/tql-production-major-runtime/lifecycle.log"
 
       - name: Verify original 20/250 and the actual wrong-score fault on Node 24
