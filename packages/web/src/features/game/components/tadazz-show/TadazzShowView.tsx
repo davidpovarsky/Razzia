@@ -7,6 +7,7 @@ import { resultPlaybackElapsed } from "./result-playback-clock"
 import NativeButton from "@razzia/web/components/Button"
 import { NativeAudioCuePlayer as AudioCuePlayer } from "./NativeAudioCuePlayer"
 import {
+  authoredScenePlayback,
   createMediaCompletionCommand,
   mediaCompletionScope,
 } from "@razzia/extensions/presentation/media-completion-command"
@@ -1281,6 +1282,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     props.statusName,
     scene,
   ])
+  // Running video retains its native clock; only Pause supplies a frozen seek.
+  const pausedMediaTimeMs = isPaused
+    ? authoredScenePlayback(extensionState)?.elapsedMs
+    : undefined
   let overlay: React.ReactNode = null
 
   if (
@@ -1326,6 +1331,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             s.overlayAnimations as CinematicLayerStackProps["overlayAnimations"]
           }
           controlledPaused={isPaused}
+          controlledTimeMs={pausedMediaTimeMs}
           showAutoplayControl={!isHostPresenting}
           activateAudioLabel={tx("enableSound", "Enable sound")}
           onForegroundMediaEnded={() =>
@@ -1379,6 +1385,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
           }}
           mediaFit="contain"
           controlledPaused={isPaused}
+          controlledTimeMs={pausedMediaTimeMs}
           contrastOverlayOpacity={0}
         />
       </div>
@@ -1693,6 +1700,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     <PackageNativeSceneMedia
                       scene={scene}
                       paused={isPaused}
+                      elapsedMs={pausedMediaTimeMs}
                       epoch={extensionState?.epoch}
                       showAutoplayControl={!isHostPresenting}
                       activateAudioLabel={tx("enableSound", "Enable sound")}
