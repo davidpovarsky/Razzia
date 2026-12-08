@@ -33,7 +33,7 @@ function render() {
       version: config.version ?? "1.1.0",
       overrides: {},
     },
-    role: "audience",
+    role: "spectator",
   })
   const data: any = {
     question:

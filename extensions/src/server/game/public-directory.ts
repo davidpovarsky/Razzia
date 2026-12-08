@@ -9,6 +9,8 @@ import {
 } from "../../core/index"
 import type { RosterEntry } from "./roster/types"
 
+export type DirectoryProjection = "full" | "lobby"
+
 function directoryScene(extras: AnyQuizExtras | null) {
   if (!extras || !isQuizExtrasV2(extras)) {
     return undefined
@@ -108,6 +110,7 @@ export function buildFullShowDirectory(
     presentation: LobbyPresentation
     getAssignedDialNumber: (region: LobbyPhoneRegion) => string | undefined
     getSharedDialNumber?: (region: LobbyPhoneRegion) => string | undefined
+    projection?: DirectoryProjection
   },
 ): PublicFullShowData {
   const directory = directoryScene(extras)
@@ -130,6 +133,28 @@ export function buildFullShowDirectory(
           : "registered",
       )
     : undefined
+
+  // Ordinary lobby envelopes do not consume table directories. Keep routed
+  // join fields and attendance current without constructing discarded arrays.
+  if (options?.projection === "lobby") {
+    return {
+      isLive: true,
+      ...projectLobbyJoin(
+        options.presentation,
+        directory?.dialNumber,
+        options.getAssignedDialNumber,
+        options.getSharedDialNumber,
+      ),
+      ...(roster ? { roster } : {}),
+      ...(options.presentation.playerDisplay
+        ? { playerDisplay: options.presentation.playerDisplay }
+        : {}),
+      ...(options.presentation.animateConnections !== undefined
+        ? { animateConnections: options.presentation.animateConnections }
+        : {}),
+    }
+  }
+
   const authored = seatingPlan ? (directory?.representatives ?? []) : []
   const connectedTables = new Set<number>()
   const normalize = (name: string) =>
@@ -182,14 +207,23 @@ export function buildFullShowDirectory(
 /** Keep the current ten-question lobby rule and recognize its complete legacy seating data. */
 export function buildLobbyDirectory(
   extras: AnyQuizExtras | null,
-  getLive?: () => PublicFullShowData | undefined,
+  getLive?: (projection: DirectoryProjection) => PublicFullShowData | undefined,
   policy?: LobbyPresentation,
 ): PublicFullShowData {
-  const live = getLive?.()
   const directory = directoryScene(extras)
   const lobby =
     extras && isQuizExtrasV2(extras) ? extras.defaults.lobby : undefined
   const seatingPlan = usesSeatingPlan(extras, directory)
+  const needsTableDirectory = Boolean(
+    extras &&
+    isQuizExtrasV2(extras) &&
+    directory &&
+    (seatingPlan ||
+      (lobby === undefined &&
+        extras.questionIds.length === 10 &&
+        extras.roster.participants.length > 0)),
+  )
+  const live = getLive?.(needsTableDirectory ? "full" : "lobby")
   // The live delegate has already resolved the room policy against routed lines.
   const projection = live?.joinMode
     ? {

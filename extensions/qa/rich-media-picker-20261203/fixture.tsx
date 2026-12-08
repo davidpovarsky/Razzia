@@ -19,18 +19,20 @@ window.__pickerQA = {
   selected: null,
 }
 const OriginalAudio = window.Audio
-window.Audio = function (url?: string) {
-  const audio = new OriginalAudio(url)
-  const original = audio.play.bind(audio)
-  audio.play = () => {
-    window.__pickerQA.plays.push({ url: audio.src, at: performance.now() })
+window.Audio = new Proxy(OriginalAudio, {
+  construct(_target, [url]: ConstructorParameters<typeof OriginalAudio>) {
+    const audio = new OriginalAudio(url)
+    const original = audio.play.bind(audio)
+    audio.play = () => {
+      window.__pickerQA.plays.push({ url: audio.src, at: performance.now() })
 
-    return original()
-  }
-  window.__pickerQA.observed.push(audio)
+      return original()
+    }
+    window.__pickerQA.observed.push(audio)
 
-  return audio
-} as typeof Audio
+    return audio
+  },
+})
 const originalFetch = window.fetch.bind(window)
 window.fetch = (input, init) => {
   if (input === "/api/extensions/media/associate") {

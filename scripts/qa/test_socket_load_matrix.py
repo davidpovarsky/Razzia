@@ -260,6 +260,44 @@ class MatrixContractTests(unittest.TestCase):
                 with self.assertRaises(lab.GateError):
                     self.verify(receipt)
 
+    def test_five250_current_source_requires_the_same_owned_startup_binding(self):
+        # Synthetic schema/control data only, not a five250 execution.
+        receipt = self.matrix_fixture(seats=250)
+        sources = {**self.sources, lab.STARTUP_HELPER: "a" * 64}
+        receipt["sourceSha256"] = sources
+        receipt["config"]["apiPort"] = 45678
+        began = next(row["at"] for row in receipt["checkpoints"] if row["phase"] == "startup")
+        pid = self.metrics[0]["pid"]
+        receipt["startupBinding"] = {
+            "protocolVersion": 1, "transport": "owned-child-ipc",
+            "requestedHost": "127.0.0.1", "requestedPort": 0,
+            "spawnedChildPid": pid, "reportedChildPid": pid,
+            "boundHost": "127.0.0.1", "boundPort": 45678,
+            "challengeSha256": "b" * 64, "receivedChallengeSha256": "b" * 64,
+            "origin": "http://127.0.0.1:45678", "beganAt": began,
+            "readyReceivedAt": began, "healthVerifiedAt": began,
+            "budgetMs": 60000, "elapsedMs": 0,
+        }
+
+        def verify(value):
+            return lab.verify_matrix_receipt(value, self.metrics, 5, 250, self.candidate, sources, self.harness, self.options_hash)
+
+        result = verify(receipt)
+        self.assertEqual(result["participants"], 1250)
+        self.assertEqual(result["acceptedAnswers"], 2500)
+        self.assertEqual(result["refusedDuplicates"], 2500)
+        self.assertEqual(result["exactDurableLedgers"], 5)
+        self.assertEqual(result["reconnects"], 125)
+        self.assertIsNone(result["latencyThreshold"])
+        missing = deepcopy(receipt)
+        del missing["startupBinding"]
+        with self.assertRaisesRegex(lab.GateError, "Missing owned-child startup binding"):
+            verify(missing)
+        mismatched = deepcopy(receipt)
+        mismatched["startupBinding"]["reportedChildPid"] += 1
+        with self.assertRaisesRegex(lab.GateError, "spawned child PID"):
+            verify(mismatched)
+
 
 if __name__ == "__main__":
     unittest.main()

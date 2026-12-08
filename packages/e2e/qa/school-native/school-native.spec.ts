@@ -9,6 +9,7 @@ import { quizzValidator } from "@razzia/common/validators/quizz"
 import { quizExtrasV2Schema } from "../../../../extensions/src/core/studio-timeline-schema"
 import { expect, test } from "../../utils/fixtures"
 import { createGame, startGame } from "../../utils/manager"
+import { t } from "../../utils/i18n"
 import { answer, joinGame } from "../../utils/player"
 import {
   endRecordedVote,
@@ -22,6 +23,8 @@ import {
 import {
   observeReveal,
   schoolFrame,
+  armSchoolObservation,
+  type SchoolObservationRecord,
   type SchoolFrame,
 } from "./browser-observation"
 import { readSchoolRun } from "./owned-run"
@@ -351,14 +354,31 @@ async function pauseReloadResume({
   hostWire,
   spectatorWire,
   index,
+  partialCapture,
 }: {
   manager: Page
   spectator: Page
   hostWire: LiveObservation[]
   spectatorWire: LiveObservation[]
   index: number
+  partialCapture: Awaited<ReturnType<typeof armSchoolObservation>>
 }) {
-  const firstVisiblePartial = await requirePartialPaint(manager, index)
+  const captured = await partialCapture.result()
+  const firstVisiblePartial = captured.first
+  const beforePointer = captured.completed
+
+  if (!firstVisiblePartial || !beforePointer) {
+    throw new Error(
+      "Missing the two original genuinely changing pre-pointer frames",
+    )
+  }
+
+  const pointerStartedAt = Date.now()
+  await manager.getByTestId("host-pause-resume-btn").click()
+  // These original predicates inspect immutable pre-pointer frames. Run them
+  // after the genuine pointer action so reporting cannot consume the 3s window.
+  assertFullCardPaint(firstVisiblePartial, index)
+  assertNoVerdict(firstVisiblePartial)
   const firstClock = onlyClock(firstVisiblePartial)
   const targetIndex = percentagesFor(index).indexOf(
     Math.max(...percentagesFor(index)),
@@ -367,60 +387,19 @@ async function pauseReloadResume({
     firstVisiblePartial.cards[targetIndex].percentage?.replace("%", ""),
   )
   assert(Number.isFinite(firstInteger) && firstInteger > 0)
-  const movingObservation: { frame?: SchoolFrame } = {}
-  await expect
-    .poll(
-      async () => {
-        const frame = await schoolFrame(manager)
-        const clock = frame.clocks.length === 1 ? frame.clocks.at(0) : undefined
-        const label = frame.cards.at(targetIndex)?.percentage ?? ""
-        const integer = /^\d+%$/u.test(label)
-          ? Number(label.slice(0, -1))
-          : null
-
-        if (
-          clock?.currentTime !== null &&
-          clock?.currentTime !== undefined &&
-          clock.currentTime >= 3000
-        ) {
-          throw new Error(
-            "Two visibly changing partial School frames were not observed before the real embargo ended",
-          )
-        }
-
-        const moving =
-          frame.nativeQuestionKey === firstVisiblePartial.nativeQuestionKey &&
-          frame.mode === "results" &&
-          frame.headingPaint.presented &&
-          frame.cards.length === 4 &&
-          frame.cards.every(
-            (card) =>
-              card.paint.card.presented &&
-              card.paint.layer.presented &&
-              card.paint.label.presented,
-          ) &&
-          clock?.playState === "running" &&
-          clock.currentTime !== null &&
-          clock.currentTime > firstClock.currentTime &&
-          integer !== null &&
-          integer > firstInteger &&
-          integer < Math.max(...percentagesFor(index))
-
-        if (moving) {
-          movingObservation.frame = frame
-        }
-
-        return moving
-      },
-      { intervals: [25, 50, 100] },
-    )
-    .toBe(true)
-  const beforePointer = movingObservation.frame
-  assert(beforePointer)
   assertFullCardPaint(beforePointer, index)
   assertNoVerdict(beforePointer)
-  const pointerStartedAt = Date.now()
-  await manager.getByTestId("host-pause-resume-btn").click()
+  const secondClock = onlyClock(beforePointer)
+  expect(firstClock.playState).toBe("running")
+  expect(firstClock.currentTime).toBeGreaterThanOrEqual(400)
+  expect(secondClock.playState).toBe("running")
+  expect(secondClock.currentTime).toBeGreaterThan(firstClock.currentTime)
+  expect(secondClock.currentTime).toBeLessThan(3000)
+  const secondInteger = Number(
+    beforePointer.cards[targetIndex].percentage?.replace("%", ""),
+  )
+  expect(secondInteger).toBeGreaterThan(firstInteger)
+  expect(secondInteger).toBeLessThan(Math.max(...percentagesFor(index)))
   await expect
     .poll(() => liveRecord(latestState(hostWire)?.pause).paused)
     .toBe(true)
@@ -578,6 +557,7 @@ test("School Files 1.1: eight original public questions with real votes, paused 
   const deltas: number[][] = []
   const totals = [0, 0, 0]
   const observations: Array<Record<string, unknown>> = []
+  const finitePhaseObservations: SchoolObservationRecord[] = []
   let bodyAssertionsCompleted = false
   const errors: Array<{ page: string; message: string }> = []
   const trackedPages = [manager, spectator, ...players]
@@ -599,33 +579,50 @@ test("School Files 1.1: eight original public questions with real votes, paused 
     )
     await expect(manager.locator("iframe")).toHaveCount(0)
     await expect(spectator.locator("iframe")).toHaveCount(0)
-    await startGame(manager)
-    const intro = manager
-      .getByTestId("tadazz-intro-screen")
-      .and(manager.locator(".is-visible"))
-    await expect(intro).toHaveCount(1)
-    await expect(intro.locator(".bms-folder-stamp")).toHaveText("Class Files")
-    await expect(intro.locator(".bms-opening")).toHaveAttribute(
-      "aria-label",
-      "Class Files",
+    const introCapture = await armSchoolObservation(
+      manager,
+      manager.getByRole("button", { name: t("game:startGame"), exact: true }),
+      { kind: "intro" },
     )
-    await expect(intro.locator(".bms-opening h1")).toHaveText(
-      /^THE MOST\s*QUIZZICAL\s*QUIZ\s*EVER!$/u,
-    )
-    await expect(
-      intro.getByText("Choose your answer. Share the moment.", { exact: true }),
-    ).toBeVisible()
-    await expect
-      .poll(async () =>
-        (await schoolFrame(manager)).screens.some(
-          (screen) =>
-            screen.id === "tadazz-intro-screen" &&
-            screen.paint.presented &&
-            screen.headingPaint.presented &&
-            screen.folderPaint.presented,
-        ),
+
+    try {
+      await startGame(manager)
+      const captured = await introCapture.result()
+      const frame = captured.completed
+      assert(frame)
+      const intros = frame.screens.filter(
+        (screen) => screen.id === "tadazz-intro-screen",
       )
-      .toBe(true)
+      expect(intros).toHaveLength(1)
+      const [intro] = intros
+      expect(intro.opening.folderCount).toBe(1)
+      expect(intro.opening.folder).toBe("Class Files")
+      expect(intro.opening.count).toBe(1)
+      expect(intro.opening.ariaLabel).toBe("Class Files")
+      expect(intro.opening.headingCount).toBe(1)
+      expect(intro.opening.heading).toMatch(
+        /^THE MOST\s*QUIZZICAL\s*QUIZ\s*EVER!$/u,
+      )
+      expect(intro.opening.subtitleCount).toBe(1)
+      expect(intro.opening.subtitle).toBe(
+        "Choose your answer. Share the moment.",
+      )
+      expect(intro.opening.subtitlePaint.presented).toBe(true)
+      expect(intro.paint.presented).toBe(true)
+      expect(intro.headingPaint.presented).toBe(true)
+      expect(intro.folderPaint.presented).toBe(true)
+      expect(captured.trustedClickAt).not.toBeNull()
+      expect(captured.completedAt).not.toBeNull()
+      expect(captured.completedAt! - captured.trustedClickAt!).toBeLessThan(
+        20_000,
+      )
+    } finally {
+      try {
+        finitePhaseObservations.push(await introCapture.dispose())
+      } catch (error) {
+        errors.push({ page: "manager", message: String(error) })
+      }
+    }
 
     const nextScreen = async () => {
       await manager.bringToFront()
@@ -701,7 +698,47 @@ test("School Files 1.1: eight original public questions with real votes, paused 
         await vote(cara, playerWires[2], { index, playerIndex: 2 }),
       ]
       await manager.bringToFront()
-      await endRecordedVote(manager, hostWire, { questionId, count: 3 })
+      const partialCapture =
+        index === 0
+          ? await armSchoolObservation(
+              manager,
+              manager.getByTestId("host-end-timer-btn"),
+              {
+                kind: "partial-reveal",
+                expectedKey: `${expected.question}#${index + 1}`,
+                targetIndex: percentagesFor(index).indexOf(
+                  Math.max(...percentagesFor(index)),
+                ),
+                maximum: Math.max(...percentagesFor(index)),
+              },
+            )
+          : undefined
+      let pauseReceipt:
+        Awaited<ReturnType<typeof pauseReloadResume>> | undefined = undefined
+
+      try {
+        await endRecordedVote(manager, hostWire, { questionId, count: 3 })
+
+        if (partialCapture) {
+          pauseReceipt = await pauseReloadResume({
+            manager,
+            spectator,
+            hostWire,
+            spectatorWire,
+            index,
+            partialCapture,
+          })
+        }
+      } finally {
+        if (partialCapture) {
+          try {
+            finitePhaseObservations.push(await partialCapture.dispose())
+          } catch (error) {
+            errors.push({ page: "manager", message: String(error) })
+          }
+        }
+      }
+
       const result = hostWire.findLast(
         (row) =>
           row.name === STATUS.SHOW_RESPONSES &&
@@ -717,16 +754,6 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       expect(result.data.solutions).toEqual(
         expected.solution === null ? undefined : [expected.solution],
       )
-      const pauseReceipt =
-        index === 0
-          ? await pauseReloadResume({
-              manager,
-              spectator,
-              hostWire,
-              spectatorWire,
-              index,
-            })
-          : undefined
       const firstPartial = pauseReceipt
         ? pauseReceipt.beforePointer
         : await requirePartialPaint(manager, index)
@@ -1083,6 +1110,7 @@ test("School Files 1.1: eight original public questions with real votes, paused 
           noResultOrClockInjection: true,
           expectedTimeline: imported.extras.timeline,
           observations,
+          finitePhaseObservations,
           errors,
           hostWire,
           spectatorWire,

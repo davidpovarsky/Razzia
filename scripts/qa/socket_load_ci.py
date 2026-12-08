@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
@@ -23,6 +23,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 DRIVER = "scripts/qa/socket_load.mjs"
 MUTATION_TARGET = "packages/socket/src/services/game/round-manager.ts"
+STARTUP_HELPER = "scripts/qa/socket_load_startup.mjs"
 SOURCES = (
     "packages/socket/src/app.ts",
     "packages/socket/src/services/game/index.ts",
@@ -30,6 +31,7 @@ SOURCES = (
     "packages/socket/src/services/activity-store.ts",
     "extensions/src/server/game/audience.ts",
     "extensions/qa/site-fixture-server.ts",
+    STARTUP_HELPER,
 )
 PHASES = (
     "startup",
@@ -129,6 +131,48 @@ def verify_receipt(receipt, metrics, count, candidate, sources, harness_hash):
     return _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, 2, count // 2, 1)
 
 
+def verify_fixture_startup(receipt, sources):
+    # Preserved old-source reports remain verifiable. Every current run/verify
+    # source_contract includes STARTUP_HELPER; receipt fields cannot opt out.
+    if STARTUP_HELPER not in sources:
+        require(receipt.get("config") == CONFIG, "Original isolated fixture configuration differs")
+        require("startupBinding" not in receipt, "Old source cannot claim new IPC readiness")
+        return None
+
+    binding = receipt.get("startupBinding")
+    require(isinstance(binding, dict), "Missing owned-child startup binding")
+    require(set(binding) == {
+        "protocolVersion", "transport", "requestedHost", "requestedPort",
+        "spawnedChildPid", "reportedChildPid", "boundHost", "boundPort",
+        "challengeSha256", "receivedChallengeSha256", "origin", "beganAt",
+        "readyReceivedAt", "budgetMs", "healthVerifiedAt", "elapsedMs",
+    }, "Unexpected startup binding fields")
+    require(type(binding.get("protocolVersion")) is int and binding["protocolVersion"] == 1 and binding.get("transport") == "owned-child-ipc", "Wrong startup protocol")
+    require(binding.get("requestedHost") == "127.0.0.1" and type(binding.get("requestedPort")) is int and binding["requestedPort"] == 0, "Child must request loopback kernel port zero")
+    port = binding.get("boundPort")
+    require(type(port) is int and 0 < port <= 65535 and binding.get("boundHost") == "127.0.0.1", "Invalid child bound loopback endpoint")
+    require(binding.get("origin") == f"http://127.0.0.1:{port}", "Startup origin does not match child endpoint")
+    config = receipt.get("config")
+    require(isinstance(config, dict) and type(config.get("apiPort")) is int and config == {**CONFIG, "apiPort": port}, "Original fixture config or actual bound port differs")
+    pid = binding.get("spawnedChildPid")
+    require(type(pid) is int and pid > 0 and type(binding.get("reportedChildPid")) is int and binding["reportedChildPid"] == pid, "Readiness is not bound to the spawned child PID")
+    challenge = binding.get("challengeSha256")
+    require(isinstance(challenge, str) and re.fullmatch(r"[0-9a-f]{64}", challenge) is not None, "Missing startup challenge digest")
+    require(binding.get("receivedChallengeSha256") == challenge, "Readiness challenge differs")
+    require(type(binding.get("budgetMs")) is int and binding["budgetMs"] == 60000, "Original startup budget differs")
+    began = iso(binding.get("beganAt"), "startup beganAt")
+    ready = iso(binding.get("readyReceivedAt"), "startup readyReceivedAt")
+    healthy = iso(binding.get("healthVerifiedAt"), "startup healthVerifiedAt")
+    require(began <= ready <= healthy, "Startup readiness/health order differs")
+    elapsed = binding.get("elapsedMs")
+    require(type(elapsed) is int and 0 <= elapsed < 60000, "Startup exceeded original60s budget")
+    require(healthy - began == timedelta(milliseconds=elapsed), "Startup elapsed and timestamp evidence differ")
+    checkpoints = {row.get("phase"): row.get("at") for row in receipt.get("checkpoints", [])}
+    require(iso(checkpoints.get("startup"), "startup checkpoint") <= began, "Startup binding precedes original phase")
+    require(healthy <= iso(checkpoints.get("warmup"), "warmup checkpoint"), "Health was not verified before warmup")
+    return pid
+
+
 def _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, room_count, seats_per_room, schema_version):
     require(isinstance(receipt, dict), "Receipt must be an object")
     require(receipt.get("schemaVersion") == schema_version, "Unsupported receipt schema")
@@ -137,7 +181,7 @@ def _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, 
     require(receipt.get("sourceSha256") == sources, "Original source digests differ")
     require(receipt.get("harnessSha256") == harness_hash, "Original driver digest differs")
     require(receipt.get("productionAcceptance") is False, "Scope must exclude production acceptance")
-    require(receipt.get("config") == CONFIG, "Original isolated fixture configuration differs")
+    startup_pid = verify_fixture_startup(receipt, sources)
     require(receipt.get("targetParticipants") == count, "Wrong requested participant count")
     require(receipt.get("actualParticipants") == count, "Missing actual participants")
     require(receipt.get("targetRooms") == room_count, "Original room scope differs")
@@ -240,6 +284,8 @@ def _verify_protocol(receipt, metrics, count, candidate, sources, harness_hash, 
     require(resources.get("activeSamples") == len(active), "Active metrics denominator differs")
     phases = defaultdict(list)
     for row in metrics:
+        if startup_pid is not None:
+            require(type(row.get("pid")) is int and row["pid"] == startup_pid, "Original monitor PID differs from authenticated child")
         require(row.get("phase") in PHASES, "Unknown original metric phase")
         iso(row.get("at"), "metric timestamp")
         number(row.get("elapsedMs"), "metric interval", minimum=0.001)
@@ -428,7 +474,8 @@ def verify_score_fault(receipt, exit_code, candidate, mutated_sources, harness_h
     require(receipt.get("candidate", {}).get("commit") == candidate, "Mutation candidate mismatch")
     require(receipt.get("sourceSha256") == mutated_sources, "Mutation did not run exact changed source")
     require(receipt.get("harnessSha256") == harness_hash, "Mutation changed the original oracle")
-    require(receipt.get("config") == CONFIG and receipt.get("productionAcceptance") is False, "Mutation scope differs")
+    verify_fixture_startup(receipt, mutated_sources)
+    require(receipt.get("productionAcceptance") is False, "Mutation scope differs")
     require(receipt.get("phase") == "answer-burst-1", "Mutation failed outside the known score oracle")
     require(receipt.get("actualParticipants") == 20, "Mutation did not admit all20 original clients")
     require("AssertionError" in receipt.get("error", ""), "Mutation failed without an original score assertion")

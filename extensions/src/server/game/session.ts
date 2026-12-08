@@ -2,6 +2,7 @@
 import {
   buildLobbyDirectory,
   usesSavedLobbyDirectory,
+  type DirectoryProjection,
 } from "./public-directory"
 import {
   extensionCommandSchema,
@@ -45,7 +46,7 @@ import { celebrationGame } from "../../core/show-library/celebration-games"
 
 export interface ExtensionSessionDelegate {
   getVoteCompletionReason?: () => "elapsed" | "manual" | "allAnswered" | null
-  getFullShowData?: () => PublicFullShowData
+  getFullShowData?: (projection?: DirectoryProjection) => PublicFullShowData
   endAnswerTimer?: () => boolean
   nextScreen?: () => boolean
   previousScreen?: () => boolean
@@ -489,7 +490,7 @@ export class ExtensionGameSession {
     const lobbyPolicy = this.getLobbyPresentation()
     extrasPayload.lobbyFullShow = buildLobbyDirectory(
       this.extras,
-      () => this.delegate?.getFullShowData?.(),
+      (projection) => this.delegate?.getFullShowData?.(projection),
       lobbyPolicy,
     )
 

@@ -121,6 +121,9 @@ jobs:
       - name: Verify original operator and Quality Lab negative controls
         run: python3 -m unittest discover -s scripts/qa -p 'test_*.py' -v
 
+      - name: Verify owned load fixture port handoff
+        run: node --test --test-concurrency=1 --test-reporter=tap scripts/qa/socket_load_startup.test.mjs
+
       - name: Verify isolated release and recovery protections
         run: python3 -m unittest discover -s scripts/activity -p 'test_*.py' -v
 

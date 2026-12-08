@@ -36,7 +36,7 @@ export interface SessionRoundPort extends Required<
   readonly isCurrentlyAcceptingAnswers: boolean
   endTimer(): boolean
   getAnswerCount(): number
-  hasPlayerAnswered(id: string): boolean
+  getAnsweredPlayerIds(): ReadonlySet<string>
   getRevealDistribution(): RevealDistributionSnapshot | null
   getQuestionLedgerEntry(index: number): LedgerQuestionEntry | undefined
 }
@@ -135,12 +135,12 @@ export function createSessionDelegate(
       ctx.presentationLaunch?.snapshot(ctx.started()) ?? null,
     getParticipation: () => {
       const connected = ctx.players().filter((player) => player.connected)
+      const answeredIds = ctx.round.getAnsweredPlayerIds()
 
       return {
         connected: connected.length,
-        answered: connected.filter((player) =>
-          ctx.round.hasPlayerAnswered(player.id),
-        ).length,
+        answered: connected.filter((player) => answeredIds.has(player.id))
+          .length,
       }
     },
     skipQuestion: (reason) => ctx.round.skipQuestion(reason),
@@ -256,11 +256,12 @@ export function createSessionDelegate(
         ctx.quizz,
         ctx.extensionSession?.extras ?? null,
       ),
-    getFullShowData: () =>
+    getFullShowData: (projection = "full") =>
       buildFullShowDirectory(sidecar, [...ctx.roster.entries.values()], {
         presentation: ctx.extensionSession.getLobbyPresentation(),
         getAssignedDialNumber: (region) => ctx.getAssignedDialNumber?.(region),
         getSharedDialNumber: (region) => ctx.getSharedDialNumber?.(region),
+        projection,
       }),
     getAnswerRecapSummary: (scene, timelineStepIndex) =>
       buildAnswerRecap({

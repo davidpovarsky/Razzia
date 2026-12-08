@@ -334,24 +334,7 @@ export function createApplicationPreviewSession(options: {
 
     emit()
 
-    if (!disposed && !clock.snapshot().paused) {
-      const duration = demoPlaybackDuration(
-        options.source,
-        chapters[chapterIndex],
-        Boolean(native?.mediaElement()),
-        options.fullPlayback,
-      )
-      const remaining =
-        !stagePhase && duration !== null
-          ? Math.max(0, duration - clock.snapshot().elapsedMs)
-          : 100
-      timer = setTimeout(
-        () => {
-          void tick().catch(fail)
-        },
-        Math.min(100, remaining),
-      )
-    }
+    scheduleTick()
   }
   const fail = () => {
     const observers = [...listeners]
@@ -361,13 +344,46 @@ export function createApplicationPreviewSession(options: {
       listener()
     }
   }
+  const failCurrent = (ticket: number) => {
+    if (!disposed && ticket === generation) {
+      fail()
+    }
+  }
+  const scheduleTick = () => {
+    clear()
+
+    if (disposed || clock.snapshot().paused) {
+      return
+    }
+
+    const duration = demoPlaybackDuration(
+      options.source,
+      chapters[chapterIndex],
+      Boolean(native?.mediaElement()),
+      options.fullPlayback,
+    )
+    const remaining =
+      !stagePhase && duration !== null
+        ? Math.max(0, duration - clock.snapshot().elapsedMs)
+        : 100
+    timer = setTimeout(
+      () => {
+        timer = undefined
+        const ticket = generation
+        void tick().catch(() => failCurrent(ticket))
+      },
+      Math.min(100, remaining),
+    )
+  }
   const visibility = () => {
     if (disposed) {
       return
     }
 
     if (document.hidden) {
-      const ticket = ++generation
+      generation += 1
+
+      const ticket = generation
       stop(Boolean(preserveRehearsal))
       void render()
         .then(() => {
@@ -388,7 +404,9 @@ export function createApplicationPreviewSession(options: {
     ) {
       // Keep the same session, chapter, elapsed time and media position.
       // A deliberate Pause/seek/close clears the intent and never restarts.
-      void Promise.resolve(startPlayback()).catch(fail)
+      const resumed = startPlayback()
+      const ticket = generation
+      void Promise.resolve(resumed).catch(() => failCurrent(ticket))
     }
   }
   const measured = () => {
@@ -438,6 +456,8 @@ export function createApplicationPreviewSession(options: {
 
     playRequested = true
     generation += 1
+    // An earlier tick must not run in parallel while Play revalidates.
+    stop(true)
 
     const ticket = generation,
       combined = signal ? AbortSignal.any([signal, abort.signal]) : abort.signal
@@ -465,23 +485,7 @@ export function createApplicationPreviewSession(options: {
     }
 
     emit()
-    clear()
-    const duration = demoPlaybackDuration(
-      options.source,
-      chapters[chapterIndex],
-      Boolean(native?.mediaElement()),
-      options.fullPlayback,
-    )
-    const remaining =
-      !stagePhase && duration !== null
-        ? Math.max(0, duration - clock.snapshot().elapsedMs)
-        : 100
-    timer = setTimeout(
-      () => {
-        void tick().catch(fail)
-      },
-      Math.min(100, remaining),
-    )
+    scheduleTick()
   }
 
   beginChapter()
@@ -497,7 +501,10 @@ export function createApplicationPreviewSession(options: {
         throw new Error("Preview unavailable")
       }
 
-      native = options.runtime.mount(element, () => queueMicrotask(fail))
+      native = options.runtime.mount(element, () => {
+        const ticket = generation
+        queueMicrotask(() => failCurrent(ticket))
+      })
       document.addEventListener("visibilitychange", visibility)
       await render()
 
@@ -581,22 +588,7 @@ export function createApplicationPreviewSession(options: {
       }
 
       emit()
-      const duration = demoPlaybackDuration(
-        options.source,
-        chapters[chapterIndex],
-        Boolean(native?.mediaElement()),
-        options.fullPlayback,
-      )
-      const remaining =
-        !stagePhase && duration !== null
-          ? Math.max(0, duration - clock.snapshot().elapsedMs)
-          : 100
-      timer = setTimeout(
-        () => {
-          void tick().catch(fail)
-        },
-        Math.min(100, remaining),
-      )
+      scheduleTick()
     },
     async seekChapter(id, signal) {
       signal.throwIfAborted()
@@ -869,7 +861,11 @@ export function createApplicationPreviewSession(options: {
 
       mediaRevealed = next
       await render()
-      emit()
+
+      if (!disposed && ticket === generation && !combined.aborted) {
+        emit()
+        scheduleTick()
+      }
     },
     async setSoundEnabled(next, signal) {
       if (disposed || typeof next !== "boolean") {

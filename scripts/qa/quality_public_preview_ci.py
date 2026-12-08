@@ -58,6 +58,7 @@ SOURCE_PATHS = (
     "scripts/qa/test_quality_preview_custody.py",
     "scripts/qa/quality_original_assets.py",
     "scripts/qa/socket_shutdown_observation.mjs",
+    "scripts/qa/socket_load_startup.mjs",
     ".github/workflows/tql-public-previews.yml",
     ".github/actions/setup/action.yml",
     ".github/actions/seal-artifact/action.yml",

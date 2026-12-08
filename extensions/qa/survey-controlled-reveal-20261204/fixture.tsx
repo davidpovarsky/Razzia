@@ -99,7 +99,7 @@ function sample() {
       currentTime: Number(a.currentTime),
       playState: a.playState,
       opacity:
-        a.effect?.target instanceof Element
+        a.effect instanceof KeyframeEffect && a.effect.target instanceof Element
           ? getComputedStyle(a.effect.target).opacity
           : null,
     })),
