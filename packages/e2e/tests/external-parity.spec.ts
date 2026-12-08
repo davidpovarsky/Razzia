@@ -1,0 +1,664 @@
+/* oxlint-disable no-await-in-loop -- Authored scene and persisted revision transitions are sequential. */
+import {
+  test,
+  expect,
+  type Frame,
+  type Page,
+  type APIRequestContext,
+} from "@playwright/test"
+import { writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { createExternalParityFixture } from "../../../extensions/src/testkit/external-parity-fixture"
+import { getApplicationShowLibrary } from "../../../extensions/src/core/show-library/application-library"
+import { parseBuilderDocument } from "../../../extensions/src/components/theme-builder/document"
+
+async function login(request: APIRequestContext, role = "author") {
+  const response = await request.post("/api/accounts/login", {
+    data: {
+      email: `parity-${role}@example.invalid`,
+      password: "External-parity-synthetic-only-2026",
+    },
+  })
+  expect(response.ok(), await response.text()).toBe(true)
+  return response.json() as Promise<{ token: string; clientId: string }>
+}
+async function runtime(page: Page): Promise<Frame> {
+  await expect
+    .poll(
+      () =>
+        page
+          .frames()
+          .filter(
+            (frame) => frame.url().includes("/render?") && !frame.isDetached(),
+          ).length,
+    )
+    .toBeGreaterThan(0)
+  const frame = page
+    .frames()
+    .find((item) => item.url().includes("/render?") && !item.isDetached())
+  if (!frame) throw new Error("External runtime frame missing")
+  await expect(
+    frame.locator('[data-theme-layout="external-parity"]'),
+  ).toBeVisible()
+  await expect(
+    frame.locator('[data-theme-layout="external-parity"]'),
+  ).toHaveAttribute("data-sdk-capability", "3")
+  return frame
+}
+async function snapshot(frame: Frame) {
+  return frame.evaluate(
+    () =>
+      (window as unknown as { __paritySnapshot: Record<string, any> })
+        .__paritySnapshot,
+  )
+}
+function observeMotion() {
+  const effects: Animation[] = []
+  Object.assign(window, { __parityEffects: effects })
+  const animate = Element.prototype.animate
+  Element.prototype.animate = function (...args) {
+    const animation = animate.apply(this, args)
+    effects.push(animation)
+    return animation
+  }
+}
+async function answerEffects(frame: Frame) {
+  return frame.evaluate(() =>
+    (
+      (window as unknown as { __parityEffects: Animation[] }).__parityEffects ??
+      []
+    )
+      .filter((effect) => effect.id === "tadazz-answer-entrance")
+      .map((effect) => ({
+        target: (effect.effect as KeyframeEffect)?.target?.getAttribute(
+          "data-studio-element",
+        ),
+        state: effect.playState,
+        time: effect.currentTime,
+        delay: effect.effect?.getTiming().delay,
+      })),
+  )
+}
+async function finishQuestion(page: Page, host: Frame) {
+  await page.getByTestId("host-end-timer-btn").click()
+  await expect(host.locator(".parity")).toHaveAttribute("data-phase", "results")
+}
+async function nextQuestion(page: Page, title: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await page.getByTestId("host-next-screen-btn").click()
+    await expect
+      .poll(
+        async () => {
+          const current = page
+            .frames()
+            .find((frame) => frame.url().includes("/render?"))
+          return current
+            ? current
+                .locator("h1")
+                .textContent()
+                .catch(() => "")
+            : ""
+        },
+        { timeout: 8000 },
+      )
+      .toBeTruthy()
+    const current = await runtime(page)
+    if ((await current.locator("h1").innerText()) === title) return current
+  }
+  throw new Error(`Did not reach authored question: ${title}`)
+}
+
+test("external package creation, editing, publication and real three-role game parity", async ({
+  page,
+  context,
+  request,
+  browser,
+}, info) => {
+  const proof: Record<string, any> = {
+    passed: false,
+    phase: "login",
+    checks: {},
+  }
+  const save = (phase: string) => {
+    proof.phase = phase
+    writeFileSync(
+      join(info.outputDir, "parity-proof.json"),
+      JSON.stringify(proof, null, 2) + "\n",
+    )
+  }
+  // Playwright creates the output directory before test artifacts are attached.
+  const { mkdirSync } = await import("node:fs")
+  mkdirSync(info.outputDir, { recursive: true })
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  await context.addInitScript(observeMotion)
+  const author = await login(request)
+  const stranger = await login(request, "stranger")
+  const headers = { Authorization: `Bearer ${author.token}` }
+  await context.addInitScript((token) => {
+    if (window === window.top && location.origin === "http://127.0.0.1:3290")
+      localStorage.setItem("token", token)
+  }, author.token)
+  const version = `1.0.${Date.now()}`
+  const fixture = createExternalParityFixture(version)
+  save("upload-and-build")
+  await page.goto("/studio/games?lng=en")
+  await page.getByTestId("package-tools-toggle").click()
+  await page.getByTestId("package-file-input").setInputFiles({
+    name: "external-parity.tadazz",
+    mimeType: "application/zip",
+    buffer: fixture.bytes,
+  })
+  await expect(page.getByTestId("package-preflight")).toContainText(
+    fixture.manifest.displayName,
+  )
+  await page.getByRole("button", { name: "Build preview", exact: true }).click()
+  await expect(page.getByTestId("package-preflight")).toContainText(
+    "Ready for preview",
+    { timeout: 120000 },
+  )
+  const catalogue = await (
+    await request.get("/api/packages", { headers })
+  ).json()
+  const uploadId =
+    catalogue.packages.find(
+      (item: any) =>
+        item.package_id === fixture.manifest.id && item.version === version,
+    )?.upload ??
+    catalogue.packages.find(
+      (item: any) => item.package_id === fixture.manifest.id,
+    )?.upload
+  expect(uploadId).toBeTruthy()
+  const uploadPath = `/api/packages/uploads/${uploadId}`
+  const built = await (await request.get(uploadPath, { headers })).json()
+  expect(built.buildDigest).toMatch(/^[a-f0-9]{64}$/u)
+  expect(
+    (
+      await request.get(uploadPath, {
+        headers: { Authorization: `Bearer ${stranger.token}` },
+      })
+    ).status(),
+  ).toBe(404)
+  proof.package = {
+    uploadId,
+    version,
+    sourceDigest: built.sourceDigest,
+    buildDigest: built.buildDigest,
+  }
+  proof.checks.realUploadBuild = true
+  save("preinstall-preview")
+  await page
+    .getByTestId("package-preflight")
+    .getByRole("button", { name: "Preview", exact: true })
+    .click()
+  const preview = page.getByTestId("package-preview")
+  const playback = preview.getByTestId("game-preview-play-pause")
+  if ((await playback.getAttribute("aria-label")) === "Pause")
+    await playback.click()
+  const chapters = preview.getByRole("slider", {
+    name: "Chapters",
+    exact: true,
+  })
+  await chapters.press("Home")
+  await expect(chapters).toHaveAttribute("aria-busy", "false")
+  let previewFrame = await runtime(page)
+  await expect(previewFrame.locator(".parity")).toHaveAttribute(
+    "data-phase",
+    "opening",
+  )
+  await expect(
+    previewFrame.locator('[data-testid="sdk-media-slot"]'),
+  ).toBeVisible()
+  for (let chapter = 1; chapter <= 3; chapter++) {
+    await chapters.press("ArrowRight")
+    await expect(chapters).toHaveValue(String(chapter))
+    await expect(chapters).toHaveAttribute("aria-busy", "false")
+  }
+  previewFrame = await runtime(page)
+  await expect(previewFrame.locator(".parity")).toHaveAttribute(
+    "data-phase",
+    "voting",
+  )
+  await expect(previewFrame.locator("[data-choice-id]")).toHaveCount(5)
+  await expect
+    .poll(() =>
+      previewFrame
+        .locator(".answers img")
+        .evaluateAll((images) =>
+          images.every(
+            (image) =>
+              (image as HTMLImageElement).complete &&
+              (image as HTMLImageElement).naturalWidth > 0,
+          ),
+        ),
+    )
+    .toBe(true)
+  await chapters.press("End")
+  await expect(chapters).toHaveAttribute("aria-busy", "false")
+  previewFrame = await runtime(page)
+  await expect(previewFrame.locator(".parity")).toHaveAttribute(
+    "data-phase",
+    "closing",
+  )
+  await preview.screenshot({
+    path: join(info.outputDir, "external-preview-closing.png"),
+  })
+  await preview.getByTestId("game-viewer-close").click()
+  proof.checks.preinstallOpeningQuestionClosing = true
+  save("install")
+  await page.getByTestId("package-install-selected").click()
+  await expect(page.getByTestId("package-preflight")).toContainText(
+    "Installed privately",
+  )
+  const installed = await (await request.get(uploadPath, { headers })).json()
+  expect(installed.installedGames).toHaveLength(1)
+  const quizId = installed.installedGames[0]
+  proof.quizId = quizId
+  const builderBase = `/api/themes/builder/${author.clientId}`
+  const familyResponse = await request.get(`${builderBase}/catalog`, {
+    headers,
+  })
+  expect(familyResponse.ok(), await familyResponse.text()).toBe(true)
+  const families = await familyResponse.json()
+  const definition = families.definitions.find(
+    (item: any) => item.id === fixture.themeId && item.version === version,
+  )
+  expect(definition.runtime.buildDigest).toBe(built.buildDigest)
+  expect(definition.editableElements).toHaveLength(2)
+  const beforeSource = await (
+    await request.get(`/api/extensions/quizzes/${quizId}`, { headers })
+  ).json()
+  const temporary = await request.post(
+    `/api/extensions/preview/quizzes/${quizId}/theme`,
+    { headers, data: { id: fixture.themeId, version } },
+  )
+  expect(temporary.ok(), await temporary.text()).toBe(true)
+  const afterSource = await (
+    await request.get(`/api/extensions/quizzes/${quizId}`, { headers })
+  ).json()
+  expect(afterSource).toEqual(beforeSource)
+  proof.checks.readOnlyExternalPreview = true
+  save("studio-edit-save-and-publication")
+  const library = structuredClone(getApplicationShowLibrary())
+  const documentId = `parity-${Date.now()}`
+  const ref = { id: definition.id, version: definition.version }
+  const document = parseBuilderDocument({
+    format: "tadazz-theme-builder-draft",
+    formatVersion: 1,
+    id: documentId,
+    name: "Parity composition",
+    registry: library,
+    themeDefinition: definition,
+    content: {
+      format: "tadazz-show-composition",
+      schemaVersion: 1,
+      selection: {
+        ...ref,
+        overrides: {
+          answerEntrance: "cascade-drop",
+          elements: {
+            "theme:emblem": { color: "#fdf0db", backgroundColor: "#245c6a" },
+          },
+        },
+      },
+      scopes: [],
+      editableElements: definition.editableElements,
+      composition: {
+        schemaVersion: 1,
+        id: documentId,
+        version: "1.0.0",
+        baseTheme: ref,
+        registry: { id: library.id, version: library.version },
+        sections: {},
+        roles: {},
+        scopes: [],
+      },
+    },
+  })
+  const documentPath = `${builderBase}/documents/${documentId}`
+  const initialSave = await request.put(documentPath, {
+    headers,
+    data: { expectedRevision: 0, document },
+  })
+  expect(initialSave.ok(), await initialSave.text()).toBe(true)
+  await page.goto("/studio/theme-builder?lng=en")
+  await page
+    .locator("select")
+    .filter({ has: page.locator(`option[value="${documentId}"]`) })
+    .selectOption(documentId)
+  await expect(page.getByTestId("builder-editable-elements")).toContainText(
+    "Emblem",
+  )
+  const entrance = page.getByLabel("Answer entrance", { exact: true })
+  await entrance.selectOption("snap-build")
+  await entrance.selectOption("magnetic-flip")
+  await page
+    .getByTestId("theme-builder")
+    .getByRole("button", { name: "Undo", exact: true })
+    .click()
+  await expect(entrance).toHaveValue("snap-build")
+  const savedResponse = page.waitForResponse(
+    (response) =>
+      response.url().endsWith(documentPath) &&
+      response.request().method() === "PUT",
+  )
+  await page
+    .getByTestId("theme-builder")
+    .getByRole("button", { name: "Save", exact: true })
+    .click()
+  expect((await savedResponse).ok()).toBe(true)
+  const saved = await (await request.get(documentPath, { headers })).json()
+  expect(saved.document.content.selection.overrides.answerEntrance).toBe(
+    "snap-build",
+  )
+  expect(saved.document.themeDefinition).toEqual(definition)
+  const publish = await request.post(`${documentPath}/publish`, {
+    headers,
+    data: {
+      expectedRevision: saved.revision,
+      expectedHeadRevision: 0,
+      version: "1.0.0",
+    },
+  })
+  expect(publish.ok(), await publish.text()).toBe(true)
+  const published = await (
+    await request.get(`${documentPath}/published/1.0.0`, { headers })
+  ).json()
+  expect(published.admission.rendererBuildSha256).toBe(
+    definition.runtime.buildDigest,
+  )
+  expect(published.document.content.selection.overrides.answerEntrance).toBe(
+    "snap-build",
+  )
+  expect(
+    (
+      await request.get(documentPath, {
+        headers: { Authorization: `Bearer ${stranger.token}` },
+      })
+    ).status(),
+  ).toBe(404)
+  proof.checks.externalStudioEditingUndoSavePublish = true
+  proof.composition = {
+    documentId,
+    digest: published.digest,
+    rendererBuildSha256: published.admission.rendererBuildSha256,
+  }
+  save("real-room-and-three-roles")
+  const roomResponse = await request.post("/api/games", {
+    headers,
+    data: { quizzId },
+  })
+  expect(roomResponse.ok(), await roomResponse.text()).toBe(true)
+  const room = await roomResponse.json()
+  proof.room = { gameId: room.gameId, inviteCode: room.inviteCode }
+  expect(
+    (
+      await request.patch(`/api/games/${room.gameId}/settings`, {
+        headers,
+        data: {
+          endOnAllAnswered: false,
+          autoAdvance: {
+            enable: false,
+            responsesDelay: 5,
+            leaderboardDelay: 5,
+          },
+        },
+      })
+    ).ok(),
+  ).toBe(true)
+  expect(
+    (
+      await request.patch(`/api/games/${room.gameId}/roster/settings`, {
+        headers,
+        data: { allowUnregisteredPlayers: true },
+      })
+    ).ok(),
+  ).toBe(true)
+  const playerContext = await browser.newContext({
+    ignoreHTTPSErrors: true,
+    viewport: { width: 390, height: 844 },
+    locale: "en-US",
+  })
+  const displayContext = await browser.newContext({
+    ignoreHTTPSErrors: true,
+    viewport: { width: 1024, height: 768 },
+    reducedMotion: "reduce",
+    locale: "en-US",
+  })
+  await playerContext.addInitScript(observeMotion)
+  await displayContext.addInitScript(observeMotion)
+  try {
+    await page.goto(`/party/manager/${room.gameId}?lng=en`)
+    await page.getByTestId("platform-opening-start").click()
+    await page.getByTestId("platform-opening-skip").click()
+    let host = await runtime(page)
+    await expect(host.locator(".parity")).toHaveAttribute("data-phase", "lobby")
+    await expect(host.getByTestId("sdk-room-join")).toContainText(
+      room.inviteCode,
+    )
+    await expect(host.getByTestId("sdk-room-join").locator("svg")).toHaveCount(
+      1,
+    )
+    const player = await playerContext.newPage()
+    player.on("pageerror", (error) => errors.push(error.message))
+    await player.goto(
+      `http://127.0.0.1:3290/game?pin=${room.inviteCode}&lng=en`,
+    )
+    await player.getByPlaceholder("Username here").fill("External Player")
+    await player.getByRole("button", { name: "Submit", exact: true }).click()
+    await expect(page.getByTestId("host-connected-counter")).toHaveText(
+      /1\s*\/\s*1/u,
+    )
+    const display = await displayContext.newPage()
+    await display.goto(`http://127.0.0.1:3290/display/${room.gameId}?lng=en`)
+    await runtime(display)
+    await page.getByRole("button", { name: "Start", exact: true }).click()
+    await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
+      "data-voting-open",
+      "true",
+      { timeout: 40000 },
+    )
+    host = await runtime(page)
+    let participant = await runtime(player)
+    let spectator = await runtime(display)
+    await expect(host.locator("h1")).toHaveText(
+      "Single answer with five photographs",
+    )
+    await expect(host.locator(".parity")).toHaveAttribute(
+      "data-entrance",
+      "cascade-drop",
+    )
+    await expect(participant.locator("[data-choice-id]:enabled")).toHaveCount(5)
+    expect(await answerEffects(participant)).toHaveLength(0)
+    expect(await answerEffects(spectator)).toHaveLength(0)
+    const effects = await answerEffects(host)
+    expect(
+      effects.filter((effect) => effect.target?.startsWith("answer:")),
+    ).toHaveLength(5)
+    expect(new Set(effects.map((effect) => effect.delay)).size).toBe(5)
+    const beforeVote = await snapshot(host)
+    expect(
+      beforeVote.answers.every(
+        (answer: any) =>
+          answer.correct === undefined && answer.percent === undefined,
+      ),
+    ).toBe(true)
+    await page.getByTestId("host-pause-resume-btn").click()
+    await expect(participant.locator(".parity")).toHaveAttribute(
+      "data-paused",
+      "true",
+    )
+    await expect(participant.locator("[data-choice-id]:enabled")).toHaveCount(0)
+    const pausedClock = await participant.getByTestId("sdk-timer").innerText()
+    await player.waitForTimeout(1150)
+    expect(await participant.getByTestId("sdk-timer").innerText()).toBe(
+      pausedClock,
+    )
+    await page.getByTestId("host-pause-resume-btn").click()
+    await expect(participant.locator("[data-choice-id]:enabled")).toHaveCount(5)
+    expect((await answerEffects(host)).length).toBe(effects.length)
+    await participant.locator("[data-choice-id]").first().focus()
+    await player.keyboard.press("Space")
+    await expect(participant.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voteLocked",
+    )
+    await finishQuestion(page, host)
+    await expect(participant.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "personalResult",
+    )
+    await expect
+      .poll(async () =>
+        Number(
+          await participant.getByTestId("sdk-personal-result").innerText(),
+        ),
+      )
+      .toBeGreaterThan(0)
+    await expect
+      .poll(async () => (await snapshot(host)).revealStage)
+      .toBe("correct")
+    expect((await snapshot(host)).answers[0].correct).toBe(true)
+    expect((await answerEffects(host)).length).toBe(effects.length)
+    await page.screenshot({
+      path: join(info.outputDir, "external-host-results.png"),
+    })
+    proof.checks.singleVoteScoringRevealPauseReducedMotionNoReplay = true
+    save("multi-select-and-reconnect")
+    host = await nextQuestion(page, "Choose the first two answers")
+    await expect(host.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voting",
+    )
+    await expect(host.locator(".parity")).toHaveAttribute(
+      "data-entrance",
+      "magnetic-flip",
+    )
+    participant = await runtime(player)
+    await expect(participant.locator("[data-choice-id]:enabled")).toHaveCount(4)
+    await participant.locator("[data-choice-id]").nth(0).click()
+    await participant.locator("[data-choice-id]").nth(1).click()
+    await participant.getByTestId("sdk-multi-submit").click()
+    await expect(participant.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voteLocked",
+    )
+    await display.reload()
+    spectator = await runtime(display)
+    expect(await answerEffects(spectator)).toHaveLength(0)
+    await finishQuestion(page, host)
+    await expect
+      .poll(async () => (await snapshot(host)).revealStage)
+      .toBe("correct")
+    expect(
+      (await snapshot(host)).answers.filter((answer: any) => answer.correct)
+        .length,
+    ).toBe(2)
+    proof.checks.multiVoteAndReconnect = true
+    save("estimation")
+    host = await nextQuestion(page, "Enter the number forty two")
+    await expect(host.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voting",
+    )
+    participant = await runtime(player)
+    await expect(participant.getByTestId("sdk-estimation")).toBeEnabled()
+    expect((await snapshot(host)).estimationResult).toBeUndefined()
+    await participant.getByTestId("sdk-estimation").fill("42")
+    await participant.getByTestId("sdk-estimation-submit").click()
+    await expect(participant.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voteLocked",
+    )
+    await finishQuestion(page, host)
+    await expect
+      .poll(async () => (await snapshot(host)).estimationResult?.target)
+      .toBe(42)
+    await expect
+      .poll(async () =>
+        Number(
+          await participant.getByTestId("sdk-personal-result").innerText(),
+        ),
+      )
+      .toBeGreaterThan(0)
+    proof.checks.numericInputNativeScoring = true
+    save("video-survey-and-media-geometry")
+    host = await nextQuestion(page, "Choose a colour after the video")
+    await expect(host.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voting",
+    )
+    await expect(host.locator(".parity")).toHaveAttribute(
+      "data-entrance",
+      "snap-build",
+    )
+    expect((await snapshot(host)).media.type).toBe("video")
+    await expect(host.getByTestId("sdk-media-slot")).toBeVisible()
+    await expect
+      .poll(() =>
+        page
+          .locator("video")
+          .evaluateAll((videos) =>
+            videos.some(
+              (video) =>
+                video.videoWidth > 0 && video.getBoundingClientRect().width > 0,
+            ),
+          ),
+      )
+      .toBe(true)
+    participant = await runtime(player)
+    await participant.locator("[data-choice-id]").nth(1).click()
+    await finishQuestion(page, host)
+    await expect
+      .poll(async () =>
+        (await snapshot(host)).answers.some(
+          (answer: any) => answer.percent === 100,
+        ),
+      )
+      .toBe(true)
+    expect(
+      (await snapshot(host)).answers.every(
+        (answer: any) => answer.correct === undefined,
+      ),
+    ).toBe(true)
+    proof.checks.videoAndSurvey = true
+    save("authored-scenes")
+    for (const title of [
+      "External transition",
+      "External Lottie",
+      "External audio",
+      "External answer recap",
+      "External leaderboard",
+      "External closing",
+    ]) {
+      host = await nextQuestion(page, title)
+      expect((await snapshot(host)).cardTitle).toBe(title)
+      if (title === "External answer recap")
+        expect((await snapshot(host)).answerRecap.items.length).toBeGreaterThan(
+          0,
+        )
+      if (title === "External Lottie" || title === "External audio")
+        await expect(host.getByTestId("sdk-media-slot")).toBeVisible()
+    }
+    proof.checks.authoredScenes = true
+    expect(
+      await host.evaluate(() => {
+        try {
+          void window.parent.document.body
+          return false
+        } catch {
+          return true
+        }
+      }),
+    ).toBe(true)
+    proof.checks.sandboxBoundaryRetained = true
+    proof.pageErrors = errors
+    expect(errors).toEqual([])
+    proof.passed = true
+    save("passed")
+  } finally {
+    await playerContext.close()
+    await displayContext.close()
+    save(proof.passed ? "passed" : proof.phase)
+  }
+})
