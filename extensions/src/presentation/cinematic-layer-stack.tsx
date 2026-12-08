@@ -70,6 +70,20 @@ export interface CinematicLayerStackProps {
   showAutoplayControl?: boolean
 }
 
+function controlledVideoSeekSeconds(
+  elapsedMs: number,
+  durationSeconds: number,
+  loop: boolean,
+): number {
+  const elapsed = Math.max(0, elapsedMs / 1000)
+
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) {
+    return elapsed
+  }
+
+  return loop ? elapsed % durationSeconds : Math.min(elapsed, durationSeconds)
+}
+
 export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
   sceneId,
   sceneKind,
@@ -211,14 +225,11 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
     }
 
     if (controlledTimeMs !== undefined) {
-      const elapsed = Math.max(0, controlledTimeMs / 1000)
-      let targetSec = elapsed
-
-      if (Number.isFinite(vid.duration) && vid.duration > 0) {
-        targetSec = vid.loop
-          ? elapsed % vid.duration
-          : Math.min(elapsed, vid.duration)
-      }
+      const targetSec = controlledVideoSeekSeconds(
+        controlledTimeMs,
+        vid.duration,
+        vid.loop,
+      )
 
       vid.volume = Math.max(0, Math.min(1, volume))
       vid.muted = muted
@@ -333,6 +344,27 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
         onVideoDurationDetected?.(Math.round(vid.duration * 1000))
       }
 
+      // A paused live snapshot or preview scrub owns the media position.
+      // Metadata can arrive after the initial effect, including after a long
+      // pause; wall time must never override that authoritative frozen frame.
+      if (controlledTimeMs !== undefined) {
+        lateSeekAppliedKeyRef.current = stageIdentityKey
+        const targetSec = controlledVideoSeekSeconds(
+          controlledTimeMs,
+          vid.duration,
+          vid.loop,
+        )
+
+        try {
+          vid.currentTime = targetSec
+          setVideoTimeMs(controlledTimeMs)
+        } catch {
+          // Keep the existing position when the source cannot seek yet.
+        }
+
+        return
+      }
+
       if (
         !interactiveEditorMode &&
         serverStartedAt &&
@@ -365,6 +397,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       serverStartedAt,
       stageIdentityKey,
       loop,
+      controlledTimeMs,
       onVideoDurationDetected,
     ],
   )

@@ -26,7 +26,7 @@ import {
   readThemePreviewMedia,
   isSavedThemeMediaReferenced,
 } from "@razzia/socket/services/theme-installation"
-import { themeMediaResponse } from "./theme-media-response"
+import { byteRangeResponse, themeMediaResponse } from "./theme-media-response"
 import { StatusCodes } from "http-status-codes"
 
 export const readRoomMedia = async (c: Context<ApiEnv, "/raw/:name">) => {
@@ -143,7 +143,7 @@ export const readRoomMedia = async (c: Context<ApiEnv, "/raw/:name">) => {
   c.header("X-Content-Type-Options", "nosniff")
   c.header("Cache-Control", "private, no-store")
 
-  return c.body(Uint8Array.from(media.bytes).buffer, 200)
+  return byteRangeResponse(c, media.bytes)
 }
 
 export const deleteReferencedMedia = (c: Context<ApiEnv, "/:name">) => {
