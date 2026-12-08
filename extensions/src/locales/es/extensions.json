@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Ajustes del estudio y valores predeterminados",
       "subtitle": "Configure los valores predeterminados del espectáculo, la creación de tarjetas y las políticas de presentación global.",
+      "presentationLanguage": "Idioma del juego",
+      "presentationLanguageAutomatic": "Usar el idioma de la interfaz",
+      "presentationLanguageDescription": "Define el idioma y la dirección de lectura del juego. Las preguntas, respuestas y archivos multimedia no cambian.",
       "newQuestionMode": "Modo predeterminado para nuevas tarjetas",
       "newCardsDescription": "Las nuevas tarjetas de preguntas añadidas a la línea de tiempo usarán automáticamente este modo.",
       "applyAllQuestions": "Aplicar a todas las preguntas existentes",

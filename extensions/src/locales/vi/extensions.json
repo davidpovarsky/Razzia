@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Cài đặt studio & mặc định",
       "subtitle": "Cấu hình mặc định dòng thời gian, cách tạo thẻ và chính sách trình chiếu tổng thể.",
+      "presentationLanguage": "Ngôn ngữ trò chơi",
+      "presentationLanguageAutomatic": "Theo ngôn ngữ giao diện",
+      "presentationLanguageDescription": "Đặt ngôn ngữ và hướng đọc của trò chơi. Câu hỏi, câu trả lời và nội dung đa phương tiện không thay đổi.",
       "newQuestionMode": "Chế độ mặc định cho thẻ mới",
       "newCardsDescription": "Các thẻ câu hỏi mới thêm vào dòng thời gian sẽ tự động sử dụng chế độ này.",
       "applyAllQuestions": "Áp dụng cho tất cả câu hỏi hiện có",

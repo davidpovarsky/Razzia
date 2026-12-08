@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { flushSync } from "react-dom"
+import { presentationLanguageDirection } from "../../core/presentation-language"
 import {
   resolveShowTheme,
   type ResolvedShowTheme,
@@ -335,6 +336,8 @@ export function NativePreviewStage({
   return (
     <ShowThemeScope theme={theme}>
       <div
+        lang={locale}
+        dir={presentationLanguageDirection(locale)}
         data-testid="native-preview-surface"
         data-preview-ready={hidden ? "false" : "true"}
         aria-hidden={hidden || undefined}
@@ -347,7 +350,7 @@ export function NativePreviewStage({
       >
         <TadazzV4StageAdapter
           ref={attachStage}
-          direction={locale === "he" ? "rtl" : "ltr"}
+          direction={presentationLanguageDirection(locale)}
           labels={labels.labels}
           v4Labels={labels.v4Labels}
           reducedMotion={

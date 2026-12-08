@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Stüdyo Ayarları ve Varsayılanlar",
       "subtitle": "Zaman çizelgesi varsayılanlarını, kart oluşturma davranışlarını ve genel sunum politikalarını yapılandırın.",
+      "presentationLanguage": "Oyun dili",
+      "presentationLanguageAutomatic": "Arayüz dilini kullan",
+      "presentationLanguageDescription": "Oyunun dilini ve okuma yönünü belirler. Sorular, yanıtlar ve medya değişmez.",
       "newQuestionMode": "Yeni Kartlar için Varsayılan Mod",
       "newCardsDescription": "Zaman çizelgesine eklenen yeni soru kartları otomatik olarak bu modu kullanır.",
       "applyAllQuestions": "Mevcut Tüm Sorulara Uygula",

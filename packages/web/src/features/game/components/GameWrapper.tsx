@@ -1,3 +1,4 @@
+import { PresentationLocale } from "./tadazz-show/presentation-locale"
 import { PlayerAnswerProvider } from "./player-answer-provider"
 import { NativePublicContent } from "./tadazz-show/NativePublicContent"
 import {
@@ -99,10 +100,11 @@ const GameWrapperView = ({
   onBack,
   manager,
   viewRole,
-  roomId,
   presentationRootRef,
+  connection,
 }: Props & {
   presentationRootRef: RefObject<HTMLDivElement | null>
+  connection: ReturnType<typeof useGameExtensionConnection>
 }) => {
   const effectiveRole: ViewRole = manager ? "manager" : (viewRole ?? "player")
   const { isConnected } = useSocket()
@@ -119,10 +121,7 @@ const GameWrapperView = ({
     total: number
   } | null>(null)
   const { socket, clientId } = useSocket()
-  const { extensionState, roomMediaReady } = useGameExtensionConnection(
-    manager,
-    roomId,
-  )
+  const { extensionState, roomMediaReady } = connection
   const theme = useResolvedShowTheme(extensionState, effectiveRole)
   const composition = useNativeCompositionResolution(
     extensionState,
@@ -662,6 +661,22 @@ const GameWrapperView = ({
     </PlatformGameClosing>,
   )
 }
+function GamePresentationLocaleView(
+  props: Props & {
+    presentationRootRef: RefObject<HTMLDivElement | null>
+  },
+) {
+  const connection = useGameExtensionConnection(props.manager, props.roomId)
+  const defaults = connection.extensionState?.extras.defaults as
+    { presentationLocale?: unknown } | undefined
+
+  return (
+    <PresentationLocale locale={defaults?.presentationLocale}>
+      <GameWrapperView {...props} connection={connection} />
+    </PresentationLocale>
+  )
+}
+
 const GameWrapper = (props: Props) => {
   const presentationRootRef = useRef<HTMLDivElement | null>(null)
   const managerGameId = useManagerStore((state) => state.gameId)
@@ -679,7 +694,7 @@ const GameWrapper = (props: Props) => {
         className="h-dvh w-full max-w-full"
         data-testid="game-viewport"
       >
-        <GameWrapperView
+        <GamePresentationLocaleView
           {...props}
           roomId={gameId ?? undefined}
           presentationRootRef={presentationRootRef}

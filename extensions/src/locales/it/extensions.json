@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Impostazioni studio & predefiniti",
       "subtitle": "Configura i valori predefiniti della scaletta, il comportamento delle carte e le politiche di presentazione globale.",
+      "presentationLanguage": "Lingua del gioco",
+      "presentationLanguageAutomatic": "Segui la lingua dell’interfaccia",
+      "presentationLanguageDescription": "Imposta la lingua e la direzione di lettura del gioco. Domande, risposte e contenuti multimediali rimangono invariati.",
       "newQuestionMode": "Modalità predefinita per nuove carte",
       "newCardsDescription": "Le nuove carte domanda aggiunte alla scaletta utilizzeranno automaticamente questa modalità.",
       "applyAllQuestions": "Applica a tutte le domande esistenti",

@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Studio Settings & Defaults",
       "subtitle": "Configure timeline show defaults, card creation behaviors, and global presentation policies.",
+      "presentationLanguage": "Game language",
+      "presentationLanguageAutomatic": "Follow interface language",
+      "presentationLanguageDescription": "Sets the language and reading direction of the show. Your questions, answers and media stay unchanged.",
       "newQuestionMode": "Default Mode for New Cards",
       "newCardsDescription": "New question cards added to the timeline will automatically use this mode.",
       "applyAllQuestions": "Apply to All Existing Question Cards",

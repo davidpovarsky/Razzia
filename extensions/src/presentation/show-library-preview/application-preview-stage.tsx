@@ -3,6 +3,10 @@ import {
   resolveSequenceTheme,
   hasThemeSequence,
 } from "../../core/show-themes/sequence"
+import {
+  resolvePresentationLocale,
+  presentationLanguageDirection,
+} from "../../core/presentation-language"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import { TadazzEstimationResultScreen } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzEstimationResultScreen"
 import { TadazzEstimationPad } from "../../../../packages/web/src/features/game/components/tadazz-show/TadazzAnswerPad"
@@ -95,7 +99,16 @@ interface ApplicationPreviewStageProps {
 }
 
 export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
-  const { frame, themeRegistry } = props
+  const { frame: inputFrame, themeRegistry } = props
+  const locale = resolvePresentationLocale(
+    inputFrame.show.defaults?.presentationLocale,
+    inputFrame.locale,
+  )
+  const frame = useMemo(
+    () =>
+      inputFrame.locale === locale ? inputFrame : { ...inputFrame, locale },
+    [inputFrame, locale],
+  )
   const chapters = useMemo(
     () => compileFullShowPreviewTimeline(frame.show),
     [frame.show],
@@ -116,15 +129,21 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
   const definition = selection
     ? registry.get(selection.id, selection.version)
     : registry.classic()
+
   return frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
-      renderNative={(frame) => (
-        <NativeApplicationPreviewStage {...props} frame={frame} />
+      frame={frame}
+      renderNative={(nativeFrame) => (
+        <NativeApplicationPreviewStage {...props} frame={nativeFrame} />
       )}
     />
   ) : (
-    <NativeApplicationPreviewStage {...props} themeRegistry={registry} />
+    <NativeApplicationPreviewStage
+      {...props}
+      frame={frame}
+      themeRegistry={registry}
+    />
   )
 }
 
@@ -848,6 +867,8 @@ function NativeApplicationPreviewStage({
     <I18nextProvider i18n={labels.i18n}>
       <ShowThemeScope theme={theme}>
         <div
+          lang={frame.locale}
+          dir={presentationLanguageDirection(frame.locale)}
           data-preview-locale={frame.locale}
           data-preview-theme={theme.definition.id}
           data-preview-theme-slot={slot}
@@ -939,7 +960,7 @@ function NativeApplicationPreviewStage({
                     <TadazzV4StageAdapter
                       key={stageIdentity}
                       ref={stage}
-                      direction={frame.locale === "he" ? "rtl" : "ltr"}
+                      direction={presentationLanguageDirection(frame.locale)}
                       themeSlot={slot}
                       labels={labels.labels}
                       v4Labels={

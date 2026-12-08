@@ -11,6 +11,7 @@ import {
 } from "./studio-preview-source"
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import {
+  resolvePresentationLocale,
   isLegacyShowRollback,
   isQuizExtrasV2,
   nativeBundleToAuthoredShow,
@@ -459,7 +460,10 @@ export const StudioSceneEditor = () => {
           },
           { includePrivateRoster: false },
         ),
-        i18n.language,
+        resolvePresentationLocale(
+          defaults.presentationLocale,
+          i18n.resolvedLanguage ?? i18n.language,
+        ),
       )
     } catch {
       return null
@@ -474,7 +478,9 @@ export const StudioSceneEditor = () => {
     timeline,
     scenes,
     registry,
+    activeThemeSelection,
     i18n.language,
+    i18n.resolvedLanguage,
   ])
 
   if (!selectedTimelineItem || selectedTimelineItem.kind === "question") {
@@ -3023,7 +3029,10 @@ export const StudioSceneEditor = () => {
                     packageContext={packageContext}
                     authoredKey={authoredKey}
                     phase={scene.kind}
-                    locale={defaults.presentationLocale ?? i18n.language}
+                    locale={resolvePresentationLocale(
+                      defaults.presentationLocale,
+                      i18n.resolvedLanguage ?? i18n.language,
+                    )}
                     timeline={timeline}
                     activeSceneData={scenePreviewData}
                     elapsedMs={previewTimeMs}

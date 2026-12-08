@@ -1,5 +1,6 @@
 // Payload leaf: Zod + existing metadata leaf only. No producer/authority/IO imports.
 import { z } from "zod"
+import { PRESENTATION_LOCALES } from "../presentation-language"
 import { previewStageMetadataSchema } from "./stage-metadata-schema"
 
 const safeInteger = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
@@ -94,7 +95,7 @@ export const nativePreviewFrameV1Schema = z
 
 export const nativePreviewRendererInputV1Schema = z.strictObject({
   frame: nativePreviewFrameV1Schema,
-  locale: z.enum(["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]),
+  locale: z.enum(PRESENTATION_LOCALES),
   reducedMotion: z.boolean(),
 })
 

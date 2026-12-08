@@ -17,6 +17,7 @@ import {
   type QuestionEntrancePreset,
   type StageAnimationTiming,
 } from "@razzia/extensions/core"
+import { StudioPresentationLanguage } from "./studio-presentation-language"
 import { ShowThemeSettings } from "./show-theme-settings"
 import { SoundPackSettings } from "./sound-pack-settings"
 import { withMoodBackground } from "./mood-preset-background"
@@ -261,6 +262,12 @@ export const StudioSettingsPage = () => {
           </div>
         </div>
 
+        <StudioPresentationLanguage
+          value={defaults.presentationLocale}
+          onChange={(presentationLocale) =>
+            updateDefaults({ presentationLocale })
+          }
+        />
         <SoundPackSettings
           onMoodBackgroundChange={
             isLegacyShowRollback(defaults) ? undefined : changeMoodBackground

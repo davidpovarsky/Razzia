@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "הגדרות הסטודיו וברירות מחדל",
       "subtitle": "הגדירו ברירות מחדל למופע, ליצירת כרטיסים ולהצגה.",
+      "presentationLanguage": "שפת המשחק",
+      "presentationLanguageAutomatic": "לפי שפת הממשק",
+      "presentationLanguageDescription": "הגדרת שפת התצוגה וכיוון הקריאה של המשחק. השאלות, התשובות והמדיה נשארות ללא שינוי.",
       "newQuestionMode": "מצב ברירת מחדל לכרטיסים חדשים",
       "newCardsDescription": "כרטיסי שאלה חדשים שיתווספו לציר הזמן ישתמשו במצב הזה.",
       "applyAllQuestions": "החלה על כל כרטיסי השאלה הקיימים",

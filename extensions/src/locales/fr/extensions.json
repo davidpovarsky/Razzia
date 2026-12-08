@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Paramètres du studio & options par défaut",
       "subtitle": "Configurez les paramètres par défaut de la chronologie, la création des cartes et les règles de présentation globale.",
+      "presentationLanguage": "Langue du jeu",
+      "presentationLanguageAutomatic": "Suivre la langue de l’interface",
+      "presentationLanguageDescription": "Définit la langue et le sens de lecture du jeu. Les questions, réponses et médias restent inchangés.",
       "newQuestionMode": "Mode par défaut pour les nouvelles cartes",
       "newCardsDescription": "Les nouvelles cartes de questions ajoutées à la chronologie utiliseront automatiquement ce mode.",
       "applyAllQuestions": "Appliquer à toutes les questions existantes",
