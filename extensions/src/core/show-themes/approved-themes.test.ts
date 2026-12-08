@@ -59,7 +59,9 @@ describe("approved image-based theme revisions", () => {
     expect(additions.sort()).toEqual(
       celebrationGames.map((game) => `${game.id}@1.0.0`).sort(),
     )
-    expect(showThemeRegistry.list()).toHaveLength(33 + 2 * celebrationGames.length)
+    expect(showThemeRegistry.list()).toHaveLength(
+      33 + 2 * celebrationGames.length,
+    )
     expect(
       showThemeRegistry
         .list()
@@ -78,7 +80,12 @@ describe("approved image-based theme revisions", () => {
       latest
         .filter((theme) => theme.version === "1.1.0")
         .map((theme) => theme.id),
-    ).toEqual(["family-mixup", "school-files", ...celebrationGames.map((game) => game.id), ...families])
+    ).toEqual([
+      "family-mixup",
+      "school-files",
+      ...celebrationGames.map((game) => game.id),
+      ...families,
+    ])
     expect(showThemeRegistry.get("crystal-future", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("carnival-pop", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("family-mixup", "1.1.0")).toBeDefined()
