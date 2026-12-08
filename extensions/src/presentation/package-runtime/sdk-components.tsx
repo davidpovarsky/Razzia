@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react"
 import { QRCodeSVG } from "qrcode.react"
+import { PlatformButton } from "../platform-controls"
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import type { StageAnimationPreset } from "../../core/card-appearance"
 import { themeControlLabels } from "./sdk-labels"
@@ -562,7 +563,7 @@ export function AnswerButton({
   }
 
   return (
-    <button
+    <PlatformButton
       type="button"
       {...props}
       {...answerAttributes(snapshot, answerId)}
@@ -595,7 +596,7 @@ export function AnswerButton({
           <AnswerContent answerId={answerId} />
         </>
       )}
-    </button>
+    </PlatformButton>
   )
 }
 
@@ -609,7 +610,7 @@ export function SubmitButton({
   const selection = useAnswerSelection()
 
   return (
-    <button
+    <PlatformButton
       type="button"
       {...props}
       disabled={disabled || !selection.canSubmit}
@@ -622,7 +623,7 @@ export function SubmitButton({
       }}
     >
       {children ?? snapshot.labels.submit}
-    </button>
+    </PlatformButton>
   )
 }
 
@@ -1045,7 +1046,7 @@ export function StoryTieChoices({
       data-tadazz-story-tie=""
     >
       {candidates.map((candidate, index) => (
-        <button
+        <PlatformButton
           type="button"
           key={index}
           disabled={!allowed || candidate.answerIndex === undefined}
@@ -1062,7 +1063,7 @@ export function StoryTieChoices({
               <span>{candidate.label}</span>
             </>
           )}
-        </button>
+        </PlatformButton>
       ))}
     </div>
   )

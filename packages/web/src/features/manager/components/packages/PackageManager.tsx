@@ -5,6 +5,7 @@ import { packageJson, packageRequest, type PackageReceipt } from "./package-api"
 import { PackageRuntimePreview } from "./PackageRuntimePreview"
 import { packageSaveText } from "./package-save-strings"
 import { SiteLink } from "../../../../../../../extensions/src/site/web/shared/SiteLink"
+import { SiteButton } from "../../../../../../../extensions/src/site/web/shared/SiteButton"
 
 interface CatalogEntry {
   upload: string
@@ -238,7 +239,7 @@ export function PackageManager({
           {error || capabilityError ? saveText.failed : saveText.loading}
         </p>
         {(error || capabilityError) && (
-          <button
+          <SiteButton
             className="btn primary"
             type="button"
             onClick={() => {
@@ -247,7 +248,7 @@ export function PackageManager({
             }}
           >
             {saveText.check}
-          </button>
+          </SiteButton>
         )}
       </div>
     )
