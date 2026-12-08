@@ -26,6 +26,7 @@ const nativeRenderers = new Set([
   "razzia-native-stage",
   "tadazz-classic-stage",
   "tadazz-original-stage",
+  "tadazz-sandbox-stage",
 ])
 
 /** Keep account-owned URL bindings separate from authored values. */
@@ -48,9 +49,15 @@ export function studioPreviewMediaUrls(value: unknown): string[] {
 /** Same immutable build and bounded native-template admission as full-show preview. */
 export function admitStudioComposition(
   input: unknown,
-  selection: ShowThemeSelection,
-  pin: ApplicationCompositionPin,
-  registry: ShowThemeRegistry,
+  {
+    selection,
+    pin,
+    registry,
+  }: {
+    selection: ShowThemeSelection
+    pin: ApplicationCompositionPin
+    registry: ShowThemeRegistry
+  },
 ): NonNullable<ApplicationPreviewFrame["appearance"]> {
   assertBoundedJson(input)
   const appearance = applicationAppearanceSchema.parse(input)
@@ -64,10 +71,16 @@ export function admitStudioComposition(
     (entry) => entry.renderer.id === theme.definition.rendererId,
   )
 
+  const expectedBuild =
+    theme.definition.kind === "sandboxed-react"
+      ? theme.definition.runtime?.buildDigest
+      : build?.rendererBuildSha256
+
   if (
     theme.diagnostics.length ||
     !nativeRenderers.has(theme.definition.rendererId) ||
-    build?.rendererBuildSha256 !== pin.rendererBuildSha256 ||
+    !expectedBuild ||
+    expectedBuild !== pin.rendererBuildSha256 ||
     appearance.document.selection.id !== selection.id ||
     appearance.document.selection.version !== selection.version
   ) {
@@ -150,20 +163,17 @@ export async function loadStudioPreviewAdmission({
     throw new SiteApiError(409, "preview-theme-unavailable")
   }
 
+  let appearance: StudioPreviewAdmission["appearance"] = undefined
+  const requested = new Set<string>(mediaUrls)
+
   if (pin) {
     const published = await access.readComposition(pin, signal)
-    const appearance = admitStudioComposition(
-      published,
-      selection,
-      pin,
-      registry,
-    )
+    appearance = admitStudioComposition(published, { selection, pin, registry })
     const builtins = new Set(
       registry
         .list()
         .flatMap((entry) => entry.assets.map((asset) => asset.url)),
     )
-    const requested = new Set<string>(mediaUrls)
     const check = (value: unknown, key = "") => {
       if (typeof value === "string" && /url$/iu.test(key) && value) {
         if (value.startsWith("/media/")) {
@@ -177,9 +187,13 @@ export async function loadStudioPreviewAdmission({
       }
 
       if (Array.isArray(value)) {
-        value.forEach((item) => check(item))
+        value.forEach((item) => {
+          check(item)
+        })
       } else if (value && typeof value === "object") {
-        Object.entries(value).forEach(([name, item]) => check(item, name))
+        Object.entries(value).forEach(([name, item]) => {
+          check(item, name)
+        })
       }
     }
     check(appearance)
@@ -189,22 +203,20 @@ export async function loadStudioPreviewAdmission({
     }
 
     assertAccount()
-
-    return { appearance }
   }
 
   if (theme.definition.kind !== "sandboxed-react") {
-    return {}
+    return appearance ? { appearance } : {}
   }
 
-  const runtime = theme.definition.runtime
+  const { runtime } = theme.definition
 
   if (!runtime) {
     throw new SiteApiError(409, "preview-package-unavailable")
   }
 
   const listing = installedPackagesSchema.parse(
-    await siteRequest("/api/packages/", { signal }),
+    await siteRequest("/api/packages", { signal }),
   )
   assertAccount()
   const row = listing.packages.find(
@@ -246,7 +258,7 @@ export async function loadStudioPreviewAdmission({
   const bindingUrls = [
     ...new Set([
       ...theme.definition.assets.map((asset) => asset.url),
-      ...mediaUrls,
+      ...requested,
     ]),
   ].sort()
   const [runtimeResponse, assets] = await Promise.all([
@@ -269,5 +281,5 @@ export async function loadStudioPreviewAdmission({
     assets,
   })
 
-  return { packageContext }
+  return { packageContext, ...(appearance ? { appearance } : {}) }
 }

@@ -5,7 +5,7 @@ import { createFullShowPlayback } from "./full-show-playback.ts"
 
 type Playback = ReturnType<typeof createFullShowPlayback>
 
-function question(
+function nativeQuestion(
   id = "q1",
   phase: "question" | "voting" | "results" = "question",
   revision = 1,
@@ -53,7 +53,51 @@ function pending(owner: Playback) {
   return presentation
 }
 
-describe("full-show question presentation readiness", () => {
+function runtimeQuestion(
+  ...args: Parameters<typeof nativeQuestion>
+): FullShowFrameV3 {
+  const native = nativeQuestion(...args)
+
+  if (native.content.kind !== "question") {
+    throw new Error("Question fixture")
+  }
+
+  return {
+    ...native,
+    content: {
+      kind: "runtime",
+      runtimeUrl: "https://runtime.example/render?ticket=a.b&theme=fixture",
+      media: [],
+      images: [],
+      snapshot: {
+        questionId: native.content.frame.question.id,
+        phase: native.content.frame.phase,
+        remainingMs: 5000,
+        roomId: "preview",
+        epoch: 1,
+        sequence: 1,
+        role: "manager",
+        locale: "en",
+        reducedMotion: false,
+        title: "Show",
+        question: "Question",
+        answers: [],
+        leaders: [],
+        personalResult: null,
+        serverTime: 0,
+        deadline: 5000,
+        paused: false,
+        canAnswer: false,
+        labels: { submit: "Submit", waiting: "Wait", results: "Results" },
+      },
+    },
+  }
+}
+
+describe.each([
+  { renderer: "native", question: nativeQuestion },
+  { renderer: "external", question: runtimeQuestion },
+])("full-show question presentation readiness: $renderer", ({ question }) => {
   it("excludes delayed child rendering and cannot resume past the readiness hold", () => {
     let now = 0
     const owner = createFullShowPlayback(() => now)

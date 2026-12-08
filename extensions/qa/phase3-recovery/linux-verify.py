@@ -347,6 +347,9 @@ else:
     # immutable prerequisites once before those tests, never behind http_ok.
     application_ok = widget_ok = True
     if c["suite"] in ("native-launch", "native-consent"):
+        # Pin both aliases: the widget-specific value takes precedence over the general one.
+        package_runtime_origin = "https://www.tadazz.com"
+        prefix[4:4] = ["-e", "TADAZZ_WIDGET_PACKAGE_RUNTIME_ORIGIN=" + package_runtime_origin, "-e", "TADAZZ_PACKAGE_RUNTIME_ORIGIN=" + package_runtime_origin]
         application_ok = check("native-application-preview-build", 240, ["node", "extensions/qa/build-application-preview.mjs", "--verify-manifest"])
         widget_ok = application_ok and check("native-widget-build", 300, ["node", "extensions/src/mcp-app/widget/build-full-show.mjs"])
     cases = [native + "host-lifetime.nodecheck.ts", native + "consent-routes.nodecheck.ts", native + "native-host-e2e.nodecheck.ts"]
@@ -388,7 +391,7 @@ else:
         prefix[4:4] = ["-e", "TADAZZ_NATIVE_HOST_DIST_DIR=" + fixture + "/native-host-build"]
         backend_ok = check("native-launch-build", 90, ["node", "extensions/deployment/build-native-host.mjs"])
     if build_gates_ok and backend_ok and c["suite"] in ("native-consent", "native-launch"):
-        prefix[4:4] = ["-e", "TADAZZ_SITE_ENABLED=true", "-e", "VITE_TADAZZ_INLINE_GAME_PREVIEW=true", "-e", "TADAZZ_INLINE_GAME_PREVIEW_ENABLED=true", "-e", "TADAZZ_REMOTE_QA=1", "-e", "VITE_TADAZZ_OAUTH_ISSUER_PATH=/oauth", "-e", "VITE_TADAZZ_NATIVE_CONSENT_ENABLED=true", "-e", "TADAZZ_SITE_DIST_DIR=" + source + "/packages/web/dist", "-e", "TADAZZ_QA_RUN_DIR=" + fixture + "/browser", "-e", "TADAZZ_QA_OWNED_RUN_DIR=1"]
+        prefix[4:4] = ["-e", "TADAZZ_SITE_ENABLED=true", "-e", "VITE_TADAZZ_INLINE_GAME_PREVIEW=true", "-e", "VITE_TADAZZ_THEME_BUILDER_ENABLED=true", "-e", "TADAZZ_INLINE_GAME_PREVIEW_ENABLED=true", "-e", "TADAZZ_REMOTE_QA=1", "-e", "VITE_TADAZZ_OAUTH_ISSUER_PATH=/oauth", "-e", "VITE_TADAZZ_NATIVE_CONSENT_ENABLED=true", "-e", "TADAZZ_SITE_DIST_DIR=" + source + "/packages/web/dist", "-e", "TADAZZ_QA_RUN_DIR=" + fixture + "/browser", "-e", "TADAZZ_QA_OWNED_RUN_DIR=1"]
         # Both launch and consent require the real built site. The native host
         # reads index.html at startup; public assets alone cannot qualify it.
         # These flags remain identical for both suites, without tracked writes.

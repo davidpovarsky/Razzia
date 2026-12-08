@@ -1,3 +1,4 @@
+import { AUTHORING_GUIDE } from "./authoring-guide.ts"
 import { promiseFrom } from "../shared/promise-operation.ts"
 import {
   McpServer,
@@ -204,7 +205,14 @@ function registeredServer(
       FULL_SHOW_RESOURCE_V3,
       {
         mimeType: RESOURCE_MIME_TYPE,
-        _meta: { ui: { csp: fullShowResource.csp } },
+        _meta: {
+          ui: {
+            csp: fullShowResource.csp,
+            ...(fullShowResource.domain
+              ? { domain: fullShowResource.domain }
+              : {}),
+          },
+        },
       },
       () =>
         Promise.resolve({
@@ -213,7 +221,14 @@ function registeredServer(
               uri: FULL_SHOW_RESOURCE_V3,
               mimeType: RESOURCE_MIME_TYPE,
               text: fullShowResource.read(),
-              _meta: { ui: { csp: fullShowResource.csp } },
+              _meta: {
+                ui: {
+                  csp: fullShowResource.csp,
+                  ...(fullShowResource.domain
+                    ? { domain: fullShowResource.domain }
+                    : {}),
+                },
+              },
             },
           ],
         }),
@@ -250,7 +265,7 @@ function registeredServer(
           {
             uri: uri.href,
             mimeType: "text/markdown",
-            text: "# Tadazz authored-show v1\nUse format tada-show/version 1; unique stable card keys; 1-based answer indices; empty settings; no arbitrary media URLs or raw theme/audio overrides. Use apply_game_edit for bounded native theme/audio/background/picture edits and list_editing_assets for exact authorized asset references. Existing authored-schema refinements and preflight are authoritative. Preview is a demo with no live room. Durable account save/download and real preview adapters may be unavailable.\n",
+            text: AUTHORING_GUIDE,
           },
         ],
       })),

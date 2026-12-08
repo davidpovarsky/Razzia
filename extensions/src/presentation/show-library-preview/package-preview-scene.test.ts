@@ -3,6 +3,7 @@ import { applicationPreviewFrameSchema } from "../../core/show-library/applicati
 import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline"
 import { authoredFixture } from "../../core/show-library/preview-fixtures"
 import { projectPackageScene } from "../package-runtime/projection"
+import { previewSampleSceneData } from "./preview-sample-scene-data"
 import { packagePreviewScene } from "./package-preview-scene"
 
 const frame = (phase: string) => {
@@ -76,5 +77,72 @@ describe("full-game package preview public projection", () => {
       chapters[value.chapterIndex],
     )
     expect(lobby).toEqual({ kind: "lobby", key: "package-preview-lobby" })
+  })
+})
+
+describe("package preview matches native scene sources", () => {
+  it("keeps the editor's global question position and public scene data", () => {
+    const { value, chapters } = frame("voting")
+    const scene = packagePreviewScene(value, chapters[value.chapterIndex], {
+      questionPosition: { number: 8, total: 12 },
+    })
+    expect(scene).toMatchObject({ question: { number: 8, totalQuestions: 12 } })
+    const preview = applicationPreviewFrameSchema.parse({
+      ...value,
+      show: {
+        ...value.show,
+        cards: [
+          { kind: "interimResults", key: "interim", title: "Results" },
+          ...value.show.cards,
+        ],
+      },
+    })
+    const timeline = compileFullShowPreviewTimeline(preview.show)
+    const data = {
+      interimResults: {
+        sourceQuestionId: "q1",
+        questionText: "Question",
+        totalResponders: 4,
+        options: [],
+      },
+      fullShow: { storyRoles: ["Narrator"] },
+    }
+    const result = packagePreviewScene(preview, timeline[0], {
+      activeSceneData: data,
+    })
+    expect(result).toMatchObject({ activeSceneData: data })
+  })
+
+  it("uses the same native leaderboard sample and honors supplied result rows", () => {
+    const { value } = frame("voting")
+    const preview = applicationPreviewFrameSchema.parse({
+      ...value,
+      show: {
+        ...value.show,
+        cards: [
+          { kind: "leaderboard", key: "leaders", title: "Leaders" },
+          ...value.show.cards,
+        ],
+      },
+    })
+    const timeline = compileFullShowPreviewTimeline(preview.show)
+    const result = packagePreviewScene(preview, timeline[0])
+    expect(result).toMatchObject({
+      activeSceneData: previewSampleSceneData(
+        "leaderboard",
+        undefined,
+        value.locale,
+      ),
+    })
+    const supplied = {
+      leaderboard: {
+        entries: [{ rank: 1, displayName: "A", points: 23 }],
+        isFinal: true,
+        revealFromRank: 3 as const,
+      },
+    }
+    expect(
+      packagePreviewScene(preview, timeline[0], { activeSceneData: supplied }),
+    ).toMatchObject({ activeSceneData: supplied })
   })
 })

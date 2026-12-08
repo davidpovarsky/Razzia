@@ -76,9 +76,21 @@ export function publishedCompositionForPin(
     }
 
     const root = join(resolveConfigRoot(), "tenants", pin.workspaceId)
-    const admission = admitApplicationComposition(publication.document, {
-      getPath: (relative = "") => join(root, relative),
-    })
+    const admission = admitApplicationComposition(
+      publication.document,
+      {
+        getPath: (relative = "") => join(root, relative),
+        readInstalledMedia: (name) =>
+          readInstalledThemeMedia(pin.workspaceId, name),
+      },
+      enabledDemoThemes().concat(
+        themeInstallationStore().catalog(pin.workspaceId),
+        pin.workspaceId === "platform"
+          ? []
+          : themeInstallationStore().catalog("platform"),
+        installedPackageThemes(pin.workspaceId),
+      ),
+    )
 
     if (JSON.stringify(admission) !== JSON.stringify(publication.admission)) {
       return null
@@ -187,6 +199,27 @@ export function themeWorkspacePrincipal(
   return { userId, tenantId, grants }
 }
 
+/** Exact definitions visible to one account; private packages never enter a global registry. */
+export function installedThemeDefinitions(
+  tenantId: string,
+): ShowThemeDefinition[] {
+  const definitions = enabledDemoThemes().concat(
+    themeInstallerEnabled() ? themeInstallationStore().catalog(tenantId) : [],
+    installedPackageThemes(tenantId),
+    themeInstallerEnabled() ? themeInstallationStore().catalog("platform") : [],
+  )
+  const unique = new Map<string, ShowThemeDefinition>()
+  for (const definition of definitions) {
+    const key = `${definition.id}@${definition.version}`
+
+    if (!unique.has(key)) {
+      unique.set(key, definition)
+    }
+  }
+
+  return [...unique.values()]
+}
+
 /** Capture approved definitions once per room. Later publishing cannot mutate an active room. */
 export function installedThemeForSelection(
   tenantId: string,
@@ -198,28 +231,10 @@ export function installedThemeForSelection(
 
   const { id, version } = selection as { id?: unknown; version?: unknown }
 
-  const demo = enabledDemoThemes().find(
-    (theme) => theme.id === id && theme.version === version,
-  )
-
-  if (demo) {
-    return demo
-  }
-
-  if (!themeInstallerEnabled()) {
-    return (
-      installedPackageThemes(tenantId).find(
-        (theme) => theme.id === id && theme.version === version,
-      ) ?? null
-    )
-  }
-
   return (
-    themeInstallationStore()
-      .catalog(tenantId)
-      .concat(installedPackageThemes(tenantId))
-      .concat(themeInstallationStore().catalog("platform"))
-      .find((theme) => theme.id === id && theme.version === version) ?? null
+    installedThemeDefinitions(tenantId).find(
+      (theme) => theme.id === id && theme.version === version,
+    ) ?? null
   )
 }
 
@@ -320,8 +335,8 @@ export async function readThemePreviewMedia(ticket: string, name: string) {
   )
 }
 
-/** Resolve every pinned choice from the room's content owner before allocating a
- * room or billing grant. Never let a timeline reference grant package access. */
+// Resolve every pinned choice from the room's content owner before allocating a
+// room or billing grant. Never let a timeline reference grant package access.
 export function admitRoomThemeSequence(
   ownerId: string,
   extras: AnyQuizExtras | null,
@@ -332,31 +347,51 @@ export function admitRoomThemeSequence(
     string,
     NonNullable<ReturnType<typeof publishedCompositionForPin>>
   >()
-  if (!extras || !isQuizExtrasV2(extras) || !hasThemeSequence(extras.timeline))
+
+  if (
+    !extras ||
+    !isQuizExtrasV2(extras) ||
+    !hasThemeSequence(extras.timeline)
+  ) {
     return { definitions: [], compositions }
+  }
+
   for (const { selection, composition } of sequenceAppearanceReferences(
     extras.defaults,
     extras.timeline,
   )) {
-    if (!selection) continue
+    if (!selection) {
+      continue
+    }
+
     const builtIn = showThemeRegistry.get(selection.id, selection.version)
     const definition = builtIn ?? installedThemeForSelection(ownerId, selection)
-    if (!definition)
+
+    if (!definition) {
       throw new ThemeInstallationError("Selected theme unavailable", 409)
-    if (!builtIn) definitions.set(themeSelectionKey(definition), definition)
+    }
+
+    if (!builtIn) {
+      definitions.set(themeSelectionKey(definition), definition)
+    }
+
     if (composition) {
       const published = publishedCompositionForPin(ownerId, composition, title)
+
       if (
         !published ||
         published.document.selection.id !== selection.id ||
         published.document.selection.version !== selection.version
-      )
+      ) {
         throw new ThemeInstallationError(
           "Selected composition unavailable",
           409,
         )
+      }
+
       compositions.set(compositionSelectionKey(composition), published)
     }
   }
+
   return { definitions: [...definitions.values()], compositions }
 }

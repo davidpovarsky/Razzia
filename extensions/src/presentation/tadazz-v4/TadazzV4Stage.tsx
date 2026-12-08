@@ -92,6 +92,7 @@ export const TadazzV4Stage = forwardRef<
   ref,
 ) {
   const theme = useOptionalShowTheme()
+  const answerEntrance = theme?.answerEntrance
   const originalFamily =
     theme?.definition.rendererId === "tadazz-original-stage" &&
     isOriginalThemeId(theme.definition.id)
@@ -491,6 +492,7 @@ export const TadazzV4Stage = forwardRef<
             (view.data.recapPageDurationMs !== undefined &&
               view.data.recapPageDurationMs < 3000))),
       originalFamily,
+      answerEntrance,
       onCue: cueHandler,
     })
     engineRef.current?.dispose()
@@ -557,7 +559,7 @@ export const TadazzV4Stage = forwardRef<
         engineRef.current = null
       }
     }
-  }, [view?.revision, view?.scene, originalFamily])
+  }, [view?.revision, view?.scene, originalFamily, answerEntrance])
   useLayoutEffect(() => {
     const element = stageRef.current
 

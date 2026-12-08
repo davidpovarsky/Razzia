@@ -194,6 +194,111 @@ describe("preview navigation cancellation", () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
+  it("keeps navigation authoritative when a completed manual clip frame rejects late", async () => {
+    const authored = authoredFixture(4, 2)
+    const mediaUrl = "/media/navigation-race.mp4"
+    const draft = normalizeApplicationPreviewDraft(
+      {
+        source: {
+          kind: "account-owned",
+          quizId: "navigation-race-media",
+          immutableRevision: "a".repeat(64),
+        },
+        show: {
+          ...authored,
+          cards: [
+            {
+              key: "clip",
+              kind: "media",
+              title: "Manual clip",
+              mediaUrl,
+              mediaType: "video",
+              durationMs: 9_600,
+              advance: "manual",
+            },
+            ...authored.cards,
+          ],
+        },
+        assets: [{ url: mediaUrl, sha256: "b".repeat(64), bytes: 100 }],
+      },
+      { locale: "en", reducedMotion: false, role: "spectator" },
+    )
+    const media = Object.assign(new EventTarget(), {
+      currentTime: 0,
+      duration: 9.6,
+      ended: false,
+      loop: false,
+      paused: false,
+      error: null,
+      seekable: { length: 0 },
+    })
+    let currentChapter = 0
+    let heldRender: (() => Promise<void>) | undefined = undefined
+    const session = createApplicationPreviewSession({
+      source: draft.source,
+      show: draft.show,
+      plan: resolveApplicationPreviewPlan(draft),
+      preferences: { locale: "en", reducedMotion: false },
+      revalidate: () => Promise.resolve(),
+      authorizeMedia: () => Promise.resolve([]),
+      runtime: {
+        mount: () => ({
+          update: (frame) => {
+            currentChapter = frame.chapterIndex
+            const held = heldRender
+            heldRender = undefined
+
+            return held?.() ?? Promise.resolve()
+          },
+          mediaElement: (foreground?: boolean) =>
+            currentChapter === 0 && foreground
+              ? (media as unknown as HTMLMediaElement)
+              : null,
+          dispose: () => undefined,
+        }),
+        dispose: () => undefined,
+      },
+    })
+    sessions.push(session)
+    await session.mount({} as HTMLElement, { muted: true })
+    await session.play()
+    const entered = Promise.withResolvers<undefined>()
+    const released = Promise.withResolvers<undefined>()
+    heldRender = () => {
+      entered.resolve(undefined)
+
+      return released.promise
+    }
+    media.currentTime = media.duration
+    media.ended = true
+    await vi.advanceTimersByTimeAsync(100)
+    await entered.promise
+    expect(session.snapshot()).toMatchObject({
+      chapterId: "clip:media",
+      ended: false,
+      clock: { paused: true, elapsedMs: 9_600 },
+    })
+
+    await session.seekChapter(
+      "question-1:question",
+      new AbortController().signal,
+    )
+    released.reject(new Error("superseded completed foreground frame"))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(session.snapshot()).toMatchObject({
+      chapterId: "question-1:question",
+      ended: false,
+      clock: { paused: true, elapsedMs: 0 },
+    })
+    await session.play()
+    await vi.advanceTimersByTimeAsync(250)
+    expect(session.snapshot()).toMatchObject({
+      chapterId: "question-1:question",
+      clock: { paused: false, elapsedMs: 250 },
+    })
+    expect(vi.getTimerCount()).toBe(1)
+  })
+
   it.each(["play", "replay", "seekChapter"] as const)(
     "an already-cancelled %s cannot pause or invalidate active playback",
     async (operation) => {

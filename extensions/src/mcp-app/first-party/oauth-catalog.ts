@@ -1,5 +1,8 @@
 import { getNativeShowLibrary } from "../../core/show-library/native-library"
-import { showThemeText } from "../../core/show-themes/definition"
+import {
+  showThemeText,
+  type ShowThemeDefinition,
+} from "../../core/show-themes/definition"
 import { z } from "zod"
 import { canonicalJson, hashJson } from "../contracts/canonical.ts"
 import { CONTRACT_VERSION, locale } from "../contracts/schemas.ts"
@@ -9,6 +12,8 @@ import { ToolError } from "../server/errors.ts"
 import type { OAuthProtocol } from "./oauth-protocol.ts"
 
 export interface FirstPartyCatalogOptions {
+  /** Definitions from the verified account installation store; never tool JSON. */
+  installedThemes?: (accountId: string) => readonly ShowThemeDefinition[]
   /** One real owner-approved public authored example, not a theme or QA fixture. */
   template?: z.infer<typeof dataSchemas.list_game_templates>["items"][number]
   /** Existing account/profile language, never a model-supplied owner or locale. */
@@ -84,11 +89,41 @@ export function createNativeCatalog(
 
         const catalog = getNativeShowLibrary()
 
-        if (catalog.families.length > 128) {
+        const families = new Map(
+          catalog.families.map((family) => [
+            `${family.ref.id}@${family.ref.version}`,
+            {
+              definition: family.definition,
+              ref: family.ref,
+              definitionSha256: family.definitionSha256,
+            },
+          ]),
+        )
+        for (const definition of options.installedThemes?.(p.accountId) ?? []) {
+          const key = `${definition.id}@${definition.version}`
+          const existing = families.get(key)
+
+          if (
+            existing &&
+            canonicalJson(existing.definition) !== canonicalJson(definition)
+          ) {
+            throw unavailable()
+          }
+
+          if (!existing) {
+            families.set(key, {
+              definition,
+              ref: { id: definition.id, version: definition.version },
+              definitionSha256: hashJson(definition),
+            })
+          }
+        }
+
+        if (families.size > 128) {
           throw unavailable()
         }
 
-        const entries = catalog.families.map((family) => {
+        const entries = [...families.values()].map((family) => {
           const title = showThemeText(
             family.definition,
             family.definition.nameKey,

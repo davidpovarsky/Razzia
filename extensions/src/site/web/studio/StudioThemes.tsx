@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Plus } from "lucide-react"
-import { showThemeRegistry, showThemeText } from "@razzia/extensions/core"
-import { standardDesigns } from "@razzia/web/features/quizz/components/studio/installed-theme-catalog"
-import { authoredDemoCatalogue } from "../../../core/show-library/public-demo-catalogue"
 import { GamePoster } from "./GamePoster"
+import { StudioThemeDesigns } from "./StudioThemeDesigns"
 import { useSiteText } from "../../locales"
-import { gamePreviewCover } from "../marketing/game-preview-covers"
 import { SiteLink } from "../shared/SiteLink"
 import { SiteButton } from "../shared/SiteButton"
 import { siteRequest } from "../../adapters/client"
@@ -28,7 +25,7 @@ export function StudioThemes({
   search: string
   retry: () => unknown
 }) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const siteT = useSiteText()
   const [canAuthor, setCanAuthor] = useState(false)
   useEffect(() => {
@@ -117,64 +114,7 @@ export function StudioThemes({
           )}
         </div>
       )}
-      <section
-        className="theme-design-section"
-        aria-label={siteT("Available designs")}
-      >
-        <h2>{siteT("Available designs")}</h2>
-        <p>
-          {siteT(
-            "Preview the designs below. Choose one of your games to change its theme in the editor.",
-          )}
-        </p>
-        <div className="theme-design-list" style={{ marginBlockStart: 16 }}>
-          {standardDesigns.flatMap((id) => {
-            const definition = showThemeRegistry
-              .listLatest()
-              .find((theme) => theme.id === id)
-
-            if (!definition) {
-              return []
-            }
-
-            const demo =
-              authoredDemoCatalogue.find((game) => game.id === id) ??
-              authoredDemoCatalogue.find((game) => game.themeId === id)
-            const poster = definition.assets.find(
-              (asset) => asset.id === definition.posterAssetId,
-            )?.url
-            const name = showThemeText(
-              definition,
-              definition.nameKey,
-              i18n.language,
-              t,
-            )
-
-            return (
-              <article
-                className="theme-design"
-                key={id}
-                data-theme-preview={id}
-              >
-                <img
-                  src={(demo && gamePreviewCover(demo.id)) || poster}
-                  alt={siteT("Preview of {{name}}", { name })}
-                  loading="lazy"
-                />
-                <h3>{name}</h3>
-                <p>
-                  {showThemeText(
-                    definition,
-                    definition.descriptionKey,
-                    i18n.language,
-                    t,
-                  )}
-                </p>
-              </article>
-            )
-          })}
-        </div>
-      </section>
+      <StudioThemeDesigns accountId={accountId} />
       <div className="theme-library-actions">
         <SiteLink className="btn ghost" href="/manager/quizz#themes">
           <Plus size={18} />

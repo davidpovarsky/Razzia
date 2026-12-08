@@ -415,6 +415,16 @@ const server = http.createServer((req, res) => {
         return
       }
 
+      if (
+        pollRes.status === 403 &&
+        pollRes.data?.reason === "participant_limit"
+      ) {
+        forgetSession(id)
+        closeCall(id)
+        reply(res, 200, unavailablePrompt(s))
+        return
+      }
+
       if (GLOBAL_JOIN && !pollRes.ok) {
         if (joining && [403, 404].includes(pollRes.status)) {
           // An explicit rejection did not join anyone. Allow a different code.

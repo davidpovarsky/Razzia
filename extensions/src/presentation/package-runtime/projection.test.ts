@@ -416,7 +416,7 @@ describe("public package scene projection", () => {
     expect(
       rendererMessageSchema.safeParse({
         ...capability,
-        snapshotMetadataVersion: 3,
+        snapshotMetadataVersion: 4,
       }).success,
     ).toBe(false)
   })
@@ -472,7 +472,10 @@ describe("public package scene projection", () => {
     expect(
       v1.safeParse(runtimeSnapshotForCapabilities(snapshot, 1)).success,
     ).toBe(true)
-    expect(runtimeSnapshotForCapabilities(snapshot, 2)).toEqual(snapshot)
+    expect(runtimeSnapshotForCapabilities(snapshot, 3)).toEqual(snapshot)
+    expect(runtimeSnapshotForCapabilities(snapshot, 2)).not.toHaveProperty(
+      "lobby",
+    )
     expect(runtimeSnapshotForCapabilities(snapshot)).not.toHaveProperty(
       "roster",
     )

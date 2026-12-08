@@ -1,3 +1,4 @@
+import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
 import { useServerClockOffset } from "./use-server-clock-offset"
 import { useResultRevealReady } from "./use-result-reveal-ready"
 import { resultPlaybackElapsed } from "./result-playback-clock"
@@ -15,6 +16,11 @@ import { STATUS, type Status } from "@razzia/common/types/game/status"
 import {
   EXTENSION_EVENTS,
   resolveThemeEffect,
+  resolveCardStageAnimations,
+  resolveQuestionDecoration,
+  type QuestionDecoration,
+  type CardStageAnimations,
+  type QuestionEntrance as QuestionEntranceConfig,
   resolveThemeBackdrop,
   isCreatingWorldsPreset,
   isOriginalThemeId,
@@ -303,14 +309,17 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     sourceScene.kind === "player-result",
     sampledServerClockOffset,
   )
-  const scene: ShowScene =
-    sourceScene.kind === "player-result" && !personalResultReady
-      ? {
-          kind: "wait",
-          key: `wait:result-embargo:${sourceScene.key}`,
-          text: "game:answerNoted",
-        }
-      : sourceScene
+  const scene = useMemo<ShowScene>(
+    () =>
+      sourceScene.kind === "player-result" && !personalResultReady
+        ? {
+            kind: "wait",
+            key: `wait:result-embargo:${sourceScene.key}`,
+            text: "game:answerNoted",
+          }
+        : sourceScene,
+    [sourceScene, personalResultReady],
+  )
   const sceneIdentity = useMemo(
     () => showSceneTransitionIdentity(scene),
     [scene],
@@ -1405,10 +1414,16 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   }, [])
   const portrait = viewportSize.h > viewportSize.w
   const isMobilePhone = viewportSize.w < 640
+  const [packageRuntimeState, setPackageRuntimeState] = useState<
+    "loading" | "active" | "fallback"
+  >("loading")
+  const packageHasCustomControls = Boolean(
+    theme.definition.sandbox && packageRuntimeState !== "fallback",
+  )
   const showPad =
     isPlayer &&
     scene.kind === "voting" &&
-    (!theme.definition.sandbox || scene.questionType === "estimation") &&
+    !packageHasCustomControls &&
     (portrait || scene.questionType === "estimation")
   const playerAnswersOnly = Boolean(
     isPlayer && scene.kind === "voting" && scene.answersOnly,
@@ -1452,6 +1467,28 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     questionElapsed === undefined
       ? extensionState?.startedAt
       : Date.now() - questionElapsed
+  let packageMediaElapsedMs: number | undefined = undefined
+  let packageAnswerEntranceElapsedMs: number | undefined = undefined
+
+  if (scene.kind === "question") {
+    packageMediaElapsedMs = questionElapsed
+  }
+
+  if (scene.kind === "voting" && votingStartsAt !== undefined) {
+    const elapsed = Date.now() - votingStartsAt
+    const pausedElapsed = votingSeconds
+      ? votingSeconds * 1000 - runtimeRemainingMs
+      : undefined
+    packageMediaElapsedMs = Math.max(
+      0,
+      isPaused && pausedElapsed !== undefined ? pausedElapsed : elapsed,
+    )
+    packageAnswerEntranceElapsedMs = Math.max(
+      0,
+      isPaused ? (pausedElapsed ?? 86_400_000) : elapsed,
+    )
+  }
+
   const underlay =
     isPopupMedia &&
     questionMedia &&
@@ -1645,7 +1682,81 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 roomId={extensionState?.gameId ?? ""}
                 backgroundUrl={backdrop?.url}
                 backgroundFill={backdrop?.fill}
-                trustedOverlay={overlay}
+                backgroundPresentation={backdrop}
+                onRuntimeStateChange={setPackageRuntimeState}
+                trustedOverlay={undefined}
+                trustedMedia={
+                  questionMedia && !playerAnswersOnly ? (
+                    <NativeQuestionMedia
+                      media={questionMedia}
+                      alt={"question" in scene ? scene.question.question : ""}
+                      muted={scene.kind === "voting"}
+                      controls={!manager || !isHostPresenting}
+                      controlledTimeMs={packageMediaElapsedMs}
+                      controlledPaused={isPaused}
+                      reveal={questionReveal}
+                      serverStartedAt={questionStartedAt}
+                      currentEpoch={extensionState?.epoch}
+                      isManager={manager}
+                      isManuallyRevealed={questionReveal?.isRevealed}
+                      reducedMotion={reduced}
+                    />
+                  ) : (
+                    <PackageNativeSceneMedia
+                      scene={scene}
+                      paused={isPaused}
+                      epoch={extensionState?.epoch}
+                      showAutoplayControl={!isHostPresenting}
+                      activateAudioLabel={tx("enableSound", "Enable sound")}
+                      onEnded={() => {
+                        if (scene.kind === "scene") {
+                          emitTimeline("ADVANCE_TIMELINE_SCENE", "mediaEnded")
+                        } else if (
+                          scene.kind === "interlude" &&
+                          extensionState
+                        ) {
+                          const command = createMediaCompletionCommand(
+                            extensionState,
+                            manager && role === "manager",
+                            {
+                              source: "foreground",
+                              url: scene.interlude.url ?? "",
+                              reason: "ended",
+                              completionScope:
+                                mediaCompletionScope(extensionState),
+                            },
+                          )
+
+                          if (command) {
+                            socket.emit(EXTENSION_EVENTS.COMMAND, command)
+                          }
+                        }
+                      }}
+                    />
+                  )
+                }
+                stageAnimations={resolveCardStageAnimations({
+                  questionEntrance: extensionState?.extras.questionEntrance as
+                    QuestionEntranceConfig | undefined,
+                  stageAnimations: extensionState?.extras.stageAnimations as
+                    CardStageAnimations | undefined,
+                  globalStageAnimations: (
+                    extensionState?.extras.defaults as
+                      { stageAnimations?: CardStageAnimations } | undefined
+                  )?.stageAnimations,
+                })}
+                questionDecoration={resolveQuestionDecoration({
+                  questionDecoration: extensionState?.extras
+                    .questionDecoration as QuestionDecoration | undefined,
+                  globalDecoration: (
+                    extensionState?.extras.defaults as
+                      { questionDecoration?: QuestionDecoration } | undefined
+                  )?.questionDecoration,
+                })}
+                answerEntranceKey={`${showGameId}:${
+                  extensionState?.questionId ?? questionKey ?? ""
+                }:${revealAttemptRef.current}`}
+                answerEntranceElapsedMs={packageAnswerEntranceElapsedMs}
                 questionId={extensionState?.questionId ?? ""}
                 epoch={extensionState?.epoch ?? 0}
                 sequence={extensionState?.seq ?? 0}
@@ -1670,6 +1781,9 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     : runtimeDeadline + serverClockOffset
                 }
                 onSubmit={submit}
+                onResolveStoryTie={
+                  role === "manager" ? resolveStoryTie : undefined
+                }
                 onFallback={() => {
                   prevSceneRef.current = null
                   resumeRef.current = true
@@ -1782,7 +1896,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 )}
               </QuestionDialog>
             )}
-            {questionAudio && (
+            {questionAudio && !packageHasCustomControls && (
               <NativeQuestionMedia
                 media={{ type: "audio", url: questionAudio }}
                 alt=""
@@ -1804,6 +1918,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             />
           )}
           {!showPad &&
+            !packageHasCustomControls &&
             isPlayer &&
             scene.kind === "voting" &&
             scene.questionType === "multi" &&

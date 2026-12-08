@@ -349,7 +349,7 @@ def package_runtime_identity(args):
     return {**options, "operatorSha256": sha256(Path(__file__).resolve())}
 
 
-def validate_package_runtime_container(args, container):
+def validate_package_runtime_container(args, container, docker=None):
     """One separately pinned, read-only runtime; never a general mount exception."""
     options = package_runtime_options(args)
     require(options is not None and container["Id"] == options["container"] and
@@ -358,7 +358,7 @@ def validate_package_runtime_container(args, container):
     state = container["State"]
     require(state.get("Running") is True and not state.get("Paused") and not state.get("Restarting"),
             "PACKAGE_RUNTIME_NOT_STABLE_RUNNING")
-    image = docker_api("GET", "/images/" + options["image"] + "/json")
+    image = (docker or docker_api)("GET", "/images/" + options["image"] + "/json")
     require(image["Id"] == options["image"], "PACKAGE_RUNTIME_IMAGE_CHANGED")
     config, host = container["Config"], container["HostConfig"]
     labels = image["Config"].get("Labels") or {}

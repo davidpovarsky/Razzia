@@ -13,7 +13,7 @@ export async function registerSynthetic(page: Page) {
   await page.getByLabel("Email address", { exact: true }).fill(address)
   await page.getByLabel("Password", { exact: true }).fill(password)
   await page
-    .getByRole("button", { name: "Create account", exact: true })
+    .getByRole("button", { name: "Create free account", exact: true })
     .click()
   await expect(page.getByLabel("Six-digit code")).toBeVisible()
   const mail = JSON.parse(
@@ -29,7 +29,9 @@ export async function registerSynthetic(page: Page) {
   ).toBeVisible()
   await page.getByLabel("Password", { exact: true }).fill(password)
   await page.getByRole("button", { name: "Log in", exact: true }).click()
-  await expect(page.getByRole("heading", { name: "Your shows." })).toBeVisible()
+  await expect(
+    page.getByRole("heading", { name: "My Games", exact: true }),
+  ).toBeVisible()
 
   return {
     Authorization: `Bearer ${await page.evaluate(() => localStorage.getItem("token"))}`,

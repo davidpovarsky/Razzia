@@ -148,9 +148,18 @@ export function NativePreviewStage({
             if (frame.phase === "voting") {
               const deadline = previewVotingDeadline(frame.clock, Date.now())
 
+              const ticket = request.current
               void handle
                 .openVoting(frame.seconds, deadline?.wallDeadlineMs)
-                .catch(onUnavailable)
+                .catch(() => {
+                  if (
+                    ticket === request.current &&
+                    latest.current.phase === "voting" &&
+                    !latest.current.clock.paused
+                  ) {
+                    onUnavailable()
+                  }
+                })
             }
 
             handle.resumeAnimations?.()

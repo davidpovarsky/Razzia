@@ -102,6 +102,8 @@ try {
       write: false,
       target: ["chrome120", "safari17"],
       jsx: "automatic",
+      // Trusted SDK fonts are embedded; package imports still use the allowlist below.
+      loader: { ".woff2": "dataurl" },
       minify: true,
       define: { "process.env.NODE_ENV": '"production"' },
       legalComments: "inline",

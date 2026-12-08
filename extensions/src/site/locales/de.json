@@ -566,5 +566,11 @@
   "Storytelling": "Geschichten erzählen",
   "Maths": "Mathematik",
   "History": "Geschichte",
-  "Geography": "Geografie"
+  "Geography": "Geografie",
+  "Test game (up to 5 participants)": "Spiel testen (bis zu 5 Teilnehmer)",
+  "Open practice room": "Testraum öffnen",
+  "Unique participants used": "Genutzte eindeutige Teilnehmer",
+  "Practice participants used": "Genutzte Testteilnehmer",
+  "Manage licence or upgrade": "Lizenz verwalten oder erweitern",
+  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "Jede Lizenz gilt für eindeutige Teilnehmer über alle Sitzungen hinweg sowie 5 Testteilnehmer. Wiederkehrende Teilnehmer belegen keinen weiteren Platz."
 }

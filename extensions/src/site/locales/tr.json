@@ -566,5 +566,11 @@
   "Storytelling": "Hikâye anlatımı",
   "Maths": "Matematik",
   "History": "Tarih",
-  "Geography": "Coğrafya"
+  "Geography": "Coğrafya",
+  "Test game (up to 5 participants)": "Oyunu test et (en fazla 5 katılımcı)",
+  "Open practice room": "Test odasını aç",
+  "Unique participants used": "Kullanılan benzersiz katılımcı sayısı",
+  "Practice participants used": "Kullanılan test katılımcısı sayısı",
+  "Manage licence or upgrade": "Lisansı yönet veya yükselt",
+  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "Her lisans tüm oturumlarda benzersiz katılımcıları ve 5 test katılımcısını kapsar. Geri dönen katılımcılar ek yer kullanmaz."
 }

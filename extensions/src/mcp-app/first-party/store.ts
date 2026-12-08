@@ -5,6 +5,7 @@ import { type z, z as schema } from "zod"
 import { canonicalJson, hashJson } from "../contracts/canonical.ts"
 import { inputs } from "../contracts/tools.ts"
 import { digest, opaqueId, revision } from "../contracts/schemas.ts"
+import { resolveAuthoringPolicy } from "../server/authoring-policy.ts"
 import { normalizeDraft, normalizeStoredDraft } from "../server/authoring.ts"
 import {
   preserveSemanticState,
@@ -60,6 +61,16 @@ export class FirstPartyDraftStore {
     this.paths = new OwnedStorePath(auth)
     this.policy = {
       allowedPublicAssetUrls: new Set(policy.allowedPublicAssetUrls),
+      ...(policy.installedAssets
+        ? { installedAssets: policy.installedAssets.bind(policy) }
+        : {}),
+      ...(policy.installedThemes
+        ? { installedThemes: policy.installedThemes.bind(policy) }
+        : {}),
+      ...(policy.themeRegistry ? { themeRegistry: policy.themeRegistry } : {}),
+      ...(policy.allowedPrivateAssetUrls
+        ? { allowedPrivateAssetUrls: new Set(policy.allowedPrivateAssetUrls) }
+        : {}),
       ...(policy.semantic
         ? { semantic: snapshotSemanticPolicy(policy.semantic) }
         : {}),
@@ -68,8 +79,8 @@ export class FirstPartyDraftStore {
         : { trustedDefaults: structuredClone(policy.trustedDefaults) }),
     }
   }
-  private checked(raw: unknown): DraftRecord {
-    return checkedDraft(raw, { authoring: this.policy })
+  private checked(p: FirstPartySessionPrincipal, raw: unknown): DraftRecord {
+    return checkedDraft(raw, { authoring: this.policy }, p.accountId)
   }
   private open(p: FirstPartySessionPrincipal, mutation: boolean) {
     this.auth.assertActive(p)
@@ -134,7 +145,7 @@ export class FirstPartyDraftStore {
       throw new ToolError("NOT_FOUND")
     }
 
-    return this.checked({
+    return this.checked(p, {
       draftId: row.id,
       revision: row.revision,
       authoredShowJson: row.authored,
@@ -227,7 +238,7 @@ export class FirstPartyDraftStore {
         // A replay validates the durable outcome before returning private data;
         // it intentionally precedes any lookup of the current mutable draft.
         result = (
-          kind === "prepare-save" ? pending.parse(raw) : this.checked(raw)
+          kind === "prepare-save" ? pending.parse(raw) : this.checked(p, raw)
         ) as T
         this.auth.assertActive(p)
       } else {
@@ -286,7 +297,10 @@ export class FirstPartyDraftStore {
     }
 
     const input = parsed.data
-    const normalized = normalizeDraft(input.authoredShowJson, this.policy)
+    const normalized = normalizeDraft(
+      input.authoredShowJson,
+      resolveAuthoringPolicy(this.policy, p.accountId),
+    )
 
     return this.mutate({
       p,
@@ -300,7 +314,7 @@ export class FirstPartyDraftStore {
           throw new ToolError("QUOTA_EXCEEDED")
         }
 
-        const result = this.checked({
+        const result = this.checked(p, {
           ...normalized,
           draftId: randomBytes(18).toString("base64url"),
           revision: 1,
@@ -330,7 +344,10 @@ export class FirstPartyDraftStore {
     }
 
     const input = parsed.data
-    const normalized = normalizeDraft(input.authoredShowJson, this.policy)
+    const normalized = normalizeDraft(
+      input.authoredShowJson,
+      resolveAuthoringPolicy(this.policy, p.accountId),
+    )
 
     return this.mutate({
       p,
@@ -350,11 +367,11 @@ export class FirstPartyDraftStore {
           preserveSemanticState(
             current.authoredShowJson,
             normalized.authoredShowJson,
-            this.policy,
+            resolveAuthoringPolicy(this.policy, p.accountId),
           ),
-          this.policy,
+          resolveAuthoringPolicy(this.policy, p.accountId),
         )
-        const result = this.checked({
+        const result = this.checked(p, {
           ...current,
           ...preserved,
           revision: current.revision + 1,

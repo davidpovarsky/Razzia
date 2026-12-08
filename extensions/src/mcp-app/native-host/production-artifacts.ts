@@ -48,7 +48,7 @@ const manifestSchema = z.strictObject({
   csp: z.strictObject({
     connectDomains: z.array(z.string()).max(1),
     resourceDomains: z.array(z.string()).max(1),
-    frameDomains: z.array(z.string()).max(0),
+    frameDomains: z.array(z.string()).max(1),
     baseUriDomains: z.array(z.string()).max(1),
   }),
   physicalSources: z.array(fileSchema).min(1).max(10000),
@@ -147,11 +147,15 @@ export function readProductionFullShowArtifacts(options: {
   publicDirectory: string
   origin: string
   manifestSha256: string
+  runtimeOrigin?: string
 }): {
   rendererBuildId: string
   resource: PreviewUiResource
   assertAssets: FullShowRuntimePolicyV3["assertAssets"]
   builtinAssets: SemanticAssetResolver
+  publicAsset(
+    sourceUrl: string,
+  ): { url: string; sha256: string; bytes: number } | undefined
 } {
   try {
     const originUrl = new URL(options.origin)
@@ -162,6 +166,19 @@ export function readProductionFullShowArtifacts(options: {
       originUrl.hostname.includes("*")
     ) {
       throw rejected()
+    }
+
+    if (options.runtimeOrigin) {
+      const runtime = new URL(options.runtimeOrigin)
+
+      if (
+        runtime.protocol !== "https:" ||
+        runtime.origin !== options.runtimeOrigin ||
+        runtime.origin === options.origin ||
+        runtime.hostname.includes("*")
+      ) {
+        throw rejected()
+      }
     }
 
     const pins: FilePin[] = []
@@ -184,7 +201,7 @@ export function readProductionFullShowArtifacts(options: {
     const expectedCsp = {
       connectDomains: [options.origin],
       resourceDomains: [options.origin],
-      frameDomains: [],
+      frameDomains: options.runtimeOrigin ? [options.runtimeOrigin] : [],
       baseUriDomains: [options.origin],
     }
 
@@ -257,6 +274,31 @@ export function readProductionFullShowArtifacts(options: {
     const publicPins = new Map(
       manifest.publicAssets.map((asset) => [asset.path, asset]),
     )
+    const publicAsset = (sourceUrl: string) => {
+      try {
+        const url = new URL(sourceUrl, options.origin)
+
+        if (
+          url.origin !== options.origin ||
+          url.search ||
+          url.hash ||
+          url.username ||
+          url.password ||
+          (sourceUrl !== url.pathname && sourceUrl !== url.href) ||
+          !canServe()
+        ) {
+          return undefined
+        }
+
+        const pin = publicPins.get(`packages/web/public${url.pathname}`)
+
+        return pin
+          ? { url: url.href, sha256: pin.sha256, bytes: pin.bytes }
+          : undefined
+      } catch {
+        return undefined
+      }
+    }
     const builtinAssets = createBuiltinAssetResolver({
       origin: options.origin,
       publicAssets: manifest.publicAssets,
@@ -311,10 +353,12 @@ export function readProductionFullShowArtifacts(options: {
         html: htmlBytes.toString("utf8"),
         sha256: manifest.sha256,
         csp: freeze(expectedCsp),
+        domain: options.origin,
         canServe,
       },
       assertAssets,
       builtinAssets,
+      publicAsset,
     }
   } catch {
     throw rejected()

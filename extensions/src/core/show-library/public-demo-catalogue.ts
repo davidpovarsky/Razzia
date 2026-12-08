@@ -1,4 +1,5 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
+import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
 import {
@@ -745,7 +746,10 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       const illustration = occasionExamples.find(([id]) => id === item.id)?.[5]
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
-      if (item.id === "story") {
+      const celebrationArtwork = celebrationCover(item.id)
+      if (celebrationArtwork) {
+        coverUrl = celebrationArtwork.url
+      } else if (item.id === "story") {
         coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
       } else if (item.themeId === "family-mixup") {
         coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"

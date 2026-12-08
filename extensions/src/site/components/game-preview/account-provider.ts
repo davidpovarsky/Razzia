@@ -4,6 +4,7 @@ import {
   hasThemeSequence,
 } from "../../../core/show-themes/sequence"
 import { createShowThemeRegistry } from "../../../core/show-themes/registry"
+import type { ShowThemeSelection } from "../../../core/show-themes/selection"
 import type { ApplicationPreviewFrame } from "../../../core/show-library/application-preview-schema"
 import { applicationThemePreviewContextSchema } from "../../../core/show-library/application-package-preview"
 import { requireLibraryValue } from "../../../core/show-library/required"
@@ -144,6 +145,34 @@ export function createAccountPreviewAccess(
   return {
     readSource: read,
     readComposition,
+    async readThemeSource(
+      quizId: string,
+      selection: Pick<ShowThemeSelection, "id" | "version">,
+      signal: AbortSignal,
+    ) {
+      if (getClientId() !== accountId) {
+        throw new SiteApiError(403, "preview-account-changed")
+      }
+
+      const source = sourceSchema.parse(
+        await siteRequest(
+          `/api/extensions/preview/quizzes/${encodeURIComponent(quizId)}/theme`,
+          { method: "POST", body: JSON.stringify(selection), signal },
+        ),
+      )
+
+      if (
+        getClientId() !== accountId ||
+        source.source.kind !== "account-owned" ||
+        source.source.quizId !== quizId ||
+        source.show.defaults?.showTheme?.id !== selection.id ||
+        source.show.defaults.showTheme.version !== selection.version
+      ) {
+        throw new SiteApiError(403, "preview-account-changed")
+      }
+
+      return source
+    },
     async authorizeMedia(urls: string[], signal: AbortSignal) {
       if (getClientId() !== accountId) {
         throw new SiteApiError(403, "preview-account-changed")
@@ -195,7 +224,10 @@ export function createAccountPreviewProvider(
 export type StoredGamePreviewAccess = Pick<
   ReturnType<typeof createAccountPreviewAccess>,
   "readSource" | "readComposition" | "authorizeMedia"
->
+> &
+  Partial<
+    Pick<ReturnType<typeof createAccountPreviewAccess>, "readThemeSource">
+  >
 
 /** The source authorization changes; renderer, engine, clock and lifecycle do not. */
 export function createStoredGamePreviewProvider(
@@ -219,9 +251,14 @@ export function createStoredGamePreviewProvider(
       const { readSource: read, readComposition } = access
 
       try {
+        const selectionQuizId = selection.quizId
         const source = await read(selection.quizId, signal)
-        let packageContext = source.packageContext
+        let { packageContext } = source
         let packageReceiptAt = Date.now()
+        let authoredTheme:
+          Pick<ShowThemeSelection, "id" | "version"> | undefined = undefined
+        let authoredThemeBinding: string | undefined = undefined
+        let themeRequest = 0
         const packageBinding = (context: typeof packageContext) => {
           if (!context) {
             return undefined
@@ -259,24 +296,46 @@ export function createStoredGamePreviewProvider(
           source.show.defaults,
           source.show.cards,
         )
-        for (const { selection, composition } of references) {
-          if (!composition) continue
-          if (!selection) throw new SiteApiError(409, "preview-theme-changed")
-          const definition = registry.get(selection.id, selection.version)
+        await references.reduce<Promise<void>>(async (previous, reference) => {
+          await previous
+          const { selection: themeSelection, composition } = reference
+
+          if (!composition) {
+            return
+          }
+
+          if (!themeSelection) {
+            throw new SiteApiError(409, "preview-theme-changed")
+          }
+
+          const definition = registry.get(
+            themeSelection.id,
+            themeSelection.version,
+          )
           const rendererPin = getApplicationPreviewManifest().pins.find(
             (entry) => entry.renderer.id === definition?.rendererId,
           )
+          const expectedBuild =
+            definition?.kind === "sandboxed-react"
+              ? definition.runtime?.buildDigest
+              : rendererPin?.rendererBuildSha256
+
           if (
-            !rendererPin ||
-            rendererPin.rendererBuildSha256 !== composition.rendererBuildSha256
-          )
+            !expectedBuild ||
+            expectedBuild !== composition.rendererBuildSha256
+          ) {
             throw new SiteApiError(409, "preview-composition-changed")
+          }
+
           const published = await readComposition(composition, signal)
+
           if (
-            published.document.selection.id !== selection.id ||
-            published.document.selection.version !== selection.version
-          )
+            published.document.selection.id !== themeSelection.id ||
+            published.document.selection.version !== themeSelection.version
+          ) {
             throw new SiteApiError(409, "preview-theme-changed")
+          }
+
           const isBase =
             pin &&
             compositionSelectionKey(pin) ===
@@ -285,10 +344,10 @@ export function createStoredGamePreviewProvider(
             ...published,
             document: {
               ...published.document,
-              selection: isBase ? selection : published.document.selection,
+              selection: isBase ? themeSelection : published.document.selection,
             },
           }
-        }
+        }, Promise.resolve())
         const appearance = pin
           ? appearances[compositionSelectionKey(pin)]
           : undefined
@@ -303,9 +362,40 @@ export function createStoredGamePreviewProvider(
           preferences,
           runtime,
           ...(mixed ? { sequenceAppearances: appearances } : {}),
-          ...(packageContext
-            ? { getPackageContext: () => packageContext }
-            : {}),
+          getPackageContext: () => packageContext,
+          authorizeTheme: async (themeSelection, nextSignal) => {
+            if (!access.readThemeSource) {
+              return
+            }
+
+            themeRequest += 1
+            const request = themeRequest
+            const selected = {
+              id: themeSelection.id,
+              version: themeSelection.version,
+            }
+            const latest = await access.readThemeSource(
+              selectionQuizId,
+              selected,
+              nextSignal,
+            )
+
+            if (request !== themeRequest || nextSignal.aborted) {
+              throw new DOMException("Theme preview cancelled", "AbortError")
+            }
+
+            if (
+              latest.source.immutableRevision !==
+              source.source.immutableRevision
+            ) {
+              throw new SiteApiError(409, "preview-source-changed")
+            }
+
+            ;({ packageContext } = latest)
+            authoredTheme = selected
+            authoredThemeBinding = packageBinding(latest.packageContext)
+            packageReceiptAt = Date.now()
+          },
           authorizeMedia: (urls, nextSignal) =>
             access.authorizeMedia(urls, nextSignal),
           revalidate: async (nextSignal) => {
@@ -321,14 +411,44 @@ export function createStoredGamePreviewProvider(
               throw new SiteApiError(409, "preview-source-changed")
             }
 
-            if (Date.now() - packageReceiptAt > 240_000) {
-              packageContext = latest.packageContext
+            if (authoredTheme && access.readThemeSource) {
+              const selected = authoredTheme
+              const authored = await access.readThemeSource(
+                selectionQuizId,
+                selected,
+                nextSignal,
+              )
+
+              if (authoredTheme === selected) {
+                if (
+                  authored.source.immutableRevision !==
+                    source.source.immutableRevision ||
+                  packageBinding(authored.packageContext) !==
+                    authoredThemeBinding
+                ) {
+                  throw new SiteApiError(409, "preview-theme-changed")
+                }
+
+                if (Date.now() - packageReceiptAt > 240_000) {
+                  ;({ packageContext } = authored)
+                  packageReceiptAt = Date.now()
+                }
+              }
+            } else if (Date.now() - packageReceiptAt > 240_000) {
+              ;({ packageContext } = latest)
               packageReceiptAt = Date.now()
             }
 
-            for (const { composition } of references) {
-              if (composition) await readComposition(composition, nextSignal)
-            }
+            await references.reduce<Promise<void>>(
+              async (previous, { composition }) => {
+                await previous
+
+                if (composition) {
+                  await readComposition(composition, nextSignal)
+                }
+              },
+              Promise.resolve(),
+            )
           },
         })
 

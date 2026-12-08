@@ -1,5 +1,9 @@
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
+  StudioElementSelectionProvider,
+  type StudioElementSelection,
+} from "@razzia/extensions/presentation"
+import {
   useCallback,
   useLayoutEffect,
   useMemo,
@@ -106,6 +110,7 @@ export function StudioCanvasEditor({
   } | null>(null)
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
   const cancelBlur = useRef(false)
+  const remoteElements = useRef(new Map<string, Box>())
   const selectedNode = useCallback(
     (id: string | null) =>
       id
@@ -143,16 +148,21 @@ export function StudioCanvasEditor({
           renderRoot.current?.querySelectorAll<HTMLElement>(
             "[data-studio-element]",
           ) ?? [],
-        ).flatMap((node) => {
-          const id = node.dataset.studioElement
+        )
+          .flatMap((node) => {
+            const id = node.dataset.studioElement
 
-          return id ? [id] : []
-        }),
+            return id ? [id] : []
+          })
+          .concat([...remoteElements.current.keys()]),
       ),
     )
     setCanvasElements(ids)
     const node = selectedNode(selectedElement)
-    const next = node ? measure(node) : null
+    const remote = selectedElement
+      ? (remoteElements.current.get(selectedElement) ?? null)
+      : null
+    const next = node ? measure(node) : remote
     setBox((previous) =>
       JSON.stringify(previous) === JSON.stringify(next) ? previous : next,
     )
@@ -190,6 +200,9 @@ export function StudioCanvasEditor({
       window.removeEventListener("resize", schedule)
     }
   }, [refresh])
+  useLayoutEffect(() => {
+    remoteElements.current.clear()
+  }, [selectedTimelineId, enabled])
   const resetKey = JSON.stringify([selectedTimelineId, enabled])
   const [previousResetKey, setPreviousResetKey] = useState(resetKey)
 
@@ -200,26 +213,24 @@ export function StudioCanvasEditor({
     setMenu(null)
   }
 
-  const startEdit = () => {
+  const startEdit = (elementId = selectedElement) => {
     const snapshot = captureStudioSnapshot()
     const field =
-      snapshot && selectedElement
-        ? studioElementField(snapshot, selectedElement)
-        : null
+      snapshot && elementId ? studioElementField(snapshot, elementId) : null
     cancelBlur.current = false
 
     if (
       field &&
-      selectedElement &&
+      elementId &&
       !(field.type === "number" && Number(field.value) < 0)
     ) {
       setDraft({
-        id: selectedElement,
+        id: elementId,
         value: String(field.value),
         error: false,
       })
-    } else if (selectedElement?.startsWith("theme:")) {
-      selectElement(selectedElement)
+    } else if (elementId?.startsWith("theme:")) {
+      selectElement(elementId)
     }
   }
   const commit = (restoreFocus = true) => {
@@ -260,6 +271,74 @@ export function StudioCanvasEditor({
     cancelBlur.current = true
     setDraft(null)
     root.current?.focus({ preventScroll: true })
+  }
+  const remoteSelection: StudioElementSelection = {
+    editing: enabled,
+    onSelectElement: (id, rect, action = "select") => {
+      if (!enabled) {
+        return
+      }
+
+      if (action === "leave") {
+        setHover(null)
+
+        return
+      }
+
+      const bounds = root.current?.getBoundingClientRect()
+      const next =
+        bounds && rect && rect.width > 0 && rect.height > 0
+          ? {
+              x: rect.x - bounds.left,
+              y: rect.y - bounds.top,
+              width: rect.width,
+              height: rect.height,
+              viewportWidth: bounds.width,
+              viewportHeight: bounds.height,
+            }
+          : null
+
+      if (next) {
+        remoteElements.current.set(id, next)
+      }
+
+      if (action === "measure") {
+        if (id === selectedElement) {
+          setBox(next)
+        }
+
+        return
+      }
+
+      if (action === "hover") {
+        setHover(next ? { id, box: next } : null)
+
+        return
+      }
+
+      selectElement(id)
+      setBox(next)
+      setMenu(
+        action === "menu" && next
+          ? {
+              x: Math.max(
+                0,
+                Math.min(next.x + next.width / 2, next.viewportWidth - 180),
+              ),
+              y: Math.max(
+                0,
+                Math.min(next.y + next.height / 2, next.viewportHeight - 120),
+              ),
+            }
+          : null,
+      )
+      root.current?.focus({ preventScroll: true })
+      refresh()
+
+      if (action === "edit") {
+        startEdit(id)
+      }
+    },
   }
   const hit = (target: EventTarget | null) =>
     target instanceof Element
@@ -397,7 +476,9 @@ export function StudioCanvasEditor({
           }
         }}
       >
-        {children}
+        <StudioElementSelectionProvider value={remoteSelection}>
+          {children}
+        </StudioElementSelectionProvider>
       </div>
       {showSelection && hover && hover.id !== selectedElement && (
         <div
@@ -446,7 +527,7 @@ export function StudioCanvasEditor({
               type="button"
               title={he ? "עריכה" : "Edit"}
               aria-label={he ? "עריכת הרכיב" : "Edit element"}
-              onClick={startEdit}
+              onClick={() => startEdit()}
             >
               <Pencil size={15} />
             </TadazzButton>

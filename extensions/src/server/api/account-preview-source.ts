@@ -24,6 +24,7 @@ import { sanitizeAuthoredShowForPreview } from "../../core/show-library/sanitize
 import { compileFullShowPreviewTimeline } from "../../core/show-library/full-show-preview-timeline"
 import { ownedMediaPath } from "../../core/owned-media-reference"
 import type { StorageInjections } from "../storage/sidecar"
+import type { ShowThemeSelection } from "../../core/show-themes/selection"
 import {
   readAccountPreviewBuiltinAssets,
   type AccountPreviewBuiltinAuthority,
@@ -51,7 +52,7 @@ export type AccountPreviewInjections = Pick<StorageInjections, "getPath"> & {
   readInstalledMedia?: (name: string) => { bytes: Uint8Array } | null
   readPackageContext?: (
     show: ReturnType<typeof projectAccountPreviewContent>["show"],
-    assets: readonly { url: string; bytes: number; sha256: string }[],
+    assets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>,
   ) => ApplicationThemePreviewContext | undefined
 }
 
@@ -230,6 +231,28 @@ export function readAccountPreviewSource(
     projectAccountPreviewContent(injections, id),
     injections,
     builtinAuthority,
+  )
+}
+
+/** Read-only authoring preview: reauthorize an installed family for this account. */
+export function readAccountThemePreviewSource(
+  injections: AccountPreviewInjections,
+  id: string,
+  selection: Pick<ShowThemeSelection, "id" | "version">,
+) {
+  const source = projectAccountPreviewContent(injections, id)
+  const { showComposition: _published, ...defaults } =
+    source.show.defaults ?? {}
+
+  return bindAccountPreviewSource(
+    {
+      ...source,
+      show: {
+        ...source.show,
+        defaults: { ...defaults, showTheme: { ...selection, overrides: {} } },
+      },
+    },
+    injections,
   )
 }
 

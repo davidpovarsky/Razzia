@@ -14,6 +14,14 @@ import {
   RESULT_PERCENTAGE_MS,
   RESULT_CORRECT_EMPHASIS_MS,
 } from "../reveal-timeline"
+import {
+  isSharedAnswerEntrance,
+  type AnswerEntrancePreset,
+} from "../../core/answer-entrances"
+import {
+  planAnswerEntrance,
+  sharedAnswerCards,
+} from "../answer-entrance-motion"
 import { correctRevealFrames } from "../original-themes/correct-reveal-motion"
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
@@ -43,6 +51,7 @@ export const V4_FRAME_SIZE = {
 
 export interface MotionConfig {
   originalFamily?: OriginalThemeId
+  answerEntrance?: AnswerEntrancePreset
   motionScale?: number
   reducedMotion?: boolean
   onCue?: (cue: TadazzV4Cue) => void
@@ -54,6 +63,8 @@ interface AnimOptions {
   delay?: number
   easing?: string
   iterations?: number
+  exactFrames?: boolean
+  fill?: FillMode
 }
 interface RollingScore {
   node: HTMLElement
@@ -88,6 +99,7 @@ function all<T extends Element = HTMLElement>(
 
 export class TadazzV4Motion {
   private active: Animation[] = []
+  private enteredAnswerCards = new Set<HTMLElement>()
   private tickerFrames: number[] = []
   private finalizers: Array<() => void> = []
   private token = 0
@@ -118,6 +130,7 @@ export class TadazzV4Motion {
       }
     }
     this.active = []
+    this.enteredAnswerCards.clear()
     this.countdownSweep = null
     this.resultSweep = null
     this.resultEffects = []
@@ -367,7 +380,9 @@ export class TadazzV4Motion {
       return null
     }
 
-    const visual = originalThemeMotion(this.config.originalFamily, node, frames)
+    const visual = options.exactFrames
+      ? { frames, easing: options.easing }
+      : originalThemeMotion(this.config.originalFamily, node, frames)
     // Retained answer cards keep their readable colours after voting locks.
     // Classic result cards also settle on one baseline after the reveal accent.
     const classicCard =
@@ -378,7 +393,7 @@ export class TadazzV4Motion {
       (this.config.originalFamily === "family-mixup" &&
         node.matches(".fm-choice"))
     const keyframes =
-      readableCard && frames[0]?.opacity !== 0
+      !options.exactFrames && readableCard && frames[0]?.opacity !== 0
         ? visual.frames.map((frame, index) => ({
             ...frame,
             opacity: 1,
@@ -395,7 +410,7 @@ export class TadazzV4Motion {
             (options.delay || 0) / Math.max(0.2, this.config.motionScale ?? 1),
           ),
       easing: visual.easing || options.easing || V4_EASE,
-      fill: "both",
+      fill: options.fill ?? "both",
       iterations: options.iterations || 1,
     })
     this.active.push(a)
@@ -529,7 +544,33 @@ export class TadazzV4Motion {
       },
     )
   }
+  private sharedCardsMotion(baseDelay: number): boolean {
+    const preset = this.config.answerEntrance
+    if (!isSharedAnswerEntrance(preset)) return false
+    if (this.config.reducedMotion) return true
+    const cards = sharedAnswerCards(this.root()).filter(
+      (card) => !this.enteredAnswerCards.has(card),
+    )
+    for (const card of cards) this.enteredAnswerCards.add(card)
+    for (const track of planAnswerEntrance(
+      preset,
+      cards,
+      this.stage,
+      baseDelay,
+    )) {
+      const animation = this.animate(track.target, track.frames, {
+        duration: track.duration,
+        delay: track.delay,
+        easing: "linear",
+        exactFrames: true,
+        fill: "backwards",
+      })
+      if (animation) animation.id = "tadazz-answer-entrance"
+    }
+    return true
+  }
   private cardsMotion(baseDelay = 460) {
+    if (this.sharedCardsMotion(baseDelay)) return
     all(this.root(), ".choice-slot").forEach((slot, i) => {
       const side = i % 2 ? 1 : -1
       this.animate(
@@ -1386,25 +1427,27 @@ export class TadazzV4Motion {
     }
 
     const root = this.root()
-    all(root, ".photo-option").forEach((option, i) => {
-      this.animate(
-        option,
-        [
+    if (!this.sharedCardsMotion(data.questionAlreadyOnStage ? 0 : 740)) {
+      all(root, ".photo-option").forEach((option, i) => {
+        this.animate(
+          option,
+          [
+            {
+              opacity: 0,
+              transform: "translate3d(75px,35px,0)",
+            },
+            {
+              opacity: 1,
+              transform: "none",
+            },
+          ],
           {
-            opacity: 0,
-            transform: "translate3d(75px,35px,0)",
+            duration: 850,
+            delay: data.questionAlreadyOnStage ? i * 90 : 740 + i * 90,
           },
-          {
-            opacity: 1,
-            transform: "none",
-          },
-        ],
-        {
-          duration: 850,
-          delay: data.questionAlreadyOnStage ? i * 90 : 740 + i * 90,
-        },
-      )
-    })
+        )
+      })
+    }
 
     if (data.questionAlreadyOnStage) {
       return

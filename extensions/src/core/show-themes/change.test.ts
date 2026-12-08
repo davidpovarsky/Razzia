@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { createPlatformAudioExtras } from "../platform-audio-defaults"
 import { applyThemeAudioDefaults } from "./audio"
-import { preserveCompatibleThemeAudio } from "./change"
+import {
+  planGameThemeChange,
+  preserveCompatibleThemeAudio,
+  themePosterForDefinition,
+} from "./change"
 import { ShowThemeRegistry, showThemeRegistry } from "./registry"
 import { resolveShowTheme } from "./resolve"
 import type { ShowThemeSelection } from "./selection"
@@ -226,5 +230,117 @@ describe("shared game theme changes", () => {
     expect(resolved.audio.answersMusic.url).toBe(url)
     expect(effective.soundtrack?.voting?.url).toBe(url)
     expect(resolved.diagnostics).toEqual([])
+  })
+})
+
+describe("canonical game-wide theme selection", () => {
+  const school = { id: "school-files", version: "1.1.0", overrides: {} }
+  const royal = { id: "royal-quiz", version: "1.1.0", overrides: {} }
+  const old = { id: "school-files", version: "1.0.0", overrides: {} }
+
+  it("switches exact native cover, removes previous composition and leaves explicit round choices intact", () => {
+    const items = [{ themeAssignment: { round: royal } }]
+    const defaults = {
+      showTheme: school,
+      motionKit: "legacy" as const,
+      stageLook: "guess-off" as const,
+      newQuestionMode: "survey" as const,
+    }
+    const before = structuredClone({ defaults, items })
+    const result = planGameThemeChange({
+      defaults,
+      items,
+      posterUrl: "/tadazz-show/school-files/poster.png",
+      next: royal,
+      registry: showThemeRegistry,
+    })
+    expect(result?.posterUrl).toBe(
+      themePosterForDefinition(showThemeRegistry.get(royal.id, royal.version)),
+    )
+    expect(result?.defaults.showTheme).toMatchObject(royal)
+    expect(result?.defaults.stageLook).toBe("theme")
+    expect(result?.defaults.motionKit).toBeUndefined()
+    expect(result?.defaults.themeHistory).toEqual([school])
+    expect({ ...defaults, ...result?.defaults }.newQuestionMode).toBe("survey")
+    expect({ defaults, items }).toEqual(before)
+  })
+
+  it("keeps personal covers and restores exact archived overrides", () => {
+    const archived = {
+      ...old,
+      overrides: { slots: { question: { mediaUrl: "/media/saved.png" } } },
+    }
+    const posterUrl = "/media/personal-cover.webp"
+    const result = planGameThemeChange({
+      defaults: { showTheme: royal, themeHistory: [archived] },
+      items: [],
+      posterUrl,
+      next: old,
+      registry: showThemeRegistry,
+    })
+    expect(result?.posterUrl).toBe(posterUrl)
+    expect(result?.defaults.showTheme).toMatchObject(archived)
+    expect(result?.defaults.themeHistory).toEqual([royal])
+  })
+
+  it("preserves custom visual settings when the same theme is selected again", () => {
+    const current = {
+      ...school,
+      overrides: { slots: { question: { mediaUrl: "/media/custom.png" } } },
+    }
+    const result = planGameThemeChange({
+      defaults: { showTheme: current },
+      items: [],
+      posterUrl: "/media/my-cover.webp",
+      next: school,
+      registry: showThemeRegistry,
+    })
+    expect(result?.defaults.showTheme).toMatchObject(current)
+    expect(result?.posterUrl).toBe("/media/my-cover.webp")
+  })
+
+  it("handles all registered current and future definitions without family-specific branches", () => {
+    const { nextDefinition, next } = fixture()
+    const registry = new ShowThemeRegistry()
+    for (const definition of showThemeRegistry.list()) {
+      registry.register(definition)
+    }
+    nextDefinition.assets = nextDefinition.assets.map((asset) =>
+      asset.id === nextDefinition.posterAssetId
+        ? { ...asset, url: "/media/theme_future.webp" }
+        : asset,
+    )
+    registry.register(nextDefinition)
+    for (const definition of registry.listLatest()) {
+      const selection = {
+        id: definition.id,
+        version: definition.version,
+        overrides: {},
+      }
+      const result = planGameThemeChange({
+        defaults: { showTheme: old },
+        items: [],
+        posterUrl: "/tadazz-show/school-files/poster.png",
+        next: selection,
+        registry,
+      })
+      expect(result?.defaults.showTheme).toMatchObject(selection)
+      expect(themePosterForDefinition(definition)).toBeTruthy()
+    }
+    const result = planGameThemeChange({
+      defaults: { showTheme: old },
+      items: [],
+      next,
+      registry,
+    })
+    expect(result?.posterUrl).toBe("/media/theme_future.webp")
+    expect(
+      planGameThemeChange({
+        defaults: { showTheme: old },
+        items: [],
+        next: { ...next, version: "99.0.0" },
+        registry,
+      }),
+    ).toBeUndefined()
   })
 })

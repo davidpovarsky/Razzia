@@ -51,3 +51,49 @@ export function demoPlaybackDuration(
 
   return 5_000
 }
+
+/** Authored foreground media is distinct from theme loops and backing music.
+ * Fixed auto timing remains intentional; an ordinary private manual preview
+ * never advances. A simulated presenter waits for real completion.
+ */
+export function foregroundPlaybackPolicy(
+  card: {
+    kind: string
+    mediaUrl?: string
+    mediaType?: "image" | "video" | "audio"
+    durationMs?: number
+    advance?: "auto" | "manual" | "onMediaEnd"
+    loop?: boolean
+  },
+  source: Pick<PreviewSource, "kind">,
+  fullPlayback = false,
+): {
+  followsMedia: boolean
+  advanceOnEnd: boolean
+  durationMs: number | null
+} | null {
+  if (
+    !["media", "opening", "closing"].includes(card.kind) ||
+    !card.mediaUrl ||
+    !(
+      card.mediaType === "video" ||
+      card.mediaType === "audio" ||
+      (!card.mediaType &&
+        /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a)(?:[?#].*)?$/iu.test(
+          card.mediaUrl,
+        ))
+    )
+  )
+    return null
+  if (card.advance === "auto") return null
+  const simulated = source.kind === "published-demo" || fullPlayback
+  const auto = card.advance === "onMediaEnd" || simulated
+  if (card.loop) {
+    return {
+      followsMedia: false,
+      advanceOnEnd: false,
+      durationMs: auto ? (card.durationMs ?? 5000) : null,
+    }
+  }
+  return { followsMedia: true, advanceOnEnd: auto, durationMs: null }
+}

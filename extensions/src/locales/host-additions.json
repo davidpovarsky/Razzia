@@ -6,7 +6,8 @@
       },
       "extensions": {
         "fileTooLarge": "The file exceeds the 5 MB limit.",
-        "duplicatePhoneInRoster": "Number already registered."
+        "duplicatePhoneInRoster": "Number already registered.",
+        "themeUnavailable": "This game’s theme is unavailable. Contact your organiser."
       }
     },
     "quizz": {
@@ -22,7 +23,8 @@
       },
       "extensions": {
         "fileTooLarge": "Le fichier dépasse la limite de 5 Mo.",
-        "duplicatePhoneInRoster": "Ce numéro de téléphone figure déjà dans la liste des participants."
+        "duplicatePhoneInRoster": "Ce numéro de téléphone figure déjà dans la liste des participants.",
+        "themeUnavailable": "Le thème de ce jeu est indisponible. Contactez votre organisateur."
       }
     },
     "quizz": {
@@ -38,7 +40,8 @@
       },
       "extensions": {
         "fileTooLarge": "Die Datei überschreitet das Limit von 5 MB.",
-        "duplicatePhoneInRoster": "Diese Telefonnummer ist bereits in der Teilnehmerliste."
+        "duplicatePhoneInRoster": "Diese Telefonnummer ist bereits in der Teilnehmerliste.",
+        "themeUnavailable": "Das Design dieses Spiels ist nicht verfügbar. Wenden Sie sich an Ihren Veranstalter."
       }
     },
     "quizz": {
@@ -54,7 +57,8 @@
       },
       "extensions": {
         "fileTooLarge": "El archivo supera el límite de 5 MB.",
-        "duplicatePhoneInRoster": "Este teléfono ya está en la lista de participantes."
+        "duplicatePhoneInRoster": "Este teléfono ya está en la lista de participantes.",
+        "themeUnavailable": "El tema de este juego no está disponible. Contacta con tu organizador."
       }
     },
     "quizz": {
@@ -70,7 +74,8 @@
       },
       "extensions": {
         "fileTooLarge": "Il file supera il limite di 5 MB.",
-        "duplicatePhoneInRoster": "Questo telefono è già nell’elenco dei partecipanti."
+        "duplicatePhoneInRoster": "Questo telefono è già nell’elenco dei partecipanti.",
+        "themeUnavailable": "Il tema di questo gioco non è disponibile. Contatta il tuo organizzatore."
       }
     },
     "quizz": {
@@ -86,7 +91,8 @@
       },
       "extensions": {
         "fileTooLarge": "ファイルが上限の5 MBを超えています。",
-        "duplicatePhoneInRoster": "この電話番号は参加者名簿に登録済みです。"
+        "duplicatePhoneInRoster": "この電話番号は参加者名簿に登録済みです。",
+        "themeUnavailable": "このゲームのテーマは利用できません。主催者にお問い合わせください。"
       }
     },
     "quizz": {
@@ -102,7 +108,8 @@
       },
       "extensions": {
         "fileTooLarge": "Dosya 5 MB sınırını aşıyor.",
-        "duplicatePhoneInRoster": "Bu telefon numarası zaten katılımcı listesinde."
+        "duplicatePhoneInRoster": "Bu telefon numarası zaten katılımcı listesinde.",
+        "themeUnavailable": "Bu oyunun teması kullanılamıyor. Organizatörünüzle iletişime geçin."
       }
     },
     "quizz": {
@@ -118,7 +125,8 @@
       },
       "extensions": {
         "fileTooLarge": "Tệp vượt quá giới hạn 5 MB.",
-        "duplicatePhoneInRoster": "Số điện thoại này đã có trong danh sách người tham gia."
+        "duplicatePhoneInRoster": "Số điện thoại này đã có trong danh sách người tham gia.",
+        "themeUnavailable": "Giao diện của trò chơi này không khả dụng. Hãy liên hệ người tổ chức."
       }
     },
     "quizz": {
@@ -134,7 +142,8 @@
       },
       "extensions": {
         "fileTooLarge": "הקובץ חורג מהמגבלה של 5 MB.",
-        "duplicatePhoneInRoster": "המספר כבר רשום."
+        "duplicatePhoneInRoster": "המספר כבר רשום.",
+        "themeUnavailable": "ערכת הנושא של המשחק אינה זמינה. פנו למארגן."
       }
     },
     "quizz": {
