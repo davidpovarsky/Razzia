@@ -273,6 +273,7 @@ export interface TadazzV4LivePlayback {
 }
 
 export interface TadazzV4StageProps {
+  direction?: "ltr" | "rtl"
   themeSlot?: ShowThemeSlotId
   initialScene?: TadazzV4Scene
   initialData?: TadazzV4Data

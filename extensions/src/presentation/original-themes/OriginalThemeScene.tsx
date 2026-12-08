@@ -568,7 +568,8 @@ function Status({
       <div
         className={[
           "og-status",
-          (approved || scene === "survey-results") && "og-status-announcement",
+          (approved || scene === "survey-results" || scene === "question") &&
+            "og-status-announcement",
         ]
           .filter(Boolean)
           .join(" ")}
