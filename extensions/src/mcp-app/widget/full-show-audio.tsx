@@ -38,7 +38,11 @@ export function FullShowAudioV3({
     sceneKind: phase,
     openingActive: phase === "opening",
     scenePreset:
-      value.content.kind === "scene" ? value.content.scene.preset : undefined,
+      value.content.kind === "scene"
+        ? value.content.scene.preset
+        : value.content.kind === "runtime"
+          ? value.content.snapshot.scene?.preset
+          : undefined,
   })
   const cues: Partial<Record<string, CueId>> = {
     opening: "start",
@@ -91,14 +95,21 @@ export function FullShowAudioV3({
         paused={paused}
         initiallyPaused
         stageOwnsReveal={
+          value.content.kind === "runtime" ||
           value.theme.rendererId === "tadazz-classic-stage" ||
           (value.theme.rendererId === "tadazz-original-stage" &&
             isOriginalThemeId(value.theme.id))
         }
         hasCompetingMedia={
-          value.content.kind === "scene" &&
-          (value.content.scene.mediaType === "audio" ||
-            value.content.scene.mediaType === "video")
+          value.content.kind === "runtime"
+            ? value.content.media.some(
+                (media) =>
+                  (media.kind === "question" || media.kind === "scene") &&
+                  (media.type === "audio" || media.type === "video"),
+              )
+            : value.content.kind === "scene" &&
+              (value.content.scene.mediaType === "audio" ||
+                value.content.scene.mediaType === "video")
         }
         onPlaybackStarted={() => setPlaying(true)}
         onEnded={() => setPlaying(false)}

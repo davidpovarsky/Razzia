@@ -1,3 +1,5 @@
+import { FullShowRuntimeStageV3 } from "./full-show-runtime.tsx"
+import { hashJson } from "../contracts/canonical.ts"
 import { FullShowAudioV3 } from "./full-show-audio.tsx"
 import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react"
 import { I18nextProvider } from "react-i18next"
@@ -7,7 +9,10 @@ import {
   type FullShowFrameV3,
 } from "../contracts/full-show-frame.ts"
 import { resolveShowTheme } from "../../core/show-themes/resolve.ts"
-import { showThemeRegistry } from "../../core/show-themes/registry.ts"
+import {
+  showThemeRegistry,
+  createShowThemeRegistry,
+} from "../../core/show-themes/registry.ts"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families.ts"
 import { sceneConfigSchema } from "../../core/studio-timeline-schema.ts"
 import {
@@ -39,13 +44,22 @@ function resolved(input: FullShowFrameV3) {
   const expected = builtDefinitions.find(
     (d) => d.id === input.theme.id && d.version === input.theme.version,
   )
-  const definition = showThemeRegistry.get(input.theme.id, input.theme.version)
+  const supplied = input.theme.definition
+  const bundled = showThemeRegistry.get(input.theme.id, input.theme.version)
+  if (supplied && bundled && hashJson(bundled) !== input.theme.definitionSha256)
+    throw new Error("full-show:bundled-definition-mismatch")
+  const registry =
+    supplied && !bundled
+      ? createShowThemeRegistry([supplied])
+      : showThemeRegistry
+  const definition = registry.get(input.theme.id, input.theme.version)
 
   if (
-    !expected ||
+    (!supplied &&
+      (!expected ||
+        expected.definitionSha256 !== input.theme.definitionSha256 ||
+        expected.rendererId !== input.theme.rendererId)) ||
     !definition ||
-    expected.definitionSha256 !== input.theme.definitionSha256 ||
-    expected.rendererId !== input.theme.rendererId ||
     definition.rendererId !== input.theme.rendererId
   ) {
     throw new Error("full-show:unbuilt-theme")
@@ -61,6 +75,7 @@ function resolved(input: FullShowFrameV3) {
     }
   }
   const theme = resolveShowTheme({
+    registry,
     role: input.inventory.context.role,
     selection: {
       id: input.theme.id,
@@ -263,10 +278,14 @@ export function FullShowNativeStageV3({
     const backdrop = input.presentation.background
     const url =
       backdrop?.url ??
-      themeAdapterAsset(
-        theme,
-        input.content.kind === "question" ? "questionBackdrop" : "showBackdrop",
-      )
+      (input.content.kind === "runtime"
+        ? undefined
+        : themeAdapterAsset(
+            theme,
+            input.content.kind === "question"
+              ? "questionBackdrop"
+              : "showBackdrop",
+          ))
 
     return {
       backgroundColor: theme.definition.tokens.background,
@@ -302,7 +321,19 @@ export function FullShowNativeStageV3({
             overflow: "hidden",
           }}
         >
-          {content.kind === "question" ? (
+          {content.kind === "runtime" ? (
+            <FullShowRuntimeStageV3
+              key={`${input.inventory.draftId}:${input.inventory.revision}:${input.theme.id}:${input.theme.definitionSha256}:${content.snapshot.questionId}:${playback.audioEpoch}`}
+              input={input}
+              playback={playback}
+              onQuestionPresented={onQuestionPresented}
+              onUnavailable={onUnavailable}
+              soundEnabled={soundEnabled}
+              controlsTarget={demoControlsTarget}
+              onReveal={onDemoReveal}
+              labels={demoLabels}
+            />
+          ) : content.kind === "question" ? (
             <FullShowDemoQuestionV3
               key={`${input.inventory.draftId}:${input.inventory.revision}:${content.frame.question.id}:${playback.audioEpoch}`}
               input={input}
