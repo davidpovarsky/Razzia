@@ -36,7 +36,7 @@ evidence = ROOT / "docs/extensions/plans/original-themes-20261122" / run
 evidence.mkdir(parents=True, exist_ok=False)
 config = {"sha": sha, "sourceRun": args.source_run, "manifest": source["files"], "run": run, "qaFiles": qa_files}
 (evidence / "input-manifest.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf8")
-SSH = ["ssh", "-i", str(pathlib.Path.home() / ".ssh/tadazz_oracle_2026"), "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "ubuntu@132.145.25.168"]
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod"]
 remote = r'''
 import pathlib,json,hashlib,subprocess,time,atexit,stat
 c=CONFIG

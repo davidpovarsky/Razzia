@@ -187,7 +187,7 @@ finally:
     subprocess.run(["docker","stop","--time","10",container],capture_output=True,check=True)
 '''
 remote = REMOTE.replace("c=CONFIG", "c=" + repr(config))
-result = subprocess.run(["ssh", "-i", str(pathlib.Path.home()/".ssh/tadazz_oracle_2026"), "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "ubuntu@132.145.25.168", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=1860)
+result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=1860)
 (evidence / "controller.stdout.log").write_text(result.stdout, encoding="utf8", newline="\n")
 (evidence / "controller.stderr.log").write_text(result.stderr, encoding="utf8", newline="\n")
 if result.returncode:

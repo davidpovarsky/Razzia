@@ -15,9 +15,7 @@ import tempfile
 import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-SSH = ["ssh", "-i", str(pathlib.Path.home() / ".ssh/tadazz_oracle_2026"),
-       "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
-       "-o", "ConnectTimeout=10", "ubuntu@132.145.25.168"]
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod"]
 CONTAINER = "tadazz-phase2-20261116"
 SHA = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 SUITE = sys.argv[1] if len(sys.argv) > 1 else "recovery"

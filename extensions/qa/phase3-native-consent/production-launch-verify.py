@@ -111,7 +111,7 @@ assert web_after==web_before, 'Built site changed during isolated launch qualifi
 widget_receipt={'manifestSha256':widget_manifest_sha,'htmlSha256':widget_manifest['sha256'],'htmlBytes':len(widget_html),'rendererBuildId':widget_manifest['rendererBuildId'],'publicAssetCount':len(widget_manifest['publicAssets']),'physicalSourceCount':len(widget_manifest['physicalSources']),'readOnlyMountsVerified':True,'hashesUnchanged':True}
 print(json.dumps({'sha':c['sha'],'sourceFileCount':len(before),'allSourceHashesVerifiedBeforeAfter':before==after==c['manifest'],'runnerImage':image,'network':'none','artifact':artifact,'widgetArtifact':widget_receipt,'webArtifacts':web_before,'webArtifactsUnchanged':web_after==web_before,'artifactHashUnchanged':True,'command':argv,'exit':result.returncode,'seconds':round(time.time()-started,3),'stdout':result.stdout,'stderr':result.stderr,'productionChanged':False,'customerDataAccessed':False,'privateHostInstalled':False},indent=2))
 '''
-result = subprocess.run(["ssh","-i",str(pathlib.Path.home()/".ssh/tadazz_oracle_2026"),"-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","ubuntu@132.145.25.168","sudo -n python3 -"],input=REMOTE.replace("c=CONFIG","c="+repr(config)),capture_output=True,text=True,encoding="utf8",timeout=145)
+result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"],input=REMOTE.replace("c=CONFIG","c="+repr(config)),capture_output=True,text=True,encoding="utf8",timeout=145)
 (evidence/"controller.stdout.log").write_text(result.stdout,encoding="utf8",newline="\n")
 (evidence/"controller.stderr.log").write_text(result.stderr,encoding="utf8",newline="\n")
 if result.returncode:
