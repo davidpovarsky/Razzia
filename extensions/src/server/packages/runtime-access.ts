@@ -39,10 +39,51 @@ export function issueRuntimeAccess(
   return `${payload}.${createHmac("sha256", secret).update(payload).digest("base64url")}`
 }
 
+/** The MCP bridge gets only the same selected compiled theme, with explicitly bound ancestors. */
+export function issueMcpRuntimeAccess(
+  store: PackageStore,
+  p: ThemePrincipal,
+  upload: string,
+  secret: string,
+  themeId: string,
+  ancestors: readonly string[],
+) {
+  if (
+    !ancestors.length ||
+    ancestors.length > 4 ||
+    ancestors.some((value) => {
+      try {
+        const u = new URL(value)
+
+        return (
+          u.protocol !== "https:" || u.origin !== value || value.includes("*")
+        )
+      } catch {
+        return true
+      }
+    })
+  ) {
+    throw new PackageError("PACKAGE_CAPABILITY", 403)
+  }
+
+  const ordinary = issueRuntimeAccess(store, p, upload, secret, themeId)
+  const claim = JSON.parse(
+    Buffer.from(ordinary.split(".")[0], "base64url").toString("utf8"),
+  ) as Record<string, unknown>
+  const payload = Buffer.from(
+    JSON.stringify({ ...claim, scope: "mcp-theme", ancestors }),
+  ).toString("base64url")
+
+  return `${payload}.${createHmac("sha256", secret)
+    .update(payload)
+    .digest("base64url")}`
+}
+
 export function readRuntimeAccess(
   store: PackageStore,
   token: string,
   secret: string,
+  allowedMcpAncestors?: readonly string[],
 ) {
   if (token.length > 2000) {
     throw new PackageError("PACKAGE_CAPABILITY", 403)
@@ -69,6 +110,7 @@ export function readRuntimeAccess(
     source: string
     build: string
     scope?: unknown
+    ancestors?: unknown
     theme?: string
     exp: number
   }
@@ -81,10 +123,15 @@ export function readRuntimeAccess(
     !Number.isFinite(claim.exp) ||
     (claim.scope !== undefined &&
       claim.scope !== "package-preview" &&
-      claim.scope !== "theme") ||
-    (claim.scope === "theme"
+      claim.scope !== "theme" &&
+      claim.scope !== "mcp-theme") ||
+    (claim.scope === "theme" || claim.scope === "mcp-theme"
       ? typeof claim.theme !== "string" || claim.theme.length === 0
       : claim.theme !== undefined) ||
+    (claim.scope === "mcp-theme"
+      ? !allowedMcpAncestors ||
+        JSON.stringify(claim.ancestors) !== JSON.stringify(allowedMcpAncestors)
+      : claim.ancestors !== undefined) ||
     claim.exp < Date.now() ||
     claim.exp > Date.now() + 300_000 ||
     row.source !== claim.source ||
@@ -115,7 +162,7 @@ export function readRuntimeAccess(
     bundles.set(key, bundle)
   }
 
-  if (claim.scope === "theme") {
+  if (claim.scope === "theme" || claim.scope === "mcp-theme") {
     const themeId = claim.theme!
     const theme = Object.hasOwn(bundle, themeId) ? bundle[themeId] : undefined
 
@@ -126,7 +173,14 @@ export function readRuntimeAccess(
     // Keep the complete compiled entry and embedded dependencies of the selected
     // theme. Neither sibling theme entries nor package-preview authority travel
     // with a public render capability.
-    return { row, bundle: { [themeId]: theme }, scope: "theme" as const }
+    return {
+      row,
+      bundle: { [themeId]: theme },
+      scope: "theme" as const,
+      ...(claim.scope === "mcp-theme"
+        ? { ancestors: [...allowedMcpAncestors!] }
+        : {}),
+    }
   }
 
   // Pre-upgrade signed preview tickets expire within five minutes. Preserve
@@ -134,11 +188,33 @@ export function readRuntimeAccess(
   return { row, bundle, scope: "package-preview" as const }
 }
 
-export function sandboxDocument(js: string, css: string, parentOrigin: string) {
+export function sandboxDocument(
+  js: string,
+  css: string,
+  parentOrigin: string,
+  ancestors?: readonly string[],
+) {
+  if (
+    ancestors?.some((value) => {
+      try {
+        const u = new URL(value)
+
+        return (
+          u.protocol !== "https:" || u.origin !== value || value.includes("*")
+        )
+      } catch {
+        return true
+      }
+    })
+  ) {
+    throw new PackageError("PACKAGE_CAPABILITY", 403)
+  }
+
+  const allowedParents = ancestors?.length ? ancestors.join(" ") : parentOrigin
   const styleNonce = randomBytes(18).toString("base64url")
   const scriptHash = `sha256-${Buffer.from(packageSha(js), "hex").toString("base64")}`
   const styleHash = `sha256-${Buffer.from(packageSha(css), "hex").toString("base64")}`
-  const csp = `default-src 'none'; script-src '${scriptHash}'; style-src '${styleHash}' 'nonce-${styleNonce}'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${parentOrigin}; sandbox allow-scripts`
+  const csp = `default-src 'none'; script-src '${scriptHash}'; style-src '${styleHash}' 'nonce-${styleNonce}'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${allowedParents}; sandbox allow-scripts`
 
   // Esbuild output uses escaped <; style closing tags are rejected by the builder.
   return {

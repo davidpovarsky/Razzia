@@ -1,51 +1,13 @@
+import { packageDecorationKey } from "./media-descriptors"
 import type { ReactNode } from "react"
 import type { QuestionDecoration } from "../../core/card-appearance"
-import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import type { ResolvedShowTheme } from "../../core/show-themes/resolve"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
 import { NativeQuestionMedia } from "../tadazz-show/native-question-media"
 import { QuestionUnderline } from "../question-underline"
 import { LottiePlayer } from "../lottie-player"
 
-export function packageDecorationKey(scene: ShowScene): string {
-  return (
-    ("question" in scene ? scene.question.key : scene.key).slice(0, 970) +
-    ":question-decoration"
-  )
-}
-
-/** Every descriptor names an already admitted native source; no URL comes from the frame. */
-export function packageMediaSlots(input: {
-  theme: ResolvedShowTheme
-  scene: ShowScene
-  questionDecoration?: QuestionDecoration
-}): NonNullable<RuntimeSnapshot["mediaSlots"]> {
-  const slots: NonNullable<RuntimeSnapshot["mediaSlots"]> = []
-  const { theme, scene, questionDecoration } = input
-  if (
-    (scene.kind === "question" || scene.kind === "voting") &&
-    questionDecoration?.enabled &&
-    questionDecoration.preset === "lottie" &&
-    questionDecoration.lottieUrl
-  ) {
-    slots.push({
-      key: packageDecorationKey(scene),
-      type: "lottie",
-      fit: "contain",
-    })
-  }
-  for (const asset of theme.definition.assets) {
-    // Audio follows the platform's event mixer; picture/video/Lottie surfaces use native layers.
-    if (asset.kind !== "audio")
-      slots.push({
-        key: "theme-media:" + asset.id,
-        assetId: asset.id,
-        type: asset.kind,
-        fit: "contain",
-      })
-  }
-  return slots
-}
+export { packageDecorationKey, packageMediaSlots } from "./media-descriptors"
 
 export function packageMediaLayers(input: {
   theme: ResolvedShowTheme
@@ -56,6 +18,7 @@ export function packageMediaLayers(input: {
 }): Record<string, ReactNode> {
   const { theme, scene, questionDecoration, paused, elapsedMs } = input
   const layers: Record<string, ReactNode> = {}
+
   if (
     (scene.kind === "question" || scene.kind === "voting") &&
     questionDecoration?.enabled &&
@@ -72,9 +35,13 @@ export function packageMediaLayers(input: {
       />
     )
   }
+
   for (const asset of theme.definition.assets) {
-    if (asset.kind === "audio") continue
-    const key = "theme-media:" + asset.id
+    if (asset.kind === "audio") {
+      continue
+    }
+
+    const key = `theme-media:${asset.id}`
     layers[key] =
       asset.kind === "lottie" ? (
         <LottiePlayer
@@ -95,5 +62,6 @@ export function packageMediaLayers(input: {
         />
       )
   }
+
   return layers
 }

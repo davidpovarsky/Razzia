@@ -8,8 +8,11 @@ import type { StageQuestion } from "../tadazz-show/TadazzStage"
 
 /** Authored content goes through the same public scene projection as live play. */
 export function packagePreviewScene(
-  frame: ApplicationPreviewFrame,
-  chapter: AuthoredPreviewChapter,
+  frame: Pick<
+    ApplicationPreviewFrame,
+    "stagePhase" | "clock" | "role" | "locale"
+  > & { show: Pick<ApplicationPreviewFrame["show"], "cards"> },
+  chapter: Pick<AuthoredPreviewChapter, "cardIndex" | "phase">,
   input: {
     activeSceneData?: ActiveSceneData | null
     questionPosition?: { number: number; total: number }
@@ -94,6 +97,7 @@ export function packagePreviewScene(
     return {
       kind: "results",
       key: card.key,
+      ...(card.note ? { note: card.note } : {}),
       question,
       questionType: card.questionType,
       questionMediaType: card.media?.type,

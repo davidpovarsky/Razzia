@@ -1,3 +1,4 @@
+import { mcpPreviewAncestors } from "../src/server/packages/mcp-preview-access"
 /* oxlint-disable no-await-in-loop -- Startup waits for only this isolated store, with a fixed timeout. */
 /** Dedicated cookie-free origin; no auth/game/private API is mounted here. */
 import { Hono } from "hono"
@@ -57,12 +58,15 @@ app.use("*", async (c, next) => {
 })
 app.get("/render", (c) => {
   try {
-    const { bundle } = readRuntimeAccess(
+    const access = readRuntimeAccess(
       store,
       c.req.query("ticket") ?? "",
       secret,
+      new URL(parentOrigin).protocol === "https:"
+        ? mcpPreviewAncestors(new URL(parentOrigin).origin)
+        : undefined,
     )
-    const theme = bundle[c.req.query("theme") ?? ""]
+    const theme = access.bundle[c.req.query("theme") ?? ""]
 
     if (!theme) {
       return c.body(null, 404)
@@ -72,6 +76,7 @@ app.get("/render", (c) => {
       theme.js,
       theme.css,
       new URL(parentOrigin).origin,
+      "ancestors" in access ? access.ancestors : undefined,
     )
     c.header("Content-Security-Policy", doc.csp)
 

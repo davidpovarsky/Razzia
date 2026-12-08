@@ -1,4 +1,4 @@
-import { packageDecorationKey } from "./media-slots"
+import { packageDecorationKey } from "./media-descriptors"
 import {
   runtimeEstimationSchema,
   runtimePresentationSchema,
@@ -90,6 +90,10 @@ export function packageRuntimePhase(
 ): RuntimeSnapshot["phase"] {
   if ((scene.kind === "wait" || scene.kind === "voting") && voteLocked) {
     return "voteLocked"
+  }
+
+  if (scene.kind === "voting" && scene.answersOnly) {
+    return "answerCards"
   }
 
   switch (scene.kind) {
@@ -298,6 +302,7 @@ export function projectPackageScene(
       ? runtimeEstimationSchema.safeParse(
           (() => {
             const value = scene.options as Record<string, unknown> | undefined
+
             return (
               value && {
                 min: value.min,
@@ -390,6 +395,7 @@ export function projectPackageScene(
     : undefined
 
   const publicScenes = projectPublicSceneData(scene, images, input.lobby)
+
   return {
     ...publicScenes,
     ...(questionType ? { questionType } : {}),
@@ -506,6 +512,7 @@ export function packageSceneMedia(scene: ShowScene): RuntimeSnapshot["media"] {
     interlude?.url ??
     (descriptor?.overlayAnimations?.length ? "overlays" : undefined),
   )
+
   if (
     !present ||
     !type ||
@@ -513,8 +520,9 @@ export function packageSceneMedia(scene: ShowScene): RuntimeSnapshot["media"] {
   ) {
     return undefined
   }
+
   return {
-    key: scene.key.slice(0, 990) + ":media",
+    key: `${scene.key.slice(0, 990)}:media`,
     type: type as NonNullable<RuntimeSnapshot["media"]>["type"],
     fit: descriptor?.mediaFit ?? "contain",
   }
@@ -542,9 +550,13 @@ export function projectPackagePresentation(input: {
       (assetId
         ? theme.definition.assets.find((asset) => asset.id === assetId)?.url
         : undefined)
+
     if (url && images[url]) {
       admittedImages[url] = images[url]
-      if (assetId) admittedImages[assetId] = images[url]
+
+      if (assetId) {
+        admittedImages[assetId] = images[url]
+      }
     }
   }
   for (const value of Object.values(theme.elements ?? {})) {
@@ -559,11 +571,13 @@ export function projectPackagePresentation(input: {
     activeSlot.overlayAssetId,
   ]) {
     const asset = theme.definition.assets.find((item) => item.id === id)
+
     if (asset?.kind === "image" && images[asset.url]) {
       admittedImages[asset.id] = images[asset.url]
       admittedImages[asset.url] = images[asset.url]
     }
   }
+
   return runtimePresentationSchema.parse({
     background: input.background
       ? {
@@ -663,6 +677,7 @@ function projectPublicSceneData(
       : {}),
     ...(value.imageTreatment ? { imageTreatment: value.imageTreatment } : {}),
   })
+
   if (data?.interimResults) {
     const interim = data.interimResults
     result.interimResults = {
@@ -674,8 +689,11 @@ function projectPublicSceneData(
       ...(interim.isTie === undefined ? {} : { isTie: interim.isTie }),
     }
   }
-  if (data?.leaderboard?.revealFromRank)
+
+  if (data?.leaderboard?.revealFromRank) {
     result.leaderboardRevealFromRank = data.leaderboard.revealFromRank
+  }
+
   if (recap) {
     result.answerRecap = {
       title: recap.title,
@@ -701,18 +719,20 @@ function projectPublicSceneData(
         ...(item.questionImageUrl && images[item.questionImageUrl]
           ? { questionImageUrl: images[item.questionImageUrl] }
           : {}),
-        winningOptions: item.winningOptions.map((item) => option(item, true)),
+        winningOptions: item.winningOptions.map((entry) => option(entry, true)),
         ...(item.correctOptions
           ? {
-              correctOptions: item.correctOptions.map((item) =>
-                option(item, true),
+              correctOptions: item.correctOptions.map((entry) =>
+                option(entry, true),
               ),
             }
           : {}),
       })),
     }
   }
+
   const full = data?.fullShow
+
   if (full) {
     const artwork = (item: {
       title: string
@@ -756,6 +776,7 @@ function projectPublicSceneData(
       groupPage: full.groupPage,
     }
   }
+
   if (scene.kind === "lobby" && lobby) {
     result.lobby = {
       joinMode: lobby.joinMode,
@@ -772,14 +793,19 @@ function projectPublicSceneData(
         : {}),
     }
   }
+
   return result
 }
 
 /** All public picture-bearing scene data uses the same admitted asset pipeline. */
 export function packageSceneImageUrls(scene: ShowScene): string[] {
-  if (scene.kind !== "scene") return []
+  if (scene.kind !== "scene") {
+    return []
+  }
+
   const data = scene.activeSceneData
   const full = data?.fullShow
+
   return [
     ...new Set(
       [

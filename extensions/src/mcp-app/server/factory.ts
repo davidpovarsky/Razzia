@@ -205,7 +205,14 @@ function registeredServer(
       FULL_SHOW_RESOURCE_V3,
       {
         mimeType: RESOURCE_MIME_TYPE,
-        _meta: { ui: { csp: fullShowResource.csp } },
+        _meta: {
+          ui: {
+            csp: fullShowResource.csp,
+            ...(fullShowResource.domain
+              ? { domain: fullShowResource.domain }
+              : {}),
+          },
+        },
       },
       () =>
         Promise.resolve({
@@ -214,7 +221,14 @@ function registeredServer(
               uri: FULL_SHOW_RESOURCE_V3,
               mimeType: RESOURCE_MIME_TYPE,
               text: fullShowResource.read(),
-              _meta: { ui: { csp: fullShowResource.csp } },
+              _meta: {
+                ui: {
+                  csp: fullShowResource.csp,
+                  ...(fullShowResource.domain
+                    ? { domain: fullShowResource.domain }
+                    : {}),
+                },
+              },
             },
           ],
         }),
