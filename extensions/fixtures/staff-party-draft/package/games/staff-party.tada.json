@@ -1,0 +1,965 @@
+{
+  "format": "tada-show",
+  "version": 1,
+  "title": "Out of Office — Staff Party",
+  "note": "UNPUBLISHED TEMPLATE DRAFT — REQUIRES CREATOR CUSTOMIZATION. This is the recovered 34-question Staff workbook, with its original question order, wording, answer choices, types, correct answers and timers. Questions 7–24 contain unverified school-specific placeholders. Follow each question's customization note before hosting. Questions 17, 19, 21 and 24 also need approved creator-supplied media; none is invented or substituted. The source has 9 quiz questions and 25 surveys, including the 18 temporary school-specific surveys. This draft is not an accepted ready-made game and is not registered in the public catalogue. The recovered sample does not establish the latest filled Englander customer question bank.",
+  "posterUrl": "../shared/staff-party-cover.png",
+  "baseGameMode": "quiz",
+  "cards": [
+    {
+      "key": "staff-q01",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "If the staffroom could have one upgrade, what would get your vote?",
+      "category": "Staffroom survey",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "A proper coffee machine",
+          "display": "text"
+        },
+        {
+          "text": "A massage chair",
+          "display": "text"
+        },
+        {
+          "text": "An endless snack cupboard",
+          "display": "text"
+        },
+        {
+          "text": "A five-minute silence button",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    },
+    {
+      "key": "staff-q02",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which phrase do you hear most often during a school day?",
+      "category": "Staffroom survey",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "“Where’s my pen?”",
+          "display": "text"
+        },
+        {
+          "text": "“Can I be excused?”",
+          "display": "text"
+        },
+        {
+          "text": "“Is it lunchtime yet?”",
+          "display": "text"
+        },
+        {
+          "text": "“What are we doing today?”",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    },
+    {
+      "key": "staff-q03",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What is the most satisfying moment of a school day?",
+      "category": "Staffroom survey",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "The first cup of tea",
+          "display": "text"
+        },
+        {
+          "text": "When everyone is listening",
+          "display": "text"
+        },
+        {
+          "text": "When the photocopier works",
+          "display": "text"
+        },
+        {
+          "text": "When the final bell rings",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    },
+    {
+      "key": "staff-q04",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "If you found an unexpected free period, what would you do first?",
+      "category": "Staffroom survey",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "Catch up on work",
+          "display": "text"
+        },
+        {
+          "text": "Make a hot drink",
+          "display": "text"
+        },
+        {
+          "text": "Have a chat with a colleague",
+          "display": "text"
+        },
+        {
+          "text": "Enjoy the peace and quiet",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    },
+    {
+      "key": "staff-q05",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which item is most likely to mysteriously disappear at school?",
+      "category": "Staffroom survey",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "A whiteboard pen",
+          "display": "text"
+        },
+        {
+          "text": "A pair of scissors",
+          "display": "text"
+        },
+        {
+          "text": "A glue stick",
+          "display": "text"
+        },
+        {
+          "text": "The last biscuit",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    },
+    {
+      "key": "staff-q06",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which staff superpower would you choose?",
+      "category": "Staffroom survey",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "Instantly mark every book",
+          "display": "text"
+        },
+        {
+          "text": "Make any printer work",
+          "display": "text"
+        },
+        {
+          "text": "Remember every name",
+          "display": "text"
+        },
+        {
+          "text": "Get a class quiet in one second",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    },
+    {
+      "key": "staff-q07",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "In which year did our school first open?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Year 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Year 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Year 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Year 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 8 (question 7). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q08",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many members of staff work at our school this year?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 9 (question 8). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q09",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many classrooms are there in our school?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 10 (question 9). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q10",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many steps are there in our school building altogether?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 11 (question 10). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q11",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many pupils are enrolled in our school this year?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 12 (question 11). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q12",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many doors open onto the main corridor?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 13 (question 12). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q13",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many windows are there in the school hall?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 14 (question 13). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q14",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which of these school traditions has been running the longest?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Tradition 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Tradition 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Tradition 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Tradition 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 15 (question 14). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q15",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What was the original name of our school, or its first building?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 16 (question 15). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q16",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which member of staff has worked at our school the longest?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 17 (question 16). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q17",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Where in the school was this close-up photograph taken?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Location 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Location 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Location 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Location 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 18 (question 17). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers. Add the approved close-up school photograph through the Tadazz editor. No image is supplied in the source workbook."
+    },
+    {
+      "key": "staff-q18",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How many years have the current staff members worked at our school in total?",
+      "category": "How well do you know our school?",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Number 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Number 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 19 (question 18). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q19",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Whose childhood photograph is this?",
+      "category": "Guess the staff member",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 20 (question 19). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers. Add the approved childhood photograph through the Tadazz editor. No image is supplied in the source workbook."
+    },
+    {
+      "key": "staff-q20",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which member of staff has this hidden talent: [talent]?",
+      "category": "Guess the staff member",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 21 (question 20). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q21",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who wrote this handwritten message on the board?",
+      "category": "Guess the staff member",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 22 (question 21). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers. Add the approved handwriting image through the Tadazz editor. No image is supplied in the source workbook."
+    },
+    {
+      "key": "staff-q22",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which member of staff wanted to be a [job] when they were younger?",
+      "category": "Guess the staff member",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 23 (question 22). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q23",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who is known for saying, “[catchphrase]”?",
+      "category": "Guess the staff member",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 24 (question 23). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers."
+    },
+    {
+      "key": "staff-q24",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Whose desk or collection of school supplies is pictured here?",
+      "category": "Guess the staff member",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "[Name 1]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 2]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 3]",
+          "display": "text"
+        },
+        {
+          "text": "[Name 4]",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [],
+      "note": "REQUIRES CREATOR CUSTOMIZATION. Source: Questions row 25 (question 24). Replace every bracketed example with verified school-specific information. The source intentionally leaves this question as a survey without a correct answer. Before hosting, confirm the real answer with the creator, set the correct answer and change the type to quiz. Do not guess names, dates, counts, locations, talents or answers. Add the approved desk or school-supplies photograph through the Tadazz editor. No image is supplied in the source workbook."
+    },
+    {
+      "key": "staff-q25",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "Which of these words comes from the names of the first two Greek letters?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "Alphabet",
+          "display": "text"
+        },
+        {
+          "text": "Grammar",
+          "display": "text"
+        },
+        {
+          "text": "Dictionary",
+          "display": "text"
+        },
+        {
+          "text": "Vocabulary",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        1
+      ]
+    },
+    {
+      "key": "staff-q26",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "A teacher has 6 packs of 12 pencils and gives away 19. How many are left?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "43",
+          "display": "text"
+        },
+        {
+          "text": "53",
+          "display": "text"
+        },
+        {
+          "text": "61",
+          "display": "text"
+        },
+        {
+          "text": "63",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        2
+      ]
+    },
+    {
+      "key": "staff-q27",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "A lesson starts at 10:35 and lasts 50 minutes. When does it finish?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "11:15",
+          "display": "text"
+        },
+        {
+          "text": "11:20",
+          "display": "text"
+        },
+        {
+          "text": "11:35",
+          "display": "text"
+        },
+        {
+          "text": "11:25",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        4
+      ]
+    },
+    {
+      "key": "staff-q28",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "What is the name of the punctuation mark made up of three dots?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "A semicolon",
+          "display": "text"
+        },
+        {
+          "text": "An ellipsis",
+          "display": "text"
+        },
+        {
+          "text": "An apostrophe",
+          "display": "text"
+        },
+        {
+          "text": "A colon",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        2
+      ]
+    },
+    {
+      "key": "staff-q29",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "Which of these numbers is the sum of the interior angles of a hexagon?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "360°",
+          "display": "text"
+        },
+        {
+          "text": "540°",
+          "display": "text"
+        },
+        {
+          "text": "720°",
+          "display": "text"
+        },
+        {
+          "text": "900°",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        3
+      ]
+    },
+    {
+      "key": "staff-q30",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "What is the main material in the core of an ordinary pencil?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "Charcoal",
+          "display": "text"
+        },
+        {
+          "text": "Lead",
+          "display": "text"
+        },
+        {
+          "text": "Graphite",
+          "display": "text"
+        },
+        {
+          "text": "Carbon fibre",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        3
+      ]
+    },
+    {
+      "key": "staff-q31",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "What comes next in the sequence: 2, 6, 12, 20, 30, …?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "36",
+          "display": "text"
+        },
+        {
+          "text": "40",
+          "display": "text"
+        },
+        {
+          "text": "42",
+          "display": "text"
+        },
+        {
+          "text": "44",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        3
+      ]
+    },
+    {
+      "key": "staff-q32",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "If five teachers each shake hands with every other teacher once, how many handshakes occur?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "5",
+          "display": "text"
+        },
+        {
+          "text": "10",
+          "display": "text"
+        },
+        {
+          "text": "15",
+          "display": "text"
+        },
+        {
+          "text": "20",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        2
+      ]
+    },
+    {
+      "key": "staff-q33",
+      "kind": "quiz",
+      "questionType": "single",
+      "question": "A school clock gains five minutes every hour. If it is set correctly at 9 am, what time will it show at noon?",
+      "category": "General knowledge and puzzles",
+      "timeSeconds": 25,
+      "answers": [
+        {
+          "text": "12:05",
+          "display": "text"
+        },
+        {
+          "text": "12:10",
+          "display": "text"
+        },
+        {
+          "text": "12:15",
+          "display": "text"
+        },
+        {
+          "text": "12:20",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": [
+        3
+      ]
+    },
+    {
+      "key": "staff-q34",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which of these would you most like to see at the next staff event?",
+      "category": "Final poll",
+      "timeSeconds": 20,
+      "answers": [
+        {
+          "text": "A quiz night",
+          "display": "text"
+        },
+        {
+          "text": "A team challenge",
+          "display": "text"
+        },
+        {
+          "text": "A meal out",
+          "display": "text"
+        },
+        {
+          "text": "A creative workshop",
+          "display": "text"
+        }
+      ],
+      "correctAnswers": []
+    }
+  ],
+  "settings": []
+}

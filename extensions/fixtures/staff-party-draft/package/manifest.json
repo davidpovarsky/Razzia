@@ -1,0 +1,41 @@
+{
+  "format": "tadazz-package",
+  "formatVersion": 1,
+  "id": "staff-party-customization-draft",
+  "version": "0.1.0",
+  "displayName": "Out of Office — Staff Party (unpublished draft)",
+  "author": "Tadazz Gameshow",
+  "requires": {
+    "packageApi": 1,
+    "runtimeApi": 1
+  },
+  "contents": [
+    {
+      "kind": "game",
+      "id": "staff-party-draft",
+      "path": "games/staff-party.tada.json",
+      "posterPath": "shared/staff-party-cover.png",
+      "demo": false
+    }
+  ],
+  "files": [
+    {
+      "path": "games/staff-party.tada.json",
+      "kind": "descriptor",
+      "bytes": 30584,
+      "sha256": "33baf4bf1d580c903d8d6a47619651664166c2ce66537609b57377af013ec545",
+      "rights": "owner-authorized",
+      "provenance": "Native unpublished draft from the exact recovered 34-question Staff workbook; 18 school-specific questions explicitly require creator customization. Source task 1221279158790975.",
+      "exportable": true
+    },
+    {
+      "path": "shared/staff-party-cover.png",
+      "kind": "image",
+      "bytes": 2541525,
+      "sha256": "eafeed9ed64ca13686759de22bcfe62ba627bc6089618fa1768dfcfc72927c19",
+      "rights": "owner-authorized",
+      "provenance": "Original approved Out of Office Staff Party artwork recovered from the owner saved original; unchanged SHA eafeed9ed64ca13686759de22bcfe62ba627bc6089618fa1768dfcfc72927c19. Source requirement emails 1a25649b23f0694c and 1a25649f378aa6a5; source task 1221279158790975.",
+      "exportable": true
+    }
+  ]
+}
