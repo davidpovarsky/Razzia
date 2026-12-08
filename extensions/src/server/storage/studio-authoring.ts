@@ -31,6 +31,7 @@ import {
   studioGameMutationData,
 } from "../../mcp-app/contracts/studio-authoring"
 import type { AuthoringPolicy } from "../../mcp-app/server/dependencies"
+import { withThemeDefinitions } from "../../mcp-app/server/authoring-policy"
 import {
   applySemanticPatch,
   storedSemanticAdmission,
@@ -570,15 +571,24 @@ export function createStudioNativeAuthoring(
         for (const media of injections.listMedia?.() ?? []) {
           permitted.add(media.url)
         }
-        for (const theme of showThemeRegistry.list()) {
+        const policy = withThemeDefinitions(
+          {
+            ...authoring,
+            allowedPublicAssetUrls: permitted,
+            trustedDefaults: original.show.defaults,
+            semantic: authoring?.semantic ?? {},
+          },
+          injections.getThemeDefinitions?.() ?? [],
+          injections.getInstalledAssets?.() ?? [],
+        )
+        const registry = policy.themeRegistry ?? showThemeRegistry
+        for (const url of policy.allowedPrivateAssetUrls ?? []) {
+          permitted.add(url)
+        }
+        for (const theme of registry.list()) {
           for (const asset of theme.assets) {
             permitted.add(asset.url)
           }
-        }
-        const policy: AuthoringPolicy = {
-          allowedPublicAssetUrls: permitted,
-          trustedDefaults: original.show.defaults,
-          semantic: authoring?.semantic ?? {},
         }
         const patched = applySemanticPatch(
           canonicalJson(original.show),
@@ -597,7 +607,7 @@ export function createStudioNativeAuthoring(
               items: original.extras.timeline,
               posterUrl: original.extras.authoring?.posterUrl,
               next: { ...input.patch.theme, overrides: {} },
-              registry: showThemeRegistry,
+              registry,
             })
 
             if (!plan) {

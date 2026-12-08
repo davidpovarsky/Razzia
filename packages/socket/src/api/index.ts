@@ -1,3 +1,4 @@
+import { installedPackageAssets } from "@razzia/socket/services/package-installation"
 import {
   createExtensionRoutes,
   createNativeCreationPort,
@@ -40,6 +41,7 @@ import { billingRoutes } from "@razzia/socket/api/extensions/billing-routes"
 import { supportRoutes, supportAuthorityRoutes } from "./support-routes"
 import {
   isSavedThemeMediaReferenced,
+  installedThemeDefinitions,
   readInstalledThemeMedia,
 } from "@razzia/socket/services/theme-installation"
 
@@ -51,6 +53,14 @@ const extensionRoutes = createExtensionRoutes(
     saveQuizz,
     deleteQuizz,
     listMedia,
+    getThemeDefinitions: () => {
+      const owner = activeAccount()
+      return owner ? installedThemeDefinitions(owner) : []
+    },
+    getInstalledAssets: () => {
+      const owner = activeAccount()
+      return owner ? installedPackageAssets(owner) : []
+    },
     readPackageContext: (show, assets) => {
       const owner = activeAccount()
 

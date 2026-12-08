@@ -5,6 +5,7 @@ import {
   quizExtrasV2Schema,
   normalizeLegacyStageLook,
   type AnyQuizExtras,
+  type ShowThemeDefinition,
 } from "../../core/index"
 
 import type { UploadedMedia } from "@razzia/common/types/game"
@@ -17,6 +18,11 @@ export interface StorageInjections {
   updateQuizz: (id: string, data: unknown) => { id: string }
   deleteQuizz: (id: string) => void
   listMedia?: () => UploadedMedia[]
+  /** Resolved only inside the trusted active-account scope; never caller input. */
+  getThemeDefinitions?: () => readonly ShowThemeDefinition[]
+  getInstalledAssets?: () => ReadonlyArray<
+    ShowThemeDefinition["assets"][number]
+  >
   /** Trusted owner-bound retained-theme check, shared with native media deletion. */
   isThemeMediaReferenced?: (name: string) => boolean
   /** Physical creation is opt-in at actual native composition; Map stagers omit it. */

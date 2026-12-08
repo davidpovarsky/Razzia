@@ -11,6 +11,8 @@ import {
   deleteQuizz,
 } from "@razzia/socket/services/config"
 import { listMedia } from "@razzia/socket/services/media"
+import { installedPackageAssets } from "@razzia/socket/services/package-installation"
+import { installedThemeDefinitions } from "@razzia/socket/services/theme-installation"
 import { createStudioNativeAuthoring } from "../../server/storage/studio-authoring"
 import { inputs } from "../contracts/tools"
 import type { AuthoringPolicy } from "../server/dependencies"
@@ -22,7 +24,22 @@ export function createNativeStudioGameAuthoring(
   authoring?: AuthoringPolicy,
 ): StudioGamePort {
   const native = createStudioNativeAuthoring(
-    { getPath, getQuizzById, updateQuizz, saveQuizz, deleteQuizz, listMedia },
+    {
+      getPath,
+      getQuizzById,
+      updateQuizz,
+      saveQuizz,
+      deleteQuizz,
+      listMedia,
+      getThemeDefinitions: () => {
+        const owner = activeAccount()
+        return owner ? installedThemeDefinitions(owner) : []
+      },
+      getInstalledAssets: () => {
+        const owner = activeAccount()
+        return owner ? installedPackageAssets(owner) : []
+      },
+    },
     authoring,
   )
 
