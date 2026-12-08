@@ -9,6 +9,7 @@ import type {
 } from "../../core/show-library/primitives"
 import { resolveLiveApplicationComposition } from "../../core/show-library/application-live-composition"
 import { NativeComposition } from "../show-library-preview/application-composition"
+import { FamilyShowTitleProvider } from "../family-mixup/FamilyMixupScene"
 import { applicationCardScopeId } from "../../core/show-library/application-composition-pin"
 
 export function useNativeCompositionResolution(
@@ -87,12 +88,14 @@ export function NativeCompositionBoundary({
     phase,
   )
 
-  if (resolved.kind === "none") {
-    return children
-  }
+  const title =
+    typeof envelope?.extras.applicationCompositionTitle === "string"
+      ? envelope.extras.applicationCompositionTitle
+      : undefined
+  let content = children
 
   if (resolved.kind === "unavailable") {
-    return (
+    content = (
       <div style={{ width: "100%", height: "100%", position: "relative" }}>
         {children}
         <p
@@ -104,21 +107,23 @@ export function NativeCompositionBoundary({
         </p>
       </div>
     )
+  } else if (resolved.kind === "ready") {
+    content = (
+      <NativeComposition
+        template={resolved.template}
+        title={title ?? ""}
+        epoch={envelope?.epoch ?? 0}
+        paused={envelope?.pause?.paused ?? false}
+        reducedMotion={reducedMotion}
+      >
+        {children}
+      </NativeComposition>
+    )
   }
 
+  // Live rooms receive the same authoritative saved title as Studio preview.
+  // Keep the provider present across all composition states without adding DOM.
   return (
-    <NativeComposition
-      template={resolved.template}
-      title={
-        typeof envelope?.extras.applicationCompositionTitle === "string"
-          ? envelope.extras.applicationCompositionTitle
-          : ""
-      }
-      epoch={envelope?.epoch ?? 0}
-      paused={envelope?.pause?.paused ?? false}
-      reducedMotion={reducedMotion}
-    >
-      {children}
-    </NativeComposition>
+    <FamilyShowTitleProvider value={title}>{content}</FamilyShowTitleProvider>
   )
 }
