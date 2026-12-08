@@ -546,7 +546,13 @@ export function PackageStage({
       }),
       mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
       canResolveStoryTie:
-        role === "manager" && !paused && Boolean(onResolveStoryTie),
+        role === "manager" &&
+        phase === "interlude" &&
+        !paused &&
+        scene.kind === "scene" &&
+        Boolean(scene.activeSceneData?.fullShow?.tieCandidates?.length) &&
+        scene.activeSceneData?.fullShow?.tieResolvedIndex == null &&
+        Boolean(onResolveStoryTie),
       locale: i18n.language,
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       serverTime,
