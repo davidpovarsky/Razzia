@@ -1,3 +1,7 @@
+import {
+  normalizePresentationLocale,
+  type PresentationLocaleId,
+} from "../../core/presentation-language"
 import enGame from "../../../../packages/web/src/locales/en/game.json"
 import { result as enResult } from "../../../../packages/web/src/locales/en/manager.json"
 import {
@@ -70,7 +74,7 @@ interface NativeLabels {
   interludes: unknown
 }
 
-const resources: Record<string, NativeLabels> = {
+const resources: Record<PresentationLocaleId, NativeLabels> = {
   en: {
     game: enGame,
     result: enResult,
@@ -169,11 +173,11 @@ function localeFormatters(locale: string) {
 
 /** The same source strings as native controls; no independent translation copy. */
 export function themeControlLabels(locale: string) {
-  const [language] = locale.toLowerCase().split(/[-_]/u)
-  const selected = resources[language] ?? resources.en
+  const language = normalizePresentationLocale(locale) ?? "en"
+  const selected = resources[language]
   const text = (group: keyof NativeLabels, ...path: string[]) =>
     valueAt(selected[group], path) ?? valueAt(resources.en[group], path) ?? ""
-  const { numbers, ordinals } = localeFormatters(locale)
+  const { numbers, ordinals } = localeFormatters(locale.replaceAll("_", "-"))
 
   return {
     time: text("game", "hud", "time"),

@@ -1,4 +1,8 @@
 import { z } from "zod"
+import {
+  PRESENTATION_LOCALES,
+  normalizePresentationLocale,
+} from "../presentation-language"
 import { answerEntrancePresetSchema } from "../answer-entrances"
 import { familyMixupEditableElements } from "./family-mixup-editable-elements"
 import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
@@ -99,17 +103,7 @@ const color = z
   .string()
   .regex(/^#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{4}|[a-fA-F0-9]{6}|[a-fA-F0-9]{8})$/u)
 
-export const SHOW_THEME_LOCALES = [
-  "en",
-  "fr",
-  "de",
-  "es",
-  "it",
-  "ja",
-  "tr",
-  "vi",
-  "he",
-] as const
+export const SHOW_THEME_LOCALES = PRESENTATION_LOCALES
 
 const localizedLabels = z
   .record(
@@ -535,11 +529,10 @@ export function showThemeText(
   language: string,
   fallback: (key: string) => string,
 ): string {
-  const locale = language.split("-")[0] as (typeof SHOW_THEME_LOCALES)[number]
+  const locale = normalizePresentationLocale(language)
 
   return (
-    // oxlint-disable-next-line typescript/no-unnecessary-condition -- Browser locale strings may be outside the supported manifest keys.
-    definition.localizations?.[locale]?.[key] ??
+    (locale ? definition.localizations?.[locale]?.[key] : undefined) ??
     definition.localizations?.en[key] ??
     fallback(key)
   )

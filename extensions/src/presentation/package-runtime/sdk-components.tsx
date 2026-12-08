@@ -16,6 +16,10 @@ import { PlatformButton } from "../platform-controls"
 import type { RuntimeSnapshot } from "../../core/packages/protocol"
 import type { StageAnimationPreset } from "../../core/card-appearance"
 import { themeControlLabels } from "./sdk-labels"
+import {
+  presentationLanguageDirection,
+  presentationLanguageTag,
+} from "../../core/presentation-language"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { elementStyleCss } from "../show-themes/element-style"
 import {
@@ -188,6 +192,8 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
   return (
     <div
       ref={root}
+      lang={presentationLanguageTag(snapshot.locale)}
+      dir={presentationLanguageDirection(snapshot.locale)}
       data-studio-theme-scope={scope}
       onPointerDownCapture={(event) => {
         if (select(event.target, "select")) {
@@ -263,12 +269,12 @@ export function ThemeStage({
   ...props
 }: HTMLAttributes<HTMLDivElement> & { background?: boolean }) {
   const snapshot = useThemeSnapshot()
-  const rtl = /^(he|ar|fa|ur)(-|$)/iu.test(snapshot.locale)
+  const rtl = presentationLanguageDirection(snapshot.locale) === "rtl"
 
   return (
     <div
       {...props}
-      lang={props.lang ?? snapshot.locale}
+      lang={props.lang ?? presentationLanguageTag(snapshot.locale)}
       dir={props.dir ?? (rtl ? "rtl" : "ltr")}
       style={{ position: "relative", isolation: "isolate", ...style }}
       data-tadazz-stage=""
@@ -752,7 +758,7 @@ export function ResultFill({
   }
 
   const percent = Math.max(0, Math.min(100, answer.percent))
-  const rtl = /^(he|ar|fa|ur)(-|$)/iu.test(snapshot.locale)
+  const rtl = presentationLanguageDirection(snapshot.locale) === "rtl"
 
   return (
     <div
