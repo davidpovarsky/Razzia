@@ -462,6 +462,16 @@
     "deleteCardConfirm": "Diese Szenenkarte aus dem Ablauf löschen?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Fragen mischen",
+      "tooltip": "Mischt die Fragen innerhalb jeder Runde. Andere Bildschirme bleiben an ihrem Platz.",
+      "success": "Fragen gemischt",
+      "undo": "Rückgängig",
+      "minimum": "Mindestens zwei unabhängige Fragen im selben Abschnitt sind erforderlich.",
+      "unavailable": "Schließen Sie das Laden oder Prüfen der aktuellen Änderungen ab, bevor Sie die Fragen mischen.",
+      "protected": "Fragen, die mit Medien, Geschichtenfolgen oder festen Themengrenzen verknüpft sind, bleiben an ihrem Platz.",
+      "moreActions": "Weitere Fragenaktionen"
+    },
     "questionImport": {
       "library": "Fragenbibliothek",
       "excel": "Excel importieren",

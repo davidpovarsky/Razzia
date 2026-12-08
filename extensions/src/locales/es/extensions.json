@@ -462,6 +462,16 @@
     "deleteCardConfirm": "¿Eliminar esta tarjeta de escena de la línea de tiempo?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Mezclar preguntas",
+      "tooltip": "Mezcla las preguntas dentro de cada ronda. Las demás pantallas permanecen en su lugar.",
+      "success": "Preguntas mezcladas",
+      "undo": "Deshacer",
+      "minimum": "Se necesitan al menos dos preguntas independientes en la misma sección.",
+      "unavailable": "Termina de cargar o revisar los cambios actuales antes de mezclar las preguntas.",
+      "protected": "Las preguntas vinculadas a contenidos multimedia, secuencias narrativas o límites fijos de tema permanecen en su lugar.",
+      "moreActions": "Más acciones de preguntas"
+    },
     "questionImport": {
       "library": "Biblioteca de preguntas",
       "excel": "Importar Excel",
