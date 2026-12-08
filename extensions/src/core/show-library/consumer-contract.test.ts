@@ -94,6 +94,7 @@ describe("cumulative public library consumer contract", () => {
         read: library.getNativeMotionLibraryPage,
         collections: [
           "stageEntrances",
+          "answerEntrances",
           "questionDecorations",
           "nativeChoreography",
         ],

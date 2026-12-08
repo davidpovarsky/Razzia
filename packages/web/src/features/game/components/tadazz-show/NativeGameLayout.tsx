@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   type CSSProperties,
   type PropsWithChildren,
   type RefCallback,
@@ -12,6 +13,8 @@ import {
 } from "@razzia/extensions/core"
 import {
   ShowThemeScope,
+  useSharedAnswerEntrance,
+  type NativeAnswerEntrancePlayback,
   ShowViewportFrame,
 } from "@razzia/extensions/presentation"
 import type { ViewRole } from "../../contexts/view-role-context"
@@ -96,9 +99,17 @@ export function NativeGameFrame({
 /** Only the game content receives a skin. Controls retain the platform's styles. */
 export function NativeGameSurface({
   children,
-}: PropsWithChildren<{ theme: ResolvedShowTheme }>) {
+  theme,
+  answerEntrancePlayback,
+}: PropsWithChildren<{
+  theme: ResolvedShowTheme
+  answerEntrancePlayback?: NativeAnswerEntrancePlayback
+}>) {
+  const root = useRef<HTMLDivElement>(null)
+  useSharedAnswerEntrance(root, theme.answerEntrance, answerEntrancePlayback)
   return (
     <div
+      ref={root}
       className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden"
       data-testid="native-game-surface"
     >

@@ -149,3 +149,8 @@ export {
   studioPreviewMediaUrls,
   type StudioPreviewAdmission,
 } from "./show-library-preview/studio-preview-admission"
+
+export {
+  useSharedAnswerEntrance,
+  type NativeAnswerEntrancePlayback,
+} from "./use-shared-answer-entrance"
