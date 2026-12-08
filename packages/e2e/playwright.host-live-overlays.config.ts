@@ -16,11 +16,16 @@ const env = {
   WEB_PORT: webPort,
   GAME_SPEED: "1",
   TADAZZ_ACCOUNTS_ENABLED: "false",
+  SOCKET_HOST: "127.0.0.1",
+  TADA_PILOT_SECRET: "host-overlay-loopback-only",
 }
 
 export default defineConfig({
   testDir: "tests",
-  testMatch: "host-live-room-overlays.spec.ts",
+  testMatch: [
+    "host-live-room-overlays.spec.ts",
+    "host-live-room-overlays-phone.spec.ts",
+  ],
   outputDir:
     process.env.HOST_OVERLAY_QA_OUTPUT ?? "test-results/host-live-overlays",
   timeout: 120000,
