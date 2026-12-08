@@ -134,6 +134,7 @@ export type ApplicationPackagePreview = z.infer<
 // receipts, not a synthetic grant to execute all installed code.
 const sequenceRuntimeKey = z.string().refine((value) => {
   const [id, version, ...extra] = value.split("@")
+
   return (
     !extra.length &&
     themeIdSchema.safeParse(id).success &&
@@ -171,24 +172,36 @@ export const applicationThemeSequenceContextSchema = z
         JSON.stringify([r.uploadId, r.revision, r.sourceDigest, r.buildDigest]),
       ),
     )
+
     if (
       assets.size !== value.assets.length ||
       value.assets.reduce((total, asset) => total + asset.bytes, 0) >
         200_000_000 ||
       receipts.size !== value.receipts.length
-    )
+    ) {
       issue("Invalid sequence receipt inventory")
+    }
+
     for (const definition of value.definitions) {
       const key = `${definition.id}@${definition.version}`
-      if (identities.has(key)) issue("Duplicate sequence theme")
+
+      if (identities.has(key)) {
+        issue("Duplicate sequence theme")
+      }
+
       identities.add(key)
+
       if (definition.kind === "sandboxed-react") {
         const pin = definition.runtime
         const url = value.runtimeUrls[key]
         let urlTheme: string | null = null
+
         try {
           urlTheme = url ? new URL(url).searchParams.get("theme") : null
-        } catch {}
+        } catch {
+          /* Report the receipt mismatch below. */
+        }
+
         if (
           !pin ||
           !url ||
@@ -198,21 +211,30 @@ export const applicationThemeSequenceContextSchema = z
               r.sourceDigest === pin.sourceDigest &&
               r.buildDigest === pin.buildDigest,
           )
-        )
+        ) {
           issue("Unbound sequence runtime")
+        }
       }
+
       for (const asset of definition.assets) {
         // Non-package declarative publications may reuse first-party built-in art.
         // Every private URL and every sandbox asset still needs an exact receipt.
-        if (definition.kind !== "sandboxed-react" && !ownedMediaPath(asset.url))
+        if (
+          definition.kind !== "sandboxed-react" &&
+          !ownedMediaPath(asset.url)
+        ) {
           continue
+        }
+
         const admitted = assets.get(asset.url)
+
         if (
           !admitted ||
           admitted.sha256 !== asset.sha256 ||
           admitted.bytes !== asset.bytes
-        )
+        ) {
           issue("Unbound sequence asset")
+        }
       }
     }
     for (const key of Object.keys(value.runtimeUrls)) {
@@ -220,8 +242,9 @@ export const applicationThemeSequenceContextSchema = z
         !value.definitions.some(
           (d) => `${d.id}@${d.version}` === key && d.kind === "sandboxed-react",
         )
-      )
+      ) {
         issue("Unbound sequence runtime URL")
+      }
     }
   })
 
@@ -229,6 +252,7 @@ export const applicationThemePreviewContextSchema = z.union([
   applicationPackagePreviewSchema,
   applicationThemeSequenceContextSchema,
 ])
+
 export type ApplicationThemePreviewContext = z.infer<
   typeof applicationThemePreviewContextSchema
 >
@@ -237,7 +261,10 @@ export function previewRuntimeUrl(
   context: ApplicationThemePreviewContext | undefined,
   definition: { id: string; version: string },
 ) {
-  if (!context) return undefined
+  if (!context) {
+    return undefined
+  }
+
   return "kind" in context
     ? context.runtimeUrls[`${definition.id}@${definition.version}`]
     : context.runtimeUrls[definition.id]
@@ -246,12 +273,23 @@ export function previewRuntimeUrl(
 /** Combine previously validated receipts without issuing any new authority. */
 export function mergeApplicationThemeContexts(
   contexts: readonly ApplicationPackagePreview[],
-  extraDefinitions: readonly z.infer<typeof showThemeDefinitionSchema>[] = [],
-  extraAssets: readonly z.infer<typeof packagePreviewAssetSchema>[] = [],
+  extraDefinitions: ReadonlyArray<
+    z.infer<typeof showThemeDefinitionSchema>
+  > = [],
+  extraAssets: ReadonlyArray<z.infer<typeof packagePreviewAssetSchema>> = [],
 ): ApplicationThemePreviewContext | undefined {
-  if (!contexts.length && !extraDefinitions.length) return undefined
-  if (contexts.length === 1 && !extraDefinitions.length && !extraAssets.length)
+  if (!contexts.length && !extraDefinitions.length) {
+    return undefined
+  }
+
+  if (
+    contexts.length === 1 &&
+    !extraDefinitions.length &&
+    !extraAssets.length
+  ) {
     return contexts[0]
+  }
+
   const definitions = new Map<
     string,
     z.infer<typeof showThemeDefinitionSchema>
@@ -262,12 +300,19 @@ export function mergeApplicationThemeContexts(
     z.infer<typeof applicationThemeSequenceContextSchema>["receipts"][number]
   >()
   const runtimeUrls: Record<string, string> = {}
-  for (const def of extraDefinitions)
+  for (const def of extraDefinitions) {
     definitions.set(`${def.id}@${def.version}`, def)
+  }
   for (const asset of [...extraAssets, ...contexts.flatMap((c) => c.assets)]) {
     const prior = assets.get(asset.url)
-    if (prior && (prior.sha256 !== asset.sha256 || prior.bytes !== asset.bytes))
+
+    if (
+      prior &&
+      (prior.sha256 !== asset.sha256 || prior.bytes !== asset.bytes)
+    ) {
       throw new Error("Conflicting theme media receipt")
+    }
+
     assets.set(asset.url, asset)
   }
   for (const context of contexts) {
@@ -280,12 +325,19 @@ export function mergeApplicationThemeContexts(
     for (const def of c.definitions) {
       const key = `${def.id}@${def.version}`
       const old = definitions.get(key)
-      if (old && JSON.stringify(old) !== JSON.stringify(def))
+
+      if (old && JSON.stringify(old) !== JSON.stringify(def)) {
         throw new Error("Conflicting theme pin")
+      }
+
       definitions.set(key, def)
-      if (c.runtimeUrls[def.id]) runtimeUrls[key] = c.runtimeUrls[def.id]
+
+      if (c.runtimeUrls[def.id]) {
+        runtimeUrls[key] = c.runtimeUrls[def.id]
+      }
     }
   }
+
   return applicationThemeSequenceContextSchema.parse({
     kind: "theme-sequence",
     definitions: [...definitions.values()],
