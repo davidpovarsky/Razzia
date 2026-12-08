@@ -129,8 +129,8 @@ export function PackageApplicationPreviewStage({
     [activeSelection, frame.stagePhase, card, frame.role, registry],
   )
   const labels = useMemo(
-    () => previewNativeLabels(effectiveLocale),
-    [effectiveLocale],
+    () => previewNativeLabels(effectiveLocale, theme.definition),
+    [effectiveLocale, theme.definition],
   )
   const native = useMemo(
     () => authoredShowToNativeBundleDraft(frame.show, "preview"),

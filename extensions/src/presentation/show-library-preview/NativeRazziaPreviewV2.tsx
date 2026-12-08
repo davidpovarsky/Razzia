@@ -43,7 +43,7 @@ export function NativeRazziaPreviewV2({
     stageAnimations: themeBinding.settings.stageAnimations,
   })
   const decoration = themeBinding.settings.questionDecoration
-  const translated = previewNativeLabels(input.locale)
+  const translated = previewNativeLabels(input.locale, theme.definition)
   const labels = translated.v4Labels
   const results = frame.phase === "results"
   const entranceRoot = useRef<HTMLDivElement>(null)

@@ -137,8 +137,8 @@ function NativeScene({
   paused.current = playback.clock.paused
   const scene = useMemo(() => sceneValue(input), [input])
   const labels = useMemo(
-    () => previewNativeLabels(input.inventory.context.locale),
-    [input.inventory.context.locale],
+    () => previewNativeLabels(input.inventory.context.locale, theme.definition),
+    [input.inventory.context.locale, theme.definition],
   )
   const plan = useMemo(
     () =>

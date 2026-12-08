@@ -73,8 +73,8 @@ export function RazziaApplicationStage({
   const virtual = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState({ width: 1280, height: 720, scale: 1 })
   const labels = useMemo(
-    () => previewNativeLabels(frame.locale),
-    [frame.locale],
+    () => previewNativeLabels(frame.locale, theme.definition),
+    [frame.locale, theme.definition],
   )
   const card = frame.show.cards[chapter.cardIndex]
   const key = `${frame.clock.epoch}:${chapter.id}:${frame.appearanceRevision}`
