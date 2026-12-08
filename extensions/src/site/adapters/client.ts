@@ -101,7 +101,13 @@ export function safeReturnTo(value: string | null): string {
     return "/studio"
   }
 
-  const url = new URL(value, "https://tadazz.invalid")
+  let url: URL | null = null
+
+  try {
+    url = new URL(value, "https://tadazz.invalid")
+  } catch {
+    return "/studio"
+  }
 
   if (url.origin !== "https://tadazz.invalid" || url.hash) {
     return "/studio"
@@ -128,7 +134,7 @@ export function safeReturnTo(value: string | null): string {
     url.searchParams.size === 1 &&
     /^[A-Za-z0-9_-]+$/u.test(url.searchParams.get("quiz") ?? "")
   ) {
-    return `/studio/prepare?quiz=${encodeURIComponent(url.searchParams.get("quiz")!)}`
+    return `/studio/prepare?quiz=${encodeURIComponent(url.searchParams.get("quiz") ?? "")}`
   }
 
   if (url.search) {
@@ -180,7 +186,7 @@ export async function installCatalogueCopy(
   }
 
   const result = await siteRequest<{ quizzId: string }>(
-    "/api/extensions/catalogue/" + encodeURIComponent(catalogueId) + "/install",
+    `/api/extensions/catalogue/${encodeURIComponent(catalogueId)}/install`,
     { method: "POST", body: "{}", signal: AbortSignal.timeout(30_000) },
   )
 
@@ -188,5 +194,5 @@ export async function installCatalogueCopy(
     throw new Error("Invalid installed game")
   }
 
-  return "/manager/quizz/" + encodeURIComponent(result.quizzId)
+  return `/manager/quizz/${encodeURIComponent(result.quizzId)}`
 }
