@@ -36,6 +36,7 @@ import type { SceneDescriptor } from "../tadazz-show/presentation-scene"
 import { GoldTrophy } from "../tadazz-show/GoldTrophy"
 import interimArtwork from "./family-interim-assets.json" with { type: "json" }
 import { familyLeaderboardPages } from "./leaderboard-reveal"
+import { FamilyRoundStars } from "./FamilyRoundStars"
 
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
 const questions = new Set<TadazzV4Scene>([
@@ -417,10 +418,23 @@ function FamilyQuestion({
 }
 
 /** Only decorative foreground art; no baked titles or player data. */
-type FamilyInterimArt = keyof typeof interimArtwork
+type FamilyInterimArt = keyof typeof interimArtwork | "stars"
+
+export function familyRoundHeading(title?: string) {
+  const match = title
+    ?.trim()
+    .match(/^((?:סיבוב|round)\s+\d+)\s*[|:–—-]\s*(.+)$/iu)
+
+  return match ? { label: match[1], title: match[2] } : undefined
+}
 
 export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
-  switch (title?.trim().toLowerCase().replace(/\s+/g, " ")) {
+  const topic = (familyRoundHeading(title)?.title ?? title)
+    ?.trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+
+  switch (topic) {
     case "inside 13 castlewood":
       return "castlewood"
 
@@ -442,6 +456,14 @@ export function familyInterimArt(title?: string): FamilyInterimArt | undefined {
       return "verdict"
 
     default:
+      if (topic && /כוכב|\bstars?\b/u.test(topic)) {
+        return "stars"
+      }
+
+      if (topic && /שורשים|עץ משפחה|\broots\b|family tree/u.test(topic)) {
+        return "freunds"
+      }
+
       return undefined
   }
 }
@@ -505,7 +527,17 @@ function FamilyFeatureArt({
       data-family-art={art}
       aria-hidden="true"
     >
-      <img src={editable.style?.imageUrl ?? interimArtwork[art].url} alt="" />
+      {art === "stars" && !editable.style?.imageUrl ? (
+        <FamilyRoundStars />
+      ) : (
+        <img
+          src={
+            editable.style?.imageUrl ??
+            (art === "stars" ? undefined : interimArtwork[art].url)
+          }
+          alt=""
+        />
+      )}
     </div>
   )
 }
@@ -519,6 +551,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   const closing = scene.kind === "closing"
   const decorated = scene.kind === "transition"
   const art = decorated ? familyInterimArt(scene.title) : undefined
+  const roundHeading = decorated ? familyRoundHeading(scene.title) : undefined
   let heading: ReactNode = scene.title
 
   if (familyOpening) {
@@ -533,7 +566,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
     heading = (
       <StageFitText
         as="span"
-        text={scene.title ?? ""}
+        text={roundHeading?.title ?? scene.title ?? ""}
         className="fm-feature-fit"
         minFontSize={54}
       />
@@ -543,12 +576,17 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
   return (
     <FamilyFrame
       slot={themeSlotForSceneKind(scene.kind)}
-      className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
+      className={`fm-event ${decorated ? "fm-feature-event fm-calm" : ""} ${art ? "fm-refined-interim" : ""} ${roundHeading ? "fm-round-interim" : ""} ${opening ? "fm-opening" : ""} ${closing ? "fm-closing" : ""}`}
     >
       <section
         className="fm-event-copy interlude-panel"
         key={scene.id ?? scene.title}
       >
+        {roundHeading && (
+          <p className="fm-round-heading" dir="auto">
+            {roundHeading.label}
+          </p>
+        )}
         <h1
           className="fm-event-title interlude-title"
           data-studio-element="title"
@@ -556,7 +594,7 @@ export function FamilyMixupEvent({ scene }: { scene: SceneDescriptor }) {
         >
           {heading}
         </h1>
-        {!usesDemoCopy &&
+        {(!usesDemoCopy || Boolean(roundHeading)) &&
           (scene.subtitle || scene.description) &&
           (scene.subtitle || scene.description) !== scene.title && (
             <p
