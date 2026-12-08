@@ -13,10 +13,9 @@ import {
   stopActivity,
 } from "./activity-runtime"
 import type { ActivityFilters } from "@razzia/common/types/activity"
-
-let dir: string
+let dir = ""
 const filters = (): ActivityFilters => ({
-  from: new Date(Date.now() - 3_600_000).toISOString(),
+  from: new Date(Date.now() - 3600000).toISOString(),
   to: new Date(Date.now() + 1000).toISOString(),
   timezone: "UTC",
   actorClass: "all",
@@ -35,19 +34,19 @@ afterEach(() => {
   vi.unstubAllEnvs()
   rmSync(dir, { recursive: true, force: true })
 })
-
 describe("activity producer runtime", () => {
   it("keeps an explicitly designated admin fixture classified as a test when exporting", async () => {
     vi.stubEnv("TADAZZ_ACTIVITY_TEST_ACCOUNTS", "fixture-admin")
     vi.stubEnv("TADAZZ_ACTIVITY_ADMINS", "fixture-admin")
     const { createActivityRouter } = await import("../api/activity")
     const router = createActivityRouter({
-      authenticate: async () => ({
-        sub: "fixture-admin",
-        role: "manager",
-        iat: Math.floor(Date.now() / 1000),
-        exp: Math.floor(Date.now() / 1000) + 60,
-      }),
+      authenticate: () =>
+        Promise.try(() => ({
+          sub: "fixture-admin",
+          role: "manager",
+          iat: Math.floor(Date.now() / 1000),
+          exp: Math.floor(Date.now() / 1000) + 60,
+        })),
       isAccountActive: () => true,
     })
     const response = await router.request(
@@ -126,7 +125,7 @@ describe("activity producer runtime", () => {
     expect(
       recordActivity({
         name: "auth.login",
-        occurredAt: new Date(Date.now() + 3_600_000).toISOString(),
+        occurredAt: new Date(Date.now() + 3600000).toISOString(),
       }),
     ).toMatchObject({ accepted: false, reason: "invalid" })
     expect(

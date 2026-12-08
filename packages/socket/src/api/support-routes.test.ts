@@ -71,7 +71,7 @@ describe("Support native HTTP authorization and existing commercial billing", ()
     ).toMatchObject({ entitlement: { active: false } })
     const options = await http("/support/options", own.token)
     expect(options.status).toBe(200)
-    const info = await options.json()
+    const info = (await options.json()) as { games: unknown[] }
     expect(info.games).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: own.quiz, paid: true }),

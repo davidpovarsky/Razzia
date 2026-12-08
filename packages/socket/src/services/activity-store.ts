@@ -21,7 +21,6 @@ import type {
   ActivityCoverage,
 } from "@razzia/common/types/activity"
 import type { ActivityDirectoryMatch } from "./activity-directory"
-
 type PendingEvent = Omit<ActivityEvent, "sequence" | "receivedAt">
 type SqlValue = string | number | null
 type Row = Record<string, string | number | null>
@@ -46,7 +45,7 @@ export interface ActivityStoreOptions {
   now?: () => number
 }
 
-const DAY = 86_400_000
+const DAY = 86400000
 const iso = (ms: number) => new Date(ms).toISOString()
 const num = (row: Row | undefined, key: string) => Number(row?.[key] ?? 0)
 const percentile = (values: number[], p: number) =>
@@ -68,11 +67,10 @@ export class ActivityStore {
   private closed = false
   private storageFailures = 0
   private fallbackDropped = 0
-
   constructor(path: string, options: ActivityStoreOptions = {}) {
     this.path = path === ":memory:" ? path : resolve(path)
     this.now = options.now ?? Date.now
-    this.maxPending = clamp(options.maxPending ?? 50_000, 1, 100_000)
+    this.maxPending = clamp(options.maxPending ?? 50000, 1, 100000)
     this.retentionDays = clamp(options.retentionDays ?? 90, 1, 365)
     this.aggregateRetentionDays = clamp(
       options.aggregateRetentionDays ?? 365,
@@ -141,7 +139,6 @@ export class ActivityStore {
       }
     }
   }
-
   private metric(key: string, delta = 1) {
     this.db
       .prepare(
@@ -149,7 +146,6 @@ export class ActivityStore {
       )
       .run(key, delta)
   }
-
   reject() {
     try {
       this.metric("rejected")
@@ -157,7 +153,6 @@ export class ActivityStore {
       this.storageFailures += 1
     }
   }
-
   enqueue(event: PendingEvent): ActivityIngestReceipt {
     const result: ActivityIngestReceipt = {
       accepted: false,
@@ -282,7 +277,6 @@ export class ActivityStore {
       return { ...result, retryable: true, reason: "storage_unavailable" }
     }
   }
-
   drain(limit = 100): number {
     if (this.closed) {
       return 0
@@ -391,7 +385,7 @@ export class ActivityStore {
             )
             .run(
               attempt,
-              this.now() + Math.min(60_000, 250 * 2 ** Math.min(attempt, 8)),
+              this.now() + Math.min(60000, 250 * 2 ** Math.min(attempt, 8)),
               String(row.event_id),
             )
           this.metric("retried")
@@ -412,7 +406,6 @@ export class ActivityStore {
       return 0
     }
   }
-
   private static where(
     filters: ActivityFilters,
     scope: ActivityScope,
@@ -492,7 +485,6 @@ export class ActivityStore {
 
     return { sql: clauses.join(" AND "), values }
   }
-
   private static decode(row: Row): ActivityEvent {
     const payload = JSON.parse(String(row.payload)) as Omit<
       ActivityEvent,
@@ -504,7 +496,6 @@ export class ActivityStore {
       sequence: Number(row.sequence),
     }
   }
-
   events(
     filters: ActivityFilters,
     scope: ActivityScope = {},
@@ -547,7 +538,6 @@ export class ActivityStore {
       generatedAt: iso(this.now()),
     }
   }
-
   eventsSince(
     cursor: number,
     filters: ActivityFilters,
@@ -566,7 +556,6 @@ export class ActivityStore {
         .all(...values, cursor) as Row[]
     ).map((r) => ActivityStore.decode(r))
   }
-
   latestSequence(): number {
     return num(
       this.db
@@ -575,7 +564,6 @@ export class ActivityStore {
       "n",
     )
   }
-
   coverage(filters?: ActivityFilters): ActivityCoverage {
     const first = this.db
       .prepare("SELECT min(occurred_at) AS n FROM activity_events")
@@ -604,7 +592,6 @@ export class ActivityStore {
       ],
     }
   }
-
   overview(
     filters: ActivityFilters,
     scope: ActivityScope = {},
@@ -661,7 +648,6 @@ export class ActivityStore {
       errors: num(row, "errors"),
     }
   }
-
   customers(
     filters: ActivityFilters,
     scope: ActivityScope = {},
@@ -672,7 +658,7 @@ export class ActivityStore {
     })
     const offset = filters.cursor ? Number(filters.cursor) : 0
 
-    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1_000_000) {
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1000000) {
       throw new Error("Invalid customer cursor")
     }
 
@@ -714,14 +700,21 @@ export class ActivityStore {
       })),
     }
   }
-
   funnel(
     filters: ActivityFilters,
     scope: ActivityScope = {},
-    unit: "account" | "session" = "account",
-    windowHours = 24,
+    {
+      unit = "account",
+      windowHours = 24,
+    }: {
+      unit?: "account" | "session"
+      windowHours?: number
+    } = {},
   ): ActivityFunnel {
-    const steps: Array<{ name: string; events: Array<ActivityEvent["name"]> }> =
+    const steps: Array<{
+      name: string
+      events: Array<ActivityEvent["name"]>
+    }> =
       unit === "account"
         ? [
             { name: "Account created", events: ["auth.signup"] },
@@ -757,7 +750,13 @@ export class ActivityStore {
       AND name IN (${eventFilters}) ORDER BY occurred_at,sequence LIMIT 100001`,
       )
       .all(...values, ...steps.flatMap((s) => s.events)) as Row[]
-    const states = new Map<string, { step: number; start: number }>()
+    const states = new Map<
+      string,
+      {
+        step: number
+        start: number
+      }
+    >()
     const counts = steps.map(() => 0)
     for (const r of rows.slice(0, 100000)) {
       if (
@@ -785,7 +784,7 @@ export class ActivityStore {
 
       if (
         state.step + 1 < steps.length &&
-        at - state.start <= hours * 3_600_000 &&
+        at - state.start <= hours * 3600000 &&
         steps[state.step + 1].events.includes(r.name as ActivityEvent["name"])
       ) {
         state.step += 1
@@ -817,7 +816,6 @@ export class ActivityStore {
       })),
     }
   }
-
   health(filters: ActivityFilters, scope: ActivityScope = {}): ActivityHealth {
     const now = this.now(),
       { sql, values } = ActivityStore.where(filters, scope)
@@ -880,10 +878,10 @@ export class ActivityStore {
       })
     }
 
-    if (lag !== null && lag > 30_000) {
+    if (lag !== null && lag > 30000) {
       alerts.push({
         code: "ingest_backlog",
-        severity: lag > 120_000 ? "critical" : "warning",
+        severity: lag > 120000 ? "critical" : "warning",
         since: iso(Number(pending.oldest)),
       })
     }
@@ -950,13 +948,18 @@ export class ActivityStore {
       alerts,
     }
   }
-
   audit(
     actorId: string,
     action: string,
-    scope: ActivityScope,
-    filters: ActivityFilters,
-    resultCount: number,
+    {
+      scope,
+      filters,
+      resultCount,
+    }: {
+      scope: ActivityScope
+      filters: ActivityFilters
+      resultCount: number
+    },
   ) {
     const digest = (v: unknown) =>
       createHash("sha256").update(JSON.stringify(v)).digest("hex")
@@ -973,7 +976,6 @@ export class ActivityStore {
         clamp(resultCount, 0, 10000),
       )
   }
-
   maintain() {
     const now = this.now()
     this.db.exec("BEGIN IMMEDIATE")
@@ -1007,7 +1009,6 @@ export class ActivityStore {
       throw error
     }
   }
-
   // Erasure is explicitly scoped, requires authenticated admin API invocation and
   // touches only activity records. Purchase/account/game tables are never opened.
   private static subjectDigest(tenantId: string, kind: string, value: string) {
@@ -1015,10 +1016,13 @@ export class ActivityStore {
       .update(JSON.stringify(["tadazz-erasure-v1", tenantId, kind, value]))
       .digest("hex")
   }
-
   eraseSubject(
     tenantId: string,
-    subject: { accountId?: string; clientId?: string; sessionId?: string },
+    subject: {
+      accountId?: string
+      clientId?: string
+      sessionId?: string
+    },
   ) {
     const entries = Object.entries(subject).filter(([, v]) => v)
 
@@ -1047,7 +1051,7 @@ export class ActivityStore {
         )
         .run(
           ActivityStore.subjectDigest(tenantId, key, value),
-          this.now() + 60_000,
+          this.now() + 60000,
         )
       const result = this.db
         .prepare(
@@ -1067,7 +1071,6 @@ export class ActivityStore {
       throw error
     }
   }
-
   close() {
     if (!this.closed) {
       this.closed = true

@@ -1,3 +1,4 @@
+import { stripAsciiControls, hasAsciiControls } from "./activity-text"
 import { createHmac } from "node:crypto"
 import { isIP } from "node:net"
 import { activityMetadataSchemas } from "@razzia/common/validators/activity"
@@ -35,12 +36,11 @@ const PSEUDONYM_KINDS = new Set([
 ])
 const BOT_UA =
   /(?:\bbot\b|\b[a-z0-9_-]*bot\/|crawler|spider|facebookexternalhit|headlesschrome|slackbot|discordbot|telegrambot|linkedinbot|bingpreview|google-inspectiontool)/iu
-
 function configuredAccounts(value: string | undefined): ReadonlySet<string> {
   // Bounds prevent a mistaken environment value from becoming an unbounded policy.
   return new Set(
     (value ?? "")
-      .slice(0, 32_768)
+      .slice(0, 32768)
       .split(",")
       .slice(0, 256)
       .map((part) => part.trim())
@@ -69,8 +69,8 @@ export function classifyActivityActor(
   }
 
   const account = context.accountId
-  // Merely knowing an account ID does not establish an authenticated actor.
 
+  // Merely knowing an account ID does not establish an authenticated actor.
   if (
     account &&
     ACCOUNT_ID.test(account) &&
@@ -90,8 +90,8 @@ export function classifyActivityActor(
 
     return "customer"
   }
-  // This is a coarse, explicitly heuristic crawler category, not an identity.
 
+  // This is a coarse, explicitly heuristic crawler category, not an identity.
   if (
     typeof context.userAgent === "string" &&
     BOT_UA.test(context.userAgent.slice(0, 1024))
@@ -150,7 +150,7 @@ export function sanitizeActivityMetadata(
   }
 
   const schema = activityMetadataSchemas[name as ActivityEventName]
-  const projected: ActivityMetadata = Object.create(null)
+  const projected = Object.create(null) as ActivityMetadata
   const source = input as Record<string, unknown>
   for (const key of Object.keys(schema.shape)) {
     if (!Object.hasOwn(source, key)) {
@@ -158,8 +158,8 @@ export function sanitizeActivityMetadata(
     }
 
     const descriptor = Object.getOwnPropertyDescriptor(source, key)
-    // Refuse getters: telemetry must not execute arbitrary object accessors.
 
+    // Refuse getters: telemetry must not execute arbitrary object accessors.
     if (!descriptor || !("value" in descriptor)) {
       continue
     }
@@ -167,7 +167,7 @@ export function sanitizeActivityMetadata(
     const value = descriptor.value as unknown
 
     if (typeof value === "string") {
-      if (value.length > 512 || /[\u0000-\u001f\u007f]/u.test(value)) {
+      if (value.length > 512 || hasAsciiControls(value)) {
         continue
       }
 
@@ -246,7 +246,7 @@ export function safeActivityReferrerOrigin(value: unknown): string | null {
   if (
     typeof value !== "string" ||
     value.length > 2048 ||
-    /[\u0000-\u0020\u007f]/u.test(value)
+    hasAsciiControls(value, true)
   ) {
     return null
   }
@@ -261,8 +261,8 @@ export function safeActivityReferrerOrigin(value: unknown): string | null {
     ) {
       return null
     }
-    // URLs with IP literals/localhost are not useful campaign provenance.
 
+    // URLs with IP literals/localhost are not useful campaign provenance.
     if (
       isIP(url.hostname.replace(/^\[|\]$/gu, "")) ||
       url.hostname === "localhost"
@@ -306,24 +306,43 @@ export function coarseActivityDevice(
     return { device: "bot", browser: "unknown" }
   }
 
-  const browser: ActivityEvent["browser"] = /Edg(?:e|A|iOS)?\//u.test(ua)
-    ? "edge"
-    : /(?:Firefox|FxiOS)\//u.test(ua)
-      ? "firefox"
-      : /(?:Chrome|CriOS)\//u.test(ua)
-        ? "chrome"
-        : /Safari\//u.test(ua)
-          ? "safari"
-          : "other"
-  const device: ActivityEvent["device"] =
-    /iPad|Tablet|PlayBook|Silk\//iu.test(ua) ||
-    (/Android/iu.test(ua) && !/Mobile/iu.test(ua))
-      ? "tablet"
-      : /Mobile|iPhone|iPod|Android/iu.test(ua)
-        ? "mobile"
-        : /Windows NT|Macintosh|X11|CrOS/iu.test(ua)
-          ? "desktop"
-          : "unknown"
+  const browser: ActivityEvent["browser"] = (() => {
+    if (/Edg(?:e|A|iOS)?\//u.test(ua)) {
+      return "edge"
+    }
+
+    if (/(?:Firefox|FxiOS)\//u.test(ua)) {
+      return "firefox"
+    }
+
+    if (/(?:Chrome|CriOS)\//u.test(ua)) {
+      return "chrome"
+    }
+
+    if (/Safari\//u.test(ua)) {
+      return "safari"
+    }
+
+    return "other"
+  })()
+  const device: ActivityEvent["device"] = (() => {
+    if (
+      /iPad|Tablet|PlayBook|Silk\//iu.test(ua) ||
+      (/Android/iu.test(ua) && !/Mobile/iu.test(ua))
+    ) {
+      return "tablet"
+    }
+
+    if (/Mobile|iPhone|iPod|Android/iu.test(ua)) {
+      return "mobile"
+    }
+
+    if (/Windows NT|Macintosh|X11|CrOS/iu.test(ua)) {
+      return "desktop"
+    }
+
+    return "unknown"
+  })()
 
   return { device, browser }
 }
@@ -351,7 +370,6 @@ const COUNTRY_CODES = new Set(
     " ",
   ),
 )
-
 function canonicalIp(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 64 || /[\s,%]/u.test(value)) {
     return null
@@ -365,7 +383,6 @@ function canonicalIp(value: unknown): string | null {
 
   return isIP(ip) ? ip : null
 }
-
 function headerValue(
   headers: ActivityHeaders | undefined,
   name: string,
@@ -394,11 +411,9 @@ function headerValue(
     ? descriptor.value
     : null
 }
-
 function countryCode(value: unknown): string | null {
   return typeof value === "string" && COUNTRY_CODES.has(value) ? value : null
 }
-
 function globallyRoutable(ip: string): boolean {
   if (isIP(ip) === 4) {
     const [a = 0, b = 0, c = 0] = ip.split(".").map(Number)
@@ -417,8 +432,8 @@ function globallyRoutable(ip: string): boolean {
       (a === 203 && b === 0 && c === 113)
     )
   }
-  // Global IPv6 unicast. Documentation prefix never establishes a geography.
 
+  // Global IPv6 unicast. Documentation prefix never establishes a geography.
   return /^[23][0-9a-f]{0,3}:/u.test(ip) && !ip.startsWith("2001:db8:")
 }
 
@@ -447,11 +462,19 @@ export function resolveActivityCountry(
     }
   }
 
-  const address = trusted
-    ? config.trustedClientIpHeader
-      ? canonicalIp(headerValue(context.headers, config.trustedClientIpHeader))
-      : null
-    : peer
+  const address = (() => {
+    if (trusted) {
+      if (config.trustedClientIpHeader) {
+        return canonicalIp(
+          headerValue(context.headers, config.trustedClientIpHeader),
+        )
+      }
+
+      return null
+    }
+
+    return peer
+  })()
 
   if (!address || !globallyRoutable(address) || !config.geoLookup) {
     return unknown
@@ -467,9 +490,11 @@ export function resolveActivityCountry(
 }
 
 /** CSV syntax escaping does not prevent spreadsheet formulas; apply both protections. */
-export function safeActivityCsvCell(value: unknown): string {
+export function safeActivityCsvCell(
+  value: string | number | boolean | null | undefined,
+): string {
   let text = value === null || value === undefined ? "" : String(value)
-  text = text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/gu, "")
+  text = stripAsciiControls(text, true)
 
   if (/^[\s]*[=+@-]/u.test(text) || /^[\t\r\n]/u.test(text)) {
     text = `'${text}`

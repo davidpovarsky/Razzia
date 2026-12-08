@@ -23,6 +23,7 @@ import {
   nativeBundleToAuthoredShow,
 } from "@razzia/extensions/core"
 import {
+  ExtensionGameSession,
   issueRuntimeAccess,
   packPackage,
   packageSha,
@@ -48,7 +49,6 @@ import Registry from "../services/registry"
 import { closeThemeInstallationStore } from "../services/theme-installation"
 import { createFakeIo } from "../test/fake-io"
 import { createQuestion, createQuizz } from "../test/fixtures"
-
 const owner = "8495dadc-b7a9-4a1c-a820-685d3b4935c1"
 const stranger = "bb946d9b-995e-468c-bfcd-bb2038c7e3d4"
 const author = { tenantId: owner, userId: owner, grants: ["author" as const] }
@@ -58,7 +58,6 @@ let directory = ""
 let ownerToken = ""
 let strangerToken = ""
 let playerToken = ""
-
 function request(
   path: string,
   options: {
@@ -85,7 +84,6 @@ function request(
       : { body: JSON.stringify(options.body) }),
   })
 }
-
 function prepare(bytes: Buffer, bundle: Record<string, unknown> = {}) {
   const store = packageStore()
   const draft = store.upload(author, bytes, randomUUID())
@@ -107,7 +105,6 @@ function prepare(bytes: Buffer, bundle: Record<string, unknown> = {}) {
 
   return store.details(author, draft.uploadId)
 }
-
 async function roomFixture(mixed = false) {
   const fixture = createPackageFixture("theme")
   const sibling = Buffer.from(
@@ -227,7 +224,6 @@ async function roomFixture(mixed = false) {
     runtime: `/api/packages/runtime/${receipt.sourceDigest}/`,
   }
 }
-
 beforeEach(async () => {
   closeAccountDb()
   closePackageStore()
@@ -260,7 +256,6 @@ beforeEach(async () => {
   strangerToken = (await mintToken(stranger, "manager")).token
   playerToken = (await mintToken(randomUUID(), "player")).token
 })
-
 afterEach(() => {
   for (const game of Registry.getInstance().getAllGames()) {
     Registry.getInstance().removeGame(game.gameId)
@@ -273,11 +268,15 @@ afterEach(() => {
   rmSync(directory, { recursive: true, force: true })
 })
 afterAll(() => Registry.getInstance().stopCleanupTask())
-
 describe("room and package capability boundaries", () => {
   it("switches between installed package themes in one authorized room and on reverse seeks", async () => {
     const { game, receipt, runtime, privateName } = await roomFixture(true)
-    const session = game.extensionSession!
+    const session: unknown = Reflect.get(game, "extensionSession")
+
+    if (!(session instanceof ExtensionGameSession)) {
+      throw new Error("Expected the real room extension session")
+    }
+
     const pin = game.inviteCode
     const roomId = game.gameId
     const defaultId = createDefaultShowTheme().id
@@ -321,7 +320,13 @@ describe("room and package capability boundaries", () => {
       ).toBe(false)
       const response = await request(`${runtime + id}?roomId=${roomId}`)
       expect(response.status).toBe(200)
-      const url = new URL(((await response.json()) as { url: string }).url)
+      const url = new URL(
+        (
+          (await response.json()) as {
+            url: string
+          }
+        ).url,
+      )
       const access = readRuntimeAccess(
         packageStore(),
         url.searchParams.get("ticket")!,
@@ -330,15 +335,14 @@ describe("room and package capability boundaries", () => {
       expect(Object.keys(access.bundle)).toEqual([id])
     }
     const display = await request(`/api/games/${roomId}/display-media`)
-    const cookie = display.headers
+    const [cookie] = display.headers
       .getSetCookie()
       .find((c) => c.startsWith("tdz_room="))!
-      .split(";")[0]
+      .split(";")
     expect(
       (await request(`/api/media/raw/${privateName}`, { cookie })).status,
     ).toBe(404)
   })
-
   it("keeps a public locked-room projector and its selected assets without admitting sibling themes", async () => {
     const { game, receipt, runtime, selectedEntry, imageName, privateName } =
       await roomFixture()
@@ -377,7 +381,13 @@ describe("room and package capability boundaries", () => {
         { bearer },
       )
       expect(accepted.status).toBe(200)
-      const url = new URL(((await accepted.json()) as { url: string }).url)
+      const url = new URL(
+        (
+          (await accepted.json()) as {
+            url: string
+          }
+        ).url,
+      )
       const access = readRuntimeAccess(
         packageStore(),
         url.searchParams.get("ticket")!,
@@ -400,7 +410,6 @@ describe("room and package capability boundaries", () => {
       expect(denied.status).toBe(404)
     }
   })
-
   it("keeps owner previews separate and fails closed for missing rooms and managed-client sessions", async () => {
     const { runtime } = await roomFixture()
     expect(
@@ -426,14 +435,19 @@ describe("room and package capability boundaries", () => {
       ).status,
     ).toBe(401)
   })
-
   it("prevents render-ticket replay as a package-wide media preview while keeping manager preview intact", async () => {
     const { game, receipt, runtime, privateName, privateImage } =
       await roomFixture()
     const response = await request(
       `${runtime + selectedId}?roomId=${game.gameId}`,
     )
-    const url = new URL(((await response.json()) as { url: string }).url)
+    const url = new URL(
+      (
+        (await response.json()) as {
+          url: string
+        }
+      ).url,
+    )
     const renderTicket = url.searchParams.get("ticket")!
     const denied = await request(`/api/media/raw/${privateName}`, {
       cookie: `tdz_theme_preview=pkg.${renderTicket}`,
@@ -451,7 +465,6 @@ describe("room and package capability boundaries", () => {
     expect(accepted.status).toBe(200)
     expect(Buffer.from(await accepted.arrayBuffer())).toEqual(privateImage)
   })
-
   it("checks an invitation without issuing media authority, then grants media after a successful join", async () => {
     const { game, imageName } = await roomFixture()
     const checked = await request("/api/games/check", {
@@ -480,7 +493,6 @@ describe("room and package capability boundaries", () => {
     expect(denied.status).toBe(403)
     expect(denied.headers.getSetCookie()).toEqual([])
   })
-
   it("rejects short-code spectator lookup over the real socket transport and retains locked UUID display", async () => {
     const { game } = await roomFixture()
     game.setLocked(true)
@@ -530,7 +542,6 @@ describe("room and package capability boundaries", () => {
       setIo(createFakeIo().io)
     }
   })
-
   it("sets Secure for both authenticated package preview cookies behind an HTTPS-terminating proxy", async () => {
     vi.stubEnv("NODE_ENV", "production")
     for (const kind of ["declarative", "complete"] as const) {

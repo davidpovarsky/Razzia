@@ -29,20 +29,18 @@ import {
   getActivityStore,
   stopActivity,
 } from "./activity-runtime"
-
 vi.mock("@razzia/socket/services/account-mail", () => ({
-  sendAccountMail: vi.fn(async () => undefined),
-  requestAccountReset: vi.fn(async () => undefined),
+  sendAccountMail: vi.fn(() => Promise.try(() => undefined)),
+  requestAccountReset: vi.fn(() => Promise.try(() => undefined)),
 }))
-
 const owner = "b1cffc45-c0e2-4866-9e22-7e927c2059a3"
 let directory = ""
 let token = ""
 let quizId = ""
 let fake = createFakeIo()
 const filters = (name?: ActivityEventName): ActivityFilters => ({
-  from: new Date(Date.now() - 3_600_000).toISOString(),
-  to: new Date(Date.now() + 10_000).toISOString(),
+  from: new Date(Date.now() - 3600000).toISOString(),
+  to: new Date(Date.now() + 10000).toISOString(),
   timezone: "UTC",
   actorClass: "all",
   mode: "all",
@@ -101,18 +99,17 @@ async function managedFixture() {
     body: { code: created.code },
   })
   expect(login.status).toBe(200)
-  const cookie = login.headers
+  const [cookie] = login.headers
     .getSetCookie()
     .find(
       (value) =>
         value.startsWith("tdz_client_auth=") &&
         !value.startsWith("tdz_client_auth=;"),
     )!
-    .split(";")[0]
+    .split(";")
 
   return { created, cookie }
 }
-
 beforeEach(async () => {
   stopActivity()
   closeAccountDb()
@@ -147,7 +144,7 @@ beforeEach(async () => {
       Date.now(),
       Date.now(),
     )
-  token = (await mintToken(owner, "manager")).token
+  ;({ token } = await mintToken(owner, "manager"))
   await withAccount(owner, () => {
     mkdirSync(getPath("quizz"), { recursive: true })
     mkdirSync(getPath("results"), { recursive: true })
@@ -156,7 +153,6 @@ beforeEach(async () => {
     ).id
   })
 })
-
 afterEach(() => {
   for (const game of Registry.getInstance().getAllGames()) {
     Registry.getInstance().removeGame(game.gameId)
@@ -168,7 +164,6 @@ afterEach(() => {
   vi.unstubAllEnvs()
   rmSync(directory, { recursive: true, force: true })
 })
-
 describe("trusted activity producers", () => {
   it("separates accepted code redemption from page/session reads and real room creation", async () => {
     const { created, cookie } = await managedFixture()
@@ -227,7 +222,6 @@ describe("trusted activity producers", () => {
     expect(serialized).not.toContain("PRIVATE_QUESTION_TEXT")
     expect(serialized).not.toContain(cookie)
   })
-
   it("records invalid credentials without attributing the attempt to a customer", async () => {
     const result = await request("/client-access/session", {
       method: "POST",
@@ -244,7 +238,6 @@ describe("trusted activity producers", () => {
     })
     expect(events("client.code.redeemed")).toHaveLength(0)
   })
-
   it("counts distinct accepted code redemptions while preserving their consented browser session", async () => {
     const response = await request("/managed-clients", {
       method: "POST",
@@ -261,9 +254,11 @@ describe("trusted activity producers", () => {
       c.json(createActivityBrowserSession(c)),
     )
     const browserResponse = await browserApp.request("http://localhost/")
-    const browser = (await browserResponse.json()) as { id: string }
-    const cookie = browserResponse.headers.getSetCookie()[0].split(";")[0]
-    for (let i = 0; i < 2; i++) {
+    const browser = (await browserResponse.json()) as {
+      id: string
+    }
+    const [cookie] = browserResponse.headers.getSetCookie()[0].split(";")
+    for (let i = 0; i < 2; i += 1) {
       expect(
         (
           await request("/client-access/session", {
@@ -282,14 +277,15 @@ describe("trusted activity producers", () => {
       ),
     ).toBe(true)
   })
-
   it("records native editor commits but never rejected writes or question content", async () => {
     const body = createQuizz([
       createQuestion({ question: "DO_NOT_RETAIN_THIS" }),
     ])
     const created = await request("/quizz", { method: "POST", token, body })
     expect(created.status).toBe(201)
-    const { id } = (await created.json()) as { id: string }
+    const { id } = (await created.json()) as {
+      id: string
+    }
     expect(events("editor.created")[0]).toMatchObject({
       quizId: id,
       accountId: owner,
@@ -315,14 +311,15 @@ describe("trusted activity producers", () => {
     expect(events("editor.saved")).toHaveLength(1)
     expect(JSON.stringify(events())).not.toContain("DO_NOT_RETAIN_THIS")
   })
-
   it("keeps a consented browser session across the trusted account context and ignores forged cookies", async () => {
     const cookieApp = new Hono().get("/", (c) =>
       c.json(createActivityBrowserSession(c)),
     )
     const response = await cookieApp.request("http://localhost/")
-    const browser = (await response.json()) as { id: string }
-    const cookie = response.headers.getSetCookie()[0].split(";")[0]
+    const browser = (await response.json()) as {
+      id: string
+    }
+    const [cookie] = response.headers.getSetCookie()[0].split(";")
     const claims = await verifyToken(token)
     const contextApp = new Hono().get("/", (c) =>
       c.json(activityContextForClaims(claims, c)),
@@ -338,12 +335,13 @@ describe("trusted activity producers", () => {
     const forged = await contextApp.request("http://localhost/", {
       headers: { Cookie: `${cookie}invalid` },
     })
-    const fallback = (await forged.json()) as { sessionId: string }
+    const fallback = (await forged.json()) as {
+      sessionId: string
+    }
     expect(fallback.sessionId).not.toBe(browser.id)
     expect(fallback.sessionId).toMatch(/^[a-f0-9]{64}$/u)
     expect(fallback.sessionId).not.toBe(claims.sid)
   })
-
   it("shares a server-generated correlation only within its request", async () => {
     const contextApp = new Hono().get("/", (c) =>
       c.json([
@@ -355,15 +353,18 @@ describe("trusted activity producers", () => {
       await contextApp.request("http://localhost/", {
         headers: { "X-Request-ID": "untrusted-client-id" },
       })
-    ).json()) as Array<{ correlationId: string }>
+    ).json()) as Array<{
+      correlationId: string
+    }>
     const two = (await (
       await contextApp.request("http://localhost/")
-    ).json()) as Array<{ correlationId: string }>
+    ).json()) as Array<{
+      correlationId: string
+    }>
     expect(one[0].correlationId).toMatch(/^[a-f0-9-]{36}$/u)
     expect(one[0].correlationId).toBe(one[1].correlationId)
     expect(one[0].correlationId).not.toBe(two[0].correlationId)
   })
-
   it("captures real room start/end, peak players and reconnection without duplicate disconnects", async () => {
     vi.useFakeTimers()
     const game = await withAccount(owner, () =>
@@ -379,9 +380,11 @@ describe("trusted activity producers", () => {
     game.setPlayerDisconnected(first.id)
     game.setPlayerDisconnected(first.id)
     game.reconnect(fake.createSocket("first-reconnected", "player-one"))
-    await game.start(host) // Product opening is not an accepted gameplay start.
+    // Product opening is not an accepted gameplay start.
+    await game.start(host)
     expect(events("room.started")).toHaveLength(0)
-    await game.start(host) // The host skips the opening into the lobby.
+    // The host skips the opening into the lobby.
+    await game.start(host)
     const starting = game.start(host)
     expect(game.started).toBe(true)
     await vi.advanceTimersByTimeAsync(6500)
@@ -407,7 +410,6 @@ describe("trusted activity producers", () => {
     game.dispose()
     expect(events("room.ended")).toHaveLength(2)
   })
-
   it("preserves room creation retry identity while admission is drained and denies new rooms", async () => {
     const quiz = await withAccount(owner, () => getQuizzById(quizId))
     const requestId = randomUUID()
@@ -427,7 +429,6 @@ describe("trusted activity producers", () => {
     ).rejects.toThrow("release_draining")
     expect(events("room.created")).toHaveLength(1)
   })
-
   it("uses the native phone callback for participant peaks and excludes caller identifiers", async () => {
     const game = await withAccount(owner, () =>
       launchNativeGame({ managerId: owner, quiz: getQuizzById(quizId) }),
@@ -469,7 +470,6 @@ describe("trusted activity producers", () => {
     expect(serialized).not.toContain(call.phoneRaw)
     expect(serialized).not.toContain(call.fallbackName)
   })
-
   it("signup counts only a new native account, while repeated registration does not fabricate another", async () => {
     const body = {
       email: "new-fixture@example.invalid",

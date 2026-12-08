@@ -26,7 +26,6 @@ import {
   publishedCompositionForPin,
   readInstalledThemeMedia,
 } from "./theme-installation"
-
 function assigned(claims: SessionClaims, quizId: string) {
   const principal = requireManagedClientPrincipal(claims)
 
@@ -39,19 +38,21 @@ function assigned(claims: SessionClaims, quizId: string) {
 
   return principal
 }
-
 function injections(ownerId: string) {
   return {
     getPath,
     readPackageContext: (
       show: ReturnType<typeof projectAccountPreviewContent>["show"],
-      assets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>,
+      assets: ReadonlyArray<{
+        url: string
+        bytes: number
+        sha256: string
+      }>,
     ) => readStoredPreviewPackage(ownerId, show, assets),
     readInstalledMedia: (name: string) =>
       readInstalledThemeMedia(ownerId, name),
   }
 }
-
 function appearance(
   ownerId: string,
   show: ReturnType<typeof projectAccountPreviewContent>["show"],
@@ -77,7 +78,7 @@ function appearance(
   if (
     !published ||
     published.document.selection.id !== reference?.selection?.id ||
-    published.document.selection.version !== reference?.selection?.version
+    published.document.selection.version !== reference.selection.version
   ) {
     throw new ManagedClientFailure("client-game-theme-unavailable", 409)
   }
@@ -87,7 +88,6 @@ function appearance(
     false,
   )
 }
-
 function privateMediaUrls(
   value: unknown,
   urls = new Set<string>(),
@@ -97,14 +97,17 @@ function privateMediaUrls(
       urls.add(value)
     }
   } else if (Array.isArray(value)) {
-    value.forEach((item) => privateMediaUrls(item, urls))
+    value.forEach((item) => {
+      privateMediaUrls(item, urls)
+    })
   } else if (value && typeof value === "object") {
-    Object.values(value).forEach((item) => privateMediaUrls(item, urls))
+    Object.values(value).forEach((item) => {
+      privateMediaUrls(item, urls)
+    })
   }
 
   return urls
 }
-
 function selectedMediaUrls(
   ownerId: string,
   show: ReturnType<typeof projectAccountPreviewContent>["show"],
@@ -124,7 +127,7 @@ function selectedMediaUrls(
       if (
         !published ||
         published.document.selection.id !== selection?.id ||
-        published.document.selection.version !== selection?.version
+        published.document.selection.version !== selection.version
       ) {
         throw new ManagedClientFailure("client-game-theme-unavailable", 409)
       }
@@ -135,7 +138,6 @@ function selectedMediaUrls(
 
   return urls
 }
-
 async function readAssigned<T>(
   claims: SessionClaims,
   quizId: string,

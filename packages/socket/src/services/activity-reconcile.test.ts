@@ -14,8 +14,9 @@ import {
   stopActivity,
   flushActivity,
 } from "./activity-runtime"
-
-let source: DatabaseSync, dir: string, at: number
+let source: DatabaseSync | undefined = undefined,
+  dir = "",
+  at = 0
 const filters = (): ActivityFilters => ({
   from: new Date(Date.now() - 86400000).toISOString(),
   to: new Date(Date.now() + 10000).toISOString(),
@@ -33,32 +34,32 @@ beforeEach(() => {
   vi.stubEnv("TADAZZ_ACTIVITY_ENABLED", "true")
   vi.stubEnv("TADAZZ_ACTIVITY_HMAC_KEY", "history-fixture-key-".repeat(3))
   source = new DatabaseSync(":memory:")
-  source.exec(
+  fixtureSource().exec(
     `CREATE TABLE accounts(id TEXT PRIMARY KEY,email TEXT,created_at INTEGER);CREATE TABLE managed_clients(id TEXT PRIMARY KEY,owner_id TEXT,name TEXT);CREATE TABLE managed_client_games(client_id TEXT,quiz_id TEXT,assigned_at INTEGER,PRIMARY KEY(client_id,quiz_id));CREATE TABLE managed_client_sessions(digest TEXT PRIMARY KEY,client_id TEXT,created_at INTEGER,expires_at INTEGER);`,
   )
 })
 afterEach(() => {
   stopAccountActivityReconciliation()
   stopActivity()
-  source.close()
+  fixtureSource().close()
   vi.unstubAllEnvs()
   rmSync(dir, { recursive: true, force: true })
 })
 function account(id = "owner-a", createdAt = at) {
-  source
+  fixtureSource()
     .prepare("INSERT INTO accounts VALUES(?,?,?)")
     .run(id, `${id}@example.invalid`, createdAt)
 }
 function client() {
-  source
+  fixtureSource()
     .prepare(
       "INSERT INTO managed_clients VALUES('client-a','owner-a','Private human name')",
     )
     .run()
-  source
+  fixtureSource()
     .prepare("INSERT INTO managed_client_games VALUES('client-a','quiz-a',?)")
     .run(at)
-  source
+  fixtureSource()
     .prepare(
       "INSERT INTO managed_client_sessions VALUES('raw-private-session-digest','client-a',?,?)",
     )
@@ -69,13 +70,14 @@ const events = () => {
 
   return getActivityStore()!.events(filters()).items
 }
-
 describe("authoritative account history reconciliation", () => {
   it("uses real recorded timestamps/provenance, never invents login, code redemption, country or human identity", () => {
     account()
     client()
     const target = getActivityStore()!
-    expect(new AccountActivityReconciler(source, target).reconcile()).toBe(3)
+    expect(
+      new AccountActivityReconciler(fixtureSource(), target).reconcile(),
+    ).toBe(3)
     const rows = events()
     expect(rows.map((e) => e.name).sort()).toEqual([
       "auth.signup",
@@ -109,7 +111,10 @@ describe("authoritative account history reconciliation", () => {
     account()
     account("staff-a")
     vi.stubEnv("TADAZZ_ACTIVITY_STAFF_ACCOUNTS", "staff-a")
-    new AccountActivityReconciler(source, getActivityStore()!).reconcile()
+    new AccountActivityReconciler(
+      fixtureSource(),
+      getActivityStore()!,
+    ).reconcile()
     expect(events().find((e) => e.accountId === "staff-a")?.actorClass).toBe(
       "staff",
     )
@@ -120,11 +125,11 @@ describe("authoritative account history reconciliation", () => {
   it("persists accepted cursors across restarts and recovers post-collection account/assignment commits", () => {
     account()
     const target = getActivityStore()!,
-      first = new AccountActivityReconciler(source, target)
+      first = new AccountActivityReconciler(fixtureSource(), target)
     expect(first.reconcile()).toBe(1)
     stopActivity()
     const resumed = getActivityStore()!,
-      second = new AccountActivityReconciler(source, resumed)
+      second = new AccountActivityReconciler(fixtureSource(), resumed)
     expect(second.reconcile()).toBe(0)
     const future = Date.now() + 1
     account("new-owner", future)
@@ -137,11 +142,15 @@ describe("authoritative account history reconciliation", () => {
     account()
     client()
     const target = getActivityStore()!
-    const blocked = new AccountActivityReconciler(source, target, () => ({
-      accepted: false,
-      retryable: true,
-      reason: "storage_unavailable",
-    }))
+    const blocked = new AccountActivityReconciler(
+      fixtureSource(),
+      target,
+      () => ({
+        accepted: false,
+        retryable: true,
+        reason: "storage_unavailable",
+      }),
+    )
     expect(blocked.reconcile()).toBe(0)
     expect(
       target.db
@@ -166,14 +175,16 @@ describe("authoritative account history reconciliation", () => {
       dedupKey: `assignment:client-a:quiz-a:${at}`,
       metadata: { provenance: "managed_client_games" },
     })
-    expect(new AccountActivityReconciler(source, target).reconcile()).toBe(3)
+    expect(
+      new AccountActivityReconciler(fixtureSource(), target).reconcile(),
+    ).toBe(3)
     expect(events()).toHaveLength(3)
   })
   it("keeps erased historical client records erased after cursor replay/restart", () => {
     account()
     client()
     const target = getActivityStore()!
-    new AccountActivityReconciler(source, target).reconcile()
+    new AccountActivityReconciler(fixtureSource(), target).reconcile()
     events()
     expect(target.eraseSubject("owner-a", { clientId: "client-a" })).toBe(2)
     target.db
@@ -183,7 +194,7 @@ describe("authoritative account history reconciliation", () => {
       .run()
     stopActivity()
     const resumed = getActivityStore()!
-    new AccountActivityReconciler(source, resumed).reconcile()
+    new AccountActivityReconciler(fixtureSource(), resumed).reconcile()
     expect(events().some((e) => e.clientId === "client-a")).toBe(false)
     expect(
       resumed.db
@@ -196,14 +207,24 @@ describe("authoritative account history reconciliation", () => {
   it("does not use expiry as creation or expose digests when the HMAC key is unavailable", () => {
     account()
     client()
-    source.prepare("UPDATE managed_client_sessions SET created_at=0").run()
-    new AccountActivityReconciler(source, getActivityStore()!).reconcile()
+    fixtureSource()
+      .prepare("UPDATE managed_client_sessions SET created_at=0")
+      .run()
+    new AccountActivityReconciler(
+      fixtureSource(),
+      getActivityStore()!,
+    ).reconcile()
     expect(events().some((e) => e.name === "client.session.recorded")).toBe(
       false,
     )
-    source.prepare("UPDATE managed_client_sessions SET created_at=?").run(at)
+    fixtureSource()
+      .prepare("UPDATE managed_client_sessions SET created_at=?")
+      .run(at)
     vi.stubEnv("TADAZZ_ACTIVITY_HMAC_KEY", "")
-    new AccountActivityReconciler(source, getActivityStore()!).reconcile()
+    new AccountActivityReconciler(
+      fixtureSource(),
+      getActivityStore()!,
+    ).reconcile()
     expect(events().some((e) => e.name === "client.session.recorded")).toBe(
       false,
     )
@@ -218,10 +239,12 @@ describe("authoritative account history reconciliation", () => {
           .prepare(
             "SELECT value FROM activity_meta WHERE key='collection_started_at'",
           )
-          .get() as { value: string }
+          .get() as {
+          value: string
+        }
       ).value,
     )
-    source
+    fixtureSource()
       .prepare(
         "INSERT INTO managed_client_sessions VALUES('new-live-session-digest','client-a',?,?)",
       )
@@ -235,7 +258,7 @@ describe("authoritative account history reconciliation", () => {
       outcome: "success",
       metadata: { method: "code" },
     })
-    new AccountActivityReconciler(source, target).reconcile()
+    new AccountActivityReconciler(fixtureSource(), target).reconcile()
     events()
     expect(target.overview(filters()).uniqueSessions).toBe(2)
     expect(
@@ -243,7 +266,9 @@ describe("authoritative account history reconciliation", () => {
     ).toHaveLength(1)
     stopActivity()
     const resumed = getActivityStore()!
-    expect(new AccountActivityReconciler(source, resumed).reconcile()).toBe(0)
+    expect(
+      new AccountActivityReconciler(fixtureSource(), resumed).reconcile(),
+    ).toBe(0)
     expect(
       events().filter((e) => e.name === "client.session.recorded"),
     ).toHaveLength(1)
@@ -273,3 +298,11 @@ describe("authoritative account history reconciliation", () => {
     ).toBe(false)
   })
 })
+
+function fixtureSource(): DatabaseSync {
+  if (source === undefined) {
+    throw new Error("Test fixture has not been initialized")
+  }
+
+  return source
+}
