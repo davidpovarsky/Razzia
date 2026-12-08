@@ -53,7 +53,12 @@ const ManagerGamePage = () => {
   })
 
   useEvent(EXTENSION_EVENTS.STATE, (payload: ExtensionStateEnvelope) => {
-    const current = useManagerStore.getState().extensionState
+    if (payload.gameId !== gameIdParam) {
+      return
+    }
+
+    const stored = useManagerStore.getState().extensionState
+    const current = stored?.gameId === gameIdParam ? stored : null
 
     if (isNewerEnvelope(payload, current)) {
       updateManager({ extensionState: payload })
@@ -77,6 +82,10 @@ const ManagerGamePage = () => {
       players,
       currentQuestion,
     }) => {
+      if (reconnectGameId !== gameIdParam) {
+        return
+      }
+
       updateManager({
         gameId: reconnectGameId,
         inviteCode,
@@ -136,12 +145,13 @@ const ManagerGamePage = () => {
       ? GAME_STATE_COMPONENTS_MANAGER[status.name]
       : null
 
-  if (!status) {
+  if (!status || gameId !== gameIdParam) {
     return null
   }
 
   return (
     <GameWrapper
+      roomId={gameIdParam}
       statusName={status.name}
       onNext={handleSkip}
       onBack={returnToLibrary}

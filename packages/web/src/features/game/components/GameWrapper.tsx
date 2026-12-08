@@ -103,6 +103,7 @@ const GameWrapperView = ({
   onBack,
   manager,
   viewRole,
+  roomId,
   presentationRootRef,
 }: Props & {
   presentationRootRef: RefObject<HTMLDivElement | null>
@@ -124,7 +125,10 @@ const GameWrapperView = ({
     total: number
   } | null>(null)
   const { socket, clientId } = useSocket()
-  const { extensionState, roomMediaReady } = useGameExtensionConnection(manager)
+  const { extensionState, roomMediaReady } = useGameExtensionConnection(
+    manager,
+    roomId,
+  )
   const theme = useResolvedShowTheme(extensionState, effectiveRole)
   const composition = useNativeCompositionResolution(
     extensionState,
@@ -723,7 +727,11 @@ const GameWrapper = (props: Props) => {
         className="h-dvh w-full max-w-full"
         data-testid="game-viewport"
       >
-        <GameWrapperView {...props} presentationRootRef={presentationRootRef} />
+        <GameWrapperView
+          {...props}
+          roomId={gameId ?? undefined}
+          presentationRootRef={presentationRootRef}
+        />
       </div>
     </AudioPreferencesScope>
   )

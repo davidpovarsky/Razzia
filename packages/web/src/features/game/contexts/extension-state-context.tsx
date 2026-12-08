@@ -113,14 +113,18 @@ export function isRevealValidForQuestion({
   return true
 }
 
-export const ExtensionStateContext =
-  createContext<ExtensionStateEnvelope | null>(null)
+// Undefined means no provider; null is an authoritative room still awaiting state.
+export const ExtensionStateContext = createContext<
+  ExtensionStateEnvelope | null | undefined
+>(undefined)
 
 export const useExtensionState = (): ExtensionStateEnvelope | null => {
   const contextValue = useContext(ExtensionStateContext)
   const storeValue = useManagerStore((s) => s.extensionState)
 
-  return getAuthoritativeEnvelope(contextValue, storeValue)
+  // The stage provider already resolved room and role authority. Only standalone
+  // manager controls outside that provider use the manager store fallback.
+  return contextValue === undefined ? storeValue : contextValue
 }
 
 export const ExtensionStateProvider = ({

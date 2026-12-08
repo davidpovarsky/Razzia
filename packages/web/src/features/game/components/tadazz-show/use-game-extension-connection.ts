@@ -11,29 +11,45 @@ import {
 import { useEvent } from "@razzia/web/features/game/contexts/socket-context"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { fetchGameRoster } from "@razzia/web/features/manager/roster-queries"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 
-export function useGameExtensionConnection(manager: boolean | undefined) {
-  const { gameId, hostPresence, updateManager } = useManagerStore()
+export function useGameExtensionConnection(
+  manager: boolean | undefined,
+  gameId: string | undefined,
+) {
+  const isManager = Boolean(manager)
+  const { hostPresence, updateManager } = useManagerStore()
   const storeExtensionState = useManagerStore((s) => s.extensionState)
-  const [localExtensionState, setLocalExtensionState] =
-    useState<ExtensionStateEnvelope | null>(null)
+  const [localExtensionState, setLocalExtensionState] = useState<{
+    manager: boolean
+    envelope: ExtensionStateEnvelope
+  } | null>(null)
   const [roomMediaReady, setRoomMediaReady] = useState(false)
+
   useEffect(() => {
-    if (manager && gameId && !hostPresence) {
-      fetchGameRoster(gameId)
-        .then(({ presence }) => {
-          updateManager({ hostPresence: presence })
-        })
-        .catch(() => undefined)
+    if (!isManager || !gameId || hostPresence?.gameId === gameId) {
+      return
     }
-  }, [manager, gameId, hostPresence, updateManager])
+
+    let alive = true
+    void fetchGameRoster(gameId)
+      .then(({ presence }) => {
+        if (alive && presence.gameId === gameId) {
+          updateManager({ hostPresence: presence })
+        }
+      })
+      .catch(() => undefined)
+
+    return () => {
+      alive = false
+    }
+  }, [isManager, gameId, hostPresence, updateManager])
 
   // Browser <img>/<audio> elements cannot attach the manager's Bearer token.
   // Refresh the short-lived room media cookie whenever a host opens a room.
   // Remount the stage once authorized so images retried after an initial 401.
   useEffect(() => {
-    if (!manager || !gameId) {
+    if (!isManager || !gameId) {
       return
     }
 
@@ -54,26 +70,41 @@ export function useGameExtensionConnection(manager: boolean | undefined) {
     return () => {
       alive = false
     }
-  }, [manager, gameId])
+  }, [isManager, gameId])
 
-  // Single authoritative state: resolve between store and local event state by epoch/seq
-  const extensionState = useMemo(() => {
-    if (manager) {
-      if (!storeExtensionState && !localExtensionState) {
-        return null
-      }
+  // Epoch and sequence are comparable only within the current room and role.
+  // A player's public snapshot never competes with a cached manager snapshot.
+  const localEnvelope =
+    localExtensionState?.manager === isManager &&
+    localExtensionState.envelope.gameId === gameId
+      ? localExtensionState.envelope
+      : null
+  const storeEnvelope =
+    isManager && storeExtensionState?.gameId === gameId
+      ? storeExtensionState
+      : null
+  const extensionState = getAuthoritativeEnvelope(localEnvelope, storeEnvelope)
 
-      return getAuthoritativeEnvelope(localExtensionState, storeExtensionState)
+  useEvent(EXTENSION_EVENTS.STATE, (payload: ExtensionStateEnvelope) => {
+    if (!gameId || payload.gameId !== gameId) {
+      return
     }
 
-    return localExtensionState
-  }, [manager, storeExtensionState, localExtensionState])
-  useEvent(EXTENSION_EVENTS.STATE, (payload: ExtensionStateEnvelope) => {
     setLocalExtensionState((prev) => {
-      const current = getAuthoritativeEnvelope(prev, storeExtensionState)
+      const previous =
+        prev?.manager === isManager && prev.envelope.gameId === gameId
+          ? prev.envelope
+          : null
+      const stored = isManager
+        ? useManagerStore.getState().extensionState
+        : null
+      const current = getAuthoritativeEnvelope(
+        previous,
+        stored?.gameId === gameId ? stored : null,
+      )
 
       if (isNewerEnvelope(payload, current)) {
-        return payload
+        return { manager: isManager, envelope: payload }
       }
 
       return prev
@@ -81,7 +112,7 @@ export function useGameExtensionConnection(manager: boolean | undefined) {
   })
 
   useEvent(EVENTS.MANAGER.HOST_PRESENCE, (snapshot: HostPresenceSnapshot) => {
-    if (manager) {
+    if (isManager && gameId && snapshot.gameId === gameId) {
       updateManager({ hostPresence: snapshot })
     }
   })
