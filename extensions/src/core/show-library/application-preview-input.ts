@@ -110,8 +110,7 @@ export function normalizeApplicationPreviewDraft(
   assertReviewedPreviewBindings(source.show, source.assets)
 
   if (
-    source.packageContext &&
-    source.packageContext.assets.some((asset) => {
+    source.packageContext?.assets.some((asset) => {
       const retained = source.assets.find((item) => item.url === asset.url)
 
       return (
