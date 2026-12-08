@@ -1,5 +1,12 @@
 import type { ShowThemeDefinition } from "./definition"
+import type { ShowThemeRegistry } from "./registry"
+import { themeSelectionKey, type ThemeSequenceItem } from "./sequence"
+import type { StudioDefaults } from "../studio-timeline-schema"
+import type { TadaShowV1 } from "../show-authoring-schema"
+import { gamePosterUrlSchema } from "../game-poster"
 import {
+  createDefaultShowTheme,
+  showThemeSelectionSchema,
   SHOW_THEME_AUDIO_EVENTS,
   SHOW_THEME_ROLES,
   isSafeThemeAssetUrl,
@@ -147,4 +154,137 @@ export function preserveCompatibleThemeAudio({
   }
 
   return selection
+}
+
+// Cover art is obtained from the exact admitted definition, never the latest
+// version of a family or a guessed path. Private /media assets are only passed
+// in by the existing account-scoped registry.
+export function themePosterForDefinition(
+  definition: ShowThemeDefinition | undefined,
+) {
+  const asset = definition?.assets.find(
+    (candidate) =>
+      candidate.id === definition.posterAssetId && candidate.kind === "image",
+  )
+
+  return asset && isSafeThemeAssetUrl(asset.url) && asset.url.startsWith("/")
+    ? asset.url
+    : undefined
+}
+
+// One game-wide selection transaction, used by Studio and semantic authoring.
+// Round/card assignments remain explicit; content, scene settings, media, audio
+// and history are not rewritten. The old theme's scoped choices are archived
+// instead of interpreted by an unrelated renderer.
+type ThemeChangeFields = Pick<
+  StudioDefaults,
+  | "showTheme"
+  | "showComposition"
+  | "showCompositionScopeAliases"
+  | "stageLook"
+  | "motionKit"
+  | "themeHistory"
+>
+
+export function planGameThemeChange({
+  defaults = {},
+  items,
+  posterUrl,
+  next,
+  registry,
+  composition,
+}: {
+  defaults?: NonNullable<TadaShowV1["defaults"]>
+  items: readonly ThemeSequenceItem[]
+  posterUrl?: string
+  next: ShowThemeSelection
+  registry: ShowThemeRegistry
+  composition?: StudioDefaults["showComposition"]
+}): { defaults: ThemeChangeFields; posterUrl: string | undefined } | undefined {
+  const selected = showThemeSelectionSchema.parse(
+    defaults.showTheme ?? createDefaultShowTheme(),
+  )
+  const currentKey = themeSelectionKey(selected)
+  const nextKey = themeSelectionKey(next)
+  const definition = registry.get(next.id, next.version)
+
+  if (!definition) {
+    return undefined
+  }
+
+  const history = (defaults.themeHistory ?? []).map((item) =>
+    showThemeSelectionSchema.parse(item),
+  )
+  const archived = history.filter(
+    (item) => ![currentKey, nextKey].includes(themeSelectionKey(item)),
+  )
+  const different = currentKey !== nextKey
+
+  if (different && defaults.showTheme && archived.length >= 32) {
+    return undefined
+  }
+
+  const changedComposition =
+    JSON.stringify(defaults.showComposition) !== JSON.stringify(composition)
+  const previous = registry.get(selected.id, selected.version)
+  let destination = structuredClone(next)
+
+  if (different) {
+    const saved = [...history]
+      .reverse()
+      .find((item) => themeSelectionKey(item) === nextKey)
+    destination = structuredClone(saved ?? next)
+  } else if (!changedComposition) {
+    destination = structuredClone(selected)
+  }
+
+  const selection = previous
+    ? preserveCompatibleThemeAudio({
+        current: selected,
+        next: destination,
+        previousDefinition: previous,
+        nextDefinition: definition,
+      })
+    : {
+        ...destination,
+        legacyPolicy: destination.legacyPolicy ?? ("preserve-saved" as const),
+      }
+
+  // Bundled cover art is derived. Existing owner-uploaded covers are retained
+  // unless they are themselves declared posters from an installed theme.
+  const customPoster =
+    posterUrl?.startsWith("/media/") &&
+    !registry
+      .list()
+      .some((theme) => themePosterForDefinition(theme) === posterUrl)
+  const candidate = composition
+    ? undefined
+    : themePosterForDefinition(definition)
+  const admissible = gamePosterUrlSchema.safeParse(candidate)
+  let updatedPoster = posterUrl
+
+  if (!customPoster && (different || changedComposition)) {
+    updatedPoster = admissible.success ? admissible.data : undefined
+  }
+
+  return {
+    defaults: {
+      showTheme: selection,
+      showComposition: composition,
+      showCompositionScopeAliases: items.some((item) =>
+        [item.themeAssignment?.round, item.themeAssignment?.card].some(
+          (choice) => typeof choice === "object" && choice.composition,
+        ),
+      )
+        ? defaults.showCompositionScopeAliases
+        : undefined,
+      stageLook: "theme",
+      motionKit: undefined,
+      themeHistory:
+        different && defaults.showTheme
+          ? [...archived, structuredClone(selected)]
+          : history,
+    },
+    posterUrl: updatedPoster,
+  }
 }

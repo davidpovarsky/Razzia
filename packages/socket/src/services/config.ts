@@ -17,6 +17,11 @@ import { invalidInput, notFound } from "@razzia/socket/services/errors"
 import { normalizeFilename } from "@razzia/socket/utils/file"
 import { resolveConfigFile } from "@razzia/socket/services/config-scope"
 import { readSidecar } from "@razzia/extensions/server"
+import {
+  showThemeRegistry,
+  themePosterForDefinition,
+} from "@razzia/extensions/core"
+import { installedThemeForSelection } from "./theme-installation"
 import { accountsEnabled, activeAccount } from "./account-scope"
 import { createHash } from "node:crypto"
 import fs from "fs"
@@ -182,10 +187,19 @@ export const getQuizzMeta = () =>
   readQuizzEntries()
     .map(({ quiz: { id, subject, questions }, updatedAt }) => {
       const extras = readSidecar(getPath, id, { readOnly: true })
-      const posterUrl =
-        extras?.schemaVersion === 2 && extras.quizId === id
-          ? extras.authoring?.posterUrl
+      const saved =
+        extras?.schemaVersion === 2 && extras.quizId === id ? extras : undefined
+      const selected = saved?.defaults.showTheme
+      const owner = activeAccount()
+      const definition =
+        selected && !saved.defaults.showComposition
+          ? (showThemeRegistry.get(selected.id, selected.version) ??
+            (owner
+              ? (installedThemeForSelection(owner, selected) ?? undefined)
+              : undefined))
           : undefined
+      const posterUrl =
+        saved?.authoring?.posterUrl ?? themePosterForDefinition(definition)
 
       return {
         id,
@@ -293,7 +307,7 @@ export const deleteQuizz = (id: string): void => {
 
 /** Upsert a run by its internal ID; never expose a half-written JSON file. */
 export const saveResult = (data: GameResult): boolean => {
-  let temporary: string | undefined
+  let temporary: string | undefined = undefined
 
   try {
     const resultsPath = getPath("results")
@@ -323,7 +337,7 @@ export const saveResult = (data: GameResult): boolean => {
       try {
         fs.unlinkSync(temporary)
       } catch {
-        /* preserve the original error */
+        /* Preserve the original error */
       }
     }
   }
