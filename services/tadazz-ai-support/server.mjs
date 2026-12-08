@@ -1,7 +1,7 @@
 import { createServer } from "node:http"
 import { verify, safeId } from "./protocol.mjs"
 import { crispEvents, metaEvents, resendEvents } from "./ingress.mjs"
-import { createHmac, timingSafeEqual } from "node:crypto"
+import { timingSafeEqual } from "node:crypto"
 const strict = (o, keys) =>
   o &&
   typeof o === "object" &&
@@ -21,9 +21,14 @@ async function rawBody(req, max) {
   const chunks = []
   for await (const chunk of req) {
     size += chunk.length
-    if (size > max) throw Error("oversized")
+
+    if (size > max) {
+      throw Error("oversized")
+    }
+
     chunks.push(chunk)
   }
+
   return Buffer.concat(chunks)
 }
 function json(res, status, data) {
@@ -36,6 +41,7 @@ function json(res, status, data) {
   })
   res.end(JSON.stringify(data))
 }
+
 export function createSupportServer({
   runtime,
   store,
@@ -53,7 +59,8 @@ export function createSupportServer({
       try {
         const url = new URL(req.url, "http://localhost"),
           path = url.pathname
-        if (req.method === "GET" && path === "/health")
+
+        if (req.method === "GET" && path === "/health") {
           return json(res, 200, {
             status: "ok",
             channels: {
@@ -62,8 +69,11 @@ export function createSupportServer({
               voice: runtime.enabled("voice"),
             },
           })
+        }
+
         if (req.method === "GET" && path === "/webhooks/whatsapp") {
           const challenge = url.searchParams.get("hub.challenge")
+
           if (
             meta.enabled === true &&
             url.searchParams.get("hub.mode") === "subscribe" &&
@@ -74,71 +84,118 @@ export function createSupportServer({
               "Content-Type": "text/plain",
               "Cache-Control": "no-store",
             })
+
             return res.end(challenge)
           }
+
           return json(res, 404, { error: "not-found" })
         }
-        if (req.method !== "POST" || url.search)
+
+        if (req.method !== "POST" || url.search) {
           return json(res, 404, { error: "not-found" })
+        }
+
         const web =
           path === "/webhooks/crisp" ||
           path === "/webhooks/whatsapp" ||
           path === "/webhooks/resend"
-        const max =
-          path === "/internal/voice/turn" ? 300000 : web ? 262144 : 16384
-        if (Number(req.headers["content-length"] ?? 0) > max)
+        let max = 16384
+
+        if (path === "/internal/voice/turn") {
+          max = 300000
+        } else if (web) {
+          max = 262144
+        }
+
+        if (Number(req.headers["content-length"] ?? 0) > max) {
           return json(res, 413, { error: "too-large" })
+        }
+
         const raw = await rawBody(req, max)
+
         if (web) {
-          const events = path.endsWith("crisp")
-            ? crispEvents(raw, req.headers, crisp, clock())
-            : path.endsWith("resend")
-              ? resendEvents(raw, req.headers, resend, clock())
-              : metaEvents(raw, req.headers, meta, clock())
-          if (events === null) return json(res, 403, { error: "forbidden" })
-          for (const e of events) {
-            if (e.kind === "receipt")
-              alerts.receipt({ ...e, providerAuthenticated: true })
-            else if (!runtime.enabled(e.channel)) continue
-            else if (e.kind === "takeover") store.takeover(e.channel, e.actor)
-            else if (e.kind === "unsupported")
-              store.intake(e.channel, e.actor, "unsupported_attachment")
-            else if (e.kind === "message" && !store.enqueue(e))
-              return json(res, 503, { error: "intake-busy" })
+          let events = undefined
+
+          if (path.endsWith("crisp")) {
+            events = crispEvents(raw, req.headers, {
+              config: crisp,
+              now: clock(),
+            })
+          } else if (path.endsWith("resend")) {
+            events = resendEvents(raw, req.headers, {
+              config: resend,
+              now: clock(),
+            })
+          } else {
+            events = metaEvents(raw, req.headers, {
+              config: meta,
+              now: clock(),
+            })
           }
+
+          if (events === null) {
+            return json(res, 403, { error: "forbidden" })
+          }
+
+          for (const e of events) {
+            if (e.kind === "receipt") {
+              alerts.receipt({ ...e, providerAuthenticated: true })
+            } else if (!runtime.enabled(e.channel)) {
+              continue
+            } else if (e.kind === "takeover") {
+              store.takeover(e.channel, e.actor)
+            } else if (e.kind === "unsupported") {
+              store.intake(e.channel, e.actor, "unsupported_attachment")
+            } else if (e.kind === "message" && !store.enqueue(e)) {
+              return json(res, 503, { error: "intake-busy" })
+            }
+          }
+
           return json(res, 200, { received: true })
         }
-        const role = path.startsWith("/internal/voice/")
-          ? "gateway"
-          : path.startsWith("/internal/operator/")
-            ? "operator"
-            : path === "/internal/issue" || path === "/internal/customer-intake"
-              ? "site"
-              : null
+
+        let role = null
+
+        if (path.startsWith("/internal/voice/")) {
+          role = "gateway"
+        } else if (path.startsWith("/internal/operator/")) {
+          role = "operator"
+        } else if (
+          path === "/internal/issue" ||
+          path === "/internal/customer-intake"
+        ) {
+          role = "site"
+        }
+
         if (
           !role ||
-          !verify(
-            keys[role],
+          !verify(keys[role], {
             role,
             path,
             raw,
-            req.headers,
-            (n, ts) => store.nonce(n, ts),
-            clock(),
-          )
-        )
+            headers: req.headers,
+            consume: (n, ts) => store.nonce(n, ts),
+            now: clock(),
+          })
+        ) {
           return json(res, 404, { error: "not-found" })
-        let body
+        }
+
+        let body = undefined
+
         try {
           body = JSON.parse(raw)
         } catch {
           return json(res, 400, { error: "invalid-request" })
         }
+
         if (
           path === "/internal/issue" &&
           strict(body, ["accountId", "gameId", "channel"])
-        )
+        ) {
           return json(res, 200, await runtime.issue(body))
+        }
+
         if (
           path === "/internal/customer-intake" &&
           strict(body, ["accountId", "gameId", "reason"]) &&
@@ -150,16 +207,19 @@ export function createSupportServer({
             ok: store.customerIntake(
               body.accountId,
               body.gameId,
-              "customer_" + body.reason,
+              `customer_${body.reason}`,
             ),
           })
         }
+
         if (
           path === "/internal/voice/begin" &&
           strict(body, ["actor", "code"]) &&
           safeId(body.actor)
-        )
+        ) {
           return json(res, 200, await runtime.beginVoice(body.actor, body.code))
+        }
+
         if (
           path === "/internal/voice/turn" &&
           strict(body, ["actor", "eventId", "audio", "lang"]) &&
@@ -171,23 +231,27 @@ export function createSupportServer({
             ...body,
             wav: Buffer.from(body.audio, "base64"),
           })
+
           return json(
             res,
             200,
             r
-              ? { topic: r.topic, handoff: !!r.handoff }
+              ? { topic: r.topic, handoff: Boolean(r.handoff) }
               : { topic: "limit", handoff: true },
           )
         }
+
         if (
           path === "/internal/voice/end" &&
           strict(body, ["actor", "seconds"]) &&
           safeId(body.actor)
-        )
+        ) {
           return json(res, 200, {
             ok: runtime.endVoice(body.actor, body.seconds),
           })
-        if (path === "/internal/operator/overview" && strict(body, []))
+        }
+
+        if (path === "/internal/operator/overview" && strict(body, [])) {
           return json(res, 200, {
             ...store.overview(),
             usage: {
@@ -195,30 +259,43 @@ export function createSupportServer({
               month: runtime.policy.rollingUsage(30 * 86400000, clock()),
             },
           })
+        }
+
         if (
           path === "/internal/operator/ack" &&
           strict(body, ["incidentId", "owner"]) &&
           safeId(body.incidentId)
-        )
+        ) {
           return json(res, 200, {
             ok: alerts.acknowledge({ ...body, authenticatedOperator: true }),
           })
+        }
+
         if (
           path === "/internal/operator/intake" &&
           strict(body, ["id", "action"]) &&
           safeId(body.id)
         ) {
-          if (body.action === "contact")
+          if (body.action === "contact") {
             return json(res, 200, { contact: store.operatorContact(body.id) })
-          if (body.action === "ack")
+          }
+
+          if (body.action === "ack") {
             return json(res, 200, { ok: store.acknowledgeIntake(body.id) })
-          if (body.action === "takeover")
+          }
+
+          if (body.action === "takeover") {
             return json(res, 200, { ok: store.operatorTakeover(body.id) })
+          }
         }
+
         return json(res, 404, { error: "not-found" })
       } catch {
-        if (!res.headersSent) json(res, 503, { error: "support-unavailable" })
-        else res.end()
+        if (!res.headersSent) {
+          json(res, 503, { error: "support-unavailable" })
+        } else {
+          res.end()
+        }
       }
     },
   )
@@ -226,30 +303,44 @@ export function createSupportServer({
   // Single worker per actor; claims and leases persist across restarts.
   let ticking = false
   async function tick() {
-    if (ticking) return
+    if (ticking) {
+      return
+    }
+
     ticking = true
+
     try {
       const jobs = []
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 4; i += 1) {
         const j = store.claim()
-        if (!j) break
+
+        if (!j) {
+          break
+        }
+
         jobs.push(j)
       }
       await Promise.all(
         jobs.map(async (j) => {
           try {
             const answer = await runtime.handle(j.event)
+
             if (!answer) {
               store.finish(j, "human")
+
               return
             }
+
             // A queued bot response is never sent after explicit operator takeover,
             // except its final handoff message.
             const binding = store.binding(j.event.channel, j.event.actor)
+
             if (binding?.human && !answer.handoff) {
               store.finish(j, "human")
+
               return
             }
+
             const sent = await send[j.event.channel]?.(
               j.event.actor,
               answer.text,
@@ -266,5 +357,6 @@ export function createSupportServer({
       ticking = false
     }
   }
+
   return { server, tick }
 }

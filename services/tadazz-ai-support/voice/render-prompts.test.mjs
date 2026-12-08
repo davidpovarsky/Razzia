@@ -20,10 +20,12 @@ test("synthetic realtime render protocol uses fixed prompt and completes", async
     }
     send(raw) {
       const v = JSON.parse(raw)
+
       if (v.type === "session.update") {
         assert.deepEqual(v.session.tools, [])
         queueMicrotask(() => this.emit({ type: "session.updated" }))
       }
+
       if (v.type === "response.create") {
         assert.equal(
           v.response.input[0].content[0].text,
@@ -45,10 +47,14 @@ test("synthetic realtime render protocol uses fixed prompt and completes", async
         })
       }
     }
-    close() {}
+    close() {
+      this.readyState = 3
+    }
   }
+
   const result = await render("Approved fixed text.", "synthetic", (_, o) => {
     assert.equal(o.headers.Authorization, "Bearer synthetic")
+
     return new Fake()
   })
   assert.ok(validWav(result.wav))

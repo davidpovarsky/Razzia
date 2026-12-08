@@ -18,6 +18,7 @@ const schema = {
   required: ["topic"],
   additionalProperties: false,
 }
+
 export const redact = (text) =>
   text
     .replace(/\b(?:sk|rk|pk)_[a-z0-9_-]{12,}\b/gi, "[redacted]")
@@ -26,15 +27,22 @@ export const redact = (text) =>
     .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, "[email]")
     .replace(/\b\d{5,19}\b/g, "[number]")
     .slice(0, 1500)
+
 export function topicSelector({ enabled, key, model }, fetcher = fetch) {
   return async (text) => {
-    if (enabled !== true || !key || !/^gpt-[a-z0-9.-]{2,50}$/.test(model ?? ""))
+    if (
+      enabled !== true ||
+      !key ||
+      !/^gpt-[a-z0-9.-]{2,50}$/.test(model ?? "")
+    ) {
       return null
+    }
+
     try {
       const res = await fetcher("https://api.openai.com/v1/responses", {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + key,
+          Authorization: `Bearer ${key}`,
           "Content-Type": "application/json",
         },
         redirect: "error",
@@ -56,19 +64,36 @@ export function topicSelector({ enabled, key, model }, fetcher = fetch) {
           },
         }),
       })
-      if (!res.ok) return null
+
+      if (!res.ok) {
+        return null
+      }
+
       const b = await res.arrayBuffer()
-      if (b.byteLength > 32768) return null
+
+      if (b.byteLength > 32768) {
+        return null
+      }
+
       const data = JSON.parse(Buffer.from(b).toString())
-      if (data.status !== "completed") return null
+
+      if (data.status !== "completed") {
+        return null
+      }
+
       const outputs =
         data.output?.flatMap((i) =>
           i.type === "message" ? (i.content ?? []) : [],
         ) ?? []
-      if (outputs.some((i) => i.type === "refusal")) return null
+
+      if (outputs.some((i) => i.type === "refusal")) {
+        return null
+      }
+
       const value = JSON.parse(
         outputs.find((i) => i.type === "output_text")?.text ?? "null",
       )
+
       return value &&
         Object.keys(value).length === 1 &&
         choices.includes(value.topic) &&
@@ -80,9 +105,13 @@ export function topicSelector({ enabled, key, model }, fetcher = fetch) {
     }
   }
 }
+
 export function transcriber({ enabled, key }, fetcher = fetch) {
   return async (wav) => {
-    if (enabled !== true || !key || !validWav(wav)) return null
+    if (enabled !== true || !key || !validWav(wav)) {
+      return null
+    }
+
     try {
       const form = new FormData()
       form.append("model", "gpt-transcribe")
@@ -92,22 +121,32 @@ export function transcriber({ enabled, key }, fetcher = fetch) {
         "https://api.openai.com/v1/audio/transcriptions",
         {
           method: "POST",
-          headers: { Authorization: "Bearer " + key },
+          headers: { Authorization: `Bearer ${key}` },
           body: form,
           redirect: "error",
           signal: AbortSignal.timeout(10000),
         },
       )
-      if (!r.ok) return null
+
+      if (!r.ok) {
+        return null
+      }
+
       const b = await r.arrayBuffer()
-      if (b.byteLength > 16384) return null
+
+      if (b.byteLength > 16384) {
+        return null
+      }
+
       const data = JSON.parse(Buffer.from(b).toString())
+
       return typeof data.text === "string" ? data.text.slice(0, 2000) : null
     } catch {
       return null
     }
   }
 }
+
 // Strict PCM mono 8kHz, 16bit WAV; accept fmt and data with bounded chunks.
 export function validWav(b) {
   if (
@@ -117,16 +156,23 @@ export function validWav(b) {
     b.toString("ascii", 0, 4) !== "RIFF" ||
     b.toString("ascii", 8, 12) !== "WAVE" ||
     b.readUInt32LE(4) + 8 !== b.length
-  )
+  ) {
     return false
+  }
+
   let p = 12,
     fmt = false,
     data = false
+
   while (p + 8 <= b.length) {
     const id = b.toString("ascii", p, p + 4),
       n = b.readUInt32LE(p + 4),
       start = p + 8
-    if (start + n > b.length) return false
+
+    if (start + n > b.length) {
+      return false
+    }
+
     if (id === "fmt ") {
       if (
         fmt ||
@@ -137,14 +183,21 @@ export function validWav(b) {
         b.readUInt32LE(start + 8) !== 16000 ||
         b.readUInt16LE(start + 12) !== 2 ||
         b.readUInt16LE(start + 14) !== 16
-      )
+      ) {
         return false
+      }
+
       fmt = true
     } else if (id === "data") {
-      if (data || n === 0 || n % 2 || n > 12 * 16000) return false
+      if (data || n === 0 || n % 2 || n > 12 * 16000) {
+        return false
+      }
+
       data = true
     }
+
     p = start + n + (n % 2)
   }
+
   return p === b.length && fmt && data
 }

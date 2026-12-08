@@ -12,29 +12,42 @@ function parse(raw) {
     return null
   }
 }
-export function crispEvents(raw, headers, config, now = Date.now()) {
+
+export function crispEvents(raw, headers, { config, now = Date.now() } = {}) {
   if (
     config.enabled !== true ||
-    !verifyCrisp(raw, headers, config.signingSecret, now)
-  )
+    !verifyCrisp(raw, headers, {
+      key: config.signingSecret,
+      now,
+    })
+  ) {
     return null
+  }
+
   const body = parse(raw),
     d = body?.data
+
   if (
     !body ||
     body.website_id !== config.websiteId ||
     d?.website_id !== config.websiteId ||
     !crispSession(d.session_id)
-  )
+  ) {
     return []
-  if (body.event === "session:set_state" && d.state === "resolved")
+  }
+
+  if (body.event === "session:set_state" && d.state === "resolved") {
     return [{ kind: "takeover", channel: "web", actor: d.session_id }]
+  }
+
   if (
     ["message:send", "message:received"].includes(body.event) &&
     d.from === "operator" &&
     d.origin !== "urn:tadazz:support-ai"
-  )
+  ) {
     return [{ kind: "takeover", channel: "web", actor: d.session_id }]
+  }
+
   if (
     !["message:send", "message:received"].includes(body.event) ||
     d.from !== "user" ||
@@ -47,42 +60,58 @@ export function crispEvents(raw, headers, config, now = Date.now()) {
         Number.isSafeInteger(d.fingerprint)) ||
       (typeof d.fingerprint === "string" && /^\d{1,18}$/.test(d.fingerprint))
     )
-  )
+  ) {
     return []
+  }
+
   // Both Crisp namespaces may carry the same event; one message fingerprint.
   return [
     {
       kind: "message",
       channel: "web",
       actor: d.session_id,
-      eventId: eventKey(d.session_id + ":" + d.fingerprint),
+      eventId: eventKey(`${d.session_id}:${d.fingerprint}`),
       text: d.content,
     },
   ]
 }
-export function metaEvents(raw, headers, config, now = Date.now()) {
+
+export function metaEvents(raw, headers, { config, now = Date.now() } = {}) {
   if (
     config.enabled !== true ||
     !verifyMetaSignature(raw, headers["x-hub-signature-256"], config.appSecret)
-  )
+  ) {
     return null
+  }
+
   const body = parse(raw),
     events = []
+
   if (
     body?.object !== "whatsapp_business_account" ||
     !Array.isArray(body.entry)
-  )
+  ) {
     return []
+  }
+
   for (const entry of body.entry.slice(0, 20)) {
-    if (entry.id !== config.businessAccountId || !Array.isArray(entry.changes))
+    if (
+      entry.id !== config.businessAccountId ||
+      !Array.isArray(entry.changes)
+    ) {
       continue
+    }
+
     for (const change of entry.changes.slice(0, 20)) {
       const v = change.value
+
       if (
         change.field !== "messages" ||
         v?.metadata?.phone_number_id !== config.phoneNumberId
-      )
+      ) {
         continue
+      }
+
       for (const m of (Array.isArray(v.messages) ? v.messages : []).slice(
         0,
         50,
@@ -94,13 +123,15 @@ export function metaEvents(raw, headers, config, now = Date.now()) {
           !m.id ||
           !/^\d{10}$/.test(m.timestamp ?? "") ||
           Math.abs(now - Number(m.timestamp) * 1000) > 15 * 60000
-        )
+        ) {
           continue
+        }
+
         if (
           m.type === "text" &&
           typeof m.text?.body === "string" &&
           m.text.body.length <= 2000
-        )
+        ) {
           events.push({
             kind: "message",
             channel: "whatsapp",
@@ -108,33 +139,38 @@ export function metaEvents(raw, headers, config, now = Date.now()) {
             eventId: eventKey(m.id),
             text: m.text.body,
           })
-        else
+        } else {
           events.push({
             kind: "unsupported",
             channel: "whatsapp",
             actor: m.from,
           })
+        }
       }
       for (const s of (Array.isArray(v.statuses) ? v.statuses : []).slice(
         0,
         50,
-      ))
+      )) {
         if (
           typeof s.id === "string" &&
           s.id.length <= 512 &&
           ["delivered", "read", "failed"].includes(s.status)
-        )
+        ) {
           events.push({
             kind: "receipt",
             channel: "whatsapp",
             receipt: receiptKey(s.id),
             delivered: s.status !== "failed",
           })
+        }
+      }
     }
   }
+
   return events
 }
-async function post(fetcher, url, headers, body) {
+
+async function post(fetcher, url, { headers, body } = {}) {
   try {
     const r = await fetcher(url, {
       method: "POST",
@@ -143,14 +179,23 @@ async function post(fetcher, url, headers, body) {
       redirect: "error",
       signal: AbortSignal.timeout(10000),
     })
-    if (!r.ok) return false
+
+    if (!r.ok) {
+      return false
+    }
+
     const b = await r.arrayBuffer()
-    if (b.byteLength > 65536) return false
+
+    if (b.byteLength > 65536) {
+      return false
+    }
+
     return JSON.parse(Buffer.from(b).toString())
   } catch {
     return false
   }
 }
+
 export function crispReply(config, fetcher = fetch) {
   return async (actor, text) => {
     if (
@@ -161,33 +206,28 @@ export function crispReply(config, fetcher = fetch) {
       !/^[a-f0-9-]{36}$/i.test(config.websiteId ?? "") ||
       typeof text !== "string" ||
       text.length > 1000
-    )
+    ) {
       return false
-    const url =
-      "https://api.crisp.chat/v1/website/" +
-      config.websiteId +
-      "/conversation/" +
-      actor +
-      "/message"
-    const r = await post(
-      fetcher,
-      url,
-      {
-        Authorization:
-          "Basic " +
-          Buffer.from(config.identifier + ":" + config.key).toString("base64"),
+    }
+
+    const url = `https://api.crisp.chat/v1/website/${config.websiteId}/conversation/${actor}/message`
+    const r = await post(fetcher, url, {
+      headers: {
+        Authorization: `Basic ${Buffer.from(`${config.identifier}:${config.key}`).toString("base64")}`,
         "X-Crisp-Tier": "plugin",
       },
-      {
+      body: {
         type: "text",
         from: "operator",
         origin: "urn:tadazz:support-ai",
         content: text,
       },
-    )
+    })
+
     return r?.error === false
   }
 }
+
 export function metaReply(config, fetcher = fetch) {
   return async (actor, text) => {
     if (
@@ -198,34 +238,38 @@ export function metaReply(config, fetcher = fetch) {
       !/^v\d{1,2}\.\d+$/.test(config.graphVersion ?? "") ||
       typeof text !== "string" ||
       text.length > 1000
-    )
+    ) {
       return false
+    }
+
     const r = await post(
       fetcher,
-      "https://graph.facebook.com/" +
-        config.graphVersion +
-        "/" +
-        config.phoneNumberId +
-        "/messages",
-      { Authorization: "Bearer " + config.token },
+      `https://graph.facebook.com/${config.graphVersion}/${config.phoneNumberId}/messages`,
       {
-        messaging_product: "whatsapp",
-        to: actor,
-        type: "text",
-        text: { body: text, preview_url: false },
+        headers: { Authorization: `Bearer ${config.token}` },
+        body: {
+          messaging_product: "whatsapp",
+          to: actor,
+          type: "text",
+          text: { body: text, preview_url: false },
+        },
       },
     )
+
     return typeof r?.messages?.[0]?.id === "string"
   }
 }
 
-export function resendEvents(raw, headers, config, now = Date.now()) {
-  if (config.enabled !== true || !Buffer.isBuffer(raw) || raw.length > 262144)
+export function resendEvents(raw, headers, { config, now = Date.now() } = {}) {
+  if (config.enabled !== true || !Buffer.isBuffer(raw) || raw.length > 262144) {
     return null
+  }
+
   const id = headers["svix-id"],
     ts = headers["svix-timestamp"],
     sigs = headers["svix-signature"],
     secret = config.signingSecret
+
   if (
     typeof id !== "string" ||
     !safeId(id) ||
@@ -236,28 +280,44 @@ export function resendEvents(raw, headers, config, now = Date.now()) {
     sigs.length > 2048 ||
     typeof secret !== "string" ||
     !secret.startsWith("whsec_")
-  )
+  ) {
     return null
+  }
+
   const key = Buffer.from(secret.slice(6), "base64")
-  if (key.length < 16) return null
+
+  if (key.length < 16) {
+    return null
+  }
+
   const digest = createHmac("sha256", key)
-    .update(id + "." + ts + ".")
+    .update(`${id}.${ts}.`)
     .update(raw)
     .digest()
+
   if (
     !sigs.split(" ").some((v) => {
-      if (!v.startsWith("v1,")) return false
+      if (!v.startsWith("v1,")) {
+        return false
+      }
+
       const b = Buffer.from(v.slice(3), "base64")
+
       return b.length === digest.length && timingSafeEqual(b, digest)
     })
-  )
+  ) {
     return null
+  }
+
   const event = parse(raw)
+
   if (
     !safeId(event?.data?.email_id) ||
     !["email.delivered", "email.bounced", "email.failed"].includes(event.type)
-  )
+  ) {
     return []
+  }
+
   return [
     {
       kind: "receipt",

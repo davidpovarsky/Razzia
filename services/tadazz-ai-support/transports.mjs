@@ -15,8 +15,9 @@ const valid = (a) =>
   ["P0", "P1"].includes(a.severity) &&
   safeId(a.code) &&
   safeId(a.idempotencyKey)
-async function request(fetcher, url, headers, body) {
-  let response
+async function request(fetcher, url, { headers, body } = {}) {
+  let response = undefined
+
   try {
     response = await fetcher(url, {
       method: "POST",
@@ -28,17 +29,29 @@ async function request(fetcher, url, headers, body) {
   } catch {
     return { kind: "uncertain" }
   }
-  if (response.status === 429) return { kind: "retry" }
-  if (response.status >= 500) return { kind: "uncertain" }
-  if (!response.ok) return { kind: "permanent" }
+
+  if (response.status === 429) {
+    return { kind: "retry" }
+  }
+
+  if (response.status >= 500) {
+    return { kind: "uncertain" }
+  }
+
+  if (!response.ok) {
+    return { kind: "permanent" }
+  }
+
   try {
     return { kind: "json", body: await response.json() }
   } catch {
     return { kind: "uncertain" }
   }
 }
+
 export function resendTransport(config, fetcher = fetch) {
   const { enabled, key, from, contacts } = config
+
   return async (a) => {
     if (
       enabled !== true ||
@@ -46,31 +59,33 @@ export function resendTransport(config, fetcher = fetch) {
       typeof from !== "string" ||
       !valid(a) ||
       !safeEmail(contacts?.[a.recipient])
-    )
+    ) {
       return { kind: "permanent" }
-    const r = await request(
-      fetcher,
-      "https://api.resend.com/emails",
-      { Authorization: "Bearer " + key, "Idempotency-Key": a.idempotencyKey },
-      {
+    }
+
+    const r = await request(fetcher, "https://api.resend.com/emails", {
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Idempotency-Key": a.idempotencyKey,
+      },
+      body: {
         from,
         to: [contacts[a.recipient]],
-        subject: "Tadazz support: " + a.severity,
-        text:
-          "Urgent Tadazz support incident " +
-          a.incidentId +
-          " (" +
-          a.code +
-          "). Open https://tadazz.com/studio/activity (authenticated Tadazz support dashboard). No customer details are included.",
+        subject: `Tadazz support: ${a.severity}`,
+        text: `Urgent Tadazz support incident ${a.incidentId} (${a.code}). Open https://tadazz.com/studio/activity (authenticated Tadazz support dashboard). No customer details are included.`,
       },
-    )
-    return r.kind === "json"
-      ? safeId(r.body?.id)
-        ? { kind: "accepted", receipt: r.body.id }
-        : { kind: "uncertain" }
-      : r
+    })
+
+    if (r.kind !== "json") {
+      return r
+    }
+
+    return safeId(r.body?.id)
+      ? { kind: "accepted", receipt: r.body.id }
+      : { kind: "uncertain" }
   }
 }
+
 export function metaTemplateTransport(config, fetcher = fetch) {
   const {
     enabled,
@@ -81,6 +96,7 @@ export function metaTemplateTransport(config, fetcher = fetch) {
     language,
     contacts,
   } = config
+
   return async (a) => {
     if (
       enabled !== true ||
@@ -91,46 +107,52 @@ export function metaTemplateTransport(config, fetcher = fetch) {
       !/^[a-z]{2}(?:_[A-Z]{2})?$/.test(language ?? "") ||
       !valid(a) ||
       !safePhone(contacts?.[a.recipient])
-    )
+    ) {
       return { kind: "permanent" }
+    }
+
     const r = await request(
       fetcher,
-      "https://graph.facebook.com/" +
-        graphVersion +
-        "/" +
-        phoneNumberId +
-        "/messages",
-      { Authorization: "Bearer " + token },
+      `https://graph.facebook.com/${graphVersion}/${phoneNumberId}/messages`,
       {
-        messaging_product: "whatsapp",
-        to: contacts[a.recipient].replace(/^\+/, ""),
-        type: "template",
-        template: {
-          name: template,
-          language: { code: language },
-          components: [
-            {
-              type: "body",
-              parameters: [a.severity, a.incidentId, a.code].map((text) => ({
-                type: "text",
-                text,
-              })),
-            },
-          ],
+        headers: { Authorization: `Bearer ${token}` },
+        body: {
+          messaging_product: "whatsapp",
+          to: contacts[a.recipient].replace(/^\+/, ""),
+          type: "template",
+          template: {
+            name: template,
+            language: { code: language },
+            components: [
+              {
+                type: "body",
+                parameters: [a.severity, a.incidentId, a.code].map((text) => ({
+                  type: "text",
+                  text,
+                })),
+              },
+            ],
+          },
         },
       },
     )
     const msg = r.body?.messages?.[0]?.id
+
     // WAMIDs can contain base64 punctuation; map provider ID to safe hex if necessary.
-    return r.kind === "json"
-      ? typeof msg === "string" && msg.length > 0 && msg.length <= 512
-        ? { kind: "accepted", receipt: receiptKey(msg) }
-        : { kind: "uncertain" }
-      : r
+    if (r.kind !== "json") {
+      return r
+    }
+
+    return typeof msg === "string" && msg.length > 0 && msg.length <= 512
+      ? { kind: "accepted", receipt: receiptKey(msg) }
+      : { kind: "uncertain" }
   }
 }
+
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
+
 export const receiptKey = (id) => createHash("sha256").update(id).digest("hex")
+
 export function verifyMetaSignature(rawBody, signature, appSecret) {
   if (
     !Buffer.isBuffer(rawBody) ||
@@ -139,9 +161,12 @@ export function verifyMetaSignature(rawBody, signature, appSecret) {
     !/^sha256=[a-f0-9]{64}$/i.test(signature) ||
     typeof appSecret !== "string" ||
     !appSecret
-  )
+  ) {
     return false
+  }
+
   const actual = Buffer.from(signature.slice(7), "hex"),
     expected = createHmac("sha256", appSecret).update(rawBody).digest()
+
   return timingSafeEqual(actual, expected)
 }

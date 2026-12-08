@@ -13,28 +13,45 @@ function f(t, transports = {}) {
   let now = Date.UTC(2026, 11, 7, 12)
   const policy = new SupportPolicy(":memory:", {}, () => now)
   t.after(() => policy.close())
-  const incidentId = policy.incident({
+  const { incidentId } = policy.incident({
     principal: { verified: true, accountId: "a", gameId: "g" },
     severity: "P0",
     code: "room_failed",
     evidence: "verified",
     correlationId: "1",
-  }).incidentId
+  })
+
   return {
     policy,
     incidentId,
     worker: new AlertWorker(policy, transports, () => now),
-    advance: (n) => (now += n),
+    advance: (n) => {
+      now += n
+
+      return now
+    },
   }
 }
-test("4 independent deliveries; accepted is not delivered", async (t) => {
-  let seen = []
-  const transport = async (a) => {
-    seen.push(a)
-    return { kind: "accepted", receipt: "r" + seen.length }
+async function repeat(count, action) {
+  if (count <= 0) {
+    return
   }
+
+  await action()
+  await repeat(count - 1, action)
+}
+test("4 independent deliveries; accepted is not delivered", async (t) => {
+  const seen = []
+  const transport = (a) =>
+    Promise.try(() => {
+      seen.push(a)
+
+      return { kind: "accepted", receipt: `r${seen.length}` }
+    })
   const x = f(t, { email: transport, whatsapp: transport })
-  for (let n = 0; n < 4; n++) assert.equal(await x.worker.runOne(), true)
+  await repeat(4, async () => {
+    assert.equal(await x.worker.runOne(), true)
+  })
   assert.equal(await x.worker.runOne(), false)
   assert.equal(new Set(seen.map((a) => a.idempotencyKey)).size, 4)
   assert.equal(
@@ -72,18 +89,24 @@ test("4 independent deliveries; accepted is not delivered", async (t) => {
   )
 })
 test("retry keeps stable idempotency key", async (t) => {
-  let first = true,
-    keys = []
-  const transport = async (a) => {
-    keys.push(a.idempotencyKey)
-    if (first) {
-      first = false
-      return { kind: "retry" }
-    }
-    return { kind: "accepted", receipt: "r" + keys.length }
-  }
+  let first = true
+  const keys = []
+  const transport = (a) =>
+    Promise.try(() => {
+      keys.push(a.idempotencyKey)
+
+      if (first) {
+        first = false
+
+        return { kind: "retry" }
+      }
+
+      return { kind: "accepted", receipt: `r${keys.length}` }
+    })
   const x = f(t, { email: transport, whatsapp: transport })
-  for (let n = 0; n < 4; n++) await x.worker.runOne()
+  await repeat(4, async () => {
+    await x.worker.runOne()
+  })
   assert.equal(await x.worker.runOne(), false)
   x.advance(15000)
   await x.worker.runOne()
@@ -157,13 +180,15 @@ test("Resend adapter uses owner allowlist and idempotency", async () => {
       from: "support@example.com",
       contacts: { owner_a: "a@example.com" },
     },
-    async (url, opt) => {
-      called++
-      assert.equal(url, "https://api.resend.com/emails")
-      assert.equal(opt.headers["Idempotency-Key"], "key-1")
-      assert.deepEqual(JSON.parse(opt.body).to, ["a@example.com"])
-      return new Response(JSON.stringify({ id: "resend-1" }), { status: 200 })
-    },
+    (url, opt) =>
+      Promise.try(() => {
+        called += 1
+        assert.equal(url, "https://api.resend.com/emails")
+        assert.equal(opt.headers["Idempotency-Key"], "key-1")
+        assert.deepEqual(JSON.parse(opt.body).to, ["a@example.com"])
+
+        return new Response(JSON.stringify({ id: "resend-1" }), { status: 200 })
+      }),
   )
   assert.equal((await t({ ...args, recipient: "x" })).kind, "permanent")
   assert.deepEqual(await t(args), { kind: "accepted", receipt: "resend-1" })
@@ -180,14 +205,16 @@ test("Meta sends approved template only and hashes receipt", async () => {
       language: "en_GB",
       contacts: { owner_a: "+441234567890" },
     },
-    async (url, opt) => {
-      assert.equal(JSON.parse(opt.body).type, "template")
-      assert.equal(JSON.parse(opt.body).to, "441234567890")
-      return new Response(
-        JSON.stringify({ messages: [{ id: "wamid.ab+/=" }] }),
-        { status: 200 },
-      )
-    },
+    (url, opt) =>
+      Promise.try(() => {
+        assert.equal(JSON.parse(opt.body).type, "template")
+        assert.equal(JSON.parse(opt.body).to, "441234567890")
+
+        return new Response(
+          JSON.stringify({ messages: [{ id: "wamid.ab+/=" }] }),
+          { status: 200 },
+        )
+      }),
   )
   assert.deepEqual(await t(args), {
     kind: "accepted",
@@ -196,8 +223,7 @@ test("Meta sends approved template only and hashes receipt", async () => {
 })
 test("signed Meta webhooks authenticate raw bytes", () => {
   const raw = Buffer.from('{"test":1}'),
-    sig =
-      "sha256=" + createHmac("sha256", "synthetic").update(raw).digest("hex")
+    sig = `sha256=${createHmac("sha256", "synthetic").update(raw).digest("hex")}`
   assert.equal(verifyMetaSignature(raw, sig, "synthetic"), true)
   assert.equal(
     verifyMetaSignature(Buffer.from('{"test":2}'), sig, "synthetic"),
@@ -206,11 +232,13 @@ test("signed Meta webhooks authenticate raw bytes", () => {
   assert.equal(verifyMetaSignature(raw, "bad", "synthetic"), false)
 })
 test("parallel dispatch leases four distinct destinations", async (t) => {
-  let seen = []
-  const send = async (a) => {
-    seen.push(a.recipient + ":" + a.idempotencyKey)
-    return { kind: "accepted", receipt: "r" + seen.length }
-  }
+  const seen = []
+  const send = (a) =>
+    Promise.try(() => {
+      seen.push(`${a.recipient}:${a.idempotencyKey}`)
+
+      return { kind: "accepted", receipt: `r${seen.length}` }
+    })
   const x = f(t, { email: send, whatsapp: send })
   assert.equal(await x.worker.runBatch(), 4)
   assert.equal(new Set(seen).size, 4)

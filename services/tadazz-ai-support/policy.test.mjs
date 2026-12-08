@@ -4,7 +4,6 @@ import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { SupportPolicy } from "./policy.mjs"
-
 const p = { verified: true, accountId: "tenant-A", gameId: "quiz-1" }
 function fixture(t, config = {}, persist = false) {
   let now = Date.UTC(2026, 11, 7, 12)
@@ -19,7 +18,10 @@ function fixture(t, config = {}, persist = false) {
   )
   t.after(() => {
     engine.close()
-    if (dir) rmSync(dir, { recursive: true, force: true })
+
+    if (dir) {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
   const e = (principal = p) => ({
     verified: true,
@@ -29,20 +31,23 @@ function fixture(t, config = {}, persist = false) {
     checkedAt: now,
     expiresAt: now + 3600000,
   })
-  const admit = (
+  const admit = ({
     channel = "web",
     principal = p,
     entitlement = e(principal),
     emergencyIncidentId,
-  ) => engine.admit({ principal, entitlement, channel, emergencyIncidentId })
+  } = {}) =>
+    engine.admit({ principal, entitlement, channel, emergencyIncidentId })
   const turn = (
     sessionId,
     eventId,
-    intent = "support",
-    principal = p,
-    entitlement = e(principal),
-    inputChars = 20,
-    emergencyIncidentId,
+    {
+      intent = "support",
+      principal = p,
+      entitlement = e(principal),
+      inputChars = 20,
+      emergencyIncidentId,
+    } = {},
   ) =>
     engine.turn({
       principal,
@@ -53,6 +58,7 @@ function fixture(t, config = {}, persist = false) {
       inputChars,
       emergencyIncidentId,
     })
+
   return {
     engine,
     path,
@@ -73,64 +79,104 @@ test("default off and intake remains available", (t) => {
 test("unverified caller denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("voice", { ...p, verified: false }).code,
+    f.admit({
+      channel: "voice",
+      principal: { ...p, verified: false },
+    }).code,
     "verification_required",
   )
 })
 test("unpaid denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("web", p, { ...f.e(), active: false }).code,
+    f.admit({
+      channel: "web",
+      principal: p,
+      entitlement: { ...f.e(), active: false },
+    }).code,
     "verification_required",
   )
 })
 test("cross-tenant grant denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("web", p, { ...f.e(), accountId: "tenant-B" }).code,
+    f.admit({
+      channel: "web",
+      principal: p,
+      entitlement: { ...f.e(), accountId: "tenant-B" },
+    }).code,
     "verification_required",
   )
 })
 test("wrong game denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("web", p, { ...f.e(), gameId: "quiz-2" }).code,
+    f.admit({
+      channel: "web",
+      principal: p,
+      entitlement: { ...f.e(), gameId: "quiz-2" },
+    }).code,
     "verification_required",
   )
 })
 test("expired licence denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("web", p, { ...f.e(), expiresAt: f.clock() }).code,
+    f.admit({
+      channel: "web",
+      principal: p,
+      entitlement: { ...f.e(), expiresAt: f.clock() },
+    }).code,
     "verification_required",
   )
 })
 test("stale entitlement denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("web", p, { ...f.e(), checkedAt: f.clock() - 15001 }).code,
+    f.admit({
+      channel: "web",
+      principal: p,
+      entitlement: { ...f.e(), checkedAt: f.clock() - 15001 },
+    }).code,
     "verification_required",
   )
 })
 test("future-dated entitlement denied", (t) => {
   const f = fixture(t)
   assert.equal(
-    f.admit("web", p, { ...f.e(), checkedAt: f.clock() + 1 }).code,
+    f.admit({
+      channel: "web",
+      principal: p,
+      entitlement: { ...f.e(), checkedAt: f.clock() + 1 },
+    }).code,
     "verification_required",
   )
 })
 test("one active account session across channels and games", (t) => {
   const f = fixture(t)
-  assert.ok(f.admit("voice").ok)
+  assert.ok(
+    f.admit({
+      channel: "voice",
+    }).ok,
+  )
   assert.equal(
-    f.admit("whatsapp", { ...p, gameId: "quiz-2" }).code,
+    f.admit({
+      channel: "whatsapp",
+      principal: { ...p, gameId: "quiz-2" },
+    }).code,
     "existing_session",
   )
 })
 test("capacity enforced before additional AI", (t) => {
   const f = fixture(t, { maxSessions: 1 })
   assert.ok(f.admit().ok)
-  assert.equal(f.admit("voice", { ...p, accountId: "B" }).code, "capacity")
+  assert.equal(
+    f.admit({
+      channel: "voice",
+      principal: { ...p, accountId: "B" },
+    }).code,
+    "capacity",
+  )
 })
 test("durable reservations across database connections", (t) => {
   const f = fixture(t, {}, true)
@@ -146,7 +192,10 @@ test("model turns require correct tenant/game", (t) => {
   const f = fixture(t),
     s = f.admit()
   assert.equal(
-    f.turn(s.sessionId, "1", "support", { ...p, accountId: "B" }).code,
+    f.turn(s.sessionId, "1", {
+      intent: "support",
+      principal: { ...p, accountId: "B" },
+    }).code,
     "session_closed",
   )
 })
@@ -154,15 +203,29 @@ test("revoked entitlement cannot continue", (t) => {
   const f = fixture(t),
     s = f.admit()
   assert.equal(
-    f.turn(s.sessionId, "1", "support", p, { ...f.e(), active: false }).code,
+    f.turn(s.sessionId, "1", {
+      intent: "support",
+      principal: p,
+      entitlement: { ...f.e(), active: false },
+    }).code,
     "verification_required",
   )
 })
 test("off-topic twice closes; no model budget spent", (t) => {
   const f = fixture(t),
     s = f.admit()
-  assert.equal(f.turn(s.sessionId, "1", "general_chat").code, "scope_refusal")
-  assert.equal(f.turn(s.sessionId, "2", "unknown").code, "off_topic_closed")
+  assert.equal(
+    f.turn(s.sessionId, "1", {
+      intent: "general_chat",
+    }).code,
+    "scope_refusal",
+  )
+  assert.equal(
+    f.turn(s.sessionId, "2", {
+      intent: "unknown",
+    }).code,
+    "off_topic_closed",
+  )
   assert.equal(f.turn(s.sessionId, "3").code, "session_closed")
   assert.equal(f.engine.usage("day", "2026-12-07", p.accountId).turns, 0)
 })
@@ -170,7 +233,12 @@ test("oversized input refused", (t) => {
   const f = fixture(t),
     s = f.admit()
   assert.equal(
-    f.turn(s.sessionId, "1", "support", p, f.e(), 2001).code,
+    f.turn(s.sessionId, "1", {
+      intent: "support",
+      principal: p,
+      entitlement: f.e(),
+      inputChars: 2001,
+    }).code,
     "scope_refusal",
   )
 })
@@ -189,7 +257,11 @@ test("idle expires", (t) => {
 })
 test("hard voice deadline bounded by licence expiry", (t) => {
   const f = fixture(t)
-  const s = f.admit("voice", p, { ...f.e(), expiresAt: f.clock() + 90000 })
+  const s = f.admit({
+    channel: "voice",
+    principal: p,
+    entitlement: { ...f.e(), expiresAt: f.clock() + 90000 },
+  })
   assert.equal(s.deadline, f.clock() + 90000)
 })
 test("account limits are not game entitlement mutations", (t) => {
@@ -200,10 +272,17 @@ test("account limits are not game entitlement mutations", (t) => {
 })
 test("account voice budget reserves upper bound", (t) => {
   const f = fixture(t)
-  const s = f.admit("voice")
+  const s = f.admit({
+    channel: "voice",
+  })
   assert.ok(s.ok)
   f.engine.end({ principal: p, sessionId: s.sessionId })
-  assert.equal(f.admit("voice").code, "existing_session")
+  assert.equal(
+    f.admit({
+      channel: "voice",
+    }).code,
+    "existing_session",
+  )
   assert.ok(
     f.engine.confirmVoiceEnded({
       principal: p,
@@ -211,10 +290,15 @@ test("account voice budget reserves upper bound", (t) => {
       providerConfirmed: true,
     }),
   )
-  assert.equal(f.admit("voice").code, "account_soft_limit")
+  assert.equal(
+    f.admit({
+      channel: "voice",
+    }).code,
+    "account_soft_limit",
+  )
 })
 test("global budget reserve protected", (t) => {
-  const f = fixture(t, { globalDailyMicroUsd: 1_005_000 })
+  const f = fixture(t, { globalDailyMicroUsd: 1005000 })
   const s = f.admit()
   assert.equal(f.turn(s.sessionId, "1").code, "global_budget")
 })
@@ -246,7 +330,15 @@ test("P0 exception requires a same-scope trusted incident", (t) => {
     evidence: "verified",
     correlationId: "trusted-1",
   })
-  assert.ok(f.turn(s.sessionId, "2", "support", p, f.e(), 10, i.incidentId).ok)
+  assert.ok(
+    f.turn(s.sessionId, "2", {
+      intent: "support",
+      principal: p,
+      entitlement: f.e(),
+      inputChars: 10,
+      emergencyIncidentId: i.incidentId,
+    }).ok,
+  )
 })
 test("P1 does not unlock P0 capacity", (t) => {
   const f = fixture(t, { textDailySoftTurns: 1 })
@@ -260,7 +352,13 @@ test("P1 does not unlock P0 capacity", (t) => {
     correlationId: "trusted-2",
   })
   assert.equal(
-    f.turn(s.sessionId, "2", "support", p, f.e(), 10, i.incidentId).code,
+    f.turn(s.sessionId, "2", {
+      intent: "support",
+      principal: p,
+      entitlement: f.e(),
+      inputChars: 10,
+      emergencyIncidentId: i.incidentId,
+    }).code,
     "account_soft_limit",
   )
 })
@@ -268,13 +366,19 @@ test("invalid config rejected", () =>
   assert.throws(
     () => new SupportPolicy(":memory:", { globalDailyMicroUsd: 100 }),
   ))
-
 test("voice timeout retains slot pending confirmed provider hangup", (t) => {
   const f = fixture(t),
-    s = f.admit("voice")
+    s = f.admit({
+      channel: "voice",
+    })
   f.advance(45000)
   assert.equal(f.engine.pendingVoiceDisconnects()[0].id, s.sessionId)
-  assert.equal(f.admit("voice").code, "existing_session")
+  assert.equal(
+    f.admit({
+      channel: "voice",
+    }).code,
+    "existing_session",
+  )
   assert.equal(
     f.engine.confirmVoiceEnded({
       principal: p,
@@ -291,11 +395,17 @@ test("voice timeout retains slot pending confirmed provider hangup", (t) => {
       actualSeconds: 45,
     }),
   )
-  assert.ok(f.admit("voice").ok)
+  assert.ok(
+    f.admit({
+      channel: "voice",
+    }).ok,
+  )
 })
 test("actual verified voice usage releases unused reservation once", (t) => {
   const f = fixture(t),
-    s = f.admit("voice")
+    s = f.admit({
+      channel: "voice",
+    })
   assert.ok(
     f.engine.confirmVoiceEnded({
       principal: p,
@@ -317,7 +427,11 @@ test("actual verified voice usage releases unused reservation once", (t) => {
     f.engine.rollingUsage(86400000, f.clock(), p.accountId).voice,
     120,
   )
-  assert.ok(f.admit("voice").ok)
+  assert.ok(
+    f.admit({
+      channel: "voice",
+    }).ok,
+  )
 })
 test("rolling budget is not reset at midnight", (t) => {
   const f = fixture(t, { textDailySoftTurns: 1 }),

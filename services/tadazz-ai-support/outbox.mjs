@@ -7,6 +7,7 @@ const safeId = (x) =>
   typeof x === "string" && /^[A-Za-z0-9_.:-]{1,256}$/.test(x)
 const maxAttempts = 5
 const retryMs = [15000, 60000, 300000, 900000, 3600000]
+
 export class AlertWorker {
   constructor(policy, transports = {}, clock = Date.now) {
     this.policy = policy
@@ -31,10 +32,9 @@ export class AlertWorker {
         delivery_at: "INTEGER",
         error_code: "TEXT",
       })) {
-        if (!cols.has(name))
-          this.db.exec(
-            "ALTER TABLE alert_outbox ADD COLUMN " + name + " " + def,
-          )
+        if (!cols.has(name)) {
+          this.db.exec(`ALTER TABLE alert_outbox ADD COLUMN ${name} ${def}`)
+        }
       }
       this.db
         .exec(`CREATE INDEX IF NOT EXISTS alert_due ON alert_outbox(state,next_at);
@@ -43,6 +43,7 @@ export class AlertWorker {
   }
   claim() {
     const now = this.clock()
+
     return this.policy.tx(() => {
       // A dead worker may have reached a provider before crashing. Bounded
       // retry + stable ticket/idempotency key. Exactly-once external delivery
@@ -58,26 +59,33 @@ export class AlertWorker {
         WHERE o.state IN ('pending','retry') AND o.next_at<=? AND o.attempts<? ORDER BY CASE i.severity WHEN 'P0' THEN 0 ELSE 1 END,i.created LIMIT 1`,
         )
         .get(now, maxAttempts)
-      if (!r) return null
+
+      if (!r) {
+        return null
+      }
+
       const lease = randomUUID()
       this.db
         .prepare(
           "UPDATE alert_outbox SET state='sending',attempts=attempts+1,lease_until=?,lease_token=? WHERE incident=? AND recipient=? AND channel=?",
         )
         .run(now + 60000, lease, r.incident, r.recipient, r.channel)
+
       return { ...r, attempts: r.attempts + 1, lease_token: lease }
     })
   }
   settle(row, outcome) {
     const now = this.clock()
+
     return this.policy.tx(() => {
-      let state,
+      let state = undefined,
         error = null,
         receipt = null,
         next = now
+
       if (outcome?.kind === "accepted" && safeId(outcome.receipt)) {
         state = "accepted"
-        receipt = outcome.receipt
+        ;({ receipt } = outcome)
       } else {
         const retryable =
           outcome?.kind === "retry" || outcome?.kind === "uncertain"
@@ -85,6 +93,7 @@ export class AlertWorker {
         error = retryable ? "provider_retry" : "provider_unavailable"
         next = now + retryMs[Math.min(row.attempts - 1, retryMs.length - 1)]
       }
+
       return (
         this.db
           .prepare(
@@ -106,19 +115,26 @@ export class AlertWorker {
   }
   async runOne() {
     const row = this.claim()
-    if (!row) return false
+
+    if (!row) {
+      return false
+    }
+
     const transport =
       channels.has(row.channel) && owners.has(row.recipient)
         ? this.transports[row.channel]
         : null
-    let outcome
-    if (!transport) outcome = { kind: "permanent" }
-    else {
+    let outcome = undefined
+
+    if (!transport) {
+      outcome = { kind: "permanent" }
+    } else {
       const key = createHash("sha256")
         .update(
           [row.incident, row.severity, row.recipient, row.channel].join(":"),
         )
         .digest("hex")
+
       try {
         outcome = await transport({
           recipient: row.recipient,
@@ -132,7 +148,9 @@ export class AlertWorker {
         outcome = { kind: "uncertain" }
       }
     }
+
     this.settle(row, outcome)
+
     return true
   }
   async runBatch(concurrency = 4) {
@@ -140,8 +158,10 @@ export class AlertWorker {
       !Number.isSafeInteger(concurrency) ||
       concurrency < 1 ||
       concurrency > 8
-    )
+    ) {
       throw Error("Invalid dispatch concurrency")
+    }
+
     return (
       await Promise.all(
         Array.from({ length: concurrency }, () => this.runOne()),
@@ -155,8 +175,10 @@ export class AlertWorker {
       !channels.has(channel) ||
       !safeId(receipt) ||
       typeof delivered !== "boolean"
-    )
+    ) {
       return false
+    }
+
     return this.policy.tx(
       () =>
         this.db
@@ -177,16 +199,21 @@ export class AlertWorker {
       authenticatedOperator !== true ||
       !owners.has(owner) ||
       !safeId(incidentId)
-    )
+    ) {
       return false
+    }
+
     return this.policy.tx(() => {
       if (
         !this.db.prepare("SELECT 1 FROM incidents WHERE id=?").get(incidentId)
-      )
+      ) {
         return false
+      }
+
       this.db
         .prepare("INSERT OR IGNORE INTO operator_ack VALUES(?,?,?)")
         .run(incidentId, owner, this.clock())
+
       return true
     })
   }

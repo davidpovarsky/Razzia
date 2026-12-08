@@ -11,6 +11,9 @@ const out = {
     code: "הקישו את קוד התמיכה בן עשר הספרות שקיבלתם בחשבון שלכם.",
   },
 }
-for (const [key, v] of Object.entries(topics))
-  for (const lang of ["he", "en"]) out[lang][key] = v[lang]
+for (const [key, v] of Object.entries(topics)) {
+  for (const lang of ["he", "en"]) {
+    out[lang][key] = v[lang]
+  }
+}
 console.log(JSON.stringify(out, null, 2))

@@ -13,14 +13,17 @@ import { createHash } from "node:crypto"
 const entries = JSON.parse(
   readFileSync(new URL("./prompts.json", import.meta.url), "utf8"),
 )
+
 export function pcmToWav(pcm) {
   if (
     !Buffer.isBuffer(pcm) ||
     pcm.length % 6 ||
     pcm.length < 6 ||
     pcm.length > 60 * 48000
-  )
+  ) {
     throw Error("Invalid bounded PCM")
+  }
+
   const size = pcm.length / 3,
     wav = Buffer.alloc(44 + size)
   wav.write("RIFF")
@@ -35,7 +38,7 @@ export function pcmToWav(pcm) {
   wav.writeUInt16LE(16, 34)
   wav.write("data", 36)
   wav.writeUInt32LE(size, 40)
-  for (let i = 0, j = 44; i < pcm.length; i += 6, j += 2)
+  for (let i = 0, j = 44; i < pcm.length; i += 6, j += 2) {
     wav.writeInt16LE(
       Math.round(
         (pcm.readInt16LE(i) + pcm.readInt16LE(i + 2) + pcm.readInt16LE(i + 4)) /
@@ -43,33 +46,49 @@ export function pcmToWav(pcm) {
       ),
       j,
     )
+  }
+
   return wav
 }
+
 export async function render(
   text,
   key,
   makeSocket = (url, options) => new WebSocket(url, options),
 ) {
-  if (typeof text !== "string" || text.length > 700 || !key)
+  if (typeof text !== "string" || text.length > 700 || !key) {
     throw Error("Invalid fixed prompt")
-  return new Promise((ok, fail) => {
+  }
+
+  return await new Promise((ok, fail) => {
     const ws = makeSocket(
       "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini",
-      { headers: { Authorization: "Bearer " + key } },
+      { headers: { Authorization: `Bearer ${key}` } },
     )
     let state = "connect",
       bytes = 0,
-      chunks = [],
       settled = false,
       transcript = ""
+    const chunks = []
     const finish = (err, val) => {
-      if (settled) return
+      if (settled) {
+        return
+      }
+
       settled = true
       clearTimeout(timer)
+
       try {
         ws.close()
-      } catch {}
-      err ? fail(err) : ok(val)
+      } catch {
+        // Settlement must still complete when closing the socket fails.
+      }
+
+      if (err) {
+        fail(err)
+      } else {
+        ok(val)
+      }
     }
     const timer = setTimeout(
       () => finish(Error("Voice rendering timed out")),
@@ -80,13 +99,18 @@ export async function render(
       finish(Error("Voice provider connection failed")),
     )
     ws.addEventListener("close", () => {
-      if (!settled) finish(Error("Voice provider closed before completion"))
+      if (!settled) {
+        finish(Error("Voice provider closed before completion"))
+      }
     })
     ws.addEventListener("message", (ev) => {
       try {
         const e = JSON.parse(ev.data)
-        if (e.type === "error")
+
+        if (e.type === "error") {
           return finish(Error("Voice provider rejected request"))
+        }
+
         if (e.type === "session.created" && state === "connect") {
           state = "configure"
           send({
@@ -120,7 +144,7 @@ export async function render(
                   content: [
                     {
                       type: "input_text",
-                      text: "Read this exact text aloud: " + text,
+                      text: `Read this exact text aloud: ${text}`,
                     },
                   ],
                 },
@@ -133,7 +157,11 @@ export async function render(
         ) {
           const b = Buffer.from(e.delta, "base64")
           bytes += b.length
-          if (bytes > 60 * 48000) return finish(Error("Voice prompt too long"))
+
+          if (bytes > 60 * 48000) {
+            return finish(Error("Voice prompt too long"))
+          }
+
           chunks.push(b)
         } else if (
           e.type === "response.output_audio_transcript.done" &&
@@ -141,8 +169,10 @@ export async function render(
         ) {
           transcript = String(e.transcript ?? "").slice(0, 1000)
         } else if (e.type === "response.done" && state === "render") {
-          if (e.response?.status !== "completed" || !bytes)
+          if (e.response?.status !== "completed" || !bytes) {
             return finish(Error("Incomplete voice prompt"))
+          }
+
           const pcm = Buffer.concat(chunks)
           finish(null, {
             wav: pcmToWav(pcm.subarray(0, pcm.length - (pcm.length % 6))),
@@ -155,23 +185,39 @@ export async function render(
     })
   })
 }
+
 async function main() {
-  if (!process.argv.includes("--approved-one-time-render"))
+  if (!process.argv.includes("--approved-one-time-render")) {
     throw Error("Explicit one-time render approval is required")
+  }
+
   const target = resolve(process.argv[2] ?? "")
-  if (existsSync(target)) throw Error("Output directory must not already exist")
+
+  if (existsSync(target)) {
+    throw Error("Output directory must not already exist")
+  }
+
   const key = process.env.TAS_OPENAI_KEY
-  if (!key) throw Error("OpenAI credential unavailable")
-  const temp = target + ".partial"
-  if (existsSync(temp)) throw Error("Partial output exists; inspect first")
+
+  if (!key) {
+    throw Error("OpenAI credential unavailable")
+  }
+
+  const temp = `${target}.partial`
+
+  if (existsSync(temp)) {
+    throw Error("Partial output exists; inspect first")
+  }
+
   mkdirSync(temp, { mode: 0o700 })
   const manifest = []
+
   try {
-    for (const [lang, topics] of Object.entries(entries)) {
+    await eachSeries(Object.entries(entries), async ([lang, topics]) => {
       mkdirSync(join(temp, lang), { mode: 0o700 })
-      for (const [topic, text] of Object.entries(topics)) {
+      await eachSeries(Object.entries(topics), async ([topic, text]) => {
         const { wav, transcript } = await render(text, key)
-        writeFileSync(join(temp, lang, topic + ".wav"), wav, {
+        writeFileSync(join(temp, lang, `${topic}.wav`), wav, {
           mode: 0o600,
           flag: "wx",
         })
@@ -182,8 +228,8 @@ async function main() {
           transcript,
           text,
         })
-      }
-    }
+      })
+    })
     writeFileSync(
       join(temp, "review-manifest.json"),
       JSON.stringify({ approved: false, files: manifest }, null, 2),
@@ -198,11 +244,22 @@ async function main() {
     throw e
   }
 }
+
 if (
   process.argv[1] &&
   resolve(process.argv[1]) === new URL(import.meta.url).pathname
-)
+) {
   main().catch((e) => {
     console.error(e.message)
     process.exitCode = 1
   })
+}
+
+async function eachSeries(items, action, index = 0) {
+  if (index >= items.length) {
+    return
+  }
+
+  await action(items[index])
+  await eachSeries(items, action, index + 1)
+}

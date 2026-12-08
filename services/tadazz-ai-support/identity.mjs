@@ -9,10 +9,13 @@ const codeShape = {
   whatsapp: /^[A-Za-z0-9_-]{43}$/,
   web: /^[A-Za-z0-9_-]{43}$/,
 }
+
 export class SupportIdentity {
   constructor(path, pepper, clock = Date.now) {
-    if (!Buffer.isBuffer(pepper) || pepper.length < 32)
+    if (!Buffer.isBuffer(pepper) || pepper.length < 32) {
       throw Error("Identity pepper required")
+    }
+
     this.pepper = Buffer.from(pepper)
     this.clock = clock
     this.db = new DatabaseSync(path)
@@ -32,14 +35,16 @@ export class SupportIdentity {
   }
   hash(label, value) {
     return createHmac("sha256", this.pepper)
-      .update(label + "\0" + value)
+      .update(`${label}\0${value}`)
       .digest("hex")
   }
   tx(fn) {
     this.db.exec("BEGIN IMMEDIATE")
+
     try {
       const v = fn()
       this.db.exec("COMMIT")
+
       return v
     } catch (e) {
       this.db.exec("ROLLBACK")
@@ -53,6 +58,7 @@ export class SupportIdentity {
   // Only authenticated web account with independently verified game ownership and paid licence.
   issue({ principal, entitlement, channel }) {
     const now = this.clock()
+
     if (
       !Object.hasOwn(codeShape, channel) ||
       principal?.verified !== true ||
@@ -67,8 +73,10 @@ export class SupportIdentity {
       !Number.isSafeInteger(entitlement.checkedAt) ||
       entitlement.checkedAt > now ||
       now - entitlement.checkedAt > 15000
-    )
+    ) {
       return { ok: false }
+    }
+
     return this.tx(() => {
       const w = Math.floor(now / 900000)
       const issued =
@@ -77,7 +85,11 @@ export class SupportIdentity {
             "SELECT count FROM support_issuance WHERE account=? AND window=?",
           )
           .get(principal.accountId, w)?.count ?? 0
-      if (issued >= 5) return { ok: false }
+
+      if (issued >= 5) {
+        return { ok: false }
+      }
+
       this.db
         .prepare(
           "INSERT INTO support_issuance VALUES(?,?,1) ON CONFLICT(account,window) DO UPDATE SET count=count+1",
@@ -93,10 +105,10 @@ export class SupportIdentity {
         entitlement.expiresAt,
         now + (channel === "voice" ? 24 * 3600000 : 10 * 60000),
       )
-      for (let attempt = 0; attempt < 5; attempt++) {
+      for (let attempt = 0; attempt < 5; attempt += 1) {
         const code =
           channel === "voice"
-            ? String(randomInt(0, 10_000_000_000)).padStart(10, "0")
+            ? String(randomInt(0, 10000000000)).padStart(10, "0")
             : randomBytes(32).toString("base64url")
         const inserted = this.db
           .prepare("INSERT OR IGNORE INTO support_codes VALUES(?,?,?,?,?,NULL)")
@@ -107,7 +119,10 @@ export class SupportIdentity {
             channel,
             expires,
           )
-        if (inserted.changes === 1) return { ok: true, code, expires }
+
+        if (inserted.changes === 1) {
+          return { ok: true, code, expires }
+        }
       }
       throw Error("Credential generation failed")
     })
@@ -115,23 +130,30 @@ export class SupportIdentity {
   redeem({ channel, code, actor, providerAuthenticated }) {
     const now = this.clock()
     const refused = { ok: false, humanIntake: true }
+
     if (
       providerAuthenticated !== true ||
       !Object.hasOwn(codeShape, channel) ||
       !ident(actor)
-    )
+    ) {
       return refused
+    }
+
     return this.tx(() => {
       const w = Math.floor(now / 900000)
-      const key = this.hash("actor:" + channel, actor)
+      const key = this.hash(`actor:${channel}`, actor)
       const get = (k) =>
         this.db
           .prepare(
             "SELECT count FROM support_attempts WHERE actor=? AND window=?",
           )
           .get(k, w)?.count ?? 0
-      const global = "global:" + channel
-      if (get(key) >= 3 || get(global) >= 100) return refused
+      const global = `global:${channel}`
+
+      if (get(key) >= 3 || get(global) >= 100) {
+        return refused
+      }
+
       const inc = (k) =>
         this.db
           .prepare(
@@ -142,23 +164,35 @@ export class SupportIdentity {
       const fail = () => {
         inc(key)
         inc(global)
+
         return refused
       }
-      if (typeof code !== "string" || !codeShape[channel].test(code))
+
+      if (typeof code !== "string" || !codeShape[channel].test(code)) {
         return fail()
+      }
+
       const digest = this.hash(channel, code)
       const row = this.db
         .prepare(
           "SELECT account,game,expires FROM support_codes WHERE digest=? AND channel=? AND redeemed IS NULL AND expires>?",
         )
         .get(digest, channel, now)
-      if (!row) return fail()
+
+      if (!row) {
+        return fail()
+      }
+
       const updated = this.db
         .prepare(
           "UPDATE support_codes SET redeemed=? WHERE digest=? AND redeemed IS NULL",
         )
         .run(now, digest)
-      if (updated.changes !== 1) return fail()
+
+      if (updated.changes !== 1) {
+        return fail()
+      }
+
       // Recheck current account ownership and paid licence before using this principal.
       return {
         ok: true,

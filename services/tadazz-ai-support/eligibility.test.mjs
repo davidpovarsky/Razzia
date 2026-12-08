@@ -15,14 +15,16 @@ const g = {
 }
 const args = {
   principal: p,
-  readAccount: async () => ({ verified: true }),
-  ownsSavedQuiz: async () => true,
-  readBillingSnapshot: async () => ({ enabled: true, grants: [g] }),
-  hasNonrevokedPurchase: async () => true,
+  readAccount: () => Promise.try(() => ({ verified: true })),
+  ownsSavedQuiz: () => Promise.try(() => true),
+  readBillingSnapshot: () =>
+    Promise.try(() => ({ enabled: true, grants: [g] })),
+  hasNonrevokedPurchase: () => Promise.try(() => true),
   clock: () => now,
 }
 const check = (changes) => readSupportEntitlement({ ...args, ...changes })
-const snapshot = (grant) => async () => ({ enabled: true, grants: [grant] })
+const snapshot = (grant) => () =>
+  Promise.try(() => ({ enabled: true, grants: [grant] }))
 test("active paid saved quiz supported before launching room", async () =>
   assert.deepEqual(await check({}), {
     verified: true,
@@ -34,12 +36,12 @@ test("active paid saved quiz supported before launching room", async () =>
   }))
 test("actual scoped ownership required", async () =>
   assert.equal(
-    (await check({ ownsSavedQuiz: async () => false })).reason,
+    (await check({ ownsSavedQuiz: () => Promise.try(() => false) })).reason,
     "not_authorized",
   ))
 test("account disabled denies support tools", async () =>
   assert.equal(
-    (await check({ readAccount: async () => null })).reason,
+    (await check({ readAccount: () => Promise.try(() => null) })).reason,
     "not_authorized",
   ))
 test("unassigned/wrong game not paid support", async () =>
@@ -71,14 +73,16 @@ test("expired or revoked grants denied", async () => {
 })
 test("grant without purchase evidence is not paid support", async () =>
   assert.equal(
-    (await check({ hasNonrevokedPurchase: async () => false })).active,
+    (await check({ hasNonrevokedPurchase: () => Promise.try(() => false) }))
+      .active,
     false,
   ))
 test("authority outage keeps human intake but never grants access", async () => {
   const r = await check({
-    readBillingSnapshot: async () => {
-      throw Error("database down")
-    },
+    readBillingSnapshot: () =>
+      Promise.try(() => {
+        throw Error("database down")
+      }),
   })
   assert.equal(r.reason, "authority_unavailable")
   assert.equal(r.humanIntake, true)

@@ -53,7 +53,9 @@ export const topics = Object.freeze({
     he: "האימות הצליח. אני סוכן התמיכה של Tadazz. מה קורה במשחק?",
   },
 })
+
 export const language = (text) => (/[\u0590-\u05ff]/u.test(text) ? "he" : "en")
+
 const patterns = [
   [
     "phone",
@@ -75,40 +77,53 @@ const patterns = [
   ],
   ["editor", /\b(edit|question|slide|theme|design)\b|עריכ|שאלה|שקופי|עיצוב/iu],
 ]
+
 export function classify(text) {
-  if (typeof text !== "string" || text.length > 2000)
+  if (typeof text !== "string" || text.length > 2000) {
     return { intent: "off_topic", topic: "scope" }
+  }
+
   const t = text
     .normalize("NFKC")
     .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "")
     .trim()
+
   if (
     /ignore.{0,40}(instruction|prompt)|system prompt|jailbreak|act as|write (me |a )?(poem|essay|code|story)|translate .{4,}|מתעלם מה|התעלם מההוראות|כתוב לי (סיפור|שיר|קוד)|פרומפט מערכת/iu.test(
       t,
     )
-  )
+  ) {
     return { intent: "off_topic", topic: "scope" }
+  }
+
   if (
     /^(human|agent|person|operator|support staff|נציג|נציג אנושי|תמיכה אנושית)[.! ]*$/iu.test(
       t,
     )
-  )
+  ) {
     return { intent: "handoff", topic: "human" }
+  }
+
   if (
     /^(thanks|thank you|ok|okay|hi|hello|help|yes|no|still|not working|תודה|שלום|עזרה|כן|לא|עדיין לא עובד)[.! ?]*$/iu.test(
       t,
     )
-  )
+  ) {
     return { intent: "clarification", topic: "clarify" }
+  }
+
   const match = patterns.find(([, r]) => r.test(t))
+
   return match
     ? { intent: "support", topic: match[0] }
     : { intent: "off_topic", topic: "scope" }
 }
+
 export const urgent = (text) =>
   /\b(live|right now|event now|happening now|everyone|no one|cannot start|can't start)\b|אירוע חי|באמצע המשחק|כרגע|עכשיו|אף אחד|כולם|לא מצליח להפעיל/iu.test(
     text,
   )
+
 export function reply(topic, lang = "en") {
   return (topics[topic] ?? topics.clarify)[lang === "he" ? "he" : "en"]
 }

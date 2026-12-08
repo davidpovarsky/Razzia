@@ -20,11 +20,20 @@ function f(t) {
     i.issue({ channel, principal: p, entitlement: e })
   const redeem = (
     code,
-    channel = "voice",
-    actor = "line-1",
-    providerAuthenticated = true,
+    { channel = "voice", actor = "line-1", providerAuthenticated = true } = {},
   ) => i.redeem({ channel, code, actor, providerAuthenticated })
-  return { i, issue, redeem, advance: (n) => (ts += n), entitlement }
+
+  return {
+    i,
+    issue,
+    redeem,
+    advance: (n) => {
+      ts += n
+
+      return ts
+    },
+    entitlement,
+  }
 }
 test("no weak pepper", () =>
   assert.throws(() => new SupportIdentity(":memory:", Buffer.alloc(8))))
@@ -57,7 +66,14 @@ test("phone DTMF code is one time; stored digest only", (t) => {
 test("provider validation required", (t) => {
   const x = f(t),
     c = x.issue()
-  assert.equal(x.redeem(c.code, "voice", "line-1", false).ok, false)
+  assert.equal(
+    x.redeem(c.code, {
+      channel: "voice",
+      actor: "line-1",
+      providerAuthenticated: false,
+    }).ok,
+    false,
+  )
   assert.equal(x.redeem(c.code).ok, true)
 })
 test("new code revokes earlier code", (t) => {
@@ -70,14 +86,29 @@ test("new code revokes earlier code", (t) => {
 test("wrong channel cannot redeem", (t) => {
   const x = f(t),
     c = x.issue("whatsapp")
-  assert.equal(x.redeem(c.code, "web").ok, false)
-  assert.equal(x.redeem(c.code, "whatsapp").ok, true)
+  assert.equal(
+    x.redeem(c.code, {
+      channel: "web",
+    }).ok,
+    false,
+  )
+  assert.equal(
+    x.redeem(c.code, {
+      channel: "whatsapp",
+    }).ok,
+    true,
+  )
 })
 test("web and WhatsApp links expire after ten minutes", (t) => {
   const x = f(t),
     c = x.issue("whatsapp")
   x.advance(600000)
-  assert.equal(x.redeem(c.code, "whatsapp").ok, false)
+  assert.equal(
+    x.redeem(c.code, {
+      channel: "whatsapp",
+    }).ok,
+    false,
+  )
 })
 test("code cannot outlast paid licence", (t) => {
   const x = f(t),
@@ -92,12 +123,22 @@ test("code cannot outlast paid licence", (t) => {
 test("three failed attempts and human fallback", (t) => {
   const x = f(t),
     c = x.issue()
-  for (let n = 0; n < 3; n++) assert.equal(x.redeem("invalid").ok, false)
+  for (let n = 0; n < 3; n += 1) {
+    assert.equal(x.redeem("invalid").ok, false)
+  }
   assert.equal(x.redeem(c.code).humanIntake, true)
-  assert.equal(x.redeem(c.code, "voice", "line-2").ok, true)
+  assert.equal(
+    x.redeem(c.code, {
+      channel: "voice",
+      actor: "line-2",
+    }).ok,
+    true,
+  )
 })
 test("issuance flood limit", (t) => {
   const x = f(t)
-  for (let n = 0; n < 5; n++) assert.equal(x.issue().ok, true)
+  for (let n = 0; n < 5; n += 1) {
+    assert.equal(x.issue().ok, true)
+  }
   assert.equal(x.issue().ok, false)
 })

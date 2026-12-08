@@ -6,9 +6,9 @@
  */
 import { DatabaseSync } from "node:sqlite"
 import { randomUUID, createHash } from "node:crypto"
-
 const channels = new Set(["voice", "web", "whatsapp"])
 const allowedIntents = new Set(["support", "clarification"])
+
 export const PILOT = Object.freeze({
   enabled: false,
   maxSessions: 4,
@@ -25,11 +25,12 @@ export const PILOT = Object.freeze({
   maxOffTopic: 2,
   voiceReserveMicroUsdPerSecond: 1000,
   textReserveMicroUsdPerTurn: 10000,
-  globalDailyMicroUsd: 5_000_000,
-  globalMonthlyMicroUsd: 30_000_000,
-  emergencyDailyReserveMicroUsd: 1_000_000,
-  emergencyMonthlyReserveMicroUsd: 5_000_000,
+  globalDailyMicroUsd: 5000000,
+  globalMonthlyMicroUsd: 30000000,
+  emergencyDailyReserveMicroUsd: 1000000,
+  emergencyMonthlyReserveMicroUsd: 5000000,
 })
+
 function id(v) {
   return typeof v === "string" && /^[A-Za-z0-9_.:-]{1,128}$/.test(v)
 }
@@ -56,6 +57,7 @@ const result = (code, extra = {}) => ({
 })
 const day = (n) => new Date(n).toISOString().slice(0, 10)
 const month = (n) => day(n).slice(0, 7)
+
 export class SupportPolicy {
   constructor(path, config = {}, clock = Date.now) {
     this.config = { ...PILOT, ...config }
@@ -65,17 +67,21 @@ export class SupportPolicy {
         (key === "enabled"
           ? typeof val !== "boolean"
           : !Number.isSafeInteger(val) || val <= 0)
-      )
-        throw new Error("Invalid policy configuration: " + key)
+      ) {
+        throw new Error(`Invalid policy configuration: ${key}`)
+      }
     }
     const c = this.config
+
     if (
       c.voiceSoftSeconds > c.voiceHardSeconds ||
       c.emergencyDailyReserveMicroUsd >= c.globalDailyMicroUsd ||
       c.emergencyMonthlyReserveMicroUsd >= c.globalMonthlyMicroUsd ||
       c.idleSeconds > c.voiceHardSeconds
-    )
+    ) {
       throw new Error("Invalid policy limits")
+    }
+
     this.clock = clock
     this.db = new DatabaseSync(path)
     this.db.exec(`
@@ -107,9 +113,11 @@ export class SupportPolicy {
   }
   tx(fn) {
     this.db.exec("BEGIN IMMEDIATE")
+
     try {
       const r = fn()
       this.db.exec("COMMIT")
+
       return r
     } catch (e) {
       this.db.exec("ROLLBACK")
@@ -129,19 +137,15 @@ export class SupportPolicy {
   }
   usage(period, value, account = null) {
     const clause = period === "day" ? "day" : "month"
-    const sql =
-      "SELECT COALESCE(SUM(voice_seconds),0) AS voice, COALESCE(SUM(text_turns),0) AS turns, COALESCE(SUM(micro_usd),0) AS cost FROM usage_reservations WHERE " +
-      clause +
-      "=?" +
-      (account === null ? "" : " AND account=?")
+    const sql = `SELECT COALESCE(SUM(voice_seconds),0) AS voice, COALESCE(SUM(text_turns),0) AS turns, COALESCE(SUM(micro_usd),0) AS cost FROM usage_reservations WHERE ${clause}=?${account === null ? "" : " AND account=?"}`
+
     return account === null
       ? this.db.prepare(sql).get(value)
       : this.db.prepare(sql).get(value, account)
   }
   rollingUsage(windowMs, now, account = null) {
-    const sql =
-      "SELECT COALESCE(SUM(voice_seconds),0) AS voice, COALESCE(SUM(text_turns),0) AS turns, COALESCE(SUM(micro_usd),0) AS cost FROM usage_reservations WHERE reserved_at>?" +
-      (account === null ? "" : " AND account=?")
+    const sql = `SELECT COALESCE(SUM(voice_seconds),0) AS voice, COALESCE(SUM(text_turns),0) AS turns, COALESCE(SUM(micro_usd),0) AS cost FROM usage_reservations WHERE reserved_at>?${account === null ? "" : " AND account=?"}`
+
     return account === null
       ? this.db.prepare(sql).get(now - windowMs)
       : this.db.prepare(sql).get(now - windowMs, account)
@@ -149,83 +153,99 @@ export class SupportPolicy {
   reserve(
     account,
     now,
-    voice,
-    turns,
-    cost,
-    trustedEmergency,
-    sessionId = null,
+    { voice, turns, cost, trustedEmergency, sessionId = null } = {},
   ) {
     const c = this.config,
       d = day(now),
       m = month(now)
     const du = this.rollingUsage(86400000, now, account),
       mu = this.rollingUsage(30 * 86400000, now, account)
+
     if (
       !trustedEmergency &&
       (du.voice + voice > c.voiceDailySoftSeconds ||
         mu.voice + voice > c.voiceMonthlySoftSeconds ||
         du.turns + turns > c.textDailySoftTurns ||
         mu.turns + turns > c.textMonthlySoftTurns)
-    )
+    ) {
       return "account_soft_limit"
+    }
+
     const dailyCap =
       c.globalDailyMicroUsd -
       (trustedEmergency ? 0 : c.emergencyDailyReserveMicroUsd)
     const monthlyCap =
       c.globalMonthlyMicroUsd -
       (trustedEmergency ? 0 : c.emergencyMonthlyReserveMicroUsd)
+
     if (
       this.rollingUsage(86400000, now).cost + cost > dailyCap ||
       this.rollingUsage(30 * 86400000, now).cost + cost > monthlyCap
-    )
+    ) {
       return "global_budget"
+    }
+
     this.db
       .prepare(
         "INSERT INTO usage_reservations(id,account,day,month,voice_seconds,text_turns,micro_usd,session_id,reserved_at) VALUES(?,?,?,?,?,?,?,?,?)",
       )
       .run(randomUUID(), account, d, m, voice, turns, cost, sessionId, now)
+
     return "allowed"
   }
   admit({ principal, entitlement, channel, emergencyIncidentId }) {
     const now = this.clock(),
       c = this.config
-    if (!c.enabled) return result("disabled", { humanIntake: true })
-    if (!channels.has(channel) || !scopes(principal, entitlement, now))
+
+    if (!c.enabled) {
+      return result("disabled", { humanIntake: true })
+    }
+
+    if (!channels.has(channel) || !scopes(principal, entitlement, now)) {
       return result("verification_required", { humanIntake: true })
+    }
+
     return this.tx(() => {
       this.expire(now)
+
       if (
         this.db
           .prepare(
             "SELECT 1 FROM sessions WHERE account=? AND state IN ('open','closing')",
           )
           .get(principal.accountId)
-      )
+      ) {
         return result("existing_session", { humanIntake: true })
+      }
+
       if (
         this.db
           .prepare(
             "SELECT count(*) AS n FROM sessions WHERE state IN ('open','closing')",
           )
           .get().n >= c.maxSessions
-      )
+      ) {
         return result("capacity", { humanIntake: true })
+      }
+
       const seconds =
         channel === "voice" ? c.voiceHardSeconds : c.textHardSeconds
       const deadline = Math.min(now + seconds * 1000, entitlement.expiresAt)
       const voice = channel === "voice" ? Math.ceil((deadline - now) / 1000) : 0
       const emergency = this.isEmergency(emergencyIncidentId, principal)
       const sid = randomUUID()
-      const code = this.reserve(
-        principal.accountId,
-        now,
+      const code = this.reserve(principal.accountId, now, {
         voice,
-        0,
-        voice * c.voiceReserveMicroUsdPerSecond,
-        emergency,
-        sid,
-      )
-      if (code !== "allowed") return result(code, { humanIntake: true })
+        turns: 0,
+        cost: voice * c.voiceReserveMicroUsdPerSecond,
+        trustedEmergency: emergency,
+        sessionId: sid,
+      })
+
+      if (code !== "allowed") {
+        return result(code, { humanIntake: true })
+      }
+
       this.db
         .prepare(
           "INSERT INTO sessions(id,account,game,channel,opened,deadline,last_seen,state) VALUES(?,?,?,?,?,?,?,'open')",
@@ -239,6 +259,7 @@ export class SupportPolicy {
           deadline,
           now,
         )
+
       return result("allowed", {
         sessionId: sid,
         deadline,
@@ -247,12 +268,17 @@ export class SupportPolicy {
     })
   }
   isEmergency(incidentId, p) {
-    if (!id(incidentId)) return false
-    return !!this.db
-      .prepare(
-        "SELECT 1 FROM incidents WHERE id=? AND account=? AND game=? AND severity='P0' AND created>=?",
-      )
-      .get(incidentId, p.accountId, p.gameId, this.clock() - 3600000)
+    if (!id(incidentId)) {
+      return false
+    }
+
+    return Boolean(
+      this.db
+        .prepare(
+          "SELECT 1 FROM incidents WHERE id=? AND account=? AND game=? AND severity='P0' AND created>=?",
+        )
+        .get(incidentId, p.accountId, p.gameId, this.clock() - 3600000),
+    )
   }
   // Classifier output is a trusted server result; unknown never authorizes inference.
   turn({
@@ -266,9 +292,19 @@ export class SupportPolicy {
   }) {
     const now = this.clock(),
       c = this.config
-    if (!c.enabled) return result("disabled", { humanIntake: true })
-    if (!scopes(principal, entitlement, now) || !id(sessionId) || !id(eventId))
+
+    if (!c.enabled) {
+      return result("disabled", { humanIntake: true })
+    }
+
+    if (
+      !scopes(principal, entitlement, now) ||
+      !id(sessionId) ||
+      !id(eventId)
+    ) {
       return result("verification_required", { humanIntake: true })
+    }
+
     return this.tx(() => {
       this.expire(now)
       const s = this.db
@@ -276,16 +312,23 @@ export class SupportPolicy {
           "SELECT * FROM sessions WHERE id=? AND account=? AND game=? AND state='open'",
         )
         .get(sessionId, principal.accountId, principal.gameId)
-      if (!s) return result("session_closed", { humanIntake: true })
+
+      if (!s) {
+        return result("session_closed", { humanIntake: true })
+      }
+
       if (
         this.db
           .prepare("SELECT 1 FROM seen_turns WHERE session=? AND event=?")
           .get(sessionId, eventId)
-      )
+      ) {
         return result("duplicate")
+      }
+
       this.db
         .prepare("INSERT INTO seen_turns VALUES(?,?)")
         .run(sessionId, eventId)
+
       if (
         !Number.isSafeInteger(inputChars) ||
         inputChars < 0 ||
@@ -298,44 +341,45 @@ export class SupportPolicy {
           .prepare(
             "UPDATE sessions SET strikes=?,state=?,last_seen=? WHERE id=?",
           )
-          .run(
-            strikes,
-            closed ? (s.channel === "voice" ? "closing" : "off_topic") : "open",
-            now,
-            sessionId,
-          )
+          .run(strikes, offTopicState(s, closed), now, sessionId)
+
         return result(closed ? "off_topic_closed" : "scope_refusal", {
           humanIntake: true,
         })
       }
+
       if (s.turns >= c.maxTextPerSession) {
         this.db
           .prepare(
             "UPDATE sessions SET state=CASE WHEN channel='voice' THEN 'closing' ELSE 'limit' END WHERE id=?",
           )
           .run(sessionId)
+
         return result("session_turn_limit", { humanIntake: true })
       }
+
       const emergency = this.isEmergency(emergencyIncidentId, principal)
-      const code = this.reserve(
-        s.account,
-        now,
-        0,
-        1,
-        c.textReserveMicroUsdPerTurn,
-        emergency,
-      )
+      const code = this.reserve(s.account, now, {
+        voice: 0,
+        turns: 1,
+        cost: c.textReserveMicroUsdPerTurn,
+        trustedEmergency: emergency,
+      })
+
       if (code !== "allowed") {
         this.db
           .prepare(
             "UPDATE sessions SET state=CASE WHEN channel='voice' THEN 'closing' ELSE 'budget' END WHERE id=?",
           )
           .run(sessionId)
+
         return result(code, { humanIntake: true })
       }
+
       this.db
         .prepare("UPDATE sessions SET turns=turns+1,last_seen=? WHERE id=?")
         .run(now, sessionId)
+
       return result("allowed", {
         deadline: Math.min(s.deadline, entitlement.expiresAt),
       })
@@ -347,8 +391,10 @@ export class SupportPolicy {
       !id(principal.accountId) ||
       !id(principal.gameId) ||
       !id(sessionId)
-    )
+    ) {
       return false
+    }
+
     return this.tx(
       () =>
         this.db
@@ -378,15 +424,21 @@ export class SupportPolicy {
         (!Number.isSafeInteger(actualSeconds) ||
           actualSeconds < 0 ||
           actualSeconds > 86400))
-    )
+    ) {
       return false
+    }
+
     return this.tx(() => {
       const row = this.db
         .prepare(
           "SELECT * FROM sessions WHERE id=? AND account=? AND game=? AND channel='voice' AND state IN ('open','closing')",
         )
         .get(sessionId, principal.accountId, principal.gameId)
-      if (!row) return false
+
+      if (!row) {
+        return false
+      }
+
       if (actualSeconds !== undefined) {
         this.db
           .prepare(
@@ -398,15 +450,18 @@ export class SupportPolicy {
             sessionId,
           )
       }
+
       this.db
         .prepare("UPDATE sessions SET state='closed' WHERE id=?")
         .run(sessionId)
+
       return true
     })
   }
   pendingVoiceDisconnects() {
     return this.tx(() => {
       this.expire(this.clock())
+
       return this.db
         .prepare(
           "SELECT id,account,game,deadline FROM sessions WHERE channel='voice' AND state='closing'",
@@ -429,8 +484,10 @@ export class SupportPolicy {
         "suspected_live_failure",
         "customer_reported_unresolved",
       ].includes(evidence)
-    )
+    ) {
       throw new Error("Invalid incident evidence")
+    }
+
     const now = this.clock()
     const fp = createHash("sha256")
       .update(
@@ -442,10 +499,12 @@ export class SupportPolicy {
         ]),
       )
       .digest("hex")
+
     return this.tx(() => {
       const existing = this.db
         .prepare("SELECT id,severity FROM incidents WHERE fingerprint=?")
         .get(fp)
+
       if (existing) {
         if (existing.severity === "P1" && severity === "P0") {
           this.db
@@ -459,21 +518,25 @@ export class SupportPolicy {
               .all()
               .map((c) => c.name),
           )
-          if (cols.has("attempts"))
+
+          if (cols.has("attempts")) {
             this.db
               .prepare(
                 "UPDATE alert_outbox SET state='pending', attempts=0,next_at=0,lease_token=NULL,lease_until=NULL,receipt=NULL,sent_at=NULL,delivery_at=NULL,error_code=NULL WHERE incident=?",
               )
               .run(existing.id)
-          else
+          } else {
             this.db
               .prepare(
                 "UPDATE alert_outbox SET state='pending' WHERE incident=?",
               )
               .run(existing.id)
+          }
         }
+
         return { incidentId: existing.id, duplicate: true }
       }
+
       const incidentId = randomUUID()
       this.db
         .prepare("INSERT INTO incidents VALUES(?,?,?,?,?,?,?,?)")
@@ -487,14 +550,25 @@ export class SupportPolicy {
           evidence,
           now,
         )
-      for (const recipient of ["owner_a", "owner_b"])
-        for (const channel of ["email", "whatsapp"])
+      for (const recipient of ["owner_a", "owner_b"]) {
+        for (const channel of ["email", "whatsapp"]) {
           this.db
             .prepare(
               "INSERT INTO alert_outbox(incident,recipient,channel) VALUES(?,?,?)",
             )
             .run(incidentId, recipient, channel)
+        }
+      }
+
       return { incidentId, duplicate: false, queued: 4 }
     })
   }
+}
+
+function offTopicState(session, closed) {
+  if (!closed) {
+    return "open"
+  }
+
+  return session.channel === "voice" ? "closing" : "off_topic"
 }

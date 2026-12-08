@@ -11,7 +11,7 @@ import { signedPost } from "./protocol.mjs"
 import { crispReply, metaReply } from "./ingress.mjs"
 import { createSupportServer } from "./server.mjs"
 process.umask(0o077)
-const env = process.env
+const { env } = process
 const flag = (k) => env[k] === "true"
 const active = flag("TAS_ENABLED") && flag("TAS_APPROVED_PILOT")
 const flags = {
@@ -22,24 +22,38 @@ const flags = {
 const any = Object.values(flags).some(Boolean)
 const need = (k) => {
   const v = env[k]
-  if (!v) throw Error("Missing configuration: " + k)
+
+  if (!v) {
+    throw Error(`Missing configuration: ${k}`)
+  }
+
   return v
 }
 const secret = (k) => {
   const v = need(k)
-  if (v.length < 32) throw Error("Secret too short: " + k)
+
+  if (v.length < 32) {
+    throw Error(`Secret too short: ${k}`)
+  }
+
   return v
 }
 const data = resolve(need("TAS_DATA_DIR"))
 mkdirSync(data, { recursive: true, mode: 0o700 })
-if ((statSync(data).mode & 0o077) !== 0)
+
+if ((statSync(data).mode & 0o077) !== 0) {
   throw Error("Data directory must be private")
+}
+
 const key = secret("TAS_STORAGE_SECRET"),
   bridge = secret("TAS_SITE_KEY"),
   gateway = secret("TAS_GATEWAY_KEY"),
   operator = secret("TAS_OPERATOR_KEY")
-if (new Set([key, bridge, gateway, operator]).size !== 4)
+
+if (new Set([key, bridge, gateway, operator]).size !== 4) {
   throw Error("Separate secrets required")
+}
+
 if (any) {
   for (const k of [
     "TAS_AUTHORITY_URL",
@@ -57,19 +71,30 @@ if (any) {
     "TAS_META_TEMPLATE",
     "TAS_OWNER_A_WHATSAPP",
     "TAS_OWNER_B_WHATSAPP",
-  ])
+  ]) {
     need(k)
-  if (flags.web)
+  }
+
+  if (flags.web) {
     for (const k of [
       "TAS_CRISP_WEBSITE_ID",
       "TAS_CRISP_IDENTIFIER",
       "TAS_CRISP_KEY",
       "TAS_CRISP_SIGNING_SECRET",
-    ])
+    ]) {
       need(k)
-  if (flags.voice || flag("TAS_MODEL_ENABLED")) need("TAS_OPENAI_KEY")
-  if (flag("TAS_MODEL_ENABLED")) need("TAS_OPENAI_MODEL")
+    }
+  }
+
+  if (flags.voice || flag("TAS_MODEL_ENABLED")) {
+    need("TAS_OPENAI_KEY")
+  }
+
+  if (flag("TAS_MODEL_ENABLED")) {
+    need("TAS_OPENAI_MODEL")
+  }
 }
+
 const policy = new SupportPolicy(join(data, "support.sqlite"), { enabled: any })
 const identity = new SupportIdentity(
   join(data, "identity.sqlite"),
@@ -77,8 +102,9 @@ const identity = new SupportIdentity(
   Date.now,
 )
 const store = new ChannelStore(policy, key)
-for (const f of ["support.sqlite", "identity.sqlite"])
+for (const f of ["support.sqlite", "identity.sqlite"]) {
   chmodSync(join(data, f), 0o600)
+}
 const authority = (p) =>
   signedPost({
     url: env.TAS_AUTHORITY_URL,
@@ -154,20 +180,29 @@ const { server, tick } = createSupportServer({
   },
 })
 const port = Number(env.TAS_PORT ?? 18778)
-if (!Number.isSafeInteger(port) || port < 1024 || port > 65535)
+
+if (!Number.isSafeInteger(port) || port < 1024 || port > 65535) {
   throw Error("Invalid port")
+}
+
 server.listen(port, "127.0.0.1", () =>
   console.log(
-    "Tadazz support listening on loopback; channels " + JSON.stringify(flags),
+    `Tadazz support listening on loopback; channels ${JSON.stringify(flags)}`,
   ),
 )
 const timer = setInterval(() => {
-  if (any) tick().catch(() => console.error("Support worker failure"))
+  if (any) {
+    tick().catch(() => console.error("Support worker failure"))
+  }
 }, 1000)
 let alertRunning = false
 const alertTimer = setInterval(async () => {
-  if (!any || alertRunning) return
+  if (!any || alertRunning) {
+    return
+  }
+
   alertRunning = true
+
   try {
     await alerts.runBatch()
   } catch {

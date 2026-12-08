@@ -21,22 +21,25 @@ test("real loopback HTTP: signed issue, Crisp pairing, verified incident, four d
     store,
     clock,
     flags: { web: true },
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: true,
-        checkedAt: now,
-        expiresAt: now + 3600000,
-      },
-      diagnostic: { available: true, liveRooms: 1, failures: { phone: 2 } },
-    }),
+    authority: (p) =>
+      Promise.try(() => ({
+        entitlement: {
+          ...p,
+          active: true,
+          checkedAt: now,
+          expiresAt: now + 3600000,
+        },
+        diagnostic: { available: true, liveRooms: 1, failures: { phone: 2 } },
+      })),
   })
   const deliveries = [],
     sent = []
-  const transport = async (a) => {
-    deliveries.push(a)
-    return { kind: "accepted", receipt: "synthetic-" + deliveries.length }
-  }
+  const transport = (a) =>
+    Promise.try(() => {
+      deliveries.push(a)
+
+      return { kind: "accepted", receipt: `synthetic-${deliveries.length}` }
+    })
   const alerts = new AlertWorker(
       policy,
       { email: transport, whatsapp: transport },
@@ -49,35 +52,46 @@ test("real loopback HTTP: signed issue, Crisp pairing, verified incident, four d
     },
     resend = {
       enabled: true,
-      signingSecret: "whsec_" + Buffer.from(key).toString("base64"),
+      signingSecret: `whsec_${Buffer.from(key).toString("base64")}`,
     }
   const { server, tick } = createSupportServer({
     runtime: rt,
     store,
     alerts,
-    keys: { site: key, gateway: key + "g", operator: key + "o" },
+    keys: { site: key, gateway: `${key}g`, operator: `${key}o` },
     crisp,
     resend,
     clock,
     send: {
-      web: async (a, text) => {
-        sent.push(text)
-        return true
-      },
+      web: (a, text) =>
+        Promise.try(() => {
+          sent.push(text)
+
+          return true
+        }),
     },
   })
-  await new Promise((r) => server.listen(0, "127.0.0.1", r))
+  await new Promise((r) => {
+    server.listen(0, "127.0.0.1", r)
+  })
   t.after(async () => {
-    await new Promise((r) => server.close(r))
+    await new Promise((r) => {
+      server.close(r)
+    })
     identity.close()
     policy.close()
   })
-  const base = "http://127.0.0.1:" + server.address().port
+  const base = `http://127.0.0.1:${server.address().port}`
   const path = "/internal/issue",
     body = Buffer.from(
       JSON.stringify({ accountId: "a", gameId: "g", channel: "web" }),
     ),
-    headers = sign(key, "site", path, body, now)
+    headers = sign(key, {
+      role: "site",
+      path,
+      raw: body,
+      now,
+    })
   assert.equal((await fetch(base + path, { method: "POST", body })).status, 404)
   const res = await fetch(base + path, { method: "POST", body, headers })
   assert.equal(res.status, 200)
@@ -87,35 +101,37 @@ test("real loopback HTTP: signed issue, Crisp pairing, verified incident, four d
     (await fetch(base + path, { method: "POST", body, headers })).status,
     404,
   )
-  const event = async (text, fp) => {
-    const raw = Buffer.from(
-      JSON.stringify({
-        website_id: crisp.websiteId,
-        event: "message:send",
-        data: {
+  const event = (text, fp) =>
+    Promise.try(() => {
+      const raw = Buffer.from(
+        JSON.stringify({
           website_id: crisp.websiteId,
-          session_id: "session_12345678-1234-1234-1234-123456789012",
-          from: "user",
-          origin: "chat",
-          type: "text",
-          content: text,
-          fingerprint: fp,
-        },
-      }),
-    )
-    const ts = String(now),
-      sig = createHmac("sha256", key)
-        .update("[" + ts + ";")
-        .update(raw)
-        .update("]")
-        .digest("hex")
-    return fetch(base + "/webhooks/crisp", {
-      method: "POST",
-      body: raw,
-      headers: { "x-crisp-request-timestamp": ts, "x-crisp-signature": sig },
+          event: "message:send",
+          data: {
+            website_id: crisp.websiteId,
+            session_id: "session_12345678-1234-1234-1234-123456789012",
+            from: "user",
+            origin: "chat",
+            type: "text",
+            content: text,
+            fingerprint: fp,
+          },
+        }),
+      )
+      const ts = String(now),
+        sig = createHmac("sha256", key)
+          .update(`[${ts};`)
+          .update(raw)
+          .update("]")
+          .digest("hex")
+
+      return fetch(`${base}/webhooks/crisp`, {
+        method: "POST",
+        body: raw,
+        headers: { "x-crisp-request-timestamp": ts, "x-crisp-signature": sig },
+      })
     })
-  }
-  assert.equal((await event("TADAZZ SUPPORT " + issued.code, 1)).status, 200)
+  assert.equal((await event(`TADAZZ SUPPORT ${issued.code}`, 1)).status, 200)
   await tick()
   assert.match(sent[0], /Verified/)
   assert.equal(
@@ -130,28 +146,26 @@ test("real loopback HTTP: signed issue, Crisp pairing, verified incident, four d
   )
   assert.equal(await alerts.runBatch(), 4)
   assert.equal(deliveries.length, 4)
-  const receipt = policy.db
+  const { receipt } = policy.db
     .prepare("SELECT receipt FROM alert_outbox WHERE channel='email' LIMIT 1")
-    .get().receipt
+    .get()
   const raw = Buffer.from(
       JSON.stringify({ type: "email.delivered", data: { email_id: receipt } }),
     ),
     ts = String(Math.floor(now / 1000)),
     id = "msg_test"
-  const sig =
-    "v1," +
-    createHmac("sha256", key)
-      .update(id + "." + ts + ".")
-      .update(raw)
-      .digest("base64")
+  const sig = `v1,${createHmac("sha256", key)
+    .update(`${id}.${ts}.`)
+    .update(raw)
+    .digest("base64")}`
   assert.equal(
-    (await fetch(base + "/webhooks/resend", { method: "POST", body: raw }))
+    (await fetch(`${base}/webhooks/resend`, { method: "POST", body: raw }))
       .status,
     403,
   )
   assert.equal(
     (
-      await fetch(base + "/webhooks/resend", {
+      await fetch(`${base}/webhooks/resend`, {
         method: "POST",
         body: raw,
         headers: { "svix-id": id, "svix-timestamp": ts, "svix-signature": sig },
