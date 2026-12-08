@@ -1359,5 +1359,10 @@
       "fun-playful": "楽しく遊び心のある",
       "dramatic": "ドラマチック"
     }
+  },
+  "familyLobby": {
+    "heading": "家族みんなで集まろう！",
+    "call": "電話で参加",
+    "pin": "ゲームPIN"
   }
 }

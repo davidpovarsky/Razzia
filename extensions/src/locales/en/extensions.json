@@ -1359,5 +1359,10 @@
       "fun-playful": "Fun & Playful",
       "dramatic": "Dramatic"
     }
+  },
+  "familyLobby": {
+    "heading": "Get the family together!",
+    "call": "CALL TO JOIN",
+    "pin": "GAME PIN"
   }
 }

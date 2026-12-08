@@ -1359,5 +1359,10 @@
       "fun-playful": "Divertido y alegre",
       "dramatic": "Dramático"
     }
+  },
+  "familyLobby": {
+    "heading": "¡Reúne a toda la familia!",
+    "call": "LLAMA PARA UNIRTE",
+    "pin": "PIN DEL JUEGO"
   }
 }

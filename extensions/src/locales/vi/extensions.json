@@ -1359,5 +1359,10 @@
       "fun-playful": "Vui nhộn",
       "dramatic": "Kịch tính"
     }
+  },
+  "familyLobby": {
+    "heading": "Cả gia đình cùng tụ họp!",
+    "call": "GỌI ĐỂ THAM GIA",
+    "pin": "MÃ PIN TRÒ CHƠI"
   }
 }

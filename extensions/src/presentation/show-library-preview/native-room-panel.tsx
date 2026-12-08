@@ -186,7 +186,7 @@ export function NativeClassicLobbyPanel({
         theme={theme?.definition.id === "family-mixup" ? "family" : "classic"}
         tx={tx}
       />
-    ) : null
+    ) : undefined
 
   if (theme?.definition.id === "family-mixup" && !representatives?.length) {
     return (
@@ -196,7 +196,7 @@ export function NativeClassicLobbyPanel({
         isManager={isManager}
         onKick={onKick}
         text={text}
-        playerBoard={playerBoard}
+        playerBoard={mode === "hidden" ? null : playerBoard}
         instructions={instructions}
         hasRoster={publicPlayers.length > 0}
       />
