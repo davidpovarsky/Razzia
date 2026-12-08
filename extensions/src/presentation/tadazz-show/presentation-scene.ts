@@ -73,6 +73,7 @@ export interface SceneDescriptor {
   mediaUrl?: string
   mediaType?: "image" | "video" | "audio"
   mediaFit?: "contain" | "cover"
+  showControls?: boolean
   muted?: boolean
   loop?: boolean
   volume?: number

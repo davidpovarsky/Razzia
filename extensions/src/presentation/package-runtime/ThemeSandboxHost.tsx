@@ -11,6 +11,7 @@ import {
   packageChoiceAnswerAllowed,
   packageEditableElementAllowed,
   packageEstimationAnswerAllowed,
+  packageStoryTieAllowed,
   type RuntimeMediaRect,
   type RuntimeElementSelectionAction,
   type RuntimeSnapshotMetadataVersion,
@@ -25,6 +26,7 @@ export function ThemeSandboxHost({
   onAnswer,
   onEstimation,
   onSelectElement,
+  onResolveStoryTie,
   trustedMedia,
   trustedMediaSlots,
   minimumSnapshotMetadataVersion,
@@ -39,6 +41,7 @@ export function ThemeSandboxHost({
   snapshot: RuntimeSnapshot
   onAnswer: (ids: string[]) => void
   onEstimation?: (value: number) => void
+  onResolveStoryTie?: (candidateIndex: number) => void
   onSelectElement?: (
     elementId: string,
     rect?: RuntimeMediaRect | null,
@@ -61,6 +64,7 @@ export function ThemeSandboxHost({
     snapshot,
     onAnswer,
     onEstimation,
+    onResolveStoryTie,
     onSelectElement,
     minimumSnapshotMetadataVersion,
     onAudioCue,
@@ -72,6 +76,7 @@ export function ThemeSandboxHost({
       snapshot,
       onAnswer,
       onEstimation,
+      onResolveStoryTie,
       onSelectElement,
       minimumSnapshotMetadataVersion,
       onAudioCue,
@@ -82,6 +87,7 @@ export function ThemeSandboxHost({
     snapshot,
     onAnswer,
     onEstimation,
+    onResolveStoryTie,
     onSelectElement,
     minimumSnapshotMetadataVersion,
     onAudioCue,
@@ -303,6 +309,13 @@ export function ThemeSandboxHost({
           packageEstimationAnswerAllowed(current.current.snapshot, data.value)
         ) {
           current.current.onEstimation?.(data.value)
+        }
+      } else if (data.type === "STORY_TIE_INTENT") {
+        if (
+          connectionState.snapshotMetadataVersion === 3 &&
+          packageStoryTieAllowed(current.current.snapshot, data.candidateIndex)
+        ) {
+          current.current.onResolveStoryTie?.(data.candidateIndex)
         }
       } else if (data.type === "ELEMENT_SELECT") {
         if (

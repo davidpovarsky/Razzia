@@ -47,6 +47,7 @@ export function PackageNativeSceneMedia({
       mediaFit={descriptor?.mediaFit ?? "contain"}
       volume={soundEnabled ? descriptor?.volume : 0}
       loop={descriptor?.loop}
+      showControls={descriptor?.showControls}
       muted={!soundEnabled || descriptor?.muted}
       endBehavior={descriptor?.endBehavior}
       lottieUrl={descriptor?.lottieUrl}

@@ -47,6 +47,8 @@ export type PackageSceneProjection = Pick<
   | "media"
   | "scene"
   | "answerRecap"
+  | "interimResults"
+  | "leaderboardRevealFromRank"
   | "fullShow"
   | "lobby"
   | "teams"
@@ -217,6 +219,10 @@ export function projectPackageScene(
         label: option.label,
         percent: option.percentage,
         votes: option.count,
+        ...(option.alt ? { alt: option.alt } : {}),
+        ...(option.imageTreatment
+          ? { imageTreatment: option.imageTreatment }
+          : {}),
         ...(option.imageUrl && images[option.imageUrl]
           ? { image: images[option.imageUrl] }
           : {}),
@@ -611,19 +617,37 @@ function projectPublicSceneData(
   scene: ShowScene,
   images: Readonly<Record<string, string>>,
   lobby?: PublicFullShowData,
-): Pick<RuntimeSnapshot, "answerRecap" | "fullShow" | "lobby"> {
-  const result: Pick<RuntimeSnapshot, "answerRecap" | "fullShow" | "lobby"> = {}
+): Pick<
+  RuntimeSnapshot,
+  | "answerRecap"
+  | "interimResults"
+  | "leaderboardRevealFromRank"
+  | "fullShow"
+  | "lobby"
+> {
+  const result: Pick<
+    RuntimeSnapshot,
+    | "answerRecap"
+    | "interimResults"
+    | "leaderboardRevealFromRank"
+    | "fullShow"
+    | "lobby"
+  > = {}
   const data = scene.kind === "scene" ? scene.activeSceneData : undefined
   const recap = data?.answerRecap
-  const option = (value: {
-    answerIndex?: number
-    label: string
-    count: number
-    percentage: number
-    imageUrl?: string
-    alt?: string
-    isCorrect?: boolean
-  }) => ({
+  const option = (
+    value: {
+      answerIndex?: number
+      label: string
+      count: number
+      percentage: number
+      imageUrl?: string
+      alt?: string
+      isCorrect?: boolean
+      imageTreatment?: "silhouette"
+    },
+    includeCorrect = false,
+  ) => ({
     ...(value.answerIndex === undefined
       ? {}
       : { answerIndex: value.answerIndex }),
@@ -634,8 +658,24 @@ function projectPublicSceneData(
       ? { imageUrl: images[value.imageUrl] }
       : {}),
     ...(value.alt ? { alt: value.alt } : {}),
-    ...(value.isCorrect === undefined ? {} : { isCorrect: value.isCorrect }),
+    ...(includeCorrect && value.isCorrect !== undefined
+      ? { isCorrect: value.isCorrect }
+      : {}),
+    ...(value.imageTreatment ? { imageTreatment: value.imageTreatment } : {}),
   })
+  if (data?.interimResults) {
+    const interim = data.interimResults
+    result.interimResults = {
+      sourceQuestionId: interim.sourceQuestionId,
+      questionText: interim.questionText,
+      totalResponders: interim.totalResponders,
+      options: interim.options.slice(0, 64).map((item) => option(item)),
+      ...(interim.winners ? { winners: interim.winners.slice(0, 64) } : {}),
+      ...(interim.isTie === undefined ? {} : { isTie: interim.isTie }),
+    }
+  }
+  if (data?.leaderboard?.revealFromRank)
+    result.leaderboardRevealFromRank = data.leaderboard.revealFromRank
   if (recap) {
     result.answerRecap = {
       title: recap.title,
@@ -661,9 +701,13 @@ function projectPublicSceneData(
         ...(item.questionImageUrl && images[item.questionImageUrl]
           ? { questionImageUrl: images[item.questionImageUrl] }
           : {}),
-        winningOptions: item.winningOptions.map(option),
+        winningOptions: item.winningOptions.map((item) => option(item, true)),
         ...(item.correctOptions
-          ? { correctOptions: item.correctOptions.map(option) }
+          ? {
+              correctOptions: item.correctOptions.map((item) =>
+                option(item, true),
+              ),
+            }
           : {}),
       })),
     }
@@ -705,7 +749,7 @@ function projectPublicSceneData(
       })),
       seatingPlan: full.seatingPlan,
       isLive: full.isLive,
-      tieCandidates: full.tieCandidates?.map(option),
+      tieCandidates: full.tieCandidates?.map((item) => option(item)),
       tieResolvedIndex: full.tieResolvedIndex,
       round: full.round,
       completed: full.completed,

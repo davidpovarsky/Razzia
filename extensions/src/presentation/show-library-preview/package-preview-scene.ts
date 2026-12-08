@@ -1,25 +1,19 @@
+import { previewSampleSceneData } from "./preview-sample-scene-data"
+import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 import { authoredQuestionSolutions } from "../../core/authored-question-values"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import type { AuthoredPreviewChapter } from "../../core/show-library/full-show-preview-timeline"
 import type { ShowScene } from "../tadazz-show/presentation-scene"
 import type { StageQuestion } from "../tadazz-show/TadazzStage"
 
-const samplePlayer = {
-  en: "Sample player",
-  fr: "Joueur exemple",
-  de: "Beispielspieler",
-  es: "Jugador de ejemplo",
-  it: "Giocatore di esempio",
-  ja: "サンプルプレイヤー",
-  tr: "Örnek oyuncu",
-  vi: "Người chơi mẫu",
-  he: "שחקן לדוגמה",
-} as const
-
 /** Authored content goes through the same public scene projection as live play. */
 export function packagePreviewScene(
   frame: ApplicationPreviewFrame,
   chapter: AuthoredPreviewChapter,
+  input: {
+    activeSceneData?: ActiveSceneData | null
+    questionPosition?: { number: number; total: number }
+  } = {},
 ): ShowScene {
   if (frame.stagePhase === "lobby") {
     return { kind: "lobby", key: "package-preview-lobby" }
@@ -41,36 +35,35 @@ export function packagePreviewScene(
       scene: { ...card, id: card.key },
       elapsedMs: frame.clock.elapsedMs,
       paused: frame.clock.paused,
-      ...(card.kind === "leaderboard"
-        ? {
-            activeSceneData: {
-              leaderboard: {
-                entries: [1, 2, 3].map((rank) => ({
-                  rank,
-                  displayName: `${samplePlayer[frame.locale]} ${rank}`,
-                  points: 3200 - rank * 400,
-                })),
-              },
-            },
-          }
-        : {}),
+      activeSceneData:
+        previewSampleSceneData(
+          card.kind,
+          input.activeSceneData,
+          frame.locale,
+        ) ?? undefined,
     }
   }
 
   const question: StageQuestion = {
     key: card.key,
     question: card.question,
-    number: frame.show.cards
-      .slice(0, chapter.cardIndex + 1)
-      .filter((item) => item.kind === "quiz" || item.kind === "survey").length,
-    totalQuestions: frame.show.cards.filter(
-      (item) => item.kind === "quiz" || item.kind === "survey",
-    ).length,
+    number:
+      input.questionPosition?.number ??
+      frame.show.cards
+        .slice(0, chapter.cardIndex + 1)
+        .filter((item) => item.kind === "quiz" || item.kind === "survey")
+        .length,
+    totalQuestions:
+      input.questionPosition?.total ??
+      frame.show.cards.filter(
+        (item) => item.kind === "quiz" || item.kind === "survey",
+      ).length,
     options:
       chapter.phase === "question"
         ? []
         : card.answers.map((answer) => ({
             label: answer.text,
+            ...(answer.alt ? { alt: answer.alt } : {}),
             ...(answer.display !== "text" ? { display: answer.display } : {}),
             ...(answer.display !== "text" && answer.imageUrl
               ? {

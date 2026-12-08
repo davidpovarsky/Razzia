@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import {
   packageChoiceAnswerAllowed,
   packageEstimationAnswerAllowed,
+  packageStoryTieAllowed,
   packageEditableElementAllowed,
   runtimeSnapshotSchema,
   runtimeSnapshotForCapabilities,
@@ -10,6 +11,7 @@ import {
   RendererMessageGuard,
   type RuntimeSnapshot,
 } from "../../core/packages/protocol"
+import { themeEditableElementsSchema } from "../../core/show-themes/selection"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
 import {
   projectPackagePresentation,
@@ -68,6 +70,14 @@ describe("package runtime v3 capability boundary", () => {
       },
       media: { key: "q1:media", type: "video", fit: "contain" },
       mediaSlots: [{ key: "q1:decoration", type: "lottie", fit: "contain" }],
+      canResolveStoryTie: true,
+      interimResults: {
+        sourceQuestionId: "q1",
+        questionText: "Public",
+        totalResponders: 0,
+        options: [],
+      },
+      leaderboardRevealFromRank: 3,
       questionNote: "Public note",
       questionImageAlt: "Photo",
       answers: [
@@ -88,6 +98,9 @@ describe("package runtime v3 capability boundary", () => {
     })
     const legacy = runtimeSnapshotSchema
       .omit({
+        canResolveStoryTie: true,
+        interimResults: true,
+        leaderboardRevealFromRank: true,
         questionType: true,
         questionNote: true,
         questionImageAlt: true,
@@ -466,5 +479,161 @@ describe("host media and Studio editing admission", () => {
         url: "https://untrusted.invalid",
       }).success,
     ).toBe(false)
+  })
+})
+
+describe("native scene interactions and presentation metadata", () => {
+  it("allows a story tie only for an authorized live manager and current candidate offset", () => {
+    const value = snapshot({
+      role: "manager",
+      phase: "interlude",
+      canResolveStoryTie: true,
+      fullShow: {
+        tieCandidates: [
+          { answerIndex: 7, label: "A", count: 2, percentage: 50 },
+        ],
+        tieResolvedIndex: null,
+      },
+    })
+    expect(packageStoryTieAllowed(value, 0)).toBe(true)
+    for (const index of [-1, 1, 7, 0.5, NaN, Infinity])
+      expect(packageStoryTieAllowed(value, index)).toBe(false)
+    for (const patch of [
+      { role: "player" as const },
+      { role: "spectator" as const },
+      { paused: true },
+      { phase: "voting" as const },
+      { canResolveStoryTie: false },
+      { fullShow: { ...value.fullShow, tieResolvedIndex: 0 } },
+    ]) {
+      expect(packageStoryTieAllowed({ ...value, ...patch }, 0)).toBe(false)
+    }
+    expect(
+      rendererMessageSchema.safeParse({
+        ...envelope,
+        type: "STORY_TIE_INTENT",
+        candidateIndex: 0,
+      }).success,
+    ).toBe(true)
+    expect(
+      rendererMessageSchema.safeParse({
+        ...envelope,
+        type: "STORY_TIE_INTENT",
+        candidateIndex: 64,
+      }).success,
+    ).toBe(false)
+  })
+
+  it("keeps native interim totals, ties, silhouette and rank reveal while excluding nonpublic option fields", () => {
+    const scene = {
+      kind: "scene",
+      key: "interim",
+      scene: { kind: "interimResults" },
+      activeSceneData: {
+        interimResults: {
+          sourceQuestionId: "q1",
+          questionText: "Favourite?",
+          totalResponders: 4,
+          isTie: true,
+          winners: [1, 3],
+          options: [
+            {
+              answerIndex: 1,
+              label: "Shape",
+              count: 2,
+              percentage: 50,
+              imageUrl: "/media/a.png",
+              alt: "Silhouette",
+              imageTreatment: "silhouette",
+              isCorrect: true,
+              secret: "PRIVATE",
+            },
+          ],
+        },
+        leaderboard: { revealFromRank: 3, entries: [] },
+        fullShow: {
+          tieCandidates: [
+            {
+              answerIndex: 1,
+              label: "Shape",
+              count: 2,
+              percentage: 50,
+              isCorrect: true,
+            },
+          ],
+        },
+      },
+    } as unknown as ShowScene
+    const projected = projectPackageScene({
+      scene,
+      serverTime: 1000,
+      paused: false,
+      images: { "/media/a.png": image },
+    })
+    expect(projected.interimResults).toMatchObject({
+      totalResponders: 4,
+      isTie: true,
+      winners: [1, 3],
+      options: [
+        { imageTreatment: "silhouette", alt: "Silhouette", imageUrl: image },
+      ],
+    })
+    expect(projected.answers[0]).toMatchObject({
+      imageTreatment: "silhouette",
+      alt: "Silhouette",
+    })
+    expect(projected.leaderboardRevealFromRank).toBe(3)
+    expect(JSON.stringify(projected)).not.toContain("PRIVATE")
+    expect(JSON.stringify(projected)).not.toContain("isCorrect")
+  })
+
+  it("supports the native maximum of 64 declared images with both aliases and active slot images", () => {
+    const base = resolveShowTheme({ role: "manager" })
+    const assets = Array.from({ length: 67 }, (_, index) => ({
+      id: "picture-" + index,
+      kind: "image" as const,
+      sha256: "a".repeat(64),
+      bytes: 4,
+      provenance: "Test fixture",
+      rights: "owner-authorized" as const,
+      preload: "slot" as const,
+      url: "/media/picture-" + index + ".png",
+    }))
+    const editableElements = themeEditableElementsSchema.parse(
+      assets.slice(0, 64).map((asset) => ({
+        id: "theme:" + asset.id,
+        label: { en: asset.id },
+        properties: ["imageUrl"],
+        placement: {
+          assetId: asset.id,
+          slots: ["question"],
+          x: 0,
+          y: 0,
+          width: 10,
+          height: 10,
+        },
+      })),
+    )
+    const theme = {
+      ...base,
+      definition: { ...base.definition, assets },
+      editableElements,
+      slots: {
+        ...base.slots,
+        question: {
+          ...base.slots.question,
+          logoAssetId: assets[64].id,
+          mediaAssetId: assets[65].id,
+          overlayAssetId: assets[66].id,
+        },
+      },
+    }
+    const presentation = projectPackagePresentation({
+      theme,
+      slot: "question",
+      images: Object.fromEntries(assets.map((asset) => [asset.url, image])),
+    })
+    expect(Object.keys(presentation.images ?? {})).toHaveLength(134)
+    expect(presentation.images?.[assets[66].id]).toBe(image)
   })
 })

@@ -10,7 +10,10 @@ import {
 import { NativeQuestionMedia } from "../tadazz-show/native-question-media"
 import { PackageNativeSceneMedia } from "../package-runtime/native-scene-media"
 import { createPreviewStageContinuity } from "./preview-stage-continuity"
-import { projectLobbyJoin } from "../../core/studio-timeline-schema"
+import {
+  projectLobbyJoin,
+  type ActiveSceneData,
+} from "../../core/studio-timeline-schema"
 import {
   useEffect,
   useCallback,
@@ -72,8 +75,12 @@ export function PackageApplicationPreviewStage({
   onCommitted,
   onUnavailable,
   renderNative,
+  activeSceneData,
+  questionPosition,
 }: {
   frame: ApplicationPreviewFrame
+  activeSceneData?: ActiveSceneData | null
+  questionPosition?: { number: number; total: number }
   onCommitted: () => void
   onUnavailable: () => void
   renderNative: (nativeFrame: ApplicationPreviewFrame) => ReactNode
@@ -158,7 +165,10 @@ export function PackageApplicationPreviewStage({
       !packageUsesSandboxForPhase(theme.definition.sandbox?.slots, phase))
   const scene =
     chapter && card && native.ok && native.bundleDraft
-      ? packagePreviewScene(frame, chapter)
+      ? packagePreviewScene(frame, chapter, {
+          activeSceneData,
+          questionPosition,
+        })
       : null
   const backdrop = scene
     ? resolveThemeBackdrop(
@@ -491,6 +501,7 @@ export function PackageApplicationPreviewStage({
     }),
     paused: frame.clock.paused,
     canAnswer: false,
+    canResolveStoryTie: false,
     labels: {
       submit: labels.i18n.t("game:confirm"),
       waiting: labels.i18n.t("extensions:packages.preview"),
@@ -582,6 +593,7 @@ export function PackageApplicationPreviewStage({
             }}
             minimumSnapshotMetadataVersion={
               ["lobby", "opening", "closing"].includes(phase) ||
+              Boolean(snapshot.fullShow?.tieCandidates?.length) ||
               snapshot.questionType === "estimation" ||
               snapshot.media?.type === "video" ||
               snapshot.media?.type === "lottie" ||

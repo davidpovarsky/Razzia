@@ -66,6 +66,7 @@ export function PackageStage({
   serverTime,
   serverClockOffset = 0,
   onSubmit,
+  onResolveStoryTie,
   onFallback,
   onRuntimeStateChange,
   backgroundPresentation: incomingBackgroundPresentation,
@@ -96,6 +97,7 @@ export function PackageStage({
   serverTime: number
   serverClockOffset?: number
   onSubmit: (keys: number[]) => void
+  onResolveStoryTie?: (candidateIndex: number) => void
   children: ReactNode
   onFallback: () => void
   onRuntimeStateChange?: (state: "loading" | "active" | "fallback") => void
@@ -543,6 +545,8 @@ export function PackageStage({
         answerEntranceElapsedMs,
       }),
       mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
+      canResolveStoryTie:
+        role === "manager" && !paused && Boolean(onResolveStoryTie),
       locale: i18n.language,
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       serverTime,
@@ -582,6 +586,7 @@ export function PackageStage({
       remainingMs,
       paused,
       canAnswer,
+      onResolveStoryTie,
       t,
     ],
   )
@@ -636,8 +641,10 @@ export function PackageStage({
         title={t("extensions:packages.theme")}
         onAnswer={(ids) => onSubmit(ids.map(Number))}
         onEstimation={(value) => onSubmit([value])}
+        onResolveStoryTie={onResolveStoryTie}
         minimumSnapshotMetadataVersion={
           ["lobby", "opening", "closing"].includes(phase) ||
+          Boolean(snapshot.fullShow?.tieCandidates?.length) ||
           snapshot.questionType === "estimation" ||
           snapshot.media?.type === "video" ||
           snapshot.media?.type === "lottie" ||

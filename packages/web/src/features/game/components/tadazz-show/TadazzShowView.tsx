@@ -1781,6 +1781,9 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     : runtimeDeadline + serverClockOffset
                 }
                 onSubmit={submit}
+                onResolveStoryTie={
+                  role === "manager" ? resolveStoryTie : undefined
+                }
                 onFallback={() => {
                   prevSceneRef.current = null
                   resumeRef.current = true

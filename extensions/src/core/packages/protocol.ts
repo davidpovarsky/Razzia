@@ -48,7 +48,7 @@ export const runtimePresentationSchema = z.strictObject({
   editableElements: themeEditableElementsSchema.optional(),
   images: z
     .record(z.string().max(2048), imageData)
-    .refine((items) => Object.keys(items).length <= 128)
+    .refine((items) => Object.keys(items).length <= 512)
     .optional(),
   slot: z.enum(SHOW_THEME_SLOTS).optional(),
   animationId: z.string().max(160).optional(),
@@ -145,6 +145,7 @@ const publicOption = z.strictObject({
   imageUrl: imageData.optional(),
   alt: text.optional(),
   isCorrect: z.boolean().optional(),
+  imageTreatment: answerImageTreatmentSchema.optional(),
 })
 const recapBadge = z.enum([
   "mostSelected",
@@ -232,6 +233,18 @@ export const runtimeSnapshotSchema = z.strictObject({
         .optional(),
     })
     .optional(),
+  interimResults: z
+    .strictObject({
+      sourceQuestionId: text.nullable(),
+      questionText: text,
+      totalResponders: z.number().int().nonnegative(),
+      options: z.array(publicOption.omit({ isCorrect: true })).max(64),
+      winners: z.array(z.number().int().min(0).max(63)).max(64).optional(),
+      isTie: z.boolean().optional(),
+    })
+    .optional(),
+  leaderboardRevealFromRank: z.union([z.literal(3), z.literal(5)]).optional(),
+  canResolveStoryTie: z.boolean().optional(),
   answerRecap: z
     .strictObject({
       title: text.optional(),
@@ -442,6 +455,9 @@ export function runtimeSnapshotForCapabilities(
   delete legacy.media
   delete legacy.mediaSlots
   delete legacy.scene
+  delete legacy.interimResults
+  delete legacy.leaderboardRevealFromRank
+  delete legacy.canResolveStoryTie
   delete legacy.answerRecap
   delete legacy.fullShow
   delete legacy.lobby
@@ -489,6 +505,11 @@ export const rendererMessageSchema = z.discriminatedUnion("type", [
   }),
   z.strictObject({ ...envelope, type: z.literal("RENDER_HEALTH") }),
   z.strictObject({ ...envelope, type: z.literal("JOIN_INTENT") }),
+  z.strictObject({
+    ...envelope,
+    type: z.literal("STORY_TIE_INTENT"),
+    candidateIndex: z.number().int().min(0).max(63),
+  }),
   // Separate from READY so a new SDK still handshakes with an older host.
   z.strictObject({
     ...envelope,
@@ -676,5 +697,28 @@ export function packageEditableElementAllowed(
   if (match) return Number(match[1]) < snapshot.answers.length
   return /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|overlay:[a-zA-Z0-9_-]{1,80})$/u.test(
     elementId,
+  )
+}
+
+/** Native story-tie choice uses the candidate list offset; the host maps it to an answer index. */
+export function packageStoryTieAllowed(
+  snapshot: RuntimeSnapshot,
+  candidateIndex: number,
+): boolean {
+  const candidate = snapshot.fullShow?.tieCandidates?.[candidateIndex]
+  return (
+    snapshot.canResolveStoryTie === true &&
+    snapshot.role === "manager" &&
+    !snapshot.paused &&
+    snapshot.phase === "interlude" &&
+    Number.isSafeInteger(candidateIndex) &&
+    candidateIndex >= 0 &&
+    candidateIndex < 64 &&
+    snapshot.fullShow?.tieResolvedIndex == null &&
+    Boolean(
+      candidate &&
+      Number.isSafeInteger(candidate.answerIndex) &&
+      (candidate.answerIndex ?? -1) >= 0,
+    )
   )
 }
