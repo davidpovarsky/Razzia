@@ -50,6 +50,36 @@ async function renderPoster(
     "position:fixed;left:-1920px;top:0;width:960px;height:540px;pointer-events:none"
   host.setAttribute("aria-hidden", "true")
   host.inert = true
+  let disposal: Promise<void> | null = null
+  const dispose = () => {
+    if (disposal === null) {
+      let startDisposal: () => void = () => undefined
+      disposal = new Promise<void>((resolve, reject) => {
+        startDisposal = () => {
+          try {
+            resolve(session.dispose())
+          } catch (error) {
+            reject(
+              error instanceof Error
+                ? error
+                : new Error("Poster teardown failed", { cause: error }),
+            )
+          }
+        }
+      }).finally(() => {
+        signal.removeEventListener("abort", cancel)
+        host.remove()
+      })
+      startDisposal()
+    }
+
+    return disposal
+  }
+  const cancel = () => {
+    // Event listeners cannot await teardown; the capture still observes failure.
+    void dispose().catch(() => undefined)
+  }
+  signal.addEventListener("abort", cancel, { once: true })
 
   try {
     signal.throwIfAborted()
@@ -64,6 +94,7 @@ async function renderPoster(
 
     document.body.append(host)
     await session.mount(host, { muted: true })
+    signal.throwIfAborted()
 
     if (chapter && canSeekChapter(session, chapter)) {
       await session.seekChapter(chapter.id, signal)
@@ -96,11 +127,7 @@ async function renderPoster(
 
     return image.size ? image : null
   } finally {
-    try {
-      await session.dispose()
-    } finally {
-      host.remove()
-    }
+    await dispose()
   }
 }
 

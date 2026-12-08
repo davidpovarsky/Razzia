@@ -13,16 +13,14 @@ describe("isolated renderer style nonce", () => {
       )?.[1]
     expect(nonce).toBeTruthy()
     expect(result.csp).toContain(
-      "style-src 'sha256-" +
-        createHash("sha256").update(css).digest("base64") +
-        "' 'nonce-" +
-        nonce +
-        "';",
+      `style-src 'sha256-${createHash("sha256")
+        .update(css)
+        .digest("base64")}' 'nonce-${nonce}';`,
     )
     expect(result.csp).toContain(
-      "script-src 'sha256-" +
-        createHash("sha256").update(js).digest("base64") +
-        "';",
+      `script-src 'sha256-${createHash("sha256")
+        .update(js)
+        .digest("base64")}';`,
     )
     expect(result.csp).toContain("connect-src 'none'")
     expect(result.csp).toContain("media-src 'none'")

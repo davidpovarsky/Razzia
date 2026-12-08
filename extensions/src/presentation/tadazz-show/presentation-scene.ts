@@ -790,14 +790,14 @@ export function computeShowScene(input: ShowInput): ShowScene {
       }
 
     case "SHOW_LEADERBOARD": {
-      const teams = extras.teams as TeamsExtras | undefined
+      const leaderboardTeams = extras.teams as TeamsExtras | undefined
       const previous = leaderboardEntries(
         (data.oldLeaderboard as PlayerLike[]) ?? [],
-        teams,
+        leaderboardTeams,
       )
       const entries = leaderboardEntries(
         (data.leaderboard as PlayerLike[]) ?? [],
-        teams,
+        leaderboardTeams,
       )
 
       return {

@@ -19,12 +19,16 @@ import {
   type ThemeSDK,
 } from "../../src/presentation/package-runtime/sdk"
 
-let latest: ThemeSDK | undefined
+let latest: ThemeSDK | undefined = undefined
 let serial = 0
+// The wrapper invokes the captured native method with the original element receiver.
+// oxlint-disable-next-line typescript/unbound-method
 const originalAnimate = Element.prototype.animate
-Element.prototype.animate = function (...args) {
+Element.prototype.animate = function animate(...args) {
   const animation = originalAnimate.apply(this, args)
-  Object.assign(animation, { qaSerial: ++serial })
+  serial += 1
+  Object.assign(animation, { qaSerial: serial })
+
   return animation
 }
 Object.assign(window, {
@@ -38,6 +42,7 @@ Object.assign(window, {
         (node) =>
           !node.parentElement?.closest('[data-studio-element^="answer:"]'),
       )
+
       return {
         phase: latest?.snapshot.phase,
         question: latest?.snapshot.questionId,
@@ -84,6 +89,7 @@ function Fixture(sdk: ThemeSDK) {
   const { snapshot } = sdk
   const [estimate, setEstimate] = useState(0)
   const manual = snapshot.scene?.preset === "markers"
+
   return (
     <ThemeStage
       className="my-stage"
@@ -146,7 +152,7 @@ function Fixture(sdk: ThemeSDK) {
               <article
                 key={answer.id}
                 className="custom-card"
-                data-studio-element={"answer:" + index}
+                data-studio-element={`answer:${index}`}
                 style={{
                   background: "#426487",
                   color: "#fbca89",
@@ -157,7 +163,7 @@ function Fixture(sdk: ThemeSDK) {
               >
                 <i
                   className="answer-index"
-                  data-studio-element={"answer-badge:" + index}
+                  data-studio-element={`answer-badge:${index}`}
                 >
                   {index + 1}
                 </i>
@@ -181,7 +187,7 @@ function Fixture(sdk: ThemeSDK) {
                 <AnswerBadge answerId={answer.id} />
                 <AnswerContent answerId={answer.id} />
                 {snapshot.role === "player" ? (
-                  <AnswerButton answerId={answer.id} id={"choose-" + answer.id}>
+                  <AnswerButton answerId={answer.id} id={`choose-${answer.id}`}>
                     Choose
                   </AnswerButton>
                 ) : null}

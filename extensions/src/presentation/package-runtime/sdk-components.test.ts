@@ -68,6 +68,7 @@ function render(
     reportMediaLayout: () => {},
     selectElement: () => {},
   }
+
   return renderToStaticMarkup(
     createElement(ThemeSDKProvider, { runtime }, child),
   )
@@ -112,7 +113,10 @@ describe("theme SDK public presentation components", () => {
         },
       )
       expect(html).not.toContain("data-correct")
-      if (revealStage === "pending") expect(html).not.toContain('role="meter"')
+
+      if (revealStage === "pending") {
+        expect(html).not.toContain('role="meter"')
+      }
     }
     expect(
       render(createElement(AnswerCard, { answerId: "red" }), {
@@ -152,10 +156,11 @@ describe("theme SDK public presentation components", () => {
       },
       { role: "player" as const, canAnswer: true, paused: true },
       { role: "player" as const, canAnswer: false },
-    ])
+    ]) {
       expect(
         render(createElement(AnswerButton, { answerId: "red" }), changes),
       ).toContain('disabled=""')
+    }
     expect(
       render(createElement(AnswerButton, { answerId: "red" }), {
         role: "player",
@@ -293,8 +298,9 @@ describe("theme SDK public presentation components", () => {
         labels.seconds(3),
         labels.points(10),
         labels.rank(2),
-      ])
+      ]) {
         expect(value.length).toBeGreaterThan(0)
+      }
     }
     expect(themeControlLabels("he-IL").estimate).toBe("התשובה שלכם")
     expect(themeControlLabels("en").rank(1)).toBe("1st place")
@@ -348,7 +354,7 @@ describe("theme SDK public presentation components", () => {
             questionDecoration: { enabled: true, preset, color: "#abcdef" },
           },
         }),
-      ).toContain("tada-underline-" + preset)
+      ).toContain(`tada-underline-${preset}`)
     }
   })
   it("keeps Story tie selection under the live manager's authority", () => {
@@ -375,7 +381,7 @@ describe("theme SDK public presentation components", () => {
       },
       { role: "manager" as const, canResolveStoryTie: false },
       { role: "manager" as const, canResolveStoryTie: true, paused: true },
-    ])
+    ]) {
       expect(
         render(createElement(StoryTieChoices, {}), {
           phase: "interlude",
@@ -383,6 +389,7 @@ describe("theme SDK public presentation components", () => {
           fullShow,
         }),
       ).toContain('disabled=""')
+    }
     expect(
       render(createElement(StoryTieChoices, {}), {
         role: "manager",

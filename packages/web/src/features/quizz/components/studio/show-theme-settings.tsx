@@ -430,11 +430,13 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
               ]}
               onChange={(value) => {
                 const next = { ...selected.overrides }
+
                 if (value === "__inherit") {
                   delete next.answerEntrance
                 } else {
                   next.answerEntrance = answerEntrancePresetSchema.parse(value)
                 }
+
                 update(next)
               }}
             />

@@ -207,6 +207,7 @@ export function PackageApplicationPreviewStage({
       const asset = theme.definition.assets.find(
         (item) => item.id === id && item.kind === "image",
       )
+
       return asset ? [asset.url] : []
     }),
     ...(theme.editableElements ?? []).flatMap((element) => {
@@ -215,6 +216,7 @@ export function PackageApplicationPreviewStage({
         theme.definition.assets.find(
           (asset) => asset.id === element.placement?.assetId,
         )?.url
+
       return url ? [url] : []
     }),
     ...Object.values(theme.elements ?? {}).flatMap((element) =>
@@ -483,7 +485,7 @@ export function PackageApplicationPreviewStage({
       background: backdrop,
       slot: themeSlotForScene(scene),
       images: images.urls,
-      answerEntranceKey: card.key + ":" + stageIdentity,
+      answerEntranceKey: `${card.key}:${stageIdentity}`,
       answerEntranceElapsedMs: frame.clock.elapsedMs,
       stageAnimations: resolveCardStageAnimations({
         questionEntrance:
@@ -557,7 +559,7 @@ export function PackageApplicationPreviewStage({
                     receipt.sourceDigest ===
                       theme.definition.runtime?.sourceDigest &&
                     receipt.buildDigest ===
-                      theme.definition.runtime?.buildDigest,
+                      theme.definition.runtime.buildDigest,
                 )?.uploadId
               : context.uploadId
           }
@@ -576,7 +578,10 @@ export function PackageApplicationPreviewStage({
             title={frame.show.title}
             onAnswer={() => undefined}
             onSelectElement={(elementId, rect, action) => {
-              if (!editor?.editing) return
+              if (!editor?.editing) {
+                return
+              }
+
               const bounds = container.current?.getBoundingClientRect()
               editor.onSelectElement(
                 elementId,

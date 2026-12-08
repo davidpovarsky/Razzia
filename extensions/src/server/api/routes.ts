@@ -324,10 +324,15 @@ export const createExtensionRoutes = (
 
   app.get("/catalogue/questions", (c) => {
     c.header("Cache-Control", "private, no-store")
-    if (!requireManagerMiddleware)
+
+    if (!requireManagerMiddleware) {
       return c.json({ error: "Authentication required" }, 401)
-    if (!publicGameCatalogueEnabled())
+    }
+
+    if (!publicGameCatalogueEnabled()) {
       return c.json({ error: "Public games unavailable" }, 404)
+    }
+
     return c.json({ questions: readPublicQuestionLibrary() })
   })
 
@@ -535,7 +540,7 @@ export const createExtensionRoutes = (
     const body = c.req.valid("json")
 
     try {
-      let previousTheme: string | null | undefined
+      let previousTheme: string | null | undefined = undefined
 
       try {
         previousTheme = themeId(service.getCompositeQuiz(id).extras)

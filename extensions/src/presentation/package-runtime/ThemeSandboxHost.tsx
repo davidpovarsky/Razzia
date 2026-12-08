@@ -217,18 +217,20 @@ export function ThemeSandboxHost({
       if (!connectionState.ready || connectionState.notified) {
         return
       }
+
       const required = current.current.minimumSnapshotMetadataVersion
+
       if (
         required &&
         (connectionState.snapshotMetadataVersion ?? 0) < required
       ) {
-        if (connectionState.negotiationTimer === undefined) {
-          connectionState.negotiationTimer = setTimeout(() => {
-            fail("SDK_CAPABILITY_UNSUPPORTED")
-          }, 500)
-        }
+        connectionState.negotiationTimer ??= setTimeout(() => {
+          fail("SDK_CAPABILITY_UNSUPPORTED")
+        }, 500)
+
         return
       }
+
       clearTimeout(connectionState.negotiationTimer)
       connectionState.negotiationTimer = undefined
       connectionState.notified = true
@@ -269,34 +271,48 @@ export function ThemeSandboxHost({
           data.snapshotMetadataVersion,
         ) as RuntimeSnapshotMetadataVersion
         setMetadataVersion(connectionState.snapshotMetadataVersion)
+
         if (connectionState.ready) {
           send()
           notifyReady()
         }
       } else if (data.type === "JOIN_INTENT") {
-        const snapshot = current.current.snapshot
+        const { snapshot: activeSnapshot } = current.current
+        const { userActivation } = navigator as {
+          userActivation?: UserActivation
+        }
+
         if (
           connectionState.snapshotMetadataVersion !== 3 ||
-          snapshot.phase !== "lobby" ||
-          !snapshot.joinUrl ||
-          !navigator.userActivation?.isActive
-        )
+          activeSnapshot.phase !== "lobby" ||
+          !activeSnapshot.joinUrl ||
+          !userActivation?.isActive
+        ) {
           return
-        const target = new URL(snapshot.joinUrl, window.location.origin)
+        }
+
+        const target = new URL(activeSnapshot.joinUrl, window.location.origin)
+
         if (
           target.origin !== window.location.origin ||
           target.pathname !== "/game" ||
           target.search ||
           target.hash
-        )
+        ) {
           return
+        }
+
         const opened = window.open(target.href, "_blank", "noopener,noreferrer")
+
         // The fallback remains a real host link when browser popup policy blocks a message-triggered open.
-        if (!opened) setJoinFallbackHref(target.href)
+        if (!opened) {
+          setJoinFallbackHref(target.href)
+        }
       } else if (data.type === "RUNTIME_ERROR") {
         fail("RENDER_FAILED")
       } else if (data.type === "ANSWER_INTENT") {
         const s = current.current.snapshot
+
         if (
           data.questionId === s.questionId &&
           packageChoiceAnswerAllowed(s, data.optionIds)
@@ -335,28 +351,41 @@ export function ThemeSandboxHost({
         data.type === "MEDIA_LAYOUT" ||
         data.type === "MEDIA_LAYOUT_BATCH"
       ) {
-        if (connectionState.snapshotMetadataVersion !== 3) return
-        const snapshot = current.current.snapshot
+        if (connectionState.snapshotMetadataVersion !== 3) {
+          return
+        }
+
+        const { snapshot: activeSnapshot } = current.current
         const admitted = new Set(
           [
-            snapshot.media?.key,
-            ...(snapshot.mediaSlots ?? []).map((slot) => slot.key),
+            activeSnapshot.media?.key,
+            ...(activeSnapshot.mediaSlots ?? []).map((slot) => slot.key),
           ].filter(Boolean),
         )
         const layouts = data.type === "MEDIA_LAYOUT" ? [data] : data.layouts
         setMediaLayouts((previous) => {
-          const next = Object.fromEntries(
+          const next = new Map(
             Object.entries(previous).filter(([key]) => admitted.has(key)),
           )
           for (const layout of layouts) {
-            if (!admitted.has(layout.mediaKey)) continue
-            if (layout.rect && layout.rect.width > 0 && layout.rect.height > 0)
-              next[layout.mediaKey] = layout.rect
-            else delete next[layout.mediaKey]
+            if (!admitted.has(layout.mediaKey)) {
+              continue
+            }
+
+            if (
+              layout.rect &&
+              layout.rect.width > 0 &&
+              layout.rect.height > 0
+            ) {
+              next.set(layout.mediaKey, layout.rect)
+            } else {
+              next.delete(layout.mediaKey)
+            }
           }
-          return next
+
+          return Object.fromEntries(next)
         })
-      } else if (data.type === "AUDIO_CUE_REQUEST") {
+      } else {
         current.current.onAudioCue?.(data.cueId)
       }
     }
@@ -445,7 +474,11 @@ export function ThemeSandboxHost({
             snapshot.media?.key === key
               ? trustedMedia
               : trustedMediaSlots?.[key]
-          if (!active || !media) return null
+
+          if (!active || !media) {
+            return null
+          }
+
           return (
             <div
               key={key}
@@ -453,10 +486,10 @@ export function ThemeSandboxHost({
               data-runtime-media-key={key}
               style={{
                 position: "absolute",
-                left: String(rect.x * 100) + "%",
-                top: String(rect.y * 100) + "%",
-                width: String(rect.width * 100) + "%",
-                height: String(rect.height * 100) + "%",
+                left: `${String(rect.x * 100)}%`,
+                top: `${String(rect.y * 100)}%`,
+                width: `${String(rect.width * 100)}%`,
+                height: `${String(rect.height * 100)}%`,
                 overflow: "hidden",
                 zIndex: 2,
               }}

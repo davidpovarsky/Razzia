@@ -69,6 +69,7 @@ function policyCheck(
       if (policy.allowedPrivateAssetUrls?.has(value)) {
         return
       }
+
       const url = new URL(value)
 
       if (

@@ -9,6 +9,7 @@ import {
 } from "../../core/show-themes/definition"
 import { showThemeRegistry } from "../../core/show-themes/registry"
 import { RUNTIME_PHASES } from "../../core/packages/protocol"
+import { tadaShowV1Schema } from "../../core/show-authoring-schema"
 import { installPublicCatalogueGame } from "../api/public-catalogue-install"
 import { CompositeStorageService } from "./service"
 import { createStudioNativeAuthoring } from "./studio-authoring"
@@ -17,8 +18,9 @@ import type { StorageInjections } from "./sidecar"
 const roots: string[] = []
 afterEach(() => {
   vi.unstubAllEnvs()
-  for (const root of roots.splice(0))
+  for (const root of roots.splice(0)) {
     fs.rmSync(root, { recursive: true, force: true })
+  }
 })
 function externalTheme(version = "1.0.0"): ShowThemeDefinition {
   const native = showThemeDefinitionSchema.parse(
@@ -29,6 +31,7 @@ function externalTheme(version = "1.0.0"): ShowThemeDefinition {
       ),
     ),
   )
+
   return showThemeDefinitionSchema.parse({
     ...native,
     id: "external-saved-authoring",
@@ -68,17 +71,26 @@ function account(
     getPath: (name = "") => path.join(root, name),
     getQuizzById: (id) => {
       const item = quizzes.get(id)
-      if (!item) throw new Error("Not found")
+
+      if (!item) {
+        throw new Error("Not found")
+      }
+
       return structuredClone(item)
     },
     saveQuizz: (input) => {
       const id = randomUUID()
       quizzes.set(id, { id, ...(input as Record<string, unknown>) })
+
       return { id }
     },
     updateQuizz: (id, input) => {
-      if (!quizzes.has(id)) throw new Error("Not found")
+      if (!quizzes.has(id)) {
+        throw new Error("Not found")
+      }
+
       quizzes.set(id, { id, ...(input as Record<string, unknown>) })
+
       return { id }
     },
     deleteQuizz: (id) => {
@@ -89,6 +101,7 @@ function account(
   }
   vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
   const { quizzId } = installPublicCatalogueGame(injections, "family-mixup")
+
   return {
     injections,
     quizzId,
@@ -116,8 +129,14 @@ describe("saved-game editing with account-installed themes", () => {
     const result = owner.studio.edit(owner.quizzId, request, "owner")
     const after = owner.service.getCompositeQuiz(owner.quizzId)
     expect(after.quizz).toEqual(before.quizz)
-    if (after.extras?.schemaVersion !== 2 || before.extras?.schemaVersion !== 2)
+
+    if (
+      after.extras?.schemaVersion !== 2 ||
+      before.extras?.schemaVersion !== 2
+    ) {
       throw new Error("V2 fixture required")
+    }
+
     expect(after.extras.timeline).toEqual(before.extras.timeline)
     expect(after.extras.scenes).toEqual(before.extras.scenes)
     expect(after.extras.questionIds).toEqual(before.extras.questionIds)
@@ -135,11 +154,13 @@ describe("saved-game editing with account-installed themes", () => {
       },
       "owner",
     )
-    const reopened = JSON.parse(
-      owner.studio.get(owner.quizzId, renamed.revision).authoredShowJson,
+    const reopened = tadaShowV1Schema.parse(
+      JSON.parse(
+        owner.studio.get(owner.quizzId, renamed.revision).authoredShowJson,
+      ),
     )
     expect(reopened.title).toBe("My external design")
-    expect(reopened.defaults.showTheme).toMatchObject(request.patch.theme)
+    expect(reopened.defaults?.showTheme).toMatchObject(request.patch.theme)
     expect(
       showThemeRegistry.get("external-saved-authoring", "1.0.0"),
     ).toBeUndefined()
@@ -148,7 +169,7 @@ describe("saved-game editing with account-installed themes", () => {
   it("edits with installed game-only media under the current account", () => {
     const theme = externalTheme()
     const asset = {
-      ...theme.assets[0]!,
+      ...theme.assets[0],
       id: "game-only-image",
       kind: "image" as const,
       url: "/media/installed_game_only.png",
@@ -228,7 +249,7 @@ describe("saved-game editing with account-installed themes", () => {
   it("requires the exact installed version and resolves the catalogue again on every mutation", () => {
     const owner = account([externalTheme("2.0.0")])
     const before = owner.service.getCompositeQuiz(owner.quizzId)
-    const revision = owner.studio.get(owner.quizzId).revision
+    const { revision } = owner.studio.get(owner.quizzId)
     expect(() =>
       owner.studio.edit(owner.quizzId, select(revision), "owner"),
     ).toThrow()

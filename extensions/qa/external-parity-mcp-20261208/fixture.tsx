@@ -37,8 +37,14 @@ const definition = showThemeDefinitionSchema.parse({
   },
 })
 const parameters = new URL(location.href).searchParams
-const runtimeOrigin = parameters.get("runtime")!
-const root = createRoot(document.getElementById("root")!)
+const runtimeOrigin = parameters.get("runtime")
+const rootElement = document.getElementById("root")
+
+if (!runtimeOrigin || !rootElement) {
+  throw new Error("Missing runtime fixture configuration")
+}
+
+const root = createRoot(rootElement)
 const controls = document.getElementById("controls") as HTMLDivElement
 let now = 0
 let replay = 0
@@ -50,7 +56,7 @@ let current: FullShowFrameV3 | null = null
 const owner = createFullShowPlayback(() => now)
 
 type Phase = "question" | "voting" | "results"
-type Options = {
+interface Options {
   image?: "valid" | "invalid" | false
   media?: boolean
   fill?: boolean
@@ -59,10 +65,10 @@ type Options = {
 let activeOptions: Options = { image: "valid", media: true, fill: true }
 let activeId = "1"
 function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
-  const cardId = "preview-card-" + id.repeat(64)
+  const cardId = `preview-card-${id.repeat(64)}`
   const chapters = (["question", "voting", "results"] as const).map(
     (kind, index) => ({
-      id: cardId + ":" + kind,
+      id: `${cardId}:${kind}`,
       cardId,
       index,
       kind,
@@ -85,11 +91,14 @@ function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
             ? {
                 correct:
                   options.questionType === "multi" ? index < 2 : index === 1,
-                percent: index === 1 ? 75 : index === 0 ? 25 : 0,
-                votes: index === 1 ? 3 : index === 0 ? 1 : 0,
+                percent: [25, 75, 0].at(index) ?? 0,
+                votes: [1, 3, 0].at(index) ?? 0,
               }
             : {}),
         }))
+
+  receipt += 1
+
   return fullShowFrameV3Schema.parse({
     frameVersion: 3,
     rendererBuildId: "f".repeat(64),
@@ -107,7 +116,7 @@ function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
         join: "unavailable-demo",
         actions: "synthetic-only",
       },
-      selectedChapterId: cardId + ":" + phase,
+      selectedChapterId: `${cardId}:${phase}`,
       chapters,
     },
     theme: {
@@ -126,11 +135,9 @@ function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
     },
     content: {
       kind: "runtime",
-      runtimeUrl:
-        runtimeOrigin +
-        "/render?ticket=receipt" +
-        ++receipt +
-        ".fixture&theme=private-preview",
+      runtimeUrl: `${
+        runtimeOrigin
+      }/render?ticket=receipt${receipt}.fixture&theme=private-preview`,
       snapshot: {
         roomId: "private-preview",
         questionId: cardId,
@@ -141,7 +148,7 @@ function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
         locale: "en",
         reducedMotion: false,
         title: "External full-show fixture",
-        question: "Question " + id,
+        question: `Question ${id}`,
         questionType: options.questionType ?? "single",
         answers,
         leaders: [],
@@ -203,12 +210,9 @@ function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
                 options.image === "valid"
                   ? parameters.get("imageHash")
                   : undefined,
-              url:
-                location.origin +
-                "/media/receipt" +
-                receipt +
-                "/" +
-                (options.image === "invalid" ? "invalid.png" : "image.png"),
+              url: `${location.origin}/media/receipt${receipt}/${
+                options.image === "invalid" ? "invalid.png" : "image.png"
+              }`,
             },
           ]
         : [],
@@ -219,8 +223,7 @@ function frame(phase: Phase, id: string, options: Options): FullShowFrameV3 {
               kind: "question",
               type: "audio",
               sha256: parameters.get("mediaHash"),
-              url:
-                location.origin + "/media/receipt" + receipt + "/silence.wav",
+              url: `${location.origin}/media/receipt${receipt}/silence.wav`,
               fit: "contain",
               alt: "Preview audio",
             },
@@ -245,7 +248,7 @@ const onReveal = () => {
 }
 const demoLabels = {
   choose: "Choose an answer",
-  selected: (number: number) => "Selected " + number,
+  selected: (number: number) => `Selected ${number}`,
   reveal: "Reveal",
   correct: "Correct",
   incorrect: "Incorrect",
@@ -282,6 +285,7 @@ Object.assign(window, {
     tick(ms: number) {
       now += ms
       paint()
+
       return owner.snapshot()
     },
     pause() {

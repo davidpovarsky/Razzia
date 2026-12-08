@@ -137,28 +137,44 @@ const resources: Record<string, NativeLabels> = {
 }
 
 function valueAt(value: unknown, path: readonly string[]): string | undefined {
+  let current = value
   for (const key of path) {
-    if (!value || typeof value !== "object" || !Object.hasOwn(value, key))
+    if (
+      !current ||
+      typeof current !== "object" ||
+      !Object.hasOwn(current, key)
+    ) {
       return undefined
-    value = (value as Record<string, unknown>)[key]
+    }
+
+    current = (current as Record<string, unknown>)[key]
   }
-  return typeof value === "string" ? value : undefined
+
+  return typeof current === "string" ? current : undefined
+}
+
+function localeFormatters(locale: string) {
+  try {
+    return {
+      numbers: new Intl.NumberFormat(locale),
+      ordinals: new Intl.PluralRules(locale, { type: "ordinal" }),
+    }
+  } catch {
+    return {
+      numbers: new Intl.NumberFormat("en"),
+      ordinals: new Intl.PluralRules("en", { type: "ordinal" }),
+    }
+  }
 }
 
 /** The same source strings as native controls; no independent translation copy. */
 export function themeControlLabels(locale: string) {
-  const language = locale.toLowerCase().split(/[-_]/u)[0]
+  const [language] = locale.toLowerCase().split(/[-_]/u)
   const selected = resources[language] ?? resources.en
   const text = (group: keyof NativeLabels, ...path: string[]) =>
     valueAt(selected[group], path) ?? valueAt(resources.en[group], path) ?? ""
-  let numbers: Intl.NumberFormat, ordinals: Intl.PluralRules
-  try {
-    numbers = new Intl.NumberFormat(locale)
-    ordinals = new Intl.PluralRules(locale, { type: "ordinal" })
-  } catch {
-    numbers = new Intl.NumberFormat("en")
-    ordinals = new Intl.PluralRules("en", { type: "ordinal" })
-  }
+  const { numbers, ordinals } = localeFormatters(locale)
+
   return {
     time: text("game", "hud", "time"),
     estimate: text("game", "estimation", "yourAnswer"),
@@ -178,10 +194,10 @@ export function themeControlLabels(locale: string) {
         numbers.format(seconds),
       ),
     points: (points: number) =>
-      numbers.format(points) + " " + text("result", "table", "points"),
+      `${numbers.format(points)} ${text("result", "table", "points")}`,
     rank: (rank: number) =>
       (
-        valueAt(selected.game, ["rank_ordinal_" + ordinals.select(rank)]) ??
+        valueAt(selected.game, [`rank_ordinal_${ordinals.select(rank)}`]) ??
         valueAt(selected.game, ["rank_ordinal_other"]) ??
         valueAt(resources.en.game, ["rank_ordinal_other"]) ??
         ""

@@ -68,6 +68,7 @@ export function admitApplicationComposition(
   if (sandbox && !definition.runtime) {
     throw new Error("theme-builder:runtime-unavailable")
   }
+
   const pin = getApplicationPreviewManifest().pins.find(
     (candidate) =>
       candidate.renderer.id ===
@@ -77,6 +78,7 @@ export function admitApplicationComposition(
   const rendererBuildSha256 = sandbox
     ? definition.runtime?.buildDigest
     : pin?.rendererBuildSha256
+
   if (
     !build.available ||
     !pin ||

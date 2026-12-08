@@ -12,13 +12,16 @@ export interface FullShowQuestionPresentation {
 
 /** Native cards and installed renderers expose the same question timing to the owner. */
 export function fullShowQuestionTiming(frame: FullShowFrameV3) {
-  const content = frame.content
-  if (content.kind === "question")
+  const { content } = frame
+
+  if (content.kind === "question") {
     return {
       id: content.frame.question.id,
       phase: content.frame.phase,
       seconds: content.frame.seconds,
     }
+  }
+
   if (
     content.kind !== "runtime" ||
     ![
@@ -29,20 +32,26 @@ export function fullShowQuestionTiming(frame: FullShowFrameV3) {
       "results",
       "personalResult",
     ].includes(content.snapshot.phase)
-  )
+  ) {
     return null
+  }
+
   const chapter = frame.inventory.chapters.find(
     (item) => item.id === frame.inventory.selectedChapterId,
   )
+
+  const remainingSeconds =
+    content.snapshot.remainingMs > 0
+      ? content.snapshot.remainingMs / 1000
+      : null
+
   return {
     id: content.snapshot.questionId,
     phase: content.snapshot.phase,
     seconds:
       chapter?.kind === "voting" && chapter.duration.kind === "known"
         ? chapter.duration.milliseconds / 1000
-        : content.snapshot.remainingMs > 0
-          ? content.snapshot.remainingMs / 1000
-          : null,
+        : remainingSeconds,
   }
 }
 
@@ -63,6 +72,7 @@ export function createFullShowPlayback(now?: () => number) {
   })
   function presentationFor(frame: FullShowFrameV3) {
     const question = fullShowQuestionTiming(frame)
+
     return question?.phase === "question"
       ? {
           draftId: frame.inventory.draftId,
@@ -78,6 +88,7 @@ export function createFullShowPlayback(now?: () => number) {
     questionPresentation = presentationFor(frame)
 
     const question = fullShowQuestionTiming(frame)
+
     if (question?.phase === "voting" && question.seconds !== null) {
       clock.startVoting(question.seconds)
     }

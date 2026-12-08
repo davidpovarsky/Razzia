@@ -26,7 +26,11 @@ export function PackageNativeSceneMedia({
 }) {
   const descriptor = scene.kind === "scene" ? scene.scene : undefined
   const interlude = scene.kind === "interlude" ? scene.interlude : undefined
-  if (!descriptor && !interlude) return null
+
+  if (!descriptor && !interlude) {
+    return null
+  }
+
   return (
     <CinematicLayerStack
       sceneId={descriptor?.id ?? scene.key}

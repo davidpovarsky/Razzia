@@ -34,7 +34,9 @@ The corresponding build commands, in the frozen source root, are:
 
 ```bash
 node extensions/qa/build-application-preview.mjs --verify-manifest
-VITE_TADAZZ_INLINE_GAME_PREVIEW=true node extensions/deployment/build-production-site.mjs
+VITE_TADAZZ_INLINE_GAME_PREVIEW=true \
+VITE_TADAZZ_THEME_BUILDER_ENABLED=true \
+  node extensions/deployment/build-production-site.mjs
 TADAZZ_REMOTE_QA=1 node extensions/qa/phase2/runtime-package-probe.mjs
 TADAZZ_WIDGET_PUBLIC_ORIGIN=https://tadazz.com \
 TADAZZ_PACKAGE_RUNTIME_ORIGIN=https://www.tadazz.com \
@@ -53,7 +55,8 @@ freezing a new final commit; do not regenerate tracked pins during qualification
 | `mcp/`            | `extensions/src/mcp-app/widget/dist/`                          |
 
 `unified-site.Dockerfile` copies these artifacts; it does not build them.
-The widget runtime origin must therefore be set during its build. Use the
+The inline-preview and theme-builder flags must be set during the site build;
+the widget runtime origin must also be set during its build. Use the
 freshly inspected immutable application image as `TADAZZ_BASE_IMAGE` and the
 final commit as `TADAZZ_SOURCE_REVISION`. Normalize staged web files to
 0644 and directories to 0755. Existing stage, restored-backup qualification and

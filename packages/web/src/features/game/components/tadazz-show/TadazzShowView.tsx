@@ -309,14 +309,17 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     sourceScene.kind === "player-result",
     sampledServerClockOffset,
   )
-  const scene: ShowScene =
-    sourceScene.kind === "player-result" && !personalResultReady
-      ? {
-          kind: "wait",
-          key: `wait:result-embargo:${sourceScene.key}`,
-          text: "game:answerNoted",
-        }
-      : sourceScene
+  const scene = useMemo<ShowScene>(
+    () =>
+      sourceScene.kind === "player-result" && !personalResultReady
+        ? {
+            kind: "wait",
+            key: `wait:result-embargo:${sourceScene.key}`,
+            text: "game:answerNoted",
+          }
+        : sourceScene,
+    [sourceScene, personalResultReady],
+  )
   const sceneIdentity = useMemo(
     () => showSceneTransitionIdentity(scene),
     [scene],
@@ -1464,6 +1467,28 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     questionElapsed === undefined
       ? extensionState?.startedAt
       : Date.now() - questionElapsed
+  let packageMediaElapsedMs: number | undefined = undefined
+  let packageAnswerEntranceElapsedMs: number | undefined = undefined
+
+  if (scene.kind === "question") {
+    packageMediaElapsedMs = questionElapsed
+  }
+
+  if (scene.kind === "voting" && votingStartsAt !== undefined) {
+    const elapsed = Date.now() - votingStartsAt
+    const pausedElapsed = votingSeconds
+      ? votingSeconds * 1000 - runtimeRemainingMs
+      : undefined
+    packageMediaElapsedMs = Math.max(
+      0,
+      isPaused && pausedElapsed !== undefined ? pausedElapsed : elapsed,
+    )
+    packageAnswerEntranceElapsedMs = Math.max(
+      0,
+      isPaused ? (pausedElapsed ?? 86_400_000) : elapsed,
+    )
+  }
+
   const underlay =
     isPopupMedia &&
     questionMedia &&
@@ -1667,19 +1692,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                       alt={"question" in scene ? scene.question.question : ""}
                       muted={scene.kind === "voting"}
                       controls={!manager || !isHostPresenting}
-                      controlledTimeMs={
-                        scene.kind === "question"
-                          ? questionElapsed
-                          : scene.kind === "voting" &&
-                              votingStartsAt !== undefined
-                            ? Math.max(
-                                0,
-                                isPaused && votingSeconds
-                                  ? votingSeconds * 1000 - runtimeRemainingMs
-                                  : Date.now() - votingStartsAt,
-                              )
-                            : undefined
-                      }
+                      controlledTimeMs={packageMediaElapsedMs}
                       controlledPaused={isPaused}
                       reveal={questionReveal}
                       serverStartedAt={questionStartedAt}
@@ -1713,8 +1726,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                                 mediaCompletionScope(extensionState),
                             },
                           )
-                          if (command)
+
+                          if (command) {
                             socket.emit(EXTENSION_EVENTS.COMMAND, command)
+                          }
                         }
                       }}
                     />
@@ -1738,25 +1753,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                       { questionDecoration?: QuestionDecoration } | undefined
                   )?.questionDecoration,
                 })}
-                answerEntranceKey={
-                  showGameId +
-                  ":" +
-                  (extensionState?.questionId ?? questionKey ?? "") +
-                  ":" +
-                  revealAttemptRef.current
-                }
-                answerEntranceElapsedMs={
-                  scene.kind === "voting" && votingStartsAt !== undefined
-                    ? Math.max(
-                        0,
-                        isPaused
-                          ? votingSeconds
-                            ? votingSeconds * 1000 - runtimeRemainingMs
-                            : 86_400_000
-                          : Date.now() - votingStartsAt,
-                      )
-                    : undefined
-                }
+                answerEntranceKey={`${showGameId}:${
+                  extensionState?.questionId ?? questionKey ?? ""
+                }:${revealAttemptRef.current}`}
+                answerEntranceElapsedMs={packageAnswerEntranceElapsedMs}
                 questionId={extensionState?.questionId ?? ""}
                 epoch={extensionState?.epoch ?? 0}
                 sequence={extensionState?.seq ?? 0}

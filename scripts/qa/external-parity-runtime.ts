@@ -12,6 +12,7 @@ const root = resolve(import.meta.dirname, "../..")
 const config = process.env.CONFIG_PATH
 const secret = process.env.TADAZZ_RUNTIME_CAPABILITY_SECRET
 const parent = process.env.TADAZZ_PACKAGE_PARENT_ORIGIN
+
 if (
   process.env.TADAZZ_REMOTE_QA !== "1" ||
   config !== resolve(root, ".parity-evidence/config") ||
@@ -20,7 +21,8 @@ if (
 ) {
   throw new Error("Isolated parity runtime configuration required")
 }
-let store: PackageStore | undefined
+
+let store: PackageStore | undefined = undefined
 const server = createServer(
   {
     key: readFileSync(resolve(config, "runtime-tls/runtime.key")),
@@ -35,21 +37,29 @@ const server = createServer(
       "Permissions-Policy",
       "camera=(), microphone=(), geolocation=(), autoplay=()",
     )
+
     if (request.headers.host !== "localhost:3292") {
       response.writeHead(404).end()
+
       return
     }
+
     const url = new URL(request.url ?? "/", "https://localhost:3292")
+
     if (url.pathname === "/health") {
       response
         .writeHead(200, { "Content-Type": "application/json" })
         .end('{"status":"ok"}')
+
       return
     }
+
     if (url.pathname !== "/render") {
       response.writeHead(404).end()
+
       return
     }
+
     try {
       store ??= new PackageStore(
         resolve(config, "extensions/packages"),
@@ -63,10 +73,13 @@ const server = createServer(
         secret,
       )
       const theme = bundle[url.searchParams.get("theme") ?? ""]
+
       if (!theme) {
         response.writeHead(404).end()
+
         return
       }
+
       const document = sandboxDocument(theme.js, theme.css, parent)
       response
         .writeHead(200, {

@@ -12,13 +12,16 @@ import { chromium, webkit } from "@playwright/test"
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "../../..")
 const engine = process.env.QA_BROWSER ?? "chromium"
-if (engine !== "chromium" && engine !== "webkit")
+
+if (engine !== "chromium" && engine !== "webkit") {
   throw new Error("QA_BROWSER must be chromium or webkit")
+}
+
 const browserType = { chromium, webkit }[engine]
 const output = path.join(
   root,
   ".sdk-parity-evidence",
-  engine === "chromium" ? "mcp-browser" : "mcp-browser-" + engine,
+  engine === "chromium" ? "mcp-browser" : `mcp-browser-${engine}`,
 )
 await mkdir(output, { recursive: true })
 const require = createRequire(path.join(root, "extensions/package.json"))
@@ -57,25 +60,27 @@ const plugin = {
     builder.onResolve(
       { filter: /^@razzia\/extensions\/presentation$/ },
       (args) => {
-        if (args.importer.endsWith("/PhotoCardGrid.tsx"))
+        if (args.importer.endsWith("/PhotoCardGrid.tsx")) {
           return {
             path: path.join(
               root,
               "extensions/src/mcp-app/widget/native-photo-card-port.ts",
             ),
           }
+        }
       },
     )
     builder.onResolve(
       { filter: /^@razzia\/web\/features\/game\/utils\/constants$/ },
       (args) => {
-        if (args.importer.endsWith("/PhotoCardGrid.tsx"))
+        if (args.importer.endsWith("/PhotoCardGrid.tsx")) {
           return {
             path: path.join(
               root,
               "packages/web/src/features/game/utils/answer-style.ts",
             ),
           }
+        }
       },
     )
     builder.onResolve(
@@ -142,6 +147,7 @@ const [hostJs, themeJs, themeCss] = await Promise.all([
   readFile(path.join(output, "theme.css")),
 ])
 assert(themeJs.length + themeCss.length < 3_000_000, "Runtime bundle budget")
+
 try {
   await readFile(path.join(output, "tls.key"))
 } catch {
@@ -167,6 +173,7 @@ try {
     { stdio: "ignore" },
   )
 }
+
 const tls = {
   key: await readFile(path.join(output, "tls.key")),
   cert: await readFile(path.join(output, "tls.crt")),
@@ -195,8 +202,7 @@ const childServer = createServer(tls, (request, response) => {
     stats.runtimeRequests += 1
     const doc = sandboxDocument(
       themeJs.toString(),
-      themeCss.toString() +
-        "\nhtml,body,#root{width:100%;height:100%;margin:0}*{box-sizing:border-box}",
+      `${themeCss.toString()}\nhtml,body,#root{width:100%;height:100%;margin:0}*{box-sizing:border-box}`,
       parentOrigin,
     )
     response.writeHead(200, {
@@ -204,19 +210,25 @@ const childServer = createServer(tls, (request, response) => {
       "Content-Security-Policy": doc.csp,
     })
     response.end(doc.html)
+
     return
   }
+
   response.writeHead(404)
   response.end()
 })
-await new Promise((resolve) => childServer.listen(0, "127.0.0.1", resolve))
-const runtimeOrigin = "https://127.0.0.1:" + childServer.address().port
+await new Promise((resolve) => {
+  childServer.listen(0, "127.0.0.1", resolve)
+})
+const runtimeOrigin = `https://127.0.0.1:${childServer.address().port}`
 const parentServer = createServer(tls, (request, response) => {
   if (request.url === "/host.js") {
     response.writeHead(200, { "Content-Type": "text/javascript" })
     response.end(hostJs)
+
     return
   }
+
   if (request.url.endsWith("/image.png")) {
     stats.imageRequests += 1
     setTimeout(() => {
@@ -226,13 +238,17 @@ const parentServer = createServer(tls, (request, response) => {
       })
       response.end(png)
     }, 700)
+
     return
   }
+
   if (request.url.endsWith("/invalid.png")) {
     response.writeHead(200, { "Content-Type": "text/html" })
     response.end("<h1>Denied</h1>")
+
     return
   }
+
   if (request.url.endsWith("/silence.wav")) {
     stats.audioRequests += 1
     response.writeHead(200, {
@@ -240,20 +256,26 @@ const parentServer = createServer(tls, (request, response) => {
       "Content-Length": wav.length,
     })
     response.end(wav)
+
     return
   }
+
   if (request.url === "/favicon.ico") {
     response.writeHead(204)
     response.end()
+
     return
   }
+
   response.writeHead(200, { "Content-Type": "text/html" })
   response.end(
     '<!doctype html><style>html,body{margin:0;background:#122b3a;color:white}#root{width:1200px;height:675px}#controls{min-height:40px;display:flex;gap:12px}.w-full{width:100%}.h-full{height:100%}.relative{position:relative}.absolute{position:absolute}.inset-0{inset:0}iframe{display:block;border:0}button,input{font:inherit;padding:8px}audio{width:100%}.contents{display:contents}</style><div id="root"></div><div id="controls"></div><script src="/host.js"></script>',
   )
 })
-await new Promise((resolve) => parentServer.listen(0, "127.0.0.1", resolve))
-parentOrigin = "https://127.0.0.1:" + parentServer.address().port
+await new Promise((resolve) => {
+  parentServer.listen(0, "127.0.0.1", resolve)
+})
+parentOrigin = `https://127.0.0.1:${parentServer.address().port}`
 const browser = await browserType.launch({
   headless: true,
   ...(engine === "chromium"
@@ -273,7 +295,8 @@ const record = (name) => {
   checks.push(name)
   console.log("PASS", name)
 }
-let page
+let page = null
+
 try {
   page = await browser.newPage({
     ignoreHTTPSErrors: true,
@@ -282,15 +305,20 @@ try {
   page.on("pageerror", (error) => errors.push(String(error)))
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url())
+
     // WebKit reports local Blob reads through routing; they never leave their owning origin.
     if (url.protocol === "blob:" && url.origin === parentOrigin) {
       localObjectUrlRequests += 1
+
       return route.continue()
     }
+
     if (url.hostname !== "127.0.0.1") {
       externalRequests.push(url.origin + url.pathname)
+
       return route.abort()
     }
+
     return route.continue()
   })
   await page.addInitScript(() => {
@@ -311,25 +339,26 @@ try {
       }),
     )
     window.addEventListener("message", (event) => {
-      if (event.data?.type?.endsWith("_INTENT"))
+      if (event.data?.type?.endsWith("_INTENT")) {
         window.__runtimeIntents.push(event.data.type)
+      }
     })
   })
   await page.goto(
-    parentOrigin +
-      "/?runtime=" +
-      encodeURIComponent(runtimeOrigin) +
-      "&imageHash=" +
-      createHash("sha256").update(png).digest("hex") +
-      "&mediaHash=" +
-      createHash("sha256").update(wav).digest("hex"),
+    `${parentOrigin}/?runtime=${encodeURIComponent(
+      runtimeOrigin,
+    )}&imageHash=${createHash("sha256")
+      .update(png)
+      .digest("hex")}&mediaHash=${createHash("sha256")
+      .update(wav)
+      .digest("hex")}`,
     { waitUntil: "domcontentloaded" },
   )
-  await page.waitForFunction(() => !!window.mcpQA)
+  await page.waitForFunction(() => Boolean(window.mcpQA))
   const state = () => page.evaluate(() => window.mcpQA.state())
   assert.equal(
     (await state()).questionPresentation?.questionId,
-    "preview-card-" + "1".repeat(64),
+    `preview-card-${"1".repeat(64)}`,
   )
   await page.evaluate(() => window.mcpQA.tick(10000))
   assert.equal((await state()).clock.elapsedMs, 0)
@@ -345,7 +374,10 @@ try {
         .locator('[data-testid="package-runtime-frame"]')
         .elementHandle()
     ).contentFrame()
-    await frame.waitForFunction(() => !!window.runtimeQA?.sample().snapshot)
+    await frame.waitForFunction(() =>
+      Boolean(window.runtimeQA?.sample().snapshot),
+    )
+
     return frame
   }
   let child = await runtime()
@@ -375,16 +407,16 @@ try {
   record(
     "native audio occupies the SDK media rectangle above the isolated renderer",
   )
-  const identity = current.identity
+  const { identity } = current
   await page.evaluate(() => {
     window.mcpQA.tick(2000)
     window.mcpQA.select("voting")
   })
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
+  // The iframe receives its state asynchronously; request counts below prove no bitmap refetch.
+  await child.waitForFunction(
+    () => window.runtimeQA.sample().snapshot.phase === "voting",
+    undefined,
+    { timeout: 5000 },
   )
   assert.equal(
     (await sample()).snapshot.phase,
@@ -643,11 +675,16 @@ try {
       .screenshot({ path: path.join(output, "failure.png"), fullPage: true })
       .catch(() => undefined)
   }
+
   throw error
 } finally {
   await browser.close()
   await Promise.all([
-    new Promise((resolve) => parentServer.close(resolve)),
-    new Promise((resolve) => childServer.close(resolve)),
+    new Promise((resolve) => {
+      parentServer.close(resolve)
+    }),
+    new Promise((resolve) => {
+      childServer.close(resolve)
+    }),
   ])
 }

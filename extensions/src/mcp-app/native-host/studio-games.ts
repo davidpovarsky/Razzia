@@ -33,10 +33,12 @@ export function createNativeStudioGameAuthoring(
       listMedia,
       getThemeDefinitions: () => {
         const owner = activeAccount()
+
         return owner ? installedThemeDefinitions(owner) : []
       },
       getInstalledAssets: () => {
         const owner = activeAccount()
+
         return owner ? installedPackageAssets(owner) : []
       },
     },

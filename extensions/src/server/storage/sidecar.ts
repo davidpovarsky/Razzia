@@ -81,8 +81,8 @@ function withoutUploadTransportMetadata(value: unknown): unknown {
     return value
   }
 
-  let changed = false
-  const mediaCatalog = record.mediaCatalog.map((entry: unknown) => {
+  const originalCatalog: unknown[] = record.mediaCatalog
+  const mediaCatalog = originalCatalog.map((entry) => {
     if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
       return entry
     }
@@ -94,12 +94,13 @@ function withoutUploadTransportMetadata(value: unknown): unknown {
     const item = { ...(entry as Record<string, unknown>) }
     delete item.format
     delete item.size
-    changed = true
 
     return item
   })
 
-  return changed ? { ...record, mediaCatalog } : value
+  return mediaCatalog.some((entry, index) => entry !== originalCatalog[index])
+    ? { ...record, mediaCatalog }
+    : value
 }
 
 export const readSidecar = (

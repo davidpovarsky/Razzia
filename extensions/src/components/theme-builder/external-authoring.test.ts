@@ -233,20 +233,18 @@ describe("Installed theme authoring parity", () => {
       rendererBuildSha256: admission.rendererBuildSha256,
     }
     expect(
-      admitStudioComposition(
-        appearance,
-        document.content.selection,
+      admitStudioComposition(appearance, {
+        selection: document.content.selection,
         pin,
-        createShowThemeRegistry([installed]),
-      ),
+        registry: createShowThemeRegistry([installed]),
+      }),
     ).toEqual(appearance)
     expect(() =>
-      admitStudioComposition(
-        appearance,
-        document.content.selection,
-        { ...pin, rendererBuildSha256: "d".repeat(64) },
-        createShowThemeRegistry([installed]),
-      ),
+      admitStudioComposition(appearance, {
+        selection: document.content.selection,
+        pin: { ...pin, rendererBuildSha256: "d".repeat(64) },
+        registry: createShowThemeRegistry([installed]),
+      }),
     ).toThrow()
   })
 

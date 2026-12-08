@@ -20,12 +20,14 @@ import "@fontsource-variable/rubik/index.css"
 restoreNativeCspConfiguration()
 
 export type { ThemeSDK, ThemeMediaRect } from "./sdk-context"
+
 export {
   useThemeSDK,
   useThemeSnapshot,
   useThemeElement,
   useAnswerSelection,
 } from "./sdk-public"
+
 export {
   ThemeStage,
   ThemeBackground,
@@ -48,12 +50,16 @@ export {
   ThemeQuestionDecoration,
   ThemeMotion,
 } from "./sdk-components"
+
 export { useThemeAnimation, type ThemeAnimationOptions } from "./sdk-motion"
+
 export {
   ANSWER_ENTRANCE_LIBRARY,
   ANSWER_ENTRANCE_PRESETS,
 } from "../../core/answer-entrances"
+
 export { themeControlLabels } from "./sdk-labels"
+
 export { STAGE_ANIMATION_PRESETS } from "../../core/stage-animation-presets"
 
 /** Versioned presentation API. All gameplay and media authority stays with the host. */
@@ -70,7 +76,10 @@ export function mount(
   let assets: Record<string, string> = embeddedAssets
   let disposed = false
   const send = (value: Record<string, unknown>) => {
-    if (disposed || !channel) return
+    if (disposed || !channel) {
+      return
+    }
+
     sequence += 1
     window.parent.postMessage(
       {
@@ -87,7 +96,10 @@ export function mount(
     )
   }
   const asset = (id: string) => {
-    if (!Object.hasOwn(assets, id)) throw new Error("Unknown package asset")
+    if (!Object.hasOwn(assets, id)) {
+      throw new Error("Unknown package asset")
+    }
+
     return assets[id]
   }
   const selectElement = (
@@ -96,27 +108,40 @@ export function mount(
     action?: ThemeElementAction,
   ) => send({ type: "ELEMENT_SELECT", elementId, rect, action })
   const mediaLayouts = new Map<string, ThemeMediaRect | null>()
-  let mediaFlush: ReturnType<typeof setTimeout> | undefined
+  let mediaFlush: ReturnType<typeof setTimeout> | undefined = undefined
   const reportMediaLayout = (mediaKey: string, rect: ThemeMediaRect | null) => {
-    if (disposed || (!mediaLayouts.has(mediaKey) && mediaLayouts.size >= 258))
+    if (disposed || (!mediaLayouts.has(mediaKey) && mediaLayouts.size >= 258)) {
       return
+    }
+
     mediaLayouts.set(mediaKey, rect)
-    if (mediaFlush !== undefined) return
+
+    if (mediaFlush !== undefined) {
+      return
+    }
+
     mediaFlush = setTimeout(() => {
       mediaFlush = undefined
-      const layouts = Array.from(mediaLayouts, ([mediaKey, rect]) => ({
-        mediaKey,
-        rect,
+      const layouts = Array.from(mediaLayouts, ([pendingKey, pendingRect]) => ({
+        mediaKey: pendingKey,
+        rect: pendingRect,
       }))
       mediaLayouts.clear()
-      if (layouts.length) send({ type: "MEDIA_LAYOUT_BATCH", layouts })
+
+      if (layouts.length) {
+        send({ type: "MEDIA_LAYOUT_BATCH", layouts })
+      }
     }, 100)
   }
   function Root() {
     const [snapshot, setSnapshot] = useState<RuntimeSnapshot | null>(latest)
     useEffect(() => {
       update = setSnapshot
-      if (latest) setSnapshot(latest)
+
+      if (latest) {
+        setSnapshot(latest)
+      }
+
       return () => {
         update = null
       }
@@ -143,8 +168,10 @@ export function mount(
                   !optionIds.every((id) =>
                     snapshot.answers.some((answer) => answer.id === id),
                   )
-                )
+                ) {
                   return
+                }
+
                 send({
                   type: "ANSWER_INTENT",
                   questionId: snapshot.questionId,
@@ -153,6 +180,7 @@ export function mount(
               },
               submitEstimation: (value) => {
                 const config = snapshot.estimation
+
                 if (
                   snapshot.role !== "player" ||
                   snapshot.phase !== "voting" ||
@@ -163,8 +191,10 @@ export function mount(
                   !Number.isFinite(value) ||
                   value < config.min ||
                   value > config.max
-                )
+                ) {
                   return
+                }
+
                 send({
                   type: "ESTIMATION_ANSWER_INTENT",
                   questionId: snapshot.questionId,
@@ -174,6 +204,7 @@ export function mount(
               resolveStoryTie: (candidateIndex) => {
                 const candidate =
                   snapshot.fullShow?.tieCandidates?.[candidateIndex]
+
                 if (
                   !snapshot.canResolveStoryTie ||
                   snapshot.role !== "manager" ||
@@ -182,14 +213,18 @@ export function mount(
                   !Number.isSafeInteger(candidateIndex) ||
                   candidateIndex < 0 ||
                   candidateIndex > 63 ||
-                  snapshot.fullShow?.tieResolvedIndex != null ||
+                  (snapshot.fullShow?.tieResolvedIndex ?? null) !== null ||
                   candidate?.answerIndex === undefined
-                )
+                ) {
                   return
+                }
+
                 send({ type: "STORY_TIE_INTENT", candidateIndex })
               },
               openJoinLink: () => {
-                if (snapshot.joinUrl) send({ type: "JOIN_INTENT" })
+                if (snapshot.joinUrl) {
+                  send({ type: "JOIN_INTENT" })
+                }
               },
               requestAudioCue: (cueId) =>
                 send({ type: "AUDIO_CUE_REQUEST", cueId }),
@@ -197,7 +232,11 @@ export function mount(
           : null,
       [snapshot],
     )
-    if (!runtime) return null
+
+    if (!runtime) {
+      return null
+    }
+
     return (
       <ThemeSDKProvider runtime={runtime}>
         <ThemeRuntimeBoundary>
@@ -212,10 +251,17 @@ export function mount(
   })
   const onError = () => send({ type: "RUNTIME_ERROR", code: "RENDER_FAILED" })
   const dispose = () => {
-    if (disposed) return
+    if (disposed) {
+      return
+    }
+
     disposed = true
     clearInterval(health)
-    if (mediaFlush !== undefined) clearTimeout(mediaFlush)
+
+    if (mediaFlush !== undefined) {
+      clearTimeout(mediaFlush)
+    }
+
     mediaLayouts.clear()
     window.removeEventListener("message", onMessage)
     window.removeEventListener("error", onError)
@@ -224,22 +270,38 @@ export function mount(
     root.unmount()
   }
   const onMessage = (event: MessageEvent) => {
-    if (event.source !== window.parent || disposed) return
+    if (event.source !== window.parent || disposed) {
+      return
+    }
+
     const parsed = parentMessageSchema.safeParse(event.data)
-    if (!parsed.success) return
+
+    if (!parsed.success) {
+      return
+    }
+
     const value = parsed.data
-    if (value.type === "BOOTSTRAP" && !channel) channel = value.channel
+
+    if (value.type === "BOOTSTRAP" && !channel) {
+      ;({ channel } = value)
+    }
+
     if (
       value.channel !== channel ||
       value.sequence <= parentSequence ||
       value.epoch < epoch
-    )
-      return
-    ;({ sequence: parentSequence, epoch } = value)
-    if (value.type === "DISPOSE") {
-      dispose()
+    ) {
       return
     }
+
+    ;({ sequence: parentSequence, epoch } = value)
+
+    if (value.type === "DISPOSE") {
+      dispose()
+
+      return
+    }
+
     if (value.type === "BOOTSTRAP") {
       assets = { ...embeddedAssets, ...value.assetMap }
       latest = value.snapshot
@@ -249,6 +311,7 @@ export function mount(
       send({ type: "RUNTIME_CAPABILITIES", snapshotMetadataVersion: 2 })
       send({ type: "RUNTIME_CAPABILITIES", snapshotMetadataVersion: 3 })
     }
+
     latest = value.snapshot
     update?.(value.snapshot)
   }
@@ -258,5 +321,6 @@ export function mount(
   window.addEventListener("unhandledrejection", onError)
   const health = setInterval(() => send({ type: "RENDER_HEALTH" }), 1000)
   window.addEventListener("pagehide", dispose, { once: true })
+
   return dispose
 }

@@ -191,8 +191,9 @@ describe("package runtime v3 capability boundary", () => {
       { x: 0.8, y: 0, width: 0.3, height: 1 },
       { x: 0, y: 0, width: Infinity, height: 1 },
       { x: 0, y: 0, width: 1, height: 1, url: "https://private.invalid" },
-    ])
+    ]) {
       expect(runtimeMediaRectSchema.safeParse(rect).success).toBe(false)
+    }
     expect(
       rendererMessageSchema.safeParse({
         ...envelope,
@@ -233,10 +234,12 @@ describe("native answer authority for imported renderers", () => {
       answers: [],
       estimation: { min: -10, max: 100, step: 0.5, inputMode: "input" },
     })
-    for (const number of [-10, 0, 42.25, 100])
+    for (const number of [-10, 0, 42.25, 100]) {
       expect(packageEstimationAnswerAllowed(value, number)).toBe(true)
-    for (const number of [-11, 101, NaN, Infinity])
+    }
+    for (const number of [-11, 101, NaN, Infinity]) {
       expect(packageEstimationAnswerAllowed(value, number)).toBe(false)
+    }
     expect(packageChoiceAnswerAllowed(value, ["0"])).toBe(false)
     expect(
       packageEstimationAnswerAllowed(snapshot({ questionType: "single" }), 1),
@@ -496,8 +499,9 @@ describe("native scene interactions and presentation metadata", () => {
       },
     })
     expect(packageStoryTieAllowed(value, 0)).toBe(true)
-    for (const index of [-1, 1, 7, 0.5, NaN, Infinity])
+    for (const index of [-1, 1, 7, 0.5, NaN, Infinity]) {
       expect(packageStoryTieAllowed(value, index)).toBe(false)
+    }
     for (const patch of [
       { role: "player" as const },
       { role: "spectator" as const },
@@ -590,18 +594,18 @@ describe("native scene interactions and presentation metadata", () => {
   it("supports the native maximum of 64 declared images with both aliases and active slot images", () => {
     const base = resolveShowTheme({ role: "manager" })
     const assets = Array.from({ length: 67 }, (_, index) => ({
-      id: "picture-" + index,
+      id: `picture-${index}`,
       kind: "image" as const,
       sha256: "a".repeat(64),
       bytes: 4,
       provenance: "Test fixture",
       rights: "owner-authorized" as const,
       preload: "slot" as const,
-      url: "/media/picture-" + index + ".png",
+      url: `/media/picture-${index}.png`,
     }))
     const editableElements = themeEditableElementsSchema.parse(
       assets.slice(0, 64).map((asset) => ({
-        id: "theme:" + asset.id,
+        id: `theme:${asset.id}`,
         label: { en: asset.id },
         properties: ["imageUrl"],
         placement: {

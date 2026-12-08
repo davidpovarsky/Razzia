@@ -85,7 +85,7 @@ const audioEvent = z.strictObject({
   variants: z.array(audioVariant).min(1).max(32),
   customMedia: z.boolean(),
 })
-const asset = z.strictObject({
+const assetSchema = z.strictObject({
   id,
   url: themeAssetUrlSchema,
   kind: z.enum(["image", "video", "lottie", "audio"]),
@@ -204,7 +204,7 @@ export const showThemeDefinitionSchema = z
         }),
       )
       .refine((value) => Object.keys(value).length <= 64),
-    assets: z.array(asset).min(1).max(256),
+    assets: z.array(assetSchema).min(1).max(256),
   })
   .superRefine((theme, ctx) => {
     if (
@@ -545,8 +545,8 @@ export function showThemeText(
   )
 }
 
-/** Published composition policy may lock native opt-ins or add bounded decorative image layers.
- * Never changes the original manifest identity, registry, gameplay bindings or renderer. */
+// Published composition policy may lock native opt-ins or add bounded decorative image layers.
+// Never changes the original manifest identity, registry, gameplay bindings or renderer.
 export function defaultEditableElements(
   definition: ShowThemeDefinition,
 ): readonly ThemeEditableElement[] {

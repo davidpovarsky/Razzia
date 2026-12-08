@@ -4,7 +4,6 @@ import {
   type RuntimeSnapshot,
 } from "../../core/packages/protocol.ts"
 import type { FullShowFrameV3 } from "../contracts/full-show-frame.ts"
-import type { FullShowRuntimeImage } from "../contracts/runtime-frame.ts"
 import type { FullShowPlaybackSnapshot } from "./full-show-playback.ts"
 import {
   hydrateFullShowRuntimeImages,
@@ -59,13 +58,11 @@ function playback(
 
 describe("external full-show preview clock projection", () => {
   it("uses one voting deadline and keeps renderer identity across phase clocks", () => {
-    const voting = fullShowRuntimeSnapshot(
-      frame,
-      snapshot(),
-      playback(1250),
-      false,
-      10000,
-    )
+    const voting = fullShowRuntimeSnapshot(frame, snapshot(), {
+      playback: playback(1250),
+      settled: false,
+      now: 10000,
+    })
     expect(voting).toMatchObject({
       epoch: 2,
       remainingMs: 3750,
@@ -77,23 +74,26 @@ describe("external full-show preview clock projection", () => {
     const results = fullShowRuntimeSnapshot(
       frame,
       snapshot({ phase: "results" }),
-      playback(0, {
-        clock: {
-          elapsedMs: 0,
-          paused: false,
-          epoch: 3,
-          sequence: 5,
-          deadlineMs: null,
-        },
-      }),
+      {
+        playback: playback(0, {
+          clock: {
+            elapsedMs: 0,
+            paused: false,
+            epoch: 3,
+            sequence: 5,
+            deadlineMs: null,
+          },
+        }),
+      },
     )
     expect(results.presentation?.answerEntranceKey).toBe(
       voting.presentation?.answerEntranceKey,
     )
     expect(results.deadline).toBeNull()
     expect(
-      fullShowRuntimeSnapshot(frame, snapshot(), playback(0, { audioEpoch: 1 }))
-        .presentation?.answerEntranceKey,
+      fullShowRuntimeSnapshot(frame, snapshot(), {
+        playback: playback(0, { audioEpoch: 1 }),
+      }).presentation?.answerEntranceKey,
     ).not.toBe(voting.presentation?.answerEntranceKey)
   })
   it("keeps readiness holds from freezing the entrance but honors the user's pause", () => {
@@ -107,16 +107,15 @@ describe("external full-show preview clock projection", () => {
       },
     })
     expect(
-      fullShowRuntimeSnapshot(frame, snapshot({ phase: "question" }), held)
-        .paused,
+      fullShowRuntimeSnapshot(frame, snapshot({ phase: "question" }), {
+        playback: held,
+      }).paused,
     ).toBe(false)
     expect(
-      fullShowRuntimeSnapshot(
-        frame,
-        snapshot({ phase: "question" }),
-        { ...held, userPaused: true },
-        true,
-      ),
+      fullShowRuntimeSnapshot(frame, snapshot({ phase: "question" }), {
+        playback: { ...held, userPaused: true },
+        settled: true,
+      }),
     ).toMatchObject({
       paused: true,
       reducedMotion: true,
@@ -130,15 +129,21 @@ describe("external full-show preview clock projection", () => {
       questionNote: "Explanation",
       answers: [{ id: "0", label: "A", votes: 2, percent: 100, correct: true }],
     })
-    const before = fullShowRuntimeSnapshot(frame, source, playback(100))
+    const before = fullShowRuntimeSnapshot(frame, source, {
+      playback: playback(100),
+    })
     expect(before.revealStage).toBe("pending")
     expect(before.answers[0]).toEqual({ id: "0", label: "A" })
     expect(before.questionNote).toBeUndefined()
-    const audience = fullShowRuntimeSnapshot(frame, source, playback(1500))
+    const audience = fullShowRuntimeSnapshot(frame, source, {
+      playback: playback(1500),
+    })
     expect(audience.revealStage).toBe("audience")
     expect(audience.answers[0]).toMatchObject({ percent: 88, votes: 2 })
     expect(audience.answers[0].correct).toBeUndefined()
-    const revealed = fullShowRuntimeSnapshot(frame, source, playback(3000))
+    const revealed = fullShowRuntimeSnapshot(frame, source, {
+      playback: playback(3000),
+    })
     expect(revealed.revealStage).toBe("correct")
     expect(revealed.answers[0]).toMatchObject({ percent: 100, correct: true })
     expect(revealed.questionNote).toBe("Explanation")
@@ -150,12 +155,13 @@ describe("external full-show preview clock projection", () => {
       answers: [{ id: "0", label: "A", correct: true, percent: 100 }],
     })
     expect(
-      fullShowRuntimeSnapshot(frame, source, playback(5000)).answers[0],
+      fullShowRuntimeSnapshot(frame, source, { playback: playback(5000) })
+        .answers[0],
     ).toEqual({ id: "0", label: "A" })
     const audience = fullShowRuntimeSnapshot(
       frame,
       { ...source, phase: "results" },
-      playback(250),
+      { playback: playback(250) },
     )
     expect(audience.answers[0].percent).toBe(100)
     expect(audience.answers[0].correct).toBeUndefined()
@@ -177,14 +183,17 @@ describe("external full-show preview clock projection", () => {
         guesses: [40],
       },
     })
-    const early = fullShowRuntimeSnapshot(frame, source, playback(100))
+    const early = fullShowRuntimeSnapshot(frame, source, {
+      playback: playback(100),
+    })
     expect(early.estimationResult?.target).toBeUndefined()
     expect(early.estimationResult?.guesses).toBeUndefined()
     expect(early.presentation?.editing).toBe(false)
     expect(early.canAnswer).toBe(false)
     expect(early.canResolveStoryTie).toBe(false)
     expect(
-      fullShowRuntimeSnapshot(frame, source, playback(3000)).estimationResult,
+      fullShowRuntimeSnapshot(frame, source, { playback: playback(3000) })
+        .estimationResult,
     ).toMatchObject({ target: 42, closestGuess: 40, guesses: [40] })
   })
 })
@@ -194,9 +203,10 @@ describe("external full-show image hydration", () => {
   const signal = () => new AbortController().signal
   const bytes = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10])
   it("fetches a capability once and hydrates only its admitted snapshot paths", async () => {
-    const fetchImage = vi.fn<typeof fetch>(
-      async () =>
+    const fetchImage = vi.fn<typeof fetch>(() =>
+      Promise.resolve(
         new Response(bytes, { headers: { "content-type": "image/png" } }),
+      ),
     )
     const source = snapshot()
     const result = await hydrateFullShowRuntimeImages(
@@ -205,8 +215,7 @@ describe("external full-show image hydration", () => {
         { path: ["questionImage"], url },
         { path: ["answers", 0, "image"], url },
       ],
-      signal(),
-      fetchImage,
+      { signal: signal(), fetchImage },
     )
     expect(fetchImage).toHaveBeenCalledTimes(1)
     expect(fetchImage.mock.calls[0][1]).toMatchObject({
@@ -227,8 +236,10 @@ describe("external full-show image hydration", () => {
         hydrateFullShowRuntimeImages(
           snapshot(),
           [{ path: ["questionImage"], url }],
-          signal(),
-          async () => new Response(bytes, { headers }),
+          {
+            signal: signal(),
+            fetchImage: () => Promise.resolve(new Response(bytes, { headers })),
+          },
         ),
       ).rejects.toThrow("runtime-image-unavailable")
     }
@@ -238,11 +249,15 @@ describe("external full-show image hydration", () => {
       hydrateFullShowRuntimeImages(
         snapshot(),
         [{ path: ["questionImage"], url }],
-        signal(),
-        async () =>
-          new Response(new Uint8Array(5_000_001), {
-            headers: { "content-type": "image/png" },
-          }),
+        {
+          signal: signal(),
+          fetchImage: () =>
+            Promise.resolve(
+              new Response(new Uint8Array(5_000_001), {
+                headers: { "content-type": "image/png" },
+              }),
+            ),
+        },
       ),
     ).rejects.toThrow("runtime-image-budget")
   })
@@ -251,9 +266,8 @@ describe("external full-show image hydration", () => {
     await expect(
       hydrateFullShowRuntimeImages(
         snapshot(),
-        [{ path: ["__proto__", "polluted"], url } as FullShowRuntimeImage],
-        signal(),
-        fetchImage,
+        [{ path: ["__proto__", "polluted"], url }],
+        { signal: signal(), fetchImage },
       ),
     ).rejects.toThrow()
     expect(fetchImage).not.toHaveBeenCalled()
@@ -267,8 +281,7 @@ describe("external full-show image hydration", () => {
       hydrateFullShowRuntimeImages(
         snapshot(),
         [{ path: ["questionImage"], url }],
-        controller.signal,
-        fetchImage,
+        { signal: controller.signal, fetchImage },
       ),
     ).rejects.toThrow()
     expect(fetchImage).not.toHaveBeenCalled()
@@ -286,15 +299,15 @@ describe("immutable inline asset continuity", () => {
       (byte) => byte.toString(16).padStart(2, "0"),
     ).join("")
     const binding = { path: ["questionImage"], url, sha256 }
-    const fetchImage = vi.fn<typeof fetch>(
-      async () =>
+    const fetchImage = vi.fn<typeof fetch>(() =>
+      Promise.resolve(
         new Response(bytes, { headers: { "content-type": "image/png" } }),
+      ),
     )
     const first = await hydrateFullShowRuntimeImages(
       snapshot({ phase: "question", answers: [] }),
       [binding],
-      signal(),
-      fetchImage,
+      { signal: signal(), fetchImage },
     )
     const previous = { snapshot: first, bindings: [binding] }
     const nextBindings = [{ ...binding, url: refreshed }]
@@ -309,13 +322,11 @@ describe("immutable inline asset continuity", () => {
       answers: next.answers,
       questionImage: first.questionImage,
     })
-    const hydrated = await hydrateFullShowRuntimeImages(
-      next,
-      nextBindings,
-      signal(),
+    const hydrated = await hydrateFullShowRuntimeImages(next, nextBindings, {
+      signal: signal(),
       fetchImage,
       previous,
-    )
+    })
     expect(hydrated.questionImage).toBe(first.questionImage)
     expect(fetchImage).toHaveBeenCalledTimes(1)
     expect(first.phase).toBe("question")
@@ -346,9 +357,13 @@ describe("immutable inline asset continuity", () => {
             sha256: "a".repeat(64),
           },
         ],
-        signal(),
-        async () =>
-          new Response(bytes, { headers: { "content-type": "image/png" } }),
+        {
+          signal: signal(),
+          fetchImage: () =>
+            Promise.resolve(
+              new Response(bytes, { headers: { "content-type": "image/png" } }),
+            ),
+        },
       ),
     ).rejects.toThrow("runtime-image-integrity")
   })
@@ -375,8 +390,9 @@ describe("immutable inline asset continuity", () => {
       { ...next, sha256: "b".repeat(64) },
       { ...next, key: "other-media" },
       { ...next, type: "audio" as const },
-    ])
+    ]) {
       expect(retainFullShowRuntimeMedia([original], [changed])[0]).toBe(changed)
+    }
     const scene = {
       ...original,
       kind: "scene" as const,

@@ -46,8 +46,15 @@ function resolved(input: FullShowFrameV3) {
   )
   const supplied = input.theme.definition
   const bundled = showThemeRegistry.get(input.theme.id, input.theme.version)
-  if (supplied && bundled && hashJson(bundled) !== input.theme.definitionSha256)
+
+  if (
+    supplied &&
+    bundled &&
+    hashJson(bundled) !== input.theme.definitionSha256
+  ) {
     throw new Error("full-show:bundled-definition-mismatch")
+  }
+
   const registry =
     supplied && !bundled
       ? createShowThemeRegistry([supplied])
@@ -301,6 +308,49 @@ export function FullShowNativeStageV3({
   const { content } = input
   const key = `${input.inventory.selectedChapterId}:${input.inventory.revision}:${playback.clock.epoch}`
 
+  function renderContent() {
+    if (content.kind === "runtime") {
+      return (
+        <FullShowRuntimeStageV3
+          key={`${input.inventory.draftId}:${input.inventory.revision}:${input.theme.id}:${input.theme.definitionSha256}:${content.snapshot.questionId}:${playback.audioEpoch}`}
+          input={input}
+          playback={playback}
+          onQuestionPresented={onQuestionPresented}
+          onUnavailable={onUnavailable}
+          soundEnabled={soundEnabled}
+          controlsTarget={demoControlsTarget}
+          onReveal={onDemoReveal}
+          labels={demoLabels}
+        />
+      )
+    }
+
+    if (content.kind === "question") {
+      return (
+        <FullShowDemoQuestionV3
+          key={`${input.inventory.draftId}:${input.inventory.revision}:${content.frame.question.id}:${playback.audioEpoch}`}
+          input={input}
+          theme={theme}
+          playback={playback}
+          onUnavailable={onUnavailable}
+          controlsTarget={demoControlsTarget}
+          onReveal={onDemoReveal}
+          labels={demoLabels}
+        />
+      )
+    }
+
+    return (
+      <NativeScene
+        key={key}
+        input={input}
+        theme={theme}
+        onUnavailable={onUnavailable}
+        playback={playback}
+      />
+    )
+  }
+
   return (
     <I18nextProvider i18n={nativeI18n}>
       <ShowThemeScope theme={theme}>
@@ -321,38 +371,7 @@ export function FullShowNativeStageV3({
             overflow: "hidden",
           }}
         >
-          {content.kind === "runtime" ? (
-            <FullShowRuntimeStageV3
-              key={`${input.inventory.draftId}:${input.inventory.revision}:${input.theme.id}:${input.theme.definitionSha256}:${content.snapshot.questionId}:${playback.audioEpoch}`}
-              input={input}
-              playback={playback}
-              onQuestionPresented={onQuestionPresented}
-              onUnavailable={onUnavailable}
-              soundEnabled={soundEnabled}
-              controlsTarget={demoControlsTarget}
-              onReveal={onDemoReveal}
-              labels={demoLabels}
-            />
-          ) : content.kind === "question" ? (
-            <FullShowDemoQuestionV3
-              key={`${input.inventory.draftId}:${input.inventory.revision}:${content.frame.question.id}:${playback.audioEpoch}`}
-              input={input}
-              theme={theme}
-              playback={playback}
-              onUnavailable={onUnavailable}
-              controlsTarget={demoControlsTarget}
-              onReveal={onDemoReveal}
-              labels={demoLabels}
-            />
-          ) : (
-            <NativeScene
-              key={key}
-              input={input}
-              theme={theme}
-              onUnavailable={onUnavailable}
-              playback={playback}
-            />
-          )}
+          {renderContent()}
           <FullShowAudioV3
             value={input}
             enabled={soundEnabled}

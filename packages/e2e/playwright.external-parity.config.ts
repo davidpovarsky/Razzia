@@ -7,13 +7,16 @@ import path from "node:path"
 if (process.platform !== "linux" || process.env.TADAZZ_REMOTE_QA !== "1") {
   throw new Error("External parity QA requires an isolated Linux worktree")
 }
+
 const root = path.resolve(import.meta.dirname, "../..")
 const evidence = path.join(root, ".parity-evidence")
 const config = path.join(evidence, "config")
-for (const name of ["quizz", "media", "extensions/quizzes", "runtime-tls"])
+for (const name of ["quizz", "media", "extensions/quizzes", "runtime-tls"]) {
   fs.mkdirSync(path.join(config, name), { recursive: true })
+}
 const key = path.join(config, "runtime-tls/runtime.key")
 const cert = path.join(config, "runtime-tls/runtime.crt")
+
 if (!fs.existsSync(key) || !fs.existsSync(cert)) {
   execFileSync(
     "openssl",
@@ -38,6 +41,7 @@ if (!fs.existsSync(key) || !fs.existsSync(cert)) {
   )
   fs.chmodSync(key, 0o600)
 }
+
 const secret = "external-parity-qa-not-production-20261208"
 const common = {
   CONFIG_PATH: config,
@@ -64,6 +68,7 @@ const common = {
   RESEND_API_KEY: "qa-no-network",
   TADAZZ_AUTH_EMAIL_FROM: "qa@example.invalid",
 }
+
 export default defineConfig({
   testDir: "tests",
   testMatch: "external-parity.spec.ts",

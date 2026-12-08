@@ -52,7 +52,8 @@ function RuntimeMedia({
 }) {
   const { t } = useTranslation()
   const [manualStartedAt, setManualStartedAt] = useState<number | null>(null)
-  if (media.scene)
+
+  if (media.scene) {
     return (
       <CinematicLayerStack
         {...media.scene}
@@ -75,8 +76,13 @@ function RuntimeMedia({
         showAutoplayControl={false}
       />
     )
-  if (!media.url) return null
-  if (media.type === "lottie")
+  }
+
+  if (!media.url) {
+    return null
+  }
+
+  if (media.type === "lottie") {
     return (
       <LottiePlayer
         src={media.url}
@@ -88,7 +94,10 @@ function RuntimeMedia({
         onError={onUnavailable}
       />
     )
+  }
+
   const manual = media.reveal?.trigger === "manual"
+
   return (
     <>
       <NativeQuestionMedia
@@ -149,7 +158,11 @@ function RuntimeDemoControls({
     "results",
     "personalResult",
   ].includes(snapshot.phase)
-  if (!target || !onReveal || !labels || !question) return null
+
+  if (!target || !onReveal || !labels || !question) {
+    return null
+  }
+
   const numeric = snapshot.questionType === "estimation" && snapshot.estimation
   const correctIds = snapshot.answers
     .filter((answer) => answer.correct)
@@ -159,15 +172,14 @@ function RuntimeDemoControls({
     hasCorrect &&
     selected.length === correctIds.length &&
     selected.every((id) => correctIds.includes(id))
-  const kind = hasCorrect ? (correct ? "correct" : "incorrect") : "survey"
-  const resultLabel = hasCorrect
-    ? correct
-      ? labels.correct
-      : labels.incorrect
-    : labels.survey
+  const answerKind = correct ? "correct" : "incorrect"
+  const answerLabel = correct ? labels.correct : labels.incorrect
+  const kind = hasCorrect ? answerKind : "survey"
+  const resultLabel = hasCorrect ? answerLabel : labels.survey
   const selectedIndex = selected.length
     ? snapshot.answers.findIndex((answer) => answer.id === selected[0])
     : -1
+
   return createPortal(
     <div
       className="widget-toolbar"
@@ -209,13 +221,15 @@ function RuntimeDemoControls({
               classNameContent="contents"
               aria-pressed={selected.includes(answer.id)}
               onClick={() =>
-                setSelected((previous) =>
-                  snapshot.questionType === "multi"
-                    ? previous.includes(answer.id)
-                      ? previous.filter((id) => id !== answer.id)
-                      : [...previous, answer.id]
-                    : [answer.id],
-                )
+                setSelected((previous) => {
+                  const toggled = previous.includes(answer.id)
+                    ? previous.filter((id) => id !== answer.id)
+                    : [...previous, answer.id]
+
+                  return snapshot.questionType === "multi"
+                    ? toggled
+                    : [answer.id]
+                })
               }
             >
               {index + 1}
@@ -280,8 +294,12 @@ export function FullShowRuntimeStageV3({
   onReveal?: () => void
   labels?: FullShowDemoLabels
 }) {
-  const content = input.content
-  if (content.kind !== "runtime") throw new Error("full-show:runtime-required")
+  const { content } = input
+
+  if (content.kind !== "runtime") {
+    throw new Error("full-show:runtime-required")
+  }
+
   const root = useRef<HTMLDivElement>(null)
   const { observeViewport, result: fill } = usePackageBackgroundFill(
     content.backgroundFill,
@@ -295,15 +313,20 @@ export function FullShowRuntimeStageV3({
     [observeViewport],
   )
   useEffect(() => {
-    if (fill.status === "unavailable") onUnavailable()
+    if (fill.status === "unavailable") {
+      onUnavailable()
+    }
   }, [fill.status, onUnavailable])
   // Refreshing a tool receipt within this question must not reload its live document.
   const url = useRef(content.runtimeUrl)
   const [ready, setReady] = useState(false)
   const onReady = useCallback(() => setReady(true), [])
   const settled = useRef(playback.userPaused)
-  if (playback.questionPresentation && playback.userPaused)
+
+  if (playback.questionPresentation && playback.userPaused) {
     settled.current = true
+  }
+
   const [prepared, setPrepared] = useState<{
     content: RuntimeContent
     snapshot: RuntimeSnapshot
@@ -319,38 +342,51 @@ export function FullShowRuntimeStageV3({
       content.media,
     )
     previousMedia.current = entries
+
     return entries
   }, [content.media])
   useEffect(() => {
     const controller = new AbortController()
+
     if (!content.images.length) {
       setPrepared({ content, snapshot: content.snapshot })
+
       return () => controller.abort()
     }
-    void hydrateFullShowRuntimeImages(
-      content.snapshot,
-      content.images,
-      controller.signal,
-      fetch,
-      previousImages.current
+
+    void hydrateFullShowRuntimeImages(content.snapshot, content.images, {
+      signal: controller.signal,
+      fetchImage: fetch,
+      previous: previousImages.current
         ? {
             snapshot: previousImages.current.snapshot,
             bindings: previousImages.current.content.images,
           }
         : undefined,
-    )
+    })
       .then((snapshot) => {
-        if (!controller.signal.aborted) setPrepared({ content, snapshot })
+        if (!controller.signal.aborted) {
+          setPrepared({ content, snapshot })
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) onUnavailable()
+        if (!controller.signal.aborted) {
+          onUnavailable()
+        }
       })
+
     return () => controller.abort()
   }, [content, onUnavailable])
   // New public phase state is immediate; bitmap downloads cannot consume visible voting time.
   const source = useMemo(() => {
-    if (!prepared) return null
-    if (prepared.content === content) return prepared.snapshot
+    if (!prepared) {
+      return null
+    }
+
+    if (prepared.content === content) {
+      return prepared.snapshot
+    }
+
     try {
       return reuseFullShowRuntimeImages(content.snapshot, content.images, {
         snapshot: prepared.snapshot,
@@ -368,14 +404,14 @@ export function FullShowRuntimeStageV3({
             fill.status === "ready"
               ? { ...source, backgroundImage: fill.image }
               : source,
-            playback,
-            settled.current,
+            { playback, settled: settled.current },
           )
         : null,
     [input, source, playback, fill],
   )
   useLayoutEffect(() => {
     const presentation = playback.questionPresentation
+
     if (
       !ready ||
       !root.current ||
@@ -386,8 +422,10 @@ export function FullShowRuntimeStageV3({
       presentation.draftId !== input.inventory.draftId ||
       presentation.revision !== input.inventory.revision ||
       presentation.epoch !== playback.clock.epoch
-    )
+    ) {
       return
+    }
+
     return observeQuestionPresentation(
       root.current,
       () => onQuestionPresented(presentation),
@@ -432,6 +470,7 @@ export function FullShowRuntimeStageV3({
       onUnavailable,
     ],
   )
+
   return (
     <div
       ref={observeRoot}
@@ -462,13 +501,9 @@ export function FullShowRuntimeStageV3({
             labels={labels}
           />
           <PackagePreviewAudioEffects
-            cardKey={
-              input.inventory.draftId +
-              ":" +
-              snapshot.questionId +
-              ":" +
+            cardKey={`${input.inventory.draftId}:${snapshot.questionId}:${
               playback.audioEpoch
-            }
+            }`}
             epoch={playback.clock.epoch}
             phase={snapshot.phase}
             remainingMs={snapshot.remainingMs}

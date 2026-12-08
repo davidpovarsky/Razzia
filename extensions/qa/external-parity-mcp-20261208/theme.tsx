@@ -10,7 +10,7 @@ import {
   type ThemeSDK,
 } from "../../src/presentation/package-runtime/sdk"
 
-let latest: ThemeSDK
+let latest: ThemeSDK | undefined = undefined
 const identity = crypto.randomUUID()
 let heading: Element | null = null
 let answers: Element[] = []
@@ -22,7 +22,11 @@ Object.assign(window, {
       const currentAnswers = Array.from(
         document.querySelectorAll("[data-preview-answer]"),
       )
-      if (!answers.length && currentAnswers.length) answers = currentAnswers
+
+      if (!answers.length && currentAnswers.length) {
+        answers = currentAnswers
+      }
+
       return {
         identity,
         snapshot: latest?.snapshot,
@@ -46,15 +50,16 @@ Object.assign(window, {
       }
     },
     submit() {
-      latest.submitAnswer(["1"])
-      latest.submitEstimation(42)
-      latest.resolveStoryTie(0)
+      latest?.submitAnswer(["1"])
+      latest?.submitEstimation(42)
+      latest?.resolveStoryTie(0)
     },
   },
 })
 function Theme(sdk: ThemeSDK) {
   latest = sdk
   const s = sdk.snapshot
+
   return (
     <ThemeStage
       data-theme-layout="private-preview"

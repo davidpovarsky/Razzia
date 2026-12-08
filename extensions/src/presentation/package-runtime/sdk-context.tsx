@@ -50,13 +50,21 @@ const SelectionContext = createContext<AnswerSelection | null>(null)
 
 export function useThemeSDK(): ThemeSDK {
   const runtime = useContext(RuntimeContext)
-  if (!runtime) throw new Error("Theme SDK is available inside mount()")
+
+  if (!runtime) {
+    throw new Error("Theme SDK is available inside mount()")
+  }
+
   return runtime
 }
 
 export function useThemeRuntime(): ThemeRuntime {
   const runtime = useContext(RuntimeContext)
-  if (!runtime) throw new Error("Theme SDK is available inside mount()")
+
+  if (!runtime) {
+    throw new Error("Theme SDK is available inside mount()")
+  }
+
   return runtime
 }
 
@@ -67,8 +75,11 @@ export function useThemeSnapshot(): RuntimeSnapshot {
 /** Shared local selection only; the host remains the authority for accepting votes. */
 export function useAnswerSelection(): AnswerSelection {
   const selection = useContext(SelectionContext)
-  if (!selection)
+
+  if (!selection) {
     throw new Error("Answer selection is available inside mount()")
+  }
+
   return selection
 }
 
@@ -79,7 +90,7 @@ export function ThemeSDKProvider({
   const { snapshot } = runtime
   const key =
     snapshot.presentation?.answerEntranceKey ??
-    snapshot.roomId + ":" + snapshot.questionId
+    `${snapshot.roomId}:${snapshot.questionId}`
   const [choice, setChoice] = useState<{ key: string; ids: string[] }>({
     key,
     ids: [],
@@ -101,16 +112,17 @@ export function ThemeSDKProvider({
     snapshot.questionType !== "estimation"
   const toggle = useCallback(
     (id: string) => {
-      if (!canAnswer || !snapshot.answers.some((answer) => answer.id === id))
+      if (!canAnswer || !snapshot.answers.some((answer) => answer.id === id)) {
         return
+      }
+
       setChoice((current) => {
         const ids = current.key === key ? current.ids : []
-        const next =
-          snapshot.questionType === "multi"
-            ? ids.includes(id)
-              ? ids.filter((value) => value !== id)
-              : [...ids, id]
-            : [id]
+        const toggled = ids.includes(id)
+          ? ids.filter((value) => value !== id)
+          : [...ids, id]
+        const next = snapshot.questionType === "multi" ? toggled : [id]
+
         return { key, ids: next }
       })
     },
@@ -119,12 +131,15 @@ export function ThemeSDKProvider({
   const clear = useCallback(() => setChoice({ key, ids: [] }), [key])
   const canSubmit = canAnswer && selected.length > 0
   const submit = useCallback(() => {
-    if (canSubmit) runtime.submitAnswer([...selected])
+    if (canSubmit) {
+      runtime.submitAnswer([...selected])
+    }
   }, [canSubmit, runtime.submitAnswer, selected])
   const selection = useMemo(
     () => ({ selected, canSubmit, toggle, clear, submit }),
     [selected, canSubmit, toggle, clear, submit],
   )
+
   return (
     <RuntimeContext.Provider value={runtime}>
       <SelectionContext.Provider value={selection}>

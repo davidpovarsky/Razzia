@@ -23,4 +23,5 @@ docs/extensions/qa-evidence/unified-site-20261110/traces/
 
 # Isolated parity browser receipts and synthetic account state
 /.parity-evidence/
+/.sdk-parity-evidence/
 /scripts/qa/__pycache__/

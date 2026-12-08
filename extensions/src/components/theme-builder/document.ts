@@ -158,8 +158,8 @@ export function editBuilderDocument(
     next.name = edit.name
   } else if (edit.type === "editable-elements") {
     // Optional values cleared by the author are omitted from the persisted JSON.
-    next.content.editableElements = JSON.parse(
-      JSON.stringify(themeEditableElementsSchema.parse(edit.value)),
+    next.content.editableElements = themeEditableElementsSchema.parse(
+      JSON.parse(JSON.stringify(themeEditableElementsSchema.parse(edit.value))),
     )
   } else if (edit.type === "native-overrides") {
     const overrides = themeOverridesSchema.parse(

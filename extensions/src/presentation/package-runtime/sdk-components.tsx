@@ -33,7 +33,11 @@ import {
 
 export function themeTokenStyle(snapshot: RuntimeSnapshot): CSSProperties {
   const tokens = snapshot.presentation?.tokens
-  if (!tokens) return {}
+
+  if (!tokens) {
+    return {}
+  }
+
   return {
     "--show-theme-background": tokens.background,
     "--show-theme-foreground": tokens.foreground,
@@ -44,7 +48,7 @@ export function themeTokenStyle(snapshot: RuntimeSnapshot): CSSProperties {
         : 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
     ...Object.fromEntries(
       Object.entries(tokens.palette).map(([key, value]) => [
-        "--show-theme-" + key,
+        `--show-theme-${key}`,
         value,
       ]),
     ),
@@ -53,7 +57,7 @@ export function themeTokenStyle(snapshot: RuntimeSnapshot): CSSProperties {
 
 export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
   const runtime = useThemeRuntime()
-  const snapshot = runtime.snapshot
+  const { snapshot } = runtime
   const root = useRef<HTMLDivElement>(null)
   const hover = useRef({ id: "", at: 0 })
   const selected = useRef<{ id: string; element: HTMLElement } | null>(null)
@@ -64,8 +68,12 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
   const measured = useRef({ key: "", at: 0 })
   const sendMeasurement = () => {
     measureTimer.current = undefined
-    const current = selected.current
-    if (!snapshot.presentation?.editing || !current) return
+    const { current } = selected
+
+    if (!snapshot.presentation?.editing || !current) {
+      return
+    }
+
     const rect = current.element.isConnected
       ? normalizedMediaRect(
           current.element.getBoundingClientRect(),
@@ -74,34 +82,47 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
         )
       : null
     const key = current.id + JSON.stringify(rect)
+
     if (key !== measured.current.key) {
       measured.current = { key, at: performance.now() }
       runtime.selectElement(current.id, rect, "measure")
     }
   }
   const scheduleMeasurement = () => {
-    if (measureTimer.current !== undefined) return
+    if (measureTimer.current !== undefined) {
+      return
+    }
+
     measureTimer.current = setTimeout(
       sendMeasurement,
       Math.max(0, 100 - (performance.now() - measured.current.at)),
     )
   }
   useLayoutEffect(() => {
-    if (!snapshot.presentation?.editing) return
+    if (!snapshot.presentation?.editing) {
+      return
+    }
+
     const observer = new ResizeObserver(scheduleMeasurement)
     measureObserver.current = observer
     window.addEventListener("resize", scheduleMeasurement)
+
     return () => {
       observer.disconnect()
       measureObserver.current = null
-      if (measureTimer.current !== undefined) clearTimeout(measureTimer.current)
+
+      if (measureTimer.current !== undefined) {
+        clearTimeout(measureTimer.current)
+      }
+
       measureTimer.current = undefined
       window.removeEventListener("resize", scheduleMeasurement)
     }
   }, [snapshot.presentation?.editing, runtime.selectElement])
   useLayoutEffect(() => {
-    if (snapshot.presentation?.editing && selected.current)
+    if (snapshot.presentation?.editing && selected.current) {
       scheduleMeasurement()
+    }
   })
 
   const styleNonce =
@@ -126,17 +147,28 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
   )
   useSDKMotion(root, snapshot)
   const select = (target: EventTarget, action: ThemeElementAction) => {
-    if (!snapshot.presentation?.editing || !(target instanceof Element))
+    if (!snapshot.presentation?.editing || !(target instanceof Element)) {
       return false
+    }
+
     const element = target.closest<HTMLElement>("[data-studio-element]")
-    if (!element || !root.current?.contains(element)) return false
+
+    if (!element || !root.current?.contains(element)) {
+      return false
+    }
+
     const id = element.dataset.studioElement
-    if (!id) return false
+
+    if (!id) {
+      return false
+    }
+
     const rect = normalizedMediaRect(
       element.getBoundingClientRect(),
       innerWidth,
       innerHeight,
     )
+
     if (["select", "edit", "menu"].includes(action)) {
       selected.current = { id, element }
       measured.current = {
@@ -146,9 +178,12 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
       measureObserver.current?.disconnect()
       measureObserver.current?.observe(element)
     }
+
     runtime.selectElement(id, rect, action)
+
     return true
   }
+
   return (
     <div
       ref={root}
@@ -173,18 +208,26 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
       }}
       onPointerOverCapture={(event) => {
         const now = performance.now()
-        if (now - hover.current.at < 200) return
+
+        if (now - hover.current.at < 200) {
+          return
+        }
+
         const id =
           event.target instanceof Element
             ? event.target.closest<HTMLElement>("[data-studio-element]")
                 ?.dataset.studioElement
             : undefined
-        if (id && id !== hover.current.id && select(event.target, "hover"))
+
+        if (id && id !== hover.current.id && select(event.target, "hover")) {
           hover.current = { id, at: now }
+        }
       }}
       onPointerLeave={() => {
-        if (snapshot.presentation?.editing && hover.current.id)
+        if (snapshot.presentation?.editing && hover.current.id) {
           runtime.selectElement(hover.current.id, null, "leave")
+        }
+
         hover.current.id = ""
       }}
       onClickCapture={(event) => {
@@ -199,14 +242,13 @@ export function ThemeRuntimeBoundary({ children }: PropsWithChildren) {
       style={{ display: "contents", ...themeTokenStyle(snapshot) }}
     >
       <style nonce={styleNonce}>
-        {css +
-          "\n" +
-          '[data-studio-theme-scope="' +
-          scope +
-          '"][data-tadazz-runtime-paused="true"] *{animation-play-state:paused!important}\n' +
-          '[data-studio-theme-scope="' +
-          scope +
-          '"][data-tadazz-runtime-reduced="true"] *{animation:none!important;transition:none!important}\n'}
+        {`${css}\n` +
+          `[data-studio-theme-scope="${
+            scope
+          }"][data-tadazz-runtime-paused="true"] *{animation-play-state:paused!important}\n` +
+          `[data-studio-theme-scope="${
+            scope
+          }"][data-tadazz-runtime-reduced="true"] *{animation:none!important;transition:none!important}\n`}
       </style>
       {children}
     </div>
@@ -221,6 +263,7 @@ export function ThemeStage({
 }: HTMLAttributes<HTMLDivElement> & { background?: boolean }) {
   const snapshot = useThemeSnapshot()
   const rtl = /^(he|ar|fa|ur)(-|$)/iu.test(snapshot.locale)
+
   return (
     <div
       {...props}
@@ -245,6 +288,7 @@ export function ThemeBackground({
 }: HTMLAttributes<HTMLDivElement>) {
   const snapshot = useThemeSnapshot()
   const settings = snapshot.presentation?.background
+
   return (
     <div
       {...props}
@@ -273,7 +317,7 @@ export function ThemeBackground({
 
 export function useThemeElement(elementId: string) {
   const runtime = useThemeSDK()
-  const presentation = runtime.snapshot.presentation
+  const { presentation } = runtime.snapshot
   const declaration = presentation?.editableElements?.find(
     (element) => element.id === elementId,
   )
@@ -283,6 +327,7 @@ export function useThemeElement(elementId: string) {
     declaration?.placement?.imageUrl ??
     declaration?.placement?.assetId
   let image = reference ? presentation?.images?.[reference] : undefined
+
   if (!image && reference) {
     try {
       image = runtime.asset(reference)
@@ -290,6 +335,7 @@ export function useThemeElement(elementId: string) {
       /* Undeclared assets stay unavailable. */
     }
   }
+
   return {
     declaration,
     style,
@@ -311,6 +357,7 @@ export function ThemeElement({
   ...props
 }: HTMLAttributes<HTMLDivElement> & { elementId: string; image?: boolean }) {
   const element = useThemeElement(elementId)
+
   return (
     <div {...props} {...element.attributes}>
       {image && element.image ? (
@@ -330,48 +377,50 @@ export function ThemeElement({
 
 export function ThemeDecorations() {
   const snapshot = useThemeSnapshot()
+  const phaseSlot =
+    snapshot.phase === "voteLocked" ? "voteLock" : snapshot.phase
   const slot =
     snapshot.presentation?.slot ??
-    (snapshot.phase === "voteLocked"
-      ? "voteLock"
-      : snapshot.phase === "results"
-        ? "resultsReveal"
-        : snapshot.phase)
+    (phaseSlot === "results" ? "resultsReveal" : phaseSlot)
+
   return (
     <>
-      {snapshot.presentation?.editableElements
-        ?.filter(
-          (element) =>
-            element.placement?.slots.includes(slot as never) &&
-            (!element.placement.roles ||
-              element.placement.roles.includes(snapshot.role)),
+      {snapshot.presentation?.editableElements?.map((element) => {
+        const { placement } = element
+
+        if (
+          !placement ||
+          !placement.slots.includes(slot) ||
+          (placement.roles && !placement.roles.includes(snapshot.role))
+        ) {
+          return null
+        }
+
+        return (
+          <ThemeElement
+            key={element.id}
+            elementId={element.id}
+            image
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: `${placement.x}%`,
+              top: `${placement.y}%`,
+              width: `${placement.width}%`,
+              height: `${placement.height}%`,
+              pointerEvents: "none",
+            }}
+          />
         )
-        .map((element) => {
-          const placement = element.placement!
-          return (
-            <ThemeElement
-              key={element.id}
-              elementId={element.id}
-              image
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: placement.x + "%",
-                top: placement.y + "%",
-                width: placement.width + "%",
-                height: placement.height + "%",
-                pointerEvents: "none",
-              }}
-            />
-          )
-        })}
+      })}
     </>
   )
 }
 
 function answerView(snapshot: RuntimeSnapshot, answerId: string) {
   const index = snapshot.answers.findIndex((answer) => answer.id === answerId)
-  return { index, answer: snapshot.answers[index] }
+
+  return { index, answer: index >= 0 ? snapshot.answers.at(index) : undefined }
 }
 
 function answerAttributes(snapshot: RuntimeSnapshot, answerId: string) {
@@ -384,8 +433,9 @@ function answerAttributes(snapshot: RuntimeSnapshot, answerId: string) {
     snapshot.revealStage !== "audience"
       ? answer?.correct
       : undefined
+
   return {
-    "data-studio-element": index >= 0 ? "answer:" + index : undefined,
+    "data-studio-element": index >= 0 ? `answer:${index}` : undefined,
     "data-tadazz-answer": answerId,
     "data-answer-index": index,
     "data-correct": correctness === undefined ? undefined : String(correctness),
@@ -401,14 +451,18 @@ export function AnswerCard({
 }: HTMLAttributes<HTMLDivElement> & { answerId: string }) {
   const snapshot = useThemeSnapshot()
   const { answer } = answerView(snapshot, answerId)
-  if (!answer) return null
+
+  if (!answer) {
+    return null
+  }
+
   return (
     <div
       {...props}
       {...answerAttributes(snapshot, answerId)}
       style={
         {
-          "--tadazz-answer-percent": (answer.percent ?? 0) + "%",
+          "--tadazz-answer-percent": `${answer.percent ?? 0}%`,
           ...style,
         } as CSSProperties
       }
@@ -425,13 +479,17 @@ export function AnswerBadge({
   ...props
 }: HTMLAttributes<HTMLSpanElement> & { answerId: string }) {
   const { index, answer } = answerView(useThemeSnapshot(), answerId)
-  if (!answer) return null
+
+  if (!answer) {
+    return null
+  }
+
   return (
     <span
       {...props}
       className={["answer-index", className].filter(Boolean).join(" ")}
       data-tadazz-answer-badge={answerId}
-      data-studio-element={"answer-badge:" + index}
+      data-studio-element={`answer-badge:${index}`}
     >
       {children ?? index + 1}
     </span>
@@ -446,7 +504,11 @@ export function AnswerContent({
 }: HTMLAttributes<HTMLDivElement> & { answerId: string }) {
   const snapshot = useThemeSnapshot()
   const { answer } = answerView(snapshot, answerId)
-  if (!answer) return null
+
+  if (!answer) {
+    return null
+  }
+
   return (
     <div
       {...props}
@@ -494,7 +556,11 @@ export function AnswerButton({
   const selection = useAnswerSelection()
   const labels = themeControlLabels(snapshot.locale)
   const { answer } = answerView(snapshot, answerId)
-  if (!answer) return null
+
+  if (!answer) {
+    return null
+  }
+
   return (
     <button
       type="button"
@@ -510,14 +576,17 @@ export function AnswerButton({
       aria-label={
         props["aria-label"] ??
         answer.label +
-          (selection.selected.includes(answerId) ? ", " + labels.selected : "")
+          (selection.selected.includes(answerId) ? `, ${labels.selected}` : "")
       }
       aria-pressed={
         props["aria-pressed"] ?? selection.selected.includes(answerId)
       }
       onClick={(event) => {
-        if (onClick) onClick(event)
-        else selection.toggle(answerId)
+        if (onClick) {
+          onClick(event)
+        } else {
+          selection.toggle(answerId)
+        }
       }}
     >
       {children ?? (
@@ -538,14 +607,18 @@ export function SubmitButton({
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   const snapshot = useThemeSnapshot()
   const selection = useAnswerSelection()
+
   return (
     <button
       type="button"
       {...props}
       disabled={disabled || !selection.canSubmit}
       onClick={(event) => {
-        if (onClick) onClick(event)
-        else selection.submit()
+        if (onClick) {
+          onClick(event)
+        } else {
+          selection.submit()
+        }
       }}
     >
       {children ?? snapshot.labels.submit}
@@ -560,7 +633,11 @@ export function EstimationInput({
   const snapshot = useThemeSnapshot()
   const config = snapshot.estimation
   const labels = themeControlLabels(snapshot.locale)
-  if (snapshot.questionType !== "estimation" || !config) return null
+
+  if (snapshot.questionType !== "estimation" || !config) {
+    return null
+  }
+
   return (
     <input
       type={config.inputMode === "slider" ? "range" : "number"}
@@ -590,6 +667,7 @@ export function QuestionTitle({
   ...props
 }: HTMLAttributes<HTMLHeadingElement>) {
   const snapshot = useThemeSnapshot()
+
   return (
     <h1 {...props} data-tadazz-question="" data-studio-element="title">
       {children ?? snapshot.question}
@@ -607,6 +685,7 @@ export function Timer({
   const snapshot = useThemeSnapshot()
   const seconds = Math.max(0, Math.ceil(snapshot.remainingMs / 1000))
   const labels = themeControlLabels(snapshot.locale)
+
   return (
     <output
       {...props}
@@ -631,29 +710,29 @@ export function ResultMeter({
 }: HTMLAttributes<HTMLDivElement> & { answerId: string }) {
   const snapshot = useThemeSnapshot()
   const { answer } = answerView(snapshot, answerId)
-  if (
-    !answer ||
-    answer.percent === undefined ||
-    snapshot.revealStage === "pending"
-  )
+
+  if (answer?.percent === undefined || snapshot.revealStage === "pending") {
     return null
+  }
+
   const percent = Math.max(0, Math.min(100, answer.percent))
+
   return (
     <div
       {...props}
       role="meter"
       aria-label={
-        props["aria-label"] ?? answer.label + " — " + snapshot.labels.results
+        props["aria-label"] ?? `${answer.label} — ${snapshot.labels.results}`
       }
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
       data-tadazz-result={answerId}
       style={
-        { "--tadazz-answer-percent": percent + "%", ...style } as CSSProperties
+        { "--tadazz-answer-percent": `${percent}%`, ...style } as CSSProperties
       }
     >
-      {children ?? Math.round(percent) + "%"}
+      {children ?? `${Math.round(percent)}%`}
     </div>
   )
 }
@@ -666,14 +745,14 @@ export function ResultFill({
 }: HTMLAttributes<HTMLDivElement> & { answerId: string }) {
   const snapshot = useThemeSnapshot()
   const { answer } = answerView(snapshot, answerId)
-  if (
-    !answer ||
-    answer.percent === undefined ||
-    snapshot.revealStage === "pending"
-  )
+
+  if (answer?.percent === undefined || snapshot.revealStage === "pending") {
     return null
+  }
+
   const percent = Math.max(0, Math.min(100, answer.percent))
   const rtl = /^(he|ar|fa|ur)(-|$)/iu.test(snapshot.locale)
+
   return (
     <div
       {...props}
@@ -687,8 +766,8 @@ export function ResultFill({
         background: "var(--tadazz-result-color, currentColor)",
         opacity: "var(--tadazz-result-opacity, .18)",
         clipPath: rtl
-          ? "inset(0 0 0 " + (100 - percent) + "%)"
-          : "inset(0 " + (100 - percent) + "% 0 0)",
+          ? `inset(0 0 0 ${100 - percent}%)`
+          : `inset(0 ${100 - percent}% 0 0)`,
         ...style,
       }}
     />
@@ -706,6 +785,7 @@ export function Leaderboard({
 }) {
   const snapshot = useThemeSnapshot()
   const labels = themeControlLabels(snapshot.locale)
+
   return (
     <ol
       {...props}
@@ -713,7 +793,7 @@ export function Leaderboard({
       data-studio-element="leaderboard"
     >
       {snapshot.leaders.map((leader, index) => (
-        <li key={leader.rank + ":" + index} data-rank={leader.rank}>
+        <li key={`${leader.rank}:${index}`} data-rank={leader.rank}>
           {children ? (
             children(leader, index)
           ) : (
@@ -736,8 +816,9 @@ export function RoomJoin({
   ...props
 }: HTMLAttributes<HTMLDivElement> & { showQR?: boolean; qrSize?: number }) {
   const runtime = useThemeSDK()
-  const snapshot = runtime.snapshot
+  const { snapshot } = runtime
   const labels = themeControlLabels(snapshot.locale)
+
   return (
     <div
       {...props}
@@ -797,13 +878,19 @@ export function normalizedMediaRect(
     ![width, height, rect.left, rect.top, rect.right, rect.bottom].every(
       Number.isFinite,
     )
-  )
+  ) {
     return null
+  }
+
   const x = Math.max(0, Math.min(1, rect.left / width))
   const y = Math.max(0, Math.min(1, rect.top / height))
   const right = Math.max(x, Math.min(1, rect.right / width))
   const bottom = Math.max(y, Math.min(1, rect.bottom / height))
-  if (right <= x || bottom <= y) return null
+
+  if (right <= x || bottom <= y) {
+    return null
+  }
+
   return { x, y, width: right - x, height: bottom - y }
 }
 
@@ -826,7 +913,11 @@ export function ThemeMedia({
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const node = ref.current
-    if (!node || !media) return
+
+    if (!node || !media) {
+      return
+    }
+
     let frame = 0,
       lastSample = -Infinity,
       lastRect = ""
@@ -840,12 +931,14 @@ export function ThemeMedia({
           element = element.parentElement
         ) {
           const style = getComputedStyle(element)
+
           if (
             style.visibility === "hidden" ||
             style.display === "none" ||
             Number(style.opacity) < 0.01
           ) {
             visible = false
+
             break
           }
         }
@@ -857,19 +950,23 @@ export function ThemeMedia({
             )
           : null
         const serialized = JSON.stringify(rect)
+
         if (serialized !== lastRect) {
           lastRect = serialized
           runtime.reportMediaLayout(media.key, rect)
         }
       }
+
       frame = requestAnimationFrame(sample)
     }
     frame = requestAnimationFrame(sample)
+
     return () => {
       cancelAnimationFrame(frame)
       runtime.reportMediaLayout(media.key, null)
     }
   }, [media?.key, runtime.reportMediaLayout])
+
   return (
     <div
       {...props}
@@ -885,17 +982,23 @@ export function ThemeMedia({
 
 export function ThemeQuestionDecoration(props: HTMLAttributes<HTMLDivElement>) {
   const decoration = useThemeSnapshot().presentation?.questionDecoration
-  if (!decoration?.enabled || decoration.preset === "none") return null
-  if (decoration.preset === "lottie")
+
+  if (!decoration?.enabled || decoration.preset === "none") {
+    return null
+  }
+
+  if (decoration.preset === "lottie") {
     return decoration.lottieKey ? (
       <ThemeMedia {...props} mediaKey={decoration.lottieKey} />
     ) : null
+  }
+
   return (
     <div
       {...props}
       aria-hidden="true"
       data-tada-underline={decoration.preset}
-      className={["tada-underline-" + decoration.preset, props.className]
+      className={[`tada-underline-${decoration.preset}`, props.className]
         .filter(Boolean)
         .join(" ")}
       style={
@@ -922,13 +1025,18 @@ export function StoryTieChoices({
   const runtime = useThemeSDK()
   const { snapshot } = runtime
   const candidates = snapshot.fullShow?.tieCandidates
-  if (!candidates?.length) return null
+
+  if (!candidates?.length) {
+    return null
+  }
+
   const allowed =
     snapshot.canResolveStoryTie === true &&
     snapshot.role === "manager" &&
     snapshot.phase === "interlude" &&
     !snapshot.paused &&
-    snapshot.fullShow?.tieResolvedIndex == null
+    (snapshot.fullShow?.tieResolvedIndex ?? null) === null
+
   return (
     <div
       {...props}
@@ -983,7 +1091,8 @@ export function ThemeMotion({
     key: motionKey,
     elapsedMs,
   }
-  useThemeAnimation(root, snapshot, preset, options)
+  useThemeAnimation(root, snapshot, { preset, ...options })
+
   return (
     <div {...props} ref={root} data-tadazz-motion={preset}>
       {children}

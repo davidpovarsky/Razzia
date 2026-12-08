@@ -52,7 +52,7 @@ export type AccountPreviewInjections = Pick<StorageInjections, "getPath"> & {
   readInstalledMedia?: (name: string) => { bytes: Uint8Array } | null
   readPackageContext?: (
     show: ReturnType<typeof projectAccountPreviewContent>["show"],
-    assets: readonly { url: string; bytes: number; sha256: string }[],
+    assets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>,
   ) => ApplicationThemePreviewContext | undefined
 }
 

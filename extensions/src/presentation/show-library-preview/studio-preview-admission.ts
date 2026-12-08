@@ -49,9 +49,15 @@ export function studioPreviewMediaUrls(value: unknown): string[] {
 /** Same immutable build and bounded native-template admission as full-show preview. */
 export function admitStudioComposition(
   input: unknown,
-  selection: ShowThemeSelection,
-  pin: ApplicationCompositionPin,
-  registry: ShowThemeRegistry,
+  {
+    selection,
+    pin,
+    registry,
+  }: {
+    selection: ShowThemeSelection
+    pin: ApplicationCompositionPin
+    registry: ShowThemeRegistry
+  },
 ): NonNullable<ApplicationPreviewFrame["appearance"]> {
   assertBoundedJson(input)
   const appearance = applicationAppearanceSchema.parse(input)
@@ -69,6 +75,7 @@ export function admitStudioComposition(
     theme.definition.kind === "sandboxed-react"
       ? theme.definition.runtime?.buildDigest
       : build?.rendererBuildSha256
+
   if (
     theme.diagnostics.length ||
     !nativeRenderers.has(theme.definition.rendererId) ||
@@ -158,9 +165,10 @@ export async function loadStudioPreviewAdmission({
 
   let appearance: StudioPreviewAdmission["appearance"] = undefined
   const requested = new Set<string>(mediaUrls)
+
   if (pin) {
     const published = await access.readComposition(pin, signal)
-    appearance = admitStudioComposition(published, selection, pin, registry)
+    appearance = admitStudioComposition(published, { selection, pin, registry })
     const builtins = new Set(
       registry
         .list()
@@ -178,15 +186,21 @@ export async function loadStudioPreviewAdmission({
         }
       }
 
-      if (Array.isArray(value)) value.forEach((item) => check(item))
-      else if (value && typeof value === "object") {
-        Object.entries(value).forEach(([name, item]) => check(item, name))
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          check(item)
+        })
+      } else if (value && typeof value === "object") {
+        Object.entries(value).forEach(([name, item]) => {
+          check(item, name)
+        })
       }
     }
     check(appearance)
 
-    if (requested.size)
+    if (requested.size) {
       await access.authorizeMedia([...requested].sort(), signal)
+    }
 
     assertAccount()
   }
@@ -195,9 +209,11 @@ export async function loadStudioPreviewAdmission({
     return appearance ? { appearance } : {}
   }
 
-  const runtime = theme.definition.runtime
+  const { runtime } = theme.definition
 
-  if (!runtime) throw new SiteApiError(409, "preview-package-unavailable")
+  if (!runtime) {
+    throw new SiteApiError(409, "preview-package-unavailable")
+  }
 
   const listing = installedPackagesSchema.parse(
     await siteRequest("/api/packages", { signal }),
@@ -211,7 +227,9 @@ export async function loadStudioPreviewAdmission({
       entry.phase === "installed",
   )
 
-  if (!row) throw new SiteApiError(409, "preview-package-changed")
+  if (!row) {
+    throw new SiteApiError(409, "preview-package-changed")
+  }
 
   const receipt = packageReceiptSchema.parse(
     await siteRequest(
@@ -233,8 +251,9 @@ export async function loadStudioPreviewAdmission({
         entry.id === theme.definition.id &&
         entry.kind === "sandboxed-react-theme",
     )
-  )
+  ) {
     throw new SiteApiError(409, "preview-package-changed")
+  }
 
   const bindingUrls = [
     ...new Set([

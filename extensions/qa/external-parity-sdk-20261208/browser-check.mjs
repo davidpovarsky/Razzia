@@ -10,8 +10,11 @@ import { chromium, webkit } from "@playwright/test"
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, "../../..")
 const engine = process.env.QA_BROWSER ?? "chromium"
-if (engine !== "chromium" && engine !== "webkit")
+
+if (engine !== "chromium" && engine !== "webkit") {
   throw new Error("QA_BROWSER must be chromium or webkit")
+}
+
 const browserType = { chromium, webkit }[engine]
 const output = path.join(
   root,
@@ -62,35 +65,45 @@ const server = createServer((req, res) => {
   if (req.url === "/fixture.js") {
     res.setHeader("content-type", "text/javascript")
     res.end(js)
+
     return
   }
+
   if (req.url === "/fixture.css") {
     res.setHeader("content-type", "text/css")
     res.end(css)
+
     return
   }
+
   if (req.url === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   res.setHeader("content-type", "text/html")
+
   if (req.url === "/frame") {
     const doc = sandboxDocument(
       js.toString(),
-      css.toString() +
-        "\nhtml,body,#root{margin:0;width:100%;height:100%}*{box-sizing:border-box}",
-      "http://127.0.0.1:" + server.address().port,
+      `${css.toString()}\nhtml,body,#root{margin:0;width:100%;height:100%}*{box-sizing:border-box}`,
+      `http://127.0.0.1:${server.address().port}`,
     )
     res.setHeader("Content-Security-Policy", doc.csp)
     res.end(doc.html)
+
     return
   }
+
   res.end(
     '<!doctype html><html><body style="margin:0"><iframe id="child" sandbox="allow-scripts" src="/frame" style="width:100vw;height:100vh;border:0"></iframe><script>window.sdkHost={messages:[],sequence:0};window.addEventListener("message",event=>{if(event.source===document.getElementById("child").contentWindow){window.sdkHost.messages.push(event.data);if(event.data.type==="MEDIA_LAYOUT_BATCH")for(const layout of event.data.layouts)window.sdkHost.messages.push({...event.data,type:"MEDIA_LAYOUT",...layout})}})</script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const browser = await browserType.launch({
   headless: true,
   ...(engine === "chromium"
@@ -101,6 +114,7 @@ const browser = await browserType.launch({
       }
     : {}),
 })
+
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.on("pageerror", (error) => errors.push(String(error)))
@@ -117,9 +131,9 @@ try {
       }),
     )
   })
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   const child = page.frames().find((frame) => frame !== page.mainFrame())
-  await child.waitForFunction(() => !!window.sdkQA)
+  await child.waitForFunction(() => Boolean(window.sdkQA))
   let current = {
     roomId: "room",
     questionId: "q1",
@@ -134,7 +148,7 @@ try {
     questionType: "single",
     answers: Array.from({ length: 4 }, (_, i) => ({
       id: String(i),
-      label: "Answer " + (i + 1),
+      label: `Answer ${i + 1}`,
     })),
     leaders: [],
     personalResult: null,
@@ -152,12 +166,12 @@ try {
     labels: { submit: "Submit", waiting: "Wait", results: "Results" },
   }
   let revision = 1
-  async function send(changes = {}, bootstrap = false) {
+  async function send(changes = {}, initial = false) {
     current = {
       ...current,
       ...changes,
       epoch: current.epoch + 1,
-      sequence: ++revision,
+      sequence: (revision += 1),
     }
     await page.evaluate(
       ({ snapshot, bootstrap }) => {
@@ -170,7 +184,7 @@ try {
             questionId: snapshot.questionId,
             role: snapshot.role,
             epoch: snapshot.epoch,
-            sequence: ++state.sequence,
+            sequence: (state.sequence += 1),
             type: bootstrap ? "BOOTSTRAP" : "STATE_SNAPSHOT",
             snapshot,
             ...(bootstrap ? { assetMap: {} } : {}),
@@ -178,7 +192,7 @@ try {
           "*",
         )
       },
-      { snapshot: current, bootstrap },
+      { snapshot: current, bootstrap: initial },
     )
     await child.waitForFunction(
       (expected) =>
@@ -188,9 +202,9 @@ try {
     )
     await child.evaluate(
       () =>
-        new Promise((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(resolve)),
-        ),
+        new Promise((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        }),
     )
   }
   const sample = () => child.evaluate(() => window.sdkQA.sample())
@@ -212,6 +226,7 @@ try {
   assert(
     await child.evaluate(async () => {
       await document.fonts.load('16px "Rubik Variable"', "תשובה")
+
       return document.fonts.check('16px "Rubik Variable"', "תשובה")
     }),
   )
@@ -226,7 +241,7 @@ try {
   for (const manual of [false, true]) {
     for (const [preset, [duration, stagger]] of Object.entries(presets)) {
       for (const count of [2, 3, 5]) {
-        const key = "preset-" + ++epoch
+        const key = `preset-${(epoch += 1)}`
         await send({
           questionId: key,
           epoch,
@@ -236,7 +251,7 @@ try {
           scene: { preset: manual ? "markers" : "primitives" },
           answers: Array.from({ length: count }, (_, i) => ({
             id: String(i),
-            label: "Answer " + i,
+            label: `Answer ${i}`,
           })),
           presentation: {
             answerEntrance: preset,
@@ -304,14 +319,14 @@ try {
           state.cards.every((c) => c.transform !== "none"),
           "authored card rotation survives",
         )
-        record((manual ? "markers" : "primitives") + ":" + preset + ":" + count)
+        record(`${manual ? "markers" : "primitives"}:${preset}:${count}`)
       }
     }
   }
   const stable = snapshot()
   await send({
     questionId: "reduced",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     phase: "answerCards",
     paused: false,
     reducedMotion: true,
@@ -332,7 +347,7 @@ try {
   record("reduced-motion stability")
   await send({
     questionId: "late",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     phase: "voting",
     paused: false,
     presentation: {
@@ -359,7 +374,7 @@ try {
     "fan-flip",
     "wipe-ripple",
   ]) {
-    const key = "stage-" + ++epoch
+    const key = `stage-${(epoch += 1)}`
     await send({
       questionId: key,
       epoch,
@@ -385,14 +400,18 @@ try {
       preset === "none" ? 0 : 1,
       JSON.stringify({ preset, state }),
     )
-    if (preset !== "none") assert.equal(state.animations[0].duration, 900)
-    record("stage:" + preset)
+
+    if (preset !== "none") {
+      assert.equal(state.animations[0].duration, 900)
+    }
+
+    record(`stage:${preset}`)
   }
 
   await send({
     ...stable,
     questionId: "player",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     role: "player",
     questionType: "multi",
     phase: "voting",
@@ -451,7 +470,7 @@ try {
   record("paused/invalid selection rejected before send")
   await send({
     questionId: "estimate",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     questionType: "estimation",
     estimation: { min: 0, max: 100, step: 1, inputMode: "input" },
     answers: [],
@@ -491,7 +510,7 @@ try {
 
   await send({
     questionId: "lobby",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     role: "spectator",
     phase: "lobby",
     canAnswer: false,
@@ -516,7 +535,7 @@ try {
 
   await send({
     questionId: "media",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     phase: "interlude",
     media: { key: "movie-1", type: "video", fit: "contain" },
   })
@@ -552,7 +571,7 @@ try {
 
   await send({
     questionId: "editable",
-    epoch: ++epoch,
+    epoch: (epoch += 1),
     phase: "answerCards",
     answers: [{ id: "0", label: "One" }],
     paused: true,
@@ -689,6 +708,7 @@ try {
       const nonce = document.querySelector(
         'meta[name="tadazz-style-nonce"]',
       )?.content
+
       return (
         nonce &&
         [...document.querySelectorAll("[data-studio-theme-scope] style")].every(
@@ -700,13 +720,19 @@ try {
   record("production CSP admits nonce-bound SDK styles without violations")
   const previous = await sample()
   await page.evaluate(() => {
-    const snapshot = { roomId: "ignored" }
+    const forgedSnapshot = { roomId: "ignored" }
     document
       .getElementById("child")
-      .contentWindow.postMessage({ type: "STATE_SNAPSHOT", snapshot }, "*")
+      .contentWindow.postMessage(
+        { type: "STATE_SNAPSHOT", snapshot: forgedSnapshot },
+        "*",
+      )
   })
   await child.evaluate(
-    () => new Promise((resolve) => requestAnimationFrame(resolve)),
+    () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(resolve)
+      }),
   )
   assert.equal((await sample()).question, previous.question)
   record("malformed parent snapshot ignored")
@@ -720,7 +746,7 @@ try {
         questionId: "editable",
         role: "spectator",
         epoch: 99999,
-        sequence: ++state.sequence,
+        sequence: (state.sequence += 1),
         type: "DISPOSE",
       },
       "*",

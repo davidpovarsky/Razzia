@@ -126,8 +126,11 @@ export const runtimeMediaRectSchema = z
 
 export type RuntimeElementSelectionAction =
   "select" | "edit" | "menu" | "hover" | "leave" | "measure"
+
 export type RuntimeMediaRect = z.infer<typeof runtimeMediaRectSchema>
+
 export type RuntimePresentation = z.infer<typeof runtimePresentationSchema>
+
 export type RuntimeSnapshotMetadataVersion = 1 | 2 | 3
 
 export const runtimeMediaDescriptorSchema = z.strictObject({
@@ -189,7 +192,7 @@ export const runtimeSnapshotSchema = z.strictObject({
   reducedMotion: z.boolean(),
   title: text,
   question: text,
-  // v3: the same public content and presentation contract for every renderer.
+  // V3: the same public content and presentation contract for every renderer.
   questionType: z.enum(["single", "multi", "estimation"]).optional(),
   questionNote: text.optional(),
   questionImageAlt: text.optional(),
@@ -468,6 +471,7 @@ export function runtimeSnapshotForCapabilities(
   if (snapshotMetadataVersion === 2) {
     return legacy
   }
+
   delete legacy.joinPhoneNumber
   delete legacy.lobbyInstructions
   delete legacy.roster
@@ -685,7 +689,10 @@ export function packageEditableElementAllowed(
   snapshot: RuntimeSnapshot,
   elementId: string,
 ): boolean {
-  if (!snapshot.presentation?.editing) return false
+  if (!snapshot.presentation?.editing) {
+    return false
+  }
+
   if (elementId.startsWith("theme:")) {
     return Boolean(
       snapshot.presentation.editableElements?.some(
@@ -693,8 +700,13 @@ export function packageEditableElementAllowed(
       ),
     )
   }
+
   const match = /^(?:answer|answer-badge):([0-9]{1,2})$/u.exec(elementId)
-  if (match) return Number(match[1]) < snapshot.answers.length
+
+  if (match) {
+    return Number(match[1]) < snapshot.answers.length
+  }
+
   return /^(title|subtitle|timer|answers|media|background|results|leaderboard|animation|overlay:[a-zA-Z0-9_-]{1,80})$/u.test(
     elementId,
   )
@@ -706,6 +718,7 @@ export function packageStoryTieAllowed(
   candidateIndex: number,
 ): boolean {
   const candidate = snapshot.fullShow?.tieCandidates?.[candidateIndex]
+
   return (
     snapshot.canResolveStoryTie === true &&
     snapshot.role === "manager" &&
@@ -714,7 +727,7 @@ export function packageStoryTieAllowed(
     Number.isSafeInteger(candidateIndex) &&
     candidateIndex >= 0 &&
     candidateIndex < 64 &&
-    snapshot.fullShow?.tieResolvedIndex == null &&
+    (snapshot.fullShow?.tieResolvedIndex ?? null) === null &&
     Boolean(
       candidate &&
       Number.isSafeInteger(candidate.answerIndex) &&

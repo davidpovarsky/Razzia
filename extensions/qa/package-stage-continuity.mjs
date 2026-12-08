@@ -33,9 +33,9 @@ const runtime = path.join(source, "extensions/src/presentation/package-runtime")
 const requestAuth = path.join(source, "packages/web/src/lib/request-auth.ts")
 const js = JSON.stringify
 const result = {
-  fixture:
-    "actual PackageStage, ThemeSandboxHost and SDK with " +
-    (themeSource ? "BMS source" : "SDK primitives"),
+  fixture: `actual PackageStage, ThemeSandboxHost and SDK with ${
+    themeSource ? "BMS source" : "SDK primitives"
+  }`,
   lifecycleChecks: [],
   checks: [],
   clockChecks: [],
@@ -210,8 +210,10 @@ const parent = http.createServer((request, response) => {
       "Content-Length": audio.length,
     })
     response.end(audio)
+
     return
   }
+
   if (request.url.startsWith("/api/packages/runtime/")) {
     capabilityRequests += 1
 
@@ -481,6 +483,7 @@ try {
     ageSeconds: 301,
     renew: true,
   })
+
   if (!themeSource) {
     await page.goto(`http://127.0.0.1:${parent.address().port}`)
     await frame()
@@ -493,12 +496,9 @@ try {
     await page
       .locator("[data-native-fixture] audio")
       .waitFor({ state: "visible" })
-    await page.evaluate(
-      () =>
-        (window.__oldNative = document.querySelector(
-          "[data-native-fixture] audio",
-        )),
-    )
+    await page.evaluate(() => {
+      window.__oldNative = document.querySelector("[data-native-fixture] audio")
+    })
     await page.evaluate(() =>
       window.__render("question", "external-media", { media: true }),
     )
@@ -556,12 +556,11 @@ try {
     await page
       .locator('[data-testid="package-runtime-media"] audio')
       .waitFor({ state: "visible" })
-    await page.evaluate(
-      () =>
-        (window.__oldLayer = document.querySelector(
-          '[data-testid="package-runtime-media"] audio',
-        )),
-    )
+    await page.evaluate(() => {
+      window.__oldLayer = document.querySelector(
+        '[data-testid="package-runtime-media"] audio',
+      )
+    })
     await (
       await frame()
     ).evaluate(() =>
@@ -676,6 +675,7 @@ try {
       ...disposed,
     })
   }
+
   result.passed =
     result.lifecycleChecks.length === (themeSource ? 2 : 9) &&
     result.lifecycleChecks.every((item) => item.passed) &&

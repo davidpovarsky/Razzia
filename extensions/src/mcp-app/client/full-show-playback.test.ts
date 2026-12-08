@@ -5,7 +5,7 @@ import { createFullShowPlayback } from "./full-show-playback.ts"
 
 type Playback = ReturnType<typeof createFullShowPlayback>
 
-function question(
+function nativeQuestion(
   id = "q1",
   phase: "question" | "voting" | "results" = "question",
   revision = 1,
@@ -54,10 +54,14 @@ function pending(owner: Playback) {
 }
 
 function runtimeQuestion(
-  ...args: Parameters<typeof question>
+  ...args: Parameters<typeof nativeQuestion>
 ): FullShowFrameV3 {
-  const native = question(...args)
-  if (native.content.kind !== "question") throw new Error("Question fixture")
+  const native = nativeQuestion(...args)
+
+  if (native.content.kind !== "question") {
+    throw new Error("Question fixture")
+  }
+
   return {
     ...native,
     content: {
@@ -87,11 +91,11 @@ function runtimeQuestion(
         labels: { submit: "Submit", waiting: "Wait", results: "Results" },
       },
     },
-  } as FullShowFrameV3
+  }
 }
 
 describe.each([
-  { renderer: "native", question },
+  { renderer: "native", question: nativeQuestion },
   { renderer: "external", question: runtimeQuestion },
 ])("full-show question presentation readiness: $renderer", ({ question }) => {
   it("excludes delayed child rendering and cannot resume past the readiness hold", () => {

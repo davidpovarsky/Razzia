@@ -3,6 +3,7 @@ import {
   packageMediaSlots,
 } from "@razzia/extensions/presentation/package-runtime/media-slots"
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -195,7 +196,18 @@ export function PackageStage({
   }
 
   const frameKey = JSON.stringify([frame.scope, frame.generation])
-  const mountedFrameKey = useRef<string | null>(null)
+  // Project newly arriving images into the prepared document in place.
+  // Unmounting it while media loads spends the root-owned reading interval
+  // on another bootstrap and replaces the visible question. Cold admission
+  // still waits for all initial assets; failed media still uses native fallback.
+  const [mountedFrameKey, setMountedFrameKey] = useState<string | null>(null)
+  const observeRuntimeViewport = useCallback(
+    (element: HTMLDivElement | null) => {
+      observeViewport(element)
+      setMountedFrameKey(element ? frameKey : null)
+    },
+    [observeViewport, frameKey],
+  )
   // Keep the already loaded document and ticket through preparation and reading.
   const capabilityLifetime = frame.scene.kind === "other" ? scene.key : frameKey
   const capabilityKey = `${roomId}/${sourceDigest}/${theme.definition.id}@${theme.definition.version}/${theme.definition.runtime?.buildDigest ?? ""}`
@@ -409,8 +421,7 @@ export function PackageStage({
     sandboxSupported &&
     !capabilityUnavailable &&
     !assetsUnavailable &&
-    (capabilityPending ||
-      (assetsPending && mountedFrameKey.current !== frameKey))
+    (capabilityPending || (assetsPending && mountedFrameKey !== frameKey))
   const available = Boolean(
     sandboxSupported &&
     !pending &&
@@ -447,13 +458,6 @@ export function PackageStage({
         pending,
       })
     : available
-  // Project newly arriving images into the prepared document in place.
-  // Unmounting it while media loads spends the root-owned reading interval
-  // on another bootstrap and replaces the visible question. Cold admission
-  // still waits for all initial assets; failed media still uses native fallback.
-  useLayoutEffect(() => {
-    mountedFrameKey.current = usingSandbox ? frameKey : null
-  }, [usingSandbox, frameKey])
   const awaitingSandbox =
     questionFamily &&
     packageQuestionContentSupported(content) === true &&
@@ -541,7 +545,7 @@ export function PackageStage({
         questionDecoration,
         scene,
         background: backgroundPresentation,
-        answerEntranceKey: answerEntranceKey ?? roomId + ":" + questionId,
+        answerEntranceKey: answerEntranceKey ?? `${roomId}:${questionId}`,
         answerEntranceElapsedMs,
       }),
       mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
@@ -551,7 +555,7 @@ export function PackageStage({
         !paused &&
         scene.kind === "scene" &&
         Boolean(scene.activeSceneData?.fullShow?.tieCandidates?.length) &&
-        scene.activeSceneData?.fullShow?.tieResolvedIndex == null &&
+        (scene.activeSceneData?.fullShow?.tieResolvedIndex ?? null) === null &&
         Boolean(onResolveStoryTie),
       locale: i18n.language,
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -639,7 +643,7 @@ export function PackageStage({
   }
 
   return (
-    <div ref={observeViewport} className="relative h-full w-full">
+    <div ref={observeRuntimeViewport} className="relative h-full w-full">
       <ThemeSandboxHost
         key={frameKey}
         url={url}
@@ -690,6 +694,7 @@ export function PackageStage({
         }}
         onFallback={() => {
           runtimeStateCallback.current?.("fallback")
+
           if (questionFamily) {
             if (questionAdmission.reject(questionIdentity)) {
               // Notify the host after its replacement native stage mounts.

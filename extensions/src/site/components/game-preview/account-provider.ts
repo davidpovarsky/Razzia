@@ -253,7 +253,7 @@ export function createStoredGamePreviewProvider(
       try {
         const selectionQuizId = selection.quizId
         const source = await read(selection.quizId, signal)
-        let packageContext = source.packageContext
+        let { packageContext } = source
         let packageReceiptAt = Date.now()
         let authoredTheme:
           Pick<ShowThemeSelection, "id" | "version"> | undefined = undefined
@@ -296,10 +296,22 @@ export function createStoredGamePreviewProvider(
           source.show.defaults,
           source.show.cards,
         )
-        for (const { selection, composition } of references) {
-          if (!composition) continue
-          if (!selection) throw new SiteApiError(409, "preview-theme-changed")
-          const definition = registry.get(selection.id, selection.version)
+        await references.reduce<Promise<void>>(async (previous, reference) => {
+          await previous
+          const { selection: themeSelection, composition } = reference
+
+          if (!composition) {
+            return
+          }
+
+          if (!themeSelection) {
+            throw new SiteApiError(409, "preview-theme-changed")
+          }
+
+          const definition = registry.get(
+            themeSelection.id,
+            themeSelection.version,
+          )
           const rendererPin = getApplicationPreviewManifest().pins.find(
             (entry) => entry.renderer.id === definition?.rendererId,
           )
@@ -307,17 +319,23 @@ export function createStoredGamePreviewProvider(
             definition?.kind === "sandboxed-react"
               ? definition.runtime?.buildDigest
               : rendererPin?.rendererBuildSha256
+
           if (
             !expectedBuild ||
             expectedBuild !== composition.rendererBuildSha256
-          )
+          ) {
             throw new SiteApiError(409, "preview-composition-changed")
+          }
+
           const published = await readComposition(composition, signal)
+
           if (
-            published.document.selection.id !== selection.id ||
-            published.document.selection.version !== selection.version
-          )
+            published.document.selection.id !== themeSelection.id ||
+            published.document.selection.version !== themeSelection.version
+          ) {
             throw new SiteApiError(409, "preview-theme-changed")
+          }
+
           const isBase =
             pin &&
             compositionSelectionKey(pin) ===
@@ -326,10 +344,10 @@ export function createStoredGamePreviewProvider(
             ...published,
             document: {
               ...published.document,
-              selection: isBase ? selection : published.document.selection,
+              selection: isBase ? themeSelection : published.document.selection,
             },
           }
-        }
+        }, Promise.resolve())
         const appearance = pin
           ? appearances[compositionSelectionKey(pin)]
           : undefined
@@ -417,13 +435,20 @@ export function createStoredGamePreviewProvider(
                 }
               }
             } else if (Date.now() - packageReceiptAt > 240_000) {
-              packageContext = latest.packageContext
+              ;({ packageContext } = latest)
               packageReceiptAt = Date.now()
             }
 
-            for (const { composition } of references) {
-              if (composition) await readComposition(composition, nextSignal)
-            }
+            await references.reduce<Promise<void>>(
+              async (previous, { composition }) => {
+                await previous
+
+                if (composition) {
+                  await readComposition(composition, nextSignal)
+                }
+              },
+              Promise.resolve(),
+            )
           },
         })
 

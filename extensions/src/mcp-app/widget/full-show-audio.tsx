@@ -34,15 +34,14 @@ export function FullShowAudioV3({
     (c) => c.id === value.inventory.selectedChapterId,
   )
   const phase = chapter?.kind ?? "question"
+  const authoredScene =
+    value.content.kind === "scene" ? value.content.scene : undefined
+  const runtimeScene =
+    value.content.kind === "runtime" ? value.content.snapshot.scene : undefined
   const policy = resolveTadazzAudioPolicy({
     sceneKind: phase,
     openingActive: phase === "opening",
-    scenePreset:
-      value.content.kind === "scene"
-        ? value.content.scene.preset
-        : value.content.kind === "runtime"
-          ? value.content.snapshot.scene?.preset
-          : undefined,
+    scenePreset: authoredScene?.preset ?? runtimeScene?.preset,
   })
   const cues: Partial<Record<string, CueId>> = {
     opening: "start",

@@ -11,9 +11,15 @@ import type { FullShowPlaybackSnapshot } from "./full-show-playback.ts"
 export function fullShowRuntimeSnapshot(
   frame: FullShowFrameV3,
   source: RuntimeSnapshot,
-  playback: FullShowPlaybackSnapshot,
-  settled = false,
-  now = Date.now(),
+  {
+    playback,
+    settled = false,
+    now = Date.now(),
+  }: {
+    playback: FullShowPlaybackSnapshot
+    settled?: boolean
+    now?: number
+  },
 ): RuntimeSnapshot {
   const elapsed = playback.clock.elapsedMs
   const remainingMs =
@@ -50,18 +56,16 @@ export function fullShowRuntimeSnapshot(
     presentation: {
       ...source.presentation,
       editing: false,
-      answerEntranceKey:
-        frame.inventory.draftId +
-        ":" +
-        source.questionId +
-        ":" +
-        playback.audioEpoch,
+      answerEntranceKey: `${frame.inventory.draftId}:${source.questionId}:${
+        playback.audioEpoch
+      }`,
       answerEntranceElapsedMs: ["answerCards", "voting"].includes(source.phase)
         ? elapsed
         : source.presentation?.answerEntranceElapsedMs,
     },
     answers: source.answers.map((answer) => {
       const { correct, percent, votes, ...choice } = answer
+
       return {
         ...choice,
         ...(result && revealStage !== "pending"
@@ -78,7 +82,11 @@ export function fullShowRuntimeSnapshot(
       }
     }),
   }
-  if (revealStage !== "correct") delete snapshot.questionNote
+
+  if (revealStage !== "correct") {
+    delete snapshot.questionNote
+  }
+
   if (snapshot.estimationResult) {
     const { target, closestGuess, median, guesses, ...numeric } =
       snapshot.estimationResult
@@ -88,5 +96,6 @@ export function fullShowRuntimeSnapshot(
       ...(revealStage === "correct" ? { target, closestGuess } : {}),
     }
   }
+
   return snapshot
 }

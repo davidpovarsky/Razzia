@@ -11,6 +11,7 @@ import { ensureAccountStorage } from "../../packages/socket/src/services/account
 
 const root = resolve(import.meta.dirname, "../..")
 const config = process.env.CONFIG_PATH && resolve(process.env.CONFIG_PATH)
+
 if (
   process.platform !== "linux" ||
   process.env.TADAZZ_REMOTE_QA !== "1" ||
@@ -18,13 +19,19 @@ if (
 ) {
   throw new Error("Isolated parity QA configuration required")
 }
+
 const password = "External-parity-synthetic-only-2026"
 async function provision(email: string) {
   const existing = accountForEmail(email)
-  if (existing) return existing.id
+
+  if (existing) {
+    return existing.id
+  }
+
   const account = await registerAccount(email, password)
   consumeCode(email, "verify", issueCode(account.id, "verify"))
   ensureAccountStorage(account.id)
+
   return account.id
 }
 const author = await provision("parity-author@example.invalid")

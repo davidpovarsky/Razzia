@@ -13,7 +13,11 @@ export function retainFullShowRuntimeMedia(
         candidate.sha256 &&
         candidate.sha256 === media.sha256,
     )
-    if (!retained) return media
+
+    if (!retained) {
+      return media
+    }
+
     return {
       ...media,
       url: retained.url,
@@ -27,7 +31,7 @@ export function retainFullShowRuntimeMedia(
                 (overlay, index) => ({
                   ...overlay,
                   assetUrl:
-                    retained.scene!.overlayAnimations?.[index]?.assetUrl ??
+                    retained.scene?.overlayAnimations?.[index]?.assetUrl ??
                     overlay.assetUrl,
                 }),
               ),

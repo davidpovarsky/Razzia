@@ -44,8 +44,9 @@ it("public sources bind only approved catalogue IDs and can be explicitly withdr
     "torah-quiz",
     "retro-tv",
     "quiz",
-  ])
+  ]) {
     expect(readPublicPreviewSource(id)).toBeNull()
+  }
   expect(readPublicPreviewSource("../quiz")).toBeNull()
   const source = readPublicPreviewSource("great-guessoff")
   expect(source?.source.kind).toBe("published-demo")

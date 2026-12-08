@@ -142,6 +142,7 @@ export function createApplicationPreviewSession(options: {
   const revalidate = async (signal: AbortSignal) => {
     const validate = async (nextSignal: AbortSignal) => {
       await options.revalidate(nextSignal)
+
       if (
         appearanceAssets.length &&
         JSON.stringify(
@@ -154,6 +155,7 @@ export function createApplicationPreviewSession(options: {
         throw new Error("Preview assets changed")
       }
     }
+
     // Public responses already have their own bounded retry. All private
     // validations remain fresh, including access and immutable asset checks.
     if (options.source.kind === "account-owned") {
@@ -161,6 +163,7 @@ export function createApplicationPreviewSession(options: {
     } else {
       await validate(signal)
     }
+
     lastPackageValidation = Date.now()
   }
   const preserveRehearsal =
@@ -182,12 +185,16 @@ export function createApplicationPreviewSession(options: {
     timer = undefined
   }
   const frameAppearance = () => {
-    if (!options.sequenceAppearances) return appearance
+    if (!options.sequenceAppearances) {
+      return appearance
+    }
+
     const pin = resolveSequenceAppearance(
       show.defaults,
       show.cards,
       stagePhase ? -1 : (chapters[chapterIndex]?.cardIndex ?? -1),
     ).composition
+
     return pin
       ? options.sequenceAppearances[compositionSelectionKey(pin)]
       : undefined
@@ -394,9 +401,11 @@ export function createApplicationPreviewSession(options: {
   }
   const scheduleTick = () => {
     clear()
+
     if (disposed || clock.snapshot().paused) {
       return
     }
+
     const duration = demoPlaybackDuration(
       options.source,
       chapters[chapterIndex],
@@ -422,7 +431,8 @@ export function createApplicationPreviewSession(options: {
     }
 
     if (document.hidden) {
-      const ticket = ++generation
+      generation += 1
+      const ticket = generation
       stop(Boolean(preserveRehearsal))
       void render()
         .then(() => {
@@ -917,6 +927,7 @@ export function createApplicationPreviewSession(options: {
 
       mediaRevealed = next
       await render()
+
       if (!disposed && ticket === generation && !combined.aborted) {
         emit()
         scheduleTick()
