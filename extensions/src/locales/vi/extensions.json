@@ -462,6 +462,16 @@
     "deleteCardConfirm": "Xóa thẻ cảnh này khỏi dòng thời gian?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Xáo trộn câu hỏi",
+      "tooltip": "Xáo trộn thứ tự câu hỏi trong từng vòng. Các màn hình khác giữ nguyên vị trí.",
+      "success": "Đã xáo trộn câu hỏi",
+      "undo": "Hoàn tác",
+      "minimum": "Cần ít nhất hai câu hỏi độc lập trong cùng một phần.",
+      "unavailable": "Hãy hoàn tất việc tải hoặc xem xét các thay đổi hiện tại trước khi xáo trộn câu hỏi.",
+      "protected": "Các câu hỏi liên kết với nội dung đa phương tiện, trình tự câu chuyện hoặc ranh giới chủ đề cố định sẽ giữ nguyên vị trí.",
+      "moreActions": "Thao tác khác với câu hỏi"
+    },
     "questionImport": {
       "library": "Thư viện câu hỏi",
       "excel": "Nhập Excel",

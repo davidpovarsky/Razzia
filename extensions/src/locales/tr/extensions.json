@@ -462,6 +462,16 @@
     "deleteCardConfirm": "Bu sahne kartı zaman çizelgesinden silinsin mi?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Soruları karıştır",
+      "tooltip": "Her turdaki soruların sırasını karıştırır. Diğer ekranlar yerinde kalır.",
+      "success": "Sorular karıştırıldı",
+      "undo": "Geri al",
+      "minimum": "Aynı bölümde en az iki bağımsız soru gerekir.",
+      "unavailable": "Karıştırmadan önce yüklemeyi veya mevcut değişiklikleri incelemeyi tamamlayın.",
+      "protected": "Medya, hikâye akışı veya sabit tema sınırlarıyla bağlantılı sorular yerinde kalır.",
+      "moreActions": "Diğer soru işlemleri"
+    },
     "questionImport": {
       "library": "Soru kitaplığı",
       "excel": "Excel içe aktar",

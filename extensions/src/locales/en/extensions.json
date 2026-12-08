@@ -462,6 +462,16 @@
     "deleteCardConfirm": "Delete this scene card from the timeline?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Shuffle questions",
+      "tooltip": "Mixes questions within each round. Other screens stay in place.",
+      "success": "Questions shuffled",
+      "undo": "Undo",
+      "minimum": "At least two independent questions in the same section are needed.",
+      "unavailable": "Finish loading or reviewing the current changes before shuffling.",
+      "protected": "Questions linked to media, story sequences or fixed theme boundaries stay in place.",
+      "moreActions": "More question actions"
+    },
     "questionImport": {
       "library": "Question library",
       "excel": "Import Excel",

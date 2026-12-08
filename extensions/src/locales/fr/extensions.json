@@ -462,6 +462,16 @@
     "deleteCardConfirm": "Supprimer cette carte de scène de la chronologie ?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Mélanger les questions",
+      "tooltip": "Mélange les questions au sein de chaque manche. Les autres écrans restent en place.",
+      "success": "Questions mélangées",
+      "undo": "Annuler",
+      "minimum": "Au moins deux questions indépendantes dans la même section sont nécessaires.",
+      "unavailable": "Terminez le chargement ou la vérification des modifications en cours avant de mélanger les questions.",
+      "protected": "Les questions liées à des médias, à des séquences narratives ou à des limites de thème fixes restent en place.",
+      "moreActions": "Autres actions sur les questions"
+    },
     "questionImport": {
       "library": "Bibliothèque de questions",
       "excel": "Importer Excel",
