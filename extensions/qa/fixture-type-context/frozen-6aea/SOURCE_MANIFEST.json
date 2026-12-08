@@ -1,0 +1,824 @@
+{
+  "revision": "6aea3009f019180069131b42bc3530f964d6dec8",
+  "files": [
+    {
+      "path": "extensions/src/site/components/game-preview/contracts.ts",
+      "gitBlob": "3a9927908c29b0ebf6938fd9c78177472d3d06aa",
+      "originalSha256": "d098e3461c930bf374dce13473dfe46b803632d0d4e95d71663fac1e8fe50621",
+      "originalBytes": 6776,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/site/components/game-preview/contracts.ts",
+      "projectedSha256": "d098e3461c930bf374dce13473dfe46b803632d0d4e95d71663fac1e8fe50621",
+      "rewrites": [],
+      "reboundSha256": "d098e3461c930bf374dce13473dfe46b803632d0d4e95d71663fac1e8fe50621",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "gitBlob": "39d8b9ead8489a7d54baffed320d2eec1d152be3",
+      "originalSha256": "a629d84bbc007247e472bb74483bd097a98e298c571a0b72c9ddde0059731bfd",
+      "originalBytes": 28666,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-authoring-schema.ts",
+      "projectedSha256": "95b43db427e9ed4d57c0a7cc668c0f9c9d410e29a56189648f8e78032c741450",
+      "rewrites": [
+        {
+          "from": "@razzia/common/validators/quizz",
+          "to": "../../../packages/common/src/validators/quizz",
+          "target": "packages/common/src/validators/quizz.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions/choice",
+          "to": "../../../packages/common/src/validators/questions/choice",
+          "target": "packages/common/src/validators/questions/choice.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions/estimation",
+          "to": "../../../packages/common/src/validators/questions/estimation",
+          "target": "packages/common/src/validators/questions/estimation.ts"
+        },
+        {
+          "from": "@razzia/common/constants",
+          "to": "../../../packages/common/src/constants",
+          "target": "packages/common/src/constants.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions",
+          "to": "../../../packages/common/src/validators/questions/index",
+          "target": "packages/common/src/validators/questions/index.ts"
+        }
+      ],
+      "reboundSha256": "1c89b110862203b51e808c9d2407f570e007cf16cf22c3acd3c27956ec62a0ac",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/preview-schemas.ts",
+      "gitBlob": "5f77b572846057184c2dfc2a574cbed2e805f954",
+      "originalSha256": "311dcab53feb9024cb2989869aef1d99c973aec6e9a52ed66ec9ba21e0f5972f",
+      "originalBytes": 6214,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/preview-schemas.ts",
+      "projectedSha256": "311dcab53feb9024cb2989869aef1d99c973aec6e9a52ed66ec9ba21e0f5972f",
+      "rewrites": [],
+      "reboundSha256": "311dcab53feb9024cb2989869aef1d99c973aec6e9a52ed66ec9ba21e0f5972f",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-themes/selection.ts",
+      "gitBlob": "b6e5fd6f47c3c8176b8d161692d15661fa4ded2d",
+      "originalSha256": "dd04ef52bdc2c1e63decd8d47066f1ea79a64e470d21b500726c148f00fd5e1a",
+      "originalBytes": 8498,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-themes/selection.ts",
+      "projectedSha256": "dd04ef52bdc2c1e63decd8d47066f1ea79a64e470d21b500726c148f00fd5e1a",
+      "rewrites": [],
+      "reboundSha256": "dd04ef52bdc2c1e63decd8d47066f1ea79a64e470d21b500726c148f00fd5e1a",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/game-poster.ts",
+      "gitBlob": "6dbb03b079bf77e26485ea73c35c6cd99664a374",
+      "originalSha256": "af16d3356e62963b347dc751724d6b1eb0147812c8115be8a8cff9f3694debad",
+      "originalBytes": 802,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/game-poster.ts",
+      "projectedSha256": "af16d3356e62963b347dc751724d6b1eb0147812c8115be8a8cff9f3694debad",
+      "rewrites": [],
+      "reboundSha256": "af16d3356e62963b347dc751724d6b1eb0147812c8115be8a8cff9f3694debad",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/card-appearance.ts",
+      "gitBlob": "4c20455d9d746e645ec33ce5561f48666943f0f4",
+      "originalSha256": "31ff197454b248f811f475d21a3b998f014de4300e98189880c75b72a906391d",
+      "originalBytes": 21471,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/card-appearance.ts",
+      "projectedSha256": "31ff197454b248f811f475d21a3b998f014de4300e98189880c75b72a906391d",
+      "rewrites": [],
+      "reboundSha256": "31ff197454b248f811f475d21a3b998f014de4300e98189880c75b72a906391d",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/constants.ts",
+      "gitBlob": "35263fe9723d01b8bfa7f77f70715fd6095a6c81",
+      "originalSha256": "5d59e2c52cebf9d65e23293b56b664bbfe5991fdbb1d1257a571a34aa20f8d41",
+      "originalBytes": 2762,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/constants.ts",
+      "projectedSha256": "5d59e2c52cebf9d65e23293b56b664bbfe5991fdbb1d1257a571a34aa20f8d41",
+      "rewrites": [],
+      "reboundSha256": "5d59e2c52cebf9d65e23293b56b664bbfe5991fdbb1d1257a571a34aa20f8d41",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/media.ts",
+      "gitBlob": "6b28ab79030e5cdecba2efafcd4e236a86d7ebab",
+      "originalSha256": "844f8c793cbe60b024654b52acd428a660017560014f9a77f7ba76e434b93d90",
+      "originalBytes": 12708,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/media.ts",
+      "projectedSha256": "844f8c793cbe60b024654b52acd428a660017560014f9a77f7ba76e434b93d90",
+      "rewrites": [],
+      "reboundSha256": "844f8c793cbe60b024654b52acd428a660017560014f9a77f7ba76e434b93d90",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/studio-timeline-schema.ts",
+      "gitBlob": "70f18b54b7ec6178dff8d9e521991cfea55f2245",
+      "originalSha256": "503aa687d30fa81cdac4318f00de3ea1563945aa1436faf43469634da6fa5bec",
+      "originalBytes": 29009,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/studio-timeline-schema.ts",
+      "projectedSha256": "53880b743a55966a4f9d8a289a6a3d696780c046542304f049a40fb25bc2fbd1",
+      "rewrites": [],
+      "reboundSha256": "503aa687d30fa81cdac4318f00de3ea1563945aa1436faf43469634da6fa5bec",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/cinematic-overlays.ts",
+      "gitBlob": "8989c05d19818624f7899f7b67a55e0e2f10b976",
+      "originalSha256": "3799f40fd3fb9d5ca22bafdc3a71e93da4b144c6a60e3c6107497d5eab6e30a8",
+      "originalBytes": 10293,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/cinematic-overlays.ts",
+      "projectedSha256": "3799f40fd3fb9d5ca22bafdc3a71e93da4b144c6a60e3c6107497d5eab6e30a8",
+      "rewrites": [],
+      "reboundSha256": "3799f40fd3fb9d5ca22bafdc3a71e93da4b144c6a60e3c6107497d5eab6e30a8",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/quiz-extras.ts",
+      "gitBlob": "a0e99140cc601cef2be8bfabc599dc2e13db293f",
+      "originalSha256": "cf4ed001dc19fda7dc12d419173e10e1efc184e90e61c49cc1e745eb5939788c",
+      "originalBytes": 9374,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/quiz-extras.ts",
+      "projectedSha256": "cf4ed001dc19fda7dc12d419173e10e1efc184e90e61c49cc1e745eb5939788c",
+      "rewrites": [],
+      "reboundSha256": "cf4ed001dc19fda7dc12d419173e10e1efc184e90e61c49cc1e745eb5939788c",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/phone-roster.ts",
+      "gitBlob": "0310dada4a599dc6a769c4bead588c0ea6ad2b47",
+      "originalSha256": "d967c185ea82424480902fe11d747de3fb45e49614638dfc2e1ecd5aa8d54d27",
+      "originalBytes": 7457,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/phone-roster.ts",
+      "projectedSha256": "d967c185ea82424480902fe11d747de3fb45e49614638dfc2e1ecd5aa8d54d27",
+      "rewrites": [],
+      "reboundSha256": "d967c185ea82424480902fe11d747de3fb45e49614638dfc2e1ecd5aa8d54d27",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/validators/quizz.ts",
+      "gitBlob": "dad817ce92c6462f4f69bebe259258c79b573e1f",
+      "originalSha256": "344e9a302e67374ea8e4e94ac1161332c59b2a6e88cca0b9f2d9f6109d503e9b",
+      "originalBytes": 4486,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/validators/quizz.ts",
+      "projectedSha256": "94d0d3d7e14e6693050d7a3f0b9ff2eb57fd01b9ddcc31da00639ca42ccf094c",
+      "rewrites": [
+        {
+          "from": "@razzia/common/constants",
+          "to": "../constants",
+          "target": "packages/common/src/constants.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions",
+          "to": "./questions/index",
+          "target": "packages/common/src/validators/questions/index.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions/choice",
+          "to": "./questions/choice",
+          "target": "packages/common/src/validators/questions/choice.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions/estimation",
+          "to": "./questions/estimation",
+          "target": "packages/common/src/validators/questions/estimation.ts"
+        }
+      ],
+      "reboundSha256": "cd1d4649d473219c9415878ea926e705545f49c4d0ed996164f1d92eb17dc76a",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/validators/questions/choice.ts",
+      "gitBlob": "e45f122eb21890a8e2d1620652b1d62a063684a4",
+      "originalSha256": "eacaa560ef536901de065be4355365578a4131797f5679b00b8f5bd48af8127e",
+      "originalBytes": 788,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/validators/questions/choice.ts",
+      "projectedSha256": "836b7e6468c12103bdc2f12f82789b8b95bda442ddb9178a02fca7ea5b3e7d8e",
+      "rewrites": [
+        {
+          "from": "@razzia/common/constants",
+          "to": "../../constants",
+          "target": "packages/common/src/constants.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions",
+          "to": "./index",
+          "target": "packages/common/src/validators/questions/index.ts"
+        }
+      ],
+      "reboundSha256": "a5c3015fe53859cb850e6951ae0b6bf8095dbbb4266d008955ed39c95d710e77",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/validators/questions/estimation.ts",
+      "gitBlob": "f82d7707ca76addda290b41ee615b9374ad43c53",
+      "originalSha256": "0080ddfc62fdb7d4410b097b89d2c8b3534adcf6e4c31169ce13f40c7f5329d4",
+      "originalBytes": 1253,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/validators/questions/estimation.ts",
+      "projectedSha256": "c0808d4b7c50c62efb5a64d20f0aeac3686ffbb796b348d59e21f10f94deaca5",
+      "rewrites": [
+        {
+          "from": "@razzia/common/constants",
+          "to": "../../constants",
+          "target": "packages/common/src/constants.ts"
+        },
+        {
+          "from": "@razzia/common/questions/options",
+          "to": "../../questions/options",
+          "target": "packages/common/src/questions/options.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions",
+          "to": "./index",
+          "target": "packages/common/src/validators/questions/index.ts"
+        }
+      ],
+      "reboundSha256": "c0808d4b7c50c62efb5a64d20f0aeac3686ffbb796b348d59e21f10f94deaca5",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/constants.ts",
+      "gitBlob": "76d3e5be16bb6ae83a99c58d3af819e32ae762a1",
+      "originalSha256": "8724c674cc0c650d8791ae4f1bba4ac50746e61d59b99ef86a379e4753104159",
+      "originalBytes": 4876,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/constants.ts",
+      "projectedSha256": "ef6c48847610a5a1e4c6f85af17f15505c03926405e8e28c4bcdf3ee1d34af9b",
+      "rewrites": [
+        {
+          "from": "@razzia/common/types/game",
+          "to": "./types/game/index",
+          "target": "packages/common/src/types/game/index.ts"
+        }
+      ],
+      "reboundSha256": "ef6c48847610a5a1e4c6f85af17f15505c03926405e8e28c4bcdf3ee1d34af9b",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/validators/questions/index.ts",
+      "gitBlob": "6783ca2ffd94f3d47edcb8d05942761c8ded467b",
+      "originalSha256": "4ef73f27053887f2d29c884fec0a053f059a6934d13b86de0fae306859be44b9",
+      "originalBytes": 713,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/validators/questions/index.ts",
+      "projectedSha256": "1f036ad4fcc74731c91edbb2ddd1099f9e15466e7f99c216d1c398162942ad63",
+      "rewrites": [
+        {
+          "from": "@razzia/common/constants",
+          "to": "../../constants",
+          "target": "packages/common/src/constants.ts"
+        },
+        {
+          "from": "@razzia/common/types/game",
+          "to": "../../types/game/index",
+          "target": "packages/common/src/types/game/index.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions/choice",
+          "to": "./choice",
+          "target": "packages/common/src/validators/questions/choice.ts"
+        },
+        {
+          "from": "@razzia/common/validators/questions/estimation",
+          "to": "./estimation",
+          "target": "packages/common/src/validators/questions/estimation.ts"
+        }
+      ],
+      "reboundSha256": "1f036ad4fcc74731c91edbb2ddd1099f9e15466e7f99c216d1c398162942ad63",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/authored-question-values.ts",
+      "gitBlob": "c8780ed15db26f317ea9f153ae0ff3937d5015ce",
+      "originalSha256": "70bcce3238b23c53ae8f6f46f17e0f2c14a1dc6bce0fc368e89978f7439ec482",
+      "originalBytes": 758,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/authored-question-values.ts",
+      "projectedSha256": "70bcce3238b23c53ae8f6f46f17e0f2c14a1dc6bce0fc368e89978f7439ec482",
+      "rewrites": [],
+      "reboundSha256": "70bcce3238b23c53ae8f6f46f17e0f2c14a1dc6bce0fc368e89978f7439ec482",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/identity-rule.ts",
+      "gitBlob": "5a5349244246e8fe05629fe473ea647c136ff1d1",
+      "originalSha256": "dc442e6215c1d8f498d81fd27c4ad6a9b273b0c10c39a9d549fc252fde4585bd",
+      "originalBytes": 882,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/identity-rule.ts",
+      "projectedSha256": "dc442e6215c1d8f498d81fd27c4ad6a9b273b0c10c39a9d549fc252fde4585bd",
+      "rewrites": [],
+      "reboundSha256": "dc442e6215c1d8f498d81fd27c4ad6a9b273b0c10c39a9d549fc252fde4585bd",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/schemas.ts",
+      "gitBlob": "45f25331df22680ade7447610ea62bb0fd17747d",
+      "originalSha256": "cf947a00630b988681851c1798a15eb83d5a79e607e7cd9dcbbe04b2082ac033",
+      "originalBytes": 7335,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/schemas.ts",
+      "projectedSha256": "cf947a00630b988681851c1798a15eb83d5a79e607e7cd9dcbbe04b2082ac033",
+      "rewrites": [],
+      "reboundSha256": "cf947a00630b988681851c1798a15eb83d5a79e607e7cd9dcbbe04b2082ac033",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/primitives.ts",
+      "gitBlob": "8586198c55dc08d4e5f79dd751c1913108ad5fc9",
+      "originalSha256": "d8d5378c2be28778e766eb387b91b85cd109435f7c06e4cca8144ea6b723473f",
+      "originalBytes": 3843,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/primitives.ts",
+      "projectedSha256": "d8d5378c2be28778e766eb387b91b85cd109435f7c06e4cca8144ea6b723473f",
+      "rewrites": [],
+      "reboundSha256": "d8d5378c2be28778e766eb387b91b85cd109435f7c06e4cca8144ea6b723473f",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/background-treatment.ts",
+      "gitBlob": "a50f77b6e849297aa8d78625302857eac31ec3b3",
+      "originalSha256": "a984c67fff4a05bb995c7595a4c1137a2d28275f5c691c6fcc1e432bf7215ea5",
+      "originalBytes": 4501,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/background-treatment.ts",
+      "projectedSha256": "a984c67fff4a05bb995c7595a4c1137a2d28275f5c691c6fcc1e432bf7215ea5",
+      "rewrites": [],
+      "reboundSha256": "a984c67fff4a05bb995c7595a4c1137a2d28275f5c691c6fcc1e432bf7215ea5",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-themes/approved-theme-versions.ts",
+      "gitBlob": "d9127f5017b82f77e55599297d6dfa13320782fa",
+      "originalSha256": "fe42a423936cf7fa83781495db6a35dfe91b64264147d14ec4619b4a52165e35",
+      "originalBytes": 1086,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-themes/approved-theme-versions.ts",
+      "projectedSha256": "afb0ca8bae204dd0a82f07b518bfc2981c46f7de73c1c216cd0e34364895e9c0",
+      "rewrites": [],
+      "reboundSha256": "fe42a423936cf7fa83781495db6a35dfe91b64264147d14ec4619b4a52165e35",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/background-settings.ts",
+      "gitBlob": "2baa75a3abec14a59c7888dfc4f3aa839864f5e0",
+      "originalSha256": "afb4c76c94035d2f62cf4c296eab6f2bd1abef88bcceb86f806adb7bc456e045",
+      "originalBytes": 799,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/background-settings.ts",
+      "projectedSha256": "afb4c76c94035d2f62cf4c296eab6f2bd1abef88bcceb86f806adb7bc456e045",
+      "rewrites": [],
+      "reboundSha256": "afb4c76c94035d2f62cf4c296eab6f2bd1abef88bcceb86f806adb7bc456e045",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/sound-events.ts",
+      "gitBlob": "2d4b66026869a5dd5ef8c82213fa78bc5065fa7a",
+      "originalSha256": "aeed93bc8b5391ac3aae28691c7a4630bb36ebf33b975870a55827b29cdb337b",
+      "originalBytes": 1728,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/sound-events.ts",
+      "projectedSha256": "aeed93bc8b5391ac3aae28691c7a4630bb36ebf33b975870a55827b29cdb337b",
+      "rewrites": [],
+      "reboundSha256": "aeed93bc8b5391ac3aae28691c7a4630bb36ebf33b975870a55827b29cdb337b",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/lottie.ts",
+      "gitBlob": "6809d1c0ff0a5c90bf701c481b6a8064062a8751",
+      "originalSha256": "69b3c742384732717b1679dcc488d1c4e77d8a8dccb7dbbed502388af51fe69d",
+      "originalBytes": 43171,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/lottie.ts",
+      "projectedSha256": "69b3c742384732717b1679dcc488d1c4e77d8a8dccb7dbbed502388af51fe69d",
+      "rewrites": [],
+      "reboundSha256": "69b3c742384732717b1679dcc488d1c4e77d8a8dccb7dbbed502388af51fe69d",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-composition-pin.ts",
+      "gitBlob": "7d8c3b60519277541a87483dc94592ea2040dd03",
+      "originalSha256": "d05f884c5cd698e49ef80cd1e50f5a10b4acc33b51fb683c84628c7424d9e667",
+      "originalBytes": 5162,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/application-composition-pin.ts",
+      "projectedSha256": "d05f884c5cd698e49ef80cd1e50f5a10b4acc33b51fb683c84628c7424d9e667",
+      "rewrites": [],
+      "reboundSha256": "d05f884c5cd698e49ef80cd1e50f5a10b4acc33b51fb683c84628c7424d9e667",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/tadazz-appearance.ts",
+      "gitBlob": "773f2e6d8d0caa456ba0ee180f5555403960dd14",
+      "originalSha256": "c8aaefcbef832cb5e2bac5243d1015273898bf485da299bb1632134e6e3ba1a0",
+      "originalBytes": 3296,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/tadazz-appearance.ts",
+      "projectedSha256": "c8aaefcbef832cb5e2bac5243d1015273898bf485da299bb1632134e6e3ba1a0",
+      "rewrites": [],
+      "reboundSha256": "c8aaefcbef832cb5e2bac5243d1015273898bf485da299bb1632134e6e3ba1a0",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/platform-audio-defaults.ts",
+      "gitBlob": "fa8f70f79eefef61153b344fa0e39b29edf92dc4",
+      "originalSha256": "9d7e7eac27fd6623faa3c5a0086b48e991855d5d94a6b5ac32e41a20aefc46da",
+      "originalBytes": 4870,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/platform-audio-defaults.ts",
+      "projectedSha256": "9d7e7eac27fd6623faa3c5a0086b48e991855d5d94a6b5ac32e41a20aefc46da",
+      "rewrites": [],
+      "reboundSha256": "9d7e7eac27fd6623faa3c5a0086b48e991855d5d94a6b5ac32e41a20aefc46da",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/questions/options.ts",
+      "gitBlob": "b4f5460797f63f4d34446ccd636e27944c13cd9b",
+      "originalSha256": "5478f57ce25ca226751d46fb530fab9ccef5f109cbebf68b5a9a53063e25cede",
+      "originalBytes": 447,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/questions/options.ts",
+      "projectedSha256": "8e8897f23d57429af0a8d34f940762d9e5f7d5edde25900c910aac7cdfa87117",
+      "rewrites": [
+        {
+          "from": "@razzia/common/types/game",
+          "to": "../types/game/index",
+          "target": "packages/common/src/types/game/index.ts"
+        }
+      ],
+      "reboundSha256": "8e8897f23d57429af0a8d34f940762d9e5f7d5edde25900c910aac7cdfa87117",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "packages/common/src/types/game/index.ts",
+      "gitBlob": "4f948c39fbe4d3963b6d79ac9fe8636612c6e176",
+      "originalSha256": "063abfa0d969565b7531b87279a05bb3e62fb1030bbd5f8136454131e03664c1",
+      "originalBytes": 3127,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/packages/common/src/types/game/index.ts",
+      "projectedSha256": "fee1f4367713bfca3cb9593a16d68b3c97ad45b32d7ed86e862d48f4b92b9605",
+      "rewrites": [
+        {
+          "from": "@razzia/common/constants",
+          "to": "../../constants",
+          "target": "packages/common/src/constants.ts"
+        }
+      ],
+      "reboundSha256": "fee1f4367713bfca3cb9593a16d68b3c97ad45b32d7ed86e862d48f4b92b9605",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/packages/protocol.ts",
+      "gitBlob": "9573d4968aa1cd1f25762575cfde86457c072e6e",
+      "originalSha256": "5d82e0e455fa099d24a0c94517fd555545e71d2b3f5ca43fbcf34328656798ff",
+      "originalBytes": 7173,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/packages/protocol.ts",
+      "projectedSha256": "5d82e0e455fa099d24a0c94517fd555545e71d2b3f5ca43fbcf34328656798ff",
+      "rewrites": [],
+      "reboundSha256": "5d82e0e455fa099d24a0c94517fd555545e71d2b3f5ca43fbcf34328656798ff",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/platform-audio-assets.ts",
+      "gitBlob": "35e341464ca149ebd76b3f0f175f279382447dd1",
+      "originalSha256": "46abe931b60bcfd2973474a733421c545bddfa0dda61cfa5515057113cfcd326",
+      "originalBytes": 2334,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/platform-audio-assets.ts",
+      "projectedSha256": "46abe931b60bcfd2973474a733421c545bddfa0dda61cfa5515057113cfcd326",
+      "rewrites": [],
+      "reboundSha256": "46abe931b60bcfd2973474a733421c545bddfa0dda61cfa5515057113cfcd326",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/platform-audio-base.ts",
+      "gitBlob": "7e3392d5b1113b01162deef36ace0b9f716e652c",
+      "originalSha256": "ed1cf416eb4facbf5d52461d04cecfa4e7fe8696f96e0786dde2b4c4b2428342",
+      "originalBytes": 1766,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/platform-audio-base.ts",
+      "projectedSha256": "ed1cf416eb4facbf5d52461d04cecfa4e7fe8696f96e0786dde2b4c4b2428342",
+      "rewrites": [],
+      "reboundSha256": "ed1cf416eb4facbf5d52461d04cecfa4e7fe8696f96e0786dde2b4c4b2428342",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/sound-packs.ts",
+      "gitBlob": "ecc316cd253c43ecaeac000ebe011b1c685596a9",
+      "originalSha256": "8290a0e36db79b2b24aefc0c1314a2cc8dd6b13725890e4957b7d1ebbb9cc7cd",
+      "originalBytes": 7450,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/sound-packs.ts",
+      "projectedSha256": "8290a0e36db79b2b24aefc0c1314a2cc8dd6b13725890e4957b7d1ebbb9cc7cd",
+      "rewrites": [],
+      "reboundSha256": "8290a0e36db79b2b24aefc0c1314a2cc8dd6b13725890e4957b7d1ebbb9cc7cd",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/packages/manifest.ts",
+      "gitBlob": "8044096b6119aecd920fedf865c777b465a0143f",
+      "originalSha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019",
+      "originalBytes": 3956,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/packages/manifest.ts",
+      "projectedSha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019",
+      "rewrites": [],
+      "reboundSha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/packages/paths.ts",
+      "gitBlob": "4e8618d4fccdbbd547e63da20bbc4f0b0c8654e7",
+      "originalSha256": "6edd30a1b784db72be98cf760a557b1a55b6eda895e20e4fac25a984c6ab8508",
+      "originalBytes": 1981,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/packages/paths.ts",
+      "projectedSha256": "6edd30a1b784db72be98cf760a557b1a55b6eda895e20e4fac25a984c6ab8508",
+      "rewrites": [],
+      "reboundSha256": "6edd30a1b784db72be98cf760a557b1a55b6eda895e20e4fac25a984c6ab8508",
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/audio-playback-context.ts",
+      "gitBlob": "f2df380c387cea20109fff07e067dd468757f3c0",
+      "originalSha256": "1e90e3fdd830868e704243dea1b7fd67995e97b1fb07768faf7cababc5222a14",
+      "originalBytes": 742,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/audio-playback-context.ts",
+      "reboundSha256": "1e90e3fdd830868e704243dea1b7fd67995e97b1fb07768faf7cababc5222a14",
+      "projectedSha256": "1e90e3fdd830868e704243dea1b7fd67995e97b1fb07768faf7cababc5222a14",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-package-preview.ts",
+      "gitBlob": "87a69c488914de408057634ca8f1463606d5ba6f",
+      "originalSha256": "a8a0140a519ce597d87ccae9de57d2e0b31417d6db444bb227c335c4e167a724",
+      "originalBytes": 3901,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/application-package-preview.ts",
+      "reboundSha256": "a8a0140a519ce597d87ccae9de57d2e0b31417d6db444bb227c335c4e167a724",
+      "projectedSha256": "a8a0140a519ce597d87ccae9de57d2e0b31417d6db444bb227c335c4e167a724",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-schema.ts",
+      "gitBlob": "7137bcdd4d0654fd710948256d45fb8eb062aa2e",
+      "originalSha256": "a6b9ecffd104b28431c66f3aaa0e57053047cf24614ded6a36f17d693519547a",
+      "originalBytes": 1669,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/application-preview-schema.ts",
+      "reboundSha256": "a6b9ecffd104b28431c66f3aaa0e57053047cf24614ded6a36f17d693519547a",
+      "projectedSha256": "a6b9ecffd104b28431c66f3aaa0e57053047cf24614ded6a36f17d693519547a",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/composition-document.ts",
+      "gitBlob": "ecb99bd7066d9df01ad8062dfb058ae330538812",
+      "originalSha256": "bf40600a45fcfd97c75d5ed08cdfdd55c3166d9814f081dda6ecb36f70dba64b",
+      "originalBytes": 1926,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/composition-document.ts",
+      "reboundSha256": "bf40600a45fcfd97c75d5ed08cdfdd55c3166d9814f081dda6ecb36f70dba64b",
+      "projectedSha256": "bf40600a45fcfd97c75d5ed08cdfdd55c3166d9814f081dda6ecb36f70dba64b",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-library/digest.ts",
+      "gitBlob": "1816f1faa4baa3e1a339314eb455af4da00e59df",
+      "originalSha256": "ddc5b1dd694c604475920f576a52055f40956467aa98d365537f6cd2973aa42a",
+      "originalBytes": 3903,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-library/digest.ts",
+      "reboundSha256": "ddc5b1dd694c604475920f576a52055f40956467aa98d365537f6cd2973aa42a",
+      "projectedSha256": "ddc5b1dd694c604475920f576a52055f40956467aa98d365537f6cd2973aa42a",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-themes/definition.ts",
+      "gitBlob": "b75a6d6d114315a6af31b591f46cfa9672248364",
+      "originalSha256": "8b7548294f30a4e79feeca42c759676a852cfe5b6ed4e9c222c3b156be2b0d05",
+      "originalBytes": 15133,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-themes/definition.ts",
+      "reboundSha256": "8b7548294f30a4e79feeca42c759676a852cfe5b6ed4e9c222c3b156be2b0d05",
+      "projectedSha256": "8b7548294f30a4e79feeca42c759676a852cfe5b6ed4e9c222c3b156be2b0d05",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    },
+    {
+      "path": "extensions/src/core/show-themes/original-theme-families.ts",
+      "gitBlob": "9ff693aaabf54a03675164d63533070d2a46cfeb",
+      "originalSha256": "b160a06f36a4fe95c5b8d6db80a8b0dc0d574c9ba3ed537e9d1a2e51bc31faae",
+      "originalBytes": 12552,
+      "projectedPath": "extensions/qa/fixture-type-context/frozen-6aea/source/extensions/src/core/show-themes/original-theme-families.ts",
+      "reboundSha256": "b160a06f36a4fe95c5b8d6db80a8b0dc0d574c9ba3ed537e9d1a2e51bc31faae",
+      "projectedSha256": "b160a06f36a4fe95c5b8d6db80a8b0dc0d574c9ba3ed537e9d1a2e51bc31faae",
+      "rewrites": [],
+      "projectionStatus": "MECHANICAL_SOURCE_PRESERVATION_PASS"
+    }
+  ],
+  "externalModules": ["uuid", "zod"],
+  "packageImportRewrites": [
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "from": "@razzia/common/validators/quizz",
+      "to": "../../../packages/common/src/validators/quizz",
+      "target": "packages/common/src/validators/quizz.ts"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "from": "@razzia/common/validators/questions/choice",
+      "to": "../../../packages/common/src/validators/questions/choice",
+      "target": "packages/common/src/validators/questions/choice.ts"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "from": "@razzia/common/validators/questions/estimation",
+      "to": "../../../packages/common/src/validators/questions/estimation",
+      "target": "packages/common/src/validators/questions/estimation.ts"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "from": "@razzia/common/constants",
+      "to": "../../../packages/common/src/constants",
+      "target": "packages/common/src/constants.ts"
+    },
+    {
+      "path": "extensions/src/core/show-authoring-schema.ts",
+      "from": "@razzia/common/validators/questions",
+      "to": "../../../packages/common/src/validators/questions/index",
+      "target": "packages/common/src/validators/questions/index.ts"
+    },
+    {
+      "path": "packages/common/src/validators/quizz.ts",
+      "from": "@razzia/common/constants",
+      "to": "../constants",
+      "target": "packages/common/src/constants.ts"
+    },
+    {
+      "path": "packages/common/src/validators/quizz.ts",
+      "from": "@razzia/common/validators/questions",
+      "to": "./questions/index",
+      "target": "packages/common/src/validators/questions/index.ts"
+    },
+    {
+      "path": "packages/common/src/validators/quizz.ts",
+      "from": "@razzia/common/validators/questions/choice",
+      "to": "./questions/choice",
+      "target": "packages/common/src/validators/questions/choice.ts"
+    },
+    {
+      "path": "packages/common/src/validators/quizz.ts",
+      "from": "@razzia/common/validators/questions/estimation",
+      "to": "./questions/estimation",
+      "target": "packages/common/src/validators/questions/estimation.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/choice.ts",
+      "from": "@razzia/common/constants",
+      "to": "../../constants",
+      "target": "packages/common/src/constants.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/choice.ts",
+      "from": "@razzia/common/validators/questions",
+      "to": "./index",
+      "target": "packages/common/src/validators/questions/index.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/estimation.ts",
+      "from": "@razzia/common/constants",
+      "to": "../../constants",
+      "target": "packages/common/src/constants.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/estimation.ts",
+      "from": "@razzia/common/questions/options",
+      "to": "../../questions/options",
+      "target": "packages/common/src/questions/options.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/estimation.ts",
+      "from": "@razzia/common/validators/questions",
+      "to": "./index",
+      "target": "packages/common/src/validators/questions/index.ts"
+    },
+    {
+      "path": "packages/common/src/constants.ts",
+      "from": "@razzia/common/types/game",
+      "to": "./types/game/index",
+      "target": "packages/common/src/types/game/index.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/index.ts",
+      "from": "@razzia/common/constants",
+      "to": "../../constants",
+      "target": "packages/common/src/constants.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/index.ts",
+      "from": "@razzia/common/types/game",
+      "to": "../../types/game/index",
+      "target": "packages/common/src/types/game/index.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/index.ts",
+      "from": "@razzia/common/validators/questions/choice",
+      "to": "./choice",
+      "target": "packages/common/src/validators/questions/choice.ts"
+    },
+    {
+      "path": "packages/common/src/validators/questions/index.ts",
+      "from": "@razzia/common/validators/questions/estimation",
+      "to": "./estimation",
+      "target": "packages/common/src/validators/questions/estimation.ts"
+    },
+    {
+      "path": "packages/common/src/questions/options.ts",
+      "from": "@razzia/common/types/game",
+      "to": "../types/game/index",
+      "target": "packages/common/src/types/game/index.ts"
+    },
+    {
+      "path": "packages/common/src/types/game/index.ts",
+      "from": "@razzia/common/constants",
+      "to": "../../constants",
+      "target": "packages/common/src/constants.ts"
+    }
+  ],
+  "providerSource": {
+    "path": "extensions/src/site/components/game-preview/public-provider.ts",
+    "blob": "fe658ba41d235b8153a88c32c382146dce1de241",
+    "sha256": "12fb1af80466949903b39ac84dad737e912b88bc31efd95305f48f87c2973e25"
+  },
+  "publicSource": {
+    "path": "extensions/src/server/api/public-preview-source.ts",
+    "blob": "46dd38d01a6ad997e419f7e4f4bd207d6627086f",
+    "sha256": "522089bec4f1cce3fb07edd1df32930902b943dd70e20f9c127b45d113c9dff3"
+  },
+  "applicationInput": {
+    "blob": "3e184f8eca9666e00e30c87cc1a776cef17fbee4",
+    "sha256": "397c13dab44db1b8ff0893a26dcd62c54285914c426dd073723f1abb631d17e5"
+  },
+  "limits": [
+    "Compiler-only historical contract; no frozen browser acceptance is inferred.",
+    "All four immutable consumers and both frozen servers are unchanged.",
+    "No frozen import resolves against current Root first-party source."
+  ],
+  "externalTypeContracts": {
+    "frozenMetadata": {
+      "extensions/package.json": {
+        "blob": "abc7422b0b19639cadf47cf6fa174b8a7d6c3ba6",
+        "bytes": 4012,
+        "sha256": "4fa3ecd8b8ab5f26d98c13f3d122253017524f7da04cff4d3016679f059f57be"
+      },
+      "packages/common/package.json": {
+        "blob": "cd43760c7ff5cfd2b1f004f96c2dbed34db54c67",
+        "bytes": 215,
+        "sha256": "8573c6e7985cad2d3ff9292588be16fcafa474ee144fd1fa27280b122cd45c53"
+      },
+      "pnpm-lock.yaml": {
+        "blob": "7c3006990952ec9fc305420680b5e6ded2571efb",
+        "bytes": 239052,
+        "sha256": "80be0b7a8e3c7c631cde064a0bd264e51bd2285542cd99a3399168eeb3fbdfa0"
+      },
+      "pnpm-workspace.yaml": {
+        "blob": "83767511b81966538c73f4721d45d6a080e35f0c",
+        "bytes": 407,
+        "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a"
+      }
+    },
+    "catalogSpecifiers": {
+      "zod": "^4.6.6",
+      "uuid": "^14.0.3"
+    },
+    "lockedVersions": {
+      "zod": "4.6.6",
+      "uuid": "14.0.3"
+    },
+    "installedPackages": {
+      "zod": {
+        "version": "4.6.6",
+        "packageSha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a",
+        "typeEntries": [
+          {
+            "path": "index.d.ts",
+            "bytes": 117,
+            "sha256": "f5423b4744d531c196d50ed45adca0cf5eb007b2b04b2996a2a974cae653326e"
+          },
+          {
+            "path": "index.d.cts",
+            "bytes": 119,
+            "sha256": "31506fd6e72c0d09e082b2f0b3741e6bbe90670361c9560ef998bdb1e56edc3e"
+          }
+        ]
+      },
+      "uuid": {
+        "version": "14.0.3",
+        "packageSha256": "da6bb61e393eb364b83daab9e897e88acbf4c32e7d1d2af20597cbeff866b429",
+        "typeEntries": [
+          {
+            "path": "dist/index.d.ts",
+            "bytes": 669,
+            "sha256": "1de82ba3718b2b3bc5333c5bc35da5cfc46d1b654edc012de46bbce48126fcce"
+          }
+        ]
+      }
+    },
+    "evidenceSha256": "520875d67319939031e6bad704e7f65f0d603a54718e39431bf1eb4911afb7f4",
+    "inclusionStatus": "Actual compiler listFiles qualification pending"
+  },
+  "mechanicalProjection": {
+    "status": "MECHANICAL_SOURCE_PRESERVATION_PASS",
+    "originalFiles": 44,
+    "dependencyLiteralRebindings": 21,
+    "explicitSingleReturnBraces": 2,
+    "explicitPaddingSites": 4,
+    "originalFormatterPending": false,
+    "semanticProofRequired": true,
+    "originalSourceBytesPreservedByGitBlobs": true,
+    "noLintIgnoresOrCompilerExclusions": true
+  }
+}
