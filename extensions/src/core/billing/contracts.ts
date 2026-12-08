@@ -125,6 +125,10 @@ export interface EventLicence {
   sourceQuizId: string | null
   participants: number
   expiresAt: number
+  /** Present for licences sold under the unique-participant policy. */
+  uniqueParticipantsUsed?: number
+  practiceParticipantsUsed?: number
+  practiceParticipantLimit?: number
   status: "active" | "unassigned" | "expired" | "revoked"
 }
 

@@ -138,6 +138,7 @@ class Game {
   readonly contentOwnerId: string
   readonly managedClientId?: string
   readonly sourceQuizId?: string
+  readonly billingMode: "live" | "practice"
   private readonly activityCreatedAt = Date.now()
   private activityStartedAt: number | null = null
   private activityEndedAt: number | null = null
@@ -163,7 +164,9 @@ class Game {
       managedClientId: string
       sourceQuizId: string
     },
+    billingMode: "live" | "practice" = "live",
   ) {
+    this.billingMode = billingMode
     this.io = io
     this.quizz = quizz
     this.contentOwnerId = delegation?.contentOwnerId ?? managerClientId
@@ -235,7 +238,12 @@ class Game {
       runtimeExtras,
       quizz.subject,
     )
-    reserveBilledGame(this.contentOwnerId, this.gameId, this.sourceQuizId)
+    reserveBilledGame(
+      this.contentOwnerId,
+      this.gameId,
+      this.sourceQuizId,
+      this.billingMode,
+    )
     const isCreatingWorlds = isCreatingWorldsProgram(sidecar)
     this.isCreatingWorldsShow = isCreatingWorlds
     this.hasMixedThemes = Boolean(
@@ -339,6 +347,11 @@ class Game {
         this.broadcastHostPresence()
       },
       onResultsReady: (result) => {
+        // A practice run is never an official customer result.
+        if (this.billingMode === "practice") {
+          return true
+        }
+
         const savedResult = quizzId ? { ...result, quizId: quizzId } : result
 
         return accountsEnabled()
@@ -392,13 +405,15 @@ class Game {
       locked: () => this._locked,
       session: () => this.extensionSession,
       coordinator: () => this.showCoordinator,
-      admitPhone: (identity, callId, join) =>
+      // oxlint-disable-next-line eslint/max-params -- Native phone admission port.
+      admitPhone: (identity, callId, join, licenceIdentity) =>
         admitBilledPhone(
           this.contentOwnerId,
           this.gameId,
           identity,
           callId,
           join,
+          licenceIdentity,
         ),
       finishPhone: (callId) => finishBilledPhone(this.gameId, callId),
       notifyPlayerUpdated: (previous, player, timedOut) =>
@@ -417,7 +432,7 @@ class Game {
             roomId: this.gameId,
             quizId: this.sourceQuizId ?? null,
             actorClass: this.activitySnapshot.actorClass,
-            mode: "live",
+            mode: this.billingMode === "practice" ? "preview" : "live",
           },
           event,
         )
@@ -582,7 +597,7 @@ class Game {
       roomId: this.gameId,
       quizId: this.sourceQuizId ?? this.quizId ?? null,
       actorClass: snapshot.actorClass,
-      mode: "live",
+      mode: this.billingMode === "practice" ? "preview" : "live",
       outcome: input.outcome ?? "success",
       metadata: {
         participantCount: snapshot.participantCount,
@@ -843,6 +858,9 @@ class Game {
         this.round.getAnsweredPlayerIds(),
       ),
       allowUnregisteredPlayers: this.allowUnregisteredPlayers,
+      ...(this.billingMode === "practice"
+        ? { billingMode: "practice" as const }
+        : {}),
     }
   }
 
@@ -1095,6 +1113,21 @@ class Game {
           return "errors:game.playerAlreadyConnected"
         }
 
+        // Roster names and IDs are host-editable. Count the signed browser
+        // principal on a new-device rebind before any player mutation.
+        const admission = admitBilledParticipant(
+          this.contentOwnerId,
+          this.gameId,
+          `roster:${rosterEntry.rosterPlayerId}`,
+          () => null,
+          `client:${clientId}`,
+          true,
+        )
+
+        if (admission) {
+          return admission
+        }
+
         const oldClientId = existingPlayer.clientId
         const oldSocketId = existingPlayer.id
         const replacesConnection =
@@ -1212,6 +1245,7 @@ class Game {
       this.gameId,
       billingIdentity,
       () => this.playerManager.join(socket, finalUsername),
+      `client:${clientId}`,
     )
 
     if (error) {
