@@ -1,6 +1,6 @@
 /* oxlint-disable eslint/max-params -- Capabilities explicitly bind authority, principal, upload and domain-separated signing secret. */
 /* oxlint-disable typescript/no-non-null-assertion -- A cache key is evicted only after the nonempty size guard. */
-import { createHmac, timingSafeEqual } from "node:crypto"
+import { createHmac, timingSafeEqual, randomBytes } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { packageSha } from "./archive"
@@ -135,13 +135,14 @@ export function readRuntimeAccess(
 }
 
 export function sandboxDocument(js: string, css: string, parentOrigin: string) {
+  const styleNonce = randomBytes(18).toString("base64url")
   const scriptHash = `sha256-${Buffer.from(packageSha(js), "hex").toString("base64")}`
   const styleHash = `sha256-${Buffer.from(packageSha(css), "hex").toString("base64")}`
-  const csp = `default-src 'none'; script-src '${scriptHash}'; style-src '${styleHash}'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${parentOrigin}; sandbox allow-scripts`
+  const csp = `default-src 'none'; script-src '${scriptHash}'; style-src '${styleHash}' 'nonce-${styleNonce}'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors ${parentOrigin}; sandbox allow-scripts`
 
   // Esbuild output uses escaped <; style closing tags are rejected by the builder.
   return {
     csp,
-    html: `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`,
+    html: `<!doctype html><html><head><meta charset="utf-8"><meta name="tadazz-style-nonce" content="${styleNonce}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`,
   }
 }
