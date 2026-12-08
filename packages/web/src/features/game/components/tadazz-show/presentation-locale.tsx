@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from "react"
 import { I18nextProvider, useTranslation } from "react-i18next"
+import { normalizePresentationLocale } from "@razzia/extensions/core"
 
 /** The game language owns both translations and browser writing direction. */
 export function PresentationLocale({
@@ -7,16 +8,10 @@ export function PresentationLocale({
   children,
 }: {
   locale?: unknown
-  children: ReactNode
+  children?: ReactNode
 }) {
   const { i18n } = useTranslation()
-  const locale =
-    typeof requestedLocale === "string" &&
-    ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"].includes(
-      requestedLocale,
-    )
-      ? requestedLocale
-      : undefined
+  const locale = normalizePresentationLocale(requestedLocale)
   const presentationI18n = useMemo(
     () =>
       locale ? i18n.cloneInstance({ lng: locale, initAsync: false }) : i18n,

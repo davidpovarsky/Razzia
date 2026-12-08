@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { PRESENTATION_LOCALES } from "./presentation-language"
 import { gamePosterUrlSchema } from "./game-poster"
 import { applicationCompositionPinSchema } from "./show-library/application-composition-pin"
 import {
@@ -698,9 +699,7 @@ export interface ActiveSceneData {
 
 export const studioDefaultsSchema = z.strictObject({
   /** The show's language is independent of the editor/account language. */
-  presentationLocale: z
-    .enum(["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"])
-    .optional(),
+  presentationLocale: z.enum(PRESENTATION_LOCALES).optional(),
   /** Public lobby presentation is an explicit per-show choice. */
   lobby: lobbyPresentationSchema
     .extend({

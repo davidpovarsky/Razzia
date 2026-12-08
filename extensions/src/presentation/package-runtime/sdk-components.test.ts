@@ -19,6 +19,7 @@ import {
   RoomJoin,
   ThemeElement,
   ThemeStage,
+  ThemeRuntimeBoundary,
   Timer,
   normalizedMediaRect,
   themeTokenStyle,
@@ -97,6 +98,43 @@ describe("theme SDK public presentation components", () => {
     expect(html).toContain("&lt;question&gt;")
     expect(html).toContain("&lt;answer&gt;")
     expect(html).toContain(image)
+  })
+  it.each(["he", "he-IL", "HE_il", "iw-IL"])(
+    "inherits Hebrew direction even without ThemeStage (%s)",
+    (locale) => {
+      const html = render(
+        createElement(
+          ThemeRuntimeBoundary,
+          null,
+          createElement("section", { "data-custom-theme": "" }, "עברית"),
+        ),
+        { locale },
+      )
+      expect(html).toContain('lang="he"')
+      expect(html).toContain('dir="rtl"')
+      expect(html).toContain('data-custom-theme=""')
+      expect(themeControlLabels(locale).estimate).toBe("התשובה שלכם")
+      const fill = render(createElement(ResultFill, { answerId: "red" }), {
+        locale,
+        phase: "results",
+        revealStage: "audience",
+        answers: [{ id: "red", label: "A", percent: 40 }],
+      })
+      expect(fill).toContain("inset(0 0 0 60%)")
+    },
+  )
+  it("uses LTR for English without ThemeStage and keeps the answer ID", () => {
+    const html = render(
+      createElement(
+        ThemeRuntimeBoundary,
+        null,
+        createElement(AnswerCard, { answerId: "red" }),
+      ),
+      { locale: "en-GB" },
+    )
+    expect(html).toContain('lang="en"')
+    expect(html).toContain('dir="ltr"')
+    expect(html).toContain('data-studio-element="answer:0"')
   })
   it("does not expose correctness before the host reveal milestone", () => {
     for (const revealStage of ["pending", "audience"] as const) {

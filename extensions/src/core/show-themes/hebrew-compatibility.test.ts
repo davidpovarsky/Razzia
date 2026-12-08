@@ -10,6 +10,15 @@ describe("Hebrew theme metadata compatibility", () => {
     ).toBe("Razzia המקורי")
   })
 
+  it.each(["HE", "he_IL", "iw", "iw-IL"])(
+    "resolves the shared Hebrew locale alias %s",
+    (locale) => {
+      const parsed = showThemeDefinitionSchema.parse(manifest)
+      expect(
+        showThemeText(parsed, parsed.nameKey, locale, () => "missing"),
+      ).toBe("Razzia המקורי")
+    },
+  )
   it("keeps an existing eight-locale manifest valid and preserves its fallback", () => {
     const legacy: Record<string, unknown> = structuredClone(
       manifest.localizations,

@@ -6,9 +6,12 @@ export * from "./platform-audio-defaults"
 
 export * from "./show-themes/index"
 
+export * from "./presentation-language"
+
 export * from "./bundle"
 
 export * from "./card-appearance"
+
 export * from "./answer-entrances"
 
 export * from "./background-treatment"
