@@ -6,7 +6,7 @@ import { readRuntimeArtifact } from "./runtime-artifact"
 
 export interface ApplicationPreviewMount {
   update(frame: ApplicationPreviewFrame): Promise<void>
-  mediaElement(): HTMLMediaElement | null
+  mediaElement(foreground?: boolean): HTMLMediaElement | null
   dispose(): void
 }
 
