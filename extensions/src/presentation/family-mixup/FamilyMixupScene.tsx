@@ -37,6 +37,7 @@ import { GoldTrophy } from "../tadazz-show/GoldTrophy"
 import interimArtwork from "./family-interim-assets.json" with { type: "json" }
 import { familyLeaderboardPages } from "./leaderboard-reveal"
 import { FamilyRoundStars } from "./FamilyRoundStars"
+import "./family-winner-celebration.css"
 
 const pad = (value: number) => String(Math.max(0, value)).padStart(2, "0")
 const questions = new Set<TadazzV4Scene>([
@@ -811,6 +812,12 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
     "#f59338",
     "#e9b5f3",
   ]
+  const stars = [
+    { left: 4, top: 12, size: 280, delay: 150, duration: 6200, tilt: -8 },
+    { left: 18, top: 66, size: 210, delay: 450, duration: 7100, tilt: 7 },
+    { left: 68, top: 7, size: 230, delay: 800, duration: 6800, tilt: -6 },
+    { left: 81, top: 66, size: 250, delay: 1100, duration: 7600, tilt: 9 },
+  ]
 
   return (
     <>
@@ -842,6 +849,26 @@ function FamilyWinnerCelebration({ paused }: { paused: boolean }) {
             }
           />
         ))}
+        {stars.map(({ left, top, size, delay, duration, tilt }) => (
+          <div
+            key={`${left}:${top}`}
+            className="fm-winner-stars"
+            data-winner-star-art="faceted-svg"
+            style={
+              {
+                left: `${left}%`,
+                top: `${top}%`,
+                width: size,
+                height: size,
+                "--fm-winner-star-delay": `${delay}ms`,
+                "--fm-winner-star-duration": `${duration}ms`,
+                "--fm-winner-star-tilt": `${tilt}deg`,
+              } as CSSProperties
+            }
+          >
+            <FamilyRoundStars />
+          </div>
+        ))}
         {Array.from({ length: 72 }, (_, index) => (
           <i
             key={index}
@@ -871,6 +898,7 @@ export function FamilyMixupWinner({
   title,
   subtitle,
   points,
+  scoreText,
   winnerLabel = "WINNER!",
   thanksLabel,
   paused = false,
@@ -880,6 +908,7 @@ export function FamilyMixupWinner({
   title: string
   subtitle?: string
   points?: string
+  scoreText?: string
   winnerLabel?: string
   thanksLabel: string
   paused?: boolean
@@ -890,14 +919,20 @@ export function FamilyMixupWinner({
   const normalizeTitle = (value: string) =>
     value.trim().replace(/\s+/g, " ").toLowerCase()
   const headline = name || thanksLabel
-  const repeatsHeading = [showTitle || demoTitle, brandTitle, headline].some(
-    (candidate) => normalizeTitle(candidate) === normalizeTitle(title),
-  )
+  const repeatsHeading = [
+    showTitle || demoTitle,
+    brandTitle,
+    headline,
+    winnerLabel,
+  ].some((candidate) => normalizeTitle(candidate) === normalizeTitle(title))
 
   return (
     <FamilyFrame
       slot="closing"
-      className="fm-champion fm-feature-winner fm-calm"
+      className={[
+        "fm-champion fm-feature-winner fm-calm",
+        name ? "fm-winner-active" : "",
+      ].join(" ")}
     >
       <section className="fm-event-copy" data-winner-paused={paused}>
         {name && title && !repeatsHeading && (
@@ -926,8 +961,12 @@ export function FamilyMixupWinner({
           </h1>
           {score !== undefined && (
             <div className="fm-champion-score">
-              {score.toLocaleString()}
-              <small>{points || "POINTS"}</small>
+              {scoreText ?? (
+                <>
+                  {score.toLocaleString()}
+                  <small>{points || "POINTS"}</small>
+                </>
+              )}
             </div>
           )}
         </div>

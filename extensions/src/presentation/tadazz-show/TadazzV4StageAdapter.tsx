@@ -974,6 +974,8 @@ export const TadazzV4StageAdapter = forwardRef<
               }
               subtitle={screenText.subtitle}
               thanksLabel={stageLabels.finaleNoWinner}
+              winnerLabel={stageLabels.champion}
+              scoreText={winner ? stageLabels.points(winner.score) : undefined}
               paused={
                 screenMode !== "win" ||
                 reducedMotion ||
