@@ -28,7 +28,7 @@ import type {
   PreviewSource,
 } from "./contracts"
 import { isSeekableMediaTime } from "./timeline-input"
-import { demoPlaybackDuration } from "./demo-playback"
+import { demoPlaybackDuration, foregroundPlaybackPolicy } from "./demo-playback"
 import { retryPreviewValidation } from "./preview-validation"
 import { PLATFORM_OPENING_VIDEO_DURATION_MS } from "../../../core/platform-opening"
 import type {
@@ -181,6 +181,47 @@ export function createApplicationPreviewSession(options: {
       ? options.sequenceAppearances[compositionSelectionKey(pin)]
       : undefined
   }
+  // Explicit foreground clips own their playback position. Never let a wall
+  // clock or an unrelated theme video seek them past buffered content.
+  const foregroundPolicy = () =>
+    stagePhase
+      ? null
+      : foregroundPlaybackPolicy(
+          show.cards[chapters[chapterIndex].cardIndex],
+          options.source,
+          options.fullPlayback,
+        )
+  const activeMedia = () =>
+    native?.mediaElement(Boolean(foregroundPolicy())) ?? null
+  const playbackDuration = () => {
+    const policy = foregroundPolicy()
+    if (policy) return policy.durationMs
+    return demoPlaybackDuration(
+      options.source,
+      chapters[chapterIndex],
+      Boolean(activeMedia()),
+      options.fullPlayback,
+    )
+  }
+  let lastMediaProgressAt = performance.now()
+  let lastMediaPosition = 0
+  const resetMediaProgress = () => {
+    lastMediaProgressAt = performance.now()
+    lastMediaPosition = 0
+  }
+  const syncForegroundClock = (media: HTMLMediaElement | null) => {
+    const position =
+      media && Number.isFinite(media.currentTime)
+        ? Math.max(0, media.currentTime)
+        : lastMediaPosition
+    if (Math.abs(position - lastMediaPosition) > 0.001) {
+      lastMediaProgressAt = performance.now()
+      lastMediaPosition = position
+    }
+    const wasPaused = clock.snapshot().paused
+    clock.seek(Math.min(86_400_000, position * 1000))
+    if (!wasPaused) clock.play()
+  }
   const frame = (): ApplicationPreviewFrame => ({
     show,
     scopeIds: options.scopeIds ?? {},
@@ -210,7 +251,7 @@ export function createApplicationPreviewSession(options: {
     }
 
     await native?.update(nextFrame)
-    const media = native?.mediaElement() ?? null
+    const media = activeMedia()
 
     if (media === watchedMedia || disposed) {
       return
@@ -237,6 +278,7 @@ export function createApplicationPreviewSession(options: {
     mediaRevealed = false
     audioAudition = undefined
     clock.replay()
+    resetMediaProgress()
     const chapter = chapters[chapterIndex]
 
     const duration = demoPlaybackDuration(
@@ -252,7 +294,11 @@ export function createApplicationPreviewSession(options: {
 
     // A previous scene's late tick cannot consume a new question's reading
     // interval. Carry remains authoritative for voting and all other phases.
-    if (carryMs > 0 && chapter.phase !== "question") {
+    if (
+      carryMs > 0 &&
+      chapter.phase !== "question" &&
+      !foregroundPolicy()?.followsMedia
+    ) {
       clock.seek(carryMs)
     }
   }
@@ -262,6 +308,9 @@ export function createApplicationPreviewSession(options: {
     }
 
     clear()
+    if (foregroundPolicy()?.followsMedia && !clock.snapshot().paused) {
+      syncForegroundClock(activeMedia())
+    }
     clock.pause()
   }
   const playAfterQuestionPresentation = async (
@@ -285,6 +334,7 @@ export function createApplicationPreviewSession(options: {
       return false
     }
 
+    lastMediaProgressAt = performance.now()
     clock.play()
 
     return true
@@ -308,16 +358,32 @@ export function createApplicationPreviewSession(options: {
     }
 
     const chapter = chapters[chapterIndex]
+    const policy = foregroundPolicy()
+    const media = activeMedia()
+    if (policy?.followsMedia) {
+      syncForegroundClock(media)
+      if (media?.ended && !policy.advanceOnEnd) {
+        // Hold the actual last frame. Repeated play() on an ended cinematic
+        // video would otherwise restart it while the presenter is waiting.
+        stop()
+        await render()
+        if (!disposed && ticket === generation) emit()
+        return
+      }
+      // An unavailable/blocked clip is an explicit playback failure, not a
+      // successful advance. Bound lack of progress, never total clip length.
+      if (
+        !media?.ended &&
+        (media?.error || performance.now() - lastMediaProgressAt >= 30_000)
+      ) {
+        throw new Error("Preview foreground media unavailable")
+      }
+    }
     const { elapsedMs } = clock.snapshot()
-    const media = native?.mediaElement()
-    const mediaEnded =
-      chapter.duration.kind === "unknown" && media?.ended && !media.loop
-    const elapsedDuration = demoPlaybackDuration(
-      options.source,
-      chapter,
-      Boolean(media),
-      options.fullPlayback,
-    )
+    const mediaEnded = policy
+      ? policy.advanceOnEnd && media?.ended && !media.loop
+      : chapter.duration.kind === "unknown" && media?.ended && !media.loop
+    const elapsedDuration = playbackDuration()
 
     if (
       !stagePhase &&
@@ -386,12 +452,7 @@ export function createApplicationPreviewSession(options: {
     if (disposed || clock.snapshot().paused) {
       return
     }
-    const duration = demoPlaybackDuration(
-      options.source,
-      chapters[chapterIndex],
-      Boolean(native?.mediaElement()),
-      options.fullPlayback,
-    )
+    const duration = playbackDuration()
     const remaining =
       !stagePhase && duration !== null
         ? Math.max(0, duration - clock.snapshot().elapsedMs)
@@ -438,7 +499,7 @@ export function createApplicationPreviewSession(options: {
     }
   }
   const measured = () => {
-    const element = native?.mediaElement()
+    const element = activeMedia()
 
     if (
       !element ||
@@ -660,7 +721,7 @@ export function createApplicationPreviewSession(options: {
         return
       }
 
-      const element = native?.mediaElement()
+      const element = activeMedia()
 
       if (!element || !isSeekableMediaTime(measured(), seconds)) {
         throw new Error("Media seek unavailable")
