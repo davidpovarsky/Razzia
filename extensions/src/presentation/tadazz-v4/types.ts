@@ -268,6 +268,12 @@ export interface TadazzV4LivePlayback {
   /** Connection identity, separate from the semantic result/replay identity. */
   transportKey?: string
   countdownRemainingMs?: number
+  /** Absolute server deadlines are unusable until this connection is calibrated. */
+  countdownClockPending?: boolean
+  /** A cold pending clock may show only a server-supplied remaining-time seed. */
+  countdownSeedRemainingMs?: number
+  /** Matching server opening metadata admits a monotonic seed before calibration. */
+  countdownSeedOpeningKnown?: boolean
   /** Elapsed results time from the server, frozen while paused. */
   resultElapsedMs?: number
   /** Sample the same authority when a queued native results scene commits. */

@@ -99,12 +99,17 @@ function all<T extends Element = HTMLElement>(
 
 export class TadazzV4Motion {
   private active: Animation[] = []
+  private pausedAnimations = new Set<Animation>()
   private enteredAnswerCards = new Set<HTMLElement>()
   private tickerFrames: number[] = []
   private finalizers: Array<() => void> = []
   private token = 0
   private scene: TadazzV4Scene = "question"
   private countdownSweep: Animation | null = null
+  private countdownFrame: number | null = null
+  private countdownAwaitingCalibration = false
+  private countdownCalibrationSeedMs: number | undefined = undefined
+  private countdownCalibrationUsesSeedClock = false
   private resultSweep: Animation | null = null
   private resultEffects: Animation[] = []
   private resultRepaint: (() => void) | null = null
@@ -130,6 +135,11 @@ export class TadazzV4Motion {
       }
     }
     this.active = []
+    this.pausedAnimations.clear()
+    this.cancelCountdownFrame()
+    this.countdownAwaitingCalibration = false
+    this.countdownCalibrationSeedMs = undefined
+    this.countdownCalibrationUsesSeedClock = false
     this.enteredAnswerCards.clear()
     this.countdownSweep = null
     this.resultSweep = null
@@ -172,8 +182,15 @@ export class TadazzV4Motion {
     }
     this.active.forEach((a) => {
       try {
+        // Pending native play tasks also report "running". Finished fill effects
+        // must stay finished: playing them after a pause restarts their entrance.
+        if (a.playState !== "running") {
+          return
+        }
+
         const { currentTime } = a
         a.pause()
+        this.pausedAnimations.add(a)
 
         // Setting currentTime settles the native pending-pause task now,
         // instead of letting a later compositor frame choose the hold time.
@@ -191,6 +208,12 @@ export class TadazzV4Motion {
       const duration = this.countdownTotal * 1000
       const remaining = Math.min(duration, Math.max(0, countdownRemainingMs))
       this.pausedCountdownRemainingMs = remaining
+
+      if (this.countdownAwaitingCalibration) {
+        // A server pause is a newer seed than the original join snapshot.
+        this.countdownCalibrationSeedMs = remaining
+      }
+
       sweep.effect?.updateTiming({ duration, delay: 0, fill: "both" })
       sweep.currentTime = duration - remaining
       this.paintCountdown()
@@ -203,15 +226,57 @@ export class TadazzV4Motion {
   resume() {
     this.pausedResultDisplayElapsedMs = undefined
     this.pausedCountdownRemainingMs = undefined
-    this.active.forEach((a) => {
+    for (const animation of this.pausedAnimations) {
       try {
-        if (a.playState === "paused") {
-          a.play()
+        const { effect } = animation
+        const attached =
+          effect &&
+          (!("target" in effect) ||
+            (effect.target instanceof Element &&
+              this.stage.contains(effect.target)))
+
+        if (
+          animation.playState === "paused" &&
+          animation.replaceState !== "removed" &&
+          attached
+        ) {
+          animation.play()
         }
       } catch {
-        /* Stale */
+        /* Cancelled or detached effects must not be revived. */
       }
-    })
+    }
+    this.pausedAnimations.clear()
+  }
+  /** Use only a server seed while its absolute deadline cannot be projected. */
+  holdCountdownUntilCalibrated(remainingMs?: number, openingKnown = false) {
+    const sweep = this.countdownSweep
+
+    if (!sweep) {
+      return
+    }
+
+    const duration = this.countdownTotal * 1000
+    const seed =
+      typeof remainingMs === "number" && Number.isFinite(remainingMs)
+        ? Math.min(duration, Math.max(0, remainingMs))
+        : undefined
+    this.countdownAwaitingCalibration = true
+    this.countdownCalibrationSeedMs = seed
+    this.countdownCalibrationUsesSeedClock =
+      openingKnown && remainingMs === duration && duration > 0
+    sweep.pause()
+    sweep.effect?.updateTiming({ duration, delay: 0, fill: "both" })
+    sweep.currentTime = seed === undefined ? 0 : duration - seed
+
+    if (this.countdownCalibrationUsesSeedClock) {
+      // Both server timestamps identify this opening, and the server supplied
+      // the full remaining seed. Keep one native clock moving without guessing
+      // an absolute offset; late joins and future openings stay held.
+      sweep.play()
+    }
+
+    this.paintCountdown()
   }
   /** Seek existing result choreography without replaying a scene or result cue. */
   syncResults(elapsedMs: number, resultStartTime?: number) {
@@ -257,6 +322,13 @@ export class TadazzV4Motion {
       return
     }
 
+    if (this.countdownAwaitingCalibration) {
+      this.countdownAwaitingCalibration = false
+      this.countdownCalibrationSeedMs = undefined
+      this.countdownCalibrationUsesSeedClock = false
+      sweep.play()
+    }
+
     const now = Date.now()
     const timelineNow = performance.now()
     const opensAt = data.deadlineMs - this.countdownTotal * 1000
@@ -281,12 +353,64 @@ export class TadazzV4Motion {
       // A paused/preview seek must preserve its hold instead of resuming it.
       sweep.currentTime = Math.max(0, now - opensAt)
     }
+    // A corrected deadline can revive a finished sweep. Rejoin its one RAF
+    // owner so ring and digits recover together, without replaying the scene.
+
+    this.tickCountdown()
+  }
+  private cancelCountdownFrame() {
+    if (this.countdownFrame !== null) {
+      cancelAnimationFrame(this.countdownFrame)
+      this.countdownFrame = null
+    }
+  }
+  private tickCountdown() {
+    this.cancelCountdownFrame()
+    const sweep = this.countdownSweep
+
+    if (!sweep) {
+      return
+    }
+
+    this.paintCountdown()
+
+    if (sweep.playState !== "finished") {
+      this.countdownFrame = raf(() => {
+        this.countdownFrame = null
+        this.tickCountdown()
+      })
+    }
   }
   private paintCountdown() {
     const value = query(this.root(), ".countdown-value")
     const sweep = this.countdownSweep
 
     if (!value || !sweep) {
+      return
+    }
+
+    value.toggleAttribute(
+      "data-clock-pending",
+      this.countdownAwaitingCalibration,
+    )
+    const heldRemaining =
+      this.pausedCountdownRemainingMs ??
+      (this.countdownAwaitingCalibration &&
+      !this.countdownCalibrationUsesSeedClock
+        ? this.countdownCalibrationSeedMs
+        : undefined)
+
+    if (
+      this.countdownAwaitingCalibration &&
+      this.countdownCalibrationSeedMs === undefined
+    ) {
+      value.textContent =
+        this.config.originalFamily === "family-mixup" ||
+        value.closest?.('[data-clock-format="mm:ss"]')
+          ? "--:--"
+          : "--"
+      value.classList.remove("timer-low")
+
       return
     }
 
@@ -313,9 +437,9 @@ export class TadazzV4Motion {
     }
 
     const seconds =
-      this.pausedCountdownRemainingMs === undefined
+      heldRemaining === undefined
         ? this.countdownTotal * (1 - progress)
-        : this.pausedCountdownRemainingMs / 1000
+        : heldRemaining / 1000
     const left = Math.max(0, Math.ceil(seconds))
     this.paintClockValue(value, left)
   }
@@ -338,6 +462,7 @@ export class TadazzV4Motion {
     }
   }
   finishAll() {
+    this.cancelCountdownFrame()
     for (const id of this.tickerFrames) {
       cancelAnimationFrame(id)
     }
@@ -909,22 +1034,15 @@ export class TadazzV4Motion {
     }
 
     const { token } = this
-    const tick = () => {
-      if (token !== this.token || !value || !sweep) {
-        return
-      }
-
-      // Use WAAPI as one pause-safe time source; no divergent setInterval stopwatch.
-      this.paintCountdown()
-
-      if (sweep.playState !== "finished") {
-        this.tick(tick)
-      }
-    }
-    tick()
+    // Use WAAPI as one pause-safe time source; no divergent setInterval stopwatch.
+    this.tickCountdown()
     void sweep?.finished
       .then(() => {
-        if (token !== this.token || this.countdownSweep !== sweep) {
+        if (
+          token !== this.token ||
+          this.countdownSweep !== sweep ||
+          sweep.playState !== "finished"
+        ) {
           return
         }
 

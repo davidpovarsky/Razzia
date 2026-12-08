@@ -401,7 +401,13 @@ export const TadazzV4Stage = forwardRef<
           remainingMs === undefined
             ? patch
             : { ...patch, remainingSeconds: remainingMs / 1000 }
-        engineRef.current?.syncCountdown(nextPatch)
+        // A reconnect retains the calibrated native sweep. Do not seek it with
+        // a server timestamp interpreted in the uncalibrated local clock.
+
+        if (!livePlaybackRef.current?.countdownClockPending) {
+          engineRef.current?.syncCountdown(nextPatch)
+        }
+
         setView((prev) =>
           prev
             ? {
@@ -511,16 +517,29 @@ export const TadazzV4Stage = forwardRef<
     const ownsResultClock =
       resultPlayback?.readResultElapsedMs !== undefined ||
       resultPlayback?.resultElapsedMs !== undefined
+    const pendingCountdown =
+      view.scene === "countdown" &&
+      livePlaybackRef.current?.countdownClockPending === true
     const playing = engine.play(
       view.scene,
       {
         ...view.data,
+        ...(pendingCountdown ? { deadlineMs: undefined } : {}),
         ...(ownsResultClock ? { resultElapsedMs } : {}),
         showPercentages:
           view.data.showPercentages ?? showPercentagesRef.current,
       },
       resultStartTime,
     )
+
+    if (pendingCountdown) {
+      // Seed only a newly created clock. A proven server opening can advance
+      // monotonically; an existing calibrated sweep survives a reconnect.
+      engine.holdCountdownUntilCalibrated(
+        livePlaybackRef.current?.countdownSeedRemainingMs,
+        livePlaybackRef.current?.countdownSeedOpeningKnown,
+      )
+    }
 
     // Decorative scenes may settle immediately. Countdown and result snapshots
     // retain the authoritative frozen time, without exposing future information.
