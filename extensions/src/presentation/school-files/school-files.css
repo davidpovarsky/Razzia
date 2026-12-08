@@ -1710,6 +1710,55 @@
   justify-content: flex-start;
   text-align: start;
 }
+/* Restore the authored School palette on the native state classes.
+   Geometry, opacity, verdict timing and answer input remain native-owned. */
+.sf-original.bms-stage .og-choice {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0.25cqw 0.35cqw 0 #1c1329aa;
+}
+.sf-original.bms-stage .og-choice:not(:disabled):hover {
+  background: #f0e5ff;
+  border-color: var(--lilac);
+}
+.sf-original.bms-stage .og-choice.is-selected {
+  background: #fff0e8;
+  border-color: var(--coral);
+  outline: none;
+}
+.sf-original.bms-stage .og-choice.is-correct {
+  background: #effff7;
+  border-color: #5cc7a6;
+  box-shadow: 0.3cqw 0.4cqw 0 #4e987e;
+}
+.sf-original.bms-stage .og-choice:focus-visible {
+  outline: 0.38cqw solid var(--gold);
+  outline-offset: 0.4cqw;
+}
+.sf-original.bms-stage .og-choice .og-choice-title {
+  color: var(--ink);
+}
+.sf-original.bms-stage .og-choice .og-choice-number {
+  background: var(--lilac);
+  color: #332041;
+  border-color: transparent;
+}
+.sf-original.bms-stage
+  .og-choice:is(.is-selected, .is-favourite)
+  .og-choice-number {
+  color: #332041;
+  border-color: transparent;
+}
+.sf-original.bms-stage .og-choice .answer-result-badge {
+  background: var(--mint);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0.2cqw 0.25cqw #261b34aa;
+}
+.sf-original.bms-stage .og-choice .og-choice-result .result-percentage {
+  color: #5d496c;
+}
 .sf-original .og-choice:before,
 .sf-original .og-choice:after {
   display: none;
@@ -1920,8 +1969,51 @@
   animation-play-state: paused;
 }
 @container school-surface (max-aspect-ratio: 1/1) {
-  .sf-original .og-answers {
+  .sf-original.bms-stage .bms-quiz {
+    pointer-events: auto;
+  }
+  /* Authored portrait text grows its page instead of filling a landscape slot. */
+  .sf-original.bms-stage .og-question {
+    flex: none;
+  }
+  .sf-original.bms-stage .og-question .og-question-text {
+    flex: none;
+    display: block;
+    height: auto;
+    padding: 0;
+    font-size: 6.5cqw;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  .sf-original.bms-stage .og-answers {
+    display: flex;
+    flex-direction: column;
+    height: auto;
     gap: 3cqw;
+  }
+  .sf-original.bms-stage .og-choice-body {
+    align-items: stretch;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .sf-original.bms-stage .og-choice-title {
+    flex: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    font-size: 4cqw;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .sf-original.bms-stage
+    :is(.og-question-text, .og-choice-title)
+    > .stage-fit-text {
+    /* Keep the authored size when the shared fitter writes a fixed-slot size. */
+    font-size: inherit !important;
   }
   .sf-original .og-clock {
     font-size: 3cqw;
