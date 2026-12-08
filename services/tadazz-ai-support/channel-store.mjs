@@ -1,80 +1,364 @@
-import {createHmac,createCipheriv,createDecipheriv,randomBytes,randomUUID,createHash} from 'node:crypto';
-import {safeId} from './protocol.mjs';
-export class ChannelStore{
-  constructor(policy,secret,clock=Date.now){
-    if(typeof secret!=='string'||secret.length<32)throw Error('Channel encryption secret required');
-    this.policy=policy;this.db=policy.db;this.clock=clock;
-    this.key=createHash('sha256').update('tadazz-channel-v1\0'+secret).digest();
-    this.db.exec("CREATE TABLE IF NOT EXISTS tas_nonces(id TEXT PRIMARY KEY, at INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_bindings(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,account TEXT NOT NULL,game TEXT NOT NULL,expires INTEGER NOT NULL,session TEXT,human INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS tas_inbox(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,payload BLOB NOT NULL,created INTEGER NOT NULL,state TEXT NOT NULL DEFAULT 'pending',lease_until INTEGER,lease TEXT); CREATE INDEX IF NOT EXISTS tas_inbox_due ON tas_inbox(state,created); CREATE TABLE IF NOT EXISTS tas_contacts(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,encrypted BLOB NOT NULL,updated INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_intake(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,reason TEXT NOT NULL,account TEXT,game TEXT,created INTEGER NOT NULL,ack INTEGER); CREATE INDEX IF NOT EXISTS tas_intake_actor ON tas_intake(actor,created);");
+import {
+  createHmac,
+  createCipheriv,
+  createDecipheriv,
+  randomBytes,
+  randomUUID,
+  createHash,
+} from "node:crypto"
+import { safeId } from "./protocol.mjs"
+export class ChannelStore {
+  constructor(policy, secret, clock = Date.now) {
+    if (typeof secret !== "string" || secret.length < 32)
+      throw Error("Channel encryption secret required")
+    this.policy = policy
+    this.db = policy.db
+    this.clock = clock
+    this.key = createHash("sha256")
+      .update("tadazz-channel-v1\0" + secret)
+      .digest()
+    this.db.exec(
+      "CREATE TABLE IF NOT EXISTS tas_nonces(id TEXT PRIMARY KEY, at INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_bindings(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,account TEXT NOT NULL,game TEXT NOT NULL,expires INTEGER NOT NULL,session TEXT,human INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS tas_inbox(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,payload BLOB NOT NULL,created INTEGER NOT NULL,state TEXT NOT NULL DEFAULT 'pending',lease_until INTEGER,lease TEXT); CREATE INDEX IF NOT EXISTS tas_inbox_due ON tas_inbox(state,created); CREATE TABLE IF NOT EXISTS tas_contacts(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,encrypted BLOB NOT NULL,updated INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_intake(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,reason TEXT NOT NULL,account TEXT,game TEXT,created INTEGER NOT NULL,ack INTEGER); CREATE INDEX IF NOT EXISTS tas_intake_actor ON tas_intake(actor,created);",
+    )
   }
-  actor(channel,actor){return createHmac('sha256',this.key).update(channel+'\0'+actor).digest('hex');}
-  encrypt(v){const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',this.key,iv);const b=Buffer.concat([c.update(JSON.stringify(v),'utf8'),c.final()]);return Buffer.concat([iv,c.getAuthTag(),b]);}
-  decrypt(v){const b=Buffer.from(v),c=createDecipheriv('aes-256-gcm',this.key,b.subarray(0,12));c.setAuthTag(b.subarray(12,28));return JSON.parse(Buffer.concat([c.update(b.subarray(28)),c.final()]));}
-  nonce(id,now){return this.policy.tx(()=>{this.db.prepare('DELETE FROM tas_nonces WHERE at<?').run(now-60000);if(this.db.prepare('SELECT count(*) AS n FROM tas_nonces').get().n>=10000)return false;return this.db.prepare('INSERT OR IGNORE INTO tas_nonces VALUES(?,?)').run(id,now).changes===1;});}
-  bind(channel,actor,p,expires){
-    const a=this.actor(channel,actor),now=this.clock();
-    if(!p?.verified||!safeId(p.accountId)||!safeId(p.gameId)||!Number.isSafeInteger(expires)||expires<=now)return false;
-    return this.policy.tx(()=>{
-      const old=this.db.prepare('SELECT * FROM tas_bindings WHERE actor=?').get(a);
-      if(old&&old.expires>now&&(old.account!==p.accountId||old.game!==p.gameId||old.human||old.session))return false;
-      this.db.prepare("INSERT INTO tas_bindings(actor,channel,account,game,expires) VALUES(?,?,?,?,?) ON CONFLICT(actor) DO UPDATE SET account=excluded.account,game=excluded.game,expires=excluded.expires,session=NULL,human=0").run(a,channel,p.accountId,p.gameId,expires);
-      return true;
-    });
+  actor(channel, actor) {
+    return createHmac("sha256", this.key)
+      .update(channel + "\0" + actor)
+      .digest("hex")
   }
-  binding(channel,actor){const r=this.db.prepare('SELECT * FROM tas_bindings WHERE actor=? AND channel=? AND expires>?').get(this.actor(channel,actor),channel,this.clock());return r?{principal:{verified:true,accountId:r.account,gameId:r.game},sessionId:r.session,human:!!r.human,expires:r.expires}:null;}
-  setSession(channel,actor,id){return this.policy.tx(()=>this.db.prepare('UPDATE tas_bindings SET session=? WHERE actor=? AND human=0 AND expires>?').run(id,this.actor(channel,actor),this.clock()).changes===1);}
-  takeover(channel,actor){const b=this.binding(channel,actor);if(b?.sessionId)this.policy.end({principal:b.principal,sessionId:b.sessionId});this.policy.tx(()=>this.db.prepare("UPDATE tas_bindings SET human=1,session=CASE WHEN channel='voice' THEN session ELSE NULL END WHERE actor=?").run(this.actor(channel,actor)));}
-  enqueue(e){
-    if(!['web','whatsapp'].includes(e?.channel)||!safeId(e.actor)||!safeId(e.eventId)||typeof e.text!=='string'||e.text.length>2000)return false;
-    const a=this.actor(e.channel,e.actor),now=this.clock(),id=this.actor(e.channel,e.eventId);
-    return this.policy.tx(()=>{
-      if(this.db.prepare('SELECT 1 FROM tas_inbox WHERE id=?').get(id))return true;
-      if(this.db.prepare("SELECT count(*) AS n FROM tas_inbox WHERE state IN ('pending','processing')").get().n>=500||this.db.prepare("SELECT count(*) AS n FROM tas_inbox WHERE actor=? AND created>?").get(a,now-60000).n>=10)return false;
-      this.db.prepare('INSERT INTO tas_inbox(id,actor,channel,payload,created) VALUES(?,?,?,?,?)').run(id,a,e.channel,this.encrypt(e),now);this.db.prepare('INSERT INTO tas_contacts VALUES(?,?,?,?) ON CONFLICT(actor) DO UPDATE SET encrypted=excluded.encrypted,updated=excluded.updated').run(a,e.channel,this.encrypt({actor:e.actor}),now);return true;
-    });
+  encrypt(v) {
+    const iv = randomBytes(12),
+      c = createCipheriv("aes-256-gcm", this.key, iv)
+    const b = Buffer.concat([c.update(JSON.stringify(v), "utf8"), c.final()])
+    return Buffer.concat([iv, c.getAuthTag(), b])
   }
-  claim(){
-    const now=this.clock();
-    return this.policy.tx(()=>{
+  decrypt(v) {
+    const b = Buffer.from(v),
+      c = createDecipheriv("aes-256-gcm", this.key, b.subarray(0, 12))
+    c.setAuthTag(b.subarray(12, 28))
+    return JSON.parse(Buffer.concat([c.update(b.subarray(28)), c.final()]))
+  }
+  nonce(id, now) {
+    return this.policy.tx(() => {
+      this.db.prepare("DELETE FROM tas_nonces WHERE at<?").run(now - 60000)
+      if (
+        this.db.prepare("SELECT count(*) AS n FROM tas_nonces").get().n >= 10000
+      )
+        return false
+      return (
+        this.db
+          .prepare("INSERT OR IGNORE INTO tas_nonces VALUES(?,?)")
+          .run(id, now).changes === 1
+      )
+    })
+  }
+  bind(channel, actor, p, expires) {
+    const a = this.actor(channel, actor),
+      now = this.clock()
+    if (
+      !p?.verified ||
+      !safeId(p.accountId) ||
+      !safeId(p.gameId) ||
+      !Number.isSafeInteger(expires) ||
+      expires <= now
+    )
+      return false
+    return this.policy.tx(() => {
+      const old = this.db
+        .prepare("SELECT * FROM tas_bindings WHERE actor=?")
+        .get(a)
+      if (
+        old &&
+        old.expires > now &&
+        (old.account !== p.accountId ||
+          old.game !== p.gameId ||
+          old.human ||
+          old.session)
+      )
+        return false
+      this.db
+        .prepare(
+          "INSERT INTO tas_bindings(actor,channel,account,game,expires) VALUES(?,?,?,?,?) ON CONFLICT(actor) DO UPDATE SET account=excluded.account,game=excluded.game,expires=excluded.expires,session=NULL,human=0",
+        )
+        .run(a, channel, p.accountId, p.gameId, expires)
+      return true
+    })
+  }
+  binding(channel, actor) {
+    const r = this.db
+      .prepare(
+        "SELECT * FROM tas_bindings WHERE actor=? AND channel=? AND expires>?",
+      )
+      .get(this.actor(channel, actor), channel, this.clock())
+    return r
+      ? {
+          principal: { verified: true, accountId: r.account, gameId: r.game },
+          sessionId: r.session,
+          human: !!r.human,
+          expires: r.expires,
+        }
+      : null
+  }
+  setSession(channel, actor, id) {
+    return this.policy.tx(
+      () =>
+        this.db
+          .prepare(
+            "UPDATE tas_bindings SET session=? WHERE actor=? AND human=0 AND expires>?",
+          )
+          .run(id, this.actor(channel, actor), this.clock()).changes === 1,
+    )
+  }
+  takeover(channel, actor) {
+    const b = this.binding(channel, actor)
+    if (b?.sessionId)
+      this.policy.end({ principal: b.principal, sessionId: b.sessionId })
+    this.policy.tx(() =>
+      this.db
+        .prepare(
+          "UPDATE tas_bindings SET human=1,session=CASE WHEN channel='voice' THEN session ELSE NULL END WHERE actor=?",
+        )
+        .run(this.actor(channel, actor)),
+    )
+  }
+  enqueue(e) {
+    if (
+      !["web", "whatsapp"].includes(e?.channel) ||
+      !safeId(e.actor) ||
+      !safeId(e.eventId) ||
+      typeof e.text !== "string" ||
+      e.text.length > 2000
+    )
+      return false
+    const a = this.actor(e.channel, e.actor),
+      now = this.clock(),
+      id = this.actor(e.channel, e.eventId)
+    return this.policy.tx(() => {
+      if (this.db.prepare("SELECT 1 FROM tas_inbox WHERE id=?").get(id))
+        return true
+      if (
+        this.db
+          .prepare(
+            "SELECT count(*) AS n FROM tas_inbox WHERE state IN ('pending','processing')",
+          )
+          .get().n >= 500 ||
+        this.db
+          .prepare(
+            "SELECT count(*) AS n FROM tas_inbox WHERE actor=? AND created>?",
+          )
+          .get(a, now - 60000).n >= 10
+      )
+        return false
+      this.db
+        .prepare(
+          "INSERT INTO tas_inbox(id,actor,channel,payload,created) VALUES(?,?,?,?,?)",
+        )
+        .run(id, a, e.channel, this.encrypt(e), now)
+      this.db
+        .prepare(
+          "INSERT INTO tas_contacts VALUES(?,?,?,?) ON CONFLICT(actor) DO UPDATE SET encrypted=excluded.encrypted,updated=excluded.updated",
+        )
+        .run(a, e.channel, this.encrypt({ actor: e.actor }), now)
+      return true
+    })
+  }
+  claim() {
+    const now = this.clock()
+    return this.policy.tx(() => {
       // Never replay an uncertain provider send or charge. Record as uncertain
       // and route to operator; input is erased, metadata retained for dedup.
-      const dead=this.db.prepare("SELECT id,actor,channel FROM tas_inbox WHERE state='processing' AND lease_until<=?").all(now);
-      for(const r of dead){
-        this.db.prepare("UPDATE tas_inbox SET state='uncertain',payload=x'',lease=NULL WHERE id=?").run(r.id);
-        this.addIntake(r.actor,r.channel,'uncertain_delivery',now);
+      const dead = this.db
+        .prepare(
+          "SELECT id,actor,channel FROM tas_inbox WHERE state='processing' AND lease_until<=?",
+        )
+        .all(now)
+      for (const r of dead) {
+        this.db
+          .prepare(
+            "UPDATE tas_inbox SET state='uncertain',payload=x'',lease=NULL WHERE id=?",
+          )
+          .run(r.id)
+        this.addIntake(r.actor, r.channel, "uncertain_delivery", now)
       }
-      const stale=this.db.prepare("SELECT id,actor,channel FROM tas_inbox WHERE state='pending' AND created<?").all(now-120000);
-      for(const r of stale){this.db.prepare("UPDATE tas_inbox SET state='expired',payload=x'' WHERE id=?").run(r.id);this.addIntake(r.actor,r.channel,'stale_message',now);}
-      const r=this.db.prepare("SELECT * FROM tas_inbox i WHERE state='pending' AND NOT EXISTS(SELECT 1 FROM tas_inbox j WHERE j.actor=i.actor AND j.state='processing') ORDER BY created,id LIMIT 1").get();
-      if(!r)return null;const lease=randomUUID();
-      this.db.prepare("UPDATE tas_inbox SET state='processing',lease=?,lease_until=? WHERE id=?").run(lease,now+60000,r.id);
-      return {id:r.id,lease,event:this.decrypt(r.payload)};
-    });
+      const stale = this.db
+        .prepare(
+          "SELECT id,actor,channel FROM tas_inbox WHERE state='pending' AND created<?",
+        )
+        .all(now - 120000)
+      for (const r of stale) {
+        this.db
+          .prepare(
+            "UPDATE tas_inbox SET state='expired',payload=x'' WHERE id=?",
+          )
+          .run(r.id)
+        this.addIntake(r.actor, r.channel, "stale_message", now)
+      }
+      const r = this.db
+        .prepare(
+          "SELECT * FROM tas_inbox i WHERE state='pending' AND NOT EXISTS(SELECT 1 FROM tas_inbox j WHERE j.actor=i.actor AND j.state='processing') ORDER BY created,id LIMIT 1",
+        )
+        .get()
+      if (!r) return null
+      const lease = randomUUID()
+      this.db
+        .prepare(
+          "UPDATE tas_inbox SET state='processing',lease=?,lease_until=? WHERE id=?",
+        )
+        .run(lease, now + 60000, r.id)
+      return { id: r.id, lease, event: this.decrypt(r.payload) }
+    })
   }
-  finish(job,state){
-    if(!['done','uncertain','failed','human'].includes(state))throw Error('Bad result');
-    return this.policy.tx(()=>{const r=this.db.prepare("SELECT actor,channel FROM tas_inbox WHERE id=? AND state='processing' AND lease=?").get(job.id,job.lease);if(!r)return false;
-      this.db.prepare("UPDATE tas_inbox SET state=?,payload=x'',lease=NULL WHERE id=?").run(state,job.id);
-      if(state==='uncertain'||state==='failed')this.addIntake(r.actor,r.channel,state,this.clock());return true;});
+  finish(job, state) {
+    if (!["done", "uncertain", "failed", "human"].includes(state))
+      throw Error("Bad result")
+    return this.policy.tx(() => {
+      const r = this.db
+        .prepare(
+          "SELECT actor,channel FROM tas_inbox WHERE id=? AND state='processing' AND lease=?",
+        )
+        .get(job.id, job.lease)
+      if (!r) return false
+      this.db
+        .prepare(
+          "UPDATE tas_inbox SET state=?,payload=x'',lease=NULL WHERE id=?",
+        )
+        .run(state, job.id)
+      if (state === "uncertain" || state === "failed")
+        this.addIntake(r.actor, r.channel, state, this.clock())
+      return true
+    })
   }
-  addIntake(a,channel,reason,now){
-    if(this.db.prepare('SELECT 1 FROM tas_intake WHERE actor=? AND reason=? AND created>?').get(a,reason,now-900000))return;
-    if(this.db.prepare('SELECT count(*) AS n FROM tas_intake WHERE created>?').get(now-3600000).n>=200)return;
-    const b=this.db.prepare('SELECT account,game FROM tas_bindings WHERE actor=? AND expires>?').get(a,now);
-    this.db.prepare('INSERT INTO tas_intake(id,actor,channel,reason,account,game,created) VALUES(?,?,?,?,?,?,?)').run(randomUUID(),a,channel,reason,b?.account??null,b?.game??null,now);
+  addIntake(a, channel, reason, now) {
+    if (
+      this.db
+        .prepare(
+          "SELECT 1 FROM tas_intake WHERE actor=? AND reason=? AND created>?",
+        )
+        .get(a, reason, now - 900000)
+    )
+      return
+    if (
+      this.db
+        .prepare("SELECT count(*) AS n FROM tas_intake WHERE created>?")
+        .get(now - 3600000).n >= 200
+    )
+      return
+    const b = this.db
+      .prepare(
+        "SELECT account,game FROM tas_bindings WHERE actor=? AND expires>?",
+      )
+      .get(a, now)
+    this.db
+      .prepare(
+        "INSERT INTO tas_intake(id,actor,channel,reason,account,game,created) VALUES(?,?,?,?,?,?,?)",
+      )
+      .run(
+        randomUUID(),
+        a,
+        channel,
+        reason,
+        b?.account ?? null,
+        b?.game ?? null,
+        now,
+      )
   }
-  intake(channel,actor,reason){return this.policy.tx(()=>this.addIntake(this.actor(channel,actor),channel,reason,this.clock()));}
-  maintain(){const now=this.clock();this.policy.tx(()=>{this.db.prepare("DELETE FROM tas_inbox WHERE created<? AND state NOT IN ('pending','processing')").run(now-7*86400000);this.db.prepare("DELETE FROM tas_bindings WHERE expires<? AND NOT (channel='voice' AND session IN (SELECT id FROM sessions WHERE state IN ('open','closing')))").run(now);this.db.prepare('DELETE FROM tas_intake WHERE created<?').run(now-30*86400000);this.db.prepare('DELETE FROM tas_contacts WHERE updated<?').run(now-30*86400000);this.db.prepare('DELETE FROM tas_nonces WHERE at<?').run(now-60000);});}
-  customerIntake(account,game,reason){
-    const now=this.clock(),actor=this.actor('web',account+':'+game);
-    return this.policy.tx(()=>{
-      if(this.db.prepare('SELECT 1 FROM tas_intake WHERE actor=? AND reason=? AND created>?').get(actor,reason,now-900000))return true;
-      if(this.db.prepare('SELECT count(*) AS n FROM tas_intake WHERE created>?').get(now-3600000).n>=200)return false;
-      this.db.prepare('INSERT INTO tas_intake(id,actor,channel,reason,account,game,created) VALUES(?,?,?,?,?,?,?)').run(randomUUID(),actor,'web',reason,account,game,now);return true;
-    });
+  intake(channel, actor, reason) {
+    return this.policy.tx(() =>
+      this.addIntake(this.actor(channel, actor), channel, reason, this.clock()),
+    )
   }
-  operatorContact(intakeId){const r=this.db.prepare('SELECT c.channel,c.encrypted FROM tas_intake i JOIN tas_contacts c ON c.actor=i.actor WHERE i.id=?').get(intakeId);return r?{channel:r.channel,...this.decrypt(r.encrypted)}:null;}
-  acknowledgeIntake(id){return this.policy.tx(()=>this.db.prepare('UPDATE tas_intake SET ack=? WHERE id=? AND ack IS NULL').run(this.clock(),id).changes===1);}
-  operatorTakeover(id){const c=this.operatorContact(id);if(!c)return false;this.takeover(c.channel,c.actor);return true;}
-  overview(){return {intake:this.db.prepare('SELECT id,channel,reason,account,game,created,ack FROM tas_intake ORDER BY created DESC LIMIT 100').all(),incidents:this.db.prepare('SELECT i.id,i.severity,i.code,i.evidence,i.created,i.account,i.game,a.acknowledged FROM incidents i LEFT JOIN operator_ack a ON a.incident=i.id ORDER BY i.created DESC LIMIT 100').all(),sessions:this.db.prepare("SELECT channel,state,count(*) AS count FROM sessions WHERE state IN ('open','closing') GROUP BY channel,state").all(),delivery:this.db.prepare('SELECT state,channel,count(*) AS count FROM alert_outbox GROUP BY state,channel').all()};}
+  maintain() {
+    const now = this.clock()
+    this.policy.tx(() => {
+      this.db
+        .prepare(
+          "DELETE FROM tas_inbox WHERE created<? AND state NOT IN ('pending','processing')",
+        )
+        .run(now - 7 * 86400000)
+      this.db
+        .prepare(
+          "DELETE FROM tas_bindings WHERE expires<? AND NOT (channel='voice' AND session IN (SELECT id FROM sessions WHERE state IN ('open','closing')))",
+        )
+        .run(now)
+      this.db
+        .prepare("DELETE FROM tas_intake WHERE created<?")
+        .run(now - 30 * 86400000)
+      this.db
+        .prepare("DELETE FROM tas_contacts WHERE updated<?")
+        .run(now - 30 * 86400000)
+      this.db.prepare("DELETE FROM tas_nonces WHERE at<?").run(now - 60000)
+    })
+  }
+  customerIntake(account, game, reason) {
+    const now = this.clock(),
+      actor = this.actor("web", account + ":" + game)
+    return this.policy.tx(() => {
+      if (
+        this.db
+          .prepare(
+            "SELECT 1 FROM tas_intake WHERE actor=? AND reason=? AND created>?",
+          )
+          .get(actor, reason, now - 900000)
+      )
+        return true
+      if (
+        this.db
+          .prepare("SELECT count(*) AS n FROM tas_intake WHERE created>?")
+          .get(now - 3600000).n >= 200
+      )
+        return false
+      this.db
+        .prepare(
+          "INSERT INTO tas_intake(id,actor,channel,reason,account,game,created) VALUES(?,?,?,?,?,?,?)",
+        )
+        .run(randomUUID(), actor, "web", reason, account, game, now)
+      return true
+    })
+  }
+  operatorContact(intakeId) {
+    const r = this.db
+      .prepare(
+        "SELECT c.channel,c.encrypted FROM tas_intake i JOIN tas_contacts c ON c.actor=i.actor WHERE i.id=?",
+      )
+      .get(intakeId)
+    return r ? { channel: r.channel, ...this.decrypt(r.encrypted) } : null
+  }
+  acknowledgeIntake(id) {
+    return this.policy.tx(
+      () =>
+        this.db
+          .prepare("UPDATE tas_intake SET ack=? WHERE id=? AND ack IS NULL")
+          .run(this.clock(), id).changes === 1,
+    )
+  }
+  operatorTakeover(id) {
+    const c = this.operatorContact(id)
+    if (!c) return false
+    this.takeover(c.channel, c.actor)
+    return true
+  }
+  overview() {
+    return {
+      intake: this.db
+        .prepare(
+          "SELECT id,channel,reason,account,game,created,ack FROM tas_intake ORDER BY created DESC LIMIT 100",
+        )
+        .all(),
+      incidents: this.db
+        .prepare(
+          "SELECT i.id,i.severity,i.code,i.evidence,i.created,i.account,i.game,a.acknowledged FROM incidents i LEFT JOIN operator_ack a ON a.incident=i.id ORDER BY i.created DESC LIMIT 100",
+        )
+        .all(),
+      sessions: this.db
+        .prepare(
+          "SELECT channel,state,count(*) AS count FROM sessions WHERE state IN ('open','closing') GROUP BY channel,state",
+        )
+        .all(),
+      delivery: this.db
+        .prepare(
+          "SELECT state,channel,count(*) AS count FROM alert_outbox GROUP BY state,channel",
+        )
+        .all(),
+    }
+  }
 }

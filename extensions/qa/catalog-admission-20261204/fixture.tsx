@@ -28,30 +28,32 @@ window.__pickerQA = window.__catalogQA = {
 }
 const qa = window.__catalogQA,
   OriginalAudio = window.Audio
-window.Audio = function (url?: string) {
-  const element = new OriginalAudio(url),
-    original = element.play.bind(element)
-  element.play = () => {
-    qa.plays.push({ url: element.src, loop: element.loop })
+window.Audio = new Proxy(OriginalAudio, {
+  construct(_target, [url]: ConstructorParameters<typeof OriginalAudio>) {
+    const element = new OriginalAudio(url),
+      original = element.play.bind(element)
+    element.play = () => {
+      qa.plays.push({ url: element.src, loop: element.loop })
 
-    return original()
-  }
-  for (const name of ["loadedmetadata", "timeupdate", "ended"]) {
-    element.addEventListener(name, () =>
-      qa.progress.push({
-        event: name,
-        url: element.src,
-        time: element.currentTime,
-        loop: element.loop,
-        duration: element.duration,
-        volume: element.volume,
-      }),
-    )
-  }
-  qa.observed.push(element)
+      return original()
+    }
+    for (const name of ["loadedmetadata", "timeupdate", "ended"]) {
+      element.addEventListener(name, () =>
+        qa.progress.push({
+          event: name,
+          url: element.src,
+          time: element.currentTime,
+          loop: element.loop,
+          duration: element.duration,
+          volume: element.volume,
+        }),
+      )
+    }
+    qa.observed.push(element)
 
-  return element
-} as typeof Audio
+    return element
+  },
+})
 const originalFetch = window.fetch.bind(window)
 window.fetch = (input, init) => {
   if (input === "/api/extensions/media/associate") {

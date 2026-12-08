@@ -1,11 +1,8 @@
 // Synthetic signed native session + exact F DTO component checks. This is not
 // the actual B/F native-save consumer, root route/login or development replay.
-import playwright, {
-  type APIRequestContext,
-  type Page,
-} from "../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js"
+import playwright, { type APIRequestContext, type Page } from "@playwright/test"
 const { test, expect } =
-  playwright as unknown as typeof import("../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js")
+  playwright as unknown as typeof import("@playwright/test")
 
 declare global {
   interface Window {

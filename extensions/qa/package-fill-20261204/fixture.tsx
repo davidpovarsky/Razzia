@@ -23,7 +23,12 @@ function Harness({ unmount }: { unmount: () => void }) {
   const [clock, setClock] = useState(0)
   const { observeViewport, result } = usePackageBackgroundFill(fill, true)
   const projection = projectPackageScene({
-    scene: { kind: "prepared", key: "prepared:1", questionNumber: 1 },
+    scene: {
+      kind: "prepared",
+      key: "prepared:1",
+      questionNumber: 1,
+      totalAnswers: 0,
+    },
     serverTime: clock,
     paused: false,
     backgroundFillImage: result.status === "ready" ? result.image : undefined,

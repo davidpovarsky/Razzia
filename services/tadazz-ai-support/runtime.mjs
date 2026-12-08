@@ -1,148 +1,365 @@
-import {classify,language,urgent,reply} from './knowledge.mjs';
-import {safeId} from './protocol.mjs';
-import {validWav} from './model.mjs';
-const blocks=new Set(['phone','join','billing','save','audio','launch']);
-const result=(topic,lang,more={})=>({topic,text:reply(topic,lang),...more});
-export class SupportRuntime{
- constructor({policy,identity,store,authority,selector,transcribe,flags={},clock=Date.now}){
-   Object.assign(this,{policy,identity,store,authority,selector,transcribe,flags,clock});
-   this.policy.db.exec("CREATE TABLE IF NOT EXISTS tas_voice_turns(session TEXT NOT NULL,event TEXT NOT NULL,PRIMARY KEY(session,event));");
- }
- enabled(channel){return this.flags[channel]===true;}
- async auth(principal){
-   try{const x=await this.authority(principal);
-     if(x?.entitlement?.accountId!==principal.accountId||x?.entitlement?.gameId!==principal.gameId)return null;
-     return x;
-   }catch{return null;}
- }
- async issue({accountId,gameId,channel}){
-   if(!this.enabled(channel)||!safeId(accountId)||!safeId(gameId))return {ok:false};
-   const principal={verified:true,accountId,gameId},a=await this.auth(principal);
-   if(!a?.entitlement?.active)return {ok:false};
-   return this.identity.issue({principal,entitlement:a.entitlement,channel});
- }
- async link(channel,actor,code){
-   const r=this.identity.redeem({channel,actor,code,providerAuthenticated:true});
-   if(!r.ok)return false;
-   const a=await this.auth(r.principal);
-   if(!a?.entitlement?.active)return false;
-   // Credential expiry bounds redeem, not the conversation itself.
-   const expires=Math.min(a.entitlement.expiresAt,this.clock()+(channel==='voice'?720000:30*60000));
-   return this.store.bind(channel,actor,r.principal,expires);
- }
- report(channel,actor,b,topic,why){
-   this.store.intake(channel,actor,why);
-   return b;
- }
- escalate(b,a,topic,text){
-   if(!b||!blocks.has(topic))return null;
-   const d=a?.diagnostic;
-   const validEvidence=d?.available===true&&d?.failures?.[topic]>0;
-   const live=d?.liveRooms>0;
-   // No model-generated severity. Suspected blocking live issue can be escalated
-   // on outage, but only for a previously verified binding and serious wording.
-   const blocking=/\b(fail|failed|cannot|can't|not working|disconnect|rejected|stuck|frozen|crash|no one|everyone)\b|לא עובד|לא מצליח|נכשל|מתנתק|תקוע|נדחה|קרס|אף אחד/iu.test(text);
-   const suspected=blocking&&urgent(text)&&(live||!d?.available);
-   if(!blocking||!validEvidence&&!suspected)return null;
-   const severity=live||suspected?'P0':'P1';
-   const code=topic+'_failure',correlationId=String(Math.floor(this.clock()/900000));
-   return this.policy.incident({principal:b.principal,severity,code,evidence:validEvidence?'verified':'suspected_live_failure',correlationId}).incidentId;
- }
- async handle({channel,actor,eventId,text,lang:preferred}){
-   const lang=preferred==='he'?'he':preferred==='en'?'en':language(text??'');
-   if(!this.enabled(channel))return null;
-   if(!safeId(actor)||!safeId(eventId)||typeof text!=='string'||text.length>2000)return null;
-   const pairing=/^TADAZZ SUPPORT ([A-Za-z0-9_-]{43})$/i.exec(text.trim());
-   if(pairing&&channel!=='voice'){
-     if(await this.link(channel,actor,pairing[1]))return result('linked',lang);
-     // A public/anonymous Crisp conversation stays in the human inbox.
-     this.store.intake(channel,actor,'link_failed');return result('denied',lang);
-   }
-   let b=this.store.binding(channel,actor);
-   if(!b){this.store.intake(channel,actor,'unverified');return channel==='web'?null:result('denied',lang);}
-   if(b.human)return null;
-   const c=classify(text);
-   if(c.intent==='handoff'){
-     this.report(channel,actor,b,'human','requested_human');this.store.takeover(channel,actor);return result('human',lang,{handoff:true});
-   }
-   const a=await this.auth(b.principal);
-   // Credible outage can be reported even if AI authority unavailable.
-   if(!a?.entitlement?.active){
-     const incident=!a?this.escalate(b,null,c.topic,text):null;
-     this.report(channel,actor,b,c.topic,'authority_or_licence');this.store.takeover(channel,actor);
-     return result(incident?'human':'denied',lang,{incidentId:incident,handoff:true});
-   }
-   const incident=this.escalate(b,a,c.topic,text);
-   if(incident){this.report(channel,actor,b,c.topic,'incident');this.store.takeover(channel,actor);return result('human',lang,{incidentId:incident,handoff:true});}
-   const prev=b.sessionId?this.policy.db.prepare('SELECT state FROM sessions WHERE id=?').get(b.sessionId):null;
-   if(!b.sessionId||prev?.state==='expired'){
-     if(channel==='voice'){this.store.takeover(channel,actor);return result('limit',lang,{handoff:true});}
-     const s=this.policy.admit({principal:b.principal,entitlement:a.entitlement,channel});
-     if(!s.ok){this.report(channel,actor,b,c.topic,s.code);this.store.takeover(channel,actor);return result('limit',lang,{handoff:true});}
-     if(!this.store.setSession(channel,actor,s.sessionId)){this.policy.end({principal:b.principal,sessionId:s.sessionId});return null;}
-     b=this.store.binding(channel,actor);
-   }
-   if(!b?.sessionId)return null;
-   const t=this.policy.turn({principal:b.principal,entitlement:a.entitlement,sessionId:b.sessionId,eventId,intent:c.intent,inputChars:text.length});
-   if(t.code==='duplicate')return null;
-   if(!t.ok){
-     if(t.code==='scope_refusal')return result('scope',lang);
-     this.report(channel,actor,b,c.topic,t.code);this.store.takeover(channel,actor);return result('limit',lang,{handoff:true});
-   }
-   // Optional classifier only after quota reservation. It chooses a finite
-   // response identifier, never customer-visible generated text or tools.
-   let topic=c.topic;
-   if(this.selector){
-     const selected=await this.selector(text);
-     if(selected==='human'){this.report(channel,actor,b,c.topic,'requested_human');this.store.takeover(channel,actor);return result('human',lang,{handoff:true});}
-     if(selected==='scope')topic='scope';else if(selected==='clarify')topic='clarify';
-     else if(selected&&(blocks.has(selected)||selected==='editor'))topic=selected;
-   }
-   // Re-check after inference, avoid bot response after takeover or session closure.
-   const after=this.store.binding(channel,actor),fresh=await this.auth(b.principal);
-   if(!after||after.human||after.sessionId!==b.sessionId||!fresh?.entitlement?.active||this.clock()>=t.deadline)return null;
-   // Repeat failure report after two support turns rather than endless advice.
-   const row=this.policy.db.prepare('SELECT turns FROM sessions WHERE id=?').get(b.sessionId);
-   if(row?.turns>=3&&/\b(still|again|didn't|not working)\b|עדיין|שוב|לא עובד/iu.test(text)){
-     const incidentId=blocks.has(topic)?this.policy.incident({principal:b.principal,severity:fresh.diagnostic?.liveRooms>0?'P0':'P1',code:topic+'_unresolved',evidence:'customer_reported_unresolved',correlationId:String(Math.floor(this.clock()/900000))}).incidentId:null;
-     this.report(channel,actor,b,topic,'unresolved');this.store.takeover(channel,actor);return result('human',lang,{handoff:true,incidentId});
-   }
-   return result(topic,lang);
- }
- async beginVoice(actor,code){
-   if(!this.enabled('voice')||!safeId(actor)||!await this.link('voice',actor,code))return {ok:false};
-   const b=this.store.binding('voice',actor),a=b&&await this.auth(b.principal);
-   if(!b||!a?.entitlement?.active)return {ok:false};
-   const s=this.policy.admit({principal:b.principal,entitlement:a.entitlement,channel:'voice'});
-   if(!s.ok){this.report('voice',actor,b,'phone',s.code);this.store.takeover('voice',actor);return {ok:false,humanIntake:true};}
-   if(!this.store.setSession('voice',actor,s.sessionId)){this.policy.end({principal:b.principal,sessionId:s.sessionId});return {ok:false};}
-   return {ok:true,deadline:s.deadline};
- }
- async voiceTurn({actor,eventId,wav,lang}){
-   if(!this.enabled('voice')||!safeId(actor)||!safeId(eventId)||!validWav(wav))return null;
-   const b=this.store.binding('voice',actor),a=b&&await this.auth(b.principal);
-   if(!b||b.human||!a?.entitlement?.active||!b.sessionId){if(b)this.store.takeover('voice',actor);return result('limit',lang,{handoff:true});}
-   // Reserve ASR cost before transcription and enforce call/turn bounds.
-   const ok=this.policy.tx(()=>{
-     const now=this.clock();this.policy.expire(now);
-     const s=this.policy.db.prepare("SELECT * FROM sessions WHERE id=? AND state='open' AND channel='voice'").get(b.sessionId);
-     if(!s||s.deadline<=now||s.turns>=this.policy.config.maxTextPerSession)return false;
-     if(this.policy.db.prepare('SELECT 1 FROM tas_voice_turns WHERE session=? AND event=?').get(s.id,eventId))return false;
-     if(this.policy.db.prepare('SELECT count(*) AS n FROM tas_voice_turns WHERE session=?').get(s.id).n>=30)return false;
-     if(this.policy.reserve(s.account,now,0,0,this.policy.config.textReserveMicroUsdPerTurn,false)!=='allowed')return false;
-     this.policy.db.prepare('INSERT INTO tas_voice_turns VALUES(?,?)').run(s.id,eventId);
-     this.policy.db.prepare('UPDATE sessions SET last_seen=? WHERE id=?').run(now,s.id);return true;
-   });
-   if(!ok){this.store.takeover('voice',actor);return result('limit',lang,{handoff:true});}
-   const text=await this.transcribe?.(wav);
-   if(!text){this.report('voice',actor,b,'phone','transcription_unavailable');this.store.takeover('voice',actor);return result('human',lang,{handoff:true});}
-   return this.handle({channel:'voice',actor,eventId,text,lang});
- }
- endVoice(actor,actualSeconds){
-   // Voice hook is trusted and signed, not a customer API.
-   const hash=this.store.actor('voice',actor);
-   const b=this.policy.db.prepare('SELECT account,game,session FROM tas_bindings WHERE actor=? AND channel=?').get(hash,'voice');
-   if(!b?.session)return false;
-   return this.policy.confirmVoiceEnded({principal:{verified:true,accountId:b.account,gameId:b.game},sessionId:b.session,providerConfirmed:true,actualSeconds});
- }
+import { classify, language, urgent, reply } from "./knowledge.mjs"
+import { safeId } from "./protocol.mjs"
+import { validWav } from "./model.mjs"
+const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
+const result = (topic, lang, more = {}) => ({
+  topic,
+  text: reply(topic, lang),
+  ...more,
+})
+export class SupportRuntime {
+  constructor({
+    policy,
+    identity,
+    store,
+    authority,
+    selector,
+    transcribe,
+    flags = {},
+    clock = Date.now,
+  }) {
+    Object.assign(this, {
+      policy,
+      identity,
+      store,
+      authority,
+      selector,
+      transcribe,
+      flags,
+      clock,
+    })
+    this.policy.db.exec(
+      "CREATE TABLE IF NOT EXISTS tas_voice_turns(session TEXT NOT NULL,event TEXT NOT NULL,PRIMARY KEY(session,event));",
+    )
+  }
+  enabled(channel) {
+    return this.flags[channel] === true
+  }
+  async auth(principal) {
+    try {
+      const x = await this.authority(principal)
+      if (
+        x?.entitlement?.accountId !== principal.accountId ||
+        x?.entitlement?.gameId !== principal.gameId
+      )
+        return null
+      return x
+    } catch {
+      return null
+    }
+  }
+  async issue({ accountId, gameId, channel }) {
+    if (!this.enabled(channel) || !safeId(accountId) || !safeId(gameId))
+      return { ok: false }
+    const principal = { verified: true, accountId, gameId },
+      a = await this.auth(principal)
+    if (!a?.entitlement?.active) return { ok: false }
+    return this.identity.issue({
+      principal,
+      entitlement: a.entitlement,
+      channel,
+    })
+  }
+  async link(channel, actor, code) {
+    const r = this.identity.redeem({
+      channel,
+      actor,
+      code,
+      providerAuthenticated: true,
+    })
+    if (!r.ok) return false
+    const a = await this.auth(r.principal)
+    if (!a?.entitlement?.active) return false
+    // Credential expiry bounds redeem, not the conversation itself.
+    const expires = Math.min(
+      a.entitlement.expiresAt,
+      this.clock() + (channel === "voice" ? 720000 : 30 * 60000),
+    )
+    return this.store.bind(channel, actor, r.principal, expires)
+  }
+  report(channel, actor, b, topic, why) {
+    this.store.intake(channel, actor, why)
+    return b
+  }
+  escalate(b, a, topic, text) {
+    if (!b || !blocks.has(topic)) return null
+    const d = a?.diagnostic
+    const validEvidence = d?.available === true && d?.failures?.[topic] > 0
+    const live = d?.liveRooms > 0
+    // No model-generated severity. Suspected blocking live issue can be escalated
+    // on outage, but only for a previously verified binding and serious wording.
+    const blocking =
+      /\b(fail|failed|cannot|can't|not working|disconnect|rejected|stuck|frozen|crash|no one|everyone)\b|לא עובד|לא מצליח|נכשל|מתנתק|תקוע|נדחה|קרס|אף אחד/iu.test(
+        text,
+      )
+    const suspected = blocking && urgent(text) && (live || !d?.available)
+    if (!blocking || (!validEvidence && !suspected)) return null
+    const severity = live || suspected ? "P0" : "P1"
+    const code = topic + "_failure",
+      correlationId = String(Math.floor(this.clock() / 900000))
+    return this.policy.incident({
+      principal: b.principal,
+      severity,
+      code,
+      evidence: validEvidence ? "verified" : "suspected_live_failure",
+      correlationId,
+    }).incidentId
+  }
+  async handle({ channel, actor, eventId, text, lang: preferred }) {
+    const lang =
+      preferred === "he"
+        ? "he"
+        : preferred === "en"
+          ? "en"
+          : language(text ?? "")
+    if (!this.enabled(channel)) return null
+    if (
+      !safeId(actor) ||
+      !safeId(eventId) ||
+      typeof text !== "string" ||
+      text.length > 2000
+    )
+      return null
+    const pairing = /^TADAZZ SUPPORT ([A-Za-z0-9_-]{43})$/i.exec(text.trim())
+    if (pairing && channel !== "voice") {
+      if (await this.link(channel, actor, pairing[1]))
+        return result("linked", lang)
+      // A public/anonymous Crisp conversation stays in the human inbox.
+      this.store.intake(channel, actor, "link_failed")
+      return result("denied", lang)
+    }
+    let b = this.store.binding(channel, actor)
+    if (!b) {
+      this.store.intake(channel, actor, "unverified")
+      return channel === "web" ? null : result("denied", lang)
+    }
+    if (b.human) return null
+    const c = classify(text)
+    if (c.intent === "handoff") {
+      this.report(channel, actor, b, "human", "requested_human")
+      this.store.takeover(channel, actor)
+      return result("human", lang, { handoff: true })
+    }
+    const a = await this.auth(b.principal)
+    // Credible outage can be reported even if AI authority unavailable.
+    if (!a?.entitlement?.active) {
+      const incident = !a ? this.escalate(b, null, c.topic, text) : null
+      this.report(channel, actor, b, c.topic, "authority_or_licence")
+      this.store.takeover(channel, actor)
+      return result(incident ? "human" : "denied", lang, {
+        incidentId: incident,
+        handoff: true,
+      })
+    }
+    const incident = this.escalate(b, a, c.topic, text)
+    if (incident) {
+      this.report(channel, actor, b, c.topic, "incident")
+      this.store.takeover(channel, actor)
+      return result("human", lang, { incidentId: incident, handoff: true })
+    }
+    const prev = b.sessionId
+      ? this.policy.db
+          .prepare("SELECT state FROM sessions WHERE id=?")
+          .get(b.sessionId)
+      : null
+    if (!b.sessionId || prev?.state === "expired") {
+      if (channel === "voice") {
+        this.store.takeover(channel, actor)
+        return result("limit", lang, { handoff: true })
+      }
+      const s = this.policy.admit({
+        principal: b.principal,
+        entitlement: a.entitlement,
+        channel,
+      })
+      if (!s.ok) {
+        this.report(channel, actor, b, c.topic, s.code)
+        this.store.takeover(channel, actor)
+        return result("limit", lang, { handoff: true })
+      }
+      if (!this.store.setSession(channel, actor, s.sessionId)) {
+        this.policy.end({ principal: b.principal, sessionId: s.sessionId })
+        return null
+      }
+      b = this.store.binding(channel, actor)
+    }
+    if (!b?.sessionId) return null
+    const t = this.policy.turn({
+      principal: b.principal,
+      entitlement: a.entitlement,
+      sessionId: b.sessionId,
+      eventId,
+      intent: c.intent,
+      inputChars: text.length,
+    })
+    if (t.code === "duplicate") return null
+    if (!t.ok) {
+      if (t.code === "scope_refusal") return result("scope", lang)
+      this.report(channel, actor, b, c.topic, t.code)
+      this.store.takeover(channel, actor)
+      return result("limit", lang, { handoff: true })
+    }
+    // Optional classifier only after quota reservation. It chooses a finite
+    // response identifier, never customer-visible generated text or tools.
+    let topic = c.topic
+    if (this.selector) {
+      const selected = await this.selector(text)
+      if (selected === "human") {
+        this.report(channel, actor, b, c.topic, "requested_human")
+        this.store.takeover(channel, actor)
+        return result("human", lang, { handoff: true })
+      }
+      if (selected === "scope") topic = "scope"
+      else if (selected === "clarify") topic = "clarify"
+      else if (selected && (blocks.has(selected) || selected === "editor"))
+        topic = selected
+    }
+    // Re-check after inference, avoid bot response after takeover or session closure.
+    const after = this.store.binding(channel, actor),
+      fresh = await this.auth(b.principal)
+    if (
+      !after ||
+      after.human ||
+      after.sessionId !== b.sessionId ||
+      !fresh?.entitlement?.active ||
+      this.clock() >= t.deadline
+    )
+      return null
+    // Repeat failure report after two support turns rather than endless advice.
+    const row = this.policy.db
+      .prepare("SELECT turns FROM sessions WHERE id=?")
+      .get(b.sessionId)
+    if (
+      row?.turns >= 3 &&
+      /\b(still|again|didn't|not working)\b|עדיין|שוב|לא עובד/iu.test(text)
+    ) {
+      const incidentId = blocks.has(topic)
+        ? this.policy.incident({
+            principal: b.principal,
+            severity: fresh.diagnostic?.liveRooms > 0 ? "P0" : "P1",
+            code: topic + "_unresolved",
+            evidence: "customer_reported_unresolved",
+            correlationId: String(Math.floor(this.clock() / 900000)),
+          }).incidentId
+        : null
+      this.report(channel, actor, b, topic, "unresolved")
+      this.store.takeover(channel, actor)
+      return result("human", lang, { handoff: true, incidentId })
+    }
+    return result(topic, lang)
+  }
+  async beginVoice(actor, code) {
+    if (
+      !this.enabled("voice") ||
+      !safeId(actor) ||
+      !(await this.link("voice", actor, code))
+    )
+      return { ok: false }
+    const b = this.store.binding("voice", actor),
+      a = b && (await this.auth(b.principal))
+    if (!b || !a?.entitlement?.active) return { ok: false }
+    const s = this.policy.admit({
+      principal: b.principal,
+      entitlement: a.entitlement,
+      channel: "voice",
+    })
+    if (!s.ok) {
+      this.report("voice", actor, b, "phone", s.code)
+      this.store.takeover("voice", actor)
+      return { ok: false, humanIntake: true }
+    }
+    if (!this.store.setSession("voice", actor, s.sessionId)) {
+      this.policy.end({ principal: b.principal, sessionId: s.sessionId })
+      return { ok: false }
+    }
+    return { ok: true, deadline: s.deadline }
+  }
+  async voiceTurn({ actor, eventId, wav, lang }) {
+    if (
+      !this.enabled("voice") ||
+      !safeId(actor) ||
+      !safeId(eventId) ||
+      !validWav(wav)
+    )
+      return null
+    const b = this.store.binding("voice", actor),
+      a = b && (await this.auth(b.principal))
+    if (!b || b.human || !a?.entitlement?.active || !b.sessionId) {
+      if (b) this.store.takeover("voice", actor)
+      return result("limit", lang, { handoff: true })
+    }
+    // Reserve ASR cost before transcription and enforce call/turn bounds.
+    const ok = this.policy.tx(() => {
+      const now = this.clock()
+      this.policy.expire(now)
+      const s = this.policy.db
+        .prepare(
+          "SELECT * FROM sessions WHERE id=? AND state='open' AND channel='voice'",
+        )
+        .get(b.sessionId)
+      if (
+        !s ||
+        s.deadline <= now ||
+        s.turns >= this.policy.config.maxTextPerSession
+      )
+        return false
+      if (
+        this.policy.db
+          .prepare("SELECT 1 FROM tas_voice_turns WHERE session=? AND event=?")
+          .get(s.id, eventId)
+      )
+        return false
+      if (
+        this.policy.db
+          .prepare("SELECT count(*) AS n FROM tas_voice_turns WHERE session=?")
+          .get(s.id).n >= 30
+      )
+        return false
+      if (
+        this.policy.reserve(
+          s.account,
+          now,
+          0,
+          0,
+          this.policy.config.textReserveMicroUsdPerTurn,
+          false,
+        ) !== "allowed"
+      )
+        return false
+      this.policy.db
+        .prepare("INSERT INTO tas_voice_turns VALUES(?,?)")
+        .run(s.id, eventId)
+      this.policy.db
+        .prepare("UPDATE sessions SET last_seen=? WHERE id=?")
+        .run(now, s.id)
+      return true
+    })
+    if (!ok) {
+      this.store.takeover("voice", actor)
+      return result("limit", lang, { handoff: true })
+    }
+    const text = await this.transcribe?.(wav)
+    if (!text) {
+      this.report("voice", actor, b, "phone", "transcription_unavailable")
+      this.store.takeover("voice", actor)
+      return result("human", lang, { handoff: true })
+    }
+    return this.handle({ channel: "voice", actor, eventId, text, lang })
+  }
+  endVoice(actor, actualSeconds) {
+    // Voice hook is trusted and signed, not a customer API.
+    const hash = this.store.actor("voice", actor)
+    const b = this.policy.db
+      .prepare(
+        "SELECT account,game,session FROM tas_bindings WHERE actor=? AND channel=?",
+      )
+      .get(hash, "voice")
+    if (!b?.session) return false
+    return this.policy.confirmVoiceEnded({
+      principal: { verified: true, accountId: b.account, gameId: b.game },
+      sessionId: b.session,
+      providerConfirmed: true,
+      actualSeconds,
+    })
+  }
 }

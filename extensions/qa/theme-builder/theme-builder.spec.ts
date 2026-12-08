@@ -1,8 +1,8 @@
-import playwright from "../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js"
+import playwright from "@playwright/test"
 import { writeFile } from "node:fs/promises"
 import { builderText } from "../../src/components/theme-builder/strings"
 const { test, expect } =
-  playwright as unknown as typeof import("../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js")
+  playwright as unknown as typeof import("@playwright/test")
 function isObservedRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }

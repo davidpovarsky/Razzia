@@ -493,6 +493,7 @@ export function createApplicationPreviewSession(options: {
 
     if (document.hidden) {
       generation += 1
+
       const ticket = generation
       stop(Boolean(preserveRehearsal))
       void render()

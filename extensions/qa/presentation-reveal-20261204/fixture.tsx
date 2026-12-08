@@ -59,7 +59,7 @@ function render() {
 
   const theme = resolveShowTheme({
     selection: { id: def.id, version: def.version, overrides: {} },
-    role: "audience",
+    role: "spectator",
   })
   const data: any = {
     question: "Which answer matches this question?",

@@ -1,5 +1,7 @@
 """Known false-green inputs must fail publishing admission."""
 from copy import deepcopy
+from pathlib import Path
+import re
 import unittest
 
 from quality_lab import EvidenceError
@@ -30,6 +32,50 @@ class ReleaseAdmission(unittest.TestCase):
 
     def run_gate(self):
         return verify(self.sha, self.runs, self.jobs, self.statuses, self.details)
+
+    def test_required_job_names_are_emitted_by_committed_ci_workflow(self):
+        workflow = (Path(__file__).resolve().parents[2] / CI_PATH).read_text()
+        actual = set(re.findall(r"^    name: ([^$\n]+)$", workflow, re.MULTILINE))
+        ledger = routing.read_ledger()
+        actual.update("E2E / " + lane["name"]
+                      for lane in [*ledger["lanes"], ledger["normalSpeedAcceptance"]])
+        self.assertEqual(REQUIRED_JOBS - actual, set(),
+                         "Release admission names a job absent from the real CI workflow")
+
+    def use_current_workflow_ledger_name(self):
+        rows = [row for row in self.jobs[0]["jobs"]
+                if row["name"].startswith("E2E identity ledger (")]
+        self.assertEqual(len(rows), 1)
+        rows[0]["name"] = "E2E identity ledger (153 reviewed cases)"
+
+    def test_current_workflow_ledger_name_qualifies_original_metadata_fixture(self):
+        self.use_current_workflow_ledger_name()
+        value = self.run_gate()
+        self.assertTrue(value["admitted"])
+        self.assertIn("E2E identity ledger (153 reviewed cases)", value["requiredJobs"])
+        self.assertNotIn("E2E identity ledger (153 original cases)", value["requiredJobs"])
+
+    def test_stale_missing_or_duplicate_ledger_metadata_is_rejected(self):
+        self.use_current_workflow_ledger_name()
+        original = deepcopy(self.jobs)
+        for mutation in ("stale", "missing", "duplicate"):
+            with self.subTest(mutation=mutation):
+                self.jobs = deepcopy(original)
+                rows = self.jobs[0]["jobs"]
+                ledger = next(row for row in rows
+                              if row["name"] == "E2E identity ledger (153 reviewed cases)")
+                if mutation == "stale":
+                    ledger["name"] = "E2E identity ledger (153 original cases)"
+                elif mutation == "missing":
+                    rows.remove(ledger)
+                else:
+                    duplicate = deepcopy(ledger)
+                    duplicate["id"] = 999
+                    rows.append(duplicate)
+                reason = ("Duplicate required CI job" if mutation == "duplicate"
+                          else r"Missing required CI jobs: E2E identity ledger \(153 reviewed cases\)")
+                with self.assertRaisesRegex(EvidenceError, reason):
+                    self.run_gate()
 
     def test_complete_same_revision_source_admission_keeps_image_gate_explicit(self):
         value = self.run_gate()

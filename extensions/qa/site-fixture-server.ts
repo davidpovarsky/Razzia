@@ -16,6 +16,7 @@ import { ActivityStore } from "../../packages/socket/src/services/activity-store
 import { ExtensionGameSession } from "../src/server/game/session"
 import { GameRoster } from "../src/server/game/roster"
 import { installFixtureDisconnectAttribution } from "../../scripts/qa/socket_disconnect_attribution.mjs"
+import { announceLoadFixtureReady } from "../../scripts/qa/socket_load_startup.mjs"
 
 const root = process.env.CONFIG_PATH
 
@@ -63,9 +64,10 @@ initConfig()
 checkAccountConfiguration()
 const server = createAdaptorServer({ fetch: app.fetch })
 const io = createSocketServer(server)
-server.listen(Number(process.env.SOCKET_PORT), "127.0.0.1", () =>
-  console.log("Isolated site QA server ready"),
-)
+server.listen(Number(process.env.SOCKET_PORT), "127.0.0.1", () => {
+  announceLoadFixtureReady(server)
+  console.log("Isolated site QA server ready")
+})
 const shutdownObservation = createFixtureShutdownObservation()
 
 if (process.env.TQL_DISCONNECT_ATTRIBUTION === "1") {

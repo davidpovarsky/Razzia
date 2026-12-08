@@ -18,6 +18,7 @@ export function LegalPolicyLinks({
   localized?: boolean
 }) {
   const t = useSiteText()
+
   if (!policies) {
     return null
   }

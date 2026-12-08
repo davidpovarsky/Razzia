@@ -270,6 +270,8 @@ export interface TadazzV4LivePlayback {
   countdownRemainingMs?: number
   /** Elapsed results time from the server, frozen while paused. */
   resultElapsedMs?: number
+  /** Sample the same authority when a queued native results scene commits. */
+  readResultElapsedMs?: () => number | undefined
 }
 
 export interface TadazzV4StageProps {

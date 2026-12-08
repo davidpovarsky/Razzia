@@ -1829,6 +1829,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                         extensionState,
                         sampledServerClockOffset,
                       ),
+                      readResultElapsedMs: () =>
+                        resultPlaybackElapsed(
+                          extensionState,
+                          sampledServerClockOffset,
+                        ),
                     }}
                     fitRevision={isHostPresenting ? 1 : 0}
                   />

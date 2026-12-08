@@ -176,7 +176,10 @@ export function LiveEditorStagePreview({
   const reducedMotion = useReducedMotion()
   const snapshot = useMemo(() => {
     const snapshot = rawSnapshot
-    if (!snapshot || !appearance || selectedAppearance.mixed) return snapshot
+    if (!snapshot || !appearance || selectedAppearance.mixed) {
+      return snapshot
+    }
+
     return {
       ...snapshot,
       show: tadaShowV1Schema.parse({

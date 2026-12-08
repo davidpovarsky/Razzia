@@ -93,6 +93,7 @@ SOURCE_PATHS = (
     "packages/e2e/qa/session-response-observer.ts",
     "extensions/qa/site-fixture-server.ts",
     "scripts/qa/socket_shutdown_observation.mjs",
+    "scripts/qa/socket_load_startup.mjs",
     "scripts/qa/quality_original_assets.py",
     "packages/socket/src/app.ts",
     "packages/socket/src/services/game/index.ts",

@@ -1,3 +1,4 @@
+import { SchoolFilesPlaybackProvider } from "../school-files/SchoolFilesScene"
 import {
   type CSSProperties,
   type ReactNode,
@@ -34,6 +35,7 @@ import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
   resultElapsedMsToReconcile,
+  readLiveResultElapsedMs,
   shouldSettleLockedResultTransition,
 } from "./live-playback"
 import { observeQuestionPresentation } from "../question-lead-in"
@@ -250,6 +252,7 @@ export const TadazzV4Stage = forwardRef<
   useLayoutEffect(() => {
     const previous = previousLivePlayback.current
     previousLivePlayback.current = livePlaybackRef.current
+
     if (livePaused === undefined) {
       return
     }
@@ -260,8 +263,17 @@ export const TadazzV4Stage = forwardRef<
       previous,
       livePlaybackRef.current,
     )
-    if (resultElapsedMs !== undefined)
-      engineRef.current?.syncResults(resultElapsedMs)
+
+    if (resultElapsedMs !== undefined) {
+      const resultPlayback = livePlaybackRef.current
+      const resultStartTime =
+        resultPlayback?.readResultElapsedMs !== undefined &&
+        !resultPlayback.paused
+          ? performance.now() - resultElapsedMs
+          : undefined
+      engineRef.current?.syncResults(resultElapsedMs, resultStartTime)
+    }
+
     if (livePaused) {
       if (
         shouldSettleLockedResultTransition(
@@ -273,7 +285,7 @@ export const TadazzV4Stage = forwardRef<
         // Finishing a result or countdown here would reveal future information.
         engineRef.current?.finishAll()
       } else {
-        engineRef.current?.pause(liveCountdownRemainingMs, liveResultElapsedMs)
+        engineRef.current?.pause(liveCountdownRemainingMs, resultElapsedMs)
       }
 
       wipeEngineRef.current?.pause()
@@ -486,24 +498,35 @@ export const TadazzV4Stage = forwardRef<
     engineRef.current?.dispose()
     engineRef.current = engine
     let alive = true
-    const playing = engine.play(view.scene, {
-      ...view.data,
-      ...(view.scene === "survey-results" &&
-      livePlaybackRef.current?.resultElapsedMs !== undefined
-        ? { resultElapsedMs: livePlaybackRef.current.resultElapsedMs }
-        : {}),
-      showPercentages: view.data.showPercentages ?? showPercentagesRef.current,
-    })
+    const resultPlayback =
+      view.scene === "survey-results" ? livePlaybackRef.current : undefined
+    const resultElapsedMs = readLiveResultElapsedMs(resultPlayback)
+    const resultStartTime =
+      resultPlayback?.readResultElapsedMs !== undefined &&
+      !resultPlayback.paused &&
+      resultElapsedMs !== undefined
+        ? performance.now() - resultElapsedMs
+        : undefined
+    const ownsResultClock =
+      resultPlayback?.readResultElapsedMs !== undefined ||
+      resultPlayback?.resultElapsedMs !== undefined
+    const playing = engine.play(
+      view.scene,
+      {
+        ...view.data,
+        ...(ownsResultClock ? { resultElapsedMs } : {}),
+        showPercentages:
+          view.data.showPercentages ?? showPercentagesRef.current,
+      },
+      resultStartTime,
+    )
 
     // Decorative scenes may settle immediately. Countdown and result snapshots
     // retain the authoritative frozen time, without exposing future information.
     if (playback.settleScene) {
       engine.finishAll()
     } else if (playback.pauseAfterCommit) {
-      engine.pause(
-        playback.countdownRemainingMs,
-        livePlaybackRef.current?.resultElapsedMs,
-      )
+      engine.pause(playback.countdownRemainingMs, resultElapsedMs)
     }
 
     void playing.then((completed) => {
@@ -604,6 +627,28 @@ export const TadazzV4Stage = forwardRef<
     )
   }
 
+  if (originalFamily === "school-files") {
+    sceneContent = (
+      <SchoolFilesPlaybackProvider
+        value={{ paused: Boolean(livePlayback?.paused), reducedMotion }}
+      >
+        {sceneContent}
+      </SchoolFilesPlaybackProvider>
+    )
+  }
+
+  function renderAtmosphere() {
+    if (originalFamily) {
+      return <OriginalThemeAtmosphere family={originalFamily} />
+    }
+
+    if (inheritance !== "independent") {
+      return <StageAmbientV4 />
+    }
+
+    return null
+  }
+
   return (
     <div
       ref={viewportRef}
@@ -654,11 +699,7 @@ export const TadazzV4Stage = forwardRef<
           />
           {inheritance !== "independent" && <div className="veil" />}
           {underlay as ReactNode}
-          {originalFamily ? (
-            <OriginalThemeAtmosphere family={originalFamily} />
-          ) : inheritance !== "independent" ? (
-            <StageAmbientV4 />
-          ) : null}
+          {renderAtmosphere()}
           {view &&
             data.eventArtworkUrl &&
             ![
