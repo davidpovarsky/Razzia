@@ -39,8 +39,6 @@ import uuid
 
 
 CONFIG_ROOT = Path("/var/lib/tadazz-release-5312660/config")
-# Same runtime base qualified by stage-mcp-site.py; independent of the live rollback image.
-QUALIFIED_BUILD_BASE_IMAGE = "sha256:417cc204da575626fb32c9a74435802e5222c3ef86fbce1578414bfa61ab4346"
 PUBLIC_ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
 MCP_SCOPES = (
@@ -56,11 +54,11 @@ ENV_OVERRIDES = {
     "TADAZZ_MCP_SERVICE_ENABLED": "true",
     "TADAZZ_INLINE_GAME_PREVIEW_ENABLED": "true",
 }
+# Exact owner-curated publishedGameIds in core/show-library/public-demo-catalogue.ts.
+# Historical original themes retain their independent authored-show qualification.
 PUBLIC_CATALOGUE_IDS = (
-    "great-guessoff", "crowd", "quiz", "story", "picture", "truth", "finale", "family", "classroom", "team",
-    "family-mixup",
-    "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
-    "crystal-future", "carnival-pop", "sports-arena", "mystery-noir",
+    "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
+    "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
 )
 ORIGINAL_THEME_IDS = (
     "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
@@ -1248,10 +1246,12 @@ def qualify_backup(args, stage, original, image, others):
 
 
 def validate_stage_identity(args, manifest):
-    # The build is qualified against a fixed runtime base. The independently
-    # pinned live image may be a newer release and remains the rollback target.
+    # Build and live rollback identities are explicit independent pins. A source
+    # or image change requires fresh matching stage/proxy/restore qualification.
+    expected_base = getattr(args, "expected_build_base_image", None)
+    require(isinstance(expected_base, str) and IMAGE_RE.fullmatch(expected_base), "BUILD_BASE_PIN_REQUIRED")
     require(manifest.get("sourceSha") == args.revision and
-            manifest.get("baseImage") == QUALIFIED_BUILD_BASE_IMAGE, "STAGE_SOURCE_BASE_MISMATCH")
+            manifest.get("baseImage") == expected_base, "STAGE_SOURCE_BASE_MISMATCH")
     require(manifest.get("format") == "tadazz-mcp-stage" and manifest.get("version") == 2 and
             manifest.get("imageId") == args.image_sha256, "STAGE_CANDIDATE_IMAGE_MISMATCH")
 
@@ -1667,9 +1667,10 @@ def deployment_identity_self_tests():
     args = argparse.Namespace(revision="b" * 40, image="tadazz:mcp-selftest",
                               image_sha256="sha256:" + "c" * 64,
                               expected_image="sha256:" + "d" * 64,
+                              expected_build_base_image="sha256:" + "9" * 64,
                               expected_container="e" * 64,
                               expected_gateway="f" * 64, expected_running_count=2)
-    manifest = {"sourceSha": args.revision, "baseImage": QUALIFIED_BUILD_BASE_IMAGE,
+    manifest = {"sourceSha": args.revision, "baseImage": args.expected_build_base_image,
                 "format": "tadazz-mcp-stage", "version": 2, "imageId": args.image_sha256}
 
     def rejected(operation, expected):
@@ -1680,7 +1681,7 @@ def deployment_identity_self_tests():
             return
         raise GateError("SELFTEST_DEPLOY_IDENTITY_ACCEPTED_CHANGED_PIN")
 
-    require(args.expected_image != QUALIFIED_BUILD_BASE_IMAGE, "SELFTEST_DISTINCT_IMAGE_FIXTURE")
+    require(args.expected_image != args.expected_build_base_image, "SELFTEST_DISTINCT_IMAGE_FIXTURE")
     validate_stage_identity(args, manifest)
     checks.append("qualified-build-base-independent-of-newer-live-rollback-image")
     for field, value in (("baseImage", args.expected_image), ("baseImage", "sha256:" + "a" * 64),
@@ -1728,7 +1729,7 @@ def deployment_identity_self_tests():
                 set(others) == {args.expected_gateway}, "SELFTEST_DEPLOY_IDENTITY_BASELINE")
         checks.append("different-live-image-retained-as-exact-baseline")
         for field, value, failure in (
-                ("expected_image", QUALIFIED_BUILD_BASE_IMAGE, "PRODUCTION_IDENTITY_CHANGED"),
+                ("expected_image", args.expected_build_base_image, "PRODUCTION_IDENTITY_CHANGED"),
                 ("expected_container", "a" * 64, "PRODUCTION_IDENTITY_CHANGED"),
                 ("image_sha256", "sha256:" + "a" * 64, "CANDIDATE_IMAGE_PIN_MISMATCH"),
                 ("expected_gateway", "a" * 64, "GATEWAY_IDENTITY_CHANGED"),
@@ -2312,6 +2313,8 @@ def main():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--expected-container", required=True)
     parser.add_argument("--expected-image", required=True)
+    parser.add_argument("--expected-build-base-image", required=True,
+                        help="Immutable base image qualified by the matching stage/proxy receipt, independent of rollback image")
     parser.add_argument("--expected-gateway", required=True)
     parser.add_argument("--expected-running-count", type=int, default=7)
     parser.add_argument("--release-dir", required=True)

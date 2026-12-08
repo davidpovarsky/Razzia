@@ -77,6 +77,17 @@ final commit as `TADAZZ_SOURCE_REVISION`. Normalize staged web files to
 0644 and directories to 0755. Existing stage, restored-backup qualification and
 application deployment gates remain required.
 
+Pass the reviewed immutable base explicitly to `stage-mcp-site.py --base-image`
+and the same value to `deploy-mcp-site.py --expected-build-base-image`. The
+matching proxy qualification must record this image as its `runnerImage`.
+The independently inspected live rollback image remains `--expected-image`;
+neither pin has an implicit default or accepts a mutable image tag. An existing
+canonical MCP nginx include is preserved exactly and is never inserted twice.
+The stage gate requires both current site build flags above, the isolated
+`https://www.tadazz.com` widget frame origin, and the exact owner-curated public
+catalogue from `publishedGameIds`. Historical original-theme qualification stays
+mandatory without republishing those historical sample games.
+
 ## Qualify the actual final package worker and runtime
 
 The reusable controller and its driver live in:
