@@ -1,0 +1,237 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [31m❯[39m src/site/tests/product-release-copy.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m11 failed[39m[2m)[22m[32m 69[2mms[22m[39m
+   [31m❯[39m owner-approved public catalogue copy [2m(11)[22m
+[31m     [31m×[31m uses the approved celebration copy rather than a television promise[39m[32m 20[2mms[22m[39m
+[31m     [31m×[31m keeps the existing school game id while using its approved name and description[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m en has explicit reviewed catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m fr has explicit reviewed catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m de has explicit reviewed catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m es has explicit reviewed catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m it has explicit reviewed catalogue copy[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m ja has explicit reviewed catalogue copy[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m tr has explicit reviewed catalogue copy[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m vi has explicit reviewed catalogue copy[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m he has explicit reviewed catalogue copy[39m[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 11 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22muses the approved celebration copy rather than a television promise
+[31m[1mAssertionError[22m: expected 'A television-style celebration of the…' to be 'Celebrate someone special with childh…' // Object.is equality[39m
+
+Expected: [32m"[7mCelebrate someone special with childhood photos, funny memories and a personalised[27m birthday tribute."[39m
+Received: [31m"[7mA television-style celebration of the birthday star, with editable childhood memories, milestones and a[27m birthday tribute."[39m
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m11:85[22m[39m
+    [90m  9|[39m describe("owner-approved public catalogue copy", () => {
+    [90m 10|[39m   it("uses the approved celebration copy rather than a television prom…
+    [90m 11|[39m     expect(publicDemoCatalogue.find(({ id }) => id === "birthday-spotl…
+    [90m   |[39m                                                                                     [31m^[39m
+    [90m 12|[39m   })
+    [90m 13|[39m   it("keeps the existing school game id while using its approved name …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mkeeps the existing school game id while using its approved name and description
+[31m[1mAssertionError[22m: expected { id: 'classroom', …(12) } to match object { title: 'School Files', …(2) }
+(10 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "desc": "An interactive classroom quiz covering maths, English and science.",[39m
+[31m+   "desc": "A ready-to-play classroom adventure mixing maths, language, science and a final reflection. Designed for ages 8–12.",[39m
+[2m    "themeId": "school-files",[22m
+[32m-   "title": "School Files",[39m
+[31m+   "title": "The Class Files",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m14:70[22m[39m
+    [90m 12|[39m   })
+    [90m 13|[39m   it("keeps the existing school game id while using its approved name …
+    [90m 14|[39m     expect(publicDemoCatalogue.find(({ id }) => id === "classroom")).t…
+    [90m   |[39m                                                                      [31m^[39m
+    [90m 15|[39m   })
+    [90m 16|[39m   for (const locale of ["en", "fr", "de", "es", "it", "ja", "tr", "vi"…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22men has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: en: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mfr has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: fr: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mde has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: de: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mes has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: es: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mit has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: it: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mja has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: ja: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mtr has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: tr: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mvi has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: vi: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/product-release-copy.test.ts[2m > [22mowner-approved public catalogue copy[2m > [22mhe has explicit reviewed catalogue copy
+[31m[1mAssertionError[22m: he: Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/site/tests/product-release-copy.test.ts:[2m20:54[22m[39m
+    [90m 18|[39m       const dictionary = JSON.parse(readFileSync(new URL(`../locales/$…
+    [90m 19|[39m       for (const key of [birthdayCopy, schoolCopy, "School Files"])
+    [90m 20|[39m         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+    [90m   |[39m                                                      [31m^[39m
+    [90m 21|[39m       expect(dictionary[birthdayCopy]).not.toMatch(/television|télévis…
+    [90m 22|[39m     })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m11 failed[39m[22m[90m (11)[39m
+[2m   Start at [22m 22:15:03
+[2m   Duration [22m 1.14s[2m (transform 76%, import 13%, tests 10%, worker 1%)[22m
+

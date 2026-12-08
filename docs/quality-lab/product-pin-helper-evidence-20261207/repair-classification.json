@@ -1,0 +1,86 @@
+{
+  "recordedAt": "2026-12-07T00:38:22.805431+00:00",
+  "sourceCandidate": "ee1fb6bf829569fa15550fec900706393e37c73e",
+  "status": "BROWSER_RETEST_RUNNING",
+  "production": false,
+  "casesPreserved": true,
+  "applicationSourceChanged": false,
+  "originalAnswersRun": {
+    "candidate": "fc8731a87d98613bca95a39ed62d09ed27c40af0",
+    "passed": 5,
+    "failed": 2,
+    "skipped": 0,
+    "evidence": "answers-only-normal/run-receipt.json",
+    "finalResultAuthority": "Final Playwright JSON; testInfo.status observed inside finally is not a final result."
+  },
+  "repairs": [
+    {
+      "area": "PIN",
+      "cause": "Two intentional original numeric room displays matched a global text locator.",
+      "repair": "Use the unique original manager-control-toolbar / host-room-pin boundary and compare issued PIN.",
+      "source": "packages/e2e/utils/manager.ts",
+      "runtimeChange": false,
+      "browserProof": "Original full seven-case run advanced beyond every PIN assertion."
+    },
+    {
+      "area": "Two-second question phase",
+      "cause": "Three separate browser round trips crossed the actual approximately two-second question phase.",
+      "repair": "Atomically require one round, question phase, one heading and exact question text; retain its ElementHandle for voting-node continuity.",
+      "source": "packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+      "boundUnchangedMs": 20000,
+      "gameSpeed": 1,
+      "retainsWireMinimumMs": 1950
+    },
+    {
+      "area": "Long text scroll",
+      "cause": "StageFitText wraps its unchanged text in a real descendant span; the old firstChild Text oracle rejected that structure after real scroll keys reached the end.",
+      "repair": "Locate actual terminal descendant text and measure the same exact end-marker Range against the same visible region.",
+      "source": "packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+      "retained": [
+        "full question/note equality",
+        "actual overflow",
+        "wheel/Home/PageDown/End",
+        "visible terminal Range",
+        "state continuity",
+        "score",
+        "private-note isolation"
+      ]
+    },
+    {
+      "area": "Legacy manager fixture",
+      "cause": "Production guard counts successful login attempts as well, max12 perpeer/15minutes; repeated scenario setup exhausted it.",
+      "repair": "Use root-owned once-per-isolated-runtime real login fixture; retain authentication UI cases and rate guard.",
+      "rootFixtureCommit": "701098f6c3807a31ff3e25005e4176778dfd06bd"
+    },
+    {
+      "area": "Button radius",
+      "cause": "Old12px expectation conflicts with approved TDS1.0 button999px token and actual host button.",
+      "repair": "Assert independent archived999px design reference; retain other geometry/font/control behavior.",
+      "reference": "docs/extensions/plans/tds-tokens.json"
+    },
+    {
+      "area": "Studio navigation",
+      "cause": "Settings moved under actual More menu; scene kind/preview controls live in original Advanced options; current Save persists within editor.",
+      "repair": "Open original menu/details, inspect actual native select, await durable real PUT200, verify persistence.",
+      "source": "packages/e2e/utils/studio-navigation.ts"
+    },
+    {
+      "area": "Quiz picture result",
+      "cause": "Old data-revealed marker belongs only to the survey winner branch, while the fixture is a quiz.",
+      "repair": "Assert authored correct/wrong verdicts, decoded original image source, visible captions; retain multi100percent and zero-vote cases.",
+      "source": "packages/e2e/tests/cleanup-legacy-flow.spec.ts"
+    },
+    {
+      "area": "Public QR",
+      "cause": "Approved per-show default is phone-only and hides webQR; original QR is available for explicit webjoin.",
+      "repair": "Configure only this QR case for web-only/showQr/showPin, inspect actual issued PIN URL in original and enlarged QR, close original dialog.",
+      "reference": "extensions/src/core/studio-timeline-schema.ts; extensions/src/presentation/room-join/contract.ts"
+    }
+  ],
+  "coverageLimits": [
+    "No physical Safari or iOS proof",
+    "No production customer data",
+    "No PSTN or provider charge",
+    "No broader all-theme/all-scene acceptance claim"
+  ]
+}

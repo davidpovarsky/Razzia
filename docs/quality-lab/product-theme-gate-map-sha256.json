@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-06T23:05:46.014726+00:00",
+  "scope": "Prepared QA source and read-only theme gate/asset audit; browser runs NOT_RUN",
+  "files": [
+    {
+      "path": "extensions/qa/product-readiness-diagnostic.mjs",
+      "sha256": "5567a456de9958a7759c5f8cc5d9931dd83b8dedaeee3fe290ccd1aa10fd3894",
+      "bytes": 10318
+    },
+    {
+      "path": "docs/quality-lab/product-theme-gate-map.md",
+      "sha256": "b405fe1ded6910cb93d35882577fffd57420c60a88ed22169179ac23f4161a72",
+      "bytes": 9510
+    },
+    {
+      "path": "docs/quality-lab/product-theme-gate-map.json",
+      "sha256": "54912a2f09afcfa3d9c24ec30f94b34e1934cd2d2800591025ad2423706ffa84",
+      "bytes": 4565
+    },
+    {
+      "path": "docs/quality-lab/product-approved-asset-integrity.json",
+      "sha256": "3aba14909791d74af33b518438cf5d83f245a42ce7ae8c092c18a49deccae8a8",
+      "bytes": 5461
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "extensions/qa/product-readiness-diagnostic.mjs",
+        "docs/quality-lab/product-theme-gate-map.md",
+        "docs/quality-lab/product-theme-gate-map.json",
+        "docs/quality-lab/product-approved-asset-integrity.json"
+      ],
+      "exit": 0,
+      "stdout": "extensions/qa/product-readiness-diagnostic.mjs 310ms (unchanged)\ndocs/quality-lab/product-theme-gate-map.md 121ms\ndocs/quality-lab/product-theme-gate-map.json 18ms\ndocs/quality-lab/product-approved-asset-integrity.json 7ms (unchanged)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "extensions/qa/product-readiness-diagnostic.mjs"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "extensions/qa/product-readiness-diagnostic.mjs",
+        "docs/quality-lab/product-theme-gate-map.md",
+        "docs/quality-lab/product-theme-gate-map.json",
+        "docs/quality-lab/product-approved-asset-integrity.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

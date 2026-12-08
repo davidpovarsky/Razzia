@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-07T09:35:29.934484+00:00",
+  "scenario": "TQL-01-NATIVE-ACCOUNT-STALE-GUEST",
+  "fixedAcceptance": "PASS on isolated combined original native build",
+  "candidateCommit": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "sourceFixCommit": "3aff4575a62a3702c96aea72433ffb756ea19d83",
+  "positiveOracleCommit": "e18aa98e5faac74467112f27c53400935dc3817c",
+  "pass": 4,
+  "fail": 0,
+  "skip": 0,
+  "retry": 0,
+  "caseDeadlineMs": 90000,
+  "expectDeadlineMs": 20000,
+  "phases": [
+    {
+      "phase": "integrated-fixed-fixture",
+      "candidateCommit": "43b49587b8459d83d289ff695359f4c8e488795b",
+      "runnerSha256": "b36cd6e3f99ae0a4ad2b686adcc6df3a543ba9ce0d505f92c17bfe6c86900e3e",
+      "pythonFlags": {
+        "optimize": 0,
+        "isolated": 0,
+        "safe_path": false,
+        "ignore_environment": 0,
+        "dont_write_bytecode": 0
+      },
+      "startedAt": "2026-12-07T09:30:02.654773+00:00",
+      "finishedAt": "2026-12-07T09:30:21.835614+00:00",
+      "cases": [
+        {
+          "title": "genuine seeded login survives the original guest-response race",
+          "status": "passed",
+          "durationMs": 5934,
+          "retry": 0
+        },
+        {
+          "title": "seed initialization stays removed after original logout and document reload",
+          "status": "passed",
+          "durationMs": 5099,
+          "retry": 0
+        }
+      ],
+      "stats": {
+        "startTime": "2026-12-07T09:30:04.965Z",
+        "duration": 16575.525,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "receiptPath": "runtime/integrated-fixed-fixture/receipt.json",
+      "receiptSha256": "7fd2a8288246a6fe092a157280bd2097b258807c391186f92addbae42a039a7a",
+      "reportSha256": "ddfa19eab8d3880be58dcb7717919003752d8ccc63e673c60f935fc1af81e5fc",
+      "authSourceBindings": [
+        {
+          "path": "packages/web/src/lib/session.ts",
+          "candidateGitBlobSha256": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+          "current": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+          "owned": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/game/contexts/socket-context.tsx",
+          "candidateGitBlobSha256": "be91a98c3f89ecf6cfe6ecaddd298b56c9e23c0b2411310497b99131267ba71a",
+          "current": "be91a98c3f89ecf6cfe6ecaddd298b56c9e23c0b2411310497b99131267ba71a",
+          "owned": "be91a98c3f89ecf6cfe6ecaddd298b56c9e23c0b2411310497b99131267ba71a",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/account-route-guard.ts",
+          "candidateGitBlobSha256": "ffbd8ebfca5610f0b208f0d8eb06b99030799d32b31bd74a45a1521cb1b5445c",
+          "current": "ffbd8ebfca5610f0b208f0d8eb06b99030799d32b31bd74a45a1521cb1b5445c",
+          "owned": "ffbd8ebfca5610f0b208f0d8eb06b99030799d32b31bd74a45a1521cb1b5445c",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/components/ManagerAuthPage.tsx",
+          "candidateGitBlobSha256": "44007feb291d41eee6e2029441cedfe2800099b1adef2244ad7fcfbfc0a6d866",
+          "current": "44007feb291d41eee6e2029441cedfe2800099b1adef2244ad7fcfbfc0a6d866",
+          "owned": "44007feb291d41eee6e2029441cedfe2800099b1adef2244ad7fcfbfc0a6d866",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/components/AccountLogin.tsx",
+          "candidateGitBlobSha256": "91b368e78ce7b1bbe9ed6f0286ef5046784add5fd9a6021aabcc94573c47ead6",
+          "current": "91b368e78ce7b1bbe9ed6f0286ef5046784add5fd9a6021aabcc94573c47ead6",
+          "owned": "91b368e78ce7b1bbe9ed6f0286ef5046784add5fd9a6021aabcc94573c47ead6",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/queries.ts",
+          "candidateGitBlobSha256": "3768f4c37cd1b3165b9de7d9887f42fbe287c73a8a39d509f1df883cfb914b9c",
+          "current": "3768f4c37cd1b3165b9de7d9887f42fbe287c73a8a39d509f1df883cfb914b9c",
+          "owned": "3768f4c37cd1b3165b9de7d9887f42fbe287c73a8a39d509f1df883cfb914b9c",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/lib/api.ts",
+          "candidateGitBlobSha256": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827",
+          "current": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827",
+          "owned": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/lib/request-auth.ts",
+          "candidateGitBlobSha256": "699e3f42c5344c55084b075785b10f55c0cb8625724efc9dfe3052bdaf43d0bb",
+          "current": "699e3f42c5344c55084b075785b10f55c0cb8625724efc9dfe3052bdaf43d0bb",
+          "owned": "699e3f42c5344c55084b075785b10f55c0cb8625724efc9dfe3052bdaf43d0bb",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/pages/__root.tsx",
+          "candidateGitBlobSha256": "58a50e52ad83c55a59d877b1f8183878ca6dd8bf326e894f05eae7925be349cf",
+          "current": "58a50e52ad83c55a59d877b1f8183878ca6dd8bf326e894f05eae7925be349cf",
+          "owned": "58a50e52ad83c55a59d877b1f8183878ca6dd8bf326e894f05eae7925be349cf",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/components/configurations/index.tsx",
+          "candidateGitBlobSha256": "e116ce9f15c0bfdc36e232ed005a2759c24e4a29680e79fa1ffe5a2ab2c8c6cd",
+          "current": "e116ce9f15c0bfdc36e232ed005a2759c24e4a29680e79fa1ffe5a2ab2c8c6cd",
+          "owned": "e116ce9f15c0bfdc36e232ed005a2759c24e4a29680e79fa1ffe5a2ab2c8c6cd",
+          "equal": true
+        }
+      ],
+      "qaSourceHashesBefore": {
+        "packages/e2e/utils/manager.ts": "b6e0e63ef8ed6c7eec3466b5aac8eaea91579aad42b5a6f9ea0a8dab3376e80f",
+        "packages/e2e/playwright.login-bootstrap.config.ts": "45dc152ff9a475ab3b07d5ddaa673c0a01cb7c4dc164f6db1cecce2a5ca23072",
+        "packages/e2e/qa/real-guest-response-gate.ts": "4fe387825d9707c437869ffbf29d3aac57de42a6c2b0038a631cfd10f878d0c8",
+        "packages/e2e/qa/login-bootstrap-fixture.spec.ts": "fd96bf44fad1563e2eb9b651e06498e9122e64974aca6572ba3354df8f9c85df",
+        "packages/e2e/qa/native-account-session-race.spec.ts": "773865f13785fa215a15f45daf6bbc13356cf61b812e37097c3906da6d06aefc",
+        "packages/e2e/qa/session-response-observer.ts": "93e644e29614e2b7f30f46d9367611d885de358e26332c3e57d75c1904e21f43"
+      },
+      "authAfterAllEqual": true,
+      "qaAfterAllEqual": true,
+      "build": {
+        "source": "43b49587b8459d83d289ff695359f4c8e488795b",
+        "indexSha256Before": "fe6b1650daa3bb206a988ebb18d47d6c3b43e792e9bc848a211143e445dfc1ea",
+        "assetHashesBefore": {
+          "assets/useTadazzLabels-DmDeZN_D.js": "8352dc34b86547cb470682bb8be349a37f9cf9e466cb2dbd97b377c8e4eda1e4",
+          "assets/EditorCanvasFrame-DoOGV9Sj.js": "1f5c17f025bcdc2a22450c82a8908b626255d1043f5bb771eea04b66774009d8",
+          "assets/use-package-background-fill-VO6SpbvT.js": "4c0c4a564de9023a1e0befba4cda4de2d6547ce7aa4c7c5796496ea51548b050",
+          "assets/PackageManager-D8AzQ8nS.js": "df2f9f94294b57df606b4f4b1bec3c17d920b29df58a63d7e6c3103e89192405",
+          "assets/presentation-BSlu7ALV.css": "fe9247e2472292af51a28bd2d66fcc97c2bec72105ebaa946cceba2d08a79954",
+          "assets/constants-CNEvyHnl.js": "97b5d7f27d98dcc027893c019a188d3cd1661bafd0fee90ab27cb942697da8f6",
+          "assets/PackageManager-Bd849JBJ.js": "884b043a3c765d42eabea49044baebbc4e7f419e11831deee329ef3655498bae",
+          "assets/howler-DvpfHRP7.js": "6bde5a81ee3770a016e796c84ceee7a092a991817c6d56210afba780b59e3074",
+          "assets/presentation-DpofqntX.js": "00e31beee26a6b6b7d188ff8eca92e3d5b540f46fb0be0161411f93c0c2ad018",
+          "assets/EditorCanvasFrame-thW9Mo9m.css": "30921c68146b71935f9e15f859d7d81f73b99d8d0bd53a37df127d6834591198",
+          "assets/index-C6HoYNTN.css": "989a5f0a3b1924141afb8c184858e7f7b91c057e05c325bc681bdf4c058f5234",
+          "assets/QuestionLivePreview-CRiw7T82.js": "ba0a95b53ba3cf585565128a463696611982650e4b0291023fb9140da57ca738",
+          "assets/application-preview-stage-D8ooy5lM.js": "124438bc3001cfa11aa6249e13932740535e4a9359e3b2947f4aa02e64a919b7",
+          "assets/rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+          "assets/index-JyI0TMPE.js": "258cfc4e2feca631313759e71a532ad390ae35a307869247fabf080c93224fa2"
+        },
+        "assetHashesAfterAllEqual": true,
+        "rootBuildReceiptSha256": "8dd0fdea8be5d2b144efd12c49bfcbce6223f636113a2e2e3fb184baa5b73608",
+        "pinsSha256": "f114c9efb4fdca8c5453e10d2dfc990adcc4e554be6d53be44510cf19ca6912f"
+      },
+      "observations": [
+        {
+          "path": "runtime/integrated-fixed-fixture/artifacts/login-bootstrap-fixture-ge-615ab-riginal-guest-response-race-chromium/sanitized-observations.json",
+          "sha256": "6192b780b0bb8b92c532a3856540fe14b347c05c9092cafad0d4a20455c0da30",
+          "data": {
+            "gate": {
+              "kind": "original Hono response with controlled delivery",
+              "guestRequests": 0,
+              "fulfilled": false,
+              "routeFailed": false,
+              "cleanupComplete": true
+            },
+            "scheduling": {
+              "firstDocumentGuestObserved": false,
+              "managerStoredBeforeGuestRelease": false,
+              "originalGuestAppliedBeforeReload": false,
+              "reloadCalls": 0
+            }
+          }
+        }
+      ],
+      "cleanup": {
+        "browser": {
+          "pid": 1881353,
+          "exit": 0,
+          "normalTermination": true,
+          "wasAlreadyExited": true
+        },
+        "web": {
+          "pid": 1881319,
+          "exit": 143,
+          "normalTermination": false,
+          "wasAlreadyExited": false
+        },
+        "api": {
+          "pid": 1881318,
+          "exit": 0,
+          "normalTermination": true,
+          "wasAlreadyExited": false
+        }
+      },
+      "portsClosed": {
+        "3000": true,
+        "3001": true
+      }
+    },
+    {
+      "phase": "integrated-native-account",
+      "candidateCommit": "43b49587b8459d83d289ff695359f4c8e488795b",
+      "runnerSha256": "b36cd6e3f99ae0a4ad2b686adcc6df3a543ba9ce0d505f92c17bfe6c86900e3e",
+      "pythonFlags": {
+        "optimize": 0,
+        "isolated": 0,
+        "safe_path": false,
+        "ignore_environment": 0,
+        "dont_write_bytecode": 0
+      },
+      "startedAt": "2026-12-07T09:32:15.839073+00:00",
+      "finishedAt": "2026-12-07T09:32:26.608324+00:00",
+      "cases": [
+        {
+          "title": "original native account login retains its role after a late real guest response",
+          "status": "passed",
+          "durationMs": 4386,
+          "retry": 0
+        },
+        {
+          "title": "original native account login persists normally without delayed guest delivery",
+          "status": "passed",
+          "durationMs": 2770,
+          "retry": 0
+        }
+      ],
+      "stats": {
+        "startTime": "2026-12-07T09:32:16.901Z",
+        "duration": 9392.592,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "receiptPath": "runtime/integrated-native-account/receipt.json",
+      "receiptSha256": "9187b89db17ab06f608d65b1e2ffb8c558f03c9562f7cdf2f8387eec9108788f",
+      "reportSha256": "9c05d1812e98357932e1efc8477c1641d3bda00eef07a626600c80c67eed81e1",
+      "authSourceBindings": [
+        {
+          "path": "packages/web/src/lib/session.ts",
+          "candidateGitBlobSha256": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+          "current": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+          "owned": "bb2686b25bcaf7aa29e9330966f7716060634b27749d205d3943a74f0a895e9b",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/game/contexts/socket-context.tsx",
+          "candidateGitBlobSha256": "be91a98c3f89ecf6cfe6ecaddd298b56c9e23c0b2411310497b99131267ba71a",
+          "current": "be91a98c3f89ecf6cfe6ecaddd298b56c9e23c0b2411310497b99131267ba71a",
+          "owned": "be91a98c3f89ecf6cfe6ecaddd298b56c9e23c0b2411310497b99131267ba71a",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/account-route-guard.ts",
+          "candidateGitBlobSha256": "ffbd8ebfca5610f0b208f0d8eb06b99030799d32b31bd74a45a1521cb1b5445c",
+          "current": "ffbd8ebfca5610f0b208f0d8eb06b99030799d32b31bd74a45a1521cb1b5445c",
+          "owned": "ffbd8ebfca5610f0b208f0d8eb06b99030799d32b31bd74a45a1521cb1b5445c",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/components/ManagerAuthPage.tsx",
+          "candidateGitBlobSha256": "44007feb291d41eee6e2029441cedfe2800099b1adef2244ad7fcfbfc0a6d866",
+          "current": "44007feb291d41eee6e2029441cedfe2800099b1adef2244ad7fcfbfc0a6d866",
+          "owned": "44007feb291d41eee6e2029441cedfe2800099b1adef2244ad7fcfbfc0a6d866",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/components/AccountLogin.tsx",
+          "candidateGitBlobSha256": "91b368e78ce7b1bbe9ed6f0286ef5046784add5fd9a6021aabcc94573c47ead6",
+          "current": "91b368e78ce7b1bbe9ed6f0286ef5046784add5fd9a6021aabcc94573c47ead6",
+          "owned": "91b368e78ce7b1bbe9ed6f0286ef5046784add5fd9a6021aabcc94573c47ead6",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/queries.ts",
+          "candidateGitBlobSha256": "3768f4c37cd1b3165b9de7d9887f42fbe287c73a8a39d509f1df883cfb914b9c",
+          "current": "3768f4c37cd1b3165b9de7d9887f42fbe287c73a8a39d509f1df883cfb914b9c",
+          "owned": "3768f4c37cd1b3165b9de7d9887f42fbe287c73a8a39d509f1df883cfb914b9c",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/lib/api.ts",
+          "candidateGitBlobSha256": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827",
+          "current": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827",
+          "owned": "1f9c2644a16bafe424fe7498fc0e08ce34d2ceb5c6f78063a5bb64ac1b97a827",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/lib/request-auth.ts",
+          "candidateGitBlobSha256": "699e3f42c5344c55084b075785b10f55c0cb8625724efc9dfe3052bdaf43d0bb",
+          "current": "699e3f42c5344c55084b075785b10f55c0cb8625724efc9dfe3052bdaf43d0bb",
+          "owned": "699e3f42c5344c55084b075785b10f55c0cb8625724efc9dfe3052bdaf43d0bb",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/pages/__root.tsx",
+          "candidateGitBlobSha256": "58a50e52ad83c55a59d877b1f8183878ca6dd8bf326e894f05eae7925be349cf",
+          "current": "58a50e52ad83c55a59d877b1f8183878ca6dd8bf326e894f05eae7925be349cf",
+          "owned": "58a50e52ad83c55a59d877b1f8183878ca6dd8bf326e894f05eae7925be349cf",
+          "equal": true
+        },
+        {
+          "path": "packages/web/src/features/manager/components/configurations/index.tsx",
+          "candidateGitBlobSha256": "e116ce9f15c0bfdc36e232ed005a2759c24e4a29680e79fa1ffe5a2ab2c8c6cd",
+          "current": "e116ce9f15c0bfdc36e232ed005a2759c24e4a29680e79fa1ffe5a2ab2c8c6cd",
+          "owned": "e116ce9f15c0bfdc36e232ed005a2759c24e4a29680e79fa1ffe5a2ab2c8c6cd",
+          "equal": true
+        }
+      ],
+      "qaSourceHashesBefore": {
+        "packages/e2e/utils/manager.ts": "b6e0e63ef8ed6c7eec3466b5aac8eaea91579aad42b5a6f9ea0a8dab3376e80f",
+        "packages/e2e/playwright.login-bootstrap.config.ts": "45dc152ff9a475ab3b07d5ddaa673c0a01cb7c4dc164f6db1cecce2a5ca23072",
+        "packages/e2e/qa/real-guest-response-gate.ts": "4fe387825d9707c437869ffbf29d3aac57de42a6c2b0038a631cfd10f878d0c8",
+        "packages/e2e/qa/login-bootstrap-fixture.spec.ts": "fd96bf44fad1563e2eb9b651e06498e9122e64974aca6572ba3354df8f9c85df",
+        "packages/e2e/qa/native-account-session-race.spec.ts": "773865f13785fa215a15f45daf6bbc13356cf61b812e37097c3906da6d06aefc",
+        "packages/e2e/qa/session-response-observer.ts": "93e644e29614e2b7f30f46d9367611d885de358e26332c3e57d75c1904e21f43"
+      },
+      "authAfterAllEqual": true,
+      "qaAfterAllEqual": true,
+      "build": {
+        "source": "43b49587b8459d83d289ff695359f4c8e488795b",
+        "indexSha256Before": "fe6b1650daa3bb206a988ebb18d47d6c3b43e792e9bc848a211143e445dfc1ea",
+        "assetHashesBefore": {
+          "assets/useTadazzLabels-DmDeZN_D.js": "8352dc34b86547cb470682bb8be349a37f9cf9e466cb2dbd97b377c8e4eda1e4",
+          "assets/EditorCanvasFrame-DoOGV9Sj.js": "1f5c17f025bcdc2a22450c82a8908b626255d1043f5bb771eea04b66774009d8",
+          "assets/use-package-background-fill-VO6SpbvT.js": "4c0c4a564de9023a1e0befba4cda4de2d6547ce7aa4c7c5796496ea51548b050",
+          "assets/PackageManager-D8AzQ8nS.js": "df2f9f94294b57df606b4f4b1bec3c17d920b29df58a63d7e6c3103e89192405",
+          "assets/presentation-BSlu7ALV.css": "fe9247e2472292af51a28bd2d66fcc97c2bec72105ebaa946cceba2d08a79954",
+          "assets/constants-CNEvyHnl.js": "97b5d7f27d98dcc027893c019a188d3cd1661bafd0fee90ab27cb942697da8f6",
+          "assets/PackageManager-Bd849JBJ.js": "884b043a3c765d42eabea49044baebbc4e7f419e11831deee329ef3655498bae",
+          "assets/howler-DvpfHRP7.js": "6bde5a81ee3770a016e796c84ceee7a092a991817c6d56210afba780b59e3074",
+          "assets/presentation-DpofqntX.js": "00e31beee26a6b6b7d188ff8eca92e3d5b540f46fb0be0161411f93c0c2ad018",
+          "assets/EditorCanvasFrame-thW9Mo9m.css": "30921c68146b71935f9e15f859d7d81f73b99d8d0bd53a37df127d6834591198",
+          "assets/index-C6HoYNTN.css": "989a5f0a3b1924141afb8c184858e7f7b91c057e05c325bc681bdf4c058f5234",
+          "assets/QuestionLivePreview-CRiw7T82.js": "ba0a95b53ba3cf585565128a463696611982650e4b0291023fb9140da57ca738",
+          "assets/application-preview-stage-D8ooy5lM.js": "124438bc3001cfa11aa6249e13932740535e4a9359e3b2947f4aa02e64a919b7",
+          "assets/rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+          "assets/index-JyI0TMPE.js": "258cfc4e2feca631313759e71a532ad390ae35a307869247fabf080c93224fa2"
+        },
+        "assetHashesAfterAllEqual": true,
+        "rootBuildReceiptSha256": "8dd0fdea8be5d2b144efd12c49bfcbce6223f636113a2e2e3fb184baa5b73608",
+        "pinsSha256": "f114c9efb4fdca8c5453e10d2dfc990adcc4e554be6d53be44510cf19ca6912f"
+      },
+      "observations": [
+        {
+          "path": "runtime/integrated-native-account/artifacts/native-account-session-rac-f72ef--a-late-real-guest-response-chromium/sanitized-observations.json",
+          "sha256": "f59f7d366ca2904624ee5ced937e830bfd5e236ebb83513accf4588df14186a9",
+          "data": {
+            "observation": {
+              "surface": "original native AccountLogin, not branded AccountGateway",
+              "realLoginSucceeded": true,
+              "roleBeforeGuestDelivery": "manager",
+              "acceptanceKind": "positive retention after original response processing",
+              "lateBodyProcessingObserved": true,
+              "originalGuestOverwriteObserved": false,
+              "roleAfterGuestDelivery": "manager",
+              "pathAfterReload": "/manager/config"
+            },
+            "gate": {
+              "kind": "original Hono response with controlled delivery",
+              "guestRequests": 1,
+              "fulfilled": true,
+              "routeFailed": false,
+              "cleanupComplete": true,
+              "receivedAtMs": 3253.166349,
+              "responseStatus": 200,
+              "responseRole": "player",
+              "bodySha256": "cc3d89365477871c46900ac3ec6affe149ee3677f8910edfa2573303f75fa32b",
+              "bodyBytes": 310,
+              "releasedAtMs": 3992.740137,
+              "heldForMs": 739.5737879999997
+            }
+          }
+        }
+      ],
+      "cleanup": {
+        "browser": {
+          "pid": 1882320,
+          "exit": 0,
+          "normalTermination": true,
+          "wasAlreadyExited": true
+        },
+        "web": {
+          "pid": 1882280,
+          "exit": 143,
+          "normalTermination": false,
+          "wasAlreadyExited": false
+        },
+        "api": {
+          "pid": 1882279,
+          "exit": 0,
+          "normalTermination": true,
+          "wasAlreadyExited": false
+        }
+      },
+      "portsClosed": {
+        "3000": true,
+        "3001": true
+      }
+    }
+  ],
+  "ownedCommandGroupsAfterRun": [
+    {
+      "phase": "integrated-fixed-fixture",
+      "owner": "api",
+      "pgid": 1881318,
+      "absent": true
+    },
+    {
+      "phase": "integrated-fixed-fixture",
+      "owner": "web",
+      "pgid": 1881319,
+      "absent": true
+    },
+    {
+      "phase": "integrated-fixed-fixture",
+      "owner": "browser",
+      "pgid": 1881353,
+      "absent": true
+    },
+    {
+      "phase": "integrated-native-account",
+      "owner": "api",
+      "pgid": 1882279,
+      "absent": true
+    },
+    {
+      "phase": "integrated-native-account",
+      "owner": "web",
+      "pgid": 1882280,
+      "absent": true
+    },
+    {
+      "phase": "integrated-native-account",
+      "owner": "browser",
+      "pgid": 1882320,
+      "absent": true
+    }
+  ],
+  "nativeIndexSha256AfterAcceptance": "fe6b1650daa3bb206a988ebb18d47d6c3b43e792e9bc848a211143e445dfc1ea",
+  "preimage": {
+    "runtimeBuild": "e418c177062d2c1c24b07c7e7f813646cb3ab527",
+    "testSource": "69743aca0d180a71bea5a107fb1eb6b75cd64da3",
+    "nativePass": 1,
+    "nativeFail": 1,
+    "guestDelayMs": 566.814406,
+    "exactFailure": "genuine account manager token overwritten by actual Hono guest response; real reload returned /manager until original20s assertion failed",
+    "receiptSha256": "be04e054e09ff590b0a2f11b6f22131785b1cf709b41f4913dd394ed0f1aa920"
+  },
+  "otherHistoryPreserved": [
+    "Initial tsx loader startup ERROR before browser.",
+    "Old fixture causal20s URL failure.",
+    "First fixed-fixture pair1PASS1FAIL on an instantaneous stored-player logout expectation.",
+    "Explicit corrected logout identity now validates no manager resurrection after actual logout and document reload.",
+    "Original scoped lint10s wrapper timeout retained before final10-file233-rulePASS."
+  ],
+  "staticValidation": {
+    "preimageUnits": {
+      "pass": 15,
+      "fail": 8
+    },
+    "fixedUnits": {
+      "pass": 23,
+      "fail": 0
+    },
+    "scopedRules": 233,
+    "scopedFiles": 10,
+    "typedLintDiagnostics": 0,
+    "compiler": "TypeScript7.0.2",
+    "webAppLeaf": "PASS",
+    "e2eLeaf": "PASS"
+  },
+  "remainingLimits": [
+    "No production deployment or branded AccountGateway browser acceptance.",
+    "The adjacent stale401 case is unit-reproduced and protected; not separately reproduced in a real browser.",
+    "These4 controls do not admit all platform or security scenarios.",
+    "Raw auth bodies, credentials, traces, and config snapshots remain private.",
+    "Process-group checks cover the six owned command groups recorded here."
+  ],
+  "productionStatus": "NOT_DEPLOYED; P1 production state remains separate"
+}

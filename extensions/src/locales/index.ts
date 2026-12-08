@@ -12,6 +12,8 @@ import viExtensions from "./vi/extensions.json" with { type: "json" }
 
 export { registerHostLocaleAdditions } from "./host-additions"
 
+export { getSiteResources } from "./site-resources"
+
 export const EXTENSION_LOCALES = {
   de: deExtensions,
   en: enExtensions,

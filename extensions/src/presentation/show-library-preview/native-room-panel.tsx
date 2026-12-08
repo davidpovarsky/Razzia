@@ -4,7 +4,10 @@ import NativeButton from "../../../../packages/web/src/components/Button"
 import { SeatingPlan } from "../tadazz-v4/reference-story/SeatingPlan"
 import { STORY_ASSETS } from "../tadazz-v4/reference-story/assets"
 import { useRef, useState, type ReactNode } from "react"
-import { LiveLobbyPlayers, type LobbyPlayerRow } from "../room-join/live-players"
+import {
+  LiveLobbyPlayers,
+  type LobbyPlayerRow,
+} from "../room-join/live-players"
 import { useTranslation } from "react-i18next"
 import { AlertDialog } from "radix-ui"
 import { Lock, X } from "lucide-react"
@@ -46,52 +49,73 @@ export function NativeRazziaRoomPanel({
     <section className="tds-native-room relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-2">
       <div className="tdz-native-join-panel" data-has-qr={join.showQr}>
         <RoomJoinStack join={join} native />
-        {join.showQr && (locked || !join.qrUrl ? (
-          <div className="tdz-native-qr" aria-hidden="true"><Lock /></div>
-        ) : (
-          <AlertDialog.Root open={qrOpen} onOpenChange={setQrOpen}>
-            <AlertDialog.Trigger aria-label={t("game:showQrCode")} className="tdz-native-qr cursor-pointer" data-testid="tadazz-lobby-qr">
-              <QRCodeSVG value={join.qrUrl} />
-            </AlertDialog.Trigger>
-            <RoomQrPortal>
-              <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/70" />
-              <AlertDialog.Content ref={qrContentRef} className="fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6">
-                <RoomQrLabels join={join} />
-                <NativeButton classNameContent="contents" data-control-source="razzia" type="button" onClick={handleCloseQrCode} aria-label={t("common:close")} className="hover:bg-muted absolute -end-3 -top-3 rounded-full bg-white p-1.5 shadow-md">
-                  <X className="text-foreground size-6" />
-                </NativeButton>
-                <QRCodeSVG className="size-56 md:size-70 lg:size-95" value={join.qrUrl} />
-              </AlertDialog.Content>
-            </RoomQrPortal>
-          </AlertDialog.Root>
-        ))}
+        {join.showQr &&
+          (locked || !join.qrUrl ? (
+            <div className="tdz-native-qr" aria-hidden="true">
+              <Lock />
+            </div>
+          ) : (
+            <AlertDialog.Root open={qrOpen} onOpenChange={setQrOpen}>
+              <AlertDialog.Trigger
+                aria-label={t("game:showQrCode")}
+                className="tdz-native-qr cursor-pointer"
+                data-testid="tadazz-lobby-qr"
+              >
+                <QRCodeSVG value={join.qrUrl} />
+              </AlertDialog.Trigger>
+              <RoomQrPortal>
+                <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/70" />
+                <AlertDialog.Content
+                  ref={qrContentRef}
+                  className="fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6"
+                >
+                  <RoomQrLabels join={join} />
+                  <NativeButton
+                    classNameContent="contents"
+                    data-control-source="razzia"
+                    type="button"
+                    onClick={handleCloseQrCode}
+                    aria-label={t("common:close")}
+                    className="hover:bg-muted absolute -end-3 -top-3 rounded-full bg-white p-1.5 shadow-md"
+                  >
+                    <X className="text-foreground size-6" />
+                  </NativeButton>
+                  <QRCodeSVG
+                    className="size-56 md:size-70 lg:size-95"
+                    value={join.qrUrl}
+                  />
+                </AlertDialog.Content>
+              </RoomQrPortal>
+            </AlertDialog.Root>
+          ))}
       </div>
       <RoomJoinMetadata join={join} includePhone={false} />
-      {publicRoster?.playerDisplay && publicRoster.playerDisplay !== "hidden" && (
-        <LiveLobbyPlayers
-          players={
-            publicRoster.playerDisplay === "connected"
-              ? (publicRoster.roster ?? []).filter((row) => row.connected)
-              : (publicRoster.roster ?? [])
-          }
-          theme="classic"
-          animate={publicRoster.animateConnections !== false}
-          tx={(_key, fallback, variables) => {
-            const connected =
-              typeof variables?.connected === "number"
-                ? String(variables.connected)
-                : ""
-            const total =
-              typeof variables?.total === "number"
-                ? String(variables.total)
-                : ""
+      {publicRoster?.playerDisplay &&
+        publicRoster.playerDisplay !== "hidden" && (
+          <LiveLobbyPlayers
+            players={
+              publicRoster.playerDisplay === "connected"
+                ? (publicRoster.roster ?? []).filter((row) => row.connected)
+                : (publicRoster.roster ?? [])
+            }
+            theme="classic"
+            animate={publicRoster.animateConnections !== false}
+            tx={(_key, fallback, variables) => {
+              const connected =
+                typeof variables?.connected === "number"
+                  ? String(variables.connected)
+                  : ""
+              const total =
+                typeof variables?.total === "number"
+                  ? String(variables.total)
+                  : ""
 
-            return fallback
-              .replace("{{connected}}", connected)
-              .replace("{{total}}", total)
-          }}
-        />
-      )}
+              return fallback
+                .replace("{{connected}}", connected)
+                .replace("{{total}}", total)
+            }}
+          />
+        )}
       <h2 className="mb-6 text-4xl font-bold text-white drop-shadow-lg">
         {t(text)}
       </h2>
@@ -142,7 +166,9 @@ export function NativeClassicLobbyPanel({
   // The public room never falls back to private manager names: host and
   // projector receive the same server-approved rows.
   const register = fullShowData?.roster ?? []
-  const mode = fullShowData?.playerDisplay ?? (register.length > 0 && !representatives?.length ? "registered" : undefined)
+  const mode =
+    fullShowData?.playerDisplay ??
+    (register.length > 0 && !representatives?.length ? "registered" : undefined)
   const instructions = fullShowData?.instructions ?? []
   let publicPlayers: LobbyPlayerRow[] = []
 
@@ -153,21 +179,16 @@ export function NativeClassicLobbyPanel({
   }
 
   const playerBoard =
-    mode && mode !== "hidden"
-      ? (
-          <LiveLobbyPlayers
-            players={publicPlayers}
-            animate={fullShowData?.animateConnections !== false}
-            theme={theme?.definition.id === "family-mixup" ? "family" : "classic"}
-            tx={tx}
-          />
-        )
-      : null
+    mode && mode !== "hidden" ? (
+      <LiveLobbyPlayers
+        players={publicPlayers}
+        animate={fullShowData?.animateConnections !== false}
+        theme={theme?.definition.id === "family-mixup" ? "family" : "classic"}
+        tx={tx}
+      />
+    ) : null
 
-  if (
-    theme?.definition.id === "family-mixup" &&
-    !representatives?.length
-  ) {
+  if (theme?.definition.id === "family-mixup" && !representatives?.length) {
     return (
       <FamilyMixupLobby
         join={join}
@@ -253,7 +274,11 @@ export function NativeClassicLobbyPanel({
             className="tz-lobby-show-join tz-x-panel"
             data-join-primary={join.primary}
           >
-            <RoomJoinStack join={join} phoneLabel={tx("seating.call", "CALL TO JOIN")} phoneFallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")} />
+            <RoomJoinStack
+              join={join}
+              phoneLabel={tx("seating.call", "CALL TO JOIN")}
+              phoneFallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
+            />
             {join.showQr && (
               <div className="tz-lobby-show-qr" data-testid="tadazz-lobby-qr">
                 {join.qrUrl ? <QRCodeSVG value={join.qrUrl} /> : <Lock />}
@@ -326,16 +351,32 @@ export function NativeClassicLobbyPanel({
     )
   }
 
-  const hasDetails = publicPlayers.length > 0 || instructions.length > 0 || (isManager && mode === undefined && list.length > 0)
+  const hasDetails =
+    publicPlayers.length > 0 ||
+    instructions.length > 0 ||
+    (isManager && mode === undefined && list.length > 0)
+
   return (
-    <div className="tz-x-fill tz-unified-lobby" data-testid="tadazz-screen-lobby" data-has-details={hasDetails}>
+    <div
+      className="tz-x-fill tz-unified-lobby"
+      data-testid="tadazz-screen-lobby"
+      data-has-details={hasDetails}
+    >
       <div className="tz-x-eyebrow">{tx("lobbyEyebrow", "JOIN THE SHOW")}</div>
       <div className="tz-x-title">
         TADA<span>ZZ!</span>
       </div>
       <div className="tz-x-underline" />
-      <div className="tz-lobby-join tz-x-panel" data-has-qr={join.showQr} data-testid="tadazz-join-panel">
-        <RoomJoinStack join={join} phoneLabel={tx("seating.call", "CALL TO JOIN")} phoneFallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")} />
+      <div
+        className="tz-lobby-join tz-x-panel"
+        data-has-qr={join.showQr}
+        data-testid="tadazz-join-panel"
+      >
+        <RoomJoinStack
+          join={join}
+          phoneLabel={tx("seating.call", "CALL TO JOIN")}
+          phoneFallback={tx("seating.noPhone", "NUMBER NOT CONFIGURED")}
+        />
         {join.showQr &&
           (isLocked || !join.qrUrl ? (
             <div
@@ -385,11 +426,18 @@ export function NativeClassicLobbyPanel({
       </div>
       <RoomJoinMetadata join={join} includePhone={false} />
       {(instructions.length > 0 || playerBoard) && (
-        <div className="tz-unified-lobby-details" data-testid="tadazz-phone-lobby-details">
+        <div
+          className="tz-unified-lobby-details"
+          data-testid="tadazz-phone-lobby-details"
+        >
           {instructions.length > 0 && (
             <section className="tz-unified-lobby-instructions tz-x-panel">
               <h2>{tx("lobbyInstructions", "HOW TO PLAY")}</h2>
-              <ol data-testid="tadazz-lobby-instructions">{instructions.map((line, index) => <li key={index}>{line}</li>)}</ol>
+              <ol data-testid="tadazz-lobby-instructions">
+                {instructions.map((line, index) => (
+                  <li key={index}>{line}</li>
+                ))}
+              </ol>
             </section>
           )}
           {playerBoard}

@@ -1,0 +1,9 @@
+# Public catalogue heading and filter locale repair
+
+The preserved Spanish screenshot `product-evidence-20261207/library-layout-es1440-repeat/es-1440-failure.png` shows English catalogue heading and Filters text while surrounding navigation is Spanish. Source inspection established that the heading, filter labels and their occasion choices were registered only through Hebrew refinements. English-key fallback hid the missing resources from the previous dictionary-shape checks.
+
+This bounded repair promotes 25 current public catalogue strings into each of the nine supported locale dictionaries: the heading, 11 filter labels/options and 13 occasion choices. Existing Hebrew meanings are preserved exactly; no approved English game copy or artwork changes. Unrelated Hebrew-only marketing refinements remain outside this change.
+
+The new regression imports the actual site translation registration and `siteText` resolver. It confirms the tested literal keys appear in the original rendered components, includes the actual filter choices, checks each language has its own resource without relying on English fallback, and verifies the visible heading against an explicit independent translation oracle. Before repair, 8 locale cases failed and 20 checks passed. After repair, the new 10 checks, existing 18 locale checks and 14 owner-copy checks all passed (42 total).
+
+Raw before/after results and formatting output are preserved in `product-catalogue-locale-evidence-20261207`. The source diff check passed. Production code changes are dictionary data only; the prior full extensions typecheck applies to the preceding integration source, and the root final build/type gate remains responsible for the combined candidate. Browser verification of the repaired Spanish heading and filter panel awaits that exact build. This does not reclassify the earlier 5-second gallery readiness timeout.

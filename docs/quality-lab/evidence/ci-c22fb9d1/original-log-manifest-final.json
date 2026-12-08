@@ -1,0 +1,86 @@
+{
+  "recordedAt": "2026-12-07T00:58:08.044777+00:00",
+  "sourceCommit": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506107.log",
+      "sha256": "98df7b0615d8d91c5f135e26ec5ae6cf3e2ec8c958c60bdcf215d9c84153db9f",
+      "bytes": 29568
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506240.log",
+      "sha256": "965a73caca1687de350540b3cbcd1e1eb30a37e7fd0a4636c5795dec50828691",
+      "bytes": 130579
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506373.log",
+      "sha256": "3ceecc2e702005e796dce08ca32145fa70c08fcd4df0103d3a939a6ef1980c66",
+      "bytes": 59206
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506396.log",
+      "sha256": "c759fa969073be1922eec14b59939a59dbbd91dc56828615deffa56a44f95d52",
+      "bytes": 255844
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506411.log",
+      "sha256": "9341247703cd20f5e8d8155029d6510c17aecf357297276c28bb024c5170720e",
+      "bytes": 86655
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304506431.log",
+      "sha256": "86c903b4292e58918c63d4da58b0cdab0a01b149ba0a03aeafb424da46ecbd5b",
+      "bytes": 298980
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798481.log",
+      "sha256": "01a34fe0be593df88626cd00ae022f123a9e63b34ddcd5da017eb7ced7998c74",
+      "bytes": 25543
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798523.log",
+      "sha256": "c7a461b387311d261b9b2fe16aee3d7410b74ce7e96dfb831c4e8443edca83b5",
+      "bytes": 174418
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798528.log",
+      "sha256": "7b1c05d0513ab072ce47ed33e2f56f5fb032664085f96826adad75f501fe9957",
+      "bytes": 110455
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798534.log",
+      "sha256": "a751ca0a0c8208399af16a81901fbb477b4be4d5fd05c4ae874c136b9e876e0a",
+      "bytes": 244870
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798555.log",
+      "sha256": "c3bf7213dc91f5fdb352c13a62accb29d5aea7f856ff0e1e44dc93c40775d0be",
+      "bytes": 951556
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798564.log",
+      "sha256": "ab73fed9f22225507cb7652a39224f6efe03aee25c3b71da2c18389806b9ba78",
+      "bytes": 127599
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798586.log",
+      "sha256": "9b2a4c303078f6a36921f67c669a63bc3f9d41e6eac8a6ad8e6b33dc93dfc77b",
+      "bytes": 177867
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798598.log",
+      "sha256": "96a965f0503d96eec74353e5c627a94aced8da3d21c55465c0842389089f0e39",
+      "bytes": 85904
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798601.log",
+      "sha256": "78e1820a91677c6b706537207458e97523eaa1c39b4302d9fada1baafa3f1b03",
+      "bytes": 224132
+    },
+    {
+      "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798616.log",
+      "sha256": "668ccf56d1f922b340fc63364b9502aee96c59f569c512807538b6b049c88b0e",
+      "bytes": 174834
+    }
+  ]
+}

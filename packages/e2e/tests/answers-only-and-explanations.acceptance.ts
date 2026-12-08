@@ -523,17 +523,37 @@ for (const answersOnly of [false, true]) {
 
       for (const [index, question] of questions.entries()) {
         const questionNumber = index + 1
-        const hostRound = manager.locator(
-          '[data-native-question-round][data-question-phase="question"]',
+        // Observe the unique round, exact heading and transient two-second phase
+        // in one browser turn; separate protocol calls can cross its real boundary.
+        const observedHeading = await manager.waitForFunction(
+          (expectedQuestion) => {
+            const rounds = document.querySelectorAll(
+              '[data-native-question-round][data-question-phase="question"]',
+            )
+
+            if (rounds.length !== 1) {
+              return null
+            }
+
+            const headings = rounds[0].querySelectorAll(
+              "[data-native-question-heading]",
+            )
+            const [heading] = headings
+
+            return headings.length === 1 &&
+              heading.textContent === expectedQuestion
+              ? heading
+              : null
+          },
+          question.question,
+          { timeout: 20_000, polling: 50 },
         )
-        await expect(hostRound).toHaveCount(1)
-        const hostHeading = await hostRound
-          .locator("[data-native-question-heading]")
-          .elementHandle()
-        expect(hostHeading).not.toBeNull()
-        await expect(
-          hostRound.locator("[data-native-question-heading]"),
-        ).toHaveText(question.question)
+        const hostHeading = observedHeading.asElement()
+
+        if (!hostHeading) {
+          throw new Error("The unique question-phase heading must be captured")
+        }
+
         await expect(
           player.getByRole("button", { name: "1 Paris", exact: true }),
         ).toBeEnabled()
@@ -1551,9 +1571,25 @@ test("Classic long question and explanation remain readable through real scrolli
       await expect.poll(async () => (await metrics()).reachedEnd).toBe(true)
       row.afterKeyboardEnd = await metrics()
       const lastText = await region.evaluate((element, endMarker) => {
-        const node = element.firstChild
+        // StageFitText preserves the text inside a descendant span. Measure its
+        // actual terminal text, retaining the same exact marker and visible range.
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        let node: Text | null = null
+        for (
+          let current = walker.nextNode();
+          current;
+          current = walker.nextNode()
+        ) {
+          if (current instanceof Text && current.data.length > 0) {
+            node = current
+          }
+        }
 
-        if (!(node instanceof Text) || !node.data.endsWith(endMarker)) {
+        if (
+          !element.textContent.endsWith(endMarker) ||
+          !node ||
+          !node.data.endsWith(endMarker)
+        ) {
           throw new Error(
             "The unchanged final text must remain in the existing scroll region",
           )

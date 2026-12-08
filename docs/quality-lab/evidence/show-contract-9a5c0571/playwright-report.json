@@ -1,0 +1,230 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-root-20261207/extensions/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.p0-acceptance.config.ts",
+      "tests/p0-tzila-acceptance.spec.ts",
+      "--project=chromium",
+      "--workers=1",
+      "--max-failures=1",
+      "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9a5c0571/artifacts",
+      "--reporter=list,json"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/playwright.p0-acceptance.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/seed-tzila-show.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9a5c0571/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/(p0-tzila-acceptance|tzila-public-stage-and-toolbar|tzila-exact-player-screen|media-appearance-stage-acceptance|cinematic-video-overlays)\\.spec\\.ts$/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9a5c0571/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3010",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "p0-tzila-acceptance.spec.ts",
+      "file": "p0-tzila-acceptance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "P0: Tzila Five-Option Picture Polls & Projector Acceptance",
+          "file": "p0-tzila-acceptance.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Full Tzila Show Lifecycle: 5-option cards, PSTN DTMF 1-5, spectator display, tie, zero votes",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 14466,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/^\\d{6}$/u)\nExpected: visible\nError: strict mode violation: getByText(/^\\d{6}$/u) resolved to 2 elements:\n    1) <bdi dir=\"ltr\" data-testid=\"host-room-pin\">441459</bdi> aka getByTestId('host-room-pin')\n    2) <div dir=\"ltr\" class=\"tdz-join-pin\" data-testid=\"tadazz-lobby-pin\">441459</div> aka getByTestId('tadazz-lobby-pin')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/^\\d{6}$/u) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/^\\d{6}$/u)\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/^\\d{6}$/u)\nExpected: visible\nError: strict mode violation: getByText(/^\\d{6}$/u) resolved to 2 elements:\n    1) <bdi dir=\"ltr\" data-testid=\"host-room-pin\">441459</bdi> aka getByTestId('host-room-pin')\n    2) <div dir=\"ltr\" class=\"tdz-join-pin\" data-testid=\"tadazz-lobby-pin\">441459</div> aka getByTestId('tadazz-lobby-pin')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/^\\d{6}$/u) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/^\\d{6}$/u)\u001b[22m\n\n    at createGame (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:62:21)\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/p0-tzila-acceptance.spec.ts:39:17",
+                        "location": {
+                          "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts",
+                          "column": 21,
+                          "line": 62
+                        },
+                        "snippet": "   at ../utils/manager.ts:62\n\n  60 |   const pin = page.getByText(/^\\d{6}$/u)\n  61 |\n> 62 |   await expect(pin).toBeVisible()\n     |                     ^\n  63 |\n  64 |   return (await pin.textContent()) ?? \"\"\n  65 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts",
+                            "column": 21,
+                            "line": 62
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/^\\d{6}$/u)\nExpected: visible\nError: strict mode violation: getByText(/^\\d{6}$/u) resolved to 2 elements:\n    1) <bdi dir=\"ltr\" data-testid=\"host-room-pin\">441459</bdi> aka getByTestId('host-room-pin')\n    2) <div dir=\"ltr\" class=\"tdz-join-pin\" data-testid=\"tadazz-lobby-pin\">441459</div> aka getByTestId('tadazz-lobby-pin')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/^\\d{6}$/u) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/^\\d{6}$/u)\u001b[22m\n\n\n   at ../utils/manager.ts:62\n\n  60 |   const pin = page.getByText(/^\\d{6}$/u)\n  61 |\n> 62 |   await expect(pin).toBeVisible()\n     |                     ^\n  63 |\n  64 |   return (await pin.textContent()) ?? \"\"\n  65 | }\n    at createGame (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:62:21)\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/p0-tzila-acceptance.spec.ts:39:17"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T00:17:33.715Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9a5c0571/artifacts/p0-tzila-acceptance-P0-Tzi-9cf84-ator-display-tie-zero-votes-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9a5c0571/artifacts/p0-tzila-acceptance-P0-Tzi-9cf84-ator-display-tie-zero-votes-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts",
+                        "column": 21,
+                        "line": 62
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "02f49f93738cbb4ab814-54c35e61358c26c098e6",
+              "file": "p0-tzila-acceptance.spec.ts",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "P0 Previous Screen True Revote: reopens completed question, resets timer and votes, allows revoting via DTMF, and preserves subsequent results",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "02f49f93738cbb4ab814-dd76d5df4a5a3169f7d3",
+              "file": "p0-tzila-acceptance.spec.ts",
+              "line": 457,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "Testing stopped early after 1 maximum allowed failures."
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-07T00:16:58.599Z",
+    "duration": 55305.015999999996,
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

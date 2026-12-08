@@ -1,0 +1,45 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/product-overlay-reset-repro.spec.ts:7:1 › approved geometry contract rejects the remaining Reset to Center authoring path (7.7s)
+
+
+  1) [chromium] › tests/product-overlay-reset-repro.spec.ts:7:1 › approved geometry contract rejects the remaining Reset to Center authoring path 
+
+    Error: Approved saved geometry must survive every offered authoring action
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "x": 0.37,
+    -   "y": 0.62,
+    +   "x": 0.5,
+    +   "y": 0.5,
+      }
+
+      62 |   const actual = saved.extras.scenes[sceneId].overlayAnimations[0]
+      63 |   await writeFile(info.outputPath("geometry-reproduction.json"), JSON.stringify({ authorityTask: "1221110857236226", requirement: "item7: remove all stage repositioning paths and retain saved geometry", expectedPosition: { x: 0.37, y: 0.62 }, before, after, savedPosition: actual.position, savedRotationDeg: actual.rotationDeg, realSaveStatus: response.status(), customerData: false, verdict: "FAIL" }, null, 2))
+    > 64 |   expect(actual.position, "Approved saved geometry must survive every offered authoring action").toEqual({ x: 0.37, y: 0.62 })
+         |                                                                                                  ^
+      65 | })
+      66 |
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts:64:98
+
+    Error Context: test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/product-overlay-reset-repro.spec.ts:7:1 › approved geometry contract rejects the remaining Reset to Center authoring path 

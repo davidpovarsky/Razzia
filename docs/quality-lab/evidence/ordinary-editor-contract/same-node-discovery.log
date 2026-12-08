@@ -1,0 +1,20 @@
+Listing tests:
+  [chromium] › browser-acceptance.spec.ts:98:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 1: QuizzEditorProvider Lifecycle, Enhancements, First-Save Disk Persistence & Stable Asset Association
+  [chromium] › browser-acceptance.spec.ts:389:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling
+  [chromium] › browser-acceptance.spec.ts:529:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)
+  [chromium] › browser-acceptance.spec.ts:714:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 4: Live Gameplay - Manager + 2 Web Players + Simulated Phone, Teams, Reveal & Reconnect
+  [chromium] › browser-acceptance.spec.ts:959:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 5: Backwards Compatibility & 8 Locales Verification
+  [chromium] › browser-acceptance.spec.ts:1079:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 6: Wave 2 Phase A Full Flow - Real Browser Acceptance (Host Controls, Multi-Choice Bar Distribution, Previous/History, Replay Checkpoint, Interlude & Keyboard Navigation)
+  [chromium] › browser-acceptance.spec.ts:1425:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 7 (P0): Phone Roster, XLSX/CSV Import Preview, Full Unmasked Host Phone Numbers, Live Players Modal, and Truthful Bottom Counter
+  [chromium] › editor.spec.ts:54:1 › saves every question type and setting
+  [chromium] › editor.spec.ts:186:1 › hides the scoring settings in survey mode
+  [chromium] › editor.spec.ts:225:1 › shows validation errors and jumps to the invalid question
+  [chromium] › editor.spec.ts:250:1 › edits then deletes a quizz
+  [chromium] › editor.spec.ts:295:1 › exports and imports a quizz as JSON
+  [chromium] › editor.spec.ts:336:1 › attaches an uploaded image to a question
+  [chromium] › editor.spec.ts:374:1 › keeps the other questions intact when deleting one in the middle
+  [chromium] › editor.spec.ts:428:1 › restores the quiz settings when switching back from survey
+  [chromium] › editor.spec.ts:464:1 › refuses to save a quizz without a title
+  [chromium] › editor.spec.ts:476:1 › keeps the number settings within their limits
+  [chromium] › editor.spec.ts:522:1 › uses original Studio controls for every card kind, keyboard navigation and media
+Total: 18 tests in 2 files

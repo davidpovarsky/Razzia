@@ -1,0 +1,190 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.product-opacity-repro.config.ts"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.product-opacity-repro.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-opacity-repro",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "product-overlay-opacity-repro.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-opacity-repro",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "product-overlay-opacity-repro.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/product-overlay-opacity-repro-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "product-overlay-opacity-repro.spec.ts",
+      "file": "product-overlay-opacity-repro.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "zero opacity survives original editor Save and readback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5981,
+                  "error": {
+                    "message": "Error: A valid zero percent opacity must remain zero in the saved original game\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: A valid zero percent opacity must remain zero in the saved original game\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-opacity-repro.spec.ts:73:102",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-opacity-repro.spec.ts",
+                      "column": 102,
+                      "line": 73
+                    },
+                    "snippet": "  71 |     verdict: \"FAIL\",\n  72 |   }, null, 2))\n> 73 |   expect(actual.opacity, \"A valid zero percent opacity must remain zero in the saved original game\").toBe(0)\n     |                                                                                                      ^\n  74 | })\n  75 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-opacity-repro.spec.ts",
+                        "column": 102,
+                        "line": 73
+                      },
+                      "message": "Error: A valid zero percent opacity must remain zero in the saved original game\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  71 |     verdict: \"FAIL\",\n  72 |   }, null, 2))\n> 73 |   expect(actual.opacity, \"A valid zero percent opacity must remain zero in the saved original game\").toBe(0)\n     |                                                                                                      ^\n  74 | })\n  75 |\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-opacity-repro.spec.ts:73:102"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:21:39.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-opacity-repro/product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/product-overlay-opacity-repro/product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-opacity-repro.spec.ts",
+                    "column": 102,
+                    "line": 73
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c189d149a95978ce012a-65eb07cd285e4fbbe260",
+          "file": "product-overlay-opacity-repro.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:21:32.497Z",
+    "duration": 14604.278,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

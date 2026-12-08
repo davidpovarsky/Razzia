@@ -1,0 +1,47 @@
+name: Quality Lab native account session
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main, "integration/tadazz-next-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-auth:
+    name: Quality Lab native account session / 4 browser controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup original dependencies
+        uses: ./.github/actions/setup
+        with:
+          node-version: "26"
+
+      - name: Install the actual Chromium browser
+        run: pnpm --dir packages/e2e exec playwright install --with-deps chromium
+
+      - name: Run original native authentication controls
+        env:
+          TQL_NATIVE_AUTH_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/qa/ci_native_auth.py --revision "$TQL_NATIVE_AUTH_REVISION"
+
+      - name: Seal all original authentication evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: native-auth-${{ github.event.pull_request.head.sha || github.sha }}
+          path: work/quality-lab/native-auth
+          if-no-files-found: error
+          retention-days: 14

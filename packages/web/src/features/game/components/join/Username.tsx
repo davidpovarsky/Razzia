@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { STATUS } from "@razzia/common/types/game/status"
 import { joinGame } from "@razzia/web/features/game/queries"
 import { usePlayerStore } from "@razzia/web/features/game/stores/player"
@@ -74,7 +75,9 @@ const Username = () => {
         <p className="mb-6 text-center text-lg font-semibold text-white">
           {t("game:generatedUsernameNotice")}
         </p>
-        <button
+        <TadazzButton
+          variant="unstyled"
+          classNameContent="contents"
           type="button"
           onClick={handleLogin}
           disabled={isPending}
@@ -82,7 +85,7 @@ const Username = () => {
         >
           <span>{t("common:submit")}</span>
           <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
-        </button>
+        </TadazzButton>
       </section>
     )
   }
@@ -98,12 +101,14 @@ const Username = () => {
       <input
         type="text"
         value={username}
-        className="mt-6 h-13 w-full rounded-xl border-2 border-[#b57ff2]/35 bg-[#120a24]/90 px-4 text-center text-lg font-semibold text-white outline-none transition placeholder:text-[#ab9abf] focus:border-[#e7ff37] focus:ring-2 focus:ring-[#e7ff37]/30"
+        className="mt-6 h-13 w-full rounded-xl border-2 border-[#b57ff2]/35 bg-[#120a24]/90 px-4 text-center text-lg font-semibold text-white transition outline-none placeholder:text-[#ab9abf] focus:border-[#e7ff37] focus:ring-2 focus:ring-[#e7ff37]/30"
         onChange={(e) => setUsername(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={t("game:usernamePlaceholder")}
       />
-      <button
+      <TadazzButton
+        variant="unstyled"
+        classNameContent="contents"
         type="button"
         className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e7ff37] px-6 text-base font-extrabold text-[#10091e] shadow-[0_10px_28px_rgba(231,255,55,0.2)] transition hover:bg-[#f1ff6e] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#e7ff37] disabled:cursor-wait disabled:opacity-60"
         onClick={handleLogin}
@@ -111,7 +116,7 @@ const Username = () => {
       >
         <span>{t("common:submit")}</span>
         <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
-      </button>
+      </TadazzButton>
     </section>
   )
 }

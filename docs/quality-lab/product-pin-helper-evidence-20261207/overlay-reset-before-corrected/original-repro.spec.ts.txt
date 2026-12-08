@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test"
+import { writeFile } from "node:fs/promises"
+import { createDefaultQuizExtrasV2, computeCanonicalBaseDigest, createDefaultOverlayAnimation } from "../../../extensions/src/core"
+import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
+import { openSceneAdvancedOptions, saveStudioQuiz } from "../utils/studio-navigation"
+
+test("approved geometry contract rejects the remaining Reset to Center authoring path", async ({ page, request }, info) => {
+  const token = readSeededLegacyManagerToken()
+  const questionId = crypto.randomUUID()
+  const sceneId = crypto.randomUUID()
+  const quizz = { subject: "TQL isolated overlay reset " + crypto.randomUUID(), gameMode: "quiz", questions: [{ type: "single", question: "Isolated geometry fixture", answers: ["One", "Two"], solutions: [0], time: 30, cooldown: 3 }] }
+  const extras = createDefaultQuizExtrasV2("draft", [questionId], computeCanonicalBaseDigest(quizz))
+  extras.defaults.showTheme = { id: "razzia-original", version: "1.0.0", overrides: {} }
+  extras.scenes = { [sceneId]: { id: sceneId, kind: "opening", title: "Geometry preservation", durationMs: 10000, advance: "manual", mediaUrl: "/media/native-preview.webm", mediaType: "video", stageLayout: "cinema", endBehavior: "holdFrame", overlayAnimations: [createDefaultOverlayAnimation({ id: "geometry-reset", label: "Saved noncentral layer", assetUrl: "/media/native-overlay.json", timeBase: "scene", durationMs: 10000, loop: true, position: { x: 0.37, y: 0.62 }, widthPct: 28, rotationDeg: 15 })] } }
+  extras.timeline = [{ id: crypto.randomUUID(), kind: "opening", sceneId }, { id: crypto.randomUUID(), kind: "question", questionId }]
+  const headers = { Authorization: "Bearer " + token }
+  const created = await request.post("/api/extensions/quizzes", { headers, data: { quizz, extras } })
+  expect(created.status()).toBe(201)
+  const { quizId } = await created.json()
+  await page.addInitScript((value) => localStorage.setItem("token", value), token)
+  await page.goto("/manager/quizz/" + quizId)
+  const closeDrawer = async () => {
+    const drawer = page.locator("[data-editor-drawer-close]:visible")
+    const count = await drawer.count()
+    expect(count).toBeLessThanOrEqual(1)
+    if (count === 1) await drawer.click()
+  }
+  const openPanel = async (id: "timeline" | "edit") => {
+    await closeDrawer()
+    const panel = page.getByTestId("editor-panel-" + id)
+    if (!(await panel.isVisible())) await page.getByTestId("editor-panel-toggle-" + id).click()
+    await expect(panel).toBeVisible()
+    if (id === "edit") await openSceneAdvancedOptions(page, page.getByTestId("studio-scene-preview-controls"))
+  }
+  await openPanel("timeline")
+  const card = page.getByTestId("editor-timeline").getByTestId("editor-scene-card").filter({ has: page.getByRole("button", { name: "Geometry preservation", exact: true }) })
+  await expect(card).toHaveCount(1)
+  await card.getByTestId("editor-scene-select").click()
+  await openPanel("edit")
+  await page.getByTestId("scene-preview-mode-layers").click()
+  await page.getByTestId("studio-preview-track-geometry-reset").click()
+  await page.getByTestId("studio-preview-scrub-slider").fill("1000")
+  await closeDrawer()
+  const overlay = page.getByTestId("scene-preview-opening").getByTestId("cinematic-overlay-geometry-reset")
+  await expect(overlay).toHaveCount(1)
+  await expect(overlay).toBeVisible()
+  const before = await overlay.evaluate((element) => ({ left: element.style.left, top: element.style.top, cursor: getComputedStyle(element).cursor }))
+  expect(before.left).toBe("37%")
+  expect(before.top).toBe("62%")
+  await openPanel("edit")
+  const reset = page.getByTestId("studio-overlay-reset-center-geometry-reset")
+  await expect(reset).toBeVisible()
+  await reset.click()
+  await closeDrawer()
+  await expect(overlay).toHaveCSS("left", /.+/)
+  const after = await overlay.evaluate((element) => ({ left: element.style.left, top: element.style.top, cursor: getComputedStyle(element).cursor }))
+  await page.screenshot({ path: info.outputPath("reset-center-authoring-path.png") })
+  await saveStudioQuiz(page, quizId)
+  const response = await request.get("/api/extensions/quizzes/" + quizId, { headers })
+  expect(response.status()).toBe(200)
+  const saved = await response.json()
+  const actual = saved.extras.scenes[sceneId].overlayAnimations[0]
+  await writeFile(info.outputPath("geometry-reproduction.json"), JSON.stringify({ authorityTask: "1221110857236226", requirement: "item7: remove all stage repositioning paths and retain saved geometry", expectedPosition: { x: 0.37, y: 0.62 }, before, after, savedPosition: actual.position, savedRotationDeg: actual.rotationDeg, realSaveStatus: response.status(), customerData: false, verdict: "FAIL" }, null, 2))
+  expect(actual.position, "Approved saved geometry must survive every offered authoring action").toEqual({ x: 0.37, y: 0.62 })
+})

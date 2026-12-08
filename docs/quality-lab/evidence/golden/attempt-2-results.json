@@ -1,0 +1,225 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-root-20261207/extensions/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.tql.config.ts",
+      "--project=chromium",
+      "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/playwright.tql.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "quality-lab-golden.spec.ts"
+        ],
+        "timeout": 240000
+      },
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "quality-lab-golden.spec.ts"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "quality-lab-golden.spec.ts",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:39511",
+          "locale": "en-US",
+          "screenshot": "only-on-failure",
+          "trace": "on",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../docs/quality-lab/evidence/golden/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "quality-lab-golden.spec.ts",
+      "file": "quality-lab-golden.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TQL-07 independent all-type score oracle, host/display agreement and reload recovery",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 515,
+                  "error": {
+                    "message": "Error: {\"error\":\"errors:quizz.cooldownTooShort\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: {\"error\":\"errors:quizz.cooldownTooShort\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts:105:42",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts",
+                      "column": 42,
+                      "line": 105
+                    },
+                    "snippet": "  103 |     data: { id: randomUUID(), subject: title, gameMode: \"quiz\", questions },\n  104 |   })\n> 105 |   expect(saved.ok(), await saved.text()).toBeTruthy()\n      |                                          ^\n  106 |   const pin = await createGame(host, title)\n  107 |   const gameId = /\\/party\\/manager\\/([0-9a-f-]{36})/u.exec(\n  108 |     new URL(host.url()).pathname,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts",
+                        "column": 42,
+                        "line": 105
+                      },
+                      "message": "Error: {\"error\":\"errors:quizz.cooldownTooShort\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  103 |     data: { id: randomUUID(), subject: title, gameMode: \"quiz\", questions },\n  104 |   })\n> 105 |   expect(saved.ok(), await saved.text()).toBeTruthy()\n      |                                          ^\n  106 |   const pin = await createGame(host, title)\n  107 |   const gameId = /\\/party\\/manager\\/([0-9a-f-]{36})/u.exec(\n  108 |     new URL(host.url()).pathname,\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts:105:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T22:32:23.596Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts",
+                    "column": 42,
+                    "line": 105
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a5197e20e6ff343c172-2249e9cda4efb12b93d9",
+          "file": "quality-lab-golden.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T22:32:14.467Z",
+    "duration": 10218.845,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,38 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/product-overlay-opacity-repro.spec.ts:7:1 › zero opacity survives original editor Save and readback (6.0s)
+
+
+  1) [chromium] › tests/product-overlay-opacity-repro.spec.ts:7:1 › zero opacity survives original editor Save and readback 
+
+    Error: A valid zero percent opacity must remain zero in the saved original game
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      71 |     verdict: "FAIL",
+      72 |   }, null, 2))
+    > 73 |   expect(actual.opacity, "A valid zero percent opacity must remain zero in the saved original game").toBe(0)
+         |                                                                                                      ^
+      74 | })
+      75 |
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-opacity-repro.spec.ts:73:102
+
+    Error Context: test-results/product-overlay-opacity-repro/product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-overlay-opacity-repro/product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-overlay-opacity-repro/product-overlay-opacity-re-22617-al-editor-Save-and-readback-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/product-overlay-opacity-repro.spec.ts:7:1 › zero opacity survives original editor Save and readback 

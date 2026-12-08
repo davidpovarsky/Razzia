@@ -1,0 +1,210 @@
+{
+  "schema": "tadazz-public-preview-ci-source-qualification-v1",
+  "at": "2026-12-07T13:37:52.164184+00:00",
+  "status": "SOURCE_AND_SYNTHETIC_CONTROLS_QUALIFIED; ORIGINAL_BROWSER_NOT_RUN",
+  "executor": "LOCAL_SHARED_SCRATCH_NOT_GCP",
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)"
+  },
+  "sourceFiles": [
+    {
+      "path": "scripts/qa/ci_public_previews.py",
+      "bytes": 19670,
+      "sha256": "5d1b8bd8d5c258a0a9a03a26e6bfdc47b04f3a7def7d70fdf640e88f96fdfd10"
+    },
+    {
+      "path": "scripts/qa/quality_public_preview_ci.py",
+      "bytes": 24780,
+      "sha256": "baa36b26b861b4596313837ef1e273931ced969dde83b14220388023bd76013a"
+    },
+    {
+      "path": "scripts/qa/test_quality_public_preview_ci.py",
+      "bytes": 25797,
+      "sha256": "e1bde023fa80a8c3db3994c462746bdcd7c3927b9d58fa6c97779269d7f917cb"
+    },
+    {
+      "path": ".github/workflows/tql-public-previews.yml",
+      "bytes": 1497,
+      "sha256": "3926fdf48da3afad919b99fbb866c4d1a77c84a23576fb138a597c6ce8521cf8"
+    }
+  ],
+  "fourFilePatch": {
+    "bytes": 74061,
+    "sha256": "910022b19f48dd2899e67d2dc338d8c8b058e5d916e2ac5f69d4cbd1457d186d"
+  },
+  "unchangedOriginalRunner": {
+    "path": "extensions/qa/product-public-preview.mjs",
+    "sha256": "eefe7a47605b42ba88c18e1098f12ac9cfdd3250fd9b7c71708ffa2db8f71e58",
+    "identities": 11,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "plannedOriginalJourneys": 22,
+    "original153Changed": false,
+    "traceEvidence": "NOT_CAPTURED_BY_ORIGINAL_RUNNER"
+  },
+  "qualification": {
+    "ownership-preimage": {
+      "tests": 5,
+      "unittestSeconds": 0.001,
+      "exit": 1,
+      "startedAt": "2026-12-07T13:36:21.811531+00:00",
+      "finishedAt": "2026-12-07T13:36:21.977433+00:00",
+      "ownedProcessGroupsAbsent": true,
+      "forcedCleanup": false,
+      "sourceUnchanged": true,
+      "logSha256": "d35bd61b7d2739f57780df2aa463467285649fa3527cc3c28da26abcd2b7512d",
+      "receiptSha256": "22b9bade06d5005b8aaef13624deab7e0b966d9e42c425d79c92f3769413d2d7"
+    },
+    "fixed-controls": {
+      "tests": 76,
+      "unittestSeconds": 0.452,
+      "exit": 0,
+      "startedAt": "2026-12-07T13:36:21.978068+00:00",
+      "finishedAt": "2026-12-07T13:36:22.746528+00:00",
+      "ownedProcessGroupsAbsent": true,
+      "forcedCleanup": false,
+      "sourceUnchanged": true,
+      "logSha256": "9c150488139647266fa183472dc6d25186cbbb608a08d3ea4908595fe9091b4a",
+      "receiptSha256": "f0d78a0c5818974c9c4ad4bd26425ccfa79778df3b7f808aaacde1dfe20872d0"
+    }
+  },
+  "fixedControlIdentities": [
+    "ResultControls.test_synthetic_original_eleven_contract_qualifies_metadata_only",
+    "ResultControls.test_missing_original_identity_is_rejected",
+    "ResultControls.test_duplicate_identity_cannot_replace_an_original",
+    "ResultControls.test_reordered_or_subset_matrix_is_rejected",
+    "ResultControls.test_actual_failed_big12_is_not_counted_as_pass",
+    "ResultControls.test_not_run_is_not_counted_as_pass",
+    "ResultControls.test_retained_error_cannot_be_relabeled_pass",
+    "ResultControls.test_native_readiness_is_required",
+    "ResultControls.test_original_close_is_required",
+    "ResultControls.test_first_authored_question_is_required",
+    "ResultControls.test_real_public_source_response_is_required",
+    "ResultControls.test_public_source_digest_is_required",
+    "ResultControls.test_immutable_source_revision_is_required",
+    "ResultControls.test_page_error_rejects_the_journey",
+    "ResultControls.test_renderer_resource_failure_is_rejected",
+    "ResultControls.test_original_optional_branding_exception_is_preserved",
+    "ResultControls.test_failed_visible_image_is_rejected",
+    "ResultControls.test_text_only_question_retains_original_empty_image_contract",
+    "ResultControls.test_missing_screenshot_is_rejected",
+    "ResultControls.test_failed_or_reused_output_cannot_mix_with_passed_results",
+    "ResultControls.test_corrupt_png_crc_is_rejected",
+    "ResultControls.test_screenshot_symlink_is_rejected",
+    "ResultControls.test_production_origin_cannot_be_admitted_as_isolated_ci",
+    "ResultControls.test_invalid_report_time_is_rejected",
+    "ResultControls.test_nan_duration_is_rejected",
+    "CleanupControls.test_original_zero_exit_metadata_qualifies",
+    "CleanupControls.test_owned_requested_vite143_metadata_qualifies",
+    "CleanupControls.test_owned_requested_vite_negative15_metadata_qualifies",
+    "CleanupControls.test_vite143_without_successful_signal_is_rejected",
+    "CleanupControls.test_vite143_with_wrong_signal_is_rejected",
+    "CleanupControls.test_forced_cleanup_cannot_be_admitted",
+    "CleanupControls.test_live_process_group_cannot_be_admitted",
+    "CleanupControls.test_open_port_cannot_be_admitted",
+    "CleanupControls.test_api143_is_not_normalized_to_success",
+    "CleanupControls.test_wrong_zero_exit_web_command_is_rejected",
+    "CleanupControls.test_wrong_owned_group_identity_is_rejected",
+    "CleanupControls.test_missing_config_archive_is_rejected",
+    "CleanupControls.test_original_browser_failure_is_not_erased_by_server_cleanup",
+    "SourceControls.test_actual_temporary_git_head_and_committed_bytes_are_bound",
+    "SourceControls.test_tracked_import_outside_explicit_vector_is_still_checked",
+    "SourceControls.test_generation_pin_must_be_restored_before_final_admission",
+    "SourceControls.test_wrong_actual_candidate_is_rejected",
+    "SourceControls.test_runner_oracle_body_cannot_be_replaced",
+    "SourceControls.test_missing_required_source_binding_is_rejected",
+    "SourceControls.test_current_hash_vector_cannot_replace_committed_bytes",
+    "PreviewCustodyControls.test_synthetic_generated_bundle_remains_generation_only",
+    "PreviewCustodyControls.test_missing_raw_renderer_is_rejected",
+    "PreviewCustodyControls.test_tampered_raw_renderer_is_rejected",
+    "PreviewCustodyControls.test_generation_cannot_claim_strict_staging",
+    "PreviewCustodyControls.test_capture_cleanup_failure_is_not_ignored",
+    "PreviewCustodyControls.test_wrong_committed_pin_is_rejected",
+    "PreviewCustodyControls.test_wrong_capture_helper_source_is_rejected",
+    "CommandControls.test_synthetic_closed_command_metadata_qualifies",
+    "CommandControls.test_nonzero_browser_exit_cannot_be_normalized",
+    "CommandControls.test_inconsistent_cleanup_exit_is_rejected",
+    "CommandControls.test_original_private_cwd_is_required",
+    "CommandControls.test_missing_original_process_launch_is_rejected",
+    "CommandControls.test_missing_cleanup_pid_is_rejected",
+    "CommandControls.test_wrong_cleanup_pid_is_rejected",
+    "CommandControls.test_wrong_original_process_group_is_rejected",
+    "CommandControls.test_command_without_owned_new_session_is_rejected",
+    "CommandControls.test_changed_outer_browser_bound_is_rejected",
+    "PreflightControls.test_all_four_original_preflight_receipts_are_bound",
+    "PreflightControls.test_missing_original_asset_preflight_receipt_is_rejected",
+    "PreflightControls.test_failed_original_asset_preflight_is_rejected",
+    "PreflightControls.test_failed_original_preview_build_is_rejected",
+    "PreflightControls.test_failed_original_preview_capture_is_rejected",
+    "PreflightControls.test_failed_verifier_controls_cannot_be_replaced_by_scalar_zero",
+    "PreflightControls.test_each_preflight_outer_bound_is_preserved",
+    "PreflightControls.test_python_executable_substitution_is_rejected",
+    "BuildInventoryControls.test_synthetic_regular_build_inventory_records_exact_bytes",
+    "BuildInventoryControls.test_symlink_directory_cannot_hide_uninventoried_files",
+    "BuildInventoryControls.test_symlink_file_cannot_substitute_build_bytes",
+    "BuildInventoryControls.test_sparse_oversize_build_is_rejected_before_hashing",
+    "ManifestRestorationControls.test_only_observed_generated_pin_is_restored_exactly",
+    "ManifestRestorationControls.test_external_change_is_preserved_and_restoration_rejected"
+  ],
+  "sourceSyntax": "PASS_PYTHON_AST_ONLY",
+  "workflowYaml": {
+    "parser": "PyYAML BaseLoader",
+    "version": "6.0.3",
+    "jobName": "Quality Lab public previews / 11 original sources in 2 browsers",
+    "exactShapeAndSealedOnlyUpload": "PASS",
+    "originalRepositoryPrettier": "NOT_RUN_DURING_EXCLUSIVE_GCP_WINDOW"
+  },
+  "reviewFindings": {
+    "missingCommandOwnership": "Reproduced five actual preimage failures and corrected",
+    "independentPreflights": "Four exact command receipts and original bounds now required"
+  },
+  "sourceSupport": {
+    "scope": "Byte-identical source copies only; no application/provider execution",
+    "files": [
+      {
+        "source": "scripts/qa/ci_native_auth.py",
+        "bytes": 23176,
+        "sha256": "2200628af5d5a506f290f82d77fe29a65f12777df2e33e9afd62176f5154b297",
+        "path": "<PRIVATE_PATH_1>"
+      },
+      {
+        "source": "scripts/qa/quality_native_auth_ci.py",
+        "bytes": 25744,
+        "sha256": "c3bc7a0e8088f9926fdcddc93e32e1f648f9b4524dd82b5a1228ea73c91fff21",
+        "path": "<PRIVATE_PATH_2>"
+      },
+      {
+        "source": "scripts/qa/capture_application_preview.py",
+        "bytes": 46816,
+        "sha256": "0e7d9d800ab42309fbc0325b46c9e5fd888032ba8342873174717803bddfe8b8",
+        "path": "<PRIVATE_PATH_3>"
+      },
+      {
+        "source": "scripts/qa/test_quality_preview_custody.py",
+        "bytes": 35888,
+        "sha256": "474c01e8458838813bf84ca2f4632522dc4b129afc82027eac58789642f40423",
+        "path": "<PRIVATE_PATH_4>"
+      },
+      {
+        "source": "extensions/qa/product-public-preview.mjs",
+        "bytes": 4984,
+        "sha256": "eefe7a47605b42ba88c18e1098f12ac9cfdd3250fd9b7c71708ffa2db8f71e58",
+        "path": "<PRIVATE_PATH_5>"
+      }
+    ],
+    "initialPreparationError": "Uncompressed JSON transport parse failed before any local write; retried bounded compressed transport."
+  },
+  "limits": [
+    "Synthetic admission controls are not application/browser acceptance",
+    "No GCP application, browser, build, provider or production action",
+    "Original 22-journey CI lane NOT_RUN",
+    "Isolated two-omission Big12 fault and fixed restoration browser runs NOT_RUN",
+    "Generation provenance is not strict staging or cross-environment reproduction",
+    "Original runner has screenshots/JSON/logs but no Playwright traces",
+    "No full-round, original-artwork, account, payment or PSTN acceptance"
+  ]
+}

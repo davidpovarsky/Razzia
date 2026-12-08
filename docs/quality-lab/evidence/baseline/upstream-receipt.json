@@ -1,0 +1,27 @@
+{
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=2",
+    "--reporter=json",
+    "--outputFile=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/baseline/upstream-tests.json"
+  ],
+  "cwd": "/mnt/development/projects/tadazz-tql-root-20261207",
+  "commit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "environment": "isolated Google Cloud node source/unit integration, not browser/PSTN",
+  "startedAt": "2026-12-06T22:12:11.455095+00:00",
+  "exitCode": 1,
+  "finishedAt": "2026-12-06T22:16:08.744534+00:00",
+  "logSha256": "16fac6428d4cff8596ac67c9ea746bc7286faf26e70a144d4a87f4630121108b",
+  "summary": {
+    "success": false,
+    "numTotalTestSuites": 279,
+    "numPassedTestSuites": 272,
+    "numFailedTestSuites": 7,
+    "numTotalTests": 1046,
+    "numPassedTests": 1031,
+    "numFailedTests": 5,
+    "numPendingTests": 10
+  }
+}

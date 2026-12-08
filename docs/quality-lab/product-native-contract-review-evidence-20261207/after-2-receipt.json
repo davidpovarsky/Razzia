@@ -1,0 +1,44 @@
+{
+  "source": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "startedAt": "2026-12-06T23:46:13.124642+00:00",
+  "steps": [
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts"
+      ],
+      "log": "scoped-format-2.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/core/show-library/composition-repository.test.ts",
+        "src/core/show-themes/approved-themes.test.ts",
+        "src/core/show-themes/show-themes.test.ts",
+        "src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "src/core/tzila-show-acceptance.test.ts",
+        "src/core/show-themes/family-mixup-privacy-compatibility.test.ts",
+        "src/presentation/show-library-preview/native-theme-admission-v2.test.ts",
+        "src/server/api/account-preview-source.test.ts",
+        "--maxWorkers=2"
+      ],
+      "log": "after-2.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "log": "typecheck-2.log",
+      "exitCode": 1
+    }
+  ],
+  "finishedAt": "2026-12-06T23:46:41.137386+00:00"
+}

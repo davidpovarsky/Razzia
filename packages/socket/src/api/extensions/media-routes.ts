@@ -70,6 +70,7 @@ export const readRoomMedia = async (c: Context<ApiEnv, "/raw/:name">) => {
 
     if (!ownerId) {
       const client = await readManagedClientClaims(c)
+
       if (client) {
         try {
           ownerId = await managedClientPreviewMediaOwner(client, name)

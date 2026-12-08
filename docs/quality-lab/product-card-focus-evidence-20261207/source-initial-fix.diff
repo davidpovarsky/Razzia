@@ -1,0 +1,52 @@
+diff --git a/packages/web/src/features/quizz/components/studio/studio-editor-context.tsx b/packages/web/src/features/quizz/components/studio/studio-editor-context.tsx
+index c0ab3143..e93ea5ae 100644
+--- a/packages/web/src/features/quizz/components/studio/studio-editor-context.tsx
++++ b/packages/web/src/features/quizz/components/studio/studio-editor-context.tsx
+@@ -118,6 +118,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
+     questionIds,
+     setQuestionIds,
+     replaceQuestions,
++    updateQuestion,
+     extras,
+     setExtras,
+     acceptExtrasBaseline,
+@@ -579,6 +580,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
+     nextCurrentIndex: number
+     nextPerQuestion?: QuizExtrasV2["perQuestion"]
+     nextDefaults?: StudioDefaults
++    updatedQuestionIndex?: number
+   }
+   const normalizeRecapSceneStartRefs = useCallback(
+     (
+@@ -838,7 +840,14 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
+         result.nextQuestionIds,
+       )
+ 
+-      if (replaceQuestions) {
++      if (result.updatedQuestionIndex !== undefined) {
++        // Quiz/survey conversion keeps every indexed field and identity in place.
++        // Replacing the array would unmount the focused native card selector.
++        updateQuestion(
++          result.updatedQuestionIndex,
++          result.nextQuestions[result.updatedQuestionIndex],
++        )
++      } else if (replaceQuestions) {
+         replaceQuestions(result.nextQuestions, result.nextQuestionIds)
+       } else {
+         setValue("questions", result.nextQuestions, {
+@@ -895,6 +904,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
+       updateHistory,
+       normalizeRecapSceneStartRefs,
+       replaceQuestions,
++      updateQuestion,
+       setValue,
+       setQuestionIds,
+       setCurrentIndex,
+@@ -940,6 +950,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
+             nextScenes: currentScenes,
+             nextSelectedId: item.id,
+             nextCurrentIndex: qIndex,
++            updatedQuestionIndex: qIndex,
+           })
+         }
+ 

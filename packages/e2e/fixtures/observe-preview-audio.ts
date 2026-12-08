@@ -27,6 +27,7 @@ export async function observeAdvancingPreviewAudio(
 
       for (const audio of media) {
         const source = audio.currentSrc || audio.src
+
         if (
           !source ||
           new URL(source, location.href).pathname !== expectedPath ||
@@ -36,10 +37,12 @@ export async function observeAdvancingPreviewAudio(
           audio.volume <= 0
         ) {
           firstSamples.delete(audio)
+
           continue
         }
 
         const first = firstSamples.get(audio)
+
         if (!first || first.url !== source) {
           firstSamples.set(audio, {
             url: source,
@@ -47,6 +50,7 @@ export async function observeAdvancingPreviewAudio(
             volume: audio.volume,
             sampledAt: performance.now(),
           })
+
           continue
         }
 
@@ -55,6 +59,7 @@ export async function observeAdvancingPreviewAudio(
           Number.isFinite(audio.duration) &&
           audio.duration > 0 &&
           first.time - audio.currentTime > audio.duration / 2
+
         if (audio.currentTime > first.time + 0.04 || looped) {
           return {
             ...first,

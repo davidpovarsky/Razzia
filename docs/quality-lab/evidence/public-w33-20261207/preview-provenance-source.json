@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only source review",
+  "reviewedAt": "2026-12-07T09:54:11.821074+00:00",
+  "sourceCommit": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "sourceHashes": {
+    "extensions/qa/build-application-preview.mjs": "9321e55965ad615633f9cfba58203c6fbd0276e91cf1e42bcfe105e312c5e598",
+    "extensions/qa/phase2/README.md": "98ede6d6642197841ae584859d81b5b59f956c6fe20c660a4b828660cafb1ee7",
+    "extensions/deployment/stage-mcp-site.py": "5055eca554c167177a17186fe677985f77a0873c5d1ed4a6a8e783ed14b5b3b5",
+    "extensions/site.vite.config.ts": "54bc638b86de70e1de6163790ccc98db4da66f585924fe84f4f055e650acf833",
+    "extensions/src/core/show-library/application-preview-build.json": "3a2340dfbd32d110148433060f89d6f0ee7f72efd24ac700ee507f4edcb930e9",
+    "extensions/src/site/components/game-preview/application-runtime.ts": "ec245f360f9d927ee15f200241e394067436c19a0a091297c13aa55990b26853",
+    "extensions/src/site/components/game-preview/runtime-artifact.ts": "f1b6cad53bee2a0ae6337fa3570bb72ff93307915cd4844a57da9d24cf478d6a",
+    "extensions/src/site/components/game-preview/boundary.tsx": "ddcc816bc11c5aaae54243584d4fa3e7d61d7da504ed1781df0d853c3b0194dd",
+    "extensions/src/components/theme-builder/EditorReadonlyPreview.tsx": "8b7860e3c9081e69fa730d70ce6a30950489fd4838e853cbaeef88bd4639d7a8",
+    "packages/web/src/features/manager/components/packages/PackageRuntimePreview.tsx": "643f4c5d6c24d8d6b53243c174f440a488b2d7c1b675cd226016f005a17ccf55",
+    "packages/web/src/features/quizz/components/studio/studio-shell.tsx": "02fcf442235ee050d9566a2f29117f3677c1b5e3f288c84dd61177877824c84c",
+    "extensions/src/server/api/application-preview-runtime.ts": "4340e2ad1a8be9a201da0b6077f7edbea9803513ee104b980868da77c12773e5",
+    "extensions/src/server/show-themes/application-composition-admission.ts": "65edb4f6fcb84bd3d6dbf9b79ded04c9c8773917d561f60dcd3c42e1ca86d335",
+    ".github/workflows/ci.yml": "cce4ae18177d8c1ab44bebd0aa302d0dc6142642fe48b60441f9e40b203c8c60",
+    ".github/actions/setup/action.yml": "b5534c995504f6c6d0d009cecf96de539156708607b9d39295f7d59e01c72ef8",
+    "scripts/qa/managed-preview-ci.Dockerfile": "d7bd8ab6aa8d3c9ab698dc67876d2f975cb239e412959898dc03ff95dbd9cb73",
+    "scripts/qa/ci_managed_previews.py": "3725ab9667df50fd9a12e1afcc1e118de3a0b87dc92b30de5809e8afafdb8acc",
+    "scripts/qa/quality_managed_preview_ci.py": "1fe303d5b48a7055a08ac8558af9eb248e8c8d6461359eff3b2471c75baf5e4c",
+    "scripts/qa/quality_golden_ci.py": "9bc186e1dc1e373063cb5944e2c12ac234eebb611ae42a2ae7dc6274f3218ee9",
+    "packages/e2e/tests/quality-lab-golden.spec.ts": "1585cad3ecd5a5b1e767c0c4d1c897e296842bcdcc8f1cade4c7217f2c2809f1"
+  },
+  "artifact": {
+    "fileSha256": "ad38ac2edc3d456af2e598a381ce2e2634379ae6281dfedaf628153ce5bbe606",
+    "canonicalObjectSha256": "189176c70ee707789ae66e77bfc2d726c1060c02354837614b82977b03b03c4b",
+    "inputs": 4078,
+    "externalDependencyPathInputs": 2565,
+    "node": "v24.22.0"
+  },
+  "findings": [
+    "Fingerprint includes raw dependency path labels and Node version; environment binding alone is not a proven product defect.",
+    "Golden and managed-preview CI generate their own preview pin on default Node26; ordinary SITEfalse build does not generate or copy preview.",
+    "Strict staging requires verify-manifest against the committed pin, original source bindings, matching backend manifest and exact packaged web renderer bytes. Generate-mode receipt cannot qualify that gate.",
+    "Native editor Preview and package preview explicitly enable the full-preview boundary; opening them requires matching runtime artifacts even with SITEfalse. This is not a claim that all ordinary paths open previews.",
+    "Builder hashes appear in job stdout. Reviewed golden and managed artifact collectors do not explicitly preserve the full actual generated pin/artifact/registry/verification/renderer bundle."
+  ],
+  "proposal": {
+    "owner": "root; not implemented",
+    "capture": [
+      "actual generated preview manifest",
+      "artifact.json",
+      "registry.json",
+      "verification.json",
+      "renderer.mjs",
+      "renderer.css"
+    ],
+    "destination": "existing encrypted evidence roots",
+    "guard": "candidate, actual mode, toolchain and mutual hashes, retaining committed pin separately",
+    "normalizeOrRemoveHashInputs": false
+  },
+  "qualification": {
+    "sameHost43": "PASS per root build receipt, not rerun here",
+    "crossEnvironmentReproduction": "NOT_RUN",
+    "metadataExperiment": "in-memory only; not a build or reproduced cross-environment failure",
+    "browserBuildCompilerExecuted": false,
+    "sourceOrProductionChanged": false,
+    "wholePlatformAccepted": false
+  }
+}

@@ -1,0 +1,21 @@
+extensions/qa/host-command-ack-20261204/live-flow.ts:86:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/host-command-ack-20261204/live-flow.ts:354:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-command-ack-20261204/live-flow.ts:452:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-command-ack-20261204/live-flow.ts:493:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-opening-ack-20261204/live-flow.ts:90:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/host-opening-ack-20261204/live-flow.ts:396:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-opening-ack-20261204/live-flow.ts:494:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/host-opening-ack-20261204/live-flow.ts:535:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/player-vote-scope-20261204/live-flow.ts:122:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/player-vote-scope-20261204/live-flow.ts:554:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:90:        EVENTS.GAME.PLAYER_ANSWER,
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:421:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:519:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+extensions/qa/wave7-host-opening-20261204/live-flow.ts:709:    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+packages/common/src/constants.ts:13:    PLAYER_ANSWER: "game:playerAnswer",
+packages/common/src/types/game/socket.ts:68:  [EVENTS.GAME.PLAYER_ANSWER]: (_count: number) => void
+packages/e2e/utils/extension-manager.ts:73:      if (event === EVENTS.GAME.PLAYER_ANSWER && typeof value === "number") {
+packages/e2e/utils/extension-manager.ts:192:            row.name === EVENTS.GAME.PLAYER_ANSWER && row.data.count === count,
+packages/socket/src/services/game/audience-delivery.test.ts:227:  manager.socket.on(EVENTS.GAME.PLAYER_ANSWER, (value) =>
+packages/socket/src/services/game/round-manager.ts:1338:      .emit(EVENTS.GAME.PLAYER_ANSWER, this.playersAnswers.length)
+packages/web/src/features/game/components/states/Answers.tsx:184:  useEvent(EVENTS.GAME.PLAYER_ANSWER, (count) => {

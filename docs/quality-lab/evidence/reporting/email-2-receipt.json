@@ -1,0 +1,20 @@
+{
+  "sentAt": "2026-12-06T23:08:58Z",
+  "recipient": "self",
+  "subject": "Tadazz Quality Lab — דוח התקדמות 2 — 7.12.2026",
+  "providerReceipt": {
+    "id": "1a24d9e08760a31c",
+    "thread_id": "1a24d9e08760a31c",
+    "label_ids": [
+      "UNREAD",
+      "SENT",
+      "INBOX"
+    ],
+    "snippet": null,
+    "history_id": null,
+    "internal_date": null,
+    "payload": null,
+    "size_estimate": null,
+    "classification_label_values": null
+  }
+}

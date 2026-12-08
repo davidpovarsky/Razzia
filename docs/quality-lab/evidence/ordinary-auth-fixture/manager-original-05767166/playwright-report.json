@@ -1,0 +1,309 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-root-20261207/extensions/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.config.ts",
+      "tests/manager.spec.ts",
+      "--project=chromium",
+      "--workers=1",
+      "--retries=0",
+      "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts",
+      "--reporter=list,json"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/playwright.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [
+          "**/theme-lab.spec.ts",
+          "**/quality-lab-golden.spec.ts",
+          "**/managed-client-native-preview.spec.ts",
+          "**/managed-client-preview.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [
+          "**/theme-lab.spec.ts",
+          "**/quality-lab-golden.spec.ts",
+          "**/managed-client-native-preview.spec.ts",
+          "**/managed-client-preview.spec.ts"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "manager.spec.ts",
+      "file": "manager.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "refuses a wrong manager password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2562,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:02:44.902Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "15338c29f870e53fba3b-42ea3510a585500d7faf",
+          "file": "manager.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "keeps the manager logged in after a reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:02:47.700Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "15338c29f870e53fba3b-15919122ce3bda0b5792",
+          "file": "manager.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "logs the manager out",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:02:50.680Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "15338c29f870e53fba3b-66b3d562b1b439d20071",
+          "file": "manager.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "switches the language and keeps it after a reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23282,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Valider' })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Valider' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Valider' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Valider' })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Valider' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Valider' })\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/manager.spec.ts:45:5",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/manager.spec.ts",
+                      "column": 5,
+                      "line": 45
+                    },
+                    "snippet": "  43 |   await expect(\n  44 |     page.getByRole(\"button\", { name: t(\"common:submit\", { lng: \"fr\" }) }),\n> 45 |   ).toBeVisible()\n     |     ^\n  46 |\n  47 |   await page.reload()\n  48 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/manager.spec.ts",
+                        "column": 5,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Valider' })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Valider' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Valider' })\u001b[22m\n\n\n  43 |   await expect(\n  44 |     page.getByRole(\"button\", { name: t(\"common:submit\", { lng: \"fr\" }) }),\n> 45 |   ).toBeVisible()\n     |     ^\n  46 |\n  47 |   await page.reload()\n  48 |\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/manager.spec.ts:45:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:02:53.809Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts/manager-switches-the-language-and-keeps-it-after-a-reload-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts/manager-switches-the-language-and-keeps-it-after-a-reload-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/manager.spec.ts",
+                    "column": 5,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "15338c29f870e53fba3b-ef9c3ffeaa81bef6de14",
+          "file": "manager.spec.ts",
+          "line": 37,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:02:26.024Z",
+    "duration": 51513.396,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,51 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium] › tests/p0-tzila-acceptance.spec.ts:34:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › Full Tzila Show Lifecycle: 5-option cards, PSTN DTMF 1-5, spectator display, tie, zero votes (14.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) [chromium] › tests/p0-tzila-acceptance.spec.ts:34:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › Full Tzila Show Lifecycle: 5-option cards, PSTN DTMF 1-5, spectator display, tie, zero votes 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/^\d{6}$/u)
+    Expected: visible
+    Error: strict mode violation: getByText(/^\d{6}$/u) resolved to 2 elements:
+        1) <bdi dir="ltr" data-testid="host-room-pin">441459</bdi> aka getByTestId('host-room-pin')
+        2) <div dir="ltr" class="tdz-join-pin" data-testid="tadazz-lobby-pin">441459</div> aka getByTestId('tadazz-lobby-pin')
+
+    Call log:
+      - Expect "toBeVisible" getByText(/^\d{6}$/u) with timeout 20000ms
+      - waiting for getByText(/^\d{6}$/u)
+
+
+       at ../utils/manager.ts:62
+
+      60 |   const pin = page.getByText(/^\d{6}$/u)
+      61 |
+    > 62 |   await expect(pin).toBeVisible()
+         |                     ^
+      63 |
+      64 |   return (await pin.textContent()) ?? ""
+      65 | }
+        at createGame (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:62:21)
+        at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/p0-tzila-acceptance.spec.ts:39:17
+
+    Error Context: ../../docs/quality-lab/evidence/show-contract-9a5c0571/artifacts/p0-tzila-acceptance-P0-Tzi-9cf84-ator-display-tie-zero-votes-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/show-contract-9a5c0571/artifacts/p0-tzila-acceptance-P0-Tzi-9cf84-ator-display-tie-zero-votes-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/show-contract-9a5c0571/artifacts/p0-tzila-acceptance-P0-Tzi-9cf84-ator-display-tie-zero-votes-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/p0-tzila-acceptance.spec.ts:34:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › Full Tzila Show Lifecycle: 5-option cards, PSTN DTMF 1-5, spectator display, tie, zero votes 
+  1 did not run
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,70 @@
+extensions/src/presentation/cinematic-layer-stack.tsx:59:  onUpdateOverlayPosition?: (
+extensions/src/presentation/cinematic-layer-stack.tsx:104:  onUpdateOverlayPosition,
+extensions/src/presentation/cinematic-layer-stack.tsx:473:      if (!interactiveEditorMode || !onUpdateOverlayPosition) {
+extensions/src/presentation/cinematic-layer-stack.tsx:480:    [interactiveEditorMode, onUpdateOverlayPosition],
+extensions/src/presentation/cinematic-layer-stack.tsx:486:      if (!dragId || !interactiveEditorMode || !onUpdateOverlayPosition) {
+extensions/src/presentation/cinematic-layer-stack.tsx:500:      onUpdateOverlayPosition(dragId, norm)
+extensions/src/presentation/cinematic-layer-stack.tsx:502:    [interactiveEditorMode, onUpdateOverlayPosition],
+extensions/src/presentation/cinematic-layer-stack.tsx:509:      if (!interactiveEditorMode || !onUpdateOverlayPosition) {
+extensions/src/presentation/cinematic-layer-stack.tsx:541:      onUpdateOverlayPosition(
+extensions/src/presentation/cinematic-layer-stack.tsx:551:      onUpdateOverlayPosition,
+extensions/src/presentation/cinematic-layer-stack.tsx:665:            onDragStartOverlay={
+extensions/src/presentation/cinematic-layer-stack.tsx:666:              onUpdateOverlayPosition ? handleDragStartOverlay : undefined
+extensions/src/presentation/cinematic-layer-stack.tsx:669:              onUpdateOverlayPosition ? handleOverlayKeyDown : undefined
+extensions/src/presentation/cinematic-layer-stack.tsx:712:            onDragStartOverlay={
+extensions/src/presentation/cinematic-layer-stack.tsx:713:              onUpdateOverlayPosition ? handleDragStartOverlay : undefined
+extensions/src/presentation/cinematic-layer-stack.tsx:716:              onUpdateOverlayPosition ? handleOverlayKeyDown : undefined
+extensions/src/presentation/cinematic-overlay.tsx:21:  onDragStartOverlay?: (id: string, e: React.PointerEvent<HTMLElement>) => void
+extensions/src/presentation/cinematic-overlay.tsx:36:  onDragStartOverlay,
+extensions/src/presentation/cinematic-overlay.tsx:109:              onDragStartOverlay?.(overlay.id, e)
+extensions/src/presentation/cinematic-overlay.tsx:124:                ? `${onDragStartOverlay ? "cursor-move" : "cursor-pointer"} shadow-[0_0_0_2px_rgba(0,0,0,0.6)] ring-2 ring-amber-400`
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardBackgroundConfig.tsx:93:      position: activeBackground?.position ?? "center",
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CardBackgroundConfig.tsx:229:              position: activeBackground?.position ?? "center",
+packages/web/src/features/quizz/components/studio/EditorGameBackdrop.tsx:85:            position: "absolute",
+packages/web/src/features/quizz/components/studio/editor-workspace-native.css:11:  position: relative;
+packages/web/src/features/quizz/components/studio/editor-workspace-native.css:16:  position: absolute;
+packages/web/src/features/quizz/components/studio/editor-workspace-native.css:44:  position: relative;
+packages/web/src/features/quizz/components/studio/editor-workspace-native.css:55:  position: relative;
+packages/web/src/features/quizz/components/studio/editor-workspace-native.css:331:  position: sticky;
+packages/web/src/features/quizz/components/studio/mood-preset-background.test.ts:84:        position: "center",
+packages/web/src/features/quizz/components/studio/show-theme-settings.tsx:119:      showComposition: composition,
+packages/web/src/features/quizz/components/studio/show-theme-settings.tsx:209:                  updateDefaults({ showComposition: undefined })
+packages/web/src/features/quizz/components/studio/simple-studio-editor.css:28:  position: sticky;
+packages/web/src/features/quizz/components/studio/simple-studio-editor.css:146:  position: relative;
+packages/web/src/features/quizz/components/studio/simple-studio-editor.css:372:  position: relative;
+packages/web/src/features/quizz/components/studio/simple-studio-editor.tsx:830:                  position: ids.indexOf(String(active.id)) + 1,
+packages/web/src/features/quizz/components/studio/simple-studio-editor.tsx:835:                      position: ids.indexOf(String(over.id)) + 1,
+packages/web/src/features/quizz/components/studio/simple-studio-editor.tsx:841:                      position: ids.indexOf(String(over.id)) + 1,
+packages/web/src/features/quizz/components/studio/studio-authoring.css:41:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-authoring.css:55:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-authoring.css:70:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-authoring.css:82:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-authoring.css:100:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-authoring.css:138:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-authoring.css:187:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-element-model.test.ts:195:      themeElementStyleSchema.safeParse({ position: "fixed" }).success,
+packages/web/src/features/quizz/components/studio/studio-help.css:21:  position: fixed;
+packages/web/src/features/quizz/components/studio/studio-help.css:43:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-help.css:48:  position: fixed;
+packages/web/src/features/quizz/components/studio/studio-help.css:57:  position: fixed;
+packages/web/src/features/quizz/components/studio/studio-help.css:285:  position: fixed;
+packages/web/src/features/quizz/components/studio/studio-next.css:28:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:518:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:529:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:662:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:702:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:737:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-next.css:757:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:895:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-next.css:940:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:967:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-next.css:1820:  position: absolute;
+packages/web/src/features/quizz/components/studio/studio-next.css:2124:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-next.css:2174:  position: relative;
+packages/web/src/features/quizz/components/studio/studio-preview-source.ts:220:        showComposition: defaults.showComposition,
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:937:  const handleMoveOverlay = (overlayId: string, delta: -1 | 1) => {
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2053:                                onClick={() => handleMoveOverlay(ov.id, -1)}
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx:2067:                                onClick={() => handleMoveOverlay(ov.id, 1)}
+packages/web/src/features/quizz/components/studio/studio-theme-thumbnail.tsx:126:        position: "relative",
+packages/web/src/features/quizz/components/studio/studio-theme-thumbnail.tsx:139:            position: "absolute",
+packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx:418:              position: "center",

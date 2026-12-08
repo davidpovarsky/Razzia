@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-07T00:30:17.119326+00:00",
+  "sourceBase": "007c758b997c9edcab9ad363dff049950009acad",
+  "status": "SOURCE_FIX_REQUIRES_REAL_MANAGED_CI_RERUN",
+  "productionAcceptance": false,
+  "implementationChanged": false,
+  "unitContract": {
+    "passed": 34,
+    "negativeControlFailures": 6,
+    "mutation": "removed mandatory platform lobby rule in isolated tree",
+    "originalRestored": true
+  },
+  "discovery": {
+    "managed": {
+      "sourceCases": 2,
+      "executions": 4,
+      "runtimeExecuted": false
+    },
+    "nextNative": {
+      "sourceCases": 2,
+      "executions": 2,
+      "gameSpeed": 1,
+      "runtimeExecuted": false
+    },
+    "frozenOriginalCases": 153,
+    "identitiesChanged": false
+  },
+  "lint": {
+    "before": 98,
+    "after": 98,
+    "newDiagnostics": 0,
+    "overallPass": false
+  },
+  "sourceHashes": {
+    "packages/e2e/tests/managed-client-preview.spec.ts": "7d98ba0ed284694e6edec97df38d0a50daedc2385ee8b6b151c4e5159d115b50",
+    "packages/e2e/ci-case-routing.json": "a61d0a870594e60128cd3335033ff24898b9d257d1e964e350ac7747445b21c9",
+    "packages/e2e/playwright.next.config.ts": "5767dec65a9ae1a607aa56352b339fc89ddf1eabcfd857e5a5525cc2ac9bc80f",
+    "extensions/src/presentation/package-runtime/question-family.ts": "8944530e4d1dde2b7ac69428a380733edb86ba04b7f02ebd07c09be544689e24"
+  }
+}

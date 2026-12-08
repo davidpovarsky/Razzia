@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T22:28:12.265205+00:00",
+  "sourceCommit": "044a22f0cbbd72459d3580c34e604396b77f0a08",
+  "testedActivityStoreSha256": "47f9306d5e4f0b3fa9cf2825735193b585ce4616d76e326caad55b5f94ec3c03",
+  "commitSourceReadbackMatchesAfterExperiment": true,
+  "originalProbeBaseCommit": "ba5d7c490729c7373a11e595c36ff3051bf3a032",
+  "afterProbeUsedWorkingSourceBeforeCommit": true,
+  "productionAcceptance": false,
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/activity-store-before/activity-store-lab.json",
+      "sha256": "7dc8d1250a2966d8bcf9cb463c15ed75e98d638d8f7ae63639d55ef2d126117b",
+      "bytes": 3368
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-before/owned-child-stderr.log",
+      "sha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+      "bytes": 17
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-before/writer-receipt.json",
+      "sha256": "f669bfc80c88dd546bead20fba3af0357136789983fd8704cb4b0ef0d357883d",
+      "bytes": 47536
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-after/activity-store-lab.json",
+      "sha256": "9a5bc8ecc3019aeca8a6bb1650c87daf9cc39ebd0fd863700b7ede73d6ab0ec2",
+      "bytes": 3365
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-after/owned-child-stderr.log",
+      "sha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+      "bytes": 17
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-after/writer-receipt.json",
+      "sha256": "7f59c23f63e12317da8f93df7518d7004fb41a00ac524b6689c4545fae76af27",
+      "bytes": 47777
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-before-run.log",
+      "sha256": "7dc8d1250a2966d8bcf9cb463c15ed75e98d638d8f7ae63639d55ef2d126117b",
+      "bytes": 3368
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-after-run.log",
+      "sha256": "9a5bc8ecc3019aeca8a6bb1650c87daf9cc39ebd0fd863700b7ede73d6ab0ec2",
+      "bytes": 3365
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-batch-tests.log",
+      "sha256": "91fa6f32b19a49c4a8775c8d16ba0ea1afaa6789fb336f153cb42129c6f64970",
+      "bytes": 2820
+    },
+    {
+      "path": "docs/quality-lab/evidence/activity-store-batch-tests.json",
+      "sha256": "edd6234a23193ff24b5bfc155d5674e018bf89b07b0ea5c947a7aca0f4ae4a66",
+      "bytes": 13170
+    }
+  ]
+}

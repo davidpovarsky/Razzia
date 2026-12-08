@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_MANIFEST_GENERATION_PASS",
+  "scope": "Original combined application-preview generator only; no browser or Node26 reproducibility acceptance",
+  "sourceSnapshot": "fb441f9420a9e034c3b963e7e8ec12a0ff7ecbf4",
+  "startedAt": "2026-12-07T15:11:32.998179+00:00",
+  "finishedAt": "2026-12-07T15:11:38.925200+00:00",
+  "runtime": "v24.22.0",
+  "architecture": "x86_64",
+  "pnpm": "NOT_AVAILABLE_AND_NOT_USED",
+  "builderSha256": "9321e55965ad615633f9cfba58203c6fbd0276e91cf1e42bcfe105e312c5e598",
+  "lockfileSha256": "80be0b7a8e3c7c631cde064a0bd264e51bd2285542cd99a3399168eeb3fbdfa0",
+  "dependencies": [
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "packageJsonSha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    },
+    {
+      "name": "vite",
+      "version": "8.3.4",
+      "packageJsonSha256": "260a0a7a96a35e1b657480014c0f3b592b70061e42099edefc8fe97972f05fd4"
+    }
+  ],
+  "generatedFiles": [
+    {
+      "path": "extensions/dist/application-preview/artifact.json",
+      "bytes": 1057408,
+      "sha256": "9ee67ac5c64fd3e5df7eb4bea8a269ad820e5dcbe80f86f8b1be95a847976a6e"
+    },
+    {
+      "path": "extensions/dist/application-preview/original-definitions.mjs",
+      "bytes": 134153,
+      "sha256": "8e186e4bad48fd2965aed1dd4167a303d6f1e55370e4df1d4030f8bad2b5ccd8"
+    },
+    {
+      "path": "extensions/dist/application-preview/registry.json",
+      "bytes": 468983,
+      "sha256": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864"
+    },
+    {
+      "path": "extensions/dist/application-preview/renderer.css",
+      "bytes": 501760,
+      "sha256": "21cfd3953c7e1396e279448e8d3f592e5d02913348d59f330ae3106e039bc710"
+    },
+    {
+      "path": "extensions/dist/application-preview/renderer.mjs",
+      "bytes": 3372315,
+      "sha256": "989bf69dbcaf832e13179496877952cd49dffee71676b9d58e4b3a99f4d42efe"
+    },
+    {
+      "path": "extensions/dist/application-preview/verification.json",
+      "bytes": 813,
+      "sha256": "3f27aa1585639245bd2e99da7ce3356bbe5174a185d9970bbcb5f59117af6efa"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-build.json",
+      "bytes": 1754,
+      "sha256": "f91c8cf872c39c96195ffa7c950daf274a6dc8a26480fcb4024673ddba331b71"
+    }
+  ],
+  "originalVerification": {
+    "format": "tadazz-application-preview-verification",
+    "mode": "generate-manifest",
+    "verifiedManifest": false,
+    "manifestSha256": "f91c8cf872c39c96195ffa7c950daf274a6dc8a26480fcb4024673ddba331b71",
+    "artifactSha256": "9ee67ac5c64fd3e5df7eb4bea8a269ad820e5dcbe80f86f8b1be95a847976a6e",
+    "registrySha256": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+    "files": [
+      {
+        "name": "renderer.mjs",
+        "bytes": 3372315,
+        "sha256": "989bf69dbcaf832e13179496877952cd49dffee71676b9d58e4b3a99f4d42efe"
+      },
+      {
+        "name": "renderer.css",
+        "bytes": 501760,
+        "sha256": "21cfd3953c7e1396e279448e8d3f592e5d02913348d59f330ae3106e039bc710"
+      }
+    ],
+    "inputFiles": 4080,
+    "generatedSourceChanged": true,
+    "liveAuthorityInputs": [],
+    "productionChanged": false
+  },
+  "exitCode": 0,
+  "outerLimitSeconds": 360,
+  "timeout": false,
+  "cleanupSignals": [],
+  "ownedGroupsAbsent": true,
+  "controllerAbsentObservedAt": "2026-12-07T15:12:49.428469+00:00",
+  "rawReceiptSha256": "dc16648925c468056a5584ad72de7acf7300498b0babfc12d81db985a5bfa35d",
+  "priorSevenFilesPreservedAndVerified": true,
+  "onlyTrackedChange": "extensions/src/core/show-library/application-preview-build.json",
+  "ciScope": "New Node26 public-preview workflow generates its own exact-head manifest and restores the committed file. Strict historical recovery --verify-manifest is a separate unexecuted gate. Node runtime version contributes to artifact hash; no cross-version reproducibility claim.",
+  "currentCandidateCI": "NOT_RUN",
+  "releaseDecision": "NO_GO"
+}

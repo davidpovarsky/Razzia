@@ -208,9 +208,7 @@ describe("approved theme version boundary and live content", () => {
       const quiz = render(family, "survey-results")
       expect(quiz.match(/is-correct/g)).toHaveLength(1)
       expect(quiz).toContain("Correct answer")
-      expect(quiz).toContain(
-        'class="answer-result-badge"',
-      )
+      expect(quiz).toContain('class="answer-result-badge"')
       const multiple = render(family, "survey-results", {
         ...sample,
         solutions: [0, 2],

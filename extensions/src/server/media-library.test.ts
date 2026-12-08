@@ -1443,6 +1443,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
           baseFile,
           JSON.stringify({ id: showId, ...(data as object) }),
         )
+
         return { id: showId }
       },
       updateQuizz: (_id, data) => {
@@ -1450,6 +1451,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
           baseFile,
           JSON.stringify({ id: showId, ...(data as object) }),
         )
+
         return { id: showId }
       },
       deleteQuizz: () => fs.rmSync(baseFile),

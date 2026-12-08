@@ -1,0 +1,113 @@
+{
+  "scope": "Native Node SQLite query-plan probe using extracted original DDL and actual scheduler SELECT text; 10000 synthetic intent rows, mixed providers/completed states. Not an end-to-end latency benchmark.",
+  "node": "v24.22.0",
+  "sqlite": {
+    "version": "3.53.4"
+  },
+  "fixture_rows": 10000,
+  "source_sha256": "e317b9283431b089049ac70eb580edcdf37681ddeec8a3dbac3b83cc7d4df391",
+  "results": [
+    {
+      "provider": "stripe",
+      "pool": "unseen",
+      "query": "SELECT i.id,i.transaction_id FROM billing_intents i WHERE i.tenant_id=? AND i.completed=0\n          AND EXISTS (SELECT 1 FROM billing_stripe_intents s WHERE s.intent_id=i.id)\n          AND NOT EXISTS (SELECT 1 FROM billing_reconciliation_queue q WHERE q.intent_id=i.id)\n          ORDER BY i.created_at,i.id LIMIT 20",
+      "plan": [
+        {
+          "id": 7,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH i USING INDEX billing_intents_reconciliation (tenant_id=? AND completed=?)"
+        },
+        {
+          "id": 16,
+          "parent": 0,
+          "notused": 0,
+          "detail": "CORRELATED SCALAR SUBQUERY 2"
+        },
+        {
+          "id": 20,
+          "parent": 16,
+          "notused": 39,
+          "detail": "SEARCH q USING COVERING INDEX sqlite_autoindex_billing_reconciliation_queue_1 (intent_id=?)"
+        },
+        {
+          "id": 29,
+          "parent": 0,
+          "notused": 45,
+          "detail": "SEARCH s EXISTS USING COVERING INDEX sqlite_autoindex_billing_stripe_intents_1 (intent_id=?)"
+        }
+      ],
+      "returned_rows": 20,
+      "elapsed_ms": 1.2827680000000328
+    },
+    {
+      "provider": "stripe",
+      "pool": "retry",
+      "query": "SELECT i.id,i.transaction_id FROM billing_reconciliation_queue q\n          JOIN billing_intents i ON i.id=q.intent_id\n          WHERE q.tenant_id=? AND q.provider=? AND i.tenant_id=? AND i.completed=0\n          ORDER BY q.turn LIMIT 20",
+      "plan": [
+        {
+          "id": 7,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH q USING INDEX billing_reconciliation_turn (tenant_id=? AND provider=?)"
+        },
+        {
+          "id": 16,
+          "parent": 0,
+          "notused": 46,
+          "detail": "SEARCH i USING INDEX sqlite_autoindex_billing_intents_1 (id=?)"
+        }
+      ],
+      "returned_rows": 20,
+      "elapsed_ms": 0.16266699999994216
+    },
+    {
+      "provider": "creem",
+      "pool": "unseen",
+      "query": "SELECT i.id,i.transaction_id FROM billing_intents i WHERE i.tenant_id=? AND i.completed=0\n          AND i.price_id LIKE 'prod_%'\n          AND NOT EXISTS (SELECT 1 FROM billing_reconciliation_queue q WHERE q.intent_id=i.id)\n          ORDER BY i.created_at,i.id LIMIT 20",
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 61,
+          "detail": "SEARCH i USING INDEX billing_intents_reconciliation (tenant_id=? AND completed=?)"
+        },
+        {
+          "id": 17,
+          "parent": 0,
+          "notused": 0,
+          "detail": "CORRELATED SCALAR SUBQUERY 1"
+        },
+        {
+          "id": 21,
+          "parent": 17,
+          "notused": 39,
+          "detail": "SEARCH q USING COVERING INDEX sqlite_autoindex_billing_reconciliation_queue_1 (intent_id=?)"
+        }
+      ],
+      "returned_rows": 20,
+      "elapsed_ms": 0.9676919999999427
+    },
+    {
+      "provider": "creem",
+      "pool": "retry",
+      "query": "SELECT i.id,i.transaction_id FROM billing_reconciliation_queue q\n          JOIN billing_intents i ON i.id=q.intent_id\n          WHERE q.tenant_id=? AND q.provider=? AND i.tenant_id=? AND i.completed=0\n          ORDER BY q.turn LIMIT 20",
+      "plan": [
+        {
+          "id": 7,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH q USING INDEX billing_reconciliation_turn (tenant_id=? AND provider=?)"
+        },
+        {
+          "id": 16,
+          "parent": 0,
+          "notused": 46,
+          "detail": "SEARCH i USING INDEX sqlite_autoindex_billing_intents_1 (id=?)"
+        }
+      ],
+      "returned_rows": 20,
+      "elapsed_ms": 0.1606370000000652
+    }
+  ]
+}

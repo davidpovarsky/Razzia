@@ -1,0 +1,59 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history (298ms)
+  ✘  2 [webkit-ipad] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history (1.2s)
+
+
+  1) [chromium] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 
+
+    TypeError: Cannot read properties of undefined (reading 'questions')
+
+      26 |   expect(initialResponse.status()).toBe(200)
+      27 |   const initial = await initialResponse.json()
+    > 28 |   const expectedQuestions = structuredClone(initial.quizz.questions)
+         |                                                           ^
+      29 |   await page.addInitScript(value => localStorage.setItem("token", value), token)
+      30 |   await page.goto("/manager/quizz/" + quizId)
+      31 |   const select = page.getByTestId("studio-card-type-select")
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-acceptance.spec.ts:28:59
+
+    Error Context: test-results/product-card-focus-acceptance/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-card-focus-acceptance/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-card-focus-acceptance/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-ipad] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 
+
+    TypeError: Cannot read properties of undefined (reading 'questions')
+
+      26 |   expect(initialResponse.status()).toBe(200)
+      27 |   const initial = await initialResponse.json()
+    > 28 |   const expectedQuestions = structuredClone(initial.quizz.questions)
+         |                                                           ^
+      29 |   await page.addInitScript(value => localStorage.setItem("token", value), token)
+      30 |   await page.goto("/manager/quizz/" + quizId)
+      31 |   const select = page.getByTestId("studio-card-type-select")
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-acceptance.spec.ts:28:59
+
+    Error Context: test-results/product-card-focus-acceptance/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-card-focus-acceptance/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-card-focus-acceptance/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 
+    [webkit-ipad] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 

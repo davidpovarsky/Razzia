@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      id="favicon"
+      rel="icon"
+      type="image/png"
+      href="/tadazz-design-reference/favicon-z-64-20261110.png"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="application-name" content="Tadazz" />
+    <meta
+      name="description"
+      content="Tadazz live interactive gameshow manager"
+    />
+    <meta name="theme-color" content="#08011a" />
+    <title>Tadazz</title>
+    <style>html[data-tadazz-game-route],html[data-tadazz-game-route] body{background:#08011a}</style>
+    <script>
+      ;/^\/(party|display)(\/|$)/.test(location.pathname) &&
+        document.documentElement.setAttribute("data-tadazz-game-route", "")
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/assets/rubik-latin-wght-normal-CnQIisVs.woff2">
+    <script type="module" crossorigin src="/assets/index-BvHFVHj5.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-hePW80VL.js">
+    <link rel="modulepreload" crossorigin href="/assets/client-Bor4-nx_.js">
+    <link rel="modulepreload" crossorigin href="/assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="/assets/bundle-mjs-Dvhef5Db.js">
+    <link rel="modulepreload" crossorigin href="/assets/platform-controls-Bff66UBU.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-CVoFqKF0.js">
+    <link rel="modulepreload" crossorigin href="/assets/extensions-DMPgfRDV.js">
+    <link rel="modulepreload" crossorigin href="/assets/locales-DhY2RsGO.js">
+    <link rel="modulepreload" crossorigin href="/assets/locales-CsWcn9ds.js">
+    <link rel="modulepreload" crossorigin href="/assets/Card-BOLTeARK.js">
+    <link rel="modulepreload" crossorigin href="/assets/Input-8me4rVEq.js">
+    <link rel="modulepreload" crossorigin href="/assets/QueryClientProvider-COci4hn9.js">
+    <link rel="modulepreload" crossorigin href="/assets/query-glhT793E.js">
+    <link rel="modulepreload" crossorigin href="/assets/useMutation-Du6wqrG5.js">
+    <link rel="modulepreload" crossorigin href="/assets/link-BFTHTTux.js">
+    <link rel="modulepreload" crossorigin href="/assets/file-text-BWfyQsRB.js">
+    <link rel="modulepreload" crossorigin href="/assets/useMatch-BCJxDHau.js">
+    <link rel="modulepreload" crossorigin href="/assets/useParams-9Vt4rafk.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-ExgKDCyc.js">
+    <link rel="modulepreload" crossorigin href="/assets/schemas-BmP7Xf4w.js">
+    <link rel="modulepreload" crossorigin href="/assets/branding-l5vHQqU8.js">
+    <link rel="modulepreload" crossorigin href="/assets/socket-context-BJl9PaGx.js">
+    <link rel="modulepreload" crossorigin href="/assets/__root-Dhve8Bva.js">
+    <link rel="modulepreload" crossorigin href="/assets/useRouterState-uTdb7CFP.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-DksCR0_Q.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-ClPe-5Vr.js">
+    <link rel="modulepreload" crossorigin href="/assets/gamepad-2-BTAJo2oa.js">
+    <link rel="modulepreload" crossorigin href="/assets/users-Wm-YYacG.js">
+    <link rel="modulepreload" crossorigin href="/assets/tv-BVJoMsuI.js">
+    <link rel="modulepreload" crossorigin href="/assets/SiteButton-DwDhyIhA.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-preview-covers-DTtWp0qd.js">
+    <link rel="modulepreload" crossorigin href="/assets/info-BvItt7fH.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-preview-surface-DB1iUqF-.js">
+    <link rel="modulepreload" crossorigin href="/assets/Catalogue-BbNdm8vi.js">
+    <link rel="modulepreload" crossorigin href="/assets/clients-yeiIYBUl.js">
+    <link rel="modulepreload" crossorigin href="/assets/legal-policies.public-Cz0nz2zQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/i18n-DFLGvVbr.js">
+    <link rel="modulepreload" crossorigin href="/assets/SiteLink-B4Lwkgaf.js">
+    <link rel="modulepreload" crossorigin href="/assets/ActivityPrivacy-BlCiaANs.js">
+    <link rel="modulepreload" crossorigin href="/assets/login-handoff-BWg7jZ9T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-uzC7nJ_R.css">
+  </head>
+  <body class="font-display touch-none">
+    <div id="root"></div>
+  </body>
+</html>

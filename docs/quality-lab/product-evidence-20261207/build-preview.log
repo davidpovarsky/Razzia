@@ -1,0 +1,84 @@
+{
+  "format": "tadazz-application-preview-build",
+  "available": true,
+  "files": [
+    {
+      "name": "renderer.mjs",
+      "bytes": 3365114,
+      "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+    },
+    {
+      "name": "renderer.css",
+      "bytes": 501728,
+      "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+    }
+  ],
+  "pins": [
+    {
+      "portVersion": 3,
+      "identityRuleVersion": 2,
+      "registry": {
+        "id": "tadazz-native-application",
+        "version": "1.0.0"
+      },
+      "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+      "renderer": {
+        "id": "tadazz-classic-stage",
+        "version": "1.0.0"
+      },
+      "rendererBuildSha256": "023edb85a51410ae75e873df88342ed4ca8a1d8b5cde9f3b107c5582638883d8"
+    },
+    {
+      "portVersion": 3,
+      "identityRuleVersion": 2,
+      "registry": {
+        "id": "tadazz-native-application",
+        "version": "1.0.0"
+      },
+      "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+      "renderer": {
+        "id": "razzia-native-stage",
+        "version": "1.0.0"
+      },
+      "rendererBuildSha256": "023edb85a51410ae75e873df88342ed4ca8a1d8b5cde9f3b107c5582638883d8"
+    },
+    {
+      "portVersion": 3,
+      "identityRuleVersion": 2,
+      "registry": {
+        "id": "tadazz-native-application",
+        "version": "1.0.0"
+      },
+      "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+      "renderer": {
+        "id": "tadazz-original-stage",
+        "version": "1.0.0"
+      },
+      "rendererBuildSha256": "023edb85a51410ae75e873df88342ed4ca8a1d8b5cde9f3b107c5582638883d8"
+    }
+  ],
+  "verification": {
+    "format": "tadazz-application-preview-verification",
+    "mode": "generate-manifest",
+    "verifiedManifest": false,
+    "manifestSha256": "31242fff8f4eb545f2b82a05cb9ebd37f3bdc2073575d1a1ce9e8281895b40f1",
+    "artifactSha256": "1d95e5ba5d06a1d23572b2978bd4c83ac258d7a2d27c5cee1823221b60ebd1b2",
+    "registrySha256": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+    "files": [
+      {
+        "name": "renderer.mjs",
+        "bytes": 3365114,
+        "sha256": "21c01f2250ce9356935af55818c18808664fab9b3ca6349c8592ad7034f4127e"
+      },
+      {
+        "name": "renderer.css",
+        "bytes": 501728,
+        "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+      }
+    ],
+    "inputFiles": 4055,
+    "generatedSourceChanged": true,
+    "liveAuthorityInputs": [],
+    "productionChanged": false
+  }
+}

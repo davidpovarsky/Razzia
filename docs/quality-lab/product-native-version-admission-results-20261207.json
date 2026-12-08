@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "finishedAt": "2026-12-06T23:34:11.936038+00:00",
+  "status": "PASS_FOR_LISTED_SCOPE",
+  "scopeCorrection": "Raw gate labels saying all registered refer only to getNativeShowLibrary's explicit18 refs, not showThemeRegistry's36. Raw receipts are preserved unchanged.",
+  "nativeRefs": 18,
+  "globalRefs": 36,
+  "sdkFrames": 90,
+  "browserPhaseObservations": 180,
+  "audioReceipts": 36,
+  "screenshots": 72,
+  "requiredChecks": 19,
+  "widgetManifestSha256": "5a105790300cc1e8a0ffe8b5192f7862aaff16b80e85c3fe92055b46a5f0acb1",
+  "sourceHashesUnchanged": true,
+  "contendedWithRootBroadSuite": true,
+  "pageErrorEventCount": 0,
+  "requestFailureCount": 14,
+  "rows": [
+    {
+      "id": "product-native-version-tadazz-classic@1.0.0",
+      "status": "PASS",
+      "theme": "tadazz-classic@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "d9030789b236fec0a7046e20c33971cba2203f904203ad68e09a5cbe93907458",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-tadazz-classic@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-razzia-original@1.0.0",
+      "status": "PASS",
+      "theme": "razzia-original@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "2830298b372ec61ce86ad7ce445a160e3851b68577a6b40047d65af7f8331c1b",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-razzia-original@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-royal-quiz@1.0.0",
+      "status": "PASS",
+      "theme": "royal-quiz@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "fb7e321b1e0b4c3cd4a1296eb94e97057dbf8fb80de2be69a765e4722ff5027d",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-neon-arcade@1.0.0",
+      "status": "PASS",
+      "theme": "neon-arcade@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "c52056453010740412bc45a10f3aa6c49b00f7277ddc71b198a45550b864b969",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-retro-tv@1.0.0",
+      "status": "PASS",
+      "theme": "retro-tv@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "4efe6fd24d2bc8369bc6397e3b409f9aba3355a06f5cca2c33261825e499a748",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-magic-storybook@1.0.0",
+      "status": "PASS",
+      "theme": "magic-storybook@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "142cb113dcd5eb7c1d481054cbf35c5a78286cf75364f13a73db8461575e45e9",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-crystal-future@1.0.0",
+      "status": "PASS",
+      "theme": "crystal-future@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "4b7d859f58fdab19654f2f408138b39d85e280c833e8ee4b5589a7524d67562b",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-crystal-future@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-carnival-pop@1.0.0",
+      "status": "PASS",
+      "theme": "carnival-pop@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "74cfc31dd8fc2cd343ccdaef34ce93390642312b2a71f7a5bfcaf82605065e36",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-carnival-pop@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-sports-arena@1.0.0",
+      "status": "PASS",
+      "theme": "sports-arena@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "ae2d5d8ec5bd06b41f025f480426ddc1c0821509073dd7f09caf8258680dc260",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-mystery-noir@1.0.0",
+      "status": "PASS",
+      "theme": "mystery-noir@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "2dde0c3aba1c6304a98d584878476937bfc143db40044cde4f39f0a50aeee226",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-royal-quiz@1.1.0",
+      "status": "PASS",
+      "theme": "royal-quiz@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "2ddccfde679843299b51479bef2e9edf6c11bcaad1dab3b8601bb24a60a7681f",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-royal-quiz@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-neon-arcade@1.1.0",
+      "status": "PASS",
+      "theme": "neon-arcade@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "72e5c06a03eb9aa83c9c771f6f3ed5600baa72b360b54ebf4025246d66bb0ccc",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-neon-arcade@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-retro-tv@1.1.0",
+      "status": "PASS",
+      "theme": "retro-tv@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "c82a3e9dc27a6f8a07f7223eed6b659de9132a762253ea855c29ff26cbcde1ab",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-retro-tv@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-magic-storybook@1.1.0",
+      "status": "PASS",
+      "theme": "magic-storybook@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "a47e10ffeaf93fb65102dde7a71fc101ccc049b5662da0bfbe91022735dc123a",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-magic-storybook@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-sports-arena@1.1.0",
+      "status": "PASS",
+      "theme": "sports-arena@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "bf282cc2c0c1dec1508471c80bfba7c1edbcfd3ec25e9683b0a25f0bf04bed78",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-sports-arena@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-mystery-noir@1.1.0",
+      "status": "PASS",
+      "theme": "mystery-noir@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "f2035b77061335119f79f5d785421585cbedcccc1af8a97157abf6a86e741712",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-mystery-noir@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-family-mixup@1.0.0",
+      "status": "PASS",
+      "theme": "family-mixup@1.0.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "136b0b4fcf076710decee22f4e9144a35f2b1b22546795d0c82e16c61a4b3a6a",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.0.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    },
+    {
+      "id": "product-native-version-family-mixup@1.1.0",
+      "status": "PASS",
+      "theme": "family-mixup@1.1.0",
+      "candidate": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.4",
+      "evidenceType": "real issuer + MCP SDK + AppBridge + original native iframe, synthetic draft",
+      "locales": ["he", "en"],
+      "phases": ["question", "answerCards", "voting", "voteLocked", "results"],
+      "definitionSha256": "130780fab15a1dd919e39207475e67af285ceeb06f6e7fb18d877c154df74a18",
+      "evidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207/chromium-family-mixup@1.1.0-version-admission.json",
+      "phaseObservations": 10,
+      "audioReceipts": 2
+    }
+  ],
+  "unroutedRefs": [
+    {
+      "id": "around-the-world",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "birthday-spotlight",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "number-quest",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "perfect-pair",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "school-files",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "story-builder",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-colour-pop",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-curiosity-lab",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-discovery-lab",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-electric-social",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-family-fiesta",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-golden-hour",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-midnight-club",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-storybook-grove",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "tadazz-team-together",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "the-big-12",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "through-the-years",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    },
+    {
+      "id": "time-travellers",
+      "version": "1.0.0",
+      "status": "NOT_RUN",
+      "route": "UNROUTED_BY_THIS_GATE"
+    }
+  ],
+  "visualInspection": {
+    "screenshots": [
+      "chromium-royal-quiz@1.1.0-en-results.png",
+      "chromium-neon-arcade@1.1.0-he-results.png",
+      "chromium-retro-tv@1.1.0-en-voting.png",
+      "chromium-magic-storybook@1.1.0-en-voting.png",
+      "chromium-sports-arena@1.1.0-he-voting.png",
+      "chromium-mystery-noir@1.1.0-en-results.png"
+    ],
+    "observation": "At the captured phase/viewport, all five labels and synthetic question are visible; approved1.1 artwork remains recognizable and no overlapping question/answer content was observed.",
+    "limits": "Six sampled screenshots; no pixel-diff baseline, all-scenes, long-content or small-screen acceptance claim."
+  },
+  "notRun": [
+    "WebKit version admission at this candidate",
+    "Physical Safari and iOS",
+    "Remaining18 globally registered refs via this native gate",
+    "All15 scene slots for every theme",
+    "Customer data or production consent",
+    "PSTN and human listening",
+    "Complete rounds or live multi-player scoring"
+  ],
+  "rawEvidence": "docs/quality-lab/product-final-native-chromium-4eaad2d5-20261207",
+  "networkObservations": {
+    "requestFailures": 14,
+    "kind": "net::ERR_ABORTED",
+    "resource": "voting-bed.wav media loads",
+    "pageErrors": 0,
+    "interpretation": "Preserved aborted media requests. All requested theme/locale audio decode, advancement and mute lifecycle assertions passed; no claim of zero network events or exact abort cause."
+  }
+}

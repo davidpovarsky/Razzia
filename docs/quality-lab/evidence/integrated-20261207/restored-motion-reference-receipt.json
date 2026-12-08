@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "referencePath": "docs/extensions/references/TADAZZ_Motion_Showcase_One_Click_20261105.html",
+  "originalGitBlobSha256": "1eea4698bc97080c7fc82f5c0376a6ac8c6efb25a8223a178062628fa14a8669",
+  "physicalSha256": "1eea4698bc97080c7fc82f5c0376a6ac8c6efb25a8223a178062628fa14a8669",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/presentation/tadazz-show/motion-spec.test.ts",
+    "--maxWorkers=1",
+    "--reporter=json",
+    "--outputFile.json=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/integrated-20261207/restored-motion-reference.json"
+  ],
+  "startedAt": "2026-12-06T23:31:46.241120+00:00",
+  "finishedAt": "2026-12-06T23:31:50.390778+00:00",
+  "returncode": 0,
+  "logSha256": "13eeec6a89c7c63b531c1625d2c6eb3315eac7aad0f200f87af68d71a2fc6a17",
+  "sourceStable": true
+}

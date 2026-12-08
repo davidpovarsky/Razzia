@@ -1,0 +1,15 @@
+{
+  "sourceRepairCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "resetCenter": "Only matching native Studio overlay authoring control was the reproduced removed button",
+  "handleMoveOverlay": "Changes overlay ordering, not position; preserved",
+  "simpleStudioDrag": "Timeline/card sequence ordering, not stage x/y; preserved",
+  "cardBackgroundPosition": "Background style/media crop alignment, not the removed overlay/answer stage-position input; preserved",
+  "optionalCinematicPositionCallback": "Retained for renderer compatibility, but native Studio does not pass it; its affordance now follows capability",
+  "selectedCursorObservedInBaselineBrowser": "pointer; do not label source cursor-move class as an independently reproduced visual cursor failure",
+  "reviewLimit": "Bounded current Studio/QuestionEditor/cinematic source search, not exhaustive all-platform authoring API acceptance",
+  "baselineScreenshotReviewed": {
+    "path": "overlay-reset-before-corrected/reset-center-authoring-path.png",
+    "sha256": "331606a7726f283d385183b3140ee6f8e692fb8c880a8db164e62e8c7291f216",
+    "observed": "Original editor shows Reset to Center, selected overlay50%/50%, rotation0 and noncentral-layer label after real reset"
+  }
+}

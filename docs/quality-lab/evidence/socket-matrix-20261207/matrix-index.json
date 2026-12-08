@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T01:50:48.564950+00:00",
+  "scope": "Original protocol functionality under isolated source-process execution",
+  "environment": {
+    "node": "v24.22.0",
+    "python": "3.12.3",
+    "gameSpeed": 1,
+    "questionType": "estimation",
+    "questionTime": -1,
+    "questionCooldown": 2,
+    "joinConcurrency": 10,
+    "reconnectConcurrency": 5,
+    "accountsEnabled": false,
+    "billingEnabled": false,
+    "activityEnabled": true,
+    "productionAcceptance": false,
+    "containerImage": null,
+    "containerImageReason": "Source process, not container execution"
+  },
+  "purchaseCapacityAcceptance": false,
+  "providerCapacityAcceptance": false,
+  "latencySLO": null,
+  "responsivenessFinding": "OPEN",
+  "plannedCaseDenominator": 4,
+  "caseCounts": {
+    "PASS": 3,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "NOT_RUN": 0
+  },
+  "cases": [
+    {
+      "scenarioId": "TQL-11-SOCKET-5X20",
+      "status": "PASS",
+      "candidate": "40ca1bb2a6790de273965b8f3dce659769ce9716",
+      "rooms": 5,
+      "participantsPerRoom": 20,
+      "requestedParticipants": 100,
+      "observedParticipants": 100,
+      "socketConnectionsIncludingManagers": 105,
+      "expected": {
+        "acceptedAnswers": 200,
+        "refusedDuplicates": 200,
+        "freshReconnectsPerRoom": 2,
+        "exactDurableLedgers": 5,
+        "finalScoreForEvenIndex": 500,
+        "finalScoreForOddIndex": 700,
+        "allRoomsObservedConcurrently": true
+      },
+      "actual": {
+        "acceptedAnswers": 200,
+        "refusedDuplicates": 200,
+        "reconnectsPerRoom": {
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "exactDurableLedgers": 5,
+        "concurrentRoomsObserved": 5
+      },
+      "startedAt": "2026-12-07T01:17:51.793642+00:00",
+      "finishedAt": "2026-12-07T01:18:16.006083+00:00",
+      "joinMs": {
+        "count": 100,
+        "p50": 173.31697599999916,
+        "p95": 286.5842069999999,
+        "p99": 319.2890729999999,
+        "max": 324.8733860000002
+      },
+      "answerRounds": [
+        {
+          "round": 1,
+          "accepted": 100,
+          "duplicateRejections": 100,
+          "ackIncludingDuplicateMs": {
+            "count": 100,
+            "p50": 78.00463899999886,
+            "p95": 123.50984700000117,
+            "p99": 123.78515099999822,
+            "max": 123.795795
+          },
+          "burstAndResultFanoutMs": 1193.1281099999997
+        },
+        {
+          "round": 2,
+          "accepted": 100,
+          "duplicateRejections": 100,
+          "ackIncludingDuplicateMs": {
+            "count": 100,
+            "p50": 102.71447099999932,
+            "p95": 104.3647400000009,
+            "p99": 104.81165600000168,
+            "max": 104.83444299999974
+          },
+          "burstAndResultFanoutMs": 1176.0700180000022
+        }
+      ],
+      "serverResources": {
+        "samples": 21,
+        "activeSamples": 20,
+        "maxRssBytes": 272887808,
+        "activeCpuMs": 3177.173,
+        "perSecondEventLoopP99Ms": {
+          "count": 20,
+          "p50": 11.386879,
+          "p95": 53.379071,
+          "p99": 67.043327,
+          "max": 67.043327
+        },
+        "largestEventLoopDelayMs": 142.737407
+      },
+      "httpHealthLatencyMs": {
+        "count": 80,
+        "p50": 1.9569310000006226,
+        "p95": 22.52640700000029,
+        "p99": 110.31921499999999,
+        "max": 110.31921499999999
+      },
+      "hostBefore": {
+        "loadavg": [
+          1.69,
+          2.4,
+          3.37
+        ],
+        "availableParallelism": 4,
+        "availableMemoryBytes": 9427615744
+      },
+      "hostAfter": {
+        "loadavg": [
+          1.44,
+          2.29,
+          3.31
+        ],
+        "availableMemoryBytes": 9158148096
+      },
+      "serverExit": {
+        "code": 0,
+        "signal": null
+      },
+      "preCleanupOriginalDriverStatus": "PASS",
+      "observedBeforeCleanup": {
+        "acceptedAnswers": 200,
+        "refusedDuplicates": 200,
+        "reconnects": 10,
+        "resultLedgers": 5
+      },
+      "error": null,
+      "driverError": null,
+      "sourceSha256": {
+        "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+        "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+        "packages/socket/src/services/game/round-manager.ts": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b",
+        "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+        "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+        "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+      },
+      "harnessSha256": "a14ffd9ee837098fbda69a78ba651d1d8e34e4ffa6a1ac2327b9c3bed2f6cd33",
+      "optionsModuleSha256": "86f0404c271f5f67b9730d4cca2deabc7ae8daf1f59ace692ec0c428768165ca",
+      "sourceReceipt": "cases/5x20/original/socket-load.json.gz",
+      "verification": "cases/5x20/original/verification.json.gz",
+      "rawManifest": "cases/5x20/manifest.json.gz"
+    },
+    {
+      "scenarioId": "TQL-11-SOCKET-5X50",
+      "status": "PASS",
+      "candidate": "be4d511b66dff4f9882eb3baacae6789892d6f05",
+      "rooms": 5,
+      "participantsPerRoom": 50,
+      "requestedParticipants": 250,
+      "observedParticipants": 250,
+      "socketConnectionsIncludingManagers": 255,
+      "expected": {
+        "acceptedAnswers": 500,
+        "refusedDuplicates": 500,
+        "freshReconnectsPerRoom": 5,
+        "exactDurableLedgers": 5,
+        "finalScoreForEvenIndex": 500,
+        "finalScoreForOddIndex": 700,
+        "allRoomsObservedConcurrently": true
+      },
+      "actual": {
+        "acceptedAnswers": 500,
+        "refusedDuplicates": 500,
+        "reconnectsPerRoom": {
+          "0": 5,
+          "1": 5,
+          "2": 5,
+          "3": 5,
+          "4": 5
+        },
+        "exactDurableLedgers": 5,
+        "concurrentRoomsObserved": 5
+      },
+      "startedAt": "2026-12-07T01:33:59.350677+00:00",
+      "finishedAt": "2026-12-07T01:34:30.442178+00:00",
+      "joinMs": {
+        "count": 250,
+        "p50": 198.35584500000004,
+        "p95": 274.6709430000001,
+        "p99": 292.6492270000008,
+        "max": 303.8899330000004
+      },
+      "answerRounds": [
+        {
+          "round": 1,
+          "accepted": 250,
+          "duplicateRejections": 250,
+          "ackIncludingDuplicateMs": {
+            "count": 250,
+            "p50": 596.1759700000002,
+            "p95": 612.6946629999984,
+            "p99": 613.934913000001,
+            "max": 614.2386289999995
+          },
+          "burstAndResultFanoutMs": 1652.3770519999998
+        },
+        {
+          "round": 2,
+          "accepted": 250,
+          "duplicateRejections": 250,
+          "ackIncludingDuplicateMs": {
+            "count": 250,
+            "p50": 400.5414549999987,
+            "p95": 404.9457259999981,
+            "p99": 405.83773400000064,
+            "max": 406.1815720000013
+          },
+          "burstAndResultFanoutMs": 1486.1704219999992
+        }
+      ],
+      "serverResources": {
+        "samples": 26,
+        "activeSamples": 25,
+        "maxRssBytes": 296636416,
+        "activeCpuMs": 7082.661000000001,
+        "perSecondEventLoopP99Ms": {
+          "count": 25,
+          "p50": 11.714559,
+          "p95": 156.106751,
+          "p99": 433.848319,
+          "max": 433.848319
+        },
+        "largestEventLoopDelayMs": 433.848319
+      },
+      "httpHealthLatencyMs": {
+        "count": 98,
+        "p50": 1.9208509999989474,
+        "p95": 38.57166099999995,
+        "p99": 463.519561000001,
+        "max": 463.519561000001
+      },
+      "hostBefore": {
+        "loadavg": [
+          0.6,
+          1.69,
+          2.31
+        ],
+        "availableParallelism": 4,
+        "availableMemoryBytes": 9452736512
+      },
+      "hostAfter": {
+        "loadavg": [
+          0.83,
+          1.65,
+          2.28
+        ],
+        "availableMemoryBytes": 9104736256
+      },
+      "serverExit": {
+        "code": 0,
+        "signal": null
+      },
+      "preCleanupOriginalDriverStatus": "PASS",
+      "observedBeforeCleanup": {
+        "acceptedAnswers": 500,
+        "refusedDuplicates": 500,
+        "reconnects": 25,
+        "resultLedgers": 5
+      },
+      "error": null,
+      "driverError": null,
+      "sourceSha256": {
+        "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+        "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+        "packages/socket/src/services/game/round-manager.ts": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b",
+        "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+        "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+        "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+      },
+      "harnessSha256": "26ff66469bca9d1adffd38c1a304688ebdd69f3cdde01720c69d5d88bd8a542d",
+      "optionsModuleSha256": "86f0404c271f5f67b9730d4cca2deabc7ae8daf1f59ace692ec0c428768165ca",
+      "sourceReceipt": "cases/5x50/original/socket-load.json.gz",
+      "verification": "cases/5x50/original/verification.json.gz",
+      "rawManifest": "cases/5x50/manifest.json.gz"
+    },
+    {
+      "scenarioId": "TQL-11-SOCKET-5X100",
+      "status": "PASS",
+      "candidate": "be4d511b66dff4f9882eb3baacae6789892d6f05",
+      "rooms": 5,
+      "participantsPerRoom": 100,
+      "requestedParticipants": 500,
+      "observedParticipants": 500,
+      "socketConnectionsIncludingManagers": 505,
+      "expected": {
+        "acceptedAnswers": 1000,
+        "refusedDuplicates": 1000,
+        "freshReconnectsPerRoom": 10,
+        "exactDurableLedgers": 5,
+        "finalScoreForEvenIndex": 500,
+        "finalScoreForOddIndex": 700,
+        "allRoomsObservedConcurrently": true
+      },
+      "actual": {
+        "acceptedAnswers": 1000,
+        "refusedDuplicates": 1000,
+        "reconnectsPerRoom": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10,
+          "4": 10
+        },
+        "exactDurableLedgers": 5,
+        "concurrentRoomsObserved": 5
+      },
+      "startedAt": "2026-12-07T01:35:04.657322+00:00",
+      "finishedAt": "2026-12-07T01:35:47.726725+00:00",
+      "joinMs": {
+        "count": 500,
+        "p50": 210.50104199999987,
+        "p95": 302.912816,
+        "p99": 346.02809100000013,
+        "max": 369.8863359999996
+      },
+      "answerRounds": [
+        {
+          "round": 1,
+          "accepted": 500,
+          "duplicateRejections": 500,
+          "ackIncludingDuplicateMs": {
+            "count": 500,
+            "p50": 1534.2466310000018,
+            "p95": 1542.1160320000017,
+            "p99": 1546.5352730000013,
+            "max": 1547.8062849999988
+          },
+          "burstAndResultFanoutMs": 2588.6412370000035
+        },
+        {
+          "round": 2,
+          "accepted": 500,
+          "duplicateRejections": 500,
+          "ackIncludingDuplicateMs": {
+            "count": 500,
+            "p50": 1345.203413999996,
+            "p95": 1349.7711570000029,
+            "p99": 1350.8281470000002,
+            "max": 1375.5268099999957
+          },
+          "burstAndResultFanoutMs": 2452.8836230000015
+        }
+      ],
+      "serverResources": {
+        "samples": 35,
+        "activeSamples": 34,
+        "maxRssBytes": 310919168,
+        "activeCpuMs": 14813.914999999999,
+        "perSecondEventLoopP99Ms": {
+          "count": 34,
+          "p50": 39.387135,
+          "p95": 78.249983,
+          "p99": 928.514047,
+          "max": 928.514047
+        },
+        "largestEventLoopDelayMs": 928.514047
+      },
+      "httpHealthLatencyMs": {
+        "count": 132,
+        "p50": 7.77075799999966,
+        "p95": 44.76875800000198,
+        "p99": 1281.9761169999983,
+        "max": 1367.9174280000007
+      },
+      "hostBefore": {
+        "loadavg": [
+          0.53,
+          1.49,
+          2.2
+        ],
+        "availableParallelism": 4,
+        "availableMemoryBytes": 9458118656
+      },
+      "hostAfter": {
+        "loadavg": [
+          0.81,
+          1.45,
+          2.16
+        ],
+        "availableMemoryBytes": 9023057920
+      },
+      "serverExit": {
+        "code": 0,
+        "signal": null
+      },
+      "preCleanupOriginalDriverStatus": "PASS",
+      "observedBeforeCleanup": {
+        "acceptedAnswers": 1000,
+        "refusedDuplicates": 1000,
+        "reconnects": 50,
+        "resultLedgers": 5
+      },
+      "error": null,
+      "driverError": null,
+      "sourceSha256": {
+        "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+        "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+        "packages/socket/src/services/game/round-manager.ts": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b",
+        "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+        "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+        "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+      },
+      "harnessSha256": "26ff66469bca9d1adffd38c1a304688ebdd69f3cdde01720c69d5d88bd8a542d",
+      "optionsModuleSha256": "86f0404c271f5f67b9730d4cca2deabc7ae8daf1f59ace692ec0c428768165ca",
+      "sourceReceipt": "cases/5x100/original/socket-load.json.gz",
+      "verification": "cases/5x100/original/verification.json.gz",
+      "rawManifest": "cases/5x100/manifest.json.gz"
+    },
+    {
+      "scenarioId": "TQL-11-SOCKET-5X250",
+      "status": "FAIL",
+      "candidate": "be4d511b66dff4f9882eb3baacae6789892d6f05",
+      "rooms": 5,
+      "participantsPerRoom": 250,
+      "requestedParticipants": 1250,
+      "observedParticipants": 1250,
+      "socketConnectionsIncludingManagers": 1255,
+      "expected": {
+        "acceptedAnswers": 2500,
+        "refusedDuplicates": 2500,
+        "freshReconnectsPerRoom": 25,
+        "exactDurableLedgers": 5,
+        "finalScoreForEvenIndex": 500,
+        "finalScoreForOddIndex": 700,
+        "allRoomsObservedConcurrently": true
+      },
+      "actual": {
+        "acceptedAnswers": null,
+        "refusedDuplicates": null,
+        "reconnectsPerRoom": null,
+        "exactDurableLedgers": null,
+        "concurrentRoomsObserved": null
+      },
+      "startedAt": "2026-12-07T01:43:43.874648+00:00",
+      "finishedAt": "2026-12-07T01:45:08.629064+00:00",
+      "joinMs": {
+        "count": 1250,
+        "p50": 200.9730550000004,
+        "p95": 321.27534800000285,
+        "p99": 359.2674709999992,
+        "max": 384.4549349999943
+      },
+      "answerRounds": [
+        {
+          "round": 1,
+          "accepted": 1250,
+          "duplicateRejections": 1250,
+          "ackIncludingDuplicateMs": {
+            "count": 1250,
+            "p50": 7954.831611000001,
+            "p95": 8131.083194999999,
+            "p99": 8133.824366000001,
+            "max": 8135.135671999997
+          },
+          "burstAndResultFanoutMs": 9101.756647000002
+        },
+        {
+          "round": 2,
+          "accepted": 1250,
+          "duplicateRejections": 1250,
+          "ackIncludingDuplicateMs": {
+            "count": 1250,
+            "p50": 8490.531102999987,
+            "p95": 8593.929759999999,
+            "p99": 8595.561331000004,
+            "max": 8600.945156000002
+          },
+          "burstAndResultFanoutMs": 9714.174270999996
+        }
+      ],
+      "serverResources": {
+        "samples": 62,
+        "activeSamples": 61,
+        "maxRssBytes": 339288064,
+        "activeCpuMs": 49174.854999999996,
+        "perSecondEventLoopP99Ms": {
+          "count": 61,
+          "p50": 50.987007,
+          "p95": 115.671039,
+          "p99": 2550.136831,
+          "max": 2550.136831
+        },
+        "largestEventLoopDelayMs": 2550.136831
+      },
+      "httpHealthLatencyMs": {
+        "count": 234,
+        "p50": 23.491444999999658,
+        "p95": 88.03823899999406,
+        "p99": 145.23883200000273,
+        "max": 8389.278286
+      },
+      "hostBefore": {
+        "loadavg": [
+          0.61,
+          0.84,
+          1.52
+        ],
+        "availableParallelism": 4,
+        "availableMemoryBytes": 9415704576
+      },
+      "hostAfter": {
+        "loadavg": [
+          1.4,
+          1.05,
+          1.54
+        ],
+        "availableMemoryBytes": 8877453312
+      },
+      "serverExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "preCleanupOriginalDriverStatus": "PASS",
+      "observedBeforeCleanup": {
+        "acceptedAnswers": 2500,
+        "refusedDuplicates": 2500,
+        "reconnects": 125,
+        "resultLedgers": 5
+      },
+      "error": "GateError: Original owned server did not stop normally",
+      "driverError": null,
+      "sourceSha256": {
+        "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+        "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+        "packages/socket/src/services/game/round-manager.ts": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b",
+        "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+        "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+        "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+      },
+      "harnessSha256": "26ff66469bca9d1adffd38c1a304688ebdd69f3cdde01720c69d5d88bd8a542d",
+      "optionsModuleSha256": "86f0404c271f5f67b9730d4cca2deabc7ae8daf1f59ace692ec0c428768165ca",
+      "sourceReceipt": "cases/5x250/original/socket-load.json.gz",
+      "verification": null,
+      "rawManifest": "cases/5x250/manifest.json.gz"
+    }
+  ],
+  "remainingGaps": [
+    "Finite voting deadline under high load",
+    "Full simultaneous join and reconnect storm",
+    "Long soak and long games",
+    "Rendered UI, media, editor and uploads under load",
+    "Gateway/provider concurrency and cost model",
+    "Approved quantitative latency SLO",
+    "Same-head integrated Node26 GitHub acceptance"
+  ],
+  "pstnStatus": "NOT_RUN: explicitly deferred by user"
+}

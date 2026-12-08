@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "895902e654256ad8a723c7cbc0dc6af253113a12",
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 47712686030,
+        "name": "Tadazz platform UI",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_number": 66,
+        "jobs_url": "https://api.github.com/repos/davidpovarsky/Razzia/actions/runs/47712686030/jobs",
+        "logs_url": "https://api.github.com/repos/davidpovarsky/Razzia/actions/runs/47712686030/logs",
+        "workflow_id": 422790534
+      },
+      {
+        "id": 47712686094,
+        "name": "CI",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_number": 80,
+        "jobs_url": "https://api.github.com/repos/davidpovarsky/Razzia/actions/runs/47712686094/jobs",
+        "logs_url": "https://api.github.com/repos/davidpovarsky/Razzia/actions/runs/47712686094/logs",
+        "workflow_id": 422790535
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "jobId": 146281793533,
+      "path": "docs/quality-lab/evidence/ci-initial/146281793533.log",
+      "sha256": "5ae8e79b68cb2e3b98e1b32bb4d66c23bbb945f92522e1294259255874c74924",
+      "bytes": 64823
+    },
+    {
+      "jobId": 146281794308,
+      "path": "docs/quality-lab/evidence/ci-initial/146281794308.log",
+      "sha256": "7c8abe51fb70251f1a2da4ad5c920bc6395b81a9942912df371ec5baa3987f4d",
+      "bytes": 40817
+    },
+    {
+      "jobId": 146281794570,
+      "path": "docs/quality-lab/evidence/ci-initial/146281794570.log",
+      "sha256": "242039adb537689f1991262bf13da00ceb7d1b46be36a5174bf8a9b018d7acf7",
+      "bytes": 88101
+    },
+    {
+      "jobId": 146281794605,
+      "path": "docs/quality-lab/evidence/ci-initial/146281794605.log",
+      "sha256": "c6edcf8bfd193707e898c7b7e227a9b414156e3f5a10ffc0194db0df7c9264d7",
+      "bytes": 277971
+    }
+  ]
+}

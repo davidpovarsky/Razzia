@@ -19,11 +19,11 @@ Implementation owner: `b_ingest_storage`, parent conversation `conv-8202013c3031
 
 Executed in the isolated current source with Node `v24.22.3`, Vitest `v5.0.3`.
 
-| Command | Result |
-|---|---|
-| `vitest run --project socket packages/socket/src/services/activity-store.test.ts` | 12 passed; 1.09 seconds |
-| `vitest run --project socket packages/socket/src/api/activity/activity.test.ts` | 10 passed; 836 ms |
-| `vitest run --project socket packages/socket/src/services/activity-runtime.test.ts` | 6 passed; 522 ms |
+| Command                                                                             | Result                  |
+| ----------------------------------------------------------------------------------- | ----------------------- |
+| `vitest run --project socket packages/socket/src/services/activity-store.test.ts`   | 12 passed; 1.09 seconds |
+| `vitest run --project socket packages/socket/src/api/activity/activity.test.ts`     | 10 passed; 836 ms       |
+| `vitest run --project socket packages/socket/src/services/activity-runtime.test.ts` | 6 passed; 522 ms        |
 
 The 28 checks exercise restart recovery, before/after-promotion deduplication, bounded backpressure, injected drain failure and retry, real SQLite contention between two connections, privacy rejection, tenant/class isolation, safe search and pagination, currency separation, ordered conversion windows, measured latency, isolated retention/erasure, a 1,000-event synthetic load, administrator negatives, disabled/expired identities, minimized audited exports, actual scoped SSE output, disabled telemetry and unavailable-storage startup.
 
@@ -31,10 +31,10 @@ The initial complete socket TypeScript check passed. A subsequent complete check
 
 ## File identities at handoff
 
-| File | SHA-256 |
-|---|---|
-| `activity-store.ts` | `eceb1bc59fc4e66e110b9e08051da621485f554825c6a8528e0bda234b7ae72e` |
-| `activity-runtime.ts` | `d25b957c577a48a68b5a70825e2cd5e7750b2869d9ff1b061cbb43796883b1a7` |
+| File                    | SHA-256                                                            |
+| ----------------------- | ------------------------------------------------------------------ |
+| `activity-store.ts`     | `eceb1bc59fc4e66e110b9e08051da621485f554825c6a8528e0bda234b7ae72e` |
+| `activity-runtime.ts`   | `d25b957c577a48a68b5a70825e2cd5e7750b2869d9ff1b061cbb43796883b1a7` |
 | `api/activity/index.ts` | `8e99c65bc56282d500fe02b938fe72d1c9f21e1423c8affcdc74407029256dc4` |
 
 ## Integration contract and limits

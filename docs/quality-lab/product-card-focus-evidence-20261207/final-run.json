@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-07T01:51:56.806812+00:00",
+  "status": "FINISHED",
+  "sourceCommit": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "runtimeBuildCommit": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "entrySha256": "7a157ebe01b493a976516fe74fb5cef30a788d20b7981b2a8fd10e30f1d3952a",
+  "runtimeChanged": false,
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "caseTimeoutMs": 90000,
+  "focusTimeoutMs": 20000,
+  "workers": 1,
+  "gameSpeed": 1,
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.product-card-focus-acceptance.config.ts"
+  ],
+  "exitCode": 1,
+  "stats": {
+    "startTime": "2026-12-07T01:51:57.859Z",
+    "duration": 52050.564,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "finishedAt": "2026-12-07T01:52:49.989989+00:00",
+  "sourceCommitAfter": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "trackedDiffAfter": []
+}

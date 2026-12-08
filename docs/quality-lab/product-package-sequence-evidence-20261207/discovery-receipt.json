@@ -1,0 +1,33 @@
+{
+  "command": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config",
+    "playwright.package-sequence.config.ts",
+    "--list",
+    "--reporter=json"
+  ],
+  "cwd": "packages/e2e",
+  "exit": 0,
+  "revision": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+  "sourceWasModified": true,
+  "environment": {
+    "TADAZZ_REMOTE_QA": "1",
+    "TADAZZ_PACKAGE_PRESENTATION_SHA": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+    "TADAZZ_PACKAGE_PRESENTATION_SOURCE_RUN": "tadazz-codex-138266cd94ee-dcafd7a0",
+    "TADAZZ_PACKAGE_QA_CONFIG_PATH": "/evidence/package-staging-presentation-138266cd94ee-dcafd7a0",
+    "TADAZZ_PACKAGE_QA_EVIDENCE": "/evidence/browser"
+  },
+  "kind": "CONFIGURATION_DISCOVERY_ONLY",
+  "serversStarted": false,
+  "browsersStarted": false,
+  "cases": [
+    {
+      "file": "package-question-sequence.spec.ts",
+      "title": "package question sequence, persistent iframe and real SDK failure recovery",
+      "project": "chromium"
+    }
+  ],
+  "identityStatus": "PASS"
+}

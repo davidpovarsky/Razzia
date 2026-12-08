@@ -121,7 +121,7 @@ export const CinematicOverlay: React.FC<CinematicOverlayProps> = ({
         interactiveEditorMode
           ? `transition-shadow select-none ${
               isSelected
-                ? "cursor-move shadow-[0_0_0_2px_rgba(0,0,0,0.6)] ring-2 ring-amber-400"
+                ? `${onDragStartOverlay ? "cursor-move" : "cursor-pointer"} shadow-[0_0_0_2px_rgba(0,0,0,0.6)] ring-2 ring-amber-400`
                 : "cursor-pointer hover:ring-1 hover:ring-white/50"
             }`
           : "pointer-events-none select-none"

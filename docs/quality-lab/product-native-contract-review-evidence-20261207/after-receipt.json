@@ -1,0 +1,40 @@
+{
+  "source": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "startedAt": "2026-12-06T23:44:56.755423+00:00",
+  "steps": [
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "extensions/src/core/show-library/composition-repository.test.ts",
+        "extensions/src/core/show-themes/approved-themes.test.ts",
+        "extensions/src/core/show-themes/show-themes.test.ts",
+        "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "extensions/src/core/tzila-show-acceptance.test.ts",
+        "extensions/src/core/show-themes/family-mixup-privacy-correction-20261206.json",
+        "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts"
+      ],
+      "log": "scoped-format.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/core/show-library/composition-repository.test.ts",
+        "src/core/show-themes/approved-themes.test.ts",
+        "src/core/show-themes/show-themes.test.ts",
+        "src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "src/core/tzila-show-acceptance.test.ts",
+        "src/core/show-themes/family-mixup-privacy-compatibility.test.ts",
+        "src/presentation/show-library-preview/native-theme-admission-v2.test.ts",
+        "--maxWorkers=2"
+      ],
+      "log": "after.log",
+      "exitCode": 1
+    }
+  ],
+  "finishedAt": "2026-12-06T23:45:06.618620+00:00"
+}

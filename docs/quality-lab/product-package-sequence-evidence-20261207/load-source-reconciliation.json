@@ -1,0 +1,23 @@
+{
+  "baseRevision": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+  "path": "packages/e2e/tests/package-runtime-load.spec.ts",
+  "preimageSha256": "f42f4cf3d16c44d93ad66c394c792a8b4f765476da58b4e0074b080edeb78b81",
+  "modifiedSha256": "d9d39be33ff49c5517f50acf967286de86cfd86f2e22692a0803864471a693bf",
+  "postStartOriginalBodiesSha256": [
+    "de62c783d58f65fc2d16d044afe4c1b1ea02f8435f92a5678554a2e29d2d21d8",
+    "2c09e24ba0851af9c81b312e14daf81414bad2b6c9e36bc5c71c4c9edec97c64"
+  ],
+  "originalPostStartAssertionsPreserved": true,
+  "addedAfterStart": "Exact installed layout on every display; explicit heavy renderer voting phase. Existing assertions unchanged.",
+  "metricClarification": "loadP50Ms/loadP95Ms now explicitly measure governed lobby and actual room PIN before Start; not package renderer admission latency.",
+  "caseCount": 2,
+  "projects": [
+    "chromium",
+    "webkit"
+  ],
+  "displayCounts": {
+    "chromium": 40,
+    "webkit": 20
+  },
+  "runtimeStatus": "NOT_RUN"
+}

@@ -1,0 +1,459 @@
+{
+  "sourceCommitBefore": "ddaebbc42ef9e0a6543259a9587e595b1f7fda9c",
+  "at": "2026-12-07T00:22:31.895434+00:00",
+  "formatterExit": 0,
+  "datedExecutableSourceIncluded": 112,
+  "originalInputsPreserved": 13,
+  "maintainedPlanFiles": [
+    "docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts",
+    "docs/extensions/plans/approved-themes-20261129/ops/README.md",
+    "docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts",
+    "docs/extensions/plans/creem-live-20261129/STATUS.md"
+  ],
+  "changed": [
+    {
+      "path": "extensions/qa/answer-digits-20261204/browser-check.mjs",
+      "before": "fb7770c7bbda4d6921168a70956e1e7416690478de1aea03b8d33856dd810634",
+      "after": "f10ce39ae5d0ed5c0779c62fb7c29ce15f77bbe4628dc71d969c0c32a69bd3b4"
+    },
+    {
+      "path": "extensions/qa/answer-digits-20261204/fixture.tsx",
+      "before": "6a6f519d3dcab42b0fda6b1e80a62b5aa337a274689d5d0bcd40a1d9c27f73cc",
+      "after": "8ed234a3f7437e534e73d9af8ba78eb691b17eb232cb4956e3d8f04f1e48e7e9"
+    },
+    {
+      "path": "extensions/qa/background-fill-20261204/fixture.tsx",
+      "before": "e287ade83625c5ce7a84edbfd39da65171d69e780c3bd56a89a063e494ad40ae",
+      "after": "ab63bf80fab3d93ca3558e1664d8e8b4de74a24a32f3257ac2f164c7152e749e"
+    },
+    {
+      "path": "extensions/qa/catalog-admission-20261204/browser-check.mjs",
+      "before": "c093e4b35af7dba3e0c7bb73dc618cc23f8ee295d7173dbf9ecf464a2adaf6dc",
+      "after": "a588d5060a1b0348fdbbf03c035e0fd4ac99cc3a8affcac68f1a3e05a1347b41"
+    },
+    {
+      "path": "extensions/qa/catalog-admission-20261204/fixture.tsx",
+      "before": "98972f8fdb59cbbc37f0017dc0cbd5192264a1474e9b1dc0fe3088708181d2ee",
+      "after": "8def54aedebdb9321987bb7c62862559172c9f7cb40de45ff399c50a7b3fcb38"
+    },
+    {
+      "path": "extensions/qa/catalog-admission-20261204/mock-editor-context.tsx",
+      "before": "974c329e082b585247c7d28357f077c53707bc087e957a0973c84191a1222056",
+      "after": "7eea5101524ff6209361c74bd01412a46ef0579fba36e3f96c575c23a964ac1c"
+    },
+    {
+      "path": "extensions/qa/catalog-admission-20261204/mock-queries.ts",
+      "before": "38db24c8f45d069ec0496306a43913185bda4d5b96bc0fb1adb3dc220659f471",
+      "after": "287cdae542b7210b76aa4ec885c2991ce27b78e3d11ca917c2cf4ddca6e76406"
+    },
+    {
+      "path": "extensions/qa/catalog-admission-20261204/mock-upload.ts",
+      "before": "9ddb1514af3a36db2cc794d8be5834eeed67302d5b336b8de76ad1163d78f4e6",
+      "after": "f5e372e082d89e4aa0e0fa3c8b346a4f85af0f0ea0f25d86243fddc8c3f59ba9"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/build-inventory.mjs",
+      "before": "517b26b3c818f7bb7f7acf85f08d6aea3163da5fea274928900d771d82d195b8",
+      "after": "c147deae82fd26270a5dbe447f40996a35ff1d4bdeb4c6d3b550e7a3400fa5c0"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/catalog-browser-check.mjs",
+      "before": "fba1c3a66371d4aa0935bbfd66aedc6f2d4fb8f9e4ba483ea872ac3153520970",
+      "after": "4adf03e83f3b81417ca4869b44d3a325032bf41ba9b89241327947680b4a3abd"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/decode-catalog.mjs",
+      "before": "bc1d3a2646e9cb38b4013c5519bc90fcc943f2cc225a828ae8e71757ec1a4e69",
+      "after": "029d541209ed60a38394eb44df55218dff3896af365863aac4122a760c56b841"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/inventory-entry.ts",
+      "before": "c73cb0df55d1e1740649a9f60c0303da57ab99cce174fb0fb11c3626fe6253be",
+      "after": "e1e49365c73458dfb9e44579859f02ba6d182c1444a08234e5f392ec73486ec9"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/picker-fixture/browser-check.mjs",
+      "before": "807ed8f0ed9200bb8a1c01da321807fc5d5cc02946269df03f38988bdf929cf0",
+      "after": "ee1bbd52229e38f88a5e27ffdb0c92c4c0c401bf6ec69ed1fab00f9fd99da2e3"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/picker-fixture/fixture.tsx",
+      "before": "19741999abd3e7bf6d5e73285ee8ddacbbf8b8e9f2a24e779ea59289a1e3ef9a",
+      "after": "e3897a633564fef4489f639938c256dab5f3ef423d760f92bbd4797b319419d8"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/picker-fixture/mock-editor-context.tsx",
+      "before": "56989dfa22fac2c3adabab08d3f6eeea77a04b7cd04017a6ac69c50541b89e12",
+      "after": "97b802e0cfbf6de89608452b9f5227fe6fbda0fd6d468da0a43838248bc3a246"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/picker-fixture/mock-queries.ts",
+      "before": "88f6b52acee89a54ab3a504839000c8f4c1dae5ce3fd6e37772798d266b0372d",
+      "after": "c96501816d50a71e0c946b061f47d6c2117dd2869730d780bedc8e4e7ada29e1"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/picker-fixture/mock-upload.ts",
+      "before": "9ddb1514af3a36db2cc794d8be5834eeed67302d5b336b8de76ad1163d78f4e6",
+      "after": "f5e372e082d89e4aa0e0fa3c8b346a4f85af0f0ea0f25d86243fddc8c3f59ba9"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/review-backgrounds.mjs",
+      "before": "5479b3945d19ae79f5bb80344324c7290a9cdd47c7d7642219e539eebb3608ef",
+      "after": "e4572b0049210eb4dfa51ab5f710ebbb33db9684af0b9bbe70966da569cfb7e6"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/vitest.config.mts",
+      "before": "0ef862fb657bbf473715e3ede704a6694d62b6c5681022e3a08abfef9cad7ff9",
+      "after": "669521ff940ca7a84aaec305f3eb5fe9bed1812e794d626e77387731145a2dfb"
+    },
+    {
+      "path": "extensions/qa/family-result-clearance-20261204/family-gap-check.mjs",
+      "before": "f54a538342dbfee0356b30b9d88016b1a42b70d25b533e611071634560d99397",
+      "after": "fac964828405b1af6d8800f4d56e40a4e872a7283b4278c83c36c661fe66d4c2"
+    },
+    {
+      "path": "extensions/qa/family-result-clearance-20261204/scoped-rule.css",
+      "before": "b12fc3ef5f5fdf71a639f5f884285434c100141783fa3d0b6d73b1756312b6dc",
+      "after": "083eafc6f4fbda2685d2b7d634d2c7c039f20d4738caa2618aa516cd31b0d536"
+    },
+    {
+      "path": "extensions/qa/goldy-finale-badges-20261204/browser-check.mjs",
+      "before": "98f73d98ceb815634c7f002c729a4e98ebbcfb467626ada192ce8d5f30fd967e",
+      "after": "1ce15e2733d2bcf6a610ecc628924baff6687f02a8a65f9c65679f11f523ac92"
+    },
+    {
+      "path": "extensions/qa/goldy-finale-badges-20261204/fixture.tsx",
+      "before": "748e86615c216faf591d10d60b0deb609646fcf07ee3d22005fa8731f508eb9d",
+      "after": "9cb2c54467f17ce8a3c58fcba07fe13c63856322b0949e087553084c48bd04be"
+    },
+    {
+      "path": "extensions/qa/host-command-ack-20261204/browser-check.mjs",
+      "before": "aa720c87b8ee4b8caf450b7db776d107f9eb5375e753d21021ca66bb3dc2a0c3",
+      "after": "ad7aea99d8d81e008479c800a8b0fa13ba92df9056987c8534c65b1fb2db6563"
+    },
+    {
+      "path": "extensions/qa/host-command-ack-20261204/fixture.tsx",
+      "before": "0fd6e3d121e69fa13d4510cb3926bf5418dfac702e54418d718846e484d35322",
+      "after": "bf1f8063f680cd628d7c7ba7255aa371e2936ef5325f121b47a3e756119d5789"
+    },
+    {
+      "path": "extensions/qa/host-command-ack-20261204/live-flow.ts",
+      "before": "514e8c8073b1910e9195fd7e5e694f67e566a1329605205daf2c1be2e0e7c454",
+      "after": "73301010dcef220271f997bb562d91d1bce6979796a2813908b90d7ad0706616"
+    },
+    {
+      "path": "extensions/qa/host-command-ack-20261204/loopback-server.ts",
+      "before": "0b7e3e518d2a925cd7acdd2ffb3c6b872a1d2701411cc342c642d86720dc9582",
+      "after": "b08009017baa7c654bec3cb0c7d487019c41f22bfd6c907aa2d696e6e2601a72"
+    },
+    {
+      "path": "extensions/qa/host-command-ack-20261204/socket-fixture.tsx",
+      "before": "0d738cee99479f2f23b7fdbf945b63107370fe6566656c4006daca0316a9a24b",
+      "after": "aa2d9cd8a223eecb616601429a5bae7409207ee2c95e4e065f7a0a755db8a760"
+    },
+    {
+      "path": "extensions/qa/host-opening-ack-20261204/browser-check.mjs",
+      "before": "06e16a23a00de9a0504daa921dfa0387f988e15540721164abd364197f2f6650",
+      "after": "fea9e506ab117e999fb7cf192771927abddfcc083b94bc265ce40682190ab122"
+    },
+    {
+      "path": "extensions/qa/host-opening-ack-20261204/fixture.tsx",
+      "before": "baf82a76e9962531fba416c687a9ddc4f63a955903c561b6ec00d84e2ac68cc2",
+      "after": "57e07ee6f24e7f784bbf96271e1a547ca12ce9a39c1d1437521e1b5c103e0278"
+    },
+    {
+      "path": "extensions/qa/host-opening-ack-20261204/live-flow.ts",
+      "before": "9e54f04c697d21121b01a7f05b64cfdc86d1a78e90397f427bd9f1262004c0f6",
+      "after": "50d59459fe18cc22dfc42ddda0ed262d81c8d96f680c421130c95873b8c2e698"
+    },
+    {
+      "path": "extensions/qa/host-opening-ack-20261204/loopback-server.ts",
+      "before": "b64d6bed10904d4d5b563e14d199c5537e5335ef2ac359e957d0786a8a77ec24",
+      "after": "978d0dd74ee7513697403e519056186c1fc79f982815935c614b4d1fe145a063"
+    },
+    {
+      "path": "extensions/qa/host-opening-ack-20261204/passive-chrome.tsx",
+      "before": "aceae395a62637064a72f441ef33f593c97dccd17a01b3b14307b2db0074dcaf",
+      "after": "e50999a3ec15b5e5061aca721efa1927fb16cd6ca4f93c5fc1b46c71d8c95e8e"
+    },
+    {
+      "path": "extensions/qa/host-opening-ack-20261204/socket-fixture.tsx",
+      "before": "f4c26b0e2b19aaa71d9cfea63cf4e297b206ac22e8c65235f6ba449139ccecd8",
+      "after": "483df20b98ecfee6baf9ebae6982aff84e95eb8b82b6dea7399c46d906f30b03"
+    },
+    {
+      "path": "extensions/qa/inheritance-i18n-20261204/browser-check.mjs",
+      "before": "e3ea5dd92d5c408b8325ac817f8845e180fe86d320aeb2f7015494ad06265ae4",
+      "after": "2de86f235508d8361073c4a10419f0acf86df624017e33a7b49eb4d48d7b5f70"
+    },
+    {
+      "path": "extensions/qa/mood-presets-20261204/browser-check.mjs",
+      "before": "315887ff55b0eaf3f9e7b1aba358a167ed0a5d2b8aaba3bb10a8d2587783091a",
+      "after": "d6323179d96496a4e022bce9a70c8acf61c061a507334cf76d71076644565f01"
+    },
+    {
+      "path": "extensions/qa/mood-presets-20261204/fixture-media.tsx",
+      "before": "e604d3120a49932b6c69ed10b622b06f0f36fc58d52da9233089e49b6c9a1d1e",
+      "after": "7ea041b4267ed566fe6d645fdc28f38b36b73d962c9927160b372ccb7b96fa64"
+    },
+    {
+      "path": "extensions/qa/mood-presets-20261204/fixture.tsx",
+      "before": "fd3882cfefa78e7aaf13fbdda3bb41efa5d8258af88141c1f6b0f7a4288f09bb",
+      "after": "20054474108afa8f144b9678f566989052be6d42fc2bdd900866f713afad5f8f"
+    },
+    {
+      "path": "extensions/qa/mood-presets-20261204/index.html",
+      "before": "6d0e3645cb79df9423a69e6caf7c97587c84cb3c7ab8acf8dd1ca7167110019e",
+      "after": "3f9f9bfe36c0f01fbb558ad30b9049b3163f2f0946641f736f799bfbe2a7dfdf"
+    },
+    {
+      "path": "extensions/qa/native-verdict-layout-20261204/browser-check.mjs",
+      "before": "9bc22a5caccfdff953155dc2ec02b33d16c9c7e05ab700bf17f0596a6be9a5fd",
+      "after": "710dbbb3938c79ea6e2846bdf542b2b7024e2c82648e42c7d66391aa6c9bfdcb"
+    },
+    {
+      "path": "extensions/qa/native-verdict-layout-20261204/fixture.tsx",
+      "before": "1b2d3f90ae315c6d1ee533a6da8cc7ba169d2b707c0d628da43e474138d0ed3f",
+      "after": "c52c2b628c3583b5a3c2d0823c64d610d84b10b5d9712d50958dca53b584e327"
+    },
+    {
+      "path": "extensions/qa/package-fill-20261204/browser-check.mjs",
+      "before": "4527ebfcaeeec1935611ec8f56408c179a1fc43df70ec2125e78a915d6abd9e1",
+      "after": "29c7cc56e74b8b5d520832124dd8ce1947bea93b07389534ea71c32c48c4ac66"
+    },
+    {
+      "path": "extensions/qa/package-fill-20261204/fixture.tsx",
+      "before": "69615eea54d6de8e80dbcc9ac2c143ad3f170a6146dca3bdea455bc19966a276",
+      "after": "399e36ce5e78c1c8ac3a2fe9a5d595bf28a3654316713f9854330446cab49a35"
+    },
+    {
+      "path": "extensions/qa/package-fill-20261204/index.html",
+      "before": "a89181d8c91ad19de6e117a455aa6f36911fb7ca6d67e5c4c11174ad4c16ddbc",
+      "after": "ac7ac860ccea85c9b9b5deffb7142bf1a8abbd8fd0f4209abb253c449e7decfc"
+    },
+    {
+      "path": "extensions/qa/player-vote-scope-20261204/live-flow.ts",
+      "before": "2ab34bbb9a0106a7efa77b9aeda05ffd7292fd06b1373ee3f3924c77728eae62",
+      "after": "ace35301d92facc991228c68825c84ffc1cad89101b51c3e21e35decb5169b3a"
+    },
+    {
+      "path": "extensions/qa/player-vote-scope-20261204/loopback-server.ts",
+      "before": "6dec785c0a12ed7dcb9ab7047be38e3a753d7a079040e7dad9d2bc7b4b1ee80e",
+      "after": "750de88bf4bfe4fe76d4b7f8adc1e249280e902bc00af9eafcb8e532924ee9df"
+    },
+    {
+      "path": "extensions/qa/preview-estimation-parity-20261203/browser-check.mjs",
+      "before": "f37960a5ce6589ef1bfdabc3bea49f84d207a2c8c523bb6f4ab9c0b4a5b63129",
+      "after": "edc7aae2ad1e7ad60ff2787cd39e22fc5f40a72ec70c2e6a5bf5a48f5ebb4e87"
+    },
+    {
+      "path": "extensions/qa/preview-estimation-parity-20261203/fixture.ts",
+      "before": "8883c179ff870c30b94e41e27285824c951943349619df4a561935d30cc7bc11",
+      "after": "013c46706e71b40f2f018caf3457a4537a8ec73ed7d371479665ebae33aafed8"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/badge-above-number-probe.mjs",
+      "before": "e8b3433e50ad8dc9ed2e98677c91819378f42e3ff3f4cd4ea4f8aee0603bb631",
+      "after": "a18f64a83646dfc8dd93b557264eece94985e42f52e4bf2b236185e409e28aa3"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/badge-probe.mjs",
+      "before": "d0d1e3c59ff2199933473896e3cf91b1a2921c7c468236a48ee518217a1471c2",
+      "after": "609dd161a9e2240b08cb97752348780132c10cabf37cd9bd1488856b28d0b9c2"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/baseline-badge-probe.mjs",
+      "before": "ac8d5052d1e25ac40daf6c7d77a939811d3340bdab02119c09e06389d68a27db",
+      "after": "6bba45c35b287b6d7aa94b5edeebd834c5e0a3b4eec31ebc83445bcd41d48d5d"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/geometry-cascade-probe.mjs",
+      "before": "369b68b75626f36099be07fa9c4b6a8b6addbf2fd5971a8db3471f817f2095fb",
+      "after": "ed8ceeaef79628bd5c4d52b3346347a5b97fa9bf85d39424b9e4cbdd87445fe5"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/geometry-check.mjs",
+      "before": "882457f06844abd8003ac7b31b53e580c1d7442a9ef9c4879faf96bd021ca1bb",
+      "after": "58f450fc439c87c9f53b16d876e1d90f54dab0f775b36fba2b99b97763830d30"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/geometry-probe.mjs",
+      "before": "e3e7959017b78cfe43e8248aa2d97f743dc99d16de46c79324de76525b8a7c4a",
+      "after": "0a889104371a0ced8b5bfd02333b4155ae753ed3048811a7b5fd9f1565b23b29"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/geometry-scoped-probe.mjs",
+      "before": "0dc521b826ceddc6e3edd740ac20aa36ed4496193109fef7d3aa289a007cb40d",
+      "after": "462c0e5204787a1a482f3debc971c36c43ba5fca1873bcdf04c0b25fc9c6df6d"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/browser-check.mjs",
+      "before": "b50e755c3eea78f3cacbb0c005f63bb06a354a57b454d3ed0eaec8e6157baeb5",
+      "after": "6051ba085ea2cce616e8ef3479cc4add8f6acc52bff3a7ce0a48232780c13a79"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/fixture.tsx",
+      "before": "19741999abd3e7bf6d5e73285ee8ddacbbf8b8e9f2a24e779ea59289a1e3ef9a",
+      "after": "e3897a633564fef4489f639938c256dab5f3ef423d760f92bbd4797b319419d8"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/mock-editor-context.tsx",
+      "before": "56989dfa22fac2c3adabab08d3f6eeea77a04b7cd04017a6ac69c50541b89e12",
+      "after": "97b802e0cfbf6de89608452b9f5227fe6fbda0fd6d468da0a43838248bc3a246"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/mock-queries.ts",
+      "before": "88f6b52acee89a54ab3a504839000c8f4c1dae5ce3fd6e37772798d266b0372d",
+      "after": "c96501816d50a71e0c946b061f47d6c2117dd2869730d780bedc8e4e7ada29e1"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/mock-upload.ts",
+      "before": "9ddb1514af3a36db2cc794d8be5834eeed67302d5b336b8de76ad1163d78f4e6",
+      "after": "f5e372e082d89e4aa0e0fa3c8b346a4f85af0f0ea0f25d86243fddc8c3f59ba9"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/vitest.config.mts",
+      "before": "0ef862fb657bbf473715e3ede704a6694d62b6c5681022e3a08abfef9cad7ff9",
+      "after": "669521ff940ca7a84aaec305f3eb5fe9bed1812e794d626e77387731145a2dfb"
+    },
+    {
+      "path": "extensions/qa/shared-phone-pin-20261204/browser-check.mjs",
+      "before": "77524ba06325dcbcf81fa6774c4523c6d247e518debae4c2cf460d29693dcba9",
+      "after": "bf9139c3e990bd559d0ce495a40dfa4b8f82c2fe31b2f9e6369db6cacdfff72c"
+    },
+    {
+      "path": "extensions/qa/shared-phone-pin-20261204/fixture.html",
+      "before": "643b77b649b9699a0f277afcedbedb3d8fefc3b39d1e8617caca84122b4aecf8",
+      "after": "e3b41d2324d90a38cbdfc0325426cf1338d41fb742c4e28bd8f3c53189e18fd9"
+    },
+    {
+      "path": "extensions/qa/shared-phone-pin-20261204/fixture.tsx",
+      "before": "ceb980414c2202d2dccdfa648816e2d5c0952659bed5aa68d4699592dddc1b37",
+      "after": "d1cc0611200b603c0ec8bca9a4b0a11ef430d433f0471a890f665c1e75736f52"
+    },
+    {
+      "path": "extensions/qa/unified-lobby-20261206/browser-check.mjs",
+      "before": "8d94f3a84e709c6bc85345f67dd3bb0bc54d4d1857f9d60a93e064654539e4db",
+      "after": "16cc34527a7121a575689d0214ba503f13ec9d1c3be8e0fa20c4e92451b768d0"
+    },
+    {
+      "path": "extensions/qa/unified-lobby-20261206/fixture.html",
+      "before": "fba911691869b87bd99fd93d474c421c24e41c9dc6563984d6dee81a0d40f6c6",
+      "after": "4cffeefcf704c810c989b44164ff5be441c11cd36b724942142c8550112f2ca2"
+    },
+    {
+      "path": "extensions/qa/unified-lobby-20261206/fixture.tsx",
+      "before": "dcb22accc301f153983f9b4ac03020bcde6473e8c87e6458a2feb24570ae511a",
+      "after": "009c13e5853d06043c363442ab1d15ce98785b202b5158914a25e306be82e70b"
+    },
+    {
+      "path": "extensions/qa/unified-preview-audio-20261203/browser-check.mjs",
+      "before": "9ac70ebf83b1bb345075d728a9e6f85258d00972eb01dd078c63bf68d3d2e0ea",
+      "after": "96fb91d3dcd33a30dcc5bdee19a8a75601514b4de267d143fea77c26a7aa59f6"
+    },
+    {
+      "path": "extensions/qa/unified-preview-audio-20261203/fixture.tsx",
+      "before": "0439bdb5231a7e77aed304ba1d621449d12dbd946e37c8bdc589666c0a5b77f4",
+      "after": "8e470b05f9fff999ccb2476db1ea1b9e0ad4872bb87a47382742d93baa45a473"
+    },
+    {
+      "path": "extensions/qa/wave7-host-command-20261204/browser-check.mjs",
+      "before": "431d194d80e9a14ec7120dd464ffe5bf8748ba105d8f8615ad4e175f90a33dd2",
+      "after": "6be98758b23dfb27e2cb92896332f8a0c8919600058f91009f85570e97365fd7"
+    },
+    {
+      "path": "extensions/qa/wave7-host-command-20261204/fixture.tsx",
+      "before": "0fd6e3d121e69fa13d4510cb3926bf5418dfac702e54418d718846e484d35322",
+      "after": "bf1f8063f680cd628d7c7ba7255aa371e2936ef5325f121b47a3e756119d5789"
+    },
+    {
+      "path": "extensions/qa/wave7-host-command-20261204/socket-fixture.tsx",
+      "before": "0d738cee99479f2f23b7fdbf945b63107370fe6566656c4006daca0316a9a24b",
+      "after": "aa2d9cd8a223eecb616601429a5bae7409207ee2c95e4e065f7a0a755db8a760"
+    },
+    {
+      "path": "extensions/qa/wave7-host-opening-20261204/browser-check.mjs",
+      "before": "d17f9d1fcca65b28d8cd63e5270b07d3408e6a5c0cd34ba9b5090cfff7179a0d",
+      "after": "7a9e06f86e05daa80d36edea0a1fc1181c767e11b961a6fcfa6f6b9109d87fe2"
+    },
+    {
+      "path": "extensions/qa/wave7-host-opening-20261204/fixture.tsx",
+      "before": "baf82a76e9962531fba416c687a9ddc4f63a955903c561b6ec00d84e2ac68cc2",
+      "after": "57e07ee6f24e7f784bbf96271e1a547ca12ce9a39c1d1437521e1b5c103e0278"
+    },
+    {
+      "path": "extensions/qa/wave7-host-opening-20261204/live-flow.ts",
+      "before": "472d302e4e673772774bb90e428efb7a691f8be666e3264d2001139c5caf54b0",
+      "after": "86f484fa73e8f8fb23f1e380e63be13cf1ed600c0a25cce64bce24f9ed8a67eb"
+    },
+    {
+      "path": "extensions/qa/wave7-host-opening-20261204/loopback-server.ts",
+      "before": "136b05990e07d92fb80ccdc314b564775d08338b6f6324c8fb52feb119207b80",
+      "after": "0bc934fd3844ce9bc61ebed89ab2c9ddb9e9f16d519de3a7f8fe84635e9b5ad5"
+    },
+    {
+      "path": "extensions/qa/wave7-host-opening-20261204/passive-chrome.tsx",
+      "before": "aceae395a62637064a72f441ef33f593c97dccd17a01b3b14307b2db0074dcaf",
+      "after": "e50999a3ec15b5e5061aca721efa1927fb16cd6ca4f93c5fc1b46c71d8c95e8e"
+    },
+    {
+      "path": "extensions/qa/wave7-host-opening-20261204/socket-fixture.tsx",
+      "before": "f4c26b0e2b19aaa71d9cfea63cf4e297b206ac22e8c65235f6ba449139ccecd8",
+      "after": "483df20b98ecfee6baf9ebae6982aff84e95eb8b82b6dea7399c46d906f30b03"
+    },
+    {
+      "path": "extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical.mjs",
+      "before": "4a41598d90681fb93c94ea1c282fffdd984f90cfa6c1f332baa66c916b19b325",
+      "after": "80bc1d2c054124ac0dd614fa5939d8f5d567d53b63fe812102d09b2a40dd4a5b"
+    },
+    {
+      "path": "docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts",
+      "before": "77b4a6439787d0fcb6cdbce214ebc19a170fce8b60d3605c2fdafaca27d56767",
+      "after": "76ca069501e7b176c6ba289e6e7a4a0713fc1adcaaa410378e972328e023f1cd"
+    },
+    {
+      "path": "docs/extensions/plans/approved-themes-20261129/ops/README.md",
+      "before": "cb16f6c98a90231d13b3757e5ffc7840ea85095603b9654b7708b2191b7362e9",
+      "after": "d0d67dd1c71eb8d877210d0497f4b08d5c43f52bf0aa0094fff652ae3b6d2d73"
+    },
+    {
+      "path": "docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts",
+      "before": "a1e78bdbc67998b81f1c8e0f9e67b71d8c110f12a45e2240e38dd37564ae0f0f",
+      "after": "a67ecb61bd011d0dd84155163fa1c7fa7d30b1be57f252e8f94b94f42e57b3f6"
+    },
+    {
+      "path": "docs/extensions/plans/creem-live-20261129/STATUS.md",
+      "before": "80989dd8aa9354cbec2a224da0de11cf0558d594914da87cbd158d0bdc616720",
+      "after": "f65408c0b6e43607c5b3b266039ed0367bd3b2b24410f8b18c6a43fe52767373"
+    }
+  ],
+  "originalInputHashes": {
+    "extensions/qa/catalog-admission-20261204/initial-fixture.tsx": "58866acc7aaedb487f86ae46adf22c94cdb0a50bd36c61f0c8f73c696a672969",
+    "extensions/qa/catalog-admission-20261204/initial-mock-queries.ts": "88f6b52acee89a54ab3a504839000c8f4c1dae5ce3fd6e37772798d266b0372d",
+    "extensions/qa/family-result-clearance-20261204/baseline/family-badge-baseline.mjs": "174f7171552b21d51593821e18d8ede47822656560c699f613cb78df5e29584e",
+    "extensions/qa/presentation-engine-20261204/browser-final/fixture.ts": "882e6067f9f4169ff90087f0626baa0c61a61e96250d8967548e01d59b6498f7",
+    "extensions/qa/presentation-engine-20261204/browser-final/natural-full-show.mjs": "e1618e7216dc3f6ca2ac041c520b928d5794a26191e495520c34b7d3600e3ff8",
+    "extensions/qa/presentation-engine-20261204/browser-final/public-export.ts": "96d78485b401a310c1bb57deb9e243c9ed90364efb7fd09136fe3e91d8ad7695",
+    "extensions/qa/presentation-engine-20261204/browser-final/server.mjs": "cc7a4c5b9bb133420d4e4d0c11be757274fe32abd904d5c8490b097843d83244",
+    "extensions/qa/presentation-engine-20261204/browser-final/sweep.mjs": "6f1c748ccbdba8999300664c43536ee43bbaf3f595f728a27bc7967ecff4abf8",
+    "extensions/qa/preview-label-geometry-20261204/baseline/fixture.ts": "9c6a8c92c80a935449aa6333d6a805328dae2e348c9a80dad643b75348cd3afe",
+    "extensions/qa/preview-label-geometry-20261204/baseline/public-export.ts": "96d78485b401a310c1bb57deb9e243c9ed90364efb7fd09136fe3e91d8ad7695",
+    "extensions/qa/preview-label-geometry-20261204/baseline/server.mjs": "b2d4571a3010b835309eb1f59382c5016f47b0d2a8c46fd7cf5032d9265509a3",
+    "extensions/qa/preview-label-geometry-20261204/geometry-check-initial.mjs": "e39d2d2c3fd644c4f635b8e7c3818020ce8227740392a6188fe95fbc412ba86b",
+    "extensions/qa/preview-label-geometry-20261204/scoped-layout-patch-initial.css": "8378a893b5385e1adc095616b4c3f9cd5a232bf6b7816754d6f59edc67a2518e"
+  },
+  "historicalReleasePaths": [
+    "docs/extensions/reports/goldy-readability-20261130/REPORT.md",
+    "docs/extensions/reports/social-public-release-20261129/candidate-browser.cjs",
+    "docs/extensions/reports/social-public-release-20261129/mcp-linux-validation.md",
+    "docs/extensions/reports/social-public-release-20261129/oauth-fix/consent-browser.cjs",
+    "docs/extensions/reports/social-public-release-20261129/README.md",
+    "docs/extensions/reports/ux-release-20261130/combined-browser.mjs",
+    "docs/extensions/reports/ux-release-20261130/live-browser.mjs",
+    "docs/extensions/reports/ux-release-20261130/README.md"
+  ],
+  "limitations": [
+    "Historical report JSON/Markdown are byte-preserved; this does not certify those past reports.",
+    "Original baseline/initial/captured browser-final sources remain immutable; maintained dated executable QA source is format-checked."
+  ]
+}

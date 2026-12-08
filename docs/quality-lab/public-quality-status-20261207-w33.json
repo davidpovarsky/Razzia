@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T11:41:47.561176+00:00",
+  "releaseDecision": "NO_GO",
+  "all18DomainsOpen": true,
+  "projectedSourceSnapshot": "be841368a9009372c06512b443e815e58f51ccd4",
+  "newCandidateCi": "NOT_RUN_AT_PUBLICATION",
+  "testedPublicParent": {
+    "commit": "dbbe8ea420be184e501a0255a89b10369c23c72e",
+    "originalChecks": 26,
+    "passed": 19,
+    "failed": 7
+  },
+  "productionObservation": {
+    "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+    "image": "sha256:6b214b5c483a18d6270e87e898f7839e976b90e0b5019e9688ae4d89ddd0cccc",
+    "observedThrough": "2026-12-07T11:34:17.827226+00:00",
+    "readOnly": true
+  },
+  "protectedAuditSnapshot": {
+    "at": "2026-12-07T11:30:59.974822+00:00",
+    "candidate": "dbbe8ea420be184e501a0255a89b10369c23c72e",
+    "inventory": 785,
+    "inventoryComplete": false,
+    "executed": 26,
+    "passed": 19,
+    "failed": 7,
+    "blocked": 13,
+    "notRun": 746,
+    "historyEntries": 167,
+    "findings": 35,
+    "openCriticalFindings": 20
+  },
+  "pstn": "USER_SKIPPED_NOT_RUN",
+  "realPaymentMutation": "NOT_RUN",
+  "rawEvidencePublic": false,
+  "metadataPublication": "15 exact reviewed source/numeric/hash summaries; no historical customer financial aggregates",
+  "requiredChecksAtPublication": 26,
+  "nativeAuthRequiredContext": "Add only after exact new check_run.name observed; preserve existing26",
+  "limitations": [
+    "Historical passes are not acceptance for this new candidate.",
+    "Full-show and strict load failures remain open.",
+    "The existing executable public dashboard is an older labelled historical snapshot.",
+    "No merge, production deployment or actual charge performed."
+  ]
+}

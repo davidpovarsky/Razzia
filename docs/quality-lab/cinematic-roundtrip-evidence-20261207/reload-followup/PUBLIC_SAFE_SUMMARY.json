@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_ORIGINAL_CASE_WITH_RELOAD_AND_NATIVE_SAVE",
+  "sourceCommits": [
+    "fe1c625842f31e581dee80a856d4bb8062477d60",
+    "fecbf634349ce1cf66aa1f42d3644823453d5f5f",
+    "cf911b96d3ebcf4c6353645975204c0bce324d59"
+  ],
+  "sourceCommit": "cf911b96d3ebcf4c6353645975204c0bce324d59",
+  "baseCommit": "142afea2629426fadf7394768e5c6cb1bc94eca4",
+  "runtimeSource": "37f511f20fa5d967a3daec0fc0a0b99a309a44d1",
+  "specPath": "packages/e2e/tests/cinematic-video-overlays.spec.ts",
+  "specSha256": "832769a62c064803e46eb86b46834cf2f8c66005711c67204f71aeee37169a7f",
+  "case2": {
+    "status": "NOT_RUN",
+    "suffixBytesUnchanged": true,
+    "suffixSha256": "39c233a1092bea22724e54acbaa9196824ffb3e352d650cafe6b6d1a37361f7b"
+  },
+  "build": {
+    "mode": "Reused original native P0 site build from142; application source runtime37 unchanged",
+    "siteEnabled": false,
+    "siteFiles": 558,
+    "siteBytes": 366629534,
+    "buildInventorySha256": "3e5d0fb42bc85f0f005035a86c4cbfcc7598f6d700cd9538e839c4b66036694c",
+    "indexSha256": "6cdbba30f837c074ca181a29fb661f84f9db6497f3c6aacad851afbc910740d1",
+    "previewManifestSha256": "abf26aba38dc9f8ef006746a5d67f3b15ea573d1d807f2cfcb3afcb585b5f38a",
+    "previewJsSha256": "c36f22ac3c43487cdfa583870f4e673eace07e7932a95ac41e2a853fe8e1af76",
+    "previewCssSha256": "21cfd3953c7e1396e279448e8d3f592e5d02913348d59f330ae3106e039bc710"
+  },
+  "originalCaseCount": 2,
+  "executedCaseCount": 1,
+  "originalCaseTimeoutMs": 240000,
+  "originalExpectTimeoutMs": 20000,
+  "verification": "Original Hono and native Studio in Chromium. Exact three retained opening overlays and shared closing asset; fourth deletion; complete timing, styles, media, fallback, question and timeline-reference oracle. Native Save/GET, Configurations to Quizz exports, real downloaded bytes, native import with201, document reload and native Save for each imported game, full-content GET and re-export.",
+  "formatJourneys": [
+    {
+      "format": ".bundle.json",
+      "status": "PASS",
+      "actualSteps": [
+        "native export",
+        "download bytes decoded",
+        "native file import and201",
+        "document reload",
+        "native editor Save",
+        "database GET content oracle",
+        "re-export content oracle"
+      ]
+    },
+    {
+      "format": ".tada.json",
+      "status": "PASS",
+      "actualSteps": [
+        "native export",
+        "download bytes decoded",
+        "native file import and201",
+        "document reload",
+        "native editor Save",
+        "database GET content oracle",
+        "re-export content oracle"
+      ]
+    },
+    {
+      "format": ".xlsx",
+      "status": "PASS",
+      "actualSteps": [
+        "native export",
+        "download bytes decoded",
+        "native file import and201",
+        "document reload",
+        "native editor Save",
+        "database GET content oracle",
+        "re-export content oracle"
+      ]
+    }
+  ],
+  "sourceGates": {
+    "prettier": "PASS",
+    "configuredTypedLint": {
+      "status": "PASS",
+      "files": 1,
+      "rules": 233,
+      "threads": 1,
+      "baselineDiagnostics": 0,
+      "finalDiagnostics": 0,
+      "configChanged": false
+    },
+    "e2eLeafTypeScript": {
+      "status": "PASS",
+      "command": "node node_modules/typescript/bin/tsc -p packages/e2e/tsconfig.json --noEmit"
+    },
+    "discovery": "PASS exactly two original identities; final body adds no cases",
+    "case2Bytes": "UNCHANGED"
+  },
+  "preservedFailures": [
+    "Root original expected two overlays after retaining three",
+    "Initial isolated TS2307 from missing existing nested dependency links",
+    "Initial new route expectation incorrectly assumed branded shell in native P0 profile",
+    "First extraction harness used unavailable TypeScript7 compiler API; corrected to already installed5.9.3 API",
+    "Initial scoped lint stopped before analysis because official tsgolint wrapper missing from PATH",
+    "First actual final scoped lint found six padding diagnostics; corrected by blank lines only"
+  ],
+  "priorEvidence": {
+    "historicalPassCommit": "fecbf634349ce1cf66aa1f42d3644823453d5f5f",
+    "historicalPassCaseDurationMs": 28360,
+    "historicalSummarySha256": "08954a9af0c6f0f3bedf18cb54335aec0bb0726611c1d86542eece7fea08e0a1",
+    "historicalManifestSha256": "f520c01eef797834b9188ea40650f332f830526e36851d872e389b40395b506e",
+    "scope": "Historical PASS did not include per-import reload and native Save; it remains a separate immutable receipt."
+  },
+  "limitations": [
+    "One original Chromium case; case2 and WebKit/physical Safari not run in this lane",
+    "Neutral engineering assets; branded original Lottie acceptance remains open",
+    "Native Configurations profile only; branded MyGames shell not exercised",
+    "Content persistence and roundtrip assertions do not prove completed animation playback or byte-identical exported files",
+    "No full-suite, whole-platform, production or deployment acceptance",
+    "Raw traces, screenshots, authority payloads and runner details remain private; this metadata is the only public projection candidate"
+  ],
+  "browserStats": {
+    "startTime": "2026-12-07T07:17:24.325Z",
+    "duration": 45008.563,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser": {
+    "engine": "Chromium",
+    "caseDurationMs": 33079,
+    "retries": 0,
+    "startedAt": "2026-12-07T07:17:23.402632+00:00",
+    "finishedAt": "2026-12-07T07:18:09.405765+00:00",
+    "sourceBytesUnchanged": true,
+    "portsClosed": {
+      "3010": true,
+      "3011": true
+    },
+    "logSha256": "49c876fef69700bcf0722863a26aef3d3d61ed690abbdc240522585bf0a2e8f3"
+  },
+  "oracleControls": {
+    "status": "PASS",
+    "sourceSha256": "832769a62c064803e46eb86b46834cf2f8c66005711c67204f71aeee37169a7f",
+    "positiveFixtures": 1,
+    "knownFaults": [
+      {
+        "name": "drop retained third",
+        "detected": true
+      },
+      {
+        "name": "restore deleted fourth",
+        "detected": true
+      },
+      {
+        "name": "change start time",
+        "detected": true
+      },
+      {
+        "name": "change layer order",
+        "detected": true
+      },
+      {
+        "name": "lose video reference",
+        "detected": true
+      },
+      {
+        "name": "lose fallback",
+        "detected": true
+      },
+      {
+        "name": "lose shared closing asset",
+        "detected": true
+      },
+      {
+        "name": "break recap question reference",
+        "detected": true
+      },
+      {
+        "name": "change correct answer",
+        "detected": true
+      }
+    ],
+    "sourceBytesUnchanged": true,
+    "scope": "In-memory faults exercised actual extracted assertions; no application/browser mutation or product acceptance."
+  },
+  "downloadFiles": [
+    {
+      "suffix": ".bundle.json",
+      "bytes": 9244,
+      "sha256": "814c8c5591ed9f83ee0038c79faf11d75e6244dbaa13d27b60e8fa6013e61fde"
+    },
+    {
+      "suffix": ".tada.json",
+      "bytes": 8055,
+      "sha256": "51cf91778886925df118fd737430a76c41e487c2909bf73bd50749b56bb28bb3"
+    },
+    {
+      "suffix": ".xlsx",
+      "bytes": 27175,
+      "sha256": "8b7963cb58fc37925742be2318be3f07d13f86e56e16e9170cc4a21321e57333"
+    }
+  ],
+  "trace": {
+    "bytes": 24842072,
+    "sha256": "cd65a81ed8b828585ec2f1f4c9b80adeb5f84a0969b55bb04026b7b16b83b648",
+    "custody": "PRIVATE_NOT_CLEARED_FOR_PUBLICATION"
+  },
+  "sealedAt": "2026-12-07T07:21:28.585871+00:00"
+}

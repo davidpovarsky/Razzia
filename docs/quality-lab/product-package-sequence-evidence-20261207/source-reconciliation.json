@@ -1,0 +1,16 @@
+{
+  "baseRevision": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+  "previousProductEvidenceRevision": "1df45b72327075a4ed36fdf3a80d7330725d52c4",
+  "path": "packages/e2e/tests/package-question-sequence.spec.ts",
+  "preimageSha256": "bea3ee0087a8a0cb64f6b10d8c348e807484202d9f93f8fc82602889cf57fb54",
+  "modifiedSha256": "7c882d96c2728ff06cb95085f1f555a4ef484228a1e7d38bc3fd64f945a3a062",
+  "unchangedPostStartSha256": "1a87409b5a7473bf3693419b77240f6c49a5224ad18ab16c27187f5e8a6b778c",
+  "changeScope": "Original API PIN format and root lobby/PIN/absence of sandbox before Start; no application implementation or post-Start sequence changes.",
+  "unchangedCase": "package question sequence, persistent iframe and real SDK failure recovery",
+  "unchangedCaseCount": 1,
+  "unchangedProjects": [
+    "chromium"
+  ],
+  "runtimeStatus": "NOT_RUN",
+  "reason": "Same-revision isolated Docker worker/runtime required; local Docker unavailable. Discovery is not runtime acceptance."
+}

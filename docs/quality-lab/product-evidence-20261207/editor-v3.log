@@ -1,0 +1,12 @@
+signup-email-code-login PASS
+Error: expect(locator).toHaveValue(expected) failed
+
+Locator: getByTestId('editor-panel-edit').locator('input[name$=".question"]')
+Expected: "Second fixture?"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveValue" getByTestId('editor-panel-edit').locator('input[name$=".question"]') with timeout 5000ms
+  - waiting for getByTestId('editor-panel-edit').locator('input[name$=".question"]')
+

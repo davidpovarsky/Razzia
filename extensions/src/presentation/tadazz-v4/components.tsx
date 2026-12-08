@@ -7,6 +7,7 @@ import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
 import { useState, type CSSProperties } from "react"
 import { CountdownValue } from "./countdown-value"
 import { AnswerResultBadge } from "./AnswerResultBadge"
+import { ResultCardFill } from "./ResultCardFill"
 import { presentationNote } from "./presentation-note"
 import {
   themeAdapterAsset,
@@ -297,22 +298,7 @@ export function AnswerSlotV4({
         >
           {pctText}
         </div>
-        <div
-          className="result-track tz-result-track"
-          style={{
-            opacity: result ? 1 : 0,
-          }}
-        >
-          <div
-            className="result-track-fill tz-result-fill"
-            style={{
-              transform: result
-                ? `scaleX(${Math.max(0.003, percentage / 100)})`
-                : "scaleX(0)",
-              transformOrigin: "left center",
-            }}
-          />
-        </div>
+        <ResultCardFill result={Boolean(result)} percentage={percentage} />
       </article>
       <AnswerResultBadge
         label={tagText}
@@ -602,7 +588,13 @@ export function TopPickV4({ data }: { data: TadazzV4Data }) {
   )
 }
 
-export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
+export function QuestionImageV4({
+  data,
+  results,
+}: {
+  data: TadazzV4Data
+  results?: boolean
+}) {
   const tx = labelsFor(data)
   const canSelect = Boolean(data.interactive)
   const options: TadazzV4Answer[] = data.answers?.length
@@ -621,9 +613,11 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
         ? [data.selectedIndex]
         : []),
   )
-  const result = Boolean(
-    data.counts?.length || data.percentages?.length || data.solutions?.length,
-  )
+  const result =
+    results ??
+    Boolean(
+      data.counts?.length || data.percentages?.length || data.solutions?.length,
+    )
   const winners = result ? topIndicesFor(data, options.length) : []
   const quiz = result && data.mode === "quiz" && Boolean(data.solutions?.length)
   const percentages = percentagesFor(data, options.length)
@@ -730,11 +724,14 @@ export function QuestionImageV4({ data }: { data: TadazzV4Data }) {
               {result && data.showPercentages !== false && (
                 <span
                   className="photo-choice-result"
+                  data-target-percentage={Math.round(percentages[i])}
+                  dir="ltr"
                   data-studio-element="results"
                 >
                   {Math.round(percentages[i])}%
                 </span>
               )}
+              <ResultCardFill result={result} percentage={percentages[i]} />
               <AnswerResultBadge label={resultLabel} visible={winner} />
             </PlatformButton>
           )
@@ -992,7 +989,16 @@ export function StageSceneV4({
         />
       )}
       {scene === "top-pick" && <TopPickV4 data={data} />}
-      {usePhotoLayout && <QuestionImageV4 data={data} />}
+      {usePhotoLayout && (
+        <QuestionImageV4
+          data={data}
+          results={
+            scene === "survey-results" ||
+            (scene === "chosen" &&
+              Boolean(data.counts?.length || data.percentages?.length))
+          }
+        />
+      )}
       {scene === "leaderboard" && <LeaderboardV4 data={data} />}
       {scene === "round-recap" && <RoundRecapV4 data={data} />}
       {scene === "interlude" && <InterludeV4 data={data} />}

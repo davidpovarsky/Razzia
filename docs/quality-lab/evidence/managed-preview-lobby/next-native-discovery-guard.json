@@ -1,0 +1,10 @@
+{
+  "lane": "next-native",
+  "discoveryMatched": true,
+  "sourceCases": 2,
+  "projectExecutions": 2,
+  "projects": [
+    "chromium"
+  ],
+  "runtimeExecuted": false
+}

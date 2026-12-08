@@ -369,6 +369,7 @@ export const gameExtensionRoutes = apiFactory
     zValidator("json", pilotActivityBody, i18nHook),
     (c) => {
       const body = c.req.valid("json")
+
       if (body.name === "health.sample") {
         recordActivity({
           name: "health.sample",
@@ -388,6 +389,7 @@ export const gameExtensionRoutes = apiFactory
       }
       // A shared-line welcome precedes room-code entry. Never attach it to a
       // coincidental sole open game or a retired fixed-room environment flag.
+
       const game = body.gameId
         ? Registry.getInstance().getGameById(body.gameId)
         : body.inviteCode

@@ -1,0 +1,65 @@
+{
+  "revision": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+  "originalReportStats": {
+    "startTime": "2026-12-07T00:06:05.898Z",
+    "duration": 186420.355,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "findings": {
+    "nativeManagedJourney": "PASS in Chromium and WebKit on c22 only",
+    "installedManagedJourney": "FAIL in both engines before question Start; package-runtime-frame missing in governed lobby",
+    "firstFailedSourceLine": 498,
+    "runtimeLookup": "200 in original trace; launch201 and private media decoding completed",
+    "postFixRuntime": "NOT_RUN; Docker unavailable on this development host"
+  },
+  "artifacts": [
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/browser.log",
+      "sha256": "49b3cca454866a4cbe2161964f337911e2e962bbec824b227cba69b0af927406",
+      "bytes": 7450
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/receipt.json",
+      "sha256": "55d89cb1bd9badb1a1eef0d17529ae8aa1b7f41560ff0c12934f08ea1dc7e6a1",
+      "bytes": 12943
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/runtime-boundary.json",
+      "sha256": "859ff3ac721774a65be878f9fcfd380f33807f741c9a816cbc12081a4271ea1b",
+      "bytes": 128
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/toolchain.json",
+      "sha256": "8b0032921fe60f48c5f7234beea808003b46f79f5eaa866aef9188461903a9a9",
+      "bytes": 2715
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/playwright-report.json",
+      "sha256": "5ee77e18b59f72b0b4285c83c7f66dc89d892d8c6b3b9014f8a19c66d509bf4e",
+      "bytes": 206419
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-chromium/error-context.md",
+      "sha256": "74bc7ea3599669c323117c7fb1598dd4429b9ecee5a7fd9663ed73c95b997505",
+      "bytes": 11994
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-chromium/trace.zip",
+      "sha256": "11736f00d2d988646ba4e2e55cc79bcef2dd378f0ad50255f97d3d716cd87d36",
+      "bytes": 28223823
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-webkit/error-context.md",
+      "sha256": "6637bfee4518a6cd0b58ad1d750066713b402b81b67200d00bdadb134bb9ea3b",
+      "bytes": 11992
+    },
+    {
+      "path": "ci-c22fb9d1/managed-preview-artifact/managed-preview/artifacts/managed-client-preview-ass-e52de-ia-then-opens-its-real-room-webkit/trace.zip",
+      "sha256": "17d344d224db4518ea8c39fddfd46916e77cdd216f1ab898aaaf7cc95fac3004",
+      "bytes": 23810490
+    }
+  ]
+}

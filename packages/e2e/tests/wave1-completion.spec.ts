@@ -18,6 +18,7 @@ import {
 } from "@razzia/e2e/utils/extension-manager"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
+import { openStudioSettings } from "@razzia/e2e/utils/studio-navigation"
 import { createGame, next, startGame } from "@razzia/e2e/utils/manager"
 import { answer, joinGame } from "@razzia/e2e/utils/player"
 import {
@@ -159,9 +160,21 @@ test.describe("Wave 1 Acceptance: Studio Navigation, Launch Protection & Live Ga
     await expect(page.getByTestId("scene-title-input")).toHaveValue(
       "Welcome to TADA Studio Show",
     )
-    await expect(page.getByTestId("scene-preset-title-hint")).toHaveText(
-      t("extensions:studio.scene.cardNameHint"),
+    const cardName = page.getByTestId("scene-title-input")
+    await expect(cardName.locator("..").locator("label")).toHaveText(
+      t("extensions:studio.scene.cardNameLabel"),
     )
+    await expect(
+      page
+        .getByTestId("studio-scene-preview-stage")
+        .getByTestId("tadazz-intro-screen")
+        .locator('[data-studio-element="title"]'),
+    ).toHaveText("Welcome to TADA Studio Show")
+    await expect(
+      page
+        .getByTestId("studio-scene-preview-stage")
+        .getByTestId("tadazz-intro-screen"),
+    ).toHaveClass(/\bis-visible\b/u)
     await expect(page.getByTestId("studio-scene-preview-stage")).toBeVisible()
     await saveScreenshot(page, "01_studio_scene_editor.png")
 
@@ -188,13 +201,7 @@ test.describe("Wave 1 Acceptance: Studio Navigation, Launch Protection & Live Ga
     await saveScreenshot(page, "03_studio_participants.png")
 
     // 8. Click Settings tab in header
-    await page
-      .getByRole("button", {
-        name: t("extensions:studio.tabs.settings", {
-          defaultValue: "Settings",
-        }),
-      })
-      .click()
+    await openStudioSettings(page)
     await expect(
       page.getByText(
         t("extensions:studio.settings.newQuestionMode", {
@@ -205,13 +212,12 @@ test.describe("Wave 1 Acceptance: Studio Navigation, Launch Protection & Live Ga
     await saveScreenshot(page, "04_studio_settings.png")
 
     // 9. Click Launch tab in header
-    await page
-      .getByRole("button", {
-        name: t("extensions:studio.tabs.launch", { defaultValue: "Launch" }),
-      })
-      .click()
+    await page.getByTestId("studio-tab-launch").click()
     await expect(
-      page.getByRole("heading", { name: /Launch Live Show/i }),
+      page.getByRole("heading", {
+        name: t("Prepare show", { ns: "tadazzSite" }),
+        exact: true,
+      }),
     ).toBeVisible()
     await expect(page.getByTestId("studio-launch-btn")).toHaveCount(1)
     await expect(page.getByTestId("studio-launch-btn")).toBeEnabled()

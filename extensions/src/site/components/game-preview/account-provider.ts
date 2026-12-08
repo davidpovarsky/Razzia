@@ -44,6 +44,7 @@ export const sourceSchema = z.strictObject({
   sampleData: z.literal(true),
   scopeIds: z.record(z.string().max(160), z.uuid()),
 })
+
 export const mediaBindingsSchema = sourceSchema.shape.assets
 
 /** No private cache. Every open and chapter change rechecks the current account. */
@@ -215,8 +216,12 @@ export function createStoredGamePreviewProvider(
         let packageContext = source.packageContext
         let packageReceiptAt = Date.now()
         const packageBinding = (context: typeof packageContext) => {
-          if (!context) return undefined
+          if (!context) {
+            return undefined
+          }
+
           const { runtimeUrls: _tickets, ...immutable } = context
+
           return JSON.stringify(immutable)
         }
         const draft = normalizeApplicationPreviewDraft(

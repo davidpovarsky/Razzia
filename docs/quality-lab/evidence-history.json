@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T02:27:44.115815+00:00",
+  "workingSource": "a674a6787d4a737d100f46d1482c08794616095a",
+  "qualifiesCurrentCandidate": false,
+  "entries": [
+    {
+      "id": "golden-1",
+      "title": "Original browser golden journey, attempt1",
+      "outcome": "FAIL",
+      "source": "dc5610fae63f320ed521644ab2c251df5b8e8f74",
+      "observedAt": "2026-12-06T22:30:20.881863+00:00",
+      "scope": "Actual original browser/server. Attempts1–3retain setup/harness failures. Attempt4 independently verifies500→1000→800→1550, reloads and rank1; later candidates are not qualified.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/golden/attempt-1-receipt.json",
+        "sha256": "a7ca7e786b87f707a3f9942ff71de1ae15fc5aad54e8496bc4d519ac09877128"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "golden-2",
+      "title": "Original browser golden journey, attempt2",
+      "outcome": "FAIL",
+      "source": "244bfd0571313480988d5c8cd03d1d1870784be1",
+      "observedAt": "2026-12-06T22:32:24.797042+00:00",
+      "scope": "Actual original browser/server. Attempts1–3retain setup/harness failures. Attempt4 independently verifies500→1000→800→1550, reloads and rank1; later candidates are not qualified.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/golden/attempt-2-receipt.json",
+        "sha256": "a0a96eb37addbe67a6d9f63b7ed62505e812e773b8bb83a250585a6c5790d7c6"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "golden-3",
+      "title": "Original browser golden journey, attempt3",
+      "outcome": "FAIL",
+      "source": "244bfd0571313480988d5c8cd03d1d1870784be1",
+      "observedAt": "2026-12-06T22:33:56.274452+00:00",
+      "scope": "Actual original browser/server. Attempts1–3retain setup/harness failures. Attempt4 independently verifies500→1000→800→1550, reloads and rank1; later candidates are not qualified.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/golden/attempt-3-receipt.json",
+        "sha256": "f06213b30c81ed074d5ef9f5e41471ad32c5930c7a266e90deb93c32af037221"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "golden-4",
+      "title": "Original browser golden journey, attempt4",
+      "outcome": "PASS",
+      "source": "244bfd0571313480988d5c8cd03d1d1870784be1",
+      "observedAt": "2026-12-06T22:39:28.362302+00:00",
+      "scope": "Actual original browser/server. Attempts1–3retain setup/harness failures. Attempt4 independently verifies500→1000→800→1550, reloads and rank1; later candidates are not qualified.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/golden/attempt-4-receipt.json",
+        "sha256": "865d1d1169291d34ffeb92a40665377293bfc1dcf446ac307f9b152f0227cfdc"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "root-suite",
+      "title": "Root suite",
+      "outcome": "1090PASS/0FAIL",
+      "source": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "observedAt": "2026-12-06T23:15:10.415961+00:00",
+      "scope": "Full selected root Vitest run. Synthetic DOM/unit/integration scope; not rendered browser or production acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/integrated-20261207/root-vitest.json",
+        "sha256": "593b9205a5e876b0146b87b8c50e07d376a8fbf9e28e7fdc4ceaf4210dd46ac2"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "extensions-suite",
+      "title": "Extensions suite",
+      "outcome": "2859PASS/16FAIL; additional suite failed to load",
+      "source": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "observedAt": "2026-12-06T23:30:01.341068+00:00",
+      "scope": "Original failures preserved. Missing motion reference accounts for40unloaded cases; they are not counted as passed in this run.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/integrated-20261207/extensions-vitest.json",
+        "sha256": "588ac3a01d039db3502cbf279ea1c571184e450c3fb12c32dc8e6be9817df245"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "motion",
+      "title": "Original motion reference restored",
+      "outcome": "40PASS in separate run",
+      "source": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "observedAt": null,
+      "scope": "Exact tracked reference restored; original failed full-suite receipt remains.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/integrated-20261207/restored-motion-reference-receipt.json",
+        "sha256": "614eb14bcb05fefd9a17291eecff241c0c1b97b62243dae8d6d214bdcb19d1c1"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-18",
+      "title": "Original native Chromium admission",
+      "outcome": "19required checks PASS",
+      "source": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+      "observedAt": "2026-12-06T23:34:11.936038+00:00",
+      "scope": "18explicit native compositions;180phase observations,36audio receipts,72screenshots.14ERR_ABORTED audio requests retained,0page errors. Other18global versions and full15slot live journeys NOT_RUN.",
+      "artifact": {
+        "path": "docs/quality-lab/product-native-version-admission-results-20261207.json",
+        "sha256": "102503afc27cb7ba35ab132a820253df58d198a8476665ab406af111a01ea269"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "product-browser",
+      "title": "Public library/editor/locale exploration",
+      "outcome": "43PASS/2FAIL/2BLOCKED/2NOT_RUN",
+      "source": "d0624642 + afb20692 reused source; exact renderer hashes in receipt",
+      "observedAt": "2026-12-06T22:32:14.107124+00:00",
+      "scope": "49bounded scenarios:11original previews, actual editor persistence and27locale/viewport pairs. Spanish1440 and CSS-recovery timing failures retained. No automatic transfer to a later source.",
+      "artifact": {
+        "path": "docs/quality-lab/product-scenarios.json",
+        "sha256": "a273830fa0d8f2f8259cddfb926b84024c75540725af582147b790e806ea0903"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "commerce",
+      "title": "Commerce/phone component matrix",
+      "outcome": "41PASS/11BLOCKED/7NOT_RUN at recorded layers",
+      "source": "Per-row source_sha and source hash in original59-row matrix",
+      "observedAt": null,
+      "scope": "Includes synthetic PSP contracts, persistent licence tests and protocol phone retries. Real PSP/PSTN not implied. User subsequently explicitly skipped real PSTN on2026-12-06T23:57Z; historical matrix is retained.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/commerce-scenarios-before-pstn-skip.json",
+        "sha256": "267200f36dad4b3cb4dd0776c2403d4d26f30326d1e21fcc9d35bd2f44f6e256"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "checkout",
+      "title": "Uncertain checkout recovery",
+      "outcome": "27HTTP+77existing contract tests PASS;3mutations caught",
+      "source": "2c10704c129de5d826044da740d8de08135eaff4",
+      "observedAt": null,
+      "scope": "Actual application HTTP+SQLite with synthetic provider boundary. No real PSP retry-retention/settlement acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/historical-artifact-copies/checkout-manifest.json",
+        "sha256": "9b1943ab81ba8b8d1f6745078db818f1dde7d42453a5a3bb481ff44c4d1b311a"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "roster",
+      "title": "Phone roster reveal lifecycle",
+      "outcome": "2PASS; revealed-score-loss mutation caught",
+      "source": "e16e26836bc2f06a5f93699f16c262d0a38fefc2",
+      "observedAt": null,
+      "scope": "Real host Socket.IO lifecycle;100/85/100participants and15redials, exact scores after actual reveal. Simulated telephone callers; no PSTN.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/historical-artifact-copies/roster-manifest.json",
+        "sha256": "ab2c598180e80d82a82481d364fbdbddce87e07b8df37a96a6581833ddb16dd9"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "activity-store",
+      "title": "Activity crash and restore",
+      "outcome": "Bounded isolated crash/restore PASS",
+      "source": "044a22f0cbbd72459d3580c34e604396b77f0a08",
+      "observedAt": "2026-12-06T22:28:12.265205+00:00",
+      "scope": "Original2000event SQLite drain, SIGKILL, outbox/replay and snapshot restore receipts; no production restore.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/activity-store-manifest.json",
+        "sha256": "1696b7b105b8a4feb48e8b9fbdd919aac8f387a304b1a93de2fdf20ba3e24032"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-rollback",
+      "title": "Native restore negative control",
+      "outcome": "Corrected injection PASS; known bad reference caught",
+      "source": "6f3dfaf6dfb3e7f6aa4657c3eff190d84811f6b9",
+      "observedAt": "2026-12-06T23:18:49.423902+00:00",
+      "scope": "Test-only obsolete fault-injection boundary corrected;2real child recovery processes. Original product file unchanged.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/native-rollback-manifest.json",
+        "sha256": "a93acf22a46475b04be897c28d9f300dc2125a1db91080d85259c33d791097dd"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-contracts",
+      "title": "Native contract and privacy compatibility",
+      "outcome": "73PASS; scoped types/lint PASS",
+      "source": "b771e167944783e81fe85da6c1d9f18724352fbe",
+      "observedAt": null,
+      "scope": "Historical Family digest unchanged;7privacy provenance fields audited; actual saved native file reader, current admission and rejection of old cached pins. No runtime alias.",
+      "artifact": {
+        "path": "docs/quality-lab/product-native-contract-results-20261207.json",
+        "sha256": "50a5dc3ec057e4a218e100dc22631ec47ae9da8d891f350c03b64516b5f6b251"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "repair",
+      "title": "Integration export/control/locale repairs",
+      "outcome": "28focused PASS;3types+Web build PASS",
+      "source": "565074ed5d003e88b399ebbf7b5ae1a5f984593d and recorded formatting correction",
+      "observedAt": "2026-12-06T23:32:47.735321+00:00",
+      "scope": "Original missing-dependency/path failures retained; no successful whole pnpm build claim. Later whole typed lint failed separately.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/integration-contract-repair/verification-second.json",
+        "sha256": "b7ab75845f81aeca005a1be3a33bccd65ae60b539a2e0e0a6a5dc7fda6575bff"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "membership",
+      "title": "Unchanged membership broadcast regression",
+      "outcome": "Before FAIL;74selected tests PASS after",
+      "source": "14e132d76122835894607e36b8405afa1dc3ae71",
+      "observedAt": "2026-12-06T23:51:06.433424+00:00",
+      "scope": "Actual Socket.IO answer ACK/progress and kick membership; byte-matched commit mapping supplements original test receipt.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/answer-cardinality/source-commit-receipt.json",
+        "sha256": "ff6da88ed72173a41061853904174a5226d600f8177906a961d3e78c45e6a28c"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "load250",
+      "title": "Latest250-client functional probe",
+      "outcome": "Functional PASS; responsiveness OPEN",
+      "source": "14e132d76122835894607e36b8405afa1dc3ae71",
+      "observedAt": "2026-12-06T23:52:54.069Z",
+      "scope": "2rooms of125;500answers+500duplicate rejections+25reconnects. ACK+duplicate p953819/1504ms; event-loop max2781ms; health max3591ms. Billing disabled; not production/SLA/cap acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/answer-cardinality/load-250/socket-load.json",
+        "sha256": "9523d11f3ad0bfb6d945206888e4ce5e1ecd422d90a6bb1d6e71dc24258e064e"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "lint",
+      "title": "Actual root typed lint",
+      "outcome": "FAIL:11049errors/49warnings",
+      "source": "14e132d76122835894607e36b8405afa1dc3ae71",
+      "observedAt": "2026-12-06T23:50:49.122760+00:00",
+      "scope": "2102files; unchanged configured rules. Includes historical/QA context and active source; baseline triage remains open. Not11049proven customer defects.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/answer-cardinality/typed-lint.log",
+        "sha256": "f1f1f07fbabe7cf2286a1a9250666309e3e69ec11bb6fbcfd491a315e2cb4130"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "reporter",
+      "title": "Bounded30-minute Hebrew reporter",
+      "outcome": "26synthetic PASS;2mutations caught; operation NOT_RUN",
+      "source": "2d8ed048bbfbe5d55273efea230f7a029bfad7be",
+      "observedAt": null,
+      "scope": "Fixed self-recipient, fresh run/ledger, exact root Heartbeat and honest stale/unknown handling. No installed service or email sent by this component at this observation.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/quality-reporter-manifest.json",
+        "sha256": "a10ae24d3757ce395e342d40e84fcb8ae6be223680963009e6c132a2d4a65210"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "email-1",
+      "title": "Authorized progress email1",
+      "outcome": "Sent via Gmail; original receipt retained",
+      "source": "Reporting operation, not application candidate",
+      "observedAt": null,
+      "scope": "Self-recipient only. Email receipt does not prove software quality or continuous background testing.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/email-1-receipt.json",
+        "sha256": "df0c6486cc26396f4e4138ba2ac443fe0bcbe8f5f4e9ee1369862ac0ac1d235f"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "email-2",
+      "title": "Authorized progress email2",
+      "outcome": "Sent via Gmail; original receipt retained",
+      "source": "Reporting operation, not application candidate",
+      "observedAt": null,
+      "scope": "Self-recipient only. Email receipt does not prove software quality or continuous background testing.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/email-2-receipt.json",
+        "sha256": "e4f5f6618f0ea5c9d683aa75eafe0ebf4296df80f0c49f0f9c77876e51734e77"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "email-3",
+      "title": "Authorized progress email3",
+      "outcome": "Sent via Gmail; original receipt retained",
+      "source": "Reporting operation, not application candidate",
+      "observedAt": null,
+      "scope": "Self-recipient only. Email receipt does not prove software quality or continuous background testing.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/email-3-receipt.json",
+        "sha256": "be49477a42431c33df8a71213902943f061dfce9d65d30f0a71ac5ee7229dcbb"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "reporter-activation",
+      "title": "Operational30-minute report schedule",
+      "outcome": "Service active; first message not yet due at activation",
+      "source": "8d4226ad8ad9ab6c7409e4468179beb06e45a0cc",
+      "observedAt": "2026-12-07T00:01:59.357601+00:00",
+      "scope": "New independent26-hour run, fixed authorized self-recipient, old fleet config/ledger untouched. Credentials remain on relay host. This is reporting setup, not an application deployment or test result.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-activation.json",
+        "sha256": "a0ddfb7298449a13ee273a88fd7f5642461048c1093008df7ad4ba30c62482bb"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "prior14e-gate",
+      "title": "Previous exact14e source acceptance snapshot",
+      "outcome": "NO_GO;2 bounded protocol componentPASS; remaining inventory unqualified",
+      "source": "14e132d76122835894607e36b8405afa1dc3ae71",
+      "observedAt": "2026-12-06T23:58:21.901992+00:00",
+      "scope": "Original run/report preserved before changing the candidate. Functional20/250 proof is not copied to later commits.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ci-c22fb9d1/prior-14e-quality-report.json",
+        "sha256": "b4d388fce8a957664c6408a29a3ad3e45adcfa1f9d192da2a50701b9d3cc93e1"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ci-c22-jobs",
+      "title": "Actual GitHub Actions c22 execution",
+      "outcome": "Root1091 and extensions2919, golden1, billing6, branch4 PASS; multiple browser/format lanesFAIL; ordinary running; operatorBLOCKED",
+      "source": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "observedAt": "2026-12-07T00:33:02.698386+00:00",
+      "scope": "Original job metadata and logs retain exact outcomes. Discovery153 is an identity check, not153 executed passing cases. Native managed2PASS; installed2FAIL. No release acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ci-c22fb9d1/jobs-observed-0031.json",
+        "sha256": "b8e9053b70379212a4fe6c739f37c328613ef25088eae605ab851bf18c2e81ec"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "canonical-browser-e6",
+      "title": "Original editor, joining and readiness",
+      "outcome": "12 distinct controls/readiness scenariosPASS; firstHTTP-oracleFAIL retained",
+      "source": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+      "observedAt": null,
+      "scope": "Actual originalfrontend:10controls + Spanish1440 readiness + deliberateCSSfault/recovery. No timing bound raised. Component evidence only.",
+      "artifact": {
+        "path": "docs/quality-lab/product-canonical-browser-results-20261207.json",
+        "sha256": "29d5d83f2b3389e1a769da6a94f2804750ce64f9176efd66c9d58928353c2b5a"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "commerce-c37-followup",
+      "title": "Bounded checkout recovery and fair reconciliation",
+      "outcome": "87provider/queue +48HTTP/web PASS;3typechecksPASS; four distinct known-fault families detected",
+      "source": "c37debde54ee2341cfda2123580d1f8beed3623e",
+      "observedAt": null,
+      "scope": "Synthetic providers and originalSQLite/HTTP boundary. Actual PSP sandbox/paid transactions not validated.10001backlog changed at most20 schedulingrows percycle. User skipped physicalPSTN.",
+      "artifact": {
+        "path": "docs/quality-lab/commerce/checkout-followup/evidence/bounded-final-verification.json",
+        "sha256": "6e815d53f38fc69696ff7ca8ab1738a099a34612ae16fd9cbcbca3a2668df47e"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "infra-lint-84",
+      "title": "Typed infrastructure repair",
+      "outcome": "13ownedpaths403 to2 unchanged pre-existing public-signature findings;29unique focusedcasesPASS",
+      "source": "84f0c9a09a5082674fa07e42a23384efa8440fcf",
+      "observedAt": null,
+      "scope": "Raw initial/incomplete attempt retained. Full repository lint remainsFAIL; no suppression of two existing APIs.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/typed-lint/infrastructure-lint-manifest.json",
+        "sha256": "c0cf0e37001d6ef13553a3e67b30d22fc2390981d0367b45a4b75353bba205a3"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "real-auth-fixture-701",
+      "title": "Real manager session fixture and intact login guard",
+      "outcome": "PASS:1actual login,15authenticatedsessionchecks;13thoverall password attempt429",
+      "source": "701098f6c3807a31ff3e25005e4176778dfd06bd",
+      "observedAt": "2026-12-07T00:29:00.217042+00:00",
+      "scope": "Original isolatedHono/Vite. Private syntheticJWT excluded from evidence. Login budget unchanged; browser suites are separate.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/legacy-auth-fixture/actual-auth-receipt.json",
+        "sha256": "5ab02e7ca30c09f32231143f6bdaa4f0a4fa0ecec441d2d7958ee47bc9c144ab"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "scheduled-email-first",
+      "title": "First scheduled progress email delivered",
+      "outcome": "Provideraccepted and GmailINBOX readbackPASS",
+      "source": "Reporting operation, not application candidate",
+      "observedAt": "2026-12-07T00:05:31+00:00",
+      "scope": "Fixed authorized self-recipient; next scheduled00:35UTC. Reporting service does not perform unattended product tests.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-opening-inbox.json",
+        "sha256": "2f8c3ae3e3019ad4442a689a4ee27272fe9f72986dc22e77dd8a4ca69dd22f7e"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "p0-tzila-966",
+      "title": "Original Tzila lifecycle and explicit confirmed revote",
+      "outcome": "PASS2/2, zero skipped or retried",
+      "source": "9667805b94221e14a9c1581b82e8a974eb555d8a",
+      "observedAt": "2026-12-07T00:45:45.290546+00:00",
+      "scope": "Original Chromium,Hono,Game engine,Socket.IO and40distinct image assets. Phone path uses synthetic protocol only; no physicalPSTN. Ordinary build exactPNG restored; no later source qualification.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/show-contract-9667805b/receipt.json",
+        "sha256": "5b6d23b57da734acc6cc46a88d2056ee1343572804109c3c33cdb10e70fcaf49"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ci-c22-final",
+      "title": "Completed original CI ordinary lane",
+      "outcome": "5PASS /92FAIL /7SKIPPED; dedicated result verifierFAIL",
+      "source": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "observedAt": "2026-12-07T00:31:41.270286+00:00",
+      "scope": "Original complete raw logs preserved. This replaces earlier IN_PROGRESS observation without erasing it. No92-defect claim: repeated setup and stale test contracts contribute.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ci-c22fb9d1/original-log-manifest-final.json",
+        "sha256": "1b6e38e57845f0b73a97219f8ec0285caad95e93416b75e187df2c4a69f55e40"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "scheduled-email-report01",
+      "title": "First30-minute scheduled progress delivery",
+      "outcome": "Provideraccepted; GmailINBOX observed",
+      "source": "Reporting operation, not application candidate",
+      "observedAt": "2026-12-07T00:35:08+00:00",
+      "scope": "Authorized self-recipient only. Quality snapshotFRESH; captured heartbeatSTALE, correctly disclosed. Timer performs reporting only.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-report01-receipt.json",
+        "sha256": "c33380c1a04eb55c71dffec32c86a5ef76ead2b449e3f8c6d602aaf7484f7d25"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "production-observation-0048",
+      "title": "Read-only live application identity",
+      "outcome": "Observed revision06e and image6b214b5c",
+      "source": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "observedAt": "2026-12-07T00:47:34+00:00",
+      "scope": "Other-owner deployment started23:46UTC; our team has not deployed this application. Container labels/image are identity evidence, not complete customer acceptance or backup proof.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/production-observation-0048.json",
+        "sha256": "9f73c51841f3ad92659d6bdf4bd8bb015fdbe154f0bfa7a476fd4252e6ed601d"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "answer-progress-contract-701",
+      "title": "Original answer audience and functional250 profile",
+      "outcome": "75native casesPASS; deliberate manager-only fault detected",
+      "source": "701098f6c3807a31ff3e25005e4176778dfd06bd",
+      "observedAt": "2026-12-07T00:50:31+00:00",
+      "scope": "All native room roles retain cumulative answer progress; sender excluded as before.250functional profile is not a productionSLA or purchased-cap acceptance. No speculative16ms coalescing or audience narrowing implemented.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/answer-progress-20261207/manifest.json",
+        "sha256": "8f12d43dd4c6804c7afbd89fda45ccef866596cc5cde37e80e7037f353ac4085"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ordinary-manager-057",
+      "title": "Original manager authentication and locale reproduction",
+      "outcome": "3PASS,1FAIL French labels",
+      "source": "05767166d471227ed00993e3cfde6569fb25a22b",
+      "observedAt": "2026-12-07T01:03:17Z",
+      "scope": "Original Hono/password, reload and logout passed. French Join labels failed. Missing canonical backdrop warning retained; this run cannot certify visuals.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/receipt.json",
+        "sha256": "aecf26afde227fdbbd49969966bf3b260f7de32cdc1a12157aca9b9b5462a232"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-locale-fault",
+      "title": "Native optional-website-independent translation bootstrap",
+      "outcome": "10PASS; actual removed registration gives10FAIL; exact restore10PASS",
+      "source": "e9be3dcde994b532b286d01b3dc8b8d9910ea646 + recorded locale working diff",
+      "observedAt": "2026-12-07T01:19:36Z",
+      "scope": "Nine existing site dictionaries registered by native app; original French namespace retained. Local isolated module evidence, not all screens or production languages.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/native-locale-bootstrap/receipt.json",
+        "sha256": "052168c6a8d93d1369c2394b3ba856e011d6d0c3087f09a317012df027bb715d"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-locale-leaf-types",
+      "title": "Actual referenced frontend/node/extension TypeScript projects",
+      "outcome": "10native testsPASS; app,node,extensions tscPASS",
+      "source": "9fa84ff19b17288c6e8fd5e821c7cb4fb69c9643",
+      "observedAt": "2026-12-07T01:24:32.377Z",
+      "scope": "Explicit leaf configs were checked. Earlier empty web wrapper tsc receipts alone do not check referenced app/node projects. Node24 local runtime differs from Node26 CI.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/native-locale-bootstrap/committed-9fa84ff1/receipt.json",
+        "sha256": "ed5050396c4f074199cfb64956738e4ff0e42514822603c787c8127334b8034d"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ordinary-manager-9fa",
+      "title": "Original manager and French Join browser retest",
+      "outcome": "4PASS,0FAIL,0SKIP,0retries",
+      "source": "9fa84ff19b17288c6e8fd5e821c7cb4fb69c9643",
+      "observedAt": "2026-12-07T01:30:14.052157Z",
+      "scope": "Real original app/Hono/password/session/logout and literal French Join labels before/after reload; canonical PNG preflight passed. Bound to original four manager cases only.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-9fa84ff1/receipt.json",
+        "sha256": "ce89e9719ae53240ea28db29492d72c15cc27fd761ad6c04ad8ac2a59070323d"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "overlay-approved-geometry",
+      "title": "Approved Studio geometry contract and original failed browser attempts",
+      "outcome": "Original UI22:19PASS/3FAIL; separate focused3PASS",
+      "source": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+      "observedAt": "2026-12-07T01:16:04.036406Z",
+      "scope": "Actual residual Reset corrupted saved geometry, removed under original approved Studio V5 item7. Real Reset fault detected; Chrome/WebKit focused proof. Historical22 outcomes retained; no full combined22 claim.",
+      "artifact": {
+        "path": "docs/quality-lab/product-pin-helper-evidence-20261207/artifact-manifest.json",
+        "sha256": "de97c88f4669e8b6836fac2a1fa117754444262a70a6a64e8ee366cca49c1f1d"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "overlay-zero-opacity",
+      "title": "Native zero-opacity persistence repair",
+      "outcome": "Pre-fix stored1 instead0; final2browserPASS; known unit fault detected",
+      "source": "8f722d506229a0f3cc774ea119f0439de54dd135 + case bd8b3867f081068ed699036e653825db0665d270",
+      "observedAt": "2026-12-07T01:31:28Z",
+      "scope": "9boundary cases; actual empty/0/70percent Save/GET/reload and rendered state on Chromium/WebKit. Earlier selected35percent editing-ghost oracle failures preserved. No physical Safari or production acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/product-overlay-opacity-evidence-20261207/artifact-manifest.json",
+        "sha256": "ea05e91f1e9482c024b36e9de4e9ace6c5354e2f83f813dd1f38ba46bb3c19bd"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "socket-ci-original-20-250-fault",
+      "title": "Original server protocol CI harness qualification",
+      "outcome": "20 and250 functionalPASS; actual wrong-score fault detected",
+      "source": "f61dabd43c3c083e7ce0294d01beae80c6887ebe",
+      "observedAt": "2026-12-07T01:00:50Z",
+      "scope": "Native server/Game/Socket.IO with exact per-participant scoring, duplicate/refusal and durable-ledger assertions. Earlier occupied-port attempt preserved. Not latency, paid-tier, finite deadline or PSTN acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/socket-load-ci-20261207/manifest.json",
+        "sha256": "632a05ae40837b470e192d45a29e1f8e0f4ede1415f3272b75ac411a8e319090"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "backup-scope-review",
+      "title": "Release backup provenance and missing current restore proof",
+      "outcome": "Scoped artifacts verified; current full recovery BLOCKED",
+      "source": "95b review cherry-picked as d61933f6",
+      "observedAt": "2026-12-07T01:04:06Z",
+      "scope": "Historical Nov19 genuine config restore and later synthetic encrypted archives are separate. Current06e full database/image/config restoration and complete rollback/RTO/RPO remain unverified.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/release-backup-review-20261207.json",
+        "sha256": "01c90ff5dbfb2c0d7ce65f50685ccea911e05bd303e891275fd01ddd9ebce021"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "github-required-checks-observation",
+      "title": "Repository-required-check enforcement observation",
+      "outcome": "Integration branch unprotected; no rulesets; admin API403",
+      "source": "integration06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "observedAt": "2026-12-07T01:20:00Z",
+      "scope": "Authenticated read shows no enforcement; connector lacks administration and GitHub settings browser is signed out. Preparing YAML jobs does not enforce merge protection. No settings change made.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/github-required-checks-observation.json",
+        "sha256": "2a90e30240eaed8b4d088a049f862731197f427389a3c7013fbac87b26f229e8"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "reporter-report02-inbox",
+      "title": "Scheduled Hebrew progress report02 actual inbox delivery",
+      "outcome": "Received03:05:14Asia/Hebron; quality and HeartbeatFRESH",
+      "source": "reporter tql-report-20261207T000500Z-86734a17",
+      "observedAt": "2026-12-07T01:05:14Z",
+      "scope": "Existing account relay accepted exact self-recipient, verified independently in Gmail inbox. Reports activity/evidence only; does not execute autonomous QA.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-report02-inbox.json",
+        "sha256": "da11db6ee5d95fd2ecde05a8f83275c5b1e6f3436836907b907ce8a17d5a75e4"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "reporter-report03-inbox",
+      "title": "Scheduled Hebrew progress report03 actual inbox delivery",
+      "outcome": "Received03:35:18Asia/Hebron; quality and HeartbeatSTALE disclosed",
+      "source": "reporter tql-report-20261207T000500Z-86734a17",
+      "observedAt": "2026-12-07T01:35:18Z",
+      "scope": "Reporter correctly refused to call stale root heartbeat current and labelled stale quality UNKNOWN with prior NO_GO. RootW12 and new evidence snapshot updated after this delivery; no retroactive freshness claim.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-report03-inbox.json",
+        "sha256": "ddaa583f38bbcd1aafbac907d5c63fb3ac5f28748627554fa6f9a698777586d8"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "socket-matrix-original-four",
+      "title": "Five concurrent original rooms across all four per-room sizes",
+      "outcome": "20/50/100per-room strictPASS;250per-room strictFAIL",
+      "source": "40ca1bb2a6790de273965b8f3dce659769ce9716 / be4d511b66dff4f9882eb3baacae6789892d6f05",
+      "observedAt": "2026-12-07T01:45:08.629Z",
+      "scope": "The1250-client driver completed protocol assertions before cleanup, but the independent gate rejected SIGKILL after unchanged5s shutdown guard. ACK p95 about8.1/8.6s; HTTP8.4s and sampler gaps retained. Untimed questions, bounded reconnect batches, not paid-tier/PSTN/finite-deadline/SLA acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/socket-matrix-20261207/matrix-index.json",
+        "sha256": "5a118a6a08d5619a84c91b61eeb1755d239c105cc2cdd68ecd06490b3de03e73"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ordinary-editor-original-bc",
+      "title": "Original editor fixtures initial four-case attempt",
+      "outcome": "1PASS,3FAIL",
+      "source": "bc3926eebf68b930fa547975f1edb9dd45ad2480",
+      "observedAt": "2026-12-07T01:24:09Z",
+      "scope": "Actual original editor/browser cases. All question types/settings passed; sidecar gate setup, V2 revision baseline and native SELECT focus failed. Historical failures retained before distinct fixture/runtime repairs.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ordinary-editor-contract/focused-original-bc3926ee/receipt.json",
+        "sha256": "ba240ce48d4692f7a816f9f525ae1ee7d21cdd856f7a03f75764ef6e5af1c7e5"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ordinary-editor-fixtures-f7",
+      "title": "Original sidecar race and concurrent-save conflict retest",
+      "outcome": "2PASS,0FAIL,0SKIP,0retries",
+      "source": "f7bd9d15fd54edf9d25293d46970e6c7663a6b25",
+      "observedAt": "2026-12-07T01:42:16.764Z",
+      "scope": "Real held editor GET, readiness, Save200, disk/media, GET/reload; two-session schema2/revision1 baseline, exact2/final4 and409 Cancel/Reload/Force. Actual original config and unchanged expectations; not final combined-candidate acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ordinary-editor-contract/fixtures-original-f7bd9d15/receipt.json",
+        "sha256": "302757410d90f353640854334b215d8cef1cf7e91148802ba59b5b764a2c973f"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "github-owner-cli-capability",
+      "title": "Existing repository-owner administration capability",
+      "outcome": "Admin=true verified; protection still unapplied",
+      "source": "integration06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "observedAt": "2026-12-07T01:54:18.522464+00:00",
+      "scope": "Existing configured gh CLI uses the repository owner. No token read/export or new login. It independently confirms Branch not protected404. Connector403 remains historical; an authorized application route now exists.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/github-owner-cli-capability.json",
+        "sha256": "b6e519f5b2030368b750c7df6ef1d350abac5b4f78bb75de2a4a1779fbbdd528"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "original-design-source-mail-match",
+      "title": "Original design attachment provenance cross-check",
+      "outcome": "Exact13MB HTML equals tracked original; missing4 unresolved",
+      "source": "root b9314d1d / original email attachment Nov5",
+      "observedAt": "2026-12-07T01:49:44.596008+00:00",
+      "scope": "Recovered actual supplied complete-show design HTML and12 embedded named assets. Exact repository byte match confirmed. Its five SVG demo cards do not identify the four requested original event images. No design substitution or private event publication.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/original-design-source-mail-comparison.json",
+        "sha256": "9efa74e8d87bf39c985ae8d7d08a739414ccd12e86485a35dda06af0ee9b72ad"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ci-original-archive-retention",
+      "title": "Complete failed CI artifact retention",
+      "outcome": "Original127MB and1.29GB ZIP hashes verified",
+      "source": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+      "observedAt": "2026-12-07T01:57:46.471274Z",
+      "scope": "Managed2PASS/2FAIL and ordinary5PASS/92FAIL/7SKIP retained unchanged. Archive acquisition and preservation are not new test passes. Full ZIPs retained separately from code; original logs and structured receipts remain in repository.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ci-c22fb9d1/original-archive-retention.json",
+        "sha256": "b06d5a19cca12dc3a2a152306cf73b51c22dbc026daa967460de326f1b893b25"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-card-focus-history",
+      "title": "Native select identity and semantic Undo history",
+      "outcome": "Two final original-browser probes PASS; baseline and known-fault failures retained",
+      "source": "18c22fab focus and 28e87f6b semantic history",
+      "observedAt": "2026-12-07T02:01:07.744Z",
+      "scope": "Actual Chromium and WebKit original application, Save/GET/reload and one-step Undo/Redo. 21 history regressions and real old-code fault. WebKit dark post-reload screenshot does not prove stage readiness; investigated separately.",
+      "artifact": {
+        "path": "docs/quality-lab/product-card-focus-evidence-20261207/artifact-manifest.json",
+        "sha256": "32dcd62c09bf9bb3894e6902219160d8015292dcd5e86b62704833642a71916e"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "ordinary-editor-keyboard-independent",
+      "title": "Independent original keyboard and media case",
+      "outcome": "1 Chromium PASS; zero retries or skipped cases",
+      "source": "2be7bc2b3e779202fefe009b5464e56643caab04",
+      "observedAt": "2026-12-07T02:17:36.824Z",
+      "scope": "Original config, 90s case and 20s expectations; original ArrowDown/Up and same-select connected/active assertions, media/font/radius/dialog/narrow layout. Original source hashes and owned-port cleanup retained. Not full ordinary lane acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/ordinary-editor-contract/keyboard-followup-manifest.json",
+        "sha256": "3ac98ac19457a99e985021768cb48bd9d384de73960c509ea168b66af0e59d9e"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-preview-pin-138266cd",
+      "title": "Original native build and manifest verification",
+      "outcome": "Canonical asset, generate and verify PASS",
+      "source": "138266cd94ee1f6e0bdf53bbd7b33836648cbe47",
+      "observedAt": "2026-12-07T02:07:57.952521Z",
+      "scope": "Exact native renderer and CSS built from source and original PNG. Later added source requires a new pin; no live-browser or production acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/final-prepublish-checks/native-preview/receipt.json",
+        "sha256": "a9bb704a1fd95490a5d1d6ef430fef8a22b1f6a27d387abe5c4c77b20ff740e6"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "operator-components-offline",
+      "title": "Original package CI runner negative controls",
+      "outcome": "17 offline controls PASS; Docker/browser NOT_RUN",
+      "source": "fc2eba4b5bacac994fa96cd108f402556aeb08d8",
+      "observedAt": "2026-12-07T02:11:56Z",
+      "scope": "Seven original source cases and 13 browser executions are wired separately. Specific compiler rejection diagnostics, original sequence proof, immutable candidate, isolated boundary and exact counts checked. Does not grant the eight-case trusted operator status.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/operator-package-ci/manifest.json",
+        "sha256": "6f9100d79fec1cb4abd5066b063dba1fbc82690d616f31e5c05a334dd7e7d7ba"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "package-lobby-original-authority",
+      "title": "Package lobby oracle reconciled with owner requirements",
+      "outcome": "Original 7/13 identities, scoped lint and format PASS; browser NOT_RUN",
+      "source": "1a3ceffe868c4456eaeecc7b2ce62bf8c161aef9",
+      "observedAt": "2026-12-07T02:21:52Z",
+      "scope": "Original Asana unified lobby and mandatory actual PIN requirements. Root lobby precedes Start, original installed sandbox is required afterward. Sequence suffix unchanged; 40/20 display counts and deadlines unchanged. Separate pre-Start latency label retained.",
+      "artifact": {
+        "path": "docs/quality-lab/product-package-sequence-evidence-20261207/artifact-manifest.json",
+        "sha256": "3de9bc916a43cc9cedda6038d7b76964918bcdda91fe4fc4ac510cb442192aca"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "production-observed-0211",
+      "title": "Read-only live revision observation",
+      "outcome": "Production remains 06e71ebe; no application deployment by this lab",
+      "source": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "observedAt": "2026-12-07T02:11:34.380Z",
+      "scope": "Actual authorized production host and Docker status, revision/image/container/start identity only. No live customer journey, database reconciliation or release acceptance inferred.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/production-observation-0210.json",
+        "sha256": "3bc9a8b2f7c3d44f78531f267583b2d2986e828af22112b7c14d857c6b00090b"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "reporter-report04-inbox",
+      "title": "Fourth periodic Hebrew report received",
+      "outcome": "Received 04:05:23 Asia/Hebron; both sources FRESH; NO_GO",
+      "source": "reporter tql-report-20261207T000500Z-86734a17",
+      "observedAt": "2026-12-07T02:05:23Z",
+      "scope": "Actual provider receipt and independent Gmail inbox readback. Previous stale report remains unchanged. Reporting does not execute new quality tests.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/reporting/reporter-report04-inbox.json",
+        "sha256": "03dea3d37f39b1e2462dd0c8011d0c126eff5139785dbf792baca3bde447df3f"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "global-typed-lint-13018708",
+      "title": "Current full configured typed lint",
+      "outcome": "FAIL: 9,914 diagnostics across 2,115 files",
+      "source": "13018708a2caf5bdb6d160c98a1d05997e7a3037",
+      "observedAt": "2026-12-07T02:23:34.953877Z",
+      "scope": "Actual configured 233-rule lint, no source suppression; original JSON retained. The outer collection job exited normally while the actual lint exited 1. Scope differs from the older 11,049-error baseline; no like-for-like improvement claim.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/final-prepublish-checks/global-typed-lint/receipt.json",
+        "sha256": "3822e25bdde3120db23cfbf9fe7cc287d67e6b306f7130c0e41ca1a1d65b3be5"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "quality-python-controls-13018708",
+      "title": "All current Quality Lab Python controls",
+      "outcome": "137 PASS; original failed launcher path retained",
+      "source": "13018708a2caf5bdb6d160c98a1d05997e7a3037 plus recorded CI metadata edits",
+      "observedAt": "2026-12-07T02:22:20.703014Z",
+      "scope": "Actual unittest discovery scripts/qa test_*.py, 137 cases in 6.401s. Includes exact operator identity/boundary, matrix and asset admission controls. Does not count as application, Docker, PSTN or production acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/final-prepublish-checks/python-and-workflow-receipt.json",
+        "sha256": "7ff61a388c5b9ea9d87336aabc1bc9356eed6dc93c1e03a9fd23f401c7c1f026"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "native-preview-pin-0a54a4ed",
+      "title": "Updated native source manifest after fixture regression",
+      "outcome": "Canonical asset, original generate and verify PASS",
+      "source": "0a54a4ed4842d7ce3f8eb73602274671245ed70e",
+      "observedAt": "2026-12-07T02:24:51.332875Z",
+      "scope": "Fresh original renderer build binds the added source file and existing native source. Manifest SHA c9a1b803597043970eb0478fa309bc6380951282391abf88d7ebee3dfdba75e3. This is source/build evidence, not browser or production acceptance.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/final-prepublish-checks/native-preview-0a54a4ed/receipt.json",
+        "sha256": "d874daaa1bd7cd2e32eb203e606341e7c89ba1817bd87a4f8a18daf4902210a2"
+      },
+      "qualifiesCurrentCandidate": false
+    },
+    {
+      "id": "fixture-lifecycle-and-1250-retest",
+      "title": "Real fixture lifecycle correction and failed 1250 retest",
+      "outcome": "Two lifecycle tests PASS and real old-code fault detected; large run remains FAIL",
+      "source": "7db7ba78ad3141c6cc935356bf0d7c4b4c52d3e7",
+      "observedAt": "2026-12-07T02:15:17.729125Z",
+      "scope": "Original three-player SIGTERM/SIGINT observations preserve one true disconnect and drain outbox. The repeated five-room250-client workload still needs SIGKILL; ACK p95 10.640/9.151s and health10.322s. No retry or timeout increase. 58 stored/decoded artifacts preserve every failed attempt and four actual leaf type checks.",
+      "artifact": {
+        "path": "docs/quality-lab/evidence/fixture-shutdown-20261207/manifest.json",
+        "sha256": "4e69972e1dba1b76d20c2fd3ec1b379a863f2462abe9168cd3a5e6d366aeef8d"
+      },
+      "qualifiesCurrentCandidate": false
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+import { test, expect } from "@playwright/test"
+import { createDefaultQuizExtrasV2, computeCanonicalBaseDigest } from "../../../extensions/src/core"
+import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
+import { saveStudioQuiz } from "../utils/studio-navigation"
+import { writeFileSync } from "node:fs"
+import { join } from "node:path"
+test("original card mode preserves native focus, authored data and history", async ({ page, request }, info) => {
+  const evidence = process.env.TQL_FOCUS_EVIDENCE!
+  const receipt: Record<string, unknown> = { startedAt: new Date().toISOString(), browser: info.project.name, productionAcceptance: false, physicalSafari: false, checkpoints: [] }
+  const checkpoints = receipt.checkpoints as unknown[]
+  const token = readSeededLegacyManagerToken()
+  const questionIds = [crypto.randomUUID(), crypto.randomUUID()]
+  const quizz = { subject: "TQL isolated card focus acceptance " + crypto.randomUUID(), gameMode: "quiz", questions: [
+    { type: "single", question: "Preserve the authored second answer", answers: ["One", "Two"], solutions: [1], time: 30, cooldown: 3 },
+    { type: "multi", question: "Do not change the adjacent question", answers: ["Alpha", "Beta", "Gamma"], solutions: [0, 2], time: 40, cooldown: 3 }
+  ] }
+  const extras = createDefaultQuizExtrasV2("draft", questionIds, computeCanonicalBaseDigest(quizz))
+  extras.defaults.showTheme = { id: "razzia-original", version: "1.0.0", overrides: {} }
+  extras.scenes = {}
+  extras.timeline = questionIds.map(questionId => ({ id: crypto.randomUUID(), kind: "question" as const, questionId }))
+  const headers = { Authorization: "Bearer " + token }
+  const created = await request.post("/api/extensions/quizzes", { headers, data: { quizz, extras } })
+  expect(created.status()).toBe(201)
+  const { quizId } = await created.json()
+  const initialResponse = await request.get("/api/extensions/quizzes/" + quizId, { headers })
+  expect(initialResponse.status()).toBe(200)
+  const initial = await initialResponse.json()
+  const initialBaseResponse = await request.get("/api/quizz/" + quizId, { headers })
+  expect(initialBaseResponse.status()).toBe(200)
+  const initialBase = await initialBaseResponse.json()
+  const expectedQuestions = structuredClone(initialBase.questions)
+  checkpoints.push({ label: "initial-original-reads", extrasStatus: initialResponse.status(), baseStatus: initialBaseResponse.status() })
+  await page.addInitScript(value => localStorage.setItem("token", value), token)
+  await page.goto("/manager/quizz/" + quizId)
+  const select = page.getByTestId("studio-card-type-select")
+  await expect(select).toHaveCount(1)
+  await expect(select).toHaveValue("quiz")
+  await select.focus()
+  await expect(select).toBeFocused()
+  const original = await select.elementHandle()
+  expect(original).not.toBeNull()
+  const inspect = () => original!.evaluate(element => {
+    const current = document.querySelector('[data-testid="studio-card-type-select"]')
+    const active = document.activeElement
+    return { oldIsConnected: element.isConnected, originalIsCurrentSelect: element === current, originalIsActive: element === active, currentValue: (current as HTMLSelectElement | null)?.value ?? null, activeTag: active?.tagName ?? null }
+  })
+  const readSaved = async (mode: "quiz" | "survey", label: string) => {
+    const response = await request.get("/api/extensions/quizzes/" + quizId, { headers })
+    expect(response.status()).toBe(200)
+    const data = await response.json()
+    const baseResponse = await request.get("/api/quizz/" + quizId, { headers })
+    expect(baseResponse.status()).toBe(200)
+    const base = await baseResponse.json()
+    expectedQuestions[0].playMode = mode
+    expect(base.questions).toEqual(expectedQuestions)
+    expect(data.extras.questionIds).toEqual(initial.extras.questionIds)
+    expect(data.extras.timeline).toEqual(initial.extras.timeline)
+    checkpoints.push({ label, extrasStatus: response.status(), baseStatus: baseResponse.status(), firstPlayMode: base.questions[0].playMode, questions: base.questions, questionIds: data.extras.questionIds, timeline: data.extras.timeline })
+  }
+  try {
+    for (const [key, mode] of [["ArrowDown", "survey"], ["ArrowUp", "quiz"], ["ArrowDown", "survey"]] as const) {
+      await select.press(key)
+      await expect(select).toBeFocused({ timeout: 20_000 })
+      await expect(select).toHaveValue(mode)
+      const observed = await inspect()
+      checkpoints.push({ label: key + ":" + mode, ...observed })
+      expect(observed.oldIsConnected).toBe(true)
+      expect(observed.originalIsCurrentSelect).toBe(true)
+      expect(observed.originalIsActive).toBe(true)
+    }
+    await page.screenshot({ path: join(evidence, info.project.name + "-fixed-survey-focus.png") })
+    await saveStudioQuiz(page, quizId)
+    await readSaved("survey", "survey-save")
+    await page.reload()
+    await expect(select).toHaveValue("survey")
+    const reloaded = await select.elementHandle()
+    expect(reloaded).not.toBeNull()
+    await select.focus()
+    await select.press("ArrowUp")
+    await expect(select).toBeFocused({ timeout: 20_000 })
+    await expect(select).toHaveValue("quiz")
+    expect(await reloaded!.evaluate(element => element.isConnected && element === document.activeElement)).toBe(true)
+    await page.getByTestId("studio-navigation-menu").click()
+    await page.getByTestId("studio-undo").click()
+    await expect(select).toHaveValue("survey")
+    checkpoints.push({ label: "undo", observedMode: await select.inputValue() })
+    await page.getByTestId("studio-navigation-menu").click()
+    await page.getByTestId("studio-redo").click()
+    await expect(select).toHaveValue("quiz")
+    checkpoints.push({ label: "redo", observedMode: await select.inputValue() })
+    await saveStudioQuiz(page, quizId)
+    await readSaved("quiz", "quiz-redo-save")
+    await page.reload()
+    await expect(select).toHaveValue("quiz")
+    await page.screenshot({ path: join(evidence, info.project.name + "-fixed-reload.png") })
+    receipt.status = "PASS"
+  } catch (error) {
+    receipt.status = "FAIL"
+    receipt.error = error instanceof Error ? error.message : String(error)
+    throw error
+  } finally {
+    receipt.finishedAt = new Date().toISOString()
+    writeFileSync(join(evidence, info.project.name + "-fixed-observation.json"), JSON.stringify(receipt, null, 2) + "\n")
+  }
+})

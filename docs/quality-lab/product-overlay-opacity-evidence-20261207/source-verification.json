@@ -1,0 +1,99 @@
+[
+  {
+    "label": "format",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.ts",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts",
+      "packages/e2e/tests/ui-fidelity.spec.ts"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:24:17.049707+00:00",
+    "finishedAt": "2026-12-07T01:24:20.409484+00:00"
+  },
+  {
+    "label": "unit-fixed",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts",
+      "--maxWorkers",
+      "1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:24:20.409768+00:00",
+    "finishedAt": "2026-12-07T01:24:22.067886+00:00"
+  },
+  {
+    "label": "unit-known-zero-fault",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts",
+      "--maxWorkers",
+      "1"
+    ],
+    "exitCode": 1,
+    "startedAt": "2026-12-07T01:24:22.068641+00:00",
+    "finishedAt": "2026-12-07T01:24:24.434512+00:00"
+  },
+  {
+    "label": "unit-restored",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts",
+      "--maxWorkers",
+      "1"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:24:24.435659+00:00",
+    "finishedAt": "2026-12-07T01:24:26.657340+00:00"
+  },
+  {
+    "label": "lint",
+    "command": [
+      "node",
+      "node_modules/oxlint/bin/oxlint",
+      "--type-aware",
+      "--deny-warnings",
+      "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.ts",
+      "packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts",
+      "packages/e2e/tests/ui-fidelity.spec.ts"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:24:26.657801+00:00",
+    "finishedAt": "2026-12-07T01:24:33.826146+00:00"
+  },
+  {
+    "label": "web-type",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "packages/web/tsconfig.app.json"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:24:33.826570+00:00",
+    "finishedAt": "2026-12-07T01:24:44.503111+00:00"
+  },
+  {
+    "label": "diff",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:24:44.503690+00:00",
+    "finishedAt": "2026-12-07T01:24:44.526498+00:00"
+  }
+]

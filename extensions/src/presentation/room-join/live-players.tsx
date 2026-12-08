@@ -42,8 +42,11 @@ export function LiveLobbyPlayers({
 
   useEffect(() => {
     const pending = timeouts.current
+
     return () => {
-      for (const timeout of pending.values()) window.clearTimeout(timeout)
+      for (const timeout of pending.values()) {
+        window.clearTimeout(timeout)
+      }
       pending.clear()
     }
   }, [])
@@ -70,6 +73,7 @@ export function LiveLobbyPlayers({
           setHighlights((active) => {
             const remaining = new Set(active)
             remaining.delete(id)
+
             return remaining
           })
         }, 1100),
@@ -77,7 +81,9 @@ export function LiveLobbyPlayers({
     }
   }, [current, animate])
 
-  if (current.length === 0) return null
+  if (current.length === 0) {
+    return null
+  }
 
   return (
     <section
@@ -89,10 +95,14 @@ export function LiveLobbyPlayers({
       <div className="tdz-live-lobby__summary">
         <strong>{tx("lobbyRegister", "PLAYERS")}</strong>
         <span>
-          {tx("lobbyRegisteredConnected", "{{connected}} / {{total}} CONNECTED", {
-            connected: current.filter((player) => player.connected).length,
-            total: current.length,
-          })}
+          {tx(
+            "lobbyRegisteredConnected",
+            "{{connected}} / {{total}} CONNECTED",
+            {
+              connected: current.filter((player) => player.connected).length,
+              total: current.length,
+            },
+          )}
         </span>
       </div>
       <ul className="tdz-live-lobby__grid">
@@ -101,12 +111,16 @@ export function LiveLobbyPlayers({
             key={player.id}
             className="tdz-live-lobby__player"
             data-connected={player.connected}
-            data-just-connected={animate && player.connected && highlights.has(player.id)}
+            data-just-connected={
+              animate && player.connected && highlights.has(player.id)
+            }
           >
             <i aria-hidden="true" className="tdz-live-lobby__dot" />
             <span dir="auto">{player.label}</span>
             {player.connected && (
-              <span aria-label={tx("lobbyPlayerConnected", "Connected")}>✓</span>
+              <span aria-label={tx("lobbyPlayerConnected", "Connected")}>
+                ✓
+              </span>
             )}
           </li>
         ))}

@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-07T01:50:48.566402+00:00",
+  "sourceCandidates": [
+    "40ca1bb2a6790de273965b8f3dce659769ce9716",
+    "be4d511b66dff4f9882eb3baacae6789892d6f05"
+  ],
+  "artifactCount": 62,
+  "artifacts": [
+    {
+      "path": "cases/5x20/manifest.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/manifest.json",
+      "storedBytes": 572,
+      "sha256": "47174f4f510348d2497ca8290ca2690fdd66c842e5b2bf4fd41c274c7892ebdb",
+      "decodedBytes": 1330,
+      "decodedSha256": "fa10999667109069c86948c7a918d11c716ac283ab90611680ccebf0ee888962"
+    },
+    {
+      "path": "cases/5x20/matrix.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/matrix.json",
+      "storedBytes": 1783,
+      "sha256": "56f14a3ca580665062479490f305a0ce32c07cb1008bce670a5a7777348c8378",
+      "decodedBytes": 4912,
+      "decodedSha256": "d026f36abc9a7fd080f4840fcdcae0e9d488ea5e31d25c79dc0c76d0afe9d208"
+    },
+    {
+      "path": "cases/5x20/original/driver.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/driver.log",
+      "storedBytes": 503,
+      "sha256": "bc95e0dce2e06c09bb5ba7830140622a64719ba9ce1743837b5b430171d04998",
+      "decodedBytes": 1011,
+      "decodedSha256": "e8b85b84bcd62ae03959c952fec0ec2496868dea5a7be9792c4e9c4b1704f77a"
+    },
+    {
+      "path": "cases/5x20/original/execution.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/execution.json",
+      "storedBytes": 421,
+      "sha256": "576113d08703e82e60c3ebd36e3460bf6abda3ec619957161f7f9ff3ee34d42d",
+      "decodedBytes": 634,
+      "decodedSha256": "d0801f957c3c30660f2d0535ea95865d1599a531834d0b8f86921081494bf9d8"
+    },
+    {
+      "path": "cases/5x20/original/phase.txt.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/phase.txt",
+      "storedBytes": 38,
+      "sha256": "b6b1f1ca80225d0355d2999eb76b1e5485cadae304426ee6f2eb82af58c48f89",
+      "decodedBytes": 18,
+      "decodedSha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc"
+    },
+    {
+      "path": "cases/5x20/original/server-metrics.ndjson.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/server-metrics.ndjson",
+      "storedBytes": 1597,
+      "sha256": "ca25f93c35318980cbd1d7c15b51da177eb872af9472ae3c1d4abb1da00da4a0",
+      "decodedBytes": 7535,
+      "decodedSha256": "7fdd03e8d330d9a6e97c667d5ef01ec8edd6983df5fa62e84dada6499d89c852"
+    },
+    {
+      "path": "cases/5x20/original/server.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/server.log",
+      "storedBytes": 5044,
+      "sha256": "0b4d82c1326c1889337a7659a813a7682391978933aabe2e62411848b32ade25",
+      "decodedBytes": 18956,
+      "decodedSha256": "0a092f0ae1001f7215eb39002c95b0379c8244f5a5dca7d162608cfb07144dd7"
+    },
+    {
+      "path": "cases/5x20/original/socket-load.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/socket-load.json",
+      "storedBytes": 9024,
+      "sha256": "99b2b42253c1f75ed266f7b61a5b3a465938aec3c7b56ebea62f262ac719313a",
+      "decodedBytes": 168938,
+      "decodedSha256": "3b7fd6c82b69eeb1f0a9b41c22de157578e59750b39a821d90c70d7b7b7b7abf"
+    },
+    {
+      "path": "cases/5x20/original/verification.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-40ca1bb2-5x20-20261207/original/verification.json",
+      "storedBytes": 1230,
+      "sha256": "00051e3a23b52394cd3ce6d1a8558f58eb9f6fbd3842190d72113cdd2e8a84b9",
+      "decodedBytes": 3392,
+      "decodedSha256": "4fb7ac12c21f79f9539247b7015283d810b584756ef2a019a57fdd4a09bab29c"
+    },
+    {
+      "path": "cases/5x50/manifest.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/manifest.json",
+      "storedBytes": 573,
+      "sha256": "8369e4a787e4292925abbffd6252844c17cfb93655b5f83e78c056eec2680ac0",
+      "decodedBytes": 1330,
+      "decodedSha256": "112e2bc7396a3be7ccd45b830aab93d02bf25f345642ed17f999e107345f797c"
+    },
+    {
+      "path": "cases/5x50/matrix.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/matrix.json",
+      "storedBytes": 1797,
+      "sha256": "9968f163ea166aacd4d4fa419dfcbfd066473b0628cb7a8dfec3c51982d05707",
+      "decodedBytes": 4897,
+      "decodedSha256": "46b5b45195a54bc4793e15585d0709f014dae4decb0f6637235314d65b584271"
+    },
+    {
+      "path": "cases/5x50/original/driver.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/driver.log",
+      "storedBytes": 505,
+      "sha256": "09f78bbb36cbf4754e8d4e46f1fb1127d2cb2818349f9d6fd170737b4d013f7a",
+      "decodedBytes": 1021,
+      "decodedSha256": "a278e1639681649441d097b6fa0aca0aa9688e21a7616292879362a92e17506e"
+    },
+    {
+      "path": "cases/5x50/original/execution.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/execution.json",
+      "storedBytes": 421,
+      "sha256": "ca9af62c1264a673b36cfd1df6dca8912021cec0f7d620212c63fd509fb5e099",
+      "decodedBytes": 634,
+      "decodedSha256": "6e55b77a2db2c58ac75fc562a620d03f6c1e6b6321a13c19d89fe1c546e46255"
+    },
+    {
+      "path": "cases/5x50/original/phase.txt.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/phase.txt",
+      "storedBytes": 38,
+      "sha256": "b6b1f1ca80225d0355d2999eb76b1e5485cadae304426ee6f2eb82af58c48f89",
+      "decodedBytes": 18,
+      "decodedSha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc"
+    },
+    {
+      "path": "cases/5x50/original/server-metrics.ndjson.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/server-metrics.ndjson",
+      "storedBytes": 1991,
+      "sha256": "3c70bcf8f2b2ce1b357a20e2d6a5ffa98b59c598bca298a962c5838c54705b87",
+      "decodedBytes": 9340,
+      "decodedSha256": "29a0a772b7361746b13bd19e467944b45f83d1db41e0ac25dbc63becc965affa"
+    },
+    {
+      "path": "cases/5x50/original/server.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/server.log",
+      "storedBytes": 11560,
+      "sha256": "50b26c619248c4cbb8b64c7d5ec0a51dee1ec62c45142dde2dc6939df67a13d8",
+      "decodedBytes": 42716,
+      "decodedSha256": "ccbac9846a2494cbb6188850f5f7fe1d1dc956815cc8dfc24ca5bdb769922516"
+    },
+    {
+      "path": "cases/5x50/original/socket-load.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/socket-load.json",
+      "storedBytes": 15946,
+      "sha256": "503ba38266ed6149ecd4e36e0169c03cc7e6f3391a4235b1b8e407a5b3428c2e",
+      "decodedBytes": 388366,
+      "decodedSha256": "bdf2f5f3d929c35bf1bd874c1de60b6ec5e7778ff9936e7e7093484a591b7819"
+    },
+    {
+      "path": "cases/5x50/original/verification.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x50-20261207/original/verification.json",
+      "storedBytes": 1240,
+      "sha256": "e9f1425e432b58bd5e5cdbf9184320bcb1331008b9da9f222d85b5129b5a022d",
+      "decodedBytes": 3377,
+      "decodedSha256": "975f591e90b6da8a4ad0c8f72ee6ef16e64ae2673dfbc57ffd7520e0d3e36165"
+    },
+    {
+      "path": "cases/5x100/manifest.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/manifest.json",
+      "storedBytes": 570,
+      "sha256": "a61288e99c4de5abd506692a4d8449da9defc99188118d7e52a4f59c365e5846",
+      "decodedBytes": 1331,
+      "decodedSha256": "06d9d5a94b7c45e2708908d8e083605a0caedbdea44d2477f71207da6c1c4c62"
+    },
+    {
+      "path": "cases/5x100/matrix.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/matrix.json",
+      "storedBytes": 1851,
+      "sha256": "266cc656ab6631296a5a75ae344a0144dc21e47c50f8f517349a21816760e109",
+      "decodedBytes": 5129,
+      "decodedSha256": "a771580a38b8649f6a96204047b64c3b1e9fe0658d23768ba3c2fb04a6b7f206"
+    },
+    {
+      "path": "cases/5x100/original/driver.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/driver.log",
+      "storedBytes": 521,
+      "sha256": "92019dab3fd8dfc1bbf50ee52cf1162a97d83e6fe672fd0ae679fe9e807ce71f",
+      "decodedBytes": 1025,
+      "decodedSha256": "6579cfec9ff6d4ed38a9234d28957a398ca1f6a6022279553459f8c0635e6a81"
+    },
+    {
+      "path": "cases/5x100/original/execution.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/execution.json",
+      "storedBytes": 422,
+      "sha256": "4c95c01be6f105ef5e27f359b75d36e9b118a730b75b8c5fd8197c753d8bf54d",
+      "decodedBytes": 636,
+      "decodedSha256": "f41c4b7e5d0708103ea495a49fa1c1662a5e8048638f418e75d6c4526c1b52b7"
+    },
+    {
+      "path": "cases/5x100/original/phase.txt.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/phase.txt",
+      "storedBytes": 38,
+      "sha256": "b6b1f1ca80225d0355d2999eb76b1e5485cadae304426ee6f2eb82af58c48f89",
+      "decodedBytes": 18,
+      "decodedSha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc"
+    },
+    {
+      "path": "cases/5x100/original/server-metrics.ndjson.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/server-metrics.ndjson",
+      "storedBytes": 2780,
+      "sha256": "74d8f834466ef78f7e150278219695770e15cf17ea97022595705473b72893e1",
+      "decodedBytes": 12571,
+      "decodedSha256": "cf8af6ffe8b2a64fdc727aa7c2a4f288991e2a1de0d9032ae07ae48604100810"
+    },
+    {
+      "path": "cases/5x100/original/server.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/server.log",
+      "storedBytes": 27407,
+      "sha256": "29d7a3d12f2da74fb8cc5fc9c720f91a8a3a7dde4bf1580413bc72ff14ac21b7",
+      "decodedBytes": 82316,
+      "decodedSha256": "f1595ff60bada324e2ed8ccd11602945a66fe2c5a55cac173dd7089190b8d31c"
+    },
+    {
+      "path": "cases/5x100/original/socket-load.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/socket-load.json",
+      "storedBytes": 28102,
+      "sha256": "e34aae53b3afe7f0b6dc7e60669a59375bc7cb6a4614671fa2711ea8042fc472",
+      "decodedBytes": 754653,
+      "decodedSha256": "36c5def2d2b2c6a4950a85158e2b6e570a310fb8ef7e0e84a6ff4ca70f41250a"
+    },
+    {
+      "path": "cases/5x100/original/verification.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x100-20261207/original/verification.json",
+      "storedBytes": 1297,
+      "sha256": "44667569e67db15d370daedbecfc8b48add118773966a2e0f904773de4371ed3",
+      "decodedBytes": 3596,
+      "decodedSha256": "7baa37e2e493a677366f80fd66dc75708cf0a9c836aa219a327a12fe9db3ff40"
+    },
+    {
+      "path": "cases/5x250/manifest.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/manifest.json",
+      "storedBytes": 522,
+      "sha256": "fbb730874d35712eaeb8cd9ef0879c58e0464efc2026745fbd46f4051168a82c",
+      "decodedBytes": 1172,
+      "decodedSha256": "c8c3bb5daffce1f7b26aa1e15d9610efa76b5aaeb17905a45dd0bb038a30b174"
+    },
+    {
+      "path": "cases/5x250/matrix.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/matrix.json",
+      "storedBytes": 754,
+      "sha256": "20648c6d1e77b5c97c132fa7cee0ee67cfb2a04a678e7e30fc21c96b3d3980c1",
+      "decodedBytes": 1318,
+      "decodedSha256": "0ae01928cba358fd5901bbe920c4a9a5d271f16bf47a3a3074b0d749a87ff134"
+    },
+    {
+      "path": "cases/5x250/original/driver.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/original/driver.log",
+      "storedBytes": 516,
+      "sha256": "7acc9806afca1f5bd465b722e74411e866f5f628fb5c23b73aa6696a8cca6f2c",
+      "decodedBytes": 1029,
+      "decodedSha256": "13b40fde8c6445d5c9ee00700b628f6bb4dbf8b2155db9996f56ec8adae96ae2"
+    },
+    {
+      "path": "cases/5x250/original/execution.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/original/execution.json",
+      "storedBytes": 424,
+      "sha256": "b2cdcac2e7897436a74a22e7b9343f5bc0ad03d9366f801a45c5c8663421d9af",
+      "decodedBytes": 636,
+      "decodedSha256": "4f19fb0b183035759696181529af3550352664640667123d98480f1b4f04d21b"
+    },
+    {
+      "path": "cases/5x250/original/phase.txt.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/original/phase.txt",
+      "storedBytes": 38,
+      "sha256": "b6b1f1ca80225d0355d2999eb76b1e5485cadae304426ee6f2eb82af58c48f89",
+      "decodedBytes": 18,
+      "decodedSha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc"
+    },
+    {
+      "path": "cases/5x250/original/server-metrics.ndjson.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/original/server-metrics.ndjson",
+      "storedBytes": 4966,
+      "sha256": "689442a04a010a19d96e276a5827b4e3f3a19e37ecf06f2c012a766a761b3735",
+      "decodedBytes": 22276,
+      "decodedSha256": "c38badc719fa587d8b0ee7ee0f5a882853bae5077e368f8dadac72d205aba9b4"
+    },
+    {
+      "path": "cases/5x250/original/server.log.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/original/server.log",
+      "storedBytes": 52417,
+      "sha256": "431cfa259c8be59aeee965bab761de4554d46969594a2be22b306eeb69980fe6",
+      "decodedBytes": 156869,
+      "decodedSha256": "01f1806d7fe76889f5d5a7561f2f18291989c229d5689105c8867db54dac4742"
+    },
+    {
+      "path": "cases/5x250/original/socket-load.json.gz",
+      "kind": "original-run-artifact",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-matrix-be4d511b-5x250-20261207/original/socket-load.json",
+      "storedBytes": 64099,
+      "sha256": "3a5f876c94662083d5b270c8d3058bec928f84965a2ab447b9ff6765650578e2",
+      "decodedBytes": 1856585,
+      "decodedSha256": "eb423d16a976d582c50a23c6879da68bbf913c9aeb63f34c7902d6dedf4361ac"
+    },
+    {
+      "path": "checks/contracts-final.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/contracts-final.log",
+      "storedBytes": 914,
+      "sha256": "b7449b73aff019963ae20adae1e9d2db999129d6fed165abcb6e37f675090e63",
+      "decodedBytes": 4439,
+      "decodedSha256": "ec4f0edf77a26bd47ad8294c6dcf76b18f4f721ead40db75d1527a7fa58685da"
+    },
+    {
+      "path": "checks/final-source-checks.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/final-source-checks.json",
+      "storedBytes": 265,
+      "sha256": "ed88861df63aeb01ce3e3c21b5cba757ce44ea0848bdfd0d0957f94751fa3122",
+      "decodedBytes": 751,
+      "decodedSha256": "0454c31e6adedb0b142ea7551fef2fac0f6382afae45193e037ed7ae41e5617e"
+    },
+    {
+      "path": "checks/first-5x100-execution.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x100-execution.json",
+      "storedBytes": 402,
+      "sha256": "a19fbb449dd99f4fa470f857565b8872cfdc26ed21076bd0f042de9ebded4e0e",
+      "decodedBytes": 722,
+      "decodedSha256": "47f399eacf41d0561918ec7f9b719029cbe72020e1705dbd6ea9abe6aa9fb5b1"
+    },
+    {
+      "path": "checks/first-5x100-independent-review.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x100-independent-review.json",
+      "storedBytes": 846,
+      "sha256": "fb696f020f8f8f822e53a7f40000fc453da8d2dd2fec8c82ccd727afb5ee8844",
+      "decodedBytes": 2122,
+      "decodedSha256": "a81726105df2d4d90ae5b3da5a0cdf428bd8e1c9a82e3302755fdbf678bb3281"
+    },
+    {
+      "path": "checks/first-5x100-wrapper.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x100-wrapper.log",
+      "storedBytes": 1851,
+      "sha256": "266cc656ab6631296a5a75ae344a0144dc21e47c50f8f517349a21816760e109",
+      "decodedBytes": 5129,
+      "decodedSha256": "a771580a38b8649f6a96204047b64c3b1e9fe0658d23768ba3c2fb04a6b7f206"
+    },
+    {
+      "path": "checks/first-5x20-execution.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x20-execution.json",
+      "storedBytes": 404,
+      "sha256": "a94456984f7dba717614e775e4e32f9796d3fd43367c403e26675156aa6b19a0",
+      "decodedBytes": 718,
+      "decodedSha256": "c7ce17f61b5c9c565444b9d10febdb979f6842b1b0f86dc2e03f9c79bfd2d2fc"
+    },
+    {
+      "path": "checks/first-5x20-independent-review.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x20-independent-review.json",
+      "storedBytes": 1454,
+      "sha256": "14544f0c507e5e52de9c35a7a39ed302f29da9e5d2ef85722647640e9cb476d0",
+      "decodedBytes": 3873,
+      "decodedSha256": "f0f7b128e8a2a9466587b2d3779a6cca638a7ae0c7d465ea54d3ea111ff5248e"
+    },
+    {
+      "path": "checks/first-5x20-wrapper.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x20-wrapper.log",
+      "storedBytes": 1783,
+      "sha256": "56f14a3ca580665062479490f305a0ce32c07cb1008bce670a5a7777348c8378",
+      "decodedBytes": 4912,
+      "decodedSha256": "d026f36abc9a7fd080f4840fcdcae0e9d488ea5e31d25c79dc0c76d0afe9d208"
+    },
+    {
+      "path": "checks/first-5x250-execution.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x250-execution.json",
+      "storedBytes": 402,
+      "sha256": "5ca490394a3394f45b07c0352fa7e6d33f96ba88b03cdb3c3c9f835bdac9abbd",
+      "decodedBytes": 723,
+      "decodedSha256": "b1afc386755f2516c9fdbd4b6b86aebb609f3857acd3e1ea9cb831338ededc5b"
+    },
+    {
+      "path": "checks/first-5x250-independent-review.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x250-independent-review.json",
+      "storedBytes": 1102,
+      "sha256": "18ab3e62bea6688d997ef758e52ceb62a88cf8fbbab1fb1a0154ea010a6f80fe",
+      "decodedBytes": 2110,
+      "decodedSha256": "613cb846db040e919aecb28ed8860301204b26ef22b9f8ade54b201eaf93761c"
+    },
+    {
+      "path": "checks/first-5x250-wrapper.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x250-wrapper.log",
+      "storedBytes": 100,
+      "sha256": "6a80cc4a262bb93f7dcdf57cdfa841f205985c253b426cdc8eebb2e97c2dbe4b",
+      "decodedBytes": 86,
+      "decodedSha256": "5c784972e0312bddc4810b38a6a0a406d1a8bc9418365b605720438f75237379"
+    },
+    {
+      "path": "checks/first-5x50-execution.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x50-execution.json",
+      "storedBytes": 404,
+      "sha256": "47273db361d59a525003f1b33e30b803e31a60b1e0fea73361198b6df06f238e",
+      "decodedBytes": 718,
+      "decodedSha256": "39f8c1ee8130af4d5f53e8508f3967e9a46d8697590f1f22d01215f38ed8e89c"
+    },
+    {
+      "path": "checks/first-5x50-independent-review.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x50-independent-review.json",
+      "storedBytes": 654,
+      "sha256": "b802b066c580514cb4ee9bd4c23d199ea47899f7f0e1d82df4a6eb74a48e2d9e",
+      "decodedBytes": 1819,
+      "decodedSha256": "b074e58d462f709b9f859859d58d2beeaa15148050b2a586e492f0fd662a5dbd"
+    },
+    {
+      "path": "checks/first-5x50-wrapper.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/first-5x50-wrapper.log",
+      "storedBytes": 1797,
+      "sha256": "9968f163ea166aacd4d4fa419dfcbfd066473b0628cb7a8dfec3c51982d05707",
+      "decodedBytes": 4897,
+      "decodedSha256": "46b5b45195a54bc4793e15585d0709f014dae4decb0f6637235314d65b584271"
+    },
+    {
+      "path": "checks/fixture-shutdown-before.ts.txt.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/fixture-shutdown-before.ts.txt",
+      "storedBytes": 969,
+      "sha256": "0ebbbafd19bee0c818e7acd96360dcd9c01fa73a27ef682ea35277bb6d77d2e0",
+      "decodedBytes": 2024,
+      "decodedSha256": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+    },
+    {
+      "path": "checks/format-final.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/format-final.log",
+      "storedBytes": 82,
+      "sha256": "254ac6e73e5012c5f87b62d86648db640a372ba766c47696e28187ccde165b89",
+      "decodedBytes": 97,
+      "decodedSha256": "cc4369503c998e1e508b448542e9b7ad672aa145c83e5e6bfbfac09d19ec17dc"
+    },
+    {
+      "path": "checks/initial-contract-tests.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/initial-contract-tests.json",
+      "storedBytes": 230,
+      "sha256": "5e330d25053f41319485149e96305ab91b5f242f3546fc0026f9a6b2c6dd2af7",
+      "decodedBytes": 323,
+      "decodedSha256": "d8f1bfb79bdbfda3d6dede9dd4ca88a7a5d734b43055c9449df1adb844eccc43"
+    },
+    {
+      "path": "checks/initial-contract-tests.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/initial-contract-tests.log",
+      "storedBytes": 915,
+      "sha256": "a2f90ad87fe43103b7494dd32f76c698c9064b94988d759881780712fae0254e",
+      "decodedBytes": 4439,
+      "decodedSha256": "08dd705f1e9306e5f160b0dc6afe9359a36a50bae1dd0e27b4875a026c51eaff"
+    },
+    {
+      "path": "checks/limitation-metadata-correction.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/limitation-metadata-correction.json",
+      "storedBytes": 354,
+      "sha256": "8e447d4beed618ea7a9d4cd616eabf8aeea1d0ea9b5b3ec7e781780d581d3a1f",
+      "decodedBytes": 849,
+      "decodedSha256": "877ec82799436ed6f4fade40ec6570deadfc5feb202e9ff3f7fa09bcafd978f2"
+    },
+    {
+      "path": "checks/lint-final.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/lint-final.log",
+      "storedBytes": 96,
+      "sha256": "70a7b275f116f124ae8692a5d548ad445e7c7059b253f830e7ab2b93c2ed6255",
+      "decodedBytes": 91,
+      "decodedSha256": "731b018328086f87e1cd7e47f4ac365998628a84da624955f4d8fb4b1fa14d28"
+    },
+    {
+      "path": "checks/root-component-comparison.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/root-component-comparison.json",
+      "storedBytes": 657,
+      "sha256": "066c12308c7bc62ae593a14397278cd6b8c8eb758da787404829c3b782736498",
+      "decodedBytes": 1904,
+      "decodedSha256": "53e4e437d82164b3bf943a5d856a0f40118b37b21ad27e6c82de9eb929d413cf"
+    },
+    {
+      "path": "checks/shutdown-source-analysis.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/shutdown-source-analysis.json",
+      "storedBytes": 591,
+      "sha256": "4a07d5212f00dc72990b1651db119cd20cc948701997a9a50b195a5cae36f53b",
+      "decodedBytes": 1125,
+      "decodedSha256": "17887cfad419419d832156dafb3e3a6b44093f9d52fa082d559209e9071cd427"
+    },
+    {
+      "path": "checks/source-check-0.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/source-check-0.log",
+      "storedBytes": 70,
+      "sha256": "ef7c17964a9eb2167cf477fd4aae1d0ea03b81b64b838da72a9ee50faf577403",
+      "decodedBytes": 73,
+      "decodedSha256": "bb4fb6ba4eb3c1c67119c11c1de3d531573260caa9870c11a116f9e6c209a1d5"
+    },
+    {
+      "path": "checks/source-check-1.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/source-check-1.log",
+      "storedBytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checks/source-check-2.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/source-check-2.log",
+      "storedBytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "checks/source-check-3.log.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/source-check-3.log",
+      "storedBytes": 679,
+      "sha256": "5b784839d8536253618b46f35cba8a0a3363fb486080311d9d7ec1bd8a990246",
+      "decodedBytes": 2399,
+      "decodedSha256": "516af176ee2b362af287c7eef3bf0bad60e9a03e8a268814c0e61f7aaf3da24e"
+    },
+    {
+      "path": "checks/source-checks.json.gz",
+      "kind": "validation-or-independent-review",
+      "sourcePath": "/mnt/development/projects/tadazz-tql-response-20261207/work/quality-lab/socket-matrix/source-checks.json",
+      "storedBytes": 244,
+      "sha256": "21e81b62e2eda2540db3c9cba36dec94930de4930cfc5ae729b05602e1edd10d",
+      "decodedBytes": 826,
+      "decodedSha256": "bf97c255b4487bd7c9d1b0d3901dd85b331bdae13c56900328e43423bf185b1e"
+    }
+  ],
+  "rawPreservation": "Every compressed file decodes to the original bytes; stored and decoded SHA256 are both recorded. Initial formatting/lint failures and original metadata wording are retained."
+}

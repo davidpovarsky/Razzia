@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-baseline/artifacts/.last-run.json",
+    "bytes": 96,
+    "sha256": "2ff0e0229ad87ccc3f012aed6a6649a0cc55ff013f29886d7f085fa5818bdebb"
+  },
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-baseline/artifacts/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/error-context.md",
+    "bytes": 4990,
+    "sha256": "abcf22d36ee7f5e0b6665584b57011b0bb2e726fb940875aef86da79603b0c88"
+  },
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-baseline/artifacts/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/trace.zip",
+    "bytes": 7740967,
+    "sha256": "e6ddf301997086afad9b7b33790d30a36ebe17a3132bdf975d3964555e1c7d67"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "sourceBase": "14e132d76122835894607e36b8405afa1dc3ae71",
+  "scope": "first focused attempt",
+  "runnerStatus": "HARNESS_INCOMPLETE",
+  "aggregateTestCompletion": "NOT_OBSERVED",
+  "completedFileReceipts": {
+    "packages/socket/src/services/activity-store.test.ts": {
+      "passed": 17
+    },
+    "packages/socket/src/services/game/audience-delivery.test.ts": {
+      "passed": 6
+    }
+  },
+  "log": "focused-runtime-tests.log",
+  "sourceFiles": {
+    "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+    "extensions/src/server/storage/native-binding-r2.test.ts": "0efe093878916be94888a1f96f4ed8ee21646b0307bb6fbd3002487f103f4b63",
+    "packages/e2e/playwright.config.ts": "67a0179349464394abcbbe9e2da164347b9fbf5d0d8f6b372af98e60c7978610",
+    "packages/socket/src/services/activity-runtime-health.test.ts": "d39b1fa06065ba442916552a9d01e0883a8e82c612f2382cee01e92f3b88e849",
+    "packages/socket/src/services/activity-runtime.ts": "f0bba6ff6dbaa5cc680ed9f5e4b8515b5a8087db5a3f0c389f69fb8ce40df9cc",
+    "packages/socket/src/services/activity-store-batch-recovery.test.ts": "c1fef76e29a38dad8ac11b3013e2f9bc75f95c33f9623d2ddce18582f1e76940",
+    "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+    "packages/socket/src/services/game/audience-delivery.test.ts": "3526564522366d1963083a990a448a287a50077d472816fd901c6970d4e7742e",
+    "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+    "packages/socket/src/test/fake-io.ts": "fb53d8d169d28bf810da93d655af158e84f99c75b8e2ab2e4d29eed7ebb83315",
+    "scripts/qa/activity_store_lab.ts": "bb388148ec5e1cac874c38c8a36ceec05bad21ad6d4da056178cad05da058214",
+    "scripts/qa/socket_load.mjs": "d52bd448a1834e7172e34b4e7dee4ca6f7c47e20d1a64d923d4c2148db348ca0",
+    "scripts/qa/socket_load_monitor.mjs": "48c8854e49208f471fdbefba5daf1455c22e6d430d56432247a2ce6b39b10154"
+  },
+  "configuredOuterTimeoutSeconds": 52,
+  "aggregateExitCode": null,
+  "terminationReason": "Long-running tool call yielded no retrieved aggregate result; preserve individual completed-file receipts without inferring an aggregate verdict"
+}

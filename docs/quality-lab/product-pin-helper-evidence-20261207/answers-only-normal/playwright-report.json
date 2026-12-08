@@ -1,0 +1,509 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.answers-only-acceptance.config.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.answers-only-acceptance.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 660000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [
+          "**/theme-lab.spec.ts",
+          "**/quality-lab-golden.spec.ts",
+          "**/managed-client-native-preview.spec.ts",
+          "**/managed-client-preview.spec.ts"
+        ],
+        "testMatch": [
+          "**/answers-only-and-explanations.acceptance.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [
+          "**/theme-lab.spec.ts",
+          "**/quality-lab-golden.spec.ts",
+          "**/managed-client-native-preview.spec.ts",
+          "**/managed-client-preview.spec.ts"
+        ],
+        "testMatch": "**/answers-only-and-explanations.acceptance.ts",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "answers-only-and-explanations.acceptance.ts",
+      "file": "answers-only-and-explanations.acceptance.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ordinary player answers-only disabled control",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 81860,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:19:12.342Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "answers-only-false-q1-voting",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/attachments/answers-only-false-q1-voting-664fc93c12caea85b294cf19f942cc63d37fb5e6.png"
+                    },
+                    {
+                      "name": "answers-only-false-q2-voting",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/attachments/answers-only-false-q2-voting-1d8255101aee407a47f6b0a9d8136a83fd5c010e.png"
+                    },
+                    {
+                      "name": "answers-only-false",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-4feb0-swers-only-disabled-control-chromium/attachments/answers-only-false-e348ffc95e9d2ddeebadec8a91569bfe9466cccf.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-edfb304c4f879839a986",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 432,
+          "column": 3
+        },
+        {
+          "title": "ordinary player answers-only enabled regression",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 119425,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]')\nExpected: \u001b[32m\"Answers-only text question: choose Paris\"\u001b[39m\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]')\nExpected: \u001b[32m\"Answers-only text question: choose Paris\"\u001b[39m\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]')\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts:536:11",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+                      "column": 11,
+                      "line": 536
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 534 |\u001b[39m         \u001b[36mawait\u001b[39m expect(\n \u001b[90m 535 |\u001b[39m           hostRound\u001b[33m.\u001b[39mlocator(\u001b[32m\"[data-native-question-heading]\"\u001b[39m)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 536 |\u001b[39m         )\u001b[33m.\u001b[39mtoHaveText(question\u001b[33m.\u001b[39mquestion)\n \u001b[90m     |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 537 |\u001b[39m         \u001b[36mawait\u001b[39m expect(\n \u001b[90m 538 |\u001b[39m           player\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"1 Paris\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m,\u001b[39m\n \u001b[90m 539 |\u001b[39m         )\u001b[33m.\u001b[39mtoBeEnabled()\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+                        "column": 11,
+                        "line": 536
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]')\nExpected: \u001b[32m\"Answers-only text question: choose Paris\"\u001b[39m\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]') with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-native-question-round][data-question-phase=\"question\"]').locator('[data-native-question-heading]')\u001b[22m\n\n\n  534 |         await expect(\n  535 |           hostRound.locator(\"[data-native-question-heading]\"),\n> 536 |         ).toHaveText(question.question)\n      |           ^\n  537 |         await expect(\n  538 |           player.getByRole(\"button\", { name: \"1 Paris\", exact: true }),\n  539 |         ).toBeEnabled()\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts:536:11"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:20:35.057Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "answers-only-true",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/attachments/answers-only-true-c7e2626c7eeaa4fcf6a8a8fdeacd2856d3d142c2.json"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-2d44d-ers-only-enabled-regression-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts",
+                    "column": 11,
+                    "line": 536
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-010b6428bd88cc5e9da9",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 432,
+          "column": 3
+        },
+        {
+          "title": "ordinary manager receives the supported explanation at reveal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 54845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:52.694Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "manager-explanation-razzia-choice-reveal",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-8d723-orted-explanation-at-reveal-chromium/attachments/manager-explanation-razzia-choice-reveal-76bf3b1658b6a8af58ea9a75bc4ff3e9d7d4f581.png"
+                    },
+                    {
+                      "name": "manager-explanation-razzia-choice",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-8d723-orted-explanation-at-reveal-chromium/attachments/manager-explanation-razzia-choice-a91a6160ede9d9c6a4863ea52e37441e75e82ef2.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-212fe467d7098407b53a",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 800,
+          "column": 3
+        },
+        {
+          "title": "Razzia estimation manager receives the explanation in the existing reveal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 59289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:23:48.171Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "manager-explanation-razzia-estimation-reveal",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-c63f9-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-razzia-estimation-reveal-8c86a1efbba2da340ac53b3005eed751ac1da72e.png"
+                    },
+                    {
+                      "name": "manager-explanation-razzia-estimation",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-c63f9-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-razzia-estimation-e7f4db5785bee4db9a3cdc8109b7128a83df31d8.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-a553d1a4a8e6bca41fc5",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 800,
+          "column": 3
+        },
+        {
+          "title": "Classic choice preserves its existing single manager explanation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 49089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:24:47.571Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "manager-explanation-classic-choice-reveal",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-9fdb8--single-manager-explanation-chromium/attachments/manager-explanation-classic-choice-reveal-baed8dd8b6e6a9542216edcf41e9a5f4f0ed6211.png"
+                    },
+                    {
+                      "name": "manager-explanation-classic-choice",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-9fdb8--single-manager-explanation-chromium/attachments/manager-explanation-classic-choice-d6b9f8f8c568cd53a3edf6f4a05ba3097c8e0ce9.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-3ef14ea9d0cc9784370c",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 800,
+          "column": 3
+        },
+        {
+          "title": "Classic estimation manager receives the explanation in the existing reveal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52483,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:25:36.763Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "manager-explanation-classic-estimation-reveal",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-35eaa-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-classic-estimation-reveal-f419afd388dd4a16e2f2a3ec37ce3e9325d474e7.png"
+                    },
+                    {
+                      "name": "manager-explanation-classic-estimation",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-35eaa-tion-in-the-existing-reveal-chromium/attachments/manager-explanation-classic-estimation-60332837e1441ce87eb89d0eac2df37313344302.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-41517fecd51cffda27fd",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 800,
+          "column": 3
+        },
+        {
+          "title": "Classic long question and explanation remain readable through real scrolling",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 100000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 78862,
+                  "error": {
+                    "message": "Error: locator.evaluate: Error: The unchanged final text must remain in the existing scroll region\n    at eval (eval at evaluate (:370:30), <anonymous>:4:17)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+                    "stack": "Error: locator.evaluate: Error: The unchanged final text must remain in the existing scroll region\n    at eval (eval at evaluate (:370:30), <anonymous>:4:17)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:4:17)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts:1553:37",
+                    "location": {
+                      "file": "eval at evaluate (:370:30), <anonymous>",
+                      "column": 17,
+                      "line": 4
+                    }
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "eval at evaluate (:370:30), <anonymous>",
+                        "column": 17,
+                        "line": 4
+                      },
+                      "message": "Error: locator.evaluate: Error: The unchanged final text must remain in the existing scroll region\n    at eval (eval at evaluate (:370:30), <anonymous>:4:17)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:4:17)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/answers-only-and-explanations.acceptance.ts:1553:37"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:26:29.366Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "classic-long-explanation",
+                      "contentType": "application/json",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/attachments/classic-long-explanation-3319129a85843110ac62bdaeca632914b14e8d0a.json"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/answers-only-normal-speed/answers-only-and-explanati-2631c-able-through-real-scrolling-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "eval at evaluate (:370:30), <anonymous>",
+                    "column": 17,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ad7076126b07ab593d78-9682df293221ad8c479d",
+          "file": "answers-only-and-explanations.acceptance.ts",
+          "line": 1232,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T00:18:13.587Z",
+    "duration": 586679.37,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

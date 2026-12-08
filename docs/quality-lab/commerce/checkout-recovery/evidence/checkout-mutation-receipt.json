@@ -1,0 +1,114 @@
+{
+  "source_sha": "2c10704c129de5d826044da740d8de08135eaff4",
+  "started_at": "2026-12-06T23:07:06.574985+00:00",
+  "worktree": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+  "provider_layer": "Synthetic provider only; original loopback HTTP and billing code",
+  "source_hashes": {
+    "extensions/src/server/billing/stripe/service.ts": "c2e6324920ab367c4bea751560a0b170689319c044815ec5cfe6c79d12e647c6",
+    "extensions/src/server/billing/creem/service.ts": "bda01a250916eca8b84e8d06770cb42244662958e3e173cf6e064e562887411e",
+    "extensions/src/server/billing/checkout-recovery.ts": "7390ee5a214dca410453eb698534704c1800cac85136068dcb57b522ecbaadfc"
+  },
+  "mutations": [
+    {
+      "id": "stripe-wrong-intent",
+      "path": "extensions/src/server/billing/stripe/service.ts",
+      "test_pattern": "TQL-02-RESPONSE-BINDING-stripe",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "--maxWorkers",
+        "1",
+        "--testNamePattern",
+        "TQL-02-RESPONSE-BINDING-stripe",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-mutation-stripe-wrong-intent.json"
+      ],
+      "exit_code": 1,
+      "seconds": 7.6208977699279785,
+      "detected": true,
+      "failed_tests": [
+        "TQL unpaid checkout recovery \u2014 real HTTP/service, synthetic PSP only TQL-02-RESPONSE-BINDING-stripe: retry cannot return a different valid checkout owned by the same tenant"
+      ],
+      "mutated_sha256": "d100f203e0a492d241d03b2ed78947baf6efd7ea2bbc13d939249848d7fe6b5a",
+      "receipt": "checkout-mutation-stripe-wrong-intent.json"
+    },
+    {
+      "id": "creem-repriced-retry",
+      "path": "extensions/src/server/billing/creem/service.ts",
+      "test_pattern": "TQL-02-PRICE-DRIFT-creem",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "--maxWorkers",
+        "1",
+        "--testNamePattern",
+        "TQL-02-PRICE-DRIFT-creem",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-mutation-creem-repriced-retry.json"
+      ],
+      "exit_code": 1,
+      "seconds": 7.686201333999634,
+      "detected": true,
+      "failed_tests": [
+        "TQL unpaid checkout recovery \u2014 real HTTP/service, synthetic PSP only TQL-02-PRICE-DRIFT-creem: recovery revalidates the frozen price before replaying a checkout that may not yet exist"
+      ],
+      "mutated_sha256": "be42e0e56b334d3533038c873ba0619dcd915f4b6e79beaed0bef42b19701c20",
+      "receipt": "checkout-mutation-creem-repriced-retry.json"
+    },
+    {
+      "id": "expired-idempotency-window",
+      "path": "extensions/src/server/billing/checkout-recovery.ts",
+      "test_pattern": "TQL-02-GUARD-stripe-aged",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/socket/src/api/tql-checkout-recovery.test.ts",
+        "--maxWorkers",
+        "1",
+        "--testNamePattern",
+        "TQL-02-GUARD-stripe-aged",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-mutation-expired-idempotency-window.json"
+      ],
+      "exit_code": 1,
+      "seconds": 8.071237802505493,
+      "detected": true,
+      "failed_tests": [
+        "TQL unpaid checkout recovery \u2014 real HTTP/service, synthetic PSP only TQL-02-GUARD-stripe-aged: unproven replay stays blocked without a second provider POST; signed completion still recovers"
+      ],
+      "mutated_sha256": "c9017a60ca2c4bc271b506370db9d9425d6e1dc97cba20d61b9df29bd1a0d924",
+      "receipt": "checkout-mutation-expired-idempotency-window.json"
+    }
+  ],
+  "restored_hashes": {
+    "extensions/src/server/billing/stripe/service.ts": "c2e6324920ab367c4bea751560a0b170689319c044815ec5cfe6c79d12e647c6",
+    "extensions/src/server/billing/creem/service.ts": "bda01a250916eca8b84e8d06770cb42244662958e3e173cf6e064e562887411e",
+    "extensions/src/server/billing/checkout-recovery.ts": "7390ee5a214dca410453eb698534704c1800cac85136068dcb57b522ecbaadfc"
+  },
+  "restored_exactly": true,
+  "restored_suite": {
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "packages/socket/src/api/tql-checkout-recovery.test.ts",
+      "--maxWorkers",
+      "1",
+      "--reporter=json",
+      "--outputFile",
+      "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/checkout-restored-final.json"
+    ],
+    "exit_code": 0,
+    "passed": 27,
+    "failed": 0,
+    "receipt": "checkout-restored-final.json"
+  }
+}

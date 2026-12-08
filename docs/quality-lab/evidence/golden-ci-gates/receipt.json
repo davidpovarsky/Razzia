@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-06T22:57:28.318987+00:00",
+  "ciRuntimeExecuted": false,
+  "rootCommit": "af3200d150bceb1d06794891f52d3440f0889dcd",
+  "originalGoldenSpecSha256": "1585cad3ecd5a5b1e767c0c4d1c897e296842bcdcc8f1cade4c7217f2c2809f1",
+  "actualGoldenReportReusedFromRoot": true,
+  "originalLedgerModified": false,
+  "genericDiscovery": {
+    "status": "FAIL",
+    "actual": 155,
+    "expected": 153,
+    "extraExistingCases": [
+      "managed-client-native-preview.spec.ts",
+      "managed-client-preview.spec.ts"
+    ]
+  },
+  "goldenDiscovery": "PASS: exactly 1 Chromium case",
+  "releaseRequiredJobMutation": {
+    "killed": true,
+    "originalBytesRestored": true,
+    "restoredSha256": "b443502a1f28c680653b6636349b386b639b7a0d4eeec51ae4c652717595e78a"
+  }
+}

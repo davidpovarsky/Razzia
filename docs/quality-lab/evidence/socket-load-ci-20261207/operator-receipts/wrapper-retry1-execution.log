@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "candidate": "f61dabd43c3c083e7ce0294d01beae80c6887ebe",
+  "startedAt": "2026-12-07T00:59:41.675763+00:00",
+  "status": "PASS",
+  "productionAcceptance": false,
+  "sourceSha256": {
+    "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+    "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+    "packages/socket/src/services/game/round-manager.ts": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b",
+    "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+    "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+    "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+  },
+  "harnessSha256": "d52bd448a1834e7172e34b4e7dee4ca6f7c47e20d1a64d923d4c2148db348ca0",
+  "probes": [
+    {
+      "status": "PASS",
+      "scope": "Original protocol functionality only; no latency SLA, purchased capacity, rendered browser or provider acceptance",
+      "candidate": "f61dabd43c3c083e7ce0294d01beae80c6887ebe",
+      "participants": 20,
+      "rooms": 2,
+      "acceptedAnswers": 40,
+      "refusedDuplicates": 40,
+      "reconnects": 2,
+      "exactDurableLedgers": 2,
+      "latencyThreshold": null,
+      "latencyBudgetStatus": "NOT_DEFINED_BY_ORIGINAL_TQL11",
+      "phaseMetricScope": "One-second intervals labelled at interval end can straddle transitions; absent short phases have no interval sample.",
+      "phaseMetrics": {
+        "startup": {
+          "samples": 1,
+          "observedCpuMs": 2777.64,
+          "observedIntervalMs": 1768.694788,
+          "observedMaxEventLoopDelayMs": 0
+        },
+        "join-ramp": {
+          "samples": 1,
+          "observedCpuMs": 444.334,
+          "observedIntervalMs": 1002.8624480000001,
+          "observedMaxEventLoopDelayMs": 91.750399
+        },
+        "start-rooms": {
+          "samples": 10,
+          "observedCpuMs": 401.337,
+          "observedIntervalMs": 10001.065125,
+          "observedMaxEventLoopDelayMs": 46.071807
+        },
+        "answer-burst-1": {
+          "samples": 1,
+          "observedCpuMs": 45.975,
+          "observedIntervalMs": 999.7418770000004,
+          "observedMaxEventLoopDelayMs": 13.926399
+        },
+        "advance-second-question": {
+          "samples": 4,
+          "observedCpuMs": 112.442,
+          "observedIntervalMs": 4002.874788000001,
+          "observedMaxEventLoopDelayMs": 18.710527
+        },
+        "answer-burst-2": {
+          "samples": 1,
+          "observedCpuMs": 46.671,
+          "observedIntervalMs": 1000.5634559999999,
+          "observedMaxEventLoopDelayMs": 16.261119
+        },
+        "finish-and-persist": {
+          "samples": 1,
+          "observedCpuMs": 38.063,
+          "observedIntervalMs": 999.4207179999976,
+          "observedMaxEventLoopDelayMs": 25.477119
+        }
+      },
+      "joinMs": {
+        "count": 20,
+        "p50": 176.00908600000002,
+        "p95": 227.0690929999996,
+        "p99": 228.6464729999998,
+        "max": 228.6464729999998
+      },
+      "answerRounds": [
+        {
+          "round": 1,
+          "accepted": 20,
+          "duplicateRejections": 20,
+          "ackIncludingDuplicateMs": {
+            "count": 20,
+            "p50": 21.351330000001326,
+            "p95": 21.94539199999963,
+            "p99": 24.1824689999994,
+            "max": 24.1824689999994
+          },
+          "burstAndResultFanoutMs": 1038.250817
+        },
+        {
+          "round": 2,
+          "accepted": 20,
+          "duplicateRejections": 20,
+          "ackIncludingDuplicateMs": {
+            "count": 20,
+            "p50": 22.387559999999212,
+            "p95": 23.13332100000116,
+            "p99": 23.394491999999445,
+            "max": 23.394491999999445
+          },
+          "burstAndResultFanoutMs": 1036.260677000002
+        }
+      ],
+      "httpHealthLatencyMs": {
+        "count": 70,
+        "p50": 2.02074999999968,
+        "p95": 4.855052000002615,
+        "p99": 37.850774999999885,
+        "max": 37.850774999999885
+      },
+      "hostBefore": {
+        "loadavg": [
+          0.88,
+          3.3,
+          5.89
+        ],
+        "availableParallelism": 4,
+        "availableMemoryBytes": 9368875008
+      },
+      "hostAfter": {
+        "loadavg": [
+          0.81,
+          3.13,
+          5.78
+        ],
+        "availableMemoryBytes": 9183764480
+      }
+    },
+    {
+      "status": "PASS",
+      "scope": "Original protocol functionality only; no latency SLA, purchased capacity, rendered browser or provider acceptance",
+      "candidate": "f61dabd43c3c083e7ce0294d01beae80c6887ebe",
+      "participants": 250,
+      "rooms": 2,
+      "acceptedAnswers": 500,
+      "refusedDuplicates": 500,
+      "reconnects": 25,
+      "exactDurableLedgers": 2,
+      "latencyThreshold": null,
+      "latencyBudgetStatus": "NOT_DEFINED_BY_ORIGINAL_TQL11",
+      "phaseMetricScope": "One-second intervals labelled at interval end can straddle transitions; absent short phases have no interval sample.",
+      "phaseMetrics": {
+        "startup": {
+          "samples": 1,
+          "observedCpuMs": 2776.981,
+          "observedIntervalMs": 1801.622995,
+          "observedMaxEventLoopDelayMs": 0
+        },
+        "join-ramp": {
+          "samples": 7,
+          "observedCpuMs": 4684.346,
+          "observedIntervalMs": 7098.003283,
+          "observedMaxEventLoopDelayMs": 95.027199
+        },
+        "start-rooms": {
+          "samples": 10,
+          "observedCpuMs": 718.437,
+          "observedIntervalMs": 10000.917544,
+          "observedMaxEventLoopDelayMs": 46.727167
+        },
+        "answer-burst-1": {
+          "samples": 2,
+          "observedCpuMs": 1149.53,
+          "observedIntervalMs": 2837.814136000001,
+          "observedMaxEventLoopDelayMs": 973.078527
+        },
+        "advance-second-question": {
+          "samples": 4,
+          "observedCpuMs": 815.801,
+          "observedIntervalMs": 4000.8724729999994,
+          "observedMaxEventLoopDelayMs": 71.499775
+        },
+        "answer-burst-2": {
+          "samples": 2,
+          "observedCpuMs": 864.635,
+          "observedIntervalMs": 2408.101651000001,
+          "observedMaxEventLoopDelayMs": 496.238591
+        },
+        "finish-and-persist": {
+          "samples": 1,
+          "observedCpuMs": 219.152,
+          "observedIntervalMs": 1024.9324629999974,
+          "observedMaxEventLoopDelayMs": 129.499135
+        }
+      },
+      "joinMs": {
+        "count": 250,
+        "p50": 200.7796899999994,
+        "p95": 317.5800650000001,
+        "p99": 365.32556300000033,
+        "max": 380.90711099999953
+      },
+      "answerRounds": [
+        {
+          "round": 1,
+          "accepted": 250,
+          "duplicateRejections": 250,
+          "ackIncludingDuplicateMs": {
+            "count": 250,
+            "p50": 1022.2669620000015,
+            "p95": 1052.5181550000016,
+            "p99": 1071.6818089999979,
+            "max": 1072.1478860000025
+          },
+          "burstAndResultFanoutMs": 2084.586103999998
+        },
+        {
+          "round": 2,
+          "accepted": 250,
+          "duplicateRejections": 250,
+          "ackIncludingDuplicateMs": {
+            "count": 250,
+            "p50": 522.8568010000017,
+            "p95": 763.5221420000016,
+            "p99": 764.2209629999998,
+            "max": 768.2640950000023
+          },
+          "burstAndResultFanoutMs": 1849.1593040000007
+        }
+      ],
+      "httpHealthLatencyMs": {
+        "count": 100,
+        "p50": 1.855106999999407,
+        "p95": 50.12628399999994,
+        "p99": 625.1241250000021,
+        "max": 1029.2830379999978
+      },
+      "hostBefore": {
+        "loadavg": [
+          0.83,
+          3.1,
+          5.76
+        ],
+        "availableParallelism": 4,
+        "availableMemoryBytes": 9196527616
+      },
+      "hostAfter": {
+        "loadavg": [
+          2.01,
+          3.17,
+          5.71
+        ],
+        "availableMemoryBytes": 9018568704
+      }
+    }
+  ],
+  "negativeControl": {
+    "status": "DETECTED",
+    "fault": "Original estimation maximum score increased by1",
+    "actualWrongScore": 501,
+    "independentExpectedScore": 500,
+    "phase": "answer-burst-1"
+  },
+  "scope": "Functional20/250 original protocol acceptance and real20 score-fault detection only",
+  "remainingGaps": [
+    "50/100-seat probes",
+    "five simultaneous rooms",
+    "long soak",
+    "approved numeric latency budget",
+    "rendered browser load",
+    "purchased licence capacity",
+    "authentic PSP and physical PSTN"
+  ],
+  "finishedAt": "2026-12-07T01:00:50.406357+00:00"
+}

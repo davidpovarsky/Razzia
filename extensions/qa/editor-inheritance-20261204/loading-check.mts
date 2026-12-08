@@ -48,8 +48,9 @@ page.on("console", (message) => {
   if (
     message.type() === "error" &&
     !message.text().startsWith("Failed to load resource")
-  )
+  ) {
     errors.push(message.text())
+  }
 })
 let release = () => {}
 const gate = new Promise<void>((resolve) => {
@@ -73,6 +74,7 @@ await page.route(/\/application-preview-stage\.tsx(?:\?|$)/u, async (route) => {
   await gate
   await route.continue().catch(() => {})
 })
+
 try {
   const login = await page.request.post("/api/accounts/login", {
     data: { email: "package-author@example.invalid", password },
@@ -148,8 +150,11 @@ try {
     "Valid selected theme must not flash generic legacy stage",
   )
   assert.equal(state.nativeNodes, 0)
-  if (locale === "he")
+
+  if (locale === "he") {
     assert(/[\u0590-\u05ff]/u.test(state.loading), "Hebrew loading status")
+  }
+
   assert.deepEqual(after, { loading: 0, fallback: 0, native: "family-mixup" })
   assert.deepEqual(errors, [])
 } catch (error) {
@@ -159,6 +164,7 @@ try {
   release()
   await browser.close()
 }
+
 const receipt = {
   at: new Date().toISOString(),
   status: failure ? "failed" : "passed",
@@ -178,4 +184,7 @@ const receipt = {
 }
 await writeFile(resolve(out, "receipt.json"), JSON.stringify(receipt, null, 2))
 console.log(JSON.stringify(receipt))
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

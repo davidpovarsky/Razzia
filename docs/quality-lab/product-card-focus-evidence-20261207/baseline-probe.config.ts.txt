@@ -1,0 +1,9 @@
+import { defineConfig } from "@playwright/test"
+import base from "./playwright.ui-fidelity.config"
+export default defineConfig({
+  ...base,
+  testMatch: ["product-card-focus-repro.spec.ts"],
+  outputDir: "test-results/product-card-focus-repro",
+  reporter: [["list"], ["json", { outputFile: "test-results/product-card-focus-repro-report.json" }]],
+  projects: base.projects?.filter(project => project.name === "chromium"),
+})

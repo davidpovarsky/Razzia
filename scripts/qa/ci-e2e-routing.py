@@ -9,7 +9,13 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.parse import urlparse
+
+# Discovery and result checks must not create untracked first-party inputs.
+sys.dont_write_bytecode = True
+
+from quality_lab import verify_artifact
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +28,28 @@ def identity(case):
     return case["file"], case["title"]
 
 
+def validate_reviewed_identities(ledger, actual, root=ROOT):
+    baseline_ref = ledger["originalCaseBaseline"]
+    verify_artifact(baseline_ref, root)
+    baseline = json.loads((root / baseline_ref["path"]).read_text())
+    assert baseline["schemaVersion"] == 1
+    assert re.fullmatch(r"[0-9a-f]{40}", baseline["sourceCommit"])
+    expected = [identity(case) for case in baseline["cases"]]
+    assert len(expected) == len(set(expected)) == 153
+    migrated = set()
+    for migration in ledger.get("identityMigrations", []):
+        before = (migration["file"], migration["previousTitle"])
+        after = (migration["file"], migration["currentTitle"])
+        assert before in expected and before not in migrated
+        assert after not in expected and before != after
+        assert migration["reason"].strip() and migration["approvedAt"].strip()
+        assert re.fullmatch(r"https://app\.asana\.com/0/[0-9]+/[0-9]+", migration["requirementReference"])
+        verify_artifact(migration["authorityArtifact"], root)
+        expected[expected.index(before)] = after
+        migrated.add(before)
+    require_exact_identities(actual, expected)
+
+
 def read_ledger():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     assert ledger["schemaVersion"] == 1
@@ -29,6 +57,7 @@ def read_ledger():
     old += [case for lane in ledger["operatorLanes"] for case in lane["cases"]]
     identities = [(case["file"], case["title"]) for case in old]
     assert len(identities) == len(set(identities)) == 153
+    validate_reviewed_identities(ledger, identities)
     assert len({case["file"] for case in old}) == 46
     assert sum(len(lane["cases"]) for lane in ledger["operatorLanes"]) == 8
     normal = ledger["normalSpeedAcceptance"]

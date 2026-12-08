@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T19:15:49.359194+00:00",
+  "observedAt": "2026-12-07T19:14:12.803572+00:00",
+  "branch": "integration/tadazz-next-20261206",
+  "method": "GET",
+  "requiredCount": 28,
+  "checks": [
+    {
+      "context": "E2E / answers-only-normal",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / billing",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / branch-sync",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / cleanup",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / next-native",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / ordinary",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / p0-media-tzila",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / tadazz-show",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E / ui-fidelity",
+      "app_id": 15368
+    },
+    {
+      "context": "E2E identity ledger (153 reviewed cases)",
+      "app_id": 15368
+    },
+    {
+      "context": "Lint & Format",
+      "app_id": 15368
+    },
+    {
+      "context": "Managed client previews",
+      "app_id": 15368
+    },
+    {
+      "context": "Operator E2E / 8 required original cases",
+      "app_id": 15368
+    },
+    {
+      "context": "Operator package / package-runtime",
+      "app_id": 15368
+    },
+    {
+      "context": "Operator package / package-sequence",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab TypeScript projects",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab concurrent rooms / 100",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab concurrent rooms / 20",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab concurrent rooms / 250",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab concurrent rooms / 50",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab golden journey",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab infrastructure",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab original Socket.IO protocol",
+      "app_id": 15368
+    },
+    {
+      "context": "Tests",
+      "app_id": 15368
+    },
+    {
+      "context": "platform-contract",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab production-major runtime / Node 24.22.1 x64",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab native account session / 4 browser controls",
+      "app_id": 15368
+    },
+    {
+      "context": "Quality Lab public previews / 11 original sources in 2 browsers",
+      "app_id": 15368
+    }
+  ],
+  "strict": true,
+  "enforceAdmins": true,
+  "allowForcePushes": false,
+  "allowDeletions": false,
+  "old27Preserved": true,
+  "rawReadbackSha256": "fd6ec55c6272f15520d7ea9eb39c4556559634601fa0fd0adf6bd845829ca066",
+  "documentationBefore": {
+    "jsonSha256": "4802fd3a7219c1d6e3d882a3dad1cb8f389ff44cb9e5ea88f14388e0e1fcb5ee",
+    "markdownSha256": "2eb91a287cd42de7b63ded317fb697f0d3845a4523a28022ec4f96be983a2dbf",
+    "count": 27
+  },
+  "documentationAfter": {
+    "jsonSha256": "5e4bf567faa4f5e98e0c1b015c6f8a9890c6b0e649c9de626aab4b9ae333f912",
+    "markdownSha256": "65922a273f5dacee3f7a1c3dba6fbaf64e13f7ce69713595d0386e1d48438927",
+    "count": 28
+  },
+  "remotePolicyMutated": false,
+  "productionChanged": false,
+  "exclusiveMergeEnforcementExperiment": "UNPROVEN",
+  "qualifiesCurrentCandidate": false,
+  "preparationError": "First local JavaScript template rejected before any remote tool call; no file mutation occurred."
+}

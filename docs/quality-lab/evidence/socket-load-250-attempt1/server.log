@@ -1,0 +1,597 @@
+Game cleanup task started
+Isolated site QA server ready
+New game created: 212692 subject: SYNTHETIC TQL load room 0
+Game 01a24d81-6166-762c-bf01-313425114388 added. Total games: 1
+Game 01a24d81-6166-762c-bf01-313425114388 marked as empty. Total empty games: 1
+A user connected: socketId: KHOD_4pRo7qT0IjgAAAA, clientId: 01a24d81-60e1-7207-8c34-a31a3d606431
+Game 01a24d81-6166-762c-bf01-313425114388 reactivated. Remaining empty games: 0
+Manager reconnected to game 212692
+New game created: 559822 subject: SYNTHETIC TQL load room 1
+Game 01a24d81-61c6-71ea-a8f7-3a02c1f8972b added. Total games: 2
+Game 01a24d81-61c6-71ea-a8f7-3a02c1f8972b marked as empty. Total empty games: 1
+A user connected: socketId: Jwx3AriqtBqxXsLPAAAB, clientId: 01a24d81-61a9-72a9-8f3a-b298530be2b0
+Game 01a24d81-61c6-71ea-a8f7-3a02c1f8972b reactivated. Remaining empty games: 0
+Manager reconnected to game 559822
+A user connected: socketId: hjLe9FGB0XhpU4_DAAAC, clientId: 01a24d81-61ed-72ee-9108-8bcde395c7d4
+A user connected: socketId: PEwVNCKouGsjd3cFAAAD, clientId: 01a24d81-61f1-7433-a135-e2700855ed18
+A user connected: socketId: Hl2UWcMWgZiytlZRAAAE, clientId: 01a24d81-61f2-76bf-aea3-d712a7d75b8d
+A user connected: socketId: qc0POIFHy_jQ64jTAAAF, clientId: 01a24d81-61f4-7378-b194-1b60f3a19447
+A user connected: socketId: 9TRXBhuoD4qJ1L9GAAAG, clientId: 01a24d81-6210-740a-aba6-487e1a7a3fe1
+A user connected: socketId: iFYJdd6XNPR0rwQoAAAH, clientId: 01a24d81-6212-759a-adbc-0c59f295811a
+A user connected: socketId: HNpmOg5jfzRWFVlPAAAI, clientId: 01a24d81-6221-770b-a3a5-03a83f5190e5
+A user connected: socketId: zdmVilQDRvHiLvDXAAAJ, clientId: 01a24d81-622f-76b6-9c68-a26ff2e7d85a
+A user connected: socketId: 2FjK8F2BpN09Eu1_AAAK, clientId: 01a24d81-61ea-77fd-bf61-ab413ce9eee8
+A user connected: socketId: T4IXO4aRiOr1jFQoAAAL, clientId: 01a24d81-624b-7471-84d8-e686cec75458
+A user connected: socketId: MPEo0WB2BIQ8p5IhAAAM, clientId: 01a24d81-62fc-7358-9c80-d0cd5ee045fc
+A user connected: socketId: VFdV1Xzhc_wOeD02AAAN, clientId: 01a24d81-62fd-77f3-89d1-ddb53a46f43c
+A user connected: socketId: cvjii7f0AEEU7bogAAAO, clientId: 01a24d81-62ff-70e6-990f-d311ec0b6d28
+A user connected: socketId: PPOmZQMhjRbo8TBiAAAP, clientId: 01a24d81-6300-731d-a4bf-aea0d858fab2
+A user connected: socketId: -NowTms2TjaI5-CpAAAQ, clientId: 01a24d81-6301-7715-86d8-3aca9f049902
+A user connected: socketId: 7kJSoFSD3PM-GYiZAAAR, clientId: 01a24d81-6302-7521-a42b-1db1a0dcebdf
+A user connected: socketId: P5mv54wo1qs3hL0pAAAS, clientId: 01a24d81-6303-7522-9b74-a73df3f5b3df
+A user connected: socketId: e8Tog5EXS08hVyWCAAAT, clientId: 01a24d81-6304-759b-9b95-94c13aecd346
+A user connected: socketId: u_d6N3PuEFZRzo_IAAAU, clientId: 01a24d81-6306-7583-a919-29fa6b73fa9c
+A user connected: socketId: Ki8DrCuWndcFnoT5AAAV, clientId: 01a24d81-632d-728e-a506-87d701941e06
+A user connected: socketId: ug2w9O440swDnUlHAAAW, clientId: 01a24d81-63f4-721b-b921-864531433a97
+A user connected: socketId: 9sAfuLq430k04nBwAAAX, clientId: 01a24d81-63f6-7016-916f-fb431aaf1742
+A user connected: socketId: PqX1T7bA8RuwIHegAAAY, clientId: 01a24d81-63f7-7093-9d59-1a156f9c8232
+A user connected: socketId: bo2wssC3WroHdpcdAAAZ, clientId: 01a24d81-63f8-73c1-af51-2b32ce1e512a
+A user connected: socketId: dJlzYS5gSxdqYaZHAAAa, clientId: 01a24d81-63f9-7067-89a0-66473d81a899
+A user connected: socketId: sKWY-XvCzQdrc7n3AAAb, clientId: 01a24d81-63fa-7774-a9b3-10df2a9d5a82
+A user connected: socketId: HupSD18xCFriyvB1AAAc, clientId: 01a24d81-63fb-71da-a868-4243785ed4b4
+A user connected: socketId: VBlpCzAMPgQFHxHmAAAd, clientId: 01a24d81-63fb-71da-a868-444d6dc95a5a
+A user connected: socketId: u5XwJdTCkgShfnSxAAAe, clientId: 01a24d81-641a-76d6-87e8-c37031b64587
+A user connected: socketId: oJ5gsjCvHMEWjCetAAAf, clientId: 01a24d81-641b-7717-aec4-ae3643f60c91
+A user connected: socketId: ffEXSH5D2lTtIaaRAAAg, clientId: 01a24d81-64d5-70e3-a0ea-d559ae035ad3
+A user connected: socketId: OmrnfNinlfhRaAZMAAAh, clientId: 01a24d81-64d7-765e-a4cd-2d6239423773
+A user connected: socketId: 4sSVL1qZZBx9QKv4AAAi, clientId: 01a24d81-64d8-7287-95cc-68be3db58dac
+A user connected: socketId: uw_irzV9WpEGC7tGAAAj, clientId: 01a24d81-64da-726f-a445-85326d14ea57
+A user connected: socketId: QX-RtVc5LCAv7hDRAAAk, clientId: 01a24d81-64db-718b-bd41-995d1d6a85af
+A user connected: socketId: YEX0g0rAVjz6A5IUAAAl, clientId: 01a24d81-64ed-7204-912e-b423bddd8c07
+A user connected: socketId: seFFpmijcB_otmm5AAAm, clientId: 01a24d81-64ef-74c9-9490-e8bb312b215c
+A user connected: socketId: N_5GycW5wnxXUdq1AAAn, clientId: 01a24d81-64f0-7710-8b94-0d022a72345b
+A user connected: socketId: QHsJWVyT1kralkyyAAAo, clientId: 01a24d81-64f1-72b1-8b85-1e7b30757e5b
+A user connected: socketId: Oorr-xGB4xLrZ_0dAAAp, clientId: 01a24d81-64f2-720d-b389-d15d142c0417
+A user connected: socketId: XlnhhAgJUfpvN2hVAAAq, clientId: 01a24d81-65d0-715b-b501-af03f1133cbd
+A user connected: socketId: P30sQYUmJg4Rpm24AAAr, clientId: 01a24d81-65d2-7787-afe2-d7b4bb258769
+A user connected: socketId: Bu2WA1yJVVjgkrMOAAAs, clientId: 01a24d81-65d3-72f0-89f9-3af970e0746d
+A user connected: socketId: l41GESs1MHxOuiJ2AAAt, clientId: 01a24d81-65d5-72bb-a823-66cdb3bed6e5
+A user connected: socketId: 55c-3IlxZAT2kKfnAAAu, clientId: 01a24d81-65d6-7528-a8d1-e27a96922b5e
+A user connected: socketId: cQuNYujNpRLn3TbgAAAv, clientId: 01a24d81-65d7-70f4-a476-2c87c1f79a2b
+A user connected: socketId: ik2g_wf3GaVUx2IcAAAw, clientId: 01a24d81-65d8-7667-ae5a-29e71c1b3592
+A user connected: socketId: e7tDVnCKfFbEVpRbAAAx, clientId: 01a24d81-65d9-764d-8ae7-2400b6846e40
+A user connected: socketId: cr7gl42E8kMF1xZCAAAy, clientId: 01a24d81-65da-7462-be07-9b7d406524f8
+A user connected: socketId: iJBmc6IZz-luP-y9AAAz, clientId: 01a24d81-65db-700b-86e3-a50f3fa36f98
+A user connected: socketId: 4XW9DAvY-4NRqZDKAAA0, clientId: 01a24d81-66c0-764c-84e9-ee5a2547b395
+A user connected: socketId: KQna22pWfRT5N0FFAAA1, clientId: 01a24d81-66c1-726d-8142-5dd6650c428e
+A user connected: socketId: JB1yg7y_Qwe4WEXnAAA2, clientId: 01a24d81-66c3-7795-965e-632751b80272
+A user connected: socketId: N0cLRt0n0ajpAlvpAAA3, clientId: 01a24d81-66c3-7795-965e-6463a0c9631d
+A user connected: socketId: ffoBYjbxOWWHeE3YAAA4, clientId: 01a24d81-66c4-756a-80db-bc429fd6f409
+A user connected: socketId: H6Z2QILqd3dQmQ8-AAA5, clientId: 01a24d81-66c5-72cc-9ddb-06b42ce4a319
+A user connected: socketId: zkSV5lxdcenh7cWpAAA6, clientId: 01a24d81-66c6-77b2-ac30-0251229ebf06
+A user connected: socketId: 23r-ZMHCNQXw5GmkAAA7, clientId: 01a24d81-66c6-77b2-ac30-0626e006a32c
+A user connected: socketId: 3bg6aY3MZPmJgKuvAAA8, clientId: 01a24d81-66ea-7025-9653-bb24280d9843
+A user connected: socketId: mqTSEV_fyxW8nRmvAAA9, clientId: 01a24d81-66eb-70c2-bf81-f978a4441342
+A user connected: socketId: hJMbQ0L_HYzB5APXAAA-, clientId: 01a24d81-67e9-7616-92f7-b49f8c4f0f17
+A user connected: socketId: of6uo-IlkcYqDqp8AAA_, clientId: 01a24d81-67ea-7777-a445-29727327d874
+A user connected: socketId: wMQInme0cgyoWP0wAABA, clientId: 01a24d81-67eb-744f-885e-e000931dfa84
+A user connected: socketId: EXT-cwz8lS7sJLy_AABB, clientId: 01a24d81-67ed-7711-a1d1-d0dc478156ff
+A user connected: socketId: h8Ee__M7m0P5tH92AABC, clientId: 01a24d81-67ed-7711-a1d1-d4e0489fa129
+A user connected: socketId: bp2jkJxpdp4QSB2IAABD, clientId: 01a24d81-67ee-73e1-8331-e1da0353f8a8
+A user connected: socketId: lJqw3tyftIjfB_0MAABE, clientId: 01a24d81-67ef-751d-afe6-6323f00a1fb2
+A user connected: socketId: P0cmfRTLQDYjfW7KAABF, clientId: 01a24d81-67f0-7006-9d76-5fb2eda08c46
+A user connected: socketId: m5XDiV6Cz285rARVAABG, clientId: 01a24d81-67f1-75dc-ba2f-5b7a81ea2103
+A user connected: socketId: qpJd58lG5l7gfwPAAABH, clientId: 01a24d81-67f2-76a9-a074-86781c6e0dc5
+A user connected: socketId: zMNCIfnbjf_KEP2oAABI, clientId: 01a24d81-68e0-73ee-9f76-a5ed9abbaad7
+A user connected: socketId: UzPVQudRE0oBKFtWAABJ, clientId: 01a24d81-68e2-77b7-8933-55c333bd9ed8
+A user connected: socketId: BYc54ClNJN1q5V5KAABK, clientId: 01a24d81-68e3-7352-aa4f-ada38a969296
+A user connected: socketId: SHdsgzmesM6ZTOliAABL, clientId: 01a24d81-68e5-7216-84a6-1196b69573db
+A user connected: socketId: kHmeyF6meUxnZX2OAABM, clientId: 01a24d81-68e6-7325-bf49-277379f9abeb
+A user connected: socketId: lZWqwyOtE9oo7FW1AABN, clientId: 01a24d81-68e7-702f-8b2f-c408f4624b62
+A user connected: socketId: 3pf1uYu-i1_W5cc0AABO, clientId: 01a24d81-68e8-72db-b29e-c02b742797c2
+A user connected: socketId: 8wSGUFE9K8qUh0erAABP, clientId: 01a24d81-68e9-7200-b024-c263c1502f7f
+A user connected: socketId: aC_RCRs913F3TPdNAABQ, clientId: 01a24d81-68ea-7514-88cc-a1a7004ad34e
+A user connected: socketId: a8sBSnhMOLycQ9XHAABR, clientId: 01a24d81-68ea-7514-88cc-a63e4da0ee6f
+A user connected: socketId: 8qrJFZveYXOR86jCAABS, clientId: 01a24d81-69f5-7153-a692-c7e861634c49
+A user connected: socketId: DF_1eJP8XhVEZTZXAABT, clientId: 01a24d81-69f7-7553-ac10-5557a4fea865
+A user connected: socketId: 9hnIdFLGEB9gZxTIAABU, clientId: 01a24d81-69f8-7242-84a5-5c237d103145
+A user connected: socketId: TkLYMGuvI2nDccBAAABV, clientId: 01a24d81-69f9-75df-9798-13162f5eaf71
+A user connected: socketId: bftPAhRaxxTtCSU5AABW, clientId: 01a24d81-69fa-77ba-94e4-0a28f07b024a
+A user connected: socketId: eGNlCQ0Af-Npa4UhAABX, clientId: 01a24d81-69fa-77ba-94e4-0df182296b94
+A user connected: socketId: 69S2YT1QFl-aB3rEAABY, clientId: 01a24d81-69fb-73c7-a7cf-13f5ef79db25
+A user connected: socketId: RtgPiajiZf7p3zVhAABZ, clientId: 01a24d81-69fc-7295-a94c-22b28ae4e45e
+A user connected: socketId: nejcbWVBMsPMpw0qAABa, clientId: 01a24d81-69fd-752a-a820-2b7230b72989
+A user connected: socketId: tPju4Dv8_onzey_IAABb, clientId: 01a24d81-69fe-72b5-9453-5a6fdc8def5f
+A user connected: socketId: hRMhOEk4ZM5nLczSAABc, clientId: 01a24d81-6b0e-7198-be77-941e131d42df
+A user connected: socketId: 4J7b6kpo4aDxVTTVAABd, clientId: 01a24d81-6b10-71d0-893e-b089e8f2f05d
+A user connected: socketId: XZKBRUDJmVdP6NKnAABe, clientId: 01a24d81-6b11-7211-a835-f81451a00770
+A user connected: socketId: KikzUbLaD9eglgpBAABf, clientId: 01a24d81-6b13-743b-b33a-056a3d9fcdee
+A user connected: socketId: XIuXg2lDd1k9Wo65AABg, clientId: 01a24d81-6b12-70eb-b1c2-5a3471a750b0
+A user connected: socketId: 6cMkmJztNobWADirAABh, clientId: 01a24d81-6b13-743b-b33a-092819db87c8
+A user connected: socketId: SSZpigK1luSzvs7kAABi, clientId: 01a24d81-6b14-779c-8c78-a526e70cc253
+A user connected: socketId: CBWrZ_VkG9uQrESVAABj, clientId: 01a24d81-6b15-738c-8daf-24eca3f29c4c
+A user connected: socketId: VFbx3dFk8cBvSxOSAABk, clientId: 01a24d81-6b16-76f2-89f1-4085aa2c847d
+A user connected: socketId: y3BceqW2Hdext_OsAABl, clientId: 01a24d81-6b16-76f2-89f1-46b156f7b349
+A user connected: socketId: QCwNLizF42KcasQFAABm, clientId: 01a24d81-6c37-7760-81bd-420f803556e7
+A user connected: socketId: WaIqmK_AoWdFu8QPAABn, clientId: 01a24d81-6c39-7189-b527-88132a7c81fa
+A user connected: socketId: sHqBApZBpt6ELxWSAABo, clientId: 01a24d81-6c3a-723d-b4c2-f6032d9968eb
+A user connected: socketId: CrTQ5e3rVrYDnMNJAABp, clientId: 01a24d81-6c3b-719c-9647-7741a8438252
+A user connected: socketId: CiY_FKzQJho0zcmlAABq, clientId: 01a24d81-6c3c-76a6-9cba-ae8af7daecb4
+A user connected: socketId: yDH6umAxystXkAV4AABr, clientId: 01a24d81-6c3d-7346-b8c2-47909792f4e6
+A user connected: socketId: TuwvUb94Uz_tXXlvAABs, clientId: 01a24d81-6c3d-7346-b8c2-4944c289edb4
+A user connected: socketId: -0cjUj7bpZXggSj-AABt, clientId: 01a24d81-6c3e-7631-8b83-d30243e6ec4c
+A user connected: socketId: loMow5498oFmbVUcAABu, clientId: 01a24d81-6c3f-72a6-b513-af9ee7f82c84
+A user connected: socketId: b09DlNhOd9sTDVwBAABv, clientId: 01a24d81-6c3f-72a6-b513-b1d5a28a0be6
+A user connected: socketId: uNkHbcbj3rs7AwXVAABw, clientId: 01a24d81-6d50-7614-9670-ced0e0c6e336
+A user connected: socketId: wAdQ3AyW_f_n0js_AABx, clientId: 01a24d81-6d52-7270-bb17-a29f32c009a6
+A user connected: socketId: 2WAILadEC4uLCZ8LAABy, clientId: 01a24d81-6d53-76f3-b062-cd330c5f137b
+A user connected: socketId: e0YFP9y57WyrS0DNAABz, clientId: 01a24d81-6d53-76f3-b062-d2723482ab4b
+A user connected: socketId: 7c32yEqNJjuvD3hJAAB0, clientId: 01a24d81-6d54-70a2-af62-93698104391d
+A user connected: socketId: CEVQO0hOCEr-DvN6AAB1, clientId: 01a24d81-6d55-76ad-a398-63f93aad1f1b
+A user connected: socketId: HCWItKRCNx9jJsqKAAB2, clientId: 01a24d81-6d55-76ad-a398-65fa3bf28f8d
+A user connected: socketId: 4J-68Wn9QonvHIwfAAB3, clientId: 01a24d81-6d56-71d7-98d4-5a9844449fb2
+A user connected: socketId: S6E4cLKNd4N6BtJDAAB4, clientId: 01a24d81-6d57-7487-9a98-25bd0579ec02
+A user connected: socketId: NIvUprd87mhsViKaAAB5, clientId: 01a24d81-6d58-7556-a131-9e165b1fced6
+A user connected: socketId: Wtc5rtcxIC0sIE93AAB6, clientId: 01a24d81-6e6a-7609-8f7d-d9179bd04bbd
+A user connected: socketId: YjNPfXxrW45J2Wu0AAB7, clientId: 01a24d81-6e6b-7238-ae9f-f390a3eec85b
+A user connected: socketId: pMnZ9XtofD70HMV0AAB8, clientId: 01a24d81-6e6c-7521-a229-f023248aff1e
+A user connected: socketId: znr2DNX1OhVenikfAAB9, clientId: 01a24d81-6e6d-7779-8704-399860089b17
+A user connected: socketId: -RuYKm2cNkpVEOGLAAB-, clientId: 01a24d81-6e6f-7448-986d-04597944db62
+A user connected: socketId: dlIqtBPFi8iLCc-jAAB_, clientId: 01a24d81-6e70-72d1-8fa0-43358c73743b
+A user connected: socketId: 40Bg1xiGoif5ezmdAACA, clientId: 01a24d81-6e71-720b-9a26-2aa67d41d545
+A user connected: socketId: C8pr6n0YBkWar0qvAACB, clientId: 01a24d81-6e71-720b-9a26-2cb662c5c06e
+A user connected: socketId: N0FpdudSen0p5QJmAACC, clientId: 01a24d81-6e72-7733-8826-d1679acd6dee
+A user connected: socketId: AYYjEKB4Rkbxay3KAACD, clientId: 01a24d81-6e6d-7779-8704-3466bea91535
+A user connected: socketId: erw2jOhYw6hjPeCpAACE, clientId: 01a24d81-6f7b-723b-892a-b600e5166d6b
+A user connected: socketId: eCm0PsSRPwHLmektAACF, clientId: 01a24d81-6f7d-7715-913d-f933e45e0a58
+A user connected: socketId: -UOyImCe_Xuk-p2FAACG, clientId: 01a24d81-6f7e-7451-bacb-443b906525b7
+A user connected: socketId: uZZIPxEdAuvn1dJVAACH, clientId: 01a24d81-6f7e-7451-bacb-497102dd3647
+A user connected: socketId: cxnDu-6A7jng3KGCAACI, clientId: 01a24d81-6f7f-72bd-b6d5-f96a6ad83f02
+A user connected: socketId: kvULf7q9OEyGwfRDAACJ, clientId: 01a24d81-6f80-726a-a732-8e4749fe2542
+A user connected: socketId: RhT_nGoRQXpP9NHaAACK, clientId: 01a24d81-6f81-711e-aaa3-a4442544ca7c
+A user connected: socketId: Eo--Jgn1zeWaChwsAACL, clientId: 01a24d81-6f81-711e-aaa3-ab7ef8fba412
+A user connected: socketId: 33l2GO8OnMfXvMiDAACM, clientId: 01a24d81-6f82-7780-accf-fe93bca63b05
+A user connected: socketId: 4huqbnNgQgRbIkhaAACN, clientId: 01a24d81-6fa3-72ed-b391-3ee2818ffda2
+A user connected: socketId: 6BBj4aiVoPHI73iSAACO, clientId: 01a24d81-709e-75ee-b667-d76d4acb2c30
+A user connected: socketId: L4-ZjPZZFDX1GRnjAACP, clientId: 01a24d81-709f-7176-9c51-989de730aef8
+A user connected: socketId: YKq4mt20IQHZ2dDFAACQ, clientId: 01a24d81-709f-7176-9c51-9d0484f16cea
+A user connected: socketId: Ge5r443z0_l2H8pBAACR, clientId: 01a24d81-70a0-70f1-9947-6c46f923deee
+A user connected: socketId: P3fMvFnYI6CLtMYwAACS, clientId: 01a24d81-70a1-7262-8b89-23b6fcce0f54
+A user connected: socketId: qt3HN9yxyKQtWGReAACT, clientId: 01a24d81-70a1-7262-8b89-255f17f607bb
+A user connected: socketId: EOZJYD_WLoCHk0EOAACU, clientId: 01a24d81-70a2-70a5-96f3-3801f5f11390
+A user connected: socketId: YAuyQ2kAv55klQMKAACV, clientId: 01a24d81-70a3-776d-8098-399186049413
+A user connected: socketId: TqI6DrKrjCQ1eUaBAACW, clientId: 01a24d81-70a3-776d-8098-3f44062c7624
+A user connected: socketId: 8u-CNpQtXP04C2apAACX, clientId: 01a24d81-70a4-74d9-99f1-f040aae77798
+A user connected: socketId: OO5HHavo0B4sysW9AACY, clientId: 01a24d81-71c9-72cf-a386-0b5007e5ade2
+A user connected: socketId: _uwsXXReyTex1gGjAACZ, clientId: 01a24d81-71ca-74ad-bad7-894a4d4e3ffb
+A user connected: socketId: KvLP8mcLfjY50VVxAACa, clientId: 01a24d81-71cb-7557-8302-ecb9b68ee227
+A user connected: socketId: 2f9pim2zo-vUFU-2AACb, clientId: 01a24d81-71cc-751e-a81c-342a526ef271
+A user connected: socketId: 0-6RLxE5sivF67UNAACc, clientId: 01a24d81-71cc-751e-a81c-3ae3686c2df1
+A user connected: socketId: hy10JaCh6SL_B2O1AACd, clientId: 01a24d81-71cd-766e-a049-a1f9143a43d0
+A user connected: socketId: J6qnPJ30hKMd8_8lAACe, clientId: 01a24d81-71cd-766e-a049-a7e1a743ff3b
+A user connected: socketId: Tr0CDtxBAXE_QJHnAACf, clientId: 01a24d81-71ce-76d1-b7bf-22c9769b230d
+A user connected: socketId: mjCUNLOv4f6MniU4AACg, clientId: 01a24d81-71cf-72b1-9161-20daa9dc5716
+A user connected: socketId: IcIfsJddFygD6HSTAACh, clientId: 01a24d81-71cf-72b1-9161-26790c387b52
+A user connected: socketId: oOEXk0KDnqnvyN5xAACi, clientId: 01a24d81-72d5-7290-a373-8fb43a33f3f2
+A user connected: socketId: e7DjSOkVv7gn43GjAACj, clientId: 01a24d81-72d7-7357-9760-a615b13c47ee
+A user connected: socketId: FM8SbpPMfg15_yPjAACk, clientId: 01a24d81-72d8-719c-b941-c89f59d65782
+A user connected: socketId: MdImekRmUsQmUU1GAACl, clientId: 01a24d81-72d9-763b-9698-3a9036491ad7
+A user connected: socketId: JdL5RdpOCLlJB81fAACm, clientId: 01a24d81-72da-77bc-8451-99c6439f37fa
+A user connected: socketId: dFbzy7EvMjxq2vusAACn, clientId: 01a24d81-72db-7051-97d1-a2f7b9dcf746
+A user connected: socketId: pjqCFjHEfdEPxMrmAACo, clientId: 01a24d81-72db-7051-97d1-a5685ad5f81a
+A user connected: socketId: FakPn8rayD2_PRRaAACp, clientId: 01a24d81-72dc-714c-a88b-1c5b2a4b78ec
+A user connected: socketId: yhf8qFstHm7s9BxCAACq, clientId: 01a24d81-72dd-75aa-9025-202b1bd46fb2
+A user connected: socketId: kfzyTK27Byh98L8KAACr, clientId: 01a24d81-72dd-75aa-9025-2450c0d52e6c
+A user connected: socketId: 6ab0f-SHjGXAdz5LAACs, clientId: 01a24d81-73df-735e-b1a7-cbc8ea31d226
+A user connected: socketId: 3sPKL6VtPLXU3UmqAACt, clientId: 01a24d81-73e0-7683-b35e-fe11bdd9832b
+A user connected: socketId: oJu6i8dr_noDmUJ6AACu, clientId: 01a24d81-73e1-7080-b879-45558024f4ba
+A user connected: socketId: QY8cmXTU5F8Ce_BcAACv, clientId: 01a24d81-73e2-7168-9392-cbb17fdf6422
+A user connected: socketId: uVqS2-N2Y0R321uEAACw, clientId: 01a24d81-73e2-7168-9392-ce64d40e5820
+A user connected: socketId: 8QauaTaA3G6YOCckAACx, clientId: 01a24d81-73e3-76be-9bcb-508c5cf074d7
+A user connected: socketId: OqV-0bQhW6kOrM9iAACy, clientId: 01a24d81-73e4-70d0-b3ec-7ce6aa489185
+A user connected: socketId: Tui8pv_tmgguOMu_AACz, clientId: 01a24d81-73e4-70d0-b3ec-804fb60b80fd
+A user connected: socketId: gcSphYCjBzM8UzTaAAC0, clientId: 01a24d81-73e5-704a-84f2-1614da18dd92
+A user connected: socketId: _9RxAg6drsVrCsnQAAC1, clientId: 01a24d81-73e6-707f-a052-b37710496c58
+A user connected: socketId: TLr9LE-onzFmPR53AAC2, clientId: 01a24d81-7518-70dd-a04c-e24a0dcfe71d
+A user connected: socketId: HK2_LD-P3T51cTKyAAC3, clientId: 01a24d81-751a-7073-9563-a2ceb27c2f7a
+A user connected: socketId: CZx1nLoKuJG1KE0qAAC4, clientId: 01a24d81-751a-7073-9563-a696e4cdbc3a
+A user connected: socketId: jYAnfi4riw84v-u0AAC5, clientId: 01a24d81-751b-74be-97e7-359e72df8c27
+A user connected: socketId: bpg_HMX5pjTgfIkeAAC6, clientId: 01a24d81-751c-734f-8fe2-554372d4fc41
+A user connected: socketId: tL93RxvzPJgMI3WRAAC7, clientId: 01a24d81-751c-734f-8fe2-58cfd2fd3a65
+A user connected: socketId: eLwpRKlWBGVAOu3aAAC8, clientId: 01a24d81-751d-76cf-bd87-8505d3f8eae1
+A user connected: socketId: p4OUnTsgNohsrtrFAAC9, clientId: 01a24d81-751d-76cf-bd87-896a1a47b0a4
+A user connected: socketId: XPp-Fkt3KJZV5BVOAAC-, clientId: 01a24d81-751e-723b-a840-956cfc5fb763
+A user connected: socketId: S6Ghtmy8SY56EhFlAAC_, clientId: 01a24d81-751f-70bf-957b-dc429c690c63
+A user connected: socketId: a-eezWOzdK3Z1zsgAADA, clientId: 01a24d81-765b-7518-8936-bf996d98dd48
+A user connected: socketId: M63e2HgFXq1BZC_sAADB, clientId: 01a24d81-765d-77ec-8eca-5f28e3856510
+A user connected: socketId: NH2Rss0MgZ6eKbA-AADC, clientId: 01a24d81-765e-734b-be8c-1f2cb0fb8bc8
+A user connected: socketId: -0RTCvDsN3TkJ0DmAADD, clientId: 01a24d81-765e-734b-be8c-225a9b704caa
+A user connected: socketId: vCxdWjsEdLg07_tQAADE, clientId: 01a24d81-765f-760d-b749-ceb8a1bc0d89
+A user connected: socketId: 7S-D3WFE9kESCplyAADF, clientId: 01a24d81-7660-7498-9796-90c994daf8a6
+A user connected: socketId: 6F0UK59oF8_Gy1GCAADG, clientId: 01a24d81-7660-7498-9796-96789a518148
+A user connected: socketId: F01-FL7gmR6DbfFIAADH, clientId: 01a24d81-7661-7278-a771-1e469afa5887
+A user connected: socketId: hmU7_jkhWpGi5_KXAADI, clientId: 01a24d81-7661-7278-a771-21c6d5a7d6e2
+A user connected: socketId: qJXLlRRbRksVRUaVAADJ, clientId: 01a24d81-7681-75c8-8aa8-bcd5a4867671
+A user connected: socketId: Q9Qi0Yc8WKwWpYp5AADK, clientId: 01a24d81-7780-7055-a5c0-567464389d53
+A user connected: socketId: l24I9s1QYV14E5h3AADL, clientId: 01a24d81-7781-7626-82b6-fd47a23151b6
+A user connected: socketId: tkyLnw3wZCVg-gTsAADM, clientId: 01a24d81-7782-77e9-8e87-6f4b1ae051b7
+A user connected: socketId: 3lDzz6uN-DDyD6PBAADN, clientId: 01a24d81-7783-71e2-a400-d21720588ed7
+A user connected: socketId: nV65AxbEVNUbt7O9AADO, clientId: 01a24d81-7784-73c6-bafb-4ba9d3b3f38c
+A user connected: socketId: V6Y_WtLbwXdZjcPhAADP, clientId: 01a24d81-7785-73fb-9096-0b5c8da60263
+A user connected: socketId: eaUKdN8xniQppBakAADQ, clientId: 01a24d81-7786-7789-af58-8ca8ef9a9b46
+A user connected: socketId: 4hc2ix9u3HuSkhN4AADR, clientId: 01a24d81-7787-75ab-9439-a3522de7f874
+A user connected: socketId: lu_Wd3eQVtxBSsyPAADS, clientId: 01a24d81-77a5-707d-9b02-918dcc738b45
+A user connected: socketId: bhE786gzQYxSbDZFAADT, clientId: 01a24d81-77a6-778e-88bf-b324f09a8159
+A user connected: socketId: yrRR6AWqwNSXMuanAADU, clientId: 01a24d81-78b5-712f-98e9-91457f8f982a
+A user connected: socketId: AO507RKO4V0qHUBNAADV, clientId: 01a24d81-78b6-7240-8afc-7073e50f9f1a
+A user connected: socketId: ibSG9ITHfWbSCkX3AADW, clientId: 01a24d81-78b7-777a-9b25-37ae583c65c5
+A user connected: socketId: 456kVulljtzqQb2JAADX, clientId: 01a24d81-78b8-7696-aae0-df673dee2ef4
+A user connected: socketId: wJ8lO5wfD7Kj8-WEAADY, clientId: 01a24d81-78b8-7696-aae0-e1ef758d40ac
+A user connected: socketId: pYO6pjloo86DvFt8AADZ, clientId: 01a24d81-78b9-7269-96dc-8d628a361863
+A user connected: socketId: cZXA7Kya9XyXGWPBAADa, clientId: 01a24d81-78b9-7269-96dc-93deead04870
+A user connected: socketId: v7uzKBTt3NcKGgznAADb, clientId: 01a24d81-78ba-76a0-9222-e9820ceffb88
+A user connected: socketId: q-uq872gQWNlNWfYAADc, clientId: 01a24d81-78ba-76a0-9222-ed57a7682d60
+A user connected: socketId: GH4Im75RG8oUPaI0AADd, clientId: 01a24d81-78bb-71cc-82f7-bab295b5466f
+A user connected: socketId: rk1cMDjRxHDFh55XAADe, clientId: 01a24d81-7a1e-7710-abcd-6c43b0d96885
+A user connected: socketId: hb4eSIN_byeyx_snAADf, clientId: 01a24d81-7a1f-744e-9db8-1830f2831b4f
+A user connected: socketId: agkxYKdrydSqFqNmAADg, clientId: 01a24d81-7a20-7175-8c51-bafcf08368f1
+A user connected: socketId: Q70CtAQzAz0CCUCAAADh, clientId: 01a24d81-7a21-73cd-b316-8a8117f5261b
+A user connected: socketId: wzMC8GgvaTTYlIrGAADi, clientId: 01a24d81-7a22-758d-80d2-8e5f9be1825a
+A user connected: socketId: nUhXtyrIdbYohI5IAADj, clientId: 01a24d81-7a21-73cd-b316-8cfa764b3da9
+A user connected: socketId: exo3BuK5MKbPP2kpAADk, clientId: 01a24d81-7a23-7147-98d0-c545588ccc77
+A user connected: socketId: Ir6RonR-Bb1mUL90AADl, clientId: 01a24d81-7a23-7147-98d0-ca0feb0c26c9
+A user connected: socketId: 0p1alC-uB9qvnWR4AADm, clientId: 01a24d81-7a24-71f8-a34e-91c5db58dcdd
+A user connected: socketId: NaydH3R6j0nLqeyiAADn, clientId: 01a24d81-7a25-7340-8d28-fe95162dff16
+A user connected: socketId: sUtmJjDd-McEc5vDAADo, clientId: 01a24d81-7b83-7115-b0ee-570f11333850
+A user connected: socketId: 9FrXzbpbT1FjPXICAADp, clientId: 01a24d81-7b84-7307-8bb4-a485819fda61
+A user connected: socketId: iaxcsqGspI0TtJXHAADq, clientId: 01a24d81-7b85-7371-b5dd-42f1d1dd7e7e
+A user connected: socketId: MMlthO5NmM48jMpIAADr, clientId: 01a24d81-7b86-7014-8732-6f76e25176e4
+A user connected: socketId: Dn0Un1_xTrDHRlLLAADs, clientId: 01a24d81-7b87-7340-8bbc-5f41adbd5c5b
+A user connected: socketId: Be2ranDNmesYCKQVAADt, clientId: 01a24d81-7b87-7340-8bbc-61b522d2252c
+A user connected: socketId: Yq23kymwvDM212CYAADu, clientId: 01a24d81-7b88-7644-90ee-f1eddffd55c2
+A user connected: socketId: BGyU09t6w0EJeIIuAADv, clientId: 01a24d81-7b89-7746-bf3e-7d9bd2ba4d03
+A user connected: socketId: kbGjlIJV205ZWQUmAADw, clientId: 01a24d81-7b8a-7571-974a-91afcadfa755
+A user connected: socketId: Vt2ezNcOW9xIJOr_AADx, clientId: 01a24d81-7b8b-72fd-bbc5-27991bacbd4a
+A user connected: socketId: YOkigbK9BUnl0P14AADy, clientId: 01a24d81-7cc6-70fb-ae53-ef4130090073
+A user connected: socketId: 8jiF_nzhe4VFaSqFAADz, clientId: 01a24d81-7cc7-766c-9bb3-4242f3768b0d
+A user connected: socketId: dfJRbbL-CIyQIhiyAAD0, clientId: 01a24d81-7cc8-72ce-a843-2021c5f83ac8
+A user connected: socketId: WCTqUvyprDAZpkP3AAD1, clientId: 01a24d81-7cc9-7526-9cc3-fc71a7cbc3db
+A user connected: socketId: jZGqsusXZ5hv1GlYAAD2, clientId: 01a24d81-7cca-70b6-b581-687342e2032c
+A user connected: socketId: wV5ATPtAOU_XMmGpAAD3, clientId: 01a24d81-7ccb-70fb-9576-8368ce91dd5c
+A user connected: socketId: cisAIMpLhRxGVtxmAAD4, clientId: 01a24d81-7ccc-7123-a177-6a469ae12cbc
+A user connected: socketId: _Ytctc0TUZ4t2lrDAAD5, clientId: 01a24d81-7ccd-7400-9dd1-241ef27acc64
+A user connected: socketId: _eqYK1f_V5fT0Lw3AAD6, clientId: 01a24d81-7d1b-72e6-bb1a-74376f94830d
+A user connected: socketId: -a9ZCbtcuKGJLo-lAAD7, clientId: 01a24d81-7d1c-763d-866d-2b21b05e1577
+Manager reconnected to game 212692
+Manager reconnected to game 559822
+A user disconnected : hjLe9FGB0XhpU4_DAAAC
+A user disconnected : MPEo0WB2BIQ8p5IhAAAM
+A user disconnected : ug2w9O440swDnUlHAAAW
+A user disconnected : ffEXSH5D2lTtIaaRAAAg
+A user disconnected : Bu2WA1yJVVjgkrMOAAAs
+A user connected: socketId: jWHORN75pZz_4c1WAAD8, clientId: 01a24d81-61ed-72ee-9108-8bcde395c7d4
+A user connected: socketId: TPaKrwizuMkLybX6AAD9, clientId: 01a24d81-62fc-7358-9c80-d0cd5ee045fc
+A user connected: socketId: lSun-YTZdJxBScPDAAD-, clientId: 01a24d81-64d5-70e3-a0ea-d559ae035ad3
+A user connected: socketId: dpIDUrXY0Vm7cuNVAAD_, clientId: 01a24d81-63f4-721b-b921-864531433a97
+Player TQL 1 000 reconnected to game 559822
+Player TQL 0 005 reconnected to game 212692
+Player TQL 0 015 reconnected to game 212692
+Player TQL 0 010 reconnected to game 212692
+A user connected: socketId: 8pZe5W-9dWh9yTR0AAEA, clientId: 01a24d81-65d3-72f0-89f9-3af970e0746d
+Player TQL 0 021 reconnected to game 212692
+A user disconnected : 4XW9DAvY-4NRqZDKAAA0
+A user disconnected : hJMbQ0L_HYzB5APXAAA-
+A user disconnected : zMNCIfnbjf_KEP2oAABI
+A user disconnected : 8qrJFZveYXOR86jCAABS
+A user disconnected : hRMhOEk4ZM5nLczSAABc
+A user connected: socketId: SBoE0UeCmPZmzlK0AAEB, clientId: 01a24d81-66c0-764c-84e9-ee5a2547b395
+A user connected: socketId: 8vymMxRA61hvZV2LAAEC, clientId: 01a24d81-67e9-7616-92f7-b49f8c4f0f17
+A user connected: socketId: MDnC_MH3HceqIqSvAAED, clientId: 01a24d81-68e0-73ee-9f76-a5ed9abbaad7
+A user connected: socketId: tJzF3agugTZGyz3MAAEE, clientId: 01a24d81-69f5-7153-a692-c7e861634c49
+Player TQL 0 025 reconnected to game 212692
+A user connected: socketId: lDn6dRjb2ynvPllOAAEF, clientId: 01a24d81-6b0e-7198-be77-941e131d42df
+Player TQL 0 030 reconnected to game 212692
+Player TQL 0 035 reconnected to game 212692
+Player TQL 0 040 reconnected to game 212692
+Player TQL 0 045 reconnected to game 212692
+A user disconnected : WaIqmK_AoWdFu8QPAABn
+A user disconnected : wAdQ3AyW_f_n0js_AABx
+A user disconnected : YjNPfXxrW45J2Wu0AAB7
+A user disconnected : eCm0PsSRPwHLmektAACF
+A user disconnected : L4-ZjPZZFDX1GRnjAACP
+A user connected: socketId: 80wCkajXqTvsg4OrAAEG, clientId: 01a24d81-6c39-7189-b527-88132a7c81fa
+A user connected: socketId: qRwBdwZ0uVtuhjLNAAEH, clientId: 01a24d81-6d52-7270-bb17-a29f32c009a6
+A user connected: socketId: lgRN9V6XBm_ICWP1AAEI, clientId: 01a24d81-6e6b-7238-ae9f-f390a3eec85b
+A user connected: socketId: Tb1FqJhb23raz-snAAEJ, clientId: 01a24d81-6f7d-7715-913d-f933e45e0a58
+Player TQL 1 050 reconnected to game 559822
+Player TQL 1 055 reconnected to game 559822
+A user connected: socketId: Luh1CSj-swu7EGOrAAEK, clientId: 01a24d81-709f-7176-9c51-989de730aef8
+Player TQL 1 060 reconnected to game 559822
+Player TQL 1 065 reconnected to game 559822
+Player TQL 1 070 reconnected to game 559822
+A user disconnected : _uwsXXReyTex1gGjAACZ
+A user disconnected : e7DjSOkVv7gn43GjAACj
+A user disconnected : 3sPKL6VtPLXU3UmqAACt
+A user disconnected : HK2_LD-P3T51cTKyAAC3
+A user disconnected : a-eezWOzdK3Z1zsgAADA
+A user connected: socketId: XdbmWIDKZo8P1vzTAAEL, clientId: 01a24d81-71ca-74ad-bad7-894a4d4e3ffb
+A user connected: socketId: JlIAMsNlmakafuQ_AAEM, clientId: 01a24d81-72d7-7357-9760-a615b13c47ee
+A user connected: socketId: _4tC1mah-PMAddLxAAEN, clientId: 01a24d81-73e0-7683-b35e-fe11bdd9832b
+Player TQL 1 075 reconnected to game 559822
+Player TQL 1 080 reconnected to game 559822
+Player TQL 1 085 reconnected to game 559822
+A user connected: socketId: Nu0om61fPTaZpQUJAAEO, clientId: 01a24d81-751a-7073-9563-a2ceb27c2f7a
+A user connected: socketId: A6Qi5bwo8QtnwSuJAAEP, clientId: 01a24d81-765b-7518-8936-bf996d98dd48
+Player TQL 1 090 reconnected to game 559822
+Player TQL 0 095 reconnected to game 212692
+A user disconnected : Q9Qi0Yc8WKwWpYp5AADK
+A user disconnected : yrRR6AWqwNSXMuanAADU
+A user disconnected : rk1cMDjRxHDFh55XAADe
+A user disconnected : 9FrXzbpbT1FjPXICAADp
+A user disconnected : YOkigbK9BUnl0P14AADy
+A user connected: socketId: yUds1SEnOrfCJ2TwAAEQ, clientId: 01a24d81-7780-7055-a5c0-567464389d53
+Player TQL 0 100 reconnected to game 212692
+A user connected: socketId: C0T8a36mFpTnzS8GAAER, clientId: 01a24d81-78b5-712f-98e9-91457f8f982a
+A user connected: socketId: XFfgmbueMGTIlCRDAAES, clientId: 01a24d81-7a1e-7710-abcd-6c43b0d96885
+Player TQL 0 105 reconnected to game 212692
+A user connected: socketId: BKbH5nGkDE7uwtvgAAET, clientId: 01a24d81-7b84-7307-8bb4-a485819fda61
+Player TQL 0 110 reconnected to game 212692
+A user connected: socketId: lZSJt79V3i_EBVQcAAEU, clientId: 01a24d81-7cc6-70fb-ae53-ef4130090073
+Player TQL 1 115 reconnected to game 559822
+Player TQL 0 120 reconnected to game 212692
+A user disconnected : KHOD_4pRo7qT0IjgAAAA
+Manager disconnected from game 212692
+Game 01a24d81-6166-762c-bf01-313425114388 marked as empty. Total empty games: 1
+A user disconnected : Jwx3AriqtBqxXsLPAAAB
+Manager disconnected from game 559822
+Game 01a24d81-61c6-71ea-a8f7-3a02c1f8972b marked as empty. Total empty games: 2
+A user disconnected : PEwVNCKouGsjd3cFAAAD
+A user disconnected : Hl2UWcMWgZiytlZRAAAE
+A user disconnected : qc0POIFHy_jQ64jTAAAF
+A user disconnected : 9TRXBhuoD4qJ1L9GAAAG
+A user disconnected : iFYJdd6XNPR0rwQoAAAH
+A user disconnected : HNpmOg5jfzRWFVlPAAAI
+A user disconnected : zdmVilQDRvHiLvDXAAAJ
+A user disconnected : 2FjK8F2BpN09Eu1_AAAK
+A user disconnected : T4IXO4aRiOr1jFQoAAAL
+A user disconnected : VFdV1Xzhc_wOeD02AAAN
+A user disconnected : cvjii7f0AEEU7bogAAAO
+A user disconnected : PPOmZQMhjRbo8TBiAAAP
+A user disconnected : -NowTms2TjaI5-CpAAAQ
+A user disconnected : 7kJSoFSD3PM-GYiZAAAR
+A user disconnected : P5mv54wo1qs3hL0pAAAS
+A user disconnected : e8Tog5EXS08hVyWCAAAT
+A user disconnected : u_d6N3PuEFZRzo_IAAAU
+A user disconnected : Ki8DrCuWndcFnoT5AAAV
+A user disconnected : 9sAfuLq430k04nBwAAAX
+A user disconnected : PqX1T7bA8RuwIHegAAAY
+A user disconnected : bo2wssC3WroHdpcdAAAZ
+A user disconnected : dJlzYS5gSxdqYaZHAAAa
+A user disconnected : sKWY-XvCzQdrc7n3AAAb
+A user disconnected : HupSD18xCFriyvB1AAAc
+A user disconnected : VBlpCzAMPgQFHxHmAAAd
+A user disconnected : u5XwJdTCkgShfnSxAAAe
+A user disconnected : oJ5gsjCvHMEWjCetAAAf
+A user disconnected : OmrnfNinlfhRaAZMAAAh
+A user disconnected : 4sSVL1qZZBx9QKv4AAAi
+A user disconnected : uw_irzV9WpEGC7tGAAAj
+A user disconnected : QX-RtVc5LCAv7hDRAAAk
+A user disconnected : YEX0g0rAVjz6A5IUAAAl
+A user disconnected : seFFpmijcB_otmm5AAAm
+A user disconnected : N_5GycW5wnxXUdq1AAAn
+A user disconnected : QHsJWVyT1kralkyyAAAo
+A user disconnected : Oorr-xGB4xLrZ_0dAAAp
+A user disconnected : XlnhhAgJUfpvN2hVAAAq
+A user disconnected : P30sQYUmJg4Rpm24AAAr
+A user disconnected : l41GESs1MHxOuiJ2AAAt
+A user disconnected : 55c-3IlxZAT2kKfnAAAu
+A user disconnected : cQuNYujNpRLn3TbgAAAv
+A user disconnected : ik2g_wf3GaVUx2IcAAAw
+A user disconnected : e7tDVnCKfFbEVpRbAAAx
+A user disconnected : cr7gl42E8kMF1xZCAAAy
+A user disconnected : iJBmc6IZz-luP-y9AAAz
+A user disconnected : KQna22pWfRT5N0FFAAA1
+A user disconnected : JB1yg7y_Qwe4WEXnAAA2
+A user disconnected : N0cLRt0n0ajpAlvpAAA3
+A user disconnected : ffoBYjbxOWWHeE3YAAA4
+A user disconnected : H6Z2QILqd3dQmQ8-AAA5
+A user disconnected : zkSV5lxdcenh7cWpAAA6
+A user disconnected : 23r-ZMHCNQXw5GmkAAA7
+A user disconnected : 3bg6aY3MZPmJgKuvAAA8
+A user disconnected : mqTSEV_fyxW8nRmvAAA9
+A user disconnected : of6uo-IlkcYqDqp8AAA_
+A user disconnected : wMQInme0cgyoWP0wAABA
+A user disconnected : EXT-cwz8lS7sJLy_AABB
+A user disconnected : h8Ee__M7m0P5tH92AABC
+A user disconnected : bp2jkJxpdp4QSB2IAABD
+A user disconnected : lJqw3tyftIjfB_0MAABE
+A user disconnected : P0cmfRTLQDYjfW7KAABF
+A user disconnected : m5XDiV6Cz285rARVAABG
+A user disconnected : qpJd58lG5l7gfwPAAABH
+A user disconnected : UzPVQudRE0oBKFtWAABJ
+A user disconnected : BYc54ClNJN1q5V5KAABK
+A user disconnected : SHdsgzmesM6ZTOliAABL
+A user disconnected : kHmeyF6meUxnZX2OAABM
+A user disconnected : lZWqwyOtE9oo7FW1AABN
+A user disconnected : 3pf1uYu-i1_W5cc0AABO
+A user disconnected : 8wSGUFE9K8qUh0erAABP
+A user disconnected : aC_RCRs913F3TPdNAABQ
+A user disconnected : a8sBSnhMOLycQ9XHAABR
+A user disconnected : DF_1eJP8XhVEZTZXAABT
+A user disconnected : 9hnIdFLGEB9gZxTIAABU
+A user disconnected : TkLYMGuvI2nDccBAAABV
+A user disconnected : bftPAhRaxxTtCSU5AABW
+A user disconnected : eGNlCQ0Af-Npa4UhAABX
+A user disconnected : 69S2YT1QFl-aB3rEAABY
+A user disconnected : RtgPiajiZf7p3zVhAABZ
+A user disconnected : nejcbWVBMsPMpw0qAABa
+A user disconnected : tPju4Dv8_onzey_IAABb
+A user disconnected : 4J7b6kpo4aDxVTTVAABd
+A user disconnected : XZKBRUDJmVdP6NKnAABe
+A user disconnected : XIuXg2lDd1k9Wo65AABg
+A user disconnected : KikzUbLaD9eglgpBAABf
+A user disconnected : 6cMkmJztNobWADirAABh
+A user disconnected : SSZpigK1luSzvs7kAABi
+A user disconnected : CBWrZ_VkG9uQrESVAABj
+A user disconnected : VFbx3dFk8cBvSxOSAABk
+A user disconnected : y3BceqW2Hdext_OsAABl
+A user disconnected : QCwNLizF42KcasQFAABm
+A user disconnected : sHqBApZBpt6ELxWSAABo
+A user disconnected : CrTQ5e3rVrYDnMNJAABp
+A user disconnected : CiY_FKzQJho0zcmlAABq
+A user disconnected : yDH6umAxystXkAV4AABr
+A user disconnected : TuwvUb94Uz_tXXlvAABs
+A user disconnected : -0cjUj7bpZXggSj-AABt
+A user disconnected : loMow5498oFmbVUcAABu
+A user disconnected : b09DlNhOd9sTDVwBAABv
+A user disconnected : uNkHbcbj3rs7AwXVAABw
+A user disconnected : 2WAILadEC4uLCZ8LAABy
+A user disconnected : e0YFP9y57WyrS0DNAABz
+A user disconnected : 7c32yEqNJjuvD3hJAAB0
+A user disconnected : CEVQO0hOCEr-DvN6AAB1
+A user disconnected : HCWItKRCNx9jJsqKAAB2
+A user disconnected : 4J-68Wn9QonvHIwfAAB3
+A user disconnected : S6E4cLKNd4N6BtJDAAB4
+A user disconnected : NIvUprd87mhsViKaAAB5
+A user disconnected : Wtc5rtcxIC0sIE93AAB6
+A user disconnected : pMnZ9XtofD70HMV0AAB8
+A user disconnected : znr2DNX1OhVenikfAAB9
+A user disconnected : -RuYKm2cNkpVEOGLAAB-
+A user disconnected : dlIqtBPFi8iLCc-jAAB_
+A user disconnected : 40Bg1xiGoif5ezmdAACA
+A user disconnected : C8pr6n0YBkWar0qvAACB
+A user disconnected : N0FpdudSen0p5QJmAACC
+A user disconnected : AYYjEKB4Rkbxay3KAACD
+A user disconnected : erw2jOhYw6hjPeCpAACE
+A user disconnected : -UOyImCe_Xuk-p2FAACG
+A user disconnected : uZZIPxEdAuvn1dJVAACH
+A user disconnected : cxnDu-6A7jng3KGCAACI
+A user disconnected : kvULf7q9OEyGwfRDAACJ
+A user disconnected : RhT_nGoRQXpP9NHaAACK
+A user disconnected : Eo--Jgn1zeWaChwsAACL
+A user disconnected : 33l2GO8OnMfXvMiDAACM
+A user disconnected : 4huqbnNgQgRbIkhaAACN
+A user disconnected : 6BBj4aiVoPHI73iSAACO
+A user disconnected : YKq4mt20IQHZ2dDFAACQ
+A user disconnected : Ge5r443z0_l2H8pBAACR
+A user disconnected : P3fMvFnYI6CLtMYwAACS
+A user disconnected : qt3HN9yxyKQtWGReAACT
+A user disconnected : EOZJYD_WLoCHk0EOAACU
+A user disconnected : YAuyQ2kAv55klQMKAACV
+A user disconnected : TqI6DrKrjCQ1eUaBAACW
+A user disconnected : 8u-CNpQtXP04C2apAACX
+A user disconnected : OO5HHavo0B4sysW9AACY
+A user disconnected : KvLP8mcLfjY50VVxAACa
+A user disconnected : 2f9pim2zo-vUFU-2AACb
+A user disconnected : 0-6RLxE5sivF67UNAACc
+A user disconnected : hy10JaCh6SL_B2O1AACd
+A user disconnected : J6qnPJ30hKMd8_8lAACe
+A user disconnected : Tr0CDtxBAXE_QJHnAACf
+A user disconnected : mjCUNLOv4f6MniU4AACg
+A user disconnected : IcIfsJddFygD6HSTAACh
+A user disconnected : oOEXk0KDnqnvyN5xAACi
+A user disconnected : FM8SbpPMfg15_yPjAACk
+A user disconnected : MdImekRmUsQmUU1GAACl
+A user disconnected : JdL5RdpOCLlJB81fAACm
+A user disconnected : dFbzy7EvMjxq2vusAACn
+A user disconnected : pjqCFjHEfdEPxMrmAACo
+A user disconnected : FakPn8rayD2_PRRaAACp
+A user disconnected : yhf8qFstHm7s9BxCAACq
+A user disconnected : kfzyTK27Byh98L8KAACr
+A user disconnected : 6ab0f-SHjGXAdz5LAACs
+A user disconnected : oJu6i8dr_noDmUJ6AACu
+A user disconnected : QY8cmXTU5F8Ce_BcAACv
+A user disconnected : uVqS2-N2Y0R321uEAACw
+A user disconnected : 8QauaTaA3G6YOCckAACx
+A user disconnected : OqV-0bQhW6kOrM9iAACy
+A user disconnected : Tui8pv_tmgguOMu_AACz
+A user disconnected : gcSphYCjBzM8UzTaAAC0
+A user disconnected : _9RxAg6drsVrCsnQAAC1
+A user disconnected : TLr9LE-onzFmPR53AAC2
+A user disconnected : CZx1nLoKuJG1KE0qAAC4
+A user disconnected : jYAnfi4riw84v-u0AAC5
+A user disconnected : bpg_HMX5pjTgfIkeAAC6
+A user disconnected : tL93RxvzPJgMI3WRAAC7
+A user disconnected : eLwpRKlWBGVAOu3aAAC8
+A user disconnected : p4OUnTsgNohsrtrFAAC9
+A user disconnected : XPp-Fkt3KJZV5BVOAAC-
+A user disconnected : S6Ghtmy8SY56EhFlAAC_
+A user disconnected : M63e2HgFXq1BZC_sAADB
+A user disconnected : NH2Rss0MgZ6eKbA-AADC
+A user disconnected : -0RTCvDsN3TkJ0DmAADD
+A user disconnected : vCxdWjsEdLg07_tQAADE
+A user disconnected : 7S-D3WFE9kESCplyAADF
+A user disconnected : 6F0UK59oF8_Gy1GCAADG
+A user disconnected : F01-FL7gmR6DbfFIAADH
+A user disconnected : hmU7_jkhWpGi5_KXAADI
+A user disconnected : qJXLlRRbRksVRUaVAADJ
+A user disconnected : l24I9s1QYV14E5h3AADL
+A user disconnected : tkyLnw3wZCVg-gTsAADM
+A user disconnected : 3lDzz6uN-DDyD6PBAADN
+A user disconnected : nV65AxbEVNUbt7O9AADO
+A user disconnected : V6Y_WtLbwXdZjcPhAADP
+A user disconnected : eaUKdN8xniQppBakAADQ
+A user disconnected : 4hc2ix9u3HuSkhN4AADR
+A user disconnected : lu_Wd3eQVtxBSsyPAADS
+A user disconnected : bhE786gzQYxSbDZFAADT
+A user disconnected : AO507RKO4V0qHUBNAADV
+A user disconnected : ibSG9ITHfWbSCkX3AADW
+A user disconnected : 456kVulljtzqQb2JAADX
+A user disconnected : wJ8lO5wfD7Kj8-WEAADY
+A user disconnected : pYO6pjloo86DvFt8AADZ
+A user disconnected : cZXA7Kya9XyXGWPBAADa
+A user disconnected : v7uzKBTt3NcKGgznAADb
+A user disconnected : q-uq872gQWNlNWfYAADc
+A user disconnected : GH4Im75RG8oUPaI0AADd
+A user disconnected : hb4eSIN_byeyx_snAADf
+A user disconnected : agkxYKdrydSqFqNmAADg
+A user disconnected : Q70CtAQzAz0CCUCAAADh
+A user disconnected : nUhXtyrIdbYohI5IAADj
+A user disconnected : wzMC8GgvaTTYlIrGAADi
+A user disconnected : exo3BuK5MKbPP2kpAADk
+A user disconnected : Ir6RonR-Bb1mUL90AADl
+A user disconnected : 0p1alC-uB9qvnWR4AADm
+A user disconnected : NaydH3R6j0nLqeyiAADn
+A user disconnected : sUtmJjDd-McEc5vDAADo
+A user disconnected : iaxcsqGspI0TtJXHAADq
+A user disconnected : MMlthO5NmM48jMpIAADr
+A user disconnected : Dn0Un1_xTrDHRlLLAADs
+A user disconnected : Be2ranDNmesYCKQVAADt
+A user disconnected : Yq23kymwvDM212CYAADu
+A user disconnected : BGyU09t6w0EJeIIuAADv
+A user disconnected : kbGjlIJV205ZWQUmAADw
+A user disconnected : Vt2ezNcOW9xIJOr_AADx
+A user disconnected : 8jiF_nzhe4VFaSqFAADz
+A user disconnected : dfJRbbL-CIyQIhiyAAD0
+A user disconnected : WCTqUvyprDAZpkP3AAD1
+A user disconnected : jZGqsusXZ5hv1GlYAAD2
+A user disconnected : wV5ATPtAOU_XMmGpAAD3
+A user disconnected : cisAIMpLhRxGVtxmAAD4
+A user disconnected : _Ytctc0TUZ4t2lrDAAD5
+A user disconnected : _eqYK1f_V5fT0Lw3AAD6
+A user disconnected : -a9ZCbtcuKGJLo-lAAD7
+A user disconnected : jWHORN75pZz_4c1WAAD8
+A user disconnected : TPaKrwizuMkLybX6AAD9
+A user disconnected : dpIDUrXY0Vm7cuNVAAD_
+A user disconnected : lSun-YTZdJxBScPDAAD-
+A user disconnected : 8pZe5W-9dWh9yTR0AAEA
+A user disconnected : SBoE0UeCmPZmzlK0AAEB
+A user disconnected : 8vymMxRA61hvZV2LAAEC
+A user disconnected : MDnC_MH3HceqIqSvAAED
+A user disconnected : tJzF3agugTZGyz3MAAEE
+A user disconnected : lDn6dRjb2ynvPllOAAEF
+A user disconnected : 80wCkajXqTvsg4OrAAEG
+A user disconnected : qRwBdwZ0uVtuhjLNAAEH
+A user disconnected : lgRN9V6XBm_ICWP1AAEI
+A user disconnected : Tb1FqJhb23raz-snAAEJ
+A user disconnected : Luh1CSj-swu7EGOrAAEK
+A user disconnected : XdbmWIDKZo8P1vzTAAEL
+A user disconnected : JlIAMsNlmakafuQ_AAEM
+A user disconnected : _4tC1mah-PMAddLxAAEN
+A user disconnected : Nu0om61fPTaZpQUJAAEO
+A user disconnected : A6Qi5bwo8QtnwSuJAAEP
+A user disconnected : yUds1SEnOrfCJ2TwAAEQ
+A user disconnected : C0T8a36mFpTnzS8GAAER
+A user disconnected : XFfgmbueMGTIlCRDAAES
+A user disconnected : BKbH5nGkDE7uwtvgAAET
+A user disconnected : lZSJt79V3i_EBVQcAAEU

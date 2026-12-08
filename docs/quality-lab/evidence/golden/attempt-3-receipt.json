@@ -1,0 +1,18 @@
+{
+  "commit": "244bfd0571313480988d5c8cd03d1d1870784be1",
+  "start": "2026-12-06T22:33:23.930814+00:00",
+  "finish": "2026-12-06T22:33:56.274452+00:00",
+  "exitCode": 1,
+  "command": [
+    "node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.tql.config.ts",
+    "--project=chromium",
+    "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts"
+  ],
+  "evidenceType": "REAL_BROWSER",
+  "note": "Fixture uses documented minimum cooldown3, preserves actual timing and independent score oracle; prior invalid0 fixture attempt retained.",
+  "logSha256": "1236b9603313c476dfc8cab5a6241f8f9955126b3fb8bc2c489a9f670f6f9b06"
+}

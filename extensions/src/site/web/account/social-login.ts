@@ -5,10 +5,14 @@ export function orderedSocialProviders(
   value: unknown,
   userAgent: string,
 ): SocialProvider[] {
-  if (!Array.isArray(value)) return []
+  if (!Array.isArray(value)) {
+    return []
+  }
+
   const first = /Macintosh|MacIntel|iPhone|iPad|iPod/iu.test(userAgent)
     ? "apple"
     : "google"
+
   return (
     [first, first === "apple" ? "google" : "apple"] as SocialProvider[]
   ).filter((provider) => value.includes(provider))
@@ -34,6 +38,10 @@ export async function socialLoginRequest<T>(
     body: JSON.stringify(fields),
   })
   const body = (await response.json().catch(() => ({}))) as { error?: string }
-  if (!response.ok) throw new Error(body.error ?? "social-login-failed")
+
+  if (!response.ok) {
+    throw new Error(body.error ?? "social-login-failed")
+  }
+
   return body as T
 }

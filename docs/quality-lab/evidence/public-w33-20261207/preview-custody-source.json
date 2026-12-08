@@ -1,0 +1,47 @@
+{
+  "format": "tadazz-preview-custody-source-validation-v1",
+  "status": "SOURCE_CONTROLS_PASS_RUNTIME_NOT_RUN",
+  "generatedAt": "2026-12-07T10:56:39.013457+00:00",
+  "sourceFiles": {
+    "scripts/qa/capture_application_preview.py": {
+      "sha256": "65fc1669f6947a9b5a1033005b56eebb4a177a1fe570d97c3c65dd7da1a12091",
+      "bytes": 46806
+    },
+    "scripts/qa/test_quality_preview_custody.py": {
+      "sha256": "c2b1c38a3c9e481942167b42bc44beb2ed5376efd6cb5d942a64bb88add9e29d",
+      "bytes": 34171
+    }
+  },
+  "syntheticControls": {
+    "passed": 53,
+    "failed": 0,
+    "seconds": 7.283,
+    "finishedAt": "2026-12-07T10:53:57.347428+00:00",
+    "scope": "temporary Git, fake Docker and a tiny owned-process cleanup control",
+    "receiptSha256": "d29472248c379c689c91159199fbfd6adc82773de6258f650348faead5ca4e98",
+    "logSha256": "10b784481114cf70cbe224dfe7f315af7bf6caf72ab82ee0cda32e7e1c492ff3"
+  },
+  "actualBundleCapture": "NOT_RUN",
+  "actualDockerCapture": "NOT_RUN",
+  "applicationBuild": "NOT_RUN",
+  "crossEnvironmentReproduction": "NOT_RUN",
+  "productionChanged": false,
+  "strictStagingAdmission": false,
+  "cli": "--repo-root <checkout> --candidate <actual40sha> --output <fresh-directory> [--image sha256:<64>]",
+  "authority": [
+    "extensions/qa/build-application-preview.mjs",
+    "https://docs.docker.com/reference/cli/docker/container/cp/",
+    "https://docs.docker.com/reference/cli/docker/container/create/"
+  ],
+  "sourceCommit": "21073fa6343062a229062b95ff5f9d3ed7254804",
+  "initialControlCount": 51,
+  "reviewFindingControl": {
+    "oldHelperExitedParentCleanupDefectReproduced": true,
+    "oldChildStateAfterTimeout": "S",
+    "independentFaultCleanupFinalState": "ABSENT",
+    "preimageFaultReceiptSha256": "ef8e141e6fa3c5913a39c7e489ac9fe823cb26e16d405fd9d9ba8930cdf565b2"
+  },
+  "finalSourceDiffSha256": "e07dde6bd5c7e1cfd28ade06eac75d41a51993f4e3a9b3b21fab50c01ef237a0",
+  "partialFailureCustody": "bounded failed Docker TAR retained privately with hash; no admitted payload or complete-transfer claim",
+  "processCleanupScope": "parent reaped and no active owned group members; any exited zombie IDs recorded separately"
+}

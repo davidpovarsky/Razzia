@@ -17,7 +17,9 @@ await symlink(
   path.join(evidence, "node_modules"),
   "dir",
 ).catch((error) => {
-  if (error.code !== "EEXIST") throw error
+  if (error.code !== "EEXIST") {
+    throw error
+  }
 })
 const alias = Object.fromEntries(
   ["extensions", "common", "socket", "web"].map((name) => [
@@ -75,17 +77,20 @@ wav.writeUInt16LE(2, 32)
 wav.writeUInt16LE(16, 34)
 wav.write("data", 36)
 wav.writeUInt32LE(samples * 2, 40)
-for (let n = 0; n < samples; n++)
+for (let n = 0; n < samples; n++) {
   wav.writeInt16LE(
     Math.round(Math.sin((n * 2 * Math.PI * 440) / rate) * 900),
     44 + n * 2,
   )
+}
 const server = createServer(async (req, res) => {
   if (req.url === "/media/missing.wav") {
     res.writeHead(404)
     res.end()
+
     return
   }
+
   if (
     req.url === "/media/song.wav" ||
     req.url === "/media/delayed.wav" ||
@@ -98,11 +103,14 @@ const server = createServer(async (req, res) => {
     const end = range?.[2]
       ? Math.min(Number(range[2]), wav.length - 1)
       : wav.length - 1
+
     if (start > end || start >= wav.length) {
       res.writeHead(416, { "Content-Range": `bytes */${wav.length}` })
       res.end()
+
       return
     }
+
     const chunk = wav.subarray(start, end + 1)
     res.writeHead(range ? 206 : 200, {
       "Content-Type": "audio/wav",
@@ -112,21 +120,28 @@ const server = createServer(async (req, res) => {
         ? { "Content-Range": `bytes ${start}-${end}/${wav.length}` }
         : {}),
     })
+
     if (req.url === "/media/delayed.wav") {
       setTimeout(() => res.end(chunk), 1200)
     } else {
       res.end(chunk)
     }
+
     return
   }
+
   if (req.url === "/fixture.mjs") {
     res.writeHead(200, { "Content-Type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (["/reset", "/snapshot", "/command"].includes(req.url)) {
     const chunks = []
-    for await (const chunk of req) chunks.push(chunk)
+    for await (const chunk of req) {
+      chunks.push(chunk)
+    }
     const body = chunks.length
       ? JSON.parse(Buffer.concat(chunks).toString())
       : {}
@@ -138,13 +153,17 @@ const server = createServer(async (req, res) => {
           : controller.snapshot()
     res.writeHead(200, { "Content-Type": "application/json" })
     res.end(JSON.stringify(data))
+
     return
   }
+
   if (req.url !== "/") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   res.writeHead(200, { "Content-Type": "text/html" })
   res.end(
     '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
@@ -207,6 +226,7 @@ const capture = async (name) => {
   })
 }
 let failure
+
 try {
   await page.goto(`http://127.0.0.1:${server.address().port}/`)
   await page.click("#start")
@@ -578,6 +598,7 @@ try {
   await browser.close()
   await new Promise((resolve) => server.close(resolve))
 }
+
 console.log(
   JSON.stringify({
     status: failure ? "failed" : "passed",
@@ -586,4 +607,7 @@ console.log(
     captures,
   }),
 )
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

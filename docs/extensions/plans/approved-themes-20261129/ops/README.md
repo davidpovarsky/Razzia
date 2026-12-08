@@ -71,7 +71,7 @@ The integration owner runs actual browser QA. Both theme and gallery reports mus
   "buildReceiptSha256": "<sha256 of that run's build-receipt.json>",
   "candidateIndexSha256": "<candidateIndexSha256 from build receipt>",
   "browsers": ["chromium", "webkit"],
-  "checks": [{"name": "actual completed check", "passed": true}],
+  "checks": [{ "name": "actual completed check", "passed": true }],
   "errors": [],
   "screenshots": ["relative-to-report-directory.png"]
 }
@@ -89,11 +89,25 @@ The six-theme report additionally records `coverage.themes`, exactly one entry p
   "id": "royal-quiz",
   "version": "1.1.0",
   "questionCount": 18,
-  "visitedQuestionIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "visitedQuestionIndices": [
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+  ],
   "renderedSlots": [
-    "firstPaint", "opening", "lobby", "question", "answerCards", "voting",
-    "timer", "voteLock", "resultsReveal", "leaderboard", "rankUpdate",
-    "zzTransition", "interlude", "closing", "personalResult"
+    "firstPaint",
+    "opening",
+    "lobby",
+    "question",
+    "answerCards",
+    "voting",
+    "timer",
+    "voteLock",
+    "resultsReveal",
+    "leaderboard",
+    "rankUpdate",
+    "zzTransition",
+    "interlude",
+    "closing",
+    "personalResult"
   ],
   "flowComplete": true,
   "passed": true

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "defectId": "TQL05-OVERLAY-ZERO-OPACITY",
+  "status": "FIXED_AND_VERIFIED_ISOLATED",
+  "sourceCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "caseSourceCommit": "bd8b3867f081068ed699036e653825db0665d270",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "reproduction": {
+    "expectedOpacity": 0,
+    "observedOpacity": 1,
+    "evidence": "opacity-reproduction.json"
+  },
+  "unitTests": {
+    "total": 9,
+    "pass": 9,
+    "restoredKnownFaultDetected": true,
+    "mutationPass": 7,
+    "mutationFail": 2,
+    "evidence": "known-fault-receipt.json"
+  },
+  "firstBrowserRun": {
+    "pass": 0,
+    "fail": 2,
+    "classification": "selected hidden-editor ghost oracle mismatch; original35% behavior retained",
+    "evidence": "after-playwright-report.json"
+  },
+  "finalBrowserRun": {
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "caseTimeoutMs": 90000,
+    "evidence": "final-playwright-report.json",
+    "compiledIndexSha256": "886d8f30ebf07b4d1375f7c71247dd06015a52f5c17c2cbbda28d58b877871c6"
+  },
+  "scopes": [
+    "empty numeric input fallback",
+    "actual zero input and persistentSave/GET",
+    "full reload zero",
+    "native deselected opacity0",
+    "ordinary70% Save/GET/reload",
+    "unchanged stored geometry and rotation"
+  ],
+  "historicalUI22ResultUnchanged": true,
+  "priorEvidenceCommitUnchanged": "ed71e6d0aaf35778164f3a0741ab8d56568e5133"
+}

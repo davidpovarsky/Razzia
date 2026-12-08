@@ -1,4 +1,5 @@
 import { bundledGalleryThemes } from "./bundled-gallery-themes"
+import { schoolFilesTheme } from "./school-files-theme"
 import { bundledOriginalThemes } from "./original-themes"
 import { bundledApprovedThemes } from "./approved-themes"
 import { familyMixupTheme, familyMixupThemeV1_1 } from "./family-mixup-theme"
@@ -49,6 +50,7 @@ export class ShowThemeRegistry {
     const latest = new Map<string, ShowThemeDefinition>()
     for (const definition of this.definitions.values()) {
       const previous = latest.get(definition.id)
+
       if (
         !previous ||
         definition.version.localeCompare(previous.version, "en", {
@@ -79,6 +81,7 @@ showThemeRegistry.register(classicManifest)
 showThemeRegistry.register(razziaManifest)
 showThemeRegistry.register(familyMixupTheme)
 showThemeRegistry.register(familyMixupThemeV1_1)
+showThemeRegistry.register(schoolFilesTheme)
 for (const theme of bundledGalleryThemes) {
   showThemeRegistry.register(theme)
 }

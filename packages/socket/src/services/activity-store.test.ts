@@ -53,6 +53,7 @@ const event = (
 function file() {
   const dir = mkdtempSync(join(tmpdir(), "tadazz-activity-store-"))
   dirs.push(dir)
+
   return join(dir, "activity.sqlite")
 }
 function open(
@@ -61,6 +62,7 @@ function open(
 ) {
   const store = new ActivityStore(path, { now: () => BASE, ...options })
   stores.push(store)
+
   return store
 }
 afterEach(() => {

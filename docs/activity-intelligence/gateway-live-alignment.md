@@ -17,15 +17,15 @@ This document records preparation; it is not evidence of production activation.
 Read-only inspection through the pinned `tadazz-prod` SSH alias on 4 December
 2026 established the following. Times below are UTC.
 
-| Runtime | Observed identity / provenance |
-| --- | --- |
-| Yemot, 03:28:44 | Container `81f760430248b808ea4546d29c0a715871c307155b6fc1ed86589c8d05e1642b`, image `sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e`, revision `a6e2dcf1594a35d5c6593d6c4fc59299edacd7cd`. Host networking, loopback port 38991, `TADA_YEMOT_GLOBAL_JOIN=1`. |
-| Yemot source | `/opt/tadazz-phone-gateway/releases/a6e2dcf1594a35d5c6593d6c4fc59299edacd7cd/tada-pilot-gateway.cjs`, SHA-256 `5609fac4ce10fb6ad4341f2fcc2e2368d30191fa989e50f27e455bdb8931f715`. Byte-for-byte identical to GitHub `davidpovarsky/Razzia` at that revision. Existing mounts are read-only. |
-| Shared audio source | `tada-audio-logic.cjs`, SHA-256 `c0b0f7af02dea9cf92359a99d913d754e6587eca68c7fc33513d2a5478cbfdb9`. |
-| SIP, 03:28:44 | Container `da4bac71c7b3ba11a7857202b5197f6dc00b6e5e5f253c231693848479c18869`, image `sha256:376d5d9830b90bf1b3e214d635d4e8974551e7b6c8738fc90df02fba91d92a9b`, read-only `/opt/tadazz-aa-sip/adapter` mount, loopback port 3187. |
-| SIP source | `aa-sip-pilot.cjs` SHA-256 `915bb8428c179bae2aa3be70fa7a0454d16b84c6a1777053ab014bd33b24d646`; `aa-sip-adapter.cjs` SHA-256 `b73f0a86b8c74f7981ed049467e2bc17e4a0fe465fa0a2314c64ca479e5030fd`. These exact live-file digests establish the overlay baseline. |
-| Caddy, 03:38:32 | `handle_path /phone/*` forwards to `127.0.0.1:38991`. Observed Caddyfile SHA-256 `a51d26a52c8d0cdfd659556562763946ed00f40bb7ab4c3e1b368044c0a9cef6`. |
-| Listener availability, 03:39:22 | 38991 and 3187 accepting loopback connections; 38992 not listening. Recheck immediately before startup. |
+| Runtime                         | Observed identity / provenance                                                                                                                                                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Yemot, 03:28:44                 | Container `81f760430248b808ea4546d29c0a715871c307155b6fc1ed86589c8d05e1642b`, image `sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e`, revision `a6e2dcf1594a35d5c6593d6c4fc59299edacd7cd`. Host networking, loopback port 38991, `TADA_YEMOT_GLOBAL_JOIN=1`.       |
+| Yemot source                    | `/opt/tadazz-phone-gateway/releases/a6e2dcf1594a35d5c6593d6c4fc59299edacd7cd/tada-pilot-gateway.cjs`, SHA-256 `5609fac4ce10fb6ad4341f2fcc2e2368d30191fa989e50f27e455bdb8931f715`. Byte-for-byte identical to GitHub `davidpovarsky/Razzia` at that revision. Existing mounts are read-only. |
+| Shared audio source             | `tada-audio-logic.cjs`, SHA-256 `c0b0f7af02dea9cf92359a99d913d754e6587eca68c7fc33513d2a5478cbfdb9`.                                                                                                                                                                                         |
+| SIP, 03:28:44                   | Container `da4bac71c7b3ba11a7857202b5197f6dc00b6e5e5f253c231693848479c18869`, image `sha256:376d5d9830b90bf1b3e214d635d4e8974551e7b6c8738fc90df02fba91d92a9b`, read-only `/opt/tadazz-aa-sip/adapter` mount, loopback port 3187.                                                            |
+| SIP source                      | `aa-sip-pilot.cjs` SHA-256 `915bb8428c179bae2aa3be70fa7a0454d16b84c6a1777053ab014bd33b24d646`; `aa-sip-adapter.cjs` SHA-256 `b73f0a86b8c74f7981ed049467e2bc17e4a0fe465fa0a2314c64ca479e5030fd`. These exact live-file digests establish the overlay baseline.                               |
+| Caddy, 03:38:32                 | `handle_path /phone/*` forwards to `127.0.0.1:38991`. Observed Caddyfile SHA-256 `a51d26a52c8d0cdfd659556562763946ed00f40bb7ab4c3e1b368044c0a9cef6`.                                                                                                                                        |
+| Listener availability, 03:39:22 | 38991 and 3187 accepting loopback connections; 38992 not listening. Recheck immediately before startup.                                                                                                                                                                                     |
 
 The SIP image label `1e7a81231b5d8da2c44730287661aac921aca425` points to a
 family-artwork commit whose tree has no SIP adapter files. It does **not** prove

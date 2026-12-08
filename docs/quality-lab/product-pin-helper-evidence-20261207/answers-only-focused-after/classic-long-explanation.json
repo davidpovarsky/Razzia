@@ -1,0 +1,3923 @@
+{
+  "applicationClockMocked": false,
+  "passiveWireObserver": true,
+  "selectedTheme": "tadazz-classic",
+  "questionType": "single",
+  "gameSpeed": 1,
+  "questionLength": 1137,
+  "questionSha256": "3a8bb74c55544c66ca351f978885706292e825f4fd76b4bae78ccb0e6d9ed8aa",
+  "noteLength": 2843,
+  "expectedNoteSha256": "4710cae12275d9a5116e581bd726e7770baf7577fa14d1d21a9e472fe2491d8f",
+  "hostWire": [
+    {
+      "name": "SHOW_START",
+      "observedAt": 48907.822891
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 54898.347,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 56984.228817,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 58849.043241,
+      "questionNumber": 1,
+      "answersOnly": false,
+      "votingStartsAt": 1796603933774
+    },
+    {
+      "name": "game:playerAnswer",
+      "observedAt": 59692.126813,
+      "answeredCount": 1
+    },
+    {
+      "name": "SHOW_RESPONSES",
+      "observedAt": 60572.870465,
+      "questionNumber": 1,
+      "cooldown": 2,
+      "notePresent": true,
+      "noteSha256": "4710cae12275d9a5116e581bd726e7770baf7577fa14d1d21a9e472fe2491d8f"
+    }
+  ],
+  "hostObservation": {
+    "states": [
+      {
+        "seq": 0,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 1,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 2,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 3,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 4,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 5,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 5,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 6,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 7,
+        "epoch": 0,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 8,
+        "epoch": 0,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 10,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 10,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 11,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 12,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 12,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 13,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 14,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 15,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 16,
+        "epoch": 1,
+        "phase": "responses",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 17,
+        "epoch": 1,
+        "phase": "responses",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      }
+    ],
+    "results": [],
+    "privateMarkerReceived": true
+  },
+  "playerObservation": {
+    "states": [
+      {
+        "seq": 5,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 6,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 7,
+        "epoch": 0,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 8,
+        "epoch": 0,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 10,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 10,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 11,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 12,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 12,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 13,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 14,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 15,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 16,
+        "epoch": 1,
+        "phase": "responses",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 17,
+        "epoch": 1,
+        "phase": "responses",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      }
+    ],
+    "results": [
+      {
+        "correct": true,
+        "points": 986,
+        "myPoints": 986,
+        "rank": 1
+      }
+    ],
+    "privateMarkerReceived": false
+  },
+  "spectatorObservation": {
+    "states": [
+      {
+        "seq": 6,
+        "epoch": 0,
+        "phase": "lobby",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 7,
+        "epoch": 0,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 8,
+        "epoch": 0,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 10,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 10,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 11,
+        "epoch": 1,
+        "phase": "prepared",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 12,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 12,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 13,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 14,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 15,
+        "epoch": 1,
+        "phase": "question",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 16,
+        "epoch": 1,
+        "phase": "responses",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      },
+      {
+        "seq": 17,
+        "epoch": 1,
+        "phase": "responses",
+        "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+      }
+    ],
+    "results": [],
+    "privateMarkerReceived": false
+  },
+  "regions": [
+    {
+      "key": "question",
+      "initial": {
+        "scrollTop": 0,
+        "scrollHeight": 202,
+        "clientHeight": 115,
+        "clientWidth": 1308,
+        "reachedEnd": false
+      },
+      "box": {
+        "x": 327.5333251953125,
+        "y": 143.10000610351562,
+        "width": 624.933349609375,
+        "height": 54.94444274902344
+      },
+      "initialViewport": {
+        "ratio": 1,
+        "isIntersecting": true,
+        "boundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "intersectionRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "domBoundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "ancestors": [
+          {
+            "tag": "DIV",
+            "testId": "tadazz-question-panel",
+            "className": "q-frame",
+            "boundingClientRect": {
+              "x": 305.5555725097656,
+              "y": 135.45556640625,
+              "top": 135.45556640625,
+              "right": 974.4444885253906,
+              "bottom": 233.39999389648438,
+              "left": 305.5555725097656,
+              "width": 668.888916015625,
+              "height": 97.94442749023438
+            },
+            "clientTop": 2,
+            "clientLeft": 2,
+            "clientWidth": 1396,
+            "clientHeight": 201,
+            "offsetWidth": 1400,
+            "offsetHeight": 205,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "2px",
+            "borderBottomWidth": "2px",
+            "borderLeftWidth": "2px",
+            "borderRightWidth": "2px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "tzv4-scene-root",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage",
+            "className": "tzv4-stage",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage-viewport",
+            "className": "tz-viewport tzv4-viewport",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "SECTION",
+            "testId": "tadazz-show",
+            "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-presentation-locale",
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "width": 0,
+              "height": 0
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 0,
+            "clientHeight": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "platform-closing-boundary",
+            "className": "relative h-full w-full overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "game-viewport",
+            "className": "h-dvh w-full max-w-full",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "bg-secondary antialiased",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "BODY",
+            "testId": null,
+            "className": "font-display touch-none bg-secondary",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "HTML",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          }
+        ],
+        "ancestorChainComplete": true,
+        "containment": {
+          "fullyContained": true,
+          "rawRatioExactlyOne": true,
+          "precisionEquivalent": false,
+          "edgeEpsilonCssPixels": 0.0001,
+          "ratioEpsilon": 0.000001,
+          "ratioNearUnity": true,
+          "finiteRectangles": true,
+          "rootContainsDom": true,
+          "maxEdgeDeltaCssPixels": 0,
+          "maxDomDeltaCssPixels": 0,
+          "edgeDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": 0
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ],
+          "domDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": 0
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ]
+        }
+      },
+      "intersection": {
+        "ratio": 1,
+        "isIntersecting": true,
+        "boundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "intersectionRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "domBoundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "ancestors": [
+          {
+            "tag": "DIV",
+            "testId": "tadazz-question-panel",
+            "className": "q-frame",
+            "boundingClientRect": {
+              "x": 305.5555725097656,
+              "y": 135.45556640625,
+              "top": 135.45556640625,
+              "right": 974.4444885253906,
+              "bottom": 233.39999389648438,
+              "left": 305.5555725097656,
+              "width": 668.888916015625,
+              "height": 97.94442749023438
+            },
+            "clientTop": 2,
+            "clientLeft": 2,
+            "clientWidth": 1396,
+            "clientHeight": 201,
+            "offsetWidth": 1400,
+            "offsetHeight": 205,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "2px",
+            "borderBottomWidth": "2px",
+            "borderLeftWidth": "2px",
+            "borderRightWidth": "2px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "tzv4-scene-root",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage",
+            "className": "tzv4-stage",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage-viewport",
+            "className": "tz-viewport tzv4-viewport",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "SECTION",
+            "testId": "tadazz-show",
+            "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-presentation-locale",
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "width": 0,
+              "height": 0
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 0,
+            "clientHeight": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "platform-closing-boundary",
+            "className": "relative h-full w-full overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "game-viewport",
+            "className": "h-dvh w-full max-w-full",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "bg-secondary antialiased",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "BODY",
+            "testId": null,
+            "className": "font-display touch-none bg-secondary",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "HTML",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          }
+        ],
+        "ancestorChainComplete": true,
+        "containment": {
+          "fullyContained": true,
+          "rawRatioExactlyOne": true,
+          "precisionEquivalent": false,
+          "edgeEpsilonCssPixels": 0.0001,
+          "ratioEpsilon": 0.000001,
+          "ratioNearUnity": true,
+          "finiteRectangles": true,
+          "rootContainsDom": true,
+          "maxEdgeDeltaCssPixels": 0,
+          "maxDomDeltaCssPixels": 0,
+          "edgeDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": 0
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ],
+          "domDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": 0
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ]
+        }
+      },
+      "allTextVisibleAtOnce": false,
+      "afterWheel": {
+        "scrollTop": 87,
+        "scrollHeight": 202,
+        "clientHeight": 115,
+        "clientWidth": 1308,
+        "reachedEnd": true
+      },
+      "afterHome": {
+        "scrollTop": 0,
+        "scrollHeight": 202,
+        "clientHeight": 115,
+        "clientWidth": 1308,
+        "reachedEnd": false
+      },
+      "afterPageDown": {
+        "scrollTop": 87,
+        "scrollHeight": 202,
+        "clientHeight": 115,
+        "clientWidth": 1308,
+        "reachedEnd": true
+      },
+      "afterKeyboardEnd": {
+        "scrollTop": 87,
+        "scrollHeight": 202,
+        "clientHeight": 115,
+        "clientWidth": 1308,
+        "reachedEnd": true
+      },
+      "lastText": {
+        "width": 147.08837890625,
+        "height": 13.377777099609375,
+        "insideVisibleRegion": true
+      },
+      "actualPointerAndKeyboardReachedEnd": true,
+      "afterScrollingViewport": {
+        "ratio": 1,
+        "isIntersecting": true,
+        "boundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "intersectionRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "domBoundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 143.10000610351562,
+          "top": 143.10000610351562,
+          "right": 952.4666748046875,
+          "bottom": 198.04444885253906,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 54.94444274902344
+        },
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "ancestors": [
+          {
+            "tag": "DIV",
+            "testId": "tadazz-question-panel",
+            "className": "q-frame",
+            "boundingClientRect": {
+              "x": 305.5555725097656,
+              "y": 135.45556640625,
+              "top": 135.45556640625,
+              "right": 974.4444885253906,
+              "bottom": 233.39999389648438,
+              "left": 305.5555725097656,
+              "width": 668.888916015625,
+              "height": 97.94442749023438
+            },
+            "clientTop": 2,
+            "clientLeft": 2,
+            "clientWidth": 1396,
+            "clientHeight": 201,
+            "offsetWidth": 1400,
+            "offsetHeight": 205,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "2px",
+            "borderBottomWidth": "2px",
+            "borderLeftWidth": "2px",
+            "borderRightWidth": "2px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "tzv4-scene-root",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage",
+            "className": "tzv4-stage",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage-viewport",
+            "className": "tz-viewport tzv4-viewport",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "SECTION",
+            "testId": "tadazz-show",
+            "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-presentation-locale",
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "width": 0,
+              "height": 0
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 0,
+            "clientHeight": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "platform-closing-boundary",
+            "className": "relative h-full w-full overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "game-viewport",
+            "className": "h-dvh w-full max-w-full",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "bg-secondary antialiased",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "BODY",
+            "testId": null,
+            "className": "font-display touch-none bg-secondary",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "HTML",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          }
+        ],
+        "ancestorChainComplete": true,
+        "containment": {
+          "fullyContained": true,
+          "rawRatioExactlyOne": true,
+          "precisionEquivalent": false,
+          "edgeEpsilonCssPixels": 0.0001,
+          "ratioEpsilon": 0.000001,
+          "ratioNearUnity": true,
+          "finiteRectangles": true,
+          "rootContainsDom": true,
+          "maxEdgeDeltaCssPixels": 0,
+          "maxDomDeltaCssPixels": 0,
+          "edgeDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": 0
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ],
+          "domDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": 0
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "explanation",
+      "initial": {
+        "scrollTop": 0,
+        "scrollHeight": 589,
+        "clientHeight": 52,
+        "clientWidth": 1308,
+        "reachedEnd": false
+      },
+      "box": {
+        "x": 327.5333251953125,
+        "y": 200.91111755371094,
+        "width": 624.933349609375,
+        "height": 24.844436645507812
+      },
+      "initialViewport": {
+        "ratio": 0.9999997019767761,
+        "isIntersecting": true,
+        "boundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75556182861328,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844444274902344
+        },
+        "intersectionRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75555419921875,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844436645507812
+        },
+        "domBoundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75555419921875,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844436645507812
+        },
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "ancestors": [
+          {
+            "tag": "DIV",
+            "testId": "tadazz-question-panel",
+            "className": "q-frame",
+            "boundingClientRect": {
+              "x": 305.5555725097656,
+              "y": 135.45556640625,
+              "top": 135.45556640625,
+              "right": 974.4444885253906,
+              "bottom": 233.39999389648438,
+              "left": 305.5555725097656,
+              "width": 668.888916015625,
+              "height": 97.94442749023438
+            },
+            "clientTop": 2,
+            "clientLeft": 2,
+            "clientWidth": 1396,
+            "clientHeight": 201,
+            "offsetWidth": 1400,
+            "offsetHeight": 205,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "2px",
+            "borderBottomWidth": "2px",
+            "borderLeftWidth": "2px",
+            "borderRightWidth": "2px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "tzv4-scene-root",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage",
+            "className": "tzv4-stage",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage-viewport",
+            "className": "tz-viewport tzv4-viewport",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "SECTION",
+            "testId": "tadazz-show",
+            "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-presentation-locale",
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "width": 0,
+              "height": 0
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 0,
+            "clientHeight": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "platform-closing-boundary",
+            "className": "relative h-full w-full overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "game-viewport",
+            "className": "h-dvh w-full max-w-full",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "bg-secondary antialiased",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "BODY",
+            "testId": null,
+            "className": "font-display touch-none bg-secondary",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "HTML",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          }
+        ],
+        "ancestorChainComplete": true,
+        "containment": {
+          "fullyContained": true,
+          "rawRatioExactlyOne": false,
+          "precisionEquivalent": true,
+          "edgeEpsilonCssPixels": 0.0001,
+          "ratioEpsilon": 0.000001,
+          "ratioNearUnity": true,
+          "finiteRectangles": true,
+          "rootContainsDom": true,
+          "maxEdgeDeltaCssPixels": 0.00000762939453125,
+          "maxDomDeltaCssPixels": 0.00000762939453125,
+          "edgeDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": -0.00000762939453125
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ],
+          "domDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": -0.00000762939453125
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ]
+        }
+      },
+      "intersection": {
+        "ratio": 0.9999997019767761,
+        "isIntersecting": true,
+        "boundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75556182861328,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844444274902344
+        },
+        "intersectionRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75555419921875,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844436645507812
+        },
+        "domBoundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75555419921875,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844436645507812
+        },
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "ancestors": [
+          {
+            "tag": "DIV",
+            "testId": "tadazz-question-panel",
+            "className": "q-frame",
+            "boundingClientRect": {
+              "x": 305.5555725097656,
+              "y": 135.45556640625,
+              "top": 135.45556640625,
+              "right": 974.4444885253906,
+              "bottom": 233.39999389648438,
+              "left": 305.5555725097656,
+              "width": 668.888916015625,
+              "height": 97.94442749023438
+            },
+            "clientTop": 2,
+            "clientLeft": 2,
+            "clientWidth": 1396,
+            "clientHeight": 201,
+            "offsetWidth": 1400,
+            "offsetHeight": 205,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "2px",
+            "borderBottomWidth": "2px",
+            "borderLeftWidth": "2px",
+            "borderRightWidth": "2px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "tzv4-scene-root",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage",
+            "className": "tzv4-stage",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage-viewport",
+            "className": "tz-viewport tzv4-viewport",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "SECTION",
+            "testId": "tadazz-show",
+            "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-presentation-locale",
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "width": 0,
+              "height": 0
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 0,
+            "clientHeight": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "platform-closing-boundary",
+            "className": "relative h-full w-full overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "game-viewport",
+            "className": "h-dvh w-full max-w-full",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "bg-secondary antialiased",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "BODY",
+            "testId": null,
+            "className": "font-display touch-none bg-secondary",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "HTML",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          }
+        ],
+        "ancestorChainComplete": true,
+        "containment": {
+          "fullyContained": true,
+          "rawRatioExactlyOne": false,
+          "precisionEquivalent": true,
+          "edgeEpsilonCssPixels": 0.0001,
+          "ratioEpsilon": 0.000001,
+          "ratioNearUnity": true,
+          "finiteRectangles": true,
+          "rootContainsDom": true,
+          "maxEdgeDeltaCssPixels": 0.00000762939453125,
+          "maxDomDeltaCssPixels": 0.00000762939453125,
+          "edgeDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": -0.00000762939453125
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ],
+          "domDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": -0.00000762939453125
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ]
+        }
+      },
+      "allTextVisibleAtOnce": false,
+      "afterWheel": {
+        "scrollTop": 537,
+        "scrollHeight": 589,
+        "clientHeight": 52,
+        "clientWidth": 1308,
+        "reachedEnd": true
+      },
+      "afterHome": {
+        "scrollTop": 0,
+        "scrollHeight": 589,
+        "clientHeight": 52,
+        "clientWidth": 1308,
+        "reachedEnd": false
+      },
+      "afterPageDown": {
+        "scrollTop": 43,
+        "scrollHeight": 589,
+        "clientHeight": 52,
+        "clientWidth": 1308,
+        "reachedEnd": false
+      },
+      "afterKeyboardEnd": {
+        "scrollTop": 537,
+        "scrollHeight": 589,
+        "clientHeight": 52,
+        "clientWidth": 1308,
+        "reachedEnd": true
+      },
+      "lastText": {
+        "width": 340.62567138671875,
+        "height": 23.224472045898438,
+        "insideVisibleRegion": true
+      },
+      "actualPointerAndKeyboardReachedEnd": true,
+      "afterScrollingViewport": {
+        "ratio": 0.9999997019767761,
+        "isIntersecting": true,
+        "boundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75556182861328,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844444274902344
+        },
+        "intersectionRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75555419921875,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844436645507812
+        },
+        "domBoundingClientRect": {
+          "x": 327.5333251953125,
+          "y": 200.91111755371094,
+          "top": 200.91111755371094,
+          "right": 952.4666748046875,
+          "bottom": 225.75555419921875,
+          "left": 327.5333251953125,
+          "width": 624.933349609375,
+          "height": 24.844436645507812
+        },
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "devicePixelRatio": 1
+        },
+        "ancestors": [
+          {
+            "tag": "DIV",
+            "testId": "tadazz-question-panel",
+            "className": "q-frame",
+            "boundingClientRect": {
+              "x": 305.5555725097656,
+              "y": 135.45556640625,
+              "top": 135.45556640625,
+              "right": 974.4444885253906,
+              "bottom": 233.39999389648438,
+              "left": 305.5555725097656,
+              "width": 668.888916015625,
+              "height": 97.94442749023438
+            },
+            "clientTop": 2,
+            "clientLeft": 2,
+            "clientWidth": 1396,
+            "clientHeight": 201,
+            "offsetWidth": 1400,
+            "offsetHeight": 205,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "2px",
+            "borderBottomWidth": "2px",
+            "borderLeftWidth": "2px",
+            "borderRightWidth": "2px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "tzv4-scene-root",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage",
+            "className": "tzv4-stage",
+            "boundingClientRect": {
+              "x": 181.33334350585938,
+              "y": 70,
+              "top": 70,
+              "right": 1098.6665954589844,
+              "bottom": 586,
+              "left": 181.33334350585938,
+              "width": 917.333251953125,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1920,
+            "clientHeight": 1080,
+            "offsetWidth": 1920,
+            "offsetHeight": 1080,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-stage-viewport",
+            "className": "tz-viewport tzv4-viewport",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 70,
+              "top": 70,
+              "right": 1280,
+              "bottom": 586,
+              "left": 0,
+              "width": 1280,
+              "height": 516
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 516,
+            "offsetWidth": 1280,
+            "offsetHeight": 516,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "SECTION",
+            "testId": "tadazz-show",
+            "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "tadazz-presentation-locale",
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0,
+              "width": 0,
+              "height": 0
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 0,
+            "clientHeight": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "platform-closing-boundary",
+            "className": "relative h-full w-full overflow-hidden",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": "game-viewport",
+            "className": "h-dvh w-full max-w-full",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "bg-secondary antialiased",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "DIV",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "BODY",
+            "testId": null,
+            "className": "font-display touch-none bg-secondary",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          },
+          {
+            "tag": "HTML",
+            "testId": null,
+            "className": "",
+            "boundingClientRect": {
+              "x": 0,
+              "y": 0,
+              "top": 0,
+              "right": 1280,
+              "bottom": 720,
+              "left": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "clientTop": 0,
+            "clientLeft": 0,
+            "clientWidth": 1280,
+            "clientHeight": 720,
+            "offsetWidth": 1280,
+            "offsetHeight": 720,
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "clip": "auto",
+            "clipPath": "none",
+            "transform": "none",
+            "borderTopWidth": "0px",
+            "borderBottomWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderRightWidth": "0px"
+          }
+        ],
+        "ancestorChainComplete": true,
+        "containment": {
+          "fullyContained": true,
+          "rawRatioExactlyOne": false,
+          "precisionEquivalent": true,
+          "edgeEpsilonCssPixels": 0.0001,
+          "ratioEpsilon": 0.000001,
+          "ratioNearUnity": true,
+          "finiteRectangles": true,
+          "rootContainsDom": true,
+          "maxEdgeDeltaCssPixels": 0.00000762939453125,
+          "maxDomDeltaCssPixels": 0.00000762939453125,
+          "edgeDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": -0.00000762939453125
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ],
+          "domDeltasCssPixels": [
+            {
+              "edge": "top",
+              "delta": 0
+            },
+            {
+              "edge": "right",
+              "delta": 0
+            },
+            {
+              "edge": "bottom",
+              "delta": -0.00000762939453125
+            },
+            {
+              "edge": "left",
+              "delta": 0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "allLongTextVisibleAtOnce": false,
+  "requiredBehaviorPassed": true,
+  "nativeCompositeFixtureCreated": true,
+  "actualRevealObserved": true,
+  "realAnswerAcceptedAndScored": {
+    "correct": true,
+    "points": 986,
+    "myPoints": 986,
+    "rank": 1
+  },
+  "authoritativeStateBeforeScrolling": {
+    "seq": 17,
+    "epoch": 1,
+    "phase": "responses",
+    "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "lastViewportContainment": {
+    "region": "explanation",
+    "stage": "after-scrolling",
+    "observation": {
+      "ratio": 0.9999997019767761,
+      "isIntersecting": true,
+      "boundingClientRect": {
+        "x": 327.5333251953125,
+        "y": 200.91111755371094,
+        "top": 200.91111755371094,
+        "right": 952.4666748046875,
+        "bottom": 225.75556182861328,
+        "left": 327.5333251953125,
+        "width": 624.933349609375,
+        "height": 24.844444274902344
+      },
+      "intersectionRect": {
+        "x": 327.5333251953125,
+        "y": 200.91111755371094,
+        "top": 200.91111755371094,
+        "right": 952.4666748046875,
+        "bottom": 225.75555419921875,
+        "left": 327.5333251953125,
+        "width": 624.933349609375,
+        "height": 24.844436645507812
+      },
+      "domBoundingClientRect": {
+        "x": 327.5333251953125,
+        "y": 200.91111755371094,
+        "top": 200.91111755371094,
+        "right": 952.4666748046875,
+        "bottom": 225.75555419921875,
+        "left": 327.5333251953125,
+        "width": 624.933349609375,
+        "height": 24.844436645507812
+      },
+      "rootBounds": {
+        "x": 0,
+        "y": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720,
+        "left": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "devicePixelRatio": 1
+      },
+      "ancestors": [
+        {
+          "tag": "DIV",
+          "testId": "tadazz-question-panel",
+          "className": "q-frame",
+          "boundingClientRect": {
+            "x": 305.5555725097656,
+            "y": 135.45556640625,
+            "top": 135.45556640625,
+            "right": 974.4444885253906,
+            "bottom": 233.39999389648438,
+            "left": 305.5555725097656,
+            "width": 668.888916015625,
+            "height": 97.94442749023438
+          },
+          "clientTop": 2,
+          "clientLeft": 2,
+          "clientWidth": 1396,
+          "clientHeight": 201,
+          "offsetWidth": 1400,
+          "offsetHeight": 205,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "2px",
+          "borderBottomWidth": "2px",
+          "borderLeftWidth": "2px",
+          "borderRightWidth": "2px"
+        },
+        {
+          "tag": "DIV",
+          "testId": null,
+          "className": "tzv4-scene-root",
+          "boundingClientRect": {
+            "x": 181.33334350585938,
+            "y": 70,
+            "top": 70,
+            "right": 1098.6665954589844,
+            "bottom": 586,
+            "left": 181.33334350585938,
+            "width": 917.333251953125,
+            "height": 516
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "offsetWidth": 1920,
+          "offsetHeight": 1080,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": "tadazz-stage",
+          "className": "tzv4-stage",
+          "boundingClientRect": {
+            "x": 181.33334350585938,
+            "y": 70,
+            "top": 70,
+            "right": 1098.6665954589844,
+            "bottom": 586,
+            "left": 181.33334350585938,
+            "width": 917.333251953125,
+            "height": 516
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "offsetWidth": 1920,
+          "offsetHeight": 1080,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "matrix(0.477778, 0, 0, 0.477778, -960, -540)",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": "tadazz-stage-viewport",
+          "className": "tz-viewport tzv4-viewport",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 70,
+            "top": 70,
+            "right": 1280,
+            "bottom": 586,
+            "left": 0,
+            "width": 1280,
+            "height": 516
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 516,
+          "offsetWidth": 1280,
+          "offsetHeight": 516,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": null,
+          "className": "relative min-h-0 w-full min-w-0 flex-1 overflow-hidden",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 70,
+            "top": 70,
+            "right": 1280,
+            "bottom": 586,
+            "left": 0,
+            "width": 1280,
+            "height": 516
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 516,
+          "offsetWidth": 1280,
+          "offsetHeight": 516,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "SECTION",
+          "testId": "tadazz-show",
+          "className": "relative isolate flex h-dvh max-h-dvh w-full max-w-full flex-col overflow-hidden",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": "tadazz-presentation-locale",
+          "className": "",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0,
+            "width": 0,
+            "height": 0
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 0,
+          "clientHeight": 0,
+          "offsetWidth": 0,
+          "offsetHeight": 0,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": "platform-closing-boundary",
+          "className": "relative h-full w-full overflow-hidden",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "hidden",
+          "overflowY": "hidden",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": "game-viewport",
+          "className": "h-dvh w-full max-w-full",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": null,
+          "className": "bg-secondary antialiased",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "DIV",
+          "testId": null,
+          "className": "",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "BODY",
+          "testId": null,
+          "className": "font-display touch-none bg-secondary",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        },
+        {
+          "tag": "HTML",
+          "testId": null,
+          "className": "",
+          "boundingClientRect": {
+            "x": 0,
+            "y": 0,
+            "top": 0,
+            "right": 1280,
+            "bottom": 720,
+            "left": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "clientTop": 0,
+          "clientLeft": 0,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "offsetWidth": 1280,
+          "offsetHeight": 720,
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "clip": "auto",
+          "clipPath": "none",
+          "transform": "none",
+          "borderTopWidth": "0px",
+          "borderBottomWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderRightWidth": "0px"
+        }
+      ],
+      "ancestorChainComplete": true,
+      "containment": {
+        "fullyContained": true,
+        "rawRatioExactlyOne": false,
+        "precisionEquivalent": true,
+        "edgeEpsilonCssPixels": 0.0001,
+        "ratioEpsilon": 0.000001,
+        "ratioNearUnity": true,
+        "finiteRectangles": true,
+        "rootContainsDom": true,
+        "maxEdgeDeltaCssPixels": 0.00000762939453125,
+        "maxDomDeltaCssPixels": 0.00000762939453125,
+        "edgeDeltasCssPixels": [
+          {
+            "edge": "top",
+            "delta": 0
+          },
+          {
+            "edge": "right",
+            "delta": 0
+          },
+          {
+            "edge": "bottom",
+            "delta": -0.00000762939453125
+          },
+          {
+            "edge": "left",
+            "delta": 0
+          }
+        ],
+        "domDeltasCssPixels": [
+          {
+            "edge": "top",
+            "delta": 0
+          },
+          {
+            "edge": "right",
+            "delta": 0
+          },
+          {
+            "edge": "bottom",
+            "delta": -0.00000762939453125
+          },
+          {
+            "edge": "left",
+            "delta": 0
+          }
+        ]
+      }
+    }
+  },
+  "authoritativeStateAfterScrolling": {
+    "seq": 17,
+    "epoch": 1,
+    "phase": "responses",
+    "questionId": "5e27155f-cce1-4a8a-bce6-34517bbe152b"
+  },
+  "privateNoteAbsentFromAudience": true,
+  "completedScrollRegions": 2,
+  "playwrightStatusAtFinally": "passed",
+  "assertionErrorCount": 0
+}

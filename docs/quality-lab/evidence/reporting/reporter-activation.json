@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-07T00:01:59.357601+00:00",
+  "runId": "tql-report-20261207T000500Z-86734a17",
+  "sourceCommit": "8d4226ad8ad9ab6c7409e4468179beb06e45a0cc",
+  "sourceSha256": "a02736277bf4ddfa0f9c6175a78ef173c9645b9429637bc3bf834ba422d0a3b3",
+  "installedPath": "/opt/tadazz-quality-reporter/a02736277bf4ddfa/quality_reporter.py",
+  "unit": "tadazz-quality-report-20261207t0005.service",
+  "unitSha256": "0fd75537c1bdf9da10ed8b44c3e1f3353b068be7fec85d31dfa47098fe49170d",
+  "config": {
+    "schemaVersion": 1,
+    "run_id": "tql-report-20261207T000500Z-86734a17",
+    "to": "davidpovarski1@gmail.com",
+    "from": "accounts@send.goldypov.com",
+    "start_epoch": 1796601900,
+    "end_epoch": 1796695500,
+    "heartbeat_path": "/var/lib/project-heartbeat/latest.json",
+    "quality_report_path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+    "identity": {
+      "project": "Tadazz",
+      "project_id": "4859b77aa4fbf7b87f5b75a8e95db1a5",
+      "conversation_id": "conv-703cd917c1a946d7adc87853914a85d2",
+      "run": "chat-4530827812a2436c82b50b403a584149",
+      "agent_id": "agent-86734a17903b48738b17d568aead98b6",
+      "agent_kind": "chatgpt"
+    }
+  },
+  "relaySourceSha256": "40b3e7b7c8f68dd60abaff7c477041cc319bf729edc43f194e27bc34b1dea0e8",
+  "remoteConfigVerified": true,
+  "oldFleetStateUntouched": true,
+  "applicationDeploymentPerformed": false,
+  "serviceStatus": "MainPID=1606528\nResult=success\nActiveState=active\nSubState=running\n",
+  "firstScheduledSend": "2026-12-07T00:05:00Z",
+  "sendAcceptance": "NOT_YET_DUE"
+}

@@ -1,0 +1,26 @@
+{
+  "caseSourceCommit": "bd8b3867f081068ed699036e653825db0665d270",
+  "runtimeBuildCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "siteIndexSha256": "886d8f30ebf07b4d1375f7c71247dd06015a52f5c17c2cbbda28d58b877871c6",
+  "startedAt": "2026-12-07T01:30:27.072605+00:00",
+  "status": "FINISHED",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "gameSpeed": 1,
+  "caseTimeoutMs": 90000,
+  "workerCount": 1,
+  "expectedCaseCount": 2,
+  "runtimeChangedForOracleCorrection": false,
+  "exitCode": 0,
+  "stats": {
+    "startTime": "2026-12-07T01:30:27.956Z",
+    "duration": 60708.905999999995,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finishedAt": "2026-12-07T01:31:28.743786+00:00",
+  "sourceCommitAfter": "bd8b3867f081068ed699036e653825db0665d270",
+  "trackedDiffAfter": []
+}

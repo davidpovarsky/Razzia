@@ -1,0 +1,311 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.ui-fidelity.config.ts",
+      "--grep",
+      "native overlays preserve saved geometry while allowing selection, style edits and saving"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.ui-fidelity.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-ipad",
+        "name": "webkit-ipad",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit-ipad",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "webkit",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "isMobile": true,
+          "hasTouch": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-ipad"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/ui-fidelity-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui-fidelity.spec.ts",
+      "file": "ui-fidelity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "native overlays preserve saved geometry while allowing selection, style edits and saving",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26280,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: \u001b[32m\"0\"\u001b[39m\nReceived: \u001b[31m\"0\u001b[7m.35\u001b[27m\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\u001b[2m    34 × locator resolved to <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"false\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" aria-label=\"Geometry preserved layer\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>\u001b[22m\n\u001b[2m       - unexpected value \"0.35\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: \u001b[32m\"0\"\u001b[39m\nReceived: \u001b[31m\"0\u001b[7m.35\u001b[27m\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\u001b[2m    34 × locator resolved to <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"false\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" aria-label=\"Geometry preserved layer\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>\u001b[22m\n\u001b[2m       - unexpected value \"0.35\"\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:946:25",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                      "column": 25,
+                      "line": 946
+                    },
+                    "snippet": "  944 |   await closeDrawer()\n  945 |   await expectRetainedPosition()\n> 946 |   await expect(overlay).toHaveCSS(\"opacity\", \"0\")\n      |                         ^\n  947 |   await saveStudioQuiz(page, game.quizId)\n  948 |   const transparentOverlay = await readSavedOverlay()\n  949 |   expect(transparentOverlay.opacity).toBe(0)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                        "column": 25,
+                        "line": 946
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: \u001b[32m\"0\"\u001b[39m\nReceived: \u001b[31m\"0\u001b[7m.35\u001b[27m\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\u001b[2m    34 × locator resolved to <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"false\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" aria-label=\"Geometry preserved layer\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>\u001b[22m\n\u001b[2m       - unexpected value \"0.35\"\u001b[22m\n\n\n  944 |   await closeDrawer()\n  945 |   await expectRetainedPosition()\n> 946 |   await expect(overlay).toHaveCSS(\"opacity\", \"0\")\n      |                         ^\n  947 |   await saveStudioQuiz(page, game.quizId)\n  948 |   const transparentOverlay = await readSavedOverlay()\n  949 |   expect(transparentOverlay.opacity).toBe(0)\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:946:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:26:57.084Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                    "column": 25,
+                    "line": 946
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-4e4b7c6c3f269675f74e",
+          "file": "ui-fidelity.spec.ts",
+          "line": 792,
+          "column": 1
+        },
+        {
+          "title": "native overlays preserve saved geometry while allowing selection, style edits and saving",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 34878,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: \u001b[32m\"0\"\u001b[39m\nReceived: \u001b[31m\"0\u001b[7m.35\u001b[27m\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\u001b[2m    33 × locator resolved to <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"false\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" aria-label=\"Geometry preserved layer\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>\u001b[22m\n\u001b[2m       - unexpected value \"0.35\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: \u001b[32m\"0\"\u001b[39m\nReceived: \u001b[31m\"0\u001b[7m.35\u001b[27m\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\u001b[2m    33 × locator resolved to <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"false\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" aria-label=\"Geometry preserved layer\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>\u001b[22m\n\u001b[2m       - unexpected value \"0.35\"\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:946:25",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                      "column": 25,
+                      "line": 946
+                    },
+                    "snippet": "  944 |   await closeDrawer()\n  945 |   await expectRetainedPosition()\n> 946 |   await expect(overlay).toHaveCSS(\"opacity\", \"0\")\n      |                         ^\n  947 |   await saveStudioQuiz(page, game.quizId)\n  948 |   const transparentOverlay = await readSavedOverlay()\n  949 |   expect(transparentOverlay.opacity).toBe(0)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                        "column": 25,
+                        "line": 946
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: \u001b[32m\"0\"\u001b[39m\nReceived: \u001b[31m\"0\u001b[7m.35\u001b[27m\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\u001b[2m    33 × locator resolved to <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"false\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" aria-label=\"Geometry preserved layer\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hov…>…</button>\u001b[22m\n\u001b[2m       - unexpected value \"0.35\"\u001b[22m\n\n\n  944 |   await closeDrawer()\n  945 |   await expectRetainedPosition()\n> 946 |   await expect(overlay).toHaveCSS(\"opacity\", \"0\")\n      |                         ^\n  947 |   await saveStudioQuiz(page, game.quizId)\n  948 |   const transparentOverlay = await readSavedOverlay()\n  949 |   expect(transparentOverlay.opacity).toBe(0)\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:946:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:27:27.091Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                    "column": 25,
+                    "line": 946
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-963656fb88ac7aa961ad",
+          "file": "ui-fidelity.spec.ts",
+          "line": 792,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:26:49.802Z",
+    "duration": 75170.50899999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -138,26 +138,38 @@ export function projectApplicationComposition(
       .map((element) => element.id) ?? [],
   )
   const stripPrivateElements = (value: unknown) => {
-    if (!value || typeof value !== "object" || !("elements" in value)) return
+    if (!value || typeof value !== "object" || !("elements" in value)) {
+      return
+    }
+
     const elements = value.elements
-    if (!elements || typeof elements !== "object") return
-    for (const id of privateIds) Reflect.deleteProperty(elements, id)
+
+    if (!elements || typeof elements !== "object") {
+      return
+    }
+
+    for (const id of privateIds) {
+      Reflect.deleteProperty(elements, id)
+    }
   }
   const publicRoles = (value: {
     roles?: { manager?: unknown; player?: unknown; spectator?: unknown }
   }) => {
     stripPrivateElements(value)
+
     if (value.roles) {
       delete value.roles.manager
       stripPrivateElements(value.roles.player)
       stripPrivateElements(value.roles.spectator)
     }
   }
+
   if (copy.document.editableElements) {
     copy.document.editableElements = copy.document.editableElements.filter(
       (element) => !privateIds.has(element.id),
     )
   }
+
   publicRoles(copy.document.selection.overrides)
   publicRoles(copy.document.composition)
   for (const scope of copy.document.composition.scopes) {

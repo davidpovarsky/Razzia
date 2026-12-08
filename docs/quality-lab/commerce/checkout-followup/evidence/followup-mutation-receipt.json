@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-12-07T00:00:52.528638+00:00",
+  "base_sha": "f7eab0c251d74421c0fc6aaa07607676e0701c1d",
+  "environment": "Isolated worktree; original services with synthetic PSP; no provider network or customer data.",
+  "cases": [
+    {
+      "name": "memory-reuse-disabled",
+      "path": "packages/web/src/features/manager/billing/checkout-intent.ts",
+      "original_sha256": "841454366e9189c2715be34da92ac2339cd0a0a0e22fb75721cd6fe13a308af4",
+      "mutation_sha256": "c76c249bf258cb8951bd424af18d2da8e52583b106651fc7b251bcc098fc95e8",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/manager/billing/tql-checkout-intent.test.ts",
+        "-t",
+        "sequential retries",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/followup-mutation-memory-reuse-disabled.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 3,
+      "skipped": 4,
+      "failed_cases": [
+        {
+          "name": "TQL checkout request identity under restricted storage retains one request across sequential retries when read-and-write storage access fails",
+          "assertion": "AssertionError: expected '3ebf831a-a3ec-4774-a0f0-6b4fa0ada13f' to be '7e822f4c-9636-4275-9fdf-2bc87ca17b08' // Object.is equality"
+        },
+        {
+          "name": "TQL checkout request identity under restricted storage retains one request across sequential retries when read storage access fails",
+          "assertion": "AssertionError: expected '002ac18d-b2a9-41a5-8d24-fe3f1e14a91c' to be '85727d5b-12a9-4999-84df-e258945068cf' // Object.is equality"
+        },
+        {
+          "name": "TQL checkout request identity under restricted storage retains one request across sequential retries when write storage access fails",
+          "assertion": "AssertionError: expected '8a6874b4-2def-4820-a89d-e2be6857e44c' to be '14dcf054-cebb-41e4-a204-e7063ec753aa' // Object.is equality"
+        }
+      ],
+      "detected_by_assertion": true,
+      "restored_sha256": "841454366e9189c2715be34da92ac2339cd0a0a0e22fb75721cd6fe13a308af4",
+      "restored_exact": true
+    },
+    {
+      "name": "fair-turn-rotation-disabled",
+      "path": "extensions/src/server/billing/reconciliation-queue.ts",
+      "original_sha256": "1dae16e81435512961595a56ab859fa1311d996b2a6b77c97aed3fa8d4e7cf9c",
+      "mutation_sha256": "5d0e0b7be80887d84dabd2a419e63edaccf562ad329100a1dc4b31bb0e16a722",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/tql-reconciliation-fairness.test.ts",
+        "-t",
+        "does not replace newest-first starvation",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/followup-mutation-fair-turn-rotation-disabled.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 5,
+      "failed_cases": [
+        {
+          "name": "TQL fair bounded reconciliation \u2014 stripe, synthetic PSP does not replace newest-first starvation with oldest-failure starvation",
+          "assertion": "AssertionError: expected false to be true // Object.is equality"
+        },
+        {
+          "name": "TQL fair bounded reconciliation \u2014 creem, synthetic PSP does not replace newest-first starvation with oldest-failure starvation",
+          "assertion": "AssertionError: expected false to be true // Object.is equality"
+        }
+      ],
+      "detected_by_assertion": true,
+      "restored_sha256": "1dae16e81435512961595a56ab859fa1311d996b2a6b77c97aed3fa8d4e7cf9c",
+      "restored_exact": true
+    },
+    {
+      "name": "provider-intent-cap-raised",
+      "path": "extensions/src/server/billing/reconciliation-queue.ts",
+      "original_sha256": "1dae16e81435512961595a56ab859fa1311d996b2a6b77c97aed3fa8d4e7cf9c",
+      "mutation_sha256": "208ceb5723dd55e8497ff55e9131d9ce0a8c04dd68b8ba558b3e912b6b3d72b6",
+      "command": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/billing/tql-reconciliation-fairness.test.ts",
+        "-t",
+        "independent twenty-intent",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/followup-mutation-provider-intent-cap-raised.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 6,
+      "failed_cases": [
+        {
+          "name": "keeps independent twenty-intent turns for simultaneous Stripe and Creem queues",
+          "assertion": "AssertionError: expected 21 to be less than or equal to 20"
+        }
+      ],
+      "detected_by_assertion": true,
+      "restored_sha256": "1dae16e81435512961595a56ab859fa1311d996b2a6b77c97aed3fa8d4e7cf9c",
+      "restored_exact": true
+    }
+  ],
+  "finished_at": "2026-12-07T00:01:01.260123+00:00",
+  "all_detected_and_restored": true
+}

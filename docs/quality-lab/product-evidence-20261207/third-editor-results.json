@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-06T22:20:30.038Z",
+  "browser": "156.0.8078.4",
+  "evidenceType": "original UI and API, isolated synthetic account",
+  "checks": [
+    {
+      "name": "signup-email-code-login",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [
+    {
+      "status": 404,
+      "path": "/api/review-environment"
+    }
+  ],
+  "quizId": "0uLBUPQjbviaiwUF1BWfW",
+  "status": "FAIL",
+  "error": "Error: expect(locator).toHaveValue(expected) failed\n\nLocator: getByTestId('editor-panel-edit').locator('input[name$=\".question\"]')\nExpected: \"Second fixture?\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveValue\" getByTestId('editor-panel-edit').locator('input[name$=\".question\"]') with timeout 5000ms\n  - waiting for getByTestId('editor-panel-edit').locator('input[name$=\".question\"]')\n",
+  "body": "\n    Back to my gamesMoreParticipantsLaunchEditor helpSavedPlaySaveQuestionsEditQuestionAnswersResultsROUND 01 · QUESTION 02 / 2Second fixture?Yes01No02VOTING OPENTIME LEFT02:00THE AUDIENCE DECIDESTHANK YOU FOR PLAYINGQuestionsQuiz questionFirst fixture?1ROUND 01 · QUESTION 01 / 2First fixture?Yes01No02VOTING OPENTIME LEFT02:00THE AUDIENCE DECIDESTHANK YOU FOR PLAYINGFirst fixture?Quiz questionSecond fixture?2ROUND 01 · QUESTION 02 / 2Second fixture?Yes01No02VOTING OPENTIME LEFT02:00THE AUDIENCE DECIDESTHANK YOU FOR PLAYINGSecond fixture?Quiz questionPress Space to pick up a card, arrow keys to move, Space or Enter to drop, and Escape to cancel.EditScreen typeQuiz questionPollMediaAnimationTransitionOpeningClosingCountdownLeaderboardInterim ResultsAnswer Recap QuestionSecond fixture?Answers1Correct answerYesTextImageBoth2Correct answerNoTextImageBothAdd answerAnswer timesecAdd mediaAdd an image, video or audio to your questionUploadMedia libraryImages, audio or video, up to 100 MBAdd from a URLSound & effectsAdvanced optionsAnswer modeSingle choiceMultiple choiceEstimationCategoryConsecutive questions with the same category form a round. The leaderboard is only shown when the category changes.TimingsAnswer time(sec)Time players have to answerScoringMax points(PTS)Maximum points awarded for a correct answerPenaltyPoints deducted for a wrong answer (total cannot go below 0)TimingsQuestion display(sec)2The question appears first. Answers and the timer open together after 2 seconds in every game and theme.BackgroundChoices belong to the active theme. Card settings override show settings.Design inheritanceTheme defaultInherited from showChoose mediaBackground colorBackground typeImage or theme backgroundSolid colorGradientBackground adjustmentsBrightness100%Blur0 pxAutomatic contrastAdjust the background overlay to help the text stay readable.MotionChoices belong to the active theme. Card settings override show settings.Motion and timing are defined by this theme.Question Image Reveal EffectAnimate the presentation question image reveal during question display.EffectNone (Instant)Blur to ClearPixelate to CrispTiles UncoverZoom to FitLayersTitleStage backgroundAnswersAnswer 1Answer 2TimerResultsAnswer number 1Answer number 2\n  \n\n"
+}

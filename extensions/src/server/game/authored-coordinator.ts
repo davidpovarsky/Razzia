@@ -1,4 +1,5 @@
 import { isQuizExtrasV2, type AnyQuizExtras } from "../../core/index"
+import { RESULT_PERCENTAGE_MS } from "../../core/result-reveal-timing"
 import type { ExtensionGameSession } from "./session"
 import {
   StudioShowCoordinator,
@@ -22,6 +23,14 @@ export function createAuthoredCoordinator(
     defaults: extras.defaults,
     callbacks: {
       ...callbacks,
+      minimumSceneHoldMs: (scene) =>
+        Math.max(
+          callbacks.minimumSceneHoldMs?.(scene) ?? 0,
+          scene?.kind === "interimResults" &&
+            session?.hasInterimResultsOptions()
+            ? RESULT_PERCENTAGE_MS
+            : 0,
+        ),
       onBroadcastState: () => {
         const scene = coordinator.currentScene
 

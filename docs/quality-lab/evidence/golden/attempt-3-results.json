@@ -1,0 +1,225 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-root-20261207/extensions/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "playwright.tql.config.ts",
+      "--project=chromium",
+      "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/playwright.tql.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "quality-lab-golden.spec.ts"
+        ],
+        "timeout": 240000
+      },
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "quality-lab-golden.spec.ts"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "quality-lab-golden.spec.ts",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:39511",
+          "locale": "en-US",
+          "screenshot": "only-on-failure",
+          "trace": "on",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../docs/quality-lab/evidence/golden/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "quality-lab-golden.spec.ts",
+      "file": "quality-lab-golden.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TQL-07 independent all-type score oracle, host/display agreement and reload recovery",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23475,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/manager\\/config$/u\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:39511/studio/games\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 20000ms\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\u001b[2m    - locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m    41 × unexpected value \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\u001b[2m       - locator resolved to <html lang=\"en\" dir=\"ltr\">…</html>\u001b[22m\n\u001b[2m    - unexpected value \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/manager\\/config$/u\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:39511/studio/games\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 20000ms\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\u001b[2m    - locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m    41 × unexpected value \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\u001b[2m       - locator resolved to <html lang=\"en\" dir=\"ltr\">…</html>\u001b[22m\n\u001b[2m    - unexpected value \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\n    at loginManager (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:27:24)\n    at createGame (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:55:3)\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts:106:15",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts",
+                      "column": 24,
+                      "line": 27
+                    },
+                    "snippet": "   at ../utils/manager.ts:27\n\n  25 |     await passwordInput.fill(MANAGER_PASSWORD)\n  26 |     await page.getByRole(\"button\", { name: t(\"common:submit\") }).click()\n> 27 |     await expect(page).toHaveURL(/\\/manager\\/config$/u)\n     |                        ^\n  28 |   }\n  29 | }\n  30 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts",
+                        "column": 24,
+                        "line": 27
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/manager\\/config$/u\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:39511/studio/games\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 20000ms\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\u001b[2m    - locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m    41 × unexpected value \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\u001b[2m       - locator resolved to <html lang=\"en\" dir=\"ltr\">…</html>\u001b[22m\n\u001b[2m    - unexpected value \"http://127.0.0.1:39511/studio/games\"\u001b[22m\n\n\n   at ../utils/manager.ts:27\n\n  25 |     await passwordInput.fill(MANAGER_PASSWORD)\n  26 |     await page.getByRole(\"button\", { name: t(\"common:submit\") }).click()\n> 27 |     await expect(page).toHaveURL(/\\/manager\\/config$/u)\n     |                        ^\n  28 |   }\n  29 | }\n  30 |\n    at loginManager (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:27:24)\n    at createGame (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:55:3)\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts:106:15"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T22:33:32.011Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts",
+                    "column": 24,
+                    "line": 27
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a5197e20e6ff343c172-2249e9cda4efb12b93d9",
+          "file": "quality-lab-golden.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T22:33:24.963Z",
+    "duration": 31238.766000000003,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

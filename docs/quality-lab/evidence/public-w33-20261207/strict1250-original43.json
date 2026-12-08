@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "candidate": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "nodeVersion": "v24.22.0",
+  "startedAt": "2026-12-07T10:02:19.203763+00:00",
+  "finishedAt": "2026-12-07T10:03:51.603339+00:00",
+  "originalWrapperExit": 1,
+  "strictMatrixStatus": "FAIL",
+  "strictMatrixError": "GateError: Original owned server did not stop normally",
+  "originalDriverStatus": "PASS",
+  "actualParticipants": 1250,
+  "targetRooms": 5,
+  "actualReconnects": 125,
+  "originalWrapperTimeoutSeconds": 240,
+  "outerCustodyTimeoutSeconds": 290,
+  "perProcessRssLimitBytes": 1073741824,
+  "shutdownGuardMs": 5000,
+  "activityEnabled": true,
+  "legacyAccountFixture": true,
+  "billingCapacityAcceptance": false,
+  "productionAcceptance": false,
+  "originalAcceptanceOverridden": false,
+  "controllerTimedOut": false,
+  "pythonOptimizeFlag": 0,
+  "pythonOptimizeEnvironmentPresent": false,
+  "serverExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "wrapperAndChildAbsent": true,
+  "configRemoved": true,
+  "initialPlainBindCheck": false,
+  "cleanupFollowup": {
+    "observedAt": "2026-12-07T10:04:48.548083+00:00",
+    "ownedListenerAbsent": true,
+    "ownedPidsAbsent": true,
+    "reuseAddressBindSucceeded": true,
+    "observedTimeWaitEntries": 0,
+    "plainBindFailureCauseEstablished": false
+  },
+  "fullSourcePostcheck": {
+    "files": 1864,
+    "bytes": 21296717,
+    "allSourceBytesUnchanged": true,
+    "allDependencyLinksUnchanged": true,
+    "dependencyLinks": 154,
+    "worktreeClean": true
+  },
+  "independentParserExit": 1,
+  "observation": {
+    "schemaVersion": 1,
+    "diagnosticOnly": true,
+    "originalAcceptanceOverridden": false,
+    "causalDiagnosisEstablished": false,
+    "status": "INCOMPLETE",
+    "problems": [
+      "FIXTURE_STAGE_RECORDS_INCOMPLETE",
+      "NORMAL_FIXTURE_EXIT_NOT_OBSERVED"
+    ],
+    "handlerEntryObserved": false,
+    "lastObservedFixtureStage": "signals-armed",
+    "sourceCommit": "43b49587b8459d83d289ff695359f4c8e488795b",
+    "observerModuleSha256": "aedff524ff0a3dd40ca7d96a15fbdee5e6655859ba51cfb9bc18578389f2454b",
+    "originalExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "shutdownGuardMs": 5000,
+    "signalSendConfirmed": true,
+    "guardFiringObserved": true,
+    "fixtureStagesObserved": [
+      "signals-armed"
+    ],
+    "terminationObservation": "DRIVER_GUARD_SEND_RECORDED",
+    "driverIntervalsMs": {
+      "disconnectLoop": 57.872854,
+      "requestedSignalToExit": 5108.809706,
+      "requestedSignalToGuard": 4999.514302
+    },
+    "fixtureIntervalsMs": [],
+    "limits": [
+      "Observation only; original strict protocol/exit verifier remains authoritative.",
+      "Missing entry is not proof of signal-handler starvation.",
+      "A recorded guard request is not exclusive attribution of the termination signal.",
+      "Intervals are within each process and include instrumentation overhead.",
+      "No production, capacity, durability or runtime-version cause acceptance."
+    ]
+  },
+  "driverEventTimes": [
+    {
+      "sequence": 0,
+      "stage": "child-bound",
+      "at": "2026-12-07T10:02:19.958Z"
+    },
+    {
+      "sequence": 1,
+      "stage": "disconnect-loop-before",
+      "at": "2026-12-07T10:03:46.179Z",
+      "socketEntries": 1380
+    },
+    {
+      "sequence": 2,
+      "stage": "disconnect-loop-after",
+      "at": "2026-12-07T10:03:46.237Z"
+    },
+    {
+      "sequence": 3,
+      "stage": "signal-request",
+      "at": "2026-12-07T10:03:46.237Z"
+    },
+    {
+      "sequence": 4,
+      "stage": "signal-send-result",
+      "at": "2026-12-07T10:03:46.238Z"
+    },
+    {
+      "sequence": 5,
+      "stage": "guard-fired",
+      "at": "2026-12-07T10:03:51.237Z"
+    },
+    {
+      "sequence": 6,
+      "stage": "guard-send-result",
+      "at": "2026-12-07T10:03:51.237Z"
+    },
+    {
+      "sequence": 7,
+      "stage": "child-exit",
+      "at": "2026-12-07T10:03:51.346Z"
+    }
+  ],
+  "healthSamples": 232,
+  "healthFailures": 0,
+  "resourceSamples": 63,
+  "lastResourceSample": {
+    "at": "2026-12-07T10:03:45.699Z",
+    "phase": "finish-and-persist",
+    "elapsedMs": 1006.9599529999978,
+    "cpuMs": 602.242,
+    "memory": {
+      "rss": 381710336,
+      "heapTotal": 237174784,
+      "heapUsed": 103230776,
+      "external": 15656601,
+      "arrayBuffers": 11377595
+    },
+    "maxRssKiB": 372764,
+    "loadavg": [
+      1.99,
+      1.54,
+      1.82
+    ],
+    "eventLoopDelayMs": {
+      "p50": 10.215423,
+      "p95": 61.702143,
+      "p99": 160.038911,
+      "max": 160.038911
+    }
+  },
+  "serverResources": {
+    "samples": 63,
+    "activeSamples": 62,
+    "maxRssBytes": 381710336,
+    "activeCpuMs": 57075.416999999994,
+    "perSecondEventLoopP99Ms": {
+      "count": 62,
+      "p50": 44.335103,
+      "p95": 266.076159,
+      "p99": 2665.480191,
+      "max": 2665.480191
+    },
+    "largestEventLoopDelayMs": 2665.480191
+  },
+  "hostBefore": {
+    "loadavg": [
+      0.34,
+      1.2,
+      1.74
+    ],
+    "availableParallelism": 4,
+    "availableMemoryBytes": 9702092800
+  },
+  "hostAtProtocolCompletion": {
+    "loadavg": [
+      1.99,
+      1.54,
+      1.82
+    ],
+    "availableMemoryBytes": 9053638656
+  },
+  "sourceSha256": {
+    "packages/socket/src/app.ts": "2d9cfd0826b5d8c7d56c15342f5c7dc916b8c03536e164259e340fe5c052ee0c",
+    "packages/socket/src/services/game/index.ts": "9b99e28ba89bd07a6791f1fd3526213d6fd1239d49f3c97aadd1acf94e48371b",
+    "packages/socket/src/services/game/round-manager.ts": "5808a727ab28202287957ee65ea0355d6e7624df6d8814d6fca0786b42586810",
+    "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+    "extensions/src/server/game/audience.ts": "1f6cb65fd06e9279916f1bfd9a27306af92ed90292f097086c29d228e0e54faa",
+    "extensions/qa/site-fixture-server.ts": "7821149969a4408c76f682aac094897beece3d9630802748cce398f4e896ec9e"
+  },
+  "harnessSha256": "6e4ff4d1d715b8308d42b4cf819fe491f3c75dac72cf5e31220e73ce2b40593b",
+  "controllerSha256": "6224cfdfca690296636904c4727c0fdb7b8786cf387a6bd90cc40cb69a0cd073",
+  "sourceBindingSha256": "ca8eb0f2ae275041d680e8b7998e6c44bd96c7097aa45d35bdec3071ba0cbb45",
+  "dependencyLinksSha256": "45b9eb0819ee2e66fc2f70a9584f808e362dd6df0c1c14725636e496d4ccf754",
+  "originalExecutionSha256": "4e921b43c9bda304de41ad1e9bb2e2c5d408dcdd32fa8a0f94e48307c06bac30",
+  "postSourceBindingSha256": "5241d6c4acb3188bdbb6969172d8ea227eae5230a9ce22e381bcbe80dc1ee080",
+  "observedLimits": [
+    "Driver-reported gameplay PASS is separate from the failed strict matrix admission.",
+    "The absent-manager change did not close the normal-shutdown failure on the combined candidate.",
+    "Only signals-armed was observed; absent handler-entry does not prove starvation.",
+    "No post-disconnect server resource sample exists; earlier CPU/loop observations do not attribute the shutdown interval.",
+    "No runtime-version, performance SLA, paid-licence, browser or production acceptance is established.",
+    "Initial sparse-index preparation stopped before application execution and remains preserved."
+  ]
+}

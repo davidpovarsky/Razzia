@@ -42,6 +42,7 @@ function token(
     email_verified: true,
     ...claims,
   })}`
+
   return `${input}.${sign("RSA-SHA256", Buffer.from(input), rsa.privateKey).toString("base64url")}`
 }
 const fetchKeys = vi.fn<typeof fetch>(async () =>
@@ -275,6 +276,7 @@ describe("OIDC signature and claim validation", () => {
     const requests: Array<{ url: string; init?: RequestInit }> = []
     const request: typeof fetch = async (url, init) => {
       requests.push({ url: String(url), init })
+
       return String(url).endsWith("/token")
         ? Response.json({
             id_token: token(),

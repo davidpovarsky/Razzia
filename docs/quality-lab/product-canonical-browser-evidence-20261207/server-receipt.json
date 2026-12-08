@@ -1,0 +1,50 @@
+{
+  "source": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "startedAt": "2026-12-06T23:57:46.969101+00:00",
+  "config": "/mnt/development/projects/tadazz-tql-product-20261207/extensions/.site-test-config",
+  "flags": {
+    "TADAZZ_SITE_ENABLED": "true",
+    "TADAZZ_ACCOUNTS_ENABLED": "true",
+    "TADAZZ_PACKAGE_INSTALLER_ENABLED": "true",
+    "TADAZZ_PACKAGE_RUNTIME_ENABLED": "true",
+    "TADAZZ_INLINE_GAME_PREVIEW_ENABLED": "true",
+    "TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED": "true",
+    "TADAZZ_GLOBAL_JOIN_ENABLED": "true"
+  },
+  "servers": [
+    {
+      "name": "api",
+      "pid": 1601367,
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "qa/site-fixture-server.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/extensions",
+      "port": 39522,
+      "procStartTime": "54095373"
+    },
+    {
+      "name": "site",
+      "pid": 1601368,
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "preview",
+        "--config",
+        "../../extensions/site.vite.config.ts",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "39521",
+        "--strictPort"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/web",
+      "port": 39521,
+      "procStartTime": "54095373"
+    }
+  ],
+  "readyAt": "2026-12-06T23:57:50.096286+00:00"
+}

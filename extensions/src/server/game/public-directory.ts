@@ -59,6 +59,7 @@ function usesSeatingPlan(
 /** Saved table shows keep their seating configuration instead of list defaults. */
 export function usesSavedLobbyDirectory(extras: AnyQuizExtras | null): boolean {
   const directory = directoryScene(extras)
+
   return Boolean(directory?.dialNumber) || usesSeatingPlan(extras, directory)
 }
 
@@ -114,7 +115,8 @@ export function buildFullShowDirectory(
   const lobby =
     extras && isQuizExtrasV2(extras) ? extras.defaults.lobby : undefined
   const publishRoster =
-    extras && isQuizExtrasV2(extras) &&
+    extras &&
+    isQuizExtrasV2(extras) &&
     (options?.presentation.playerDisplay === "registered" ||
       options?.presentation.playerDisplay === "connected" ||
       (options?.presentation.playerDisplay === undefined &&
@@ -123,7 +125,9 @@ export function buildFullShowDirectory(
     ? attendanceRows(
         extras,
         entries,
-        options?.presentation.playerDisplay === "connected" ? "connected" : "registered",
+        options?.presentation.playerDisplay === "connected"
+          ? "connected"
+          : "registered",
       )
     : undefined
   const authored = seatingPlan ? (directory?.representatives ?? []) : []
@@ -211,9 +215,7 @@ export function buildLobbyDirectory(
     (policy?.playerDisplay === undefined && lobby?.showRoster)
       ? { roster: live?.roster ?? attendanceRows(extras) ?? [] }
       : {}),
-    ...(policy?.playerDisplay
-      ? { playerDisplay: policy.playerDisplay }
-      : {}),
+    ...(policy?.playerDisplay ? { playerDisplay: policy.playerDisplay } : {}),
     ...(policy?.animateConnections !== undefined
       ? { animateConnections: policy.animateConnections }
       : {}),

@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-12-06T23:34:02.102760+00:00",
+  "previousFullCheckFailedOnlyTheseFiles": [
+    "packages/socket/src/services/activity-store.ts",
+    "scripts/activity/nginx-graceful-reload-acceptance.cjs",
+    "scripts/activity/privacy-disclosure-acceptance.mjs"
+  ],
+  "correctedAllThree": true,
+  "returncode": 0
+}

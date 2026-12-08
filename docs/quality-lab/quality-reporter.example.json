@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "run_id": "tql-report-REPLACE-WITH-UTC-AND-NEW-NONCE",
+  "to": "davidpovarski1@gmail.com",
+  "from": "accounts@send.goldypov.com",
+  "start_epoch": "REPLACE_WITH_ACTUAL_START_EPOCH",
+  "end_epoch": "REPLACE_WITH_START_PLUS_93600",
+  "heartbeat_path": "/var/lib/project-heartbeat/latest.json",
+  "quality_report_path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+  "identity": {
+    "project": "Tadazz",
+    "project_id": "4859b77aa4fbf7b87f5b75a8e95db1a5",
+    "conversation_id": "conv-703cd917c1a946d7adc87853914a85d2",
+    "run": "chat-4530827812a2436c82b50b403a584149",
+    "agent_id": "agent-86734a17903b48738b17d568aead98b6",
+    "agent_kind": "chatgpt"
+  }
+}

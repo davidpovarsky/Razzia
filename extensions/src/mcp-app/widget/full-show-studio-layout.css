@@ -1,0 +1,50 @@
+/* Host-only geometry. Studio Next owns all visual tokens and control styles. */
+.studio-embedded .widget-workspace-header {
+  padding: 8px 12px;
+}
+.studio-embedded .widget-heading p {
+  color: var(--sn-subtle);
+}
+.studio-embedded .widget-control-row > :is(label, .tds-field) {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.studio-embedded .tds-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.studio-embedded .widget-picture-options > .tds-field {
+  width: 100%;
+}
+.studio-embedded .widget-editor-workspace .editor-workspace-canvas {
+  /* Preserve the full available stage area in narrow chat frames. */
+  padding: 0;
+}
+.studio-embedded .widget-editor-workspace .widget-editor textarea {
+  min-width: 0;
+  resize: vertical;
+}
+.studio-embedded .widget-editor details > :not(summary) {
+  margin-block-start: 12px;
+}
+.studio-embedded .widget-display-options {
+  gap: 12px;
+}
+.studio-embedded .widget-save {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (max-width: 420px) {
+  .studio-embedded .widget-workspace-header {
+    padding-inline: 8px;
+  }
+  .studio-embedded .editor-workspace-toolbar {
+    padding: 6px;
+  }
+}

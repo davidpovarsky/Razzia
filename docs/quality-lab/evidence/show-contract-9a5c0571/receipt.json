@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "9a5c0571f5b1cccf8313ffa8280eccd111c1ede7",
+  "startedAt": "2026-12-07T00:16:36.713918+00:00",
+  "scope": "original P0 Tzila real browser test after exact disabled-account discovery contract repair",
+  "production": false,
+  "commands": [
+    {
+      "name": "ordinary-build",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207/packages/web",
+      "startedAt": "2026-12-07T00:16:36.713964+00:00",
+      "completedAt": "2026-12-07T00:16:56.263556+00:00",
+      "exit": 0
+    },
+    {
+      "name": "p0-tzila",
+      "command": [
+        "node",
+        "../../extensions/node_modules/@playwright/test/cli.js",
+        "test",
+        "-c",
+        "playwright.p0-acceptance.config.ts",
+        "tests/p0-tzila-acceptance.spec.ts",
+        "--project=chromium",
+        "--workers=1",
+        "--max-failures=1",
+        "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/show-contract-9a5c0571/artifacts",
+        "--reporter=list,json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e",
+      "startedAt": "2026-12-07T00:16:56.264218+00:00",
+      "completedAt": "2026-12-07T00:17:54.199895+00:00",
+      "exit": 1
+    }
+  ],
+  "completedAt": "2026-12-07T00:17:54.201164+00:00",
+  "finalExit": 1,
+  "sourceStillSame": true
+}

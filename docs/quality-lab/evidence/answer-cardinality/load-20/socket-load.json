@@ -1,0 +1,2014 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T23:51:45.305Z",
+  "status": "PASS",
+  "candidate": {
+    "commit": "14e132d76122835894607e36b8405afa1dc3ae71",
+    "imageDigest": null
+  },
+  "workingTreeDirty": true,
+  "environment": "isolated original Hono/Game server, loopback Socket.IO websocket protocol clients",
+  "productionAcceptance": false,
+  "cpuProfiled": false,
+  "targetParticipants": 20,
+  "targetRooms": 2,
+  "config": {
+    "accountsEnabled": false,
+    "billingEnabled": false,
+    "activityEnabled": true,
+    "gameSpeed": 1,
+    "apiPort": 39532,
+    "joinConcurrency": 10
+  },
+  "hostBefore": {
+    "loadavg": [
+      3.14,
+      2.69,
+      3.91
+    ],
+    "availableParallelism": 4,
+    "availableMemoryBytes": 9753948160
+  },
+  "expected": {
+    "joined": 20,
+    "rooms": 2,
+    "acceptedAnswers": 40,
+    "noDuplicateScoring": true,
+    "correctEstimationPoints": [
+      500,
+      700
+    ],
+    "farOutsideMarginPoints": 0,
+    "finalPointsEven": 500,
+    "finalPointsOdd": 700,
+    "crossRoomRosterLeak": false
+  },
+  "sourceSha256": {
+    "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+    "packages/socket/src/services/game/index.ts": "8d11240f9d5206410a02cb319ab6c8607470790d153072ea82203be3f972e5b8",
+    "packages/socket/src/services/game/round-manager.ts": "b61df9004ff720020de9bd92a2a4ee1611dfbb951b95fa19d4a920da13349f5b",
+    "packages/socket/src/services/activity-store.ts": "0f5f98c8838a0c0521be2e45984f1991d82391396ca8f72938853143964775e1",
+    "extensions/src/server/game/audience.ts": "8f679d3ce0a3da819a9fa2bc1c44a304670ddb47bcc515ad74653108ec2802e4",
+    "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+  },
+  "limitations": [
+    "Node protocol clients, not 250 rendered browsers, physical devices or PSTN calls",
+    "Billing/accounts disabled by the existing isolated fixture; no tier-entitlement capacity acceptance",
+    "Two short rooms and bounded reconnect exercise, not five-room soak or production SLA",
+    "Shared development-host contention is recorded; no live customer data or external provider traffic"
+  ],
+  "completedAt": "2026-12-06T23:52:08.466Z",
+  "actualParticipants": 20,
+  "maximumSimultaneousSocketConnectionsIncludingManagers": 22,
+  "answerRounds": [
+    {
+      "round": 1,
+      "accepted": 20,
+      "duplicateRejections": 20,
+      "ackIncludingDuplicateMs": {
+        "count": 20,
+        "p50": 59.229427000000214,
+        "p95": 64.30582900000081,
+        "p99": 68.19271399999889,
+        "max": 68.19271399999889
+      },
+      "burstAndResultFanoutMs": 1076.1446179999984
+    },
+    {
+      "round": 2,
+      "accepted": 20,
+      "duplicateRejections": 20,
+      "ackIncludingDuplicateMs": {
+        "count": 20,
+        "p50": 74.26881499999945,
+        "p95": 97.30040699999881,
+        "p99": 100.63429099999848,
+        "max": 100.63429099999848
+      },
+      "burstAndResultFanoutMs": 1175.7644160000018
+    }
+  ],
+  "joinMs": {
+    "count": 20,
+    "p50": 220.86700199999996,
+    "p95": 268.6092239999998,
+    "p99": 271.96227799999997,
+    "max": 271.96227799999997
+  },
+  "participants": [
+    {
+      "index": 1,
+      "roomIndex": 0,
+      "username": "TQL 0 001",
+      "joinMs": 193.52360100000078,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 6,
+          "aheadOfMe": "TQL 0 008"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 1,
+          "aheadOfMe": null
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 1,
+      "roomIndex": 1,
+      "username": "TQL 1 001",
+      "joinMs": 200.40952600000037,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 6,
+          "aheadOfMe": "TQL 1 008"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 1,
+          "aheadOfMe": null
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 2,
+      "roomIndex": 0,
+      "username": "TQL 0 002",
+      "joinMs": 208.46595799999977,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 1,
+          "aheadOfMe": null
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 6,
+          "aheadOfMe": "TQL 0 009"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 0,
+      "roomIndex": 1,
+      "username": "TQL 1 000",
+      "joinMs": 224.38314900000023,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 1,
+          "aheadOfMe": null
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 6,
+          "aheadOfMe": "TQL 1 009"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 2,
+      "roomIndex": 1,
+      "username": "TQL 1 002",
+      "joinMs": 232.08660099999997,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 2,
+          "aheadOfMe": "TQL 1 000"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 7,
+          "aheadOfMe": "TQL 1 000"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 3,
+      "roomIndex": 0,
+      "username": "TQL 0 003",
+      "joinMs": 237.7689539999992,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 7,
+          "aheadOfMe": "TQL 0 001"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 2,
+          "aheadOfMe": "TQL 0 001"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 3,
+      "roomIndex": 1,
+      "username": "TQL 1 003",
+      "joinMs": 247.63163900000018,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 7,
+          "aheadOfMe": "TQL 1 001"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 2,
+          "aheadOfMe": "TQL 1 001"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 4,
+      "roomIndex": 0,
+      "username": "TQL 0 004",
+      "joinMs": 255.22022599999946,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 2,
+          "aheadOfMe": "TQL 0 002"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 7,
+          "aheadOfMe": "TQL 0 002"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 0,
+      "roomIndex": 0,
+      "username": "TQL 0 000",
+      "joinMs": 268.6092239999998,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 3,
+          "aheadOfMe": "TQL 0 004"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 8,
+          "aheadOfMe": "TQL 0 004"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 4,
+      "roomIndex": 1,
+      "username": "TQL 1 004",
+      "joinMs": 271.96227799999997,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 3,
+          "aheadOfMe": "TQL 1 002"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 8,
+          "aheadOfMe": "TQL 1 002"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 5,
+      "roomIndex": 0,
+      "username": "TQL 0 005",
+      "joinMs": 156.27586599999995,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 8,
+          "aheadOfMe": "TQL 0 003"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 3,
+          "aheadOfMe": "TQL 0 003"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 5,
+      "roomIndex": 1,
+      "username": "TQL 1 005",
+      "joinMs": 166.41334199999983,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 8,
+          "aheadOfMe": "TQL 1 003"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 3,
+          "aheadOfMe": "TQL 1 003"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 6,
+      "roomIndex": 0,
+      "username": "TQL 0 006",
+      "joinMs": 179.41725899999983,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 4,
+          "aheadOfMe": "TQL 0 000"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 9,
+          "aheadOfMe": "TQL 0 000"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 6,
+      "roomIndex": 1,
+      "username": "TQL 1 006",
+      "joinMs": 189.67508700000053,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 4,
+          "aheadOfMe": "TQL 1 004"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 9,
+          "aheadOfMe": "TQL 1 004"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 7,
+      "roomIndex": 0,
+      "username": "TQL 0 007",
+      "joinMs": 200.9603020000004,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 9,
+          "aheadOfMe": "TQL 0 005"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 4,
+          "aheadOfMe": "TQL 0 005"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 7,
+      "roomIndex": 1,
+      "username": "TQL 1 007",
+      "joinMs": 211.47972200000004,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 9,
+          "aheadOfMe": "TQL 1 005"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 4,
+          "aheadOfMe": "TQL 1 005"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 8,
+      "roomIndex": 0,
+      "username": "TQL 0 008",
+      "joinMs": 220.86700199999996,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 5,
+          "aheadOfMe": "TQL 0 006"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 10,
+          "aheadOfMe": "TQL 0 006"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 8,
+      "roomIndex": 1,
+      "username": "TQL 1 008",
+      "joinMs": 230.78729699999985,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 500,
+          "myPoints": 500,
+          "rank": 5,
+          "aheadOfMe": "TQL 1 006"
+        },
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 500,
+          "rank": 10,
+          "aheadOfMe": "TQL 1 006"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 9,
+      "roomIndex": 0,
+      "username": "TQL 0 009",
+      "joinMs": 240.44910299999992,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 10,
+          "aheadOfMe": "TQL 0 007"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 5,
+          "aheadOfMe": "TQL 0 007"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 9,
+      "roomIndex": 1,
+      "username": "TQL 1 009",
+      "joinMs": 248.56973500000004,
+      "accepted": [
+        {
+          "accepted": true
+        },
+        {
+          "accepted": true
+        }
+      ],
+      "duplicates": [
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        },
+        {
+          "accepted": false,
+          "reason": "duplicate_answer"
+        }
+      ],
+      "resultPoints": [
+        {
+          "correct": false,
+          "message": "game:wrong",
+          "points": 0,
+          "myPoints": 0,
+          "rank": 10,
+          "aheadOfMe": "TQL 1 007"
+        },
+        {
+          "correct": true,
+          "message": "game:correct",
+          "points": 700,
+          "myPoints": 700,
+          "rank": 5,
+          "aheadOfMe": "TQL 1 007"
+        }
+      ],
+      "finalStatus": "FINISHED",
+      "finalExpectedPoints": 700
+    }
+  ],
+  "resultLedgers": [
+    {
+      "id": "1796601127810-XqAyEXJj",
+      "gameMode": "quiz",
+      "subject": "SYNTHETIC TQL load room 0",
+      "date": "2026-12-06T23:52:07.810Z",
+      "players": [
+        {
+          "username": "TQL 0 001",
+          "points": 700,
+          "rank": 1
+        },
+        {
+          "username": "TQL 0 003",
+          "points": 700,
+          "rank": 2
+        },
+        {
+          "username": "TQL 0 005",
+          "points": 700,
+          "rank": 3
+        },
+        {
+          "username": "TQL 0 007",
+          "points": 700,
+          "rank": 4
+        },
+        {
+          "username": "TQL 0 009",
+          "points": 700,
+          "rank": 5
+        },
+        {
+          "username": "TQL 0 002",
+          "points": 500,
+          "rank": 6
+        },
+        {
+          "username": "TQL 0 004",
+          "points": 500,
+          "rank": 7
+        },
+        {
+          "username": "TQL 0 000",
+          "points": 500,
+          "rank": 8
+        },
+        {
+          "username": "TQL 0 006",
+          "points": 500,
+          "rank": 9
+        },
+        {
+          "username": "TQL 0 008",
+          "points": 500,
+          "rank": 10
+        }
+      ],
+      "questions": [
+        {
+          "type": "estimation",
+          "question": "SYNTHETIC exact 50",
+          "answers": [],
+          "solutions": [
+            50
+          ],
+          "cooldown": 2,
+          "time": -1,
+          "maxPoints": 500,
+          "options": {
+            "inputMode": "input",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "margin": 1
+          },
+          "playerAnswersCount": 10,
+          "playerAnswers": [
+            {
+              "playerName": "TQL 0 001",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 002",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 0 003",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 004",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 0 000",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 0 005",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 006",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 0 007",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 008",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 0 009",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "type": "estimation",
+          "question": "SYNTHETIC exact 25",
+          "answers": [],
+          "solutions": [
+            25
+          ],
+          "cooldown": 2,
+          "time": -1,
+          "maxPoints": 700,
+          "options": {
+            "inputMode": "input",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "margin": 1
+          },
+          "playerAnswersCount": 10,
+          "playerAnswers": [
+            {
+              "playerName": "TQL 0 002",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 004",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 000",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 006",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 008",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 0 001",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 0 003",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 0 005",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 0 007",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 0 009",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            }
+          ]
+        }
+      ],
+      "quizId": "C6xpKAKtPDPh6wsbnGv2a"
+    },
+    {
+      "id": "1796601127838-KfgUInZU",
+      "gameMode": "quiz",
+      "subject": "SYNTHETIC TQL load room 1",
+      "date": "2026-12-06T23:52:07.838Z",
+      "players": [
+        {
+          "username": "TQL 1 001",
+          "points": 700,
+          "rank": 1
+        },
+        {
+          "username": "TQL 1 003",
+          "points": 700,
+          "rank": 2
+        },
+        {
+          "username": "TQL 1 005",
+          "points": 700,
+          "rank": 3
+        },
+        {
+          "username": "TQL 1 007",
+          "points": 700,
+          "rank": 4
+        },
+        {
+          "username": "TQL 1 009",
+          "points": 700,
+          "rank": 5
+        },
+        {
+          "username": "TQL 1 000",
+          "points": 500,
+          "rank": 6
+        },
+        {
+          "username": "TQL 1 002",
+          "points": 500,
+          "rank": 7
+        },
+        {
+          "username": "TQL 1 004",
+          "points": 500,
+          "rank": 8
+        },
+        {
+          "username": "TQL 1 006",
+          "points": 500,
+          "rank": 9
+        },
+        {
+          "username": "TQL 1 008",
+          "points": 500,
+          "rank": 10
+        }
+      ],
+      "questions": [
+        {
+          "type": "estimation",
+          "question": "SYNTHETIC exact 50",
+          "answers": [],
+          "solutions": [
+            50
+          ],
+          "cooldown": 2,
+          "time": -1,
+          "maxPoints": 500,
+          "options": {
+            "inputMode": "input",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "margin": 1
+          },
+          "playerAnswersCount": 10,
+          "playerAnswers": [
+            {
+              "playerName": "TQL 1 001",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 000",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 1 002",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 1 003",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 004",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 1 005",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 006",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 1 007",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 008",
+              "answerIds": [
+                50
+              ],
+              "correct": true,
+              "points": 500
+            },
+            {
+              "playerName": "TQL 1 009",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            }
+          ]
+        },
+        {
+          "type": "estimation",
+          "question": "SYNTHETIC exact 25",
+          "answers": [],
+          "solutions": [
+            25
+          ],
+          "cooldown": 2,
+          "time": -1,
+          "maxPoints": 700,
+          "options": {
+            "inputMode": "input",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "margin": 1
+          },
+          "playerAnswersCount": 10,
+          "playerAnswers": [
+            {
+              "playerName": "TQL 1 000",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 002",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 004",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 006",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 008",
+              "answerIds": [
+                0
+              ],
+              "correct": false,
+              "points": 0
+            },
+            {
+              "playerName": "TQL 1 001",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 1 003",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 1 005",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 1 007",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            },
+            {
+              "playerName": "TQL 1 009",
+              "answerIds": [
+                25
+              ],
+              "correct": true,
+              "points": 700
+            }
+          ]
+        }
+      ],
+      "quizId": "NzwRSlU67NHdLHjmhayY-"
+    }
+  ],
+  "reconnects": 2,
+  "checkpoints": [
+    {
+      "phase": "startup",
+      "at": "2026-12-06T23:51:45.371Z"
+    },
+    {
+      "phase": "warmup",
+      "at": "2026-12-06T23:51:49.946Z"
+    },
+    {
+      "phase": "create-rooms",
+      "at": "2026-12-06T23:51:50.473Z"
+    },
+    {
+      "phase": "join-ramp",
+      "at": "2026-12-06T23:51:50.794Z"
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:51.326Z"
+    },
+    {
+      "phase": "answer-burst-1",
+      "at": "2026-12-06T23:52:01.471Z"
+    },
+    {
+      "phase": "reconnect-after-score",
+      "at": "2026-12-06T23:52:02.548Z"
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:02.656Z"
+    },
+    {
+      "phase": "answer-burst-2",
+      "at": "2026-12-06T23:52:06.715Z"
+    },
+    {
+      "phase": "finish-and-persist",
+      "at": "2026-12-06T23:52:07.892Z"
+    }
+  ],
+  "health": [
+    {
+      "phase": "create-rooms",
+      "at": "2026-12-06T23:51:50.727Z",
+      "durationMs": 4.743390000000545,
+      "ok": true
+    },
+    {
+      "phase": "join-ramp",
+      "at": "2026-12-06T23:51:51.007Z",
+      "durationMs": 34.891867000000275,
+      "ok": true
+    },
+    {
+      "phase": "join-ramp",
+      "at": "2026-12-06T23:51:51.240Z",
+      "durationMs": 17.990186999999423,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:51.477Z",
+      "durationMs": 4.286702000000332,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:51.726Z",
+      "durationMs": 2.9905900000003385,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:51.976Z",
+      "durationMs": 2.877875000000131,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:52.226Z",
+      "durationMs": 2.5584749999998166,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:52.476Z",
+      "durationMs": 2.6030719999998837,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:52.726Z",
+      "durationMs": 3.1232189999991533,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:52.978Z",
+      "durationMs": 3.694846000000325,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:53.228Z",
+      "durationMs": 3.770575999999892,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:53.477Z",
+      "durationMs": 2.7603780000008555,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:53.727Z",
+      "durationMs": 2.3620040000005247,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:53.976Z",
+      "durationMs": 2.3178310000002966,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:54.227Z",
+      "durationMs": 2.5125820000012027,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:54.477Z",
+      "durationMs": 2.38834499999939,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:54.727Z",
+      "durationMs": 2.297221000000718,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:54.979Z",
+      "durationMs": 4.435175000000527,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:55.230Z",
+      "durationMs": 2.602748999999676,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:55.481Z",
+      "durationMs": 2.4222659999995813,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:55.731Z",
+      "durationMs": 2.5518929999998363,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:55.982Z",
+      "durationMs": 2.7225149999994755,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:56.234Z",
+      "durationMs": 2.6310539999994944,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:56.487Z",
+      "durationMs": 4.792072000000189,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:56.737Z",
+      "durationMs": 2.6059779999995953,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:56.990Z",
+      "durationMs": 5.025776999998925,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:57.240Z",
+      "durationMs": 4.522069999999076,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:57.488Z",
+      "durationMs": 2.870984999999564,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:57.740Z",
+      "durationMs": 3.8852010000009614,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:57.988Z",
+      "durationMs": 2.7057239999994636,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:58.238Z",
+      "durationMs": 2.7070800000001327,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:58.488Z",
+      "durationMs": 2.447932999999466,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:58.738Z",
+      "durationMs": 2.8432339999999385,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:58.988Z",
+      "durationMs": 2.7140479999998206,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:59.237Z",
+      "durationMs": 2.2891340000005584,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:59.491Z",
+      "durationMs": 2.2649989999990794,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:59.742Z",
+      "durationMs": 2.277721999998903,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:51:59.992Z",
+      "durationMs": 2.653073999999833,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:52:00.243Z",
+      "durationMs": 3.6185789999999542,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:52:00.492Z",
+      "durationMs": 2.8403920000000653,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:52:00.743Z",
+      "durationMs": 2.4367160000001604,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:52:00.993Z",
+      "durationMs": 2.385653999999704,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T23:52:01.245Z",
+      "durationMs": 2.20766999999978,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-1",
+      "at": "2026-12-06T23:52:01.542Z",
+      "durationMs": 41.27204999999776,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-1",
+      "at": "2026-12-06T23:52:01.756Z",
+      "durationMs": 5.213400000000547,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-1",
+      "at": "2026-12-06T23:52:02.008Z",
+      "durationMs": 7.505495999997947,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-1",
+      "at": "2026-12-06T23:52:02.258Z",
+      "durationMs": 7.142801000001782,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-1",
+      "at": "2026-12-06T23:52:02.506Z",
+      "durationMs": 5.223902999998245,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:02.753Z",
+      "durationMs": 2.4221719999986817,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:03.004Z",
+      "durationMs": 3.0663170000007085,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:03.255Z",
+      "durationMs": 4.057984999999462,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:03.505Z",
+      "durationMs": 4.288090999998531,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:03.754Z",
+      "durationMs": 3.6976030000005267,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:04.002Z",
+      "durationMs": 2.3156220000018948,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:04.253Z",
+      "durationMs": 2.2946220000012545,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:04.504Z",
+      "durationMs": 2.6769420000018727,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:04.757Z",
+      "durationMs": 2.8740509999988717,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:05.008Z",
+      "durationMs": 3.195787000000564,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:05.257Z",
+      "durationMs": 2.2806080000009388,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:05.507Z",
+      "durationMs": 2.6279490000015358,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:05.762Z",
+      "durationMs": 6.090726000002178,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:06.010Z",
+      "durationMs": 3.775229999999283,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:06.259Z",
+      "durationMs": 2.2470959999991464,
+      "ok": true
+    },
+    {
+      "phase": "advance-second-question",
+      "at": "2026-12-06T23:52:06.509Z",
+      "durationMs": 3.0248129999999946,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-2",
+      "at": "2026-12-06T23:52:06.810Z",
+      "durationMs": 52.40773999999874,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-2",
+      "at": "2026-12-06T23:52:07.014Z",
+      "durationMs": 5.618857000001299,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-2",
+      "at": "2026-12-06T23:52:07.264Z",
+      "durationMs": 5.422469000001001,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-2",
+      "at": "2026-12-06T23:52:07.513Z",
+      "durationMs": 4.842403000002378,
+      "ok": true
+    },
+    {
+      "phase": "answer-burst-2",
+      "at": "2026-12-06T23:52:07.766Z",
+      "durationMs": 6.937605999999505,
+      "ok": true
+    },
+    {
+      "phase": "finish-and-persist",
+      "at": "2026-12-06T23:52:08.014Z",
+      "durationMs": 2.6158009999999194,
+      "ok": true
+    },
+    {
+      "phase": "finish-and-persist",
+      "at": "2026-12-06T23:52:08.268Z",
+      "durationMs": 5.2651089999999385,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "hostAfter": {
+    "loadavg": [
+      3.51,
+      2.8,
+      3.92
+    ],
+    "availableMemoryBytes": 8102588416
+  },
+  "serverExit": {
+    "code": 0,
+    "signal": null
+  },
+  "serverResources": {
+    "samples": 19,
+    "activeSamples": 18,
+    "maxRssBytes": 260567040,
+    "activeCpuMs": 1500.5049999999999,
+    "perSecondEventLoopP99Ms": {
+      "count": 18,
+      "p50": 12.722175,
+      "p95": 41.549823,
+      "p99": 41.549823,
+      "max": 41.549823
+    },
+    "largestEventLoopDelayMs": 105.054207
+  },
+  "httpHealthLatencyMs": {
+    "count": 71,
+    "p50": 2.870984999999564,
+    "p95": 17.990186999999423,
+    "p99": 52.40773999999874,
+    "max": 52.40773999999874
+  },
+  "httpHealthFailures": 0
+}

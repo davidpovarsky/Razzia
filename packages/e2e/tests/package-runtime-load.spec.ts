@@ -5,6 +5,8 @@ import {
   joinIdleRuntimePlayer,
 } from "../utils/package-install"
 
+import { expectRuntimeLobby } from "../utils/package-lobby"
+
 async function waitForPhase(page: Page, phase: string) {
   await expect(
     page.frameLocator("[data-testid=package-runtime-frame]").locator("main"),
@@ -19,7 +21,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
 }, info) => {
   test.setTimeout(420_000)
   const style = `${browserName}-load-${Date.now()}`
-  const installed = await installRuntimeFixture(request, style)
+  const installed = await installRuntimeFixture(request, style, browserName)
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -33,6 +35,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
+  await expectRuntimeLobby(page, installed.inviteCode)
   // Forty real Chromium clients qualify fanout. Forty WPE tabs exceed this
   // shared host's 8 GiB cap even at 400x300; retain that failed capacity probe
   // in evidence and qualify twenty WebKit clients at full 800x600 instead.
@@ -45,7 +48,12 @@ test("concurrent package displays keep authoritative pause, results and reconnec
   })
   const displays: Page[] = []
   const loadMs: number[] = []
-  const participant = await joinIdleRuntimePlayer(browser, installed.inviteCode)
+  const participant = await joinIdleRuntimePlayer(
+    browser,
+    installed.inviteCode,
+    installed.gameId,
+  )
+  await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
   try {
     // Four concurrent navigations avoid a startup burst that measures the test
@@ -57,9 +65,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
           displays.push(display)
           const started = Date.now()
           await display.goto(`/display/${installed.gameId}`)
-          await expect(
-            display.frameLocator("iframe").locator("main"),
-          ).toHaveAttribute("data-theme-layout", style)
+          await expectRuntimeLobby(display, installed.inviteCode)
           loadMs.push(Date.now() - started)
         }),
       )
@@ -98,6 +104,9 @@ test("concurrent package displays keep authoritative pause, results and reconnec
           "data-game-paused",
           "true",
         )
+        await expect(
+          display.frameLocator("iframe").locator("main"),
+        ).toHaveAttribute("data-theme-layout", style)
         await waitForPhase(display, "voting")
         await expect(
           display.frameLocator("iframe").locator(".answers img"),
@@ -154,6 +163,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
       pausedSoakMs: 10_000,
       successfulDisplays: loadMs.length,
       failures: 0,
+      loadMilestone: "governed lobby and actual room PIN before Start",
       loadP50Ms: sorted[Math.ceil(target * 0.5) - 1],
       loadP95Ms: sorted[Math.ceil(target * 0.95) - 1],
       resultFanoutMs,
@@ -209,7 +219,12 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   browserName,
 }, info) => {
   const style = `${browserName}-heavy-${Date.now()}`
-  const installed = await installRuntimeFixture(request, style, true)
+  const installed = await installRuntimeFixture(
+    request,
+    style,
+    browserName,
+    true,
+  )
   await page.addInitScript((token) => {
     if (
       window !== window.top ||
@@ -223,18 +238,22 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
   await page.goto(`/party/manager/${installed.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
+  await expectRuntimeLobby(page, installed.inviteCode)
   const context = await browser.newContext({
     ignoreHTTPSErrors: true,
     viewport: { width: 800, height: 600 },
   })
-  const participant = await joinIdleRuntimePlayer(browser, installed.inviteCode)
+  const participant = await joinIdleRuntimePlayer(
+    browser,
+    installed.inviteCode,
+    installed.gameId,
+  )
+  await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
 
   try {
     const display = await context.newPage()
     await display.goto(`/display/${installed.gameId}`)
-    await expect(
-      display.frameLocator("iframe").locator("main"),
-    ).toHaveAttribute("data-theme-layout", style)
+    await expectRuntimeLobby(display, installed.inviteCode)
     await page.getByRole("button", { name: "Start", exact: true }).click()
     await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
       "data-voting-open",
@@ -246,6 +265,10 @@ test("bounded heavy TSX stays responsive and missing renderer heartbeat falls ba
       "data-game-paused",
       "true",
     )
+    await expect(
+      display.frameLocator("iframe").locator("main"),
+    ).toHaveAttribute("data-theme-layout", style)
+    await waitForPhase(display, "voting")
     const paused = await display
       .frameLocator("iframe")
       .locator("aside strong")

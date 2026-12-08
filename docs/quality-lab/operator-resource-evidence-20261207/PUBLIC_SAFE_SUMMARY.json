@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-07T06:32:32.248379+00:00",
+  "sourceCommit": "5fb42c837a1a98751c00372a217f36c30a857a05",
+  "baseCommit": "37f511f20fa5d967a3daec0fc0a0b99a309a44d1",
+  "sourceArtifacts": [
+    {
+      "path": "scripts/qa/ci_operator_packages.py",
+      "sha256": "48b32f8562a93d5f724440e4068953770644bd52a2ce93a57426fc1ee4af3be5",
+      "bytes": 30099
+    },
+    {
+      "path": "scripts/qa/operator_container_resources.py",
+      "sha256": "e82f20161b810102eff7c549719a9c54ecef63805af66a379ca3dc99ddae7913",
+      "bytes": 18826
+    },
+    {
+      "path": "scripts/qa/test_operator_container_resources.py",
+      "sha256": "557755c3584c93e85e63f58a84440a30c1fa2ef62d069cffdfbf328636c3f7be",
+      "bytes": 30481
+    }
+  ],
+  "diagnosticOnly": true,
+  "newControls": {
+    "passed": 27,
+    "failed": 0,
+    "wallSeconds": 0.419,
+    "scope": "synthetic regular-file trees and mocked runner, not actual Docker or cgroup capacity"
+  },
+  "existingOperatorControls": {
+    "passed": 22,
+    "failed": 0,
+    "testedHelperSha256": "f8462fc2823847786eb457e9cc4643d9ca0edfbe05491cd04ce02c297ca2e0ac",
+    "reusedScope": "original verifier/runner unchanged; subsequent changes only name and explain admitted diagnostic I/O"
+  },
+  "unchangedAstAssignments": {
+    "LANES": true,
+    "base": true,
+    "test": true
+  },
+  "reviewedCorrection": {
+    "reason": "Unbounded join and synchronous host reads could hold original cleanup",
+    "sampleIntervalSeconds": 1,
+    "shutdownJoinBudgetSeconds": 2,
+    "allHostReadsInDaemon": true,
+    "finishPerformsFileIO": false,
+    "lateReaderPublicationRejected": true,
+    "frozenReturnedMetadata": true,
+    "timeoutObserverJoined": false,
+    "timeoutDiagnosticStatus": "ERROR",
+    "admittedFileOperationCaveat": "A file operation admitted before freeze may enter its syscall or complete afterward. The timeout receipt declares it unfinished; no claim of terminated observer or immutable in-flight output."
+  },
+  "privateOutputContract": {
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "exclusiveFiles": [
+      "container-resources/samples.jsonl",
+      "container-resources/summary.json"
+    ],
+    "finalization": "Runner receipt is authoritative for bounded join and incomplete collector state"
+  },
+  "actualDockerExecution": "NOT_RUN",
+  "actualCgroupCapacity": "NOT_RUN",
+  "freshCIResourceDiagnosis": "NOT_RUN",
+  "productionAcceptance": false,
+  "primaryReferences": [
+    "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+    "https://docs.docker.com/reference/cli/docker/inspect/",
+    "https://man7.org/linux/man-pages/man2/open.2.html"
+  ],
+  "knownFaults": [
+    {
+      "mutation": "foreign-container-admission",
+      "detected": true,
+      "failures": 3,
+      "errors": 0
+    },
+    {
+      "mutation": "last-valid-overwritten-on-disappearance",
+      "detected": true,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "mutation": "late-reader-publication-after-finish",
+      "detected": true,
+      "failures": 1,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "baseSource": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "startedAt": "2026-12-06T23:51:54.503439+00:00",
+  "historicalBefore": null,
+  "steps": [
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts"
+      ],
+      "log": "isolation-format.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts"
+      ],
+      "log": "isolation-lint.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "--maxWorkers=1"
+      ],
+      "log": "isolation-test.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "log": "isolation-types.log",
+      "exitCode": 0
+    }
+  ],
+  "finishedAt": "2026-12-06T23:52:25.878488+00:00",
+  "sourceSha256": "f8b55ab7a207032602ae4c1059e5ace738482b9b843a6b043bf3809c7f4e0051",
+  "historicalAfter": null,
+  "historicalUnchanged": true,
+  "newTemporaryExportsAfterCleanup": []
+}

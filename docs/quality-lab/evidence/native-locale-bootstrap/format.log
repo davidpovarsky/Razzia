@@ -1,0 +1,10 @@
+extensions/src/locales/site-resources.ts 318ms
+extensions/src/locales/index.ts 45ms (unchanged)
+extensions/src/site/locales/index.ts 23ms (unchanged)
+packages/web/src/i18n.ts 47ms (unchanged)
+packages/web/src/i18n-native.test.ts 34ms
+packages/e2e/utils/i18n.ts 73ms
+packages/e2e/tests/manager.spec.ts 26ms
+.github/workflows/ci.yml 138ms (unchanged)
+packages/e2e/ci-case-routing.json 79ms
+packages/e2e/ci-original-case-identities.json 21ms (unchanged)

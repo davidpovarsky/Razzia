@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "0a54a4ed4842d7ce3f8eb73602274671245ed70e",
+  "startedAt": "2026-12-07T02:24:42.967847+00:00",
+  "manifestBeforeSha256": "5bea5f96736f552584b7452bae6ce5b5eff19ed46d29952a1c283c54a174388c",
+  "commands": [
+    {
+      "name": "canonical-assets",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/final-prepublish-checks/native-preview-0a54a4ed/asset-preflight.json"
+      ],
+      "exit": 0,
+      "logSha256": "0201dd67eabc90e39efb5761a008e06598b04a3def0a4b3bef79d93d9d2f3c90"
+    },
+    {
+      "name": "generate",
+      "command": [
+        "node",
+        "extensions/qa/build-application-preview.mjs"
+      ],
+      "exit": 0,
+      "logSha256": "d3c6e5f0289a2bc8cff1fbd605b1d4b6658b7575e51a79ae63774ebc1623863e"
+    },
+    {
+      "name": "verify",
+      "command": [
+        "node",
+        "extensions/qa/build-application-preview.mjs",
+        "--verify-manifest"
+      ],
+      "exit": 0,
+      "logSha256": "4a29d17efa6f108bc0b869e3c86345d65dfea341917e111af30792728a568dc4"
+    }
+  ],
+  "production": false,
+  "completedAt": "2026-12-07T02:24:51.332875+00:00",
+  "manifestAfterSha256": "c9a1b803597043970eb0478fa309bc6380951282391abf88d7ebee3dfdba75e3",
+  "sourceStillSame": true
+}

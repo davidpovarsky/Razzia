@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T02:00:21.286311+00:00",
+  "candidate": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+  "archives": [
+    {
+      "artifactId": 16016664999,
+      "kind": "Original managed-client workflow ZIP",
+      "bytes": 127561169,
+      "sha256": "5233755b40a7e5b142102e1855df1cf91b4804e507c5fbc9e656d90bf08e5e87",
+      "archivePath": "/mnt/development/projects/tadazz-quality-archive-20261207/c22-managed-previews-original.zip",
+      "savedFile": {
+        "library_file_id": "libfile_fde3_f-3aeef7b9386481919cfdda237cb3b64c_d52b211aea588191a4774fdc87e8f421",
+        "file_id": "file_000000005cc481f48693afbfc1b88747",
+        "path": "/Tadazz Gameshow/tadazz-c22-managed-previews-original.zip",
+        "size": 127561169,
+        "version": 0
+      },
+      "originalOutcome": "Native2PASS,installed2FAIL; no release acceptance"
+    },
+    {
+      "artifactId": 16018197571,
+      "kind": "Original ordinary E2E workflow ZIP",
+      "bytes": 1290947010,
+      "sha256": "224ab51ed2131c4da959c1bd7121b4b91c75bb32de2420b034016ac1da2a1f36",
+      "archivePath": "/mnt/development/projects/tadazz-quality-archive-20261207/c22-ordinary-original.zip",
+      "acquisitionReceipt": {
+        "artifactId": 16018197571,
+        "candidate": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+        "startedAt": "2026-12-07T01:55:19.983846+00:00",
+        "method": "Existing authenticated gh CLI, read-only artifact download",
+        "connectorLimitBytes": 536870912,
+        "completedAt": "2026-12-07T01:57:46.471274+00:00",
+        "bytes": 1290947010,
+        "sha256": "224ab51ed2131c4da959c1bd7121b4b91c75bb32de2420b034016ac1da2a1f36",
+        "archivePath": "/mnt/development/projects/tadazz-quality-archive-20261207/c22-ordinary-original.zip",
+        "status": "ARCHIVED_ORIGINAL_VERIFIED",
+        "runtimeVerdict": "Original CI ordinary:5PASS92FAIL7SKIP; archive retention is not a test pass"
+      },
+      "originalOutcome": "5PASS92FAIL7SKIP; no release acceptance"
+    }
+  ],
+  "repositoryScope": "Full managed trace bytes are in the verified original archive; extracted PNG/JSON/log receipts stay in Git. Four redundant extracted managed trace ZIPs are not duplicated in Git."
+}

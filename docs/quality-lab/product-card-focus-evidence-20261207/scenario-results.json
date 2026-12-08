@@ -1,0 +1,60 @@
+{
+  "preparedAt": "2026-12-07T01:44:59.471033+00:00",
+  "scope": "One isolated editor behavior, not a whole-suite or production acceptance. WebKit is emulation, not physical Safari. The maintained ordinary editor case identity/count remains unchanged.",
+  "scenarios": [
+    {
+      "id": "focus-after-native-key",
+      "expected": "Quiz\u2192Poll and Poll\u2192Quiz keep the original native SELECT focused, without a corrective focus call.",
+      "baselineChromium": "FAIL",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    },
+    {
+      "id": "same-select-node",
+      "expected": "The original ElementHandle remains connected and is still the active element after native key changes.",
+      "baselineChromium": "FAIL",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    },
+    {
+      "id": "authored-question-values",
+      "expected": "The authored answer strings, correct-answer index, timing and adjacent multi-select question are unchanged except the chosen playMode.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    },
+    {
+      "id": "stable-identities",
+      "expected": "Saved question IDs and the authored timeline remain byte-equivalent JSON values.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    },
+    {
+      "id": "poll-durable",
+      "expected": "Real Save PUT200 and GET200 persist survey; full reload restores survey.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    },
+    {
+      "id": "mode-history",
+      "expected": "After a fresh reload, native quiz conversion can be undone to survey and redone to quiz through original More actions.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    },
+    {
+      "id": "quiz-durable",
+      "expected": "Real Save PUT200 and GET200 persist quiz after redo; full reload restores quiz.",
+      "baselineChromium": "NOT_RUN",
+      "fixedChromium": "PASS",
+      "fixedWebKit": "PASS"
+    }
+  ],
+  "acceptedAt": "2026-12-07T02:01:07.744172+00:00",
+  "sourceCommit": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+  "entrySha256": "f6a97982061ea158b25eef5c24c52b985a555db3d5fecb9aa03d5c5730a7e921",
+  "chromiumEvidence": "chromium-resolved-observation.json",
+  "webKitEvidence": "webkit-ipad-resolved-observation.json"
+}

@@ -17,6 +17,14 @@ export const openQuizzTab = async (page: Page) => {
     .click()
 }
 
+/** Studio V5 opens its advanced workspace directly; the retired mode switch stays absent. */
+export const expectAdvancedEditor = async (page: Page) => {
+  await expect(page.getByTestId("editor-timeline")).toBeVisible()
+  await expect(page.getByTestId("studio-card-type-select")).toBeVisible()
+  await expect(page.getByTestId("editor-mode-simple")).toHaveCount(0)
+  await expect(page.getByTestId("editor-mode-advanced")).toHaveCount(0)
+}
+
 export const quizzRow = (page: Page, subject: string) =>
   page.getByText(subject, { exact: true }).locator("..")
 
@@ -55,8 +63,28 @@ export const saveQuizz = async (
   page: Page,
   message = t("quizz:quizzSaved"),
 ) => {
-  await page.getByRole("button", { name: t("common:save") }).click()
+  const editorUrl = page.url()
+  const [saved] = await Promise.all([
+    page.waitForResponse((response) => {
+      const method = response.request().method()
+      const path = new URL(response.url()).pathname
+
+      return (
+        (method === "POST" && path === "/api/extensions/quizzes") ||
+        (method === "PUT" && /^\/api\/extensions\/quizzes\/[^/]+$/u.test(path))
+      )
+    }),
+    page.getByTestId("editor-save-btn").click(),
+  ])
+
+  if (saved.request().method() === "PUT") {
+    expect(saved.status()).toBe(200)
+  } else {
+    expect([200, 201]).toContain(saved.status())
+  }
+
   await expect(page.getByText(message)).toBeVisible()
+  await expect(page).toHaveURL(editorUrl)
 }
 
 export const readQuizz = (subject: string): Quizz | undefined => {

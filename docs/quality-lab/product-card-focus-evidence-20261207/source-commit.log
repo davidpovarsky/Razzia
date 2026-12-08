@@ -1,0 +1,2 @@
+[quality/tql-product-pin-helper-20261207 18c22fab] fix(editor): preserve native focus during card mode changes
+ 1 file changed, 48 insertions(+), 11 deletions(-)

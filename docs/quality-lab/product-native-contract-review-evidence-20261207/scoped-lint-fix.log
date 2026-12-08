@@ -1,0 +1,36 @@
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:156:18]
+ 155 |     )
+ 156 |     const card = preview.draft.show.cards[2]
+     :                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 157 |     if (card.kind !== "quiz" && card.kind !== "survey")
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:64:9]
+ 63 |         if (!changedIds.has(asset.id)) return asset
+ 64 |         const { provenance, ...remainingFields } = asset
+    :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 65 |         const change = correction.changedFields.find(
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:159:5]
+ 158 |       throw new Error("Synthetic question missing")
+ 159 |     const questionId = getPreviewIdentityId(
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 160 |       preview.draft.input.identityMap,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:205:5]
+ 204 |       throw new Error("Saved Family preview unavailable")
+ 205 |     const current = produced.input.themeBinding
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 206 |     expect(current.theme).toEqual({ id: "family-mixup", version: "1.0.0" })
+     `----
+
+Found 0 warnings and 4 errors.
+Finished in 7.1s on 6 files with 233 rules using 4 threads.

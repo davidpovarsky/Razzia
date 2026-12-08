@@ -8,6 +8,7 @@ import {
 import { join } from "node:path"
 import { skipPlatformOpening } from "@razzia/e2e/utils/manager"
 import { setManualProgression } from "@razzia/e2e/utils/extension-manager"
+import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
 
 async function command(page: Page, gameId: string, action: string) {
   const result = await page.evaluate(
@@ -43,11 +44,7 @@ test("legacy adapters retain picture voting, multi percentages and zero votes", 
   request,
 }, testInfo) => {
   test.setTimeout(120_000)
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  expect(login.ok()).toBe(true)
-  const { token } = (await login.json()) as { token: string }
+  const token = readSeededLegacyManagerToken()
   const questions: Question[] = [
     {
       type: "single",
@@ -160,10 +157,30 @@ test("legacy adapters retain picture voting, multi percentages and zero votes", 
     await player.getByTestId("photo-card-choice-0").click()
     await expect(page.getByTestId("stage-hud-answer-counter")).toHaveText("1/1")
     await command(page, gameId, "END_ANSWER_TIMER")
-    await expect(page.getByTestId("photo-card-grid")).toHaveAttribute(
-      "data-revealed",
-      "true",
-    )
+    for (const index of [0, 1]) {
+      await expect(
+        page.getByTestId(`photo-card-choice-${index}`),
+      ).toHaveAttribute("data-correct", String(index === 0))
+      await expect(
+        page.getByTestId(`photo-card-verdict-${index}`),
+      ).toBeVisible()
+      const image = page.getByTestId(`photo-card-image-${index}`)
+      await expect(image).toBeVisible()
+      await expect(image).toHaveAttribute("src", "/media/theme-answer.png")
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (element) =>
+              element instanceof HTMLImageElement &&
+              element.complete &&
+              element.naturalWidth > 0,
+          ),
+        )
+        .toBe(true)
+      await expect(page.getByTestId(`photo-card-caption-${index}`)).toHaveText(
+        questions[0].answers[index],
+      )
+    }
     await page.screenshot({
       path: join(testInfo.outputDir, "legacy-picture-result.png"),
     })

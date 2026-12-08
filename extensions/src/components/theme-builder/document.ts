@@ -47,14 +47,20 @@ export function parseBuilderDocument(input: unknown): BuilderDocument {
   assertBoundedJson(input)
   const document = documentSchema.parse(input)
   parseCompositionDocument(document.content)
+
   if (document.content.editableElements !== undefined) {
     const base = showThemeRegistry.get(
       document.content.selection.id,
       document.content.selection.version,
     )
-    if (!base) throw new Error("theme-builder:unknown-editable-family")
+
+    if (!base) {
+      throw new Error("theme-builder:unknown-editable-family")
+    }
+
     resolveEditableElementPolicy(base, document.content.editableElements)
   }
+
   createShowLibraryRegistry(document.registry)
 
   if (new TextEncoder().encode(canonicalJson(document)).length > 500_000) {

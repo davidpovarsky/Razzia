@@ -1,0 +1,17 @@
+{
+  "source": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/core/show-library/composition-repository.test.ts",
+    "src/core/show-themes/approved-themes.test.ts",
+    "src/core/show-themes/show-themes.test.ts",
+    "src/presentation/tadazz-v4/source-parity-export.test.ts",
+    "src/core/tzila-show-acceptance.test.ts",
+    "--maxWorkers=2"
+  ],
+  "startedAt": "2026-12-06T23:42:25.777496+00:00",
+  "exitCode": 1,
+  "finishedAt": "2026-12-06T23:42:39.210677+00:00"
+}

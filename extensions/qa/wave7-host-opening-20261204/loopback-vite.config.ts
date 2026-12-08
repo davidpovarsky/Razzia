@@ -5,9 +5,11 @@ import base from "../../../packages/web/vite.config"
 
 const root = resolve(import.meta.dirname, "../../..")
 const publicDir = process.env.TADAZZ_QA_PUBLIC_DIR
+
 if (!publicDir || !publicDir.startsWith("/mnt/development/projects/")) {
   throw new Error("An existing development asset directory is required")
 }
+
 export default mergeConfig(base, {
   root: resolve(root, "packages/web"),
   publicDir,

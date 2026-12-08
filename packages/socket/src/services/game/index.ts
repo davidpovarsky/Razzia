@@ -25,6 +25,7 @@ import {
   computeCanonicalBaseDigest,
   RAZZIA_THEME_ID,
   type HostPresenceSnapshot,
+  type ExtensionStateEnvelope,
   type LobbyPresentation,
   type RevealDistributionSnapshot,
   type RosterParticipant,
@@ -113,6 +114,12 @@ class Game {
   private readonly temporaryGuestsAllowed: boolean
   private lastCompletedDistribution: RevealDistributionSnapshot | null = null
   private managerGraceTimer: NodeJS.Timeout | null = null
+  private answerPresenceTask: ReturnType<typeof setImmediate> | null = null
+  private finishedPresenceTask: ReturnType<typeof setImmediate> | null = null
+  private finishedPresenceFrame: {
+    snapshot: ExtensionStateEnvelope
+    recipients: string[]
+  } | null = null
 
   private lastBroadcastStatus: {
     name: Status
@@ -324,6 +331,7 @@ class Game {
       },
       onResultsReady: (result) => {
         const savedResult = quizzId ? { ...result, quizId: quizzId } : result
+
         return accountsEnabled()
           ? withAccountSync(this.contentOwnerId, () => saveResult(savedResult))
           : saveResult(savedResult)
@@ -351,6 +359,9 @@ class Game {
         broadcastHostPresence: () => this.broadcastHostPresence(),
         broadcastExtensionState: () => this.broadcastExtensionState(),
       }),
+      // Answers and their ACK/count remain authoritative immediately. Collapse
+      // only redundant full presence envelopes from this event-loop turn.
+      onPresenceChange: () => this.scheduleAnswerPresence(),
     })
 
     this.phone = new GamePhoneController({
@@ -401,6 +412,7 @@ class Game {
           },
           event,
         )
+
         if (event.name === "phone.joined") {
           this.recordActivityParticipant(
             event.reconnected ? "player.reconnected" : "player.joined",
@@ -523,6 +535,15 @@ class Game {
           },
           policy,
         )
+
+    let status: "ended" | "playing" | "lobby" = "lobby"
+
+    if (this.activityEndedAt !== null) {
+      status = "ended"
+    } else if (this.started) {
+      status = "playing"
+    }
+
     return {
       mode: "live" as const,
       actorClass,
@@ -532,12 +553,7 @@ class Game {
       participantCount: this.players.filter((player) => player.connected)
         .length,
       peakParticipants: this.activityPeakParticipants,
-      status:
-        this.activityEndedAt !== null
-          ? ("ended" as const)
-          : this.started
-            ? ("playing" as const)
-            : ("lobby" as const),
+      status,
     }
   }
 
@@ -575,8 +591,10 @@ class Game {
     if (
       !this.started ||
       (this.activityStartedAt !== null && this.activityEndedAt === null)
-    )
+    ) {
       return
+    }
+
     this.activityRun += 1
     this.activityStartedAt = Date.now()
     this.activityEndedAt = null
@@ -597,7 +615,10 @@ class Game {
   }
 
   private recordActivityEnded(reasonCode: "none" | "room_closed") {
-    if (this.activityEndedAt !== null) return
+    if (this.activityEndedAt !== null) {
+      return
+    }
+
     this.activityEndedAt = Date.now()
     this.emitActivity("room.ended", {
       dedupKey: `ended:${this.gameId}:${this.activityRun}`,
@@ -815,18 +836,101 @@ class Game {
     }
   }
 
-  broadcastHostPresence(): void {
+  private scheduleAnswerPresence(): void {
+    if (this.answerPresenceTask) {
+      return
+    }
+
+    this.answerPresenceTask = setImmediate(() => {
+      this.answerPresenceTask = null
+      this.broadcastHostPresence()
+    })
+    this.answerPresenceTask.unref()
+  }
+
+  private cancelAnswerPresence(): void {
+    if (this.answerPresenceTask) {
+      clearImmediate(this.answerPresenceTask)
+      this.answerPresenceTask = null
+    }
+  }
+
+  private canDeferFinishedPresence(): boolean {
+    return (
+      registry.getGameById(this.gameId) === this &&
+      !this.started &&
+      this.managerStatus?.name === STATUS.FINISHED &&
+      this.extensionSession?.currentPhase === "finished" &&
+      !this.showCoordinator?.isSceneActive()
+    )
+  }
+
+  private cancelFinishedPresence(): void {
+    if (this.finishedPresenceTask) {
+      clearImmediate(this.finishedPresenceTask)
+    }
+
+    this.finishedPresenceTask = null
+    this.finishedPresenceFrame = null
+  }
+
+  private flushFinishedPresence(): void {
+    const frame = this.finishedPresenceFrame
+    this.cancelFinishedPresence()
+
+    if (
+      !frame ||
+      !this.canDeferFinishedPresence() ||
+      frame.snapshot.gameId !== this.gameId ||
+      frame.snapshot.phase !== "finished" ||
+      frame.snapshot.epoch !== this.extensionSession?.currentEpoch ||
+      frame.snapshot.seq !== this.extensionSession?.currentSeq
+    ) {
+      return
+    }
+
+    this.io.to(frame.recipients).emit(EVENTS.EXTENSIONS.STATE, frame.snapshot)
+  }
+
+  private queueFinishedPresence(
+    snapshot: ExtensionStateEnvelope,
+    recipients: string[],
+  ): void {
+    this.finishedPresenceFrame = { snapshot, recipients }
+
+    if (this.finishedPresenceTask) {
+      return
+    }
+
+    this.finishedPresenceTask = setImmediate(() => {
+      this.flushFinishedPresence()
+    })
+    this.finishedPresenceTask.unref()
+  }
+
+  broadcastHostPresence(deferFinishedPublicPresence = false): void {
+    // A phase, score, roster or security transition publishes its current state
+    // now and supersedes any queued answer-only refresh.
+    this.cancelAnswerPresence()
     this.roster.sequence += 1
     // Displays receive the live roster through the extension envelope as well.
     // Give presence changes a new sequence so clients accept the update.
     this.extensionSession?.onPresenceChanged()
-    this.broadcastExtensionState()
+    this.broadcastExtensionState(deferFinishedPublicPresence)
 
     if (!this._manager.id) {
       return
     }
 
+    if (!this.io.sockets.sockets.get(this._manager.id)?.connected) {
+      // Identity and score maintenance remains authoritative without a receiver.
+      this.roster.reconcilePresence()
+
+      return
+    }
+
     const snapshot = this.getHostPresenceSnapshot()
+
     this.io.to(this._manager.id).emit(EVENTS.MANAGER.HOST_PRESENCE, snapshot)
   }
 
@@ -835,6 +939,7 @@ class Game {
   }
 
   setLocked(locked: boolean) {
+    this.flushFinishedPresence()
     this._locked = locked
     this.io.to(this._manager.id).emit(EVENTS.MANAGER.LOCK_UPDATED, locked)
   }
@@ -850,6 +955,7 @@ class Game {
   }
 
   joinSpectator(socket: Socket) {
+    this.flushFinishedPresence()
     socket.join(this.gameId)
     this.spectatorSocketIds.add(socket.id)
     const { claims, managedRoomIds } = socket.data
@@ -879,6 +985,7 @@ class Game {
   }
 
   leaveSpectator(socket: Socket) {
+    this.flushFinishedPresence()
     socket.leave(this.gameId)
     this.spectatorSocketIds.delete(socket.id)
   }
@@ -925,17 +1032,36 @@ class Game {
     this.broadcastExtensionState()
   }
 
-  private broadcastExtensionState() {
+  private broadcastExtensionState(deferFinishedPublicPresence = false) {
+    const deferPublic =
+      deferFinishedPublicPresence && this.canDeferFinishedPresence()
+
+    if (!deferPublic) {
+      // Every ordinary phase/score/security publication supersedes a pending
+      // finished-room presence frame before any newer state is emitted.
+      this.cancelFinishedPresence()
+    }
+
     broadcastSessionSnapshot({
       session: this.extensionSession,
       io: this.io,
       managerId: this._manager.id,
       players: this.players,
       spectatorIds: this.spectatorSocketIds,
+      ...(deferPublic
+        ? {
+            publishPublic: (
+              snapshot: ExtensionStateEnvelope,
+              recipients: string[],
+            ) => this.queueFinishedPresence(snapshot, recipients),
+          }
+        : {}),
     })
   }
 
   handleExtensionCommand(command: unknown) {
+    this.flushFinishedPresence()
+
     if (!this.extensionSession) {
       return { success: false }
     }
@@ -983,6 +1109,7 @@ class Game {
       source?: "web" | "phone"
     },
   ): string | null {
+    this.flushFinishedPresence()
     const clientId = getClientId(socket)
 
     if (
@@ -1204,6 +1331,8 @@ class Game {
   }
 
   dispose() {
+    this.cancelFinishedPresence()
+    this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
     this.presentationLaunch?.dispose()
     this.round.dispose()
@@ -1244,17 +1373,20 @@ class Game {
       }
 
       this.broadcastHostPresence()
-      if (player?.connected)
+
+      if (player?.connected) {
         this.recordActivityParticipant(
           "player.disconnected",
           player.id.startsWith("phone-sock-") ? "phone" : "web",
         )
+      }
     }
   }
 
   // Reconnect
 
   reconnect(socket: Socket) {
+    this.flushFinishedPresence()
     const clientId = getClientId(socket)
 
     if (this._manager.clientId === clientId) {
@@ -1401,8 +1533,9 @@ class Game {
       players: this.players,
     })
 
-    if (oldSocketId !== socket.id)
+    if (oldSocketId !== socket.id) {
       this.recordActivityParticipant("player.reconnected")
+    }
 
     console.log(
       `Player ${player.username} reconnected to game ${this.inviteCode}`,
@@ -1434,19 +1567,31 @@ class Game {
       this.io.to(this._manager.id).emit(EVENTS.MANAGER.REMOVE_PLAYER, player.id)
       this.playerManager.broadcastCount()
       this.broadcastHostPresence()
-      if (player.connected)
+
+      if (player.connected) {
         this.recordActivityParticipant(
           "player.disconnected",
           player.id.startsWith("phone-sock-") ? "phone" : "web",
         )
+      }
     }
 
     return player
   }
 
-  setPlayerDisconnected(socketId: string, timedOut = false) {
+  setPlayerDisconnected(
+    socketId: string,
+    timedOut = false,
+    publication: "immediate" | "native-disconnect" = "immediate",
+  ) {
     const wasConnected =
       this.playerManager.findById(socketId)?.connected === true
+    // Decide before endIfEveryoneAnswered can advance an active round. Keep
+    // ordinary callers, active gameplay and survey SUMMARY synchronous.
+    const deferFinishedPublicPresence =
+      publication === "native-disconnect" &&
+      wasConnected &&
+      this.canDeferFinishedPresence()
     this.playerManager.setDisconnected(socketId)
     this.playerManager.broadcastCount()
     this.round.endIfEveryoneAnswered()
@@ -1459,12 +1604,14 @@ class Game {
       this.notifyPlayerUpdated(socketId, player, timedOut)
     }
 
-    this.broadcastHostPresence()
-    if (wasConnected)
+    this.broadcastHostPresence(deferFinishedPublicPresence)
+
+    if (wasConnected) {
       this.recordActivityParticipant(
         "player.disconnected",
         socketId.startsWith("phone-sock-") ? "phone" : "web",
       )
+    }
   }
 
   private notifyPlayerUpdated(
@@ -1472,6 +1619,10 @@ class Game {
     player: Player,
     timedOut = false,
   ) {
+    if (!this.io.sockets.sockets.get(this._manager.id)?.connected) {
+      return
+    }
+
     this.io
       .to(this._manager.id)
       .emit(EVENTS.MANAGER.PLAYER_UPDATED, { previousId, player, timedOut })
@@ -1480,6 +1631,7 @@ class Game {
   // Game flow
 
   abortCooldown() {
+    this.flushFinishedPresence()
     this.round.noteManualVoteCompletion()
     this.cooldown.abort()
   }
@@ -1489,6 +1641,8 @@ class Game {
   }
 
   async start(socket: Socket) {
+    this.flushFinishedPresence()
+
     // Product launch is host-owned, before billing or any game/theme timeline.
     if (!this.started && this.presentationLaunch) {
       if (socket.id !== this._manager.id || this.presentationLaunch.advance()) {
@@ -1522,9 +1676,11 @@ class Game {
 
     const wasStarted = this.started
     const starting = this.round.start(socket)
+
     if (!wasStarted && this.started) {
       this.recordActivityStarted()
     }
+
     await starting
     this.broadcastHostPresence()
   }
@@ -1567,6 +1723,8 @@ class Game {
   }
 
   advance() {
+    this.flushFinishedPresence()
+
     if (this.showCoordinator?.isSceneActive()) {
       this.showCoordinator.advanceScene()
 

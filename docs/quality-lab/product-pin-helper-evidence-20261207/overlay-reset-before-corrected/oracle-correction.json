@@ -1,0 +1,6 @@
+{
+  "initialFailure": "Fixture expected POST quiz 200 but actual creation returns201; editor not reached",
+  "correction": "Require exact actual native API creation contract201",
+  "initialFailurePreserved": true,
+  "notProductFinding": true
+}

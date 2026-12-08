@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 2,
+  "classification": "PUBLIC_SAFE",
+  "recordedAt": "2026-12-07T14:39:43.997402+00:00",
+  "status": "UNIT_AND_SCOPED_TYPES_QUALIFIED_LINT_FAIL_BROWSER_NOT_RUN",
+  "baseCommit": "72906c4fd751eade5ac920d02aa56d3fcfe481e9",
+  "testOnlyCommit": "3ddab835e77a3146f7ea11fc28189026590f2c65",
+  "sourceCommit": "7b21411e2ea8071d2cc6b279f60c92909a47f67e",
+  "changedSourcePins": [
+    {
+      "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+      "bytes": 59262,
+      "sha256": "c902837436016fdb8320592543a8b852fa75360d81973ce89fc484e5b8d59338"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "bytes": 21008,
+      "sha256": "725bd23b2c01b7a9d5b9dc32a0a2d92d9b5f0cfda5f16e2abdf54f7f83d17c13"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+      "bytes": 12234,
+      "sha256": "3e610f0bfd7a84c6e16ed5386cf715a319e9fe7ff517c4fb4e77dadcaa68b71e"
+    },
+    {
+      "path": "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+      "bytes": 61992,
+      "sha256": "9278ae0ea977cd1599c0ee5e8311e43df99939b5110786d9c304eb3182e6a491"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts",
+      "bytes": 1399,
+      "sha256": "4f47911e21545707ef35ef0a01a60228def4bbed5f10d21a1462e20b125c0932"
+    }
+  ],
+  "originalConfigurationPins": [
+    {
+      "path": "oxlint.config.ts",
+      "bytes": 21153,
+      "sha256": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92"
+    },
+    {
+      "path": ".prettierrc.json",
+      "bytes": 209,
+      "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97"
+    },
+    {
+      "path": ".prettierignore",
+      "bytes": 8181,
+      "sha256": "936a3bb8376331059219bf7c02ee9b1c0ae00e289ba809719dea43bfd4023406"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 498,
+      "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474"
+    },
+    {
+      "path": "extensions/tsconfig.json",
+      "bytes": 391,
+      "sha256": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df"
+    },
+    {
+      "path": "packages/web/tsconfig.app.json",
+      "bytes": 768,
+      "sha256": "572c11faca80fc1bc246142c0d9927461dcf3db98ffb6f646a64b672ed99eb61"
+    },
+    {
+      "path": "packages/e2e/tsconfig.json",
+      "bytes": 336,
+      "sha256": "e5e232459b7684db0ba01b3ba08765b79f4acbf0bf8ab521b387b63b31fe5e1b"
+    },
+    {
+      "path": "extensions/vitest.config.ts",
+      "bytes": 718,
+      "sha256": "73742e609bb01e7567e054e7b0c3475d6ec973e1bb4a51f4b131374198db0d30"
+    }
+  ],
+  "originalPaintPathScope": "Actual original Motion paint path under controlled synthetic Element/Animation/RAF. No browser, network, server, media build, PSP or PSTN.",
+  "unitSequence": {
+    "preimage": {
+      "receiptSha256": "edad6cb01802e84f7643f5379b5327bfbd8f5dc1970155584d04472fc90d7da1",
+      "status": "UNEXPECTED_UNIT_OR_HARNESS_FAILURE",
+      "startedAt": "2026-12-07T13:54:00.680793+00:00",
+      "finishedAt": "2026-12-07T13:54:02.952001+00:00",
+      "reportTotals": {
+        "numTotalTests": 0,
+        "numPassedTests": 0,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": false
+      },
+      "sourceUnchanged": true,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      },
+      "caseDefaultMs": 30000,
+      "outerSeconds": 60
+    },
+    "preimage-dependency-linked": {
+      "receiptSha256": "84feb71d3b095369ecc753ea83a4568d8e38648734b59f2b6c80c32176182eb2",
+      "status": "EXPECTED_PREIMAGE_ASSERTION_FAIL",
+      "startedAt": "2026-12-07T13:58:26.453844+00:00",
+      "finishedAt": "2026-12-07T13:58:28.706995+00:00",
+      "reportTotals": {
+        "numTotalTests": 16,
+        "numPassedTests": 0,
+        "numFailedTests": 1,
+        "numPendingTests": 15,
+        "success": false
+      },
+      "sourceUnchanged": true,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      },
+      "caseDefaultMs": 30000,
+      "outerSeconds": 60
+    },
+    "fixed": {
+      "receiptSha256": "8c8d4166f9043f7080e22567e145206e96bbe0c1942049113847dd2969d27eb2",
+      "status": "PASS",
+      "startedAt": "2026-12-07T14:00:11.819009+00:00",
+      "finishedAt": "2026-12-07T14:00:13.436054+00:00",
+      "reportTotals": {
+        "numTotalTests": 16,
+        "numPassedTests": 16,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sourceUnchanged": true,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      },
+      "caseDefaultMs": 30000,
+      "outerSeconds": 60
+    },
+    "anchor-bypass": {
+      "receiptSha256": "92ee09ed501b6611cd93b7da6a3fafdac76674ae2cacea0ab768c6f9eac2e7b2",
+      "status": "EXPECTED_NEGATIVE_ASSERTION_FAIL",
+      "startedAt": "2026-12-07T14:00:40.660555+00:00",
+      "finishedAt": "2026-12-07T14:00:42.378539+00:00",
+      "reportTotals": {
+        "numTotalTests": 16,
+        "numPassedTests": 0,
+        "numFailedTests": 1,
+        "numPendingTests": 15,
+        "success": false
+      },
+      "sourceUnchanged": true,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      },
+      "caseDefaultMs": 30000,
+      "outerSeconds": 60
+    },
+    "restored": {
+      "receiptSha256": "91d895f8d16698ed517c78c86c9617d606cc9bb45acf32512a05557314cf0b4b",
+      "status": "PASS",
+      "startedAt": "2026-12-07T14:01:03.368660+00:00",
+      "finishedAt": "2026-12-07T14:01:06.291985+00:00",
+      "reportTotals": {
+        "numTotalTests": 16,
+        "numPassedTests": 16,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      },
+      "sourceUnchanged": true,
+      "groupFinal": {
+        "active": [],
+        "zombies": []
+      },
+      "caseDefaultMs": 30000,
+      "outerSeconds": 60
+    }
+  },
+  "sixteenControls": [
+    {
+      "title": "authoritative paused result labels through the original Motion paint path uses the exact server anchor at the observed 26 versus 27 boundary",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path matches a reconstructed display and remains frozen on further paints",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path keeps the original native calculation without a valid authority (undefined)",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path keeps the original native calculation without a valid authority (NaN)",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path keeps the original native calculation without a valid authority (Infinity)",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path keeps the original native calculation without a valid authority (-1)",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path accepts a zero authoritative anchor without changing the native bar",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path leaves unpaused native rendering and time unchanged",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path releases the label anchor on resume without quantizing animation time",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path discards the prior anchor on stop and a new result scene",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path does not repaint a different scene with the previous result anchor",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path retains the original explicit finish behavior",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path preserves the reveal milestone and exactly one normal correctness cue",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path retains reduced-motion labels while keeping the information embargo",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path does not expose disabled percentages",
+      "status": "passed"
+    },
+    {
+      "title": "authoritative paused result labels through the original Motion paint path preserves a zero-vote result",
+      "status": "passed"
+    }
+  ],
+  "actualFault": "One real label expression changed from labelProgress to native progress; the unchanged boundary failed26% versus27%.",
+  "restoration": {
+    "at": "2026-12-07T14:00:42.380422+00:00",
+    "observedMutantSha256": "66ed690afb7837d82d2e5805b674100cc692d9882a3808cae21e5d3b86b2b344",
+    "expectedMutantSha256": "66ed690afb7837d82d2e5805b674100cc692d9882a3808cae21e5d3b86b2b344",
+    "restoredSha256": "65be539965e81c59ad1abb4a3dbc20fedbe999700176ead72c33da87e4480dfc",
+    "expectedFixedSha256": "65be539965e81c59ad1abb4a3dbc20fedbe999700176ead72c33da87e4480dfc",
+    "sourceRestored": true,
+    "runnerError": null
+  },
+  "sourceGateStatus": "FAIL_EIGHT_EXISTING_LINT_DIAGNOSTICS_ZERO_INTRODUCED",
+  "originalBothEngineBrowserExactParity": "NOT_RUN",
+  "originalBrowserLimits": {
+    "caseMs": 180000,
+    "expectMs": 20000,
+    "clockAlignmentMs": 150,
+    "frozenDurationMs": 400,
+    "existingPercentageTolerancePoints": 5,
+    "independentExactIntegerEqualityAdded": true
+  },
+  "historicalObservation": {
+    "commit": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+    "originalReportSha256": "b169088dcd7d5d6a7944b140d8f214043eb9e7d54c5677090bd3b66e62c9f944",
+    "chromiumReceiptSha256": "4fa9546dd1a9a596226e47abdf1848c41fb0cbbbdc9c12f3658952aee3c4d47a",
+    "webkitReceiptSha256": "89983acecf71e19a5dcc58fe496719bd88eaac00f473c568a87d0c77ad9f0fd8",
+    "chromiumServerMs": 1060,
+    "chromiumHostNativeMs": 1059.9999999999986,
+    "chromiumReloadNativeMs": 1060,
+    "chromiumHostLabelPercent": 26,
+    "chromiumReloadLabelPercent": 27,
+    "atomicClockTextCapture": false,
+    "historicalDOMCauseProven": false,
+    "originalSixCasePassDoesNotAdmitNewEquality": true
+  },
+  "sourcePreparation": {
+    "newTextFiles": 1940,
+    "newTextBytes": 17401888,
+    "budgetBytes": 25165824,
+    "publicAssetsCopied": false,
+    "fullCheckout": false,
+    "dependencyInstalls": false,
+    "workspaceAliasesResolveOwnTree": true,
+    "receiptSha256": "49a2f06b8c58c3290bb057a935cfb20af084ca6a599715c98f71b7fa634926dc"
+  },
+  "preservedFailures": [
+    {
+      "kind": "MISSING_EXISTING_MOTION_LINK",
+      "executedUnitTests": 0,
+      "receiptSha256": "edad6cb01802e84f7643f5379b5327bfbd8f5dc1970155584d04472fc90d7da1"
+    },
+    {
+      "kind": "MCP_INTERNAL_ERROR",
+      "executionObserved": false,
+      "outputDirectoryObserved": false,
+      "ownedProcessesObserved": 0
+    },
+    {
+      "kind": "SOURCE_BYTE_BUDGET",
+      "attemptedInventoryBytes": 30800481,
+      "sourceWritesBeforeGuard": 0
+    },
+    {
+      "kind": "INITIAL_CONFIGURED_FORMAT_AND_LINT_FAIL",
+      "format": "FAIL",
+      "lintErrors": 13,
+      "historicalErrors": 8,
+      "introducedErrors": 5,
+      "receiptSha256": "f01a5c66831d76fa17f111387f963b4bf700ff0e3787ac951c6caca0ee032b85"
+    },
+    {
+      "kind": "FOLLOWUP_HELPER_EXPORT_PADDING_FAIL",
+      "format": "PASS",
+      "lintErrors": 9,
+      "historicalErrors": 8,
+      "introducedErrors": 1,
+      "receiptSha256": "218b3f53a7d0f536601241bdcf980d275972ca649c1a1f399fdf2ea45490dbb9"
+    }
+  ],
+  "actualServerBrowserBuildProviderActions": false,
+  "unitSequenceSummarySha256": "65f3af6912ff7569e08ffb46168bba95c540bc8d798374e2d7022288df098f1e",
+  "sourceCommits": [
+    "3ddab835e77a3146f7ea11fc28189026590f2c65",
+    "05893ac478c5b17d2dc2c6ce56fc653de1cfde74",
+    "3efb50d1f8ac1b19520e05b9ac03e40b6851c94c",
+    "7b21411e2ea8071d2cc6b279f60c92909a47f67e"
+  ],
+  "sourceGateHistory": [
+    {
+      "privateReceipt": "source-gates-initial/receipt.json",
+      "receiptSha256": "f01a5c66831d76fa17f111387f963b4bf700ff0e3787ac951c6caca0ee032b85",
+      "source": "05893ac478c5b17d2dc2c6ce56fc653de1cfde74",
+      "startedAt": "2026-12-07T14:18:44.556862+00:00",
+      "finishedAt": "2026-12-07T14:19:41.340982+00:00",
+      "rawAggregate": "FAIL",
+      "aggregateClassification": "DERIVED_FROM_ORIGINAL_GROUP_RESULTS",
+      "sourceUnchanged": true,
+      "allGroupsAbsentIncludingZombies": true,
+      "separateTerminalCleanupReceiptSha256": "1f8e4e82b3fa4434b173a4ffd4b99c99deb63bd83c594926c29f1b4d6715ca57",
+      "groups": [
+        {
+          "name": "format-original4",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "extensions/src/presentation/tadazz-v4/motion.ts",
+            "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+            "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "packages/e2e/tests/tadazz-full-show-parity.spec.ts"
+          ],
+          "boundSeconds": 30,
+          "status": "FAIL",
+          "exit": 1,
+          "startedAt": "2026-12-07T14:18:44.559177+00:00",
+          "finishedAt": "2026-12-07T14:18:46.621576+00:00",
+          "forcedCleanup": false
+        },
+        {
+          "name": "typed-lint-original4",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/oxlint/bin/oxlint",
+            "--format=json",
+            "--threads=1",
+            "extensions/src/presentation/tadazz-v4/motion.ts",
+            "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+            "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "packages/e2e/tests/tadazz-full-show-parity.spec.ts"
+          ],
+          "boundSeconds": 90,
+          "status": "FAIL",
+          "exit": 1,
+          "startedAt": "2026-12-07T14:18:46.623378+00:00",
+          "finishedAt": "2026-12-07T14:18:52.506619+00:00",
+          "forcedCleanup": false
+        },
+        {
+          "name": "extensions",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "extensions/tsconfig.json",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "boundSeconds": 90,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:18:52.508131+00:00",
+          "finishedAt": "2026-12-07T14:19:16.325819+00:00",
+          "forcedCleanup": false
+        },
+        {
+          "name": "web-app",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "packages/web/tsconfig.app.json",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "boundSeconds": 90,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:19:16.332801+00:00",
+          "finishedAt": "2026-12-07T14:19:32.851354+00:00",
+          "forcedCleanup": false
+        },
+        {
+          "name": "e2e-supplementary",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "packages/e2e/tsconfig.json",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "boundSeconds": 90,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:19:32.853075+00:00",
+          "finishedAt": "2026-12-07T14:19:40.295479+00:00",
+          "forcedCleanup": false
+        }
+      ]
+    },
+    {
+      "privateReceipt": "source-gates-final/receipt.json",
+      "receiptSha256": "218b3f53a7d0f536601241bdcf980d275972ca649c1a1f399fdf2ea45490dbb9",
+      "source": "3efb50d1f8ac1b19520e05b9ac03e40b6851c94c",
+      "startedAt": "2026-12-07T14:30:51.879780+00:00",
+      "finishedAt": "2026-12-07T14:31:30.784715+00:00",
+      "rawAggregate": "FAIL",
+      "sourceUnchanged": true,
+      "allGroupsAbsentIncludingZombies": true,
+      "groups": [
+        {
+          "name": "format-original5",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "extensions/src/presentation/tadazz-v4/motion.ts",
+            "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+            "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+            "extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts"
+          ],
+          "boundSeconds": 30,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:30:51.879823+00:00",
+          "finishedAt": "2026-12-07T14:30:53.731803+00:00",
+          "forcedCleanup": false,
+          "allGroupMembersAtEnd": [],
+          "changedSourceUnchanged": true
+        },
+        {
+          "name": "typed-lint-original5",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/oxlint/bin/oxlint",
+            "--format=json",
+            "--threads=1",
+            "extensions/src/presentation/tadazz-v4/motion.ts",
+            "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+            "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+            "extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts"
+          ],
+          "boundSeconds": 90,
+          "status": "FAIL",
+          "exit": 1,
+          "startedAt": "2026-12-07T14:30:53.732991+00:00",
+          "finishedAt": "2026-12-07T14:31:00.710303+00:00",
+          "forcedCleanup": false,
+          "allGroupMembersAtEnd": [],
+          "changedSourceUnchanged": true
+        },
+        {
+          "name": "original16-unit",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "--maxWorkers=1",
+            "--reporter=json",
+            "--outputFile=<PRIVATE_PATH_1>"
+          ],
+          "boundSeconds": 60,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:31:00.711846+00:00",
+          "finishedAt": "2026-12-07T14:31:04.300035+00:00",
+          "forcedCleanup": false,
+          "allGroupMembersAtEnd": [],
+          "changedSourceUnchanged": true
+        },
+        {
+          "name": "extensions-ts7",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/typescript/bin/tsc",
+            "--project",
+            "extensions/tsconfig.json",
+            "--noEmit",
+            "--pretty",
+            "false"
+          ],
+          "boundSeconds": 90,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:31:04.301812+00:00",
+          "finishedAt": "2026-12-07T14:31:30.224026+00:00",
+          "forcedCleanup": false,
+          "allGroupMembersAtEnd": [],
+          "changedSourceUnchanged": true
+        }
+      ]
+    },
+    {
+      "privateReceipt": "source-gates-export-padding/receipt.json",
+      "receiptSha256": "62842d8980e1eeead2bc5db5cb45955a09c380ddc1afebedceb8c5f62b2bf63f",
+      "source": "7b21411e2ea8071d2cc6b279f60c92909a47f67e",
+      "startedAt": "2026-12-07T14:34:15.919409+00:00",
+      "finishedAt": "2026-12-07T14:34:22.788985+00:00",
+      "rawAggregate": "FAIL",
+      "sourceUnchanged": true,
+      "allGroupsAbsentIncludingZombies": true,
+      "groups": [
+        {
+          "name": "format-original5",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/prettier/bin/prettier.cjs",
+            "--check",
+            "extensions/src/presentation/tadazz-v4/motion.ts",
+            "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+            "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+            "extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts"
+          ],
+          "boundSeconds": 30,
+          "status": "PASS",
+          "exit": 0,
+          "startedAt": "2026-12-07T14:34:15.919455+00:00",
+          "finishedAt": "2026-12-07T14:34:17.971936+00:00",
+          "forcedCleanup": false,
+          "allGroupMembersAtEnd": [],
+          "changedSourceUnchanged": true
+        },
+        {
+          "name": "typed-lint-original5",
+          "command": [
+            "/usr/local/bin/node",
+            "node_modules/oxlint/bin/oxlint",
+            "--format=json",
+            "--threads=1",
+            "extensions/src/presentation/tadazz-v4/motion.ts",
+            "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+            "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+            "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+            "extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts"
+          ],
+          "boundSeconds": 90,
+          "status": "FAIL",
+          "exit": 1,
+          "startedAt": "2026-12-07T14:34:17.973924+00:00",
+          "finishedAt": "2026-12-07T14:34:22.592329+00:00",
+          "forcedCleanup": false,
+          "allGroupMembersAtEnd": [],
+          "changedSourceUnchanged": true
+        }
+      ]
+    }
+  ],
+  "finalLint": {
+    "status": "FAIL",
+    "rules": 233,
+    "files": 5,
+    "errors": 8,
+    "warnings": 0,
+    "historicalDiagnostics": [
+      {
+        "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+        "rule": "eslint(capitalized-comments)",
+        "message": "Comments should not begin with a lowercase letter",
+        "line": 1101,
+        "sameOriginalStatementText": "// useLayoutEffect runs before the results frame is painted: neutralize"
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+        "rule": "eslint(max-params)",
+        "message": "Function has too many parameters (6). Maximum allowed is 3.",
+        "line": 1007,
+        "sameOriginalStatementText": "private resultEffect("
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+        "rule": "@stylistic(multiline-comment-style)",
+        "message": "Expected multiple line comments instead of a block comment.",
+        "line": 1005,
+        "sameOriginalStatementText": "/** Fixed result clock, independent of theme entrance speed. The native"
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "rule": "eslint(curly)",
+        "message": "Expected { after 'if' condition.",
+        "line": 262,
+        "sameOriginalStatementText": "engineRef.current?.syncResults(resultElapsedMs)"
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "rule": "eslint(no-nested-ternary)",
+        "message": "Do not nest ternary expressions.",
+        "line": 654,
+        "sameOriginalStatementText": "{originalFamily ? ("
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "rule": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "line": 251,
+        "sameOriginalStatementText": "if (livePaused === undefined) {"
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "rule": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "line": 261,
+        "sameOriginalStatementText": "if (resultElapsedMs !== undefined)"
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "rule": "@stylistic(padding-line-between-statements)",
+        "message": "Expected blank line before this statement.",
+        "line": 263,
+        "sameOriginalStatementText": "if (livePaused) {"
+      }
+    ],
+    "introducedDiagnostics": [],
+    "exactHistoricalEightAndNoIntroduced": true,
+    "noSuppressionOrWaiver": true
+  },
+  "finalFormat": "PASS",
+  "scopedIntroducedDiagnosticCorrectionQualified": true,
+  "finalTerminalCleanup": {
+    "finishedAt": "2026-12-07T14:34:22.788985+00:00",
+    "sourceUnchanged": true,
+    "allGroupsAbsentIncludingZombies": true,
+    "terminalGroups": [
+      {
+        "name": "format-original5",
+        "pgid": 2017102,
+        "allResidualMembers": []
+      },
+      {
+        "name": "typed-lint-original5",
+        "pgid": 2017244,
+        "allResidualMembers": []
+      }
+    ]
+  },
+  "evidenceReuse": {
+    "unitAndExtensionsType": {
+      "receiptSha256": "218b3f53a7d0f536601241bdcf980d275972ca649c1a1f399fdf2ea45490dbb9",
+      "original16Passed": 16,
+      "extensionsTS7": "PASS",
+      "deltaReceiptSha256": "e77fba4e06c4d60fad2f35dc2557f945d6b82362b68c6d82326b7a9337e000ac",
+      "delta": "exactly one newline in test-only helper; inverse restores all prior source bytes"
+    },
+    "webAppAndSupplementaryE2E": {
+      "receiptSha256": "f01a5c66831d76fa17f111387f963b4bf700ff0e3787ac951c6caca0ee032b85",
+      "leaves": ["web-app", "e2e-supplementary"],
+      "reviewedDifferences": "Motion one blank line; Stage deterministic formatting removes optional call trailing comma; E2E unchanged; new helper and callback adjustments are test-only. Moved class/constants byte-exact except exports.",
+      "additionalAstFrameworkExecuted": false
+    },
+    "oneNewlineUnitOrTypeRepeat": "NOT_RUN",
+    "additionalAstFrameworkExecuted": false,
+    "preparedAstProposal": "NOT_RUN_SUPERSEDED_BY_REVIEWED_EXACT_DIFF"
+  },
+  "finalGateReceiptSha256": "62842d8980e1eeead2bc5db5cb45955a09c380ddc1afebedceb8c5f62b2bf63f",
+  "initialStyleClassificationSha256": "6b46d5a3ccb5a7b9fbca379aa1fc8efa882e5518d678bdd50559eb1546b91d5b",
+  "originalLintArtifactDiagnosticsSha256": "bd52de1484bbb6a893cfd3d201b8ab4f8cd992f7ded731f81de4da183b6d847c",
+  "styleExtractionReceiptSha256": "a4b808659de1e1befc41a85438898e5f1a6361eb9e764f10d157fdab5772aaf7",
+  "oneNewlineReceiptSha256": "e77fba4e06c4d60fad2f35dc2557f945d6b82362b68c6d82326b7a9337e000ac",
+  "integrationAcceptance": "ROOT_REVIEW_REQUIRED_FRESH_BROWSER_EXACT_PARITY_NOT_RUN",
+  "sourceClosureAndExecutionScope": "Original 233 rules; exact owned text/config closure; no app/server/browser/build/production/provider action; no rule or deadline change."
+}

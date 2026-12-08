@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "14e132d76122835894607e36b8405afa1dc3ae71",
+  "sourceFiles": {
+    "extensions/src/server/game/audience.ts": "b8838f97ddebb3857215da3da128e0beea715a7d3f77312e9717229ba8313b3f",
+    "packages/socket/src/services/activity-runtime-health.test.ts": "d39b1fa06065ba442916552a9d01e0883a8e82c612f2382cee01e92f3b88e849",
+    "packages/socket/src/services/activity-runtime.ts": "f0bba6ff6dbaa5cc680ed9f5e4b8515b5a8087db5a3f0c389f69fb8ce40df9cc",
+    "packages/socket/src/services/activity-store-batch-recovery.test.ts": "c1fef76e29a38dad8ac11b3013e2f9bc75f95c33f9623d2ddce18582f1e76940",
+    "packages/socket/src/services/activity-store.ts": "8001eb498e6b08158d8b337076b043cb643c4d1306315374e7816b21303cb103",
+    "packages/socket/src/services/game/audience-delivery.test.ts": "3526564522366d1963083a990a448a287a50077d472816fd901c6970d4e7742e",
+    "packages/socket/src/services/game/index.ts": "26f7a0631f45a2569f870902286b9e539fe5a56eca3b6ec4776e0bca08e18a6d",
+    "scripts/qa/activity_store_lab.ts": "bb388148ec5e1cac874c38c8a36ceec05bad21ad6d4da056178cad05da058214",
+    "scripts/qa/socket_load.mjs": "d52bd448a1834e7172e34b4e7dee4ca6f7c47e20d1a64d923d4c2148db348ca0",
+    "scripts/qa/socket_load_monitor.mjs": "48c8854e49208f471fdbefba5daf1455c22e6d430d56432247a2ce6b39b10154"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/typed-lint/base-owned-seven-command.json",
+      "sha256": "ea524bc3c13180763e9f13c82995e7f12ad82e0144dffb28209e5a30a680f9a2",
+      "bytes": 1617
+    },
+    {
+      "path": "evidence/typed-lint/base-owned-seven.json",
+      "sha256": "25d3211b78cb0db05cbb8fd605aa0c15472ef2223269b156ce668e84150d8849",
+      "bytes": 73730
+    },
+    {
+      "path": "evidence/typed-lint/base-owned-seven.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/focused-health-batch-receipt.json",
+      "sha256": "aa92d48d86f98f58f08d37ba7fe46622aaeaed92cd75402fe9381b333a9e6d93",
+      "bytes": 371
+    },
+    {
+      "path": "evidence/typed-lint/focused-health-batch.log",
+      "sha256": "00ca551cd2c62a6b7cb9561156cc52a4d04893536dfd7465819c2e607bf5c7d8",
+      "bytes": 1901
+    },
+    {
+      "path": "evidence/typed-lint/focused-runtime-attempt1-receipt.json",
+      "sha256": "057946b9bbeb3742393d29576ca41333f41e853baf774c4c88aea1f97ff8376b",
+      "bytes": 2260
+    },
+    {
+      "path": "evidence/typed-lint/focused-runtime-tests.log",
+      "sha256": "c7caa34600a8d5e7842c2cf7df9dca07be42dcbd601fd9a30f43ec7f6f471dbc",
+      "bytes": 1170
+    },
+    {
+      "path": "evidence/typed-lint/owned-before-command.json",
+      "sha256": "5e8aaf3730ffabdfd219914d16e3d9d3f6d9497040ad4de8af2493e8b7b1106e",
+      "bytes": 2693
+    },
+    {
+      "path": "evidence/typed-lint/owned-before.json",
+      "sha256": "6dcf2a056656dec3e5bc4b8652a2d322da1a718223040ffcddfd8528d68a57ec",
+      "bytes": 144444
+    },
+    {
+      "path": "evidence/typed-lint/owned-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/owned-final.json",
+      "sha256": "dafcc7fae975930c1f9284563367e39efea93545f7289852d76db13726b1bc55",
+      "bytes": 1062
+    },
+    {
+      "path": "evidence/typed-lint/owned-final.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/owned-paths.json",
+      "sha256": "302495e5902b11663ba455b88b51dd26a7a0e3c672bfaad406236fdc2373ae98",
+      "bytes": 655
+    },
+    {
+      "path": "evidence/typed-lint/owned-safe-fix-command.json",
+      "sha256": "f1c5ebb2cd82a0b20afbb0ae18a81090f3db9a1dcc5c3fbe46ac89ab83772619",
+      "bytes": 857
+    },
+    {
+      "path": "evidence/typed-lint/owned-safe-fix.json",
+      "sha256": "13254d1430c6a32f5d1e3816e0d5167f0f5a6117dcfc41f4ecdcdfa1b060e862",
+      "bytes": 63815
+    },
+    {
+      "path": "evidence/typed-lint/owned-safe-fix.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/owned-after-manual.json",
+      "sha256": "b814a4777a17ea2bee76b5ddb554ccc280b5e834cd3bdd97963186f7c509007e",
+      "bytes": 4347
+    },
+    {
+      "path": "evidence/typed-lint/owned-after-manual.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/owned-after-cleanup.json",
+      "sha256": "778572d8dc776681546819ce393125e560766affe915af19b61c16f30d6388d3",
+      "bytes": 1875
+    },
+    {
+      "path": "evidence/typed-lint/owned-after-cleanup.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/typed-lint/triage-summary.json",
+      "sha256": "a8e0ffeba34d5129087316a2c17d9db6ca8d7c3a3ad881a890837c4ccfd59f7a",
+      "bytes": 4860
+    }
+  ],
+  "rootFullLogReference": {
+    "sourceCommit": "14e132d76122835894607e36b8405afa1dc3ae71",
+    "path": "evidence/answer-cardinality/typed-lint.log",
+    "sha256": "f1f1f07fbabe7cf2286a1a9250666309e3e69ec11bb6fbcfd491a315e2cb4130",
+    "bytes": 5313201,
+    "reportedErrors": 11049,
+    "reportedWarnings": 49,
+    "reportedFiles": 2102,
+    "rules": 233,
+    "status": "FAIL"
+  },
+  "verdict": "SCOPED_REPAIR_WITH_TWO_KNOWN_STYLE_ERRORS; GLOBAL_NO_GO"
+}

@@ -1,0 +1,4 @@
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx 2083ms (unchanged)
+packages/web/src/features/quizz/components/studio/studio-overlay-settings.ts 24ms (unchanged)
+packages/web/src/features/quizz/components/studio/studio-overlay-settings.test.ts 20ms (unchanged)
+packages/e2e/tests/ui-fidelity.spec.ts 506ms

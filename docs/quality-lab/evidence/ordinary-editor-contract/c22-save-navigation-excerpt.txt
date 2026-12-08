@@ -1,0 +1,24 @@
+2026-12-07T00:05:29.3888155Z   ✘    4 [chromium] › tests/browser-acceptance.spec.ts:386:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling (26.0s)
+2026-12-07T00:05:55.1747454Z   ✘    6 [chromium] › tests/browser-acceptance.spec.ts:386:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling (retry #1) (23.5s)
+2026-12-07T00:05:55.1748184Z 
+2026-12-07T00:05:55.1784537Z ##[error]  1) [chromium] › tests/browser-acceptance.spec.ts:386:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling 
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/manager\/config$/u
+    Received string:  "http://localhost:3000/manager/quizz/async-race-quizz-1796601902777"
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 20000ms
+        42 × locator resolved to <html lang="en" dir="ltr">…</html>
+           - unexpected value "http://localhost:3000/manager/quizz/async-race-quizz-1796601902777"
+
+
+      491 |     await page.getByTestId("editor-save-btn").click()
+      492 |     await savePromise
+    > 493 |     await expect(page).toHaveURL(/\/manager\/config$/u)
+          |                        ^
+      494 |     const savedBase = JSON.parse(
+      495 |       fs.readFileSync(join(CONFIG_PATH, "quizz", `${quizzId}.json`), "utf-8"),
+      496 |     ) as { questions: Array<{ question: string }> }
+        at /home/runner/work/Razzia/Razzia/packages/e2e/tests/browser-acceptance.spec.ts:493:24

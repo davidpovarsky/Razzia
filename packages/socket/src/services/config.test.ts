@@ -326,6 +326,7 @@ describe("results storage", () => {
     const spy = vi.spyOn(fs, "renameSync").mockImplementationOnce(() => {
       throw new Error("synthetic failure")
     })
+
     try {
       expect(saveResult(createResult({ id: "same", subject: "Updated" }))).toBe(
         false,

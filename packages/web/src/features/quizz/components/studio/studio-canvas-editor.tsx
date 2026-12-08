@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import {
   useCallback,
   useLayoutEffect,
@@ -439,21 +440,25 @@ export function StudioCanvasEditor({
               ),
             }}
           >
-            <button
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               type="button"
               title={he ? "עריכה" : "Edit"}
               aria-label={he ? "עריכת הרכיב" : "Edit element"}
               onClick={startEdit}
             >
               <Pencil size={15} />
-            </button>
-            <button
+            </TadazzButton>
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               type="button"
               aria-label={he ? "ביטול בחירה" : "Clear selection"}
               onClick={() => selectElement(null)}
             >
               <X size={15} />
-            </button>
+            </TadazzButton>
           </div>
         )}
       {showSelection && draft && field && (
@@ -525,22 +530,26 @@ export function StudioCanvasEditor({
           )}
           <div>
             <span>{field.type === "number" ? secondsLabel : newlineLabel}</span>
-            <button
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               type="button"
               onPointerDown={(event) => event.preventDefault()}
               onClick={() => commit()}
               aria-label={he ? "שמירת שינוי" : "Apply edit"}
             >
               <Check size={16} />
-            </button>
-            <button
+            </TadazzButton>
+            <TadazzButton
+              variant="unstyled"
+              classNameContent="contents"
               type="button"
               onPointerDown={(event) => event.preventDefault()}
               onClick={cancel}
               aria-label={he ? "ביטול שינוי" : "Cancel edit"}
             >
               <X size={16} />
-            </button>
+            </TadazzButton>
           </div>
         </div>
       )}
@@ -550,7 +559,9 @@ export function StudioCanvasEditor({
           style={{ left: menu.x, top: menu.y }}
           role="menu"
         >
-          <button
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             role="menuitem"
             onClick={() => {
@@ -560,8 +571,10 @@ export function StudioCanvasEditor({
           >
             <Pencil size={14} />
             {he ? "עריכת הרכיב" : "Edit element"}
-          </button>
-          <button
+          </TadazzButton>
+          <TadazzButton
+            variant="unstyled"
+            classNameContent="contents"
             type="button"
             role="menuitem"
             onClick={() => {
@@ -582,7 +595,7 @@ export function StudioCanvasEditor({
           >
             <RotateCcw size={14} />
             {he ? "איפוס עיצוב מקומי" : "Reset local design"}
-          </button>
+          </TadazzButton>
         </div>
       )}
     </div>

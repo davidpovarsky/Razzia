@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/mutant-reset-control",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 45,
+      "sha256": "e22df5d0991eb28c09093b1e678b3fa8cd1fab48185d38e67cf79fb6e63ad5ea"
+    }
+  ]
+}

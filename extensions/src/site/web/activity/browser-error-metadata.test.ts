@@ -98,6 +98,7 @@ describe("privacy-safe browser error observations", () => {
     const event = { type: "error", error: new Error() } as unknown as Event
     const first = bindActivePreviewErrorContext("demo")
     const second = bindActivePreviewErrorContext("owned")
+
     try {
       first()
       expect(browserErrorMetadata("studio", event)).toMatchObject({
@@ -108,6 +109,7 @@ describe("privacy-safe browser error observations", () => {
     } finally {
       second()
     }
+
     expect(browserErrorMetadata("studio", event)).not.toHaveProperty(
       "previewKind",
     )

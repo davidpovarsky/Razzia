@@ -1,0 +1,6 @@
+[warn] extensions/qa/answer-digits-20261204/fixture.tsx
+[warn] extensions/qa/catalog-inventory-20261204/catalog-browser-check.mjs
+[warn] extensions/qa/catalog-inventory-20261204/inventory-entry.ts
+[warn] extensions/qa/catalog-inventory-20261204/picker-fixture/browser-check.mjs
+[warn] extensions/qa/rich-media-picker-20261203/browser-check.mjs
+[warn] Code style issues found in 5 files. Run Prettier with --write to fix.

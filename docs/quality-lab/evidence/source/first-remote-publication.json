@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-12-06T22:50:21.574451+00:00",
+  "commit": "895902e654256ad8a723c7cbc0dc6af253113a12",
+  "branch": "quality/tql-root-20261207",
+  "exitCode": 0,
+  "stdout": "branch 'quality/tql-root-20261207' set up to track 'origin/quality/tql-root-20261207'.\n",
+  "stderr": "remote: warning: See https://gh.io/lfs for more information.        \nremote: warning: File docs/quality-lab/evidence/golden/attempt-4-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip is 53.24 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        \nremote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        \nremote: \nremote: Create a pull request for 'quality/tql-root-20261207' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/Razzia/pull/new/quality/tql-root-20261207        \nremote: \nTo https://github.com/davidpovarsky/Razzia.git\n * [new branch]        HEAD -> quality/tql-root-20261207\n"
+}

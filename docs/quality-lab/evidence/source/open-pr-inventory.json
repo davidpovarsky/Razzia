@@ -1,0 +1,126 @@
+{
+  "observedAt": "2026-12-06T22:32:17.764172+00:00",
+  "comparedWith": "244bfd0571313480988d5c8cd03d1d1870784be1",
+  "pullRequests": [
+    {
+      "number": 20,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/20",
+      "title": "Fix Family Mix-Up three-answer layout and remove numeral glow",
+      "head": "chatgpt/tadazz-family-answer-grid-20261203",
+      "headSha": "b8bcae08e2a794fb53932e63e7b6507f9693cf31",
+      "base": "codex/tadazz-mcp-existing-games-20261202",
+      "updatedAt": "2026-12-02T22:16:18Z",
+      "draft": false,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 19,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/19",
+      "title": "Add fixed GBP Stripe checkout alongside Creem",
+      "head": "codex/tadazz-stripe-gbp-20261130",
+      "headSha": "2c291d46b51f4094027bdb61d0cebf2747637d71",
+      "base": "codex/tadazz-stripe-live-base-20261201",
+      "updatedAt": "2026-12-01T14:36:39Z",
+      "draft": true,
+      "ancestry": "NOT_ANCESTOR_REQUIRES_PATCH_COMPARISON",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 15,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/15",
+      "title": "fix: unify Tadazz games, engine and editor corrections",
+      "head": "codex/tadazz-unified-final-20261123",
+      "headSha": "90c839df5a73d31ff009cafea3aba364d09376ae",
+      "base": "main",
+      "updatedAt": "2026-11-25T20:26:27Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 14,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/14",
+      "title": "Integrate Tadazz engine, original themes, and lifecycle fixes",
+      "head": "codex/tadazz-oracle-integration-20261123",
+      "headSha": "e640aef95883f69d1f3610505b9fdbe1deb2230e",
+      "base": "main",
+      "updatedAt": "2026-11-23T05:36:01Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 13,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/13",
+      "title": "Repair native scene audio and complete game verification",
+      "head": "codex/tadazz-build-chunks-20261122",
+      "headSha": "cb3e2554c1ac4d1e0d86099a1da8f3e84755d442",
+      "base": "codex/tadazz-complete-e2e-20261122",
+      "updatedAt": "2026-11-23T06:23:29Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 12,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/12",
+      "title": "Integrate shared game engine and reliable editor flows",
+      "head": "codex/tadazz-complete-e2e-20261122",
+      "headSha": "fd3de2324e0b9dee20fbde2986d612c950c188cb",
+      "base": "codex/tadazz-public-gallery-20261119",
+      "updatedAt": "2026-11-22T02:21:07Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 10,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/10",
+      "title": "Add managed customer workspaces with six-digit game access",
+      "head": "codex/tadazz-managed-client-release-20261121",
+      "headSha": "121aedcc6d946664b2c6cfb81624260ef2235ff5",
+      "base": "codex/tadazz-public-gallery-20261119",
+      "updatedAt": "2026-11-21T19:33:40Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/6",
+      "title": "Enable qualified package builds and isolated runtime previews",
+      "head": "codex/tadazz-package-runtime-infra-20261120",
+      "headSha": "1466ff377713032ec8f8d36747b2f2b609a1a7d3",
+      "base": "codex/tadazz-mcp-packages-20261120",
+      "updatedAt": "2026-11-20T04:22:22Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/4",
+      "title": "Use Creating Worlds native stage for Great Guess-off demo",
+      "head": "codex/ggo-native-v4-20261119",
+      "headSha": "2fe1bc99eedd740652b1d40083229df90103b2f5",
+      "base": "codex/tadazz-ux-unified-20261119",
+      "updatedAt": "2026-11-19T15:36:56Z",
+      "draft": false,
+      "ancestry": "NOT_ANCESTOR_REQUIRES_PATCH_COMPARISON",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    },
+    {
+      "number": 1,
+      "url": "https://github.com/davidpovarsky/Razzia/pull/1",
+      "title": "Polish Tadazz editor with Hebrew RTL and native live previews",
+      "head": "codex/tadazz-editor-hebrew-20261118",
+      "headSha": "7ccd71a8cb20c5274c68051cbf0084a49286f9ca",
+      "base": "codex/tadazz-mcp-connect-20261118",
+      "updatedAt": "2026-11-18T19:42:24Z",
+      "draft": true,
+      "ancestry": "ALREADY_INCLUDED",
+      "status": "PRESERVED_NO_BLIND_MERGE"
+    }
+  ]
+}

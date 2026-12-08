@@ -28,7 +28,6 @@ The generic read may span questions, so a digit using the active read key still 
 
 No runtime secrets, `.env` files, DPAPI tokens, phone numbers, or account credentials are stored in this repository. All sensitive configuration is supplied at runtime via environment variables (`TADA_PILOT_SECRET`, `TADA_RAZZIA_API_URL`, etc.).
 
-
 ### Separate backend credential (optional, no automatic rotation)
 
 Existing installations continue using their configured TADA_PILOT_SECRET.

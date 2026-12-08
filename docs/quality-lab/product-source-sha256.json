@@ -1,0 +1,588 @@
+{
+  "generatedAt": "2026-12-06T22:38:46.380221+00:00",
+  "branch": "quality/tql-product-20261207",
+  "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "reusedSourceCommit": "afb206923b546701d3c4798f03c1fc2a9106f523",
+  "sourceFiles": [
+    {
+      "path": "extensions/qa/build-application-preview.mjs",
+      "bytes": 13107,
+      "sha256": "9321e55965ad615633f9cfba58203c6fbd0276e91cf1e42bcfe105e312c5e598"
+    },
+    {
+      "path": "extensions/qa/product-editor.mts",
+      "bytes": 5396,
+      "sha256": "93536624cccfd6e327111e68b4b6bb760a203b352d9913989263b033da0bfc1c"
+    },
+    {
+      "path": "extensions/qa/product-inspect.mjs",
+      "bytes": 1195,
+      "sha256": "352989732b3b083c945de4add7bd75d618db826f940f84a97e4771b68374b142"
+    },
+    {
+      "path": "extensions/qa/product-library-layout.mjs",
+      "bytes": 4577,
+      "sha256": "d6f4d8838964cb385f60ef690aede813d57a48c7ab43bf1715c55dd2637d931b"
+    },
+    {
+      "path": "extensions/qa/product-preview-mutation.mjs",
+      "bytes": 2530,
+      "sha256": "609ab00223f6776e58d1c2cdf597664a8dcf378677067c4ca1b2b4f13266820e"
+    },
+    {
+      "path": "extensions/qa/product-public-preview.mjs",
+      "bytes": 5014,
+      "sha256": "fa69d5d99e8d254336f329d94944833fbc18899f53235678d2f556ea456240c6"
+    },
+    {
+      "path": "extensions/qa/product-webkit-diagnostic.mjs",
+      "bytes": 1759,
+      "sha256": "0141025c493e984a9e4f15fc508e0c051ab9fdbd05186baf7dfa026c9d844f1e"
+    },
+    {
+      "path": "extensions/src/core/game-poster.ts",
+      "bytes": 851,
+      "sha256": "8203446adebc70b039a1b2f629feee07ebf3147c2609ffd21e17f17aa35670a0"
+    },
+    {
+      "path": "extensions/src/core/show-library/celebration-game-content.json",
+      "bytes": 19449,
+      "sha256": "4bd99d0b14fcb5dfce8ed9fa9f35b157dd30deaa5b87b1c64704c14c4915874f"
+    },
+    {
+      "path": "extensions/src/core/show-library/celebration-games.ts",
+      "bytes": 4779,
+      "sha256": "fc8447d31cbc2e054fb2d202d1d05ba2df27f5f476238d0782a39389c5f8cdff"
+    },
+    {
+      "path": "extensions/src/core/show-library/celebration-media.ts",
+      "bytes": 2095,
+      "sha256": "a570175b82e1fcde37b6aadeae876bc936831b142c45528c9440005e1d203281"
+    },
+    {
+      "path": "extensions/src/core/show-library/public-demo-catalogue.test.ts",
+      "bytes": 14105,
+      "sha256": "bc4a45205fe5ec25f7845fc4b7f5677ec09037762bdd38370833386c2fcd7a97"
+    },
+    {
+      "path": "extensions/src/core/show-library/public-demo-catalogue.ts",
+      "bytes": 30578,
+      "sha256": "b4d639489045b770e7bb13636992634c444fc12bb880040b39868b3620e6533a"
+    },
+    {
+      "path": "extensions/src/core/show-themes/bundled-gallery-themes.ts",
+      "bytes": 22510,
+      "sha256": "5d31e4abc4622107c1b6e2a7a79a4a9b5fa009e7b5073952c850d1fbfe296d04"
+    },
+    {
+      "path": "extensions/src/core/show-themes/gallery-assets.json",
+      "bytes": 24753,
+      "sha256": "602e49c53417795e08ff9a576165f4eae927a163d544c7f6030548573bf3c7d0"
+    },
+    {
+      "path": "extensions/src/locales/host-additions.json",
+      "bytes": 4118,
+      "sha256": "33e16b0bda4e1803522cd8cdbc3ca67101e776189a2237634f533520dc0c5fc9"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+      "bytes": 15706,
+      "sha256": "1220d3afc2e1e0c262430c3c7659e8412380bc5aac2fcd806644841787880af6"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/game-preview-surface.tsx",
+      "bytes": 23839,
+      "sha256": "0f0e0caebbee33bfa4912374f67f16086b9db5ec2085a8579cc891471e3afa8c"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/public-provider.ts",
+      "bytes": 4133,
+      "sha256": "1642c5bfa8ca4780869c6f2e499272faea6a61b2fd088f6d577ecfbd14cc47c0"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/resources.ts",
+      "bytes": 11576,
+      "sha256": "6526cf4cf923ca8d902498c3184c908fc30d3b5d05238c18a25f14a8111ef5c4"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/styles.ts",
+      "bytes": 6111,
+      "sha256": "80278f653cf59faaf9d14d982625a6610b9957d9daafa7d3ff40c8b1df665aee"
+    },
+    {
+      "path": "extensions/src/site/components/game-preview/use-game-preview.ts",
+      "bytes": 5605,
+      "sha256": "9c7db4d1e8d0f76ea80486c4f583b6577c2ff4d30967bfb94bee82346ec79830"
+    },
+    {
+      "path": "extensions/src/site/locales/de.json",
+      "bytes": 42451,
+      "sha256": "e90000a68b151c6cbf5bfe185817222d079fc047a12f962cf57a9d3f3431d418"
+    },
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "bytes": 39478,
+      "sha256": "4fa8e2dbaebb5310abd27b28f3f0da727fa40ad64914644e7920b5b5d8169261"
+    },
+    {
+      "path": "extensions/src/site/locales/es.json",
+      "bytes": 41601,
+      "sha256": "afec094d2ba82de2a098efb870599d85424c4b62cd30d6904ad550cb9da2c2e0"
+    },
+    {
+      "path": "extensions/src/site/locales/fr.json",
+      "bytes": 42622,
+      "sha256": "1e3b7245517d40bac4140844ced4e3a8d5fe595dba7da02afb1c4551686d7946"
+    },
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "bytes": 48380,
+      "sha256": "c5fe09b5cc18765a3af23058b04c529129af0b4cf63e2b9d119dc1dfecd02c45"
+    },
+    {
+      "path": "extensions/src/site/locales/it.json",
+      "bytes": 41012,
+      "sha256": "eb6cc09b26e712dee77778e83ee24bc0c7aca3a662f7a18b0def57a83cd760ad"
+    },
+    {
+      "path": "extensions/src/site/locales/ja.json",
+      "bytes": 46498,
+      "sha256": "1d6c19c1677010c3a53533fe0ebf313b5464196179674bea6aaa90cd7aefd162"
+    },
+    {
+      "path": "extensions/src/site/locales/refinements.he.json",
+      "bytes": 17284,
+      "sha256": "9f2370d316cdd033cfe5253c7619e4cc9669253e1c35ea39270097e331fcb9fe"
+    },
+    {
+      "path": "extensions/src/site/locales/tr.json",
+      "bytes": 41544,
+      "sha256": "287b2dc177c0ab4e68102484700ef938c16b0bf0341025822d867de2ffbdc4b5"
+    },
+    {
+      "path": "extensions/src/site/locales/vi.json",
+      "bytes": 45612,
+      "sha256": "57493b8c800aea66222f16f037ddc3c49a3d205e0d169350ac1b97aca2f4756e"
+    },
+    {
+      "path": "extensions/src/site/tests/product-release-copy.test.ts",
+      "bytes": 1648,
+      "sha256": "2d5fbf5bafc27bc1acd4902030869599ca1593fd2e606b22249291041e462cee"
+    },
+    {
+      "path": "extensions/src/site/tests/public-preview-retry.test.ts",
+      "bytes": 1681,
+      "sha256": "bdc44325b0ac610cebec28aada8eabefa1765f4f8c9e95b8692bfd6f00e20cf3"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "bytes": 23936,
+      "sha256": "64b54bb6476aa59ade850ee38039ae2cf7137fd12c641ab20e3ddc622c8c2b15"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/ReadyMadeGames.tsx",
+      "bytes": 8502,
+      "sha256": "f17a6f2125638c8c4e628cef6b9c8bdb378506b9c78998ffcfcc784f21b40085"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/catalogue.css",
+      "bytes": 28276,
+      "sha256": "810e2be94b7ea5682c3b04015931aa988530a0727f0709dc92711c3899e92355"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "bytes": 6159,
+      "sha256": "331f11fe6710119690ed4f10716bb94d3a63778c9c14b68a63372606ec6e4a89"
+    },
+    {
+      "path": "packages/socket/src/api/extensions/demo-catalog.test.ts",
+      "bytes": 3255,
+      "sha256": "f15750900fc6774261dca0fe253cbaeb73c9a80b3c9fa51a1dfe9d044dc5b46d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/catalogue-previews/the-big-12.webp",
+      "bytes": 202898,
+      "sha256": "be5a08d0473a1ccf98ac95d0a521bb4a23395604beb88c69e8d698689c1f3bf3"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-family-1.webp",
+      "bytes": 6814,
+      "sha256": "9293e35c18aafc33ba311223599788b85f22535e86407eec2f43162ead53f031"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-family-2.webp",
+      "bytes": 6800,
+      "sha256": "25a3200b8532be683a193c5f7f5449fbf9afe52fb4aea59b65a11dceedbee8bc"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-family-3.webp",
+      "bytes": 6814,
+      "sha256": "fc4f73b765346ae25490a18f4b9a3b69ee9f6fdbc7c1ff1799739e1916c71d70"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-family-4.webp",
+      "bytes": 6906,
+      "sha256": "79dda2bb005bc54f99967889ba32d5cd05e5ac4b3da7c45857bf72a122c80258"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q13-1.webp",
+      "bytes": 9034,
+      "sha256": "36a6e2361287fc83b1d23ec14e8ba5cf43a498e8a166ea2582317412556f140c"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q13-2.webp",
+      "bytes": 3476,
+      "sha256": "20aa929a6cd4878e2603330f9299244d2b384fa77da451f6008d36fbc1d1133a"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q13-3.webp",
+      "bytes": 3168,
+      "sha256": "699f8c1c2464c6ef057104de1493ae24973543092d415f05bd52b6581b304638"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q13-4.webp",
+      "bytes": 4860,
+      "sha256": "33a15a8680de9672b60374a04d8063ebc431773ceae68a264c3779423d2289ea"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-1.webp",
+      "bytes": 3936,
+      "sha256": "1316a31c667f04e5ff9c68683b6c55d1b7183e60b61c39b5d83e1944af8ebb8e"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-2.webp",
+      "bytes": 3004,
+      "sha256": "9f394bdd00894fe9310c02a450544ef86cd40e30fc8e23b2f6161a545cac2410"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-3.webp",
+      "bytes": 3650,
+      "sha256": "384ac6c9c82e4e47b3befb47b5d469dd85dac781bfcc9a1802623e0480d7b827"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-4.webp",
+      "bytes": 3896,
+      "sha256": "376da091263e52693031942e68bac702ff5f0fdc1d22f3f9dc71f3c6697f169c"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q9-1.webp",
+      "bytes": 5120,
+      "sha256": "ec28b1ff08aa75d54f8e679bf0c13bd10b09c877d8e73019661ac6ed845d6f8e"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q9-2.webp",
+      "bytes": 4382,
+      "sha256": "a49e511d182401b0c161ebf39ccd13237df3ee33e724ac7f88934f68f58207f2"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q9-3.webp",
+      "bytes": 3938,
+      "sha256": "f587c2815f36c7d967377996d4298694d79afa952028c9ffc2014b9303140eca"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q9-4.webp",
+      "bytes": 6852,
+      "sha256": "b7de457ef03c9a8290c5d8ff943a0fba02b784f78f3127c046ca79967994ee09"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-family-1.webp",
+      "bytes": 6724,
+      "sha256": "59b5313469e0b77329999c4b4c66a6351b3e09c7371fd3c354968ee21d8640e9"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q12-1.webp",
+      "bytes": 4858,
+      "sha256": "b594ce1c4a8b671d78b3789653c75979ec607301f6cbd22301eaf1ed58668ab4"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q12-2.webp",
+      "bytes": 4610,
+      "sha256": "c64a5eba366bafc81c13562e5f3ca83b0ed3c13b8953285766b737605daba76f"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q12-3.webp",
+      "bytes": 4072,
+      "sha256": "18a55e6617c784dc80917b8ebb42ccbc3c06fc03a9978cca2420226e0e0dd847"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q12-4.webp",
+      "bytes": 5924,
+      "sha256": "00198aaa314e3265164a7cd412e0d885a5c36e2c2d9565597a4b8286e76e2208"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q14-1.webp",
+      "bytes": 5682,
+      "sha256": "5fc095fc257ff7793867be2995d07710b13a64103a241d4e812f72bd5a84893d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q14-2.webp",
+      "bytes": 2550,
+      "sha256": "83f0f6b741d1cd6ba950652da607dc02d0431fed1f42f12c40842dbfe18ab74d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q14-3.webp",
+      "bytes": 9034,
+      "sha256": "36a6e2361287fc83b1d23ec14e8ba5cf43a498e8a166ea2582317412556f140c"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q14-4.webp",
+      "bytes": 4492,
+      "sha256": "2fca04c7a4c8c32bdafd37a15ad08854e93cd6a291d64abb7bbb0b43922f94d7"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q8-1.webp",
+      "bytes": 4072,
+      "sha256": "18a55e6617c784dc80917b8ebb42ccbc3c06fc03a9978cca2420226e0e0dd847"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q8-2.webp",
+      "bytes": 4610,
+      "sha256": "c64a5eba366bafc81c13562e5f3ca83b0ed3c13b8953285766b737605daba76f"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q8-3.webp",
+      "bytes": 6278,
+      "sha256": "0e86399618b1fcec75885def6be08c7763cbadb205a1f580e508e6d0eb0f7dee"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/perfect-pair-example-q8-4.webp",
+      "bytes": 4450,
+      "sha256": "85665ea6b3dbcdc411bb93289c4d7841d85c9517552272858a608b92cb996502"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-age-1.webp",
+      "bytes": 30490,
+      "sha256": "e219b0b6624c0cab3347497e575393a25fdd8ff7e4d3d882c57b0c38d2d0b5c4"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-1.webp",
+      "bytes": 30490,
+      "sha256": "e219b0b6624c0cab3347497e575393a25fdd8ff7e4d3d882c57b0c38d2d0b5c4"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-2.webp",
+      "bytes": 31040,
+      "sha256": "2797dbe90a2f2b9a816545295003d3615955931f04a6df10375796d2803cc389"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-3.webp",
+      "bytes": 30498,
+      "sha256": "606f13369265b67b1f17da8dbad31b16c6001a1dfac05839d618e8da81de1602"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-4.webp",
+      "bytes": 29864,
+      "sha256": "2848030733bf38b8c469ae08dac28a42c971661d5f1cf548ff58e0f25c115cf4"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-costume-1.webp",
+      "bytes": 7226,
+      "sha256": "eb72c460223f90e9d276fc0b258e7ee3ec558966ff10ee9e66794ce79ad31ca8"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-costume-2.webp",
+      "bytes": 7304,
+      "sha256": "bb0bd879f939a56b2e67500f4a43692580ce108c5a5b4b77e4ede7bff620fe46"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-costume-3.webp",
+      "bytes": 7328,
+      "sha256": "19f3e8508abb2a7c054f79875360111e402de9be4f5315f47fdaf5f6106c881b"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-costume-4.webp",
+      "bytes": 7318,
+      "sha256": "08ba130e36617fb37a81203132e3861e75a7920aeaf70f1f2b98ffbd9e9ac875"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-handwriting-1.webp",
+      "bytes": 8342,
+      "sha256": "feccc7c5826c8968a77731438835159780cd95f58f8252590e42d8ec741f3cc6"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-handwriting-2.webp",
+      "bytes": 8890,
+      "sha256": "152faea64304dfc2d2ec06c026d517d5d2b8a252c4c5258afcfcb6bf16405807"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-handwriting-3.webp",
+      "bytes": 10278,
+      "sha256": "6e2af216ee6d30da67c16d7fcd48e21498f76fbd7dc68d2ca26cb3c8a9b1b553"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-handwriting-4.webp",
+      "bytes": 10474,
+      "sha256": "2004643cf06a3957d3d5a17bfd7245c46089e26675f4d62fa451d015cd0aa153"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-instrument-1.webp",
+      "bytes": 11246,
+      "sha256": "2151184497b5831a6b521e787e8de249f5c360d17675da139b0dde07716a44f1"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-instrument-2.webp",
+      "bytes": 11084,
+      "sha256": "9c66861f123bc1337413f940d2d547f0cda5165b0361a25cb17863492e216fd7"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-instrument-3.webp",
+      "bytes": 9720,
+      "sha256": "10e971fb7df824da7cc13f606efd28de7e75f8da16fdad81ae7a8a94968a6105"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-instrument-4.webp",
+      "bytes": 8918,
+      "sha256": "94a7fa3c75e4b82839d335b3b08cdb0cffc3dcd59abfc56c87f9b5296069c8d8"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q18-1.webp",
+      "bytes": 4088,
+      "sha256": "522cc8732743a5931da455e992bab76521ba60b03fa6aaf3714fecc5e3dbed4a"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q18-2.webp",
+      "bytes": 5874,
+      "sha256": "f385d4713c6d185a531de1420faeed814e0e46e87e54bf8d6c5caa9926e06bf6"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q18-3.webp",
+      "bytes": 7086,
+      "sha256": "b90e39be28685e745c16884b764dc5f42fa37bd2441cc87deda8264a5e9e5e4d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q18-4.webp",
+      "bytes": 7814,
+      "sha256": "c9fc82aa4216bc7d49d954a381a176d296331319bd833848d9690da2de706041"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q5-1.webp",
+      "bytes": 5118,
+      "sha256": "d0bd7d7207803ac1d4e96ab359847fdb23aafc64c6e0b02f9f7052718644ff6d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q5-2.webp",
+      "bytes": 4996,
+      "sha256": "3aabba79d092b1fcb8ca0ce549be5fc83f548c90d583387fb11ec684150dc5d6"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q5-3.webp",
+      "bytes": 2550,
+      "sha256": "83f0f6b741d1cd6ba950652da607dc02d0431fed1f42f12c40842dbfe18ab74d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q5-4.webp",
+      "bytes": 5682,
+      "sha256": "5fc095fc257ff7793867be2995d07710b13a64103a241d4e812f72bd5a84893d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q7-1.webp",
+      "bytes": 4858,
+      "sha256": "b594ce1c4a8b671d78b3789653c75979ec607301f6cbd22301eaf1ed58668ab4"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q7-2.webp",
+      "bytes": 4002,
+      "sha256": "67a442aad75d4d00d8bff12de9e6bb4e63c51fb6cdd626ae5f6584225cc34c83"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q7-3.webp",
+      "bytes": 6098,
+      "sha256": "272e83709e4ad46e2a67b4d71e6f4fbf4bd8b21dc2a620d30134236bfeb95ae4"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-example-q7-4.webp",
+      "bytes": 8436,
+      "sha256": "9eb638e0660e301341deda9b24e8d172520466b9a0bd24b85417c4f897209dec"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/the-big-12-poster.webp",
+      "bytes": 202898,
+      "sha256": "be5a08d0473a1ccf98ac95d0a521bb4a23395604beb88c69e8d698689c1f3bf3"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-archive-1.webp",
+      "bytes": 7006,
+      "sha256": "0dd8ed28a609bf006c43017a0fd6c0efa926c3c71d60a3f7b43a920cac375680"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-archive-2.webp",
+      "bytes": 7126,
+      "sha256": "73b28007867cacfacec5b5050b53981cc1dbf08fa99732cb471bafadc08b08aa"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-archive-3.webp",
+      "bytes": 7126,
+      "sha256": "f7b992827a40af89ac772fda0f643c6129bc1f9a56fe0d090f40bc7216e70f9d"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-archive-4.webp",
+      "bytes": 7140,
+      "sha256": "b6e276d47c1b512d845d21ab1fc9fe6881427bf9b5cc3ece4747ca7dfab39041"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-gathering-1.webp",
+      "bytes": 7470,
+      "sha256": "9a066df544f0bfd86777d5d823b65150e2bd34e1cb17b27935aab4b5f270fccf"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-gathering-2.webp",
+      "bytes": 7758,
+      "sha256": "f1a2c5f5c86d24e835a1083f27935d6c92b1074d2b8bf1908362f75f6b22df92"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-gathering-3.webp",
+      "bytes": 7734,
+      "sha256": "9404112d9ed8286a47ad02662e1d631b815c59b8629515196dd69efdf142dbfa"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-gathering-4.webp",
+      "bytes": 7746,
+      "sha256": "04d7d4c88181a16284408f8d3e96851c4dbbe251e4bc469d93819bb1bc1d7dad"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-object-1.webp",
+      "bytes": 7132,
+      "sha256": "3e49dc0a45051cb3df76958c59a3e5e6f617f283b5a14425342adfbb0848aa01"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q4-1.webp",
+      "bytes": 5120,
+      "sha256": "0eb13fe5d981d2598a4d7c1b7cffcf29271cd390fb0198739baa76fea4620f59"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q4-2.webp",
+      "bytes": 5154,
+      "sha256": "18fe8c57d048b50b99badc1fa14ec645d63e9d2e6d5482ea38e9dd30a06da31b"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q4-3.webp",
+      "bytes": 5328,
+      "sha256": "6177f95a469d9a557746dde73ff3cda307975b52a995dd3aa9113a9c1a8d6d3b"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q4-4.webp",
+      "bytes": 7814,
+      "sha256": "c9fc82aa4216bc7d49d954a381a176d296331319bd833848d9690da2de706041"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q6-1.webp",
+      "bytes": 5328,
+      "sha256": "6177f95a469d9a557746dde73ff3cda307975b52a995dd3aa9113a9c1a8d6d3b"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q6-2.webp",
+      "bytes": 5154,
+      "sha256": "18fe8c57d048b50b99badc1fa14ec645d63e9d2e6d5482ea38e9dd30a06da31b"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q6-3.webp",
+      "bytes": 3004,
+      "sha256": "9f394bdd00894fe9310c02a450544ef86cd40e30fc8e23b2f6161a545cac2410"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/gallery/through-the-years-example-q6-4.webp",
+      "bytes": 3896,
+      "sha256": "376da091263e52693031942e68bac702ff5f0fdc1d22f3f9dc71f3c6697f169c"
+    }
+  ]
+}

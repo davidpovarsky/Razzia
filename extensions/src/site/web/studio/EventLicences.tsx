@@ -15,6 +15,7 @@ export function useLicenceSnapshot(accountId: string) {
     queryFn: ({ signal }) =>
       siteRequest<{ enabled: boolean }>("/api/billing/config", { signal }),
   })
+
   return useQuery({
     queryKey: ["billing", accountId],
     queryFn: ({ signal }) =>
@@ -52,7 +53,11 @@ export function QuizLicenceStatus({
   known: boolean
 }) {
   const t = useSiteText()
-  if (!known) return null
+
+  if (!known) {
+    return null
+  }
+
   return (
     <Badge
       tone={
@@ -100,6 +105,7 @@ function LicenceCard({
       void client.invalidateQueries({ queryKey: ["billing", accountId] })
     },
   })
+
   return (
     <Card className="site-event-licence">
       <div className="site-event-licence-heading">
@@ -189,7 +195,11 @@ export function EventLicenceCards({
             )),
       )
     : licences
-  if (!items.length) return null
+
+  if (!items.length) {
+    return null
+  }
+
   return (
     <section className="site-event-licences" aria-label={t("Your licences")}>
       <h2>{t("Your licences")}</h2>

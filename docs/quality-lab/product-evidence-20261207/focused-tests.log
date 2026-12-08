@@ -1,0 +1,62 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207/extensions[39m
+
+ [31m❯[39m src/site/tests/locales.test.ts [2m([22m[2m18 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 951[2mms[22m[39m
+   [31m❯[39m site locale contract [2m(18)[22m
+[31m     [31m×[31m preserves interpolation in the Hebrew refinement copy[39m[32m 70[2mms[22m[39m
+     [32m✓[39m en keeps ordinary platform branding title-case while retaining legacy translation keys[32m 52[2mms[22m[39m
+     [32m✓[39m fr keeps ordinary platform branding title-case while retaining legacy translation keys[32m 12[2mms[22m[39m
+     [32m✓[39m de keeps ordinary platform branding title-case while retaining legacy translation keys[32m 16[2mms[22m[39m
+     [32m✓[39m es keeps ordinary platform branding title-case while retaining legacy translation keys[32m 20[2mms[22m[39m
+     [32m✓[39m it keeps ordinary platform branding title-case while retaining legacy translation keys[32m 29[2mms[22m[39m
+     [32m✓[39m ja keeps ordinary platform branding title-case while retaining legacy translation keys[32m 18[2mms[22m[39m
+     [32m✓[39m tr keeps ordinary platform branding title-case while retaining legacy translation keys[32m 37[2mms[22m[39m
+     [32m✓[39m vi keeps ordinary platform branding title-case while retaining legacy translation keys[32m 21[2mms[22m[39m
+     [32m✓[39m he keeps ordinary platform branding title-case while retaining legacy translation keys[32m 27[2mms[22m[39m
+     [32m✓[39m fr covers all site keys and preserves interpolation[32m 122[2mms[22m[39m
+     [32m✓[39m de covers all site keys and preserves interpolation[32m 105[2mms[22m[39m
+     [32m✓[39m es covers all site keys and preserves interpolation[32m 98[2mms[22m[39m
+     [32m✓[39m it covers all site keys and preserves interpolation[32m 69[2mms[22m[39m
+     [32m✓[39m ja covers all site keys and preserves interpolation[32m 67[2mms[22m[39m
+     [32m✓[39m tr covers all site keys and preserves interpolation[32m 80[2mms[22m[39m
+     [32m✓[39m vi covers all site keys and preserves interpolation[32m 44[2mms[22m[39m
+     [32m✓[39m he covers all site keys and preserves interpolation[32m 40[2mms[22m[39m
+ [32m✓[39m src/site/tests/product-release-copy.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m src/core/show-library/public-demo-catalogue.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 4543[2mms[22m[39m
+   [32m✓[39m published gallery games [2m(29)[22m
+     [33m[2m✓[22m[39m admits family-mixup as a complete public native preview with no customer data[33m 389[2mms[22m[39m
+     [33m[2m✓[22m[39m admits time-travellers as a complete public native preview with no customer data[33m 378[2mms[22m[39m
+   [32m✓[39m site-wide gallery themes [2m(2)[22m
+     [33m[2m✓[22m[39m binds the original artwork to exact deployable bytes[33m 663[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/site/tests/locales.test.ts[2m > [22msite locale contract[2m > [22mpreserves interpolation in the Hebrew refinement copy
+[31m[1mAssertionError[22m: School Files: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/site/tests/locales.test.ts:[2m17:43[22m[39m
+    [90m 15|[39m   it("preserves interpolation in the Hebrew refinement copy", () => {
+    [90m 16|[39m     for (const [key, value] of Object.entries(read("refinements.he")))…
+    [90m 17|[39m       expect(Object.hasOwn(en, key), key).toBe(false)
+    [90m   |[39m                                           [31m^[39m
+    [90m 18|[39m       expect(value.trim(), key).not.toBe("")
+    [90m 19|[39m       expect(variables(value), key).toEqual(variables(key))
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m59 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 22:15:27
+[2m   Duration [22m 9.83s[2m (tests 43%, transform 35%, import 21%, worker 1%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 4.49s[39m[2m · 35% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

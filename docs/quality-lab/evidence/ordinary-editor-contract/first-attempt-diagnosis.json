@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-07T01:30:05.281196+00:00",
+  "testedCommit": "bc3926eebf68b930fa547975f1edb9dd45ad2480",
+  "rawReport": "focused-original-bc3926ee/report.json",
+  "observedOutcome": {
+    "passed": 1,
+    "failed": 3,
+    "skipped": 0,
+    "retries": 0
+  },
+  "sourceHashesUnchangedDuringRun": true,
+  "hostLoad": {
+    "samples": 23,
+    "oneMinuteMinimum": 1.17724609375,
+    "oneMinuteMaximum": 4.09130859375,
+    "oneMinuteMedian": 2.18994140625,
+    "performanceAcceptanceClaim": false
+  },
+  "scenario2": {
+    "firstFailure": "Shared login expected /manager/config but remained /manager before opening the editor.",
+    "source": "packages/e2e/utils/manager.ts:49",
+    "followup": "Authenticate in original manager before installing the held editor composite route. Gate still starts before editor-open; actual delayed GET, release, Save200, media, disk and reload assertions retained.",
+    "runtimeFollowup": "pending"
+  },
+  "scenario3": {
+    "firstFailure": "Original exact disk revision2 assertion received3.",
+    "observedCause": "Seeded V1 extras were upgraded to V2 by an automatic PUT before session2 opened; deliberate everyN5 save then advanced revision2 to3.",
+    "networkTrace": "artifacts/browser-acceptance-GATE-3--19e85--Confirmed-Force-Overwrite--chromium/trace.zip",
+    "networkEvents": [
+      {
+        "observedAt": "2026-12-07T01:23:13.983Z",
+        "contextTrace": "3-trace.network",
+        "method": "GET",
+        "status": 200,
+        "requestExpectedRevision": null,
+        "requestSchema": null,
+        "requestLeaderboard": null,
+        "responseRevision": null,
+        "responseExtrasSchema": 1,
+        "responseExtrasRevision": 1,
+        "responseLeaderboard": {
+          "mode": "everyN",
+          "everyN": 1
+        }
+      },
+      {
+        "observedAt": "2026-12-07T01:23:15.632Z",
+        "contextTrace": "3-trace.network",
+        "method": "PUT",
+        "status": 200,
+        "requestExpectedRevision": 1,
+        "requestSchema": 2,
+        "requestLeaderboard": {
+          "mode": "everyN",
+          "everyN": 1
+        },
+        "responseRevision": 2,
+        "responseExtrasSchema": null,
+        "responseExtrasRevision": null,
+        "responseLeaderboard": null
+      },
+      {
+        "observedAt": "2026-12-07T01:23:17.305Z",
+        "contextTrace": "1-trace.network",
+        "method": "GET",
+        "status": 200,
+        "requestExpectedRevision": null,
+        "requestSchema": null,
+        "requestLeaderboard": null,
+        "responseRevision": null,
+        "responseExtrasSchema": 2,
+        "responseExtrasRevision": 2,
+        "responseLeaderboard": {
+          "mode": "everyN",
+          "everyN": 1
+        }
+      },
+      {
+        "observedAt": "2026-12-07T01:23:19.893Z",
+        "contextTrace": "3-trace.network",
+        "method": "PUT",
+        "status": 200,
+        "requestExpectedRevision": 2,
+        "requestSchema": 2,
+        "requestLeaderboard": {
+          "mode": "everyN",
+          "everyN": 5
+        },
+        "responseRevision": 3,
+        "responseExtrasSchema": null,
+        "responseExtrasRevision": null,
+        "responseLeaderboard": null
+      }
+    ],
+    "followup": "Seed with canonical createDefaultQuizExtrasV2 with matching native everyN policy fields, require both real GET200 responses to show schema2/revision1, preserve exact revision1-to2 and final revision4 conflict oracles. Scenario5 legacy coverage unchanged.",
+    "runtimeFollowup": "pending"
+  },
+  "keyboardFocus": {
+    "status": "UNRESOLVED; original focus assertion retained; product owner has causal diagnosis",
+    "sourceAssertion": "packages/e2e/tests/editor.spec.ts:548",
+    "sequence": [
+      "focus native studio-card-type-select",
+      "press ArrowDown",
+      "assert select remains focused",
+      "then assert survey value and ArrowUp return to quiz"
+    ],
+    "observedSelectedValueAfterArrowDown": "survey",
+    "inactiveSamples": 43,
+    "trace": "artifacts/editor-uses-original-Studi-19d59-yboard-navigation-and-media-chromium/trace.zip",
+    "traceSha256": "15b8e69ffe9bc3ca4f0586641655268e344db0cc9db35b900c643a838cd9fab3",
+    "snapshotEvidence": [
+      {
+        "callId": "dgwu@336",
+        "phase": "before",
+        "timestamp": 89135.052,
+        "inlineSelectNodes": [
+          {
+            "tag": "SELECT",
+            "attributes": {
+              "class": "studio-card-type-select",
+              "data-testid": "studio-card-type-select",
+              "aria-label": "Screen type"
+            },
+            "inlineSelectedOptionValues": ["quiz"],
+            "allOptionChildrenInline": true
+          }
+        ]
+      },
+      {
+        "callId": "dgwu@336",
+        "phase": "after",
+        "timestamp": 89177.603,
+        "inlineSelectNodes": [
+          {
+            "tag": "SELECT",
+            "attributes": {
+              "__playwright_target__": "",
+              "class": "studio-card-type-select",
+              "data-testid": "studio-card-type-select",
+              "aria-label": "Screen type"
+            },
+            "inlineSelectedOptionValues": [],
+            "allOptionChildrenInline": false
+          }
+        ]
+      },
+      {
+        "callId": "dgwu@338",
+        "phase": "before",
+        "timestamp": 89185.293,
+        "inlineSelectNodes": [
+          {
+            "tag": "SELECT",
+            "attributes": {
+              "class": "studio-card-type-select",
+              "data-testid": "studio-card-type-select",
+              "aria-label": "Screen type"
+            },
+            "inlineSelectedOptionValues": [],
+            "allOptionChildrenInline": false
+          }
+        ]
+      },
+      {
+        "callId": "dgwu@338",
+        "phase": "action",
+        "timestamp": 89213.38,
+        "inlineSelectNodes": [
+          {
+            "tag": "SELECT",
+            "attributes": {
+              "__playwright_target__": "",
+              "class": "studio-card-type-select",
+              "data-testid": "studio-card-type-select",
+              "aria-label": "Screen type"
+            },
+            "inlineSelectedOptionValues": [],
+            "allOptionChildrenInline": false
+          }
+        ]
+      },
+      {
+        "callId": "dgwu@338",
+        "phase": "after",
+        "timestamp": 89472.115,
+        "inlineSelectNodes": [
+          {
+            "tag": "SELECT",
+            "attributes": {
+              "class": "studio-card-type-select",
+              "data-testid": "studio-card-type-select",
+              "aria-label": "Screen type"
+            },
+            "inlineSelectedOptionValues": ["survey"],
+            "allOptionChildrenInline": true
+          }
+        ]
+      },
+      {
+        "callId": "dgwu@340",
+        "phase": "before",
+        "timestamp": 89528.808,
+        "inlineSelectNodes": []
+      },
+      {
+        "callId": "dgwu@340",
+        "phase": "after",
+        "timestamp": 109557.978,
+        "inlineSelectNodes": [
+          {
+            "tag": "SELECT",
+            "attributes": {
+              "__playwright_target__": "",
+              "class": "studio-card-type-select",
+              "data-testid": "studio-card-type-select",
+              "aria-label": "Screen type"
+            },
+            "inlineSelectedOptionValues": [],
+            "allOptionChildrenInline": false
+          }
+        ]
+      }
+    ],
+    "activeElementDestination": "not recorded by this trace schema",
+    "domReplacement": "inference only: after-ArrowDown subtree is inline and no longer carries the original action target marker; trace does not preserve DOM node identity",
+    "limitation": "Native-select browser behavior, application remount, and focus transfer require an instrumented reproduction; no oracle relaxation or product source change here.",
+    "sourceLead": "Same-identity quiz-to-survey conversion calls applyStudioMutation, which unconditionally calls replaceQuestions. That function flushSync sets isRemoving; QuestionEditor returns null, unmounting StudioWorkspaceContent and the embedded card-type select. Live product-owner instrumentation is still required."
+  },
+  "identityChecks": [
+    {
+      "path": "packages/e2e/tests/editor.spec.ts",
+      "count": 11,
+      "testTitlesIdentical": true,
+      "skipTimeoutOnlyDirectivesIdentical": true,
+      "currentSha256": "6c260b5f490f841efa567da2541389b5b93491d6574149d438efaf5115df4204"
+    },
+    {
+      "path": "packages/e2e/tests/browser-acceptance.spec.ts",
+      "count": 7,
+      "testTitlesIdentical": true,
+      "skipTimeoutOnlyDirectivesIdentical": true,
+      "currentSha256": "45e63fe5ca0b92b8f5cdf8e3b2c11e595411593825f667bbe59dd29e7a0cc535"
+    }
+  ],
+  "productionActionsPerformed": false,
+  "fixtureFollowupStaticChecks": {
+    "discoveryExit": 0,
+    "discoveredTests": 18,
+    "runtime": "pending",
+    "initialImportError": "Attempted withLeaderboardPolicy import was unavailable from core; corrected setup uses the existing canonical V2 factory plus matching native policy fields. Failed discovery log preserved.",
+    "failedDiscoveryLog": "followup-discovery-initial-error.log",
+    "successfulDiscoveryLog": "followup-discovery.log",
+    "baseCommit": "bc3926eebf68b930fa547975f1edb9dd45ad2480"
+  }
+}

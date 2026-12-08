@@ -1,0 +1,73 @@
+{
+  "base_sha": "77a1387c3922fdde91d2cd0c084d663e2106216e",
+  "started_at": "2026-12-06T23:42:37.989289+00:00",
+  "mutation": "Drop gateway total only after the authoritative reveal boundary; hidden pre-reveal zero is unchanged.",
+  "source_path": "extensions/src/server/game/phone-controller.ts",
+  "original_sha256": "4c743f72f54e7bdd7d717b5d8caf0948077fea3f84dda347f9888d1094dafa92",
+  "commands": [
+    {
+      "label": "roster-mutation-visible-score-loss",
+      "args": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/p0-telephony-roster.test.ts",
+        "--maxWorkers",
+        "1",
+        "--testNamePattern",
+        "handles 100 registered phone participants",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/roster-mutation-visible-score-loss.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "seconds": 26.696053743362427,
+      "exit_code": 1
+    },
+    {
+      "label": "roster-native-restored-final",
+      "args": [
+        "node",
+        "../node_modules/vitest/vitest.mjs",
+        "run",
+        "src/server/p0-telephony-roster.test.ts",
+        "--maxWorkers",
+        "1",
+        "--reporter=json",
+        "--outputFile",
+        "/mnt/development/projects/tadazz-tql-commerce-20261207/.tql-evidence/roster-native-restored-final.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207/extensions",
+      "seconds": 21.58722472190857,
+      "exit_code": 0
+    },
+    {
+      "label": "roster-native-extensions-types-final",
+      "args": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "extensions/tsconfig.json",
+        "--noEmit"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-commerce-20261207",
+      "seconds": 20.30725359916687,
+      "exit_code": 0
+    }
+  ],
+  "mutation_detected": true,
+  "failure_messages": [
+    "AssertionError: expected +0 to be 989 // Object.is equality\n    at __vite_ssr_import_11__.vi.waitFor.timeout (/mnt/development/projects/tadazz-tql-commerce-20261207/extensions/src/server/p0-telephony-roster.test.ts:620:38)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "restored_sha256": "4c743f72f54e7bdd7d717b5d8caf0948077fea3f84dda347f9888d1094dafa92",
+  "restored_exactly": true,
+  "restored_suite": {
+    "numTotalTests": 2,
+    "numPassedTests": 2,
+    "numFailedTests": 0,
+    "success": true
+  },
+  "lint_exit": 0,
+  "extension_types_exit": 0,
+  "test_source_sha256": "8aeb3d7eda2867962c422dcf9306f1a7cc89842da70a919968e5a252a1f6c2f5"
+}

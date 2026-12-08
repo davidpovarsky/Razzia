@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "9a5c0571f5b1cccf8313ffa8280eccd111c1ede7",
+  "files": [
+    {
+      "path": "docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts",
+      "bytes": 1397,
+      "sha256": "77b4a6439787d0fcb6cdbce214ebc19a170fce8b60d3605c2fdafaca27d56767",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/plans/approved-themes-20261129/ops/README.md",
+      "bytes": 10910,
+      "sha256": "cb16f6c98a90231d13b3757e5ffc7840ea85095603b9654b7708b2191b7362e9",
+      "pinReferences": []
+    },
+    {
+      "path": "docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts",
+      "bytes": 2059,
+      "sha256": "a1e78bdbc67998b81f1c8e0f9e67b71d8c110f12a45e2240e38dd37564ae0f0f",
+      "pinReferences": []
+    },
+    {
+      "path": "docs/extensions/plans/creem-live-20261129/STATUS.md",
+      "bytes": 2863,
+      "sha256": "80989dd8aa9354cbec2a224da0de11cf0558d594914da87cbd158d0bdc616720",
+      "pinReferences": []
+    },
+    {
+      "path": "docs/extensions/reports/goldy-readability-20261130/REPORT.md",
+      "bytes": 34065,
+      "sha256": "b111cca9c82cce7a10292a3c2da2fbecfc99592ad9355fe98852f1b65472aa44",
+      "pinReferences": [
+        "HEAD:docs/extensions/reports/goldy-readability-20261130/receipts/evidence-index.json"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/candidate-browser.cjs",
+      "bytes": 15278,
+      "sha256": "c59e3bfe0860b9b75d6d1519b1b3c178bbe1b68aaeb4f0517b70db5e952e8fe4",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/mcp-linux-validation.md",
+      "bytes": 2731,
+      "sha256": "76274e830febdceefd669e65798b49da743da4667632d9fb57d4d79e5f824793",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/oauth-fix/consent-browser.cjs",
+      "bytes": 12750,
+      "sha256": "868aee1edc07fdf319725459b71c897e601b80fcb90f1daf545215a30c4f2289",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/social-public-release-20261129/README.md",
+      "bytes": 17630,
+      "sha256": "49cd7df9920d0e1ca8fdf0688dd97d0b0240c501df06f1dee2463c3cc9d24aa2",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/ux-release-20261130/combined-browser.mjs",
+      "bytes": 6920,
+      "sha256": "488a6dc77e08c5cd3c8be3ee1fe947fd589ffa2b21f01fe5f1ac191290e49ab3",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/ux-release-20261130/live-browser.mjs",
+      "bytes": 7163,
+      "sha256": "8e55aac1cb730dbdaa184e0f60d955c8ab4d5d34b95b5d7be06ff46ea934f442",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    },
+    {
+      "path": "docs/extensions/reports/ux-release-20261130/README.md",
+      "bytes": 8073,
+      "sha256": "531be211aba89fc30a3244705b0eaf68e73350d66e1457523e42597943e19e63",
+      "pinReferences": [
+        "SEARCH_TIMEOUT"
+      ]
+    }
+  ]
+}

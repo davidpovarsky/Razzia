@@ -1,0 +1,49 @@
+{
+  "candidate": "ee1fb6bf829569fa15550fec900706393e37c73e",
+  "recordedAt": "2026-12-07T00:41:38.764078+00:00",
+  "files": [
+    {
+      "path": "classic-long-explanation-scrolled.png",
+      "bytes": 538096,
+      "sha256": "09c57ad22021941f7fa1d03c2ef9f1afe0ac3e25dbd50ef48ab470e21ce0f51f"
+    },
+    {
+      "path": "classic-long-explanation.json",
+      "bytes": 114398,
+      "sha256": "93c1336b704dd17ed7a5e22aeff7c118c42bcda52df9c26389157b99d141af80"
+    },
+    {
+      "path": "answers-only-true-q1-dialog.png",
+      "bytes": 55504,
+      "sha256": "92e9b040ce4aa3d7a622809bc420a60d93f669a6c8fd6316cb18c5f23838a5ac"
+    },
+    {
+      "path": "answers-only-true-q1-voting.png",
+      "bytes": 62204,
+      "sha256": "60641a13fb2342bbbc4afd169b1a3cb12151d732741c75f417464cb31ae0cfec"
+    },
+    {
+      "path": "answers-only-true-q2-dialog.png",
+      "bytes": 58717,
+      "sha256": "199069896a359e11bd4ed897d35f5c03268ff547084a980e30d22f5f38edd4ee"
+    },
+    {
+      "path": "answers-only-true-q2-voting.png",
+      "bytes": 62664,
+      "sha256": "19492e33d204e4d666cdff3bf424f90147bc278dc45b30a96ef1716c929b7a76"
+    },
+    {
+      "path": "answers-only-true.json",
+      "bytes": 5951,
+      "sha256": "105c42a1d3de21eb60407e89924752177ad011377e341c7c54ca2dbcc2bd7d1a"
+    }
+  ],
+  "visuallyInspected": [
+    "classic-long-explanation-scrolled.png",
+    "answers-only-true-q2-dialog.png"
+  ],
+  "limits": [
+    "Evidence is original local browser/server behavior, not production",
+    "All long text is not simultaneously visible; actual pointer and keyboard reveal its terminal lines."
+  ]
+}

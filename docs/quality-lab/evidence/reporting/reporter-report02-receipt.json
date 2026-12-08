@@ -1,0 +1,78 @@
+{
+  "accepted_epoch": 1796605511.947437,
+  "attempts": 1,
+  "due": 1796605500,
+  "observations": {
+    "capturedAt": "2026-12-07T01:05:11.947437+00:00",
+    "heartbeat": {
+      "ageSeconds": 384,
+      "collectedAt": "2026-12-07T01:04:58+00:00",
+      "collectorAgeSeconds": 13,
+      "completed": false,
+      "evidence": "90eb source; c22snapshot761:7PASS9FAIL14BLOCKED731NOTRUN,36verifiedhistory. UI22=19PASS3FAIL. Auto-review blocked live session exercise; no verified finding. PSTN user-skip.01:05UTC report scheduled.",
+      "fresh": true,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "reportedAt": "2026-12-07T00:58:47+00:00",
+      "sha256": "e591950c99d88bc4ca17aca7ef4c61a7e60e989a3f85861beef84000e39b0431",
+      "stage": "W10: Tzila2PASS; CI ordinary failures retained; fixture, load and backup evidence work; NO_GO",
+      "state": "working",
+      "status": "FRESH"
+    },
+    "previousDelivery": {
+      "missed": 0,
+      "unconfirmed": 0
+    },
+    "quality": {
+      "ageSeconds": 423,
+      "blockerCount": 766,
+      "blockers": [
+        "Product inventory is not fully classified",
+        "Exact candidate image/config identity is unverified",
+        "TQL-D-HEALTH-FALSE-GREEN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-PHONE-RETRY: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-UNCERTAIN: unresolved P1 (FIXED_PENDING_RETEST)",
+        "TQL-D-CHECKOUT-STORAGE: unresolved P1 (OPEN)",
+        "TQL-D-RECONCILE-STARVATION: unresolved P1 (OPEN)",
+        "TQL-D-NATIVE-PREVIEW: unresolved P1 (FIXED_PENDING_RETEST)"
+      ],
+      "candidate": {
+        "commit": "c22fb9d1f0b300e5a6589aef082e78d39eb84cba",
+        "configDigest": null,
+        "imageDigest": null
+      },
+      "coverage": {
+        "blocked": 14,
+        "criticalPassed": 7,
+        "criticalRequired": 761,
+        "executed": 16,
+        "failed": 9,
+        "inventory": 761,
+        "notApplicable": 0,
+        "notRun": 731,
+        "passed": 7
+      },
+      "effectiveVerdict": "NO_GO",
+      "environment": "GitHub Actions exact c22 source snapshot. Jobs use separate disposable runtimes; no unified release image/configuration is admitted. Later working-source repairs are listed separately.",
+      "generatedAt": "2026-12-07T00:58:08.188096+00:00",
+      "openCriticalDefects": 10,
+      "path": "/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/quality-report.json",
+      "reportedVerdict": "NO_GO",
+      "runGeneratedAt": "2026-12-07T00:58:08.044777+00:00",
+      "sha256": "4dc6eb49aaf356a27a85173d7c103fd3728493601a7356e58c306fc028496e22",
+      "status": "FRESH"
+    }
+  },
+  "payload_sha256": "717b7a8a54ea72de287f56c229f68ece7c1f725e9dee4cfe95f89cea90957e1e",
+  "receipt": {
+    "from": "accounts@send.goldypov.com",
+    "message_id": "01a24e08-9037-7080-b9cc-1a2e5b6939fb",
+    "ok": true,
+    "payload_sha256": "717b7a8a54ea72de287f56c229f68ece7c1f725e9dee4cfe95f89cea90957e1e",
+    "slot": "report-02",
+    "status": "accepted",
+    "to": "davidpovarski1@gmail.com"
+  },
+  "status": "accepted",
+  "runId": "tql-report-20261207T000500Z-86734a17",
+  "recordedAt": "2026-12-07T01:10:47.916391+00:00"
+}

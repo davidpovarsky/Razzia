@@ -1,0 +1,72 @@
+{
+  "baseSource": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "startedAt": "2026-12-06T23:50:28.616042+00:00",
+  "steps": [
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "extensions/src/core/show-library/composition-repository.test.ts",
+        "extensions/src/core/show-themes/approved-themes.test.ts",
+        "extensions/src/core/show-themes/show-themes.test.ts",
+        "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "extensions/src/core/tzila-show-acceptance.test.ts",
+        "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts"
+      ],
+      "log": "final-format.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "extensions/src/core/show-library/composition-repository.test.ts",
+        "extensions/src/core/show-themes/approved-themes.test.ts",
+        "extensions/src/core/show-themes/show-themes.test.ts",
+        "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "extensions/src/core/tzila-show-acceptance.test.ts",
+        "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts"
+      ],
+      "log": "final-lint.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/core/show-library/composition-repository.test.ts",
+        "src/core/show-themes/approved-themes.test.ts",
+        "src/core/show-themes/show-themes.test.ts",
+        "src/presentation/tadazz-v4/source-parity-export.test.ts",
+        "src/core/tzila-show-acceptance.test.ts",
+        "src/core/show-themes/family-mixup-privacy-compatibility.test.ts",
+        "src/presentation/show-library-preview/native-theme-admission-v2.test.ts",
+        "src/server/api/account-preview-source.test.ts",
+        "--maxWorkers=2"
+      ],
+      "log": "final-tests.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "log": "final-types.log",
+      "exitCode": 0
+    }
+  ],
+  "sourceHashes": {
+    "extensions/src/core/show-library/composition-repository.test.ts": "8d77307e66f2d99ba0c59213e2b745f98c55a4bb6ddce5ac3791e7d3bb8ee2e5",
+    "extensions/src/core/show-themes/approved-themes.test.ts": "f10e624fde344e0bd2987c735d7d149fb80ba65b8663f71bdb943389bf2381a5",
+    "extensions/src/core/show-themes/show-themes.test.ts": "d401ab836c0a9a4db8e762dcd69e2f91fa98fb748b2f20daea695fb4cccf6325",
+    "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts": "d694f60c3040fc3dfbf104c04c3391f8c0a91ee85ea5ae9a76594c1531d6b30a",
+    "extensions/src/core/tzila-show-acceptance.test.ts": "bcbb831400a32f9be7564ea1a43199fa82eaabdf33b86914fc9e1c378861cd1b",
+    "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts": "26c6a6145cd10f5b44a55af70f8a0939929e967a287da23f93dfc4a680728c1f"
+  },
+  "finishedAt": "2026-12-06T23:51:08.382405+00:00",
+  "sourceUnchanged": true
+}

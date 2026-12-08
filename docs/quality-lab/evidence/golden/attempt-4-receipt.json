@@ -1,0 +1,18 @@
+{
+  "commit": "244bfd0571313480988d5c8cd03d1d1870784be1",
+  "start": "2026-12-06T22:37:59.773220+00:00",
+  "finish": "2026-12-06T22:39:28.362302+00:00",
+  "exitCode": 0,
+  "command": [
+    "node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.tql.config.ts",
+    "--project=chromium",
+    "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-4-artifacts"
+  ],
+  "evidenceType": "REAL_BROWSER",
+  "scope": "Original UI registration/verification/login then canonical HTTP quiz/room setup and original host/display/player controls",
+  "logSha256": "08dd5a7c9576595d04a1d077c956b338644594d7d0092f001e2747643341edf1"
+}

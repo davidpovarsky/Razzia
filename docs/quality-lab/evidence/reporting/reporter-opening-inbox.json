@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-07T00:06:15.246842+00:00",
+  "evidenceType": "GMAIL_INBOX_READBACK",
+  "runId": "tql-report-20261207T000500Z-86734a17",
+  "gmailMessageId": "1a24dd1eb4ec7601",
+  "providerMessageId": "01a24dd1-e6b2-7306-8401-d40004a8407c",
+  "from": "accounts@send.goldypov.com",
+  "to": "davidpovarski1@gmail.com",
+  "emailTimestamp": "2026-12-07T00:05:31+00:00",
+  "labels": [
+    "UNREAD",
+    "CATEGORY_UPDATES",
+    "INBOX"
+  ],
+  "subject": "Tadazz Quality Lab — דיווח התקדמות — 2026-12-07 02:05:29 EET",
+  "scope": "Original first scheduled reporting email found in authorized recipient inbox. Does not imply product quality or subsequent delivery."
+}

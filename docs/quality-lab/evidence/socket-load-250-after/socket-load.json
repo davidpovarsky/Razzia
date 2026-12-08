@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T22:44:38.825Z",
+  "status": "FAIL",
+  "candidate": {
+    "commit": "0b357115dbab27c43cf63de336b43a66a67ae48f",
+    "imageDigest": null
+  },
+  "workingTreeDirty": true,
+  "environment": "isolated original Hono/Game server, loopback Socket.IO websocket protocol clients",
+  "productionAcceptance": false,
+  "cpuProfiled": false,
+  "targetParticipants": 250,
+  "targetRooms": 2,
+  "config": {
+    "accountsEnabled": false,
+    "billingEnabled": false,
+    "activityEnabled": true,
+    "gameSpeed": 1,
+    "apiPort": 39532,
+    "joinConcurrency": 10
+  },
+  "hostBefore": {
+    "loadavg": [
+      1.7,
+      3.51,
+      6.36
+    ],
+    "availableParallelism": 4,
+    "availableMemoryBytes": 9363685376
+  },
+  "expected": {
+    "joined": 250,
+    "rooms": 2,
+    "acceptedAnswers": 500,
+    "noDuplicateScoring": true,
+    "correctEstimationPoints": [
+      500,
+      700
+    ],
+    "farOutsideMarginPoints": 0,
+    "finalPointsEven": 500,
+    "finalPointsOdd": 700,
+    "crossRoomRosterLeak": false
+  },
+  "sourceSha256": {
+    "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+    "packages/socket/src/services/game/index.ts": "6e40e4431306315734f8a8e9d789e19c592d3f44cc3a5cc2561d93c1af111c3c",
+    "packages/socket/src/services/game/round-manager.ts": "e0bab89e89b5007dfe00c4140ab20acda9f6e4960ebc0b5697ddfa9e0b7b56ec",
+    "packages/socket/src/services/activity-store.ts": "47f9306d5e4f0b3fa9cf2825735193b585ce4616d76e326caad55b5f94ec3c03",
+    "extensions/src/server/game/audience.ts": "8f679d3ce0a3da819a9fa2bc1c44a304670ddb47bcc515ad74653108ec2802e4",
+    "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+  },
+  "limitations": [
+    "Node protocol clients, not 250 rendered browsers, physical devices or PSTN calls",
+    "Billing/accounts disabled by the existing isolated fixture; no tier-entitlement capacity acceptance",
+    "Two short rooms and bounded reconnect exercise, not five-room soak or production SLA",
+    "Shared development-host contention is recorded; no live customer data or external provider traffic"
+  ],
+  "completedAt": "2026-12-06T22:44:39.367Z",
+  "error": "Error: Owned original server exited\n    at until (file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/socket_load.mjs:93:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/socket_load.mjs:310:3",
+  "phase": "startup",
+  "checkpoints": [
+    {
+      "phase": "startup",
+      "at": "2026-12-06T22:44:38.960Z"
+    }
+  ],
+  "health": [],
+  "errors": [],
+  "actualParticipants": 0,
+  "participants": [],
+  "hostAfter": {
+    "loadavg": [
+      1.7,
+      3.51,
+      6.36
+    ],
+    "availableMemoryBytes": 9328586752
+  },
+  "httpHealthLatencyMs": {
+    "count": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null
+  },
+  "httpHealthFailures": 0
+}

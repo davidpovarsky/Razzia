@@ -14,10 +14,12 @@ function createSession() {
   session.setDelegate({
     pauseGame: () => {
       paused = true
+
       return true
     },
     resumeGame: () => {
       paused = false
+
       return true
     },
     getPauseSnapshot: () => ({ paused, remainingMs: null, deadline: null }),
@@ -35,6 +37,7 @@ function createSession() {
       },
       true,
     )
+
   return { session, command }
 }
 

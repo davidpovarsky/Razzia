@@ -1,0 +1,1 @@
+{"locale":"es","width":1440,"status":"FAIL","errors":[],"error":"Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.ready-made-gallery')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.ready-made-gallery') with timeout 5000ms\n  - waiting for locator('.ready-made-gallery')\n"}

@@ -1,0 +1,22 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infra-lint-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store-batch-recovery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2785[2mms[22m[39m
+   [32m✓[39m TQL-11/12 durable bounded activity drain [2m(3)[22m
+     [33m[2m✓[22m[39m isolates a rejected row and retries it without duplicating the other accepted events[33m 1199[2mms[22m[39m
+     [33m[2m✓[22m[39m never reports rolled-back promotions as persisted when the batch commit fails[33m 900[2mms[22m[39m
+     [33m[2m✓[22m[39m recovers all accepted rows after a database-level transaction rollback[33m 681[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime-health.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1428[2mms[22m[39m
+   [32m✓[39m TQL-15 independent failure and recovery signals [2m(3)[22m
+     [33m[2m✓[22m[39m reports retention failure even when no producer event was lost, and clears only after successful retention[33m 914[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an initial retention failure visible even if storage opens successfully[33m 324[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 00:13:42
+[2m   Duration [22m 7.11s[2m (tests 64%, transform 31%, import 4%, setup 1%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 2.02s[39m[2m · 31% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

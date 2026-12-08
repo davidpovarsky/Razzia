@@ -8,6 +8,7 @@ export const gamePreviewCss = `
 .game-preview-stage>*{width:100%;height:100%}
 .game-preview-trigger{position:absolute;inset-block-end:.5rem;inset-inline-end:.5rem;display:flex;align-items:center;gap:.25rem;min-height:44px;background:var(--preview-surface)!important;color:var(--preview-text)!important;border-radius:var(--tds-radius-button,.5rem);padding:.5rem!important}
 .game-preview-message{position:absolute;inset:20% .75rem;display:grid;place-content:center;text-align:center;overflow:auto;margin:0}
+.game-preview-retry{justify-self:center;margin-top:12px;min-height:44px}
 .game-preview-bottom{display:flex;align-items:center;gap:12px;min-width:0;width:100%;color:var(--preview-text)}
 .game-preview-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .game-preview-actions>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

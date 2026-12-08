@@ -415,8 +415,10 @@ export const activityText = (
   key: Key,
   values: Record<string, string | number> = {},
 ) => i18n.t(key, { ns: "tadazzActivity", defaultValue: en[key], ...values })
+
 export function useActivityText() {
   const { i18n: instance } = useTranslation("tadazzActivity")
+
   return {
     t: activityText,
     locale: instance.resolvedLanguage ?? instance.language ?? "en",
@@ -489,6 +491,7 @@ const eventLabels: Record<ActivityEventName, [string, string]> = {
   ],
   "privacy.subject.deleted": ["Activity records erased", "רשומות פעילות נמחקו"],
 }
+
 export const activityEventLabel = (
   name: ActivityEventName,
   locale = i18n.language,

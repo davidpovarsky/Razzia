@@ -1,0 +1,277 @@
+{
+  "candidateCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+  "startedAt": "2026-12-07T01:09:18.346005+00:00",
+  "status": "FINISHED",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "caseTimeoutMs": 90000,
+  "expectTimeoutMs": 15000,
+  "workerCount": 1,
+  "gameSpeed": 1,
+  "steps": [
+    {
+      "label": "asset-preflight-mutant",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-pin-helper-evidence-20261207/overlay-integrated-focused/asset-preflight-mutant.json"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:09:18.351862+00:00",
+      "finishedAt": "2026-12-07T01:09:18.467320+00:00",
+      "loadAverageAfter": [
+        1.39501953125,
+        2.359375,
+        4.23583984375
+      ]
+    },
+    {
+      "label": "build-mutant",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:09:18.467790+00:00",
+      "finishedAt": "2026-12-07T01:09:26.983033+00:00",
+      "loadAverageAfter": [
+        1.76416015625,
+        2.419921875,
+        4.24560546875
+      ]
+    },
+    {
+      "label": "mutant-reset-control",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "chromium",
+        "--grep",
+        "^native overlays preserve saved geometry while allowing selection, style edits and saving$"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:09:26.985510+00:00",
+      "finishedAt": "2026-12-07T01:09:33.982783+00:00",
+      "loadAverageAfter": [
+        1.64599609375,
+        2.37255859375,
+        4.21044921875
+      ]
+    },
+    {
+      "label": "mutant-reset-control-corrected",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "chromium",
+        "--grep",
+        "native overlays preserve saved geometry while allowing selection, style edits and saving"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:10:56.462871+00:00",
+      "finishedAt": "2026-12-07T01:11:31.230200+00:00",
+      "loadAverageAfter": [
+        1.2900390625,
+        1.86572265625,
+        3.7998046875
+      ]
+    },
+    {
+      "label": "mutant-reset-control-selected",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "chromium",
+        "--grep",
+        "native overlays preserve saved geometry while allowing selection, style edits and saving"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:13:22.815396+00:00",
+      "finishedAt": "2026-12-07T01:14:02.356303+00:00",
+      "loadAverageAfter": [
+        1.6015625,
+        1.546875,
+        3.37255859375
+      ]
+    },
+    {
+      "label": "asset-preflight-fixed",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-pin-helper-evidence-20261207/overlay-integrated-focused/asset-preflight-fixed.json"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:14:02.469580+00:00",
+      "finishedAt": "2026-12-07T01:14:02.584641+00:00",
+      "loadAverageAfter": [
+        1.6337890625,
+        1.5546875,
+        3.36474609375
+      ]
+    },
+    {
+      "label": "build-fixed",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:14:02.585588+00:00",
+      "finishedAt": "2026-12-07T01:14:11.708240+00:00",
+      "loadAverageAfter": [
+        1.66357421875,
+        1.5625,
+        3.35693359375
+      ]
+    },
+    {
+      "label": "original-ui-list",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--list"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:14:11.710415+00:00",
+      "finishedAt": "2026-12-07T01:14:13.487065+00:00",
+      "loadAverageAfter": [
+        1.69091796875,
+        1.56982421875,
+        3.349609375
+      ]
+    },
+    {
+      "label": "fixed-overlay-chromium",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "chromium",
+        "--grep",
+        "native overlays preserve saved geometry while allowing selection, style edits and saving"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:14:13.488033+00:00",
+      "finishedAt": "2026-12-07T01:14:37.562068+00:00",
+      "loadAverageAfter": [
+        2.26708984375,
+        1.71728515625,
+        3.3515625
+      ]
+    },
+    {
+      "label": "fixed-webkit-focused",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--project",
+        "webkit-ipad",
+        "--grep",
+        "native overlays preserve saved geometry while allowing selection, style edits and saving|tadazz-classic: native operator, responsive iPad, fixed brand and projector"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:14:37.568515+00:00",
+      "finishedAt": "2026-12-07T01:16:03.778578+00:00",
+      "loadAverageAfter": [
+        5.87841796875,
+        3.0126953125,
+        3.66455078125
+      ]
+    }
+  ],
+  "mutation": {
+    "description": "Restore the exact removed Reset to Center button and original position/rotation handler in the native Studio source",
+    "sourcePath": "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx",
+    "fixedFileSha256": "8db393e95476e017ee9322a4b19bf3e6e9f66c14a623caf795113a42e280172b",
+    "mutantFileSha256": "0eec48244bb906f9dbfdf9b5a5692215a673eb3222a1709b4b94d7cb76abddc5",
+    "removedControlSha256": "e224f6474a0584087372a212f2bc6959d83a69dc4979d403654bebfddcc9361b",
+    "siteIndexSha256": "faa47d9c9e2e4402322e9ea7efea933e4a4ed43eb69b0867b18d514bf2e847ca",
+    "sourceRestoredExactly": true,
+    "detectedByOriginalBrowserOracle": true,
+    "browserStats": {
+      "startTime": "2026-12-07T01:13:23.759Z",
+      "duration": 38533.738000000005,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "buildSourceCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "currentCaseSourceCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6"
+  },
+  "sourceCommitAfter": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+  "trackedDiffAfter": [],
+  "discoveryCorrection": {
+    "initialOutcome": "No tests found; zero executions; mutation detection NOT accepted",
+    "cause": "Anchors applied to a short title while Playwright grep matches the full project/file/title string",
+    "correction": "Use the exact distinctive scenario title unanchored and require one expected mutation failure",
+    "originalReceiptPreserved": "initial-discovery-receipt.json"
+  },
+  "resumedAt": "2026-12-07T01:13:22.812147+00:00",
+  "initialCandidateCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "phaseCandidates": {
+    "asset-preflight-mutant": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "build-mutant": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "mutant-reset-control": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "mutant-reset-control-corrected": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "mutant-reset-control-selected": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+    "asset-preflight-fixed": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+    "build-fixed": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+    "original-ui-list": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+    "fixed-overlay-chromium": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+    "fixed-webkit-focused": "f762eb0109d4074e4e94620d27b9161f30560ff6"
+  },
+  "selectionCorrection": "After unchanged-position assertion following background pointer release, activate native overlay with Enter before requiring selected controls; preserve original canvas deselection behavior.",
+  "fixedSiteIndexSha256": "7ed51c11ec39196960ff0cc2e17ed9513a22f2024e5b5610bde0644e904bfcbb",
+  "fixedChromium": {
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-07T01:14:14.399Z",
+      "duration": 23090.905,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "fixedWebkit": {
+    "exitCode": 0,
+    "stats": {
+      "startTime": "2026-12-07T01:14:38.466Z",
+      "duration": 85052.208,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "finishedAt": "2026-12-07T01:16:04.036406+00:00"
+}

@@ -1,0 +1,1223 @@
+﻿2026-12-07T00:02:49.0750002Z Current runner version: '2.338.2'
+2026-12-07T00:02:49.0782239Z ##[group]Runner Image Provisioner
+2026-12-07T00:02:49.0783183Z Hosted Compute Agent
+2026-12-07T00:02:49.0783824Z Version: 20261111.635
+2026-12-07T00:02:49.0784802Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:02:49.0785707Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:02:49.0786434Z Worker ID: {82e213f0-9509-450e-9b37-064fb0f9f3eb}
+2026-12-07T00:02:49.0787229Z Region: northcentralus
+2026-12-07T00:02:49.0787856Z Cloud: Azure
+2026-12-07T00:02:49.0788434Z ##[endgroup]
+2026-12-07T00:02:49.0789977Z ##[group]Operating System
+2026-12-07T00:02:49.0790664Z Ubuntu
+2026-12-07T00:02:49.0791203Z 26.04.1
+2026-12-07T00:02:49.0791840Z LTS
+2026-12-07T00:02:49.0792393Z ##[endgroup]
+2026-12-07T00:02:49.0793104Z ##[group]Runner Image
+2026-12-07T00:02:49.0793730Z Image: ubuntu-26.04
+2026-12-07T00:02:49.0794494Z Version: 20261129.15.1
+2026-12-07T00:02:49.0795863Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T00:02:49.0797497Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T00:02:49.0798493Z ##[endgroup]
+2026-12-07T00:02:49.0799650Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:02:49.0801623Z Contents: read
+2026-12-07T00:02:49.0802253Z Metadata: read
+2026-12-07T00:02:49.0802955Z ##[endgroup]
+2026-12-07T00:02:49.0805239Z Secret source: Actions
+2026-12-07T00:02:49.0806330Z Cache mode: write
+2026-12-07T00:02:49.0807131Z Prepare workflow directory
+2026-12-07T00:02:49.1217796Z Prepare all required actions
+2026-12-07T00:02:49.1319288Z Getting action download info
+2026-12-07T00:02:49.3232856Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T00:02:49.5022922Z Complete job name: Tests
+2026-12-07T00:02:49.5996504Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T00:02:49.5997535Z with:
+2026-12-07T00:02:49.5998074Z   ref: c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:02:49.5998694Z   repository: davidpovarsky/Razzia
+2026-12-07T00:02:49.6002887Z   token: ***
+2026-12-07T00:02:49.6003346Z   ssh-strict: true
+2026-12-07T00:02:49.6003805Z   ssh-user: git
+2026-12-07T00:02:49.6004283Z   persist-credentials: true
+2026-12-07T00:02:49.6004978Z   clean: true
+2026-12-07T00:02:49.6005447Z   sparse-checkout-cone-mode: true
+2026-12-07T00:02:49.6005986Z   fetch-depth: 1
+2026-12-07T00:02:49.6006440Z   fetch-tags: false
+2026-12-07T00:02:49.6006903Z   show-progress: true
+2026-12-07T00:02:49.6007371Z   lfs: false
+2026-12-07T00:02:49.6007800Z   submodules: false
+2026-12-07T00:02:49.6008264Z   set-safe-directory: true
+2026-12-07T00:02:49.6008788Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:02:49.6009535Z ##[endgroup]
+2026-12-07T00:02:49.8163384Z Syncing repository: davidpovarsky/Razzia
+2026-12-07T00:02:49.8166502Z ##[group]Getting Git version info
+2026-12-07T00:02:49.8167792Z Working directory is '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:02:49.8169754Z [command]/usr/bin/git version
+2026-12-07T00:02:49.8170760Z git version 2.56.1
+2026-12-07T00:02:49.8173706Z ##[endgroup]
+2026-12-07T00:02:49.8185419Z Temporarily overriding HOME='/home/runner/work/_temp/641e74e6-1963-4cc4-a292-2ef68052da0d' before making global git config changes
+2026-12-07T00:02:49.8188065Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:02:49.8190218Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:02:49.8250750Z Deleting the contents of '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:02:49.8253515Z ##[group]Determining repository object format
+2026-12-07T00:02:49.8255376Z ##[endgroup]
+2026-12-07T00:02:49.8256636Z ##[group]Initializing the repository
+2026-12-07T00:02:49.8260118Z [command]/usr/bin/git init /home/runner/work/Razzia/Razzia
+2026-12-07T00:02:49.8337163Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:02:49.8339521Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:02:49.8341403Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:02:49.8342908Z hint: call:
+2026-12-07T00:02:49.8343893Z hint:
+2026-12-07T00:02:49.8345279Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:02:49.8346581Z hint:
+2026-12-07T00:02:49.8347813Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:02:49.8349636Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:02:49.8351142Z hint:
+2026-12-07T00:02:49.8352051Z hint: 	git branch -m <name>
+2026-12-07T00:02:49.8353177Z hint:
+2026-12-07T00:02:49.8354633Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:02:49.8356621Z Initialized empty Git repository in /home/runner/work/Razzia/Razzia/.git/
+2026-12-07T00:02:49.8359602Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/Razzia
+2026-12-07T00:02:49.8405056Z ##[endgroup]
+2026-12-07T00:02:49.8406572Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:02:49.8408952Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:02:49.8446826Z ##[endgroup]
+2026-12-07T00:02:49.8448524Z ##[group]Setting up auth
+2026-12-07T00:02:49.8449517Z Removing SSH command configuration
+2026-12-07T00:02:49.8454133Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:02:49.8496113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:02:49.8933028Z Removing HTTP extra header
+2026-12-07T00:02:49.8939837Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:02:49.8977022Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:02:49.9293174Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:02:49.9298324Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:02:49.9342194Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:02:49.9638568Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:02:49.9679933Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git.path /home/runner/work/_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:02:49.9715399Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:02:49.9753101Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:02:49.9789186Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:02:49.9822906Z ##[endgroup]
+2026-12-07T00:02:49.9824600Z ##[group]Fetching the repository
+2026-12-07T00:02:49.9830592Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:07.1842822Z From https://github.com/davidpovarsky/Razzia
+2026-12-07T00:03:07.1843571Z  * branch            c22fb9d1f0b300e5a6589aef082e78d39eb84cba -> FETCH_HEAD
+2026-12-07T00:03:07.1854587Z [command]/usr/bin/git rev-parse --verify --quiet c22fb9d1f0b300e5a6589aef082e78d39eb84cba^{object}
+2026-12-07T00:03:07.1886787Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:07.1892149Z ##[endgroup]
+2026-12-07T00:03:07.1892733Z ##[group]Determining the checkout info
+2026-12-07T00:03:07.1893632Z ##[endgroup]
+2026-12-07T00:03:07.1898054Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:03:07.1951187Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:03:07.1985545Z ##[group]Checking out the ref
+2026-12-07T00:03:07.1989771Z [command]/usr/bin/git checkout --progress --force c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:08.2948591Z Updating files:  13% (2101/15838)
+2026-12-07T00:03:08.3625891Z Updating files:  14% (2218/15838)
+2026-12-07T00:03:08.4497200Z Updating files:  15% (2376/15838)
+2026-12-07T00:03:08.5683774Z Updating files:  16% (2535/15838)
+2026-12-07T00:03:08.6598325Z Updating files:  17% (2693/15838)
+2026-12-07T00:03:08.6869809Z Updating files:  18% (2851/15838)
+2026-12-07T00:03:08.7529167Z Updating files:  19% (3010/15838)
+2026-12-07T00:03:08.7800753Z Updating files:  20% (3168/15838)
+2026-12-07T00:03:08.8107095Z Updating files:  21% (3326/15838)
+2026-12-07T00:03:08.8388447Z Updating files:  22% (3485/15838)
+2026-12-07T00:03:08.9373025Z Updating files:  23% (3643/15838)
+2026-12-07T00:03:09.0365798Z Updating files:  24% (3802/15838)
+2026-12-07T00:03:09.1147057Z Updating files:  25% (3960/15838)
+2026-12-07T00:03:09.1913783Z Updating files:  26% (4118/15838)
+2026-12-07T00:03:09.2186717Z Updating files:  27% (4277/15838)
+2026-12-07T00:03:09.2523691Z Updating files:  27% (4367/15838)
+2026-12-07T00:03:09.3229990Z Updating files:  28% (4435/15838)
+2026-12-07T00:03:09.3787325Z Updating files:  29% (4594/15838)
+2026-12-07T00:03:09.3889840Z Updating files:  30% (4752/15838)
+2026-12-07T00:03:09.3980530Z Updating files:  31% (4910/15838)
+2026-12-07T00:03:09.4072615Z Updating files:  32% (5069/15838)
+2026-12-07T00:03:09.4347866Z Updating files:  33% (5227/15838)
+2026-12-07T00:03:09.4429138Z Updating files:  34% (5385/15838)
+2026-12-07T00:03:09.4503474Z Updating files:  35% (5544/15838)
+2026-12-07T00:03:09.4563775Z Updating files:  36% (5702/15838)
+2026-12-07T00:03:09.4664517Z Updating files:  37% (5861/15838)
+2026-12-07T00:03:09.4728221Z Updating files:  38% (6019/15838)
+2026-12-07T00:03:09.4797474Z Updating files:  39% (6177/15838)
+2026-12-07T00:03:09.4941351Z Updating files:  40% (6336/15838)
+2026-12-07T00:03:09.5098313Z Updating files:  41% (6494/15838)
+2026-12-07T00:03:09.5241586Z Updating files:  42% (6652/15838)
+2026-12-07T00:03:09.5349861Z Updating files:  43% (6811/15838)
+2026-12-07T00:03:09.5428561Z Updating files:  44% (6969/15838)
+2026-12-07T00:03:09.5532522Z Updating files:  45% (7128/15838)
+2026-12-07T00:03:09.5699756Z Updating files:  46% (7286/15838)
+2026-12-07T00:03:09.5809125Z Updating files:  47% (7444/15838)
+2026-12-07T00:03:09.6037781Z Updating files:  48% (7603/15838)
+2026-12-07T00:03:09.6159961Z Updating files:  49% (7761/15838)
+2026-12-07T00:03:09.6363205Z Updating files:  50% (7919/15838)
+2026-12-07T00:03:09.6451201Z Updating files:  51% (8078/15838)
+2026-12-07T00:03:09.6643011Z Updating files:  52% (8236/15838)
+2026-12-07T00:03:09.6745132Z Updating files:  53% (8395/15838)
+2026-12-07T00:03:09.6831702Z Updating files:  54% (8553/15838)
+2026-12-07T00:03:09.6920198Z Updating files:  55% (8711/15838)
+2026-12-07T00:03:09.7042890Z Updating files:  56% (8870/15838)
+2026-12-07T00:03:09.7139733Z Updating files:  57% (9028/15838)
+2026-12-07T00:03:09.7279773Z Updating files:  58% (9187/15838)
+2026-12-07T00:03:09.7356617Z Updating files:  59% (9345/15838)
+2026-12-07T00:03:09.7441179Z Updating files:  60% (9503/15838)
+2026-12-07T00:03:09.7522130Z Updating files:  61% (9662/15838)
+2026-12-07T00:03:09.7787689Z Updating files:  62% (9820/15838)
+2026-12-07T00:03:09.9595805Z Updating files:  63% (9978/15838)
+2026-12-07T00:03:09.9680172Z Updating files:  64% (10137/15838)
+2026-12-07T00:03:09.9750950Z Updating files:  65% (10295/15838)
+2026-12-07T00:03:09.9815301Z Updating files:  66% (10454/15838)
+2026-12-07T00:03:10.0352945Z Updating files:  67% (10612/15838)
+2026-12-07T00:03:10.2002532Z Updating files:  68% (10770/15838)
+2026-12-07T00:03:10.2172491Z Updating files:  69% (10929/15838)
+2026-12-07T00:03:10.2285315Z Updating files:  69% (11006/15838)
+2026-12-07T00:03:10.3686913Z Updating files:  70% (11087/15838)
+2026-12-07T00:03:10.3890927Z Updating files:  71% (11245/15838)
+2026-12-07T00:03:10.4630347Z Updating files:  72% (11404/15838)
+2026-12-07T00:03:10.4950571Z Updating files:  73% (11562/15838)
+2026-12-07T00:03:10.5416233Z Updating files:  74% (11721/15838)
+2026-12-07T00:03:10.5760507Z Updating files:  75% (11879/15838)
+2026-12-07T00:03:10.6036058Z Updating files:  76% (12037/15838)
+2026-12-07T00:03:10.6446513Z Updating files:  77% (12196/15838)
+2026-12-07T00:03:10.6541806Z Updating files:  78% (12354/15838)
+2026-12-07T00:03:10.6602313Z Updating files:  79% (12513/15838)
+2026-12-07T00:03:10.6986250Z Updating files:  80% (12671/15838)
+2026-12-07T00:03:10.7312187Z Updating files:  81% (12829/15838)
+2026-12-07T00:03:10.7409410Z Updating files:  82% (12988/15838)
+2026-12-07T00:03:10.7613574Z Updating files:  83% (13146/15838)
+2026-12-07T00:03:10.7721290Z Updating files:  84% (13304/15838)
+2026-12-07T00:03:10.7856184Z Updating files:  85% (13463/15838)
+2026-12-07T00:03:10.8041249Z Updating files:  86% (13621/15838)
+2026-12-07T00:03:10.8141442Z Updating files:  87% (13780/15838)
+2026-12-07T00:03:10.8241499Z Updating files:  88% (13938/15838)
+2026-12-07T00:03:10.8365367Z Updating files:  89% (14096/15838)
+2026-12-07T00:03:10.8465103Z Updating files:  90% (14255/15838)
+2026-12-07T00:03:10.8551337Z Updating files:  91% (14413/15838)
+2026-12-07T00:03:10.8670215Z Updating files:  92% (14571/15838)
+2026-12-07T00:03:10.9443186Z Updating files:  93% (14730/15838)
+2026-12-07T00:03:11.1826683Z Updating files:  94% (14888/15838)
+2026-12-07T00:03:11.2259806Z Updating files:  95% (15047/15838)
+2026-12-07T00:03:11.5229219Z Updating files:  95% (15130/15838)
+2026-12-07T00:03:12.2889022Z Updating files:  96% (15205/15838)
+2026-12-07T00:03:12.5109217Z Updating files:  96% (15351/15838)
+2026-12-07T00:03:12.5191901Z Updating files:  97% (15363/15838)
+2026-12-07T00:03:12.5303049Z Updating files:  98% (15522/15838)
+2026-12-07T00:03:12.5408938Z Updating files:  99% (15680/15838)
+2026-12-07T00:03:12.5409409Z Updating files: 100% (15838/15838)
+2026-12-07T00:03:12.5409866Z Updating files: 100% (15838/15838), done.
+2026-12-07T00:03:12.5579748Z Note: switching to 'c22fb9d1f0b300e5a6589aef082e78d39eb84cba'.
+2026-12-07T00:03:12.5580249Z 
+2026-12-07T00:03:12.5580610Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:03:12.5581133Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:03:12.5581601Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:03:12.5581876Z 
+2026-12-07T00:03:12.5582092Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:03:12.5582530Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:03:12.5582838Z 
+2026-12-07T00:03:12.5582960Z   git switch -c <new-branch-name>
+2026-12-07T00:03:12.5583143Z 
+2026-12-07T00:03:12.5583256Z Or undo this operation with:
+2026-12-07T00:03:12.5583418Z 
+2026-12-07T00:03:12.5583515Z   git switch -
+2026-12-07T00:03:12.5583638Z 
+2026-12-07T00:03:12.5583859Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:03:12.5584179Z 
+2026-12-07T00:03:12.5584699Z HEAD is now at c22fb9d docs(quality): record safe integration and bounded reporting activation
+2026-12-07T00:03:12.5880615Z ##[endgroup]
+2026-12-07T00:03:12.5937313Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:03:12.5969172Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:12.6356482Z Prepare all required actions
+2026-12-07T00:03:12.6357113Z Getting action download info
+2026-12-07T00:03:12.7288894Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-07T00:03:12.9449739Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-12-07T00:03:13.0819641Z ##[group]Run ./.github/actions/setup
+2026-12-07T00:03:13.0819938Z ##[endgroup]
+2026-12-07T00:03:13.0877294Z ##[start-action display=Setup pnpm;id=__self.__pnpm_action-setup]
+2026-12-07T00:03:13.0932368Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-07T00:03:13.0932746Z with:
+2026-12-07T00:03:13.0932947Z   version: 11
+2026-12-07T00:03:13.0933161Z   dest: ~/setup-pnpm
+2026-12-07T00:03:13.0933382Z   run_install: null
+2026-12-07T00:03:13.0933597Z   cache: false
+2026-12-07T00:03:13.0933865Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-07T00:03:13.0934169Z   package_json_file: package.json
+2026-12-07T00:03:13.0934590Z   standalone: false
+2026-12-07T00:03:13.0934801Z ##[endgroup]
+2026-12-07T00:03:13.2499356Z ##[group]Running self-installer...
+2026-12-07T00:03:14.3438788Z 
+2026-12-07T00:03:14.3439385Z added 1 package, and audited 2 packages in 875ms
+2026-12-07T00:03:14.3439804Z 
+2026-12-07T00:03:14.3439963Z 1 package is looking for funding
+2026-12-07T00:03:14.3440438Z   run `npm fund` for details
+2026-12-07T00:03:14.3448556Z 
+2026-12-07T00:03:14.3448732Z found 0 vulnerabilities
+2026-12-07T00:03:15.0105561Z Checking for updates...
+2026-12-07T00:03:15.1653524Z Switching pnpm from v11.25.0 to v11.29.0...
+2026-12-07T00:03:15.6516370Z .../v11/987-1a24dcfd3a3-b4a95170b3e045d0 | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:03:15.6533531Z .../v11/987-1a24dcfd3a3-b4a95170b3e045d0 |   +1 +
+2026-12-07T00:03:15.8957884Z .../v11/987-1a24dcfd3a3-b4a95170b3e045d0 | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-07T00:03:16.7698874Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-07T00:03:16.7748857Z Successfully updated pnpm to v11.29.0
+2026-12-07T00:03:16.8160945Z ##[endgroup]
+2026-12-07T00:03:16.8161377Z Installation Completed!
+2026-12-07T00:03:16.8279871Z ##[end-action id=__self.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=3740]
+2026-12-07T00:03:16.8283068Z ##[start-action display=Setup Node.js;id=__self.__actions_setup-node]
+2026-12-07T00:03:16.8370321Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-07T00:03:16.8370701Z with:
+2026-12-07T00:03:16.8370912Z   node-version: 26
+2026-12-07T00:03:16.8371134Z   cache: pnpm
+2026-12-07T00:03:16.8371352Z   check-latest: false
+2026-12-07T00:03:16.8374602Z   token: ***
+2026-12-07T00:03:16.8374859Z   package-manager-cache: true
+2026-12-07T00:03:16.8375119Z env:
+2026-12-07T00:03:16.8375376Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:16.8375705Z ##[endgroup]
+2026-12-07T00:03:16.9716976Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-07T00:03:16.9720245Z ##[group]Environment details
+2026-12-07T00:03:22.0102041Z node: v26.13.1
+2026-12-07T00:03:22.0102451Z npm: 11.20.0
+2026-12-07T00:03:22.0102760Z yarn: 1.22.22
+2026-12-07T00:03:22.0104227Z ##[endgroup]
+2026-12-07T00:03:22.0123336Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-07T00:03:23.0255271Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:03:23.1829306Z pnpm cache is not found
+2026-12-07T00:03:23.1943061Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=6365]
+2026-12-07T00:03:23.1946021Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-12-07T00:03:23.1980204Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-07T00:03:23.1980762Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-12-07T00:03:23.2024072Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:03:23.2024712Z env:
+2026-12-07T00:03:23.2025219Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:23.2025540Z ##[endgroup]
+2026-12-07T00:03:23.7138153Z Scope: all 7 workspace projects
+2026-12-07T00:03:23.9610154Z ? Verifying lockfile against supply-chain policies (510 entries)...
+2026-12-07T00:03:23.9998596Z Lockfile is up to date, resolution step is skipped
+2026-12-07T00:03:24.1397687Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:03:24.1627803Z Packages: +370
+2026-12-07T00:03:24.1645519Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-07T00:03:25.1548391Z Progress: resolved 370, reused 0, downloaded 17, added 0
+2026-12-07T00:03:25.7583889Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-07T00:03:25.7606689Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:03:25.7616907Z   Virtual store is at:             node_modules/.pnpm
+2026-12-07T00:03:26.1635954Z Progress: resolved 370, reused 0, downloaded 88, added 4
+2026-12-07T00:03:27.1634230Z Progress: resolved 370, reused 0, downloaded 239, added 15
+2026-12-07T00:03:28.1994136Z Progress: resolved 370, reused 0, downloaded 370, added 117
+2026-12-07T00:03:28.6660295Z Progress: resolved 370, reused 0, downloaded 370, added 370, done
+2026-12-07T00:03:28.8834839Z 
+2026-12-07T00:03:28.8835717Z devDependencies:
+2026-12-07T00:03:28.8836592Z + @stylistic/eslint-plugin 5.10.0
+2026-12-07T00:03:28.8837147Z + @vitest/coverage-v8 5.0.3
+2026-12-07T00:03:28.8837584Z + dotenv-cli 11.0.0
+2026-12-07T00:03:28.8837942Z + oxlint 1.90.0
+2026-12-07T00:03:28.8838335Z + oxlint-tsgolint 7.0.2004
+2026-12-07T00:03:28.8838931Z + prettier 3.9.10
+2026-12-07T00:03:28.8839739Z + prettier-plugin-tailwindcss 0.8.1
+2026-12-07T00:03:28.8840258Z + typescript 7.0.2
+2026-12-07T00:03:28.8840604Z + vitest 5.0.3
+2026-12-07T00:03:28.8840807Z 
+2026-12-07T00:03:29.0296255Z ✓ Lockfile passes supply-chain policies (510 entries in 5s)
+2026-12-07T00:03:29.1095074Z Done in 5.8s using pnpm v11.29.0
+2026-12-07T00:03:29.2097900Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=6015]
+2026-12-07T00:03:29.2162858Z ##[group]Run pnpm build
+2026-12-07T00:03:29.2163163Z [36;1mpnpm build[0m
+2026-12-07T00:03:29.2200520Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:03:29.2200790Z env:
+2026-12-07T00:03:29.2201062Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:29.2201394Z ##[endgroup]
+2026-12-07T00:03:29.8092631Z $ pnpm -r run build
+2026-12-07T00:03:30.3440034Z Scope: 6 of 7 workspace projects
+2026-12-07T00:03:30.3591631Z $ node qa/build-application-preview.mjs
+2026-12-07T00:03:32.3366638Z {
+2026-12-07T00:03:32.3367386Z   "format": "tadazz-application-preview-build",
+2026-12-07T00:03:32.3367965Z   "available": true,
+2026-12-07T00:03:32.3368336Z   "files": [
+2026-12-07T00:03:32.3368647Z     {
+2026-12-07T00:03:32.3368992Z       "name": "renderer.mjs",
+2026-12-07T00:03:32.3369381Z       "bytes": 3371325,
+2026-12-07T00:03:32.3370042Z       "sha256": "b3d2ca18b6b3d6e9b01d243f3af1307fc99690bebe9fc8297b1c282545bc22a2"
+2026-12-07T00:03:32.3370699Z     },
+2026-12-07T00:03:32.3371052Z     {
+2026-12-07T00:03:32.3371338Z       "name": "renderer.css",
+2026-12-07T00:03:32.3371690Z       "bytes": 501728,
+2026-12-07T00:03:32.3372296Z       "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+2026-12-07T00:03:32.3372916Z     }
+2026-12-07T00:03:32.3373183Z   ],
+2026-12-07T00:03:32.3373452Z   "pins": [
+2026-12-07T00:03:32.3373736Z     {
+2026-12-07T00:03:32.3374040Z       "portVersion": 3,
+2026-12-07T00:03:32.3414976Z       "identityRuleVersion": 2,
+2026-12-07T00:03:32.3415473Z       "registry": {
+2026-12-07T00:03:32.3415979Z         "id": "tadazz-native-application",
+2026-12-07T00:03:32.3416465Z         "version": "1.0.0"
+2026-12-07T00:03:32.3416831Z       },
+2026-12-07T00:03:32.3417538Z       "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+2026-12-07T00:03:32.3418357Z       "renderer": {
+2026-12-07T00:03:32.3419129Z         "id": "tadazz-classic-stage",
+2026-12-07T00:03:32.3419631Z         "version": "1.0.0"
+2026-12-07T00:03:32.3420004Z       },
+2026-12-07T00:03:32.3420735Z       "rendererBuildSha256": "6bc1cd62b72ef2f49d602622601619fb85faaf1597ce57d9716f32852a5c4118"
+2026-12-07T00:03:32.3421490Z     },
+2026-12-07T00:03:32.3421777Z     {
+2026-12-07T00:03:32.3422086Z       "portVersion": 3,
+2026-12-07T00:03:32.3422517Z       "identityRuleVersion": 2,
+2026-12-07T00:03:32.3422924Z       "registry": {
+2026-12-07T00:03:32.3423354Z         "id": "tadazz-native-application",
+2026-12-07T00:03:32.3423865Z         "version": "1.0.0"
+2026-12-07T00:03:32.3424222Z       },
+2026-12-07T00:03:32.3425145Z       "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+2026-12-07T00:03:32.3425897Z       "renderer": {
+2026-12-07T00:03:32.3426279Z         "id": "razzia-native-stage",
+2026-12-07T00:03:32.3426707Z         "version": "1.0.0"
+2026-12-07T00:03:32.3427087Z       },
+2026-12-07T00:03:32.3427829Z       "rendererBuildSha256": "6bc1cd62b72ef2f49d602622601619fb85faaf1597ce57d9716f32852a5c4118"
+2026-12-07T00:03:32.3428564Z     },
+2026-12-07T00:03:32.3428832Z     {
+2026-12-07T00:03:32.3429140Z       "portVersion": 3,
+2026-12-07T00:03:32.3429549Z       "identityRuleVersion": 2,
+2026-12-07T00:03:32.3429939Z       "registry": {
+2026-12-07T00:03:32.3430354Z         "id": "tadazz-native-application",
+2026-12-07T00:03:32.3430859Z         "version": "1.0.0"
+2026-12-07T00:03:32.3431201Z       },
+2026-12-07T00:03:32.3431891Z       "registrySha256": "4ee386cb124cb5aa9267d6abb87e6f23a8fc3db3f13173bed13b4cad277cafa5",
+2026-12-07T00:03:32.3432622Z       "renderer": {
+2026-12-07T00:03:32.3433015Z         "id": "tadazz-original-stage",
+2026-12-07T00:03:32.3433431Z         "version": "1.0.0"
+2026-12-07T00:03:32.3433788Z       },
+2026-12-07T00:03:32.3434648Z       "rendererBuildSha256": "6bc1cd62b72ef2f49d602622601619fb85faaf1597ce57d9716f32852a5c4118"
+2026-12-07T00:03:32.3435391Z     }
+2026-12-07T00:03:32.3435684Z   ],
+2026-12-07T00:03:32.3435978Z   "verification": {
+2026-12-07T00:03:32.3436806Z     "format": "tadazz-application-preview-verification",
+2026-12-07T00:03:32.3437499Z     "mode": "generate-manifest",
+2026-12-07T00:03:32.3437961Z     "verifiedManifest": false,
+2026-12-07T00:03:32.3438731Z     "manifestSha256": "d37e4c4f16401020f33ffc765e3326bc8c168da1869b67c4d99f1f64a0498b72",
+2026-12-07T00:03:32.3439802Z     "artifactSha256": "309f681e965bec6a4b969b33cb3a6828c9b0040f26b2690966017af45d21956b",
+2026-12-07T00:03:32.3440907Z     "registrySha256": "68a7a44d024d320c2e8a7d672e447af3cdd71bad1f995724710cd4ad7179d864",
+2026-12-07T00:03:32.3441775Z     "files": [
+2026-12-07T00:03:32.3442107Z       {
+2026-12-07T00:03:32.3442460Z         "name": "renderer.mjs",
+2026-12-07T00:03:32.3442847Z         "bytes": 3371325,
+2026-12-07T00:03:32.3443544Z         "sha256": "b3d2ca18b6b3d6e9b01d243f3af1307fc99690bebe9fc8297b1c282545bc22a2"
+2026-12-07T00:03:32.3444214Z       },
+2026-12-07T00:03:32.3444641Z       {
+2026-12-07T00:03:32.3444996Z         "name": "renderer.css",
+2026-12-07T00:03:32.3445382Z         "bytes": 501728,
+2026-12-07T00:03:32.3446062Z         "sha256": "fc6ea8fb3e46b18242a94034dbf6d510b620bff153b889bb111d8b2cf9a318d6"
+2026-12-07T00:03:32.3446718Z       }
+2026-12-07T00:03:32.3447005Z     ],
+2026-12-07T00:03:32.3447311Z     "inputFiles": 4062,
+2026-12-07T00:03:32.3447736Z     "generatedSourceChanged": true,
+2026-12-07T00:03:32.3448286Z     "liveAuthorityInputs": [],
+2026-12-07T00:03:32.3448773Z     "productionChanged": false
+2026-12-07T00:03:32.3449155Z   }
+2026-12-07T00:03:32.3449438Z }
+2026-12-07T00:03:32.3730120Z $ rolldown -c
+2026-12-07T00:03:32.7661863Z [log] <DIR>/managed-client-owner-cli-DnVzom_z.cjs.map  asset │ size:     5.84 kB
+2026-12-07T00:03:32.7663443Z [log] <DIR>/registry-DFUAL3O2.cjs.map                  asset │ size:    25.99 kB
+2026-12-07T00:03:32.7664829Z [log] <DIR>/managed-client-owner-BgyrIU-P.cjs.map      asset │ size:    26.38 kB
+2026-12-07T00:03:32.7665804Z [log] <DIR>/billing-D0lCEdt2.cjs.map                   asset │ size:    60.58 kB
+2026-12-07T00:03:32.7667362Z [log] <DIR>/account-auth-DAS-YoXU.cjs.map              asset │ size:    85.89 kB
+2026-12-07T00:03:32.7668334Z [log] <DIR>/index.cjs.map                              asset │ size:   249.95 kB
+2026-12-07T00:03:32.7669245Z [log] <DIR>/app-Co5mjn9y.cjs.map                       asset │ size: 1,418.57 kB
+2026-12-07T00:03:32.7670192Z [log] <DIR>/account-db-ZQIETpEC.cjs.map                asset │ size: 3,660.49 kB
+2026-12-07T00:03:32.7671251Z [log] <DIR>/managed-client-owner-cli-DnVzom_z.cjs      chunk │ size:     1.78 kB
+2026-12-07T00:03:32.7672372Z [log] <DIR>/managed-client-owner-BgyrIU-P.cjs          chunk │ size:     7.18 kB
+2026-12-07T00:03:32.7673457Z [log] <DIR>/registry-DFUAL3O2.cjs                      chunk │ size:    10.58 kB
+2026-12-07T00:03:32.7674727Z [log] <DIR>/billing-D0lCEdt2.cjs                       chunk │ size:    18.34 kB
+2026-12-07T00:03:32.7675795Z [log] <DIR>/account-auth-DAS-YoXU.cjs                  chunk │ size:    25.46 kB
+2026-12-07T00:03:32.7676860Z [log] <DIR>/index.cjs                                  chunk │ size:    73.67 kB
+2026-12-07T00:03:32.7677824Z [log] <DIR>/app-Co5mjn9y.cjs                           chunk │ size:   491.94 kB
+2026-12-07T00:03:32.7678886Z [log] <DIR>/account-db-ZQIETpEC.cjs                    chunk │ size: 1,231.85 kB
+2026-12-07T00:03:32.7679539Z [log]
+2026-12-07T00:03:32.7680092Z [success] rolldown v1.2.13 Finished in 288.34 ms
+2026-12-07T00:03:32.7803776Z $ node --experimental-strip-types ./node_modules/vite/bin/vite.js build
+2026-12-07T00:03:33.3863308Z [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-12-07T00:03:33.3865043Z   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+2026-12-07T00:03:33.3866339Z Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-12-07T00:03:33.5740066Z [36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+2026-12-07T00:03:33.5871078Z transforming...
+2026-12-07T00:03:34.5344223Z ✓ 3463 modules transformed.
+2026-12-07T00:03:35.2905004Z rendering chunks...
+2026-12-07T00:03:35.5920390Z computing gzip size...
+2026-12-07T00:03:35.6324168Z dist/index.html                                                1.78 kB │ gzip:   0.70 kB
+2026-12-07T00:03:35.6325383Z dist/assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2            9.34 kB
+2026-12-07T00:03:35.6326553Z dist/assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2     12.38 kB
+2026-12-07T00:03:35.6327530Z dist/assets/rubik-cyrillic-wght-normal-DveCct9I.woff2         15.11 kB
+2026-12-07T00:03:35.6328487Z dist/assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2        19.40 kB
+2026-12-07T00:03:35.6329482Z dist/assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2           32.46 kB
+2026-12-07T00:03:35.6330440Z dist/assets/rubik-latin-wght-normal-CnQIisVs.woff2            35.34 kB
+2026-12-07T00:03:35.6331399Z dist/assets/tadazz-question-background-BnsH8I8M.png        1,610.33 kB
+2026-12-07T00:03:35.6332400Z dist/assets/background-CMjhDDHd.png                        2,777.38 kB
+2026-12-07T00:03:35.6333589Z dist/assets/EditorCanvasFrame-thW9Mo9m.css                     8.91 kB │ gzip:   2.27 kB
+2026-12-07T00:03:35.6334979Z dist/assets/index-C6HoYNTN.css                               192.60 kB │ gzip:  32.04 kB
+2026-12-07T00:03:35.6336176Z dist/assets/presentation-UD1iXFj3.css                        221.26 kB │ gzip:  45.67 kB
+2026-12-07T00:03:35.6337404Z dist/assets/PackageManager-BAaE7SOO.js                         0.06 kB │ gzip:   0.07 kB
+2026-12-07T00:03:35.6338648Z dist/assets/rolldown-runtime-hePW80VL.js                       0.71 kB │ gzip:   0.42 kB
+2026-12-07T00:03:35.6339894Z dist/assets/useTadazzLabels-ChHVk2KN.js                        2.85 kB │ gzip:   1.08 kB
+2026-12-07T00:03:35.6341161Z dist/assets/QuestionLivePreview-DTtQ-FM8.js                    9.93 kB │ gzip:   3.76 kB
+2026-12-07T00:03:35.6342420Z dist/assets/EditorCanvasFrame-C1V-oUmN.js                     21.94 kB │ gzip:   8.56 kB
+2026-12-07T00:03:35.6344069Z dist/assets/PackageManager-DJk_oBAz.js                        25.95 kB │ gzip:   9.68 kB
+2026-12-07T00:03:35.6345606Z dist/assets/application-preview-stage-CJVshV14.js             34.17 kB │ gzip:  11.22 kB
+2026-12-07T00:03:35.6346850Z dist/assets/howler-DvpfHRP7.js                                35.94 kB │ gzip:   9.60 kB
+2026-12-07T00:03:35.6347974Z dist/assets/constants-DDJR8Xqe.js                            254.63 kB │ gzip:  74.26 kB
+2026-12-07T00:03:35.6349225Z dist/assets/use-package-background-fill-BTtiYK2J.js          583.81 kB │ gzip: 201.19 kB
+2026-12-07T00:03:35.6350450Z dist/assets/index-BHsufWG3.js                                938.15 kB │ gzip: 288.88 kB
+2026-12-07T00:03:35.6351631Z dist/assets/presentation-MNa1mFGH.js                       2,416.73 kB │ gzip: 601.43 kB
+2026-12-07T00:03:35.6352184Z 
+2026-12-07T00:03:35.6384726Z [33m[plugin builtin:vite-reporter] 
+2026-12-07T00:03:35.6385551Z (!) Some chunks are larger than 2000 kB after minification. Consider:
+2026-12-07T00:03:35.6386275Z - Using dynamic import() to code-split the application
+2026-12-07T00:03:35.6387234Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-12-07T00:03:35.6388378Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-07T00:03:35.6449967Z [32m✓ built in 2.07s[39m
+2026-12-07T00:03:35.7869271Z ##[group]Run pnpm --filter @razzia/e2e exec playwright install --with-deps chromium
+2026-12-07T00:03:35.7869879Z [36;1mpnpm --filter @razzia/e2e exec playwright install --with-deps chromium[0m
+2026-12-07T00:03:35.7906705Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:03:35.7906967Z env:
+2026-12-07T00:03:35.7907238Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:35.7907576Z ##[endgroup]
+2026-12-07T00:03:36.8137081Z Installing dependencies...
+2026-12-07T00:03:36.8223062Z Switching to root user to install dependencies...
+2026-12-07T00:03:36.9185954Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-07T00:03:36.9537790Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-07T00:03:36.9539475Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-07T00:03:36.9574080Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-07T00:03:36.9622326Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-07T00:03:36.9647574Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-07T00:03:36.9860178Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-07T00:03:37.0080388Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-07T00:03:37.0126435Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [961 kB]
+2026-12-07T00:03:37.0316861Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [213 kB]
+2026-12-07T00:03:37.0441095Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+2026-12-07T00:03:37.0461914Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-07T00:03:37.0463423Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [690 kB]
+2026-12-07T00:03:37.0467880Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [142 kB]
+2026-12-07T00:03:37.0505810Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-07T00:03:37.0525750Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-07T00:03:37.0550641Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-07T00:03:37.0593153Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-07T00:03:37.1005745Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-07T00:03:37.1029626Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-07T00:03:37.1049632Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-07T00:03:37.1087132Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-07T00:03:37.1103671Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-07T00:03:37.1117711Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-07T00:03:40.5603992Z Fetched 5518 kB in 0s (11.6 MB/s)
+2026-12-07T00:03:41.3211844Z Reading package lists...
+2026-12-07T00:03:41.3485591Z Reading package lists...
+2026-12-07T00:03:41.5384043Z Building dependency tree...
+2026-12-07T00:03:41.5391499Z Reading state information...
+2026-12-07T00:03:41.5789229Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:03:41.5789905Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-07T00:03:41.5790393Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:03:41.5791387Z libatk1.0-0t64 set to manually installed.
+2026-12-07T00:03:41.5791838Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:03:41.5792275Z libatspi2.0-0t64 set to manually installed.
+2026-12-07T00:03:41.5792741Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-07T00:03:41.5793155Z libcairo2 set to manually installed.
+2026-12-07T00:03:41.5793579Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-12-07T00:03:41.5794073Z libcups2t64 set to manually installed.
+2026-12-07T00:03:41.5794846Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-12-07T00:03:41.5795483Z libdbus-1-3 set to manually installed.
+2026-12-07T00:03:41.5796170Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-07T00:03:41.5796839Z libglib2.0-0t64 set to manually installed.
+2026-12-07T00:03:41.5797506Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-07T00:03:41.5798143Z libnspr4 set to manually installed.
+2026-12-07T00:03:41.5798800Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-07T00:03:41.5799434Z libnss3 set to manually installed.
+2026-12-07T00:03:41.5800066Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-07T00:03:41.5800732Z libpango-1.0-0 set to manually installed.
+2026-12-07T00:03:41.5801439Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-07T00:03:41.5802087Z libx11-6 set to manually installed.
+2026-12-07T00:03:41.5802716Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-07T00:03:41.5803344Z libxcb1 set to manually installed.
+2026-12-07T00:03:41.5804050Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-07T00:03:41.5804900Z libxcomposite1 set to manually installed.
+2026-12-07T00:03:41.5805530Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-07T00:03:41.5806130Z libxdamage1 set to manually installed.
+2026-12-07T00:03:41.5806781Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-07T00:03:41.5807391Z libxext6 set to manually installed.
+2026-12-07T00:03:41.5808027Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-07T00:03:41.5808631Z libxfixes3 set to manually installed.
+2026-12-07T00:03:41.5809042Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-07T00:03:41.5809427Z libxkbcommon0 set to manually installed.
+2026-12-07T00:03:41.5809830Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-07T00:03:41.5810207Z libxrandr2 set to manually installed.
+2026-12-07T00:03:41.5810593Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-07T00:03:41.5811349Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-07T00:03:41.5811878Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-07T00:03:41.5812296Z libfontconfig1 set to manually installed.
+2026-12-07T00:03:41.5812759Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-07T00:03:41.5813182Z libfreetype6 set to manually installed.
+2026-12-07T00:03:41.5813633Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-07T00:03:41.5814074Z fonts-liberation set to manually installed.
+2026-12-07T00:03:41.6426554Z Solving dependencies...
+2026-12-07T00:03:41.7392041Z The following additional packages will be installed:
+2026-12-07T00:03:41.7392853Z   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libgl1-mesa-dri
+2026-12-07T00:03:41.7400130Z   libglx-mesa0 mesa-libgallium xfonts-encodings xfonts-utils
+2026-12-07T00:03:41.7407137Z Recommended packages:
+2026-12-07T00:03:41.7407522Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-07T00:03:41.7681158Z The following NEW packages will be installed:
+2026-12-07T00:03:41.7682002Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-07T00:03:41.7689476Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-07T00:03:41.7690125Z   xfonts-utils
+2026-12-07T00:03:41.7694244Z The following packages will be upgraded:
+2026-12-07T00:03:41.7695379Z   libasound2-data libasound2t64 libdrm-amdgpu1 libdrm-common libdrm-intel1
+2026-12-07T00:03:41.7700655Z   libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium
+2026-12-07T00:03:41.7928433Z 10 upgraded, 9 newly installed, 0 to remove and 53 not upgraded.
+2026-12-07T00:03:41.7929153Z Need to get 35.1 MB of archives.
+2026-12-07T00:03:41.7929842Z After this operation, 84.5 MB of additional disk space will be used.
+2026-12-07T00:03:41.7930632Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-07T00:03:41.8238498Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-07T00:03:41.8485273Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-07T00:03:41.8498194Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-07T00:03:41.8516168Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-07T00:03:41.8851231Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-07T00:03:41.8871251Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-07T00:03:41.9098213Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-07T00:03:42.0208958Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-07T00:03:42.0278936Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-07T00:03:42.0293830Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-07T00:03:42.0315660Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-07T00:03:42.0350053Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-07T00:03:42.0369850Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-07T00:03:42.0392281Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-07T00:03:42.0415143Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-07T00:03:42.1247567Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-07T00:03:42.1298036Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-07T00:03:42.1319032Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-07T00:03:42.1803041Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-07T00:03:42.5026093Z Fetched 35.1 MB in 0s (87.0 MB/s)
+2026-12-07T00:03:42.5256189Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-07T00:03:42.5478872Z (Reading database ... 
+2026-12-07T00:03:42.5479375Z (Reading database ... 5%
+2026-12-07T00:03:42.5479801Z (Reading database ... 10%
+2026-12-07T00:03:42.5480093Z (Reading database ... 15%
+2026-12-07T00:03:42.5480348Z (Reading database ... 20%
+2026-12-07T00:03:42.5480593Z (Reading database ... 25%
+2026-12-07T00:03:42.5481006Z (Reading database ... 30%
+2026-12-07T00:03:42.5481258Z (Reading database ... 35%
+2026-12-07T00:03:42.5481573Z (Reading database ... 40%
+2026-12-07T00:03:42.5481831Z (Reading database ... 45%
+2026-12-07T00:03:42.5482390Z (Reading database ... 50%
+2026-12-07T00:03:42.5637768Z (Reading database ... 55%
+2026-12-07T00:03:42.5867887Z (Reading database ... 60%
+2026-12-07T00:03:42.6145792Z (Reading database ... 65%
+2026-12-07T00:03:42.6325741Z (Reading database ... 70%
+2026-12-07T00:03:42.6775032Z (Reading database ... 75%
+2026-12-07T00:03:42.8248286Z (Reading database ... 80%
+2026-12-07T00:03:43.0293549Z (Reading database ... 85%
+2026-12-07T00:03:43.2185054Z (Reading database ... 90%
+2026-12-07T00:03:43.4308644Z (Reading database ... 95%
+2026-12-07T00:03:43.4309189Z (Reading database ... 100%
+2026-12-07T00:03:43.4309900Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-07T00:03:43.4358651Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-07T00:03:43.4464730Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-07T00:03:43.5427498Z Preparing to unpack .../01-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-07T00:03:43.5443263Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:03:43.5944230Z Preparing to unpack .../02-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:03:43.6111826Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:03:43.6359949Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-07T00:03:43.6511913Z Preparing to unpack .../03-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-07T00:03:43.6517797Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-07T00:03:43.7401057Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-07T00:03:43.7548830Z Preparing to unpack .../04-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-07T00:03:43.7553656Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-07T00:03:43.7789928Z Selecting previously unselected package fonts-unifont.
+2026-12-07T00:03:43.7936419Z Preparing to unpack .../05-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-07T00:03:43.7942752Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-07T00:03:43.9101017Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-07T00:03:43.9248288Z Preparing to unpack .../06-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-07T00:03:43.9455094Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-07T00:03:44.0527759Z Preparing to unpack .../07-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-07T00:03:44.0548284Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-07T00:03:44.1138453Z Preparing to unpack .../08-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-07T00:03:44.1155693Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-07T00:03:44.1756518Z Preparing to unpack .../09-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:03:44.1833053Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:03:44.2299419Z Preparing to unpack .../10-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:03:44.2364252Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:03:44.2835001Z Preparing to unpack .../11-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:03:44.3041197Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:03:44.3711716Z Preparing to unpack .../12-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:03:44.3729655Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:03:44.4153321Z Preparing to unpack .../13-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:03:44.4170890Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:03:44.5132307Z Preparing to unpack .../14-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:03:44.5150126Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:03:44.7190012Z Selecting previously unselected package xfonts-encodings.
+2026-12-07T00:03:44.7340613Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-07T00:03:44.7347091Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-07T00:03:44.7649071Z Selecting previously unselected package xfonts-utils.
+2026-12-07T00:03:44.7796769Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-07T00:03:44.7802710Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-07T00:03:44.8230558Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-07T00:03:44.8377570Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-07T00:03:44.8383516Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-07T00:03:44.8723816Z Selecting previously unselected package xfonts-scalable.
+2026-12-07T00:03:44.8874056Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-07T00:03:44.8880233Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-07T00:03:44.9381432Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-07T00:03:44.9533721Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-07T00:03:44.9547382Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-07T00:03:44.9560615Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-07T00:03:44.9573929Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-07T00:03:44.9588250Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-07T00:03:44.9600447Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-07T00:03:44.9664107Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-07T00:03:44.9677568Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:03:44.9690173Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-07T00:03:44.9702776Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-07T00:03:44.9758340Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:03:44.9773008Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-07T00:03:45.0572195Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-07T00:03:45.0994079Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:03:45.1008098Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:03:45.1022300Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:03:45.1038730Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:03:45.1055115Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:03:45.1145471Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:03:45.1164601Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-07T00:03:45.1184089Z Not building database; man-db/auto-update is not 'true'.
+2026-12-07T00:03:45.1196563Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-07T00:03:45.2922819Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-07T00:03:45.9540570Z 
+2026-12-07T00:03:45.9541304Z Running kernel seems to be up-to-date.
+2026-12-07T00:03:45.9541694Z 
+2026-12-07T00:03:45.9541879Z Restarting services...
+2026-12-07T00:03:45.9647175Z 
+2026-12-07T00:03:45.9647967Z Service restarts being deferred:
+2026-12-07T00:03:45.9650154Z  systemctl restart hosted-compute-agent.service
+2026-12-07T00:03:45.9650571Z 
+2026-12-07T00:03:45.9651491Z No containers need to be restarted.
+2026-12-07T00:03:45.9651794Z 
+2026-12-07T00:03:45.9652076Z No user sessions are running outdated binaries.
+2026-12-07T00:03:45.9652411Z 
+2026-12-07T00:03:45.9652858Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-07T00:03:47.0790084Z Downloading Chrome for Testing 156.0.8078.4 (playwright chromium v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-linux64.zip
+2026-12-07T00:03:47.5115718Z |                                                                                |   0% of 191.1 MiB
+2026-12-07T00:03:47.6667943Z |■■■■■■■■                                                                        |  10% of 191.1 MiB
+2026-12-07T00:03:47.7861986Z |■■■■■■■■■■■■■■■■                                                                |  20% of 191.1 MiB
+2026-12-07T00:03:47.9025989Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 191.1 MiB
+2026-12-07T00:03:48.0423501Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 191.1 MiB
+2026-12-07T00:03:48.1658649Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 191.1 MiB
+2026-12-07T00:03:48.3040616Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 191.1 MiB
+2026-12-07T00:03:48.4207021Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 191.1 MiB
+2026-12-07T00:03:48.5223822Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 191.1 MiB
+2026-12-07T00:03:48.6098727Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 191.1 MiB
+2026-12-07T00:03:48.7446640Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 191.1 MiB
+2026-12-07T00:03:52.0264136Z Chrome for Testing 156.0.8078.4 (playwright chromium v1248) downloaded to /home/runner/.cache/ms-playwright/chromium-1248
+2026-12-07T00:03:52.0268070Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-07T00:03:52.4452632Z |                                                                                |   0% of 2.2 MiB
+2026-12-07T00:03:52.4823526Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-07T00:03:52.4985393Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-07T00:03:52.5087638Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-07T00:03:52.5163292Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-07T00:03:52.5229117Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-07T00:03:52.5279148Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-07T00:03:52.5318192Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-07T00:03:52.5362788Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-07T00:03:52.5391548Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-07T00:03:52.5421712Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-07T00:03:52.5997458Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-07T00:03:52.6000661Z Downloading Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-headless-shell-linux64.zip
+2026-12-07T00:03:53.0123586Z |                                                                                |   0% of 120 MiB
+2026-12-07T00:03:53.2262108Z |■■■■■■■■                                                                        |  10% of 120 MiB
+2026-12-07T00:03:53.3875833Z |■■■■■■■■■■■■■■■■                                                                |  20% of 120 MiB
+2026-12-07T00:03:53.4496048Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 120 MiB
+2026-12-07T00:03:53.5326818Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 120 MiB
+2026-12-07T00:03:53.5866517Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 120 MiB
+2026-12-07T00:03:53.6683462Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 120 MiB
+2026-12-07T00:03:53.7717770Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 120 MiB
+2026-12-07T00:03:53.8564280Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 120 MiB
+2026-12-07T00:03:53.9287365Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 120 MiB
+2026-12-07T00:03:54.0271427Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 120 MiB
+2026-12-07T00:03:56.2527129Z Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1248
+2026-12-07T00:03:56.3036648Z ##[group]Run pnpm test
+2026-12-07T00:03:56.3036932Z [36;1mpnpm test[0m
+2026-12-07T00:03:56.3073141Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:03:56.3073407Z env:
+2026-12-07T00:03:56.3073671Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:56.3073991Z ##[endgroup]
+2026-12-07T00:03:56.8130159Z $ vitest run
+2026-12-07T00:03:57.1609510Z 
+2026-12-07T00:03:57.1612896Z [1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/home/runner/work/Razzia/Razzia[39m
+2026-12-07T00:03:57.1613936Z 
+2026-12-07T00:03:57.5668501Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/socket-extension-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+2026-12-07T00:03:57.5755781Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/quizz.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2026-12-07T00:03:57.5990824Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/activity.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+2026-12-07T00:03:57.8159679Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/player-answer-scope.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-07T00:03:57.8525759Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/game.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-07T00:03:57.8797052Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/bundled-question-media.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-12-07T00:03:57.9916108Z  [32m✓[39m [30m[43m common [49m[39m packages/common/src/questions/estimation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-12-07T00:04:00.6360117Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/game.test.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+2026-12-07T00:04:00.8795904Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+2026-12-07T00:04:00.8798667Z [22m[39mNew game created: 867577 subject: Assigned quiz
+2026-12-07T00:04:00.8799721Z Game 01a24dd0-84e5-7032-9567-d8a8d65acc0a added. Total games: 1
+2026-12-07T00:04:00.8800938Z Game 01a24dd0-84e5-7032-9567-d8a8d65acc0a marked as empty. Total empty games: 1
+2026-12-07T00:04:00.8801679Z 
+2026-12-07T00:04:00.9061302Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+2026-12-07T00:04:00.9080129Z [22m[39mNew game created: 131958 subject: Second quiz
+2026-12-07T00:04:00.9096860Z Game 01a24dd0-8507-72ec-bf08-2def1046602c added. Total games: 2
+2026-12-07T00:04:00.9097879Z Game 01a24dd0-8507-72ec-bf08-2def1046602c marked as empty. Total empty games: 2
+2026-12-07T00:04:00.9098414Z 
+2026-12-07T00:04:00.9176305Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+2026-12-07T00:04:00.9178798Z [22m[39mGame 01a24dd0-84e5-7032-9567-d8a8d65acc0a removed. Total games: 1
+2026-12-07T00:04:00.9180165Z Game 01a24dd0-8507-72ec-bf08-2def1046602c removed. Total games: 0
+2026-12-07T00:04:00.9181654Z 
+2026-12-07T00:04:00.9432717Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/pilot-phone.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 188[2mms[22m[39m
+2026-12-07T00:04:00.9517575Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+2026-12-07T00:04:00.9519534Z [22m[39mNew game created: 198541 subject: Assigned quiz
+2026-12-07T00:04:00.9520298Z Game 01a24dd0-852f-732c-a27d-8c9af0fce03a added. Total games: 1
+2026-12-07T00:04:00.9521219Z Game 01a24dd0-852f-732c-a27d-8c9af0fce03a marked as empty. Total empty games: 1
+2026-12-07T00:04:00.9521743Z 
+2026-12-07T00:04:00.9590272Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+2026-12-07T00:04:00.9602804Z [22m[39mNew game created: 723605 subject: Test quizz
+2026-12-07T00:04:00.9603785Z Game 01a24dd0-853c-76c2-a356-53dbdc00d542 added. Total games: 2
+2026-12-07T00:04:00.9605200Z Game 01a24dd0-853c-76c2-a356-53dbdc00d542 marked as empty. Total empty games: 2
+2026-12-07T00:04:00.9605969Z 
+2026-12-07T00:04:00.9683684Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+2026-12-07T00:04:00.9687457Z [22m[39mGame 01a24dd0-852f-732c-a27d-8c9af0fce03a removed. Total games: 1
+2026-12-07T00:04:00.9688905Z Game 01a24dd0-853c-76c2-a356-53dbdc00d542 removed. Total games: 0
+2026-12-07T00:04:00.9690096Z 
+2026-12-07T00:04:01.2506642Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+2026-12-07T00:04:01.2508509Z [22m[39mNew game created: 907599 subject: Assigned quiz
+2026-12-07T00:04:01.2509256Z Game 01a24dd0-863a-7785-be64-2b24009e4c6c added. Total games: 1
+2026-12-07T00:04:01.2510150Z Game 01a24dd0-863a-7785-be64-2b24009e4c6c marked as empty. Total empty games: 1
+2026-12-07T00:04:01.2510674Z 
+2026-12-07T00:04:01.2869346Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+2026-12-07T00:04:01.2871420Z [22m[39mGame 01a24dd0-863a-7785-be64-2b24009e4c6c reactivated. Remaining empty games: 0
+2026-12-07T00:04:01.2872499Z Manager reconnected to game 907599
+2026-12-07T00:04:01.2872986Z 
+2026-12-07T00:04:01.2903079Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+2026-12-07T00:04:01.2908251Z [22m[39mGame 01a24dd0-863a-7785-be64-2b24009e4c6c removed. Total games: 0
+2026-12-07T00:04:01.2909238Z 
+2026-12-07T00:04:01.8856477Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 626[2mms[22m[39m
+2026-12-07T00:04:01.8858903Z    [32m✓[39m authorized activity queries [2m(11)[22m
+2026-12-07T00:04:01.8860960Z      [33m[2m✓[22m[39m promotes a bounded synthetic load with monotonic cursors and no missing accepted events[33m 407[2mms[22m[39m
+2026-12-07T00:04:03.0109749Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/tql-checkout-recovery.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 926[2mms[22m[39m
+2026-12-07T00:04:04.0680488Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-instrumentation.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 766[2mms[22m[39m
+2026-12-07T00:04:04.9036814Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/handlers/game.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 510[2mms[22m[39m
+2026-12-07T00:04:05.3688164Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.3715882Z [22m[39mNew game created: 976174 subject: Assigned quiz
+2026-12-07T00:04:05.3732708Z Game 01a24dd0-966d-7156-9765-471510b65544 added. Total games: 1
+2026-12-07T00:04:05.3735305Z Game 01a24dd0-966d-7156-9765-471510b65544 marked as empty. Total empty games: 1
+2026-12-07T00:04:05.3735868Z 
+2026-12-07T00:04:05.3786570Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.3788523Z [22m[39mNew game created: 746698 subject: Test quizz
+2026-12-07T00:04:05.3795213Z Game 01a24dd0-967d-72a6-9e48-cfe0a12159eb added. Total games: 2
+2026-12-07T00:04:05.3835022Z Game 01a24dd0-967d-72a6-9e48-cfe0a12159eb marked as empty. Total empty games: 2
+2026-12-07T00:04:05.3871183Z 
+2026-12-07T00:04:05.4492227Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4495192Z [22m[39mA user connected: socketId: MJrhpVYkcUqI9HhjAAAM, clientId: 5d0acc3c-86d6-4472-8fde-b40c3eb8058b
+2026-12-07T00:04:05.4496108Z 
+2026-12-07T00:04:05.4528764Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4531142Z [22m[39mGame 01a24dd0-966d-7156-9765-471510b65544 reactivated. Remaining empty games: 1
+2026-12-07T00:04:05.4532288Z Manager reconnected to game 976174
+2026-12-07T00:04:05.4532870Z 
+2026-12-07T00:04:05.4574302Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4577137Z [22m[39mA user connected: socketId: V2iaVlhFlom7e30PAAAN, clientId: 5d0acc3c-86d6-4472-8fde-b40c3eb8058b
+2026-12-07T00:04:05.4578106Z 
+2026-12-07T00:04:05.4641101Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4643492Z [22m[39mA user disconnected : MJrhpVYkcUqI9HhjAAAM
+2026-12-07T00:04:05.4644844Z Manager disconnected from game 976174
+2026-12-07T00:04:05.4645966Z Game 01a24dd0-966d-7156-9765-471510b65544 marked as empty. Total empty games: 2
+2026-12-07T00:04:05.4646933Z A user disconnected : V2iaVlhFlom7e30PAAAN
+2026-12-07T00:04:05.4647433Z 
+2026-12-07T00:04:05.4698255Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4701424Z [22m[39mA user connected: socketId: uwwvZ8Xl2jaTTMDIAAAO, clientId: 5d0acc3c-86d6-4472-8fde-b40c3eb8058b
+2026-12-07T00:04:05.4702475Z 
+2026-12-07T00:04:05.4713515Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4716088Z [22m[39mGame 01a24dd0-966d-7156-9765-471510b65544 reactivated. Remaining empty games: 1
+2026-12-07T00:04:05.4717244Z Manager reconnected to game 976174
+2026-12-07T00:04:05.4720274Z 
+2026-12-07T00:04:05.4736665Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4739330Z [22m[39mA user connected: socketId: ZVxZoohQoV6pxbeSAAAP, clientId: 5d0acc3c-86d6-4472-8fde-b40c3eb8058b
+2026-12-07T00:04:05.4740417Z 
+2026-12-07T00:04:05.4786999Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4789477Z [22m[39mA user disconnected : uwwvZ8Xl2jaTTMDIAAAO
+2026-12-07T00:04:05.4815188Z Manager disconnected from game 976174
+2026-12-07T00:04:05.4847016Z Game 01a24dd0-966d-7156-9765-471510b65544 marked as empty. Total empty games: 2
+2026-12-07T00:04:05.4852061Z A user disconnected : ZVxZoohQoV6pxbeSAAAP
+2026-12-07T00:04:05.4875029Z 
+2026-12-07T00:04:05.4888712Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.4890897Z [22m[39mGame 01a24dd0-966d-7156-9765-471510b65544 removed. Total games: 1
+2026-12-07T00:04:05.4892048Z Game 01a24dd0-967d-72a6-9e48-cfe0a12159eb removed. Total games: 0
+2026-12-07T00:04:05.4892740Z 
+2026-12-07T00:04:05.5126459Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.5145791Z [22m[39mNew game created: 134746 subject: Assigned quiz
+2026-12-07T00:04:05.5165420Z Game 01a24dd0-9700-7481-b29a-bce655f8c4fa added. Total games: 1
+2026-12-07T00:04:05.5166606Z Game 01a24dd0-9700-7481-b29a-bce655f8c4fa marked as empty. Total empty games: 1
+2026-12-07T00:04:05.5167351Z 
+2026-12-07T00:04:05.5169437Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.5171302Z [22m[39mNew game created: 193402 subject: Test quizz
+2026-12-07T00:04:05.5172207Z Game 01a24dd0-970a-7747-a2a2-4194aa7ba1b3 added. Total games: 2
+2026-12-07T00:04:05.5173312Z Game 01a24dd0-970a-7747-a2a2-4194aa7ba1b3 marked as empty. Total empty games: 2
+2026-12-07T00:04:05.5174001Z 
+2026-12-07T00:04:05.6251938Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.6260045Z [22m[39mA user connected: socketId: 2GiRVpww1tIocRS0AAAd, clientId: e70872c1-7422-4b23-9b8c-3865efefe281
+2026-12-07T00:04:05.6260980Z 
+2026-12-07T00:04:05.6324875Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.6327319Z [22m[39mGame 01a24dd0-9700-7481-b29a-bce655f8c4fa reactivated. Remaining empty games: 1
+2026-12-07T00:04:05.6328400Z Manager reconnected to game 134746
+2026-12-07T00:04:05.6328921Z 
+2026-12-07T00:04:05.6747449Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.6806519Z [22m[39mA user connected: socketId: iWrrR8V067reQnZYAAAe, clientId: e70872c1-7422-4b23-9b8c-3865efefe281
+2026-12-07T00:04:05.6893957Z 
+2026-12-07T00:04:05.7098780Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.7105375Z [22m[39mA user disconnected : 2GiRVpww1tIocRS0AAAd
+2026-12-07T00:04:05.7129133Z Manager disconnected from game 134746
+2026-12-07T00:04:05.7130588Z Game 01a24dd0-9700-7481-b29a-bce655f8c4fa marked as empty. Total empty games: 2
+2026-12-07T00:04:05.7155236Z A user disconnected : iWrrR8V067reQnZYAAAe
+2026-12-07T00:04:05.7162659Z 
+2026-12-07T00:04:05.7205109Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.7207603Z [22m[39mA user connected: socketId: -92qlOZCuOa5u42kAAAf, clientId: e70872c1-7422-4b23-9b8c-3865efefe281
+2026-12-07T00:04:05.7208581Z 
+2026-12-07T00:04:05.7256906Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.7279148Z [22m[39mGame 01a24dd0-9700-7481-b29a-bce655f8c4fa reactivated. Remaining empty games: 1
+2026-12-07T00:04:05.7305272Z Manager reconnected to game 134746
+2026-12-07T00:04:05.7334039Z 
+2026-12-07T00:04:05.7356583Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.7366172Z [22m[39mA user connected: socketId: nlbt282QEFMNGJNyAAAg, clientId: e70872c1-7422-4b23-9b8c-3865efefe281
+2026-12-07T00:04:05.7367046Z 
+2026-12-07T00:04:05.7399584Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.7401431Z [22m[39mA user disconnected : -92qlOZCuOa5u42kAAAf
+2026-12-07T00:04:05.7402122Z Manager disconnected from game 134746
+2026-12-07T00:04:05.7403044Z Game 01a24dd0-9700-7481-b29a-bce655f8c4fa marked as empty. Total empty games: 2
+2026-12-07T00:04:05.7403901Z A user disconnected : nlbt282QEFMNGJNyAAAg
+2026-12-07T00:04:05.7404553Z 
+2026-12-07T00:04:05.7584619Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+2026-12-07T00:04:05.7589720Z [22m[39mGame 01a24dd0-9700-7481-b29a-bce655f8c4fa removed. Total games: 1
+2026-12-07T00:04:05.7591504Z Game 01a24dd0-970a-7747-a2a2-4194aa7ba1b3 removed. Total games: 0
+2026-12-07T00:04:05.7592605Z 
+2026-12-07T00:04:05.7785579Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+2026-12-07T00:04:05.7799992Z [22m[39mNew game created: 475388 subject: Assigned quiz
+2026-12-07T00:04:05.7824097Z Game 01a24dd0-980d-7402-8c2c-5b5015b49351 added. Total games: 1
+2026-12-07T00:04:05.7825431Z Game 01a24dd0-980d-7402-8c2c-5b5015b49351 marked as empty. Total empty games: 1
+2026-12-07T00:04:05.7829236Z 
+2026-12-07T00:04:05.7834549Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+2026-12-07T00:04:05.7836599Z [22m[39mA user connected: socketId: XVKDOm-sAoeBirwZAAAi, clientId: b1cffc45-c0e2-4866-9e22-7e927c2059a3
+2026-12-07T00:04:05.7837286Z 
+2026-12-07T00:04:05.7914157Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+2026-12-07T00:04:05.7943617Z [22m[39mA user disconnected : XVKDOm-sAoeBirwZAAAi
+2026-12-07T00:04:05.7966232Z 
+2026-12-07T00:04:05.7967941Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+2026-12-07T00:04:05.7971577Z [22m[39mGame 01a24dd0-980d-7402-8c2c-5b5015b49351 removed. Total games: 0
+2026-12-07T00:04:05.7972084Z 
+2026-12-07T00:04:05.9601492Z [90mstdout[2m | packages/socket/src/api/managed-clients.test.ts
+2026-12-07T00:04:05.9602886Z [22m[39mGame cleanup task stopped
+2026-12-07T00:04:05.9603533Z 
+2026-12-07T00:04:05.9614038Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/managed-clients.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 5206[2mms[22m[39m
+2026-12-07T00:04:05.9616070Z    [32m✓[39m managed-client HTTP/native boundaries [2m(15)[22m
+2026-12-07T00:04:05.9617849Z      [33m[2m✓[22m[39m runs read-only owner inspection through the enabled production entry without starting MCP[33m 2548[2mms[22m[39m
+2026-12-07T00:04:05.9621659Z      [33m[2m✓[22m[39m uses the same validated owner service for operator create/recovery without accepting a foreign quiz[33m 1254[2mms[22m[39m
+2026-12-07T00:04:06.8180285Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mkeeps owner previews separate and fails closed for missing rooms and managed-client sessions
+2026-12-07T00:04:06.8182993Z [22m[39mNew game created: 718144 subject: Test quizz
+2026-12-07T00:04:06.8184065Z Game 01a24dd0-9bf5-77be-a77d-ab9679f85cef added. Total games: 1
+2026-12-07T00:04:06.8185467Z Game 01a24dd0-9bf5-77be-a77d-ab9679f85cef marked as empty. Total empty games: 1
+2026-12-07T00:04:06.8186264Z 
+2026-12-07T00:04:06.8304582Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mkeeps owner previews separate and fails closed for missing rooms and managed-client sessions
+2026-12-07T00:04:06.8310645Z [22m[39mGame 01a24dd0-9bf5-77be-a77d-ab9679f85cef removed. Total games: 0
+2026-12-07T00:04:06.8311442Z 
+2026-12-07T00:04:06.9471501Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mprevents render-ticket replay as a package-wide media preview while keeping manager preview intact
+2026-12-07T00:04:06.9485984Z [22m[39mNew game created: 305840 subject: Test quizz
+2026-12-07T00:04:06.9487047Z Game 01a24dd0-9c77-716d-9e6a-7a2bab2daafa added. Total games: 1
+2026-12-07T00:04:06.9488384Z Game 01a24dd0-9c77-716d-9e6a-7a2bab2daafa marked as empty. Total empty games: 1
+2026-12-07T00:04:06.9489370Z 
+2026-12-07T00:04:07.0116292Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mprevents render-ticket replay as a package-wide media preview while keeping manager preview intact
+2026-12-07T00:04:07.0118810Z [22m[39mGame 01a24dd0-9c77-716d-9e6a-7a2bab2daafa removed. Total games: 0
+2026-12-07T00:04:07.0119666Z 
+2026-12-07T00:04:07.1157767Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mchecks an invitation without issuing media authority, then grants media after a successful join
+2026-12-07T00:04:07.1188091Z [22m[39mNew game created: 897272 subject: Test quizz
+2026-12-07T00:04:07.1246922Z Game 01a24dd0-9d23-75e7-bad8-1bf92aa6ef9d added. Total games: 1
+2026-12-07T00:04:07.1271839Z Game 01a24dd0-9d23-75e7-bad8-1bf92aa6ef9d marked as empty. Total empty games: 1
+2026-12-07T00:04:07.1305293Z 
+2026-12-07T00:04:07.1337368Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mchecks an invitation without issuing media authority, then grants media after a successful join
+2026-12-07T00:04:07.1339790Z [22m[39mGame 01a24dd0-9d23-75e7-bad8-1bf92aa6ef9d removed. Total games: 0
+2026-12-07T00:04:07.1364715Z 
+2026-12-07T00:04:07.2421665Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+2026-12-07T00:04:07.2424828Z [22m[39mNew game created: 464584 subject: Test quizz
+2026-12-07T00:04:07.2425624Z Game 01a24dd0-9da2-773b-b8fc-fa2370911af5 added. Total games: 1
+2026-12-07T00:04:07.2426587Z Game 01a24dd0-9da2-773b-b8fc-fa2370911af5 marked as empty. Total empty games: 1
+2026-12-07T00:04:07.2427135Z 
+2026-12-07T00:04:07.2880782Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+2026-12-07T00:04:07.2907788Z [22m[39mA user connected: socketId: DHsqkS4Lj5Negd8IAAAA, clientId: eb3f41d7-d778-441e-8829-ea6ad7dd526a
+2026-12-07T00:04:07.2944831Z 
+2026-12-07T00:04:07.2968581Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+2026-12-07T00:04:07.2971868Z [22m[39mA user disconnected : DHsqkS4Lj5Negd8IAAAA
+2026-12-07T00:04:07.2972917Z 
+2026-12-07T00:04:07.3044950Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+2026-12-07T00:04:07.3065773Z [22m[39mGame 01a24dd0-9da2-773b-b8fc-fa2370911af5 removed. Total games: 0
+2026-12-07T00:04:07.3094930Z 
+2026-12-07T00:04:07.3668357Z [90mstdout[2m | packages/socket/src/services/quiz-creation-reservation.test.ts[2m > [22m[2mC1 actual native creation composition[2m > [22m[2muses real manager JWT/session middleware in two tenants and discovers the dedicated roots after a flag change
+2026-12-07T00:04:07.3716095Z [22m[39mGame cleanup task started
+2026-12-07T00:04:07.3766084Z 
+2026-12-07T00:04:07.4700897Z [90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts
+2026-12-07T00:04:07.4708191Z [22m[39mGame cleanup task stopped
+2026-12-07T00:04:07.4708774Z 
+2026-12-07T00:04:07.4744229Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/package-runtime-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1109[2mms[22m[39m
+2026-12-07T00:04:13.5103986Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-security.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4658[2mms[22m[39m
+2026-12-07T00:04:13.5107299Z    [32m✓[39m mailbox recovery and one-time authorization [2m(7)[22m
+2026-12-07T00:04:13.5115383Z      [33m[2m✓[22m[39m recovers an email squatted by an unverified registration without exposing or retaining its password[33m 1121[2mms[22m[39m
+2026-12-07T00:04:13.5118410Z      [33m[2m✓[22m[39m invalidates browser, retained connection and managed sessions without deleting client credentials or game assignments[33m 530[2mms[22m[39m
+2026-12-07T00:04:13.5121129Z      [33m[2m✓[22m[39m lets only one concurrent reset consume an issuance[33m 523[2mms[22m[39m
+2026-12-07T00:04:13.5123086Z      [33m[2m✓[22m[39m does not replace the password or destroy a newer code when an old reset finishes hashing[33m 613[2mms[22m[39m
+2026-12-07T00:04:13.5126028Z      [33m[2m✓[22m[39m rolls back code consumption and password changes if session revocation cannot commit[33m 606[2mms[22m[39m
+2026-12-07T00:04:13.5175015Z    [32m✓[39m concurrent account credentials [2m(4)[22m
+2026-12-07T00:04:13.5176730Z      [33m[2m✓[22m[39m retains one account and its original winning credential under simultaneous registration[33m 346[2mms[22m[39m
+2026-12-07T00:04:13.5179533Z      [33m[2m✓[22m[39m rejects verification when the account is disabled while scrypt is pending[33m 309[2mms[22m[39m
+2026-12-07T00:04:15.3897594Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/roster-import-security.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 471[2mms[22m[39m
+2026-12-07T00:04:15.7606408Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-privacy.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+2026-12-07T00:04:17.7355998Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/api.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 633[2mms[22m[39m
+2026-12-07T00:04:17.7431735Z    [32m✓[39m auth [2m(5)[22m
+2026-12-07T00:04:17.7432970Z      [33m[2m✓[22m[39m blocks the manager login until a password is configured[33m 440[2mms[22m[39m
+2026-12-07T00:04:19.2328919Z [90mstderr[2m | packages/socket/src/services/config.test.ts[2m > [22m[2mresults storage[2m > [22m[2mreturns failure without replacing the previous result if an atomic rename fails
+2026-12-07T00:04:19.2346110Z [22m[39mFailed to save result: Error: synthetic failure
+2026-12-07T00:04:19.2347616Z     at Object.<anonymous> [90m(/home/runner/work/Razzia/Razzia/[39mpackages/socket/src/services/config.test.ts:327:13[90m)[39m
+2026-12-07T00:04:19.2350490Z     at Object.renameSync [90m(file:///home/runner/work/Razzia/Razzia/[39mnode_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/spy.DgMTfhrK.js:323:40[90m)[39m
+2026-12-07T00:04:19.2353186Z     at saveResult [90m(/home/runner/work/Razzia/Razzia/[39mpackages/socket/src/services/config.ts:312:8[90m)[39m
+2026-12-07T00:04:19.2354725Z     at [90m/home/runner/work/Razzia/Razzia/[39mpackages/socket/src/services/config.test.ts:330:14
+2026-12-07T00:04:19.2356757Z     at [90mfile:///home/runner/work/Razzia/Razzia/[39mnode_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:1628:35
+2026-12-07T00:04:19.2359543Z     at [90mfile:///home/runner/work/Razzia/Razzia/[39mnode_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:2783:26
+2026-12-07T00:04:19.2362697Z     at [90mfile:///home/runner/work/Razzia/Razzia/[39mnode_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3321:20
+2026-12-07T00:04:19.2364301Z     at new Promise (<anonymous>)
+2026-12-07T00:04:19.2366721Z     at runWithCancel [90m(file:///home/runner/work/Razzia/Razzia/[39mnode_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3316:10[90m)[39m
+2026-12-07T00:04:19.2370215Z     at [90mfile:///home/runner/work/Razzia/Razzia/[39mnode_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3301:20
+2026-12-07T00:04:19.2371629Z 
+2026-12-07T00:04:19.2456252Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/config.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 250[2mms[22m[39m
+2026-12-07T00:04:21.5319578Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/theme-routes.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 16100[2mms[22m[39m
+2026-12-07T00:04:21.5323792Z    [33m[2m✓[22m[39m enforces verified HTTP auth, tenant-private upload, independent review, signed persistence and private media[33m 15657[2mms[22m[39m
+2026-12-07T00:04:23.0132402Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/billing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+2026-12-07T00:04:24.6956780Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/sound-packs.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 633[2mms[22m[39m
+2026-12-07T00:04:26.3220272Z [90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2mserves only room-referenced private images and music from the canonical content owner
+2026-12-07T00:04:26.3246464Z [22m[39mNew game created: 209968 subject: Package managed-resources game 1
+2026-12-07T00:04:26.3249378Z Game 01a24dd0-e82f-7471-97e6-7e0f3d2232f3 added. Total games: 1
+2026-12-07T00:04:26.3250661Z Game 01a24dd0-e82f-7471-97e6-7e0f3d2232f3 marked as empty. Total empty games: 1
+2026-12-07T00:04:26.3251216Z 
+2026-12-07T00:04:26.4311988Z [90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2mserves only room-referenced private images and music from the canonical content owner
+2026-12-07T00:04:26.4314944Z [22m[39mGame 01a24dd0-e82f-7471-97e6-7e0f3d2232f3 removed. Total games: 0
+2026-12-07T00:04:26.4315805Z 
+2026-12-07T00:04:26.5720335Z [90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2missues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode
+2026-12-07T00:04:26.5737186Z [22m[39mNew game created: 135044 subject: Package managed-resources game 1
+2026-12-07T00:04:26.5741945Z Game 01a24dd0-e932-73de-b757-b2e2fc7c81d6 added. Total games: 1
+2026-12-07T00:04:26.5743266Z Game 01a24dd0-e932-73de-b757-b2e2fc7c81d6 marked as empty. Total empty games: 1
+2026-12-07T00:04:26.5743988Z 
+2026-12-07T00:04:26.6083783Z [90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2missues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode
+2026-12-07T00:04:26.6086284Z [22m[39mNew game created: 450012 subject: Package managed-resources game 2
+2026-12-07T00:04:26.6087462Z Game 01a24dd0-e956-76e0-adf6-97eb57cdd222 added. Total games: 2
+2026-12-07T00:04:26.6088821Z Game 01a24dd0-e956-76e0-adf6-97eb57cdd222 marked as empty. Total empty games: 2
+2026-12-07T00:04:26.6089421Z 
+2026-12-07T00:04:26.6220376Z [90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2missues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode
+2026-12-07T00:04:26.6222348Z [22m[39mGame 01a24dd0-e932-73de-b757-b2e2fc7c81d6 removed. Total games: 1
+2026-12-07T00:04:26.6223243Z Game 01a24dd0-e956-76e0-adf6-97eb57cdd222 removed. Total games: 0
+2026-12-07T00:04:26.6223707Z 
+2026-12-07T00:04:26.6227747Z [90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts
+2026-12-07T00:04:26.6228628Z [22m[39mGame cleanup task stopped
+2026-12-07T00:04:26.6228944Z 
+2026-12-07T00:04:26.6241738Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/managed-client-resources.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 760[2mms[22m[39m
+2026-12-07T00:04:26.6249337Z    [33m[2m✓[22m[39m uses the source game's latest saved roster for future managed-client rooms[33m 316[2mms[22m[39m
+2026-12-07T00:04:27.7050718Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/creating-worlds-repair.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+2026-12-07T00:04:28.1217158Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity/activity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+2026-12-07T00:04:30.5603337Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/social-login-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 2240[2mms[22m[39m
+2026-12-07T00:04:30.5610612Z    [32m✓[39m social identity ownership [2m(8)[22m
+2026-12-07T00:04:30.5619859Z      [33m[2m✓[22m[39m blocks stale external Google email provisioning until Tadazz verifies ownership and the password proves the link[33m 412[2mms[22m[39m
+2026-12-07T00:04:30.5622246Z      [33m[2m✓[22m[39m never merges existing accounts by email; wrong passwords cannot attach identity[33m 390[2mms[22m[39m
+2026-12-07T00:04:30.5623487Z      [33m[2m✓[22m[39m requires a verified email for a new identity and stops after five link password attempts[33m 1086[2mms[22m[39m
+2026-12-07T00:04:42.8126971Z [90mstdout[2m | packages/socket/src/handlers/end-answer-timer.test.ts[2m > [22m[2mauthorizes End Timer over real Socket.IO and delivers one reveal before a tick
+2026-12-07T00:04:42.8129428Z [22m[39m{"proof":"real authoritative Socket.IO End Timer","deliveryMs":4.961758999999802,"tickMs":1000,"resultTransitions":1,"epoch":1,"acceptedAnswers":1}
+2026-12-07T00:04:42.8130412Z 
+2026-12-07T00:04:42.8240231Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/handlers/end-answer-timer.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 11147[2mms[22m[39m
+2026-12-07T00:04:42.8242142Z    [33m[2m✓[22m[39m authorizes End Timer over real Socket.IO and delivers one reveal before a tick[33m 11135[2mms[22m[39m
+2026-12-07T00:04:43.1477396Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/social-identity.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+2026-12-07T00:04:44.2845145Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/social-auth.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+2026-12-07T00:04:44.9955917Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/quiz-creation-reservation.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 37790[2mms[22m[39m
+2026-12-07T00:04:44.9957574Z    [32m✓[39m C1 actual native creation composition [2m(11)[22m
+2026-12-07T00:04:44.9959191Z      [33m[2m✓[22m[39m uses real manager JWT/session middleware in two tenants and discovers the dedicated roots after a flag change[33m 6663[2mms[22m[39m
+2026-12-07T00:04:44.9961032Z      [33m[2m✓[22m[39m survives actual native before-public SIGKILL and two fresh startup replays[33m 7096[2mms[22m[39m
+2026-12-07T00:04:44.9962672Z      [33m[2m✓[22m[39m survives actual native after-sidecar SIGKILL and two fresh startup replays[33m 5366[2mms[22m[39m
+2026-12-07T00:04:44.9964574Z      [33m[2m✓[22m[39m survives actual native before-id-return SIGKILL and two fresh startup replays[33m 5332[2mms[22m[39m
+2026-12-07T00:04:44.9966349Z      [33m[2m✓[22m[39m survives actual native committed-visible SIGKILL and two fresh startup replays[33m 4200[2mms[22m[39m
+2026-12-07T00:04:44.9968179Z      [33m[2m✓[22m[39m survives actual native private-cleanup SIGKILL and two fresh startup replays[33m 4243[2mms[22m[39m
+2026-12-07T00:04:44.9969299Z      [33m[2m✓[22m[39m survives actual native before-slot-removal SIGKILL and two fresh startup replays[33m 4695[2mms[22m[39m
+2026-12-07T00:04:45.3945422Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-reconcile.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+2026-12-07T00:04:46.3159022Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/downstream-game.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+2026-12-07T00:04:46.4297036Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/accounts-isolation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1010[2mms[22m[39m
+2026-12-07T00:04:46.4298833Z    [32m✓[39m Tadazz HTTP tenant separation [2m(5)[22m
+2026-12-07T00:04:46.4300786Z      [33m[2m✓[22m[39m rejects legacy password and unverified account, then verifies both new accounts[33m 972[2mms[22m[39m
+2026-12-07T00:04:47.1288785Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-billing.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 152[2mms[22m[39m
+2026-12-07T00:04:47.3114972Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/question-sequencing.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+2026-12-07T00:04:47.7181526Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/managed-clients.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 211[2mms[22m[39m
+2026-12-07T00:04:50.7961654Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/tql-commercial-licence.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2189[2mms[22m[39m
+2026-12-07T00:04:50.7963733Z    [32m✓[39m TQL independent commercial licence acceptance (real HTTP and Socket.IO; simulated PSTN) [2m(6)[22m
+2026-12-07T00:04:50.7965987Z      [33m[2m✓[22m[39m TQL-03-NATIVE-20: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 502[2mms[22m[39m
+2026-12-07T00:04:50.7967801Z      [33m[2m✓[22m[39m TQL-03-NATIVE-50: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 428[2mms[22m[39m
+2026-12-07T00:04:50.7969475Z      [33m[2m✓[22m[39m TQL-03-NATIVE-100: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 487[2mms[22m[39m
+2026-12-07T00:04:50.7970732Z      [33m[2m✓[22m[39m TQL-03-NATIVE-250: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 707[2mms[22m[39m
+2026-12-07T00:04:51.7421403Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-phone.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+2026-12-07T00:04:52.6051302Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/guest-admission.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+2026-12-07T00:04:52.9044906Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity-browser.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+2026-12-07T00:04:53.2110356Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/contact.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 176[2mms[22m[39m
+2026-12-07T00:04:54.1611031Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/guest-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+2026-12-07T00:04:54.5843262Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/pilot-dial-target.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-07T00:04:55.7743778Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/games-create-idempotency.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 296[2mms[22m[39m
+2026-12-07T00:04:56.6255358Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/player-answer-scope.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+2026-12-07T00:04:56.9722716Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 36398[2mms[22m[39m
+2026-12-07T00:04:56.9723712Z    [32m✓[39m TQL-11 real observers for coalesced answer presence [2m(3)[22m
+2026-12-07T00:04:56.9725109Z      [33m[2m✓[22m[39m publishes membership counts only on membership changes while answer ACKs and progress stay immediate[33m 10077[2mms[22m[39m
+2026-12-07T00:04:56.9726873Z      [33m[2m✓[22m[39m delivers the latest answer state once and never replays an earlier phase after completion[33m 16188[2mms[22m[39m
+2026-12-07T00:04:56.9728586Z      [33m[2m✓[22m[39m cancels an outstanding answer presence notification when the real room is disposed[33m 10029[2mms[22m[39m
+2026-12-07T00:04:57.3994046Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 205[2mms[22m[39m
+2026-12-07T00:04:58.2582858Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/scoring/score-ledger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-12-07T00:04:58.3289549Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/owner-password-admission.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 816[2mms[22m[39m
+2026-12-07T00:04:58.3297859Z    [32m✓[39m owner password overload responses [2m(3)[22m
+2026-12-07T00:04:58.3299785Z      [33m[2m✓[22m[39m returns the same retryable overload for existing/unknown logins and every password route[33m 391[2mms[22m[39m
+2026-12-07T00:04:59.4907670Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-db-startup-locks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 231[2mms[22m[39m
+2026-12-07T00:05:00.0733473Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity/activity-stream-security.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 12675[2mms[22m[39m
+2026-12-07T00:05:00.0756064Z    [32m✓[39m live activity authorization and replay across real account sessions [2m(9)[22m
+2026-12-07T00:05:00.0758126Z      [33m[2m✓[22m[39m tails newly persisted events beyond the opening timestamp when no upper bound is supplied[33m 2091[2mms[22m[39m
+2026-12-07T00:05:00.0760036Z      [33m[2m✓[22m[39m closes an established stream before another event after logout[33m 2030[2mms[22m[39m
+2026-12-07T00:05:00.0761869Z      [33m[2m✓[22m[39m closes an established stream before another event after account-disabled[33m 2030[2mms[22m[39m
+2026-12-07T00:05:00.0763701Z      [33m[2m✓[22m[39m closes an established stream before another event after admin-removed[33m 2029[2mms[22m[39m
+2026-12-07T00:05:00.0765737Z      [33m[2m✓[22m[39m closes an established stream before another event after scope-changed[33m 2029[2mms[22m[39m
+2026-12-07T00:05:00.0767625Z      [33m[2m✓[22m[39m closes an established stream before another event after feature-disabled[33m 2061[2mms[22m[39m
+2026-12-07T00:05:00.0769713Z      [33m[2m✓[22m[39m reconnects at a durable cursor across store restart without replaying another tenant or prior records[33m 321[2mms[22m[39m
+2026-12-07T00:05:00.1190813Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store-batch-recovery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+2026-12-07T00:05:00.3333509Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-directory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+2026-12-07T00:05:00.5347085Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-auth.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1227[2mms[22m[39m
+2026-12-07T00:05:00.5395621Z    [32m✓[39m Tadazz account ownership and authentication [2m(4)[22m
+2026-12-07T00:05:00.5425959Z      [33m[2m✓[22m[39m creates distinct verified accounts, never grants access to unverified users[33m 742[2mms[22m[39m
+2026-12-07T00:05:00.5435733Z      [33m[2m✓[22m[39m reset with code invalidates previous sessions and changes password[33m 466[2mms[22m[39m
+2026-12-07T00:05:01.2977106Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime-health.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 596[2mms[22m[39m
+2026-12-07T00:05:01.3021738Z    [32m✓[39m TQL-15 independent failure and recovery signals [2m(3)[22m
+2026-12-07T00:05:01.3024593Z      [33m[2m✓[22m[39m reports retention failure even when no producer event was lost, and clears only after successful retention[33m 430[2mms[22m[39m
+2026-12-07T00:05:01.4947084Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/auth-admission-security.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 243[2mms[22m[39m
+2026-12-07T00:05:01.6918127Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/platform-opening.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 48[2mms[22m[39m
+2026-12-07T00:05:02.2322934Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/result-playback.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+2026-12-07T00:05:02.4481942Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/password-work.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+2026-12-07T00:05:02.5325837Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/billing-public.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+2026-12-07T00:05:02.7147438Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/scoring/round.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-12-07T00:05:02.9051616Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-transport.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+2026-12-07T00:05:03.0915996Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/demo-catalog.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 145[2mms[22m[39m
+2026-12-07T00:05:03.1634005Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity-release.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+2026-12-07T00:05:03.3067124Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/managed-client-rate-limit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-12-07T00:05:03.8477071Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/join-policy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-12-07T00:05:04.0289884Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/billing-provider-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+2026-12-07T00:05:04.3634884Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/auth.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+2026-12-07T00:05:04.5325919Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/scoring/scoring.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-12-07T00:05:04.5578167Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/utils/utils.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-12-07T00:05:04.7211318Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-geoip.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+2026-12-07T00:05:05.1116386Z [90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts[2m > [22m[2mallocates distinct codes for real consecutively launched rooms even at the same random index
+2026-12-07T00:05:05.1147983Z [22m[39mNew game created: 000000 subject: Test quizz
+2026-12-07T00:05:05.1205808Z Game 01a24dd1-7fc8-7012-90bc-8fa761e22761 added. Total games: 1
+2026-12-07T00:05:05.1219822Z Game 01a24dd1-7fc8-7012-90bc-8fa761e22761 marked as empty. Total empty games: 1
+2026-12-07T00:05:05.1232930Z New game created: 000001 subject: Test quizz
+2026-12-07T00:05:05.1233811Z Game 01a24dd1-7fd3-71cb-98ba-06a739aaa5ab added. Total games: 2
+2026-12-07T00:05:05.1235040Z Game 01a24dd1-7fd3-71cb-98ba-06a739aaa5ab marked as empty. Total empty games: 2
+2026-12-07T00:05:05.1235710Z 
+2026-12-07T00:05:05.1237441Z [90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts[2m > [22m[2mallocates distinct codes for real consecutively launched rooms even at the same random index
+2026-12-07T00:05:05.1239202Z [22m[39mGame 01a24dd1-7fc8-7012-90bc-8fa761e22761 removed. Total games: 1
+2026-12-07T00:05:05.1240322Z Game 01a24dd1-7fd3-71cb-98ba-06a739aaa5ab removed. Total games: 0
+2026-12-07T00:05:05.1240968Z 
+2026-12-07T00:05:05.1241751Z [90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts
+2026-12-07T00:05:05.1242644Z [22m[39mGame cleanup task stopped
+2026-12-07T00:05:05.1243068Z 
+2026-12-07T00:05:05.1244260Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/utils/invite-code.security.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+2026-12-07T00:05:05.3046899Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/pilot-target.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-07T00:05:05.9466949Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/pilot-auth-security.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+2026-12-07T00:05:05.9864819Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/media.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+2026-12-07T00:05:06.5097318Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/cooldown-timer.pause.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+2026-12-07T00:05:06.7153857Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/registry.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2026-12-07T00:05:07.2257360Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/theme-vote-completion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+2026-12-07T00:05:07.2387612Z  [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/billing-migration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2026-12-07T00:05:08.0257647Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+2026-12-07T00:05:08.5913642Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-element-model.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+2026-12-07T00:05:09.1274087Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/mood-preset-model.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+2026-12-07T00:05:09.4563001Z (node:4448) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+2026-12-07T00:05:09.4564267Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T00:05:09.7070861Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/host-command-channel.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+2026-12-07T00:05:09.8761349Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/player-answer-channel.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+2026-12-07T00:05:10.9332858Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/phase-a-flow.browser.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3033[2mms[22m[39m
+2026-12-07T00:05:11.3623643Z (node:4516) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+2026-12-07T00:05:11.3660283Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T00:05:11.5151184Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/simple-studio-model.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+2026-12-07T00:05:11.5800901Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/extensions-ui.test.ts [2m([22m[2m48 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+2026-12-07T00:05:11.6422646Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/game-controls.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-12-07T00:05:11.8256740Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/lib/managed-client-session.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+2026-12-07T00:05:12.0818745Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-help-model.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+2026-12-07T00:05:12.1667886Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/mood-preset-background.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+2026-12-07T00:05:12.3249458Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/player-answer-transport.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+2026-12-07T00:05:12.6132239Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+2026-12-07T00:05:12.8029029Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-scene-preview-model.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-07T00:05:13.0812470Z (node:4610) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+2026-12-07T00:05:13.0815215Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T00:05:13.1067260Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/sound-pack-editor-model.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-12-07T00:05:13.2800330Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/tadazz-show/lobby-directory.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-12-07T00:05:13.4487252Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-leaderboard-settings.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+2026-12-07T00:05:13.6647920Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/manager/billing/open-checkout.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-12-07T00:05:13.8099570Z (node:4661) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+2026-12-07T00:05:13.8115516Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T00:05:13.9148847Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/host-presentation-controller.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-07T00:05:13.9550309Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/p1-timer-entrance.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+2026-12-07T00:05:13.9664243Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+2026-12-07T00:05:14.1262284Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/lib/session.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+2026-12-07T00:05:14.1367085Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/questions/questions.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-07T00:05:14.1385611Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/manager/billing/host-checkout-continuation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-07T00:05:14.3018822Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/tadazz-show/result-playback-clock.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-07T00:05:14.4890024Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/utils/player-presentation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-07T00:05:14.6767916Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/ranks.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+2026-12-07T00:05:14.8064676Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/roster-error-text.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+2026-12-07T00:05:14.8586413Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-theme-thumbnail-model.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+2026-12-07T00:05:14.9127206Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/GameSettingsModal/lobby-pin-settings.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+2026-12-07T00:05:14.9856809Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/language-direction.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-07T00:05:15.0698377Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/tadazz-show/cooldown-sync.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-12-07T00:05:15.3305760Z  [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/roster-phone-owner.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+2026-12-07T00:05:15.3365065Z 
+2026-12-07T00:05:15.3371196Z [2m Test Files [22m [1m[32m114 passed[39m[22m[90m (114)[39m
+2026-12-07T00:05:15.3379863Z [2m      Tests [22m [1m[32m1091 passed[39m[22m[90m (1091)[39m
+2026-12-07T00:05:15.3380727Z [2m   Start at [22m 00:03:57
+2026-12-07T00:05:15.3385259Z [2m   Duration [22m 78.16s[2m (tests 67%, import 28%, transform 4%)[22m
+2026-12-07T00:05:15.3407220Z 
+2026-12-07T00:05:15.3408315Z [2m    Isolate [22m [33m114 workers spawned[39m[2m · ~127ms startup each (spawn + environment, per file)[22m
+2026-12-07T00:05:15.3410016Z [2m            [22m [2mat least ~4.71s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+2026-12-07T00:05:15.3410952Z 
+2026-12-07T00:05:15.4585671Z Post job cleanup.
+2026-12-07T00:05:15.4589854Z ##[start-action display=Setup Node.js;id=__6a0d95b1-e496-4bf9-9e54-98ff0fb05583.__actions_setup-node]
+2026-12-07T00:05:15.4650012Z Post job cleanup.
+2026-12-07T00:05:15.6081569Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Razzia/Razzia --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T00:05:17.0788483Z Failed to save: Unable to reserve cache with key node-cache-Linux-x64-pnpm-629b774b5beb6297d8ac6eb4c8bc439511178792096225df2c7d53a6cdf54bfd, another job may be creating this cache.
+2026-12-07T00:05:17.0976466Z ##[end-action id=__6a0d95b1-e496-4bf9-9e54-98ff0fb05583.__actions_setup-node;outcome=success;conclusion=success;duration_ms=1638]
+2026-12-07T00:05:17.0980653Z ##[start-action display=Setup pnpm;id=__6a0d95b1-e496-4bf9-9e54-98ff0fb05583.__pnpm_action-setup]
+2026-12-07T00:05:17.1041781Z Post job cleanup.
+2026-12-07T00:05:17.2593987Z Pruning is unnecessary.
+2026-12-07T00:05:17.2725956Z ##[end-action id=__6a0d95b1-e496-4bf9-9e54-98ff0fb05583.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=174]
+2026-12-07T00:05:17.2798415Z Post job cleanup.
+2026-12-07T00:05:17.3772675Z [command]/usr/bin/git version
+2026-12-07T00:05:17.3838728Z git version 2.56.1
+2026-12-07T00:05:17.3905075Z Temporarily overriding HOME='/home/runner/work/_temp/f8dd2fd6-f20a-4a2d-9971-dcc3d4c00813' before making global git config changes
+2026-12-07T00:05:17.3906860Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:05:17.3908190Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:05:17.3965241Z Removing SSH command configuration
+2026-12-07T00:05:17.3966888Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:05:17.4008252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:05:17.4387345Z Removing HTTP extra header
+2026-12-07T00:05:17.4394510Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:05:17.4437057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:05:17.4812100Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:05:17.4819471Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:05:17.4851035Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:05:17.4851919Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:05:17.4852464Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:05:17.4852963Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:05:17.4860968Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:05:17.4889047Z /home/runner/work/_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:05:17.4899305Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3893d051\-4396\-4c96\-b3c3\-b56b102d27d1\.config
+2026-12-07T00:05:17.4940309Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:05:17.4968677Z /home/runner/work/_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:05:17.4977361Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3893d051\-4396\-4c96\-b3c3\-b56b102d27d1\.config
+2026-12-07T00:05:17.5013856Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:05:17.5040267Z /github/runner_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:05:17.5048394Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3893d051\-4396\-4c96\-b3c3\-b56b102d27d1\.config
+2026-12-07T00:05:17.5084109Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:05:17.5109552Z /github/runner_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config
+2026-12-07T00:05:17.5117909Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3893d051\-4396\-4c96\-b3c3\-b56b102d27d1\.config
+2026-12-07T00:05:17.5154774Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:05:17.5478890Z Removing credentials config '/home/runner/work/_temp/git-credentials-3893d051-4396-4c96-b3c3-b56b102d27d1.config'
+2026-12-07T00:05:17.5641315Z Cleaning up orphan processes

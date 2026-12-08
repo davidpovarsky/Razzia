@@ -1,0 +1,83 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history (22.2s)
+  ✘  2 [webkit-ipad] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history (19.3s)
+
+
+  1) [chromium] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByTestId('studio-card-type-select')
+    Expected: "survey"
+    Received: "quiz"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('studio-card-type-select') with timeout 15000ms
+      - waiting for getByTestId('studio-card-type-select')
+        34 × locator resolved to <select aria-label="Screen type" class="studio-card-type-select" data-testid="studio-card-type-select">…</select>
+           - unexpected value "quiz"
+
+
+      83 |     await page.getByTestId("studio-navigation-menu").click()
+      84 |     await page.getByTestId("studio-undo").click()
+    > 85 |     await expect(select).toHaveValue("survey")
+         |                          ^
+      86 |     checkpoints.push({ label: "undo", observedMode: await select.inputValue() })
+      87 |     await page.getByTestId("studio-navigation-menu").click()
+      88 |     await page.getByTestId("studio-redo").click()
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-acceptance.spec.ts:85:26
+
+    Error Context: test-results/product-card-focus-final/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-card-focus-final/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-card-focus-final/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [webkit-ipad] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('studio-card-type-select')
+    Expected: focused
+    Received: inactive
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeFocused" getByTestId('studio-card-type-select') with timeout 15000ms
+      - waiting for getByTestId('studio-card-type-select')
+        32 × locator resolved to <select aria-label="Screen type" class="studio-card-type-select" data-testid="studio-card-type-select">…</select>
+           - unexpected value "inactive"
+
+
+      37 |   await expect(select).toHaveValue("quiz")
+      38 |   await select.focus()
+    > 39 |   await expect(select).toBeFocused()
+         |                        ^
+      40 |   const original = await select.elementHandle()
+      41 |   expect(original).not.toBeNull()
+      42 |   const inspect = () => original!.evaluate(element => {
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-acceptance.spec.ts:39:24
+
+    Error Context: test-results/product-card-focus-final/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-card-focus-final/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-card-focus-final/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 
+    [webkit-ipad] › tests/product-card-focus-acceptance.spec.ts:7:1 › original card mode preserves native focus, authored data and history 

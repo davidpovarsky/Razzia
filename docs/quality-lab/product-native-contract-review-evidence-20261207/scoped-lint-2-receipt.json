@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "node_modules/oxlint/bin/oxlint",
+    "extensions/src/core/show-library/composition-repository.test.ts",
+    "extensions/src/core/show-themes/approved-themes.test.ts",
+    "extensions/src/core/show-themes/show-themes.test.ts",
+    "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts",
+    "extensions/src/core/tzila-show-acceptance.test.ts",
+    "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts"
+  ],
+  "typeAwareExecutable": "/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/oxlint-tsgolint@7.0.2004/node_modules/@oxlint-tsgolint/linux-x64/tsgolint",
+  "exitCode": 1,
+  "at": "2026-12-06T23:49:35.186615+00:00"
+}

@@ -678,8 +678,8 @@ const definitions: Definition[] = [
     audience: ["Schools", "Children"],
     themeId: "school-files",
     themeName: "School Files",
-    accent: "#8bdced",
-    gradient: "linear-gradient(135deg,#102e58,#245a83 60%,#518e9e)",
+    accent: "#c8b3f1",
+    gradient: "linear-gradient(135deg,#1d1730,#583e81 60%,#fb917e)",
     visual: "glyph",
   },
   {
@@ -749,10 +749,14 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
         coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
       } else if (item.themeId === "family-mixup") {
         coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
+      } else if (item.themeId === "school-files") {
+        coverUrl = "/tadazz-show/school-files/poster.png"
       } else if (isApprovedThemeId(item.themeId)) {
         coverUrl = `/tadazz-show/originals/${item.themeId}/${APPROVED_THEME_VERSION}/poster.webp`
       } else if (isOriginalThemeId(item.themeId)) {
         coverUrl = `/tadazz-show/originals/${item.themeId}/poster.png`
+      } else if (item.id === "the-big-12") {
+        coverUrl = "/tadazz-show/gallery/the-big-12-poster.webp"
       } else if (item.id === "great-guessoff") {
         coverUrl = "/tadazz-show/v4/show-stage.webp"
       }
@@ -822,15 +826,22 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
       scene("story-assembly", round, "main", 60000, "auto"),
       scene("story-live", round),
     )
-    if (round === 1) cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+
+    if (round === 1) {
+      cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+    }
   }
   cards.push(scene("grand-finale", 2))
+
   return cards
 }
 
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   const celebration = celebrationGame(metadata.id)
-  if (celebration) return celebrationShow(celebration)
+
+  if (celebration) {
+    return celebrationShow(celebration)
+  }
 
   const questions = structuredClone(rounds[metadata.id])
 
@@ -867,13 +878,17 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
         ? storyBuilderCards(questions)
         : metadata.id === "family-mixup"
           ? makeFamilyMixupCards(metadata, questions)
-          : isOriginalThemeId(metadata.themeId)
+          : isOriginalThemeId(metadata.themeId) &&
+              metadata.themeId !== "school-files"
             ? makeOriginalThemeCards(metadata, questions)
             : [
                 {
                   key: "welcome",
                   kind: "opening",
-                  title: metadata.title,
+                  title:
+                    metadata.id === "classroom"
+                      ? "Class Files"
+                      : metadata.title,
                   ...(metadata.id === "great-guessoff"
                     ? {}
                     : {
@@ -951,6 +966,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
 /** Internal historical samples only, never a public preview or install admission. */
 export function getAuthoredDemo(id: string): PublicDemo | undefined {
   const metadata = authoredDemoCatalogue.find((item) => item.id === id)
+
   return metadata ? { metadata, show: makeShow(metadata) } : undefined
 }
 

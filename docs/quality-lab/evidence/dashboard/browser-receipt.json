@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-07T00:03:42.595Z",
+  "browser": "156.0.8078.4",
+  "type": "REAL_BROWSER_LOCAL_DASHBOARD",
+  "assertions": {
+    "rows": 744,
+    "passFilter": 2,
+    "pstnSearch": 1,
+    "historicalReceipts": 24,
+    "pageErrors": []
+  },
+  "scope": "Dashboard rendering/filtering only; no application or release acceptance"
+}

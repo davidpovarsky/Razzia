@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-12-07T01:52:05.118Z",
+  "browser": "chromium",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "checkpoints": [
+    {
+      "label": "initial-original-reads",
+      "extrasStatus": 200,
+      "baseStatus": 200
+    },
+    {
+      "label": "ArrowDown:survey",
+      "oldIsConnected": true,
+      "originalIsCurrentSelect": true,
+      "originalIsActive": true,
+      "currentValue": "survey",
+      "activeTag": "SELECT"
+    },
+    {
+      "label": "ArrowUp:quiz",
+      "oldIsConnected": true,
+      "originalIsCurrentSelect": true,
+      "originalIsActive": true,
+      "currentValue": "quiz",
+      "activeTag": "SELECT"
+    },
+    {
+      "label": "ArrowDown:survey",
+      "oldIsConnected": true,
+      "originalIsCurrentSelect": true,
+      "originalIsActive": true,
+      "currentValue": "survey",
+      "activeTag": "SELECT"
+    },
+    {
+      "label": "survey-save",
+      "extrasStatus": 200,
+      "baseStatus": 200,
+      "firstPlayMode": "survey",
+      "questions": [
+        {
+          "type": "single",
+          "playMode": "survey",
+          "question": "Preserve the authored second answer",
+          "answers": [
+            "One",
+            "Two"
+          ],
+          "solutions": [
+            1
+          ],
+          "cooldown": 3,
+          "time": 30
+        },
+        {
+          "type": "multi",
+          "question": "Do not change the adjacent question",
+          "answers": [
+            "Alpha",
+            "Beta",
+            "Gamma"
+          ],
+          "solutions": [
+            0,
+            2
+          ],
+          "cooldown": 3,
+          "time": 40
+        }
+      ],
+      "questionIds": [
+        "d6537be2-dbbd-4942-8743-25c5e8c77124",
+        "babf71c5-08eb-4dff-9693-7393d6c06d37"
+      ],
+      "timeline": [
+        {
+          "id": "49af0c29-32b2-47bf-963c-2b5f42781536",
+          "kind": "question",
+          "questionId": "d6537be2-dbbd-4942-8743-25c5e8c77124"
+        },
+        {
+          "id": "257f437f-d031-47f1-89e3-f650f7b4a477",
+          "kind": "question",
+          "questionId": "babf71c5-08eb-4dff-9693-7393d6c06d37"
+        }
+      ]
+    }
+  ],
+  "status": "FAIL",
+  "error": "\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('studio-card-type-select')\nExpected: \u001b[32m\"survey\"\u001b[39m\nReceived: \u001b[31m\"quiz\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByTestId('studio-card-type-select') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-card-type-select')\u001b[22m\n\u001b[2m    34 × locator resolved to <select aria-label=\"Screen type\" class=\"studio-card-type-select\" data-testid=\"studio-card-type-select\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"quiz\"\u001b[22m\n",
+  "finishedAt": "2026-12-07T01:52:26.415Z"
+}

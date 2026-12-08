@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "node_modules/oxlint/bin/oxlint",
+    "--format=json",
+    "packages/e2e/tests/package-question-sequence.spec.ts"
+  ],
+  "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+  "exit": 0,
+  "tsgolintPath": "/mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/oxlint-tsgolint@7.0.2004/node_modules/@oxlint-tsgolint/linux-x64/tsgolint",
+  "tsgolintSha256": "99ee9267df9ea81db27130a8ecdfb67eeaf88a1e0b20d90e02d2ae6574bdc516",
+  "firstAttempt": "Failed before analysis because shared dependency bin was absent from PATH; original output retained."
+}

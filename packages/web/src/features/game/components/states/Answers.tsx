@@ -92,7 +92,8 @@ const Answers = ({
       `${questionStates?.current ?? ""}:${question}`,
     active:
       roleCanSubmit &&
-      (!effectiveExtensionState || effectiveExtensionState.phase === "question"),
+      (!effectiveExtensionState ||
+        effectiveExtensionState.phase === "question"),
     enabled: votingAllowed,
   })
   const canSubmit = votingAllowed && connected && ready && !pending
@@ -331,7 +332,7 @@ const Answers = ({
       <div
         className={clsx(
           "flex flex-col",
-          isUltraCompact
+          isUltraCompact && !currentVisuals
             ? "min-h-max shrink-0"
             : "min-h-0 overflow-y-auto overscroll-contain",
           {

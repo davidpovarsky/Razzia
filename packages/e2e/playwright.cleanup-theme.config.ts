@@ -25,6 +25,7 @@ fs.copyFileSync(
 )
 
 export default defineConfig({
+  globalSetup: "./utils/seed-legacy-manager.ts",
   testDir: "tests",
   testMatch: [
     "cleanup-theme.spec.ts",

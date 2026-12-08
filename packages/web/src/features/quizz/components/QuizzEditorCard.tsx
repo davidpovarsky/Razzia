@@ -1,3 +1,4 @@
+import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { resolveQuestionPlayMode } from "@razzia/extensions/core"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import { QuestionCardActions } from "./studio/QuestionCardActions"
@@ -74,7 +75,9 @@ const QuizzEditorCard = ({
         ),
       )}
     >
-      <button
+      <TadazzButton
+        variant="unstyled"
+        classNameContent="contents"
         type="button"
         data-testid="editor-question-select"
         aria-label={question.question || t("quizz:noQuestionYet")}
@@ -85,7 +88,7 @@ const QuizzEditorCard = ({
         <span className="sr-only">
           {question.question || t("quizz:noQuestionYet")}
         </span>
-      </button>
+      </TadazzButton>
       <div className="pointer-events-none absolute start-2 top-2 flex items-center gap-1">
         <span className="text-muted-foreground text-xs font-semibold">
           {index + 1}

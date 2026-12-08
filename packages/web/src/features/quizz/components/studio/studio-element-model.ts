@@ -312,7 +312,11 @@ export function studioElementStyle(
     ...theme.overrides.elements?.[id],
     ...savedThemeScope(scope, theme).elements?.[id],
   }
-  if (!declaration) return style
+
+  if (!declaration) {
+    return style
+  }
+
   return {
     ...(declaration.defaultEffect ? { effect: declaration.defaultEffect } : {}),
     ...(declaration.defaultEffectDurationMs
@@ -331,6 +335,7 @@ export function studioThemeElement(
   const { extras } = selectedStudioCard(snapshot)
   const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
   const definition = registry.get(theme.id, theme.version)
+
   return (
     policy ?? (definition ? defaultEditableElements(definition) : [])
   ).find((item) => item.id === id && !item.locked)
@@ -363,10 +368,18 @@ export function applyStudioElementStyle(
   const { extras, item } = selectedStudioCard(snapshot)
   const theme = extras.defaults.showTheme ?? createDefaultShowTheme()
   const declaration = studioThemeElement(snapshot, id, registry, policy)
-  if (id.startsWith("theme:") && !declaration) return
+
+  if (id.startsWith("theme:") && !declaration) {
+    return
+  }
+
   const validated =
     patch === null ? null : allowedThemeElementStyle(id, patch, declaration)
-  if (validated && !Object.keys(validated).length) return
+
+  if (validated && !Object.keys(validated).length) {
+    return
+  }
+
   const change = (elements: Record<string, ThemeElementStyle> = {}) => {
     const next = structuredClone(elements)
 
@@ -450,7 +463,10 @@ export function studioElementLabel(
   he = false,
   declaration?: ReturnType<typeof studioThemeElement>,
 ): string {
-  if (declaration) return (he && declaration.label.he) || declaration.label.en
+  if (declaration) {
+    return (he && declaration.label.he) || declaration.label.en
+  }
+
   const names: Record<string, [string, string]> = {
     title: ["כותרת", "Title"],
     subtitle: ["כותרת משנה", "Subtitle"],

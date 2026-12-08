@@ -17,7 +17,8 @@
     "uk": "Birleşik Krallık",
     "showPin": "Oda PIN kodunu göster",
     "invalidPhone": "Geçerli bir telefon numarası girin.",
-    "pinRequired": "Bu ortak telefon numarası üzerinden katılmak için oda PIN kodu gereklidir."
+    "pinRequired": "Bu ortak telefon numarası üzerinden katılmak için oda PIN kodu gereklidir.",
+    "bothPhoneRegions": "İsrail ve Birleşik Krallık"
   },
   "tabs": {
     "leaderboard": "Liderlik Tablosu Kuralı",
@@ -271,7 +272,12 @@
     "restartShortcut": "Geçerli soruyu yeniden başlatır; yanıtlarını ve puanını siler.",
     "commandDisconnected": "Bağlantı kesildi. Oyunu yönetmeden önce yeniden bağlanın.",
     "commandTimeout": "Onay alınamadı. Yeniden denemeden önce oyunun durumunu kontrol edin.",
-    "commandRejected": "Oyun bu işlemi kabul etmedi. Geçerli durumunu kontrol edin."
+    "commandRejected": "Oyun bu işlemi kabul etmedi. Geçerli durumunu kontrol edin.",
+    "jumpToSlide": "Bir slayta atla",
+    "chooseSlide": "Bir slayt seç",
+    "slideNum": "Slayt {{num}}",
+    "jumpToSlideConfirm": "Atlamak, hâlâ açık olan oylamayı sonlandırır. Daha önce kazanılan puanlar korunur.",
+    "jumpToEarlierQuestionConfirm": "Atlamak, hâlâ açık olan oylamayı sonlandırır. Bu soru yeniden açılır ve önceki yanıtları ile puanları silinir. Diğer soruların puanları korunur."
   },
   "reveal": {
     "votes": "{{count}} oy",
@@ -1026,6 +1032,7 @@
       "independentHelp": "Bu ekran temanın arka planını devralmaz. Oyun mantığı ortak kalır."
     },
     "title": "Gösteri teması",
+    "version": "Tema sürümü",
     "classicDescription": "Özgün hareketleri ve varlıklarıyla mevcut Goldy gösterisi.",
     "default": "Tema varsayılanı",
     "inherited": "Gösteriden devralındı",

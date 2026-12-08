@@ -31,9 +31,12 @@ describe("extension command transport contract", () => {
 
   it("retains transport rejection of unknown actions and missing identity", () => {
     expect(
-      wireCommand.safeParse({ ...jump, action: "UNRECOGNIZED_COMMAND" }).success,
+      wireCommand.safeParse({ ...jump, action: "UNRECOGNIZED_COMMAND" })
+        .success,
     ).toBe(false)
-    expect(wireCommand.safeParse({ ...jump, requestId: "" }).success).toBe(false)
+    expect(wireCommand.safeParse({ ...jump, requestId: "" }).success).toBe(
+      false,
+    )
     expect(wireCommand.safeParse({ ...jump, gameId: "" }).success).toBe(false)
   })
 

@@ -1,0 +1,46 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving (26.9s)
+
+
+  1) [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('studio-overlay-reset-center-native-edit-overlay')
+    Expected: 0
+    Received: 1
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('studio-overlay-reset-center-native-edit-overlay') with timeout 15000ms
+      - waiting for getByTestId('studio-overlay-reset-center-native-edit-overlay')
+        34 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      899 |     await expect(
+      900 |       page.getByTestId(`studio-overlay-${id}-native-edit-overlay`),
+    > 901 |     ).toHaveCount(0)
+          |       ^
+      902 |   }
+      903 |   const label = page.getByTestId("studio-overlay-label-native-edit-overlay")
+      904 |   const width = page.getByTestId("studio-overlay-width-native-edit-overlay")
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:901:7
+
+    Error Context: test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/ui-fidelity/ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/ui-fidelity.spec.ts:792:1 › native overlays preserve saved geometry while allowing selection, style edits and saving 

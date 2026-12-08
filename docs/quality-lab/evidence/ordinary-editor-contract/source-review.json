@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "stage": "source-review-before-focused-execution",
+  "observedAt": "2026-12-07T01:18:58.796060+00:00",
+  "baseCommit": "05767166d471227ed00993e3cfde6569fb25a22b",
+  "worktree": "/mnt/development/projects/tadazz-tql-browser-contract-20261207",
+  "owner": "release_evidence",
+  "requirementTask": "1221110857236226",
+  "originalRequirement": "Studio V5 approved advanced-only editor; preserve saved geometry and data, exact field focus, answer deletion and native authoring controls.",
+  "originalCiLog": {
+    "path": "docs/quality-lab/evidence/ci-c22fb9d1/146304798555.log",
+    "bytes": 951556,
+    "sha256": "c3bf7213dc91f5fdb352c13a62accb29d5aea7f856ff0e1e44dc93c40775d0be",
+    "historicalResult": {
+      "passed": 5,
+      "failed": 92,
+      "skipped": 7
+    },
+    "interpretation": "Historical whole-suite result; shared authentication and obsolete navigation/control failures are not 92 independently demonstrated product defects.",
+    "excerptPath": "c22-save-navigation-excerpt.txt",
+    "excerptSourceLines": [775, 798],
+    "excerptSha256": "75cf954c760abb2c22fd33a67a03f804a4f81baf536eb5e3df6395c9ec53125c"
+  },
+  "sourceFiles": [
+    {
+      "path": "packages/e2e/utils/editor.ts",
+      "baselineSha256": "23c16511d07714c71b47b0b6e1d817add0dc56c1053b959f75bd8c5780e3017e",
+      "reviewedSha256": "675d3e6f208706711cf75d176e31bee509f0c613c19c28ed90c4e3ce75132a70",
+      "testTitles": [],
+      "originalTestTitlesIdentical": true
+    },
+    {
+      "path": "packages/e2e/tests/editor.spec.ts",
+      "baselineSha256": "2e453d4ef0e028718aca6870ab8fb59e4467f9404f6ca6cab2a20c9a97278461",
+      "reviewedSha256": "6c260b5f490f841efa567da2541389b5b93491d6574149d438efaf5115df4204",
+      "testTitles": [
+        "saves every question type and setting",
+        "hides the scoring settings in survey mode",
+        "shows validation errors and jumps to the invalid question",
+        "edits then deletes a quizz",
+        "exports and imports a quizz as JSON",
+        "attaches an uploaded image to a question",
+        "keeps the other questions intact when deleting one in the middle",
+        "restores the quiz settings when switching back from survey",
+        "refuses to save a quizz without a title",
+        "keeps the number settings within their limits",
+        "uses original Studio controls for every card kind, keyboard navigation and media"
+      ],
+      "originalTestTitlesIdentical": true
+    },
+    {
+      "path": "packages/e2e/tests/browser-acceptance.spec.ts",
+      "baselineSha256": "1fa26cdaa8ff211706c045b6a7f9b2c4a112cba824cfd443c01fbe8ff31735e0",
+      "reviewedSha256": "33f3c60d916bc64194ca8a356f59b43130a062697837e0679c2005e948e94a3e",
+      "testTitles": [
+        "Scenario 1: QuizzEditorProvider Lifecycle, Enhancements, First-Save Disk Persistence & Stable Asset Association",
+        "Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling",
+        "Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)",
+        "Scenario 4: Live Gameplay - Manager + 2 Web Players + Simulated Phone, Teams, Reveal & Reconnect",
+        "Scenario 5: Backwards Compatibility & 8 Locales Verification",
+        "Scenario 6: Wave 2 Phase A Full Flow - Real Browser Acceptance (Host Controls, Multi-Choice Bar Distribution, Previous/History, Replay Checkpoint, Interlude & Keyboard Navigation)",
+        "Scenario 7 (P0): Phone Roster, XLSX/CSV Import Preview, Full Unmasked Host Phone Numbers, Live Players Modal, and Truthful Bottom Counter"
+      ],
+      "originalTestTitlesIdentical": true
+    }
+  ],
+  "verification": {
+    "prettierWrite": "PASS; existing repository formatter and config parsed all three files",
+    "gitDiffCheck": "PASS",
+    "testIdentities": "11 editor + 7 browser scenarios unchanged",
+    "skipOnlyAndTimeoutDirectives": "unchanged",
+    "typescriptTranspile": "NOT RUN: installed TypeScript 7 package does not expose lib/typescript.js; attempted loader returned ERR_MODULE_NOT_FOUND",
+    "runtimeTests": "NOT RUN at source-review stage; shared resource window reserved for other owners"
+  },
+  "preservedOracles": [
+    "Original test names, counts, suite/test timeouts and skip/only directives",
+    "Actual composite POST/PUT response status and editor-route identity",
+    "Saved JSON content, exact revision conflicts and confirmed force overwrite",
+    "Delayed sidecar disable/readiness and media associations",
+    "Scenario 2 now additionally reloads through real composite GET200 and checks persisted edit/media",
+    "Native keyboard selection and all 11 card-kind options",
+    "Eight original locales with authored site Game settings translations"
+  ],
+  "productionActionsPerformed": false
+}

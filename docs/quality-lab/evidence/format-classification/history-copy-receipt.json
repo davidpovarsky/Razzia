@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-07T00:33:26.445267+00:00",
+  "copies": [
+    {
+      "id": "checkout",
+      "originalPath": "docs/quality-lab/commerce/checkout-recovery/manifest.json",
+      "preservedPath": "docs/quality-lab/evidence/historical-artifact-copies/checkout-manifest.json",
+      "sha256": "9b1943ab81ba8b8d1f6745078db818f1dde7d42453a5a3bb481ff44c4d1b311a",
+      "fromCommit": "b1250e2071c0468b8ca83d5c071a581f9df16511"
+    },
+    {
+      "id": "roster",
+      "originalPath": "docs/quality-lab/commerce/roster-reveal/manifest.json",
+      "preservedPath": "docs/quality-lab/evidence/historical-artifact-copies/roster-manifest.json",
+      "sha256": "ab2c598180e80d82a82481d364fbdbddce87e07b8df37a96a6581833ddb16dd9",
+      "fromCommit": "b1250e2071c0468b8ca83d5c071a581f9df16511"
+    }
+  ]
+}

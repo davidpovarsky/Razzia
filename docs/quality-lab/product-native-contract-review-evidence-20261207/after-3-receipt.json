@@ -1,0 +1,37 @@
+{
+  "source": "92cba655307950d6a13b17a8180dc431d17b446f",
+  "startedAt": "2026-12-06T23:47:39.193946+00:00",
+  "steps": [
+    {
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts"
+      ],
+      "log": "scoped-format-3.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/core/show-themes/family-mixup-privacy-compatibility.test.ts",
+        "--maxWorkers=2"
+      ],
+      "log": "after-3.log",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "log": "typecheck-3.log",
+      "exitCode": 0
+    }
+  ],
+  "finishedAt": "2026-12-06T23:47:59.638804+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "701098f6c3807a31ff3e25005e4176778dfd06bd",
+  "startedAt": "2026-12-07T00:28:50.943014+00:00",
+  "production": false,
+  "fixture": "/tmp/tadazz-ui-fidelity-tql-m0gwsplu",
+  "exit": 0,
+  "status": "PASS",
+  "completedAt": "2026-12-07T00:29:00.217042+00:00",
+  "ownedServersStopped": true
+}

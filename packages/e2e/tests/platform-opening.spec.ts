@@ -1,3 +1,4 @@
+import { getLegacyManagerToken } from "../utils/seed-legacy-manager"
 import { joinGame } from "../utils/player"
 import { CONFIG_PATH } from "../utils/constants"
 import {
@@ -75,11 +76,7 @@ async function openRoom(
     })
   }
 
-  const login = await request.post("/api/auth/manager", {
-    data: { password: "e2e-password" },
-  })
-  expect(login.ok()).toBe(true)
-  const { token } = (await login.json()) as { token: string }
+  const token = await getLegacyManagerToken(request)
   const save = await request.post(
     legacy ? "/api/quizz" : "/api/extensions/quizzes",
     {

@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T11:33:58.882488+00:00",
+  "scope": "Mechanical guarded-statement braces and blank lines only; no application behavior or product acceptance claimed",
+  "source": {
+    "baseCommit": "8a12a17aa5ea0ced17de60dc10c61cede87d3350",
+    "sourceOnlyCommit": "eb7671c9b8c4252511064513b4321826f22d852c",
+    "branch": "quality/tql-backend-style-20261207",
+    "files": 29,
+    "committedBeforeAfterBytesIndependentlyVerified": true,
+    "postCommitTrackedClean": true,
+    "diffSha256": "e863906879c8b4a0c4141bb96cc0affadf1f74bfe6df4fd95c053b55d9042fb3",
+    "diffBytes": 94452,
+    "sourceFiles": [
+      {
+        "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+        "beforeSha256": "11512be92ab89a9b6174b851d92c6107f1b3f65419ac582092ca37ab70e05dc7",
+        "afterSha256": "813e5a717b5c7f88254dde04422047587308057d95cd0e90c4d113cd89450358",
+        "beforeBytes": 57866,
+        "afterBytes": 58274,
+        "guardedStatementBodies": 21,
+        "insertedBlankLines": 48,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/api/account-preview-source.ts",
+        "beforeSha256": "a16b320b137167c531f8deff2278424160d368366b0d8d3a5bdbf08f2102bd73",
+        "afterSha256": "785a44b181a4a55372432027f3c1feda3393007c723fd3728ef97359d981806c",
+        "beforeBytes": 11021,
+        "afterBytes": 11043,
+        "guardedStatementBodies": 2,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/api/routes.ts",
+        "beforeSha256": "04e55414e70c9e464803de752c533b8795b9e39ce682ecd8aab8f9811315fc02",
+        "afterSha256": "36576bd07765730d933d136e65dc39b19a1e2e2f73df852aa5eff5e8c4c97743",
+        "beforeBytes": 26887,
+        "afterBytes": 26931,
+        "guardedStatementBodies": 4,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/billing/checkout.ts",
+        "beforeSha256": "1a9188cb2b694c695f90c607b2b9ef3e0e540e7117776755d6959dd4824b42d4",
+        "afterSha256": "839e9a2240ff6c2d0802834a5b067c46ca305a0e8c559e09fb90d757eeb6cc43",
+        "beforeBytes": 5599,
+        "afterBytes": 5607,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/billing/entitlements.ts",
+        "beforeSha256": "7e5b5b1c839b41e2d13b65ea31921015ba7787c69447a063acf2a9cc57297432",
+        "afterSha256": "fd11e25c833de9c09eee0a54a1ce9360703f56d92c0f7e6955a9a096dabbb4b8",
+        "beforeBytes": 8252,
+        "afterBytes": 8260,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/billing/event-licence.ts",
+        "beforeSha256": "4a1ac458075b3f4c55094d5211626da1d78ad0ec4a116d0cdba34e5490099fa7",
+        "afterSha256": "99149ce6ac168212bb772835c10fbb7b307972026c6fe5c46d20e73be15cc4d7",
+        "beforeBytes": 617,
+        "afterBytes": 627,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/billing/grants.ts",
+        "beforeSha256": "4fc10c61bf72c49c1e34ef92d0e7cac7f541cf57a3c889b1666830a28b21fe0e",
+        "afterSha256": "1021ee1fb611ec65126b0a913d9cd89a6cfb4fed853fd3b6f2788e6ee2ee259a",
+        "beforeBytes": 4823,
+        "afterBytes": 4891,
+        "guardedStatementBodies": 6,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/billing/maintenance.ts",
+        "beforeSha256": "327bf3aa9d8edf34773dbb586071b72801d81096bad33b03b78946ce6a5af46c",
+        "afterSha256": "3b81d3e72065881d352262a21be01e455f794ead6c42e9b19eb8485246a183d1",
+        "beforeBytes": 1540,
+        "afterBytes": 1554,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "extensions/src/server/game/phone-controller.ts",
+        "beforeSha256": "228052ca1d68de2475ff0e7a98e636594464afc6c00f61ee5353763e911e1415",
+        "afterSha256": "69665ba2bdbd1ca64f3520736efab7637adbc84e3930737214c27322641e0778",
+        "beforeBytes": 20089,
+        "afterBytes": 20103,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/common/src/types/activity.ts",
+        "beforeSha256": "d5dd47ca2c6ba68937068d6e915e66f6f3714db20bc8cdb3dcc8653e89dc60b8",
+        "afterSha256": "7831cedc03fc55693858bc09bf6defcb5e4ada72219f11ddd5700f767e904cea",
+        "beforeBytes": 7618,
+        "afterBytes": 7644,
+        "guardedStatementBodies": 0,
+        "insertedBlankLines": 26,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/common/src/validators/activity.ts",
+        "beforeSha256": "dce72b01b521fd9f5fa9ca5f006090cfabba2c7dc61a22a3d115d60be515e534",
+        "afterSha256": "8cc6251750aadc670ca8c4485f78f79d8f18a46e53065851a974ef566d118002",
+        "beforeBytes": 14644,
+        "afterBytes": 14705,
+        "guardedStatementBodies": 6,
+        "insertedBlankLines": 13,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/api/activity-browser.ts",
+        "beforeSha256": "0a8a837d5e8c348033d3d8c4f5b15dfcde000f001559c3209b69df25dab74c1a",
+        "afterSha256": "6feaebee14d7ef81188683cf26776218ef45c56a567a845de9bae751b90d098e",
+        "beforeBytes": 4875,
+        "afterBytes": 5009,
+        "guardedStatementBodies": 12,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/api/activity-release.ts",
+        "beforeSha256": "a4ba49f3e43d0a2e1ff84942c748129075dc670272f06c0bfc482ac87fef71dc",
+        "afterSha256": "1ab0baf11b2e9e0975065d5e0d662c6e6b8cea5681d971232a316af4ad3bcbec",
+        "beforeBytes": 2165,
+        "afterBytes": 2201,
+        "guardedStatementBodies": 4,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/api/activity/index.ts",
+        "beforeSha256": "433e0c4ea258e4d02c92f85e92e82e5747ba2b057c10e341c10300cbe7a501f9",
+        "afterSha256": "b5ef47662b111ea3a44202bda870be3514abf0cc0b6e873c0a4bfd085d222e34",
+        "beforeBytes": 20384,
+        "afterBytes": 21100,
+        "guardedStatementBodies": 57,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/api/extensions/billing-routes.ts",
+        "beforeSha256": "eae95e3b2e709d5ad83742ac588f2ab89d0fb30f4640fb314efb8af9db15da84",
+        "afterSha256": "f05ff6fc7223ea5aca1776a9ef8609299eea54ab2a96faf60322908e4b7ce2e7",
+        "beforeBytes": 8999,
+        "afterBytes": 9015,
+        "guardedStatementBodies": 2,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/api/routes/managed-clients.ts",
+        "beforeSha256": "021000ff74b91eb7c73e11d741177d01d7f80b90b209f58dcee60fb9762539cb",
+        "afterSha256": "f7f7b3a71bdc2ea28b981849b22d7b2fa889b4a586eece43b7f2368b1b922279",
+        "beforeBytes": 9962,
+        "afterBytes": 9970,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/api/routes/social-auth.ts",
+        "beforeSha256": "9bd304a8400cdee6fbab9a7357ccd4bfccfd5233ade628551e4df8a058136c8d",
+        "afterSha256": "925db16d03b2d7b88f1aae5fdb83c1d5047876fb44a55fb43a8d48bd723ac95b",
+        "beforeBytes": 10338,
+        "afterBytes": 10620,
+        "guardedStatementBodies": 22,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/activity-browser-session.ts",
+        "beforeSha256": "1c7808c5308cc076d111fa582ec16e7f2bc90309aab7a42dae6150c1791c8347",
+        "afterSha256": "4b6ed6c97ff14fd7b15f81e23d72f9413d06988bc1cc903aa70722b2b84a1a7f",
+        "beforeBytes": 2118,
+        "afterBytes": 2164,
+        "guardedStatementBodies": 5,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/activity-directory.ts",
+        "beforeSha256": "c3823ebe1fcb1f81ac0d11e6a7538c4ee79e12331a2cbcc1b0e6217babd98c28",
+        "afterSha256": "aab80082fc661c02e91f83676521f7210b71b0e25f82a31c35d8b5fe4641051e",
+        "beforeBytes": 3278,
+        "afterBytes": 3326,
+        "guardedStatementBodies": 5,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/activity-geoip.ts",
+        "beforeSha256": "18677aed144a593eb6c6eefae6e15b3d58a6a478c3ce943303f2a51fea32c2ba",
+        "afterSha256": "e168ac5ce2b8d5c3e1814b4098bf20ca0d83bbf2aea3eb3b8b3b4828e732e60f",
+        "beforeBytes": 4305,
+        "afterBytes": 4421,
+        "guardedStatementBodies": 10,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/activity-instrumentation.ts",
+        "beforeSha256": "460b82ff88c38140fd2d8b37ee33f79eb907d28c1428de2443da6a76590f8ba0",
+        "afterSha256": "4c4113fc59ea763f317ee4222f1fc57d24aeba9ad7c972cc4909d7f33016f8cb",
+        "beforeBytes": 5533,
+        "afterBytes": 5565,
+        "guardedStatementBodies": 3,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/activity-privacy.ts",
+        "beforeSha256": "a7c520ba2c65766efd5409db8f9dec05befde955d3a6f2e42caf63c6ec0a4b98",
+        "afterSha256": "b6a350c3b44dcc34287af5556ba95fe9c29f8141ca081c059a430970aa6600c3",
+        "beforeBytes": 13230,
+        "afterBytes": 13552,
+        "guardedStatementBodies": 31,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/activity-reconcile.ts",
+        "beforeSha256": "1cd9206eb06c112cd271c738a12f85b152f7064e8e11002d7c2eb362dbab229a",
+        "afterSha256": "d7437cf442b08996a0ad05ef54028f3f21e4176059a2005ebaa910215805162e",
+        "beforeBytes": 8878,
+        "afterBytes": 8972,
+        "guardedStatementBodies": 8,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/game/pilot-dial-target.ts",
+        "beforeSha256": "23b414b21921bcad6f4507085bc1caac13cfc747b7e50aa3c82f1b6b4b1dc6d4",
+        "afterSha256": "63938c6c3735ae030f8207f30f181842f8a22bc2298477e2623468a6906574f7",
+        "beforeBytes": 4377,
+        "afterBytes": 4387,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/managed-client-preview.ts",
+        "beforeSha256": "3b96d78c36b733c250a6eb74040b60fb89d7bb6c234f9cfa9bfb93335acdcc47",
+        "afterSha256": "bf653023b5544209a4e78f543e125fed581ea1a7ea20d609236c615af341b7f3",
+        "beforeBytes": 6342,
+        "afterBytes": 6416,
+        "guardedStatementBodies": 8,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/release-admission.ts",
+        "beforeSha256": "b157aca6022b5fd9bc15755c3201d973d76d743602d6570dd43ab4ed29464a96",
+        "afterSha256": "c2b32d9cc709b0b78078dd0e54827870d073b10ac30bde8fd734ed94f430c79a",
+        "beforeBytes": 725,
+        "afterBytes": 735,
+        "guardedStatementBodies": 1,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/social-identity.ts",
+        "beforeSha256": "19d894de9a893276e6cde6dd74736c3bfc6d67286e6b8836e72d89c4e515e0b7",
+        "afterSha256": "532e6335cd1213af76b0b320ef8824ece488f3347537c4cec2aca97fa0bf2b6f",
+        "beforeBytes": 13280,
+        "afterBytes": 13522,
+        "guardedStatementBodies": 23,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/social-login-store.ts",
+        "beforeSha256": "6b70b0012de0e9332e00d4cb44f26734495953652e84eca63a6166f1eaaf865a",
+        "afterSha256": "1c45f916396d2cc2ef0d239ec0cf856e149b4784646b640c5d8d9e5513602f44",
+        "beforeBytes": 9898,
+        "afterBytes": 10098,
+        "guardedStatementBodies": 19,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": true,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      },
+      {
+        "path": "packages/socket/src/services/stored-preview-package.ts",
+        "beforeSha256": "2c9e67e8f8b909a4134ec083e03dae0bf9dc1925cd89ff60653c615f665bf82b",
+        "afterSha256": "b250420cde57e8c8372544e732fc9dc0d031b38153e4ec708f05c5e411ddbdb4",
+        "beforeBytes": 3727,
+        "afterBytes": 3811,
+        "guardedStatementBodies": 9,
+        "insertedBlankLines": 0,
+        "onlyBraceOrWhitespaceBytesDiffer": true,
+        "sourceAstTokenSequenceEqual": true,
+        "rawWrappedEmittedBytesEqual": false,
+        "canonicalEmittedBytesEqual": true,
+        "canonicalEmittedAstTokensEqual": true
+      }
+    ]
+  },
+  "changes": {
+    "guardedStatementBodies": 265,
+    "blankLines": 87,
+    "curlyPaths": 28,
+    "paddingPaths": 3,
+    "productRequirementsOrRuntimeOraclesChanged": false,
+    "rulesOrIgnoresChanged": false
+  },
+  "originalScopedLint": {
+    "files": 29,
+    "rules": 233,
+    "beforeErrors": 452,
+    "beforeWarnings": 0,
+    "afterErrors": 100,
+    "afterWarnings": 0,
+    "finalExit": 1,
+    "targetRemovals": 352,
+    "curlyRemoved": 265,
+    "paddingRemoved": 87,
+    "otherDiagnosticMultisetEqual": true,
+    "otherDiagnosticCount": 100,
+    "comparisonFields": [
+      "filename",
+      "code",
+      "severity",
+      "message",
+      "help",
+      "url"
+    ],
+    "removedOther": [],
+    "addedOther": [],
+    "globalLint": "FAIL remains; no new project-wide count extrapolated"
+  },
+  "originalFormatter": {
+    "version": "3.9.10",
+    "writeExit": 0,
+    "checkExit": 0,
+    "configurationSha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97"
+  },
+  "supplementalEquivalence": {
+    "compilerVersion": "5.9.3",
+    "compilerModuleSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "sourceAstTokenSequenceEqual": {
+      "passed": 29,
+      "failed": 0
+    },
+    "allowedSourceByteGuard": {
+      "passed": 29,
+      "failed": 0
+    },
+    "rawWrappedEmittedBytes": {
+      "equal": 28,
+      "different": 1,
+      "originalGuardOutcome": "FAIL retained",
+      "differentFile": "packages/socket/src/services/stored-preview-package.ts",
+      "observedDifference": "Only line wrapping after || in one emitted if condition"
+    },
+    "separateCanonicalEmittedJavaScript": {
+      "passed": 29,
+      "failed": 0,
+      "parser": "babel",
+      "formatterVersion": "3.9.10",
+      "configuredOptions": {
+        "$schema": "https://json.schemastore.org/prettierrc",
+        "semi": false,
+        "tabWidth": 2,
+        "singleQuote": false,
+        "printWidth": 80,
+        "trailingComma": "all",
+        "plugins": [
+          "prettier-plugin-tailwindcss"
+        ]
+      },
+      "editorconfig": false,
+      "eachCanonicalOutputParsedSeparately": true,
+      "formatterFilePins": [
+        {
+          "path": ".prettierrc.json",
+          "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97"
+        },
+        {
+          "path": "node_modules/prettier/package.json",
+          "sha256": "8cb38508278b3e618eb0fc3df5425c48db1f66202b58cfd430f84bb9dc6a9903"
+        },
+        {
+          "path": "node_modules/prettier/bin/prettier.cjs",
+          "sha256": "6e922134a3c76fd4de202959bb6aef50bde0c994148075003a15569b7197906e"
+        },
+        {
+          "path": "node_modules/prettier/plugins/babel.mjs",
+          "sha256": "b97b31d647e6a31e62fd2d69b02b28f257c4f7511b037d2a277138a83ef8f7d7"
+        },
+        {
+          "path": "node_modules/prettier/plugins/estree.mjs",
+          "sha256": "a4c6f661c2a70ca8f02ae065324da643ef850026d0424c34e2f0b5ffdb7be066"
+        },
+        {
+          "path": "node_modules/prettier-plugin-tailwindcss/package.json",
+          "sha256": "de487be9e9491d9c8b4e40e470c0c5d3a545eb362b56139275ac1b906e5cf811"
+        },
+        {
+          "path": "node_modules/prettier-plugin-tailwindcss/dist/index.mjs",
+          "sha256": "856e8fb0767aa2fd6e2d731c56b6f58f0c71c4bf3f565fe9c5d2908764f8e0dd"
+        }
+      ]
+    },
+    "controls": {
+      "realReturnToken": {
+        "rejected": true,
+        "inMemoryOnly": true
+      },
+      "danglingElse": {
+        "rejected": true,
+        "inMemoryOnly": true,
+        "originalTruthTable": [
+          3,
+          3,
+          2,
+          1
+        ],
+        "wrongTruthTable": [
+          2,
+          2,
+          3,
+          1
+        ]
+      },
+      "unsafeLexicalDeclaration": {
+        "rejected": true,
+        "inMemoryOnly": true
+      },
+      "asiNewline": {
+        "rejected": true,
+        "inMemoryOnly": true,
+        "originalReturnedObject": true,
+        "mutatedReturnedUndefined": true
+      },
+      "stringInternalWhitespace": {
+        "rejected": true,
+        "inMemoryOnly": true
+      },
+      "commentPragmaText": {
+        "rejected": true,
+        "inMemoryOnly": true
+      }
+    },
+    "controlCount": 6,
+    "allControlsRejected": true,
+    "notProjectTypeChecking": true,
+    "notBrowserAcceptance": true
+  },
+  "actualProjectTypeChecks": {
+    "compilerVersion": "Version 7.0.2",
+    "compilerPackageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e",
+    "compilerEntrySha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd",
+    "leaves": [
+      {
+        "name": "type-common",
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--incremental",
+          "false",
+          "--pretty",
+          "false",
+          "-p",
+          "packages/common/tsconfig.json"
+        ],
+        "exit": 0,
+        "seconds": 1.2211494710063562,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "type-socket",
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--incremental",
+          "false",
+          "--pretty",
+          "false",
+          "-p",
+          "packages/socket/tsconfig.json"
+        ],
+        "exit": 0,
+        "seconds": 5.646004952955991,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "type-extensions-complete-closure",
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--incremental",
+          "false",
+          "--pretty",
+          "false",
+          "-p",
+          "extensions/tsconfig.json"
+        ],
+        "exit": 0,
+        "seconds": 16.38952873100061,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "passedLeaves": 3,
+    "failedFinalLeaves": 0
+  },
+  "preservedNonProductFailures": [
+    {
+      "receipt": "preparation-receipt.json",
+      "status": "ERROR",
+      "reason": "New no-checkout worktree had empty index; corrected with read-tree in only that owned empty worktree"
+    },
+    {
+      "receipt": "final-gates-receipt-attempt1.json",
+      "status": "ERROR",
+      "reason": "Initial padding matcher expected full statement span; Oxc highlights only loop header. No padding was written; exact statement-start/contained-label matcher retained"
+    },
+    {
+      "receipt": "final-gates-receipt-attempt2.json",
+      "status": "FAIL",
+      "reason": "Raw expected wrapped emitted JS differed in formatting in one file; raw28/29 never relabelled PASS"
+    },
+    {
+      "receipt": "type-extensions.stdout",
+      "status": "FAIL",
+      "diagnostics": 14,
+      "reason": "Three physical candidate config/helper imports omitted in sparse source closure; exact resident bytes restored; source gate rerun without app edit"
+    }
+  ],
+  "finalGatesFinishedAt": "2026-12-07T11:30:45.722323+00:00",
+  "ownFinalProcessGroups": [
+    {
+      "pid": 1927255,
+      "residualGroupMembers": []
+    },
+    {
+      "pid": 1927783,
+      "residualGroupMembers": []
+    }
+  ],
+  "sourceBytesUnchangedDuringFinalGates": true,
+  "unchangedConfigurationHashes": {
+    "oxlint.config.ts": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92",
+    ".prettierrc.json": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97",
+    "tsconfig.json": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474",
+    "packages/common/tsconfig.json": "07f32074e067e6bbd1a30a56c063dcf9ec42cb9ad0a1809371811785c3675358",
+    "packages/socket/tsconfig.json": "8867f33b1e04a1364c1ba762ea404980b0c657c140f6ba979beb25a963196271",
+    "extensions/tsconfig.json": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df"
+  },
+  "evidence": [
+    {
+      "file": "setup.json",
+      "bytes": 3879,
+      "sha256": "4013cd0e5857107a89ba65412f6f8d555a44fc1c78b13505e8636b368314c0c4"
+    },
+    {
+      "file": "source-materialization.json",
+      "bytes": 552289,
+      "sha256": "10ea3ceeaf507c022e7d0116330357e3543e8ba10326bf8cae803905624d5ad3"
+    },
+    {
+      "file": "dependency-links.json",
+      "bytes": 30895,
+      "sha256": "ce1782bb5fcc32a8f45d25d5ec86842402a7a49cc970bd709183632ff39a65f8"
+    },
+    {
+      "file": "preparation-receipt.json",
+      "bytes": 567,
+      "sha256": "2a5c373f94219e1a32fd826aae4b487a80186137d8dfc052ebbdc6335e42f2c1"
+    },
+    {
+      "file": "preparation-receipt-attempt2.json",
+      "bytes": 793,
+      "sha256": "6f3c91e2d83f876760611014a270b19e4b8fe5654c4a4e514d92eaaf75e89649"
+    },
+    {
+      "file": "baseline.json",
+      "bytes": 180630,
+      "sha256": "cd2f70dd50a8dcbbcda2c639808320aef7d83d5b185153b7fe0e72e828cc87db"
+    },
+    {
+      "file": "baseline-receipt.json",
+      "bytes": 4450,
+      "sha256": "55f94ab6c1b9732faf2414b08ba8f43a7aa89f3bcf4383311f8334155658b9ed"
+    },
+    {
+      "file": "braces-stage-receipt.json",
+      "bytes": 7746,
+      "sha256": "691e1de0bd02f514a3e0864e933633d4f77bcabfd1c68b14f8a2c6944381ed27"
+    },
+    {
+      "file": "edit-plan.json",
+      "bytes": 104658,
+      "sha256": "4c9de49c8c5e5ccf319a9c088d1c3656c0cbb711b105e13cdf182dbda54fa2bf"
+    },
+    {
+      "file": "insert-padding.cjs",
+      "bytes": 4269,
+      "sha256": "9983ccf4f58d82e7ada7b5e0a1a58eac4a34e4eba6ff8d694dab8d0dcce0d4a8"
+    },
+    {
+      "file": "padding-span-diagnosis.stdout",
+      "bytes": 3763,
+      "sha256": "3f4e2d81622fb20e85073ae06a699d94b0ede56604569ae1b8b209e2ca496f51"
+    },
+    {
+      "file": "insert-padding-v2.cjs",
+      "bytes": 4468,
+      "sha256": "8311ffce52137934999534f581c522763e98a9093dc17a7dce377e9234493dc9"
+    },
+    {
+      "file": "padding-edit-plan.json",
+      "bytes": 23276,
+      "sha256": "549a05040a55a41b40d9c498953846006b0093e08b73b6088f28a804066935be"
+    },
+    {
+      "file": "final-gates-receipt-attempt1.json",
+      "bytes": 2046,
+      "sha256": "7cadcc875672f1a3184c5ecab4da99492fd9d4ca26f062aaa77fdddb857c5f6a"
+    },
+    {
+      "file": "final-gates-receipt-attempt2.json",
+      "bytes": 5240,
+      "sha256": "742b6c61a75c48c5dc565c74b50ee1cc1d14d2c86dc2d0411b6bda2e1ae26f0b"
+    },
+    {
+      "file": "verify-style.cjs",
+      "bytes": 18469,
+      "sha256": "6fc92d63dabec7fb1ae75e0cc53d726e0cd3c0f94326bc12e4be6e763d8c9d3c"
+    },
+    {
+      "file": "semantic-diagnosis.stdout",
+      "bytes": 15716,
+      "sha256": "21a1920a293a95c85ac29355f0c18b44835a707db315fb45d9f54a096cf4eddd"
+    },
+    {
+      "file": "failed-expected-emission.js",
+      "bytes": 3708,
+      "sha256": "045271f2061177c5b84e8bec5b53eada515ef7d1672f22c9e3e40e956f17ca82"
+    },
+    {
+      "file": "failed-actual-emission.js",
+      "bytes": 3716,
+      "sha256": "7dd365eba9e2db466c9a0844e0cb62da1bebe4252c3dbc031102d4f2e35ca480"
+    },
+    {
+      "file": "failed-emission.diff",
+      "bytes": 481,
+      "sha256": "c85a2bd0d7f6fd020c6a93c7f47ca78db2b9b85228453d3fa543d904ef1212e6"
+    },
+    {
+      "file": "verify-style-canonical-v2.cjs",
+      "bytes": 24425,
+      "sha256": "8e97e32a4d6e26c2121f282491f1c9592aaecf5f74595cd0d72d710e4f1592a7"
+    },
+    {
+      "file": "canonical-semantic-verification.json",
+      "bytes": 45423,
+      "sha256": "f7b2bd65a4562400c6a6f4eb69a5e8f948e19d39be1c918d4840e73f40ed9c4d"
+    },
+    {
+      "file": "lint-comparison.json",
+      "bytes": 556,
+      "sha256": "adb456b7e1dd81494fd13820b65fa96d94663b3d6f4b93e2c2f4197500fb7a10"
+    },
+    {
+      "file": "independent-lint-types-receipt.json",
+      "bytes": 7392,
+      "sha256": "dd65f347c93d8c42e701e42188f374c077e77d17aebdfbf9786040f4940b1257"
+    },
+    {
+      "file": "type-extensions.stdout",
+      "bytes": 2118,
+      "sha256": "8bc0c0f86132876f4d9d0bd142b0ce2e9cbcc59c4c0fad15c85062acd2ca5b98"
+    },
+    {
+      "file": "type-source-closure-followup.json",
+      "bytes": 2566,
+      "sha256": "b19e92b39413b1af46195b5ff7e9d6e4e407b9ebf39aef178b24a4e1f1ccbac2"
+    },
+    {
+      "file": "followup-gates-receipt.json",
+      "bytes": 2272,
+      "sha256": "96e2727d08973308431929d90a6031a10600b01264b6e03b3df734bb7487207f"
+    },
+    {
+      "file": "source.patch",
+      "bytes": 94452,
+      "sha256": "e863906879c8b4a0c4141bb96cc0affadf1f74bfe6df4fd95c053b55d9042fb3"
+    },
+    {
+      "file": "source-commit-receipt.json",
+      "bytes": 17934,
+      "sha256": "a4a9a051f4391540a31199a966f08a6a189fe5e640cf207b05d8beee7df103cf"
+    }
+  ],
+  "limits": [
+    "No application build, browser, gameplay, SIP, PSP, provider, mail or production execution.",
+    "All original and failed evidence is retained privately; this summary contains source paths, counts and hashes only.",
+    "Raw TS5.9 emitted-byte equality remains28/29; separate canonical proof and actual TS7 leaves do not erase the raw mismatch.",
+    "The original scoped lint remains FAIL100; full-project lint remains FAIL.",
+    "No publication or deployment occurred in this lane."
+  ]
+}

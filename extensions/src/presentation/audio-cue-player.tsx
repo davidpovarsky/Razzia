@@ -423,10 +423,12 @@ export const AudioCuePlayer = ({
       ]) {
         element?.pause()
       }
+
       if (duckTimerRef.current) {
         clearTimeout(duckTimerRef.current)
         duckTimerRef.current = null
       }
+
       protectedUntilRef.current = 0
       setDucked(false)
       setTimerEnding(false)
@@ -1652,6 +1654,7 @@ export const AudioCuePlayer = ({
         phase,
         audioContext,
       } = cueContextRef.current
+
       if (paused || userPaused || muted) {
         return
       }

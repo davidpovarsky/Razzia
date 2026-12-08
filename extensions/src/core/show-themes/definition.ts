@@ -284,7 +284,10 @@ export const showThemeDefinitionSchema = z
     }
 
     for (const element of theme.editableElements ?? []) {
-      if (!element.placement) continue
+      if (!element.placement) {
+        continue
+      }
+
       if (
         ![
           "tadazz-classic-stage",
@@ -544,7 +547,10 @@ export function showThemeText(
 export function defaultEditableElements(
   definition: ShowThemeDefinition,
 ): readonly ThemeEditableElement[] {
-  if (definition.editableElements) return definition.editableElements
+  if (definition.editableElements) {
+    return definition.editableElements
+  }
+
   return definition.id === "family-mixup" &&
     definition.rendererId === "tadazz-original-stage"
     ? familyMixupEditableElements
@@ -555,8 +561,12 @@ export function resolveEditableElementPolicy(
   definition: ShowThemeDefinition,
   input?: unknown,
 ): readonly ThemeEditableElement[] {
-  if (input === undefined) return defaultEditableElements(definition)
+  if (input === undefined) {
+    return defaultEditableElements(definition)
+  }
+
   const policy = themeEditableElementsSchema.parse(input)
+
   if (
     policy.length &&
     ![
@@ -567,6 +577,7 @@ export function resolveEditableElementPolicy(
   ) {
     throw new Error("theme-builder:unsupported-editable-renderer")
   }
+
   const allowedDecoration = new Set([
     "imageUrl",
     "effect",
@@ -584,6 +595,7 @@ export function resolveEditableElementPolicy(
     const original = defaultEditableElements(definition).find(
       (item) => item.id === element.id,
     )
+
     if (original && !original.placement) {
       if (
         element.placement ||
@@ -595,23 +607,28 @@ export function resolveEditableElementPolicy(
               original.properties.includes("effect")
             ),
         )
-      )
+      ) {
         throw new Error("theme-builder:unsupported-native-property")
+      }
     } else {
       if (
         !element.placement ||
         element.properties.some((property) => !allowedDecoration.has(property))
-      )
+      ) {
         throw new Error("theme-builder:unsupported-decoration")
+      }
+
       if (
         element.placement.assetId &&
         !definition.assets.some(
           (asset) =>
             asset.kind === "image" && asset.id === element.placement?.assetId,
         )
-      )
+      ) {
         throw new Error("theme-builder:unknown-decoration-asset")
+      }
     }
   }
+
   return policy
 }

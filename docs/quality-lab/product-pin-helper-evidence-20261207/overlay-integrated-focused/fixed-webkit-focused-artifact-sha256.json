@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/fixed-webkit-focused",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/native-overlay-controls.png",
+      "bytes": 158881,
+      "sha256": "216d95fb572cd95c82c141a3137c8a5878792005b5c228666a5c267d87db572d"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/ipad-landscape.png",
+      "bytes": 349633,
+      "sha256": "926327aa7079d10ee8a6205aa2d30a53be8f38d9198a8536ec8fb28b7b3e777d"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/ipad-portrait.png",
+      "bytes": 325077,
+      "sha256": "2f76718168271eb55844cadb0273e1bfbd14a6926ccc6efa382576111b2948e5"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/native-host.png",
+      "bytes": 566835,
+      "sha256": "3dd52fcbd262821d7c2f45db59e0f5e70cb32289b3eb2cb1ed062428762ea6c7"
+    },
+    {
+      "path": "ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/projector.png",
+      "bytes": 731673,
+      "sha256": "d404110fa4c06f8058063bc4575f732baf9a60055bf8cc0ba22d31fbd57d760b"
+    }
+  ]
+}

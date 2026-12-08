@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 3,
+  "createdAt": "2026-12-07T15:20:12.690176+00:00",
+  "publicParent": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907",
+  "reviewedSourceSnapshot": "b2eca7f7008d38a4b2d54df23e9e6be4f84b3f18",
+  "sourceDeltaFrom": "be841368a9009372c06512b443e815e58f51ccd4",
+  "method": "Exact reviewed source bytes projected into standalone public checkout; no private Git objects or ancestry imported",
+  "sourceRoots": [".github/", "extensions/", "packages/", "scripts/"],
+  "explicitRootFiles": ["oxlint.config.ts"],
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/tql-public-previews.yml",
+      "sourceGitBlob": "46fafa687005e4468f37496c3de4894450bc3d6e",
+      "publicParentGitBlob": null,
+      "bytes": 1497,
+      "sha256": "3926fdf48da3afad919b99fbb866c4d1a77c84a23576fb138a597c6ce8521cf8",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/qa/site-fixture-server.ts",
+      "sourceGitBlob": "2a9a74ca62f72127581fad68029e329656172d96",
+      "publicParentGitBlob": "583c240cd21b1e40ea2a637bbf97692960528604",
+      "bytes": 3640,
+      "sha256": "e75a9547407d37b3dccd68c0cfe9aa6449cb5ab400864cd6904921002da4bb1e",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/components/theme-builder/EditableElementsPanel.tsx",
+      "sourceGitBlob": "3b9585937c965a44e5e512b4b9fa23313318e150",
+      "publicParentGitBlob": "2f07b20e990adc7aa86be124c88e633b3218a7af",
+      "bytes": 27280,
+      "sha256": "8d23768ba2b56bd7432e7798bd7eaac17b73d38762381730336e140ff437df31",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/components/theme-builder/document.ts",
+      "sourceGitBlob": "b0a7984dbf42557e61ddec5b34b025438b519d7a",
+      "publicParentGitBlob": "588be794c867386c1fd4e21576ed6b5b31de25ae",
+      "bytes": 10353,
+      "sha256": "dfe8964e8c591f215b47ecad07029b125392fe722a8a52e57aa7d03428b613e4",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-library/application-preview-build.json",
+      "sourceGitBlob": "4643a7fff67dc4bd1445c93a25137fab4ed8697a",
+      "publicParentGitBlob": "8f331487ff3bb3b2538bd04314d2f84e72582d8b",
+      "bytes": 1754,
+      "sha256": "f91c8cf872c39c96195ffa7c950daf274a6dc8a26480fcb4024673ddba331b71",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-library/celebration-game-content.json",
+      "sourceGitBlob": "c9045a10a28164c073ef6390f192645fdebfa97e",
+      "publicParentGitBlob": "6acfe86b0293b801e613a186be11031040bd544f",
+      "bytes": 19314,
+      "sha256": "5a96ae3b59637315b497ab3a97e886bd7e45335719145cfe63c7cacba21f81d9",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-themes/approved-theme-versions.ts",
+      "sourceGitBlob": "72985537c549f754044f180992aba5cf747e4b08",
+      "publicParentGitBlob": "4a7ffd3a97671c57f9637ea03edf5bf0b5765699",
+      "bytes": 1098,
+      "sha256": "afb0ca8bae204dd0a82f07b518bfc2981c46f7de73c1c216cd0e34364895e9c0",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-themes/bundled-gallery-themes.ts",
+      "sourceGitBlob": "cbefa1f5f9144b835704a0e7a0280749026d26fb",
+      "publicParentGitBlob": "20aeef7e5cf26f0e40e845a4853d73fed5b0c9ec",
+      "bytes": 22534,
+      "sha256": "e14c55799fce0bdd41d83e18fad04f696ece797cd0e9e74e26e98d9179a35ea7",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-themes/definition.ts",
+      "sourceGitBlob": "0f7e49427f4f49bc202579bbddc46584876e0570",
+      "publicParentGitBlob": "ef2ab002c25add994977d833f73366240dfe6c19",
+      "bytes": 18420,
+      "sha256": "96b644ff6700ca35f8cd0523888888547bf79d872c07c01e7b3e7a17f41bb223",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-themes/media.ts",
+      "sourceGitBlob": "5486abcfbd29d0e9c596325a9111cf9b0a0b2d7e",
+      "publicParentGitBlob": "29c9ca1f3ed6d94b7fffdfafbfad3c4aa3255f18",
+      "bytes": 3181,
+      "sha256": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-themes/resolve.ts",
+      "sourceGitBlob": "b59b1c3cd46ca1a90556108826646f148e77fa7b",
+      "publicParentGitBlob": "d2f050411b706edab055de794ee721e87d416698",
+      "bytes": 13944,
+      "sha256": "61a7097c4e11ceded8450bffeb03e572324b004a3fed65cb231054781698eaae",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/core/show-themes/selection.ts",
+      "sourceGitBlob": "a11f5d5ad95f22a374e87377f8fb09721c91c4ac",
+      "publicParentGitBlob": "7939ed8ae69c6c21375e1e5247baf743585f2193",
+      "bytes": 15825,
+      "sha256": "a9345bb8daf74a69925fe472c9e37e37311a19372168e1b593e29a4d33fae2fc",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/answer-image-layout.ts",
+      "sourceGitBlob": "39aef416ef478a699584659f8999f8e6600e9b21",
+      "publicParentGitBlob": "fe7f29ff6c97959d1666a4763d83102ec59747db",
+      "bytes": 796,
+      "sha256": "0a6260c6bdb32dabed846c34e5b80eaff153b53495c733964185d09007e631a3",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/family-mixup/leaderboard-reveal.ts",
+      "sourceGitBlob": "5cb1107098e4fb6529da01b8ddc18b9e674da45b",
+      "publicParentGitBlob": "5deadb66e9cc284ac07c02c05ebd8d7215c9064b",
+      "bytes": 1774,
+      "sha256": "d16cbf29c95ec5ab05e10be7f348f9144494c2d05d6d4517dc2ad88964f3c6df",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/game-audio-effects.ts",
+      "sourceGitBlob": "2df5f0601ff33921d4e66e6fbf384de92748ca99",
+      "publicParentGitBlob": "337d7b4693f2aa2038f77ea6cbfc3cb0a11a87f1",
+      "bytes": 4640,
+      "sha256": "a07a970546505a6a75e06282fc8bfea9e045eb4d770d0e0b5feacf249b28d918",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/reveal-clock.ts",
+      "sourceGitBlob": "2cd76f65855d4f92b2f212349d9099e66c5188d6",
+      "publicParentGitBlob": "b59cecb2402ded8082764f1d652ff211407e263f",
+      "bytes": 5068,
+      "sha256": "624eef74bd5a0e436838d57d460c4d03248d41670ad9e8dd8158f1b6967523e3",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/room-join/contract.ts",
+      "sourceGitBlob": "4d3fe583a6214b46ddc355ec1124ab4cea4f05c7",
+      "publicParentGitBlob": "89f7b27ad5608889da2f643176bc71c9a4f7441c",
+      "bytes": 6479,
+      "sha256": "feeab2cac40b26ab1874955e913edc04a8438261177927f8499d8dbbe983b8de",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/room-join/live-players.tsx",
+      "sourceGitBlob": "67ae882e0c9028dc67e840fc729730220b998107",
+      "publicParentGitBlob": "b865076020edb9b6d618cc22d068f2c8fcd796e1",
+      "bytes": 3485,
+      "sha256": "1ca91ad0de752fcd8ae7a7c0b6166ec784925840487b1f211b6ba4cb4cc69627",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/room-join/view.tsx",
+      "sourceGitBlob": "856363df17489a5153f13fb30ad8dee7ea00d3fb",
+      "publicParentGitBlob": "b5fe0ec0c92c39718ae417998d50dd04f0464d38",
+      "bytes": 5385,
+      "sha256": "9eadc9a980f841a2edce8595ff552fca4dfafec3b0f4576fb257efcaa658daed",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/show-themes/EditableThemeDecorations.tsx",
+      "sourceGitBlob": "3187e0f51b2987eacffa9fdfa078e24a89a21ea7",
+      "publicParentGitBlob": "e9dfc135649094bfc8da72fddb5f653ef2fcdbee",
+      "bytes": 1817,
+      "sha256": "212aadb829c6bef3d550602218ef97fbf1a49e96d47a57c13faf4dbad045ad3b",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/show-themes/element-style.ts",
+      "sourceGitBlob": "2d592d9ff406c89e36c4bdddb3d2241acbbfdd79",
+      "publicParentGitBlob": "df0c64105a5ae80628bfb3abe3d619099f748823",
+      "bytes": 5285,
+      "sha256": "b51c601150328f0c4d055d755d0089f83611877202b573a824098ab15e043e83",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+      "sourceGitBlob": "60e56a0a72ebad1c233e5878a4f26300f57ac77a",
+      "publicParentGitBlob": "adbd3d3c0524d4c9b6119d77799ab585ee6eed8e",
+      "bytes": 8249,
+      "sha256": "6ee8a95314d74e0f01a0bbdec5a59701a877a83b8971b93f24e7d1d58934a124",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+      "sourceGitBlob": "4a429cba2de68d54ef72dff75cad704a2e5d3bd6",
+      "publicParentGitBlob": "887c3c0be0c1281d343a15eb9f0f2377a1c23625",
+      "bytes": 3088,
+      "sha256": "97c8790ade7e28c84d5ee7f0cc3cd741d72d2dcf834c1bd89aa5d3953c6765b1",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "sourceGitBlob": "c89326647ee5193ad15176508763d8cfaf35aeae",
+      "publicParentGitBlob": "49fb4ad9b34187fa5ac49e7f131dc018d707bad9",
+      "bytes": 21008,
+      "sha256": "725bd23b2c01b7a9d5b9dc32a0a2d92d9b5f0cfda5f16e2abdf54f7f83d17c13",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+      "sourceGitBlob": "f1a581fb0c71dc8bfe304c7b978c3a1993721b5d",
+      "publicParentGitBlob": "ce6dcc84b09c3e94f01305ccea84e52e9482c802",
+      "bytes": 59262,
+      "sha256": "c902837436016fdb8320592543a8b852fa75360d81973ce89fc484e5b8d59338",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/paused-result-label-animation.test-support.ts",
+      "sourceGitBlob": "8362e4173d015c825352e402b3b0e24714c90e3d",
+      "publicParentGitBlob": null,
+      "bytes": 1399,
+      "sha256": "4f47911e21545707ef35ef0a01a60228def4bbed5f10d21a1462e20b125c0932",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/paused-result-label.test.ts",
+      "sourceGitBlob": "d0bdcfaca46ee72c27b811dff70d5d9f72984bdb",
+      "publicParentGitBlob": null,
+      "bytes": 12234,
+      "sha256": "3e610f0bfd7a84c6e16ed5386cf715a319e9fe7ff517c4fb4e77dadcaa68b71e",
+      "mode": "100644"
+    },
+    {
+      "path": "extensions/src/server/tql-disconnected-manager-delivery.test.ts",
+      "sourceGitBlob": "f9c0ae65c8e665fbbc50dfa34d21ceb845195e36",
+      "publicParentGitBlob": "48e9d3933ee7d5093671e7b3ede88decf6858972",
+      "bytes": 18452,
+      "sha256": "3d60be058d8a2e3dfef2dbc6faeddacb552003d52bf1f5e6a4262811301f7728",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/e2e/tests/game.spec.ts",
+      "sourceGitBlob": "f76634f36cb14ba4bd237d50ccc9ceeeb8952ae0",
+      "publicParentGitBlob": "deef3b79f07955d67724ca31b20e8a0f34120d74",
+      "bytes": 7332,
+      "sha256": "ca8047b54593e87f3388477f1bc9f388eff7146e2b6997b96c63c993d2f8959a",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/e2e/tests/tadazz-full-show-parity.spec.ts",
+      "sourceGitBlob": "0047e2d3b8a81993f80409111f757d76f1fa1a01",
+      "publicParentGitBlob": "a367229d86d2f13ce8427ab90d4813bffaf00884",
+      "bytes": 61992,
+      "sha256": "9278ae0ea977cd1599c0ee5e8311e43df99939b5110786d9c304eb3182e6a491",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "sourceGitBlob": "abff0bb0b270e1ceb5b6fc0f099949fe498e5113",
+      "publicParentGitBlob": "24435ccf02af3785732b2e00960833cd8035df76",
+      "bytes": 47908,
+      "sha256": "03e7ae377bee27d5ff3e725d8ed7f7cb7405981656ccf9bda06a5e577a7f76d0",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/socket/src/test/fake-io.test.ts",
+      "sourceGitBlob": "9f828d6b6dfd36a913e8b8a3be36ce7d09475aa3",
+      "publicParentGitBlob": null,
+      "bytes": 4019,
+      "sha256": "ab000f924b98cbd3490c75326dbfc96f7c27879247060bcf29bd3b4198d49d9c",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/socket/src/test/fake-io.ts",
+      "sourceGitBlob": "65f1f03a1b1adc65ebc89d43af2281ebddef64d8",
+      "publicParentGitBlob": "c2afd1d1f0bc94cbf8d84ada77bd3c0419bb1bbd",
+      "bytes": 2590,
+      "sha256": "81507ac8a9889926a872108d817558cee7f49de6c61f864243d9f8a107ccbdcd",
+      "mode": "100644"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/catalogue-previews/the-big-12.webp",
+      "sourceGitBlob": "2efd035f47b52e1b54e7b899efa42f9817d88fd3",
+      "publicParentGitBlob": "212889ddace257461c98e0ed519ebfaab716a125",
+      "bytes": 137080,
+      "sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/capture_application_preview.py",
+      "sourceGitBlob": "6466307234c6d4a4ede03baaf06c1fa44335e896",
+      "publicParentGitBlob": "95c2fdad5b287830d3223535daa3a45319ffda9f",
+      "bytes": 46816,
+      "sha256": "0e7d9d800ab42309fbc0325b46c9e5fd888032ba8342873174717803bddfe8b8",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/ci_native_auth.py",
+      "sourceGitBlob": "af57e9d5307087d7a64302d194285592fb0d62f7",
+      "publicParentGitBlob": "a9578d105335011886329e9c158a234e0d87e1f7",
+      "bytes": 23176,
+      "sha256": "2200628af5d5a506f290f82d77fe29a65f12777df2e33e9afd62176f5154b297",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/ci_public_previews.py",
+      "sourceGitBlob": "91843323a34f6cb2d7d6f264b8e39fa053d66d54",
+      "publicParentGitBlob": null,
+      "bytes": 20013,
+      "sha256": "24dd03d534b779a72ade298320505524032477da53dc71f5e7f2e72861d8f679",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/quality_native_auth_ci.py",
+      "sourceGitBlob": "ceffa432abcc942405639f29af6a164e402c9a71",
+      "publicParentGitBlob": "dcd7cd1d267bee5efe918c709e2c6381df9bf6d9",
+      "bytes": 25744,
+      "sha256": "c3bc7a0e8088f9926fdcddc93e32e1f648f9b4524dd82b5a1228ea73c91fff21",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/quality_public_preview_ci.py",
+      "sourceGitBlob": "065490b65cc2b731792ef3d8a8f572df9ad37953",
+      "publicParentGitBlob": null,
+      "bytes": 25017,
+      "sha256": "5f19e7a8830f6791491ba3cdcbdf421803ab9ce040aae15311ea9c0672da4c7b",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.d.mts",
+      "sourceGitBlob": "eb09bca1f957ebb536d9823728a9d3429814a0af",
+      "publicParentGitBlob": null,
+      "bytes": 924,
+      "sha256": "e2eebe28e903b343f99ead16f04c0b9c89d6f58cb0d819f92e2eeae73d51ea3d",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.mjs",
+      "sourceGitBlob": "76336c4822778b4d0d3f9208bad677193ef78e85",
+      "publicParentGitBlob": null,
+      "bytes": 24365,
+      "sha256": "3c373c7d1c9b7c238c365f8148865f8a876a94e530ac5feb52777039d1598d15",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.nodecheck.mjs",
+      "sourceGitBlob": "13d18e53ce143e00bc618d51e17f47166c3fc4f9",
+      "publicParentGitBlob": null,
+      "bytes": 25210,
+      "sha256": "f55d74913ed24a6b968bdaa15e82f6dc9dd80dbf0d51fa9e505ef760b36ce279",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.py",
+      "sourceGitBlob": "6a109aed41b10232b4f02bb3c8536b275b862226",
+      "publicParentGitBlob": null,
+      "bytes": 18148,
+      "sha256": "723cc8cae50f6ebbc20fbabb3d6b02a74b63d8544fe9860574c42af09f9378c8",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/test_quality_native_auth_ci.py",
+      "sourceGitBlob": "3568f477be557d33bfb777ac1786ec0fa36b7619",
+      "publicParentGitBlob": "b9f813a7b3df4d5870b96e8c3077345538386992",
+      "bytes": 30387,
+      "sha256": "9e5c836a98f6800a2124662a483de60a8e6519c074f629fbe1a693ad05819559",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/test_quality_preview_custody.py",
+      "sourceGitBlob": "b2762be7267dc0714d5859a901639dd0bf6d4b14",
+      "publicParentGitBlob": "e0e2afda01f6127590f1e6ae9cab30cb993f594b",
+      "bytes": 35888,
+      "sha256": "474c01e8458838813bf84ca2f4632522dc4b129afc82027eac58789642f40423",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/test_quality_public_preview_ci.py",
+      "sourceGitBlob": "c58aa323556c84ef05faaddd8cc82b27c6f10d76",
+      "publicParentGitBlob": null,
+      "bytes": 30520,
+      "sha256": "87280ae8798fa99d98699bd06db908f9711044734382cff5dd224ff791617f30",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/qa/test_socket_disconnect_attribution.py",
+      "sourceGitBlob": "39c403f3a9d6281512a7cb3bfa2d326aa9c4b7e4",
+      "publicParentGitBlob": null,
+      "bytes": 16047,
+      "sha256": "676b6de76e7fc0f295009971c9ab70614be72d5cea6f69ad93a216b9c32495be",
+      "mode": "100644"
+    }
+  ],
+  "reviewedMetadata": [
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/combined-preview-generation-w35-20261207/PUBLIC_SAFE_GENERATION.json",
+      "originalPath": "docs/quality-lab/combined-preview-generation-w35-20261207/PUBLIC_SAFE_GENERATION.json",
+      "originalBytes": 3965,
+      "originalSha256": "fa645adf26b5bf182a25d127903c4d8cd745796901c2491134948a97e7d5441f",
+      "bytes": 3965,
+      "sha256": "fa645adf26b5bf182a25d127903c4d8cd745796901c2491134948a97e7d5441f",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/disconnect-attribution-qualification-20261207/PUBLIC_SAFE_VALIDATION.json",
+      "originalPath": "docs/quality-lab/disconnect-attribution-qualification-20261207/PUBLIC_SAFE_VALIDATION.json",
+      "originalBytes": 7659,
+      "originalSha256": "a848bc3337d3e61ab92513cb7c912c6fec967df5f5a6ee6a419f9949c437925a",
+      "bytes": 7659,
+      "sha256": "a848bc3337d3e61ab92513cb7c912c6fec967df5f5a6ee6a419f9949c437925a",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/disconnect-attribution-qualification-20261207/README.md",
+      "originalPath": "docs/quality-lab/disconnect-attribution-qualification-20261207/README.md",
+      "originalBytes": 8356,
+      "originalSha256": "af3e15e8d054b11c7174b5ef5ebf4fc1738a55dddaec0196198fbf4a595213be",
+      "bytes": 8356,
+      "sha256": "af3e15e8d054b11c7174b5ef5ebf4fc1738a55dddaec0196198fbf4a595213be",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/runtime-braces-19-20261207/README.md",
+      "originalPath": "docs/quality-lab/evidence/runtime-braces-19-20261207/README.md",
+      "originalBytes": 7745,
+      "originalSha256": "8d51ebc872c60ea0fb4966274c760ed2a903a1a8ca38d11290c59b765a4a136d",
+      "bytes": 7745,
+      "sha256": "8d51ebc872c60ea0fb4966274c760ed2a903a1a8ca38d11290c59b765a4a136d",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/runtime-braces-19-20261207/original-lint-rule-path-census.json",
+      "originalPath": "docs/quality-lab/evidence/runtime-braces-19-20261207/original-lint-rule-path-census.json",
+      "originalBytes": 240717,
+      "originalSha256": "68bbe6b54b4ae63b7204a5b246507e07037aae9ad2b3f5dbe17b5b849df7092a",
+      "bytes": 240498,
+      "sha256": "e94ee41d80f4a5b32de4c3fa1daee5f3e3367510fa1aea5278468a81732e2e44",
+      "originalBytesPreserved": false,
+      "transformation": "Private absolute locations replaced with numbered placeholders; values/results/hashes otherwise unchanged",
+      "privatePathRedactions": 2
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/runtime-braces-19-20261207/private-evidence-manifest.json",
+      "originalPath": "docs/quality-lab/evidence/runtime-braces-19-20261207/private-evidence-manifest.json",
+      "originalBytes": 11276,
+      "originalSha256": "427c44ce69cd357b700751ec469a02ee7e9eb652fec2dafb06c503f4b984dd70",
+      "bytes": 6686,
+      "sha256": "512c0f79033be6172b43141f8d395eb3ee46a2702d99a10258261efd5ad73617",
+      "originalBytesPreserved": false,
+      "transformation": "Private absolute locations replaced with numbered placeholders; values/results/hashes otherwise unchanged",
+      "privatePathRedactions": 42
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/runtime-braces-19-20261207/result.json",
+      "originalPath": "docs/quality-lab/evidence/runtime-braces-19-20261207/result.json",
+      "originalBytes": 40854,
+      "originalSha256": "778ee0c99de84dbbaab13929f74e6105b9ea4999e7c162be8d4e927380c4ba93",
+      "bytes": 40854,
+      "sha256": "778ee0c99de84dbbaab13929f74e6105b9ea4999e7c162be8d4e927380c4ba93",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shared-fake-io-contract-20261207/README.md",
+      "originalPath": "docs/quality-lab/evidence/shared-fake-io-contract-20261207/README.md",
+      "originalBytes": 6206,
+      "originalSha256": "9f67acfb2154afbb3f6fc66a8b619ed98d96810f94bc282334085a14d243a7ce",
+      "bytes": 6206,
+      "sha256": "9f67acfb2154afbb3f6fc66a8b619ed98d96810f94bc282334085a14d243a7ce",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shared-fake-io-contract-20261207/evidence-manifest.json",
+      "originalPath": "docs/quality-lab/evidence/shared-fake-io-contract-20261207/evidence-manifest.json",
+      "originalBytes": 7127,
+      "originalSha256": "154f0e04c0388897950bcebafbfabfc66556668bd8e6becfe4d80491e6ec61ae",
+      "bytes": 7127,
+      "sha256": "154f0e04c0388897950bcebafbfabfc66556668bd8e6becfe4d80491e6ec61ae",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shared-fake-io-contract-20261207/initial-diagnosis.json",
+      "originalPath": "docs/quality-lab/evidence/shared-fake-io-contract-20261207/initial-diagnosis.json",
+      "originalBytes": 7506,
+      "originalSha256": "ba425e6a31a0a772e7b536a68625ed6beda59e82ad535d7fac08661ed5a9f8b5",
+      "bytes": 7132,
+      "sha256": "fa0045f7a63f4a0ce1c72ceb92c8caedb54b30c6c82d949e5245aa2788a4f6c4",
+      "originalBytesPreserved": false,
+      "transformation": "Private absolute locations replaced with numbered placeholders; values/results/hashes otherwise unchanged",
+      "privatePathRedactions": 3
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shared-fake-io-contract-20261207/result.json",
+      "originalPath": "docs/quality-lab/evidence/shared-fake-io-contract-20261207/result.json",
+      "originalBytes": 6435,
+      "originalSha256": "5d54edf1d803c20ecc27f6d18cd3fa1ced066f6d903b0e677288f83eb56d5273",
+      "bytes": 6435,
+      "sha256": "5d54edf1d803c20ecc27f6d18cd3fa1ced066f6d903b0e677288f83eb56d5273",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/manager-update-guard-20261207/PUBLIC_SAFE_VALIDATION.json",
+      "originalPath": "docs/quality-lab/manager-update-guard-20261207/PUBLIC_SAFE_VALIDATION.json",
+      "originalBytes": 12784,
+      "originalSha256": "5871621b9ae603a1c8e8f8e0d786a26d9509238bbe2bd7b474627ca460411ceb",
+      "bytes": 12784,
+      "sha256": "5871621b9ae603a1c8e8f8e0d786a26d9509238bbe2bd7b474627ca460411ceb",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/manager-update-guard-20261207/README.md",
+      "originalPath": "docs/quality-lab/manager-update-guard-20261207/README.md",
+      "originalBytes": 3975,
+      "originalSha256": "1d40f7beacc78be625fb937a83f0b23007093b74f67f0e63b7441d0a221f65b2",
+      "bytes": 3975,
+      "sha256": "1d40f7beacc78be625fb937a83f0b23007093b74f67f0e63b7441d0a221f65b2",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/public-preview-backend-setup-20261207/PUBLIC_SAFE_QA_SETUP_VALIDATION.json",
+      "originalPath": "docs/quality-lab/public-preview-backend-setup-20261207/PUBLIC_SAFE_QA_SETUP_VALIDATION.json",
+      "originalBytes": 2666,
+      "originalSha256": "cf0fb3c9bcb3745850394282e94b9ba7d289a47239a794a73bbd70981b56edbe",
+      "bytes": 2666,
+      "sha256": "cf0fb3c9bcb3745850394282e94b9ba7d289a47239a794a73bbd70981b56edbe",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/public-preview-backend-setup-20261207/PUBLIC_SAFE_SETUP_RCA.json",
+      "originalPath": "docs/quality-lab/public-preview-backend-setup-20261207/PUBLIC_SAFE_SETUP_RCA.json",
+      "originalBytes": 3734,
+      "originalSha256": "092bb8bf0adb55849069eb729b288e5fb5818078a359553c03253fd74e5668a6",
+      "bytes": 3734,
+      "sha256": "092bb8bf0adb55849069eb729b288e5fb5818078a359553c03253fd74e5668a6",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/public-preview-big12-loader-20261207/PUBLIC_SAFE_ASSET_REVIEW.json",
+      "originalPath": "docs/quality-lab/public-preview-big12-loader-20261207/PUBLIC_SAFE_ASSET_REVIEW.json",
+      "originalBytes": 7132,
+      "originalSha256": "a041710fae97cac05604899d60d55a701784221033ab92db9081a5614aef2b04",
+      "bytes": 7132,
+      "sha256": "a041710fae97cac05604899d60d55a701784221033ab92db9081a5614aef2b04",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/public-preview-big12-loader-20261207/PUBLIC_SAFE_BIG12_LOADER_PAIR.json",
+      "originalPath": "docs/quality-lab/public-preview-big12-loader-20261207/PUBLIC_SAFE_BIG12_LOADER_PAIR.json",
+      "originalBytes": 12846,
+      "originalSha256": "0a94c14d9fe981a20dfe973fe6b450fca0d099aac2ee952faf09940f1f0eb504",
+      "bytes": 12846,
+      "sha256": "0a94c14d9fe981a20dfe973fe6b450fca0d099aac2ee952faf09940f1f0eb504",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/public-preview-ci-qualification-20261207/PUBLIC_SAFE_SOURCE_VALIDATION.json",
+      "originalPath": "docs/quality-lab/public-preview-ci-qualification-20261207/PUBLIC_SAFE_SOURCE_VALIDATION.json",
+      "originalBytes": 11160,
+      "originalSha256": "4ea8a2f4cbb0b6a463877dcfcc9825265374f3502f0a566d6a6e6186616b6e5c",
+      "bytes": 10795,
+      "sha256": "da9bb8eba245c27f57199d00575dc1907eef65eef37f55929cb26cb5c1563d96",
+      "originalBytesPreserved": false,
+      "transformation": "Private absolute locations replaced with numbered placeholders; values/results/hashes otherwise unchanged",
+      "privatePathRedactions": 5
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/result-label-anchor-20261207/README.md",
+      "originalPath": "docs/quality-lab/result-label-anchor-20261207/README.md",
+      "originalBytes": 11934,
+      "originalSha256": "3b69f44b7f9a55b9772a8ecd077c1bcc30d5b36bdf6ca82fb10d9a96320143c0",
+      "bytes": 11934,
+      "sha256": "3b69f44b7f9a55b9772a8ecd077c1bcc30d5b36bdf6ca82fb10d9a96320143c0",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/result-label-anchor-20261207/private-evidence-manifest.json",
+      "originalPath": "docs/quality-lab/result-label-anchor-20261207/private-evidence-manifest.json",
+      "originalBytes": 22534,
+      "originalSha256": "5bb3153a5faeb59c9e6a3e075eebcccae89f8e6c4c39f04c82a01403ba1ca6b1",
+      "bytes": 22534,
+      "sha256": "5bb3153a5faeb59c9e6a3e075eebcccae89f8e6c4c39f04c82a01403ba1ca6b1",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/result-label-anchor-20261207/result.json",
+      "originalPath": "docs/quality-lab/result-label-anchor-20261207/result.json",
+      "originalBytes": 27240,
+      "originalSha256": "8fa822e469f1193478747a4ba1c307403584be7a254049d8cad3bcfb025c1a44",
+      "bytes": 27109,
+      "sha256": "a8bbbbbced9efdae05e663ab99ac86bf4478507d8c1ae7ce7cad78c7859ab7a3",
+      "originalBytesPreserved": false,
+      "transformation": "Private absolute locations replaced with numbered placeholders; values/results/hashes otherwise unchanged",
+      "privatePathRedactions": 1
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shutdown-attribution-8b27-20261207/PUBLIC_SAFE_RESULT.json",
+      "originalPath": "docs/quality-lab/shutdown-attribution-8b27-20261207/PUBLIC_SAFE_RESULT.json",
+      "originalBytes": 12319,
+      "originalSha256": "b7d8f335137146f42ba5e02a240adf8a36c88f577ff25f90c3102e1f9114ae2c",
+      "bytes": 12319,
+      "sha256": "b7d8f335137146f42ba5e02a240adf8a36c88f577ff25f90c3102e1f9114ae2c",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shutdown-attribution-8b27-20261207/README.md",
+      "originalPath": "docs/quality-lab/shutdown-attribution-8b27-20261207/README.md",
+      "originalBytes": 6334,
+      "originalSha256": "501541a2106021d9e9d138f457bd8ebba5fbc4c2ebc5279255e1bb1457a26183",
+      "bytes": 6261,
+      "sha256": "2724f5a9a6f507fa59d8dd9210aea598ce56bb9e02142fa5675b3071847599ec",
+      "originalBytesPreserved": false,
+      "transformation": "Private absolute locations replaced with numbered placeholders; values/results/hashes otherwise unchanged",
+      "privatePathRedactions": 1
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shutdown-attribution-8b27-20261207/source-path-analysis.json",
+      "originalPath": "docs/quality-lab/shutdown-attribution-8b27-20261207/source-path-analysis.json",
+      "originalBytes": 14270,
+      "originalSha256": "f2e8698af4342587ce274de88d9b1aecb1341e5c3118329210b0abb52bcd69f5",
+      "bytes": 14270,
+      "sha256": "f2e8698af4342587ce274de88d9b1aecb1341e5c3118329210b0abb52bcd69f5",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    },
+    {
+      "path": "docs/quality-lab/evidence/public-w35-20261207/shutdown-attribution-8b27-20261207/source-path-analysis.md",
+      "originalPath": "docs/quality-lab/shutdown-attribution-8b27-20261207/source-path-analysis.md",
+      "originalBytes": 8280,
+      "originalSha256": "72d0a15e2e47c4d3fc7071a719348276e8ed7ca8070a9e39ba9f9f1dd86e636b",
+      "bytes": 8280,
+      "sha256": "72d0a15e2e47c4d3fc7071a719348276e8ed7ca8070a9e39ba9f9f1dd86e636b",
+      "originalBytesPreserved": true,
+      "transformation": null,
+      "privatePathRedactions": 0
+    }
+  ],
+  "previousProjection": "de42bf14be539c91be343fdeb8ac9dd1f2ef8907:docs/quality-lab/public-source-projection-20261207.json",
+  "rawEvidencePublication": "Original private custody, raw logs/traces/screenshots, customer data, mail/Asana payloads and recovery material remain private. Metadata redactions are explicitly bound to original and published hashes.",
+  "currentCandidateAccepted": false,
+  "currentCandidateCI": "NOT_RUN_AT_PUBLICATION",
+  "candidateBinding": "The Git commit containing this projection; exact public SHA is recorded by CI and the protected coordinator dashboard after publication.",
+  "releaseDecision": "NO_GO"
+}

@@ -1,0 +1,1 @@
+    console.info("[TQL_HISTORY]", JSON.stringify({ pastCount: next.past.length, futureCount: next.future.length, last: next.past.at(-1) ?? null }))

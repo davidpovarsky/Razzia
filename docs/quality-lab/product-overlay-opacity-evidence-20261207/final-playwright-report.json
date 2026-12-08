@@ -1,0 +1,253 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.ui-fidelity.config.ts",
+      "--grep",
+      "native overlays preserve saved geometry while allowing selection, style edits and saving"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.ui-fidelity.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-ipad",
+        "name": "webkit-ipad",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit-ipad",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "webkit",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "isMobile": true,
+          "hasTouch": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-ipad"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/ui-fidelity-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui-fidelity.spec.ts",
+      "file": "ui-fidelity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "native overlays preserve saved geometry while allowing selection, style edits and saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17017,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:30:35.197Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-overlay-geometry.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJhdXRob3JpdHlUYXNrIjogIjEyMjExMTA4NTcyMzYyMjYiLAogICJhdXRob3JpdHlJdGVtIjogNywKICAic2F2ZWRQb3NpdGlvbiI6IHsKICAgICJ4IjogMC4zNywKICAgICJ5IjogMC42MgogIH0sCiAgInNhdmVkV2lkdGhQY3QiOiA0MiwKICAic2F2ZWRPcGFjaXR5IjogMC43LAogICJzYXZlZFJvdGF0aW9uRGVnIjogMTUsCiAgImtleWJvYXJkQW5kUG9pbnRlck1vdmVkR2VvbWV0cnkiOiBmYWxzZSwKICAiYWN0dWFsU2F2ZUFuZFJlbG9hZCI6IHRydWUsCiAgInplcm9PcGFjaXR5U2F2ZWRBbmRSZWxvYWRlZCI6IHRydWUsCiAgInplcm9PcGFjaXR5T2JzZXJ2ZWQiOiAwLAogICJlbXB0eU9wYWNpdHlJbnB1dERlZmF1bHRzVG9QZXJjZW50IjogMTAwLAogICJzZXJpYWxpemVkUG9zaXRpb25OZWdhdGl2ZUNvbnRyb2xzRGV0ZWN0ZWQiOiAzLAogICJwaHlzaWNhbFNhZmFyaSI6IGZhbHNlCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-4e4b7c6c3f269675f74e",
+          "file": "ui-fidelity.spec.ts",
+          "line": 792,
+          "column": 1
+        },
+        {
+          "title": "native overlays preserve saved geometry while allowing selection, style edits and saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34340,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T01:30:53.798Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "native-overlay-geometry.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJhdXRob3JpdHlUYXNrIjogIjEyMjExMTA4NTcyMzYyMjYiLAogICJhdXRob3JpdHlJdGVtIjogNywKICAic2F2ZWRQb3NpdGlvbiI6IHsKICAgICJ4IjogMC4zNywKICAgICJ5IjogMC42MgogIH0sCiAgInNhdmVkV2lkdGhQY3QiOiA0MiwKICAic2F2ZWRPcGFjaXR5IjogMC43LAogICJzYXZlZFJvdGF0aW9uRGVnIjogMTUsCiAgImtleWJvYXJkQW5kUG9pbnRlck1vdmVkR2VvbWV0cnkiOiBmYWxzZSwKICAiYWN0dWFsU2F2ZUFuZFJlbG9hZCI6IHRydWUsCiAgInplcm9PcGFjaXR5U2F2ZWRBbmRSZWxvYWRlZCI6IHRydWUsCiAgInplcm9PcGFjaXR5T2JzZXJ2ZWQiOiAwLAogICJlbXB0eU9wYWNpdHlJbnB1dERlZmF1bHRzVG9QZXJjZW50IjogMTAwLAogICJzZXJpYWxpemVkUG9zaXRpb25OZWdhdGl2ZUNvbnRyb2xzRGV0ZWN0ZWQiOiAzLAogICJwaHlzaWNhbFNhZmFyaSI6IGZhbHNlCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-963656fb88ac7aa961ad",
+          "file": "ui-fidelity.spec.ts",
+          "line": 792,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:30:27.956Z",
+    "duration": 60708.905999999995,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

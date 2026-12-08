@@ -6,7 +6,11 @@ import { execFileSync } from "node:child_process"
 import { chromium, expect as baseExpect } from "@playwright/test"
 import { EVENTS } from "@razzia/common/constants"
 import { STATUS } from "@razzia/common/types/game/status"
-import { computeCanonicalBaseDigest, createDefaultQuizExtrasV2, lobbyPresentationSchema } from "../../../extensions/src/core"
+import {
+  computeCanonicalBaseDigest,
+  createDefaultQuizExtrasV2,
+  lobbyPresentationSchema,
+} from "../../../extensions/src/core"
 import { createGame } from "../../../packages/e2e/utils/manager"
 import { joinGame } from "../../../packages/e2e/utils/player"
 import { t } from "../../../packages/e2e/utils/i18n"
@@ -17,68 +21,163 @@ const expect = baseExpect.configure({ timeout: 20000 })
 const root = path.resolve(import.meta.dirname, "../../..")
 const out = path.join(root, ".wave-host-command-evidence/live-flow")
 fs.mkdirSync(out, { recursive: true })
-const browser = await chromium.launch({ executablePath: "/opt/credit-monitor/browser/chrome", headless: true, args: ["--no-sandbox"] })
+const browser = await chromium.launch({
+  executablePath: "/opt/credit-monitor/browser/chrome",
+  headless: true,
+  args: ["--no-sandbox"],
+})
 const contexts = await Promise.all([
   browser.newContext({ baseURL, viewport: { width: 1920, height: 1080 } }),
   browser.newContext({ baseURL, viewport: { width: 390, height: 844 } }),
   browser.newContext({ baseURL, viewport: { width: 1366, height: 768 } }),
 ])
-const [host, player, display] = await Promise.all(contexts.map((context) => context.newPage()))
-for (const page of [host, player, display]) page.setDefaultTimeout(20000)
+const [host, player, display] = await Promise.all(
+  contexts.map((context) => context.newPage()),
+)
+for (const page of [host, player, display]) {
+  page.setDefaultTimeout(20000)
+}
 const errors: string[] = []
 const checks: Array<{ name: string; passed: boolean; detail?: unknown }> = []
-const observations: Record<string, Array<{ event: string; data: any; at: number }>> = { host: [], player: [], display: [] }
-const commands: Array<{ command: any; at: number; ackId?: string; ack?: any; ackAt?: number }> = []
+const observations: Record<
+  string,
+  Array<{ event: string; data: any; at: number }>
+> = { host: [], player: [], display: [] }
+const commands: Array<{
+  command: any
+  at: number
+  ackId?: string
+  ack?: any
+  ackAt?: number
+}> = []
 const connectionCounts = { host: 0, player: 0, display: 0 }
-for (const [role, page] of [["host", host], ["player", player], ["display", display]] as const) {
+for (const [role, page] of [
+  ["host", host],
+  ["player", player],
+  ["display", display],
+] as const) {
   page.on("pageerror", (error) => errors.push(`${role}: ${error.message}`))
   const connections = new Map<string, Map<string, (typeof commands)[number]>>()
   const pendingFor = (url: string) => {
     const sid = new URL(url).searchParams.get("sid") ?? "initial-handshake"
-    if (!connections.has(sid)) connections.set(sid, new Map())
+
+    if (!connections.has(sid)) {
+      connections.set(sid, new Map())
+    }
+
     return connections.get(sid)!
   }
-  const receive = (text: string, pending: Map<string, (typeof commands)[number]>) => {
+  const receive = (
+    text: string,
+    pending: Map<string, (typeof commands)[number]>,
+  ) => {
     const start = text.indexOf("[")
-    if (start < 0) return
-    if (text.startsWith("43")) {
-      const row = pending.get(text.slice(2, start))
-      if (row) { row.ack = JSON.parse(text.slice(start))[0]; row.ackAt = Date.now() }
+
+    if (start < 0) {
       return
     }
-    if (!text.startsWith("42")) return
+
+    if (text.startsWith("43")) {
+      const row = pending.get(text.slice(2, start))
+
+      if (row) {
+        row.ack = JSON.parse(text.slice(start))[0]
+        row.ackAt = Date.now()
+      }
+
+      return
+    }
+
+    if (!text.startsWith("42")) {
+      return
+    }
+
     const [event, data] = JSON.parse(text.slice(start))
-    if ([EVENTS.EXTENSIONS.STATE, EVENTS.GAME.STATUS, EVENTS.GAME.UPDATE_QUESTION, EVENTS.MANAGER.STATUS_UPDATE, EVENTS.GAME.PLAYER_ANSWER, EVENTS.MANAGER.SUCCESS_RECONNECT, EVENTS.PLAYER.SUCCESS_RECONNECT].includes(event)) {
+
+    if (
+      [
+        EVENTS.EXTENSIONS.STATE,
+        EVENTS.GAME.STATUS,
+        EVENTS.GAME.UPDATE_QUESTION,
+        EVENTS.MANAGER.STATUS_UPDATE,
+        EVENTS.GAME.PLAYER_ANSWER,
+        EVENTS.MANAGER.SUCCESS_RECONNECT,
+        EVENTS.PLAYER.SUCCESS_RECONNECT,
+      ].includes(event)
+    ) {
       observations[role].push({ event, data, at: Date.now() })
     }
   }
-  const send = (text: string, pending: Map<string, (typeof commands)[number]>) => {
-    if (role !== "host" || !text.startsWith("42")) return
+  const send = (
+    text: string,
+    pending: Map<string, (typeof commands)[number]>,
+  ) => {
+    if (role !== "host" || !text.startsWith("42")) {
+      return
+    }
+
     const start = text.indexOf("[")
-    if (start < 0) return
+
+    if (start < 0) {
+      return
+    }
+
     const [event, data] = JSON.parse(text.slice(start))
-    if (event !== EVENTS.EXTENSIONS.COMMAND) return
+
+    if (event !== EVENTS.EXTENSIONS.COMMAND) {
+      return
+    }
+
     const ackId = text.slice(2, start)
     const row = { command: data, at: Date.now(), ackId }
     commands.push(row)
-    if (ackId) pending.set(ackId, row)
+
+    if (ackId) {
+      pending.set(ackId, row)
+    }
   }
   // Native Socket.IO begins with HTTP polling; reconnect snapshots can precede its WebSocket upgrade.
   // Parse only whitelisted game events. Authentication packets are never recorded.
   page.on("request", (request) => {
     const url = new URL(request.url())
-    if (url.pathname.replace(/\/$/u, "") !== "/ws" || url.searchParams.get("transport") !== "polling" || request.method() !== "POST") return
-    for (const packet of (request.postData() ?? "").split("\x1e")) send(packet, pendingFor(request.url()))
+
+    if (
+      url.pathname.replace(/\/$/u, "") !== "/ws" ||
+      url.searchParams.get("transport") !== "polling" ||
+      request.method() !== "POST"
+    ) {
+      return
+    }
+
+    for (const packet of (request.postData() ?? "").split("\x1e")) {
+      send(packet, pendingFor(request.url()))
+    }
   })
   page.on("response", (response) => {
     const url = new URL(response.url())
-    if (url.pathname.replace(/\/$/u, "") !== "/ws" || url.searchParams.get("transport") !== "polling" || response.request().method() !== "GET") return
-    void response.text().then((body) => {
-      for (const packet of body.split("\x1e")) receive(packet, pendingFor(response.url()))
-    }).catch(() => undefined) // An intentionally disconnected long poll may not have a response body.
+
+    if (
+      url.pathname.replace(/\/$/u, "") !== "/ws" ||
+      url.searchParams.get("transport") !== "polling" ||
+      response.request().method() !== "GET"
+    ) {
+      return
+    }
+
+    void response
+      .text()
+      .then((body) => {
+        for (const packet of body.split("\x1e")) {
+          receive(packet, pendingFor(response.url()))
+        }
+      })
+      .catch(() => undefined) // An intentionally disconnected long poll may not have a response body.
   })
   page.on("websocket", (socket) => {
-    if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") return
+    if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") {
+      return
+    }
+
     connectionCounts[role] += 1
     const pending = pendingFor(socket.url())
     socket.on("framesent", ({ payload }) => {
@@ -89,14 +188,37 @@ for (const [role, page] of [["host", host], ["player", player], ["display", disp
     })
   })
 }
-const latest = (role: string, event: string) => observations[role].filter((row) => row.event === event).at(-1)
+const latest = (role: string, event: string) =>
+  observations[role].filter((row) => row.event === event).at(-1)
 const state = () => latest("host", EVENTS.EXTENSIONS.STATE)?.data
-const playerResult = () => observations.player.filter((row) => row.event === EVENTS.GAME.STATUS && row.data.name === STATUS.SHOW_RESULT).at(-1)
-const pass = (name: string, detail?: unknown) => { checks.push({ name, passed: true, detail }); console.log("PASS", name) }
-const double = async (key: string) => { await host.keyboard.press(key); await host.keyboard.press(key) }
+const playerResult = () =>
+  observations.player
+    .filter(
+      (row) =>
+        row.event === EVENTS.GAME.STATUS &&
+        row.data.name === STATUS.SHOW_RESULT,
+    )
+    .at(-1)
+const pass = (name: string, detail?: unknown) => {
+  checks.push({ name, passed: true, detail })
+  console.log("PASS", name)
+}
+const double = async (key: string) => {
+  await host.keyboard.press(key)
+  await host.keyboard.press(key)
+}
 const shell = host.getByTestId("tadazz-show")
-const focusStage = async () => { await shell.evaluate((node: HTMLElement) => { node.tabIndex = -1; node.focus() }) }
-const next = async () => { const btn = host.getByTestId("host-next-screen-btn"); await expect(btn).toBeEnabled(); await btn.click() }
+const focusStage = async () => {
+  await shell.evaluate((node: HTMLElement) => {
+    node.tabIndex = -1
+    node.focus()
+  })
+}
+const next = async () => {
+  const btn = host.getByTestId("host-next-screen-btn")
+  await expect(btn).toBeEnabled()
+  await btn.click()
+}
 let failure: string | null = null
 let gameId = ""
 const earlierInputTrace: unknown[] = []
@@ -104,23 +226,74 @@ const earlierInputTrace: unknown[] = []
 try {
   const ids = [randomUUID(), randomUUID()]
   const title = `Owned ACK two-round QA ${randomUUID()}`
-  const quizz = { subject: title, gameMode: "quiz" as const, questions: ids.map((_, index) => ({ type: "single" as const, question: `Round ${index + 1}: choose One`, answers: ["One", "Two"], solutions: [0], cooldown: 3, time: 120 })) }
-  const extras = createDefaultQuizExtrasV2("draft", ids, computeCanonicalBaseDigest(quizz))
-  extras.defaults.showTheme = { id: "tadazz-classic", version: "1.0.0", overrides: {} }
+  const quizz = {
+    subject: title,
+    gameMode: "quiz" as const,
+    questions: ids.map((_, index) => ({
+      type: "single" as const,
+      question: `Round ${index + 1}: choose One`,
+      answers: ["One", "Two"],
+      solutions: [0],
+      cooldown: 3,
+      time: 120,
+    })),
+  }
+  const extras = createDefaultQuizExtrasV2(
+    "draft",
+    ids,
+    computeCanonicalBaseDigest(quizz),
+  )
+  extras.defaults.showTheme = {
+    id: "tadazz-classic",
+    version: "1.0.0",
+    overrides: {},
+  }
   extras.defaults.advanceMode = "manual"
-  extras.defaults.lobby = { ...lobbyPresentationSchema.parse({ joinMode: "web-only", showQr: true, showPin: true }), showRoster: false }
+  extras.defaults.lobby = {
+    ...lobbyPresentationSchema.parse({
+      joinMode: "web-only",
+      showQr: true,
+      showPin: true,
+    }),
+    showRoster: false,
+  }
   const round = (preset: "round-one" | "round-two", number: number) => {
     const id = randomUUID()
-    extras.scenes[id] = { id, kind: "animation", preset, round: number, advance: "manual", durationMs: 10000 }
+    extras.scenes[id] = {
+      id,
+      kind: "animation",
+      preset,
+      round: number,
+      advance: "manual",
+      durationMs: 10000,
+    }
+
     return { id: randomUUID(), kind: "animation" as const, sceneId: id }
   }
   const final = randomUUID()
-  extras.scenes[final] = { id: final, kind: "leaderboard", title: "Owned QA final scores", advance: "manual", durationMs: 5000 }
-  extras.timeline = [round("round-one", 1), { id: randomUUID(), kind: "question", questionId: ids[0] }, round("round-two", 2), { id: randomUUID(), kind: "question", questionId: ids[1] }, { id: randomUUID(), kind: "leaderboard", sceneId: final }]
-  const auth = await host.request.post("/api/auth/manager", { data: { password: "e2e-password" } })
+  extras.scenes[final] = {
+    id: final,
+    kind: "leaderboard",
+    title: "Owned QA final scores",
+    advance: "manual",
+    durationMs: 5000,
+  }
+  extras.timeline = [
+    round("round-one", 1),
+    { id: randomUUID(), kind: "question", questionId: ids[0] },
+    round("round-two", 2),
+    { id: randomUUID(), kind: "question", questionId: ids[1] },
+    { id: randomUUID(), kind: "leaderboard", sceneId: final },
+  ]
+  const auth = await host.request.post("/api/auth/manager", {
+    data: { password: "e2e-password" },
+  })
   assert.equal(auth.status(), 200)
   const { token } = await auth.json()
-  const save = await host.request.post("/api/extensions/quizzes", { headers: { Authorization: `Bearer ${token}` }, data: { quizz, extras } })
+  const save = await host.request.post("/api/extensions/quizzes", {
+    headers: { Authorization: `Bearer ${token}` },
+    data: { quizz, extras },
+  })
   assert.equal(save.ok(), true, await save.text())
   const pin = await createGame(host, title)
   const originalUrl = host.url()
@@ -128,20 +301,60 @@ try {
   await host.evaluate(() => {
     const win = window as any
     win.__qaHostKeys = []
-    window.addEventListener("keydown", (event) => {
-      if (!["ArrowRight", "ArrowLeft", " ", "Enter", "Escape", "r"].includes(event.key)) return
-      const target = event.target as HTMLElement | null
-      win.__qaHostKeys.push({ key: event.key, now: Date.now(), stamp: event.timeStamp, target: target?.tagName, testId: target?.dataset?.testid, active: document.activeElement?.tagName, modal: Boolean(document.querySelector("[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open']")) })
-    }, { capture: true })
+    window.addEventListener(
+      "keydown",
+      (event) => {
+        if (
+          !["ArrowRight", "ArrowLeft", " ", "Enter", "Escape", "r"].includes(
+            event.key,
+          )
+        ) {
+          return
+        }
+
+        const target = event.target as HTMLElement | null
+        win.__qaHostKeys.push({
+          key: event.key,
+          now: Date.now(),
+          stamp: event.timeStamp,
+          target: target?.tagName,
+          testId: target?.dataset?.testid,
+          active: document.activeElement?.tagName,
+          modal: Boolean(
+            document.querySelector(
+              "[role='dialog'][data-state='open'], [role='alertdialog'][data-state='open']",
+            ),
+          ),
+        })
+      },
+      { capture: true },
+    )
   })
   await host.getByRole("button", { name: "Game settings", exact: true }).click()
   const settings = host.getByRole("dialog")
   const completion = settings.getByTestId("settings-end-on-all-answered")
-  if (await completion.getAttribute("aria-checked") === "true") await completion.click()
+
+  if ((await completion.getAttribute("aria-checked")) === "true") {
+    await completion.click()
+  }
+
   const autoSwitches = settings.getByRole("switch")
-  const labels = await autoSwitches.evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, label: node.getAttribute("aria-label"), checked: node.getAttribute("aria-checked") })))
-  const autoByLabel = settings.getByRole("switch", { name: t("game:settings.autoAdvance.label"), exact: true })
-  if (await autoByLabel.getAttribute("aria-checked") === "true") await autoByLabel.click()
+  const labels = await autoSwitches.evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      id: node.id,
+      label: node.getAttribute("aria-label"),
+      checked: node.getAttribute("aria-checked"),
+    })),
+  )
+  const autoByLabel = settings.getByRole("switch", {
+    name: t("game:settings.autoAdvance.label"),
+    exact: true,
+  })
+
+  if ((await autoByLabel.getAttribute("aria-checked")) === "true") {
+    await autoByLabel.click()
+  }
+
   await expect(autoByLabel).toHaveAttribute("aria-checked", "false")
   await expect(completion).toHaveAttribute("aria-checked", "false")
   await settings.getByRole("button", { name: "Save", exact: true }).click()
@@ -149,18 +362,30 @@ try {
   await joinGame(player, pin, "Owned QA Voter")
   await display.goto(`/display/${gameId}`)
   await expect(display.getByText(pin, { exact: true }).first()).toBeVisible()
-  pass("ordinary manager login, native game creation, independent player and display join", { gameId, syntheticOnly: true, settingsSwitches: labels })
+  pass(
+    "ordinary manager login, native game creation, independent player and display join",
+    { gameId, syntheticOnly: true, settingsSwitches: labels },
+  )
 
   await host.getByTestId("host-present-from-host-btn").click()
   await expect(shell).toHaveAttribute("data-host-presenting", "true")
-  assert.equal(await host.evaluate(() => Boolean(document.fullscreenElement)), true)
+  assert.equal(
+    await host.evaluate(() => Boolean(document.fullscreenElement)),
+    true,
+  )
   await expect(host.getByTestId("manager-control-toolbar")).toHaveCount(0)
   await double("ArrowRight")
-  await expect.poll(() => state()?.extras?.currentScene?.preset).toBe("round-one")
+  await expect
+    .poll(() => state()?.extras?.currentScene?.preset)
+    .toBe("round-one")
   await double("ArrowRight")
-  await expect(player.getByRole("button", { name: "1 One", exact: true })).toBeVisible()
+  await expect(
+    player.getByRole("button", { name: "1 One", exact: true }),
+  ).toBeVisible()
   await expect(shell).toHaveAttribute("data-show-scene", "voting")
-  pass("native fullscreen keyboard advances through authored first round into real voting")
+  pass(
+    "native fullscreen keyboard advances through authored first round into real voting",
+  )
 
   await double("Space")
   await expect(shell).toHaveAttribute("data-game-paused", "true")
@@ -168,28 +393,52 @@ try {
   const pausedText = await timer.innerText()
   await host.waitForTimeout(1100)
   assert.equal(await timer.innerText(), pausedText)
-  await expect(player.getByRole("button", { name: "1 One", exact: true })).toBeDisabled()
+  await expect(
+    player.getByRole("button", { name: "1 One", exact: true }),
+  ).toBeDisabled()
   await double("Space")
   await expect(shell).toHaveAttribute("data-game-paused", "false")
   pass("same mounted keyboard owner pauses and resumes authoritative countdown")
 
   await player.getByRole("button", { name: "1 One", exact: true }).click()
-  await expect.poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data).toBe(1)
-  const resultCount = observations.player.filter((row) => row.event === EVENTS.GAME.STATUS && row.data.name === STATUS.SHOW_RESULT).length
+  await expect
+    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+    .toBe(1)
+  const resultCount = observations.player.filter(
+    (row) =>
+      row.event === EVENTS.GAME.STATUS && row.data.name === STATUS.SHOW_RESULT,
+  ).length
   await double("Enter")
   await expect(shell).toHaveAttribute("data-show-scene", "results")
   await expect(player.getByText("Nice!", { exact: true })).toBeVisible()
   const firstResult = playerResult()!
-  const firstEnd = commands.filter((row) => row.command.action === "END_ANSWER_TIMER").at(-1)!
+  const firstEnd = commands
+    .filter((row) => row.command.action === "END_ANSWER_TIMER")
+    .at(-1)!
   await expect.poll(() => firstEnd.ack?.success).toBe(true)
   assert(firstResult.data.data.points > 0)
   assert.equal(firstResult.data.data.myPoints, firstResult.data.data.points)
   const endToPlayerMs = firstResult.at - firstEnd.at
-  assert(endToPlayerMs < 900, `Manual timer abort reached player in ${endToPlayerMs}ms`)
+  assert(
+    endToPlayerMs < 900,
+    `Manual timer abort reached player in ${endToPlayerMs}ms`,
+  )
   await host.waitForTimeout(350)
-  assert.equal(observations.player.filter((row) => row.event === EVENTS.GAME.STATUS && row.data.name === STATUS.SHOW_RESULT).length, resultCount + 1)
-  await host.screenshot({ path: path.join(out, "round-one-results-fullscreen.png") })
-  pass("End Timer ACK resolves once, immediately shows the player's real score and holds results for Next", { endToPlayerMs, points: firstResult.data.data.points })
+  assert.equal(
+    observations.player.filter(
+      (row) =>
+        row.event === EVENTS.GAME.STATUS &&
+        row.data.name === STATUS.SHOW_RESULT,
+    ).length,
+    resultCount + 1,
+  )
+  await host.screenshot({
+    path: path.join(out, "round-one-results-fullscreen.png"),
+  })
+  pass(
+    "End Timer ACK resolves once, immediately shows the player's real score and holds results for Next",
+    { endToPlayerMs, points: firstResult.data.data.points },
+  )
 
   await host.keyboard.press("Escape")
   await expect(host.getByTestId("manager-control-toolbar")).toBeVisible()
@@ -199,87 +448,213 @@ try {
   const previousEpoch = state().epoch
   await host.getByTestId("confirm-reopen-question-btn").click()
   await expect.poll(() => state()?.epoch).toBeGreaterThan(previousEpoch)
-  await expect(player.getByRole("button", { name: "1 One", exact: true })).toBeEnabled()
+  await expect(
+    player.getByRole("button", { name: "1 One", exact: true }),
+  ).toBeEnabled()
   const reopenedEpoch = state().epoch
-  pass("Previous requires the actual private confirmation and reopens the question under a fresh epoch", { previousEpoch, reopenedEpoch })
+  pass(
+    "Previous requires the actual private confirmation and reopens the question under a fresh epoch",
+    { previousEpoch, reopenedEpoch },
+  )
 
   await player.reload()
-  await expect(player.getByRole("button", { name: "1 One", exact: true })).toBeVisible()
-  await expect.poll(() => latest("player", EVENTS.PLAYER.SUCCESS_RECONNECT)?.data?.player?.points).toBe(0)
-  pass("player reconnect after Previous restores the question and rolled-back score, without old votes")
+  await expect(
+    player.getByRole("button", { name: "1 One", exact: true }),
+  ).toBeVisible()
+  await expect
+    .poll(
+      () =>
+        latest("player", EVENTS.PLAYER.SUCCESS_RECONNECT)?.data?.player?.points,
+    )
+    .toBe(0)
+  pass(
+    "player reconnect after Previous restores the question and rolled-back score, without old votes",
+  )
 
   const countBeforeDisconnect = commands.length
   const generationBefore = connectionCounts.host
   await host.evaluate(() => (window as any).__socket.disconnect())
   await expect(host.getByTestId("host-end-timer-btn")).toBeDisabled()
-  await expect(host.getByTestId("host-command-feedback")).toContainText("Disconnected")
-  await focusStage(); await double("Enter")
+  await expect(host.getByTestId("host-command-feedback")).toContainText(
+    "Disconnected",
+  )
+  await focusStage()
+  await double("Enter")
   assert.equal(commands.length, countBeforeDisconnect)
-  assert.equal(await host.evaluate(() => (window as any).__socket.sendBuffer.length), 0)
+  assert.equal(
+    await host.evaluate(() => (window as any).__socket.sendBuffer.length),
+    0,
+  )
   await host.evaluate(() => (window as any).__socket.connect())
-  await expect.poll(() => connectionCounts.host).toBeGreaterThan(generationBefore)
+  await expect
+    .poll(() => connectionCounts.host)
+    .toBeGreaterThan(generationBefore)
   await expect(host.getByTestId("host-end-timer-btn")).toBeEnabled()
   assert.equal(state().gameId, gameId)
   assert.equal(state().epoch, reopenedEpoch)
   assert.equal(commands.length, countBeforeDisconnect)
   assert.equal(host.url(), originalUrl)
-  pass("actual Socket.IO disconnect blocks mouse/keyboard and reconnect restores same room without buffered replay")
+  pass(
+    "actual Socket.IO disconnect blocks mouse/keyboard and reconnect restores same room without buffered replay",
+  )
 
   await player.getByRole("button", { name: "1 One", exact: true }).click()
-  await expect.poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data).toBe(1)
+  await expect
+    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+    .toBe(1)
   await host.getByTestId("host-end-timer-btn").click()
   await expect(shell).toHaveAttribute("data-show-scene", "results")
   await expect(player.getByText("Nice!", { exact: true })).toBeVisible()
   const replayResult = playerResult()!.data.data
   assert(replayResult.points > 0)
   assert.equal(replayResult.myPoints, replayResult.points)
-  pass("re-vote replaces the original question's score instead of scoring it twice", replayResult)
+  pass(
+    "re-vote replaces the original question's score instead of scoring it twice",
+    replayResult,
+  )
 
   await next()
-  await expect.poll(() => state()?.extras?.currentScene?.preset).toBe("round-two")
+  await expect
+    .poll(() => state()?.extras?.currentScene?.preset)
+    .toBe("round-two")
   const roundTwoEpoch = state().epoch
-  earlierInputTrace.push(...await host.evaluate(() => (window as any).__qaHostKeys ?? []))
+  earlierInputTrace.push(
+    ...(await host.evaluate(() => (window as any).__qaHostKeys ?? [])),
+  )
   await host.reload()
-  await expect.poll(() => state()?.extras?.currentScene?.preset).toBe("round-two")
+  await expect
+    .poll(() => state()?.extras?.currentScene?.preset)
+    .toBe("round-two")
   await expect(host.getByTestId("manager-control-toolbar")).toBeVisible()
-  await expect.poll(() => latest("host", EVENTS.MANAGER.SUCCESS_RECONNECT)?.data?.gameId).toBe(gameId)
+  await expect
+    .poll(() => latest("host", EVENTS.MANAGER.SUCCESS_RECONNECT)?.data?.gameId)
+    .toBe(gameId)
   assert.equal(state().epoch, roundTwoEpoch)
   await host.screenshot({ path: path.join(out, "round-two-reconnected.png") })
-  pass("manager page reload rejoins the authored second-round scene without starting over or advancing it")
+  pass(
+    "manager page reload rejoins the authored second-round scene without starting over or advancing it",
+  )
 
   await next()
-  await expect(player.getByRole("button", { name: "1 One", exact: true })).toBeVisible()
+  await expect(
+    player.getByRole("button", { name: "1 One", exact: true }),
+  ).toBeVisible()
   await player.getByRole("button", { name: "1 One", exact: true }).click()
-  await expect.poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data).toBe(1)
+  await expect
+    .poll(() => latest("host", EVENTS.GAME.PLAYER_ANSWER)?.data)
+    .toBe(1)
   await host.getByTestId("host-end-timer-btn").click()
   await expect(shell).toHaveAttribute("data-show-scene", "results")
   await expect(player.getByText("Nice!", { exact: true })).toBeVisible()
   const secondResult = playerResult()!.data.data
   assert.equal(secondResult.myPoints, replayResult.points + secondResult.points)
   await next()
-  await expect.poll(() => state()?.extras?.currentScene?.kind).toBe("leaderboard")
-  await expect.poll(() => state()?.extras?.activeSceneData?.leaderboard?.entries?.[0]?.points).toBe(secondResult.myPoints)
+  await expect
+    .poll(() => state()?.extras?.currentScene?.kind)
+    .toBe("leaderboard")
+  await expect
+    .poll(
+      () => state()?.extras?.activeSceneData?.leaderboard?.entries?.[0]?.points,
+    )
+    .toBe(secondResult.myPoints)
   await host.screenshot({ path: path.join(out, "two-round-final.png") })
   await display.screenshot({ path: path.join(out, "two-round-display.png") })
-  pass("second-round genuine vote and final leaderboard preserve exactly one contribution per question", { total: secondResult.myPoints })
+  pass(
+    "second-round genuine vote and final leaderboard preserve exactly one contribution per question",
+    { total: secondResult.myPoints },
+  )
 
-  const controlledCommands = commands.filter((row) => row.command.requestId.startsWith("host-"))
-  await expect.poll(() => controlledCommands.every((row) => row.ack?.success === true)).toBe(true)
-  assert.equal(new Set(commands.map((row) => row.command.requestId)).size, commands.length)
+  const controlledCommands = commands.filter((row) =>
+    row.command.requestId.startsWith("host-"),
+  )
+  await expect
+    .poll(() => controlledCommands.every((row) => row.ack?.success === true))
+    .toBe(true)
+  assert.equal(
+    new Set(commands.map((row) => row.command.requestId)).size,
+    commands.length,
+  )
   assert.equal(errors.length, 0, JSON.stringify(errors))
-  pass("every actual toolbar/keyboard command has a unique request id and successful authoritative ACK; no browser errors", { acknowledgedControls: controlledCommands.length, platformSetupCommands: commands.length - controlledCommands.length })
+  pass(
+    "every actual toolbar/keyboard command has a unique request id and successful authoritative ACK; no browser errors",
+    {
+      acknowledgedControls: controlledCommands.length,
+      platformSetupCommands: commands.length - controlledCommands.length,
+    },
+  )
 } catch (error) {
-  failure = error instanceof Error ? error.stack ?? error.message : String(error)
+  failure =
+    error instanceof Error ? (error.stack ?? error.message) : String(error)
   console.error(failure)
-  await host.screenshot({ path: path.join(out, "failure-host.png") }).catch(() => undefined)
-  fs.writeFileSync(path.join(out, "failure-dom.txt"), await host.locator("body").innerText().catch(() => "unavailable"))
+  await host
+    .screenshot({ path: path.join(out, "failure-host.png") })
+    .catch(() => undefined)
+  fs.writeFileSync(
+    path.join(out, "failure-dom.txt"),
+    await host
+      .locator("body")
+      .innerText()
+      .catch(() => "unavailable"),
+  )
 } finally {
-  const sourceFiles = ["packages/web/src/features/game/components/host-command-channel.ts", "packages/web/src/features/game/components/use-host-game-command.ts", "packages/web/src/features/game/components/ManagerControlToolbar.tsx", "packages/web/src/features/game/components/host-presentation-controller.ts"]
-  const inputTrace = [...earlierInputTrace, ...await host.evaluate(() => (window as any).__qaHostKeys ?? []).catch(() => [])]
-  const receipt = { status: failure ? "failed" : "passed", head: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(), browser: browser.version(), sourceHashes: Object.fromEntries(sourceFiles.map((file) => [file, createHash("sha256").update(fs.readFileSync(path.join(root, file))).digest("hex")])), checks, errors, failure, commands, connectionCounts, gameId, inputTrace, loopbackOnly: true, productionAcceptance: false, ownedFixture: "two authored rounds, 2 native questions, 1 real browser player and independent display; no PSTN gateway claim" }
-  fs.writeFileSync(path.join(out, "receipt.json"), JSON.stringify(receipt, null, 2))
-  fs.writeFileSync(path.join(out, "wire-observations.json"), JSON.stringify(observations, null, 2))
+  const sourceFiles = [
+    "packages/web/src/features/game/components/host-command-channel.ts",
+    "packages/web/src/features/game/components/use-host-game-command.ts",
+    "packages/web/src/features/game/components/ManagerControlToolbar.tsx",
+    "packages/web/src/features/game/components/host-presentation-controller.ts",
+  ]
+  const inputTrace = [
+    ...earlierInputTrace,
+    ...(await host
+      .evaluate(() => (window as any).__qaHostKeys ?? [])
+      .catch(() => [])),
+  ]
+  const receipt = {
+    status: failure ? "failed" : "passed",
+    head: execFileSync("git", ["rev-parse", "HEAD"], {
+      cwd: root,
+      encoding: "utf8",
+    }).trim(),
+    browser: browser.version(),
+    sourceHashes: Object.fromEntries(
+      sourceFiles.map((file) => [
+        file,
+        createHash("sha256")
+          .update(fs.readFileSync(path.join(root, file)))
+          .digest("hex"),
+      ]),
+    ),
+    checks,
+    errors,
+    failure,
+    commands,
+    connectionCounts,
+    gameId,
+    inputTrace,
+    loopbackOnly: true,
+    productionAcceptance: false,
+    ownedFixture:
+      "two authored rounds, 2 native questions, 1 real browser player and independent display; no PSTN gateway claim",
+  }
+  fs.writeFileSync(
+    path.join(out, "receipt.json"),
+    JSON.stringify(receipt, null, 2),
+  )
+  fs.writeFileSync(
+    path.join(out, "wire-observations.json"),
+    JSON.stringify(observations, null, 2),
+  )
   await browser.close()
-  console.log(JSON.stringify({ status: receipt.status, checks: checks.length, failure, errors }))
+  console.log(
+    JSON.stringify({
+      status: receipt.status,
+      checks: checks.length,
+      failure,
+      errors,
+    }),
+  )
 }
-if (failure) process.exitCode = 1
+
+if (failure) {
+  process.exitCode = 1
+}

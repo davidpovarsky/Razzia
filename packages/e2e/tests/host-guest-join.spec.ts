@@ -1,3 +1,4 @@
+import { getLegacyManagerToken } from "../utils/seed-legacy-manager"
 import {
   expect,
   test,
@@ -11,7 +12,6 @@ import {
   createDefaultQuizExtrasV2,
   RAZZIA_THEME_ID,
 } from "../../../extensions/src/core"
-import { MANAGER_PASSWORD } from "../utils/constants"
 import { skipPlatformOpening } from "../utils/manager"
 
 const evidence = join(
@@ -64,11 +64,7 @@ async function fixture({
     },
   ]
 
-  const login = await request.post("/api/auth/manager", {
-    data: { password: MANAGER_PASSWORD },
-  })
-  expect(login.ok(), await login.text()).toBe(true)
-  const { token } = (await login.json()) as { token: string }
+  const token = await getLegacyManagerToken(request)
   const headers = { Authorization: `Bearer ${token}` }
   const saved = await request.post("/api/extensions/quizzes", {
     headers,

@@ -294,6 +294,7 @@ export const deleteQuizz = (id: string): void => {
 /** Upsert a run by its internal ID; never expose a half-written JSON file. */
 export const saveResult = (data: GameResult): boolean => {
   let temporary: string | undefined
+
   try {
     const resultsPath = getPath("results")
     fs.mkdirSync(resultsPath, { recursive: true })
@@ -311,9 +312,11 @@ export const saveResult = (data: GameResult): boolean => {
     })
     fs.renameSync(temporary, destination)
     temporary = undefined
+
     return true
   } catch (error) {
     console.error("Failed to save result:", error)
+
     return false
   } finally {
     if (temporary) {

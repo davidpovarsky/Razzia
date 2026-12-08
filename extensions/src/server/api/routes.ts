@@ -140,9 +140,13 @@ export const createExtensionRoutes = (
     }
   }
   const themeId = (extras: unknown): string | null => {
-    if (!extras || typeof extras !== "object") return null
+    if (!extras || typeof extras !== "object") {
+      return null
+    }
+
     const value = (extras as { defaults?: { showTheme?: { id?: unknown } } })
       .defaults?.showTheme?.id
+
     return typeof value === "string" && /^[A-Za-z0-9_:-]{1,128}$/u.test(value)
       ? value
       : null
@@ -302,6 +306,7 @@ export const createExtensionRoutes = (
           },
           c,
         )
+
         return c.json(result)
       } catch (error) {
         const failure = studioError(error)
@@ -321,7 +326,7 @@ export const createExtensionRoutes = (
     try {
       const result = installPublicCatalogueGame(injections, c.req.param("id"))
 
-      if (result.created)
+      if (result.created) {
         observe(
           {
             name: "editor.created",
@@ -332,6 +337,7 @@ export const createExtensionRoutes = (
           },
           c,
         )
+      }
 
       return c.json(result, result.created ? 201 : 200)
     } catch (error) {
@@ -361,7 +367,8 @@ export const createExtensionRoutes = (
           : readAccountPreviewSource
 
       const result = readSource(injections, c.req.param("id"))
-      if (c.req.query("purpose") !== "poster")
+
+      if (c.req.query("purpose") !== "poster") {
         observe(
           {
             name: "editor.previewed",
@@ -372,6 +379,8 @@ export const createExtensionRoutes = (
           },
           c,
         )
+      }
+
       return c.json(result)
     } catch (error) {
       return c.json(
@@ -479,11 +488,13 @@ export const createExtensionRoutes = (
 
     try {
       let previousTheme: string | null | undefined
+
       try {
         previousTheme = themeId(service.getCompositeQuiz(id).extras)
       } catch {
         /* Save handles native validation. */
       }
+
       const result = service.saveCompositeQuiz({
         quizId: id,
         expectedRevision: body.expectedRevision,
@@ -502,7 +513,8 @@ export const createExtensionRoutes = (
         c,
       )
       const nextTheme = themeId(body.extras)
-      if (previousTheme !== undefined && previousTheme !== nextTheme)
+
+      if (previousTheme !== undefined && previousTheme !== nextTheme) {
         observe(
           {
             name: "editor.theme.changed",
@@ -513,6 +525,7 @@ export const createExtensionRoutes = (
           },
           c,
         )
+      }
 
       return c.json(result, StatusCodes.OK)
     } catch (error) {
@@ -531,6 +544,7 @@ export const createExtensionRoutes = (
         },
         c,
       )
+
       if (error instanceof RevisionConflictError) {
         return c.json(
           {

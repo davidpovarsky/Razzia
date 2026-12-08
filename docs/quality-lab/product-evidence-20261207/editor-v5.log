@@ -1,0 +1,6 @@
+signup-email-code-login PASS
+selected-second-slide-matches-edit-panel-and-native-canvas PASS
+TimeoutError: page.waitForURL: Timeout 25000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "**/studio/games" until "load"
+============================================================

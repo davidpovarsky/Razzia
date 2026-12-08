@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "Focused failing lint, read-only source triage and archived original artifact integrity; no new runtime acceptance",
+  "artifacts": [
+    {
+      "path": "archived-ci-zip-verification.json",
+      "sha256": "4d6ca8387624a76888e2776d8c3b02763c189dc59eb364b6793db810879488ed",
+      "bytes": 756
+    },
+    {
+      "path": "current-focused-lint.json",
+      "sha256": "fb2e88184f8e0bafb6e0c8f4e19cb84067e5dc897cc923adb8e0e514462025a4",
+      "bytes": 83330
+    },
+    {
+      "path": "current-focused-lint.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "focused-lint-command.json",
+      "sha256": "ee986a4417e2211347128d700d247d2ac8a61b07def75851919d299ba7dd2ccc",
+      "bytes": 1538
+    },
+    {
+      "path": "focused-source-hashes.json",
+      "sha256": "2cebeb1a41878507eaf327dfe2455f2c798b8e9af7384ee5a214fb0ea5e8e868",
+      "bytes": 1057
+    },
+    {
+      "path": "historical-focused-ci-lines.json",
+      "sha256": "fd16f450ade919c2a20e7f7be8043ce2cff16894e19bb1db5bad45cba1663faf",
+      "bytes": 1267
+    },
+    {
+      "path": "triage-counts.json",
+      "sha256": "d0c5b67b5b08ea68df84132915b3fbf1f98c52211fa355d996c5e50cd13e0457",
+      "bytes": 2599
+    }
+  ]
+}

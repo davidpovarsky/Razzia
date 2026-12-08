@@ -1,0 +1,58 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[WebServer] 
+[WebServer] new URL("../../assets/tadazz-question-background.png", import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 2000 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › tests/manager.spec.ts:5:1 › refuses a wrong manager password (2.6s)
+  ✓  2 [chromium] › tests/manager.spec.ts:16:1 › keeps the manager logged in after a reload (2.9s)
+  ✓  3 [chromium] › tests/manager.spec.ts:23:1 › logs the manager out (3.1s)
+  ✘  4 [chromium] › tests/manager.spec.ts:37:1 › switches the language and keeps it after a reload (23.3s)
+
+
+  1) [chromium] › tests/manager.spec.ts:37:1 › switches the language and keeps it after a reload ───
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Valider' })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Valider' }) with timeout 20000ms
+      - waiting for getByRole('button', { name: 'Valider' })
+
+
+      43 |   await expect(
+      44 |     page.getByRole("button", { name: t("common:submit", { lng: "fr" }) }),
+    > 45 |   ).toBeVisible()
+         |     ^
+      46 |
+      47 |   await page.reload()
+      48 |
+        at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/manager.spec.ts:45:5
+
+    Error Context: ../../docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts/manager-switches-the-language-and-keeps-it-after-a-reload-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts/manager-switches-the-language-and-keeps-it-after-a-reload-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/ordinary-auth-fixture/manager-original-05767166/artifacts/manager-switches-the-language-and-keeps-it-after-a-reload-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/manager.spec.ts:37:1 › switches the language and keeps it after a reload ────
+  3 passed (51.5s)

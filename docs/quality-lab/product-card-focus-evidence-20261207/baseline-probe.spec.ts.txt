@@ -1,0 +1,59 @@
+import { test, expect } from "@playwright/test"
+import { createDefaultQuizExtrasV2, computeCanonicalBaseDigest } from "../../../extensions/src/core"
+import { readSeededLegacyManagerToken } from "../utils/seed-legacy-manager"
+import { writeFileSync } from "node:fs"
+import { join } from "node:path"
+test("original card selector retains focus across native ArrowDown", async ({ page, request }) => {
+  const evidence = process.env.TQL_FOCUS_EVIDENCE!
+  const receipt: Record<string, unknown> = { startedAt: new Date().toISOString(), input: "native ArrowDown", expected: "same SELECT node remains connected and focused after Quiz to Poll" }
+  const token = readSeededLegacyManagerToken()
+  const questionId = crypto.randomUUID()
+  const quizz = { subject: "TQL isolated card focus " + crypto.randomUUID(), gameMode: "quiz", questions: [{ type: "single", question: "Focus preservation", answers: ["One", "Two"], solutions: [0], time: 30, cooldown: 3 }] }
+  const extras = createDefaultQuizExtrasV2("draft", [questionId], computeCanonicalBaseDigest(quizz))
+  extras.defaults.showTheme = { id: "razzia-original", version: "1.0.0", overrides: {} }
+  extras.scenes = {}
+  extras.timeline = [{ id: crypto.randomUUID(), kind: "question", questionId }]
+  const created = await request.post("/api/extensions/quizzes", { headers: { Authorization: "Bearer " + token }, data: { quizz, extras } })
+  expect(created.status()).toBe(201)
+  const { quizId } = await created.json()
+  await page.addInitScript(value => localStorage.setItem("token", value), token)
+  await page.goto("/manager/quizz/" + quizId)
+  const select = page.getByTestId("studio-card-type-select")
+  await expect(select).toHaveCount(1)
+  await expect(select).toHaveValue("quiz")
+  await select.focus()
+  await expect(select).toBeFocused()
+  const original = await select.elementHandle()
+  expect(original).not.toBeNull()
+  const inspect = () => original!.evaluate(element => {
+    const current = document.querySelector('[data-testid="studio-card-type-select"]')
+    const active = document.activeElement
+    return {
+      oldIsConnected: element.isConnected,
+      originalIsCurrentSelect: element === current,
+      originalIsActive: element === active,
+      currentSelectIsActive: current === active,
+      oldValue: (element as HTMLSelectElement).value,
+      currentValue: (current as HTMLSelectElement | null)?.value ?? null,
+      active: active ? { tag: active.tagName, id: active.id, testId: active.getAttribute("data-testid"), name: active.getAttribute("name") } : null
+    }
+  })
+  receipt.before = await inspect()
+  await page.screenshot({ path: join(evidence, "baseline-before-arrow.png") })
+  try {
+    await select.press("ArrowDown")
+    await expect(select).toHaveValue("survey")
+    receipt.afterArrow = await inspect()
+    await page.screenshot({ path: join(evidence, "baseline-after-arrow.png") })
+    await expect(select).toBeFocused({ timeout: 20_000 })
+    receipt.status = "PASS"
+  } catch (error) {
+    receipt.status = "FAIL"
+    receipt.error = error instanceof Error ? error.message : String(error)
+    throw error
+  } finally {
+    receipt.final = await inspect()
+    receipt.finishedAt = new Date().toISOString()
+    writeFileSync(join(evidence, "baseline-dom-identity.json"), JSON.stringify(receipt, null, 2) + "\n")
+  }
+})

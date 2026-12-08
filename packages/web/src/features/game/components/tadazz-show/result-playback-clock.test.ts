@@ -75,3 +75,90 @@ it("uses only the authoritative sample until the connection clock is acknowledge
   ).toBe(0)
   expect(resultRevealReady(null, undefined, 500000)).toBe(true)
 })
+
+const authoredSnapshot = (paused = false): ExtensionStateEnvelope => ({
+  ...snapshot(paused),
+  phase: "scene",
+  pause: {
+    paused,
+    remainingMs: null,
+    deadline: null,
+    phase: "scene",
+    epoch: 1,
+  },
+  extras: {
+    currentScene: { kind: "interimResults" },
+    activeSceneData: {
+      interimResults: { options: [{ count: 1, percentage: 100 }] },
+    },
+    sceneElapsedMs: 1200,
+  },
+})
+
+it("anchors populated authored bars to the paused sample and adjusted running origin", () => {
+  expect(resultPlaybackElapsed(authoredSnapshot(true), 500, 30000)).toBe(1200)
+  expect(resultPlaybackElapsed(authoredSnapshot(), undefined, 500000)).toBe(
+    1200,
+  )
+  expect(resultPlaybackElapsed(authoredSnapshot(), 500, 11000)).toBe(1500)
+  expect(resultPlaybackElapsed(authoredSnapshot(), 500, 10000)).toBe(1200)
+  expect(
+    resultPlaybackElapsed(
+      { ...authoredSnapshot(), startedAt: 19000 },
+      500,
+      20000,
+    ),
+  ).toBe(1500)
+})
+
+it("does not treat empty authored placeholders or unrelated scenes as percentage reveals", () => {
+  const populated = authoredSnapshot()
+  for (const interimResults of [null, { options: [] }]) {
+    expect(
+      resultPlaybackElapsed(
+        {
+          ...populated,
+          extras: { ...populated.extras, activeSceneData: { interimResults } },
+        },
+        0,
+        30000,
+      ),
+    ).toBeUndefined()
+  }
+  expect(
+    resultPlaybackElapsed(
+      {
+        ...populated,
+        extras: { ...populated.extras, currentScene: { kind: "leaderboard" } },
+      },
+      0,
+      30000,
+    ),
+  ).toBeUndefined()
+  expect(
+    resultPlaybackElapsed({ ...populated, phase: "interlude" }, 0, 30000),
+  ).toBeUndefined()
+})
+
+it("falls back conservatively for old or malformed authored samples without changing personal verdict policy", () => {
+  const populated = authoredSnapshot(true)
+  for (const sceneElapsedMs of [
+    undefined,
+    -1,
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+  ]) {
+    const old = {
+      ...populated,
+      extras: { ...populated.extras, sceneElapsedMs },
+    }
+    expect(resultPlaybackElapsed(old, 500, 30000)).toBe(0)
+    expect(
+      resultPlaybackElapsed({ ...old, pause: undefined }, undefined, 30000),
+    ).toBe(0)
+    expect(
+      resultPlaybackElapsed({ ...old, pause: undefined }, 500, 11000),
+    ).toBe(1500)
+    expect(resultRevealReady(old, 500, 30000)).toBe(true)
+  }
+})

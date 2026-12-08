@@ -1,0 +1,2 @@
+extensions/qa/tds-host.spec.ts:385:  await expect(page.getByTestId("stage-hud-answer-counter")).toContainText(
+packages/web/src/features/game/components/tadazz-show/answer-stage-elements.tsx:54:            data-testid="stage-hud-answer-counter"

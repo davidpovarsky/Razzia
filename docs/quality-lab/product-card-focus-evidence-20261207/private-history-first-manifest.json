@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-history-first/artifacts/.last-run.json",
+    "bytes": 145,
+    "sha256": "f02df6c4a917a3f183b3191bf662e27ddf335560698f27b9145e69540a2ce541"
+  },
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-history-first/artifacts/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/error-context.md",
+    "bytes": 9092,
+    "sha256": "c37db78fccbfae854282280d70e1ca5819f95af07fa7a45bea135aebc4d2d03b"
+  },
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-history-first/artifacts/product-card-focus-accepta-baf66-s-authored-data-and-history-webkit-ipad/trace.zip",
+    "bytes": 7245821,
+    "sha256": "addbc9a487c4335738efbde8b106f4978fb8670e3b0de0481c6888c5b9d4bbbc"
+  },
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-history-first/artifacts/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/error-context.md",
+    "bytes": 8520,
+    "sha256": "1badb2317c124be0c9515d92e05e01a96d4d1a87ec7c6d7f79ac488158bbe102"
+  },
+  {
+    "path": "/mnt/development/qa-evidence/tadazz-product-20261207/card-focus-history-first/artifacts/product-card-focus-accepta-baf66-s-authored-data-and-history-chromium/trace.zip",
+    "bytes": 8587147,
+    "sha256": "8a49e1b765e177ba0a5b36bcd81a38d156be6a452f083d064d9964140f37909b"
+  }
+]

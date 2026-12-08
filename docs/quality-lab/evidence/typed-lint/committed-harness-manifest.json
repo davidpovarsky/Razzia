@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "84f0c9a09a5082674fa07e42a23384efa8440fcf",
+  "functionalStatus": "PASS",
+  "productionAcceptance": false,
+  "runtimeProbe": {
+    "participants": 20,
+    "rooms": 2,
+    "acceptedAnswers": 40,
+    "duplicateRefusals": 40,
+    "reconnects": 2,
+    "scope": "Original isolated engine and real Socket.IO protocol clients; billing disabled; no browser/PSTN/SLA claim"
+  },
+  "storeProbe": {
+    "accepted": 400,
+    "pendingAtSIGKILL": 100,
+    "lost": 0,
+    "tenantA": 200,
+    "tenantB": 200,
+    "emptyTenantScope": 0,
+    "scope": "Real SQLite child interruption, isolated lock and separate-directory restore; not production DR"
+  },
+  "remainingReleaseVerdict": "NO_GO; root250 responsiveness P1 and full root lint remain open",
+  "artifacts": [
+    {
+      "path": "evidence/typed-lint/committed-harness-receipts.json",
+      "sha256": "dd934c102823493814a3a600c5ea70dec6162952958e75eb5d4b25297616d5c0",
+      "bytes": 964
+    },
+    {
+      "path": "evidence/typed-lint/socket20-runner.log",
+      "sha256": "00e3e528d16eac47adcd79df397955bed7179134aca49ebb80295afeab25bee5",
+      "bytes": 1023
+    },
+    {
+      "path": "evidence/typed-lint/store400-runner.log",
+      "sha256": "55d31b677467e20f61d75a7773ca38bb8e47c16d2cd6f80a4f46585bbedcbf4a",
+      "bytes": 3474
+    },
+    {
+      "path": "evidence/typed-lint/socket20/phase.txt",
+      "sha256": "f2b9885d78a492c7349c4c171f6b8228f56269387568933ac602e5a6f2273acc",
+      "bytes": 18
+    },
+    {
+      "path": "evidence/typed-lint/socket20/server-metrics.ndjson",
+      "sha256": "5ff98b8539b6ed4b06f35c3003e8e38e6390245723f06d364e83e879d85f9207",
+      "bytes": 8330
+    },
+    {
+      "path": "evidence/typed-lint/socket20/server.log",
+      "sha256": "af1a3881e151793ecbf6f698fac01c1d8b58375e96bc7dc6fd3ebd7b597bad94",
+      "bytes": 4448
+    },
+    {
+      "path": "evidence/typed-lint/socket20/socket-load.json",
+      "sha256": "6359deec3c3055c0a48561890a29c7abb26bc79dd7dc1159bf81425f661a9ff8",
+      "bytes": 47695
+    },
+    {
+      "path": "evidence/typed-lint/store400/activity-store-lab.json",
+      "sha256": "55d31b677467e20f61d75a7773ca38bb8e47c16d2cd6f80a4f46585bbedcbf4a",
+      "bytes": 3474
+    },
+    {
+      "path": "evidence/typed-lint/store400/owned-child-stderr.log",
+      "sha256": "b0533a80ca0d32ecd746c15a87407995d5ae2467539e0fb32e612bad4bd1d61d",
+      "bytes": 17
+    },
+    {
+      "path": "evidence/typed-lint/store400/writer-receipt.json",
+      "sha256": "7a57228083e1b15df3604ee982cb757b4b366a6df0505b84c5916bdb4a4b0c27",
+      "bytes": 10227
+    }
+  ]
+}

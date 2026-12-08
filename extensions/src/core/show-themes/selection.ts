@@ -134,14 +134,18 @@ export const THEME_ELEMENT_EFFECTS = [
   "scale",
   "float",
 ] as const
+
 const customElementEffectIdSchema = z
   .string()
   .regex(/^custom-[a-zA-Z0-9_-]{1,60}$/u)
+
 export const themeElementEffectSchema = z.union([
   z.enum(THEME_ELEMENT_EFFECTS),
   customElementEffectIdSchema,
 ])
+
 export type ThemeElementEffect = z.infer<typeof themeElementEffectSchema>
+
 export const themeElementEffectLabelKeys: Record<
   (typeof THEME_ELEMENT_EFFECTS)[number],
   string
@@ -161,6 +165,7 @@ export const themeElementEffectLabelKeys: Record<
   scale: "Scale",
   float: "Float",
 }
+
 const hebrewEffectLabels: Record<
   (typeof THEME_ELEMENT_EFFECTS)[number],
   string
@@ -180,19 +185,25 @@ const hebrewEffectLabels: Record<
   "fan-flip": "היפוך",
   "wipe-ripple": "גל חשיפה",
 }
+
 export function themeElementEffectLabel(
   id: string,
   he: boolean,
   element?: ThemeEditableElement,
 ): string {
   const custom = element?.customEffects?.find((effect) => effect.id === id)
-  if (custom) return (he && custom.label.he) || custom.label.en
+
+  if (custom) {
+    return (he && custom.label.he) || custom.label.en
+  }
+
   return (
     (he ? hebrewEffectLabels : themeElementEffectLabelKeys)[
       id as keyof typeof themeElementEffectLabelKeys
     ] ?? id
   )
 }
+
 const frame = z.strictObject({
   opacity: z.number().min(0).max(1).default(1),
   scale: z.number().min(0.2).max(2).default(1),
@@ -200,6 +211,7 @@ const frame = z.strictObject({
   x: z.number().min(-100).max(100).default(0),
   y: z.number().min(-100).max(100).default(0),
 })
+
 export const customThemeEffectSchema = z.strictObject({
   id: customElementEffectIdSchema,
   label: z.strictObject({
@@ -212,7 +224,9 @@ export const customThemeEffectSchema = z.strictObject({
   from: frame,
   to: frame,
 })
+
 export type CustomThemeEffect = z.infer<typeof customThemeEffectSchema>
+
 export const themeEditablePropertySchema = z.enum([
   "imageUrl",
   "effect",
@@ -230,9 +244,11 @@ export const themeEditablePropertySchema = z.enum([
   "textAlign",
   "borderRadius",
 ])
+
 export const dynamicThemeElementIdSchema = z
   .string()
   .regex(/^theme:[a-zA-Z0-9_-]{1,80}$/u)
+
 export const themeEditableElementSchema = z
   .strictObject({
     id: dynamicThemeElementIdSchema,
@@ -301,6 +317,7 @@ export const themeEditableElementSchema = z
       ...THEME_ELEMENT_EFFECTS,
       ...(item.customEffects ?? []).map((effect) => effect.id),
     ])
+
     return (
       (item.effects ?? []).every((effect) => effects.has(effect)) &&
       (!item.defaultEffect || effects.has(item.defaultEffect)) &&
@@ -308,12 +325,14 @@ export const themeEditableElementSchema = z
         item.properties.includes("effect"))
     )
   }, "Unknown element effect or incompatible duration control")
+
 export const themeEditableElementsSchema = z
   .array(themeEditableElementSchema)
   .max(64)
   .refine(
     (items) => new Set(items.map((item) => item.id)).size === items.length,
   )
+
 export type ThemeEditableElement = z.infer<typeof themeEditableElementSchema>
 
 /** Typed authoring values shared by Studio, preview and the live stage. No raw CSS. */
@@ -349,8 +368,13 @@ export function allowedThemeElementStyle(
   declaration?: ThemeEditableElement,
 ): ThemeElementStyle {
   const parsed = themeElementStyleSchema.safeParse(style)
-  if (!parsed.success) return {}
+
+  if (!parsed.success) {
+    return {}
+  }
+
   const values = parsed.data
+
   if (!id.startsWith("theme:")) {
     const {
       imageUrl: _image,
@@ -360,9 +384,14 @@ export function allowedThemeElementStyle(
       rotation: _rotation,
       ...legacy
     } = values
+
     return legacy
   }
-  if (!declaration || declaration.id !== id || declaration.locked) return {}
+
+  if (!declaration || declaration.id !== id || declaration.locked) {
+    return {}
+  }
+
   return Object.fromEntries(
     Object.entries(values).filter(
       ([key, value]) =>

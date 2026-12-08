@@ -1,0 +1,8 @@
+{
+  "observedFailure": "After pointer drag ends on background, selected-overlay handle is absent",
+  "sourceContract": "CinematicLayerStack original onClick calls onSelectOverlay(null) for the canvas; native overlay stops propagation",
+  "correction": "Keep unchanged position assertion after pointer attempt, then activate the original overlay with Enter and require its selected handle and editable properties",
+  "requirementWeakened": false,
+  "timeoutChanged": false,
+  "originalFailureRetained": true
+}

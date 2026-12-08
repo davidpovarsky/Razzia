@@ -202,11 +202,17 @@ export const ManagerControlToolbar = ({
   let questionOrdinal = 0
   const jumpTargets =
     timeline?.flatMap((item, index) => {
-      if (item.kind === "question") questionOrdinal += 1
-      if (currentStepIndex === undefined || index === currentStepIndex)
+      if (item.kind === "question") {
+        questionOrdinal += 1
+      }
+
+      if (currentStepIndex === undefined || index === currentStepIndex) {
         return []
+      }
+
       const scene =
         item.kind === "question" ? undefined : scenes?.[item.sceneId]
+
       return [
         {
           index,
@@ -525,6 +531,23 @@ export const ManagerControlToolbar = ({
       data-host-next-available={nextAction ? "true" : "false"}
       data-host-skip-available={canSkipQuestion ? "true" : "false"}
       style={actionLabelStyles}
+      onFocusCapture={(event) => {
+        const toolbar = event.currentTarget
+        const target = event.target
+
+        if (
+          toolbar.scrollWidth > toolbar.clientWidth &&
+          target instanceof HTMLElement &&
+          toolbar.contains(target)
+        ) {
+          // Native focus can leave a partially visible control clipped at a row edge.
+          target.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+            behavior: "instant",
+          })
+        }
+      }}
     >
       <div className="tds-host-toolbar-tie-actions">
         {(
@@ -631,7 +654,11 @@ export const ManagerControlToolbar = ({
                 className="grid gap-4"
                 onSubmit={(event) => {
                   event.preventDefault()
-                  if (epoch === undefined || isPaused || !selectedJump) return
+
+                  if (epoch === undefined || isPaused || !selectedJump) {
+                    return
+                  }
+
                   if (
                     sendCommand({
                       action: "JUMP_TIMELINE",

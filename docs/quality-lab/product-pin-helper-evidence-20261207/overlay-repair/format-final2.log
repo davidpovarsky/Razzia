@@ -1,0 +1,5 @@
+extensions/src/presentation/cinematic-layer-stack.tsx 600ms (unchanged)
+extensions/src/presentation/cinematic-overlay.tsx 59ms (unchanged)
+extensions/src/presentation/cinematic-editor-position.test.ts 28ms (unchanged)
+packages/e2e/tests/ui-fidelity.spec.ts 250ms
+packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx 520ms (unchanged)

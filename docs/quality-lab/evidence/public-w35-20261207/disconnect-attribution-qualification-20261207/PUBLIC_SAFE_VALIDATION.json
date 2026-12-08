@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "scope": "QA-only synchronous disconnect attribution qualification; no bulk run",
+  "sourceCommits": [
+    "26202e9aa8ae842be4c9a076150f21db5b863a8f",
+    "bea7eb28e8d67cec106a80ca5b20e3b3fb4c682e",
+    "2b68133bde90393106f436045099c1f7d8a8dc76",
+    "a91ba489d7a77d5e6f8c214ab4277e3693b66cda"
+  ],
+  "finalSourceCommit": "a91ba489d7a77d5e6f8c214ab4277e3693b66cda",
+  "sources": [
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.mjs",
+      "sha256": "3c373c7d1c9b7c238c365f8148865f8a876a94e530ac5feb52777039d1598d15"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.d.mts",
+      "sha256": "e2eebe28e903b343f99ead16f04c0b9c89d6f58cb0d819f92e2eeae73d51ea3d"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.nodecheck.mjs",
+      "sha256": "f55d74913ed24a6b968bdaa15e82f6dc9dd80dbf0d51fa9e505ef760b36ce279"
+    },
+    {
+      "path": "extensions/qa/site-fixture-server.ts",
+      "sha256": "e75a9547407d37b3dccd68c0cfe9aa6449cb5ab400864cd6904921002da4bb1e"
+    },
+    {
+      "path": "scripts/qa/socket_disconnect_attribution.py",
+      "sha256": "723cc8cae50f6ebbc20fbabb3d6b02a74b63d8544fe9860574c42af09f9378c8"
+    },
+    {
+      "path": "scripts/qa/test_socket_disconnect_attribution.py",
+      "sha256": "676b6de76e7fc0f295009971c9ab70614be72d5cea6f69ad93a216b9c32495be"
+    }
+  ],
+  "correctedControls": {
+    "sourceCommit": "bea7eb28e8d67cec106a80ca5b20e3b3fb4c682e",
+    "nodePassed": 18,
+    "pythonPassed": 27,
+    "failed": 0,
+    "receiptSha256": "55c5607cf3ea48f40c4fd7dfcdab3b07a9321f76db310147c5ec58fc3bfa3d92",
+    "unchangedControlBodyRerunForProfileFix": false
+  },
+  "correctedSourceGates": {
+    "at": "bea7eb28e8d67cec106a80ca5b20e3b3fb4c682e",
+    "format": "PASS",
+    "typedLint": {
+      "files": 4,
+      "rules": 233,
+      "diagnostics": 0,
+      "status": "PASS"
+    },
+    "actualTypeScriptVersion": "7.0.2",
+    "actualProjectLeaves": [
+      "packages/socket/tsconfig.json",
+      "extensions/tsconfig.json"
+    ],
+    "actualProjectStatus": "PASS 2/2"
+  },
+  "finalProfileFileGates": {
+    "format": "PASS",
+    "typedLintRules": 233,
+    "typedLintDiagnostics": 0,
+    "status": "PASS",
+    "receiptSha256": "9311268a810108205bece23620ae90b96595e90eadf633bd558125a2c721c809"
+  },
+  "normalNoListenProfile": {
+    "status": "PASS",
+    "exitCode": 0,
+    "receiptSha256": "765549e8de624923c3b61ec1ad39fe275910b4e4ab4e7815705ef55b67af968f",
+    "targetProfileSha256": "ae36bb4b801064059871b98e75494811c1932931cc8abf3de05937ecb5ca1427",
+    "pinProfileSha256": "371a4827dbc51d64b18f7e0929d737ead9cd2b3f4055b9629ede62ed128f27d8",
+    "methods": 14,
+    "runtime": {
+      "node": "24.22.0",
+      "sqlite": "3.53.4"
+    },
+    "ownedGroupAbsent": true,
+    "configAbsent": true,
+    "historicalNetworkSamplingClaimed": false
+  },
+  "originalNativeLifecycle": {
+    "status": "PASS",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "title": "real fixture SIGTERM preserves genuine disconnect facts without manufacturing shutdown disconnects",
+        "status": "passed",
+        "durationMs": 3911.0582199999994
+      },
+      {
+        "title": "real fixture SIGINT preserves genuine disconnect facts without manufacturing shutdown disconnects",
+        "status": "passed",
+        "durationMs": 4648.570538
+      }
+    ],
+    "finishedAt": "2026-12-07T12:45:13.340126+00:00",
+    "testSha256": "d89cd569c17ba83ffe092362a42ee3d28e123944dcf83b1ad1c89f1a0c6b5854",
+    "configSha256": "73742e609bb01e7567e054e7b0c3475d6ec973e1bb4a51f4b131374198db0d30",
+    "reportSha256": "462f5efe26b0e6a890ce397f6042fda3d8d9c86cfe4b50a2e1511ba487a680b2",
+    "receiptSha256": "048b1aff598ece88559d2c12883a8703d9fc1f44f9776124e550e83ad527f0f6",
+    "ownedGroupAbsent": true,
+    "configAbsent": true,
+    "sourceUnchanged": true,
+    "outerLimitSeconds": 90
+  },
+  "diagnosticAdmissions": [
+    {
+      "signal": "SIGTERM",
+      "status": "RECORDED_WITH_LIMITS",
+      "sha256": "9bee11dcd027e00d3a3972eabd5411c31657642e412e14c752afabfe9b380a11",
+      "validPrefixRecords": 2,
+      "originalStopStageCount": 8,
+      "nonzeroSpanLabels": [
+        "native-disconnect",
+        "registry-manager",
+        "registry-player",
+        "game-disconnect",
+        "public-broadcast",
+        "public-snapshot",
+        "adapter-broadcast",
+        "adapter-encode",
+        "activity-participant",
+        "activity-enqueue",
+        "activity-drain",
+        "sqlite-begin",
+        "sqlite-commit"
+      ],
+      "unexercisedNativeLabels": [
+        "roster-reconcile",
+        "sqlite-rollback",
+        "manager-close"
+      ],
+      "originalCasePassed": true,
+      "exitEvidence": "PASS of the exact unmodified native case including expect(exit).toEqual({code:0,signal:null}); JSON reporter suppresses console records",
+      "completeTeardownAttribution": false,
+      "causalDiagnosisEstablished": false,
+      "originalAcceptanceOverridden": false,
+      "lastWriteDurationReported": false
+    },
+    {
+      "signal": "SIGINT",
+      "status": "RECORDED_WITH_LIMITS",
+      "sha256": "4c5f332c274b8c70ac12527fc4e2d23ebee42d05859b75560edd5091ffc65e9a",
+      "validPrefixRecords": 2,
+      "originalStopStageCount": 8,
+      "nonzeroSpanLabels": [
+        "native-disconnect",
+        "registry-manager",
+        "registry-player",
+        "game-disconnect",
+        "public-broadcast",
+        "public-snapshot",
+        "adapter-broadcast",
+        "adapter-encode",
+        "activity-participant",
+        "activity-enqueue",
+        "activity-drain",
+        "sqlite-begin",
+        "sqlite-commit"
+      ],
+      "unexercisedNativeLabels": [
+        "roster-reconcile",
+        "sqlite-rollback",
+        "manager-close"
+      ],
+      "originalCasePassed": true,
+      "exitEvidence": "PASS of the exact unmodified native case including expect(exit).toEqual({code:0,signal:null}); JSON reporter suppresses console records",
+      "completeTeardownAttribution": false,
+      "causalDiagnosisEstablished": false,
+      "originalAcceptanceOverridden": false,
+      "lastWriteDurationReported": false
+    }
+  ],
+  "retainedFailures": [
+    {
+      "scope": "262 source gates",
+      "formatAffectedFiles": 2,
+      "typedLintErrors": 51,
+      "typedLintWarnings": 1,
+      "typesStillPassed": 2
+    },
+    {
+      "scope": "bea7 profile attempt1",
+      "outcome": "loader ERR_MODULE_NOT_FOUND before import",
+      "exitCode": 1
+    },
+    {
+      "scope": "bea7 profile attempt2",
+      "outcome": "unattached Server io.close rejection",
+      "exitCode": 1
+    },
+    {
+      "scope": "2b profile",
+      "outcome": "unchanged30s normal-exit timeout; owned SIGTERM cleanup",
+      "exitCode": -15
+    },
+    {
+      "scope": "profile cleanup initial lint",
+      "outcome": "one missing blank line; corrected within approved file"
+    },
+    {
+      "scope": "first post-exit metadata reader",
+      "outcome": "required console record absent from JSON reporter; no diagnostic verdict admitted"
+    },
+    {
+      "scope": "first metadata sealing pass",
+      "outcome": "two metadata guards assumed TAP/Unicode prefix classification; actual Node reporter uses info symbol; both stopped before creating metadata files"
+    }
+  ],
+  "strict1250": {
+    "status": "FAIL",
+    "sourceCommit": "df020f039d79c8cc681db9c4feccd60741689f26",
+    "gameplay": "PASS",
+    "normalShutdown": "FAIL",
+    "rerunPerformed": false,
+    "causalAttributionEstablished": false
+  },
+  "productionActions": false,
+  "providerTraffic": false,
+  "publicCiExecution": false,
+  "deployment": false,
+  "rawPrivateArtifactsPublished": false
+}

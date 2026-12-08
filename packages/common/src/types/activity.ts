@@ -51,7 +51,9 @@ export const ACTIVITY_EVENT_NAMES = [
   "privacy.consent.changed",
   "privacy.subject.deleted",
 ] as const
+
 export type ActivityEventName = (typeof ACTIVITY_EVENT_NAMES)[number]
+
 export const ACTIVITY_ACTOR_CLASSES = [
   "customer",
   "staff",
@@ -60,14 +62,18 @@ export const ACTIVITY_ACTOR_CLASSES = [
   "bot",
   "unknown",
 ] as const
+
 export type ActivityActorClass = (typeof ACTIVITY_ACTOR_CLASSES)[number]
+
 export const ACTIVITY_SOURCES = [
   "server",
   "browser",
   "provider",
   "backfill",
 ] as const
+
 export type ActivitySource = (typeof ACTIVITY_SOURCES)[number]
+
 export const ACTIVITY_OUTCOMES = [
   "success",
   "failure",
@@ -75,16 +81,22 @@ export const ACTIVITY_OUTCOMES = [
   "observed",
   "unknown",
 ] as const
+
 export type ActivityOutcome = (typeof ACTIVITY_OUTCOMES)[number]
+
 export const ACTIVITY_ENVIRONMENTS = [
   "production",
   "staging",
   "development",
   "test",
 ] as const
+
 export type ActivityEnvironment = (typeof ACTIVITY_ENVIRONMENTS)[number]
+
 export const ACTIVITY_MODES = ["live", "preview", "demo"] as const
+
 export type ActivityMode = (typeof ACTIVITY_MODES)[number]
+
 export const ACTIVITY_EVIDENCE = [
   "server_confirmed",
   "provider_verified",
@@ -92,7 +104,9 @@ export const ACTIVITY_EVIDENCE = [
   "historical_source",
   "inferred",
 ] as const
+
 export type ActivityEvidence = (typeof ACTIVITY_EVIDENCE)[number]
+
 export type ActivityMetadata = Record<string, string | number | boolean | null>
 
 /** IDs identify authorized records, never names, invitation codes, JWTs or session credentials. */
@@ -143,13 +157,16 @@ export const BROWSER_ACTIVITY_NAMES = [
   "checkout.opened",
   "error.client",
 ] as const
+
 export type BrowserActivityName = (typeof BROWSER_ACTIVITY_NAMES)[number]
+
 export interface BrowserActivityInput {
   eventId: string
   name: BrowserActivityName
   occurredAt: string
   metadata: ActivityMetadata
 }
+
 export interface BrowserActivityBatch {
   schemaVersion: 1
   consent: "granted"
@@ -173,6 +190,7 @@ export interface ActivityFilters {
   cursor?: string
   limit: number
 }
+
 export interface ActivityPage<T> {
   /** Set only when bounded live-directory search needs a narrower query. */
   searchTruncated?: boolean
@@ -180,6 +198,7 @@ export interface ActivityPage<T> {
   nextCursor: string | null
   generatedAt: string
 }
+
 export interface ActivityCoverage {
   collectionStartedAt: string | null
   earliestEventAt: string | null
@@ -188,6 +207,7 @@ export interface ActivityCoverage {
   historyComplete: boolean
   notes: string[]
 }
+
 export interface ActivityOverview {
   generatedAt: string
   filters: ActivityFilters
@@ -210,6 +230,7 @@ export interface ActivityOverview {
   events: number
   errors: number
 }
+
 export interface ActivityCustomer {
   tenantId: string
   clientId: string | null
@@ -224,6 +245,7 @@ export interface ActivityCustomer {
   gameIds: string[]
   countryCodes: string[]
 }
+
 export interface ActivityFunnelStage {
   name: string
   eventNames: ActivityEventName[]
@@ -231,6 +253,7 @@ export interface ActivityFunnelStage {
   conversionFromPrevious: number | null
   dropoffFromPrevious: number | null
 }
+
 export interface ActivityFunnel {
   generatedAt: string
   unit: "account" | "session"
@@ -239,12 +262,14 @@ export interface ActivityFunnel {
   stages: ActivityFunnelStage[]
   coverage: ActivityCoverage
 }
+
 export interface ActivityLatency {
   count: number
   p50: number | null
   p95: number | null
   p99: number | null
 }
+
 export interface ActivityHealth {
   generatedAt: string
   status: "healthy" | "degraded" | "unavailable" | "disabled"
@@ -263,6 +288,7 @@ export interface ActivityHealth {
     since: string | null
   }>
 }
+
 export interface ActivityStreamMessage {
   type: "event" | "heartbeat" | "reset"
   cursor: string

@@ -1,0 +1,225 @@
+{
+  "candidate": "e6d2377c3450f21e6dd15212a8aedd828d9fed34",
+  "at": "2026-12-07T00:05:58.838Z",
+  "claim": "Original production site build and actual local account/API/Socket.IO implementations; synthetic accounts/data and intercepted email only. Not final combined release or production acceptance.",
+  "manifestSha256": "fdfd6d37dc8a5625c915cc728153d1b62ea29c1e4f459b2f695b54f689a82b0a",
+  "cases": [
+    {
+      "id": "account-register-mailtrap-login",
+      "expected": "Original signup, isolated intercepted email code, verification and login reach the account studio.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:05:59.124Z",
+      "observed": {
+        "syntheticEmail": "tql-canonical-1796601959124@example.invalid",
+        "quizId": "KEBRG02VysHMBAOrrKqa5",
+        "landingPath": "/studio",
+        "emailTransport": "isolated test outbox; no email sent"
+      },
+      "finishedAt": "2026-12-07T00:06:01.037Z"
+    },
+    {
+      "id": "editor-second-selection",
+      "expected": "Selecting the second slide changes the edit field and original native canvas to that slide.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:01.038Z",
+      "observed": {
+        "selectedOrdinal": 2,
+        "editValue": "Second fixture?",
+        "nativeCanvasValue": "Second fixture?"
+      },
+      "finishedAt": "2026-12-07T00:06:03.132Z"
+    },
+    {
+      "id": "editor-save-native-200",
+      "expected": "Original Save returns200 and persists only the edited second question/answer.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:03.132Z",
+      "observed": {
+        "method": "PUT",
+        "status": 200,
+        "storedQuestions": [
+          "First fixture?",
+          "Second question independently edited?"
+        ],
+        "storedSecondAnswer": "Correct second answer"
+      },
+      "finishedAt": "2026-12-07T00:06:04.076Z"
+    },
+    {
+      "id": "editor-reload-data-and-reselection",
+      "expected": "A full page reload retains saved data; explicitly reselecting slide2 shows that data.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:04.076Z",
+      "observed": {
+        "selectedOrdinal": 2,
+        "explicitlyReselectedAfterReload": true,
+        "answer": "Correct second answer"
+      },
+      "finishedAt": "2026-12-07T00:06:06.244Z"
+    },
+    {
+      "id": "native-room-launch-original-ui",
+      "expected": "An authenticated native room opens and its original platform introduction can be advanced to the lobby.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:06.245Z",
+      "observed": {
+        "gameId": "01a24dd2-6eae-70e1-a009-d837e7bde5f5",
+        "launchStatus": 201,
+        "nativeLobbyVisible": true
+      },
+      "finishedAt": "2026-12-07T00:06:08.457Z"
+    },
+    {
+      "id": "join-invalid-pin-validation",
+      "expected": "An invalid PIN produces actual404/Game not found and leaves the submit control usable.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:08.542Z",
+      "observed": {
+        "responseStatus": 404,
+        "submitViaKeyboard": true,
+        "button": {
+          "width": 308,
+          "height": 48,
+          "type": "submit",
+          "color": "rgb(16, 9, 30)",
+          "backgroundColor": "rgb(231, 255, 55)",
+          "content": "Join game"
+        }
+      },
+      "finishedAt": "2026-12-07T00:06:10.926Z"
+    },
+    {
+      "id": "join-valid-pin-and-username",
+      "expected": "The original PIN and username buttons admit a player to the real room and receive native Socket.IO events.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:10.927Z",
+      "observed": {
+        "gameId": "01a24dd2-6eae-70e1-a009-d837e7bde5f5",
+        "button": {
+          "width": 308,
+          "height": 48,
+          "type": "button",
+          "color": "rgb(16, 9, 30)",
+          "backgroundColor": "rgb(231, 255, 55)",
+          "content": "Submit"
+        },
+        "nativeSocketEvents": [
+          "game:successJoin",
+          "extensions:state"
+        ]
+      },
+      "finishedAt": "2026-12-07T00:06:13.515Z"
+    },
+    {
+      "id": "reconnect-existing-room",
+      "expected": "Saved room reference shows Reconnect; its original button returns the same player to the same room.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:13.515Z",
+      "observed": {
+        "gameId": "01a24dd2-6eae-70e1-a009-d837e7bde5f5",
+        "sameSavedRoom": true,
+        "activatedViaKeyboard": true,
+        "button": {
+          "width": 316,
+          "height": 44,
+          "type": "button",
+          "color": "rgb(231, 255, 55)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "content": "Reconnect"
+        }
+      },
+      "finishedAt": "2026-12-07T00:06:15.318Z"
+    },
+    {
+      "id": "reconnect-dismiss-clears-reference",
+      "expected": "The original Close control removes only the saved game references and hides the reconnect card after reload.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:15.318Z",
+      "observed": {
+        "persistedReferences": {
+          "pin": null,
+          "gameId": null
+        },
+        "noReconnectAfterReload": true
+      },
+      "finishedAt": "2026-12-07T00:06:17.485Z"
+    },
+    {
+      "id": "browser-console-and-http",
+      "expected": "No page exception, unexpected HTTP error or server500 occurs in these journeys.",
+      "status": "PASS",
+      "startedAt": "2026-12-07T00:06:17.486Z",
+      "observed": {
+        "pageErrors": 0,
+        "unexpectedHttpErrors": 0,
+        "expectedInvalidPinResponses": 1,
+        "expectedReviewMetadataAbsent": 2
+      },
+      "finishedAt": "2026-12-07T00:06:17.488Z"
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "expectedHttpErrors": [
+    {
+      "role": "manager",
+      "case": "editor-second-selection",
+      "path": "/api/review-environment",
+      "status": 404,
+      "classification": "optional-review-metadata-absent"
+    },
+    {
+      "role": "manager",
+      "case": "editor-reload-data-and-reselection",
+      "path": "/api/review-environment",
+      "status": 404,
+      "classification": "optional-review-metadata-absent"
+    },
+    {
+      "role": "player",
+      "case": "join-invalid-pin-validation",
+      "path": "/api/games/check",
+      "status": 404,
+      "classification": "intentional-invalid-pin"
+    }
+  ],
+  "sockets": [
+    {
+      "role": "manager",
+      "path": "/ws/",
+      "receivedEvents": [
+        "manager:successReconnect",
+        "game:totalPlayers",
+        "manager:hostPresence",
+        "extensions:state",
+        "manager:newPlayer",
+        "manager:playerUpdated"
+      ],
+      "sentEvents": [
+        "manager:reconnect"
+      ],
+      "closed": false
+    },
+    {
+      "role": "player",
+      "path": "/ws/",
+      "receivedEvents": [
+        "game:successJoin",
+        "extensions:state"
+      ],
+      "sentEvents": [],
+      "closed": true
+    },
+    {
+      "role": "player",
+      "path": "/ws/",
+      "receivedEvents": [],
+      "sentEvents": [],
+      "closed": false
+    }
+  ],
+  "browser": "156.0.8078.4",
+  "siteIndexSha256": "163a07337328bec4f8fd54d31e72b126425a7e1cfbb19feaaddccf220beb7978",
+  "status": "PASS",
+  "finishedAt": "2026-12-07T00:06:17.506Z"
+}

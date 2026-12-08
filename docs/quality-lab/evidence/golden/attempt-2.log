@@ -1,0 +1,47 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "../packages/web/vite.config" without a file extension (extensions/site.vite.config.ts:14:23). Add the file extension
+[WebServer]   - import "./vite/private-media" without a file extension (packages/web/vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/quality-lab-golden.spec.ts:49:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery (515ms)
+
+
+  1) [chromium] › tests/quality-lab-golden.spec.ts:49:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery 
+
+    Error: {"error":"errors:quizz.cooldownTooShort"}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      103 |     data: { id: randomUUID(), subject: title, gameMode: "quiz", questions },
+      104 |   })
+    > 105 |   expect(saved.ok(), await saved.text()).toBeTruthy()
+          |                                          ^
+      106 |   const pin = await createGame(host, title)
+      107 |   const gameId = /\/party\/manager\/([0-9a-f-]{36})/u.exec(
+      108 |     new URL(host.url()).pathname,
+        at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts:105:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/golden/attempt-2-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/quality-lab-golden.spec.ts:49:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery 

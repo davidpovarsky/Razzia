@@ -1,0 +1,248 @@
+{
+  "sourceCommits": [
+    "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+    "28e87f6b319c8b64cacb1a802f7373b104abcf89"
+  ],
+  "maintainedRegressionCommitFromIndependentOwner": "60991279c8f1506cc60f05c50a872cd276dd869d",
+  "baseline": {
+    "sourceCommit": "11c69e389a64e8f26b72acdbd374585261403c3e",
+    "runtimeBuildCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+    "status": "FAIL",
+    "expected": 0,
+    "unexpected": 1,
+    "evidence": "baseline-dom-identity.json",
+    "observation": "Native ArrowDown changes Quiz to Poll, disconnects original SELECT, activeElement becomes BODY."
+  },
+  "resolved": {
+    "startedAt": "2026-12-07T02:00:06.255789+00:00",
+    "sourceCommitBefore": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+    "status": "FINISHED",
+    "steps": [
+      {
+        "label": "resolved-format",
+        "command": [
+          "node",
+          "node_modules/prettier/bin/prettier.cjs",
+          "--write",
+          "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+          "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:06.260676+00:00",
+        "finishedAt": "2026-12-07T02:00:07.229366+00:00"
+      },
+      {
+        "label": "resolved-unit",
+        "command": [
+          "node",
+          "node_modules/vitest/vitest.mjs",
+          "run",
+          "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+          "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+          "--maxWorkers",
+          "1"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:07.229786+00:00",
+        "finishedAt": "2026-12-07T02:00:10.808129+00:00"
+      },
+      {
+        "label": "resolved-lint",
+        "command": [
+          "node",
+          "node_modules/oxlint/bin/oxlint",
+          "--type-aware",
+          "--deny-warnings",
+          "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+          "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:10.808703+00:00",
+        "finishedAt": "2026-12-07T02:00:12.782885+00:00"
+      },
+      {
+        "label": "resolved-web-app-types",
+        "command": [
+          "node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "-p",
+          "packages/web/tsconfig.app.json"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:12.783708+00:00",
+        "finishedAt": "2026-12-07T02:00:24.608960+00:00"
+      },
+      {
+        "label": "resolved-diff",
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "--",
+          "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+          "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:24.609818+00:00",
+        "finishedAt": "2026-12-07T02:00:24.626336+00:00"
+      },
+      {
+        "label": "resolved-source-commit",
+        "command": [
+          "git",
+          "commit",
+          "-m",
+          "fix(editor): ignore property order in undo history"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:24.700372+00:00",
+        "finishedAt": "2026-12-07T02:00:24.865597+00:00"
+      },
+      {
+        "label": "resolved-asset-preflight",
+        "command": [
+          "python3",
+          "scripts/qa/quality_original_assets.py",
+          "--output",
+          "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-card-focus-evidence-20261207/resolved-asset-preflight.json"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:24.871169+00:00",
+        "finishedAt": "2026-12-07T02:00:24.986337+00:00"
+      },
+      {
+        "label": "resolved-build",
+        "command": [
+          "node",
+          "--experimental-strip-types",
+          "node_modules/vite/bin/vite.js",
+          "build"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/web",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:24.987347+00:00",
+        "finishedAt": "2026-12-07T02:00:32.900613+00:00"
+      },
+      {
+        "label": "resolved-browser",
+        "command": [
+          "node",
+          "node_modules/@playwright/test/cli.js",
+          "test",
+          "-c",
+          "playwright.product-card-focus-acceptance.config.ts"
+        ],
+        "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e",
+        "exitCode": 0,
+        "startedAt": "2026-12-07T02:00:32.903265+00:00",
+        "finishedAt": "2026-12-07T02:01:07.742835+00:00"
+      }
+    ],
+    "productionAcceptance": false,
+    "physicalSafari": false,
+    "caseTimeoutMs": 90000,
+    "focusTimeoutMs": 20000,
+    "workers": 1,
+    "gameSpeed": 1,
+    "sourceCommit": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+    "entrySha256": "f6a97982061ea158b25eef5c24c52b985a555db3d5fecb9aa03d5c5730a7e921",
+    "runtimeBuildCommit": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+    "browserExitCode": 0,
+    "stats": {
+      "startTime": "2026-12-07T02:00:33.986Z",
+      "duration": 33703.621,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "finishedAt": "2026-12-07T02:01:07.744172+00:00",
+    "sourceCommitAfter": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+    "trackedDiffAfter": []
+  },
+  "sourceVerification": {
+    "focusedTests": 21,
+    "passed": 21,
+    "newSemanticRegressions": 2,
+    "webAppTypeScript": "PASS",
+    "typedLintRules": 233,
+    "typedLintErrors": 0,
+    "typedLintWarnings": 0,
+    "assetPreflight": "PASS one canonical PNG only",
+    "knownFault": {
+      "operation": "Temporarily restore exact old order-sensitive studio-snapshot.ts codec in isolated checkout",
+      "passed": 19,
+      "failed": 2,
+      "detected": true,
+      "restoredSourceSha256": "be1064f4a0795e3e51c05178f3a8293cccedd9d084d31249544ec8ca94a01f9f"
+    }
+  },
+  "preservedFailures": [
+    {
+      "evidence": "source-initial-verification.json",
+      "classification": "Scoped lint20 errors also reproduced on exact original preimage; mechanical same-file repairs, no disabled rules."
+    },
+    {
+      "evidence": "source-style-verification.json",
+      "classification": "First automatic style pass left5 padding errors; preserved before mechanical correction."
+    },
+    {
+      "evidence": "fixed-run.json",
+      "classification": "Two helper setup failures: wrong assumption about extras-only GET response, before browser navigation."
+    },
+    {
+      "evidence": "final-run.json",
+      "classification": "Chromium actual one-click Undo failure after successful focus/save/reload; WebKit fixture attempted focus before opening original Edit drawer."
+    },
+    {
+      "evidence": "history-diagnostic-run.json",
+      "classification": "Isolated instrumented actual Undo failure confirmed semantically identical phantom transaction; diagnostic source restored exactly, not acceptance."
+    },
+    {
+      "evidence": "history-fix-run.json",
+      "classification": "Expected negative unit controls detected2 faults; first lint found one new test destructuring style issue, corrected without oracle change."
+    },
+    {
+      "evidence": "resolved-runner-initial-error.json",
+      "classification": "Runner Python syntax error before any source/build/browser operation."
+    }
+  ],
+  "coverageLimits": [
+    "Not the final combined release or production acceptance.",
+    "Not a rerun of the full UI22 or standard153 ledger. Temporary diagnostics were removed; independent maintained test identity stays unchanged.",
+    "WebKit tablet emulation is not physical Safari/iPad acceptance.",
+    "Final WebKit screenshot immediately after reload shows a dark stage behind the open Edit drawer. This test did not await or assert native preview readiness and does not establish stage/visual parity.",
+    "No complete theme/scene/locale inventory acceptance, real payment or PSTN proof.",
+    "Only the named editor mode/history scenarios are accepted; original-art recovery remains owned separately."
+  ],
+  "screenshotsReviewed": [
+    {
+      "file": "baseline-after-arrow.png",
+      "note": "Original Poll selector rendered without focus; DOM receipt proves BODY active."
+    },
+    {
+      "file": "chromium-resolved-survey-focus.png",
+      "note": "Original Poll selector retains visible focus ring; authored neighboring card remains."
+    },
+    {
+      "file": "webkit-ipad-resolved-reload.png",
+      "note": "Actual Edit drawer shows Quiz and authored second answer selected after reload; stage readiness not asserted."
+    }
+  ],
+  "privateArtifactManifests": [
+    "private-baseline-manifest.json",
+    "private-initial-acceptance-manifest.json",
+    "private-history-first-manifest.json",
+    "private-final-artifact-manifest.json"
+  ],
+  "productionAcceptance": false,
+  "physicalSafari": false
+}

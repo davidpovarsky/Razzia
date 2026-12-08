@@ -1,0 +1,116 @@
+extensions/qa/answer-digits-20261204/browser-check.mjs 5228ms
+extensions/qa/answer-digits-20261204/fixture.tsx 3462ms
+extensions/qa/background-fill-20261204/browser-check.mjs 3440ms (unchanged)
+extensions/qa/background-fill-20261204/fixture.tsx 1728ms
+extensions/qa/background-treatment-20261204/browser-check.mjs 907ms (unchanged)
+extensions/qa/background-treatment-20261204/fixture.tsx 617ms (unchanged)
+extensions/qa/catalog-admission-20261204/browser-check.mjs 639ms
+extensions/qa/catalog-admission-20261204/fixture.tsx 802ms
+extensions/qa/catalog-admission-20261204/mock-editor-context.tsx 144ms
+extensions/qa/catalog-admission-20261204/mock-queries.ts 45ms
+extensions/qa/catalog-admission-20261204/mock-upload.ts 39ms
+extensions/qa/catalog-inventory-20261204/build-inventory.mjs 99ms
+extensions/qa/catalog-inventory-20261204/catalog-browser-check.mjs 1054ms
+extensions/qa/catalog-inventory-20261204/decode-catalog.mjs 373ms
+extensions/qa/catalog-inventory-20261204/inventory-entry.ts 339ms
+extensions/qa/catalog-inventory-20261204/picker-fixture/browser-check.mjs 942ms
+extensions/qa/catalog-inventory-20261204/picker-fixture/fixture.tsx 322ms
+extensions/qa/catalog-inventory-20261204/picker-fixture/mock-editor-context.tsx 380ms
+extensions/qa/catalog-inventory-20261204/picker-fixture/mock-queries.ts 72ms
+extensions/qa/catalog-inventory-20261204/picker-fixture/mock-upload.ts 33ms
+extensions/qa/catalog-inventory-20261204/review-backgrounds.mjs 337ms
+extensions/qa/catalog-inventory-20261204/vitest.config.mts 59ms
+extensions/qa/editor-inheritance-20261204/browser-check.mts 462ms (unchanged)
+extensions/qa/editor-inheritance-20261204/history-check.mts 318ms (unchanged)
+extensions/qa/editor-inheritance-20261204/loading-check.mts 187ms (unchanged)
+extensions/qa/family-result-clearance-20261204/family-gap-check.mjs 283ms
+extensions/qa/family-result-clearance-20261204/scoped-rule.css 235ms
+extensions/qa/goldy-finale-badges-20261204/browser-check.mjs 1027ms
+extensions/qa/goldy-finale-badges-20261204/fixture.tsx 426ms
+extensions/qa/host-command-ack-20261204/browser-check.mjs 179ms
+extensions/qa/host-command-ack-20261204/fixture.tsx 122ms
+extensions/qa/host-command-ack-20261204/live-flow.ts 529ms
+extensions/qa/host-command-ack-20261204/loopback-server.ts 69ms
+extensions/qa/host-command-ack-20261204/loopback-vite.config.ts 73ms (unchanged)
+extensions/qa/host-command-ack-20261204/socket-fixture.tsx 76ms
+extensions/qa/host-opening-ack-20261204/browser-check.mjs 506ms
+extensions/qa/host-opening-ack-20261204/fixture.tsx 133ms
+extensions/qa/host-opening-ack-20261204/live-flow.ts 1359ms
+extensions/qa/host-opening-ack-20261204/loopback-server.ts 54ms
+extensions/qa/host-opening-ack-20261204/loopback-vite.config.ts 40ms (unchanged)
+extensions/qa/host-opening-ack-20261204/passive-chrome.tsx 18ms
+extensions/qa/host-opening-ack-20261204/socket-fixture.tsx 55ms
+extensions/qa/inheritance-i18n-20261204/browser-check.mjs 461ms
+extensions/qa/interlude-song-ended-20261204/browser-check.mjs 1109ms (unchanged)
+extensions/qa/interlude-song-ended-20261204/fixture.tsx 147ms (unchanged)
+extensions/qa/interlude-song-ended-20261204/server-fixture.ts 357ms (unchanged)
+extensions/qa/mood-presets-20261204/browser-check.mjs 963ms
+extensions/qa/mood-presets-20261204/fixture-context.tsx 19ms (unchanged)
+extensions/qa/mood-presets-20261204/fixture-media.tsx 25ms
+extensions/qa/mood-presets-20261204/fixture-session.ts 56ms (unchanged)
+extensions/qa/mood-presets-20261204/fixture.css 80ms (unchanged)
+extensions/qa/mood-presets-20261204/fixture.tsx 458ms
+extensions/qa/mood-presets-20261204/index.html 1230ms
+extensions/qa/native-verdict-layout-20261204/browser-check.mjs 943ms
+extensions/qa/native-verdict-layout-20261204/fixture.tsx 446ms
+extensions/qa/package-fill-20261204/browser-check.mjs 591ms
+extensions/qa/package-fill-20261204/fixture.tsx 44ms
+extensions/qa/package-fill-20261204/index.html 1066ms
+extensions/qa/player-vote-scope-20261204/live-flow.ts 1184ms
+extensions/qa/player-vote-scope-20261204/loopback-server.ts 48ms
+extensions/qa/player-vote-scope-20261204/loopback-vite.config.ts 40ms (unchanged)
+extensions/qa/presentation-audio-20261204/browser-check.mjs 1557ms (unchanged)
+extensions/qa/presentation-audio-20261204/catalogue-browser.mjs 206ms (unchanged)
+extensions/qa/presentation-audio-20261204/catalogue-fixture.tsx 44ms (unchanged)
+extensions/qa/presentation-audio-20261204/catalogue-native-transition.tsx 92ms (unchanged)
+extensions/qa/presentation-audio-20261204/catalogue-transport.tsx 58ms (unchanged)
+extensions/qa/presentation-audio-20261204/catalogue.html 31ms (unchanged)
+extensions/qa/presentation-audio-20261204/fixture.tsx 76ms (unchanged)
+extensions/qa/presentation-audio-20261204/native-transition.tsx 48ms (unchanged)
+extensions/qa/presentation-reveal-20261204/browser-check.mjs 181ms (unchanged)
+extensions/qa/presentation-reveal-20261204/fixture.tsx 41ms (unchanged)
+extensions/qa/preview-estimation-parity-20261203/browser-check.mjs 198ms
+extensions/qa/preview-estimation-parity-20261203/fixture.ts 55ms
+extensions/qa/preview-label-geometry-20261204/badge-above-number-probe.mjs 29ms
+extensions/qa/preview-label-geometry-20261204/badge-probe.mjs 38ms
+extensions/qa/preview-label-geometry-20261204/baseline-badge-probe.mjs 71ms
+extensions/qa/preview-label-geometry-20261204/geometry-cascade-probe.mjs 43ms
+extensions/qa/preview-label-geometry-20261204/geometry-check.mjs 157ms
+extensions/qa/preview-label-geometry-20261204/geometry-probe.mjs 29ms
+extensions/qa/preview-label-geometry-20261204/geometry-scoped-probe.mjs 108ms
+extensions/qa/preview-label-geometry-20261204/scoped-layout-patch.css 111ms (unchanged)
+extensions/qa/result-clock-reconciliation-20261204/browser-check.mjs 108ms (unchanged)
+extensions/qa/result-clock-reconciliation-20261204/fixture.tsx 620ms (unchanged)
+extensions/qa/rich-media-picker-20261203/browser-check.mjs 334ms
+extensions/qa/rich-media-picker-20261203/fixture.tsx 111ms
+extensions/qa/rich-media-picker-20261203/mock-editor-context.tsx 76ms
+extensions/qa/rich-media-picker-20261203/mock-queries.ts 43ms
+extensions/qa/rich-media-picker-20261203/mock-upload.ts 12ms
+extensions/qa/rich-media-picker-20261203/vitest.config.mts 14ms
+extensions/qa/shared-phone-pin-20261204/browser-check.mjs 123ms
+extensions/qa/shared-phone-pin-20261204/fixture.html 16ms
+extensions/qa/shared-phone-pin-20261204/fixture.tsx 127ms
+extensions/qa/survey-controlled-reveal-20261204/browser-check.mjs 282ms (unchanged)
+extensions/qa/survey-controlled-reveal-20261204/fixture.tsx 149ms (unchanged)
+extensions/qa/theme-selection-recovery-20261204/browser-check.mjs 155ms (unchanged)
+extensions/qa/theme-selection-recovery-20261204/fixture.tsx 83ms (unchanged)
+extensions/qa/unified-lobby-20261206/browser-check.mjs 323ms
+extensions/qa/unified-lobby-20261206/fixture.html 33ms
+extensions/qa/unified-lobby-20261206/fixture.tsx 93ms
+extensions/qa/unified-preview-audio-20261203/browser-check.mjs 188ms
+extensions/qa/unified-preview-audio-20261203/fixture.tsx 175ms
+extensions/qa/wave7-host-command-20261204/browser-check.mjs 333ms
+extensions/qa/wave7-host-command-20261204/fixture.tsx 200ms
+extensions/qa/wave7-host-command-20261204/socket-fixture.tsx 71ms
+extensions/qa/wave7-host-opening-20261204/browser-check.mjs 298ms
+extensions/qa/wave7-host-opening-20261204/fixture.tsx 201ms
+extensions/qa/wave7-host-opening-20261204/live-flow.ts 535ms
+extensions/qa/wave7-host-opening-20261204/loopback-server.ts 78ms
+extensions/qa/wave7-host-opening-20261204/loopback-vite.config.ts 47ms (unchanged)
+extensions/qa/wave7-host-opening-20261204/passive-chrome.tsx 11ms
+extensions/qa/wave7-host-opening-20261204/socket-fixture.tsx 38ms
+extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical.mjs 139ms
+docs/extensions/plans/approved-themes-20261129/ops/fixture.vite.config.mts 352ms
+docs/extensions/plans/approved-themes-20261129/ops/README.md 856ms
+docs/extensions/plans/creem-live-20261129/sandbox-e2e.ts 65ms
+docs/extensions/plans/creem-live-20261129/STATUS.md 77ms

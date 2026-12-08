@@ -45,8 +45,10 @@ export class Entitlements {
   ): GameRow {
     const existing = this.game(tenantId, gameId)
 
-    if (existing && sourceQuizId && existing.source_quiz_id !== sourceQuizId)
+    if (existing && sourceQuizId && existing.source_quiz_id !== sourceQuizId) {
       throw new BillingError("invalidRequest", 400)
+    }
+
     const quizId = existing?.source_quiz_id ?? sourceQuizId ?? null
 
     if (existing?.started_at !== null && existing) {
@@ -155,6 +157,7 @@ export class Entitlements {
         const existing = this.game(tenantId, gameId)
         const now = Date.now()
         const game = existing ?? this.bind(tenantId, gameId, now)
+
         if (
           isEventLicence(game.plan_id) &&
           game.started_at === null &&
@@ -167,6 +170,7 @@ export class Entitlements {
         ) {
           throw new BillingError("noGames")
         }
+
         const known = this.db.sql
           .prepare(
             "SELECT 1 FROM billing_participants WHERE game_id=? AND identity=?",

@@ -1,0 +1,38 @@
+{
+  "command": [
+    "node",
+    "node_modules/oxlint/bin/oxlint",
+    "--config",
+    "oxlint.config.ts",
+    "--threads",
+    "1",
+    "--format",
+    "json",
+    "packages/socket/src/services/activity-geoip.ts",
+    "packages/socket/src/services/activity-reconcile.ts",
+    "packages/socket/src/services/activity-directory.ts",
+    "extensions/src/site/web/activity/ActivityIntelligence.tsx",
+    "extensions/src/site/web/marketing/ReadyMadeGames.tsx",
+    "extensions/src/site/web/shared/SupportChat.tsx",
+    "extensions/src/site/web/shared/support-chat-policy.ts"
+  ],
+  "checkoutCommit": "51f03877715f612a17964723f1540f19023d7b4e",
+  "productionSourceReference": "701098f6c3807a31ff3e25005e4176778dfd06bd",
+  "config": {
+    "oxlint.config.ts": {
+      "localSha256": "dbf010883a30ceb5e517e3865990d06600a3aeedaae05cd213da0a993b46144e",
+      "reference701Sha256": "dbf010883a30ceb5e517e3865990d06600a3aeedaae05cd213da0a993b46144e"
+    },
+    "extensions/tsconfig.json": {
+      "localSha256": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df",
+      "reference701Sha256": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df"
+    },
+    "packages/socket/tsconfig.json": {
+      "localSha256": "8867f33b1e04a1364c1ba762ea404980b0c657c140f6ba979beb25a963196271",
+      "reference701Sha256": "8867f33b1e04a1364c1ba762ea404980b0c657c140f6ba979beb25a963196271"
+    }
+  },
+  "exitCode": 1,
+  "scope": "Seven exact source files, not a global lint rerun",
+  "sourceHashesFile": "focused-source-hashes.json"
+}

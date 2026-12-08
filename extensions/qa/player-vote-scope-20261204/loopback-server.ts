@@ -13,12 +13,25 @@ import {
 
 // Disposable QA configuration only. Never start this fixture against an existing account root.
 const root = resolve(import.meta.dirname, "../../..")
-const expectedConfig = resolve(root, ".wave-player-vote-evidence/loopback-config")
-if (process.env.CONFIG_PATH !== expectedConfig || process.env.TADAZZ_ACCOUNTS_ENABLED !== "false") {
-  throw new Error("An explicit disposable host-command configuration is required")
+const expectedConfig = resolve(
+  root,
+  ".wave-player-vote-evidence/loopback-config",
+)
+
+if (
+  process.env.CONFIG_PATH !== expectedConfig ||
+  process.env.TADAZZ_ACCOUNTS_ENABLED !== "false"
+) {
+  throw new Error(
+    "An explicit disposable host-command configuration is required",
+  )
 }
+
 const port = Number(process.env.SOCKET_PORT)
-if (port !== 33752) throw new Error("Unexpected QA socket port")
+
+if (port !== 33752) {
+  throw new Error("Unexpected QA socket port")
+}
 
 const { app, createSocketServer } = await import("@razzia/socket/app")
 const { default: Registry } = await import("@razzia/socket/services/registry")
@@ -29,7 +42,9 @@ checkAccountConfiguration()
 recoverStartupOwnerJournals(readStartupOwnerSnapshot())
 const server = createAdaptorServer({ fetch: app.fetch })
 createSocketServer(server)
-server.listen(port, "127.0.0.1", () => console.log(`Owned QA backend on 127.0.0.1:${port}`))
+server.listen(port, "127.0.0.1", () =>
+  console.log(`Owned QA backend on 127.0.0.1:${port}`),
+)
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, () => {
     Registry.getInstance().cleanup()

@@ -1,0 +1,86 @@
+{
+  "scope": "Original built HTML and executable JS/CSS assets only. Not an exhaustive media or approved-art inventory.",
+  "sourceCommit": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+  "files": [
+    {
+      "path": "packages/web/dist/index.html",
+      "bytes": 1786,
+      "sha256": "f6a97982061ea158b25eef5c24c52b985a555db3d5fecb9aa03d5c5730a7e921"
+    },
+    {
+      "path": "packages/web/dist/assets/EditorCanvasFrame-BbFcF-Tc.js",
+      "bytes": 21946,
+      "sha256": "fcabe271a29257378812f45cf17b9b7a28ce30f41f582b9a0be691437a82b255"
+    },
+    {
+      "path": "packages/web/dist/assets/EditorCanvasFrame-thW9Mo9m.css",
+      "bytes": 8910,
+      "sha256": "30921c68146b71935f9e15f859d7d81f73b99d8d0bd53a37df127d6834591198"
+    },
+    {
+      "path": "packages/web/dist/assets/PackageManager-CPVXXFHq.js",
+      "bytes": 62,
+      "sha256": "e4396bb070c1c6fb69e1b22c0d4180efdb6b74257e7b180b6adf8c1881bcca1e"
+    },
+    {
+      "path": "packages/web/dist/assets/PackageManager-CkiafrjB.js",
+      "bytes": 25959,
+      "sha256": "991a6eafe35a2c3b6385a78ea7428802b63731e1c66c9716ee71d23ef999561c"
+    },
+    {
+      "path": "packages/web/dist/assets/QuestionLivePreview-DP--3lY8.js",
+      "bytes": 9937,
+      "sha256": "2b6b62dd0141a191e720f999faa35cd37ba7d9a87f120938c7be4049cde0e7eb"
+    },
+    {
+      "path": "packages/web/dist/assets/application-preview-stage-CPbIr5uY.js",
+      "bytes": 34173,
+      "sha256": "c7a2984929ab3ec76cb1588d38a9bd9cc612e324cf5165deb329767063430567"
+    },
+    {
+      "path": "packages/web/dist/assets/constants-DHGDN9g1.js",
+      "bytes": 254639,
+      "sha256": "edd76f88587d4bf0c5292cc5b6464453d664cea3139cf323a9f1fad76b16564b"
+    },
+    {
+      "path": "packages/web/dist/assets/howler-DvpfHRP7.js",
+      "bytes": 35943,
+      "sha256": "6bde5a81ee3770a016e796c84ceee7a092a991817c6d56210afba780b59e3074"
+    },
+    {
+      "path": "packages/web/dist/assets/index-C6HoYNTN.css",
+      "bytes": 192608,
+      "sha256": "989a5f0a3b1924141afb8c184858e7f7b91c057e05c325bc681bdf4c058f5234"
+    },
+    {
+      "path": "packages/web/dist/assets/index-D5YUDhk7.js",
+      "bytes": 938212,
+      "sha256": "47dcc108970cb42c1a942e8339897d6b1103757b97c28318c7c809542f6a478a"
+    },
+    {
+      "path": "packages/web/dist/assets/presentation-BkkxcvjT.js",
+      "bytes": 2417039,
+      "sha256": "1bc37c662d80f9fd874f45bf94a8929f47bf6cbe969035a16c657f34cfcf77fc"
+    },
+    {
+      "path": "packages/web/dist/assets/presentation-UD1iXFj3.css",
+      "bytes": 221268,
+      "sha256": "1cf55a07521dce8ca9722fc9d2f35d18f45dd9219749c185595ecf3738cd014a"
+    },
+    {
+      "path": "packages/web/dist/assets/rolldown-runtime-hePW80VL.js",
+      "bytes": 716,
+      "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+    },
+    {
+      "path": "packages/web/dist/assets/use-package-background-fill-CGwDjrSj.js",
+      "bytes": 583819,
+      "sha256": "5eef8246f38959f18576e9cb78a1e53a2a467cf0a380365775521c48a4594131"
+    },
+    {
+      "path": "packages/web/dist/assets/useTadazzLabels-BQmPXzDp.js",
+      "bytes": 2854,
+      "sha256": "5cfbbdaad3552bedffaa4b57649de6cb80c0f480c13868e21a47f919e017e70b"
+    }
+  ]
+}

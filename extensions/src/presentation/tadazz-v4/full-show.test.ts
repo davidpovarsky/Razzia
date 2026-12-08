@@ -458,7 +458,8 @@ describe("TadazzV4Motion: WAAPI Cue Emission & Reduced Motion Lifecycle", () => 
       animate: vi.fn(
         (_frames: Keyframe[], _options?: KeyframeAnimationOptions) => ({
           finished: Promise.resolve(),
-          currentTime: typeof _options?.duration === "number" ? _options.duration : 0,
+          currentTime:
+            typeof _options?.duration === "number" ? _options.duration : 0,
           cancel: vi.fn(),
           finish: vi.fn(),
         }),

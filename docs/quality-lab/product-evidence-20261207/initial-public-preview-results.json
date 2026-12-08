@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-06T22:17:25.579Z",
+  "origin": "http://127.0.0.1:39521",
+  "browser": "156.0.8078.4",
+  "evidenceType": "real-browser-original-application-original-api",
+  "scenarios": [
+    {
+      "id": "great-guessoff",
+      "status": "FAIL",
+      "errors": [],
+      "failures": [
+        {
+          "url": "http://127.0.0.1:39521/branding/theme.json",
+          "status": 404
+        }
+      ],
+      "publicPayload": {
+        "status": 200,
+        "sha256": "7654a5e1e57ef213b7070900fb509413642a75b2ae7b45d4a5fd82ae723bf7b9"
+      },
+      "revision": "bb0854cc77ec4e92a2d9826d94cc5c1ea2dc3508f5dd6ee3491730a6facc3a39",
+      "questionCount": 5,
+      "openedNative": true,
+      "initialPhase": "opening",
+      "error": "Error: could not reach first authored question using Next",
+      "elapsedMs": 30348
+    },
+    {
+      "id": "story",
+      "status": "FAIL",
+      "errors": [],
+      "failures": [
+        {
+          "url": "http://127.0.0.1:39521/branding/theme.json",
+          "status": 404
+        }
+      ],
+      "publicPayload": {
+        "status": 200,
+        "sha256": "b80591257164e09683642d19b876b8041786dc97785770bbf13cbbbca3bc430d"
+      },
+      "revision": "84f3de17bf6338331c07a0d74617505eaf23f9fb204ab174c100377a51b7c4af",
+      "questionCount": 10,
+      "openedNative": true,
+      "initialPhase": "interlude",
+      "error": "Error: could not reach first authored question using Next",
+      "elapsedMs": 23392
+    },
+    {
+      "id": "family-mixup",
+      "status": "FAIL",
+      "errors": [],
+      "failures": [
+        {
+          "url": "http://127.0.0.1:39521/branding/theme.json",
+          "status": 404
+        }
+      ],
+      "publicPayload": {
+        "status": 200,
+        "sha256": "7b22a68c7bb20e24211a38241027ebaab052e06e6167094d1ad075fa19e24997"
+      },
+      "revision": "1d8242eac8d10f6deec6be5c2abe3f9846eecab1f5c6fb1e83a5b1995b3bcbd6",
+      "questionCount": 48,
+      "openedNative": true,
+      "initialPhase": "opening",
+      "error": "Error: could not reach first authored question using Next",
+      "elapsedMs": 26147
+    }
+  ]
+}

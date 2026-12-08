@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "sourceBaseCommit": "6f3dfaf6dfb3e7f6aa4657c3eff190d84811f6b9",
+  "preparedOnly": true,
+  "operationalInstalled": false,
+  "emailsSent": 0,
+  "sourceChecks": {
+    "focusedSyntheticCases": 26,
+    "passed": 26,
+    "transport": "explicit-fake-only",
+    "knownMutationsDetected": 2
+  },
+  "notRun": [
+    "production service install",
+    "fresh relay configuration installation",
+    "real email send or delivery",
+    "unattended 30-minute operational cadence"
+  ],
+  "sourceFiles": {
+    "scripts/qa/quality_reporter.py": "a02736277bf4ddfa0f9c6175a78ef173c9645b9429637bc3bf834ba422d0a3b3",
+    "scripts/qa/test_quality_reporter.py": "a59d16da97c7b2de886d729ad52e80c77b18944ad85b4711fea71655e9e606c5"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/quality-reporter/first-draft.log",
+      "sha256": "f2b12f31049f4f89dcbd0a6c7e60d13a7fda1acc85fe3a38ea083b6c3fe16a16",
+      "bytes": 7476
+    },
+    {
+      "path": "evidence/quality-reporter/focused-gcp.log",
+      "sha256": "7fb1e2b4c6fb1806021d47e921d5cafaa911858d165e132ec2f87df392c2dfe8",
+      "bytes": 4537
+    },
+    {
+      "path": "evidence/quality-reporter/focused-local.log",
+      "sha256": "40b4417340147eae498e0a7e3ba1c85afe046e13223d6f0d7cd2f6a4b8bb303d",
+      "bytes": 4537
+    },
+    {
+      "path": "evidence/quality-reporter/heartbeat-readback.json",
+      "sha256": "6655ba0763d228a5f59d886c1a6a616def5499c86bdc23f8cb972f2ebe603d1c",
+      "bytes": 802
+    },
+    {
+      "path": "evidence/quality-reporter/mutations.json",
+      "sha256": "c671d0eeafd39d5bfd08601729dfeced77b8c39d87660c912459c9ecc15c2534",
+      "bytes": 564
+    },
+    {
+      "path": "evidence/quality-reporter/read-only-preview.json",
+      "sha256": "0ff7c7d93dc9af90d3fe267af37bc89138273cdaa5042240e1c8c35cc5a81616",
+      "bytes": 3543
+    },
+    {
+      "path": "evidence/quality-reporter/stale-heartbeat-mutation.log",
+      "sha256": "a2bf100bfa8127eb365d73da0464f46efa0f15a43890449f634ed972f75f3044",
+      "bytes": 890
+    },
+    {
+      "path": "evidence/quality-reporter/wrong-recipient-mutation.log",
+      "sha256": "14287db6328d1e0f7e405575e9984d4a16ca8789253f4c9bd4b37de2999abe0a",
+      "bytes": 877
+    }
+  ]
+}

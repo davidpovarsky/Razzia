@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "6ed55fe56156e053c5d9d7b411e4169a82e3d644",
+  "startedAt": "2026-12-07T01:02:43.092657+00:00",
+  "siteIndexSha256": "28f87eb1c863d526fe09dc39f5d88011893b31adcc3549e885b393a70399f2ec",
+  "caseCount": 1,
+  "engine": "chromium",
+  "caseTimeoutMs": 90000,
+  "gameSpeed": 1,
+  "productionAcceptance": false,
+  "runtimeMutation": false,
+  "historicalBuildMissingOriginalPng": true,
+  "exitCode": 1,
+  "finishedAt": "2026-12-07T01:03:05.755363+00:00"
+}

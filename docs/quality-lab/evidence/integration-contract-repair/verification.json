@@ -1,0 +1,67 @@
+[
+  {
+    "name": "after-contracts",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "src/package-exports.test.ts",
+      "src/presentation/platform-controls.test.ts",
+      "src/locales/locales.test.ts",
+      "src/platform-ui",
+      "--maxWorkers=1",
+      "--reporter=json",
+      "--outputFile.json=/mnt/development/projects/tadazz-tql-integration-repair-20261207/docs/quality-lab/evidence/integration-contract-repair/after-contracts.json"
+    ],
+    "startedAt": "2026-12-06T23:17:49.768664+00:00",
+    "returncode": 0,
+    "finishedAt": "2026-12-06T23:18:18.235346+00:00",
+    "path": "docs/quality-lab/evidence/integration-contract-repair/after-contracts.log",
+    "sha256": "e5256bc217b84161a83902b88a4e15045f00748a65cbdf92122ca87866d3274a"
+  },
+  {
+    "name": "extensions-types",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "extensions/tsconfig.json",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-06T23:18:18.236340+00:00",
+    "returncode": 1,
+    "finishedAt": "2026-12-06T23:19:21.607385+00:00",
+    "path": "docs/quality-lab/evidence/integration-contract-repair/extensions-types.log",
+    "sha256": "7c334e121568a2edf827c7a0f2c6faa1c8c61ab5a19600dcb9e29cc9932b2025"
+  },
+  {
+    "name": "socket-types",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/socket/tsconfig.json",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-06T23:19:21.613426+00:00",
+    "returncode": 1,
+    "finishedAt": "2026-12-06T23:19:40.025937+00:00",
+    "path": "docs/quality-lab/evidence/integration-contract-repair/socket-types.log",
+    "sha256": "8cdefc0984ad46fbeeebd9167e397e8acb010cc8c7f85b37c9735076a9568e2a"
+  },
+  {
+    "name": "web-types",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "-p",
+      "packages/web/tsconfig.app.json",
+      "--noEmit"
+    ],
+    "startedAt": "2026-12-06T23:19:40.027209+00:00",
+    "returncode": 1,
+    "finishedAt": "2026-12-06T23:20:10.935100+00:00",
+    "path": "docs/quality-lab/evidence/integration-contract-repair/web-types.log",
+    "sha256": "4bca88d3e854d63ee38a38b02d3b6b0fc46ecfbfbdddb0403ce842be69dcc8a0"
+  }
+]

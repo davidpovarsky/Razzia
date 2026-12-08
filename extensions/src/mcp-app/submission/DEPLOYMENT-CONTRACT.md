@@ -6,14 +6,14 @@ Prepared 29 November 2026 against source base 9adeb40. This is an additive contr
 
 Keep the existing deployment keys, origin, account store and all existing clients unchanged. Add public-directory clients to the existing clients array in CONFIG_PATH/extensions/mcp-service/runtime.json. The runtime file must remain owned by the service user with mode 0600 on Linux. Do not put a raw client secret into that file or a public package.
 
-| Field | ChatGPT public plugin | Claude web/Desktop/mobile/Cowork connector |
-| --- | --- | --- |
-| clientId | tadazz-chatgpt-public-20261129 | tadazz-claude-public-20261129 |
-| tokenEndpointAuthMethod | none | client_secret_post |
-| clientSecretSha256 | Omit | Lowercase SHA-256 hex digest of the separately stored 256-bit random secret |
-| redirectUris | Exact callback verified in the ChatGPT management portal | https://claude.ai/api/mcp/auth_callback |
-| resource | https://tadazz.com/mcp | https://tadazz.com/mcp |
-| issuer | https://tadazz.com/oauth | https://tadazz.com/oauth |
+| Field                   | ChatGPT public plugin                                    | Claude web/Desktop/mobile/Cowork connector                                  |
+| ----------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
+| clientId                | tadazz-chatgpt-public-20261129                           | tadazz-claude-public-20261129                                               |
+| tokenEndpointAuthMethod | none                                                     | client_secret_post                                                          |
+| clientSecretSha256      | Omit                                                     | Lowercase SHA-256 hex digest of the separately stored 256-bit random secret |
+| redirectUris            | Exact callback verified in the ChatGPT management portal | https://claude.ai/api/mcp/auth_callback                                     |
+| resource                | https://tadazz.com/mcp                                   | https://tadazz.com/mcp                                                      |
+| issuer                  | https://tadazz.com/oauth                                 | https://tadazz.com/oauth                                                    |
 
 Both client records have the same allowed scopes:
 

@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-12-07T01:20:00Z",
+  "observedAtPrecision": "minute; exact tool call timestamp retained by connector",
+  "repository": "davidpovarsky/Razzia",
+  "branch": "integration/tadazz-next-20261206",
+  "head": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "rulesets": [],
+  "protectionReadError": {
+    "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"403\"}",
+    "error_code": "FORBIDDEN",
+    "error_data": {
+      "message": "Resource not accessible by integration",
+      "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+      "status": "403"
+    }
+  },
+  "sourceUrls": [
+    "https://api.github.com/repos/davidpovarsky/Razzia/branches/integration/tadazz-next-20261206",
+    "https://api.github.com/repos/davidpovarsky/Razzia/rulesets?includes_parents=true"
+  ],
+  "browserObservation": {
+    "url": "https://github.com/davidpovarsky/Razzia/settings/branches",
+    "visible": "404 Page not found and Sign in link",
+    "authenticated": false,
+    "changeApplied": false
+  },
+  "conclusion": "Mandatory repository branch checks are not enforced; preparation of workflow jobs does not constitute repository enforcement."
+}

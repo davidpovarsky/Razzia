@@ -1,0 +1,84 @@
+{
+  "format": "tadazz-existing-preview-custody-safe-summary-v1",
+  "sourceCommit": "21073fa6343062a229062b95ff5f9d3ed7254804",
+  "applicationCandidate": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "helperSha256": "65fc1669f6947a9b5a1033005b56eebb4a177a1fe570d97c3c65dd7da1a12091",
+  "controllerSha256": "ef9fffe1383771f02e183c344deb0ab456bc478612696d6bed7705c79ead32af",
+  "controllerReceiptSha256": "0fbb580a0e517bec247ad057619bacbcadfdb7e9b577e9324548ed57bb915bff",
+  "finishedAt": "2026-12-07T11:04:04.985249+00:00",
+  "elapsedSeconds": 6.352182300994173,
+  "outcome": "CUSTODY_CONTROLS_PASS",
+  "captures": [
+    {
+      "name": "positive",
+      "status": "COMPLETE",
+      "receiptSha256": "a29d419d79dd51eb9aee8bfb54b692f5645bed912998079f320ff088bfba87f8",
+      "rawFileCount": 6,
+      "capturedBytes": 5402237,
+      "validationMode": "verify-manifest",
+      "qualification": "verified-manifest-evidence-only",
+      "errors": [],
+      "commandCount": 6,
+      "allCleanupComplete": true,
+      "noResidualProcessIdsObserved": true
+    },
+    {
+      "name": "one-byte-fault",
+      "status": "ERROR",
+      "receiptSha256": "772c2be6263c26c1926051982774d29f64f857104dc5124e9ce7c8e3345bc261",
+      "rawFileCount": 6,
+      "capturedBytes": 5402237,
+      "validationMode": null,
+      "qualification": null,
+      "errors": [
+        {
+          "stage": "capture-or-validation",
+          "type": "CaptureError",
+          "code": "renderer-file-mismatch"
+        }
+      ],
+      "commandCount": 3,
+      "allCleanupComplete": true,
+      "noResidualProcessIdsObserved": true
+    },
+    {
+      "name": "restored",
+      "status": "COMPLETE",
+      "receiptSha256": "cae760b8dfd27d638e79d2d8bb23391a6563567f5f87ac2908212251e59cae71",
+      "rawFileCount": 6,
+      "capturedBytes": 5402237,
+      "validationMode": "verify-manifest",
+      "qualification": "verified-manifest-evidence-only",
+      "errors": [],
+      "commandCount": 6,
+      "allCleanupComplete": true,
+      "noResidualProcessIdsObserved": true
+    }
+  ],
+  "preflight": {
+    "firstPartyDeclared": 1513,
+    "dependencyLabelsPreserved": 2565,
+    "requiredSourcePaths": 1516,
+    "residentBlobObjects": 1516,
+    "candidateSourceBytes": 12012401,
+    "rawBundleBytes": 5402237,
+    "estimatedOwnedUpperBytes": 64996709,
+    "protocolAllow": "never",
+    "lazyFetchDisabled": true
+  },
+  "originalSixFileHashesUnchanged": true,
+  "ownedRendererRestoredExactly": true,
+  "candidateSourceManifestSha256": "27818819f2d0570f5c19eb703cbb5443f9a011637ac0984048ba021a5a5fcb49",
+  "ownedAllocatedBytesBeforeFinalMetadata": 41201664,
+  "ownedLogicalBytesBeforeFinalMetadata": 37641813,
+  "allCaptureCleanupComplete": true,
+  "remainingOwnedProcessGroupsAtPostflight": [],
+  "scope": "custody qualification of an existing 43b bundle only",
+  "actualDocker": "NOT_RUN",
+  "newBuild": false,
+  "rendererOrBrowserExecuted": false,
+  "crossEnvironmentReproduction": false,
+  "strictStagingAdmission": false,
+  "productionChanged": false,
+  "currentRootWrongCandidateControl": "NOT_RUN; optional, synthetic rejection controls already preserved"
+}

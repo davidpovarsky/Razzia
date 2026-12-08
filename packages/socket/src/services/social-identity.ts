@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs"
 import { accountsEnabled } from "./account-scope"
 
 export type SocialProvider = "google" | "apple"
+
 export const isSocialProvider = (value: string): value is SocialProvider =>
   value === "google" || value === "apple"
 
@@ -46,8 +47,13 @@ export interface SocialProviderConfig {
 export function socialAuthOrigin(): string | null {
   try {
     const value = process.env.TADAZZ_SOCIAL_AUTH_ORIGIN
-    if (!value) return null
+
+    if (!value) {
+      return null
+    }
+
     const url = new URL(value)
+
     if (
       url.username ||
       url.password ||
@@ -60,8 +66,10 @@ export function socialAuthOrigin(): string | null {
           url.protocol === "http:" &&
           ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
         ))
-    )
+    ) {
       return null
+    }
+
     return url.origin
   } catch {
     return null
@@ -72,34 +80,54 @@ export function socialAuthOrigin(): string | null {
 export function socialProviderConfig(
   provider: SocialProvider,
 ): SocialProviderConfig | null {
-  if (!accountsEnabled()) return null
+  if (!accountsEnabled()) {
+    return null
+  }
+
   const origin = socialAuthOrigin()
-  if (!origin) return null
+
+  if (!origin) {
+    return null
+  }
+
   const redirectUri = `${origin}/api/auth/${provider}/callback`
+
   if (provider === "google") {
     const clientId = process.env.TADAZZ_GOOGLE_CLIENT_ID?.trim()
     const clientSecret = process.env.TADAZZ_GOOGLE_CLIENT_SECRET?.trim()
+
     return clientId && clientSecret
       ? { provider, origin, redirectUri, clientId, clientSecret }
       : null
   }
+
   const clientId = process.env.TADAZZ_APPLE_CLIENT_ID?.trim()
   const teamId = process.env.TADAZZ_APPLE_TEAM_ID?.trim()
   const keyId = process.env.TADAZZ_APPLE_KEY_ID?.trim()
-  if (!clientId || !teamId || !keyId || !origin.startsWith("https://"))
+
+  if (!clientId || !teamId || !keyId || !origin.startsWith("https://")) {
     return null
+  }
+
   try {
     const path = process.env.TADAZZ_APPLE_PRIVATE_KEY_FILE
     const pem = path
       ? readFileSync(path, "utf8")
       : process.env.TADAZZ_APPLE_PRIVATE_KEY?.replace(/\\n/gu, "\n")
-    if (!pem) return null
+
+    if (!pem) {
+      return null
+    }
+
     const key = createPrivateKey(pem)
+
     if (
       key.asymmetricKeyType !== "ec" ||
       key.asymmetricKeyDetails?.namedCurve !== "prime256v1"
-    )
+    ) {
       return null
+    }
+
     return {
       provider,
       origin,
@@ -119,6 +147,7 @@ export function availableSocialProviders(): SocialProvider[] {
 }
 
 export const opaqueSocialValue = () => randomBytes(32).toString("base64url")
+
 export const pkceChallenge = (verifier: string) =>
   createHash("sha256").update(verifier).digest("base64url")
 
@@ -134,6 +163,7 @@ export function socialAuthorizationUrl(
   url.searchParams.set("response_type", "code")
   url.searchParams.set("state", state)
   url.searchParams.set("nonce", nonce)
+
   if (config.provider === "google") {
     url.searchParams.set("scope", "openid email profile")
     url.searchParams.set("code_challenge", pkceChallenge(verifier))
@@ -144,6 +174,7 @@ export function socialAuthorizationUrl(
     url.searchParams.set("scope", "email")
     url.searchParams.set("response_mode", "form_post")
   }
+
   return url.toString()
 }
 
@@ -154,7 +185,10 @@ export function appleClientSecret(
   config: SocialProviderConfig,
   now = Date.now(),
 ): string {
-  if (!config.apple) throw new Error("social-provider-unavailable")
+  if (!config.apple) {
+    throw new Error("social-provider-unavailable")
+  }
+
   const iat = Math.floor(now / 1000)
   const input = `${encode({ alg: "ES256", kid: config.apple.keyId, typ: "JWT" })}.${encode(
     {
@@ -169,6 +203,7 @@ export function appleClientSecret(
     key: config.apple.key,
     dsaEncoding: "ieee-p1363",
   }).toString("base64url")
+
   return `${input}.${signature}`
 }
 
@@ -182,35 +217,55 @@ export interface VerifiedSocialIdentity {
 }
 
 const object = (value: unknown): Record<string, unknown> => {
-  if (!value || typeof value !== "object" || Array.isArray(value))
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("social-invalid-identity")
+  }
+
   return value as Record<string, unknown>
 }
 
 const sameValue = (a: string, b: string) => {
   const left = Buffer.from(a),
     right = Buffer.from(b)
+
   return left.length === right.length && timingSafeEqual(left, right)
 }
 
 /** Fixed trusted endpoints, bounded responses, no redirects or credential logging. */
 async function readJson(response: Response): Promise<Record<string, unknown>> {
-  if (!response.ok) throw new Error("social-provider-failed")
+  if (!response.ok) {
+    throw new Error("social-provider-failed")
+  }
+
   const reader = response.body?.getReader()
-  if (!reader) throw new Error("social-provider-failed")
+
+  if (!reader) {
+    throw new Error("social-provider-failed")
+  }
+
   const chunks: Uint8Array[] = []
   let size = 0
+
   try {
     for (;;) {
       const { done, value } = await reader.read()
-      if (done) break
+
+      if (done) {
+        break
+      }
+
       size += value.byteLength
-      if (size > 64 * 1024) throw new Error("social-provider-failed")
+
+      if (size > 64 * 1024) {
+        throw new Error("social-provider-failed")
+      }
+
       chunks.push(value)
     }
   } finally {
     await reader.cancel().catch(() => undefined)
   }
+
   return object(JSON.parse(Buffer.concat(chunks).toString("utf8")))
 }
 
@@ -234,6 +289,7 @@ export class SocialIdentityVerifier {
     const now = this.now()
     let cached = this.cache.get(provider)
     // Unknown kids allow bounded key rotation, not one outbound fetch per attack.
+
     if (
       !cached ||
       cached.until <= now ||
@@ -247,8 +303,11 @@ export class SocialIdentityVerifier {
           headers: { Accept: "application/json" },
         }),
       )
-      if (!Array.isArray(body.keys) || body.keys.length > 20)
+
+      if (!Array.isArray(body.keys) || body.keys.length > 20) {
         throw new Error("social-invalid-identity")
+      }
+
       cached = {
         until: now + 300_000,
         fetchedAt: now,
@@ -256,6 +315,7 @@ export class SocialIdentityVerifier {
       }
       this.cache.set(provider, cached)
     }
+
     const matches = cached.keys.filter(
       (key) =>
         key.kid === kid &&
@@ -263,15 +323,22 @@ export class SocialIdentityVerifier {
         (key.alg === undefined || key.alg === "RS256") &&
         (key.use === undefined || key.use === "sig"),
     )
-    if (matches.length !== 1) throw new Error("social-invalid-identity")
+
+    if (matches.length !== 1) {
+      throw new Error("social-invalid-identity")
+    }
+
     const jwk = matches[0]
+
     if (
       typeof jwk.n !== "string" ||
       typeof jwk.e !== "string" ||
       jwk.n.length > 1400 ||
       jwk.e.length > 16
-    )
+    ) {
       throw new Error("social-invalid-identity")
+    }
+
     return createPublicKey({
       key: { kty: "RSA", n: jwk.n, e: jwk.e },
       format: "jwk",
@@ -287,12 +354,15 @@ export class SocialIdentityVerifier {
     if (
       token.length > 16_384 ||
       !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/u.test(token)
-    )
+    ) {
       throw new Error("social-invalid-identity")
+    }
+
     const [headerPart, payloadPart, signature] = token.split(".")
     const header = object(
       JSON.parse(Buffer.from(headerPart, "base64url").toString("utf8")),
     )
+
     if (
       header.alg !== "RS256" ||
       typeof header.kid !== "string" ||
@@ -300,9 +370,12 @@ export class SocialIdentityVerifier {
       header.kid.length > 128 ||
       header.crit !== undefined ||
       header.b64 !== undefined
-    )
+    ) {
       throw new Error("social-invalid-identity")
+    }
+
     const key = await this.key(config.provider, header.kid)
+
     if (
       !verify(
         "RSA-SHA256",
@@ -310,8 +383,10 @@ export class SocialIdentityVerifier {
         key,
         Buffer.from(signature, "base64url"),
       )
-    )
+    ) {
       throw new Error("social-invalid-identity")
+    }
+
     const claims = object(
       JSON.parse(Buffer.from(payloadPart, "base64url").toString("utf8")),
     )
@@ -320,6 +395,7 @@ export class SocialIdentityVerifier {
     const issuerValid =
       claims.iss === socialIssuer(config.provider) ||
       (config.provider === "google" && claims.iss === "accounts.google.com")
+
     if (
       !issuerValid ||
       !Array.isArray(audiences) ||
@@ -342,8 +418,10 @@ export class SocialIdentityVerifier {
       claims.sub.length > 255 ||
       typeof claims.nonce !== "string" ||
       !sameValue(claims.nonce, nonce)
-    )
+    ) {
       throw new Error("social-invalid-identity")
+    }
+
     const email =
       typeof claims.email === "string" &&
       claims.email.length <= 254 &&
@@ -360,6 +438,7 @@ export class SocialIdentityVerifier {
       (config.provider === "apple" ||
         email.endsWith("@gmail.com") ||
         (typeof claims.hd === "string" && claims.hd.trim().length > 0))
+
     return {
       provider: config.provider,
       subject: claims.sub,
@@ -375,7 +454,10 @@ export class SocialIdentityVerifier {
     verifier: string,
     startedAt: number,
   ): Promise<VerifiedSocialIdentity> {
-    if (!code || code.length > 4096) throw new Error("social-invalid-identity")
+    if (!code || code.length > 4096) {
+      throw new Error("social-invalid-identity")
+    }
+
     const body = new URLSearchParams({
       grant_type: "authorization_code",
       code,
@@ -386,7 +468,11 @@ export class SocialIdentityVerifier {
           ? config.clientSecret!
           : appleClientSecret(config, this.now()),
     })
-    if (config.provider === "google") body.set("code_verifier", verifier)
+
+    if (config.provider === "google") {
+      body.set("code_verifier", verifier)
+    }
+
     const result = await readJson(
       await this.request(endpoints[config.provider].token, {
         method: "POST",
@@ -399,9 +485,12 @@ export class SocialIdentityVerifier {
         },
       }),
     )
-    if (typeof result.id_token !== "string")
+
+    if (typeof result.id_token !== "string") {
       throw new Error("social-invalid-identity")
+    }
     // Access/refresh tokens are neither needed nor retained by Tadazz login.
+
     return await this.verify(result.id_token, config, nonce, startedAt)
   }
 }

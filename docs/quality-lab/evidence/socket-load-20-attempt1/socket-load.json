@@ -1,0 +1,1075 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-06T22:33:57.264Z",
+  "status": "FAIL",
+  "candidate": {
+    "commit": "ae6d8aecd738f1160b182090aca6109e8a423cf1",
+    "imageDigest": null
+  },
+  "workingTreeDirty": true,
+  "environment": "isolated original Hono/Game server, loopback Socket.IO websocket protocol clients",
+  "productionAcceptance": false,
+  "targetParticipants": 20,
+  "targetRooms": 2,
+  "config": {
+    "accountsEnabled": false,
+    "billingEnabled": false,
+    "activityEnabled": true,
+    "gameSpeed": 1,
+    "apiPort": 39532,
+    "joinConcurrency": 10
+  },
+  "hostBefore": {
+    "loadavg": [
+      4.34,
+      12.9,
+      10.1
+    ],
+    "availableParallelism": 4,
+    "availableMemoryBytes": 8195551232
+  },
+  "expected": {
+    "joined": 20,
+    "rooms": 2,
+    "acceptedAnswers": 40,
+    "noDuplicateScoring": true,
+    "correctEstimationPoints": [
+      500,
+      700
+    ],
+    "farOutsideMarginPoints": 0,
+    "finalPointsEven": 500,
+    "finalPointsOdd": 700,
+    "crossRoomRosterLeak": false
+  },
+  "sourceSha256": {
+    "packages/socket/src/app.ts": "428535107439b50cff9e4f9b84e4b469eb74e73d3669788b4a0302b4a3df6563",
+    "packages/socket/src/services/game/index.ts": "6e40e4431306315734f8a8e9d789e19c592d3f44cc3a5cc2561d93c1af111c3c",
+    "packages/socket/src/services/game/round-manager.ts": "e0bab89e89b5007dfe00c4140ab20acda9f6e4960ebc0b5697ddfa9e0b7b56ec",
+    "packages/socket/src/services/activity-store.ts": "47f9306d5e4f0b3fa9cf2825735193b585ce4616d76e326caad55b5f94ec3c03",
+    "extensions/qa/site-fixture-server.ts": "7d3236affee411342c8d23b55932bba99b95743814fe5513b72e9e2834e4a804"
+  },
+  "limitations": [
+    "Node protocol clients, not 250 rendered browsers, physical devices or PSTN calls",
+    "Billing/accounts disabled by the existing isolated fixture; no tier-entitlement capacity acceptance",
+    "Two short rooms and bounded reconnect exercise, not five-room soak or production SLA",
+    "Shared development-host contention is recorded; no live customer data or external provider traffic"
+  ],
+  "completedAt": "2026-12-06T22:34:34.206Z",
+  "error": "Error: Timed out: first voting window\n    at until (file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/socket_load.mjs:96:9)\n    at async file:///mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/socket_load.mjs:450:3",
+  "phase": "start-rooms",
+  "checkpoints": [
+    {
+      "phase": "startup",
+      "at": "2026-12-06T22:33:57.421Z"
+    },
+    {
+      "phase": "warmup",
+      "at": "2026-12-06T22:34:02.910Z"
+    },
+    {
+      "phase": "create-rooms",
+      "at": "2026-12-06T22:34:03.427Z"
+    },
+    {
+      "phase": "join-ramp",
+      "at": "2026-12-06T22:34:03.698Z"
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:04.190Z"
+    }
+  ],
+  "health": [
+    {
+      "phase": "create-rooms",
+      "at": "2026-12-06T22:34:03.692Z",
+      "durationMs": 15.502825999999914,
+      "ok": true
+    },
+    {
+      "phase": "join-ramp",
+      "at": "2026-12-06T22:34:03.943Z",
+      "durationMs": 16.944344999999885,
+      "ok": true
+    },
+    {
+      "phase": "join-ramp",
+      "at": "2026-12-06T22:34:04.187Z",
+      "durationMs": 10.60765900000024,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:04.430Z",
+      "durationMs": 2.382098000000042,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:04.681Z",
+      "durationMs": 2.205582000000504,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:04.932Z",
+      "durationMs": 2.0577460000004066,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:05.182Z",
+      "durationMs": 2.467936000000009,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:05.432Z",
+      "durationMs": 2.35572300000058,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:05.682Z",
+      "durationMs": 2.3862109999990935,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:05.933Z",
+      "durationMs": 2.341699000000517,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:06.183Z",
+      "durationMs": 3.072178000000349,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:06.432Z",
+      "durationMs": 1.9659209999990708,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:06.685Z",
+      "durationMs": 4.290859000000637,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:06.933Z",
+      "durationMs": 2.8565749999997934,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:07.183Z",
+      "durationMs": 2.2562920000000304,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:07.433Z",
+      "durationMs": 3.018395999999484,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:07.683Z",
+      "durationMs": 2.6774509999995644,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:07.933Z",
+      "durationMs": 2.520929000000251,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:08.185Z",
+      "durationMs": 4.267127999999502,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:08.433Z",
+      "durationMs": 2.4869660000003933,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:08.684Z",
+      "durationMs": 2.3391320000009728,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:08.935Z",
+      "durationMs": 2.3754920000010316,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:09.185Z",
+      "durationMs": 2.458448999999746,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:09.435Z",
+      "durationMs": 2.3099589999983436,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:09.686Z",
+      "durationMs": 2.5582479999993666,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:09.939Z",
+      "durationMs": 5.075310000000172,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:10.186Z",
+      "durationMs": 2.913472999998703,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:10.436Z",
+      "durationMs": 2.4313529999999446,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:10.685Z",
+      "durationMs": 2.2363640000003215,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:10.935Z",
+      "durationMs": 1.9810519999991811,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:11.186Z",
+      "durationMs": 2.533546999999089,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:11.436Z",
+      "durationMs": 2.182102999999188,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:11.686Z",
+      "durationMs": 2.1072650000005524,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:11.936Z",
+      "durationMs": 2.1509189999997034,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:12.187Z",
+      "durationMs": 2.482982000001357,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:12.438Z",
+      "durationMs": 2.4195089999993797,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:12.688Z",
+      "durationMs": 2.027212999999392,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:12.937Z",
+      "durationMs": 2.026427999999214,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:13.188Z",
+      "durationMs": 2.3393680000008317,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:13.438Z",
+      "durationMs": 1.9333319999986998,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:13.689Z",
+      "durationMs": 2.075432000001456,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:13.939Z",
+      "durationMs": 2.3393919999980426,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:14.190Z",
+      "durationMs": 2.4457819999988715,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:14.440Z",
+      "durationMs": 2.1772300000011455,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:14.691Z",
+      "durationMs": 3.5595740000026126,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:14.940Z",
+      "durationMs": 2.4214580000007118,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:15.190Z",
+      "durationMs": 2.4238770000010845,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:15.440Z",
+      "durationMs": 2.5616920000029495,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:15.690Z",
+      "durationMs": 2.4073520000019926,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:15.942Z",
+      "durationMs": 4.430185999997775,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:16.190Z",
+      "durationMs": 2.4950709999975516,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:16.439Z",
+      "durationMs": 2.0348080000003392,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:16.690Z",
+      "durationMs": 3.1166859999975713,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:16.940Z",
+      "durationMs": 2.2883589999983087,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:17.192Z",
+      "durationMs": 4.201031000000512,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:17.442Z",
+      "durationMs": 4.485512999999628,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:17.689Z",
+      "durationMs": 1.9304589999992459,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:17.939Z",
+      "durationMs": 2.324758999999176,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:18.189Z",
+      "durationMs": 2.039069999998901,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:18.439Z",
+      "durationMs": 2.1548120000006747,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:18.690Z",
+      "durationMs": 2.1247460000013234,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:18.940Z",
+      "durationMs": 2.1236900000003516,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:19.191Z",
+      "durationMs": 2.3661939999983588,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:19.440Z",
+      "durationMs": 1.8796550000006391,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:19.691Z",
+      "durationMs": 2.2116929999974673,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:19.942Z",
+      "durationMs": 2.1235649999980524,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:20.193Z",
+      "durationMs": 2.0898660000020755,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:20.442Z",
+      "durationMs": 1.9580299999979616,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:20.693Z",
+      "durationMs": 2.154748999997537,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:20.943Z",
+      "durationMs": 1.8996420000003127,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:21.194Z",
+      "durationMs": 1.934333000001061,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:21.445Z",
+      "durationMs": 2.3472360000014305,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:21.693Z",
+      "durationMs": 1.9797509999989416,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:21.945Z",
+      "durationMs": 2.4110920000020997,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:22.195Z",
+      "durationMs": 2.4662480000006326,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:22.444Z",
+      "durationMs": 1.9245750000009139,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:22.695Z",
+      "durationMs": 2.464169999999285,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:22.945Z",
+      "durationMs": 1.9999239999997371,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:23.197Z",
+      "durationMs": 4.237624000001233,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:23.454Z",
+      "durationMs": 9.457218999999895,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:23.705Z",
+      "durationMs": 10.166440000000875,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:23.954Z",
+      "durationMs": 8.345435999999609,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:24.201Z",
+      "durationMs": 4.2017610000002605,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:24.451Z",
+      "durationMs": 4.50856500000009,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:24.705Z",
+      "durationMs": 7.363824000000022,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:24.956Z",
+      "durationMs": 8.440654000001814,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:25.206Z",
+      "durationMs": 7.8539010000022245,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:25.458Z",
+      "durationMs": 9.682741999997234,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:25.702Z",
+      "durationMs": 2.4790030000003753,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:25.954Z",
+      "durationMs": 4.632312999998248,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:26.202Z",
+      "durationMs": 2.9024439999993774,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:26.451Z",
+      "durationMs": 2.038295999998809,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:26.701Z",
+      "durationMs": 2.055660000001808,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:26.952Z",
+      "durationMs": 2.2216020000014396,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:27.203Z",
+      "durationMs": 1.9738670000006096,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:27.452Z",
+      "durationMs": 2.008869000001141,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:27.702Z",
+      "durationMs": 1.9132930000014312,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:27.953Z",
+      "durationMs": 1.9065240000018093,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:28.203Z",
+      "durationMs": 2.550293000000238,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:28.453Z",
+      "durationMs": 2.4055000000007567,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:28.704Z",
+      "durationMs": 3.623074999999517,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:28.957Z",
+      "durationMs": 5.295114000000467,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:29.206Z",
+      "durationMs": 2.8604169999998703,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:29.454Z",
+      "durationMs": 2.085080000000744,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:29.705Z",
+      "durationMs": 1.985631999999896,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:29.956Z",
+      "durationMs": 2.63423899999907,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:30.206Z",
+      "durationMs": 2.667569999997795,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:30.464Z",
+      "durationMs": 7.857037999994645,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:30.708Z",
+      "durationMs": 2.055500000002212,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:30.958Z",
+      "durationMs": 2.3822199999995064,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:31.209Z",
+      "durationMs": 2.448057000001427,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:31.462Z",
+      "durationMs": 4.609911999999895,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:31.709Z",
+      "durationMs": 1.9837710000065272,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:31.960Z",
+      "durationMs": 2.620609000005061,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:32.209Z",
+      "durationMs": 2.0486910000036005,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:32.460Z",
+      "durationMs": 1.7421190000022762,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:32.710Z",
+      "durationMs": 2.1236419999986538,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:32.961Z",
+      "durationMs": 2.505999000000884,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:33.215Z",
+      "durationMs": 4.660673999998835,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:33.462Z",
+      "durationMs": 1.8874780000041937,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:33.713Z",
+      "durationMs": 2.539574000002176,
+      "ok": true
+    },
+    {
+      "phase": "start-rooms",
+      "at": "2026-12-06T22:34:33.966Z",
+      "durationMs": 2.752044000000751,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "actualParticipants": 20,
+  "participants": [
+    {
+      "index": 0,
+      "roomIndex": 1,
+      "username": "TQL 1 000",
+      "joinMs": 165.36122800000066,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 1,
+      "roomIndex": 0,
+      "username": "TQL 0 001",
+      "joinMs": 175.41399399999955,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 1,
+      "roomIndex": 1,
+      "username": "TQL 1 001",
+      "joinMs": 187.18852699999934,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 2,
+      "roomIndex": 0,
+      "username": "TQL 0 002",
+      "joinMs": 196.65536299999985,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 2,
+      "roomIndex": 1,
+      "username": "TQL 1 002",
+      "joinMs": 207.0957699999999,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 3,
+      "roomIndex": 0,
+      "username": "TQL 0 003",
+      "joinMs": 215.92194500000005,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 3,
+      "roomIndex": 1,
+      "username": "TQL 1 003",
+      "joinMs": 225.43822,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 4,
+      "roomIndex": 0,
+      "username": "TQL 0 004",
+      "joinMs": 233.2826869999999,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 0,
+      "roomIndex": 0,
+      "username": "TQL 0 000",
+      "joinMs": 243.0205390000001,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 4,
+      "roomIndex": 1,
+      "username": "TQL 1 004",
+      "joinMs": 248.5241249999999,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 5,
+      "roomIndex": 1,
+      "username": "TQL 1 005",
+      "joinMs": 140.54748199999995,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 5,
+      "roomIndex": 0,
+      "username": "TQL 0 005",
+      "joinMs": 151.38353000000006,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 6,
+      "roomIndex": 0,
+      "username": "TQL 0 006",
+      "joinMs": 159.7025709999998,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 6,
+      "roomIndex": 1,
+      "username": "TQL 1 006",
+      "joinMs": 170.15278399999988,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 7,
+      "roomIndex": 0,
+      "username": "TQL 0 007",
+      "joinMs": 181.4317059999994,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 7,
+      "roomIndex": 1,
+      "username": "TQL 1 007",
+      "joinMs": 190.9274690000002,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 8,
+      "roomIndex": 0,
+      "username": "TQL 0 008",
+      "joinMs": 201.97209999999995,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 8,
+      "roomIndex": 1,
+      "username": "TQL 1 008",
+      "joinMs": 211.78301100000044,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 500
+    },
+    {
+      "index": 9,
+      "roomIndex": 0,
+      "username": "TQL 0 009",
+      "joinMs": 221.63938299999973,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    },
+    {
+      "index": 9,
+      "roomIndex": 1,
+      "username": "TQL 1 009",
+      "joinMs": 230.02331099999992,
+      "accepted": [],
+      "duplicates": [],
+      "resultPoints": [],
+      "finalStatus": "SHOW_ROOM",
+      "finalExpectedPoints": 700
+    }
+  ],
+  "hostAfter": {
+    "loadavg": [
+      4.96,
+      12.08,
+      9.93
+    ],
+    "availableMemoryBytes": 8164589568
+  },
+  "serverExit": {
+    "code": 0,
+    "signal": null
+  },
+  "serverResources": {
+    "samples": 32,
+    "activeSamples": 31,
+    "maxRssBytes": 254844928,
+    "activeCpuMs": 1216.505,
+    "perSecondEventLoopP99Ms": {
+      "count": 31,
+      "p50": 11.632639,
+      "p95": 32.112639,
+      "p99": 33.521663,
+      "max": 33.521663
+    },
+    "largestEventLoopDelayMs": 101.580799
+  },
+  "httpHealthLatencyMs": {
+    "count": 122,
+    "p50": 2.4055000000007567,
+    "p95": 8.440654000001814,
+    "p99": 15.502825999999914,
+    "max": 16.944344999999885
+  },
+  "httpHealthFailures": 0
+}

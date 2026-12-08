@@ -3,7 +3,16 @@ import { STATUS } from "@razzia/common/types/game/status"
 import fs from "node:fs"
 import { join } from "node:path"
 import { CONFIG_PATH } from "@razzia/e2e/utils/constants"
-import { openQuizzTab, quizzRow, seedQuizz } from "@razzia/e2e/utils/editor"
+import {
+  openQuizzTab,
+  questionCard,
+  quizzRow,
+  seedQuizz,
+} from "@razzia/e2e/utils/editor"
+import {
+  openStudioSettings,
+  saveStudioQuiz,
+} from "@razzia/e2e/utils/studio-navigation"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
 import { t } from "@razzia/e2e/utils/i18n"
 import { createGame, startGame } from "@razzia/e2e/utils/manager"
@@ -239,13 +248,12 @@ test.describe("Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Work
 
     // Verify Settings page width at 1280px (UI-02: not trapped at 320px)
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.getByTestId("studio-tab-settings").click()
+    await openStudioSettings(page)
     await expect(
-      page.getByText(
-        t("extensions:studio.settings.globalTitle", {
-          defaultValue: "Studio Settings & Defaults",
-        }),
-      ),
+      page.getByRole("heading", {
+        name: t("Game settings", { ns: "tadazzSite" }),
+        exact: true,
+      }),
     ).toBeVisible()
 
     // Find the main Settings Card element
@@ -328,52 +336,30 @@ test.describe("Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Work
       .click()
     await expect(page).toHaveURL(new RegExp(`/manager/quizz/${quizId}$`, "u"))
 
-    // 3. Select card 2 in the timeline sidebar
-    await page.locator("aside").getByText("2").first().click()
+    // Use the selected card's original native select in the advanced-only editor.
+    await questionCard(page, 1).getByTestId("editor-question-select").click()
+    const kindSelect = page.getByTestId("studio-card-type-select")
+    await kindSelect.selectOption("survey")
+    await expect(kindSelect).toHaveValue("survey")
 
-    // 4. In header ToggleGroup, click Survey to switch this card from Quiz -> Survey
-    const kindBar = page.locator(
-      '[data-testid="studio-card-type-bar"][data-embedded="false"]',
-    )
-    const surveyToggle = kindBar.getByTestId("toggle-kind-survey")
-    await surveyToggle.click()
-    await expect(surveyToggle).toHaveAttribute("data-state", "on")
+    // The first question keeps its own mode.
+    await questionCard(page, 0).getByTestId("editor-question-select").click()
+    await expect(kindSelect).toHaveValue("quiz")
 
-    // Verify card 1 remains Quiz
-    await page.locator("aside").getByText("1").first().click()
-    const quizToggle = kindBar.getByTestId("toggle-kind-quiz")
-    await expect(quizToggle).toHaveAttribute("data-state", "on")
-
-    // 5. Click Save button via UI
+    // Save remains on the editor; reload the same stored identity.
     const saveBtn = page.getByTestId("editor-save-btn")
     await expect(saveBtn).toBeVisible()
-    await saveBtn.click()
-
-    // Expect saved toast and navigation back to manager config
+    await saveStudioQuiz(page, quizId)
     await expect(page.getByText(t("quizz:quizzUpdated"))).toBeVisible({
       timeout: 10000,
     })
-    await expect(page).toHaveURL(/\/manager\/config$/u)
+    await expect(page).toHaveURL(new RegExp(`/manager/quizz/${quizId}$`, "u"))
+    await page.reload()
 
-    // 6. Re-open quiz from manager list to verify persistence
-    await openQuizzTab(page)
-    await quizzRow(page, subject)
-      .getByRole("button", { name: t("manager:quizz.edit") })
-      .click()
-
-    // Card 2 should still be Survey!
-    await page.locator("aside").getByText("2").first().click()
-    await expect(kindBar.getByTestId("toggle-kind-survey")).toHaveAttribute(
-      "data-state",
-      "on",
-    )
-
-    // Card 1 should still be Quiz!
-    await page.locator("aside").getByText("1").first().click()
-    await expect(kindBar.getByTestId("toggle-kind-quiz")).toHaveAttribute(
-      "data-state",
-      "on",
-    )
+    await questionCard(page, 1).getByTestId("editor-question-select").click()
+    await expect(kindSelect).toHaveValue("survey")
+    await questionCard(page, 0).getByTestId("editor-question-select").click()
+    await expect(kindSelect).toHaveValue("quiz")
 
     await saveScreenshot(page, "editor_ui_saved_quizz.png")
   })
@@ -444,18 +430,13 @@ test.describe("Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Work
 
     // 2. Assert that missing media warning is displayed and Launch button is disabled
     await expect(
-      page.getByText(
-        t("extensions:studio.launch.missingMediaWarning", {
-          defaultValue: "Some media cards have empty URLs",
-        }),
-      ),
+      page.getByText(t("Missing image or video", { ns: "tadazzSite" }), {
+        exact: true,
+      }),
     ).toBeVisible()
 
-    const launchBtn = page.getByRole("button", {
-      name: t("extensions:studio.launch.launchButton", {
-        defaultValue: "Launch Live Show",
-      }),
-    })
+    const launchBtn = page.getByTestId("studio-launch-btn")
+    await expect(launchBtn).toHaveText(t("Prepare show", { ns: "tadazzSite" }))
     await expect(launchBtn).toBeDisabled()
 
     await saveScreenshot(page, "launch_preflight_missing_media_warning.png")

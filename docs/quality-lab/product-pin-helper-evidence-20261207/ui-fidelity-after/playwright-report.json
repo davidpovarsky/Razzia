@@ -1,0 +1,1012 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nodejs/bin/node",
+      "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.ui-fidelity.config.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/playwright.ui-fidelity.config.ts",
+    "rootDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/seed-legacy-manager.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-ipad",
+        "name": "webkit-ipad",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit-ipad",
+        "testDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "snapshotDir": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "ui-fidelity.spec.ts"
+        ],
+        "timeout": 90000,
+        "use": {
+          "actionTimeout": 30000,
+          "baseURL": "http://127.0.0.1:3190",
+          "locale": "en-US",
+          "trace": "retain-on-failure",
+          "browserName": "webkit",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "isMobile": true,
+          "hasTouch": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-ipad"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui-fidelity.spec.ts",
+      "file": "ui-fidelity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "tadazz-classic: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30084,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:39:29.948Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-fef8a77d0bcecbdf5277",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:40:00.256Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-47d6d904621575f0c76c",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32854,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:40:30.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-00d2e09ccf7854cb0e8c",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "razzia-original: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36063,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:41:03.801Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-b1d5328f96a5f3353ed2",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "native multi retains scoring, picture cards and confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:41:39.896Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-5b502678a4262ca88e73",
+          "file": "ui-fidelity.spec.ts",
+          "line": 434,
+          "column": 3
+        },
+        {
+          "title": "native estimation retains scoring, picture cards and confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:42:03.950Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-83e12e94e23b7cb957b7",
+          "file": "ui-fidelity.spec.ts",
+          "line": 434,
+          "column": 3
+        },
+        {
+          "title": "native game keeps timeline scenes and original editor remains outside game styles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30807,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:42:29.860Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-d89e940d74f029130ea4",
+          "file": "ui-fidelity.spec.ts",
+          "line": 515,
+          "column": 1
+        },
+        {
+          "title": "operator projection preserves native audio preferences and can return to responsive controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:43:00.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-d141d96ed3fb0386e4c6",
+          "file": "ui-fidelity.spec.ts",
+          "line": 563,
+          "column": 1
+        },
+        {
+          "title": "native iPad keeps the upstream five choices reachable and scores the last choice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 40706,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:43:13.095Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-ef6b7645716953144922",
+          "file": "ui-fidelity.spec.ts",
+          "line": 664,
+          "column": 1
+        },
+        {
+          "title": "native public lobby reuses the Razzia invitation and QR without management controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:43:53.916Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-c2bdc72cfd18c8f7928c",
+          "file": "ui-fidelity.spec.ts",
+          "line": 732,
+          "column": 1
+        },
+        {
+          "title": "native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22803,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: visible\nError: strict mode violation: getByTestId('cinematic-overlay-native-edit-overlay') resolved to 2 elements:\n    1) <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"true\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" aria-label=\"Editable overlay\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:bright…>…</button> aka getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\n    2) <button disabled type=\"button\" aria-hidden=\"true\" data-overlay-order=\"0\" data-overlay-visible=\"true\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:brightne…>…</button> aka getByTestId('studio-scene-presenter').getByTestId('cinematic-overlay-native-edit-overlay')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: visible\nError: strict mode violation: getByTestId('cinematic-overlay-native-edit-overlay') resolved to 2 elements:\n    1) <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"true\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" aria-label=\"Editable overlay\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:bright…>…</button> aka getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\n    2) <button disabled type=\"button\" aria-hidden=\"true\" data-overlay-order=\"0\" data-overlay-visible=\"true\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:brightne…>…</button> aka getByTestId('studio-scene-presenter').getByTestId('cinematic-overlay-native-edit-overlay')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:845:25",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                      "column": 25,
+                      "line": 845
+                    },
+                    "snippet": "  843 |   await closeDrawer()\n  844 |   const overlay = page.getByTestId(\"cinematic-overlay-native-edit-overlay\")\n> 845 |   await expect(overlay).toBeVisible()\n      |                         ^\n  846 |   await expect(overlay).toHaveJSProperty(\"tagName\", \"BUTTON\")\n  847 |   await expect(overlay).toHaveAttribute(\"data-control-source\", \"razzia\")\n  848 |   await overlay.focus()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                        "column": 25,
+                        "line": 845
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('cinematic-overlay-native-edit-overlay')\nExpected: visible\nError: strict mode violation: getByTestId('cinematic-overlay-native-edit-overlay') resolved to 2 elements:\n    1) <button type=\"button\" data-overlay-order=\"0\" data-overlay-visible=\"true\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" aria-label=\"Editable overlay\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:bright…>…</button> aka getByTestId('scene-preview-opening').getByTestId('cinematic-overlay-native-edit-overlay')\n    2) <button disabled type=\"button\" aria-hidden=\"true\" data-overlay-order=\"0\" data-overlay-visible=\"true\" data-overlay-phase=\"playing\" data-control-source=\"razzia\" data-overlay-timebase=\"scene\" data-overlay-layer=\"aboveTitle\" data-overlay-id=\"native-edit-overlay\" data-studio-element=\"overlay:native-edit-overlay\" data-testid=\"cinematic-overlay-native-edit-overlay\" class=\"text-primary-foreground font-semibold hover:brightness-[1.05] active:brightness-[0.95] disabled:cursor-not-allowed disabled:hover:brightne…>…</button> aka getByTestId('studio-scene-presenter').getByTestId('cinematic-overlay-native-edit-overlay')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('cinematic-overlay-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cinematic-overlay-native-edit-overlay')\u001b[22m\n\n\n  843 |   await closeDrawer()\n  844 |   const overlay = page.getByTestId(\"cinematic-overlay-native-edit-overlay\")\n> 845 |   await expect(overlay).toBeVisible()\n      |                         ^\n  846 |   await expect(overlay).toHaveJSProperty(\"tagName\", \"BUTTON\")\n  847 |   await expect(overlay).toHaveAttribute(\"data-control-source\", \"razzia\")\n  848 |   await overlay.focus()\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:845:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:44:16.073Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                    "column": 25,
+                    "line": 845
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-0c5a1c3f233d43580b27",
+          "file": "ui-fidelity.spec.ts",
+          "line": 787,
+          "column": 1
+        },
+        {
+          "title": "tadazz-classic: native operator, responsive iPad, fixed brand and projector",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 97474,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/extension-manager.ts",
+                        "column": 6,
+                        "line": 158
+                      },
+                      "message": "Error: Test timeout of 90000ms exceeded\n\n   at ../utils/extension-manager.ts:158\n\n  156 |       questionId: latestState(rows)?.questionId,\n  157 |     }))\n> 158 |     .toEqual({\n      |      ^\n  159 |       status: STATUS.SELECT_ANSWER,\n  160 |       statusQuestionId: questionId,\n  161 |       phase: \"question\",\n    at waitForRecordedVoting (/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/extension-manager.ts:158:6)\n    at endRecordedVote (/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/utils/extension-manager.ts:181:24)\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:408:13"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:44:50.816Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-tadazz-classic-e8746-d-fixed-brand-and-projector-webkit-ipad/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-4e077d187ad4fe775c02",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 80832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:46:37.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-ede0b00cbb4c8301ecfe",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 67304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:47:59.024Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-e53fe226e3ea26054430",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "razzia-original: native operator, responsive iPad, fixed brand and projector",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 50568,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:49:06.386Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-72cabdff16f77de425f3",
+          "file": "ui-fidelity.spec.ts",
+          "line": 275,
+          "column": 3
+        },
+        {
+          "title": "native multi retains scoring, picture cards and confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 40229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:49:57.005Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-2f1473248cf083ba69f1",
+          "file": "ui-fidelity.spec.ts",
+          "line": 434,
+          "column": 3
+        },
+        {
+          "title": "native estimation retains scoring, picture cards and confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:50:37.281Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-f9d48ad953994148db7e",
+          "file": "ui-fidelity.spec.ts",
+          "line": 434,
+          "column": 3
+        },
+        {
+          "title": "native game keeps timeline scenes and original editor remains outside game styles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36130,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:51:04.824Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-895158c1b49236057822",
+          "file": "ui-fidelity.spec.ts",
+          "line": 515,
+          "column": 1
+        },
+        {
+          "title": "operator projection preserves native audio preferences and can return to responsive controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11745,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:51:41.024Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-d8ad64764d6f34eae15b",
+          "file": "ui-fidelity.spec.ts",
+          "line": 563,
+          "column": 1
+        },
+        {
+          "title": "native iPad keeps the upstream five choices reachable and scores the last choice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28922,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:51:52.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-f241b179300aa6538089",
+          "file": "ui-fidelity.spec.ts",
+          "line": 664,
+          "column": 1
+        },
+        {
+          "title": "native public lobby reuses the Razzia invitation and QR without management controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13402,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:52:21.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-2722027e68a12aefff61",
+          "file": "ui-fidelity.spec.ts",
+          "line": 732,
+          "column": 1
+        },
+        {
+          "title": "native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-ipad",
+              "projectName": "webkit-ipad",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35514,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('studio-overlay-x-native-edit-overlay')\nExpected: \u001b[32m\"51\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByTestId('studio-overlay-x-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-overlay-x-native-edit-overlay')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('studio-overlay-x-native-edit-overlay')\nExpected: \u001b[32m\"51\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByTestId('studio-overlay-x-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-overlay-x-native-edit-overlay')\u001b[22m\n\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:853:5",
+                    "location": {
+                      "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                      "column": 5,
+                      "line": 853
+                    },
+                    "snippet": "  851 |   await expect(\n  852 |     page.getByTestId(\"studio-overlay-x-native-edit-overlay\"),\n> 853 |   ).toHaveValue(\"51\")\n      |     ^\n  854 |   await closeDrawer()\n  855 |   await overlay.focus()\n  856 |   await overlay.press(\"Shift+ArrowDown\")"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                        "column": 5,
+                        "line": 853
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('studio-overlay-x-native-edit-overlay')\nExpected: \u001b[32m\"51\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByTestId('studio-overlay-x-native-edit-overlay') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('studio-overlay-x-native-edit-overlay')\u001b[22m\n\n\n  851 |   await expect(\n  852 |     page.getByTestId(\"studio-overlay-x-native-edit-overlay\"),\n> 853 |   ).toHaveValue(\"51\")\n      |     ^\n  854 |   await closeDrawer()\n  855 |   await overlay.focus()\n  856 |   await overlay.press(\"Shift+ArrowDown\")\n    at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts:853:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:52:35.227Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/test-results/ui-fidelity/ui-fidelity-native-overlay-20ded-ing-pointer-drag-and-saving-webkit-ipad/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/ui-fidelity.spec.ts",
+                    "column": 5,
+                    "line": 853
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4f1061ccf02253bdadae-f8afb309bd57319792cb",
+          "file": "ui-fidelity.spec.ts",
+          "line": 787,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T00:39:21.872Z",
+    "duration": 831203.22,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

@@ -1,4 +1,9 @@
 import NativeButton from "../../../../packages/web/src/components/Button"
+import NativeInput from "../../../../packages/web/src/components/Input"
+import {
+  Select as StudioFieldSelect,
+  Textarea as StudioFieldTextarea,
+} from "../../platform-ui/fields"
 import { useEffect, useState } from "react"
 import type { App } from "@modelcontextprotocol/ext-apps"
 import { useTranslation } from "react-i18next"
@@ -199,11 +204,14 @@ export function FullShowEditorV3({
   }
 
   return (
-    <section className="widget-editor" aria-label={t("editing")}>
+    <section
+      className="widget-editor native-editor-fields"
+      aria-label={t("editing")}
+    >
       <div className="widget-control-row">
         <label>
           {t("edit")}
-          <input
+          <NativeInput
             data-testid="full-show-title"
             maxLength={160}
             value={title}
@@ -211,6 +219,7 @@ export function FullShowEditorV3({
           />
         </label>
         <NativeButton
+          className="ux-editor-primary"
           classNameContent="contents"
           data-control-source="razzia"
           type="button"
@@ -223,16 +232,15 @@ export function FullShowEditorV3({
       </div>
       {currentQuestion && (
         <div className="widget-control-row">
-          <label>
-            {t("questionText")}
-            <textarea
-              data-testid="full-show-question-text"
-              maxLength={1000}
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-            />
-          </label>
+          <StudioFieldTextarea
+            label={t("questionText")}
+            data-testid="full-show-question-text"
+            maxLength={1000}
+            value={question}
+            onChange={(event) => setQuestion(event.target.value)}
+          />
           <NativeButton
+            className="ux-editor-primary"
             classNameContent="contents"
             data-control-source="razzia"
             type="button"
@@ -254,13 +262,13 @@ export function FullShowEditorV3({
           </NativeButton>
         </div>
       )}
-      <details>
+      <details className="ux-advanced-options">
         <summary>{t("appearanceAndSound")}</summary>
         <p className="widget-help">{t("approvedAssets")}</p>
         <div className="widget-control-row">
           <label>
             {t("votingVolume")}
-            <input
+            <NativeInput
               data-testid="full-show-voting-volume"
               type="number"
               min={0}
@@ -275,6 +283,7 @@ export function FullShowEditorV3({
             />
           </label>
           <NativeButton
+            className="ux-editor-primary"
             classNameContent="contents"
             data-control-source="razzia"
             type="button"
@@ -286,6 +295,7 @@ export function FullShowEditorV3({
           </NativeButton>
         </div>
         <NativeButton
+          className="ux-editor-secondary"
           classNameContent="contents"
           data-control-source="razzia"
           type="button"
@@ -299,18 +309,17 @@ export function FullShowEditorV3({
         {assets && (
           <>
             <div className="widget-control-row">
-              <label>
-                {t("background")}
-                <select
-                  data-testid="full-show-background"
-                  value={background}
-                  onChange={(event) => setBackground(event.target.value)}
-                >
-                  <option value="">{t("choose")}</option>
-                  {options(assets.background)}
-                </select>
-              </label>
+              <StudioFieldSelect
+                label={t("background")}
+                data-testid="full-show-background"
+                value={background}
+                onChange={(event) => setBackground(event.target.value)}
+              >
+                <option value="">{t("choose")}</option>
+                {options(assets.background)}
+              </StudioFieldSelect>
               <NativeButton
+                className="ux-editor-primary"
                 classNameContent="contents"
                 data-control-source="razzia"
                 type="button"
@@ -328,18 +337,17 @@ export function FullShowEditorV3({
               </NativeButton>
             </div>
             <div className="widget-control-row">
-              <label>
-                {t("votingMusic")}
-                <select
-                  data-testid="full-show-music"
-                  value={music}
-                  onChange={(event) => setMusic(event.target.value)}
-                >
-                  <option value="">{t("choose")}</option>
-                  {options(assets.audio)}
-                </select>
-              </label>
+              <StudioFieldSelect
+                label={t("votingMusic")}
+                data-testid="full-show-music"
+                value={music}
+                onChange={(event) => setMusic(event.target.value)}
+              >
+                <option value="">{t("choose")}</option>
+                {options(assets.audio)}
+              </StudioFieldSelect>
               <NativeButton
+                className="ux-editor-primary"
                 classNameContent="contents"
                 data-control-source="razzia"
                 type="button"
@@ -357,25 +365,24 @@ export function FullShowEditorV3({
               </NativeButton>
             </div>
             <div className="widget-control-row">
-              <label>
-                {t("theme")}
-                <select
-                  data-testid="full-show-theme"
-                  value={selectedTheme}
-                  onChange={(event) => setSelectedTheme(event.target.value)}
-                >
-                  <option value="">{t("choose")}</option>
-                  {assets.themes.map((theme) => (
-                    <option
-                      key={`${theme.themeId}:${theme.version}`}
-                      value={`${theme.themeId}:${theme.version}`}
-                    >
-                      {theme.title}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <StudioFieldSelect
+                label={t("theme")}
+                data-testid="full-show-theme"
+                value={selectedTheme}
+                onChange={(event) => setSelectedTheme(event.target.value)}
+              >
+                <option value="">{t("choose")}</option>
+                {assets.themes.map((theme) => (
+                  <option
+                    key={`${theme.themeId}:${theme.version}`}
+                    value={`${theme.themeId}:${theme.version}`}
+                  >
+                    {theme.title}
+                  </option>
+                ))}
+              </StudioFieldSelect>
               <NativeButton
+                className="ux-editor-primary"
                 classNameContent="contents"
                 data-control-source="razzia"
                 type="button"
@@ -402,24 +409,24 @@ export function FullShowEditorV3({
               <fieldset className="widget-picture-options">
                 <legend>{t("answerPictures")}</legend>
                 {currentQuestion.choices.map((answer, index) => (
-                  <label key={answer.id}>
-                    {t("answerNumber", { number: index + 1 })}
-                    <select
-                      data-testid={`full-show-picture-${index + 1}`}
-                      value={pictures[answer.id] ?? ""}
-                      onChange={(event) =>
-                        setPictures((previous) => ({
-                          ...previous,
-                          [answer.id]: event.target.value,
-                        }))
-                      }
-                    >
-                      <option value="">{t("unchanged")}</option>
-                      {options(assets.pictures)}
-                    </select>
-                  </label>
+                  <StudioFieldSelect
+                    key={answer.id}
+                    label={t("answerNumber", { number: index + 1 })}
+                    data-testid={`full-show-picture-${index + 1}`}
+                    value={pictures[answer.id] ?? ""}
+                    onChange={(event) =>
+                      setPictures((previous) => ({
+                        ...previous,
+                        [answer.id]: event.target.value,
+                      }))
+                    }
+                  >
+                    <option value="">{t("unchanged")}</option>
+                    {options(assets.pictures)}
+                  </StudioFieldSelect>
                 ))}
                 <NativeButton
+                  className="ux-editor-primary"
                   classNameContent="contents"
                   data-control-source="razzia"
                   type="button"

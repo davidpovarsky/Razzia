@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-07T04:50:08.033067+00:00",
+  "sourceBase": "eb850016d81e9c426e057d38792f6289f151c9cd",
+  "testedSource": "8fa46aed0af56f60e991a904a78af1b5aa1e292d",
+  "sourceCommits": [
+    "520cd61e8367a824a06703d88d2a45141acb500d",
+    "8fa46aed0af56f60e991a904a78af1b5aa1e292d"
+  ],
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "cce4ae18177d8c1ab44bebd0aa302d0dc6142642fe48b60441f9e40b203c8c60",
+      "mode": "0664"
+    },
+    {
+      "path": ".github/actions/seal-artifact/action.yml",
+      "sha256": "14d5516e99dc639f0f03be5afccd5b2480ea81247ddde68566473f7796fa1709",
+      "mode": "0664"
+    },
+    {
+      "path": ".github/actions/seal-artifact/README.md",
+      "sha256": "02023e5b3af62e0e61efa7d2a9d44f1d15cf71cce032ce56fe726449df75f07a",
+      "mode": "0664"
+    },
+    {
+      "path": ".github/actions/seal-artifact/recipient.pem",
+      "sha256": "bbb9b5a33cb68b7955e152513e215e5c39b709a354819bdc8719c8661f8429ad",
+      "mode": "0644"
+    },
+    {
+      "path": ".github/actions/seal-artifact/recipient.sha256",
+      "sha256": "1e2ba10ab8ca229b4f87b554c93cadc6b0cbffc57966c7a130b2c9f73cb77fd5",
+      "mode": "0644"
+    },
+    {
+      "path": "scripts/qa/seal_artifact.py",
+      "sha256": "2e443362de44f4e7dce619170aec7cbbc8e385a3122ad4038e84db52007eeb2b",
+      "mode": "0664"
+    },
+    {
+      "path": "scripts/qa/test_seal_artifact.py",
+      "sha256": "c0b5574665c54bbbb92766c1ad6f8778fd720885e2afa2a83f0ab8fde4fbd0df",
+      "mode": "0664"
+    }
+  ],
+  "publicRecipient": {
+    "certificateDerSha256": "4e12395e13121435ed1fc4c7deaf83b652d3c22c309fd2df56e7899a6aacefec",
+    "certificatePemSha256": "bbb9b5a33cb68b7955e152513e215e5c39b709a354819bdc8719c8661f8429ad",
+    "certificateFileMode": "0644",
+    "privateKeyInRepository": false,
+    "privateKeySuppliedToCI": false,
+    "keyCustodyQualification": "One protected GCP location; directory0700/key0600 verified. No off-host backup or production-archive assurance."
+  },
+  "controls": {
+    "status": "PASS",
+    "cases": 20,
+    "logSha256": "faa69be7b3d9eeb1d1a12c7076a393dbf5272e988b1633e6840fff025541fde2",
+    "scope": "real OpenSSL with ephemeral synthetic test keys/payloads; dedicated recipient verified separately",
+    "includes": [
+      "binary archive/file roundtrip",
+      "wrong private key rejection",
+      "ciphertext corruption passes CMS syntax but fails GCM authentication",
+      "four disallowed cryptographic profiles",
+      "authenticated trailer truncation",
+      "wrong recipient pin",
+      "input symlinks and external paths",
+      "source mutation during capture",
+      "encryption error",
+      "false-success plaintext copy through CLI creates no upload output",
+      "extra plaintext or modified public receipt rejection",
+      "new staging under setgid parent",
+      "unsafe existing staging not repaired"
+    ]
+  },
+  "workflow": {
+    "status": "PASS_SOURCE_COMPARISON",
+    "encryptedUploadSites": 13,
+    "otherwiseByteIdenticalToBase": true,
+    "unchanged": [
+      "job identities/dependencies/deadlines",
+      "test commands/identities/retries/results",
+      "artifact names",
+      "original path/glob inputs",
+      "retention",
+      "no-files behavior"
+    ],
+    "actualGitHubCompositeExecution": "NOT_RUN"
+  },
+  "format": {
+    "status": "PASS",
+    "scope": [
+      ".github/actions/seal-artifact/action.yml",
+      ".github/actions/seal-artifact/README.md",
+      ".github/workflows/ci.yml"
+    ],
+    "note": "Initial isolated formatter invocation lacked existing plugin dependency; resolved by two immutable dependency links, no rule/config change."
+  },
+  "streamingQualification": {
+    "sourceCommit": "8fa46aed0af56f60e991a904a78af1b5aa1e292d",
+    "sourceHelperSha256": "2e443362de44f4e7dce619170aec7cbbc8e385a3122ad4038e84db52007eeb2b",
+    "cases": [
+      {
+        "sourceMiB": 8,
+        "sourceBytes": 8388608,
+        "sourceSha256": "29984433790ab40f80c9496ab1e615114c96ec0d11433c3f870dd9abcc27c68e",
+        "startedAt": "2026-12-07T04:48:19.645292+00:00",
+        "finishedAt": "2026-12-07T04:48:21.748076+00:00",
+        "seal": {
+          "exitCode": 0,
+          "maxRssKiB": 21580,
+          "elapsedSeconds": 1.634143,
+          "userCpuSeconds": 1.406128,
+          "systemCpuSeconds": 0.220521,
+          "metric": "Linux wait4 ru_maxrss for the completed command; not aggregate host RSS"
+        },
+        "privateDecrypt": {
+          "exitCode": 0,
+          "maxRssKiB": 33220,
+          "elapsedSeconds": 0.239054,
+          "userCpuSeconds": 0.11491699999999999,
+          "systemCpuSeconds": 0.114965,
+          "metric": "Linux wait4 ru_maxrss for the completed command; not aggregate host RSS"
+        },
+        "receipt": {
+          "archiveBytes": 8391881,
+          "archiveSha256": "d8bb87cc7198ff2c8da61741f7c23e55fab33f73cefb15198e30542637fce4ed",
+          "createdAt": "2026-12-07T04:48:20.868698+00:00",
+          "encryptedBytes": 8400847,
+          "encryptedSha256": "c1316fbd269dbb8c2ea94c2da1deac0e893b1ae2481ba89d7116cba8a3f67f4f",
+          "encryption": {
+            "container": "CMS AuthEnvelopedData",
+            "contentCipher": "AES-256-GCM",
+            "encoding": "BER streaming",
+            "keyTransport": "RSA-OAEP",
+            "mgf1Digest": "SHA-256",
+            "oaepDigest": "SHA-256"
+          },
+          "fileCount": 1,
+          "recipientCertificateSha256": "4e12395e13121435ed1fc4c7deaf83b652d3c22c309fd2df56e7899a6aacefec",
+          "schemaVersion": 1,
+          "sourceCommit": "8fa46aed0af56f60e991a904a78af1b5aa1e292d",
+          "totalSourceBytes": 8388608
+        },
+        "roundtripOriginalArchiveAndEveryFileByteHash": "PASS",
+        "compressionRatio": 1.0003901720046997,
+        "sourceUnchanged": "PASS",
+        "sourceHelperUnchanged": true,
+        "newStagingModeUnderSetgidParent": "0700"
+      },
+      {
+        "sourceMiB": 64,
+        "sourceBytes": 67108864,
+        "sourceSha256": "fa7e7fa46a49f6e5864ee7b01a7e5ea6b288390005f71822a37860618b38b6b8",
+        "startedAt": "2026-12-07T04:48:23.295588+00:00",
+        "finishedAt": "2026-12-07T04:48:31.491487+00:00",
+        "seal": {
+          "exitCode": 0,
+          "maxRssKiB": 22892,
+          "elapsedSeconds": 5.568348,
+          "userCpuSeconds": 4.6190999999999995,
+          "systemCpuSeconds": 0.932272,
+          "metric": "Linux wait4 ru_maxrss for the completed command; not aggregate host RSS"
+        },
+        "privateDecrypt": {
+          "exitCode": 0,
+          "maxRssKiB": 241480,
+          "elapsedSeconds": 1.691754,
+          "userCpuSeconds": 0.42068099999999997,
+          "systemCpuSeconds": 1.237522,
+          "metric": "Linux wait4 ru_maxrss for the completed command; not aggregate host RSS"
+        },
+        "receipt": {
+          "archiveBytes": 67130022,
+          "archiveSha256": "3c8077a9da664b0aa66aac5d14f8b49a96e7af5ac413c64146738eb2c020e416",
+          "createdAt": "2026-12-07T04:48:28.092621+00:00",
+          "encryptedBytes": 67196352,
+          "encryptedSha256": "61a69c5d530158692853b02d5393bbfb2e79a2bbec4215136a05b30c95c9e732",
+          "encryption": {
+            "container": "CMS AuthEnvelopedData",
+            "contentCipher": "AES-256-GCM",
+            "encoding": "BER streaming",
+            "keyTransport": "RSA-OAEP",
+            "mgf1Digest": "SHA-256",
+            "oaepDigest": "SHA-256"
+          },
+          "fileCount": 1,
+          "recipientCertificateSha256": "4e12395e13121435ed1fc4c7deaf83b652d3c22c309fd2df56e7899a6aacefec",
+          "schemaVersion": 1,
+          "sourceCommit": "8fa46aed0af56f60e991a904a78af1b5aa1e292d",
+          "totalSourceBytes": 67108864
+        },
+        "roundtripOriginalArchiveAndEveryFileByteHash": "PASS",
+        "compressionRatio": 1.0003152787685394,
+        "sourceUnchanged": "PASS",
+        "sourceHelperUnchanged": true,
+        "newStagingModeUnderSetgidParent": "0700"
+      }
+    ],
+    "scope": "8 and 64 MiB incompressible synthetic payloads only; no actual customer evidence or 1.77 GiB archive exercised. Private decoder memory is measured separately and is not claimed streaming.",
+    "dedicatedRecipientUnchanged": true,
+    "priorAttempts": [
+      "NOT_RUN: /usr/bin/time absent; no seal process started",
+      "FAIL_CLOSED: first8MiB inherited-setgid staging preflight rejected; no encryption or upload output; preserved under qualification-520cd61e"
+    ]
+  },
+  "preservedFailures": [
+    {
+      "status": "NOT_RUN",
+      "reason": "/usr/bin/time absent; no initial seal process spawned; used Linux wait4 resource accounting instead"
+    },
+    {
+      "status": "FAIL_CLOSED",
+      "reason": "Initial actual8MiB preflight and a dedicated regression reproduced inherited setgid2700; no encryption/upload output. Fix normalizes only newly created owned directories; prior unsafe existing directories remain rejected."
+    }
+  ],
+  "limits": [
+    "Local synthetic qualification only, not a live GitHub artifact upload or full1.77GB archive test",
+    "Public-only header/trailer/hash guard is not private-key GCM authentication or sender signature",
+    "Sealing is incremental; private OpenSSL decoder memory is measured separately and not claimed streaming",
+    "No retroactive protection/deletion of existing public artifacts/history",
+    "Console logs, other workflows, repository/runner compromise and off-host key backup are outside this scoped change"
+  ],
+  "primarySources": [
+    "https://docs.openssl.org/3.0/man1/openssl-cms/",
+    "https://docs.openssl.org/3.0/man3/CMS_encrypt/",
+    "https://docs.openssl.org/3.0/man1/openssl-pkeyutl/",
+    "https://www.rfc-editor.org/rfc/rfc5083",
+    "https://www.rfc-editor.org/rfc/rfc5084"
+  ]
+}

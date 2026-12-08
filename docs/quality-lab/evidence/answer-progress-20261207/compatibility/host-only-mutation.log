@@ -1,0 +1,183 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-response-20261207[39m
+
+ [31m❯[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m6 skipped[39m[2m)[22m[33m 10801[2mms[22m[39m
+   [2m[90m↓[39m[22m TQL-11/13 exact audience delivery over real Socket.IO [2m(3)[22m
+     [2m[90m↓[39m[22m sends each audience socket once, preserving manager-only fields and excluding unrelated clients
+     [2m[90m↓[39m[22m never turns an empty recipient list into a server-wide audience broadcast
+     [2m[90m↓[39m[22m delivers to the current connection after replacement without widening the audience
+   [31m❯[39m TQL-11 real observers for coalesced answer presence [2m(4)[22m
+[31m     [31m×[31m preserves ordered answer progress for host, native players and display without cross-room delivery[39m[33m 10621[2mms[22m[39m
+     [2m[90m↓[39m[22m publishes membership counts only on membership changes while answer ACKs and progress stay immediate
+     [2m[90m↓[39m[22m delivers the latest answer state once and never replays an earlier phase after completion
+     [2m[90m↓[39m[22m cancels an outstanding answer presence notification when the real room is disposed
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mpreserves ordered answer progress for host, native players and display without cross-room delivery
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 1 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   1,[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m319:32[22m[39m
+    [90m317|[39m     await barrier()
+    [90m318|[39m     expect.soft(answerCounts).toEqual([1])
+    [90m319|[39m     expect.soft(displayCounts).toEqual([1])
+    [90m   |[39m                                [31m^[39m
+    [90m320|[39m     // The existing socket.to(room) contract excludes the submitting s…
+    [90m321|[39m     // from its own progress event; its accepted ACK and WAIT status a…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mpreserves ordered answer progress for host, native players and display without cross-room delivery
+[31m[1mAssertionError[22m: expected [ [], [], [] ] to deeply equal [ [], [ 1 ], [ 1 ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [],[22m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-   ],[39m
+[31m+   [],[39m
+[31m+   [],[39m
+[2m  ][22m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m322:31[22m[39m
+    [90m320|[39m     // The existing socket.to(room) contract excludes the submitting s…
+    [90m321|[39m     // from its own progress event; its accepted ACK and WAIT status a…
+    [90m322|[39m     expect.soft(playerCounts).toEqual([[], [1], [1]])
+    [90m   |[39m                               [31m^[39m
+    [90m323|[39m     expect.soft(unrelatedCounts).toEqual([])
+    [90m324|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mpreserves ordered answer progress for host, native players and display without cross-room delivery
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 1, 2 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   1,[39m
+[32m-   2,[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m328:32[22m[39m
+    [90m326|[39m     await barrier()
+    [90m327|[39m     expect.soft(answerCounts).toEqual([1, 2])
+    [90m328|[39m     expect.soft(displayCounts).toEqual([1, 2])
+    [90m   |[39m                                [31m^[39m
+    [90m329|[39m     // Both answering sockets still receive progress submitted by thei…
+    [90m330|[39m     expect.soft(playerCounts).toEqual([[2], [1], [1, 2]])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mpreserves ordered answer progress for host, native players and display without cross-room delivery
+[31m[1mAssertionError[22m: expected [ [], [], [] ] to deeply equal [ [ 2 ], [ 1 ], [ 1, 2 ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   [[39m
+[32m-     2,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-     2,[39m
+[32m-   ],[39m
+[31m+   [],[39m
+[31m+   [],[39m
+[31m+   [],[39m
+[2m  ][22m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m330:31[22m[39m
+    [90m328|[39m     expect.soft(displayCounts).toEqual([1, 2])
+    [90m329|[39m     // Both answering sockets still receive progress submitted by thei…
+    [90m330|[39m     expect.soft(playerCounts).toEqual([[2], [1], [1, 2]])
+    [90m   |[39m                               [31m^[39m
+    [90m331|[39m     expect.soft(unrelatedCounts).toEqual([])
+    [90m332|[39m     expect(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mpreserves ordered answer progress for host, native players and display without cross-room delivery
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 1, 2 ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   1,[39m
+[32m-   2,[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m344:32[22m[39m
+    [90m342|[39m     await barrier()
+    [90m343|[39m     expect.soft(answerCounts).toEqual([1, 2])
+    [90m344|[39m     expect.soft(displayCounts).toEqual([1, 2])
+    [90m   |[39m                                [31m^[39m
+    [90m345|[39m     expect.soft(playerCounts).toEqual([[2], [1], [1, 2]])
+    [90m346|[39m     expect.soft(unrelatedCounts).toEqual([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mpreserves ordered answer progress for host, native players and display without cross-room delivery
+[31m[1mAssertionError[22m: expected [ [], [], [] ] to deeply equal [ [ 2 ], [ 1 ], [ 1, 2 ] ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   [[39m
+[32m-     2,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-   ],[39m
+[32m-   [[39m
+[32m-     1,[39m
+[32m-     2,[39m
+[32m-   ],[39m
+[31m+   [],[39m
+[31m+   [],[39m
+[31m+   [],[39m
+[2m  ][22m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m345:31[22m[39m
+    [90m343|[39m     expect.soft(answerCounts).toEqual([1, 2])
+    [90m344|[39m     expect.soft(displayCounts).toEqual([1, 2])
+    [90m345|[39m     expect.soft(playerCounts).toEqual([[2], [1], [1, 2]])
+    [90m   |[39m                               [31m^[39m
+    [90m346|[39m     expect.soft(unrelatedCounts).toEqual([])
+    [90m347|[39m   }, 40_000)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m6 skipped[39m[90m (7)[39m
+[2m   Start at [22m 00:48:38
+[2m   Duration [22m 35.87s[2m (transform 48%, tests 31%, import 21%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 16.71s[39m[2m · 48% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

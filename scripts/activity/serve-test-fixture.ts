@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { createRequire } from "node:module"
 import { pathToFileURL } from "node:url"
+
 if (
   process.env.NODE_ENV !== "test" ||
   !process.env.CONFIG_PATH ||
@@ -12,6 +13,7 @@ if (
     "An explicit isolated activity-acceptance directory and NODE_ENV=test are required",
   )
 }
+
 Object.assign(process.env, {
   TADAZZ_ACCOUNTS_ENABLED: "true",
   TADAZZ_ACTIVITY_ENABLED: "true",
@@ -40,10 +42,12 @@ const { initConfig } = await import("../../packages/socket/src/services/config")
 const reuse = process.env.ACTIVITY_FIXTURE_REUSE === "1"
 let admin: { id: string; email: string },
   customer: { id: string; email: string }
+
 if (reuse) {
   const existing = JSON.parse(
     readFileSync(resolve(process.env.CONFIG_PATH, "fixture.json"), "utf8"),
   )
+
   if (
     existing.mode !== "synthetic_acceptance" ||
     existing.adminEmail !== "activity-admin@example.test" ||
@@ -51,10 +55,12 @@ if (reuse) {
     typeof existing.adminId !== "string" ||
     typeof existing.customerId !== "string" ||
     existing.adminId === existing.customerId
-  )
+  ) {
     throw new Error(
       "Reuse requires the exact existing synthetic fixture manifest",
     )
+  }
+
   const known = getAccountDb().prepare(
     "SELECT id,email,verified_at,disabled FROM accounts WHERE id=? AND email=?",
   )
@@ -70,14 +76,17 @@ if (reuse) {
       }
     | undefined
   >
+
   if (
     accounts.some(
       (account) => !account || !account.verified_at || account.disabled !== 0,
     )
-  )
+  ) {
     throw new Error(
       "Reuse requires matching verified active synthetic accounts",
     )
+  }
+
   admin = { id: accounts[0]!.id, email: accounts[0]!.email }
   customer = { id: accounts[1]!.id, email: accounts[1]!.email }
 } else {
@@ -96,6 +105,7 @@ if (reuse) {
     await withAccount(account.id, () => initConfig())
   }
 }
+
 Object.assign(process.env, {
   TADAZZ_ACTIVITY_ADMINS: admin.id,
   TADAZZ_ACTIVITY_GLOBAL_ADMINS: admin.id,
@@ -112,6 +122,7 @@ const { app, createSocketServer } =
 // Explicit isolated synthetic fixture only; production keeps sanitized errors.
 app.onError((error, c) => {
   console.error("Synthetic acceptance API error:", error.stack)
+
   return c.json({ error: "synthetic-acceptance-error" }, 500)
 })
 const { startActivity, stopActivity } =
@@ -124,13 +135,15 @@ const server = createAdaptorServer({
     if (
       request.method === "POST" &&
       request.url.includes("/api/activity/collect")
-    )
+    ) {
       console.log(
         "Synthetic collector origin",
         request.headers.get("origin"),
         "host",
         request.headers.get("host"),
       )
+    }
+
     return app.fetch(request)
   },
 })
@@ -144,21 +157,25 @@ const receipt = {
   customerEmail: customer.email,
   port,
 }
-if (!reuse)
+
+if (!reuse) {
   writeFileSync(
     resolve(process.env.CONFIG_PATH, "fixture.json"),
     JSON.stringify(receipt, null, 2),
     { mode: 0o600 },
   )
+}
+
 server.listen(port, "127.0.0.1", () =>
   console.log(
     JSON.stringify({ listening: port, mode: "synthetic_acceptance" }),
   ),
 )
-for (const signal of ["SIGINT", "SIGTERM"] as const)
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => {
     io.close()
     Registry.getInstance().cleanup()
     stopActivity()
     server.close()
   })
+}

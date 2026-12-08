@@ -1,0 +1,111 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/roster-import-security.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 2218[2mms[22m[39m
+   [32m✓[39m roster import authenticated envelope [2m(21)[22m
+     [33m[2m✓[22m[39m returns 413 through the actual Node HTTP adapter and accepts the next request[33m 316[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mkeeps owner previews separate and fails closed for missing rooms and managed-client sessions
+[22m[39mNew game created: 458053 subject: Test quizz
+Game 01a24d6d-44c3-74b5-9bf5-54d6e41d331d added. Total games: 1
+Game 01a24d6d-44c3-74b5-9bf5-54d6e41d331d marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mkeeps owner previews separate and fails closed for missing rooms and managed-client sessions
+[22m[39mGame 01a24d6d-44c3-74b5-9bf5-54d6e41d331d removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mprevents render-ticket replay as a package-wide media preview while keeping manager preview intact
+[22m[39mNew game created: 443276 subject: Test quizz
+Game 01a24d6d-485d-7268-8203-8a1be13746f8 added. Total games: 1
+Game 01a24d6d-485d-7268-8203-8a1be13746f8 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mprevents render-ticket replay as a package-wide media preview while keeping manager preview intact
+[22m[39mGame 01a24d6d-485d-7268-8203-8a1be13746f8 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mchecks an invitation without issuing media authority, then grants media after a successful join
+[22m[39mNew game created: 144537 subject: Test quizz
+Game 01a24d6d-4c91-7505-98ea-2bcab3210fc8 added. Total games: 1
+Game 01a24d6d-4c91-7505-98ea-2bcab3210fc8 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mchecks an invitation without issuing media authority, then grants media after a successful join
+[22m[39mGame 01a24d6d-4c91-7505-98ea-2bcab3210fc8 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mNew game created: 468569 subject: Test quizz
+Game 01a24d6d-4eaa-73b1-ad44-cee538f18abc added. Total games: 1
+Game 01a24d6d-4eaa-73b1-ad44-cee538f18abc marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mA user connected: socketId: 2iNq-f_MUhgqyYSMAAAA, clientId: ff4f6aff-4436-4b01-b10c-abd5afbde717
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mA user disconnected : 2iNq-f_MUhgqyYSMAAAA
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mGame 01a24d6d-4eaa-73b1-ad44-cee538f18abc removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/package-runtime-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 5705[2mms[22m[39m
+   [32m✓[39m room and package capability boundaries [2m(6)[22m
+     [33m[2m✓[22m[39m keeps a public locked-room projector and its selected assets without admitting sibling themes[33m 1497[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps owner previews separate and fails closed for missing rooms and managed-client sessions[33m 990[2mms[22m[39m
+     [33m[2m✓[22m[39m prevents render-ticket replay as a package-wide media preview while keeping manager preview intact[33m 1054[2mms[22m[39m
+     [33m[2m✓[22m[39m checks an invitation without issuing media authority, then grants media after a successful join[33m 687[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects short-code spectator lookup over the real socket transport and retains locked UUID display[33m 866[2mms[22m[39m
+     [33m[2m✓[22m[39m sets Secure for both authenticated package preview cookies behind an HTTPS-terminating proxy[33m 591[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-security.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 13683[2mms[22m[39m
+   [32m✓[39m mailbox recovery and one-time authorization [2m(7)[22m
+     [33m[2m✓[22m[39m recovers an email squatted by an unverified registration without exposing or retaining its password[33m 3228[2mms[22m[39m
+     [33m[2m✓[22m[39m returns the same forgot response for absent and disabled accounts without sending mail or enabling them[33m 716[2mms[22m[39m
+     [33m[2m✓[22m[39m invalidates browser, retained connection and managed sessions without deleting client credentials or game assignments[33m 1627[2mms[22m[39m
+     [33m[2m✓[22m[39m lets only one concurrent reset consume an issuance[33m 1525[2mms[22m[39m
+     [33m[2m✓[22m[39m does not replace the password or destroy a newer code when an old reset finishes hashing[33m 1740[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps failed-attempt exhaustion, expiry, purpose binding and replay rejection[33m 529[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls back code consumption and password changes if session revocation cannot commit[33m 1736[2mms[22m[39m
+   [32m✓[39m concurrent account credentials [2m(4)[22m
+     [33m[2m✓[22m[39m retains one account and its original winning credential under simultaneous registration[33m 878[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a password login when its credential changes while scrypt is pending[33m 718[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects verification when the account is disabled while scrypt is pending[33m 759[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/accounts-isolation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 3495[2mms[22m[39m
+   [32m✓[39m Tadazz HTTP tenant separation [2m(5)[22m
+     [33m[2m✓[22m[39m rejects legacy password and unverified account, then verifies both new accounts[33m 3218[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts[2m > [22m[2mallocates distinct codes for real consecutively launched rooms even at the same random index
+[22m[39mNew game created: 000000 subject: Test quizz
+Game 01a24d6d-7aa2-73af-8a3f-9a5a3d4b8edd added. Total games: 1
+Game 01a24d6d-7aa2-73af-8a3f-9a5a3d4b8edd marked as empty. Total empty games: 1
+New game created: 000001 subject: Test quizz
+Game 01a24d6d-7ab9-74a7-829f-510c268c2b3f added. Total games: 2
+Game 01a24d6d-7ab9-74a7-829f-510c268c2b3f marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts[2m > [22m[2mallocates distinct codes for real consecutively launched rooms even at the same random index
+[22m[39mGame 01a24d6d-7aa2-73af-8a3f-9a5a3d4b8edd removed. Total games: 1
+Game 01a24d6d-7ab9-74a7-829f-510c268c2b3f removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/utils/invite-code.security.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-db-startup-locks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1185[2mms[22m[39m
+   [32m✓[39m startup owner snapshots preserve live account database locks [2m(2)[22m
+     [33m[2m✓[22m[39m retains both fresh owner snapshots and guarded recovery before opening the live database[33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a live raw snapshot and observes external revocation immediately in both authenticated APIs[33m 785[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity/activity-stream-security.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 17308[2mms[22m[39m
+   [32m✓[39m live activity authorization and replay across real account sessions [2m(9)[22m
+     [33m[2m✓[22m[39m tails newly persisted events beyond the opening timestamp when no upper bound is supplied[33m 2474[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves an explicit historical upper bound instead of streaming later activity[33m 335[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after logout[33m 2329[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after account-disabled[33m 2289[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after admin-removed[33m 2320[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after scope-changed[33m 2311[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after feature-disabled[33m 2297[2mms[22m[39m
+     [33m[2m✓[22m[39m reconnects at a durable cursor across store restart without replaying another tenant or prior records[33m 2675[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m59 passed[39m[22m[90m (59)[39m
+[2m   Start at [22m 22:15:19
+[2m   Duration [22m 39.14s[2m (tests 44%, import 29%, transform 26%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 25.74s[39m[2m · 26% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

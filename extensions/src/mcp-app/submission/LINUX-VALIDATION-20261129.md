@@ -17,12 +17,12 @@ node /mnt/development/projects/tadazz-hotfix-media-pricing-20261129/node_modules
 
 Source SHA-256 witnesses immediately before the run:
 
-| File | SHA-256 |
-| --- | --- |
+| File                                                 | SHA-256                                                          |
+| ---------------------------------------------------- | ---------------------------------------------------------------- |
 | extensions/src/mcp-app/first-party/oauth-protocol.ts | 577ee9bff1c9183f9757c333208ba0ba0c1b1043c3368c43c85f5708d57e266e |
-| extensions/src/mcp-app/first-party/oauth.ts | 13c32591092973ccc65d00328d172bf0992985cae254ab3a36dc300cb86eb7b9 |
-| packages/socket/src/services/account-auth.ts | 596f99ec871b656dcaa418e634628fad6e060c7a5821c0ca7188f240517078a0 |
-| packages/socket/src/services/account-db.ts | e043e5024086559e54b41e2ff3158ea758ce6f1811c9ec0e6b569776a8467560 |
+| extensions/src/mcp-app/first-party/oauth.ts          | 13c32591092973ccc65d00328d172bf0992985cae254ab3a36dc300cb86eb7b9 |
+| packages/socket/src/services/account-auth.ts         | 596f99ec871b656dcaa418e634628fad6e060c7a5821c0ca7188f240517078a0 |
+| packages/socket/src/services/account-db.ts           | e043e5024086559e54b41e2ff3158ea758ce6f1811c9ec0e6b569776a8467560 |
 
 Two preceding launch attempts failed before test execution because the nested tsx wrapper was absent and then a relative loader path was incorrect. They are not counted as test runs or passes.
 

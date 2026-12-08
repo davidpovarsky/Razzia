@@ -1,4 +1,5 @@
 # Per-saved-game event licence
+
 - Scope: the four commercial single-event capacity plans (20, 50, 100, 250). No change to provider price identifiers, payment history, participant capacity, or non-event/upgrade plan semantics.
 - Server-controlled duration: `TADAZZ_EVENT_LICENCE_DAYS`, default 30 days. A new paid grant expires 30 days after its recorded start. Duration is fixed at grant creation; a customer cannot edit it.
 - Checkout from a selected game binds the verified owned source quiz; an account-level purchase can be assigned permanently to one owned quiz. A copied quiz needs its own licence. Repeated sessions for that same quiz are included; phone usage remains recorded without enforcing a phone-minute quota on these plans.

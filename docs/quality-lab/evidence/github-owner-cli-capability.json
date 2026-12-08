@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-12-07T01:54:18.522464+00:00",
+  "method": "Existing configured gh CLI session, no credentials read or exported",
+  "observations": [
+    {
+      "endpoint": "repos/davidpovarsky/Razzia",
+      "exit": 0,
+      "stdout": "{\"default_branch\":\"main\",\"full_name\":\"davidpovarsky/Razzia\",\"permissions\":{\"admin\":true,\"maintain\":true,\"pull\":true,\"push\":true,\"triage\":true},\"private\":false}\n",
+      "stderr": ""
+    },
+    {
+      "endpoint": "repos/davidpovarsky/Razzia/branches/integration/tadazz-next-20261206",
+      "exit": 0,
+      "stdout": "{\"head\":\"06e71ebee725134e4e7a1df78b48e2ff609a86d0\",\"name\":\"integration/tadazz-next-20261206\",\"protected\":false,\"protection\":{\"enabled\":false,\"required_status_checks\":{\"checks\":[],\"contexts\":[],\"enforcement_level\":\"off\"}}}\n",
+      "stderr": ""
+    },
+    {
+      "endpoint": "repos/davidpovarsky/Razzia/branches/integration/tadazz-next-20261206/protection",
+      "exit": 1,
+      "stdout": "{\"message\":\"Branch not protected\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"404\"}",
+      "stderr": "gh: Branch not protected (HTTP 404)\n"
+    }
+  ],
+  "changeApplied": false
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "quizId": "async-race-quizz-1796606566442",
+  "baseDigest": "f256f6d2eea60179c31841e7e936010817c1794f12da1be6025bd11957c439b5",
+  "questionIds": [
+    "8d560177-8ae0-4f1c-a0fa-148b009d79d4"
+  ],
+  "leaderboard": {
+    "mode": "upstream"
+  },
+  "teams": {
+    "enabled": false,
+    "teams": [],
+    "autoAssign": "roundRobin"
+  },
+  "audio": {
+    "cues": {
+      "start": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "showQuestion": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "answersMusic": {
+        "source": "default",
+        "volume": 0.38,
+        "enabled": true,
+        "loop": true
+      },
+      "answerPressed": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "revealResults": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "leaderboard": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "podium1": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "podium2": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      },
+      "podium3": {
+        "source": "default",
+        "volume": 0.8,
+        "enabled": true,
+        "loop": false
+      }
+    },
+    "soundtrack": {
+      "openingIntro": {
+        "mode": "inherit",
+        "volume": 0.65,
+        "loop": false,
+        "fadeMs": 0,
+        "startOffsetSeconds": 0,
+        "maxDurationMs": 12000
+      },
+      "lobby": {
+        "mode": "inherit",
+        "volume": 0.2,
+        "loop": true,
+        "fadeMs": 650,
+        "startOffsetSeconds": 0
+      },
+      "roundStart": {
+        "mode": "inherit",
+        "volume": 0.46,
+        "loop": true,
+        "fadeMs": 650,
+        "startOffsetSeconds": 0
+      },
+      "question": {
+        "mode": "inherit",
+        "volume": 0.26,
+        "loop": true,
+        "fadeMs": 650,
+        "startOffsetSeconds": 0
+      },
+      "results": {
+        "mode": "inherit",
+        "volume": 0.3,
+        "loop": true,
+        "fadeMs": 400,
+        "startOffsetSeconds": 0
+      },
+      "leaderboard": {
+        "mode": "inherit",
+        "volume": 0.35,
+        "loop": true,
+        "fadeMs": 650,
+        "startOffsetSeconds": 0
+      },
+      "recap": {
+        "mode": "inherit",
+        "volume": 0.3,
+        "loop": true,
+        "fadeMs": 650,
+        "startOffsetSeconds": 0
+      },
+      "finale": {
+        "mode": "inherit",
+        "volume": 0.5,
+        "loop": true,
+        "fadeMs": 650,
+        "startOffsetSeconds": 0
+      }
+    }
+  },
+  "perQuestion": {
+    "8d560177-8ae0-4f1c-a0fa-148b009d79d4": {
+      "answerVisuals": [
+        {
+          "answerIndex": 0,
+          "display": "image",
+          "url": "/media/async-sidecar-22bfa8d2-d936-406c-b083-be6a31fbfa04.png",
+          "alt": "Sidecar Photo"
+        }
+      ]
+    }
+  },
+  "roster": {
+    "phoneInviteOnly": false,
+    "participants": []
+  }
+}

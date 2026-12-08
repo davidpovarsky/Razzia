@@ -77,7 +77,9 @@ describe("authored answer image treatment", () => {
       "silhouette-roundtrip",
     )
     expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true)
+
     if (!compiled.bundleDraft) throw new Error("Expected native bundle")
+
     const questionId = compiled.bundleDraft.extras.questionIds[5]
     expect(
       compiled.bundleDraft.extras.perQuestion[questionId].answerVisuals?.map(
@@ -158,7 +160,9 @@ describe("authored answer image treatment", () => {
   it("preserves silhouettes in authoritative interim and recap result projections", () => {
     const show = tadaShowV1Schema.parse(getPublicDemo("family-mixup")!.show)
     const compiled = authoredShowToNativeBundleDraft(show, "silhouette-results")
+
     if (!compiled.bundleDraft) throw new Error("Expected native bundle")
+
     const { quizz, extras } = compiled.bundleDraft
     const questionIndex = 5
     const questionId = extras.questionIds[questionIndex]

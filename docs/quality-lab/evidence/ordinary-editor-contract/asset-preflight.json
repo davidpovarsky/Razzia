@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "gate": "original-background-preflight",
+  "observedAt": "2026-12-07T01:19:10.177081+00:00",
+  "sourceCommit": "05767166d471227ed00993e3cfde6569fb25a22b",
+  "status": "PASS",
+  "registeredAssets": 1,
+  "platformAssetInventoryComplete": false,
+  "visualParityAccepted": false,
+  "productionAcceptance": false,
+  "coverageLimitation": "Only the listed canonical background bytes are verified. Other artwork, fonts, media, renderer output and deployed responses require their own inventory and acceptance evidence.",
+  "assets": [
+    {
+      "expected": {
+        "path": "extensions/assets/tadazz-question-background.png",
+        "bytes": 1610338,
+        "sha256": "fb3dba4bc8587abf8e10165f02191c649610923f4c6bc8625218065965c3a31c",
+        "gitBlob": "de0b2f73f4af797c4d3a0a6bca5170cd6c4206fc",
+        "consumer": "extensions/src/presentation/tadazz-backdrop.tsx"
+      },
+      "status": "PASS",
+      "observed": {
+        "bytes": 1610338,
+        "sha256": "fb3dba4bc8587abf8e10165f02191c649610923f4c6bc8625218065965c3a31c"
+      },
+      "reason": "canonical_bytes_match"
+    }
+  ]
+}

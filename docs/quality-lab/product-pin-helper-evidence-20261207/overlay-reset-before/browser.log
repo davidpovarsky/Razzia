@@ -1,0 +1,37 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/product-overlay-reset-repro.spec.ts:7:1 › approved geometry contract rejects the remaining Reset to Center authoring path (945ms)
+
+
+  1) [chromium] › tests/product-overlay-reset-repro.spec.ts:7:1 › approved geometry contract rejects the remaining Reset to Center authoring path 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 201
+
+      16 |   const headers = { Authorization: "Bearer " + token }
+      17 |   const created = await request.post("/api/extensions/quizzes", { headers, data: { quizz, extras } })
+    > 18 |   expect(created.status()).toBe(200)
+         |                            ^
+      19 |   const { quizId } = await created.json()
+      20 |   await page.addInitScript((value) => localStorage.setItem("token", value), token)
+      21 |   await page.goto("/manager/quizz/" + quizId)
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-overlay-reset-repro.spec.ts:18:28
+
+    Error Context: test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-overlay-reset-repro/product-overlay-reset-repr-e5fdb-et-to-Center-authoring-path-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/product-overlay-reset-repro.spec.ts:7:1 › approved geometry contract rejects the remaining Reset to Center authoring path 

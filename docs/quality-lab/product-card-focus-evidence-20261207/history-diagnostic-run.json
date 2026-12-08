@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "startedAt": "2026-12-07T01:55:08.656872+00:00",
+  "diagnosticOnly": true,
+  "sourceRestoredBeforeBrowser": true,
+  "originalSourceSha256": "7f72e407a09954091b3918a28d11ae0b63f588b1202190fac0cf2dc5678348bb",
+  "instrumentedSourceSha256": "9ca8bf998ca4ebcc363dfa5467e0cbc871d7e6ea593cee92de6cc9cfae7e45d3",
+  "buildExitCode": 0,
+  "entrySha256": "651b353aec4c17cd824801c5fffb9bfd1707550616504cd7e13ce85d8db4dfad",
+  "browserExitCode": 1,
+  "stats": {
+    "startTime": "2026-12-07T01:55:20.542Z",
+    "duration": 32104.709999999995,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "finishedAt": "2026-12-07T01:55:52.737112+00:00",
+  "restoredSourceSha256": "7f72e407a09954091b3918a28d11ae0b63f588b1202190fac0cf2dc5678348bb"
+}

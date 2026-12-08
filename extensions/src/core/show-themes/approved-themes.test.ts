@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import { canonicalJson, sha256 } from "../show-library/digest"
 import legacy from "./legacy-theme-definition-hashes.json" with { type: "json" }
 import deployed from "./deployed-theme-definition-hashes-20261206.json" with { type: "json" }
+import privacyCorrection from "./family-mixup-privacy-correction-20261206.json" with { type: "json" }
 import { celebrationGames } from "../show-library/celebration-games"
 import { SHOW_THEME_LOCALES, showThemeDefinitionSchema } from "./definition"
 import { ShowThemeRegistry, showThemeRegistry } from "./registry"
@@ -26,7 +27,7 @@ const families = [
 ] as const
 
 describe("approved image-based theme revisions", () => {
-  it("preserves every canonical legacy definition and every existing version pin", () => {
+  it("preserves deployed version pins with the separately audited privacy metadata correction", () => {
     // Captured read-only at 711c64cb, before creating any revised definitions.
     expect(Object.keys(legacy.hashes)).toHaveLength(20)
     const actual = Object.fromEntries(
@@ -39,17 +40,36 @@ describe("approved image-based theme revisions", () => {
         ]),
     )
     // Pin every definition already running in the 6 December production release.
-    // New themes may add identities but may not change existing hashes.
+    // The historical fixture is immutable. The sole privacy metadata correction
+    // is separately pinned and exercised through actual saved-game/preview consumers.
     expect(Object.keys(deployed.hashes)).toHaveLength(25)
     const existing = Object.fromEntries(
       Object.entries(actual).filter(([key]) => key in deployed.hashes),
     )
-    expect(existing).toEqual(deployed.hashes)
-    const additions = Object.keys(actual).filter((key) => !(key in deployed.hashes))
-    expect(additions.sort()).toEqual(
-      celebrationGames.map((game) => game.id + "@1.0.0").sort(),
+    expect(deployed.hashes["family-mixup@1.0.0"]).toBe(
+      privacyCorrection.priorDefinitionSha256,
     )
-    expect(showThemeRegistry.list()).toHaveLength(32 + celebrationGames.length)
+    expect(existing).toEqual({
+      ...deployed.hashes,
+      "family-mixup@1.0.0": privacyCorrection.currentDefinitionSha256,
+    })
+    const additions = Object.keys(actual).filter(
+      (key) => !(key in deployed.hashes),
+    )
+    expect(additions.sort()).toEqual(
+      celebrationGames.map((game) => `${game.id}@1.0.0`).sort(),
+    )
+    expect(showThemeRegistry.list()).toHaveLength(33 + celebrationGames.length)
+    expect(
+      showThemeRegistry
+        .list()
+        .filter((theme) => theme.version !== "1.0.0")
+        .map((theme) => `${theme.id}@${theme.version}`),
+    ).toEqual([
+      "family-mixup@1.1.0",
+      "school-files@1.1.0",
+      ...families.map((id) => `${id}@1.1.0`),
+    ])
     const latest = showThemeRegistry.listLatest()
     expect(latest).toHaveLength(25 + celebrationGames.length)
     expect(new Set(latest.map((theme) => theme.id)).size).toBe(latest.length)
@@ -57,10 +77,18 @@ describe("approved image-based theme revisions", () => {
       latest
         .filter((theme) => theme.version === "1.1.0")
         .map((theme) => theme.id),
-    ).toEqual(["family-mixup", ...families])
+    ).toEqual(["family-mixup", "school-files", ...families])
     expect(showThemeRegistry.get("crystal-future", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("carnival-pop", "1.1.0")).toBeUndefined()
     expect(showThemeRegistry.get("family-mixup", "1.1.0")).toBeDefined()
+    expect(showThemeRegistry.get("school-files", "1.0.0")).toMatchObject({
+      kind: "declarative",
+      rendererId: "tadazz-classic-stage",
+    })
+    expect(showThemeRegistry.get("school-files", "1.1.0")).toMatchObject({
+      kind: "code-backed",
+      rendererId: "tadazz-original-stage",
+    })
   })
 
   it.each(families)(

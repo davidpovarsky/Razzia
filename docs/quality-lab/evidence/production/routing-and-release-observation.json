@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-06T22:30:14.293397Z",
+  "source": "Read-only Docker inspection on verified tadazz-quiz-server through authorized Remote Desktop Commander; prior Windows SSH inspection timed out. No production mutation.",
+  "candidate": {
+    "commit": "c926b82aa6415461307daa4ed15ee3177390e97c",
+    "imageDigest": "sha256:61633f489efa7451b044167c8b3f5cab3d499db4872ee3f85d538dc96718b29d",
+    "configDigest": null
+  },
+  "containerId": "68ccadc72ad435b4b5ca542bdddb10acf07aa59e91042611e2202dacb67db5f0",
+  "startedAt": "2026-12-06T22:12:16.534625248Z",
+  "publicLines": [
+    {
+      "country": "IL",
+      "number": "+972772263533",
+      "path": "shared Yemot/global PIN"
+    },
+    {
+      "country": "UK",
+      "number": "+443306131984",
+      "path": "shared Yemot/global PIN"
+    },
+    {
+      "country": "UK",
+      "number": "+443331124923",
+      "path": "A&A SIP adapter"
+    }
+  ],
+  "routing": {
+    "gatewayGlobalJoin": "1",
+    "fixedActiveGameOrInvitePresent": false,
+    "legacyDialTargetBindingsPresent": true,
+    "privateBindingIdsOmitted": true
+  },
+  "gatewayImage": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+  "sipAdapterImage": "sha256:376d5d9830b90bf1b3e214d635d4e8974551e7b6c8738fc90df02fba91d92a9b",
+  "acceptance": "CONFIGURATION_OBSERVED_ONLY; no real PSTN call, recording or payment attempted",
+  "publicCatalog": {
+    "observedAt": "2026-12-06T22:21:15.067632Z",
+    "url": "https://tadazz.com/api/billing/catalog",
+    "httpStatus": 200,
+    "sha256": "cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7"
+  }
+}

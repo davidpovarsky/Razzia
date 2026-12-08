@@ -32,6 +32,7 @@ const injections: StorageInjections = {
   getPath: (file = "") => path.join(directory, file),
   getQuizzById: (id) => {
     if (!base.has(id)) throw new Error("errors:quizz.notFound")
+
     return structuredClone(base.get(id)!)
   },
   saveQuizz: (data) => {
@@ -42,16 +43,19 @@ const injections: StorageInjections = {
       path.join(directory, "quizz", `${id}.json`),
       JSON.stringify(value),
     )
+
     return { id }
   },
   updateQuizz: (id, data) => {
     if (!base.has(id)) throw new Error("errors:quizz.notFound")
+
     const value = { id, ...(data as Record<string, unknown>) }
     base.set(id, value)
     fs.writeFileSync(
       path.join(directory, "quizz", `${id}.json`),
       JSON.stringify(value),
     )
+
     return { id }
   },
   deleteQuizz: (id) => {
@@ -98,6 +102,7 @@ async function create() {
     error?: string
   }
   expect(response.status, result.error).toBe(201)
+
   return { result, extras }
 }
 

@@ -6,9 +6,11 @@ import { stageOwnsQuestionImage } from "./question-media-owner"
 const cards = tadaShowV1Schema.parse(getPublicDemo("family-mixup")!.show).cards
 function question(key: string) {
   const card = cards.find((item) => item.key === key)
+
   if (!card || (card.kind !== "quiz" && card.kind !== "survey")) {
     throw new Error("Expected authored question")
   }
+
   return card
 }
 

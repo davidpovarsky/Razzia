@@ -18,6 +18,16 @@ import {
 } from "@razzia/e2e/utils/extension-manager"
 import { joinGame } from "@razzia/e2e/utils/player"
 import type { Page } from "@playwright/test"
+import {
+  openSceneAdvancedOptions,
+  saveStudioQuiz,
+} from "../utils/studio-navigation"
+import {
+  enhancedBundleSchema,
+  preflightShowImport,
+  quizExtrasV2Schema,
+  type CinematicOverlayAnimation,
+} from "@razzia/extensions/core"
 const SCREENSHOT_DIR = join(
   import.meta.dirname,
   "../test-results/screenshots/cinematic-video-overlays",
@@ -32,10 +42,7 @@ const saveScreenshot = async (page: Page, filename: string) => {
   })
 }
 
-async function openStudioPanel(
-  page: Page,
-  id: "edit" | "preview" | "timeline",
-) {
+async function openStudioPanel(page: Page, id: "edit" | "timeline") {
   const openDrawer = page.locator("[data-editor-drawer-close]:visible")
   const drawerCount = await openDrawer.count()
   expect(drawerCount).toBeLessThanOrEqual(1)
@@ -45,9 +52,13 @@ async function openStudioPanel(
   }
 
   const panel = page.getByTestId(`editor-panel-${id}`)
+  const toggle = page.getByTestId(`editor-panel-toggle-${id}`)
+  await expect
+    .poll(async () => (await panel.isVisible()) || (await toggle.isVisible()))
+    .toBe(true)
 
   if (!(await panel.isVisible())) {
-    await page.getByTestId(`editor-panel-toggle-${id}`).click()
+    await toggle.click()
   }
 
   await expect(panel).toBeVisible()
@@ -731,7 +742,7 @@ const assertZeroStageScroll = async (page: Page, label: string) => {
 test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", () => {
   test("1. Security, Self-Hosted WASM, Shared Lottie Catalog, Reference-Safe Delete, Native Editor UX & Format Roundtrips (.tada.json, .xlsx, .bundle.json)", async ({
     page,
-  }) => {
+  }, testInfo) => {
     const SOCKET_ORIGIN = "http://127.0.0.1:3011"
     await loginManager(page)
     const token = await page.evaluate(() => localStorage.getItem("token"))
@@ -1091,11 +1102,7 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
       height: 900,
     })
     await page.goto(`/manager/quizz/${createdShow.quizId}`)
-    await expect(
-      page.locator(
-        '[data-testid="studio-card-type-bar"][data-embedded="false"]',
-      ),
-    ).toBeVisible({
+    await expect(page.getByTestId("editor-workspace-canvas")).toBeVisible({
       timeout: 15_000,
     })
 
@@ -1115,6 +1122,7 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     const overlaySection = page.locator(
       '[data-testid="studio-overlay-animations-section"]',
     )
+    await openSceneAdvancedOptions(page, overlaySection)
     await expect(overlaySection).toBeVisible({
       timeout: 10_000,
     })
@@ -1152,18 +1160,38 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
       .locator(`[data-testid="studio-overlay-duration-${thirdRowId}"]`)
       .fill("2")
 
-    // Use the controlled layer preview before changing aspect ratio or scrubbing.
-    const previewPanel = await openStudioPanel(page, "preview")
-    await previewPanel.getByTestId("scene-preview-mode-layers").click()
-    await page.locator('[data-testid="studio-preview-aspect-4-3"]').click()
-    await expect(
-      page.locator('[data-testid="studio-scene-preview-stage"]'),
-    ).toHaveAttribute("data-preview-aspect", "4:3")
-    await saveScreenshot(page, "01_editor_opening_preview_4_3.png")
-    await page.locator('[data-testid="studio-preview-aspect-16-9"]').click()
-    await expect(
-      page.locator('[data-testid="studio-scene-preview-stage"]'),
-    ).toHaveAttribute("data-preview-aspect", "16:9")
+    // Owner 1221110857236226 item 4 removes authoring aspect switches.
+    // The original controlled layer preview must fit its responsive canvas.
+    const previewControls = page.getByTestId("studio-scene-preview-controls")
+    await openSceneAdvancedOptions(page, previewControls)
+    await previewControls.getByTestId("scene-preview-mode-layers").click()
+    await expect(page.getByTestId("studio-preview-aspect-4-3")).toHaveCount(0)
+    await expect(page.getByTestId("studio-preview-aspect-16-9")).toHaveCount(0)
+    const openingStage = page.getByTestId("studio-scene-preview-stage")
+
+    for (const viewport of [
+      { width: 1280, height: 900 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await expect(openingStage).toBeVisible()
+      await expect(openingStage).toHaveAttribute("data-preview-aspect", "16:9")
+      const bounds = await openingStage.boundingBox()
+      expect(bounds).not.toBeNull()
+      expect(bounds!.x).toBeGreaterThanOrEqual(-1)
+      expect(bounds!.y).toBeGreaterThanOrEqual(-1)
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width + 1)
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(
+        viewport.height + 1,
+      )
+
+      if (viewport.width === 1280) {
+        await saveScreenshot(
+          page,
+          "01_editor_opening_preview_responsive_1280.png",
+        )
+      }
+    }
 
     // Test scrubbing the timeline slider and verifying active overlay state in the stage preview!
     const scrubSlider = page.locator(
@@ -1173,20 +1201,28 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     await scrubSlider.fill("1500")
     await scrubSlider.dispatchEvent("change")
     await expect(
-      page.locator('[data-testid="cinematic-overlay-ov-editor-b"]'),
+      page
+        .getByTestId("scene-preview-opening")
+        .locator('[data-testid="cinematic-overlay-ov-editor-b"]'),
     ).toHaveAttribute("data-overlay-phase", "playing")
     await expect(
-      page.locator('[data-testid="cinematic-overlay-ov-editor-a"]'),
+      page
+        .getByTestId("scene-preview-opening")
+        .locator('[data-testid="cinematic-overlay-ov-editor-a"]'),
     ).toHaveAttribute("data-overlay-phase", "beforeStart")
 
     // At t = 3000ms: both ov-editor-a and ov-editor-b are 'playing'
     await scrubSlider.fill("3000")
     await scrubSlider.dispatchEvent("change")
     await expect(
-      page.locator('[data-testid="cinematic-overlay-ov-editor-a"]'),
+      page
+        .getByTestId("scene-preview-opening")
+        .locator('[data-testid="cinematic-overlay-ov-editor-a"]'),
     ).toHaveAttribute("data-overlay-phase", "playing")
     await expect(
-      page.locator('[data-testid="cinematic-overlay-ov-editor-b"]'),
+      page
+        .getByTestId("scene-preview-opening")
+        .locator('[data-testid="cinematic-overlay-ov-editor-b"]'),
     ).toHaveAttribute("data-overlay-phase", "playing")
     await saveScreenshot(page, "02_editor_scrub_3000ms_multi_overlays.png")
 
@@ -1194,17 +1230,21 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     await scrubSlider.fill("5800")
     await scrubSlider.dispatchEvent("change")
     await expect(
-      page.locator('[data-testid="cinematic-overlay-ov-editor-a"]'),
+      page
+        .getByTestId("scene-preview-opening")
+        .locator('[data-testid="cinematic-overlay-ov-editor-a"]'),
     ).toHaveAttribute("data-overlay-phase", "afterWindow")
 
     // At t = 6500ms: ov-editor-a is 'afterWindow', ov-editor-b is 'playing', and 3rd overlay is 'playing'!
     await scrubSlider.fill("6500")
     await scrubSlider.dispatchEvent("change")
     await expect(
-      page.locator(`[data-testid="cinematic-overlay-${thirdRowId}"]`),
+      page
+        .getByTestId("scene-preview-opening")
+        .locator(`[data-testid="cinematic-overlay-${thirdRowId}"]`),
     ).toHaveAttribute("data-overlay-phase", "playing")
 
-    // Return to the editable inspector; the preview drawer makes the canvas inert.
+    // The preview controls and layer authoring share the retained Edit inspector.
     await openStudioPanel(page, "edit")
     // Test Duplicate & Remove layer (Remove detaches from scene without deleting file from library)
     await page
@@ -1231,69 +1271,361 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     )
     expect(verifyAssetCApiRes.status()).toBe(200)
 
-    // 1G. Enhanced Bundle Export & Re-Import Roundtrip: preserves all overlayAnimations and mediaEndFallbackMs
+    // 1G. The third layer stays authored. Duplicate/remove detaches only the
+    // fourth ID, so every format must retain the complete three-layer state.
+    expect(
+      new Set(["ov-editor-a", "ov-editor-b", thirdRowId, fourthRowId]).size,
+    ).toBe(4)
+    const expectedOpeningOverlays: CinematicOverlayAnimation[] = [
+      {
+        id: "ov-editor-a",
+        label: "Emblem Complex",
+        enabled: true,
+        assetUrl: assetA.url,
+        position: { x: 0.5, y: 0.25 },
+        anchor: "center",
+        widthPct: 30,
+        rotationDeg: 0,
+        opacity: 1,
+        fit: "contain",
+        layer: "aboveTitle",
+        order: 0,
+        timeBase: "video",
+        startMs: 2500,
+        durationMs: 3000,
+        speed: 1,
+        loop: false,
+        finish: "holdLastFrame",
+      },
+      {
+        id: "ov-editor-b",
+        label: "Particles Loop",
+        enabled: true,
+        assetUrl: assetB.url,
+        position: { x: 0.5, y: 0.5 },
+        anchor: "center",
+        widthPct: 45,
+        rotationDeg: 0,
+        opacity: 0.9,
+        fit: "contain",
+        layer: "behindTitle",
+        order: 1,
+        timeBase: "video",
+        startMs: 0,
+        durationMs: 8000,
+        speed: 1,
+        loop: true,
+        finish: "hide",
+      },
+      {
+        id: thirdRowId,
+        label: assetC.name.replace(/\.(json|lottie)$/iu, ""),
+        enabled: true,
+        assetUrl: assetC.url,
+        position: { x: 0.5, y: 0.5 },
+        anchor: "center",
+        widthPct: 28,
+        rotationDeg: 0,
+        opacity: 1,
+        fit: "contain",
+        layer: "aboveTitle",
+        order: 2,
+        timeBase: "video",
+        startMs: 6000,
+        durationMs: 2000,
+        speed: 1,
+        loop: false,
+        finish: "hide",
+      },
+    ]
+    const expectedClosingOverlays: CinematicOverlayAnimation[] = [
+      {
+        id: "ov-closing-shared",
+        label: "Shared Finale Emblem",
+        enabled: true,
+        assetUrl: assetA.url,
+        position: { x: 0.5, y: 0.4 },
+        anchor: "center",
+        widthPct: 35,
+        rotationDeg: 0,
+        opacity: 1,
+        fit: "contain",
+        layer: "aboveTitle",
+        order: 0,
+        timeBase: "scene",
+        startMs: 0,
+        durationMs: 6000,
+        speed: 1,
+        loop: true,
+        finish: "hide",
+      },
+    ]
+    const assertCinematicExtras = (payload: unknown, format: string) => {
+      const extras = quizExtrasV2Schema.parse(payload)
+      expect(
+        extras.timeline.map((item) => item.kind),
+        format,
+      ).toEqual(["opening", "question", "answerRecap", "closing"])
+      const [opening, question, recap, closing] = extras.timeline
+
+      if (
+        opening.kind !== "opening" ||
+        question.kind !== "question" ||
+        recap.kind !== "answerRecap" ||
+        closing.kind !== "closing"
+      ) {
+        throw new Error(`Unexpected cinematic timeline in ${format}`)
+      }
+
+      expect(extras.questionIds, format).toEqual([question.questionId])
+      expect(Object.keys(extras.scenes), format).toHaveLength(3)
+      const openingScene = extras.scenes[opening.sceneId]
+      const closingScene = extras.scenes[closing.sceneId]
+
+      if (openingScene.kind !== "opening" || closingScene.kind !== "closing") {
+        throw new Error(`Unexpected cinematic scene kinds in ${format}`)
+      }
+
+      expect(openingScene, format).toMatchObject({
+        id: opening.sceneId,
+        kind: "opening",
+        title: "Grand Opening Act",
+        subtitle: "Timed Multi-Lottie Stage",
+        mediaUrl: videoAsset.url,
+        mediaType: "video",
+        stageLayout: "cinema",
+        mediaFit: "cover",
+        logoPosition: "top",
+        textOverlay: true,
+        endBehavior: "holdFrame",
+        durationMs: 8000,
+        advance: "onMediaEnd",
+        mediaEndFallbackMs: 25000,
+      })
+      expect(openingScene.overlayAnimations, format).toEqual(
+        expectedOpeningOverlays,
+      )
+      expect(closingScene, format).toMatchObject({
+        id: closing.sceneId,
+        kind: "closing",
+        title: "Grand Finale",
+        durationMs: 6000,
+        advance: "manual",
+      })
+      expect(closingScene.overlayAnimations, format).toEqual(
+        expectedClosingOverlays,
+      )
+      expect(extras.scenes[recap.sceneId], format).toMatchObject({
+        id: recap.sceneId,
+        kind: "answerRecap",
+        title: "Editor Answer Recap",
+        subtitle: "Cinema question highlights",
+        startQuestionId: question.questionId,
+        mode: "correctAnswer",
+        maxItemsPerPage: 4,
+        showCounts: true,
+        showPercentages: true,
+        durationMs: 6000,
+        advance: "manual",
+      })
+    }
+    const assertCinematicQuizz = (payload: unknown, format: string) => {
+      expect(payload, format).toMatchObject({
+        subject: "Editor Multi-Lottie Authoring Show",
+        gameMode: "quiz",
+        questions: [
+          {
+            type: "single",
+            playMode: "quiz",
+            question: "Editor Test Q1: Ready for cinema?",
+            answers: ["Yes", "Absolutely"],
+            solutions: [0],
+            cooldown: 4,
+            time: 30,
+          },
+        ],
+      })
+    }
+
+    // Explicit native Save is the durability barrier after removing the fourth
+    // layer; the earlier autosave of three layers is not evidence of that action.
+    await saveStudioQuiz(page, createdShow.quizId)
+    const savedResponse = await page.request.get(
+      `${SOCKET_ORIGIN}/api/extensions/quizzes/${createdShow.quizId}`,
+      { headers: authHeaders },
+    )
+    expect(savedResponse.status()).toBe(200)
+    const saved = (await savedResponse.json()) as {
+      quizId: string
+      exists: boolean
+      extras: unknown
+    }
+    expect(saved.quizId).toBe(createdShow.quizId)
+    expect(saved.exists).toBe(true)
+    assertCinematicExtras(saved.extras, "native save")
     const exportBundleRes = await page.request.get(
       `${SOCKET_ORIGIN}/api/extensions/export/${createdShow.quizId}`,
-      {
-        headers: authHeaders,
-      },
+      { headers: authHeaders },
     )
     expect(exportBundleRes.status()).toBe(200)
-    const bundlePayload = (await exportBundleRes.json()) as {
-      bundleVersion: number
-      quizz: unknown
-      extras: {
-        scenes: Record<
-          string,
-          {
-            overlayAnimations?: unknown[]
-            mediaEndFallbackMs?: number
-          }
-        >
-      }
-    }
-    expect(bundlePayload.bundleVersion).toBe(1)
-    expect(
-      bundlePayload.extras.scenes[openSceneId].overlayAnimations,
-    ).toHaveLength(2)
-    expect(bundlePayload.extras.scenes[openSceneId].mediaEndFallbackMs).toBe(
-      25000,
+    const bundlePayload = enhancedBundleSchema.parse(
+      await exportBundleRes.json(),
     )
-    const reimportRes = await page.request.post(
-      `${SOCKET_ORIGIN}/api/extensions/import`,
-      {
-        headers: authHeaders,
-        data: bundlePayload,
+    assertCinematicQuizz(bundlePayload.quizz, "bundle API export")
+    assertCinematicExtras(bundlePayload.extras, "bundle API export")
+
+    await page.getByTestId("editor-exit-btn").click()
+    await expect(page).toHaveURL(new URL("/manager/config", page.url()).href)
+    const importedQuizIds = new Set([createdShow.quizId])
+    const formats = {
+      bundle: {
+        control: "export-enhanced",
+        suffix: ".bundle.json",
+        kind: "enhanced-bundle",
+        mime: "application/json",
       },
-    )
-    expect(reimportRes.status()).toBe(201)
-    const reimported = (await reimportRes.json()) as {
-      quizId: string
-    }
-    const verifyReimportedRes = await page.request.get(
-      `${SOCKET_ORIGIN}/api/extensions/quizzes/${reimported.quizId}`,
-      {
-        headers: authHeaders,
+      authored: {
+        control: "export-tada-json",
+        suffix: ".tada.json",
+        kind: "tada-json",
+        mime: "application/json",
       },
-    )
-    expect(verifyReimportedRes.status()).toBe(200)
-    const reimportedData = (await verifyReimportedRes.json()) as {
-      extras: {
-        scenes: Record<
-          string,
-          {
-            overlayAnimations?: unknown[]
-            mediaEndFallbackMs?: number
-          }
-        >
+      workbook: {
+        control: "export-xlsx",
+        suffix: ".xlsx",
+        kind: "tada-xlsx",
+        mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      },
+    } as const
+    const verifyFormat = async (
+      format: (typeof formats)[keyof typeof formats],
+    ) => {
+      // This original P0 lane builds the native configuration surface. Its
+      // exact-game controls share useShowFileActions with branded My Games.
+      await page.goto("/manager/config")
+      await page.getByRole("button", { name: "Quizz", exact: true }).click()
+      const exportButton = page.getByTestId(
+        `${format.control}-${createdShow.quizId}`,
+      )
+      await expect(exportButton).toHaveCount(1)
+      await expect(exportButton).toBeVisible()
+      const [download] = await Promise.all([
+        page.waitForEvent("download"),
+        exportButton.click(),
+      ])
+      expect(download.suggestedFilename()).toBe(
+        `Editor Multi-Lottie Authoring Show${format.suffix}`,
+      )
+      const filePath = testInfo.outputPath(
+        `cinematic-roundtrip${format.suffix}`,
+      )
+      await download.saveAs(filePath)
+      expect(await download.failure()).toBeNull()
+      const bytes = fs.readFileSync(filePath)
+      expect(bytes.length).toBeGreaterThan(0)
+      const preflight = preflightShowImport(
+        new Uint8Array(bytes),
+        download.suggestedFilename(),
+      )
+      expect(preflight.format).toBe(format.kind)
+      expect(preflight.ok).toBe(true)
+      expect(
+        preflight.issues.filter((issue) => issue.severity === "error"),
+      ).toEqual([])
+
+      if (!preflight.normalizedBundleDraft) {
+        throw new Error(`Missing native bundle from ${format.suffix}`)
       }
+
+      assertCinematicQuizz(
+        preflight.normalizedBundleDraft.quizz,
+        `${format.suffix} downloaded bytes`,
+      )
+      assertCinematicExtras(
+        preflight.normalizedBundleDraft.extras,
+        `${format.suffix} downloaded bytes`,
+      )
+
+      await page.getByTestId("import-file-input").setInputFiles({
+        name: download.suggestedFilename(),
+        mimeType: format.mime,
+        buffer: bytes,
+      })
+      await expect(page.getByTestId("show-import-dialog")).toBeVisible()
+      await expect(page.getByTestId("show-import-commit")).toBeEnabled()
+      const [importResponse] = await Promise.all([
+        page.waitForResponse(
+          (response) =>
+            response.request().method() === "POST" &&
+            new URL(response.url()).pathname === "/api/extensions/import",
+        ),
+        page.getByTestId("show-import-commit").click(),
+      ])
+      expect(importResponse.status()).toBe(201)
+      const imported = (await importResponse.json()) as { quizId: string }
+      expect(imported.quizId).toMatch(/^[A-Za-z0-9_-]+$/u)
+      expect(importedQuizIds.has(imported.quizId)).toBe(false)
+      importedQuizIds.add(imported.quizId)
+      await expect(page).toHaveURL(
+        new URL(`/manager/quizz/${imported.quizId}`, page.url()).href,
+      )
+      // A new document must reconstruct this imported show before its own
+      // native Save. API readback alone does not establish editor durability.
+      await page.reload()
+      await expect(page.getByTestId("editor-workspace-canvas")).toBeVisible()
+      await expect(page.locator("#game-title")).toHaveValue(
+        "Editor Multi-Lottie Authoring Show",
+      )
+      const importedTimeline = await openStudioPanel(page, "timeline")
+      await Promise.all(
+        ["Grand Opening Act", "Editor Answer Recap", "Grand Finale"].map(
+          (title) =>
+            expect(
+              importedTimeline.getByTestId("editor-scene-card").filter({
+                has: page.getByRole("button", { name: title, exact: true }),
+              }),
+            ).toHaveCount(1),
+        ),
+      )
+      await saveStudioQuiz(page, imported.quizId)
+      const readback = await page.request.get(
+        `${SOCKET_ORIGIN}/api/extensions/quizzes/${imported.quizId}`,
+        { headers: authHeaders },
+      )
+      expect(readback.status()).toBe(200)
+      const persisted = (await readback.json()) as {
+        quizId: string
+        exists: boolean
+        extras: unknown
+      }
+      expect(persisted.quizId).toBe(imported.quizId)
+      expect(persisted.exists).toBe(true)
+      assertCinematicExtras(
+        persisted.extras,
+        `${format.suffix} imported database`,
+      )
+      const importedExport = await page.request.get(
+        `${SOCKET_ORIGIN}/api/extensions/export/${imported.quizId}`,
+        { headers: authHeaders },
+      )
+      expect(importedExport.status()).toBe(200)
+      const importedBundle = enhancedBundleSchema.parse(
+        await importedExport.json(),
+      )
+      assertCinematicQuizz(
+        importedBundle.quizz,
+        `${format.suffix} imported base`,
+      )
+      assertCinematicExtras(importedBundle.extras, `${format.suffix} re-export`)
     }
-    expect(
-      reimportedData.extras.scenes[openSceneId].overlayAnimations,
-    ).toHaveLength(2)
-    expect(reimportedData.extras.scenes[openSceneId].mediaEndFallbackMs).toBe(
-      25000,
-    )
+    // Each format owns this same page, so its full journey is sequential.
+    await verifyFormat(formats.bundle)
+    await verifyFormat(formats.authored)
+    await verifyFormat(formats.workbook)
+    expect(importedQuizIds.size).toBe(4)
+
+    // Reopen the original game for the unchanged native recap editor assertions.
+    await page.goto(`/manager/quizz/${createdShow.quizId}`)
 
     // 1H. Actual authored recap items use the live director and native V4
     // cards in the editor, including the saved title and subtitle.
@@ -1307,7 +1639,9 @@ test.describe("Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7)", 
     await expect(recapCard).toHaveCount(1)
     await recapCard.getByTestId("editor-scene-select").click()
     const recapEdit = await openStudioPanel(page, "edit")
-    await expect(recapEdit.getByTestId("answer-recap-settings")).toBeVisible()
+    const recapSettings = recapEdit.getByTestId("answer-recap-settings")
+    await openSceneAdvancedOptions(page, recapSettings)
+    await expect(recapSettings).toBeVisible()
     const editorPreview = page.getByTestId("studio-scene-preview-stage")
     const nativePreview = editorPreview.locator(
       '[data-editor-preview-renderer="application-native"]',

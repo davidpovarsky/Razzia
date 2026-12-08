@@ -9,7 +9,9 @@ it("exposes only configured shared phone lines matching the requested region", (
   const shared = JSON.stringify({ il: "+972795550000", uk: "+442079460000" })
   expect(resolveSharedDialNumber(shared, "auto")).toBe("+972795550000")
   expect(resolveSharedDialNumber(shared, "uk")).toBe("+442079460000")
-  expect(resolveSharedDialNumber('{"uk":"+972795550000"}', "uk")).toBeUndefined()
+  expect(
+    resolveSharedDialNumber('{"uk":"+972795550000"}', "uk"),
+  ).toBeUndefined()
   expect(resolveSharedDialNumber("malformed", "auto")).toBeUndefined()
   expect(resolveSharedDialNumber(undefined, "auto")).toBeUndefined()
 })

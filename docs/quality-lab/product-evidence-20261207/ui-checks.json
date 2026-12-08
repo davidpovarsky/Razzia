@@ -1,0 +1,17 @@
+[
+  {
+    "name": "design",
+    "exit": 0,
+    "tail": "{\n  \"status\": \"PASS\",\n  \"checked\": [\n    \"extensions/src/platform-ui/alert-dialog.tsx\",\n    \"extensions/src/platform-ui/button.tsx\",\n    \"extensions/src/platform-ui/catalog/catalog.tsx\",\n    \"extensions/src/platform-ui/catalog/foundations.tsx\",\n    \"extensions/src/platform-ui/catalog/i18n.ts\",\n    \"extensions/src/platform-ui/catalog/interaction-stories.tsx\",\n    \"extensions/src/platform-ui/catalog/layouts.tsx\",\n    \"extensions/src/platform-ui/catalog/main.tsx\",\n    \"extensions/src/platform-ui/catalog/registry.ts\",\n    \"extensions/src/platform-ui/catalog/stories.tsx\",\n    \"extensions/src/platform-ui/catalog/story.tsx\",\n    \"extensions/src/platform-ui/catalog/styles.ts\",\n    \"extensions/src/platform-ui/dialog.tsx\",\n    \"extensions/src/platform-ui/fields.tsx\",\n    \"extensions/src/platform-ui/host-controls.tsx\",\n    \"extensions/src/platform-ui/index.ts\",\n    \"extensions/src/platform-ui/menus.tsx\",\n    \"extensions/src/platform-ui/portal.tsx\",\n    \"extensions/src/platform-ui/presentation-control-labels.ts\",\n    \"extensions/src/platform-ui/presentation-controls.tsx\",\n    \"extensions/src/platform-ui/roster-controls.tsx\",\n    \"extensions/src/platform-ui/scope.tsx\",\n    \"extensions/src/platform-ui/shadow-focus.ts\",\n    \"extensions/src/platform-ui/styles.ts\",\n    \"extensions/src/platform-ui/surfaces.tsx\",\n    \"extensions/src/platform-ui/tokens.ts\",\n    \"extensions/src/site/web/shared/ReferenceCanvas.tsx\",\n    \"extensions/src/site/themes/platform.ts\"\n  ],\n  \"exceptions\": [\n    \"tokens.ts is the source of primitive values\",\n    \"immutable source artwork, legacy/site reference CSS, frozen editor/upstream, show-theme/cinematic runtime remain outside this incremental rule\"\n  ]\n}\n"
+  },
+  {
+    "name": "tokens",
+    "exit": 0,
+    "tail": "Token registry 1.0.0: PASS\n"
+  },
+  {
+    "name": "catalog",
+    "exit": 0,
+    "tail": "{\n  \"status\": \"PASS\",\n  \"applicationSourcesChecked\": 1351,\n  \"stories\": [\n    \"buttons\",\n    \"fields\",\n    \"surfaces\",\n    \"navigation\",\n    \"menus\",\n    \"dialogs\",\n    \"alerts\",\n    \"tables\",\n    \"scopes\"\n  ],\n  \"productionExports\": [\n    \"Button\",\n    \"IconButton\",\n    \"Input\",\n    \"SearchInput\",\n    \"Textarea\",\n    \"Select\",\n    \"Switch\",\n    \"Card\",\n    \"Badge\",\n    \"Toast\",\n    \"StatusState\",\n    \"EmptyState\",\n    \"LoadingState\",\n    \"ErrorState\",\n    \"Tabs\",\n    \"Toolbar\",\n    \"ToolbarGroup\",\n    \"HostDisplayControls\",\n    \"HostControlBar\",\n    \"HostAudioControls\",\n    \"Menu\",\n    \"MenuItem\",\n    \"SubMenu\",\n    \"MenuLabel\",\n    \"MenuSeparator\",\n    \"Popover\",\n    \"Tooltip\",\n    \"Dialog\",\n    \"AlertDialog\",\n    \"Table\",\n    \"TableHead\",\n    \"TableBody\",\n    \"TableRow\",\n    \"TableHeader\",\n    \"TableCell\",\n    \"PlatformScope\",\n    \"PlatformThemeProvider\",\n    \"DialogPortal\",\n    \"AlertPortal\",\n    \"MenuPortal\",\n    \"PopoverPortal\",\n    \"TooltipPortal\"\n  ],\n  \"scope\": \"internal localhost catalog; no public application import or transport\"\n}\n"
+  }
+]

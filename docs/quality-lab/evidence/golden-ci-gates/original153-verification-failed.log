@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/ci-e2e-routing.py", line 204, in <module>
+    main()
+  File "/mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/ci-e2e-routing.py", line 196, in main
+    print(json.dumps(verify_list(lane, args.list_file.read_text(encoding="utf-8")), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/ci-e2e-routing.py", line 88, in verify_list
+    require_exact_identities(rows, expected_identities(lane))
+  File "/mnt/development/projects/tadazz-tql-infrastructure-20261207/scripts/qa/ci-e2e-routing.py", line 71, in require_exact_identities
+    assert Counter(actual) == Counter(expected), {
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'missing': [], 'extra': [('chromium', 'managed-client-native-preview.spec.ts', 'assigned client rehearses a built-in native game with private audio, then pauses and reconnects its live room'), ('chromium', 'managed-client-preview.spec.ts', 'assigned client rehearses the canonical installed game with native private media, then opens its real room')]}

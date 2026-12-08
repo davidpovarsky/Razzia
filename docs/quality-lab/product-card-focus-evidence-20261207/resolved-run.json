@@ -1,0 +1,155 @@
+{
+  "startedAt": "2026-12-07T02:00:06.255789+00:00",
+  "sourceCommitBefore": "18c22fabb7790eaf3ec5ef828eaadff3bfa0ed0a",
+  "status": "FINISHED",
+  "steps": [
+    {
+      "label": "resolved-format",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:06.260676+00:00",
+      "finishedAt": "2026-12-07T02:00:07.229366+00:00"
+    },
+    {
+      "label": "resolved-unit",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts",
+        "packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts",
+        "--maxWorkers",
+        "1"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:07.229786+00:00",
+      "finishedAt": "2026-12-07T02:00:10.808129+00:00"
+    },
+    {
+      "label": "resolved-lint",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "--deny-warnings",
+        "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:10.808703+00:00",
+      "finishedAt": "2026-12-07T02:00:12.782885+00:00"
+    },
+    {
+      "label": "resolved-web-app-types",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "packages/web/tsconfig.app.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:12.783708+00:00",
+      "finishedAt": "2026-12-07T02:00:24.608960+00:00"
+    },
+    {
+      "label": "resolved-diff",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "packages/web/src/features/quizz/components/studio/studio-snapshot.ts",
+        "packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:24.609818+00:00",
+      "finishedAt": "2026-12-07T02:00:24.626336+00:00"
+    },
+    {
+      "label": "resolved-source-commit",
+      "command": [
+        "git",
+        "commit",
+        "-m",
+        "fix(editor): ignore property order in undo history"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:24.700372+00:00",
+      "finishedAt": "2026-12-07T02:00:24.865597+00:00"
+    },
+    {
+      "label": "resolved-asset-preflight",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-card-focus-evidence-20261207/resolved-asset-preflight.json"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:24.871169+00:00",
+      "finishedAt": "2026-12-07T02:00:24.986337+00:00"
+    },
+    {
+      "label": "resolved-build",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/web",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:24.987347+00:00",
+      "finishedAt": "2026-12-07T02:00:32.900613+00:00"
+    },
+    {
+      "label": "resolved-browser",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "-c",
+        "playwright.product-card-focus-acceptance.config.ts"
+      ],
+      "cwd": "/mnt/development/projects/tadazz-tql-product-20261207/packages/e2e",
+      "exitCode": 0,
+      "startedAt": "2026-12-07T02:00:32.903265+00:00",
+      "finishedAt": "2026-12-07T02:01:07.742835+00:00"
+    }
+  ],
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "caseTimeoutMs": 90000,
+  "focusTimeoutMs": 20000,
+  "workers": 1,
+  "gameSpeed": 1,
+  "sourceCommit": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+  "entrySha256": "f6a97982061ea158b25eef5c24c52b985a555db3d5fecb9aa03d5c5730a7e921",
+  "runtimeBuildCommit": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+  "browserExitCode": 0,
+  "stats": {
+    "startTime": "2026-12-07T02:00:33.986Z",
+    "duration": 33703.621,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finishedAt": "2026-12-07T02:01:07.744172+00:00",
+  "sourceCommitAfter": "28e87f6b319c8b64cacb1a802f7373b104abcf89",
+  "trackedDiffAfter": []
+}

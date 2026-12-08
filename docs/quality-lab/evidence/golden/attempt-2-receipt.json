@@ -1,0 +1,18 @@
+{
+  "commit": "244bfd0571313480988d5c8cd03d1d1870784be1",
+  "start": "2026-12-06T22:32:12.878182+00:00",
+  "finish": "2026-12-06T22:32:24.797042+00:00",
+  "exitCode": 1,
+  "command": [
+    "node",
+    "../../extensions/node_modules/@playwright/test/cli.js",
+    "test",
+    "-c",
+    "playwright.tql.config.ts",
+    "--project=chromium",
+    "--output=/mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/golden/attempt-2-artifacts"
+  ],
+  "evidenceType": "REAL_BROWSER",
+  "browserPath": "/mnt/development/tooling/tadazz/ms-playwright",
+  "logSha256": "36eb495ff83ddf6aeb68ef81851df446aacb33d674a4a5579b2fa5f0b451c31f"
+}

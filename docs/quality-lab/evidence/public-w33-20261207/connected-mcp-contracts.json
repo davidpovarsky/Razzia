@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "authenticated connected MCP contract observations",
+  "observedWindow": "2026-12-07T11:00:36Z through 2026-12-07T11:09:34Z",
+  "individualRequestTimestampsInstrumented": false,
+  "connectorResponses": 17,
+  "distinctTools": 8,
+  "ownedPrivateDraftsCreated": 1,
+  "initialCards": 2,
+  "initialRevision": 1,
+  "editedRevision": 2,
+  "restoredRevision": 3,
+  "exactDuplicateCreateEditUndoDidNotAddRevision": true,
+  "singleQuestionEditPreservedOtherCard": true,
+  "staleEditRejected": "REVISION_CONFLICT",
+  "mismatchedRequestKeyRejected": "REQUEST_KEY_REUSED",
+  "canonicalDocumentAndQuestionRefsRestoredExactly": true,
+  "legacyPreview": {
+    "result": "PREVIEW_UNAVAILABLE",
+    "classification": "documented optional legacy interface boundary, not a newly established regression",
+    "sourceContract": "extensions/src/mcp-app/server/PREVIEW_CANDIDATE_V2.md",
+    "sourceContractSha256": "959b4f5ddbb110cb5aaee8a42f5ac8b700386bf769bee255e1b907ec44351c60"
+  },
+  "supportedNativePreview": {
+    "tool": "preview_show",
+    "selectionVersion": 3,
+    "result": "PASS_API_DATA_ONLY",
+    "revision": 3,
+    "chapterCount": 10,
+    "frameDigest": "91ac598a4abb6a60683f4342a20caab515ac1b46d0e56b0e340e15ca05740d12",
+    "staleRevisionRejected": true,
+    "renderedInteractiveUiObserved": false,
+    "returnedFormat": "bounded text summary; no app metadata returned by this connector"
+  },
+  "authoringCapabilityDiscovery": {
+    "enabled": [
+      "installer",
+      "runtime",
+      "upload",
+      "build",
+      "preview",
+      "install",
+      "export"
+    ],
+    "executionAcceptance": false
+  },
+  "rawConnectorResponsesSha256": "cc110d73a061f86cd13255a595c6981170ff9cf7ebd2e60798f8810830a5901b",
+  "serviceImageAndConfig": "UNBOUND; not returned by these calls",
+  "candidateAcceptance": false,
+  "nativeLibrarySaved": false,
+  "liveRoomCreated": false,
+  "realVotes": false,
+  "providerCharge": false,
+  "cleanup": "Original authored content restored exactly; private QA draft remains revision3. No public game was saved."
+}

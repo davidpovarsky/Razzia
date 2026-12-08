@@ -3,6 +3,7 @@ import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
   resultElapsedMsToReconcile,
+  shouldSettleLockedResultTransition,
 } from "./live-playback"
 import { TADAZZ_V4_SCENES } from "./types"
 
@@ -190,5 +191,65 @@ describe("existing live result transport reconciliation", () => {
         resultElapsedMs: -1,
       }),
     ).toBe(0)
+  })
+})
+
+describe("already committed vote-lock before a paused authoritative result", () => {
+  it("settles the outgoing lock only with a finite nonnegative result clock", () => {
+    for (const resultElapsedMs of [0, 1, 1125, 2999, 3000, 5000]) {
+      expect(
+        shouldSettleLockedResultTransition("vote-locked", {
+          paused: true,
+          resultElapsedMs,
+        }),
+      ).toBe(true)
+    }
+  })
+
+  it("preserves every other native scene including information clocks and wipe", () => {
+    for (const scene of TADAZZ_V4_SCENES.filter(
+      (value) => value !== "vote-locked",
+    )) {
+      expect(
+        shouldSettleLockedResultTransition(scene, {
+          paused: true,
+          resultElapsedMs: 1125,
+        }),
+      ).toBe(false)
+    }
+
+    expect(
+      shouldSettleLockedResultTransition(undefined, {
+        paused: true,
+        resultElapsedMs: 1125,
+      }),
+    ).toBe(false)
+  })
+
+  it("retains unqualified, running and imperative-preview pause behavior", () => {
+    for (const resultElapsedMs of [
+      undefined,
+      -1,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+    ]) {
+      expect(
+        shouldSettleLockedResultTransition("vote-locked", {
+          paused: true,
+          resultElapsedMs,
+        }),
+      ).toBe(false)
+    }
+
+    expect(
+      shouldSettleLockedResultTransition("vote-locked", {
+        paused: false,
+        resultElapsedMs: 1125,
+      }),
+    ).toBe(false)
+    expect(shouldSettleLockedResultTransition("vote-locked", undefined)).toBe(
+      false,
+    )
   })
 })

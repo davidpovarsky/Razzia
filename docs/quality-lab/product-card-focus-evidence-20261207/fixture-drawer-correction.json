@@ -1,0 +1,7 @@
+{
+  "observedFailure": "The original WebKit1024 Edit inspector was hidden before the first focus action; snapshot showed the Edit drawer toggle and no inspector.",
+  "correction": "Open the actual Edit drawer before keyboard actions and after reload. Close it through its actual close button before header Save/More; reopen after history action.",
+  "assertionsRelaxed": false,
+  "timeoutsChanged": false,
+  "runtimeChangedForThisCorrection": false
+}

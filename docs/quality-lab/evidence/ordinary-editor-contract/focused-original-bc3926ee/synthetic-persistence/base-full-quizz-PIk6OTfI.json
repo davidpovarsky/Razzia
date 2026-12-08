@@ -1,0 +1,63 @@
+{
+  "id": "aTiee_eOTYzQn_XRa8q19",
+  "gameMode": "quiz",
+  "subject": "Full quizz 1796606607256",
+  "questions": [
+    {
+      "type": "single",
+      "question": "Single question",
+      "category": "Round 1",
+      "note": "Because",
+      "answers": [
+        "Wrong",
+        "Right"
+      ],
+      "solutions": [
+        1
+      ],
+      "cooldown": 2,
+      "time": -1,
+      "maxPoints": 500,
+      "penalty": 250
+    },
+    {
+      "type": "multi",
+      "playMode": "quiz",
+      "question": "Multi question",
+      "category": "Round 1",
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "solutions": [
+        0,
+        2
+      ],
+      "cooldown": 2,
+      "time": 20,
+      "options": {
+        "scoringMode": "strict"
+      }
+    },
+    {
+      "type": "estimation",
+      "playMode": "quiz",
+      "question": "Estimation question",
+      "category": "Round 1",
+      "answers": [],
+      "solutions": [
+        120
+      ],
+      "cooldown": 2,
+      "time": 20,
+      "options": {
+        "inputMode": "input",
+        "min": 10,
+        "max": 200,
+        "step": 5,
+        "margin": 20
+      }
+    }
+  ]
+}

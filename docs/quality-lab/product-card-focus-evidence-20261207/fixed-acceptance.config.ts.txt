@@ -1,0 +1,8 @@
+import { defineConfig } from "@playwright/test"
+import base from "./playwright.ui-fidelity.config"
+export default defineConfig({
+  ...base,
+  testMatch: ["product-card-focus-acceptance.spec.ts"],
+  outputDir: "test-results/product-card-focus-acceptance",
+  reporter: [["list"], ["json", { outputFile: "test-results/product-card-focus-acceptance-report.json" }]],
+})

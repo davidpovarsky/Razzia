@@ -1,0 +1,63 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [31m❯[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m2 failed[39m[2m | [22m[33m3 skipped[39m[2m)[22m[33m 4111[2mms[22m[39m
+   [2m[90m↓[39m[22m TQL-11/13 exact audience delivery over real Socket.IO [2m(3)[22m
+     [2m[90m↓[39m[22m sends each audience socket once, preserving manager-only fields and excluding unrelated clients
+     [2m[90m↓[39m[22m never turns an empty recipient list into a server-wide audience broadcast
+     [2m[90m↓[39m[22m delivers to the current connection after replacement without widening the audience
+   [31m❯[39m TQL-11 real observers for coalesced answer presence [2m(2)[22m
+[31m     [31m×[31m delivers the latest answer state once and never replays an earlier phase after completion[39m[33m 2069[2mms[22m[39m
+[31m     [31m×[31m cancels an outstanding answer presence notification when the real room is disposed[39m[33m 2008[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mdelivers the latest answer state once and never replays an earlier phase after completion
+[31m[1mAssertionError[22m: expected 2 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m239:38[22m[39m
+    [90m237|[39m     ).toHaveLength(2)
+    [90m238|[39m     await barrier()
+    [90m239|[39m     expect(presence.length - before).toBe(1)
+    [90m   |[39m                                      [31m^[39m
+    [90m240|[39m     expect(
+    [90m241|[39m       presence.at(-1)!.players.filter((p) => p.answeredCurrentQuestion…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts[2m > [22mTQL-11 real observers for coalesced answer presence[2m > [22mcancels an outstanding answer presence notification when the real room is disposed
+[31m[1mAssertionError[22m: expected [ Array(7) ] to have a length of 6 but got 7[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 6[39m
+[31m+ 7[39m
+
+[36m [2m❯[22m packages/socket/src/services/game/audience-delivery.test.ts:[2m318:22[22m[39m
+    [90m316|[39m     game.dispose()
+    [90m317|[39m     await barrier()
+    [90m318|[39m     expect(presence).toHaveLength(presenceBefore)
+    [90m   |[39m                      [31m^[39m
+    [90m319|[39m     expect(manager.states).toHaveLength(stateBefore)
+    [90m320|[39m   }, 40_000)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[33m3 skipped[39m[90m (5)[39m
+[2m   Start at [22m 22:49:01
+[2m   Duration [22m 13.48s[2m (transform 49%, tests 31%, import 19%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 6.50s[39m[2m · 49% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-infrastructure-20261207/docs/quality-lab/evidence/presence-observer-before/vitest.json

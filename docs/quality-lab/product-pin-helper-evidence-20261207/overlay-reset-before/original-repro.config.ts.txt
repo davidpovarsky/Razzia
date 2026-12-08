@@ -1,0 +1,9 @@
+import { defineConfig } from "@playwright/test"
+import base from "./playwright.ui-fidelity.config"
+export default defineConfig({
+  ...base,
+  testMatch: ["product-overlay-reset-repro.spec.ts"],
+  outputDir: "test-results/product-overlay-reset-repro",
+  reporter: [["list"], ["json", { outputFile: "test-results/product-overlay-reset-repro-report.json" }]],
+  projects: base.projects?.filter((project) => project.name === "chromium"),
+})

@@ -1,0 +1,7 @@
+{
+  "command": "node node_modules/typescript/bin/tsc --noEmit --project tsconfig.json",
+  "cwd": "extensions",
+  "at": "2026-12-06T22:32:01.427699+00:00",
+  "exit": 0,
+  "durationSeconds": 33.17616312997416
+}

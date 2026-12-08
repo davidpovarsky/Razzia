@@ -1,0 +1,12 @@
+{
+  "mutation": "remove-empty-audience-guard",
+  "environment": "isolated real Socket.IO test server",
+  "at": "2026-12-06T22:44:30.595868+00:00",
+  "exitCode": 1,
+  "failedTests": 1,
+  "passedTests": 2,
+  "killed": true,
+  "sourceSha256": "8f679d3ce0a3da819a9fa2bc1c44a304670ddb47bcc515ad74653108ec2802e4",
+  "productAcceptance": false,
+  "originalRestored": true
+}

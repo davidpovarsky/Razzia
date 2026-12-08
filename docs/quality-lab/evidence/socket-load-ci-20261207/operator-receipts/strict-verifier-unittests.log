@@ -1,0 +1,21 @@
+test_absent_or_nonfinite_metrics_cannot_pass (test_socket_load_ci.SocketLoadEvidenceTests.test_absent_or_nonfinite_metrics_cannot_pass) ... ok
+test_accepted_duplicate_is_rejected_even_with_green_totals (test_socket_load_ci.SocketLoadEvidenceTests.test_accepted_duplicate_is_rejected_even_with_green_totals) ... ok
+test_config_or_production_claim_cannot_widen_scope (test_socket_load_ci.SocketLoadEvidenceTests.test_config_or_production_claim_cannot_widen_scope) ... ok
+test_cross_room_durable_answer_is_rejected (test_socket_load_ci.SocketLoadEvidenceTests.test_cross_room_durable_answer_is_rejected) ... ok
+test_durable_score_corruption_is_rejected_even_when_personal_results_match (test_socket_load_ci.SocketLoadEvidenceTests.test_durable_score_corruption_is_rejected_even_when_personal_results_match) ... ok
+test_missing_finish_or_phase_cannot_pass (test_socket_load_ci.SocketLoadEvidenceTests.test_missing_finish_or_phase_cannot_pass) ... ok
+test_missing_participant_or_duplicate_identity_is_rejected (test_socket_load_ci.SocketLoadEvidenceTests.test_missing_participant_or_duplicate_identity_is_rejected) ... ok
+test_missing_receipt_file_is_rejected (test_socket_load_ci.SocketLoadEvidenceTests.test_missing_receipt_file_is_rejected) ... ok
+test_personal_score_corruption_is_rejected (test_socket_load_ci.SocketLoadEvidenceTests.test_personal_score_corruption_is_rejected) ... ok
+test_preserved_actual250_receipt_has_exact_functional_denominator (test_socket_load_ci.SocketLoadEvidenceTests.test_preserved_actual250_receipt_has_exact_functional_denominator) ... ok
+test_resource_hold_is_not_a_passing_skip (test_socket_load_ci.SocketLoadEvidenceTests.test_resource_hold_is_not_a_passing_skip) ... ok
+test_score_control_rejects_success_resource_hold_and_unrelated_failure (test_socket_load_ci.SocketLoadEvidenceTests.test_score_control_rejects_success_resource_hold_and_unrelated_failure) ... ok
+test_slow_but_complete_functionality_does_not_invent_latency_sla (test_socket_load_ci.SocketLoadEvidenceTests.test_slow_but_complete_functionality_does_not_invent_latency_sla) ... ok
+test_status_string_cannot_substitute_for_original_evidence (test_socket_load_ci.SocketLoadEvidenceTests.test_status_string_cannot_substitute_for_original_evidence) ... ok
+test_unapproved_or_production_run_stops_before_source_mutation (test_socket_load_ci.SocketLoadEvidenceTests.test_unapproved_or_production_run_stops_before_source_mutation) ... ok
+test_wrong_head_or_source_or_driver_is_rejected (test_socket_load_ci.SocketLoadEvidenceTests.test_wrong_head_or_source_or_driver_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.370s
+
+OK

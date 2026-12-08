@@ -1,0 +1,1287 @@
+
+  x eslint(curly): Expected { after 'if' condition.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:82:18]
+ 81 |       const match = root.querySelector(selector)
+ 82 |       if (match) return match
+    :                  ^^^^^^^^^^^^
+ 83 |       for (const element of root.querySelectorAll("*")) {
+    `----
+  help: Replace `return match` with `{return match}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:84:34]
+ 83 |       for (const element of root.querySelectorAll("*")) {
+ 84 |         if (!element.shadowRoot) continue
+    :                                  ^^^^^^^^
+ 85 |         const nested = deepQuery(selector, element.shadowRoot)
+    `----
+  help: Replace `continue` with `{continue}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:86:21]
+ 85 |         const nested = deepQuery(selector, element.shadowRoot)
+ 86 |         if (nested) return nested
+    :                     ^^^^^^^^^^^^^
+ 87 |       }
+    `----
+  help: Replace `return nested` with `{return nested}`.
+
+  x eslint(curly): Expected { after 'for-of'.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:123:11]
+ 122 |             for (const entry of list.getEntries())
+ 123 | ,->           trace.longTasks.push({
+ 124 | |               start: entry.startTime,
+ 125 | |               duration: entry.duration,
+ 126 | `->           })
+ 127 |           }).observe({ type: "longtask", buffered: true })
+     `----
+  help: Replace `trace.longTasks.push({
+                    start: entry.startTime,
+                    duration: entry.duration,
+                  })` with `{trace.longTasks.push({
+                    start: entry.startTime,
+                    duration: entry.duration,
+                  })}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:175:23]
+ 174 |     try {
+ 175 |       await page.goto(origin + "/?view=store&lng=es", {
+     :                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 176 |         waitUntil: "domcontentloaded",
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:239:23]
+ 238 |       })
+ 239 |       await page.goto(origin + "/?view=preview&game=the-big-12", {
+     :                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 240 |         waitUntil: "domcontentloaded",
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:330:31]
+ 329 | }
+ 330 | if (result.status !== "PASS") process.exitCode = 1
+     :                               ^^^^^^^^^^^^^^^^^^^^
+     `----
+  help: Replace `process.exitCode = 1` with `{process.exitCode = 1}`.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:82:7]
+ 81 |       const match = root.querySelector(selector)
+ 82 |       if (match) return match
+    :       ^^^^^^^^^^^^^^^^^^^^^^^
+ 83 |       for (const element of root.querySelectorAll("*")) {
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:83:7]
+ 82 |       if (match) return match
+ 83 |       for (const element of root.querySelectorAll("*")) {
+    :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 84 |         if (!element.shadowRoot) continue
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:85:9]
+ 84 |         if (!element.shadowRoot) continue
+ 85 |         const nested = deepQuery(selector, element.shadowRoot)
+    :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 86 |         if (nested) return nested
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:86:9]
+ 85 |         const nested = deepQuery(selector, element.shadowRoot)
+ 86 |         if (nested) return nested
+    :         ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 87 |       }
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/qa/product-readiness-diagnostic.mjs:88:7]
+ 87 |       }
+ 88 |       return null
+    :       ^^^^^^^^^^^
+ 89 |     }
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:110:7]
+ 109 |       const encoded = JSON.stringify(state)
+ 110 |       if (encoded !== previous) {
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 111 |         previous = encoded
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:120:5]
+ 119 |     }
+ 120 |     try {
+     :     ^^^^^
+ 121 |       new PerformanceObserver((list) => {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:136:7]
+ 135 |       window.__stopTqlReadiness?.()
+ 136 |       return {
+     :       ^^^^^^^^
+ 137 |         trace: window.__tqlReadiness,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:143:11]
+ 142 |           const entry = x.toJSON()
+ 143 |           return { ...entry, name: new URL(entry.name).pathname }
+     :           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 144 |         }),
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:149:3]
+ 148 |   })
+ 149 |   return { page, collect }
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^
+ 150 | }
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:174:5]
+ 173 |     const { page, collect } = await observedPage("es-ES")
+ 174 |     try {
+     :     ^^^^^
+ 175 |       await page.goto(origin + "/?view=store&lng=es", {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:234:5]
+ 233 |     const { page, collect } = await observedPage("en-US")
+ 234 |     try {
+     :     ^^^^^
+ 235 |       await page.route("**/renderer.css", (route) => {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:237:9]
+ 236 |         item.injected.push(new URL(route.request().url()).pathname)
+ 237 |         return route.fulfill({ status: 404, body: "Isolated known CSS fault" })
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 238 |       })
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:251:7]
+ 250 |       let detected = false
+ 251 |       try {
+     :       ^^^^^
+ 252 |         await expect(native).toBeVisible({ timeout: 1200 })
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:257:7]
+ 256 |       }
+ 257 |       assert(
+     :       ^^^^^^^
+ 258 |         detected,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:285:9]
+ 284 |         )
+ 285 |         return {
+     :         ^^^^^^^^
+ 286 |           at: performance.now(),
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-readiness-diagnostic.mjs:330:1]
+ 329 | }
+ 330 | if (result.status !== "PASS") process.exitCode = 1
+     : ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     `----
+
+  x eslint(capitalized-comments): Comments should not begin with a lowercase letter
+     ,-[extensions/qa/product-canonical-controls.mjs:134:7]
+ 133 |     )
+ 134 |       // studio-next-ui.tsx explicitly treats this optional review-only wrapper
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 135 |       // metadata as absent on the original app. No other HTTP error is waived.
+     `----
+  help: Change the first letter of the comment to uppercase
+
+  x eslint(no-shadow): 'index' is already declared in the upper scope.
+     ,-[extensions/qa/product-canonical-controls.mjs:234:9]
+ 233 | try {
+ 234 |   const index = await manager.request.get("/")
+     :         ^^|^^
+     :           `-- shadowed declaration is here
+ 235 |   assert.equal(index.status(), 200)
+ 236 |   result.siteIndexSha256 = hash(await index.body())
+ 237 |   assert.equal(
+ 238 |     result.siteIndexSha256,
+ 239 |     hash(
+ 240 |       readFileSync(path.join(candidateRoot, "packages/web/dist/index.html")),
+ 241 |     ),
+ 242 |   )
+ 243 |   const accountReady = await runCase(
+ 244 |     "account-register-mailtrap-login",
+ 245 |     manager,
+ 246 |     async () => {
+ 247 |       const address = "tql-canonical-" + Date.now() + "@example.invalid"
+ 248 |       const password = "Synthetic-only-product-passphrase"
+ 249 |       await manager.goto("/signup?lng=en")
+ 250 |       await manager.getByLabel("Email address", { exact: true }).fill(address)
+ 251 |       await manager.getByLabel("Password", { exact: true }).fill(password)
+ 252 |       await manager
+ 253 |         .getByRole("button", { name: "Create free account", exact: true })
+ 254 |         .click()
+ 255 |       await expect(manager.getByLabel("Six-digit code")).toBeVisible()
+ 256 |       const mail = JSON.parse(
+ 257 |         readFileSync(
+ 258 |           path.join(
+ 259 |             candidateRoot,
+ 260 |             "extensions/.site-test-config/test-mail.json",
+ 261 |           ),
+ 262 |           "utf8",
+ 263 |         ),
+ 264 |       )
+ 265 |       assert(/^\d{6}$/u.test(mail[address]?.code))
+ 266 |       await manager.getByLabel("Six-digit code").fill(mail[address].code)
+ 267 |       await manager
+ 268 |         .getByRole("button", { name: "Verify email", exact: true })
+ 269 |         .click()
+ 270 |       await expect(
+ 271 |         manager.getByText("Email verified. You can now log in.", {
+ 272 |           exact: true,
+ 273 |         }),
+ 274 |       ).toBeVisible()
+ 275 |       await manager.getByLabel("Password", { exact: true }).fill(password)
+ 276 |       await manager.getByRole("button", { name: "Log in", exact: true }).click()
+ 277 |       await manager.waitForURL(/\/studio(?:\/games)?(?:[?#].*)?$/u)
+ 278 |       const token = await manager.evaluate(() => localStorage.getItem("token"))
+ 279 |       assert(token)
+ 280 |       headers = { Authorization: "Bearer " + token }
+ 281 |       game = await seedSynthetic(
+ 282 |         manager,
+ 283 |         headers,
+ 284 |         "TQL canonical control " + randomUUID(),
+ 285 |       )
+ 286 |       return {
+ 287 |         syntheticEmail: address,
+ 288 |         quizId: game.id,
+ 289 |         landingPath: new URL(manager.url()).pathname,
+ 290 |         emailTransport: "isolated test outbox; no email sent",
+ 291 |       }
+ 292 |     },
+ 293 |   )
+ 294 |   if (accountReady) {
+ 295 |     const selected = await runCase(
+ 296 |       "editor-second-selection",
+ 297 |       manager,
+ 298 |       async () => {
+ 299 |         await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+ 300 |         await expect(manager.getByTestId("editor-save-btn")).toBeEnabled({
+ 301 |           timeout: 30000,
+ 302 |         })
+ 303 |         await expect(manager.getByTestId("studio-review-notice")).toHaveCount(0)
+ 304 |         await panel(manager, "timeline")
+ 305 |         await manager.getByTestId("editor-question-card-1").click()
+ 306 |         const edit = await panel(manager, "edit")
+ 307 |         await expect(edit.locator('[name$=".question"]')).toHaveValue(
+ 308 |           "Second fixture?",
+ 309 |         )
+ 310 |         await expect(
+ 311 |           manager.getByTestId("question-preview-native-stage"),
+ 312 |         ).toContainText("Second fixture?")
+ 313 |         await expect(
+ 314 |           manager.getByTestId("question-preview-native-stage"),
+ 315 |         ).not.toContainText("First fixture?")
+ 316 |         return {
+ 317 |           selectedOrdinal: 2,
+ 318 |           editValue: "Second fixture?",
+ 319 |           nativeCanvasValue: "Second fixture?",
+ 320 |         }
+ 321 |       },
+ 322 |     )
+ 323 |     if (selected) {
+ 324 |       const saved = await runCase(
+ 325 |         "editor-save-native-200",
+ 326 |         manager,
+ 327 |         async () => {
+ 328 |           const edit = await panel(manager, "edit")
+ 329 |           await edit
+ 330 |             .locator('[name$=".question"]')
+ 331 |             .fill("Second question independently edited?")
+ 332 |           await manager
+ 333 |             .getByTestId("answer-text-0")
+ 334 |             .fill("Correct second answer")
+ 335 |           await expect(
+ 336 |             manager.getByTestId("question-preview-native-stage"),
+ 337 |           ).toContainText("Second question independently edited?")
+ 338 |           const pending = manager.waitForResponse(
+ 339 |             (response) =>
+ 340 |               new URL(response.url()).pathname ===
+ 341 |                 "/api/extensions/quizzes/" + game.id &&
+ 342 |               response.request().method() === "PUT",
+ 343 |           )
+ 344 |           await manager.getByTestId("editor-save-btn").click()
+ 345 |           const response = await pending
+ 346 |           expect(response.status()).toBe(200)
+ 347 |           const storedResponse = await manager.request.get(
+ 348 |             "/api/quizz/" + game.id,
+ 349 |             { headers },
+ 350 |           )
+ 351 |           expect(storedResponse.status()).toBe(200)
+ 352 |           const stored = await storedResponse.json()
+ 353 |           expect(stored.questions.map((question) => question.question)).toEqual(
+ 354 |             ["First fixture?", "Second question independently edited?"],
+ 355 |           )
+ 356 |           expect(stored.questions[1].answers[0]).toBe("Correct second answer")
+ 357 |           return {
+ 358 |             method: "PUT",
+ 359 |             status: response.status(),
+ 360 |             storedQuestions: stored.questions.map(
+ 361 |               (question) => question.question,
+ 362 |             ),
+ 363 |             storedSecondAnswer: stored.questions[1].answers[0],
+ 364 |           }
+ 365 |         },
+ 366 |       )
+ 367 |       if (saved)
+ 368 |         await runCase(
+ 369 |           "editor-reload-data-and-reselection",
+ 370 |           manager,
+ 371 |           async () => {
+ 372 |             await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+ 373 |             await expect(manager.getByTestId("editor-save-btn")).toBeEnabled()
+ 374 |             await panel(manager, "timeline")
+ 375 |             await manager.getByTestId("editor-question-card-1").click()
+ 376 |             const edit = await panel(manager, "edit")
+ 377 |             await expect(edit.locator('[name$=".question"]')).toHaveValue(
+ 378 |               "Second question independently edited?",
+ 379 |             )
+ 380 |             await expect(manager.getByTestId("answer-text-0")).toHaveValue(
+ 381 |               "Correct second answer",
+ 382 |             )
+ 383 |             await expect(
+ 384 |               manager.getByTestId("question-preview-native-stage"),
+ 385 |             ).toContainText("Second question independently edited?")
+ 386 |             await manager.screenshot({
+ 387 |               path: path.join(output, "editor-second-slide-reloaded.png"),
+ 388 |               timeout: 5000,
+ 389 |             })
+ 390 |             return {
+ 391 |               selectedOrdinal: 2,
+ 392 |               explicitlyReselectedAfterReload: true,
+ 393 |               answer: "Correct second answer",
+ 394 |             }
+ 395 |           },
+ 396 |         )
+ 397 |       else block(["editor-reload-data-and-reselection"], "Save failed")
+ 398 |     } else
+ 399 |       block(
+ 400 |         ["editor-save-native-200", "editor-reload-data-and-reselection"],
+ 401 |         "Editor selection failed",
+ 402 |       )
+ 403 | 
+ 404 |     const roomReady = await runCase(
+ 405 |       "native-room-launch-original-ui",
+ 406 |       manager,
+ 407 |       async () => {
+ 408 |         const response = await manager.request.post("/api/games", {
+ 409 |           headers,
+ 410 |           data: { quizzId: game.id, requestId: randomUUID() },
+ 411 |         })
+ 412 |         expect(response.status(), await response.text()).toBe(201)
+ 413 |         launched = await response.json()
+ 414 |         assert(/^\d{6}$/u.test(launched.inviteCode))
+ 415 |         await manager.goto("/party/manager/" + launched.gameId + "?lng=en")
+ 416 |         const opening = manager.getByTestId("platform-game-opening")
+ 417 |         const start = manager.getByTestId("platform-opening-start")
+ 418 |         const skip = manager.getByTestId("platform-opening-skip")
+ 419 |         await expect(opening).toBeVisible({ timeout: 20000 })
+ 420 |         await expect(start.or(skip).first()).toBeVisible({ timeout: 20000 })
+ 421 |         if (await start.isVisible()) await start.click()
+ 422 |         await expect(skip).toBeVisible({ timeout: 20000 })
+ 423 |         await skip.click()
+ 424 |         await expect(opening).toHaveCount(0, { timeout: 20000 })
+ 425 |         await expect(
+ 426 |           manager.getByText(launched.inviteCode, { exact: true }).first(),
+ 427 |         ).toBeVisible({ timeout: 20000 })
+ 428 |         return {
+ 429 |           gameId: launched.gameId,
+ 430 |           launchStatus: 201,
+ 431 |           nativeLobbyVisible: true,
+ 432 |         }
+ 433 |       },
+ 434 |     )
+ 435 |     if (roomReady) {
+ 436 |       const player = await newPage("player", { width: 390, height: 844 })
+ 437 |       await runCase("join-invalid-pin-validation", player, async () => {
+ 438 |         await player.goto("/game?lng=en")
+ 439 |         const button = player.getByRole("button", {
+ 440 |           name: "Join game",
+ 441 |           exact: true,
+ 442 |         })
+ 443 |         await expect(button).toHaveAttribute("type", "submit")
+ 444 |         const invalid = launched.inviteCode === "000000" ? "999999" : "000000"
+ 445 |         for (let index = 0; index < 6; index++)
+     :                  ^^|^^
+     :                    `-- 'index' is declared here
+ 446 |           await player
+     `----
+  help: Consider renaming 'index' to avoid shadowing the variable from the outer scope.
+
+  x eslint(no-shadow): 'index' is already declared in the upper scope.
+     ,-[extensions/qa/product-canonical-controls.mjs:234:9]
+ 233 | try {
+ 234 |   const index = await manager.request.get("/")
+     :         ^^|^^
+     :           `-- shadowed declaration is here
+ 235 |   assert.equal(index.status(), 200)
+     `----
+     ,-[extensions/qa/product-canonical-controls.mjs:480:20]
+ 479 |           await player.goto("/game?lng=en")
+ 480 |           for (let index = 0; index < 6; index++)
+     :                    ^^|^^
+     :                      `-- 'index' is declared here
+ 481 |             await player
+     `----
+  help: Consider renaming 'index' to avoid shadowing the variable from the outer scope.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:110:34]
+ 109 |   page.on("response", (response) => {
+ 110 |     if (response.status() < 400) return
+     :                                  ^^^^^^
+ 111 |     const pathname = new URL(response.url()).pathname
+     `----
+  help: Replace `return` with `{return}`.
+
+  x eslint(prefer-destructuring): Use Object destructuring.
+     ,-[extensions/qa/product-canonical-controls.mjs:111:22]
+ 110 |     if (response.status() < 400) return
+ 111 |     const pathname = new URL(response.url()).pathname
+     :                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 112 |     if (pathname === "/branding/theme.json") return
+     `----
+  help: Use object destructuring rather than direct member access.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:112:46]
+ 111 |     const pathname = new URL(response.url()).pathname
+ 112 |     if (pathname === "/branding/theme.json") return
+     :                                              ^^^^^^
+ 113 |     const item = {
+     `----
+  help: Replace `return` with `{return}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:124:7]
+ 123 |         )
+ 124 | ,->       result.expectedHttpErrors.push({
+ 125 | |           ...item,
+ 126 | |           classification: "intentional-invalid-pin",
+ 127 | `->       })
+ 128 |         else if (
+     `----
+  help: Replace `result.expectedHttpErrors.push({
+                ...item,
+                classification: "intentional-invalid-pin",
+              })` with `{result.expectedHttpErrors.push({
+                ...item,
+                classification: "intentional-invalid-pin",
+              })}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:136:7]
+ 135 |           // metadata as absent on the original app. No other HTTP error is waived.
+ 136 | ,->       result.expectedHttpErrors.push({
+ 137 | |           ...item,
+ 138 | |           classification: "optional-review-metadata-absent",
+ 139 | `->       })
+ 140 |         else result.httpErrors.push(item)
+     `----
+  help: Replace `result.expectedHttpErrors.push({
+                ...item,
+                classification: "optional-review-metadata-absent",
+              })` with `{result.expectedHttpErrors.push({
+                ...item,
+                classification: "optional-review-metadata-absent",
+              })}`.
+
+  x eslint(curly): Expected { after 'else'.
+     ,-[extensions/qa/product-canonical-controls.mjs:140:10]
+ 139 |       })
+ 140 |     else result.httpErrors.push(item)
+     :          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 141 |   })
+     `----
+  help: Replace `result.httpErrors.push(item)` with `{result.httpErrors.push(item)}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:156:38]
+ 155 |           : frame.payload.toString()
+ 156 |       if (!payload.startsWith("42")) return
+     :                                      ^^^^^^
+ 157 |       try {
+     `----
+  help: Replace `return` with `{return}`.
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[extensions/qa/product-canonical-controls.mjs:158:23]
+ 157 |       try {
+ 158 |         const event = JSON.parse(payload.slice(2))[0]
+     :                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 159 |         if (typeof event === "string" && !target.includes(event))
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:160:11]
+ 159 |         if (typeof event === "string" && !target.includes(event))
+ 160 |           target.push(event)
+     :           ^^^^^^^^^^^^^^^^^^
+ 161 |       } catch {}
+     `----
+  help: Replace `target.push(event)` with `{target.push(event)}`.
+
+  x eslint(no-empty): Unexpected empty block statements
+     ,-[extensions/qa/product-canonical-controls.mjs:161:15]
+ 160 |           target.push(event)
+ 161 |       } catch {}
+     :               ^^
+ 162 |     }
+     `----
+  help: Remove this block or add a comment inside it
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:190:35]
+ 189 |         .screenshot({
+ 190 |           path: path.join(output, id + "-failure.png"),
+     :                                   ^^^^^^^^^^^^^^^^^^^
+ 191 |           timeout: 5000,
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(no-empty-function): Unexpected empty function
+     ,-[extensions/qa/product-canonical-controls.mjs:193:22]
+ 192 |         })
+ 193 |         .catch(() => {})
+     :                      ^^
+ 194 |     }
+     `----
+  help: Consider removing this function or adding logic to it.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:204:7]
+ 203 |     if (item.status === "NOT_RUN")
+ 204 |       Object.assign(item, { status: "BLOCKED", reason })
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 205 |   }
+     `----
+  help: Replace `Object.assign(item, { status: "BLOCKED", reason })` with `{Object.assign(item, { status: "BLOCKED", reason })}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:209:36]
+ 208 | async function panel(page, id) {
+ 209 |   const locator = page.getByTestId("editor-panel-" + id)
+     :                                    ^^^^^^^^^^^^^^^^^^^^
+ 210 |   if (!(await locator.isVisible()))
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:211:5]
+ 210 |   if (!(await locator.isVisible()))
+ 211 |     await page.getByTestId("editor-panel-toggle-" + id).click()
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 212 |   await expect(locator).toBeVisible()
+     `----
+  help: Replace `await page.getByTestId("editor-panel-toggle-" + id).click()` with `{await page.getByTestId("editor-panel-toggle-" + id).click()}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:211:28]
+ 210 |   if (!(await locator.isVisible()))
+ 211 |     await page.getByTestId("editor-panel-toggle-" + id).click()
+     :                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 212 |   await expect(locator).toBeVisible()
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(require-await): Async function has no `await` expression.
+     ,-[extensions/qa/product-canonical-controls.mjs:215:16]
+ 214 | }
+ 215 | async function buttonGeometry(button) {
+     :                ^^^^^^^^^^^^^^
+ 216 |   return button.evaluate((element) => {
+     `----
+  help: Consider removing the `async` keyword.
+
+  x eslint(init-declarations): Variable 'game' should be initialized on declaration.
+     ,-[extensions/qa/product-canonical-controls.mjs:230:5]
+ 229 | const manager = await newPage("manager")
+ 230 | let game
+     :     ^^^^
+ 231 | let headers
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(init-declarations): Variable 'headers' should be initialized on declaration.
+     ,-[extensions/qa/product-canonical-controls.mjs:231:5]
+ 230 | let game
+ 231 | let headers
+     :     ^^^^^^^
+ 232 | let launched
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(init-declarations): Variable 'launched' should be initialized on declaration.
+     ,-[extensions/qa/product-canonical-controls.mjs:232:5]
+ 231 | let headers
+ 232 | let launched
+     :     ^^^^^^^^
+ 233 | try {
+     `----
+  help: Require or disallow initialization in variable declarations
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:247:23]
+ 246 |     async () => {
+ 247 |       const address = "tql-canonical-" + Date.now() + "@example.invalid"
+     :                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 248 |       const password = "Synthetic-only-product-passphrase"
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:280:34]
+ 279 |       assert(token)
+ 280 |       headers = { Authorization: "Bearer " + token }
+     :                                  ^^^^^^^^^^^^^^^^^
+ 281 |       game = await seedSynthetic(
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:284:9]
+ 283 |         headers,
+ 284 |         "TQL canonical control " + randomUUID(),
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 285 |       )
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'else'.
+     ,-[extensions/qa/product-canonical-controls.mjs:609:5]
+ 608 |       } else
+ 609 | ,->     block(
+ 610 | |         definitions.slice(1, -1).map(([id]) => id),
+ 611 | |         "Account setup failed",
+ 612 | `->     )
+ 613 |       await runCase("browser-console-and-http", manager, async () => {
+     `----
+  help: Replace `block(
+              definitions.slice(1, -1).map(([id]) => id),
+              "Account setup failed",
+            )` with `{block(
+              definitions.slice(1, -1).map(([id]) => id),
+              "Account setup failed",
+            )}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:299:28]
+ 298 |       async () => {
+ 299 |         await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+     :                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 300 |         await expect(manager.getByTestId("editor-save-btn")).toBeEnabled({
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'else'.
+     ,-[extensions/qa/product-canonical-controls.mjs:399:7]
+ 398 |         } else
+ 399 | ,->       block(
+ 400 | |           ["editor-save-native-200", "editor-reload-data-and-reselection"],
+ 401 | |           "Editor selection failed",
+ 402 | `->       )
+ 403 |     
+     `----
+  help: Replace `block(
+                ["editor-save-native-200", "editor-reload-data-and-reselection"],
+                "Editor selection failed",
+              )` with `{block(
+                ["editor-save-native-200", "editor-reload-data-and-reselection"],
+                "Editor selection failed",
+              )}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:341:17]
+ 340 |               new URL(response.url()).pathname ===
+ 341 |                 "/api/extensions/quizzes/" + game.id &&
+     :                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 342 |               response.request().method() === "PUT",
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:348:13]
+ 347 |           const storedResponse = await manager.request.get(
+ 348 |             "/api/quizz/" + game.id,
+     :             ^^^^^^^^^^^^^^^^^^^^^^^
+ 349 |             { headers },
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:368:9]
+ 367 |           if (saved)
+ 368 | ,->         await runCase(
+ 369 | |             "editor-reload-data-and-reselection",
+ 370 | |             manager,
+ 371 | |             async () => {
+ 372 | |               await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+ 373 | |               await expect(manager.getByTestId("editor-save-btn")).toBeEnabled()
+ 374 | |               await panel(manager, "timeline")
+ 375 | |               await manager.getByTestId("editor-question-card-1").click()
+ 376 | |               const edit = await panel(manager, "edit")
+ 377 | |               await expect(edit.locator('[name$=".question"]')).toHaveValue(
+ 378 | |                 "Second question independently edited?",
+ 379 | |               )
+ 380 | |               await expect(manager.getByTestId("answer-text-0")).toHaveValue(
+ 381 | |                 "Correct second answer",
+ 382 | |               )
+ 383 | |               await expect(
+ 384 | |                 manager.getByTestId("question-preview-native-stage"),
+ 385 | |               ).toContainText("Second question independently edited?")
+ 386 | |               await manager.screenshot({
+ 387 | |                 path: path.join(output, "editor-second-slide-reloaded.png"),
+ 388 | |                 timeout: 5000,
+ 389 | |               })
+ 390 | |               return {
+ 391 | |                 selectedOrdinal: 2,
+ 392 | |                 explicitlyReselectedAfterReload: true,
+ 393 | |                 answer: "Correct second answer",
+ 394 | |               }
+ 395 | |             },
+ 396 | `->         )
+ 397 |           else block(["editor-reload-data-and-reselection"], "Save failed")
+     `----
+  help: Replace `await runCase(
+                  "editor-reload-data-and-reselection",
+                  manager,
+                  async () => {
+                    await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+                    await expect(manager.getByTestId("editor-save-btn")).toBeEnabled()...` with `{await runCase(
+                  "editor-reload-data-and-reselection",
+                  manager,
+                  async () => {
+                    await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+                    await expect(manager.getByTestId("editor-save-btn")).toBeEnabled(...`.
+
+  x eslint(curly): Expected { after 'else'.
+     ,-[extensions/qa/product-canonical-controls.mjs:397:12]
+ 396 |         )
+ 397 |       else block(["editor-reload-data-and-reselection"], "Save failed")
+     :            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 398 |     } else
+     `----
+  help: Replace `block(["editor-reload-data-and-reselection"], "Save failed")` with `{block(["editor-reload-data-and-reselection"], "Save failed")}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:372:32]
+ 371 |           async () => {
+ 372 |             await manager.goto("/manager/quizz/" + game.id + "?lng=en")
+     :                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 373 |             await expect(manager.getByTestId("editor-save-btn")).toBeEnabled()
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:415:28]
+ 414 |         assert(/^\d{6}$/u.test(launched.inviteCode))
+ 415 |         await manager.goto("/party/manager/" + launched.gameId + "?lng=en")
+     :                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 416 |         const opening = manager.getByTestId("platform-game-opening")
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:421:38]
+ 420 |         await expect(start.or(skip).first()).toBeVisible({ timeout: 20000 })
+ 421 |         if (await start.isVisible()) await start.click()
+     :                                      ^^^^^^^^^^^^^^^^^^^
+ 422 |         await expect(skip).toBeVisible({ timeout: 20000 })
+     `----
+  help: Replace `await start.click()` with `{await start.click()}`.
+
+  x eslint(curly): Expected { after 'else'.
+     ,-[extensions/qa/product-canonical-controls.mjs:599:7]
+ 598 |         } else
+ 599 | ,->       block(
+ 600 | |           [
+ 601 | |             "join-invalid-pin-validation",
+ 602 | |             "join-valid-pin-and-username",
+ 603 | |             "reconnect-existing-room",
+ 604 | |             "reconnect-dismiss-clears-reference",
+ 605 | |           ],
+ 606 | |           "Native room setup failed",
+ 607 | `->       )
+ 608 |       } else
+     `----
+  help: Replace `block(
+                [
+                  "join-invalid-pin-validation",
+                  "join-valid-pin-and-username",
+                  "reconnect-existing-room",
+                  "reconnect-dismiss-clears-reference",
+                ],
+                "Native room setup failed",
+              )` with `{block(
+                [
+                  "join-invalid-pin-validation",
+                  "join-valid-pin-and-username",
+                  "reconnect-existing-room",
+                  "reconnect-dismiss-clears-reference",
+                ],
+                "Native room setup failed",
+              )}`.
+
+  x eslint(curly): Expected { after 'for' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:446:11]
+ 445 |             for (let index = 0; index < 6; index++)
+ 446 | ,->           await player
+ 447 | |               .getByLabel("PIN digit " + (index + 1), { exact: true })
+ 448 | `->             .fill(invalid[index])
+ 449 |             const pending = player.waitForResponse(
+     `----
+  help: Replace `await player
+                    .getByLabel("PIN digit " + (index + 1), { exact: true })
+                    .fill(invalid[index])` with `{await player
+                    .getByLabel("PIN digit " + (index + 1), { exact: true })
+                    .fill(invalid[index])}`.
+
+  x eslint(no-plusplus): Unary operator '++' used.
+     ,-[extensions/qa/product-canonical-controls.mjs:445:40]
+ 444 |         const invalid = launched.inviteCode === "000000" ? "999999" : "000000"
+ 445 |         for (let index = 0; index < 6; index++)
+     :                                        ^^^^^^^
+ 446 |           await player
+     `----
+  help: Use the assignment operator `+=` instead.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:447:25]
+ 446 |           await player
+ 447 |             .getByLabel("PIN digit " + (index + 1), { exact: true })
+     :                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 448 |             .fill(invalid[index])
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'for' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:481:13]
+ 480 |               for (let index = 0; index < 6; index++)
+ 481 | ,->             await player
+ 482 | |                 .getByLabel("PIN digit " + (index + 1), { exact: true })
+ 483 | `->               .fill(launched.inviteCode[index])
+ 484 |               await player
+     `----
+  help: Replace `await player
+                      .getByLabel("PIN digit " + (index + 1), { exact: true })
+                      .fill(launched.inviteCode[index])` with `{await player
+                      .getByLabel("PIN digit " + (index + 1), { exact: true })
+                      .fill(launched.inviteCode[index])}`.
+
+  x eslint(no-plusplus): Unary operator '++' used.
+     ,-[extensions/qa/product-canonical-controls.mjs:480:42]
+ 479 |           await player.goto("/game?lng=en")
+ 480 |           for (let index = 0; index < 6; index++)
+     :                                          ^^^^^^^
+ 481 |             await player
+     `----
+  help: Use the assignment operator `+=` instead.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:482:27]
+ 481 |             await player
+ 482 |               .getByLabel("PIN digit " + (index + 1), { exact: true })
+     :                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 483 |               .fill(launched.inviteCode[index])
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:498:35]
+ 497 |           await submit.click()
+ 498 |           await player.waitForURL("**/party/" + launched.gameId)
+     :                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 499 |           await expect(
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(curly): Expected { after 'else'.
+     ,-[extensions/qa/product-canonical-controls.mjs:594:9]
+ 593 |           } else
+ 594 | ,->         block(
+ 595 | |             ["reconnect-existing-room", "reconnect-dismiss-clears-reference"],
+ 596 | |             "Player did not join",
+ 597 | `->         )
+ 598 |         } else
+     `----
+  help: Replace `block(
+                  ["reconnect-existing-room", "reconnect-dismiss-clears-reference"],
+                  "Player did not join",
+                )` with `{block(
+                  ["reconnect-existing-room", "reconnect-dismiss-clears-reference"],
+                  "Player did not join",
+                )}`.
+
+  x eslint(prefer-template): Unexpected string concatenation.
+     ,-[extensions/qa/product-canonical-controls.mjs:550:35]
+ 549 |           await player.keyboard.press("Enter")
+ 550 |           await player.waitForURL("**/party/" + launched.gameId)
+     :                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 551 |           await expect(
+     `----
+  help: Use template literals instead of string concatenation.
+
+  x eslint(require-await): Async function has no `await` expression.
+     ,-[extensions/qa/product-canonical-controls.mjs:613:54]
+ 612 |         )
+ 613 | ,->   await runCase("browser-console-and-http", manager, async () => {
+ 614 | |       expect(result.pageErrors).toEqual([])
+ 615 | |       expect(result.httpErrors).toEqual([])
+ 616 | |       return {
+ 617 | |         pageErrors: 0,
+ 618 | |         unexpectedHttpErrors: 0,
+ 619 | |         expectedInvalidPinResponses: result.expectedHttpErrors.filter(
+ 620 | |           (item) => item.classification === "intentional-invalid-pin",
+ 621 | |         ).length,
+ 622 | |         expectedReviewMetadataAbsent: result.expectedHttpErrors.filter(
+ 623 | |           (item) => item.classification === "optional-review-metadata-absent",
+ 624 | |         ).length,
+ 625 | |       }
+ 626 | `->   })
+ 627 |       assert.equal(head(), revision)
+     `----
+  help: Consider removing the `async` keyword.
+
+  x eslint(curly): Expected { after 'for-of'.
+     ,-[extensions/qa/product-canonical-controls.mjs:638:35]
+ 637 |   persist()
+ 638 |   for (const context of contexts) await context.close()
+     :                                   ^^^^^^^^^^^^^^^^^^^^^
+ 639 |   await browser.close()
+     `----
+  help: Replace `await context.close()` with `{await context.close()}`.
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[extensions/qa/product-canonical-controls.mjs:641:31]
+ 640 | }
+ 641 | if (result.status !== "PASS") process.exitCode = 1
+     :                               ^^^^^^^^^^^^^^^^^^^^
+     `----
+  help: Replace `process.exitCode = 1` with `{process.exitCode = 1}`.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:111:5]
+ 110 |     if (response.status() < 400) return
+ 111 |     const pathname = new URL(response.url()).pathname
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 112 |     if (pathname === "/branding/theme.json") return
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:112:5]
+ 111 |     const pathname = new URL(response.url()).pathname
+ 112 |     if (pathname === "/branding/theme.json") return
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 113 |     const item = {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:113:5]
+ 112 |     if (pathname === "/branding/theme.json") return
+ 113 |     const item = {
+     :     ^^^^^^^^^^^^^^
+ 114 |       role,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:119:5]
+ 118 |     }
+ 119 |     if (
+     :     ^^^^
+ 120 |       activeCase === "join-invalid-pin-validation" &&
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:156:7]
+ 155 |           : frame.payload.toString()
+ 156 |       if (!payload.startsWith("42")) return
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 157 |       try {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:157:7]
+ 156 |       if (!payload.startsWith("42")) return
+ 157 |       try {
+     :       ^^^^^
+ 158 |         const event = JSON.parse(payload.slice(2))[0]
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:159:9]
+ 158 |         const event = JSON.parse(payload.slice(2))[0]
+ 159 |         if (typeof event === "string" && !target.includes(event))
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 160 |           target.push(event)
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:169:3]
+ 168 |   })
+ 169 |   return page
+     :   ^^^^^^^^^^^
+ 170 | }
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:175:3]
+ 174 |   item.startedAt = new Date().toISOString()
+ 175 |   try {
+     :   ^^^^^
+ 176 |     item.observed = await action()
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:181:5]
+ 180 |     item.error = String(error)
+ 181 |     if (page) {
+     :     ^^^^^^^^^^^
+ 182 |       item.visibleText = (
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:196:3]
+ 195 |   }
+ 196 |   item.finishedAt = new Date().toISOString()
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 197 |   persist()
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:198:3]
+ 197 |   persist()
+ 198 |   return item.status === "PASS"
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 199 | }
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:203:5]
+ 202 |     const item = result.cases.find((entry) => entry.id === id)
+ 203 |     if (item.status === "NOT_RUN")
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 204 |       Object.assign(item, { status: "BLOCKED", reason })
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:210:3]
+ 209 |   const locator = page.getByTestId("editor-panel-" + id)
+ 210 |   if (!(await locator.isVisible()))
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 211 |     await page.getByTestId("editor-panel-toggle-" + id).click()
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:212:3]
+ 211 |     await page.getByTestId("editor-panel-toggle-" + id).click()
+ 212 |   await expect(locator).toBeVisible()
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 213 |   return locator
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:213:3]
+ 212 |   await expect(locator).toBeVisible()
+ 213 |   return locator
+     :   ^^^^^^^^^^^^^^
+ 214 | }
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:219:5]
+ 218 |     const style = getComputedStyle(element)
+ 219 |     return {
+     :     ^^^^^^^^
+ 220 |       width: rect.width,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:233:1]
+ 232 | let launched
+ 233 | try {
+     : ^^^^^
+ 234 |   const index = await manager.request.get("/")
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:286:7]
+ 285 |       )
+ 286 |       return {
+     :       ^^^^^^^^
+ 287 |         syntheticEmail: address,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:294:3]
+ 293 |   )
+ 294 |   if (accountReady) {
+     :   ^^^^^^^^^^^^^^^^^^^
+ 295 |     const selected = await runCase(
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:316:9]
+ 315 |         ).not.toContainText("First fixture?")
+ 316 |         return {
+     :         ^^^^^^^^
+ 317 |           selectedOrdinal: 2,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:323:5]
+ 322 |     )
+ 323 |     if (selected) {
+     :     ^^^^^^^^^^^^^^^
+ 324 |       const saved = await runCase(
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:357:11]
+ 356 |           expect(stored.questions[1].answers[0]).toBe("Correct second answer")
+ 357 |           return {
+     :           ^^^^^^^^
+ 358 |             method: "PUT",
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:367:7]
+ 366 |       )
+ 367 |       if (saved)
+     :       ^^^^^^^^^^
+ 368 |         await runCase(
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:390:13]
+ 389 |             })
+ 390 |             return {
+     :             ^^^^^^^^
+ 391 |               selectedOrdinal: 2,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:421:9]
+ 420 |         await expect(start.or(skip).first()).toBeVisible({ timeout: 20000 })
+ 421 |         if (await start.isVisible()) await start.click()
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 422 |         await expect(skip).toBeVisible({ timeout: 20000 })
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:422:9]
+ 421 |         if (await start.isVisible()) await start.click()
+ 422 |         await expect(skip).toBeVisible({ timeout: 20000 })
+     :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 423 |         await skip.click()
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:428:9]
+ 427 |         ).toBeVisible({ timeout: 20000 })
+ 428 |         return {
+     :         ^^^^^^^^
+ 429 |           gameId: launched.gameId,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:435:5]
+ 434 |     )
+ 435 |     if (roomReady) {
+     :     ^^^^^^^^^^^^^^^^
+ 436 |       const player = await newPage("player", { width: 390, height: 844 })
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:469:9]
+ 468 |         })
+ 469 |         return {
+     :         ^^^^^^^^
+ 470 |           responseStatus: 404,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:522:11]
+ 521 |           })
+ 522 |           return {
+     :           ^^^^^^^^
+ 523 |             gameId: launched.gameId,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:531:7]
+ 530 |       )
+ 531 |       if (joined) {
+     :       ^^^^^^^^^^^^^
+ 532 |         await runCase("reconnect-existing-room", player, async () => {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:554:11]
+ 553 |           ).toBeVisible()
+ 554 |           return {
+     :           ^^^^^^^^
+ 555 |             gameId: launched.gameId,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:590:13]
+ 589 |             ).toHaveCount(0)
+ 590 |             return { persistedReferences: saved, noReconnectAfterReload: true }
+     :             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 591 |           },
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:613:3]
+ 612 |     )
+ 613 |   await runCase("browser-console-and-http", manager, async () => {
+     :   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 614 |     expect(result.pageErrors).toEqual([])
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:616:5]
+ 615 |     expect(result.httpErrors).toEqual([])
+ 616 |     return {
+     :     ^^^^^^^^
+ 617 |       pageErrors: 0,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/qa/product-canonical-controls.mjs:641:1]
+ 640 | }
+ 641 | if (result.status !== "PASS") process.exitCode = 1
+     : ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     `----
+
+Found 0 warnings and 110 errors.
+Finished in 1.0s on 2 files with 233 rules using 4 threads.

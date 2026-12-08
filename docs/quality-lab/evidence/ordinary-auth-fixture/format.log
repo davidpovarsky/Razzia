@@ -1,0 +1,9 @@
+packages/e2e/playwright.config.ts 573ms (unchanged)
+packages/e2e/utils/seed-legacy-manager.ts 283ms
+packages/e2e/utils/manager.ts 65ms
+packages/e2e/tests/manager.spec.ts 27ms (unchanged)
+packages/e2e/tests/host-followup.spec.ts 589ms (unchanged)
+packages/e2e/tests/host-guest-join.spec.ts 70ms (unchanged)
+packages/e2e/tests/host-presentation.spec.ts 212ms (unchanged)
+packages/e2e/tests/platform-opening.spec.ts 171ms (unchanged)
+packages/e2e/tests/presenter-audio.spec.ts 90ms (unchanged)

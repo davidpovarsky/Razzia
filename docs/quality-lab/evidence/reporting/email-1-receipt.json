@@ -1,0 +1,20 @@
+{
+  "recipient": "authorized current user self",
+  "gmailReceipt": {
+    "id": "1a24d7fef157a5f6",
+    "thread_id": "1a24d7fef157a5f6",
+    "label_ids": [
+      "UNREAD",
+      "SENT",
+      "INBOX"
+    ],
+    "snippet": null,
+    "history_id": null,
+    "internal_date": null,
+    "payload": null,
+    "size_estimate": null,
+    "classification_label_values": null
+  },
+  "report": "Hebrew progress1",
+  "scheduleStatus": "Sent during active run; no unsupported 30-minute ChatGPT automation created"
+}

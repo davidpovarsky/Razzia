@@ -1,0 +1,105 @@
+{
+  "host": "tadazz-quiz-server",
+  "observedAt": "2026-12-07T00:47:34.541495+00:00",
+  "containers": [
+    {
+      "id": "14a076b5e27a68d610c451de9c6f45ea53e41569fc9d2c47b5d8cba0f9092831",
+      "name": "/tadazz",
+      "image": "sha256:6b214b5c483a18d6270e87e898f7839e976b90e0b5019e9688ae4d89ddd0cccc",
+      "revision": "06e71ebee725134e4e7a1df78b48e2ff609a86d0",
+      "startedAt": "2026-12-06T23:46:02.814664969Z"
+    },
+    {
+      "id": "68b5b22cf6ba9a81749bd45de0e71c123f50d8b4c4f95850407dec657f4b0998",
+      "name": "/tadazz-phone-activity-proxy",
+      "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+      "revision": "<no value>",
+      "startedAt": "2026-12-04T04:21:41.134337822Z"
+    },
+    {
+      "id": "da4bac71c7b3ba11a7857202b5197f6dc00b6e5e5f253c231693848479c18869",
+      "name": "/tadazz-aa-sip-adapter",
+      "image": "sha256:376d5d9830b90bf1b3e214d635d4e8974551e7b6c8738fc90df02fba91d92a9b",
+      "revision": "1e7a81231b5d8da2c44730287661aac921aca425",
+      "startedAt": "2026-12-03T14:57:32.946711645Z"
+    },
+    {
+      "id": "81f760430248b808ea4546d29c0a715871c307155b6fc1ed86589c8d05e1642b",
+      "name": "/tadazz-phone-gateway",
+      "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+      "revision": "a6e2dcf1594a35d5c6593d6c4fc59299edacd7cd",
+      "startedAt": "2026-12-03T14:49:21.234597513Z"
+    },
+    {
+      "id": "cbaaecbf9fd104e5d6c0cdc53c071a66f9589951af20b1e928a9796df41c5275",
+      "name": "/tadazz-bms-preview-phone",
+      "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+      "revision": "<no value>",
+      "startedAt": "2026-11-21T21:32:26.784229695Z"
+    },
+    {
+      "id": "cdd90b3c0563d03a90b7d8dfc4cd9397a64719b433d8ccaccc0e327ad514978a",
+      "name": "/tadazz-bms-preview",
+      "image": "sha256:59e0462883b824a90df770f8444f180868867cf8087b7533fa00e9585a89801a",
+      "revision": "dcb5a513e40a1aff9434902f732671a81b4fad14",
+      "startedAt": "2026-11-21T21:32:26.499505983Z"
+    },
+    {
+      "id": "7724219ebe44109c90cbd52781191588ed6851698be61e4aae721e55255d005a",
+      "name": "/tadazz-bms-preview-runtime",
+      "image": "sha256:56c4e4cffc30d77e1f9828078071880590a0bb9ecc1379f66020e842e1fa2819",
+      "revision": "f276c9cbf86a72ab6fc689a113d7d33a1c0d21af",
+      "startedAt": "2026-11-21T21:32:26.226106822Z"
+    },
+    {
+      "id": "136f7965c0326065c6083c6b3588a8465aca4b79359444529fb87be2462b57b6",
+      "name": "/tadazz-bms-archive-phone",
+      "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+      "revision": "<no value>",
+      "startedAt": "2026-11-21T20:59:51.19059204Z"
+    },
+    {
+      "id": "7af6b2d0f803943f6d064a5cf2d91d0951d3368b796564de11dc1d306e01b360",
+      "name": "/tadazz-bms-archive",
+      "image": "sha256:37da7b2f293614d08d8889d4c3a610eb6b57aa63d458b8ecb574d9dd78eea141",
+      "revision": "cd748b88d24816c8ad473215a621ed2f6f0019c5",
+      "startedAt": "2026-11-21T20:06:46.60533991Z"
+    },
+    {
+      "id": "40c8bbe7a1a2a4a154c66342a1a521e9b3ca641ba181589b55d2ea8a28c3af24",
+      "name": "/tadazz-bms-archive-runtime",
+      "image": "sha256:56c4e4cffc30d77e1f9828078071880590a0bb9ecc1379f66020e842e1fa2819",
+      "revision": "f276c9cbf86a72ab6fc689a113d7d33a1c0d21af",
+      "startedAt": "2026-11-21T20:06:46.377270591Z"
+    },
+    {
+      "id": "5010e67c79d12c695a4ed4c53bcd05d31a99ea2befa23bfdc8c6197713c6a0ff",
+      "name": "/tadazz-bms-preview-phone-router",
+      "image": "sha256:db1888623e93a18cb9e4005a0142e01b3e6c503b029bbd7856144a5f41e7aa5e",
+      "revision": "<no value>",
+      "startedAt": "2026-11-21T21:32:37.08012638Z"
+    },
+    {
+      "id": "fdee747c2b9fc9465264761966cc4a26903244f1db192c9755a2d7025689171c",
+      "name": "/tadazz-package-runtime",
+      "image": "sha256:56c4e4cffc30d77e1f9828078071880590a0bb9ecc1379f66020e842e1fa2819",
+      "revision": "f276c9cbf86a72ab6fc689a113d7d33a1c0d21af",
+      "startedAt": "2026-11-20T03:17:01.315663717Z"
+    },
+    {
+      "id": "07b64bb4f99518e306a2e3f5a693266a6ca543fdd1676627161af7077e818872",
+      "name": "/tadazz-phase2-20261116",
+      "image": "sha256:612033cbc08ff303d04e2e7f9782a67bc03acfbcbe6141316296f0c056daf647",
+      "revision": "<no value>",
+      "startedAt": "2026-11-25T23:10:37.711779477Z"
+    },
+    {
+      "id": "501244784d5473c2d57d47d6354d59ed61f91cba4845ada9b6e54cb5613ba788",
+      "name": "/tadazz-design-system-qa-20261110",
+      "image": "sha256:612033cbc08ff303d04e2e7f9782a67bc03acfbcbe6141316296f0c056daf647",
+      "revision": "<no value>",
+      "startedAt": "2026-11-11T00:18:45.347416124Z"
+    }
+  ],
+  "readOnly": true
+}

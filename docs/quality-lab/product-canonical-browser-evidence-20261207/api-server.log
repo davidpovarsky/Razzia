@@ -1,0 +1,28 @@
+Game cleanup task started
+Isolated site QA server ready
+New game created: 011454 subject: TQL canonical control 302ae96d-e7dc-4cbd-873d-031ca8f730f5
+Game 01a24dd0-6a48-7702-bae3-55c108b1a927 added. Total games: 1
+Game 01a24dd0-6a48-7702-bae3-55c108b1a927 marked as empty. Total empty games: 1
+A user connected: socketId: J5cj2gbWyyFNui3hAAAA, clientId: 984d2f88-d426-4061-acce-569cd89b0eb5
+Game 01a24dd0-6a48-7702-bae3-55c108b1a927 reactivated. Remaining empty games: 0
+Manager reconnected to game 011454
+A user connected: socketId: 4om_K5F1MKd5jcpaAAAB, clientId: 01a24dd0-81d7-7258-bb30-21d770e98429
+A user disconnected : 4om_K5F1MKd5jcpaAAAB
+A user disconnected : J5cj2gbWyyFNui3hAAAA
+Manager disconnected from game 011454
+Game 01a24dd0-6a48-7702-bae3-55c108b1a927 marked as empty. Total empty games: 1
+Game 01a24dd0-6a48-7702-bae3-55c108b1a927 removed. Total games: 0
+New game created: 188967 subject: TQL canonical control 337c1570-bbbf-4dd2-abbf-9dd42a001c81
+Game 01a24dd2-6eae-70e1-a009-d837e7bde5f5 added. Total games: 1
+Game 01a24dd2-6eae-70e1-a009-d837e7bde5f5 marked as empty. Total empty games: 1
+A user connected: socketId: 9rzLMKhjevRbHEKFAAAC, clientId: 46de807a-efad-4e7e-b7b6-6a14fae520c5
+Game 01a24dd2-6eae-70e1-a009-d837e7bde5f5 reactivated. Remaining empty games: 0
+Manager reconnected to game 188967
+A user connected: socketId: iT1CAREuv7IeGVXPAAAD, clientId: 01a24dd2-7c75-711d-8dbe-043ba0e99f19
+A user disconnected : iT1CAREuv7IeGVXPAAAD
+A user connected: socketId: 4JlFUEROofJEReFqAAAE, clientId: 01a24dd2-7c75-711d-8dbe-043ba0e99f19
+A user disconnected : 4JlFUEROofJEReFqAAAE
+A user disconnected : 9rzLMKhjevRbHEKFAAAC
+Manager disconnected from game 188967
+Game 01a24dd2-6eae-70e1-a009-d837e7bde5f5 marked as empty. Total empty games: 1
+Game 01a24dd2-6eae-70e1-a009-d837e7bde5f5 removed. Total games: 0

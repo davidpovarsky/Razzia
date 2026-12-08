@@ -1,0 +1,9 @@
+test_missing_original_fails (test_quality_original_assets.OriginalAssetPreflight.test_missing_original_fails) ... ok
+test_original_canonical_bytes_pass_without_claiming_visual_acceptance (test_quality_original_assets.OriginalAssetPreflight.test_original_canonical_bytes_pass_without_claiming_visual_acceptance) ... ok
+test_same_length_corruption_fails_hash_verification (test_quality_original_assets.OriginalAssetPreflight.test_same_length_corruption_fails_hash_verification) ... ok
+test_truncated_original_fails (test_quality_original_assets.OriginalAssetPreflight.test_truncated_original_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.511s
+
+OK

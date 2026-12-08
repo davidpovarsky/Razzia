@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-07T02:14:38.812705+00:00",
+  "baseRevision": "1e0e16f05b2430ab0f82571531f60e6c04267316",
+  "scope": "two original synthetic package operator CI lanes; source and offline receipt controls only",
+  "originalSourceCases": 7,
+  "expectedFutureBrowserExecutions": 13,
+  "offlineControlsPassed": 17,
+  "dockerExecuted": false,
+  "browserExecuted": false,
+  "operatorCasesPassed": 0,
+  "operatorStatusAccepted": false,
+  "stagedTzilaExecuted": false,
+  "productionAcceptance": false,
+  "peerReview": {
+    "agent": "/root/product_browser",
+    "mode": "read-only source review",
+    "changes": [
+      "require original job-correlated intended rejection diagnostic",
+      "reject presence of sequence failure fields even if empty",
+      "compile actual runtime with existing createRequire banner"
+    ],
+    "remaining": "Actual Node 26 build/launch/health/store access and all original browser cases require CI."
+  },
+  "artifacts": [
+    {
+      "path": "scripts/qa/ci_operator_packages.py",
+      "bytes": 22727,
+      "sha256": "ffb4c8723903a46ffbe73b2e82e46cfe9df444e75ac6ccee7bd8f0742abd30d2"
+    },
+    {
+      "path": "scripts/qa/test_ci_operator_packages.py",
+      "bytes": 17737,
+      "sha256": "90c9b98c6182ae0cd0945cc9bf8687624e198be795161592ba717cd9550b288b"
+    },
+    {
+      "path": "scripts/qa/managed-preview-ci.Dockerfile",
+      "bytes": 2363,
+      "sha256": "d7bd8ab6aa8d3c9ab698dc67876d2f975cb239e412959898dc03ff95dbd9cb73"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/README.md",
+      "bytes": 8176,
+      "sha256": "f226ef9d60808b0a11820501998c13757f14f003317baa77a78704192cd61978"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/dockerfile-shell-syntax.json",
+      "bytes": 332,
+      "sha256": "32a70f2d7fbc97f39a73053d2ac41ec74c91c9e64cbcbc61c6a6db5b0dfdd545"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/format.log",
+      "bytes": 491,
+      "sha256": "bc13c76f42cdf76ff7917a2a657fbe409b72bfeea4fa6c9336707213872deee2"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/offline-controls-attempt-1.json",
+      "bytes": 1057,
+      "sha256": "f664cd63b9ede4c8b48b6ae38c2033c52cc54336ebf3312a3a9d428599187649"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/offline-controls-attempt-1.log",
+      "bytes": 2947,
+      "sha256": "32bf39726e054dde1761ece711d99b6e651374d61bdc830b48758fc573d17a3a"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/offline-controls-attempt-2.log",
+      "bytes": 3104,
+      "sha256": "f6dd8db0e8b438ca61d634b99aed4241a1ced772bff2cc1faddd9f9610c77010"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/offline-controls-final.json",
+      "bytes": 2330,
+      "sha256": "cc40c2531db5f913a9c4af3d8180202282317b56e5518047bf6b3ffb35798993"
+    },
+    {
+      "path": "docs/quality-lab/evidence/operator-package-ci/python-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

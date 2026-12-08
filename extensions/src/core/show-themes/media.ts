@@ -36,7 +36,9 @@ export function detachThemeMedia(
   const copy = structuredClone(overrides)
   for (const group of [copy, ...Object.values(copy.roles ?? {})]) {
     for (const element of Object.values(group.elements ?? {})) {
-      if (element.imageUrl === url) delete element.imageUrl
+      if (element.imageUrl === url) {
+        delete element.imageUrl
+      }
     }
     for (const selection of [
       ...Object.values(group.slots ?? {}),

@@ -40,15 +40,15 @@ synthetic QA tenant. The interface is live production software; the records are
 test evidence rather than customer activity. The screenshots visibly show the
 Automated tests classification and the synthetic QA label.
 
-| Image | What it shows |
-| --- | --- |
-| synthetic-overview-desktop.png | Original Tadazz desktop Activity overview and filters |
-| synthetic-live-detail.png | Actual browser-observed event, approximate country, pseudonymous session and final application version |
-| synthetic-customer-timeline.png | Authorized synthetic account directory label and activity timeline |
-| synthetic-funnel.png | Actual ordered funnel counts, including truthful zero later stages |
-| synthetic-scoped-errors.png | Scoped error view, empty result and explicit infrastructure restriction |
-| synthetic-overview-mobile.png | 390px layout and mobile navigation |
-| synthetic-overview-hebrew-ipad.png | 834px Hebrew RTL overview |
+| Image                              | What it shows                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| synthetic-overview-desktop.png     | Original Tadazz desktop Activity overview and filters                                                  |
+| synthetic-live-detail.png          | Actual browser-observed event, approximate country, pseudonymous session and final application version |
+| synthetic-customer-timeline.png    | Authorized synthetic account directory label and activity timeline                                     |
+| synthetic-funnel.png               | Actual ordered funnel counts, including truthful zero later stages                                     |
+| synthetic-scoped-errors.png        | Scoped error view, empty result and explicit infrastructure restriction                                |
+| synthetic-overview-mobile.png      | 390px layout and mobile navigation                                                                     |
+| synthetic-overview-hebrew-ipad.png | 834px Hebrew RTL overview                                                                              |
 
 All seven original PNGs were visually reviewed for readability, layout, correct
 synthetic classification and absence of rendered Activity API errors. The event

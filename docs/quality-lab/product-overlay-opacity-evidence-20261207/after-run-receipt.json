@@ -1,0 +1,80 @@
+{
+  "sourceCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "startedAt": "2026-12-07T01:26:40.712701+00:00",
+  "status": "FINISHED",
+  "productionAcceptance": false,
+  "physicalSafari": false,
+  "gameSpeed": 1,
+  "caseTimeoutMs": 90000,
+  "workerCount": 1,
+  "expectedCaseCount": 2,
+  "steps": [
+    {
+      "label": "asset-preflight",
+      "command": [
+        "python3",
+        "scripts/qa/quality_original_assets.py",
+        "--output",
+        "/mnt/development/projects/tadazz-tql-product-20261207/docs/quality-lab/product-overlay-opacity-evidence-20261207/asset-preflight.json"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:26:40.713208+00:00",
+      "finishedAt": "2026-12-07T01:26:40.828401+00:00",
+      "loadAverageAfter": [
+        0.6259765625,
+        1.76806640625,
+        2.615234375
+      ]
+    },
+    {
+      "label": "build-fixed",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-07T01:26:40.828939+00:00",
+      "finishedAt": "2026-12-07T01:26:48.888910+00:00",
+      "loadAverageAfter": [
+        1.29248046875,
+        1.87451171875,
+        2.6416015625
+      ]
+    },
+    {
+      "label": "browser-fixed",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "--config",
+        "playwright.ui-fidelity.config.ts",
+        "--grep",
+        "native overlays preserve saved geometry while allowing selection, style edits and saving"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-07T01:26:48.891099+00:00",
+      "finishedAt": "2026-12-07T01:28:05.037776+00:00",
+      "loadAverageAfter": [
+        2.64892578125,
+        2.07275390625,
+        2.6455078125
+      ]
+    }
+  ],
+  "siteIndexSha256": "886d8f30ebf07b4d1375f7c71247dd06015a52f5c17c2cbbda28d58b877871c6",
+  "browserExitCode": 1,
+  "stats": {
+    "startTime": "2026-12-07T01:26:49.802Z",
+    "duration": 75170.50899999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "finishedAt": "2026-12-07T01:28:05.287875+00:00",
+  "sourceCommitAfter": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "trackedDiffAfter": []
+}

@@ -1,0 +1,19 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infrastructure-20261207[39m
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime-health.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1657[2mms[22m[39m
+   [32m✓[39m TQL-15 independent failure and recovery signals [2m(3)[22m
+     [33m[2m✓[22m[39m reports retention failure even when no producer event was lost, and clears only after successful retention[33m 1127[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an initial retention failure visible even if storage opens successfully[33m 395[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1258[2mms[22m[39m
+   [32m✓[39m activity producer runtime [2m(7)[22m
+     [33m[2m✓[22m[39m keeps an explicitly designated admin fixture classified as a test when exporting[33m 842[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1648[2mms[22m[39m
+   [32m✓[39m authorized activity queries [2m(11)[22m
+     [33m[2m✓[22m[39m promotes a bounded synthetic load with monotonic cursors and no missing accepted events[33m 904[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 22:09:50
+[2m   Duration [22m 2.63s[2m (tests 77%, transform 12%, import 9%, setup 2%, worker 1%)[22m
+

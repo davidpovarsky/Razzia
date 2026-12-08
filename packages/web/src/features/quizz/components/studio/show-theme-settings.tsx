@@ -22,6 +22,7 @@ import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/M
 import ConfigField from "@razzia/web/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
+import { showThemeFamilyChoices } from "./show-theme-choices"
 import { BackgroundFillControls } from "./background-fill-controls"
 import { BackgroundTreatmentControls } from "./background-treatment-controls"
 import { ThemeAudioOptions } from "./theme-audio-options"
@@ -72,19 +73,23 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     (typeof SHOW_THEME_SLOTS)[number] | null
   >(null)
   const [archiveFull, setArchiveFull] = useState(false)
+  const [versionChoices, setVersionChoices] = useState<{
+    selectedPin: string
+    versions: Record<string, string>
+  } | null>(null)
   const selected = defaults.showTheme ?? createDefaultShowTheme()
   const theme = resolveShowTheme({
     selection: selected,
     role: "manager",
     registry,
   })
-  const choices = available.some(
-    (value) =>
-      value.id === theme.definition.id &&
-      value.version === theme.definition.version,
-  )
-    ? available
-    : [...available, theme.definition]
+  const selectedPin = `${selected.id}@${selected.version}`
+  const choices = showThemeFamilyChoices({
+    registry,
+    available,
+    selected,
+    history: defaults.themeHistory,
+  })
   const update = (overrides: ThemeOverrides) =>
     updateDefaults({ showTheme: { ...selected, overrides } })
   const choose = (
@@ -124,6 +129,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
         : history,
     })
     setPending(null)
+    setVersionChoices(null)
     setActiveTab("questions")
 
     return true
@@ -225,7 +231,25 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
           </p>
         )}
         <div className={compact ? "flex flex-col gap-3" : "ux-theme-grid"}>
-          {choices.map((definition) => {
+          {choices.map((family) => {
+            const requestedVersion =
+              versionChoices?.selectedPin === selectedPin
+                ? versionChoices.versions[family.id]
+                : undefined
+            const choice =
+              family.versions.find(
+                (value) => value.definition.version === requestedVersion,
+              ) ?? family.preferred
+            const { definition } = choice
+            const name =
+              definition.id === "bms-memory-files"
+                ? t("School Files", { ns: "tadazzSite" })
+                : showThemeText(
+                    definition,
+                    definition.nameKey,
+                    i18n.language,
+                    (key) => t(key),
+                  )
             const poster = definition.assets.find(
               (asset) => asset.id === definition.posterAssetId,
             )
@@ -236,13 +260,14 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
 
             return (
               <div
-                key={`${definition.id}@${definition.version}`}
+                key={family.id}
                 className={
                   compact
                     ? "border-accent grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 rounded-xl border p-3"
                     : "border-accent flex flex-col items-stretch gap-3 rounded-xl border p-4"
                 }
                 data-testid={`show-theme-${definition.id}`}
+                data-theme-version={definition.version}
               >
                 <img
                   src={poster?.url}
@@ -261,16 +286,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                       : "flex min-w-0 flex-1 flex-col gap-1 sm:min-w-40"
                   }
                 >
-                  <p className="text-foreground font-semibold">
-                    {definition.id === "bms-memory-files"
-                      ? t("School Files", { ns: "tadazzSite" })
-                      : showThemeText(
-                          definition,
-                          definition.nameKey,
-                          i18n.language,
-                          (key) => t(key),
-                        )}
-                  </p>
+                  <p className="text-foreground font-semibold">{name}</p>
                   <p className="text-muted-foreground text-xs">
                     {customerDescriptions[definition.id]
                       ? t(customerDescriptions[definition.id], {
@@ -283,6 +299,37 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                           (key) => t(key),
                         )}
                   </p>
+                  {family.versions.length > 1 ? (
+                    <div className="flex flex-col gap-1">
+                      <span className="text-muted-foreground text-xs">
+                        {t("extensions:themes.version")}
+                      </span>
+                      <StudioSelect
+                        value={definition.version}
+                        ariaLabel={`${name}: ${t("extensions:themes.version")}`}
+                        dataTestId={`theme-version-${family.id}`}
+                        items={family.versions.map((value) => ({
+                          value: value.definition.version,
+                          label: value.definition.version,
+                        }))}
+                        onChange={(version) =>
+                          setVersionChoices((previous) => ({
+                            selectedPin,
+                            versions: {
+                              ...(previous?.selectedPin === selectedPin
+                                ? previous.versions
+                                : {}),
+                              [family.id]: version,
+                            },
+                          }))
+                        }
+                      />
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground text-xs">
+                      {t("extensions:themes.version")}: {definition.version}
+                    </p>
+                  )}
                   {definition.id === "story-builder" && (
                     <p className="text-muted-foreground text-xs">
                       {t(
@@ -302,16 +349,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
                       : "ux-editor-primary min-h-11"
                   }
                   onClick={() => {
-                    const previous = defaults.themeHistory?.find(
-                      (item) =>
-                        item.id === definition.id &&
-                        item.version === definition.version,
-                    )
-                    const next = previous ?? {
-                      id: definition.id,
-                      version: definition.version,
-                      overrides: {},
-                    }
+                    const next = structuredClone(choice.selection)
 
                     if (
                       defaults.showTheme &&

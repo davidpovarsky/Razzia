@@ -1,0 +1,45 @@
+[
+  {
+    "file": "packages/socket/src/api/managed-clients.test.ts",
+    "message": "",
+    "assertions": [
+      {
+        "name": "managed-client HTTP/native boundaries launches the original installed custom theme with its music/media and charges/saves under its owner",
+        "message": "AssertionError: expected \"reserveBilledGame\" to be called with arguments: [ …(2) ]\u001b[90m\n\nReceived:\n\n\u001b[1m  1st reserveBilledGame call:\n\n\u001b[22m\u001b[2m  [\u001b[22m\n\u001b[2m    \"b1cffc45-c0e2-4866-9e22-7e927c2059a3\",\u001b[22m\n\u001b[2m    \"01a24d6a-590e-7073-a45f-cedc0c025d06\",\u001b[22m\n\u001b[31m+   \"bfNXz3D7IGs9FjgzbgmlL\",\u001b[90m\n\u001b[2m  ]\u001b[22m\n\u001b[39m\u001b[90m\n\nNumber of calls: \u001b[1m1\u001b[22m\n\u001b[39m\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/index.C4tKZ0yW.js:2233:10)\n    at Proxy.<anonymous> (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/no"
+      }
+    ]
+  },
+  {
+    "file": "packages/socket/src/api/extensions/demo-catalog.test.ts",
+    "message": "",
+    "assertions": [
+      {
+        "name": "demo catalog defaults off and never changes the bundled registry",
+        "message": "AssertionError: expected [ 'tadazz-classic', …(35) ] to deeply equal [ 'tadazz-classic', …(18) ]\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/socket/src/api/extensions/demo-catalog.test.ts:42:61\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+      },
+      {
+        "name": "explicit demo mode authenticates reads, resolves exact versions and denies workspace writes",
+        "message": "AssertionError: expected [ 'tadazz-classic', …(35) ] to deeply equal [ 'tadazz-classic', …(18) ]\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/socket/src/api/extensions/demo-catalog.test.ts:104:61\n    at async file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+      }
+    ]
+  },
+  {
+    "file": "packages/web/src/locales/locales.test.ts",
+    "message": "",
+    "assertions": [
+      {
+        "name": "translations every key used in web exists",
+        "message": "AssertionError: expected [ Array(1) ] to deeply equal []\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/web/src/locales/locales.test.ts:143:23\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2869:63\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node"
+      },
+      {
+        "name": "translations every key used in socket exists",
+        "message": "AssertionError: expected [ 'errors:extensions.fileTooLarge' ] to deeply equal []\n    at /mnt/development/projects/tadazz-tql-root-20261207/packages/web/src/locales/locales.test.ts:143:23\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2869:63\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35\n    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0."
+      }
+    ]
+  },
+  {
+    "file": "packages/web/src/features/game/phase-a-flow.browser.test.ts",
+    "message": "",
+    "assertions": []
+  }
+]

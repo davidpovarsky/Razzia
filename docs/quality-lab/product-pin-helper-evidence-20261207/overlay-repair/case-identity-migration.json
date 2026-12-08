@@ -1,0 +1,43 @@
+{
+  "oldTitle": "native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving",
+  "newTitle": "native overlays preserve saved geometry while allowing selection, style edits and saving",
+  "authorityTask": "1221110857236226",
+  "authorityItem": 7,
+  "authorityBytesSha256": "0c5fbafe2f3fc0f1899a43459c072d93c14b875e57a8679d3210034849b43f46",
+  "userApprovalLocalDate": "2026-12-02T22:42:00+02:00",
+  "originalImplementationCommit": "f1880b090ce73c616f505fc50a9be09562b78531",
+  "sourceRepairCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "caseCountChange": 0,
+  "logicalCasesBefore": 11,
+  "logicalCasesAfter": 11,
+  "engines": [
+    "chromium",
+    "webkit-ipad"
+  ],
+  "expectedExecutedCases": 22,
+  "oldFailedResultsPreserved": true,
+  "oldMovementRequirementClaimedAsPass": false,
+  "fixture": {
+    "position": {
+      "x": 0.37,
+      "y": 0.62
+    },
+    "widthPct": 28,
+    "rotationDeg": 15
+  },
+  "permittedEdits": {
+    "label": "Geometry preserved layer",
+    "widthPct": 42,
+    "opacity": 0.7
+  },
+  "expectedPersistedPosition": {
+    "x": 0.37,
+    "y": 0.62
+  },
+  "expectedRetainedRotationDeg": 15,
+  "negativeControls": {
+    "restoredResetButtonSource": "Running real original-app build and browser oracle",
+    "serializedMovedOrResetOrMissingPosition": "Included in the maintained browser case, separate from server mutation"
+  },
+  "scope": "Stored overlay geometry and allowed authoring paths in one original scene; not all canvas elements or all media/theme designs"
+}

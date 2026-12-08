@@ -1,0 +1,958 @@
+﻿2026-12-07T00:03:41.1140745Z Current runner version: '2.338.2'
+2026-12-07T00:03:41.1162155Z ##[group]Runner Image Provisioner
+2026-12-07T00:03:41.1162927Z Hosted Compute Agent
+2026-12-07T00:03:41.1163410Z Version: 20261111.635
+2026-12-07T00:03:41.1164003Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:03:41.1164618Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:03:41.1165226Z Worker ID: {9ee9d386-404d-471d-9185-524e34cf0508}
+2026-12-07T00:03:41.1165851Z Region: westus2
+2026-12-07T00:03:41.1166301Z Cloud: Azure
+2026-12-07T00:03:41.1166756Z ##[endgroup]
+2026-12-07T00:03:41.1167832Z ##[group]Operating System
+2026-12-07T00:03:41.1168358Z Ubuntu
+2026-12-07T00:03:41.1168836Z 26.04.1
+2026-12-07T00:03:41.1169252Z LTS
+2026-12-07T00:03:41.1169954Z ##[endgroup]
+2026-12-07T00:03:41.1170457Z ##[group]Runner Image
+2026-12-07T00:03:41.1170954Z Image: ubuntu-26.04
+2026-12-07T00:03:41.1171475Z Version: 20261129.15.1
+2026-12-07T00:03:41.1172493Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T00:03:41.1173754Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T00:03:41.1174514Z ##[endgroup]
+2026-12-07T00:03:41.1175418Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:03:41.1176965Z Contents: read
+2026-12-07T00:03:41.1177518Z Metadata: read
+2026-12-07T00:03:41.1178100Z ##[endgroup]
+2026-12-07T00:03:41.1179902Z Secret source: Actions
+2026-12-07T00:03:41.1180777Z Cache mode: write
+2026-12-07T00:03:41.1181326Z Prepare workflow directory
+2026-12-07T00:03:41.1645697Z Prepare all required actions
+2026-12-07T00:03:41.1701981Z Getting action download info
+2026-12-07T00:03:41.4775542Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T00:03:41.9386467Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-07T00:03:42.0783373Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-07T00:03:42.2711112Z Complete job name: E2E / next-native
+2026-12-07T00:03:42.3394827Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T00:03:42.3395687Z with:
+2026-12-07T00:03:42.3396095Z   ref: c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:42.3396607Z   repository: davidpovarsky/Razzia
+2026-12-07T00:03:42.3400028Z   token: ***
+2026-12-07T00:03:42.3400402Z   ssh-strict: true
+2026-12-07T00:03:42.3400787Z   ssh-user: git
+2026-12-07T00:03:42.3401170Z   persist-credentials: true
+2026-12-07T00:03:42.3401585Z   clean: true
+2026-12-07T00:03:42.3401965Z   sparse-checkout-cone-mode: true
+2026-12-07T00:03:42.3402409Z   fetch-depth: 1
+2026-12-07T00:03:42.3402775Z   fetch-tags: false
+2026-12-07T00:03:42.3403157Z   show-progress: true
+2026-12-07T00:03:42.3403534Z   lfs: false
+2026-12-07T00:03:42.3403882Z   submodules: false
+2026-12-07T00:03:42.3404288Z   set-safe-directory: true
+2026-12-07T00:03:42.3404715Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:03:42.3405617Z env:
+2026-12-07T00:03:42.3405986Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:03:42.3406769Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:03:42.3407569Z ##[endgroup]
+2026-12-07T00:03:42.5759675Z Syncing repository: davidpovarsky/Razzia
+2026-12-07T00:03:42.5761848Z ##[group]Getting Git version info
+2026-12-07T00:03:42.5762567Z Working directory is '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:03:42.5763796Z [command]/usr/bin/git version
+2026-12-07T00:03:42.5765164Z git version 2.56.1
+2026-12-07T00:03:42.5782146Z ##[endgroup]
+2026-12-07T00:03:42.5796534Z Temporarily overriding HOME='/home/runner/work/_temp/09b50a86-1a17-47de-a6b5-07bc310dc274' before making global git config changes
+2026-12-07T00:03:42.5798802Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:03:42.5800764Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:03:42.5860703Z Deleting the contents of '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:03:42.5862084Z ##[group]Determining repository object format
+2026-12-07T00:03:42.5862969Z ##[endgroup]
+2026-12-07T00:03:42.5863604Z ##[group]Initializing the repository
+2026-12-07T00:03:42.5864500Z [command]/usr/bin/git init /home/runner/work/Razzia/Razzia
+2026-12-07T00:03:42.5939508Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:03:42.5940924Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:03:42.5941862Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:03:42.5942648Z hint: call:
+2026-12-07T00:03:42.5943092Z hint:
+2026-12-07T00:03:42.5943722Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:03:42.5944596Z hint:
+2026-12-07T00:03:42.5945430Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:03:42.5946766Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:03:42.5947705Z hint:
+2026-12-07T00:03:42.5948321Z hint: 	git branch -m <name>
+2026-12-07T00:03:42.5948978Z hint:
+2026-12-07T00:03:42.5950025Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:03:42.5951233Z Initialized empty Git repository in /home/runner/work/Razzia/Razzia/.git/
+2026-12-07T00:03:42.5957002Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/Razzia
+2026-12-07T00:03:42.6008606Z ##[endgroup]
+2026-12-07T00:03:42.6009255Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:03:42.6012633Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:03:42.6055953Z ##[endgroup]
+2026-12-07T00:03:42.6056987Z ##[group]Setting up auth
+2026-12-07T00:03:42.6057659Z Removing SSH command configuration
+2026-12-07T00:03:42.6068850Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:03:42.6104931Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:03:42.6507589Z Removing HTTP extra header
+2026-12-07T00:03:42.6520862Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:03:42.6548629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:03:42.6785315Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:03:42.6788512Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:03:42.6819330Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:03:42.7060577Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:03:42.7123504Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git.path /home/runner/work/_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:03:42.7526766Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:03:42.8067503Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:03:42.8581837Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:03:42.8613797Z ##[endgroup]
+2026-12-07T00:03:42.8615556Z ##[group]Fetching the repository
+2026-12-07T00:03:42.8689406Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:04:06.2901534Z From https://github.com/davidpovarsky/Razzia
+2026-12-07T00:04:06.2902149Z  * branch            c22fb9d1f0b300e5a6589aef082e78d39eb84cba -> FETCH_HEAD
+2026-12-07T00:04:06.2909494Z [command]/usr/bin/git rev-parse --verify --quiet c22fb9d1f0b300e5a6589aef082e78d39eb84cba^{object}
+2026-12-07T00:04:06.2937558Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:04:06.2946530Z ##[endgroup]
+2026-12-07T00:04:06.2947089Z ##[group]Determining the checkout info
+2026-12-07T00:04:06.2947608Z ##[endgroup]
+2026-12-07T00:04:06.2947943Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:04:06.3006943Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:04:06.3038832Z ##[group]Checking out the ref
+2026-12-07T00:04:06.3043317Z [command]/usr/bin/git checkout --progress --force c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:04:07.3895633Z Updating files:  16% (2592/15838)
+2026-12-07T00:04:07.4615441Z Updating files:  17% (2693/15838)
+2026-12-07T00:04:07.4834699Z Updating files:  18% (2851/15838)
+2026-12-07T00:04:07.5371496Z Updating files:  19% (3010/15838)
+2026-12-07T00:04:07.5591232Z Updating files:  20% (3168/15838)
+2026-12-07T00:04:07.5832738Z Updating files:  21% (3326/15838)
+2026-12-07T00:04:07.6055728Z Updating files:  22% (3485/15838)
+2026-12-07T00:04:07.6840629Z Updating files:  23% (3643/15838)
+2026-12-07T00:04:07.7622330Z Updating files:  24% (3802/15838)
+2026-12-07T00:04:07.8236671Z Updating files:  25% (3960/15838)
+2026-12-07T00:04:07.8854544Z Updating files:  26% (4118/15838)
+2026-12-07T00:04:07.9337637Z Updating files:  27% (4277/15838)
+2026-12-07T00:04:07.9894199Z Updating files:  28% (4435/15838)
+2026-12-07T00:04:08.0337096Z Updating files:  29% (4594/15838)
+2026-12-07T00:04:08.0418760Z Updating files:  30% (4752/15838)
+2026-12-07T00:04:08.0491563Z Updating files:  31% (4910/15838)
+2026-12-07T00:04:08.0566253Z Updating files:  32% (5069/15838)
+2026-12-07T00:04:08.0749267Z Updating files:  33% (5227/15838)
+2026-12-07T00:04:08.0812874Z Updating files:  34% (5385/15838)
+2026-12-07T00:04:08.0870567Z Updating files:  35% (5544/15838)
+2026-12-07T00:04:08.0918554Z Updating files:  36% (5702/15838)
+2026-12-07T00:04:08.0997651Z Updating files:  37% (5861/15838)
+2026-12-07T00:04:08.1046232Z Updating files:  38% (6019/15838)
+2026-12-07T00:04:08.1101383Z Updating files:  39% (6177/15838)
+2026-12-07T00:04:08.1218295Z Updating files:  40% (6336/15838)
+2026-12-07T00:04:08.1340651Z Updating files:  41% (6494/15838)
+2026-12-07T00:04:08.1456303Z Updating files:  42% (6652/15838)
+2026-12-07T00:04:08.1536234Z Updating files:  43% (6811/15838)
+2026-12-07T00:04:08.1598625Z Updating files:  44% (6969/15838)
+2026-12-07T00:04:08.1682514Z Updating files:  45% (7128/15838)
+2026-12-07T00:04:08.1797797Z Updating files:  46% (7286/15838)
+2026-12-07T00:04:08.1884643Z Updating files:  47% (7444/15838)
+2026-12-07T00:04:08.2104240Z Updating files:  48% (7603/15838)
+2026-12-07T00:04:08.2202735Z Updating files:  49% (7761/15838)
+2026-12-07T00:04:08.2360484Z Updating files:  50% (7919/15838)
+2026-12-07T00:04:08.2429291Z Updating files:  51% (8078/15838)
+2026-12-07T00:04:08.2581915Z Updating files:  52% (8236/15838)
+2026-12-07T00:04:08.2650294Z Updating files:  53% (8395/15838)
+2026-12-07T00:04:08.2718198Z Updating files:  54% (8553/15838)
+2026-12-07T00:04:08.2790309Z Updating files:  55% (8711/15838)
+2026-12-07T00:04:08.2886430Z Updating files:  56% (8870/15838)
+2026-12-07T00:04:08.2964012Z Updating files:  57% (9028/15838)
+2026-12-07T00:04:08.3074210Z Updating files:  58% (9187/15838)
+2026-12-07T00:04:08.3137070Z Updating files:  59% (9345/15838)
+2026-12-07T00:04:08.3192815Z Updating files:  60% (9503/15838)
+2026-12-07T00:04:08.3204260Z Updating files:  60% (9622/15838)
+2026-12-07T00:04:08.3268187Z Updating files:  61% (9662/15838)
+2026-12-07T00:04:08.3480475Z Updating files:  62% (9820/15838)
+2026-12-07T00:04:08.4909517Z Updating files:  63% (9978/15838)
+2026-12-07T00:04:08.4967581Z Updating files:  64% (10137/15838)
+2026-12-07T00:04:08.5017876Z Updating files:  65% (10295/15838)
+2026-12-07T00:04:08.5068150Z Updating files:  66% (10454/15838)
+2026-12-07T00:04:08.5491850Z Updating files:  67% (10612/15838)
+2026-12-07T00:04:08.6794369Z Updating files:  68% (10770/15838)
+2026-12-07T00:04:08.7015957Z Updating files:  69% (10929/15838)
+2026-12-07T00:04:08.8162329Z Updating files:  70% (11087/15838)
+2026-12-07T00:04:08.8322308Z Updating files:  71% (11245/15838)
+2026-12-07T00:04:08.8899579Z Updating files:  72% (11404/15838)
+2026-12-07T00:04:08.9152971Z Updating files:  73% (11562/15838)
+2026-12-07T00:04:08.9523759Z Updating files:  74% (11721/15838)
+2026-12-07T00:04:08.9789340Z Updating files:  75% (11879/15838)
+2026-12-07T00:04:09.0006829Z Updating files:  76% (12037/15838)
+2026-12-07T00:04:09.0332133Z Updating files:  77% (12196/15838)
+2026-12-07T00:04:09.0404919Z Updating files:  78% (12354/15838)
+2026-12-07T00:04:09.0452984Z Updating files:  79% (12513/15838)
+2026-12-07T00:04:09.0753251Z Updating files:  80% (12671/15838)
+2026-12-07T00:04:09.1008241Z Updating files:  81% (12829/15838)
+2026-12-07T00:04:09.1085215Z Updating files:  82% (12988/15838)
+2026-12-07T00:04:09.1246627Z Updating files:  83% (13146/15838)
+2026-12-07T00:04:09.1330466Z Updating files:  84% (13304/15838)
+2026-12-07T00:04:09.1436842Z Updating files:  85% (13463/15838)
+2026-12-07T00:04:09.1583265Z Updating files:  86% (13621/15838)
+2026-12-07T00:04:09.1661710Z Updating files:  87% (13780/15838)
+2026-12-07T00:04:09.1741733Z Updating files:  88% (13938/15838)
+2026-12-07T00:04:09.1845191Z Updating files:  89% (14096/15838)
+2026-12-07T00:04:09.1923465Z Updating files:  90% (14255/15838)
+2026-12-07T00:04:09.1991603Z Updating files:  91% (14413/15838)
+2026-12-07T00:04:09.2085103Z Updating files:  92% (14571/15838)
+2026-12-07T00:04:09.2690994Z Updating files:  93% (14730/15838)
+2026-12-07T00:04:09.3285947Z Updating files:  94% (14888/15838)
+2026-12-07T00:04:09.4547123Z Updating files:  94% (14934/15838)
+2026-12-07T00:04:09.7167826Z Updating files:  95% (15047/15838)
+2026-12-07T00:04:10.3247068Z Updating files:  96% (15205/15838)
+2026-12-07T00:04:10.4837162Z Updating files:  96% (15352/15838)
+2026-12-07T00:04:10.4902260Z Updating files:  97% (15363/15838)
+2026-12-07T00:04:10.4985498Z Updating files:  98% (15522/15838)
+2026-12-07T00:04:10.5069992Z Updating files:  99% (15680/15838)
+2026-12-07T00:04:10.5070428Z Updating files: 100% (15838/15838)
+2026-12-07T00:04:10.5070847Z Updating files: 100% (15838/15838), done.
+2026-12-07T00:04:10.5333720Z Note: switching to 'c22fb9d1f0b300e5a6589aef082e78d39eb84cba'.
+2026-12-07T00:04:10.5334051Z 
+2026-12-07T00:04:10.5334588Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:04:10.5334964Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:04:10.5335362Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:04:10.5335580Z 
+2026-12-07T00:04:10.5335739Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:04:10.5336093Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:04:10.5336292Z 
+2026-12-07T00:04:10.5336379Z   git switch -c <new-branch-name>
+2026-12-07T00:04:10.5336522Z 
+2026-12-07T00:04:10.5336608Z Or undo this operation with:
+2026-12-07T00:04:10.5336731Z 
+2026-12-07T00:04:10.5336808Z   git switch -
+2026-12-07T00:04:10.5336902Z 
+2026-12-07T00:04:10.5337072Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:04:10.5337297Z 
+2026-12-07T00:04:10.5337503Z HEAD is now at c22fb9d docs(quality): record safe integration and bounded reporting activation
+2026-12-07T00:04:10.5585901Z ##[endgroup]
+2026-12-07T00:04:10.5631700Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:04:10.5655578Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:04:10.5902707Z Prepare all required actions
+2026-12-07T00:04:10.5903219Z Getting action download info
+2026-12-07T00:04:10.7135375Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-07T00:04:11.1130012Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-12-07T00:04:11.3474773Z ##[group]Run ./.github/actions/setup
+2026-12-07T00:04:11.3475006Z env:
+2026-12-07T00:04:11.3475177Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:11.3475556Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:11.3475965Z ##[endgroup]
+2026-12-07T00:04:11.3522131Z ##[start-action display=Setup pnpm;id=__self.__pnpm_action-setup]
+2026-12-07T00:04:11.3566292Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-07T00:04:11.3566612Z with:
+2026-12-07T00:04:11.3566807Z   version: 11
+2026-12-07T00:04:11.3566978Z   dest: ~/setup-pnpm
+2026-12-07T00:04:11.3567153Z   run_install: null
+2026-12-07T00:04:11.3567317Z   cache: false
+2026-12-07T00:04:11.3567496Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-07T00:04:11.3567724Z   package_json_file: package.json
+2026-12-07T00:04:11.3567923Z   standalone: false
+2026-12-07T00:04:11.3568091Z env:
+2026-12-07T00:04:11.3568247Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:11.3568610Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:11.3568990Z ##[endgroup]
+2026-12-07T00:04:11.4825063Z ##[group]Running self-installer...
+2026-12-07T00:04:12.5574521Z 
+2026-12-07T00:04:12.5575114Z added 1 package, and audited 2 packages in 841ms
+2026-12-07T00:04:12.5575464Z 
+2026-12-07T00:04:12.5575621Z 1 package is looking for funding
+2026-12-07T00:04:12.5575947Z   run `npm fund` for details
+2026-12-07T00:04:12.5582758Z 
+2026-12-07T00:04:12.5582915Z found 0 vulnerabilities
+2026-12-07T00:04:13.0900374Z Checking for updates...
+2026-12-07T00:04:13.2498295Z Switching pnpm from v11.25.0 to v11.29.0...
+2026-12-07T00:04:13.7170627Z .../v11/a9e-1a24dd0b68e-30b6121ab5e42054 | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:04:13.7185569Z .../v11/a9e-1a24dd0b68e-30b6121ab5e42054 |   +1 +
+2026-12-07T00:04:13.9405890Z .../v11/a9e-1a24dd0b68e-30b6121ab5e42054 | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-07T00:04:14.5944158Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-07T00:04:14.5985450Z Successfully updated pnpm to v11.29.0
+2026-12-07T00:04:14.6910817Z ##[endgroup]
+2026-12-07T00:04:14.6911183Z Installation Completed!
+2026-12-07T00:04:14.7010380Z ##[end-action id=__self.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=3348]
+2026-12-07T00:04:14.7013100Z ##[start-action display=Setup Node.js;id=__self.__actions_setup-node]
+2026-12-07T00:04:14.7092222Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-07T00:04:14.7092512Z with:
+2026-12-07T00:04:14.7092689Z   node-version: 26
+2026-12-07T00:04:14.7092860Z   cache: pnpm
+2026-12-07T00:04:14.7093048Z   check-latest: false
+2026-12-07T00:04:14.7117601Z   token: ***
+2026-12-07T00:04:14.7117802Z   package-manager-cache: true
+2026-12-07T00:04:14.7118013Z env:
+2026-12-07T00:04:14.7118176Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:14.7118546Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:14.7119006Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:14.7119247Z ##[endgroup]
+2026-12-07T00:04:14.8225468Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-07T00:04:14.8228423Z ##[group]Environment details
+2026-12-07T00:04:15.2182095Z node: v26.13.1
+2026-12-07T00:04:15.2182734Z npm: 11.20.0
+2026-12-07T00:04:15.2182998Z yarn: 1.22.22
+2026-12-07T00:04:15.2183749Z ##[endgroup]
+2026-12-07T00:04:15.2199655Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-07T00:04:15.8385346Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:04:16.0928450Z Cache hit for: node-cache-Linux-x64-pnpm-629b774b5beb6297d8ac6eb4c8bc439511178792096225df2c7d53a6cdf54bfd
+2026-12-07T00:04:17.4021187Z Received 0 of 103702525 (0.0%), 0.0 MBs/sec
+2026-12-07T00:04:18.2624749Z Received 103702525 of 103702525 (100.0%), 53.1 MBs/sec
+2026-12-07T00:04:18.2625219Z Cache Size: ~99 MB (103702525 B)
+2026-12-07T00:04:18.2673957Z [command]/usr/bin/tar -xf /home/runner/work/_temp/98a00627-8c44-4d28-a43b-316ba9154732/cache.tzst -P -C /home/runner/work/Razzia/Razzia --use-compress-program unzstd
+2026-12-07T00:04:19.2716031Z Cache restored successfully
+2026-12-07T00:04:19.2765194Z Cache restored from key: node-cache-Linux-x64-pnpm-629b774b5beb6297d8ac6eb4c8bc439511178792096225df2c7d53a6cdf54bfd
+2026-12-07T00:04:19.2952143Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=4593]
+2026-12-07T00:04:19.2954389Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-12-07T00:04:19.3953345Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-07T00:04:19.3953844Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-12-07T00:04:19.3989858Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:04:19.3990154Z env:
+2026-12-07T00:04:19.3990344Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:19.3990732Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:19.3991177Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:19.3991423Z ##[endgroup]
+2026-12-07T00:04:19.8313269Z Scope: all 7 workspace projects
+2026-12-07T00:04:19.9526174Z ? Verifying lockfile against supply-chain policies (510 entries)...
+2026-12-07T00:04:19.9864187Z Lockfile is up to date, resolution step is skipped
+2026-12-07T00:04:20.0866102Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:04:20.1066476Z Packages: +370
+2026-12-07T00:04:20.1067338Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-07T00:04:20.9745009Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-07T00:04:20.9746051Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:04:20.9746731Z   Virtual store is at:             node_modules/.pnpm
+2026-12-07T00:04:21.0908284Z Progress: resolved 370, reused 370, downloaded 0, added 17
+2026-12-07T00:04:22.0327741Z Progress: resolved 370, reused 370, downloaded 0, added 370, done
+2026-12-07T00:04:22.5004199Z 
+2026-12-07T00:04:22.5004881Z devDependencies:
+2026-12-07T00:04:22.5005332Z + @stylistic/eslint-plugin 5.10.0
+2026-12-07T00:04:22.5005716Z + @vitest/coverage-v8 5.0.3
+2026-12-07T00:04:22.5006008Z + dotenv-cli 11.0.0
+2026-12-07T00:04:22.5006259Z + oxlint 1.90.0
+2026-12-07T00:04:22.5006529Z + oxlint-tsgolint 7.0.2004
+2026-12-07T00:04:22.5006798Z + prettier 3.9.10
+2026-12-07T00:04:22.5007102Z + prettier-plugin-tailwindcss 0.8.1
+2026-12-07T00:04:22.5007435Z + typescript 7.0.2
+2026-12-07T00:04:22.5007706Z + vitest 5.0.3
+2026-12-07T00:04:22.5007841Z 
+2026-12-07T00:04:23.1947547Z ✓ Lockfile passes supply-chain policies (510 entries in 3.2s)
+2026-12-07T00:04:23.2263099Z Done in 3.7s using pnpm v11.29.0
+2026-12-07T00:04:23.2781155Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=3982]
+2026-12-07T00:04:23.2818274Z ##[group]Run evidence="work/ci-e2e/next-native"
+2026-12-07T00:04:23.2818623Z [36;1mevidence="work/ci-e2e/next-native"[0m
+2026-12-07T00:04:23.2818881Z [36;1mmkdir -p "$evidence"[0m
+2026-12-07T00:04:23.2819141Z [36;1mgit rev-parse HEAD > "$evidence/revision.txt"[0m
+2026-12-07T00:04:23.2819558Z [36;1mpython3 scripts/qa/ci-e2e-routing.py selectors "next-native" > "$evidence/selectors.txt"[0m
+2026-12-07T00:04:23.2820336Z [36;1mmapfile -t files < "$evidence/selectors.txt"[0m
+2026-12-07T00:04:23.2820755Z [36;1mpnpm test:e2e --config="playwright.next.config.ts" "${files[@]}" --list | tee "$evidence/list.txt"[0m
+2026-12-07T00:04:23.2821338Z [36;1mpython3 scripts/qa/ci-e2e-routing.py verify-list "next-native" "$evidence/list.txt" > "$evidence/discovery.json"[0m
+2026-12-07T00:04:23.2853093Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:04:23.2853385Z env:
+2026-12-07T00:04:23.2853556Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:23.2853989Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:23.2854438Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:23.2854686Z ##[endgroup]
+2026-12-07T00:04:23.7491428Z $ pnpm --filter @razzia/e2e test --config=playwright.next.config.ts '(^|/)tadazz\-native\-directory\.spec\.ts$' '(^|/)tadazz\-next\-live\.spec\.ts$' --list
+2026-12-07T00:04:24.1760234Z $ playwright test --config=playwright.next.config.ts '(^|/)tadazz\-native\-directory\.spec\.ts$' '(^|/)tadazz\-next\-live\.spec\.ts$' --list
+2026-12-07T00:04:25.8067122Z Listing tests:
+2026-12-07T00:04:25.8069892Z   [chromium] › tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress
+2026-12-07T00:04:25.8071508Z   [chromium] › tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains
+2026-12-07T00:04:25.8072360Z Total: 2 tests in 2 files
+2026-12-07T00:04:25.9188222Z ##[group]Run pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
+2026-12-07T00:04:25.9188869Z [36;1mpnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner[0m
+2026-12-07T00:04:25.9218626Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:04:25.9218833Z env:
+2026-12-07T00:04:25.9218996Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:25.9219378Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:25.9220160Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:25.9220413Z   TADAZZ_SITE_ENABLED: false
+2026-12-07T00:04:25.9220617Z ##[endgroup]
+2026-12-07T00:04:27.0374878Z [36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+2026-12-07T00:04:27.0490080Z transforming...
+2026-12-07T00:04:27.7774926Z ✓ 3463 modules transformed.
+2026-12-07T00:04:29.7761485Z rendering chunks...
+2026-12-07T00:04:30.0373044Z computing gzip size...
+2026-12-07T00:04:30.0698631Z dist/index.html                                                1.78 kB │ gzip:   0.71 kB
+2026-12-07T00:04:30.0699363Z dist/assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2            9.34 kB
+2026-12-07T00:04:30.0700229Z dist/assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2     12.38 kB
+2026-12-07T00:04:30.0700932Z dist/assets/rubik-cyrillic-wght-normal-DveCct9I.woff2         15.11 kB
+2026-12-07T00:04:30.0701731Z dist/assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2        19.40 kB
+2026-12-07T00:04:30.0702487Z dist/assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2           32.46 kB
+2026-12-07T00:04:30.0703217Z dist/assets/rubik-latin-wght-normal-CnQIisVs.woff2            35.34 kB
+2026-12-07T00:04:30.0703953Z dist/assets/tadazz-question-background-BnsH8I8M.png        1,610.33 kB
+2026-12-07T00:04:30.0704680Z dist/assets/background-CMjhDDHd.png                        2,777.38 kB
+2026-12-07T00:04:30.0705648Z dist/assets/EditorCanvasFrame-thW9Mo9m.css                     8.91 kB │ gzip:   2.27 kB
+2026-12-07T00:04:30.0706609Z dist/assets/index-C6HoYNTN.css                               192.60 kB │ gzip:  32.04 kB
+2026-12-07T00:04:30.0707546Z dist/assets/presentation-UD1iXFj3.css                        221.26 kB │ gzip:  45.67 kB
+2026-12-07T00:04:30.0708928Z dist/assets/PackageManager-CNfopx4N.js                         0.06 kB │ gzip:   0.07 kB
+2026-12-07T00:04:30.0710003Z dist/assets/rolldown-runtime-hePW80VL.js                       0.71 kB │ gzip:   0.42 kB
+2026-12-07T00:04:30.0710977Z dist/assets/useTadazzLabels-CwjhQL6f.js                        2.85 kB │ gzip:   1.07 kB
+2026-12-07T00:04:30.0711965Z dist/assets/QuestionLivePreview-BVkqPKj_.js                    9.93 kB │ gzip:   3.77 kB
+2026-12-07T00:04:30.0713054Z dist/assets/EditorCanvasFrame-DJ32BFXR.js                     21.94 kB │ gzip:   8.56 kB
+2026-12-07T00:04:30.0714026Z dist/assets/PackageManager-ZkoLfcnP.js                        25.95 kB │ gzip:   9.69 kB
+2026-12-07T00:04:30.0715032Z dist/assets/application-preview-stage-6_OcHa1T.js             34.17 kB │ gzip:  11.23 kB
+2026-12-07T00:04:30.0715981Z dist/assets/howler-DvpfHRP7.js                                35.94 kB │ gzip:   9.60 kB
+2026-12-07T00:04:30.0716878Z dist/assets/constants-CW7EW1jZ.js                            254.63 kB │ gzip:  74.26 kB
+2026-12-07T00:04:30.0717856Z dist/assets/use-package-background-fill-Dw19u6pj.js          583.81 kB │ gzip: 201.19 kB
+2026-12-07T00:04:30.0718799Z dist/assets/index-DSGI8VAn.js                                938.15 kB │ gzip: 288.88 kB
+2026-12-07T00:04:30.0719825Z dist/assets/presentation-C9AXtS4A.js                       2,416.73 kB │ gzip: 601.43 kB
+2026-12-07T00:04:30.0720274Z 
+2026-12-07T00:04:30.0747558Z [33m[plugin builtin:vite-reporter] 
+2026-12-07T00:04:30.0748073Z (!) Some chunks are larger than 2000 kB after minification. Consider:
+2026-12-07T00:04:30.0748554Z - Using dynamic import() to code-split the application
+2026-12-07T00:04:30.0749683Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-12-07T00:04:30.0750971Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-07T00:04:30.0804001Z [32m✓ built in 3.04s[39m
+2026-12-07T00:04:30.2721921Z ##[group]Run echo "version=$(pnpm --filter @razzia/e2e exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+2026-12-07T00:04:30.2722607Z [36;1mecho "version=$(pnpm --filter @razzia/e2e exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"[0m
+2026-12-07T00:04:30.2752874Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:04:30.2753091Z env:
+2026-12-07T00:04:30.2753259Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:30.2753639Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:30.2754098Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:30.2754373Z ##[endgroup]
+2026-12-07T00:04:31.1669122Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-07T00:04:31.1669522Z with:
+2026-12-07T00:04:31.1670138Z   path: ~/.cache/ms-playwright
+2026-12-07T00:04:31.1670489Z   key: playwright-Linux-1.64.0-chromium
+2026-12-07T00:04:31.1670879Z   enableCrossOsArchive: false
+2026-12-07T00:04:31.1671236Z   fail-on-cache-miss: false
+2026-12-07T00:04:31.1671541Z   lookup-only: false
+2026-12-07T00:04:31.1671832Z   save-always: false
+2026-12-07T00:04:31.1672103Z env:
+2026-12-07T00:04:31.1672401Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:31.1672914Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:31.1673455Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:31.1687125Z ##[endgroup]
+2026-12-07T00:04:31.5040414Z Cache not found for input keys: playwright-Linux-1.64.0-chromium
+2026-12-07T00:04:31.5147374Z ##[group]Run pnpm --filter @razzia/e2e exec playwright install --with-deps chromium
+2026-12-07T00:04:31.5147850Z [36;1mpnpm --filter @razzia/e2e exec playwright install --with-deps chromium[0m
+2026-12-07T00:04:31.5177891Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:04:31.5178101Z env:
+2026-12-07T00:04:31.5178354Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:31.5178749Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:31.5179384Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:31.5179641Z ##[endgroup]
+2026-12-07T00:04:32.3496276Z Installing dependencies...
+2026-12-07T00:04:32.3573050Z Switching to root user to install dependencies...
+2026-12-07T00:04:32.4471934Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-07T00:04:32.4794195Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-07T00:04:32.4798919Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-07T00:04:32.4821058Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-07T00:04:32.4888641Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-07T00:04:32.4913289Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-07T00:04:32.5050539Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+2026-12-07T00:04:32.5281428Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [977 kB]
+2026-12-07T00:04:32.5282629Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+2026-12-07T00:04:32.5352177Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [215 kB]
+2026-12-07T00:04:32.5366297Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+2026-12-07T00:04:32.5396546Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+2026-12-07T00:04:32.5533439Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [700 kB]
+2026-12-07T00:04:32.5560949Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-07T00:04:32.5563897Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [29.7 kB]
+2026-12-07T00:04:32.5611013Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [4468 B]
+2026-12-07T00:04:32.5612474Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [780 kB]
+2026-12-07T00:04:32.5641178Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [170 kB]
+2026-12-07T00:04:32.6124919Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [250 kB]
+2026-12-07T00:04:32.6133129Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [83.9 kB]
+2026-12-07T00:04:32.6150729Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+2026-12-07T00:04:32.6183817Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+2026-12-07T00:04:32.6203281Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-07T00:04:32.6215751Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-07T00:04:35.8862473Z Fetched 5547 kB in 0s (14.4 MB/s)
+2026-12-07T00:04:36.4907810Z Reading package lists...
+2026-12-07T00:04:36.5155336Z Reading package lists...
+2026-12-07T00:04:36.7525899Z Building dependency tree...
+2026-12-07T00:04:36.7533292Z Reading state information...
+2026-12-07T00:04:36.7917951Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:04:36.7919164Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-07T00:04:36.7919687Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:04:36.7920365Z libatk1.0-0t64 set to manually installed.
+2026-12-07T00:04:36.7920858Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-07T00:04:36.7921319Z libatspi2.0-0t64 set to manually installed.
+2026-12-07T00:04:36.7921728Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-07T00:04:36.7922135Z libcairo2 set to manually installed.
+2026-12-07T00:04:36.7922801Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.3).
+2026-12-07T00:04:36.7923229Z libcups2t64 set to manually installed.
+2026-12-07T00:04:36.7923668Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4).
+2026-12-07T00:04:36.7924076Z libdbus-1-3 set to manually installed.
+2026-12-07T00:04:36.7924544Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-07T00:04:36.7925007Z libglib2.0-0t64 set to manually installed.
+2026-12-07T00:04:36.7925478Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-07T00:04:36.7925916Z libnspr4 set to manually installed.
+2026-12-07T00:04:36.7926352Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-07T00:04:36.7926758Z libnss3 set to manually installed.
+2026-12-07T00:04:36.7927168Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-07T00:04:36.7927583Z libpango-1.0-0 set to manually installed.
+2026-12-07T00:04:36.7928044Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-07T00:04:36.7928458Z libx11-6 set to manually installed.
+2026-12-07T00:04:36.7928869Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-07T00:04:36.7929277Z libxcb1 set to manually installed.
+2026-12-07T00:04:36.7929843Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-07T00:04:36.7930307Z libxcomposite1 set to manually installed.
+2026-12-07T00:04:36.7930741Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-07T00:04:36.7931150Z libxdamage1 set to manually installed.
+2026-12-07T00:04:36.7931567Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-07T00:04:36.7931969Z libxext6 set to manually installed.
+2026-12-07T00:04:36.7932386Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-07T00:04:36.7932808Z libxfixes3 set to manually installed.
+2026-12-07T00:04:36.7933247Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-07T00:04:36.7933677Z libxkbcommon0 set to manually installed.
+2026-12-07T00:04:36.7934138Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-07T00:04:36.7934574Z libxrandr2 set to manually installed.
+2026-12-07T00:04:36.7935004Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-07T00:04:36.7935543Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-07T00:04:36.7936097Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-07T00:04:36.7936555Z libfontconfig1 set to manually installed.
+2026-12-07T00:04:36.7937038Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-07T00:04:36.7937503Z libfreetype6 set to manually installed.
+2026-12-07T00:04:36.7937986Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-07T00:04:36.7938449Z fonts-liberation set to manually installed.
+2026-12-07T00:04:36.8613444Z Solving dependencies...
+2026-12-07T00:04:36.9531926Z The following additional packages will be installed:
+2026-12-07T00:04:36.9532758Z   libasound2-data libdrm-amdgpu1 libdrm-common libdrm-intel1 libgl1-mesa-dri
+2026-12-07T00:04:36.9541483Z   libglx-mesa0 mesa-libgallium xfonts-encodings xfonts-utils
+2026-12-07T00:04:36.9547583Z Recommended packages:
+2026-12-07T00:04:36.9547945Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-07T00:04:36.9808624Z The following NEW packages will be installed:
+2026-12-07T00:04:36.9809104Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-07T00:04:36.9820616Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-07T00:04:36.9820959Z   xfonts-utils
+2026-12-07T00:04:36.9828269Z The following packages will be upgraded:
+2026-12-07T00:04:36.9828867Z   libasound2-data libasound2t64 libdrm-amdgpu1 libdrm-common libdrm-intel1
+2026-12-07T00:04:36.9837088Z   libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium
+2026-12-07T00:04:37.0020406Z 10 upgraded, 9 newly installed, 0 to remove and 58 not upgraded.
+2026-12-07T00:04:37.0021058Z Need to get 35.1 MB of archives.
+2026-12-07T00:04:37.0021964Z After this operation, 84.5 MB of additional disk space will be used.
+2026-12-07T00:04:37.0022581Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-07T00:04:37.0236955Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-07T00:04:37.0716346Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-07T00:04:37.0728906Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-07T00:04:37.0753527Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-07T00:04:37.1294514Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-07T00:04:37.1315688Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-07T00:04:37.1493982Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-07T00:04:37.2266878Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-07T00:04:37.2313601Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-07T00:04:37.2327508Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-07T00:04:37.2342379Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-07T00:04:37.2358152Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-07T00:04:37.2373067Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-07T00:04:37.2393148Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-07T00:04:37.2414526Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-07T00:04:37.3347374Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-07T00:04:37.3428856Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-07T00:04:37.3453349Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-07T00:04:37.3934923Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-07T00:04:37.6890217Z Fetched 35.1 MB in 0s (86.8 MB/s)
+2026-12-07T00:04:37.7092453Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-07T00:04:37.7322036Z (Reading database ... 
+2026-12-07T00:04:37.7322387Z (Reading database ... 5%
+2026-12-07T00:04:37.7322811Z (Reading database ... 10%
+2026-12-07T00:04:37.7323198Z (Reading database ... 15%
+2026-12-07T00:04:37.7323572Z (Reading database ... 20%
+2026-12-07T00:04:37.7323948Z (Reading database ... 25%
+2026-12-07T00:04:37.7324735Z (Reading database ... 30%
+2026-12-07T00:04:37.7325204Z (Reading database ... 35%
+2026-12-07T00:04:37.7325515Z (Reading database ... 40%
+2026-12-07T00:04:37.7325813Z (Reading database ... 45%
+2026-12-07T00:04:37.7326110Z (Reading database ... 50%
+2026-12-07T00:04:37.7501834Z (Reading database ... 55%
+2026-12-07T00:04:37.8121841Z (Reading database ... 60%
+2026-12-07T00:04:37.8330536Z (Reading database ... 65%
+2026-12-07T00:04:37.8565920Z (Reading database ... 70%
+2026-12-07T00:04:37.8918383Z (Reading database ... 75%
+2026-12-07T00:04:38.0037865Z (Reading database ... 80%
+2026-12-07T00:04:38.1621350Z (Reading database ... 85%
+2026-12-07T00:04:38.3434283Z (Reading database ... 90%
+2026-12-07T00:04:38.5118108Z (Reading database ... 95%
+2026-12-07T00:04:38.5118382Z (Reading database ... 100%
+2026-12-07T00:04:38.5118747Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-07T00:04:38.5162659Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-07T00:04:38.5284613Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-07T00:04:38.6604465Z Preparing to unpack .../01-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-07T00:04:38.6618896Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:04:38.6954554Z Preparing to unpack .../02-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:04:38.8575496Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:04:38.8798303Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-07T00:04:38.8925864Z Preparing to unpack .../03-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-07T00:04:38.8932301Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-07T00:04:38.9868736Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-07T00:04:38.9991966Z Preparing to unpack .../04-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-07T00:04:38.9997503Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-07T00:04:39.0192315Z Selecting previously unselected package fonts-unifont.
+2026-12-07T00:04:39.0314560Z Preparing to unpack .../05-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-07T00:04:39.0320306Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-07T00:04:39.5683015Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-07T00:04:39.5808200Z Preparing to unpack .../06-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-07T00:04:39.5938611Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-07T00:04:39.7670022Z Preparing to unpack .../07-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-07T00:04:39.7714915Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-07T00:04:39.8398744Z Preparing to unpack .../08-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-07T00:04:39.8415426Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-07T00:04:39.8956617Z Preparing to unpack .../09-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:04:39.8974473Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:04:39.9353905Z Preparing to unpack .../10-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-07T00:04:39.9447364Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-07T00:04:39.9822600Z Preparing to unpack .../11-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:04:39.9997585Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:04:40.2860566Z Preparing to unpack .../12-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:04:40.2879077Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:04:40.3814902Z Preparing to unpack .../13-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:04:40.3891625Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:04:40.4294456Z Preparing to unpack .../14-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-07T00:04:40.4611020Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-07T00:04:40.9235521Z Selecting previously unselected package xfonts-encodings.
+2026-12-07T00:04:40.9381332Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-07T00:04:40.9390854Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-07T00:04:41.0453163Z Selecting previously unselected package xfonts-utils.
+2026-12-07T00:04:41.0577023Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-07T00:04:41.0583961Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-07T00:04:41.0981688Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-07T00:04:41.1109999Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-07T00:04:41.1116137Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-07T00:04:41.2895873Z Selecting previously unselected package xfonts-scalable.
+2026-12-07T00:04:41.3024448Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-07T00:04:41.3031670Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-07T00:04:41.3670050Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-07T00:04:41.3796657Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-07T00:04:41.3809841Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-07T00:04:41.3824293Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-07T00:04:41.3838181Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-07T00:04:41.3869587Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-07T00:04:41.3894259Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-07T00:04:41.3948155Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-07T00:04:41.3959656Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:04:41.3978827Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-07T00:04:41.3992433Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-07T00:04:41.4038840Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:04:41.4053196Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-07T00:04:41.4428256Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-07T00:04:41.4877150Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:04:41.5007379Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-07T00:04:41.5321688Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:04:41.5396818Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:04:41.5414929Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:04:41.5500830Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-07T00:04:41.5521616Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-07T00:04:41.5541056Z Not building database; man-db/auto-update is not 'true'.
+2026-12-07T00:04:41.5559660Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-07T00:04:41.6233351Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-07T00:04:42.7537902Z 
+2026-12-07T00:04:42.7538457Z Running kernel seems to be up-to-date.
+2026-12-07T00:04:42.7538721Z 
+2026-12-07T00:04:42.7538824Z Restarting services...
+2026-12-07T00:04:42.7626544Z 
+2026-12-07T00:04:42.7627132Z Service restarts being deferred:
+2026-12-07T00:04:42.7631439Z  systemctl restart hosted-compute-agent.service
+2026-12-07T00:04:42.7631744Z 
+2026-12-07T00:04:42.7632034Z No containers need to be restarted.
+2026-12-07T00:04:42.7632272Z 
+2026-12-07T00:04:42.7632467Z No user sessions are running outdated binaries.
+2026-12-07T00:04:42.7632723Z 
+2026-12-07T00:04:42.7633355Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-07T00:04:43.8868692Z Downloading Chrome for Testing 156.0.8078.4 (playwright chromium v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-linux64.zip
+2026-12-07T00:04:44.2246088Z |                                                                                |   0% of 191.1 MiB
+2026-12-07T00:04:44.3525968Z |■■■■■■■■                                                                        |  10% of 191.1 MiB
+2026-12-07T00:04:44.4710385Z |■■■■■■■■■■■■■■■■                                                                |  20% of 191.1 MiB
+2026-12-07T00:04:44.5737967Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 191.1 MiB
+2026-12-07T00:04:44.6807910Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 191.1 MiB
+2026-12-07T00:04:44.7879387Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 191.1 MiB
+2026-12-07T00:04:44.8958957Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 191.1 MiB
+2026-12-07T00:04:45.0008851Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 191.1 MiB
+2026-12-07T00:04:45.1216539Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 191.1 MiB
+2026-12-07T00:04:45.2202798Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 191.1 MiB
+2026-12-07T00:04:45.3322434Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 191.1 MiB
+2026-12-07T00:04:48.0478876Z Chrome for Testing 156.0.8078.4 (playwright chromium v1248) downloaded to /home/runner/.cache/ms-playwright/chromium-1248
+2026-12-07T00:04:48.0483813Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-07T00:04:48.4260954Z |                                                                                |   0% of 2.2 MiB
+2026-12-07T00:04:48.4760272Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-07T00:04:48.4983596Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-07T00:04:48.5123805Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-07T00:04:48.5208979Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-07T00:04:48.5283900Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-07T00:04:48.5386812Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-07T00:04:48.5433991Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-07T00:04:48.5539214Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-07T00:04:48.5607309Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-07T00:04:48.5638652Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-07T00:04:48.6196789Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-07T00:04:48.6199654Z Downloading Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) from https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux64/chrome-headless-shell-linux64.zip
+2026-12-07T00:04:48.9610423Z |                                                                                |   0% of 120 MiB
+2026-12-07T00:04:49.1025492Z |■■■■■■■■                                                                        |  10% of 120 MiB
+2026-12-07T00:04:49.1631539Z |■■■■■■■■■■■■■■■■                                                                |  20% of 120 MiB
+2026-12-07T00:04:49.2126061Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 120 MiB
+2026-12-07T00:04:49.2605878Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 120 MiB
+2026-12-07T00:04:49.3180181Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 120 MiB
+2026-12-07T00:04:49.3583220Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 120 MiB
+2026-12-07T00:04:49.4261666Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 120 MiB
+2026-12-07T00:04:49.4634316Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 120 MiB
+2026-12-07T00:04:49.5063280Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 120 MiB
+2026-12-07T00:04:49.5582292Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 120 MiB
+2026-12-07T00:04:51.5194070Z Chrome Headless Shell 156.0.8078.4 (playwright chromium-headless-shell v1248) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1248
+2026-12-07T00:04:51.5940061Z ##[group]Run evidence="work/ci-e2e/next-native"
+2026-12-07T00:04:51.5940482Z [36;1mevidence="work/ci-e2e/next-native"[0m
+2026-12-07T00:04:51.5940805Z [36;1mmapfile -t files < "$evidence/selectors.txt"[0m
+2026-12-07T00:04:51.5941232Z [36;1mpnpm test:e2e --config="playwright.next.config.ts" "${files[@]}" --reporter=list,json,github[0m
+2026-12-07T00:04:51.5972064Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:04:51.5972343Z env:
+2026-12-07T00:04:51.5972520Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:04:51.5972900Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:04:51.5973342Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:04:51.5973595Z ##[endgroup]
+2026-12-07T00:04:51.9981669Z $ pnpm --filter @razzia/e2e test --config=playwright.next.config.ts '(^|/)tadazz\-native\-directory\.spec\.ts$' '(^|/)tadazz\-next\-live\.spec\.ts$' --reporter=list,json,github
+2026-12-07T00:04:52.4271022Z $ playwright test --config=playwright.next.config.ts '(^|/)tadazz\-native\-directory\.spec\.ts$' '(^|/)tadazz\-next\-live\.spec\.ts$' --reporter=list,json,github
+2026-12-07T00:04:55.8810871Z GitCommitInfo: timeout of 3000ms exceeded while running "git fetch origin 06e71ebee725134e4e7a1df78b48e2ff609a86d0 --no-auto-maintenance --no-auto-gc --no-tags --no-recurse-submodules --depth=1"
+2026-12-07T00:04:58.1018613Z [WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-12-07T00:04:58.1020365Z [WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+2026-12-07T00:04:58.1021395Z [WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+2026-12-07T00:04:58.9040498Z 
+2026-12-07T00:04:58.9070731Z Running 2 tests using 1 worker
+2026-12-07T00:04:58.9083671Z 
+2026-12-07T00:05:03.4955932Z   ✘  1 [chromium] › tests/tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress (3.1s)
+2026-12-07T00:05:03.4956859Z 
+2026-12-07T00:05:03.4991547Z ##[error]  1) [chromium] › tests/tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress 
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/^\d{6}$/u)
+    Expected: visible
+    Error: strict mode violation: getByText(/^\d{6}$/u) resolved to 2 elements:
+        1) <bdi dir="ltr" data-testid="host-room-pin">477826</bdi> aka getByTestId('host-room-pin')
+        2) <div dir="ltr" class="tdz-join-pin" data-testid="tadazz-lobby-pin">477826</div> aka getByTestId('tadazz-lobby-pin')
+
+    Call log:
+      - Expect "toBeVisible" getByText(/^\d{6}$/u) with timeout 20000ms
+      - waiting for getByText(/^\d{6}$/u)
+
+
+       at ../utils/manager.ts:62
+
+      60 |   const pin = page.getByText(/^\d{6}$/u)
+      61 |
+    > 62 |   await expect(pin).toBeVisible()
+         |                     ^
+      63 |
+      64 |   return (await pin.textContent()) ?? ""
+      65 | }
+        at createGame (/home/runner/work/Razzia/Razzia/packages/e2e/utils/manager.ts:62:21)
+        at /home/runner/work/Razzia/Razzia/packages/e2e/tests/tadazz-native-directory.spec.ts:294:16
+2026-12-07T00:05:08.2088387Z   ✘  2 [chromium] › tests/tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains (3.3s)
+2026-12-07T00:05:08.2089169Z 
+2026-12-07T00:05:08.2099304Z ##[error]  2) [chromium] › tests/tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains 
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/^\d{6}$/u)
+    Expected: visible
+    Error: strict mode violation: getByText(/^\d{6}$/u) resolved to 2 elements:
+        1) <bdi dir="ltr" data-testid="host-room-pin">463696</bdi> aka getByTestId('host-room-pin')
+        2) <div dir="ltr" class="tdz-join-pin" data-testid="tadazz-lobby-pin">463696</div> aka getByTestId('tadazz-lobby-pin')
+
+    Call log:
+      - Expect "toBeVisible" getByText(/^\d{6}$/u) with timeout 20000ms
+      - waiting for getByText(/^\d{6}$/u)
+
+
+       at ../utils/manager.ts:62
+
+      60 |   const pin = page.getByText(/^\d{6}$/u)
+      61 |
+    > 62 |   await expect(pin).toBeVisible()
+         |                     ^
+      63 |
+      64 |   return (await pin.textContent()) ?? ""
+      65 | }
+        at createGame (/home/runner/work/Razzia/Razzia/packages/e2e/utils/manager.ts:62:21)
+        at /home/runner/work/Razzia/Razzia/packages/e2e/tests/tadazz-next-live.spec.ts:246:15
+2026-12-07T00:05:08.2695574Z 
+2026-12-07T00:05:08.2698603Z 
+2026-12-07T00:05:08.2707199Z   1) [chromium] › tests/tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress 
+2026-12-07T00:05:08.2708100Z 
+2026-12-07T00:05:08.2708382Z     Error: expect(locator).toBeVisible() failed
+2026-12-07T00:05:08.2708689Z 
+2026-12-07T00:05:08.2708865Z     Locator: getByText(/^\d{6}$/u)
+2026-12-07T00:05:08.2709244Z     Expected: visible
+2026-12-07T00:05:08.2709984Z     Error: strict mode violation: getByText(/^\d{6}$/u) resolved to 2 elements:
+2026-12-07T00:05:08.2711305Z         1) <bdi dir="ltr" data-testid="host-room-pin">477826</bdi> aka getByTestId('host-room-pin')
+2026-12-07T00:05:08.2712343Z         2) <div dir="ltr" class="tdz-join-pin" data-testid="tadazz-lobby-pin">477826</div> aka getByTestId('tadazz-lobby-pin')
+2026-12-07T00:05:08.2712929Z 
+2026-12-07T00:05:08.2713062Z     Call log:
+2026-12-07T00:05:08.2713528Z       - Expect "toBeVisible" getByText(/^\d{6}$/u) with timeout 20000ms
+2026-12-07T00:05:08.2714088Z       - waiting for getByText(/^\d{6}$/u)
+2026-12-07T00:05:08.2714348Z 
+2026-12-07T00:05:08.2714364Z 
+2026-12-07T00:05:08.2714535Z        at ../utils/manager.ts:62
+2026-12-07T00:05:08.2714765Z 
+2026-12-07T00:05:08.2714989Z       60 |   const pin = page.getByText(/^\d{6}$/u)
+2026-12-07T00:05:08.2715380Z       61 |
+2026-12-07T00:05:08.2715713Z     > 62 |   await expect(pin).toBeVisible()
+2026-12-07T00:05:08.2716072Z          |                     ^
+2026-12-07T00:05:08.2716383Z       63 |
+2026-12-07T00:05:08.2716695Z       64 |   return (await pin.textContent()) ?? ""
+2026-12-07T00:05:08.2717044Z       65 | }
+2026-12-07T00:05:08.2717704Z         at createGame (/home/runner/work/Razzia/Razzia/packages/e2e/utils/manager.ts:62:21)
+2026-12-07T00:05:08.2735742Z         at /home/runner/work/Razzia/Razzia/packages/e2e/tests/tadazz-native-directory.spec.ts:294:16
+2026-12-07T00:05:08.2736293Z 
+2026-12-07T00:05:08.2736886Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2738038Z     ../../work/next-acceptance-results/tadazz-native-directory-na-a15b8-eadiness-and-story-progress-chromium/test-failed-1.png
+2026-12-07T00:05:08.2739146Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2739401Z 
+2026-12-07T00:05:08.2739933Z     attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2740652Z     ../../work/next-acceptance-results/tadazz-native-directory-na-a15b8-eadiness-and-story-progress-chromium/video.webm
+2026-12-07T00:05:08.2741575Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2742029Z 
+2026-12-07T00:05:08.2742824Z     Error Context: ../../work/next-acceptance-results/tadazz-native-directory-na-a15b8-eadiness-and-story-progress-chromium/error-context.md
+2026-12-07T00:05:08.2743578Z 
+2026-12-07T00:05:08.2744095Z     attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2745364Z     ../../work/next-acceptance-results/tadazz-native-directory-na-a15b8-eadiness-and-story-progress-chromium/trace.zip
+2026-12-07T00:05:08.2746110Z     Usage:
+2026-12-07T00:05:08.2746258Z 
+2026-12-07T00:05:08.2747042Z         pnpm exec playwright show-trace ../../work/next-acceptance-results/tadazz-native-directory-na-a15b8-eadiness-and-story-progress-chromium/trace.zip
+2026-12-07T00:05:08.2747938Z 
+2026-12-07T00:05:08.2748397Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2748763Z 
+2026-12-07T00:05:08.2749614Z   2) [chromium] › tests/tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains 
+2026-12-07T00:05:08.2750542Z 
+2026-12-07T00:05:08.2750751Z     Error: expect(locator).toBeVisible() failed
+2026-12-07T00:05:08.2751021Z 
+2026-12-07T00:05:08.2751178Z     Locator: getByText(/^\d{6}$/u)
+2026-12-07T00:05:08.2751523Z     Expected: visible
+2026-12-07T00:05:08.2752021Z     Error: strict mode violation: getByText(/^\d{6}$/u) resolved to 2 elements:
+2026-12-07T00:05:08.2752822Z         1) <bdi dir="ltr" data-testid="host-room-pin">463696</bdi> aka getByTestId('host-room-pin')
+2026-12-07T00:05:08.2753803Z         2) <div dir="ltr" class="tdz-join-pin" data-testid="tadazz-lobby-pin">463696</div> aka getByTestId('tadazz-lobby-pin')
+2026-12-07T00:05:08.2754346Z 
+2026-12-07T00:05:08.2754462Z     Call log:
+2026-12-07T00:05:08.2754869Z       - Expect "toBeVisible" getByText(/^\d{6}$/u) with timeout 20000ms
+2026-12-07T00:05:08.2755360Z       - waiting for getByText(/^\d{6}$/u)
+2026-12-07T00:05:08.2755586Z 
+2026-12-07T00:05:08.2755602Z 
+2026-12-07T00:05:08.2755749Z        at ../utils/manager.ts:62
+2026-12-07T00:05:08.2755958Z 
+2026-12-07T00:05:08.2756148Z       60 |   const pin = page.getByText(/^\d{6}$/u)
+2026-12-07T00:05:08.2756503Z       61 |
+2026-12-07T00:05:08.2756807Z     > 62 |   await expect(pin).toBeVisible()
+2026-12-07T00:05:08.2757186Z          |                     ^
+2026-12-07T00:05:08.2757494Z       63 |
+2026-12-07T00:05:08.2757818Z       64 |   return (await pin.textContent()) ?? ""
+2026-12-07T00:05:08.2758194Z       65 | }
+2026-12-07T00:05:08.2758747Z         at createGame (/home/runner/work/Razzia/Razzia/packages/e2e/utils/manager.ts:62:21)
+2026-12-07T00:05:08.2759603Z         at /home/runner/work/Razzia/Razzia/packages/e2e/tests/tadazz-next-live.spec.ts:246:15
+2026-12-07T00:05:08.2760243Z 
+2026-12-07T00:05:08.2760783Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2761844Z     ../../work/next-acceptance-results/tadazz-next-live-server-ti-fea8b-tories-refresh-and-curtains-chromium/test-failed-1.png
+2026-12-07T00:05:08.2762927Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2763274Z 
+2026-12-07T00:05:08.2763752Z     attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2764871Z     ../../work/next-acceptance-results/tadazz-next-live-server-ti-fea8b-tories-refresh-and-curtains-chromium/video.webm
+2026-12-07T00:05:08.2765896Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2766270Z 
+2026-12-07T00:05:08.2767016Z     Error Context: ../../work/next-acceptance-results/tadazz-next-live-server-ti-fea8b-tories-refresh-and-curtains-chromium/error-context.md
+2026-12-07T00:05:08.2767908Z 
+2026-12-07T00:05:08.2768426Z     attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2769495Z     ../../work/next-acceptance-results/tadazz-next-live-server-ti-fea8b-tories-refresh-and-curtains-chromium/trace.zip
+2026-12-07T00:05:08.2770372Z     Usage:
+2026-12-07T00:05:08.2770519Z 
+2026-12-07T00:05:08.2771312Z         pnpm exec playwright show-trace ../../work/next-acceptance-results/tadazz-next-live-server-ti-fea8b-tories-refresh-and-curtains-chromium/trace.zip
+2026-12-07T00:05:08.2772181Z 
+2026-12-07T00:05:08.2772666Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-07T00:05:08.2773066Z 
+2026-12-07T00:05:08.2773192Z   2 failed
+2026-12-07T00:05:08.2774260Z     [chromium] › tests/tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress 
+2026-12-07T00:05:08.2776037Z     [chromium] › tests/tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains 
+2026-12-07T00:05:08.2781710Z ##[notice]  2 failed
+    [chromium] › tests/tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress 
+    [chromium] › tests/tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains 
+2026-12-07T00:05:08.3108445Z /home/runner/work/Razzia/Razzia/packages/e2e:
+2026-12-07T00:05:08.3109426Z [ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @razzia/e2e@ test: `playwright test --config=playwright.next.config.ts '(^|/)tadazz\-native\-directory\.spec\.ts$' '(^|/)tadazz\-next\-live\.spec\.ts$' --reporter=list,json,github`
+2026-12-07T00:05:08.3110266Z Exit status 1
+2026-12-07T00:05:08.3533631Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-07T00:05:08.3782105Z ##[error]Process completed with exit code 1.
+2026-12-07T00:05:08.3825972Z ##[group]Run python3 scripts/qa/ci-e2e-routing.py verify-result "next-native" "$PLAYWRIGHT_JSON_OUTPUT_FILE" > "work/ci-e2e/next-native/result-verification.json"
+2026-12-07T00:05:08.3826832Z [36;1mpython3 scripts/qa/ci-e2e-routing.py verify-result "next-native" "$PLAYWRIGHT_JSON_OUTPUT_FILE" > "work/ci-e2e/next-native/result-verification.json"[0m
+2026-12-07T00:05:08.3859087Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:05:08.3859301Z env:
+2026-12-07T00:05:08.3859470Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:05:08.3860025Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:05:08.3860463Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:05:08.3860713Z ##[endgroup]
+2026-12-07T00:05:08.4723773Z Traceback (most recent call last):
+2026-12-07T00:05:08.4726585Z   File "/home/runner/work/Razzia/Razzia/scripts/qa/ci-e2e-routing.py", line 204, in <module>
+2026-12-07T00:05:08.4727160Z     main()
+2026-12-07T00:05:08.4727447Z     ~~~~^^
+2026-12-07T00:05:08.4727940Z   File "/home/runner/work/Razzia/Razzia/scripts/qa/ci-e2e-routing.py", line 200, in main
+2026-12-07T00:05:08.4728579Z     print(json.dumps(verify_result(lane, report), indent=2))
+2026-12-07T00:05:08.4729020Z                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2026-12-07T00:05:08.4729660Z   File "/home/runner/work/Razzia/Razzia/scripts/qa/ci-e2e-routing.py", line 118, in verify_result
+2026-12-07T00:05:08.4730552Z     assert test["status"] == expected_outcome, (file, title, test["status"])
+2026-12-07T00:05:08.4731042Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07T00:05:08.4732146Z AssertionError: ('tadazz-native-directory.spec.ts', 'native source cards: 40 saved representatives, focus pages, live join, readiness and story progress', 'unexpected')
+2026-12-07T00:05:08.4852411Z ##[error]Process completed with exit code 1.
+2026-12-07T00:05:08.4894234Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-07T00:05:08.4894712Z with:
+2026-12-07T00:05:08.4894962Z   name: e2e-next-native-c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:05:08.4895522Z   path: work/ci-e2e/next-native
+packages/e2e/test-results
+work/next-acceptance-results
+work/ui-fidelity-results
+work/tadazz-show-results
+
+2026-12-07T00:05:08.4896001Z   retention-days: 7
+2026-12-07T00:05:08.4896189Z   if-no-files-found: warn
+2026-12-07T00:05:08.4896389Z   compression-level: 6
+2026-12-07T00:05:08.4896579Z   overwrite: false
+2026-12-07T00:05:08.4896768Z   include-hidden-files: false
+2026-12-07T00:05:08.4896984Z   archive: true
+2026-12-07T00:05:08.4897157Z env:
+2026-12-07T00:05:08.4897325Z   TADAZZ_REMOTE_QA: 1
+2026-12-07T00:05:08.4897707Z   PLAYWRIGHT_JSON_OUTPUT_FILE: /home/runner/work/Razzia/Razzia/work/ci-e2e/next-native/playwright-report.json
+2026-12-07T00:05:08.4898157Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:05:08.4898438Z ##[endgroup]
+2026-12-07T00:05:08.6176068Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-07T00:05:08.6178960Z The least common ancestor is /home/runner/work/Razzia/Razzia. This will be the root directory of the artifact
+2026-12-07T00:05:08.6180120Z With the provided path, there will be 14 files uploaded
+2026-12-07T00:05:08.6183130Z Artifact name is valid!
+2026-12-07T00:05:08.6183750Z Root directory input is valid!
+2026-12-07T00:05:09.0033308Z Uploading artifact: e2e-next-native-c22fb9d1f0b300e5a6589aef082e78d39eb84cba.zip
+2026-12-07T00:05:09.0063918Z Beginning upload of artifact content to blob storage
+2026-12-07T00:05:10.2216156Z Uploaded bytes 8388608
+2026-12-07T00:05:10.4175878Z Uploaded bytes 16777216
+2026-12-07T00:05:10.6330245Z Uploaded bytes 25165824
+2026-12-07T00:05:10.8741667Z Uploaded bytes 33554432
+2026-12-07T00:05:11.1299626Z Uploaded bytes 39485724
+2026-12-07T00:05:11.2083035Z Finished uploading artifact content to blob storage!
+2026-12-07T00:05:11.2088315Z SHA256 digest of uploaded artifact is 78df933ab2b006b1e54c6491b296c5c33cbacf3d646a5dbd0a018ed2e1a225f4
+2026-12-07T00:05:11.2090269Z Finalizing artifact upload
+2026-12-07T00:05:11.7184968Z Artifact e2e-next-native-c22fb9d1f0b300e5a6589aef082e78d39eb84cba successfully finalized. Artifact ID 16017690313
+2026-12-07T00:05:11.7185914Z Artifact e2e-next-native-c22fb9d1f0b300e5a6589aef082e78d39eb84cba has been successfully uploaded! Final size is 39485724 bytes. Artifact ID is 16017690313
+2026-12-07T00:05:11.7190539Z Artifact download URL: https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/artifacts/16017690313
+2026-12-07T00:05:11.7395079Z Post job cleanup.
+2026-12-07T00:05:11.7398473Z ##[start-action display=Setup Node.js;id=__f6c53243-c777-4ea9-a4e0-41290d4650a0.__actions_setup-node]
+2026-12-07T00:05:11.7401289Z ##[end-action id=__f6c53243-c777-4ea9-a4e0-41290d4650a0.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-07T00:05:11.7403032Z ##[start-action display=Setup pnpm;id=__f6c53243-c777-4ea9-a4e0-41290d4650a0.__pnpm_action-setup]
+2026-12-07T00:05:11.7429846Z Post job cleanup.
+2026-12-07T00:05:11.8633649Z Pruning is unnecessary.
+2026-12-07T00:05:11.8746853Z ##[end-action id=__f6c53243-c777-4ea9-a4e0-41290d4650a0.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=134]
+2026-12-07T00:05:11.8820689Z Post job cleanup.
+2026-12-07T00:05:11.9639636Z [command]/usr/bin/git version
+2026-12-07T00:05:11.9675312Z git version 2.56.1
+2026-12-07T00:05:11.9710887Z Temporarily overriding HOME='/home/runner/work/_temp/8c7ee450-f6a3-44bd-8a51-54b63b1d6bcf' before making global git config changes
+2026-12-07T00:05:11.9712352Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:05:11.9714491Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:05:11.9755207Z Removing SSH command configuration
+2026-12-07T00:05:11.9761378Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:05:11.9802646Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:05:12.0176979Z Removing HTTP extra header
+2026-12-07T00:05:12.0177757Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:05:12.0221676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:05:12.0505184Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:05:12.0510532Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:05:12.0565534Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:05:12.0566297Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:05:12.0571493Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:05:12.0572172Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:05:12.0579130Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:05:12.0595068Z /home/runner/work/_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:05:12.0605332Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-32f48b58\-3b89\-479a\-a106\-75176af563d1\.config
+2026-12-07T00:05:12.0644607Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:05:12.0666664Z /home/runner/work/_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:05:12.0676451Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-32f48b58\-3b89\-479a\-a106\-75176af563d1\.config
+2026-12-07T00:05:12.0706649Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:05:12.0726487Z /github/runner_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:05:12.0732174Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-32f48b58\-3b89\-479a\-a106\-75176af563d1\.config
+2026-12-07T00:05:12.0760563Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:05:12.0779461Z /github/runner_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config
+2026-12-07T00:05:12.0786502Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-32f48b58\-3b89\-479a\-a106\-75176af563d1\.config
+2026-12-07T00:05:12.0908023Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:05:12.1162040Z Removing credentials config '/home/runner/work/_temp/git-credentials-32f48b58-3b89-479a-a106-75176af563d1.config'
+2026-12-07T00:05:12.1299153Z Cleaning up orphan processes

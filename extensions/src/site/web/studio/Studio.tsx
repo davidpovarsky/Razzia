@@ -282,15 +282,26 @@ function StudioWorkspace({ account }: { account: Account }) {
     const query = window.matchMedia("(max-width: 760px)")
     const update = () => {
       setCompactNavigation(query.matches)
-      if (!query.matches) setMenu(false)
+
+      if (!query.matches) {
+        setMenu(false)
+      }
     }
     query.addEventListener("change", update)
+
     return () => query.removeEventListener("change", update)
   }, [])
   useEffect(() => {
-    if (!menu || !compactNavigation) return
+    if (!menu || !compactNavigation) {
+      return
+    }
+
     const panel = navigationRef.current
-    if (!panel) return
+
+    if (!panel) {
+      return
+    }
+
     const focusable = () =>
       Array.from(
         panel.querySelectorAll<HTMLElement>(
@@ -309,6 +320,7 @@ function StudioWorkspace({ account }: { account: Account }) {
         const first = controls[0]
         const last = controls.at(-1)
         const active = (panel.getRootNode() as ShadowRoot).activeElement
+
         if (event.shiftKey && active === first) {
           event.preventDefault()
           last?.focus()
@@ -319,10 +331,12 @@ function StudioWorkspace({ account }: { account: Account }) {
       }
     }
     window.addEventListener("keydown", onKeyDown)
+
     return () => {
       window.removeEventListener("keydown", onKeyDown)
       document.body.style.overflow = previousOverflow
       const toggle = navigationToggleRef.current
+
       if (toggle?.isConnected && toggle.getClientRects().length > 0) {
         toggle.focus()
       } else if (panel.isConnected) {

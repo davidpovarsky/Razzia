@@ -1,0 +1,44 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-product-20261207[39m
+
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mfinds complete translation keys without treating dotted prefixes as keys[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mde has every english key[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mes has every english key[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mfr has every english key[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mhe has every english key[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mit has every english key[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mja has every english key[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mtr has every english key[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mvi has every english key[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mde has no unknown key[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mes has no unknown key[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mfr has no unknown key[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mhe has no unknown key[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mit has no unknown key[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mja has no unknown key[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mtr has no unknown key[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mvi has no unknown key[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22men has every plural form of its language[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mde has every plural form of its language[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mes has every plural form of its language[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mfr has every plural form of its language[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mhe has every plural form of its language[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mit has every plural form of its language[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mja has every plural form of its language[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mtr has every plural form of its language[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mvi has every plural form of its language[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mevery key used in web exists[32m 139[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mevery key used in socket exists[32m 110[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts[2m > [22mtranslations[2m > [22mevery key used in common exists[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/demo-catalog.test.ts[2m > [22mdemo catalog defaults off and never changes the bundled registry[32m 124[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/demo-catalog.test.ts[2m > [22mexplicit demo mode authenticates reads, resolves exact versions and denies workspace writes[32m 120[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m31 passed[39m[22m[90m (31)[39m
+[2m   Start at [22m 22:21:43
+[2m   Duration [22m 9.30s[2m (transform 67%, import 26%, tests 6%)[22m
+
+[2m  Transform [22m [30m[43m socket [49m[39m [33mtransforming modules took 6.03s[39m[2m · 67% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+

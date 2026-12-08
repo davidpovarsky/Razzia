@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "status": "PARTIAL_VERIFIED_COMPONENT_SCOPE",
+  "sourceCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+  "runtimeRepairCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+  "completedAt": "2026-12-07T01:16:04.036406+00:00",
+  "environment": "isolated original app/browser/server",
+  "productionAcceptance": false,
+  "physicalSafariAcceptance": false,
+  "historical": [
+    {
+      "lane": "answers-only-normal",
+      "sourceCommit": "fc8731a87d98613bca95a39ed62d09ed27c40af0",
+      "pass": 5,
+      "fail": 2,
+      "total": 7,
+      "evidence": "answers-only-normal/playwright-report.json"
+    },
+    {
+      "lane": "ui-fidelity",
+      "sourceCommit": "ee1fb6bf829569fa15550fec900706393e37c73e",
+      "pass": 19,
+      "fail": 3,
+      "total": 22,
+      "evidence": "ui-fidelity-after/playwright-report.json"
+    }
+  ],
+  "followUps": [
+    {
+      "lane": "answers-only-focused",
+      "sourceCommit": "ee1fb6bf829569fa15550fec900706393e37c73e",
+      "pass": 2,
+      "fail": 0,
+      "total": 2,
+      "evidence": "answers-only-focused-after/playwright-report.json"
+    },
+    {
+      "lane": "overlay-and-classic-focused",
+      "sourceCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+      "pass": 3,
+      "fail": 0,
+      "total": 3,
+      "caseTimeoutMs": 90000,
+      "evidence": "overlay-integrated-focused/verification-receipt.json"
+    }
+  ],
+  "productDefect": {
+    "id": "TQL05-OVERLAY-RESET-GEOMETRY",
+    "status": "FIXED_AND_VERIFIED_ISOLATED",
+    "authorityTask": "1221110857236226",
+    "authorityItem": 7,
+    "reproduction": "overlay-reset-before-corrected/geometry-reproduction.json",
+    "sourceRepair": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "retestCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+    "sourceMutationDetected": true,
+    "sourceMutationEvidence": "overlay-integrated-focused/mutant-reset-control-selected-playwright-report.json"
+  },
+  "preflight": {
+    "id": "TQL09-ORIGINAL-BACKDROP-PREFLIGHT",
+    "registeredAssets": 1,
+    "platformAssetInventoryComplete": false,
+    "actualMissingFileDetected": true,
+    "controlsPass": 4,
+    "sourceCommit": "6ed55fe56156e053c5d9d7b411e4169a82e3d644",
+    "evidence": "original-asset-preflight/"
+  },
+  "rendererTests": {
+    "pass": 3,
+    "sourceCommit": "a33245dbb7f09a4bc3242d86ca22323f2facbe32",
+    "evidence": "overlay-repair/unit-final.log"
+  },
+  "notRunAfterRepair": [
+    "cleanup-theme dedicated14",
+    "next-native dedicated2",
+    "physical Safari/iPad",
+    "full UI22 on final combined integration"
+  ],
+  "blocked": [
+    "exact approved School Files/Story Builder original asset recovery"
+  ],
+  "entryPointSha256": "7ed51c11ec39196960ff0cc2e17ed9513a22f2024e5b5610bde0644e904bfcbb",
+  "privateTraceRoot": "/mnt/development/qa-evidence/tadazz-product-20261207",
+  "testIdentityMigration": "overlay-repair/case-identity-migration.json"
+}

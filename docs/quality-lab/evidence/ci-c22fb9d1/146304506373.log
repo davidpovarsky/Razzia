@@ -1,0 +1,553 @@
+﻿2026-12-07T00:02:49.2211463Z Current runner version: '2.338.2'
+2026-12-07T00:02:49.2238568Z ##[group]Runner Image Provisioner
+2026-12-07T00:02:49.2239500Z Hosted Compute Agent
+2026-12-07T00:02:49.2240104Z Version: 20261111.635
+2026-12-07T00:02:49.2240807Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:02:49.2241592Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:02:49.2242528Z Worker ID: {4f8c41a2-c0b1-4479-ac72-1f4ce6787cd4}
+2026-12-07T00:02:49.2243365Z Region: northcentralus
+2026-12-07T00:02:49.2243961Z Cloud: Azure
+2026-12-07T00:02:49.2244579Z ##[endgroup]
+2026-12-07T00:02:49.2246170Z ##[group]Operating System
+2026-12-07T00:02:49.2246801Z Ubuntu
+2026-12-07T00:02:49.2247427Z 26.04.1
+2026-12-07T00:02:49.2247946Z LTS
+2026-12-07T00:02:49.2248489Z ##[endgroup]
+2026-12-07T00:02:49.2249094Z ##[group]Runner Image
+2026-12-07T00:02:49.2249701Z Image: ubuntu-26.04
+2026-12-07T00:02:49.2250321Z Version: 20261129.15.1
+2026-12-07T00:02:49.2251621Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T00:02:49.2254203Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T00:02:49.2255251Z ##[endgroup]
+2026-12-07T00:02:49.2256497Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:02:49.2258988Z Contents: read
+2026-12-07T00:02:49.2259789Z Metadata: read
+2026-12-07T00:02:49.2260358Z ##[endgroup]
+2026-12-07T00:02:49.2263097Z Secret source: Actions
+2026-12-07T00:02:49.2264072Z Cache mode: write
+2026-12-07T00:02:49.2264852Z Prepare workflow directory
+2026-12-07T00:02:49.2647714Z Prepare all required actions
+2026-12-07T00:02:49.2726057Z Getting action download info
+2026-12-07T00:02:49.4893705Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T00:02:49.6185331Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-07T00:02:49.7987509Z Complete job name: E2E identity ledger (153 original cases)
+2026-12-07T00:02:49.8966513Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T00:02:49.8967646Z with:
+2026-12-07T00:02:49.8968152Z   ref: c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:02:49.8968794Z   repository: davidpovarsky/Razzia
+2026-12-07T00:02:49.8973021Z   token: ***
+2026-12-07T00:02:49.8973464Z   ssh-strict: true
+2026-12-07T00:02:49.8973904Z   ssh-user: git
+2026-12-07T00:02:49.8974352Z   persist-credentials: true
+2026-12-07T00:02:49.8974852Z   clean: true
+2026-12-07T00:02:49.8975298Z   sparse-checkout-cone-mode: true
+2026-12-07T00:02:49.8975826Z   fetch-depth: 1
+2026-12-07T00:02:49.8976266Z   fetch-tags: false
+2026-12-07T00:02:49.8976718Z   show-progress: true
+2026-12-07T00:02:49.8977168Z   lfs: false
+2026-12-07T00:02:49.8977581Z   submodules: false
+2026-12-07T00:02:49.8978034Z   set-safe-directory: true
+2026-12-07T00:02:49.8978548Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:02:49.8979368Z ##[endgroup]
+2026-12-07T00:02:50.4018532Z Syncing repository: davidpovarsky/Razzia
+2026-12-07T00:02:50.4020902Z ##[group]Getting Git version info
+2026-12-07T00:02:50.4022441Z Working directory is '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:02:50.4024586Z [command]/usr/bin/git version
+2026-12-07T00:02:50.4074906Z git version 2.56.1
+2026-12-07T00:02:50.4100357Z ##[endgroup]
+2026-12-07T00:02:50.4113630Z Temporarily overriding HOME='/home/runner/work/_temp/7bb2508b-ff58-475a-9219-66d645dafd7a' before making global git config changes
+2026-12-07T00:02:50.4115999Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:02:50.4121617Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:02:50.4224790Z Deleting the contents of '/home/runner/work/Razzia/Razzia'
+2026-12-07T00:02:50.4228128Z ##[group]Determining repository object format
+2026-12-07T00:02:50.4229957Z ##[endgroup]
+2026-12-07T00:02:50.4231810Z ##[group]Initializing the repository
+2026-12-07T00:02:50.4234219Z [command]/usr/bin/git init /home/runner/work/Razzia/Razzia
+2026-12-07T00:02:50.4362683Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:02:50.4364965Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:02:50.4367594Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:02:50.4369280Z hint: call:
+2026-12-07T00:02:50.4370438Z hint:
+2026-12-07T00:02:50.4371617Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:02:50.4373453Z hint:
+2026-12-07T00:02:50.4374802Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:02:50.4376815Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:02:50.4378386Z hint:
+2026-12-07T00:02:50.4379419Z hint: 	git branch -m <name>
+2026-12-07T00:02:50.4380566Z hint:
+2026-12-07T00:02:50.4381909Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:02:50.4506043Z Initialized empty Git repository in /home/runner/work/Razzia/Razzia/.git/
+2026-12-07T00:02:50.4518395Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/Razzia
+2026-12-07T00:02:50.4595122Z ##[endgroup]
+2026-12-07T00:02:50.4596910Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:02:50.4598635Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:02:50.4670707Z ##[endgroup]
+2026-12-07T00:02:50.4672609Z ##[group]Setting up auth
+2026-12-07T00:02:50.4673758Z Removing SSH command configuration
+2026-12-07T00:02:50.4676877Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:02:50.4723484Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:02:50.5359030Z Removing HTTP extra header
+2026-12-07T00:02:50.5366426Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:02:50.5406404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:02:50.5717290Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:02:50.5722586Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:02:50.5766083Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:02:50.6086380Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:02:50.6134599Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git.path /home/runner/work/_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:02:50.6177059Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:02:50.6222710Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:02:50.6273633Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:02:50.6312242Z ##[endgroup]
+2026-12-07T00:02:50.6319911Z ##[group]Fetching the repository
+2026-12-07T00:02:50.6322530Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:07.0249819Z From https://github.com/davidpovarsky/Razzia
+2026-12-07T00:03:07.0250596Z  * branch            c22fb9d1f0b300e5a6589aef082e78d39eb84cba -> FETCH_HEAD
+2026-12-07T00:03:07.0259514Z [command]/usr/bin/git rev-parse --verify --quiet c22fb9d1f0b300e5a6589aef082e78d39eb84cba^{object}
+2026-12-07T00:03:07.0289873Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:07.0296356Z ##[endgroup]
+2026-12-07T00:03:07.0297256Z ##[group]Determining the checkout info
+2026-12-07T00:03:07.0298027Z ##[endgroup]
+2026-12-07T00:03:07.0302279Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:03:07.0360413Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:03:07.0395704Z ##[group]Checking out the ref
+2026-12-07T00:03:07.0400071Z [command]/usr/bin/git checkout --progress --force c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:08.0626205Z Updating files:  13% (2192/15838)
+2026-12-07T00:03:08.1248059Z Updating files:  14% (2218/15838)
+2026-12-07T00:03:08.2055152Z Updating files:  15% (2376/15838)
+2026-12-07T00:03:08.3203169Z Updating files:  16% (2535/15838)
+2026-12-07T00:03:08.4122628Z Updating files:  17% (2693/15838)
+2026-12-07T00:03:08.4393374Z Updating files:  18% (2851/15838)
+2026-12-07T00:03:08.5044196Z Updating files:  19% (3010/15838)
+2026-12-07T00:03:08.5303015Z Updating files:  20% (3168/15838)
+2026-12-07T00:03:08.5588918Z Updating files:  21% (3326/15838)
+2026-12-07T00:03:08.5854625Z Updating files:  22% (3485/15838)
+2026-12-07T00:03:08.6753425Z Updating files:  23% (3643/15838)
+2026-12-07T00:03:08.7671405Z Updating files:  24% (3802/15838)
+2026-12-07T00:03:08.8386734Z Updating files:  25% (3960/15838)
+2026-12-07T00:03:08.9094080Z Updating files:  26% (4118/15838)
+2026-12-07T00:03:08.9661645Z Updating files:  27% (4277/15838)
+2026-12-07T00:03:09.0306844Z Updating files:  28% (4435/15838)
+2026-12-07T00:03:09.0634053Z Updating files:  29% (4594/15838)
+2026-12-07T00:03:09.0847472Z Updating files:  29% (4734/15838)
+2026-12-07T00:03:09.0951526Z Updating files:  30% (4752/15838)
+2026-12-07T00:03:09.1045640Z Updating files:  31% (4910/15838)
+2026-12-07T00:03:09.1139698Z Updating files:  32% (5069/15838)
+2026-12-07T00:03:09.1356398Z Updating files:  33% (5227/15838)
+2026-12-07T00:03:09.1438277Z Updating files:  34% (5385/15838)
+2026-12-07T00:03:09.1513537Z Updating files:  35% (5544/15838)
+2026-12-07T00:03:09.1576143Z Updating files:  36% (5702/15838)
+2026-12-07T00:03:09.1676747Z Updating files:  37% (5861/15838)
+2026-12-07T00:03:09.1740445Z Updating files:  38% (6019/15838)
+2026-12-07T00:03:09.1814135Z Updating files:  39% (6177/15838)
+2026-12-07T00:03:09.1959290Z Updating files:  40% (6336/15838)
+2026-12-07T00:03:09.2116185Z Updating files:  41% (6494/15838)
+2026-12-07T00:03:09.2257026Z Updating files:  42% (6652/15838)
+2026-12-07T00:03:09.2362857Z Updating files:  43% (6811/15838)
+2026-12-07T00:03:09.2443183Z Updating files:  44% (6969/15838)
+2026-12-07T00:03:09.2548630Z Updating files:  45% (7128/15838)
+2026-12-07T00:03:09.2694849Z Updating files:  46% (7286/15838)
+2026-12-07T00:03:09.2807227Z Updating files:  47% (7444/15838)
+2026-12-07T00:03:09.3039613Z Updating files:  48% (7603/15838)
+2026-12-07T00:03:09.3164309Z Updating files:  49% (7761/15838)
+2026-12-07T00:03:09.3361506Z Updating files:  50% (7919/15838)
+2026-12-07T00:03:09.3453079Z Updating files:  51% (8078/15838)
+2026-12-07T00:03:09.3637548Z Updating files:  52% (8236/15838)
+2026-12-07T00:03:09.3744726Z Updating files:  53% (8395/15838)
+2026-12-07T00:03:09.3830447Z Updating files:  54% (8553/15838)
+2026-12-07T00:03:09.3916827Z Updating files:  55% (8711/15838)
+2026-12-07T00:03:09.4036048Z Updating files:  56% (8870/15838)
+2026-12-07T00:03:09.4135601Z Updating files:  57% (9028/15838)
+2026-12-07T00:03:09.4275667Z Updating files:  58% (9187/15838)
+2026-12-07T00:03:09.4357498Z Updating files:  59% (9345/15838)
+2026-12-07T00:03:09.4443957Z Updating files:  60% (9503/15838)
+2026-12-07T00:03:09.4525351Z Updating files:  61% (9662/15838)
+2026-12-07T00:03:09.4781456Z Updating files:  62% (9820/15838)
+2026-12-07T00:03:09.6435240Z Updating files:  63% (9978/15838)
+2026-12-07T00:03:09.6512674Z Updating files:  64% (10137/15838)
+2026-12-07T00:03:09.6580240Z Updating files:  65% (10295/15838)
+2026-12-07T00:03:09.6646740Z Updating files:  66% (10454/15838)
+2026-12-07T00:03:09.7139243Z Updating files:  67% (10612/15838)
+2026-12-07T00:03:09.8641164Z Updating files:  68% (10770/15838)
+2026-12-07T00:03:09.8904240Z Updating files:  69% (10929/15838)
+2026-12-07T00:03:10.0239600Z Updating files:  70% (11087/15838)
+2026-12-07T00:03:10.0440002Z Updating files:  71% (11245/15838)
+2026-12-07T00:03:10.0586844Z Updating files:  72% (11404/15838)
+2026-12-07T00:03:10.1120518Z Updating files:  72% (11441/15838)
+2026-12-07T00:03:10.1424712Z Updating files:  73% (11562/15838)
+2026-12-07T00:03:10.1863442Z Updating files:  74% (11721/15838)
+2026-12-07T00:03:10.2180126Z Updating files:  75% (11879/15838)
+2026-12-07T00:03:10.2439443Z Updating files:  76% (12037/15838)
+2026-12-07T00:03:10.2828838Z Updating files:  77% (12196/15838)
+2026-12-07T00:03:10.2923943Z Updating files:  78% (12354/15838)
+2026-12-07T00:03:10.2989798Z Updating files:  79% (12513/15838)
+2026-12-07T00:03:10.3363510Z Updating files:  80% (12671/15838)
+2026-12-07T00:03:10.3664579Z Updating files:  81% (12829/15838)
+2026-12-07T00:03:10.3762276Z Updating files:  82% (12988/15838)
+2026-12-07T00:03:10.3955572Z Updating files:  83% (13146/15838)
+2026-12-07T00:03:10.4065837Z Updating files:  84% (13304/15838)
+2026-12-07T00:03:10.4197601Z Updating files:  85% (13463/15838)
+2026-12-07T00:03:10.4374854Z Updating files:  86% (13621/15838)
+2026-12-07T00:03:10.4472892Z Updating files:  87% (13780/15838)
+2026-12-07T00:03:10.4572360Z Updating files:  88% (13938/15838)
+2026-12-07T00:03:10.4697388Z Updating files:  89% (14096/15838)
+2026-12-07T00:03:10.4796097Z Updating files:  90% (14255/15838)
+2026-12-07T00:03:10.4883080Z Updating files:  91% (14413/15838)
+2026-12-07T00:03:10.5000867Z Updating files:  92% (14571/15838)
+2026-12-07T00:03:10.5699154Z Updating files:  93% (14730/15838)
+2026-12-07T00:03:10.7853649Z Updating files:  94% (14888/15838)
+2026-12-07T00:03:11.0593501Z Updating files:  95% (15047/15838)
+2026-12-07T00:03:11.0837368Z Updating files:  95% (15198/15838)
+2026-12-07T00:03:11.9633644Z Updating files:  96% (15205/15838)
+2026-12-07T00:03:11.9726781Z Updating files:  97% (15363/15838)
+2026-12-07T00:03:11.9831681Z Updating files:  98% (15522/15838)
+2026-12-07T00:03:11.9937554Z Updating files:  99% (15680/15838)
+2026-12-07T00:03:11.9938106Z Updating files: 100% (15838/15838)
+2026-12-07T00:03:11.9938601Z Updating files: 100% (15838/15838), done.
+2026-12-07T00:03:12.0516297Z Note: switching to 'c22fb9d1f0b300e5a6589aef082e78d39eb84cba'.
+2026-12-07T00:03:12.0516973Z 
+2026-12-07T00:03:12.0517240Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:03:12.0620392Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:03:12.0621404Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:03:12.0621989Z 
+2026-12-07T00:03:12.0622600Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:03:12.0623471Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:03:12.0623921Z 
+2026-12-07T00:03:12.0624102Z   git switch -c <new-branch-name>
+2026-12-07T00:03:12.0624383Z 
+2026-12-07T00:03:12.0624548Z Or undo this operation with:
+2026-12-07T00:03:12.0624805Z 
+2026-12-07T00:03:12.0624949Z   git switch -
+2026-12-07T00:03:12.0625145Z 
+2026-12-07T00:03:12.0625488Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:03:12.0626027Z 
+2026-12-07T00:03:12.0626453Z HEAD is now at c22fb9d docs(quality): record safe integration and bounded reporting activation
+2026-12-07T00:03:12.0824044Z ##[endgroup]
+2026-12-07T00:03:12.1032196Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:03:12.1069488Z c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:12.1774582Z Prepare all required actions
+2026-12-07T00:03:12.1775225Z Getting action download info
+2026-12-07T00:03:12.2781470Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-07T00:03:12.6661003Z Download action repository 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020' (SHA:820762786026740c76f36085b0efc47a31fe5020)
+2026-12-07T00:03:13.1521432Z ##[group]Run ./.github/actions/setup
+2026-12-07T00:03:13.1521885Z ##[endgroup]
+2026-12-07T00:03:13.1600277Z ##[start-action display=Setup pnpm;id=__self.__pnpm_action-setup]
+2026-12-07T00:03:13.1679306Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-07T00:03:13.1679697Z with:
+2026-12-07T00:03:13.1679887Z   version: 11
+2026-12-07T00:03:13.1680091Z   dest: ~/setup-pnpm
+2026-12-07T00:03:13.1680303Z   run_install: null
+2026-12-07T00:03:13.1680499Z   cache: false
+2026-12-07T00:03:13.1680763Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-07T00:03:13.1681051Z   package_json_file: package.json
+2026-12-07T00:03:13.1681313Z   standalone: false
+2026-12-07T00:03:13.1681515Z ##[endgroup]
+2026-12-07T00:03:13.4495420Z ##[group]Running self-installer...
+2026-12-07T00:03:16.3179574Z 
+2026-12-07T00:03:16.3180156Z added 1 package, and audited 2 packages in 1s
+2026-12-07T00:03:16.3180560Z 
+2026-12-07T00:03:16.3181043Z 1 package is looking for funding
+2026-12-07T00:03:16.3181743Z   run `npm fund` for details
+2026-12-07T00:03:16.3190319Z 
+2026-12-07T00:03:16.3190527Z found 0 vulnerabilities
+2026-12-07T00:03:17.0538250Z Checking for updates...
+2026-12-07T00:03:17.2538223Z Switching pnpm from v11.25.0 to v11.29.0...
+2026-12-07T00:03:17.7730141Z .../v11/997-1a24dcfdbe8-3831aa04ec2880ee | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:03:17.7749991Z .../v11/997-1a24dcfdbe8-3831aa04ec2880ee |   +1 +
+2026-12-07T00:03:18.0621760Z .../v11/997-1a24dcfdbe8-3831aa04ec2880ee | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-07T00:03:18.8866171Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-07T00:03:18.8917262Z Successfully updated pnpm to v11.29.0
+2026-12-07T00:03:18.9288299Z ##[endgroup]
+2026-12-07T00:03:18.9288788Z Installation Completed!
+2026-12-07T00:03:18.9406405Z ##[end-action id=__self.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=5780]
+2026-12-07T00:03:18.9409569Z ##[start-action display=Setup Node.js;id=__self.__actions_setup-node]
+2026-12-07T00:03:18.9481494Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-07T00:03:18.9481873Z with:
+2026-12-07T00:03:18.9482362Z   node-version: 26
+2026-12-07T00:03:18.9482759Z   cache: pnpm
+2026-12-07T00:03:18.9482970Z   check-latest: false
+2026-12-07T00:03:18.9485515Z   token: ***
+2026-12-07T00:03:18.9485771Z   package-manager-cache: true
+2026-12-07T00:03:18.9486048Z env:
+2026-12-07T00:03:18.9486305Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:18.9486633Z ##[endgroup]
+2026-12-07T00:03:19.0907133Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-07T00:03:19.0911504Z ##[group]Environment details
+2026-12-07T00:03:19.5274117Z node: v26.13.1
+2026-12-07T00:03:19.5274450Z npm: 11.20.0
+2026-12-07T00:03:19.5274665Z yarn: 1.22.22
+2026-12-07T00:03:19.5275878Z ##[endgroup]
+2026-12-07T00:03:19.5297923Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-07T00:03:20.3141140Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:03:20.4449982Z pnpm cache is not found
+2026-12-07T00:03:20.4561496Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=1515]
+2026-12-07T00:03:20.4564590Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-12-07T00:03:20.4606307Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-07T00:03:20.4606854Z [36;1mpnpm install --frozen-lockfile --ignore-scripts[0m
+2026-12-07T00:03:20.4648041Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:03:20.4648437Z env:
+2026-12-07T00:03:20.4648707Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:20.4649030Z ##[endgroup]
+2026-12-07T00:03:21.0391340Z Scope: all 7 workspace projects
+2026-12-07T00:03:21.2103780Z ? Verifying lockfile against supply-chain policies (510 entries)...
+2026-12-07T00:03:21.2606078Z Lockfile is up to date, resolution step is skipped
+2026-12-07T00:03:21.3960690Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-07T00:03:21.4233304Z Packages: +370
+2026-12-07T00:03:21.4234434Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-07T00:03:22.4063910Z Progress: resolved 370, reused 0, downloaded 9, added 0
+2026-12-07T00:03:23.2209734Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-07T00:03:23.2244838Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-07T00:03:23.2274129Z   Virtual store is at:             node_modules/.pnpm
+2026-12-07T00:03:23.4197839Z Progress: resolved 370, reused 0, downloaded 68, added 4
+2026-12-07T00:03:24.4208799Z Progress: resolved 370, reused 0, downloaded 182, added 11
+2026-12-07T00:03:25.4267021Z Progress: resolved 370, reused 0, downloaded 370, added 139
+2026-12-07T00:03:25.8531870Z Progress: resolved 370, reused 0, downloaded 370, added 370, done
+2026-12-07T00:03:26.0910756Z 
+2026-12-07T00:03:26.0911318Z devDependencies:
+2026-12-07T00:03:26.0911692Z + @stylistic/eslint-plugin 5.10.0
+2026-12-07T00:03:26.0912248Z + @vitest/coverage-v8 5.0.3
+2026-12-07T00:03:26.0912577Z + dotenv-cli 11.0.0
+2026-12-07T00:03:26.0912815Z + oxlint 1.90.0
+2026-12-07T00:03:26.0913130Z + oxlint-tsgolint 7.0.2004
+2026-12-07T00:03:26.0913667Z + prettier 3.9.10
+2026-12-07T00:03:26.0913990Z + prettier-plugin-tailwindcss 0.8.1
+2026-12-07T00:03:26.0914364Z + typescript 7.0.2
+2026-12-07T00:03:26.0914612Z + vitest 5.0.3
+2026-12-07T00:03:26.0914844Z 
+2026-12-07T00:03:26.2208695Z ✓ Lockfile passes supply-chain policies (510 entries in 5s)
+2026-12-07T00:03:26.2707575Z Done in 5.7s using pnpm v11.29.0
+2026-12-07T00:03:26.3650141Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=5908]
+2026-12-07T00:03:26.3690638Z ##[group]Run mkdir -p work/ci-e2e/inventory
+2026-12-07T00:03:26.3691045Z [36;1mmkdir -p work/ci-e2e/inventory[0m
+2026-12-07T00:03:26.3691424Z [36;1mgit rev-parse HEAD > work/ci-e2e/inventory/revision.txt[0m
+2026-12-07T00:03:26.3691896Z [36;1mpnpm test:e2e --list | tee work/ci-e2e/inventory/generic-list.txt[0m
+2026-12-07T00:03:26.3692990Z [36;1mpython3 scripts/qa/ci-e2e-routing.py verify-list generic-discovery work/ci-e2e/inventory/generic-list.txt > work/ci-e2e/inventory/verified.json[0m
+2026-12-07T00:03:26.3727628Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:03:26.3727974Z env:
+2026-12-07T00:03:26.3728233Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:26.3728568Z ##[endgroup]
+2026-12-07T00:03:26.9309722Z $ pnpm --filter @razzia/e2e test --list
+2026-12-07T00:03:27.5126629Z $ playwright test --list
+2026-12-07T00:03:33.0971184Z Listing tests:
+2026-12-07T00:03:33.0975895Z   [chromium] › billing.spec.ts:33:1 › original manager UI, all locales, narrow and desktop layouts
+2026-12-07T00:03:33.0977660Z   [chromium] › billing.spec.ts:79:1 › four currencies and access granted only after signed server notification
+2026-12-07T00:03:33.0978896Z   [chromium] › billing.spec.ts:164:1 › a second authenticated account sees no other account's allowance
+2026-12-07T00:03:33.0979960Z   [chromium] › branch-sync.spec.ts:10:3 › synchronized seating metadata uses native live table presence
+2026-12-07T00:03:33.0981494Z   [chromium] › branch-sync.spec.ts:10:3 › synchronized seating metadata keeps ordinary lobbies unchanged
+2026-12-07T00:03:33.0983040Z   [chromium] › branding.spec.ts:3:1 › applies the instance branding
+2026-12-07T00:03:33.0984224Z   [chromium] › branding.spec.ts:31:1 › keeps the default look without branding
+2026-12-07T00:03:33.0986807Z   [chromium] › browser-acceptance.spec.ts:92:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 1: QuizzEditorProvider Lifecycle, Enhancements, First-Save Disk Persistence & Stable Asset Association
+2026-12-07T00:03:33.0989348Z   [chromium] › browser-acceptance.spec.ts:386:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 2: Asynchronous Sidecar-Loading Race Condition Handling
+2026-12-07T00:03:33.0991986Z   [chromium] › browser-acceptance.spec.ts:512:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 3: HTTP 409 Conflict Handling with Two Real Editing Sessions (Cancel, Reload, and Confirmed Force Overwrite)
+2026-12-07T00:03:33.0994987Z   [chromium] › browser-acceptance.spec.ts:684:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 4: Live Gameplay - Manager + 2 Web Players + Simulated Phone, Teams, Reveal & Reconnect
+2026-12-07T00:03:33.0997366Z   [chromium] › browser-acceptance.spec.ts:929:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 5: Backwards Compatibility & 8 Locales Verification
+2026-12-07T00:03:33.1000491Z   [chromium] › browser-acceptance.spec.ts:1035:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 6: Wave 2 Phase A Full Flow - Real Browser Acceptance (Host Controls, Multi-Choice Bar Distribution, Previous/History, Replay Checkpoint, Interlude & Keyboard Navigation)
+2026-12-07T00:03:33.1004228Z   [chromium] › browser-acceptance.spec.ts:1381:3 › GATE 3: Browser Acceptance & Real-World UI Verification › Scenario 7 (P0): Phone Roster, XLSX/CSV Import Preview, Full Unmasked Host Phone Numbers, Live Players Modal, and Truthful Bottom Counter
+2026-12-07T00:03:33.1007452Z   [chromium] › cinematic-video-overlays.spec.ts:732:3 › Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7) › 1. Security, Self-Hosted WASM, Shared Lottie Catalog, Reference-Safe Delete, Native Editor UX & Format Roundtrips (.tada.json, .xlsx, .bundle.json)
+2026-12-07T00:03:33.1009932Z   [chromium] › cinematic-video-overlays.spec.ts:1357:3 › Cinematic Video + Multiple Timed Lottie Overlays (Gates 1–7) › 2. Live Show E2E: Real 8s MP4 + 3 Timed Transparent Overlays in SAME Opening Scene, No Premature Cut at 5s, Timeline Checkpoints, Late-Join Sync & 8 Viewports × 8 Locales
+2026-12-07T00:03:33.1012882Z   [chromium] › cleanup-legacy-flow.spec.ts:40:1 › legacy adapters retain picture voting, multi percentages and zero votes
+2026-12-07T00:03:33.1014760Z   [chromium] › cleanup-theme.spec.ts:173:1 › Classic host, player and display keep the current lobby and authoritative pause/roster
+2026-12-07T00:03:33.1016564Z   [chromium] › cleanup-theme.spec.ts:247:1 › explicit rollback uses extracted scene presenter and original Studio controls
+2026-12-07T00:03:33.1017543Z   [chromium] › cleanup-theme.spec.ts:421:1 › unknown versions preserve stored identity and warn only the manager
+2026-12-07T00:03:33.1018652Z   [chromium] › cleanup-theme.spec.ts:450:1 › blocked audio waits for a user gesture without retrying on ticks
+2026-12-07T00:03:33.1019651Z   [chromium] › cleanup-theme.spec.ts:530:1 › Studio shows only registered built-in choices, previews locally, and persists explicit mute
+2026-12-07T00:03:33.1020977Z   [chromium] › cleanup-theme.spec.ts:606:1 › live theme shares all roles, fits five viewports, and restarts voting music only for a new question
+2026-12-07T00:03:33.1022380Z   [chromium] › creating-worlds-full-game.spec.ts:57:1 › runs the complete Creating Worlds show with real assets, results, tie and finale
+2026-12-07T00:03:33.1023422Z   [chromium] › creating-worlds-full-game.spec.ts:336:1 › fits the 16:9 stage across projector and laptop viewports
+2026-12-07T00:03:33.1024356Z   [chromium] › creating-worlds-full-game.spec.ts:420:1 › survives skip, restart, pause, timer end, rapid input, and refresh
+2026-12-07T00:03:33.1025112Z   [chromium] › editor.spec.ts:49:1 › saves every question type and setting
+2026-12-07T00:03:33.1025716Z   [chromium] › editor.spec.ts:176:1 › hides the scoring settings in survey mode
+2026-12-07T00:03:33.1027212Z   [chromium] › editor.spec.ts:215:1 › shows validation errors and jumps to the invalid question
+2026-12-07T00:03:33.1028414Z   [chromium] › editor.spec.ts:240:1 › edits then deletes a quizz
+2026-12-07T00:03:33.1029438Z   [chromium] › editor.spec.ts:287:1 › exports and imports a quizz as JSON
+2026-12-07T00:03:33.1030535Z   [chromium] › editor.spec.ts:329:1 › attaches an uploaded image to a question
+2026-12-07T00:03:33.1031411Z   [chromium] › editor.spec.ts:361:1 › keeps the other questions intact when deleting one in the middle
+2026-12-07T00:03:33.1032790Z   [chromium] › editor.spec.ts:415:1 › restores the quiz settings when switching back from survey
+2026-12-07T00:03:33.1033505Z   [chromium] › editor.spec.ts:451:1 › refuses to save a quizz without a title
+2026-12-07T00:03:33.1034142Z   [chromium] › editor.spec.ts:463:1 › keeps the number settings within their limits
+2026-12-07T00:03:33.1034943Z   [chromium] › editor.spec.ts:509:1 › uses original Studio controls for every card kind, keyboard navigation and media
+2026-12-07T00:03:33.1035666Z   [chromium] › extras.spec.ts:20:1 › plays video and audio questions
+2026-12-07T00:03:33.1036293Z   [chromium] › extras.spec.ts:56:1 › shows a streak badge after two right answers in a row
+2026-12-07T00:03:33.1036928Z   [chromium] › extras.spec.ts:98:1 › expands the QR code in the waiting room
+2026-12-07T00:03:33.1037505Z   [chromium] › flow.spec.ts:46:1 › restores the manager screen after a reload
+2026-12-07T00:03:33.1038112Z   [chromium] › flow.spec.ts:108:1 › marks a player who did not answer in time as wrong
+2026-12-07T00:03:33.1038781Z   [chromium] › flow.spec.ts:137:1 › reveals the answers without waiting for a player who left
+2026-12-07T00:03:33.1039437Z   [chromium] › flow.spec.ts:161:1 › scores an estimation answered with the slider
+2026-12-07T00:03:33.1040051Z   [chromium] › flow.spec.ts:194:1 › lets the manager skip the auto-advance countdown
+2026-12-07T00:03:33.1040706Z   [chromium] › flow.spec.ts:271:1 › keeps the waiting room when the manager reloads the page
+2026-12-07T00:03:33.1041356Z   [chromium] › game.spec.ts:36:1 › plays a full quiz from the lobby to the podium
+2026-12-07T00:03:33.1042473Z   [chromium] › game.spec.ts:104:1 › refuses players once the room is locked
+2026-12-07T00:03:33.1043127Z   [chromium] › game.spec.ts:119:1 › submits the PIN with the Enter key
+2026-12-07T00:03:33.1043674Z   [chromium] › game.spec.ts:134:1 › lets the manager kick a player
+2026-12-07T00:03:33.1044262Z   [chromium] › game.spec.ts:145:1 › brings a player back into the game after a reload
+2026-12-07T00:03:33.1044940Z   [chromium] › game.spec.ts:164:1 › sends players home when the manager exits the waiting room
+2026-12-07T00:03:33.1045569Z   [chromium] › game.spec.ts:182:1 › refuses to start a game without players
+2026-12-07T00:03:33.1046231Z   [chromium] › game.spec.ts:192:1 › lets a player rejoin from the home page after closing the tab
+2026-12-07T00:03:33.1047132Z   [chromium] › host-followup.spec.ts:172:1 › one Creating Worlds stage, real soundtrack choices, and a compact live roster in LTR/RTL
+2026-12-07T00:03:33.1048154Z   [chromium] › host-followup.spec.ts:427:1 › ordinary show keeps private roster out of the public lobby in every display mode
+2026-12-07T00:03:33.1049120Z   [chromium] › host-followup.spec.ts:459:1 › manual music expires between authored screens in the same automatic audio group
+2026-12-07T00:03:33.1050026Z   [chromium] › host-guest-join.spec.ts:109:3 › host guest switch enforces live admission in razzia-original / en
+2026-12-07T00:03:33.1050885Z   [chromium] › host-guest-join.spec.ts:109:3 › host guest switch enforces live admission in tadazz-classic / he
+2026-12-07T00:03:33.1051812Z   [chromium] › host-presentation.spec.ts:12:1 › same-window host presentation hides manager UI and controls authoritative pause
+2026-12-07T00:03:33.1053061Z   [chromium] › live-production-smoke.spec.ts:7:1 › final live Tzila smoke: real room, host presentation, pause, vote, results audio
+2026-12-07T00:03:33.1054413Z   [chromium] › live-production-tzila.spec.ts:11:1 › live production: original Tzila show, forty representatives, ten votes, tie, host presentation and audio
+2026-12-07T00:03:33.1055589Z   [chromium] › managed-clients.spec.ts:117:1 › managed client code opens only assigned canonical games with the native custom host and display
+2026-12-07T00:03:33.1056393Z   [chromium] › manager.spec.ts:5:1 › refuses a wrong manager password
+2026-12-07T00:03:33.1056999Z   [chromium] › manager.spec.ts:16:1 › keeps the manager logged in after a reload
+2026-12-07T00:03:33.1057583Z   [chromium] › manager.spec.ts:23:1 › logs the manager out
+2026-12-07T00:03:33.1058193Z   [chromium] › manager.spec.ts:37:1 › switches the language and keeps it after a reload
+2026-12-07T00:03:33.1059921Z   [chromium] › media-appearance-stage-acceptance.spec.ts:517:3 › Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audio, Staged Motion & Zero-Scroll Stage › 1. Studio Editor: Responsive Zero-Overflow (1280..320), Smart Convert Question->Scene, Per-Answer Visuals, Shared Media Library & Reference-Safe Delete
+2026-12-07T00:03:33.1062548Z   [chromium] › media-appearance-stage-acceptance.spec.ts:703:3 › Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audio, Staged Motion & Zero-Scroll Stage › 2. Live Runtime & Zero-Scroll Stage Matrix (STAGE-P0) across 8 Viewports + Card Background + Single Audio + Staged Motion
+2026-12-07T00:03:33.1065001Z   [chromium] › media-appearance-stage-acceptance.spec.ts:1626:3 › Tada Studio Complete: Media Library Reuse, Card Backgrounds, Audio, Staged Motion & Zero-Scroll Stage › 3. Wave 2 Complete: Cinema Opening, Media Audio, Standalone Animation + Lottie Fixture, Question Decoration, and Cumulative Answer Recap across 8 Viewports
+2026-12-07T00:03:33.1066488Z   [chromium] › media-library.spec.ts:52:1 › uploads, searches, filters and picks a media
+2026-12-07T00:03:33.1067195Z   [chromium] › media-library.spec.ts:116:1 › deletes a media and detaches it from the question
+2026-12-07T00:03:33.1067840Z   [chromium] › media-library.spec.ts:158:1 › attaches a media from a URL
+2026-12-07T00:03:33.1069146Z   [chromium] › p0-tzila-acceptance.spec.ts:34:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › Full Tzila Show Lifecycle: 5-option cards, PSTN DTMF 1-5, spectator display, tie, zero votes
+2026-12-07T00:03:33.1070969Z   [chromium] › p0-tzila-acceptance.spec.ts:457:3 › P0: Tzila Five-Option Picture Polls & Projector Acceptance › P0 Previous Screen True Revote: reopens completed question, resets timer and votes, allows revoting via DTMF, and preserves subsequent results
+2026-12-07T00:03:33.1072668Z   [chromium] › package-question-sequence.spec.ts:262:1 › package question sequence, persistent iframe and real SDK failure recovery
+2026-12-07T00:03:33.1073751Z   [chromium] › package-runtime-load.spec.ts:14:1 › concurrent package displays keep authoritative pause, results and reconnect
+2026-12-07T00:03:33.1074859Z   [chromium] › package-runtime-load.spec.ts:205:1 › bounded heavy TSX stays responsive and missing renderer heartbeat falls back without losing the room
+2026-12-07T00:03:33.1075918Z   [chromium] › package-runtime.spec.ts:33:1 › declarative package previews decoded private assets before installation
+2026-12-07T00:03:33.1076985Z   [chromium] › package-runtime.spec.ts:160:1 › one-file complete React installation without review, independent layouts, live core and sandbox boundary
+2026-12-07T00:03:33.1078057Z   [chromium] › package-runtime.spec.ts:646:1 › networkless builder rejects unapproved dependencies and executable import tricks
+2026-12-07T00:03:33.1079038Z   [chromium] › platform-opening.spec.ts:116:1 › shared product curtain, video, pause and reconnect return to the selected theme
+2026-12-07T00:03:33.1080055Z   [chromium] › platform-opening.spec.ts:268:1 › original theme receives the same product opening and a failed video never traps its lobby
+2026-12-07T00:03:33.1081126Z   [chromium] › platform-opening.spec.ts:304:1 › legacy imports get an in-memory original-theme launch and reduced motion keeps a static ident
+2026-12-07T00:03:33.1082574Z   [chromium] › platform-opening.spec.ts:353:3 › one product curtain closes razzia-original, including pause and audience reconnect
+2026-12-07T00:03:33.1083600Z   [chromium] › platform-opening.spec.ts:353:3 › one product curtain closes tadazz-classic, including pause and audience reconnect
+2026-12-07T00:03:33.1084788Z   [chromium] › presenter-audio.spec.ts:11:1 › real presenter media: rejected autoplay unlocks, opening hands off once, pause retains position, one engine survives fullscreen
+2026-12-07T00:03:33.1085771Z   [chromium] › quizz-types.spec.ts:13:1 › scores every question type with its scoring settings
+2026-12-07T00:03:33.1086456Z   [chromium] › quizz-types.spec.ts:52:1 › collects answers without scoring in survey mode
+2026-12-07T00:03:33.1087383Z   [chromium] › release-candidate-tzila.spec.ts:42:1 › staged Tzila release has exact media, QR, roster, soundtrack and same-window presentation
+2026-12-07T00:03:33.1088246Z   [chromium] › results.spec.ts:45:1 › shows the stats, answers and points of each question
+2026-12-07T00:03:33.1088916Z   [chromium] › results.spec.ts:134:1 › falls back to computed values for older results
+2026-12-07T00:03:33.1089560Z   [chromium] › results.spec.ts:155:1 › hides correctness in the result of a survey
+2026-12-07T00:03:33.1090215Z   [chromium] › reveal.spec.ts:7:1 › shows the answer explanation when revealing the answer
+2026-12-07T00:03:33.1090953Z   [chromium] › reveal.spec.ts:25:1 › keeps the answers reachable on phones when the question has an image
+2026-12-07T00:03:33.1091634Z   [chromium] › reveal.spec.ts:63:1 › shows the question image inline on desktop
+2026-12-07T00:03:33.1092413Z   [chromium] › settings.spec.ts:13:1 › applies the game settings
+2026-12-07T00:03:33.1092995Z   [chromium] › settings.spec.ts:76:1 › refuses an auto-advance delay out of range
+2026-12-07T00:03:33.1093812Z   [chromium] › studio-native-parity.spec.ts:45:1 › Studio preserves native question settings, category inheritance and saving
+2026-12-07T00:03:33.1095851Z   [chromium] › tadazz-full-show-parity.spec.ts:171:3 › TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â€“A21 › A01, A02, A03, A04, A05, A06, A07, A08, A11, A12, A15: Live 5-Image Show (Shared Lobby -> 3 Players + Phone Vote -> Question -> Vote -> Lock -> Reveal -> Tie -> Zero Votes -> Next Question -> Finale & Projector Parity)
+2026-12-07T00:03:33.1098238Z   [chromium] › tadazz-full-show-parity.spec.ts:762:3 › TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â€“A21 › A09, A10, A12, A14, A17: Scored Quiz â€” Correct/Incorrect Badges, Leaderboard + Rank Change (updateLeaderboard), 2â€“4 Options Monogram Fallback, Finale with Real Winner & Confetti
+2026-12-07T00:03:33.1100285Z   [chromium] › tadazz-full-show-parity.spec.ts:1194:3 › TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â€“A21 › A20 & A21: Studio Editor Untouched + Side-by-Side Frame Sampling (0s, 0.25s, 0.5s, 1.0s, 3.0s) vs Canonical HTML
+2026-12-07T00:03:33.1101517Z   [chromium] › tadazz-manager-branding.spec.ts:9:3 › brands the manager login as TADAZZ at laptop size
+2026-12-07T00:03:33.1102584Z   [chromium] › tadazz-manager-branding.spec.ts:9:3 › brands the manager login as TADAZZ at desktop size
+2026-12-07T00:03:33.1103423Z   [chromium] › tadazz-manager-branding.spec.ts:9:3 › brands the manager login as TADAZZ at widescreen size
+2026-12-07T00:03:33.1104469Z   [chromium] › tadazz-native-directory.spec.ts:160:1 › native source cards: 40 saved representatives, focus pages, live join, readiness and story progress
+2026-12-07T00:03:33.1105649Z   [chromium] › tadazz-next-live.spec.ts:156:1 › server timeline: host/display round banners, ten photo votes, results, stories, refresh and curtains
+2026-12-07T00:03:33.1106800Z   [chromium] › theme-installation-flow.spec.ts:31:1 › package to private review, approved publication, Studio persistence and all real game roles
+2026-12-07T00:03:33.1107924Z   [chromium] › theme-installation-preview.spec.ts:23:1 › reviews all fifteen native slots, sixteen explicit audio events and eight locale maps
+2026-12-07T00:03:33.1109362Z   [chromium] › tzila-exact-player-screen.spec.ts:44:3 › TADA P0: Exact Player Screen Reuse for Audience Display › A1: Static Architecture Guard — No duplicate UI trees in /display
+2026-12-07T00:03:33.1110925Z   [chromium] › tzila-exact-player-screen.spec.ts:63:3 › TADA P0: Exact Player Screen Reuse for Audience Display › A2-A9: Live Game — Exact Player Parity, Footer Omission, Synced Countdown, Mid-Voting Join & Rejection
+2026-12-07T00:03:33.1112699Z   [chromium] › tzila-exact-player-screen.spec.ts:518:3 › TADA P0: Exact Player Screen Reuse for Audience Display › A7 & A10: Backward Compatibility — Standard Quiz without authored scene
+2026-12-07T00:03:33.1114343Z   [chromium] › tzila-public-stage-and-toolbar.spec.ts:36:3 › P0: Tzila Public Stage, Single Poll Reveal, and Responsive Toolbar › Gate A & Gate B: Audience Live Display, Synced Countdown, Mid-Voting Join, Single Reveal, Ties, Revote
+2026-12-07T00:03:33.1115977Z   [chromium] › tzila-public-stage-and-toolbar.spec.ts:431:3 › P0: Tzila Public Stage, Single Poll Reveal, and Responsive Toolbar › Gate C: Responsive Host Toolbar across Viewports & Localization
+2026-12-07T00:03:33.1117547Z   [chromium] › tzila-public-stage-and-toolbar.spec.ts:575:3 › P0: Tzila Public Stage, Single Poll Reveal, and Responsive Toolbar › Gate B Fallback: Normal Quiz Results Unaffected (Backward Compatibility)
+2026-12-07T00:03:33.1118760Z   [chromium] › ui-fidelity.spec.ts:266:3 › tadazz-classic: native operator, responsive iPad, fixed brand and projector
+2026-12-07T00:03:33.1119706Z   [chromium] › ui-fidelity.spec.ts:266:3 › tadazz-demo-cosmic: native operator, responsive iPad, fixed brand and projector
+2026-12-07T00:03:33.1120635Z   [chromium] › ui-fidelity.spec.ts:266:3 › tadazz-demo-jade: native operator, responsive iPad, fixed brand and projector
+2026-12-07T00:03:33.1121552Z   [chromium] › ui-fidelity.spec.ts:266:3 › razzia-original: native operator, responsive iPad, fixed brand and projector
+2026-12-07T00:03:33.1122692Z   [chromium] › ui-fidelity.spec.ts:424:3 › native multi retains scoring, picture cards and confirmation
+2026-12-07T00:03:33.1123536Z   [chromium] › ui-fidelity.spec.ts:424:3 › native estimation retains scoring, picture cards and confirmation
+2026-12-07T00:03:33.1124592Z   [chromium] › ui-fidelity.spec.ts:505:1 › native game keeps timeline scenes and original editor remains outside game styles
+2026-12-07T00:03:33.1125622Z   [chromium] › ui-fidelity.spec.ts:558:1 › operator projection preserves native audio preferences and can return to responsive controls
+2026-12-07T00:03:33.1126608Z   [chromium] › ui-fidelity.spec.ts:659:1 › native iPad keeps the upstream five choices reachable and scores the last choice
+2026-12-07T00:03:33.1127558Z   [chromium] › ui-fidelity.spec.ts:727:1 › native public lobby reuses the Razzia invitation and QR without management controls
+2026-12-07T00:03:33.1128556Z   [chromium] › ui-fidelity.spec.ts:761:1 › native overlay and timeline buttons preserve keyboard positioning, pointer drag and saving
+2026-12-07T00:03:33.1130342Z   [chromium] › wave1-card-editor-regression.spec.ts:107:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C01: New quiz route /manager/quizz renders StudioShell with swapped rows, valid default question, and no old enhancements
+2026-12-07T00:03:33.1132444Z   [chromium] › wave1-card-editor-regression.spec.ts:152:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C02: Edit quiz route /manager/quizz/:id renders StudioShell with both rows and full question editing
+2026-12-07T00:03:33.1134188Z   [chromium] › wave1-card-editor-regression.spec.ts:209:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C03: Header viewports 1024, 1280, 1440, 1920 keep top row & Save/Exit visible and lower row reachable
+2026-12-07T00:03:33.1135900Z   [chromium] › wave1-card-editor-regression.spec.ts:295:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C04: Create Quiz and Survey cards directly via sidebar footer without overwriting existing questions
+2026-12-07T00:03:33.1137794Z   [chromium] › wave1-card-editor-regression.spec.ts:348:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C05: Create each non-question kind via sidebar footer and mount corresponding scene editor cleanly
+2026-12-07T00:03:33.1139630Z   [chromium] › wave1-card-editor-regression.spec.ts:440:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C06: Question -> Scene conversion shows confirmation dialog, cancels safely, converts without crash, and blocks last question
+2026-12-07T00:03:33.1141489Z   [chromium] › wave1-card-editor-regression.spec.ts:551:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C07: Scene -> Question conversion creates a valid question with answers and immediately usable question editor
+2026-12-07T00:03:33.1143486Z   [chromium] › wave1-card-editor-regression.spec.ts:604:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C08: Quiz <-> Survey toggle modifies only the selected card without affecting other cards
+2026-12-07T00:03:33.1145256Z   [chromium] › wave1-card-editor-regression.spec.ts:650:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C09: Duplicate and remove cards preserves stable state without stale selections or undefined dereferencing
+2026-12-07T00:03:33.1146950Z   [chromium] › wave1-card-editor-regression.spec.ts:719:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C10: Drag-and-drop reorders mixed timeline and updates question ordinals accurately
+2026-12-07T00:03:33.1148603Z   [chromium] › wave1-card-editor-regression.spec.ts:788:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C11: Save / exit / reopen persists exact mixed order, card kinds, scene configs and questions
+2026-12-07T00:03:33.1150326Z   [chromium] › wave1-card-editor-regression.spec.ts:900:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C12: Rapid interactions and estimation question type never trigger undefined.answers or unhandled errors
+2026-12-07T00:03:33.1152401Z   [chromium] › wave1-card-editor-regression.spec.ts:944:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C13: Legacy pre-V2 quiz without sidecar loads seamlessly, preserves data, and saves cleanly
+2026-12-07T00:03:33.1154132Z   [chromium] › wave1-card-editor-regression.spec.ts:997:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C14: Launch preflight blockers prevent launch on missing media and permit valid launches
+2026-12-07T00:03:33.1155837Z   [chromium] › wave1-card-editor-regression.spec.ts:1098:3 › Wave 1 Card Editor Regression & Header Row Swap Suite (C01–C15) › C15: Participants, Settings, and Launch navigation collapses Row 2 and leaves card state intact
+2026-12-07T00:03:33.1157602Z   [chromium] › wave1-completion.spec.ts:42:3 › Wave 1 Acceptance: Studio Navigation, Launch Protection & Live Game Scenes › Scenario 1: Studio Timeline Navigation, Questions, Scene Editor, Participants, Settings and Launch Preflight
+2026-12-07T00:03:33.1159495Z   [chromium] › wave1-completion.spec.ts:221:3 › Wave 1 Acceptance: Studio Navigation, Launch Protection & Live Game Scenes › Scenario 2: Live Game Scene Presentation, Input Suppression during Scenes, Advance to Question & Finished Podium
+2026-12-07T00:03:33.1161350Z   [chromium] › wave1-final-qa.spec.ts:144:3 › Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Workflow & Live Scenes › QA-01: Header reachability and Save/Exit visibility across 1024, 1280, 1440, 1920 viewports + Settings full width
+2026-12-07T00:03:33.1163365Z   [chromium] › wave1-final-qa.spec.ts:271:3 › Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Workflow & Live Scenes › QA-02: Editor UI workflow — Card kind toggle, Save button click, and reload persistence
+2026-12-07T00:03:33.1164983Z   [chromium] › wave1-final-qa.spec.ts:381:3 › Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Workflow & Live Scenes › QA-03: Preflight launch protection — dirty draft & missing media warnings
+2026-12-07T00:03:33.1166821Z   [chromium] › wave1-final-qa.spec.ts:464:3 › Wave 1 Final Acceptance: UI Reachability, Settings Width, UI Workflow & Live Scenes › QA-04: Authoritative Live Game Scenes — Real Leaderboard Scores and Interim Results with 2 Players
+2026-12-07T00:03:33.1168697Z   [chromium] › wave1-show-import-acceptance.spec.ts:114:3 › TADA Studio Show Import/Export Acceptance (JSON + Excel) › IMPORT01: Manager import area renders original design tokens, template download, and export affordances at 1024 & 1280 viewports
+2026-12-07T00:03:33.1170576Z   [chromium] › wave1-show-import-acceptance.spec.ts:151:3 › TADA Studio Show Import/Export Acceptance (JSON + Excel) › IMPORT02: Import friendly .tada.json with preflight preview, warnings, and editor opening with ordered cards & media
+2026-12-07T00:03:33.1172562Z   [chromium] › wave1-show-import-acceptance.spec.ts:200:3 › TADA Studio Show Import/Export Acceptance (JSON + Excel) › IMPORT03: Import multi-sheet Excel (.xlsx), export as Tada Excel (.xlsx), and verify zero writes on cancel
+2026-12-07T00:03:33.1174282Z   [chromium] › wave1-show-import-acceptance.spec.ts:250:3 › TADA Studio Show Import/Export Acceptance (JSON + Excel) › IMPORT04: Export as Friendly Tada JSON (.tada.json) and verify unsafe URL error blocking
+2026-12-07T00:03:33.1176130Z   [chromium] › wave1-show-import-acceptance.spec.ts:337:3 › TADA Studio Show Import/Export Acceptance (JSON + Excel) › IMPORT05: Import valid show with Hebrew note and per-question interlude, save in editor, reload, export .tada.json and .xlsx, verify byte content
+2026-12-07T00:03:33.1177976Z   [chromium] › wave1-show-import-acceptance.spec.ts:606:3 › TADA Studio Show Import/Export Acceptance (JSON + Excel) › IMPORT06: Reject invalid targetKey in JSON/XLSX and malformed interludeJson with zero server writes
+2026-12-07T00:03:33.1178901Z Total: 153 tests in 46 files
+2026-12-07T00:03:33.1199088Z ##[notice]  153 did not run
+2026-12-07T00:03:33.2614083Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-07T00:03:33.2614552Z with:
+2026-12-07T00:03:33.2614835Z   name: e2e-inventory-c22fb9d1f0b300e5a6589aef082e78d39eb84cba
+2026-12-07T00:03:33.2615202Z   path: work/ci-e2e/inventory
+2026-12-07T00:03:33.2615449Z   retention-days: 7
+2026-12-07T00:03:33.2615662Z   if-no-files-found: warn
+2026-12-07T00:03:33.2615890Z   compression-level: 6
+2026-12-07T00:03:33.2616104Z   overwrite: false
+2026-12-07T00:03:33.2616317Z   include-hidden-files: false
+2026-12-07T00:03:33.2616548Z   archive: true
+2026-12-07T00:03:33.2616743Z env:
+2026-12-07T00:03:33.2616982Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-07T00:03:33.2617294Z ##[endgroup]
+2026-12-07T00:03:33.4255427Z With the provided path, there will be 3 files uploaded
+2026-12-07T00:03:33.4259924Z Artifact name is valid!
+2026-12-07T00:03:33.4261088Z Root directory input is valid!
+2026-12-07T00:03:33.6787493Z Uploading artifact: e2e-inventory-c22fb9d1f0b300e5a6589aef082e78d39eb84cba.zip
+2026-12-07T00:03:33.6829979Z Beginning upload of artifact content to blob storage
+2026-12-07T00:03:33.8258784Z Uploaded bytes 7400
+2026-12-07T00:03:33.8595064Z Finished uploading artifact content to blob storage!
+2026-12-07T00:03:33.8596408Z SHA256 digest of uploaded artifact is 1f3b8f326f00d069b597ada752ee10b06ec4f762d63587ff586c7ef049f8e9bf
+2026-12-07T00:03:33.8597544Z Finalizing artifact upload
+2026-12-07T00:03:34.2580355Z Artifact e2e-inventory-c22fb9d1f0b300e5a6589aef082e78d39eb84cba successfully finalized. Artifact ID 16016484168
+2026-12-07T00:03:34.2581926Z Artifact e2e-inventory-c22fb9d1f0b300e5a6589aef082e78d39eb84cba has been successfully uploaded! Final size is 7400 bytes. Artifact ID is 16016484168
+2026-12-07T00:03:34.2585024Z Artifact download URL: https://github.com/davidpovarsky/Razzia/actions/runs/47719784599/artifacts/16016484168
+2026-12-07T00:03:34.2763353Z Post job cleanup.
+2026-12-07T00:03:34.2767676Z ##[start-action display=Setup Node.js;id=__15d6fd8d-d156-40be-bb43-34b7a92fa9fe.__actions_setup-node]
+2026-12-07T00:03:34.2812556Z Post job cleanup.
+2026-12-07T00:03:34.4243257Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Razzia/Razzia --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T00:03:35.9153221Z Failed to save: Unable to reserve cache with key node-cache-Linux-x64-pnpm-629b774b5beb6297d8ac6eb4c8bc439511178792096225df2c7d53a6cdf54bfd, another job may be creating this cache.
+2026-12-07T00:03:35.9323030Z ##[end-action id=__15d6fd8d-d156-40be-bb43-34b7a92fa9fe.__actions_setup-node;outcome=success;conclusion=success;duration_ms=1655]
+2026-12-07T00:03:35.9327382Z ##[start-action display=Setup pnpm;id=__15d6fd8d-d156-40be-bb43-34b7a92fa9fe.__pnpm_action-setup]
+2026-12-07T00:03:35.9385801Z Post job cleanup.
+2026-12-07T00:03:36.1037793Z Pruning is unnecessary.
+2026-12-07T00:03:36.1146864Z ##[end-action id=__15d6fd8d-d156-40be-bb43-34b7a92fa9fe.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=181]
+2026-12-07T00:03:36.1256919Z Post job cleanup.
+2026-12-07T00:03:36.2396290Z [command]/usr/bin/git version
+2026-12-07T00:03:36.2452645Z git version 2.56.1
+2026-12-07T00:03:36.2499688Z Temporarily overriding HOME='/home/runner/work/_temp/ae326743-b096-4d53-a4bb-fa493c3ccf8e' before making global git config changes
+2026-12-07T00:03:36.2501397Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:03:36.2505400Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Razzia/Razzia
+2026-12-07T00:03:36.2551850Z Removing SSH command configuration
+2026-12-07T00:03:36.2560078Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:03:36.2609462Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:03:36.2995219Z Removing HTTP extra header
+2026-12-07T00:03:36.3002998Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:03:36.3055314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:03:36.3434743Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:03:36.3442465Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:03:36.3479185Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:03:36.3480151Z includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:03:36.3480926Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:03:36.3481722Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:03:36.3490565Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path
+2026-12-07T00:03:36.3519753Z /home/runner/work/_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:03:36.3531198Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-157b52b0\-d66e\-4d4d\-ba68\-0129b86850de\.config
+2026-12-07T00:03:36.3577882Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path
+2026-12-07T00:03:36.3605296Z /home/runner/work/_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:03:36.3616175Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Razzia/Razzia/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-157b52b0\-d66e\-4d4d\-ba68\-0129b86850de\.config
+2026-12-07T00:03:36.3653816Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T00:03:36.3681408Z /github/runner_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:03:36.3689657Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-157b52b0\-d66e\-4d4d\-ba68\-0129b86850de\.config
+2026-12-07T00:03:36.3728402Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T00:03:36.3753698Z /github/runner_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config
+2026-12-07T00:03:36.3762975Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-157b52b0\-d66e\-4d4d\-ba68\-0129b86850de\.config
+2026-12-07T00:03:36.3800416Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:03:36.4121611Z Removing credentials config '/home/runner/work/_temp/git-credentials-157b52b0-d66e-4d4d-ba68-0129b86850de.config'
+2026-12-07T00:03:36.4289542Z Cleaning up orphan processes

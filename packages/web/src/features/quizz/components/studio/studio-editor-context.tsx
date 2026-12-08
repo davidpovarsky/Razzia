@@ -118,6 +118,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     questionIds,
     setQuestionIds,
     replaceQuestions,
+    updateQuestion,
     extras,
     setExtras,
     acceptExtrasBaseline,
@@ -162,12 +163,17 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const [canvasEditing, setCanvasEditing] = useState(true)
   const selectElement = useCallback((id: string | null) => {
     setSelectedElement(id)
-    if (id) setCanvasEditing(true)
-    if (id)
+
+    if (id) {
+      setCanvasEditing(true)
+    }
+
+    if (id) {
       setInspectorRequest((previous) => ({
         id: "edit",
         sequence: (previous?.sequence ?? 0) + 1,
       }))
+    }
   }, [])
   const updateHistory = useCallback((next: StudioHistory) => {
     historyRef.current = next
@@ -190,8 +196,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const [activeTab, setActiveTab] = useState<StudioTab>(() => {
     const hash = typeof window === "undefined" ? "" : window.location.hash
 
-    if (hash === "#participants") return "participants"
-    if (hash === "#themes") return "design"
+    if (hash === "#participants") {
+      return "participants"
+    }
+
+    if (hash === "#themes") {
+      return "design"
+    }
 
     return "questions"
   })
@@ -579,6 +590,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     nextCurrentIndex: number
     nextPerQuestion?: QuizExtrasV2["perQuestion"]
     nextDefaults?: StudioDefaults
+    updatedQuestionIndex?: number
   }
   const normalizeRecapSceneStartRefs = useCallback(
     (
@@ -716,14 +728,21 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const editStudioContent = useCallback(
     (change: (draft: StudioSnapshot) => void) => {
       const before = captureStudioSnapshot()
-      if (!before) return
+
+      if (!before) {
+        return
+      }
+
       const after = structuredClone(before)
       change(after)
+
       if (
         !isStudioSnapshot(after) ||
         studioContent(before) === studioContent(after)
-      )
+      ) {
         return
+      }
+
       updateHistory(recordStudioEdit(historyRef.current, before, after))
       restoreStudioSnapshot(after)
     },
@@ -792,6 +811,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     const content = studioContent(snapshot)
 
     const before = lastObservedSnapshot.current
+
     if (before && content !== lastHistoryContent.current) {
       const focused =
         typeof document === "undefined" ? null : document.activeElement
@@ -805,7 +825,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           : ""
       const key = field ? `${selectedTimelineId}:${field}` : ""
       const now = Date.now()
-      const current = historyRef.current
+      const { current } = historyRef
       const previous = current.past.at(-1)
       const coalesce =
         key &&
@@ -824,6 +844,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       )
       lastTyping.current = { key, at: now }
     }
+
     lastObservedSnapshot.current = snapshot
     lastHistoryContent.current = content
   }, [formValues, captureStudioSnapshot, updateHistory, selectedTimelineId])
@@ -838,7 +859,14 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
         result.nextQuestionIds,
       )
 
-      if (replaceQuestions) {
+      if (result.updatedQuestionIndex !== undefined) {
+        // Quiz/survey conversion keeps every indexed field and identity in place.
+        // Replacing the array would unmount the focused native card selector.
+        updateQuestion(
+          result.updatedQuestionIndex,
+          result.nextQuestions[result.updatedQuestionIndex],
+        )
+      } else if (replaceQuestions) {
         replaceQuestions(result.nextQuestions, result.nextQuestionIds)
       } else {
         setValue("questions", result.nextQuestions, {
@@ -895,6 +923,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       updateHistory,
       normalizeRecapSceneStartRefs,
       replaceQuestions,
+      updateQuestion,
       setValue,
       setQuestionIds,
       setCurrentIndex,
@@ -940,6 +969,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             nextScenes: currentScenes,
             nextSelectedId: item.id,
             nextCurrentIndex: qIndex,
+            updatedQuestionIndex: qIndex,
           })
         }
 
@@ -1596,10 +1626,15 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const updateSceneConfig = useCallback(
     (sceneId: string, updates: Partial<SceneConfig>) => {
       setExtras((previous) => {
-        if (!previous || !isQuizExtrasV2(previous)) return previous
+        if (!previous || !isQuizExtrasV2(previous)) {
+          return previous
+        }
+
         const existing = previous.scenes[sceneId] as SceneConfig | undefined
 
-        if (!existing) return previous
+        if (!existing) {
+          return previous
+        }
 
         return {
           ...previous,
@@ -1615,7 +1650,9 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   const updateDefaults = useCallback(
     (updates: Partial<StudioDefaults>) => {
       setExtras((previous) => {
-        if (!previous || !isQuizExtrasV2(previous)) return previous
+        if (!previous || !isQuizExtrasV2(previous)) {
+          return previous
+        }
 
         return {
           ...previous,

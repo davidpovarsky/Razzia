@@ -1,0 +1,72 @@
+[
+  {
+    "label": "format-final2",
+    "command": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "extensions/src/presentation/cinematic-layer-stack.tsx",
+      "extensions/src/presentation/cinematic-overlay.tsx",
+      "extensions/src/presentation/cinematic-editor-position.test.ts",
+      "packages/e2e/tests/ui-fidelity.spec.ts",
+      "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:07:00.333490+00:00",
+    "finishedAt": "2026-12-07T01:07:02.360760+00:00"
+  },
+  {
+    "label": "lint-final2",
+    "command": [
+      "node",
+      "node_modules/oxlint/bin/oxlint",
+      "--type-aware",
+      "--deny-warnings",
+      "extensions/src/presentation/cinematic-layer-stack.tsx",
+      "extensions/src/presentation/cinematic-overlay.tsx",
+      "extensions/src/presentation/cinematic-editor-position.test.ts",
+      "packages/e2e/tests/ui-fidelity.spec.ts",
+      "packages/web/src/features/quizz/components/studio/studio-scene-editor.tsx"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:07:02.360962+00:00",
+    "finishedAt": "2026-12-07T01:07:08.959586+00:00"
+  },
+  {
+    "label": "web-type",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "packages/web/tsconfig.app.json"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:07:08.959866+00:00",
+    "finishedAt": "2026-12-07T01:07:23.000367+00:00"
+  },
+  {
+    "label": "extensions-type",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "extensions/tsconfig.json"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:07:23.000851+00:00",
+    "finishedAt": "2026-12-07T01:07:40.493799+00:00"
+  },
+  {
+    "label": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-12-07T01:07:40.494683+00:00",
+    "finishedAt": "2026-12-07T01:07:40.530903+00:00"
+  }
+]

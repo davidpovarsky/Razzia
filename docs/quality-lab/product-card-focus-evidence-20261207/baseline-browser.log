@@ -1,0 +1,46 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./vite/private-media" without a file extension (vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/product-card-focus-repro.spec.ts:6:1 › original card selector retains focus across native ArrowDown (23.8s)
+
+
+  1) [chromium] › tests/product-card-focus-repro.spec.ts:6:1 › original card selector retains focus across native ArrowDown 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('studio-card-type-select')
+    Expected: focused
+    Received: inactive
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toBeFocused" getByTestId('studio-card-type-select') with timeout 20000ms
+      - waiting for getByTestId('studio-card-type-select')
+        43 × locator resolved to <select aria-label="Screen type" class="studio-card-type-select" data-testid="studio-card-type-select">…</select>
+           - unexpected value "inactive"
+
+
+      46 |     receipt.afterArrow = await inspect()
+      47 |     await page.screenshot({ path: join(evidence, "baseline-after-arrow.png") })
+    > 48 |     await expect(select).toBeFocused({ timeout: 20_000 })
+         |                          ^
+      49 |     receipt.status = "PASS"
+      50 |   } catch (error) {
+      51 |     receipt.status = "FAIL"
+        at /mnt/development/projects/tadazz-tql-product-20261207/packages/e2e/tests/product-card-focus-repro.spec.ts:48:26
+
+    Error Context: test-results/product-card-focus-repro/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/product-card-focus-repro/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/product-card-focus-repro/product-card-focus-repro-o-eca6a-cus-across-native-ArrowDown-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/product-card-focus-repro.spec.ts:6:1 › original card selector retains focus across native ArrowDown 

@@ -1,0 +1,230 @@
+"""Fail-closed evidence checks using the preserved real701 250-client receipt.
+
+These tests mutate receipt copies, not the engine. The separate CI wrapper also
+runs a real20-client engine-score mutation; a unit fixture is not that proof.
+"""
+from copy import deepcopy
+import gzip
+import importlib.util
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+SPEC = importlib.util.spec_from_file_location(
+    "socket_load_ci", Path(__file__).with_name("socket_load_ci.py")
+)
+lab = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(lab)
+BASE = (
+    Path(__file__).resolve().parents[2]
+    / "docs/quality-lab/evidence/answer-progress-20261207/before"
+)
+
+
+class SocketLoadEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.original = json.loads(
+            gzip.decompress((BASE / "socket-load.json.gz").read_bytes())
+        )
+        cls.metrics = [
+            json.loads(line)
+            for line in gzip.decompress(
+                (BASE / "server-metrics.ndjson.gz").read_bytes()
+            ).decode().splitlines()
+            if line.strip()
+        ]
+        cls.candidate = "701098f6c3807a31ff3e25005e4176778dfd06bd"
+        cls.sources = cls.original["sourceSha256"]
+        cls.harness = cls.original["harnessSha256"]
+
+    def verify(self, receipt=None, metrics=None):
+        return lab.verify_receipt(
+            self.original if receipt is None else receipt,
+            self.metrics if metrics is None else metrics,
+            250,
+            self.candidate,
+            self.sources,
+            self.harness,
+        )
+
+    def test_preserved_actual250_receipt_has_exact_functional_denominator(self):
+        result = self.verify()
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["acceptedAnswers"], 500)
+        self.assertEqual(result["refusedDuplicates"], 500)
+        self.assertEqual(result["exactDurableLedgers"], 2)
+        self.assertIsNone(result["latencyThreshold"])
+
+    def test_status_string_cannot_substitute_for_original_evidence(self):
+        with self.assertRaises(lab.GateError):
+            self.verify({"schemaVersion": 1, "status": "PASS"})
+
+    def test_wrong_head_or_source_or_driver_is_rejected(self):
+        variants = []
+        receipt = deepcopy(self.original)
+        receipt["candidate"]["commit"] = "0" * 40
+        variants.append(receipt)
+        receipt = deepcopy(self.original)
+        receipt["sourceSha256"][lab.MUTATION_TARGET] = "0" * 64
+        variants.append(receipt)
+        receipt = deepcopy(self.original)
+        receipt["harnessSha256"] = "0" * 64
+        variants.append(receipt)
+        for receipt in variants:
+            with self.subTest(receipt=variants.index(receipt)):
+                with self.assertRaises(lab.GateError):
+                    self.verify(receipt)
+
+    def test_resource_hold_is_not_a_passing_skip(self):
+        for status in ("BLOCKED", "NOT_RUN", "FAIL"):
+            with self.subTest(status=status):
+                receipt = deepcopy(self.original)
+                receipt["status"] = status
+                with self.assertRaises(lab.GateError):
+                    self.verify(receipt)
+
+    def test_config_or_production_claim_cannot_widen_scope(self):
+        for key, value in (("billingEnabled", True), ("accountsEnabled", True), ("gameSpeed", 5)):
+            with self.subTest(key=key):
+                receipt = deepcopy(self.original)
+                receipt["config"][key] = value
+                with self.assertRaises(lab.GateError):
+                    self.verify(receipt)
+        receipt = deepcopy(self.original)
+        receipt["productionAcceptance"] = True
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_missing_participant_or_duplicate_identity_is_rejected(self):
+        receipt = deepcopy(self.original)
+        receipt["participants"].pop()
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+        receipt = deepcopy(self.original)
+        receipt["participants"][1] = deepcopy(receipt["participants"][0])
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_accepted_duplicate_is_rejected_even_with_green_totals(self):
+        receipt = deepcopy(self.original)
+        receipt["participants"][0]["duplicates"][0]["accepted"] = True
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_personal_score_corruption_is_rejected(self):
+        receipt = deepcopy(self.original)
+        receipt["participants"][0]["resultPoints"][0]["points"] += 1
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_durable_score_corruption_is_rejected_even_when_personal_results_match(self):
+        receipt = deepcopy(self.original)
+        receipt["resultLedgers"][0]["players"][0]["points"] += 1
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+        receipt = deepcopy(self.original)
+        receipt["resultLedgers"][0]["questions"][0]["playerAnswers"][0]["points"] += 1
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_cross_room_durable_answer_is_rejected(self):
+        receipt = deepcopy(self.original)
+        answers = receipt["resultLedgers"][0]["questions"][0]["playerAnswers"]
+        answers[0]["playerName"] = "TQL other room 000"
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_missing_finish_or_phase_cannot_pass(self):
+        receipt = deepcopy(self.original)
+        receipt["participants"][0]["finalStatus"] = "WAIT"
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+        receipt = deepcopy(self.original)
+        receipt["checkpoints"] = [
+            row for row in receipt["checkpoints"] if row["phase"] != "answer-burst-2"
+        ]
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_absent_or_nonfinite_metrics_cannot_pass(self):
+        with self.assertRaises(lab.GateError):
+            self.verify(metrics=[])
+        metrics = deepcopy(self.metrics)
+        metrics[0]["cpuMs"] = float("nan")
+        with self.assertRaises(lab.GateError):
+            self.verify(metrics=metrics)
+        receipt = deepcopy(self.original)
+        receipt["serverResources"]["largestEventLoopDelayMs"] = 0
+        with self.assertRaises(lab.GateError):
+            self.verify(receipt)
+
+    def test_slow_but_complete_functionality_does_not_invent_latency_sla(self):
+        receipt = deepcopy(self.original)
+        stats = receipt["answerRounds"][0]["ackIncludingDuplicateMs"]
+        stats.update(p50=8000, p95=9000, p99=9500, max=10000)
+        result = self.verify(receipt)
+        self.assertEqual(result["status"], "PASS")
+        self.assertIsNone(result["latencyThreshold"])
+        self.assertEqual(result["latencyBudgetStatus"], "NOT_DEFINED_BY_ORIGINAL_TQL11")
+        self.assertEqual(result["answerRounds"][0]["ackIncludingDuplicateMs"]["max"], 10000)
+
+    def test_missing_receipt_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(lab.GateError):
+                lab.verify_artifact(
+                    Path(directory), 250, self.candidate, self.sources, self.harness
+                )
+
+    def test_unapproved_or_production_run_stops_before_source_mutation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "not-created"
+            with patch.dict(os.environ, {}, clear=True):
+                with self.assertRaises(lab.GateError):
+                    lab.run_ci(output, self.candidate)
+            self.assertFalse(output.exists())
+            with patch.dict(os.environ, {"TQL_SOCKET_CI_ISOLATED": "1", "NODE_ENV": "production"}, clear=True):
+                with self.assertRaises(lab.GateError):
+                    lab.run_ci(output, self.candidate)
+            self.assertFalse(output.exists())
+
+    def test_score_control_rejects_success_resource_hold_and_unrelated_failure(self):
+        # Validator-only fabricated failure receipt. This does not stand in for
+        # the wrapper's actual original-engine20 negative-control execution.
+        receipt = deepcopy(self.original)
+        receipt.update(
+            status="FAIL",
+            phase="answer-burst-1",
+            actualParticipants=20,
+            error="AssertionError: 501 !== 500",
+        )
+        receipt["participants"] = receipt["participants"][:20]
+        correct = next(row for row in receipt["participants"] if row["index"] % 2 == 0)
+        correct["resultPoints"][0]["points"] = 501
+
+        def verify(row, exit_code):
+            return lab.verify_score_fault(
+                row, exit_code, self.candidate, self.sources, self.harness
+            )
+
+        self.assertEqual(verify(receipt, 1)["status"], "DETECTED")
+        with self.assertRaises(lab.GateError):
+            verify(receipt, 0)
+        for field, value in (("status", "BLOCKED"), ("phase", "startup"), ("error", "Socket timeout")):
+            with self.subTest(field=field):
+                changed = deepcopy(receipt)
+                changed[field] = value
+                with self.assertRaises(lab.GateError):
+                    verify(changed, 1)
+        changed = deepcopy(receipt)
+        correct = next(row for row in changed["participants"] if row["index"] % 2 == 0)
+        correct["resultPoints"][0]["points"] = 500
+        with self.assertRaises(lab.GateError):
+            verify(changed, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

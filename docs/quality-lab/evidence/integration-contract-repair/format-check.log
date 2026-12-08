@@ -1,0 +1,4 @@
+[warn] packages/socket/src/services/activity-store.ts
+[warn] scripts/activity/nginx-graceful-reload-acceptance.cjs
+[warn] scripts/activity/privacy-disclosure-acceptance.mjs
+[warn] Code style issues found in 3 files. Run Prettier with --write to fix.

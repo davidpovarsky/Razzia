@@ -1,0 +1,79 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-infra-lint-20261207/extensions[39m
+
+ [31m❯[39m src/presentation/package-runtime/question-family.test.ts [2m([22m[2m34 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 84[2mms[22m[39m
+   [32m✓[39m package question document lifetime [2m(2)[22m
+     [32m✓[39m retains the matching prepared frame through voting and results[32m 6[2mms[22m[39m
+     [32m✓[39m does not carry a document to a different question, replay, or room role[32m 1[2mms[22m[39m
+   [31m❯[39m package question renderer admission [2m(9)[22m
+     [32m✓[39m keeps a complete sandbox package for the whole question and its results[32m 2[2mms[22m[39m
+[31m     [31m×[31m keeps every question phase native when question belongs to the native renderer[39m[32m 23[2mms[22m[39m
+[31m     [31m×[31m keeps every question phase native when answerCards belongs to the native renderer[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m keeps every question phase native when voting belongs to the native renderer[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m keeps every question phase native when voteLocked belongs to the native renderer[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m keeps every question phase native when results belongs to the native renderer[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m keeps every question phase native when personalResult belongs to the native renderer[39m[32m 3[2mms[22m[39m
+     [32m✓[39m treats an omitted family slot as incomplete without changing other scenes[32m 1[2mms[22m[39m
+     [32m✓[39m retains the explicit native choice for an unrelated scene[32m 1[2mms[22m[39m
+   [32m✓[39m package question content and lifetime [2m(19)[22m
+     [32m✓[39m keeps unsupported content native through every phase: {"questionType":"estimation"}[32m 1[2mms[22m[39m
+     [32m✓[39m keeps unsupported content native through every phase: {"questionType":"single","mediaType":"video"}[32m 2[2mms[22m[39m
+     [32m✓[39m keeps unsupported content native through every phase: {"questionType":"multi","mediaType":"video"}[32m 1[2mms[22m[39m
+     [32m✓[39m keeps supported content and later metadata-free phases in sandbox: {"questionType":"single"}[32m 1[2mms[22m[39m
+     [32m✓[39m keeps supported content and later metadata-free phases in sandbox: {"questionType":"multi"}[32m 0[2mms[22m[39m
+     [32m✓[39m keeps supported content and later metadata-free phases in sandbox: {"questionType":"single","mediaType":"image"}[32m 1[2mms[22m[39m
+     [32m✓[39m keeps supported content and later metadata-free phases in sandbox: {"questionType":"multi","mediaType":"audio"}[32m 1[2mms[22m[39m
+     [32m✓[39m never promotes unknown legacy content mid-question and resets for a new question[32m 0[2mms[22m[39m
+     [32m✓[39m latches an actual renderer failure until a fresh question and ignores stale failures[32m 0[2mms[22m[39m
+     [32m✓[39m admits a cold restored SHOW_QUESTION after its capability and media are ready[32m 4[2mms[22m[39m
+     [32m✓[39m admits a cold restored SHOW_RESPONSES after its capability and media are ready[32m 3[2mms[22m[39m
+     [32m✓[39m latches a settled dependency failure after initially pending acquisition[32m 1[2mms[22m[39m
+     [32m✓[39m does not defer the native decision for unknown or unsupported content: undefined[32m 1[2mms[22m[39m
+     [32m✓[39m does not defer the native decision for unknown or unsupported content: false[32m 0[2mms[22m[39m
+     [32m✓[39m keeps an admitted renderer while later phase media loads and latches real failure[32m 0[2mms[22m[39m
+     [32m✓[39m keeps a settled native fallback for the remaining question[32m 1[2mms[22m[39m
+     [32m✓[39m projects safe content identity for SHOW_QUESTION[32m 3[2mms[22m[39m
+     [32m✓[39m projects safe content identity for SELECT_ANSWER[32m 1[2mms[22m[39m
+     [32m✓[39m projects safe content identity for SHOW_RESPONSES[32m 1[2mms[22m[39m
+   [32m✓[39m package public question clock [2m(4)[22m
+     [32m✓[39m withholds the active or paused reading clock: {"deadline":102000,"remainingMs":2000}[32m 0[2mms[22m[39m
+     [32m✓[39m withholds the active or paused reading clock: {"deadline":null,"remainingMs":750}[32m 0[2mms[22m[39m
+     [32m✓[39m preserves the authoritative voting deadline and full remaining duration[32m 0[2mms[22m[39m
+     [32m✓[39m preserves paused and untimed voting without creating a second timer[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m28 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 00:28:03
+[2m   Duration [22m 3.56s[2m (transform 81%, import 16%, tests 3%)[22m
+
+[2m  Transform [22m [33mtransforming modules took 2.49s[39m[2m · 81% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/presentation/package-runtime/question-family.test.ts[2m > [22mpackage question renderer admission[2m > [22mkeeps every question phase native when question belongs to the native renderer
+[41m[1m FAIL [22m[49m src/presentation/package-runtime/question-family.test.ts[2m > [22mpackage question renderer admission[2m > [22mkeeps every question phase native when answerCards belongs to the native renderer
+[41m[1m FAIL [22m[49m src/presentation/package-runtime/question-family.test.ts[2m > [22mpackage question renderer admission[2m > [22mkeeps every question phase native when voting belongs to the native renderer
+[41m[1m FAIL [22m[49m src/presentation/package-runtime/question-family.test.ts[2m > [22mpackage question renderer admission[2m > [22mkeeps every question phase native when voteLocked belongs to the native renderer
+[41m[1m FAIL [22m[49m src/presentation/package-runtime/question-family.test.ts[2m > [22mpackage question renderer admission[2m > [22mkeeps every question phase native when results belongs to the native renderer
+[41m[1m FAIL [22m[49m src/presentation/package-runtime/question-family.test.ts[2m > [22mpackage question renderer admission[2m > [22mkeeps every question phase native when personalResult belongs to the native renderer
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/presentation/package-runtime/question-family.test.ts:[2m91:58[22m[39m
+    [90m 89|[39m         questionPhases.map((phase) => packageUsesSandboxForPhase(slots…
+    [90m 90|[39m       ).toEqual(questionPhases.map(() => false))
+    [90m 91|[39m       expect(packageUsesSandboxForPhase(slots, "lobby")).toBe(false)
+    [90m   |[39m                                                          [31m^[39m
+    [90m 92|[39m       expect(packageUsesSandboxForPhase(slots, "leaderboard")).toBe(tr…
+    [90m 93|[39m       expect(slots[nativePhase]).toBe("classic")
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+

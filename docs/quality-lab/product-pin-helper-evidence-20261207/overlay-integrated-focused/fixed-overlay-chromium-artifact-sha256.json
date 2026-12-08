@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "f762eb0109d4074e4e94620d27b9161f30560ff6",
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/fixed-overlay-chromium",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/native-overlay-controls.png",
+      "bytes": 207366,
+      "sha256": "db18bcfdedbf1434d73695a6c504de351d6a0d9c9289dff2adf48d96747e7720"
+    }
+  ]
+}

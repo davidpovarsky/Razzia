@@ -1,0 +1,16 @@
+{
+  "initialCandidate": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "initialActualResult": {
+    "pass": 0,
+    "fail": 2
+  },
+  "initialObserved": {
+    "selectedHiddenLayerCssOpacity": 0.35,
+    "dataOverlayVisible": false
+  },
+  "sourceContract": "CinematicOverlay intentionally displays a selected hidden editor layer as a35% ghost; unselected hidden overlays use0.",
+  "correction": "Deselect with a genuine native canvas background click before checking transparency, both beforeSave and afterReload. Require actual Save/GET0, reload input0, then70 persistence.",
+  "runtimeSourceChangedForThisCorrection": false,
+  "timeoutsChanged": false,
+  "initialFailuresRetained": true
+}

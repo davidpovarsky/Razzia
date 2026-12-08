@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "scope": "Saved theme exact-version selection in the original editor",
+  "candidateCommit": "e418c177062d2c1c24b07c7e7f813646cb3ab527",
+  "baseCommit": "312e9822d8306a0307320e85c13224a655eb9b75",
+  "finishedAt": "2026-12-07T05:44:33.229993+00:00",
+  "finishedAtClient": "2026-12-07T07:44:33.229993+02:00",
+  "authorityTaskIds": [
+    "1221203027332937",
+    "1220769155705782",
+    "1220768924230925",
+    "1220970402526736",
+    "1221204667774452"
+  ],
+  "inventory": {
+    "registeredVersions": 36,
+    "registeredFamilies": 29,
+    "curatedFreshFamilies": 16,
+    "inventoryIsNotAvailabilityAuthorization": true
+  },
+  "baselineFindings": [
+    {
+      "scenario": "Fresh Razzia offer",
+      "status": "FAIL_UNRESOLVED_AUTHORITY",
+      "observed": "Original cleanup case cannot find the Razzia card for a fresh game; latest curated fresh-offering authority remains unresolved. Original case unchanged."
+    },
+    {
+      "scenario": "Saved Razzia return",
+      "status": "REPRODUCED_FAIL",
+      "observed": "After switch, Save and reload, the exact Razzia 1.0 pin persisted in history but its card disappeared."
+    },
+    {
+      "scenario": "Saved Family version",
+      "status": "REPRODUCED_FAIL",
+      "observed": "Current Family 1.0 rendered two same-family cards; after switching away and saving, the available Family card reapplied 1.1 instead of the saved 1.0."
+    }
+  ],
+  "changes": [
+    "One card per eligible family",
+    "Explicit version selector for available or retained exact pins",
+    "Current selection and latest saved history preserve their exact overrides",
+    "Exact scoped-registry lookup rejects missing definitions/versions without fallback promotion",
+    "Existing curated 16 and installed-package permission paths unchanged",
+    "One Theme version label in nine existing dictionaries"
+  ],
+  "browser": {
+    "status": "PASS",
+    "uniqueScenarios": 2,
+    "executions": 4,
+    "stats": {
+      "startTime": "2026-12-07T05:42:42.714Z",
+      "duration": 110475.813,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "frameworkVersion": "1.64.0",
+    "caseTimeoutMs": 90000,
+    "expectTimeoutMs": 15000,
+    "actionTimeoutMs": 30000,
+    "cases": [
+      {
+        "title": "saved Razzia exact pin survives switch, save, reload and explicit return",
+        "browserProject": "chromium",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 17369,
+        "startedAt": "2026-12-07T05:42:51.075Z"
+      },
+      {
+        "title": "one family card restores its saved exact version and changes version only on explicit choice",
+        "browserProject": "chromium",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 18239,
+        "startedAt": "2026-12-07T05:43:11.154Z"
+      },
+      {
+        "title": "saved Razzia exact pin survives switch, save, reload and explicit return",
+        "browserProject": "webkit-ipad",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 23921,
+        "startedAt": "2026-12-07T05:43:32.717Z"
+      },
+      {
+        "title": "one family card restores its saved exact version and changes version only on explicit choice",
+        "browserProject": "webkit-ipad",
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 32391,
+        "startedAt": "2026-12-07T05:43:59.342Z"
+      }
+    ],
+    "verified": [
+      "Real saved Razzia 1.0 switch/save/HTTP readback/reload/return",
+      "One Family card for both 1.0 and 1.1",
+      "Family 1.0 restored by default after switching away",
+      "1.1 applies only through explicit version choice; explicit return to 1.0 preserves its saved overrides",
+      "Original authored question fields survive every tested save/readback",
+      "Fresh curated 16 offerings unchanged"
+    ],
+    "environment": "Original Hono/HTTP persistence and original editor; isolated synthetic games. No live game journey exercised by these two cases.",
+    "assetPrivacy": "Seeded questions/selections are synthetic. Displayed original theme assets are not presumed synthetic or cleared for public publication."
+  },
+  "sourceGates": {
+    "modelCases": 9,
+    "modelStatus": "PASS",
+    "localeCases": 29,
+    "localeStatus": "PASS",
+    "webAppTypeScript": "PASS: actual packages/web/tsconfig.app.json leaf",
+    "typedLint": {
+      "status": "PASS",
+      "rules": 233,
+      "files": 3,
+      "errors": 0,
+      "warnings": 0
+    },
+    "format": "PASS",
+    "diffCheck": "PASS",
+    "negativeControl": {
+      "mutation": "Remove history admission from the real choice helper",
+      "failedCases": 4,
+      "adjacentPassedCases": 5,
+      "restoredPassedCases": 9,
+      "sourceSha256": "4081fcc6210e2743c2430dc3d24cce9f5eab4dffee1070ce8bae5e29140520e4",
+      "restoredSha256": "4081fcc6210e2743c2430dc3d24cce9f5eab4dffee1070ce8bae5e29140520e4"
+    },
+    "initialFailuresRetained": [
+      "Two newly authored synthetic private-theme fixture schema failures; real schema rejected wrong variant/renderer namespace",
+      "Missing exact MCP server 2.4.0 link in isolated package; repaired only existing dependency link",
+      "One shadowed callback binding; renamed without changing behavior"
+    ]
+  },
+  "sourceHashes": {
+    "packages/web/src/features/quizz/components/studio/show-theme-choices.ts": "4081fcc6210e2743c2430dc3d24cce9f5eab4dffee1070ce8bae5e29140520e4",
+    "packages/web/src/features/quizz/components/studio/show-theme-choices.test.ts": "7854c19b7040645d7c2d36ac0daccd010d0acc00d65bc0c04ba25c85e3e3f034",
+    "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx": "27ea903f1bff2a066f283ec8e542cdb5b49d8e9cb3aa493ac7e6bb29ca03e84e",
+    "extensions/src/locales/en/extensions.json": "dd05636f97aa667e3995d79434247709242641f17c2f40e9abe79476324333a8",
+    "extensions/src/locales/fr/extensions.json": "231d37646306c908be85f3552588f3764dab8996522b1f2f834ccf0e36a0fdbe",
+    "extensions/src/locales/de/extensions.json": "2763988b42e17ce010893e963ac134b0c44c7668f7c9e07af37d79da26a33442",
+    "extensions/src/locales/es/extensions.json": "a71d86169013d9e0928cfd8105e475740a6ba870c45f34020ab80f2f87ac9822",
+    "extensions/src/locales/it/extensions.json": "d21a0bade50ef1607fb3ee57fe939aeabba1e19ba24a95d341e98c07ab7817aa",
+    "extensions/src/locales/ja/extensions.json": "ec8dd2fcebd4b35e503f333d564d764cb9c231433d4f8ab6e3cc6511078f81af",
+    "extensions/src/locales/tr/extensions.json": "da5f09c985f840fc05e9e187503953780acf6bb50fa09d952c93fdc2b2049b6a",
+    "extensions/src/locales/vi/extensions.json": "a1a5eb118217eeea8137abc187e21a7327e3de0c68cb9f243f63e8ae2b51e2cc",
+    "extensions/src/locales/he/extensions.json": "849318fae813b61fadf005dc2a351de400cb82a6874df1362fbd8cf687b64991"
+  },
+  "all12SourceHashesUnchangedAfterBrowser": true,
+  "producerSnapshots": [
+    {
+      "originalPath": "packages/e2e/playwright.theme-access-local.config.ts",
+      "custodyPath": "producers/playwright.theme-access-local.config.ts.source.txt",
+      "sha256": "d8af9de01d3a804679624c6993be35b83e1caa62706bd16578d1201eba4e1c7a"
+    },
+    {
+      "originalPath": "packages/e2e/tests/quality-theme-access-observation.spec.ts",
+      "custodyPath": "producers/quality-theme-access-observation.spec.ts.source.txt",
+      "sha256": "be5ad3cdd09e8e3889a530a7070d50ba7e0ee89cb8fb14d3436cca8876eb9304"
+    },
+    {
+      "originalPath": "packages/e2e/tests/quality-theme-pin-roundtrip.spec.ts",
+      "custodyPath": "producers/quality-theme-pin-roundtrip.spec.ts.source.txt",
+      "sha256": "9dc5eb5c30fc1d4a2687002fedefcb540b323212bc3c28e3ef2813079575a869"
+    }
+  ],
+  "sourceReview": {
+    "independentAgent": "release_evidence",
+    "result": "No concrete source-proven blocker",
+    "scope": "Read-only mapping and permission-boundary review; runtime confirmed separately in four browser executions"
+  },
+  "resourceQualification": "Own automatic Git packing overlapped the build/early setup, then exact owned processes were stopped 05:42:59. Other owner Git work ended before this build. No latency/SLA conclusion; original deadlines unchanged. No active listener/runtime remained on release.",
+  "privacy": "Raw traces, screenshots, error contexts, provider payloads and unsanitized reports remain PRIVATE/NOT_CLEARED. This numeric/hash/source summary contains no image or session/token material.",
+  "limits": [
+    "Fresh Razzia availability authority remains unresolved; original cleanup case was not changed or declared PASS",
+    "No blanket fresh exposure of the 13 registry-only exclusions",
+    "No acceptance for all 36 versions,29 families or 15 scene slots",
+    "Linux WebKit is not physical Safari/iPad acceptance",
+    "No new runtime permission-revocation contract inferred",
+    "No production deployment or final integrated-release acceptance"
+  ]
+}

@@ -17,7 +17,8 @@
     "uk": "Royaume-Uni",
     "showPin": "Afficher le code de la salle",
     "invalidPhone": "Saisissez un numéro de téléphone valide.",
-    "pinRequired": "Le code de la salle est requis pour rejoindre via ce numéro de téléphone partagé."
+    "pinRequired": "Le code de la salle est requis pour rejoindre via ce numéro de téléphone partagé.",
+    "bothPhoneRegions": "Israël et Royaume-Uni"
   },
   "tabs": {
     "leaderboard": "Politique du classement",
@@ -271,7 +272,12 @@
     "restartShortcut": "Recommencer la question actuelle ; efface ses réponses et son score.",
     "commandDisconnected": "Connexion interrompue. Reconnectez-vous avant de contrôler le jeu.",
     "commandTimeout": "Aucune confirmation reçue. Vérifiez le jeu avant de réessayer.",
-    "commandRejected": "Le jeu a refusé cette action. Vérifiez son état actuel."
+    "commandRejected": "Le jeu a refusé cette action. Vérifiez son état actuel.",
+    "jumpToSlide": "Aller à une diapositive",
+    "chooseSlide": "Choisir une diapositive",
+    "slideNum": "Diapositive {{num}}",
+    "jumpToSlideConfirm": "Le changement de diapositive met fin à tout vote encore ouvert. Les points déjà gagnés sont conservés.",
+    "jumpToEarlierQuestionConfirm": "Le changement de diapositive met fin à tout vote encore ouvert. Cette question est rouverte et ses réponses et points précédents sont effacés. Les points des autres questions sont conservés."
   },
   "reveal": {
     "votes": "{{count}} votes",
@@ -1026,6 +1032,7 @@
       "independentHelp": "Cet écran n’hérite pas de l’arrière-plan du thème. La logique du jeu reste commune."
     },
     "title": "Thème du spectacle",
+    "version": "Version du thème",
     "classicDescription": "Le spectacle Goldy actuel avec ses animations et ressources originales.",
     "default": "Valeur du thème",
     "inherited": "Hérité du spectacle",

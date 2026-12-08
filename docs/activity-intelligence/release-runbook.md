@@ -11,15 +11,15 @@ It imports the existing reviewed `deploy-integrated.py` and adjacent
 `deploy_base.py`. Keep the adapter and `release-gate.py` adjacent. Give each
 candidate a fresh private release directory, mode `0700`, containing:
 
-| Input | Required identity |
-| --- | --- |
-| `release.json` | Existing `tadazz-integrated-release-v1` format; full source revision, current immutable base container/image and exact artifact list |
-| `integrated-release.tgz` | Exact size/hash from release manifest; no links, traversal or unlisted files |
-| `activity-environment.json` | Private regular file, `0600`; reviewed Activity-only environment delta below |
-| `activity-release.json` | `{"format":"tadazz-activity-release-v1"}` plus the optional pinned `phoneProxy` object |
-| `activity-geoip.sqlite` | 24,788,992 bytes; SHA-256 `bc3e1d4aba594b783ebb6f3cf554e63eacad55d9324c0d4e544b4c6d499356df` |
-| `Caddyfile.logging` | Private exact copy of `deploy/activity/Caddyfile.logging` |
-| `phone-proxy-manifest.json` | Required when `phoneProxy` is present; private exact copy of D's reviewed artifact manifest |
+| Input                       | Required identity                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `release.json`              | Existing `tadazz-integrated-release-v1` format; full source revision, current immutable base container/image and exact artifact list |
+| `integrated-release.tgz`    | Exact size/hash from release manifest; no links, traversal or unlisted files                                                         |
+| `activity-environment.json` | Private regular file, `0600`; reviewed Activity-only environment delta below                                                         |
+| `activity-release.json`     | `{"format":"tadazz-activity-release-v1"}` plus the optional pinned `phoneProxy` object                                               |
+| `activity-geoip.sqlite`     | 24,788,992 bytes; SHA-256 `bc3e1d4aba594b783ebb6f3cf554e63eacad55d9324c0d4e544b4c6d499356df`                                         |
+| `Caddyfile.logging`         | Private exact copy of `deploy/activity/Caddyfile.logging`                                                                            |
+| `phone-proxy-manifest.json` | Required when `phoneProxy` is present; private exact copy of D's reviewed artifact manifest                                          |
 
 The optional phone plan is `"phoneProxy":{"container":"<full immutable ID>",
 "image":"<sha256 image ID>"}`. Root starts the separate proxy beforehand using

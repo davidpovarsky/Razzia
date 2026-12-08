@@ -1,0 +1,474 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.3 [39m[90m/mnt/development/projects/tadazz-tql-root-20261207[39m
+
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/quizz.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/activity.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/bundled-question-media.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/player-answer-scope.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/questions/estimation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/socket-extension-contract.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m common [49m[39m packages/common/src/validators/game.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+[22m[39mNew game created: 335230 subject: Assigned quiz
+Game 01a24d9f-925e-7419-ba57-8eb6cc4d6efd added. Total games: 1
+Game 01a24d9f-925e-7419-ba57-8eb6cc4d6efd marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+[22m[39mNew game created: 277312 subject: Second quiz
+Game 01a24d9f-92ae-745e-8ccc-b349ea20a9e9 added. Total games: 2
+Game 01a24d9f-92ae-745e-8ccc-b349ea20a9e9 marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mstarts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation
+[22m[39mGame 01a24d9f-925e-7419-ba57-8eb6cc4d6efd removed. Total games: 1
+Game 01a24d9f-92ae-745e-8ccc-b349ea20a9e9 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+[22m[39mNew game created: 460975 subject: Assigned quiz
+Game 01a24d9f-932c-738d-b623-d0ab151d0c92 added. Total games: 1
+Game 01a24d9f-932c-738d-b623-d0ab151d0c92 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+[22m[39mNew game created: 351336 subject: Test quizz
+Game 01a24d9f-9355-717f-a8a3-966c7f69816a added. Total games: 2
+Game 01a24d9f-9355-717f-a8a3-966c7f69816a marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mroutes an assigned native room only through its content owner's explicit shared phone line
+[22m[39mGame 01a24d9f-932c-738d-b623-d0ab151d0c92 removed. Total games: 1
+Game 01a24d9f-9355-717f-a8a3-966c7f69816a removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+[22m[39mNew game created: 554817 subject: Assigned quiz
+Game 01a24d9f-9632-7113-911d-6a2634d4cd74 added. Total games: 1
+Game 01a24d9f-9632-7113-911d-6a2634d4cd74 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+[22m[39mGame 01a24d9f-9632-7113-911d-6a2634d4cd74 reactivated. Remaining empty games: 0
+Manager reconnected to game 554817
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mmanaged-client HTTP/native boundaries[2m > [22m[2mlaunches the original installed custom theme with its music/media and charges/saves under its owner
+[22m[39mGame 01a24d9f-9632-7113-911d-6a2634d4cd74 removed. Total games: 0
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/tql-checkout-recovery.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 1976[2mms[22m[39m
+   [32m✓[39m TQL unpaid checkout recovery — real HTTP/service, synthetic PSP only [2m(27)[22m
+     [33m[2m✓[22m[39m TQL-02-RECOVER-stripe-before-create: same-tab retry recovers an unpaid URL without another checkout identity[33m 382[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/demo-catalog.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 239[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/services/quiz-creation-reservation.test.ts[2m > [22m[2mC1 actual native creation composition[2m > [22m[2muses real manager JWT/session middleware in two tenants and discovers the dedicated roots after a flag change
+[22m[39mGame cleanup task started
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 868988 subject: Assigned quiz
+Game 01a24d9f-ae64-77fb-b296-18c5b2619ca9 added. Total games: 1
+Game 01a24d9f-ae64-77fb-b296-18c5b2619ca9 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 103471 subject: Test quizz
+Game 01a24d9f-ae8c-758d-8e3f-7dd10d679c95 added. Total games: 2
+Game 01a24d9f-ae8c-758d-8e3f-7dd10d679c95 marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: 4QC8bP81A2Br4mguAAAM, clientId: 14e6077d-5fd2-4cee-b759-3590d6497db8
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a24d9f-ae64-77fb-b296-18c5b2619ca9 reactivated. Remaining empty games: 1
+Manager reconnected to game 868988
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: TfKU-QG3x1gmBrcBAAAN, clientId: 14e6077d-5fd2-4cee-b759-3590d6497db8
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : 4QC8bP81A2Br4mguAAAM
+Manager disconnected from game 868988
+Game 01a24d9f-ae64-77fb-b296-18c5b2619ca9 marked as empty. Total empty games: 2
+A user disconnected : TfKU-QG3x1gmBrcBAAAN
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: hx5mOX_Fcd_fHJwVAAAO, clientId: 14e6077d-5fd2-4cee-b759-3590d6497db8
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a24d9f-ae64-77fb-b296-18c5b2619ca9 reactivated. Remaining empty games: 1
+Manager reconnected to game 868988
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: 6AbhUorYYGQIgvyBAAAP, clientId: 14e6077d-5fd2-4cee-b759-3590d6497db8
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : hx5mOX_Fcd_fHJwVAAAO
+Manager disconnected from game 868988
+Game 01a24d9f-ae64-77fb-b296-18c5b2619ca9 marked as empty. Total empty games: 2
+A user disconnected : 6AbhUorYYGQIgvyBAAAP
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a24d9f-ae64-77fb-b296-18c5b2619ca9 removed. Total games: 1
+Game 01a24d9f-ae8c-758d-8e3f-7dd10d679c95 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 801261 subject: Assigned quiz
+Game 01a24d9f-afd5-73d1-8809-dfbba3446d67 added. Total games: 1
+Game 01a24d9f-afd5-73d1-8809-dfbba3446d67 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mNew game created: 285057 subject: Test quizz
+Game 01a24d9f-aff2-7186-8b0d-2e0c0356620d added. Total games: 2
+Game 01a24d9f-aff2-7186-8b0d-2e0c0356620d marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: nX932BZ4ieGLno1TAAAd, clientId: ed2107b2-a44c-45b1-aaf8-c2c3326ca1b2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a24d9f-afd5-73d1-8809-dfbba3446d67 reactivated. Remaining empty games: 1
+Manager reconnected to game 801261
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: 5G9NJV_XxrWH_GrrAAAe, clientId: ed2107b2-a44c-45b1-aaf8-c2c3326ca1b2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : nX932BZ4ieGLno1TAAAd
+Manager disconnected from game 801261
+Game 01a24d9f-afd5-73d1-8809-dfbba3446d67 marked as empty. Total empty games: 2
+A user disconnected : 5G9NJV_XxrWH_GrrAAAe
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: OoHVrgPYGT5SReJuAAAf, clientId: ed2107b2-a44c-45b1-aaf8-c2c3326ca1b2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a24d9f-afd5-73d1-8809-dfbba3446d67 reactivated. Remaining empty games: 1
+Manager reconnected to game 801261
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user connected: socketId: gfYDaNOoynt6by4iAAAg, clientId: ed2107b2-a44c-45b1-aaf8-c2c3326ca1b2
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mA user disconnected : OoHVrgPYGT5SReJuAAAf
+Manager disconnected from game 801261
+Game 01a24d9f-afd5-73d1-8809-dfbba3446d67 marked as empty. Total empty games: 2
+A user disconnected : gfYDaNOoynt6by4iAAAg
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mauthenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation
+[22m[39mGame 01a24d9f-afd5-73d1-8809-dfbba3446d67 removed. Total games: 1
+Game 01a24d9f-aff2-7186-8b0d-2e0c0356620d removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mNew game created: 981099 subject: Assigned quiz
+Game 01a24d9f-b20b-77d5-93fe-c1834ba2fc82 added. Total games: 1
+Game 01a24d9f-b20b-77d5-93fe-c1834ba2fc82 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mA user connected: socketId: TeW9WBlEIy4dLqTHAAAi, clientId: b1cffc45-c0e2-4866-9e22-7e927c2059a3
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mA user disconnected : TeW9WBlEIy4dLqTHAAAi
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts[2m > [22m[2mrevalidates an ordinary owner's retained authority after display conversion and explicit logout
+[22m[39mGame 01a24d9f-b20b-77d5-93fe-c1834ba2fc82 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-clients.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/managed-clients.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 9066[2mms[22m[39m
+   [32m✓[39m managed-client HTTP/native boundaries [2m(15)[22m
+     [33m[2m✓[22m[39m launches the original installed custom theme with its music/media and charges/saves under its owner[33m 521[2mms[22m[39m
+     [33m[2m✓[22m[39m runs read-only owner inspection through the enabled production entry without starting MCP[33m 2920[2mms[22m[39m
+     [33m[2m✓[22m[39m uses the same validated owner service for operator create/recovery without accepting a foreign quiz[33m 2141[2mms[22m[39m
+   [33m[2m✓[22m[39m authenticates real scoped host/display sockets over websocket, denies foreign rooms, and retires active controls on unassign/rotation[33m 377[2mms[22m[39m
+   [33m[2m✓[22m[39m authenticates real scoped host/display sockets over polling, denies foreign rooms, and retires active controls on unassign/rotation[33m 571[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/theme-routes.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 30614[2mms[22m[39m
+   [33m[2m✓[22m[39m enforces verified HTTP auth, tenant-private upload, independent review, signed persistence and private media[33m 29963[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity/activity-stream-security.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 17287[2mms[22m[39m
+   [32m✓[39m live activity authorization and replay across real account sessions [2m(9)[22m
+     [33m[2m✓[22m[39m tails newly persisted events beyond the opening timestamp when no upper bound is supplied[33m 2284[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after logout[33m 2177[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after account-disabled[33m 2209[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after admin-removed[33m 2333[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after scope-changed[33m 2385[2mms[22m[39m
+     [33m[2m✓[22m[39m closes an established stream before another event after feature-disabled[33m 2336[2mms[22m[39m
+     [33m[2m✓[22m[39m revalidates a buffered batch when an administrator is revoked between emitted records[33m 321[2mms[22m[39m
+     [33m[2m✓[22m[39m reconnects at a durable cursor across store restart without replaying another tenant or prior records[33m 3054[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/handlers/end-answer-timer.test.ts[2m > [22m[2mauthorizes End Timer over real Socket.IO and delivers one reveal before a tick
+[22m[39m{"proof":"real authoritative Socket.IO End Timer","deliveryMs":36.24547600000005,"tickMs":1000,"resultTransitions":1,"epoch":1,"acceptedAnswers":1}
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/handlers/end-answer-timer.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 11967[2mms[22m[39m
+   [33m[2m✓[22m[39m authorizes End Timer over real Socket.IO and delivers one reveal before a tick[33m 11892[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-security.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 10024[2mms[22m[39m
+   [32m✓[39m mailbox recovery and one-time authorization [2m(7)[22m
+     [33m[2m✓[22m[39m recovers an email squatted by an unverified registration without exposing or retaining its password[33m 1997[2mms[22m[39m
+     [33m[2m✓[22m[39m returns the same forgot response for absent and disabled accounts without sending mail or enabling them[33m 388[2mms[22m[39m
+     [33m[2m✓[22m[39m invalidates browser, retained connection and managed sessions without deleting client credentials or game assignments[33m 1197[2mms[22m[39m
+     [33m[2m✓[22m[39m lets only one concurrent reset consume an issuance[33m 1156[2mms[22m[39m
+     [33m[2m✓[22m[39m does not replace the password or destroy a newer code when an old reset finishes hashing[33m 1427[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps failed-attempt exhaustion, expiry, purpose binding and replay rejection[33m 587[2mms[22m[39m
+     [33m[2m✓[22m[39m rolls back code consumption and password changes if session revocation cannot commit[33m 1411[2mms[22m[39m
+   [32m✓[39m concurrent account credentials [2m(4)[22m
+     [33m[2m✓[22m[39m retains one account and its original winning credential under simultaneous registration[33m 769[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a password login when its credential changes while scrypt is pending[33m 489[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects verification when the account is disabled while scrypt is pending[33m 459[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/accounts-isolation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2413[2mms[22m[39m
+   [32m✓[39m Tadazz HTTP tenant separation [2m(5)[22m
+     [33m[2m✓[22m[39m rejects legacy password and unverified account, then verifies both new accounts[33m 2287[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/social-login-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 4203[2mms[22m[39m
+   [32m✓[39m social identity ownership [2m(8)[22m
+     [33m[2m✓[22m[39m blocks stale external Google email provisioning until Tadazz verifies ownership and the password proves the link[33m 1106[2mms[22m[39m
+     [33m[2m✓[22m[39m never merges existing accounts by email; wrong passwords cannot attach identity[33m 719[2mms[22m[39m
+     [33m[2m✓[22m[39m requires a verified email for a new identity and stops after five link password attempts[33m 1278[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mkeeps owner previews separate and fails closed for missing rooms and managed-client sessions
+[22m[39mNew game created: 130732 subject: Test quizz
+Game 01a24da1-3bba-73b8-b723-117152c3c374 added. Total games: 1
+Game 01a24da1-3bba-73b8-b723-117152c3c374 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mkeeps owner previews separate and fails closed for missing rooms and managed-client sessions
+[22m[39mGame 01a24da1-3bba-73b8-b723-117152c3c374 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mprevents render-ticket replay as a package-wide media preview while keeping manager preview intact
+[22m[39mNew game created: 651601 subject: Test quizz
+Game 01a24da1-3d1d-713e-9158-6c1c5963ff86 added. Total games: 1
+Game 01a24da1-3d1d-713e-9158-6c1c5963ff86 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mprevents render-ticket replay as a package-wide media preview while keeping manager preview intact
+[22m[39mGame 01a24da1-3d1d-713e-9158-6c1c5963ff86 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mchecks an invitation without issuing media authority, then grants media after a successful join
+[22m[39mNew game created: 956736 subject: Test quizz
+Game 01a24da1-3ef2-719d-8ab7-3681583c13b7 added. Total games: 1
+Game 01a24da1-3ef2-719d-8ab7-3681583c13b7 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mchecks an invitation without issuing media authority, then grants media after a successful join
+[22m[39mGame 01a24da1-3ef2-719d-8ab7-3681583c13b7 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mNew game created: 900910 subject: Test quizz
+Game 01a24da1-4033-77d3-adc4-dcdc4eb65223 added. Total games: 1
+Game 01a24da1-4033-77d3-adc4-dcdc4eb65223 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mA user connected: socketId: SvbpmCoFkpulXbBBAAAA, clientId: 2e0521b1-5711-4d58-887c-0a62041ac93a
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mA user disconnected : SvbpmCoFkpulXbBBAAAA
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts[2m > [22m[2mroom and package capability boundaries[2m > [22m[2mrejects short-code spectator lookup over the real socket transport and retains locked UUID display
+[22m[39mGame 01a24da1-4033-77d3-adc4-dcdc4eb65223 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/package-runtime-security.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/package-runtime-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2702[2mms[22m[39m
+   [32m✓[39m room and package capability boundaries [2m(6)[22m
+     [33m[2m✓[22m[39m keeps a public locked-room projector and its selected assets without admitting sibling themes[33m 647[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps owner previews separate and fails closed for missing rooms and managed-client sessions[33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m prevents render-ticket replay as a package-wide media preview while keeping manager preview intact[33m 460[2mms[22m[39m
+     [33m[2m✓[22m[39m checks an invitation without issuing media authority, then grants media after a successful join[33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects short-code spectator lookup over the real socket transport and retains locked UUID display[33m 406[2mms[22m[39m
+     [33m[2m✓[22m[39m sets Secure for both authenticated package preview cookies behind an HTTPS-terminating proxy[33m 444[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-instrumentation.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2409[2mms[22m[39m
+   [32m✓[39m trusted activity producers [2m(10)[22m
+     [33m[2m✓[22m[39m separates accepted code redemption from page/session reads and real room creation[33m 412[2mms[22m[39m
+     [33m[2m✓[22m[39m captures real room start/end, peak players and reconnection without duplicate disconnects[33m 338[2mms[22m[39m
+     [33m[2m✓[22m[39m signup counts only a new native account, while repeated registration does not fabricate another[33m 412[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/social-auth.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 550[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/quiz-creation-reservation.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 113403[2mms[22m[39m
+   [32m✓[39m C1 actual native creation composition [2m(11)[22m
+     [33m[2m✓[22m[39m uses real manager JWT/session middleware in two tenants and discovers the dedicated roots after a flag change[33m 12257[2mms[22m[39m
+     [33m[2m✓[22m[39m survives actual native before-public SIGKILL and two fresh startup replays[33m 13541[2mms[22m[39m
+     [33m[2m✓[22m[39m survives actual native after-sidecar SIGKILL and two fresh startup replays[33m 11102[2mms[22m[39m
+     [33m[2m✓[22m[39m survives actual native before-id-return SIGKILL and two fresh startup replays[33m 23536[2mms[22m[39m
+     [33m[2m✓[22m[39m survives actual native committed-visible SIGKILL and two fresh startup replays[33m 23174[2mms[22m[39m
+     [33m[2m✓[22m[39m survives actual native private-cleanup SIGKILL and two fresh startup replays[33m 16198[2mms[22m[39m
+     [33m[2m✓[22m[39m survives actual native before-slot-removal SIGKILL and two fresh startup replays[33m 13069[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/managed-clients.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1681[2mms[22m[39m
+   [32m✓[39m managed-client private credentials and durable boundaries [2m(6)[22m
+     [33m[2m✓[22m[39m globally bounds distributed guessing and never accepts non-six-digit input[33m 1103[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/owner-password-admission.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1686[2mms[22m[39m
+   [32m✓[39m owner password overload responses [2m(3)[22m
+     [33m[2m✓[22m[39m returns the same retryable overload for existing/unknown logins and every password route[33m 675[2mms[22m[39m
+     [33m[2m✓[22m[39m does not consume a valid reset code or attempt when admission is full[33m 446[2mms[22m[39m
+     [33m[2m✓[22m[39m admits 1000 player sessions while password work and aggregate owner budgets are full[33m 561[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2mserves only room-referenced private images and music from the canonical content owner
+[22m[39mNew game created: 401952 subject: Package managed-resources game 1
+Game 01a24da1-7e56-7054-b247-ca849b13ee58 added. Total games: 1
+Game 01a24da1-7e56-7054-b247-ca849b13ee58 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2mserves only room-referenced private images and music from the canonical content owner
+[22m[39mGame 01a24da1-7e56-7054-b247-ca849b13ee58 removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2missues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode
+[22m[39mNew game created: 492583 subject: Package managed-resources game 1
+Game 01a24da1-817e-7018-8405-ebf1a7181b78 added. Total games: 1
+Game 01a24da1-817e-7018-8405-ebf1a7181b78 marked as empty. Total empty games: 1
+
+[90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2missues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode
+[22m[39mNew game created: 174946 subject: Package managed-resources game 2
+Game 01a24da1-820b-73fe-a025-4d899b4e123c added. Total games: 2
+Game 01a24da1-820b-73fe-a025-4d899b4e123c marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts[2m > [22m[2missues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode
+[22m[39mGame 01a24da1-817e-7018-8405-ebf1a7181b78 removed. Total games: 1
+Game 01a24da1-820b-73fe-a025-4d899b4e123c removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/api/managed-client-resources.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/managed-client-resources.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2757[2mms[22m[39m
+   [33m[2m✓[22m[39m uses the source game's latest saved roster for future managed-client rooms[33m 1147[2mms[22m[39m
+   [33m[2m✓[22m[39m serves only room-referenced private images and music from the canonical content owner[33m 897[2mms[22m[39m
+   [33m[2m✓[22m[39m issues the selected runtime only for the current assigned host and fails closed on malformed or revoked client mode[33m 707[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-auth.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2094[2mms[22m[39m
+   [32m✓[39m Tadazz account ownership and authentication [2m(4)[22m
+     [33m[2m✓[22m[39m creates distinct verified accounts, never grants access to unverified users[33m 1426[2mms[22m[39m
+     [33m[2m✓[22m[39m reset with code invalidates previous sessions and changes password[33m 608[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-reconcile.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1221[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1407[2mms[22m[39m
+   [32m✓[39m authorized activity queries [2m(11)[22m
+     [33m[2m✓[22m[39m promotes a bounded synthetic load with monotonic cursors and no missing accepted events[33m 762[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/api.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 1497[2mms[22m[39m
+   [32m✓[39m auth [2m(5)[22m
+     [33m[2m✓[22m[39m blocks the manager login until a password is configured[33m 1096[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-billing.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 918[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/handlers/game.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 825[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/roster-import-security.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 991[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/billing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 746[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/sound-packs.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 902[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/game.test.ts [2m([22m[2m40 tests[22m[2m)[22m[32m 299[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/creating-worlds-repair.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 162[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/tql-commercial-licence.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 6110[2mms[22m[39m
+   [32m✓[39m TQL independent commercial licence acceptance (real HTTP and Socket.IO; simulated PSTN) [2m(6)[22m
+     [33m[2m✓[22m[39m TQL-03-NATIVE-20: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 966[2mms[22m[39m
+     [33m[2m✓[22m[39m TQL-03-NATIVE-50: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 943[2mms[22m[39m
+     [33m[2m✓[22m[39m TQL-03-NATIVE-100: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 1345[2mms[22m[39m
+     [33m[2m✓[22m[39m TQL-03-NATIVE-250: shared mixed cap, actual host start, fresh-room repeat and expiry[33m 2504[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 775[2mms[22m[39m
+   [32m✓[39m activity producer runtime [2m(7)[22m
+     [33m[2m✓[22m[39m keeps an explicitly designated admin fixture classified as a test when exporting[33m 402[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/account-db-startup-locks.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 596[2mms[22m[39m
+   [32m✓[39m startup owner snapshots preserve live account database locks [2m(2)[22m
+     [33m[2m✓[22m[39m rejects a live raw snapshot and observes external revocation immediately in both authenticated APIs[33m 336[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/games-create-idempotency.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 661[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-phone.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 598[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/routes/auth-admission-security.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 595[2mms[22m[39m
+   [32m✓[39m authentication request envelopes [2m(13)[22m
+     [33m[2m✓[22m[39m preserves 1000 player sessions when aggregate owner budgets are exhausted[33m 429[2mms[22m[39m
+[90mstderr[2m | packages/socket/src/services/config.test.ts[2m > [22m[2mresults storage[2m > [22m[2mreturns failure without replacing the previous result if an atomic rename fails
+[22m[39mFailed to save result: Error: synthetic failure
+    at Object.<anonymous> [90m(/mnt/development/projects/tadazz-tql-root-20261207/[39mpackages/socket/src/services/config.test.ts:327:13[90m)[39m
+    at Object.renameSync (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/spy.DgMTfhrK.js:323:40)
+    at saveResult [90m(/mnt/development/projects/tadazz-tql-root-20261207/[39mpackages/socket/src/services/config.ts:312:8[90m)[39m
+    at [90m/mnt/development/projects/tadazz-tql-root-20261207/[39mpackages/socket/src/services/config.test.ts:330:14
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///mnt/development/projects/tadazz-dynamic-theme-integration-20261206/node_modules/[4m.pnpm[24m/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/[4mvitest[24m/dist/chunks/run.BTlFXlnv.js:3301:20
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/config.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 412[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/contact.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 403[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/audience-delivery.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 26639[2mms[22m[39m
+   [32m✓[39m TQL-11 real observers for coalesced answer presence [2m(2)[22m
+     [33m[2m✓[22m[39m delivers the latest answer state once and never replays an earlier phase after completion[33m 16283[2mms[22m[39m
+     [33m[2m✓[22m[39m cancels an outstanding answer presence notification when the real room is disposed[33m 10112[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/pilot-phone.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 491[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/social-identity.test.ts [2m([22m[2m33 tests[22m[2m)[22m[32m 265[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity/activity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 343[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/billing-migration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 185[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/downstream-game.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/player-answer-scope.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 276[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity-browser.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/guest-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 184[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/theme-vote-completion.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 334[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-privacy.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 314[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/question-sequencing.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 290[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-runtime-health.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2221[2mms[22m[39m
+   [32m✓[39m TQL-15 independent failure and recovery signals [2m(3)[22m
+     [33m[2m✓[22m[39m reports retention failure even when no producer event was lost, and clears only after successful retention[33m 1275[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an initial retention failure visible even if storage opens successfully[33m 700[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-store-batch-recovery.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3419[2mms[22m[39m
+   [32m✓[39m TQL-11/12 durable bounded activity drain [2m(3)[22m
+     [33m[2m✓[22m[39m isolates a rejected row and retries it without duplicating the other accepted events[33m 1498[2mms[22m[39m
+     [33m[2m✓[22m[39m never reports rolled-back promotions as persisted when the batch commit fails[33m 932[2mms[22m[39m
+     [33m[2m✓[22m[39m recovers all accepted rows after a database-level transaction rollback[33m 978[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-geoip.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-transport.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 144[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/pilot-auth-security.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/auth.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/guest-admission.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 136[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/registry.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/activity-release.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 281[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/utils/utils.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 195[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/platform-opening.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/activity-directory.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/media.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/cooldown-timer.pause.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/billing-public.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+[90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts[2m > [22m[2mallocates distinct codes for real consecutively launched rooms even at the same random index
+[22m[39mNew game created: 000000 subject: Test quizz
+Game 01a24da2-edae-74b1-93df-dc32cadaab40 added. Total games: 1
+Game 01a24da2-edae-74b1-93df-dc32cadaab40 marked as empty. Total empty games: 1
+New game created: 000001 subject: Test quizz
+Game 01a24da2-edf7-7015-ab25-965bc7ba00bd added. Total games: 2
+Game 01a24da2-edf7-7015-ab25-965bc7ba00bd marked as empty. Total empty games: 2
+
+[90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts[2m > [22m[2mallocates distinct codes for real consecutively launched rooms even at the same random index
+[22m[39mGame 01a24da2-edae-74b1-93df-dc32cadaab40 removed. Total games: 1
+Game 01a24da2-edf7-7015-ab25-965bc7ba00bd removed. Total games: 0
+
+[90mstdout[2m | packages/socket/src/utils/invite-code.security.test.ts
+[22m[39mGame cleanup task stopped
+
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/utils/invite-code.security.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/billing-provider-security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/scoring/scoring.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/managed-client-rate-limit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/pilot-target.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/result-playback.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/password-work.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/game/pilot-dial-target.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/api/extensions/join-policy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/scoring/score-ledger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m socket [49m[39m packages/socket/src/services/scoring/round.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/locales.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/phase-a-flow.browser.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3716[2mms[22m[39m
+   [32m✓[39m PROTOCOL / SPEC: Synthetic DOM Event & Command Flow Simulation (Non-E2E / DOM Harness) [2m(10)[22m
+     [33m[2m✓[22m[39m 1. [Synthetic DOM Protocol] Manager End Timer command emission on click[33m 526[2mms[22m[39m
+     [33m[2m✓[22m[39m 3. [Synthetic DOM Protocol] Authoritative percentage reveal on manager responses screen[33m 309[2mms[22m[39m
+     [33m[2m✓[22m[39m 5. [Synthetic DOM Protocol] Replay checkpoint confirmation and socket command emission[33m 370[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-history-draft.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 409[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/mood-preset-model.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 121[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-element-model.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/player-answer-channel.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/lib/managed-client-session.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/simple-studio-model.test.ts [2m([22m[2m24 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/lib/session.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/locales/ranks.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/host-command-channel.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 122[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/mood-preset-background.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-leaderboard-settings.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 194[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/extensions-ui.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 417[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-help-model.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/roster-error-text.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/GameSettingsModal/lobby-pin-settings.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/player-answer-transport.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/manager/billing/open-checkout.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-question-mutations.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/language-direction.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/sound-pack-editor-model.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/p1-timer-entrance.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-scene-preview-model.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/tadazz-show/lobby-directory.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/quizz/components/studio/studio-theme-thumbnail-model.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/manager/billing/host-checkout-continuation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/host-presentation-controller.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/questions/questions.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/game-controls.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/tadazz-show/result-playback-clock.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/tadazz-show/cooldown-sync.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/utils/player-presentation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m web [49m[39m packages/web/src/features/game/components/roster-phone-owner.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m114 passed[39m[22m[90m (114)[39m
+[2m      Tests [22m [1m[32m1090 passed[39m[22m[90m (1090)[39m
+[2m   Start at [22m 23:10:24
+[2m   Duration [22m 285.33s[2m (tests 54%, import 39%, transform 6%, setup 1%)[22m
+
+[2m  Transform [22m [30m[46m web [49m[39m [33mtransforming modules took 21.26s[39m[2m · 28% of tracked time, re-done on every run[22m
+[2m            [22m [2mpersist transforms across runs with [22m[33mfsModuleCache: true[39m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#caching-between-reruns[22m
+
+JSON report written to /mnt/development/projects/tadazz-tql-root-20261207/docs/quality-lab/evidence/integrated-20261207/root-vitest.json

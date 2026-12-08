@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2044cc92ffd40cee08ace2a8032f5215cf1a664f",
+  "executionParent": "429276314f22dd0a5d7a8abecdadebd7ae80cba3",
+  "sourceHashes": [
+    {
+      "path": "extensions/src/server/game/roster/presence.ts",
+      "sha256": "3c18ab2a1862539123ed2bab458e95764fa53f0f8fabe058554e101ff9237cc3"
+    },
+    {
+      "path": "extensions/src/server/game/roster/index.ts",
+      "sha256": "35398ba123aa3f996a82fc0881c6c5dedf408b172c078701f926f55c8c89ba64"
+    },
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "sha256": "cbd402410f15f8e5468d329c6bab1724bcef6d88335fd05e4727b9daa207489e"
+    },
+    {
+      "path": "extensions/src/server/tql-disconnected-manager-delivery.test.ts",
+      "sha256": "dd81044d03b12fe339c9c427f1994c31d3a01ce8321c9395d805ef24707efffa"
+    },
+    {
+      "path": "extensions/src/server/game/extraction-contracts.test.ts",
+      "sha256": "8e64aea1dd374b5d1292af2dca3a54cfdc2b6f1cfbe13c23a8bcf407fb8593c8"
+    }
+  ],
+  "originalFivePathBaseline": "43b49587b8459d83d289ff695359f4c8e488795b",
+  "preimageScope": "Three runtime files only in the owned execution checkout",
+  "nativePhases": [
+    {
+      "phase": "preimage",
+      "startedAt": "2026-12-07T10:26:30.951166+00:00",
+      "finishedAt": "2026-12-07T10:26:40.379015+00:00",
+      "exitCode": 1,
+      "testCount": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "reportSuccess": false,
+      "controllerTimedOut": false,
+      "ownedProcessGroupAbsent": true,
+      "candidateRestoredByteExact": true,
+      "originalConfigsUnchanged": true,
+      "sourceUnchangedDuringExecution": true,
+      "receiptSha256": "398b2e08ff870f6c37ad6da234bb790e703c5e5033e6bc36d9ecc422202374b5",
+      "reportSha256": "6d4fff92c16ac83898573dc4b928010ee3a56c185ad75d3d2d200d0237f6d0c0",
+      "logSha256": "59b25fe6c0e83ba82405ed7ccf964f89bf2904b300095c1cf6d5c24df2d66a7f"
+    },
+    {
+      "phase": "fixed",
+      "startedAt": "2026-12-07T10:26:53.628637+00:00",
+      "finishedAt": "2026-12-07T10:27:15.707595+00:00",
+      "exitCode": 0,
+      "testCount": 9,
+      "passed": 9,
+      "failed": 0,
+      "pending": 0,
+      "reportSuccess": true,
+      "controllerTimedOut": false,
+      "ownedProcessGroupAbsent": true,
+      "candidateRestoredByteExact": true,
+      "originalConfigsUnchanged": true,
+      "sourceUnchangedDuringExecution": true,
+      "receiptSha256": "4a8adc039390bd02311ffd68c668dfd061d5520554e49f27bef63bc5a2f94d82",
+      "reportSha256": "8316fc813199492a630167395cd565315dcee986a2243d419408083750fe4157",
+      "logSha256": "ec34d739c37021da43d3a48ca434dd62bc750ef98b52d219005ba8799856561b"
+    },
+    {
+      "phase": "projection-fault",
+      "startedAt": "2026-12-07T10:27:34.574481+00:00",
+      "finishedAt": "2026-12-07T10:27:42.375247+00:00",
+      "exitCode": 1,
+      "testCount": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "reportSuccess": false,
+      "controllerTimedOut": false,
+      "ownedProcessGroupAbsent": true,
+      "candidateRestoredByteExact": true,
+      "originalConfigsUnchanged": true,
+      "sourceUnchangedDuringExecution": true,
+      "receiptSha256": "ca7b4052cafcab7df3a25943375509cf4634f3ec29c62f4b089a7feaa401751b",
+      "reportSha256": "673affe1e7478b22348139018979c615faccbeaf6d07b6da11037e9dfc569c1d",
+      "logSha256": "d3cacb580aa23cb120ef14ca1fe3c6f4971b2a55d95fcdca9383bc89c8e8e15e"
+    },
+    {
+      "phase": "restored",
+      "startedAt": "2026-12-07T10:27:42.474730+00:00",
+      "finishedAt": "2026-12-07T10:27:49.478096+00:00",
+      "exitCode": 0,
+      "testCount": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "reportSuccess": true,
+      "controllerTimedOut": false,
+      "ownedProcessGroupAbsent": true,
+      "candidateRestoredByteExact": true,
+      "originalConfigsUnchanged": true,
+      "sourceUnchangedDuringExecution": true,
+      "receiptSha256": "8558ce0b8db3846f21f990e41c902ebe0af6f2467b8d4d23d87b70cd43691329",
+      "reportSha256": "1f3a0acf5f481a4a6e487d57158a061e99237eb8d3d6489c48da2e4ad99f1d26",
+      "logSha256": "6c6f86a714fa8efb415f70b9e11a21e4576a5102deda52dc6d53be4b7129e1ca"
+    },
+    {
+      "phase": "original-audience",
+      "startedAt": "2026-12-07T10:28:09.319633+00:00",
+      "finishedAt": "2026-12-07T10:29:02.348748+00:00",
+      "exitCode": 0,
+      "testCount": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending": 0,
+      "reportSuccess": true,
+      "controllerTimedOut": false,
+      "ownedProcessGroupAbsent": true,
+      "candidateRestoredByteExact": true,
+      "originalConfigsUnchanged": true,
+      "sourceUnchangedDuringExecution": true,
+      "receiptSha256": "d00a4911fb65e3b9251262e1427b62361611f940e1968c9669470a0619f23d80",
+      "reportSha256": "47a59fd84f89940c560ed6e734809a14b0cf16aa2e508a5c555287838d7516b9",
+      "logSha256": "05714c00aa59209fd20e13286ccdb16e751f45ed40158bf963c92c975f6330e5"
+    }
+  ],
+  "discardedProjectionFaultDetected": true,
+  "candidateRestoredByteExact": true,
+  "originalStrict1250Status": "FAIL",
+  "originalDriverGameplayStatus": "PASS",
+  "originalShutdownObservation": "INCOMPLETE",
+  "newBulkRun": false,
+  "causalShutdownResolutionEstablished": false,
+  "sourceGates": {
+    "sourceUnchanged": true,
+    "finishedAt": "2026-12-07T10:38:18.486564+00:00",
+    "allChecksPass": true,
+    "compilerVersion": "Version 7.0.2",
+    "format": "PASS",
+    "typedProjectLeaves": {
+      "extensions": "PASS",
+      "socket": "PASS"
+    },
+    "scopedTypedLint": {
+      "ruleCount": 233,
+      "fileCount": 5,
+      "diagnosticCount": 0,
+      "result": "PASS"
+    },
+    "receiptSha256": "4f50326cd7baadc75c2590224c60b124efaeabe84fc4498c26b6cb4aee6b44c4",
+    "controllerSha256": "4740132914a84b974045ce3fb349f859ca38bdcebcf387c3bf0cffb71562d3c1",
+    "allOwnedProcessGroupsAbsent": true
+  },
+  "newCiAcceptance": false,
+  "deployment": false,
+  "rawEvidencePrivate": true,
+  "limitations": [
+    "Log records are callback entries without timestamps/completion markers.",
+    "No shutdown-period resource sample or function-duration attribution.",
+    "Small native case uses account-disabled synthetic fixture and Activity enabled.",
+    "No branded UI, browser, provider or bulk acceptance is claimed."
+  ],
+  "nativeCheckpointSafeSha256": "397f4f9864ad7bfb99405dd5da3728739cab765794bde77135593ba6e14e13c2",
+  "fullRepositoryLint": "NOT_RUN_BY_THIS_COMPONENT",
+  "completeCi": "NOT_RUN_BY_THIS_COMPONENT"
+}

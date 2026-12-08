@@ -1,0 +1,261 @@
+{
+  "answersOnlyRequested": true,
+  "gameSpeed": 1,
+  "applicationClockMocked": false,
+  "passiveWireObserver": true,
+  "leadInProtocolSeconds": 2,
+  "wireObservationToleranceMs": 50,
+  "observations": [
+    {
+      "questionNumber": 1,
+      "questionHasImage": false,
+      "observedNativePlayerRoute": true,
+      "wireAnswersOnly": true,
+      "hostRenderer": {
+        "theme": "razzia-original",
+        "nativeLayout": true,
+        "role": "manager"
+      },
+      "spectatorHeadingVisible": true,
+      "spectatorShowQuestionCount": 0,
+      "spectatorEnabledSubmissionCount": 0,
+      "wireLeadMs": 2008.8192420000014,
+      "hostHeadingStableAtVoting": true,
+      "playerHeadingVisible": false,
+      "showQuestionCount": 1,
+      "dialogOpened": true,
+      "readableQuestionTitle": true,
+      "dialogTitleBox": {
+        "x": 16,
+        "y": 300,
+        "width": 358,
+        "height": 64
+      },
+      "hostHeadingStableAtReveal": true,
+      "realAnswerAcceptedAndScored": true
+    },
+    {
+      "questionNumber": 2,
+      "questionHasImage": true,
+      "observedNativePlayerRoute": true,
+      "wireAnswersOnly": true,
+      "hostRenderer": {
+        "theme": "razzia-original",
+        "nativeLayout": true,
+        "role": "manager"
+      },
+      "spectatorHeadingVisible": true,
+      "spectatorShowQuestionCount": 0,
+      "spectatorEnabledSubmissionCount": 0,
+      "wireLeadMs": 2004.7351960000015,
+      "hostHeadingStableAtVoting": true,
+      "playerHeadingVisible": false,
+      "showQuestionCount": 1,
+      "dialogOpened": true,
+      "readableQuestionTitle": true,
+      "dialogTitleBox": {
+        "x": 16,
+        "y": 289.5,
+        "width": 358,
+        "height": 64
+      },
+      "hostHeadingStableAtReveal": true,
+      "realAnswerAcceptedAndScored": true
+    }
+  ],
+  "hostWire": [
+    {
+      "name": "SHOW_START",
+      "observedAt": 13731.192734
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 19677.496289,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 21656.087254,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 23641.26127,
+      "questionNumber": 1,
+      "answersOnly": true,
+      "votingStartsAt": 1796603898566
+    },
+    {
+      "name": "game:playerAnswer",
+      "observedAt": 25601.711813,
+      "answeredCount": 1
+    },
+    {
+      "name": "SHOW_RESPONSES",
+      "observedAt": 26409.858229,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 30038.228946,
+      "questionNumber": 2
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 31745.016651,
+      "questionNumber": 2,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 33758.946652,
+      "questionNumber": 2,
+      "answersOnly": true,
+      "votingStartsAt": 1796603908682
+    },
+    {
+      "name": "game:playerAnswer",
+      "observedAt": 34515.275869,
+      "answeredCount": 1
+    },
+    {
+      "name": "SHOW_RESPONSES",
+      "observedAt": 34976.304342,
+      "questionNumber": 2,
+      "cooldown": 2
+    }
+  ],
+  "playerWire": [
+    {
+      "name": "SHOW_START",
+      "observedAt": 13626.942898
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 19639.462285,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 21629.337495,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 23638.156737,
+      "questionNumber": 1,
+      "answersOnly": true,
+      "votingStartsAt": 1796603898566
+    },
+    {
+      "name": "WAIT",
+      "observedAt": 25609.256165
+    },
+    {
+      "name": "SHOW_RESULT",
+      "observedAt": 26259.691996
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 29759.932763,
+      "questionNumber": 2
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 31736.665582,
+      "questionNumber": 2,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 33741.400778,
+      "questionNumber": 2,
+      "answersOnly": true,
+      "votingStartsAt": 1796603908682
+    },
+    {
+      "name": "WAIT",
+      "observedAt": 34527.861277
+    },
+    {
+      "name": "SHOW_RESULT",
+      "observedAt": 34895.092062
+    }
+  ],
+  "spectatorWire": [
+    {
+      "name": "SHOW_ROOM",
+      "observedAt": 12977.693021
+    },
+    {
+      "name": "SHOW_START",
+      "observedAt": 13598.263655
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 19630.716668,
+      "questionNumber": 1
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 21618.273049,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 23624.317676,
+      "questionNumber": 1,
+      "answersOnly": true,
+      "votingStartsAt": 1796603898566
+    },
+    {
+      "name": "game:playerAnswer",
+      "observedAt": 25601.640881,
+      "answeredCount": 1
+    },
+    {
+      "name": "SHOW_RESPONSES",
+      "observedAt": 26247.082536,
+      "questionNumber": 1,
+      "cooldown": 2
+    },
+    {
+      "name": "SHOW_PREPARED",
+      "observedAt": 29758.573582,
+      "questionNumber": 2
+    },
+    {
+      "name": "SHOW_QUESTION",
+      "observedAt": 31733.244838,
+      "questionNumber": 2,
+      "cooldown": 2
+    },
+    {
+      "name": "SELECT_ANSWER",
+      "observedAt": 33735.730126,
+      "questionNumber": 2,
+      "answersOnly": true,
+      "votingStartsAt": 1796603908682
+    },
+    {
+      "name": "game:playerAnswer",
+      "observedAt": 34518.1693,
+      "answeredCount": 1
+    },
+    {
+      "name": "SHOW_RESPONSES",
+      "observedAt": 34891.494947,
+      "questionNumber": 2,
+      "cooldown": 2
+    }
+  ],
+  "selectedTheme": "razzia-original",
+  "completedQuestions": 2,
+  "playwrightStatusAtFinally": "passed",
+  "assertionErrorCount": 0,
+  "requiredBehaviorPassed": true
+}

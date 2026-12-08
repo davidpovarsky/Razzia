@@ -1,0 +1,20 @@
+{
+  "id": "conflict-409-quiz-1796607716719",
+  "gameMode": "quiz",
+  "subject": "Conflict 409 Quiz 1796607716719",
+  "questions": [
+    {
+      "type": "single",
+      "question": "Conflict Testing Question",
+      "answers": [
+        "Option 1",
+        "Option 2"
+      ],
+      "solutions": [
+        0
+      ],
+      "cooldown": 5,
+      "time": 20
+    }
+  ]
+}

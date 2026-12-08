@@ -1,0 +1,80 @@
+[
+  {
+    "file": "packages/web/src/features/game/components/join/Reconnect.tsx",
+    "controls": 2,
+    "beforeSha256": "136c50309ba2d2af8fd1f06a4ff050e9af0ebf4b78c32e845bd0885b897de35c",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/game/components/join/Room.tsx",
+    "controls": 1,
+    "beforeSha256": "0861a29403dc91779b463539718126bcbde2a94bdaa027cfa5d3052b7a2efcdb",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/game/components/join/Username.tsx",
+    "controls": 2,
+    "beforeSha256": "69fce7ee1ec1ab80520b6acacaea7b63ace6a64107e0a9c03ed631ec913bfecc",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/quizz/components/QuizzEditorCard.tsx",
+    "controls": 1,
+    "beforeSha256": "defd89a87ebd1ba7d3384acdb74083167c736a88278c4beab10c587df3c5a720",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/quizz/components/studio/editor-editing-mode.tsx",
+    "controls": 1,
+    "beforeSha256": "52c50c0e97bd64d2e53b37bcf5cb1bc9894bd9e90912fc226bbddb54b31a2049",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/quizz/components/studio/simple-studio-editor.tsx",
+    "controls": 10,
+    "beforeSha256": "56e8ad3a6bc70763e60be1ded966baee040ff75d939cfbed2eb7d0f28221fe2d",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/quizz/components/studio/studio-canvas-editor.tsx",
+    "controls": 6,
+    "beforeSha256": "511b3064f9f699302b3b9365db7d14b8b5e5071a0d8d2c1516d87f35c537bf18",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "packages/web/src/features/quizz/components/studio/studio-element-inspector.tsx",
+    "controls": 5,
+    "beforeSha256": "418f0fe892a1413c6a8cd94980879d36f60802e617a488f4aff1fefe962f0c67",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "extensions/src/presentation/family-mixup/FamilyMixupLobby.tsx",
+    "controls": 1,
+    "beforeSha256": "6314c30c0760d75276fa59a20b5cc45016ddf0159e340629967b1bfef88a4f6f",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "extensions/src/site/web/account/AccountGateway.tsx",
+    "controls": 1,
+    "beforeSha256": "d2bc1b8659af60f73634e7c53e2d2b867e089f5793cd2e388e469e4ff16fb56d",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+    "controls": 1,
+    "beforeSha256": "cf52cf9256773bd98b75661e7fd6c7faa1f1429b4180caf579bc4c05cec8e6d6",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "extensions/src/site/web/marketing/WalkthroughVideo.tsx",
+    "controls": 1,
+    "beforeSha256": "38aa1c84eca83078096c6fb7208732d8b529fdfaed2a46614c4e883efdbd9e43",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  },
+  {
+    "file": "extensions/src/site/web/shared/SupportChat.tsx",
+    "controls": 2,
+    "beforeSha256": "5fc0c8b3ba2195c9419acf5a17c5ec3a56af99f0fc498e77305469ae8bda9159",
+    "transformationRetainsEveryOriginalAttributeAndChild": true
+  }
+]

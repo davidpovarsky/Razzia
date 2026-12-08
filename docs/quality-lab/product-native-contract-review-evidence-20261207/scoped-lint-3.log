@@ -1,0 +1,36 @@
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:160:18]
+ 159 |     )
+ 160 |     const card = preview.draft.show.cards[2]
+     :                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 161 | 
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+    ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:67:9]
+ 66 |         }
+ 67 |         const { provenance, ...remainingFields } = asset
+    :         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 68 |         const change = correction.changedFields.find(
+    `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:165:5]
+ 164 |     }
+ 165 |     const questionId = getPreviewIdentityId(
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 166 |       preview.draft.input.identityMap,
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[extensions/src/core/show-themes/family-mixup-privacy-compatibility.test.ts:213:5]
+ 212 |     }
+ 213 |     const current = produced.input.themeBinding
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 214 |     expect(current.theme).toEqual({ id: "family-mixup", version: "1.0.0" })
+     `----
+
+Found 0 warnings and 4 errors.
+Finished in 8.3s on 6 files with 233 rules using 4 threads.

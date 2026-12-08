@@ -1,0 +1,49 @@
+{
+  "sourceBase": "6f66ffd52b215360e89406275257b4cb57f4622b",
+  "results": [
+    {
+      "name": "format-source",
+      "startedAt": "2026-12-06T23:48:32.936879+00:00",
+      "finishedAt": "2026-12-06T23:48:34.109414+00:00",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "packages/socket/src/services/game/round-manager.ts",
+        "packages/socket/src/services/game/audience-delivery.test.ts"
+      ],
+      "logSha256": "01d0093303d2069a40649a06d8511821bc08b2040374a2afd435a10192322e35"
+    },
+    {
+      "name": "after",
+      "startedAt": "2026-12-06T23:48:34.115203+00:00",
+      "finishedAt": "2026-12-06T23:49:24.159547+00:00",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "packages/socket/src/services/game/audience-delivery.test.ts",
+        "packages/socket/src/services/game/player-answer-scope.test.ts",
+        "packages/socket/src/services/game/game.test.ts",
+        "packages/socket/src/handlers/game.test.ts",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=/mnt/development/projects/tadazz-tql-integration-repair-20261207/docs/quality-lab/evidence/answer-cardinality/after.json"
+      ],
+      "logSha256": "7e6412f7ff6366108ad93691177d9c6ac2b07f0dce5375512b931ec7e104af79"
+    },
+    {
+      "name": "typed-lint",
+      "startedAt": "2026-12-06T23:49:24.165741+00:00",
+      "finishedAt": "2026-12-06T23:50:49.122760+00:00",
+      "exitCode": 1,
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint"
+      ],
+      "logSha256": "f1f1f07fbabe7cf2286a1a9250666309e3e69ec11bb6fbcfd491a315e2cb4130"
+    }
+  ]
+}

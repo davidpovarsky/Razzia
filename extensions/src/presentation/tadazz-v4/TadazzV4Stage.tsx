@@ -34,10 +34,12 @@ import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
   resultElapsedMsToReconcile,
+  shouldSettleLockedResultTransition,
 } from "./live-playback"
 import { observeQuestionPresentation } from "../question-lead-in"
 import "./source-layout.css"
 import "./tadazz-v4.css"
+import "./full-card-result.css"
 import celebrationStageCss from "./celebration-stage.css?inline"
 import originalThemeCss from "../original-themes/original-themes.css?inline"
 import familyMixupCss from "../family-mixup/family-mixup.css?inline"
@@ -260,7 +262,19 @@ export const TadazzV4Stage = forwardRef<
     if (resultElapsedMs !== undefined)
       engineRef.current?.syncResults(resultElapsedMs)
     if (livePaused) {
-      engineRef.current?.pause(liveCountdownRemainingMs)
+      if (
+        shouldSettleLockedResultTransition(
+          viewRef.current?.scene,
+          livePlaybackRef.current,
+        )
+      ) {
+        // Let the director enter the already-authorized frozen results scene.
+        // Finishing a result or countdown here would reveal future information.
+        engineRef.current?.finishAll()
+      } else {
+        engineRef.current?.pause(liveCountdownRemainingMs, liveResultElapsedMs)
+      }
+
       wipeEngineRef.current?.pause()
     } else {
       engineRef.current?.resume()
@@ -484,7 +498,10 @@ export const TadazzV4Stage = forwardRef<
     if (playback.settleScene) {
       engine.finishAll()
     } else if (playback.pauseAfterCommit) {
-      engine.pause(playback.countdownRemainingMs)
+      engine.pause(
+        playback.countdownRemainingMs,
+        livePlaybackRef.current?.resultElapsedMs,
+      )
     }
 
     void playing.then((completed) => {

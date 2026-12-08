@@ -3,6 +3,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Multiple active games found; specify gameId or inviteCode"
+      },
+      "extensions": {
+        "fileTooLarge": "The file exceeds the 5 MB limit.",
+        "duplicatePhoneInRoster": "Number already registered."
       }
     },
     "quizz": {
@@ -15,6 +19,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Plusieurs parties actives trouvées ; spécifiez gameId ou inviteCode"
+      },
+      "extensions": {
+        "fileTooLarge": "Le fichier dépasse la limite de 5 Mo.",
+        "duplicatePhoneInRoster": "Ce numéro de téléphone figure déjà dans la liste des participants."
       }
     },
     "quizz": {
@@ -27,6 +35,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Mehrere aktive Spiele gefunden; gameId oder inviteCode angeben"
+      },
+      "extensions": {
+        "fileTooLarge": "Die Datei überschreitet das Limit von 5 MB.",
+        "duplicatePhoneInRoster": "Diese Telefonnummer ist bereits in der Teilnehmerliste."
       }
     },
     "quizz": {
@@ -39,6 +51,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Múltiples partidas activas encontradas; especifique gameId o inviteCode"
+      },
+      "extensions": {
+        "fileTooLarge": "El archivo supera el límite de 5 MB.",
+        "duplicatePhoneInRoster": "Este teléfono ya está en la lista de participantes."
       }
     },
     "quizz": {
@@ -51,6 +67,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Rilevate più partite attive; specifica gameId o inviteCode"
+      },
+      "extensions": {
+        "fileTooLarge": "Il file supera il limite di 5 MB.",
+        "duplicatePhoneInRoster": "Questo telefono è già nell’elenco dei partecipanti."
       }
     },
     "quizz": {
@@ -63,6 +83,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "複数のアクティブなゲームが見つかりました。gameId または inviteCode を指定してください"
+      },
+      "extensions": {
+        "fileTooLarge": "ファイルが上限の5 MBを超えています。",
+        "duplicatePhoneInRoster": "この電話番号は参加者名簿に登録済みです。"
       }
     },
     "quizz": {
@@ -75,6 +99,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Birden fazla aktif oyun bulundu; gameId veya inviteCode belirtin"
+      },
+      "extensions": {
+        "fileTooLarge": "Dosya 5 MB sınırını aşıyor.",
+        "duplicatePhoneInRoster": "Bu telefon numarası zaten katılımcı listesinde."
       }
     },
     "quizz": {
@@ -87,6 +115,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "Tìm thấy nhiều trò chơi đang hoạt động; vui lòng chỉ định gameId hoặc inviteCode"
+      },
+      "extensions": {
+        "fileTooLarge": "Tệp vượt quá giới hạn 5 MB.",
+        "duplicatePhoneInRoster": "Số điện thoại này đã có trong danh sách người tham gia."
       }
     },
     "quizz": {
@@ -99,6 +131,10 @@
     "errors": {
       "game": {
         "ambiguousTargetGame": "נמצאו כמה משחקים פעילים. ציינו gameId או inviteCode"
+      },
+      "extensions": {
+        "fileTooLarge": "הקובץ חורג מהמגבלה של 5 MB.",
+        "duplicatePhoneInRoster": "המספר כבר רשום."
       }
     },
     "quizz": {

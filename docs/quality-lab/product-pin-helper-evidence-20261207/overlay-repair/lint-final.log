@@ -1,0 +1,62 @@
+
+  x eslint(curly): Expected { after 'if' condition.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:801:22]
+ 800 |     expect(count).toBeLessThanOrEqual(1)
+ 801 |     if (count === 1) await drawer.click()
+     :                      ^^^^^^^^^^^^^^^^^^^^
+ 802 |   }
+     `----
+  help: Replace `await drawer.click()` with `{await drawer.click()}`.
+
+  x typescript(array-type): Array type using 'T[]' is forbidden for non-simple types. Use 'Array<T>' instead.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:925:27]
+ 924 |       kind: string
+ 925 |       overlayAnimations?: import("../../../extensions/src/core").CinematicOverlayAnimation[]
+     :                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 926 |     }
+     `----
+  help: Replace `import("../../../extensions/src/core").CinematicOverlayAnimation[]` with `Array<import("../../../extensions/src/core").CinematicOverlayAnimation>`.
+
+  x eslint(prefer-destructuring): Use Array destructuring.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:933:24]
+ 932 |   expect(overlays).toHaveLength(1)
+ 933 |   const savedOverlay = overlays[0]
+     :                        ^^^^^^^^^^^
+ 934 |   const assertSavedPosition = (position: unknown) =>
+     `----
+  help: Use array destructuring rather than direct member access.
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:801:5]
+ 800 |     expect(count).toBeLessThanOrEqual(1)
+ 801 |     if (count === 1) await drawer.click()
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 802 |   }
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:806:5]
+ 805 |     const panel = page.getByTestId(`editor-panel-${id}`)
+ 806 |     if (!(await panel.isVisible())) {
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 807 |       await page.getByTestId(`editor-panel-toggle-${id}`).click()
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:809:5]
+ 808 |     }
+ 809 |     await expect(panel).toBeVisible()
+     :     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 810 |     if (id === "edit") {
+     `----
+
+  x @stylistic(padding-line-between-statements): Expected blank line before this statement.
+     ,-[packages/e2e/tests/ui-fidelity.spec.ts:810:5]
+ 809 |     await expect(panel).toBeVisible()
+ 810 |     if (id === "edit") {
+     :     ^^^^^^^^^^^^^^^^^^^^
+ 811 |       await openSceneAdvancedOptions(
+     `----
+
+Found 0 warnings and 7 errors.
+Finished in 6.1s on 5 files with 233 rules using 4 threads.

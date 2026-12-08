@@ -1,0 +1,284 @@
+{
+  "status": "FAIL",
+  "events": [
+    {
+      "event": 0,
+      "pastCount": 0,
+      "futureCount": 0
+    },
+    {
+      "event": 1,
+      "pastCount": 1,
+      "futureCount": 0,
+      "beforeMode": null,
+      "afterMode": "survey",
+      "sameSemanticContent": false,
+      "differingPaths": [
+        "/values/questions/0/playMode"
+      ],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ]
+    },
+    {
+      "event": 2,
+      "pastCount": 2,
+      "futureCount": 0,
+      "beforeMode": "survey",
+      "afterMode": "survey",
+      "sameSemanticContent": true,
+      "differingPaths": [],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "audio",
+        "teams",
+        "roster",
+        "perQuestion"
+      ]
+    },
+    {
+      "event": 3,
+      "pastCount": 3,
+      "futureCount": 0,
+      "beforeMode": "survey",
+      "afterMode": "quiz",
+      "sameSemanticContent": false,
+      "differingPaths": [
+        "/values/questions/0/playMode"
+      ],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "audio",
+        "teams",
+        "roster",
+        "perQuestion"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "audio",
+        "teams",
+        "roster",
+        "perQuestion"
+      ]
+    },
+    {
+      "event": 4,
+      "pastCount": 4,
+      "futureCount": 0,
+      "beforeMode": "quiz",
+      "afterMode": "survey",
+      "sameSemanticContent": false,
+      "differingPaths": [
+        "/values/questions/0/playMode"
+      ],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "audio",
+        "teams",
+        "roster",
+        "perQuestion"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "audio",
+        "teams",
+        "roster",
+        "perQuestion"
+      ]
+    },
+    {
+      "event": 5,
+      "pastCount": 0,
+      "futureCount": 0
+    },
+    {
+      "event": 6,
+      "pastCount": 1,
+      "futureCount": 0,
+      "beforeMode": "survey",
+      "afterMode": "quiz",
+      "sameSemanticContent": false,
+      "differingPaths": [
+        "/values/questions/0/playMode"
+      ],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ]
+    },
+    {
+      "event": 7,
+      "pastCount": 2,
+      "futureCount": 0,
+      "beforeMode": "quiz",
+      "afterMode": "quiz",
+      "sameSemanticContent": true,
+      "differingPaths": [],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "audio",
+        "teams",
+        "roster",
+        "perQuestion"
+      ]
+    },
+    {
+      "event": 8,
+      "pastCount": 1,
+      "futureCount": 1,
+      "beforeMode": "survey",
+      "afterMode": "quiz",
+      "sameSemanticContent": false,
+      "differingPaths": [
+        "/values/questions/0/playMode"
+      ],
+      "beforeExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ],
+      "afterExtrasKeys": [
+        "schemaVersion",
+        "revision",
+        "quizId",
+        "baseDigest",
+        "questionIds",
+        "timeline",
+        "scenes",
+        "defaults",
+        "teams",
+        "audio",
+        "perQuestion",
+        "roster"
+      ]
+    }
+  ]
+}

@@ -91,16 +91,24 @@ export function soundRecordingName(
   catalog: readonly { url: string; name: string }[] = [],
 ): string {
   const item = catalog.find((entry) => entry.url === url)
-  if (item) return item.name
+
+  if (item) {
+    return item.name
+  }
+
   const filename = url.split(/[?#]/u)[0].split("/").at(-1) || url
   let decoded = filename
+
   try {
     decoded = decodeURIComponent(filename)
   } catch {
     /* retain the literal file name */
   }
-  if (!url.startsWith("/sounds/") && !url.startsWith("/tadazz-show/"))
+
+  if (!url.startsWith("/sounds/") && !url.startsWith("/tadazz-show/")) {
     return decoded
+  }
+
   return decoded
     .replace(/\.(?:mp3|wav|ogg|m4a|aac|flac)$/iu, "")
     .replace(/^(?:tadazz|tzila)-/u, "")
@@ -127,9 +135,15 @@ export function inheritedCardMusic(
     ? applyThemeAudioDefaults(theme, audio)
     : resolvePlatformAudioDefaults(audio)
   const track = resolved.soundtrack?.[slot]
-  if (track?.mode === "mute") return { volume: 0, loop: false }
-  if (track?.mode === "media" && track.url)
+
+  if (track?.mode === "mute") {
+    return { volume: 0, loop: false }
+  }
+
+  if (track?.mode === "media" && track.url) {
     return { url: track.url, volume: track.volume, loop: track.loop }
+  }
+
   const cueIds: Partial<Record<SoundtrackSlotId, CueId>> = {
     openingIntro: "start",
     question: "showQuestion",
@@ -141,6 +155,7 @@ export function inheritedCardMusic(
   }
   const cueId = cueIds[slot]
   const cue = cueId ? resolved.cues[cueId] : undefined
+
   return {
     url: cue?.enabled ? cue.url : undefined,
     volume: cue?.enabled ? cue.volume : 0,
@@ -153,7 +168,7 @@ export function cardEffectGroups(
   kind: "quiz" | "survey" | "scene",
   scene?: SceneConfig,
 ): { key: string; ids: SoundEffectId[] }[] {
-  if (kind !== "scene")
+  if (kind !== "scene") {
     return [
       { key: "question", ids: ["story-begin", "story-live-hold"] },
       {
@@ -177,8 +192,11 @@ export function cardEffectGroups(
             : ["survey-reveal", "personal-correct", "personal-incorrect"],
       },
     ]
+  }
+
   const preset = scene && "preset" in scene ? scene.preset : undefined
   const group = (ids: SoundEffectId[]) => [{ key: "effects", ids }]
+
   switch (scene?.kind) {
     case "opening":
       return group([
@@ -187,6 +205,7 @@ export function cardEffectGroups(
         "opening-portal",
         "opening-logo",
       ])
+
     case "closing":
       return group([
         "finale-impact",
@@ -195,12 +214,16 @@ export function cardEffectGroups(
         "podium2",
         "podium3",
       ])
+
     case "leaderboard":
       return group(["story-progress-update", "podium1", "podium2", "podium3"])
+
     case "interimResults":
       return group(["survey-reveal", "top-pick-reveal"])
+
     case "answerRecap":
       return group(["survey-reveal", "top-pick-reveal", "story-assembled"])
+
     case "countdown":
       return group([
         "timer-start",
@@ -209,33 +232,57 @@ export function cardEffectGroups(
         "timer-final",
         "countdown-ended",
       ])
+
     case "transition":
       return group(["wipe-covered", "round-launch"])
+
     case "media":
       return group(["story-begin", "story-live-hold"])
+
     case "animation":
-      if (preset === "company-opening")
+      if (preset === "company-opening") {
         return group(["company-ident", "tadazz-welcome"])
-      if (preset === "grand-opening")
+      }
+
+      if (preset === "grand-opening") {
         return group(["opening-portal", "opening-logo"])
-      if (preset === "representative-directory")
+      }
+
+      if (preset === "representative-directory") {
         return group(["directory-loaded"])
-      if (preset === "phone-instructions") return group(["phone-ready"])
-      if (preset === "connection-readiness") return group(["readiness-grid"])
-      if (preset?.includes("story") || preset?.includes("recap"))
+      }
+
+      if (preset === "phone-instructions") {
+        return group(["phone-ready"])
+      }
+
+      if (preset === "connection-readiness") {
+        return group(["readiness-grid"])
+      }
+
+      if (preset?.includes("story") || preset?.includes("recap")) {
         return group([
           "story-begin",
           "story-progress-update",
           "story-assembled",
           "story-live-hold",
         ])
-      if (preset?.includes("finale"))
+      }
+
+      if (preset?.includes("finale")) {
         return group(["finale-impact", "curtains-closed"])
-      if (preset?.includes("leaderboard") || preset?.includes("tie"))
+      }
+
+      if (preset?.includes("leaderboard") || preset?.includes("tie")) {
         return group(["podium1", "podium2", "podium3"])
-      if (["top-pick", "most-chosen", "spotlight"].includes(preset ?? ""))
+      }
+
+      if (["top-pick", "most-chosen", "spotlight"].includes(preset ?? "")) {
         return group(["top-pick-reveal", "survey-reveal"])
+      }
+
       return group(["wipe-covered", "round-launch"])
+
     default:
       return []
   }

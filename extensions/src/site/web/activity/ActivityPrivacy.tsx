@@ -17,15 +17,21 @@ import styles from "./activity-privacy.css?inline"
 
 const EDITOR_IDLE_MS = 15 * 60_000
 
-export function ActivityPrivacyPreference() {
+export function ActivityPrivacyPreference({
+  className = "side-account",
+}: { className?: string } = {}) {
   const controller = browserActivity()
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
   const { t } = useActivityText()
-  if (!state.enabled && state.consent !== "granted") return null
+
+  if (!state.enabled && state.consent !== "granted") {
+    return null
+  }
+
   return (
     <Button
       variant="ghost"
-      className="side-account"
+      className={className}
       onClick={() => window.dispatchEvent(new Event("tadazz:privacy-open"))}
       aria-label={`${t("privacy")}: ${t(state.consent === "granted" ? "consentGranted" : "consentDenied")}`}
     >
@@ -58,26 +64,36 @@ export function ActivityPrivacy() {
   useEffect(() => {
     const show = () => setOpen(true)
     window.addEventListener("tadazz:privacy-open", show)
+
     return () => window.removeEventListener("tadazz:privacy-open", show)
   }, [])
   useEffect(() => {
     const storage = (event: StorageEvent) => {
-      if (event.key !== ACTIVITY_PREFERENCE_KEY) return
+      if (event.key !== ACTIVITY_PREFERENCE_KEY) {
+        return
+      }
+
       void controller.choose(
         event.newValue === "granted" ? "granted" : "denied",
         false,
       )
     }
     window.addEventListener("storage", storage)
+
     return () => window.removeEventListener("storage", storage)
   }, [controller])
   useEffect(() => {
     if (state.consent !== "granted" || !state.enabled) {
       lastPage.current = null
+
       return
     }
     // Route changes within an editor do not expose the document identifier.
-    if (lastPage.current === pathname) return
+
+    if (lastPage.current === pathname) {
+      return
+    }
+
     lastPage.current = pathname
     const metadata = activityPageMetadata(
       page,
@@ -86,12 +102,18 @@ export function ActivityPrivacy() {
       controller.campaigns(),
     )
     observeActivity("page.viewed", metadata)
-    if (page === "client_access")
+
+    if (page === "client_access") {
       observeActivity("client.link.opened", metadata)
+    }
+
     void controller.flush()
   }, [controller, page, pathname, state.consent, state.enabled])
   useEffect(() => {
-    if (state.consent !== "granted" || !state.enabled) return
+    if (state.consent !== "granted" || !state.enabled) {
+      return
+    }
+
     let errors = 0,
       windowAt = Date.now()
     const error = (event: Event) => {
@@ -99,21 +121,30 @@ export function ActivityPrivacy() {
         errors = 0
         windowAt = Date.now()
       }
-      if (errors++ >= 5) return
+
+      if (errors++ >= 5) {
+        return
+      }
+
       observeActivity("error.client", browserErrorMetadata(page, event))
     }
     const visibility = () => {
-      if (document.visibilityState === "hidden") void controller.flush()
+      if (document.visibilityState === "hidden") {
+        void controller.flush()
+      }
     }
     const checkout = (event: Event) => {
       const provider = (event as CustomEvent<{ provider?: unknown }>).detail
         ?.provider
+
       if (
         provider !== "stripe" &&
         provider !== "creem" &&
         provider !== "paddle"
-      )
+      ) {
         return
+      }
+
       observeActivity("checkout.opened", { provider, pageKey: "checkout" })
       void controller.flush()
     }
@@ -121,6 +152,7 @@ export function ActivityPrivacy() {
     window.addEventListener("unhandledrejection", error)
     window.addEventListener("tadazz:checkout-opened", checkout)
     document.addEventListener("visibilitychange", visibility)
+
     return () => {
       window.removeEventListener("error", error)
       window.removeEventListener("unhandledrejection", error)
@@ -129,14 +161,17 @@ export function ActivityPrivacy() {
     }
   }, [controller, page, state.consent, state.enabled])
   useEffect(() => {
-    if (page !== "editor" || state.consent !== "granted" || !state.enabled)
+    if (page !== "editor" || state.consent !== "granted" || !state.enabled) {
       return
+    }
+
     let started = Date.now(),
       lastInteraction = started,
       progress = false,
       reported = false
     const interaction = () => {
       lastInteraction = Date.now()
+
       if (reported) {
         started = lastInteraction
         reported = false
@@ -164,6 +199,7 @@ export function ActivityPrivacy() {
         reported = true
       }
     }, 30_000)
+
     return () => {
       window.clearInterval(timer)
       window.removeEventListener("pointerdown", interaction)
@@ -172,14 +208,27 @@ export function ActivityPrivacy() {
     }
   }, [page, state.consent, state.enabled])
 
-  if (liveStage || (!state.enabled && state.consent !== "granted")) return null
-  const expanded = open || state.consent === null
-  if (!expanded && (pathname.startsWith("/studio") || page === "editor"))
+  if (liveStage || (!state.enabled && state.consent !== "granted")) {
     return null
+  }
+
+  const expanded = open || state.consent === null
+
+  const hasInlinePreference =
+    pathname === "/" || pathname === "/site" || pathname === "/site/"
+
+  if (
+    !expanded &&
+    (hasInlinePreference || pathname.startsWith("/studio") || page === "editor")
+  ) {
+    return null
+  }
+
   const choose = (value: "granted" | "denied") => {
     void controller.choose(value)
     setOpen(false)
   }
+
   return (
     <PlatformScope
       context="platform.studio"
@@ -243,7 +292,7 @@ export function ActivityPrivacy() {
       ) : (
         <Button
           className="activity-privacy-trigger"
-          variant="ghost"
+          variant="secondary"
           onClick={() => setOpen(true)}
           aria-label={`${t("privacy")}: ${t(state.consent === "granted" ? "consentGranted" : "consentDenied")}`}
         >

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE",
+  "base": "77748b3106453c94725309b99dce9981fc8df635",
+  "sourceCommit": "06f280c89ad6682c3155f0ffd8d9ebc603c22792",
+  "files": [
+    {
+      "path": "extensions/src/server/game/audience.ts",
+      "beforeSha256": "1f6cb65fd06e9279916f1bfd9a27306af92ed90292f097086c29d228e0e54faa",
+      "afterSha256": "8e8a8f8b1d356c4c9285c77b1ac94906da53ca353ff921abfc58806d90a043ab",
+      "afterBytes": 7462,
+      "gitBlob": "71a75cf8135ea732574e7216ae9e14252ea7b27f"
+    },
+    {
+      "path": "packages/socket/src/handlers/game.ts",
+      "beforeSha256": "bb4462434cd4b08d4b497d444393ca776c5bf2c760b9d1cc292dba3c0a40ebf0",
+      "afterSha256": "3741853b37659a4a38703067ebd64298b884d6ac0bb1805c7ad9814365a04727",
+      "afterBytes": 5011,
+      "gitBlob": "ef88111b0654532b66ba094a623e25a8661e1f68"
+    },
+    {
+      "path": "packages/socket/src/services/game/index.ts",
+      "beforeSha256": "03e7ae377bee27d5ff3e725d8ed7f7cb7405981656ccf9bda06a5e577a7f76d0",
+      "afterSha256": "a193c2f21ff2910ddd1d38ac493e0ebd2d3e8586b27789021257aa416a109588",
+      "afterBytes": 50927,
+      "gitBlob": "638fa85a74c55b2d9b33a2fe6653cd08037cbc9f"
+    },
+    {
+      "path": "packages/socket/src/services/game/disconnect-public-presence.test.ts",
+      "beforeSha256": null,
+      "afterSha256": "39a0a78aadf5e7fcc2dc9e1343f129a45f26d93d9ae4b0c67895344e3a9cd18a",
+      "afterBytes": 24389,
+      "gitBlob": "06fc6f1625da30d341dc62c3be4d4f12a240d673"
+    }
+  ],
+  "nativeQualifiedFirstTestSha256": "085952a3d9731177e8bf2bcb303adf76a51e5be78f54da19a8686a22c7bdb3a5",
+  "formattedIntermediateTestSha256": "0e06c2ace1b7af4f5599f9923458b7c3ab48a3627da37a8d864b21cf7fcdbd4d",
+  "finalTestSha256": "39a0a78aadf5e7fcc2dc9e1343f129a45f26d93d9ae4b0c67895344e3a9cd18a",
+  "nativeQualifiedFirstGameSha256": "8262bc1a0efa5f9f5acd1cee297b5371192781e5e28b9cea5bd0f4355528003f",
+  "originalSuiteBodySha256": "fea1ed5232d1c62a9bcaa683446d871180eb20083f47ad1fad4d605bc6c6e1ed",
+  "finalDelta": "Game three blank lines; test parameter/function names, original method descriptor capture with same dynamic receiver, destructuring and erased packet annotation. Entire original describe body/assertions/bounds unchanged; one final principal validates the shared observer.",
+  "subsequentOriginalLoadBinding": {
+    "actualOwnCandidate": "5b997cc363d02a80bd9846e83abe20a386bf007a",
+    "equivalentRootRuntime": "284e98dd75389a74d68c19285d658a7009589eb0",
+    "wholeTreeEqualityClaim": false,
+    "sourcePostimagesUnchanged": true,
+    "runtimeEquivalenceSha256": "629d255416c77760b7c465cb2eb27929f36fa60867bd7a0fab8e2433945ecfbf",
+    "originalDriverWorkingTreeDirty": true,
+    "sourceHashCheckScope": "1,418 present tracked files and116 dependency links matched before/after within declared sparse alternate index; no full checkout/hosted CI clean claim.",
+    "measurementResult": "FAIL_STRICT_SHUTDOWN_SIGKILL",
+    "measurementSealSha256": "46b446d69643d5b17e37e45fd58e08f5d21978db52718c220f58b10fd4bdc99d"
+  }
+}

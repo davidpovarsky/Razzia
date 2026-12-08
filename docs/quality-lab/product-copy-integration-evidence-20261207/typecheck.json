@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T22:44:01.075212+00:00",
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--project",
+    "tsconfig.json"
+  ],
+  "base": "25e6295757e8e077e7eb4a57f899742d35e6dd55",
+  "exitCode": 0,
+  "seconds": 22.907
+}

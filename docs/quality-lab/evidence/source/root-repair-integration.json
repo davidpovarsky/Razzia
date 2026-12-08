@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-07T00:00:17.918397+00:00",
+  "from": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "to": "8d4226ad8ad9ab6c7409e4468179beb06e45a0cc",
+  "method": "fast-forward after exact byte verification of owned untracked evidence already committed in target",
+  "restoredEvidenceCount": 20,
+  "allReadbackHashesMatch": true,
+  "historicalHarnessRestoration": {
+    "reason": "Old source-parity test wrote its default dated historical path during full4ea extension suite. Test default is corrected in b771; preserve generated artifact separately and restore exact original Git blob.",
+    "source": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+    "originalPath": "docs/extensions/qa-evidence/tadazz-next-source-parity-20261106/native_scenes_harness.html",
+    "originalSha256": "4d2db472620c740377d1d8362c135191effecd8c48ee8dc72ad122ce07569486",
+    "generatedCopy": "docs/quality-lab/evidence/integrated-20261207/root-suite-generated-harness.html",
+    "generatedSha256": "452cf1deedf1da9e3af52a4a65452bdc7ea473a2dca2e093050a5268b2793284"
+  }
+}

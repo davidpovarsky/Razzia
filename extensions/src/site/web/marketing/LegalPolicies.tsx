@@ -1,4 +1,5 @@
 import { SiteLink } from "../shared/SiteLink"
+import { useSiteText } from "../../locales"
 import {
   legalPolicyKinds,
   type LegalPolicyBundle,
@@ -10,10 +11,14 @@ import { ConnectedServicesPrivacy } from "./ConnectedServices"
 export function LegalPolicyLinks({
   policies,
   current,
+  localized = false,
 }: {
   policies: LegalPolicyBundle | null
   current?: LegalPolicyKind
+  localized?: boolean
 }) {
+  const t = useSiteText()
+
   if (!policies) {
     return null
   }
@@ -21,9 +26,9 @@ export function LegalPolicyLinks({
   return (
     <nav
       className="footer-links site-policy-links"
-      aria-label="Policies"
-      lang="en"
-      dir="ltr"
+      aria-label={localized ? t("Policies") : "Policies"}
+      lang={localized ? undefined : "en"}
+      dir={localized ? undefined : "ltr"}
     >
       {legalPolicyKinds.map((kind) => (
         <SiteLink
@@ -31,7 +36,9 @@ export function LegalPolicyLinks({
           href={`/?view=${kind}`}
           aria-current={current === kind ? "page" : undefined}
         >
-          {policies.documents[kind].title}
+          {localized
+            ? t(policies.documents[kind].title)
+            : policies.documents[kind].title}
         </SiteLink>
       ))}
     </nav>

@@ -1,0 +1,16 @@
+{
+  "ciCommit": "895902e654256ad8a723c7cbc0dc6af253113a12",
+  "localCommit": "4eaad2d5d5b88019cec7c6c54aa02abfcddecae8",
+  "differences": [
+    {
+      "file": "src/presentation/tadazz-show/motion-spec.test.ts",
+      "ciAt895": 40,
+      "localAt4ea": 0
+    },
+    {
+      "file": "src/site/tests/product-catalogue-locale-resolution.test.ts",
+      "ciAt895": null,
+      "localAt4ea": 10
+    }
+  ]
+}

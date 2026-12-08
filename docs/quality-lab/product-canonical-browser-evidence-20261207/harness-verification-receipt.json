@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "label": "harness-format-verified",
+      "command": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "extensions/qa/product-canonical-controls.mjs",
+        "extensions/qa/product-readiness-diagnostic.mjs"
+      ],
+      "code": 0,
+      "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+      "stderr": ""
+    },
+    {
+      "label": "harness-lint-verified",
+      "command": [
+        "node",
+        "node_modules/oxlint/bin/oxlint",
+        "--type-aware",
+        "extensions/qa/product-canonical-controls.mjs",
+        "extensions/qa/product-readiness-diagnostic.mjs"
+      ],
+      "code": 0,
+      "stdout": "Found 0 warnings and 0 errors.\nFinished in 957ms on 2 files with 233 rules using 4 threads.\n",
+      "stderr": ""
+    },
+    {
+      "label": "controls-syntax",
+      "command": [
+        "node",
+        "--check",
+        "extensions/qa/product-canonical-controls.mjs"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "readiness-syntax",
+      "command": [
+        "node",
+        "--check",
+        "extensions/qa/product-readiness-diagnostic.mjs"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "source-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "extensions/qa/product-canonical-controls.mjs",
+        "extensions/qa/product-readiness-diagnostic.mjs"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sourceSha256": {
+    "extensions/qa/product-canonical-controls.mjs": "f538ad7404d37d38533db9368381ec8ebf020f73c0fa2b094a520b62fbe90dc7",
+    "extensions/qa/product-readiness-diagnostic.mjs": "0eca0bab8ad53e72eb7b04379be85358fddd2fa3f0ceff2ea95c593f75e6f5ee"
+  }
+}

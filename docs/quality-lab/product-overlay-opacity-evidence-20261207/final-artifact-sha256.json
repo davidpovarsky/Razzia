@@ -1,0 +1,22 @@
+{
+  "caseSourceCommit": "bd8b3867f081068ed699036e653825db0665d270",
+  "runtimeBuildCommit": "8f722d506229a0f3cc774ea119f0439de54dd135",
+  "privateRawRoot": "/mnt/development/qa-evidence/tadazz-product-20261207/overlay-opacity-final",
+  "files": [
+    {
+      "path": ".last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-chromium/native-overlay-controls.png",
+      "bytes": 207033,
+      "sha256": "767064b85c8b59ed4e772c82ccacfc4df20b40a101cddecd1ec7fa798c0c036d"
+    },
+    {
+      "path": "ui-fidelity-native-overlay-1c84e-tion-style-edits-and-saving-webkit-ipad/native-overlay-controls.png",
+      "bytes": 158660,
+      "sha256": "f850cc25af5b927d2294a26a30500d8ec0711fe1ccf22bc8eeaa3e751ff7ac62"
+    }
+  ]
+}

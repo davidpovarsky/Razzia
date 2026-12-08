@@ -1,0 +1,61 @@
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "../packages/web/vite.config" without a file extension (extensions/site.vite.config.ts:14:23). Add the file extension
+[WebServer]   - import "./vite/private-media" without a file extension (packages/web/vite.config.ts:14:8). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/quality-lab-golden.spec.ts:49:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery (23.5s)
+
+
+  1) [chromium] › tests/quality-lab-golden.spec.ts:49:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/manager\/config$/u
+    Received string:  "http://127.0.0.1:39511/studio/games"
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 20000ms
+        - waiting for navigation to finish...
+        - navigated to "http://127.0.0.1:39511/studio/games"
+        - locator resolved to <html lang="en">…</html>
+        41 × unexpected value "http://127.0.0.1:39511/studio/games"
+           - locator resolved to <html lang="en" dir="ltr">…</html>
+        - unexpected value "http://127.0.0.1:39511/studio/games"
+
+
+       at ../utils/manager.ts:27
+
+      25 |     await passwordInput.fill(MANAGER_PASSWORD)
+      26 |     await page.getByRole("button", { name: t("common:submit") }).click()
+    > 27 |     await expect(page).toHaveURL(/\/manager\/config$/u)
+         |                        ^
+      28 |   }
+      29 | }
+      30 |
+        at loginManager (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:27:24)
+        at createGame (/mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/utils/manager.ts:55:3)
+        at /mnt/development/projects/tadazz-tql-root-20261207/packages/e2e/tests/quality-lab-golden.spec.ts:106:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../docs/quality-lab/evidence/golden/attempt-3-artifacts/quality-lab-golden-TQL-07--0663e-reement-and-reload-recovery-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/quality-lab-golden.spec.ts:49:1 › TQL-07 independent all-type score oracle, host/display agreement and reload recovery 

@@ -52,6 +52,7 @@ function fixture() {
     email: "route@example.invalid",
     emailAuthoritative: true,
   }))
+
   return { app: createSocialAuthRoutes({ exchange }), exchange }
 }
 async function begin(
@@ -65,6 +66,7 @@ async function begin(
   })
   expect(response.status).toBe(200)
   const { url } = (await response.json()) as { url: string }
+
   return { response, url: new URL(url), cookie: cookies(response).join("; ") }
 }
 

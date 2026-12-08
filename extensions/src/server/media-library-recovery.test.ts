@@ -249,12 +249,14 @@ describe("media-delete deterministic restart snapshots", () => {
       expect(failedFence).toBe(true)
 
       failedFence = false
+
       if (status === "staged") {
         const directory = fs.statSync(path.dirname(mediaPath()), {
           bigint: true,
         })
         fence.mockImplementation((fd) => {
           const opened = fs.fstatSync(fd, { bigint: true })
+
           if (
             fs.existsSync(mediaPath()) &&
             opened.dev === directory.dev &&
@@ -296,6 +298,7 @@ describe("media-delete deterministic restart snapshots", () => {
         journals: [],
         quarantine: [],
       })
+
       if (status === "staged") {
         expect(transactionState()).toEqual(before)
       } else {
@@ -980,6 +983,7 @@ describe("media-delete deterministic restart snapshots", () => {
       renameSpy.mockRestore()
       copySpy.mockRestore()
       chmod.mockRestore()
+
       if (fault === "binary" && process.platform === "linux") {
         // Corruption of the private restore copy must never reach the media path.
         expect(fs.existsSync(mediaPath())).toBe(false)

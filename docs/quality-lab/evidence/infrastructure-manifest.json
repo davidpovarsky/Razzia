@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06T22:19:37.200210+00:00",
+  "baseCommit": "d062464226c000fcd6b114ed22d8ea0014643f0d",
+  "environment": "isolated GCP worktree and temporary fixtures",
+  "productionAcceptance": false,
+  "artifacts": [
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/health-mutation/mutation-output.log",
+      "sha256": "c883522d96aad540324c6a2b6c5ad8e4c8fae67453642505e6abb465149e36cf",
+      "bytes": 162
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/health-mutation/mutation-receipt.json",
+      "sha256": "4c6ffcf1ef5ef40a5ec519e69ca5402b041e4aa288b9644b021d9f52616a1bf8",
+      "bytes": 773
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/health-mutation/vitest-mutation.json",
+      "sha256": "1c1f171f5a13cdba2a3e175771ac6381fd4879a55bb6f802badce10c722b3693",
+      "bytes": 7103
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/monitoring-after.log",
+      "sha256": "45860106a63d7949e8869e027fd265f2d6dd5ae653fb6254b1de43c434021ab2",
+      "bytes": 1633
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/monitoring-before.log",
+      "sha256": "0578026673d979bea474e93f676b47461b57c049e9e79ca45d03c154d9004bff",
+      "bytes": 4303
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/monitoring-mutation.log",
+      "sha256": "8103bdfd47800e89911e5542f0752b2c90266c82275a81cfd186b7ae6a2b3972",
+      "bytes": 713
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/quality-gate-tests.log",
+      "sha256": "a799f495f4d6fd2357b36246aa163384c5453b3b905209fa128d7c5c2149c76b",
+      "bytes": 5731
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/release-recovery-protections.log",
+      "sha256": "6fee2a4fec24a6ac3d530f8bc07d2a91558b3ffb0bd043cb5e30e4bd34c83f33",
+      "bytes": 28736
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/root-permission-fixtures.json",
+      "sha256": "c221a1a9794a4965d44f0e11b8d556c23bfc71393e0f9ef25d60888124ac16ff",
+      "bytes": 780
+    },
+    {
+      "path": "docs/quality-lab/evidence/infrastructure/security-contract-shard.log",
+      "sha256": "705392e127ec3d01118af39a07d54a962d5c724131c454fdef81df92b7934642",
+      "bytes": 11111
+    }
+  ]
+}

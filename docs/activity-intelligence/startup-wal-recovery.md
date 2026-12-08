@@ -14,14 +14,14 @@ database replacement or restore. The release verified 138 application routes,
 preserved the phone services, Caddy configuration and runtime secrets, and
 resumed admission after cleanup of its owned gate.
 
-| Bound artifact | Verified identity |
-| --- | --- |
-| Corrective application | `95c5b524575d3925d4a0f0df83637e3729a64c58` |
-| Published operator chain | `796758bbdb35ca2122e8eb125be7e1ef64bbaab1` |
-| Production image | `sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712` |
-| Production container | `3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920` |
-| Recovery helper SHA-256 | `db11c331b72e06b07f3358fd684868f9b273a73f46b464249c1cc8ca1abfb210` |
-| Upgrade operator SHA-256 | `67e3529a2b315b7ddada1327750ce125cff8f1145defeb43e930583fc1f2bbd2` |
+| Bound artifact           | Verified identity                                                         |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Corrective application   | `95c5b524575d3925d4a0f0df83637e3729a64c58`                                |
+| Published operator chain | `796758bbdb35ca2122e8eb125be7e1ef64bbaab1`                                |
+| Production image         | `sha256:603421dc9f7c288b95334c3b239cb4e79870f451848902fc97a6b821bb911712` |
+| Production container     | `3c283bc987c35ee9ab64d0a26291238fd7440e376a65e845d78a242afacfd920`        |
+| Recovery helper SHA-256  | `db11c331b72e06b07f3358fd684868f9b273a73f46b464249c1cc8ca1abfb210`        |
+| Upgrade operator SHA-256 | `67e3529a2b315b7ddada1327750ce125cff8f1145defeb43e930583fc1f2bbd2`        |
 
 The actual production browser acceptance passed all six groups at 08:10:54 UTC;
 the subsequent production API/privacy acceptance passed all five checks at

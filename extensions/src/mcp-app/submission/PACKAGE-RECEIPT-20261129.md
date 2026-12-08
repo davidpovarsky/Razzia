@@ -30,8 +30,8 @@ Prepared on the Windows host under:
 
 C:\Users\DAVID\Code\tadazz-public-submission-draft-20261129\prepared-0.2.0
 
-| Archive | Bytes | SHA-256 |
-| --- | --- | --- |
+| Archive                            | Bytes  | SHA-256                                                          |
+| ---------------------------------- | ------ | ---------------------------------------------------------------- |
 | tadazz-openai-0.2.0-pre-review.zip | 878250 | 200616997c8253ddcbdb94f9209a314ab473561ba8fdf4a4549570e6ff96fd63 |
 | tadazz-claude-0.2.0-pre-review.zip | 873920 | be3e0cf20b45e5819c0c032b25ac4aaf07474f7d0666ddfb40e7c112e16194de |
 
