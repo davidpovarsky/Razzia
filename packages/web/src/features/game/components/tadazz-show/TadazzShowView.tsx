@@ -689,6 +689,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const votingSeconds = scene.kind === "voting" ? scene.seconds : 0
   const votingQuestion =
     useV4 && scene.kind === "voting" ? scene.question : undefined
+  // A measured zero offset still resolves a previously unknown clock.
   useEffect(() => {
     if (votingEndsAt === undefined && !votingQuestion) {
       return
@@ -708,7 +709,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       // question even while paused, without starting another scene or clock.
       void handle.openVoting(votingSeconds, votingEndsAt, votingQuestion)
     }
-  }, [votingEndsAt, votingSeconds, votingQuestion])
+  }, [votingEndsAt, votingSeconds, votingQuestion, sampledServerClockOffset])
 
   const readingQuestion =
     useV4 && scene.kind === "question" ? scene.question : undefined
@@ -1813,6 +1814,21 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                       transportKey: socket.id,
                       paused: isPaused,
                       countdownRemainingMs: pausedCountdownRemainingMs,
+                      countdownClockPending:
+                        sampledServerClockOffset === undefined,
+                      countdownSeedRemainingMs:
+                        scene.kind === "voting" &&
+                        scene.remainingSeconds !== null
+                          ? scene.remainingSeconds * 1000
+                          : undefined,
+                      countdownSeedOpeningKnown:
+                        scene.kind === "voting" &&
+                        scene.remainingSeconds !== null &&
+                        scene.remainingSeconds === scene.seconds &&
+                        extensionState?.phase === "question" &&
+                        scene.votingStartsAt !== undefined &&
+                        scene.votingStartsAt ===
+                          extensionState.startedAt - serverClockOffset,
                       resultElapsedMs: resultPlaybackElapsed(
                         extensionState,
                         sampledServerClockOffset,
