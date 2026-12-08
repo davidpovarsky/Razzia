@@ -606,6 +606,36 @@ class SourceControls(unittest.TestCase):
     def test_verifier_entrypoint_preserves_committed_source_without_external_bytecode_flag(self):
         self.assert_read_only_helper_entrypoint("quality_school_native_ci.py")
 
+    def test_routing_entrypoint_preserves_committed_source_without_external_bytecode_flag(self):
+        source = Path(producer.__file__).resolve().parent
+        for name in ("ci-e2e-routing.py", "quality_lab.py"):
+            (self.repo / "scripts/qa" / name).write_bytes((source / name).read_bytes())
+        self.git("add", ".")
+        self.git("-c", "user.name=Synthetic Control", "-c", "user.email=control@example.invalid",
+                 "commit", "-qm", "real routing entrypoint")
+        self.head = self.git("rev-parse", "HEAD").decode().strip()
+        result = self.run_real_helper_command("scripts/qa/ci-e2e-routing.py", "--help")
+        self.assertIn("usage:", result.stdout)
+        untracked = [name for name in self.git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0") if name]
+        self.assertEqual(untracked, [], "Read-only routing helper created untracked source inputs")
+        rows = check.committed_sources(self.repo, self.head, required=("package.json",))
+        self.assertEqual(len(rows), 5)
+
+    def test_source_shadow_rejection_records_bounded_actual_paths(self):
+        names = ["extensions/src/shadow\nfile.js"] + [f"extensions/src/shadow-{index:02d}.js" for index in range(10)]
+        for name in names:
+            (self.repo / name).write_text("// untracked source\n")
+        with self.assertRaises(ValueError) as caught:
+            check.committed_sources(self.repo, self.head, required=("package.json",))
+        message = str(caught.exception)
+        prefix = "Untracked source shadow: "
+        self.assertTrue(message.startswith(prefix), message)
+        details = json.loads(message[len(prefix):])
+        self.assertEqual(details["count"], len(names))
+        self.assertEqual(details["firstPaths"], sorted(names)[:10])
+        self.assertEqual(len(details["firstPaths"]), 10)
+        self.assertNotIn("\n", message)
+
     def test_real_generated_bytecode_remains_an_untracked_source_shadow(self):
         self.run_real_helper_command("-m", "py_compile", "scripts/qa/entry.py")
         self.assertTrue(list((self.repo / "scripts/qa/__pycache__").glob("entry.*.pyc")))

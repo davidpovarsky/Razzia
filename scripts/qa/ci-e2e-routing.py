@@ -9,7 +9,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.parse import urlparse
+
+# Discovery and result checks must not create untracked first-party inputs.
+sys.dont_write_bytecode = True
 
 from quality_lab import verify_artifact
 

@@ -175,7 +175,10 @@ def committed_sources(repository, candidate, required=REQUIRED):
     require(git(repository, "rev-parse", "HEAD").decode().strip() == candidate, "Candidate HEAD changed")
     require(git(repository, "diff", "--name-only", "HEAD", "--").strip() == b"", "Tracked source changed")
     untracked = git(repository, "ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
-    require(not any(input_name(x) for x in untracked if x), "Untracked source shadow")
+    shadows = [name for name in untracked if name and input_name(name)]
+    require(not shadows, "Untracked source shadow: " + json.dumps({
+        "count": len(shadows), "firstPaths": [name[:512] for name in shadows[:10]],
+        "pathLimit": 10, "pathCharacterLimit": 512}, ensure_ascii=True))
     rows = {}
     for entry in git(repository, "ls-tree", "-r", "-z", candidate).split(b"\0"):
         if not entry:
