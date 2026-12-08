@@ -205,6 +205,7 @@ function NativeScene({
       {cinematic ? (
         <TadazzV4StageAdapter
           ref={stage}
+          direction={input.inventory.context.locale === "he" ? "rtl" : "ltr"}
           labels={labels.labels}
           v4Labels={labels.v4Labels}
           reducedMotion={input.inventory.context.reducedMotion}

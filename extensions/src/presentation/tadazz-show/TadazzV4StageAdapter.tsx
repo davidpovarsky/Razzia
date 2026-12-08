@@ -53,6 +53,7 @@ import {
 } from "./TadazzStage"
 
 export interface TadazzV4StageAdapterProps extends TadazzStageProps {
+  direction?: "ltr" | "rtl"
   themeSlot?: ShowThemeSlotId
   livePlayback?: TadazzV4LivePlayback
   v4Labels?: Partial<TadazzV4Labels>
@@ -98,6 +99,7 @@ export const TadazzV4StageAdapter = forwardRef<
   TadazzV4StageAdapterProps
 >(function TadazzV4StageAdapter(
   {
+    direction,
     labels: stageLabelOverrides,
     themeSlot,
     v4Labels: v4LabelOverrides,
@@ -1072,6 +1074,7 @@ export const TadazzV4StageAdapter = forwardRef<
   return (
     <TadazzV4Stage
       ref={v4Ref}
+      direction={direction}
       themeSlot={themeSlot}
       initialData={{
         backgroundUrl: backdropUrl,

@@ -2787,3 +2787,32 @@
   ) {
   display: none;
 }
+
+/* Text choices keep their DOM/transport order; RTL only changes geometry. */
+.tzv4-stage:not([data-original-family]):dir(rtl)
+  .choice-slot.is-text-answer
+  .answer-card {
+  padding-inline: 130px 24px;
+}
+.tzv4-stage:not([data-original-family]):dir(rtl)
+  .choice-slot.is-text-answer
+  .answer-index {
+  left: auto;
+  right: 18px;
+}
+.tzv4-stage:not([data-original-family]):dir(rtl)
+  .choice-slot.is-text-answer
+  .answer-title,
+.tzv4-stage:not([data-original-family]):dir(rtl)
+  .choice-slot.is-text-answer
+  .answer-text-fit {
+  text-align: right;
+  justify-content: flex-start;
+}
+.tzv4-stage:not([data-original-family]):dir(rtl)
+  .choice-slot.is-text-answer
+  .result-percentage {
+  left: 20px;
+  right: auto;
+  translate: none;
+}

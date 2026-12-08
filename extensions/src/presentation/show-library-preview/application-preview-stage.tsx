@@ -939,6 +939,7 @@ function NativeApplicationPreviewStage({
                     <TadazzV4StageAdapter
                       key={stageIdentity}
                       ref={stage}
+                      direction={frame.locale === "he" ? "rtl" : "ltr"}
                       themeSlot={slot}
                       labels={labels.labels}
                       v4Labels={

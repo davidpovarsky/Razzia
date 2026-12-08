@@ -73,6 +73,7 @@ export const TadazzV4Stage = forwardRef<
 >(function TadazzV4Stage(
   {
     initialScene,
+    direction,
     themeSlot,
     initialData = {},
     assetBase = TADAZZ_V4_ASSET_BASE,
@@ -658,6 +659,7 @@ export const TadazzV4Stage = forwardRef<
       <ThemeVisualSlotProvider value={visualSlot}>
         <div
           ref={stageRef}
+          dir={direction}
           className={["tzv4-stage", isShow && "stage-show"]
             .filter(Boolean)
             .join(" ")}

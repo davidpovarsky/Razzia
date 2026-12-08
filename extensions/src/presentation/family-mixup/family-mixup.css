@@ -31,7 +31,7 @@
   overflow: hidden;
   color: var(--fm-ink);
   font-family: inherit;
-  direction: ltr;
+  direction: inherit;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world * {
   box-sizing: border-box;
@@ -2569,4 +2569,119 @@
   color: #173269;
   font-size: 25px;
   list-style-position: inside;
+}
+
+/* Hebrew stage composition follows reading order without flipping artwork or
+ * changing the semantic answer index. English retains the original layout. */
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-copy {
+  left: auto;
+  right: 220px;
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-title,
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-sub {
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-calm
+  .fm-event-copy {
+  left: auto;
+  right: 140px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-refined-interim
+  .fm-event-copy {
+  left: auto;
+  right: 132px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world.fm-event
+  .fm-emblem-hero {
+  left: 140px;
+  right: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world.fm-event
+  .fm-buzzer {
+  left: auto;
+  right: 300px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-event
+  .fm-feature-art,
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-winner
+  .fm-feature-art {
+  left: 60px;
+  right: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-refined-interim
+  .fm-feature-art {
+  inset: 146px auto auto 66px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-feature-fit {
+  justify-content: flex-start;
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-title::after {
+  margin-left: auto;
+  margin-right: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-answers[data-images="false"]
+  .fm-choice-body {
+  padding-inline-start: 100px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-answers[data-images="false"]
+  .fm-answer-title {
+  text-align: right;
+  justify-content: flex-start;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-choice-number,
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .result-percentage {
+  unicode-bidi: isolate;
+}
+
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-board
+  .fm-board-heading {
+  left: auto;
+  right: 118px;
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-board
+  .fm-board {
+  left: auto;
+  right: 120px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-board
+  .fm-feature-art {
+  left: 65px;
+  right: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-winner
+  .fm-trophy-art {
+  left: 30px;
+  right: auto;
 }
