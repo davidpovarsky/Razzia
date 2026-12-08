@@ -1,61 +1,208 @@
 // Offline operator tool only. Never accepts customer text. Requires explicit
 // one-time charge approval and an empty, operator-controlled output directory.
-import {readFileSync,mkdirSync,writeFileSync,existsSync,renameSync,rmSync} from 'node:fs';
-import {join,resolve} from 'node:path';
-import {createHash} from 'node:crypto';
-const entries=JSON.parse(readFileSync(new URL('./prompts.json',import.meta.url),'utf8'));
-export function pcmToWav(pcm){
- if(!Buffer.isBuffer(pcm)||pcm.length%6||pcm.length<6||pcm.length>60*48000)throw Error('Invalid bounded PCM');
- const size=pcm.length/3,wav=Buffer.alloc(44+size);
- wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(size,40);
- for(let i=0,j=44;i<pcm.length;i+=6,j+=2)wav.writeInt16LE(Math.round((pcm.readInt16LE(i)+pcm.readInt16LE(i+2)+pcm.readInt16LE(i+4))/3),j);
- return wav;
+import {
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+  existsSync,
+  renameSync,
+  rmSync,
+} from "node:fs"
+import { join, resolve } from "node:path"
+import { createHash } from "node:crypto"
+const entries = JSON.parse(
+  readFileSync(new URL("./prompts.json", import.meta.url), "utf8"),
+)
+export function pcmToWav(pcm) {
+  if (
+    !Buffer.isBuffer(pcm) ||
+    pcm.length % 6 ||
+    pcm.length < 6 ||
+    pcm.length > 60 * 48000
+  )
+    throw Error("Invalid bounded PCM")
+  const size = pcm.length / 3,
+    wav = Buffer.alloc(44 + size)
+  wav.write("RIFF")
+  wav.writeUInt32LE(wav.length - 8, 4)
+  wav.write("WAVEfmt ", 8)
+  wav.writeUInt32LE(16, 16)
+  wav.writeUInt16LE(1, 20)
+  wav.writeUInt16LE(1, 22)
+  wav.writeUInt32LE(8000, 24)
+  wav.writeUInt32LE(16000, 28)
+  wav.writeUInt16LE(2, 32)
+  wav.writeUInt16LE(16, 34)
+  wav.write("data", 36)
+  wav.writeUInt32LE(size, 40)
+  for (let i = 0, j = 44; i < pcm.length; i += 6, j += 2)
+    wav.writeInt16LE(
+      Math.round(
+        (pcm.readInt16LE(i) + pcm.readInt16LE(i + 2) + pcm.readInt16LE(i + 4)) /
+          3,
+      ),
+      j,
+    )
+  return wav
 }
-export async function render(text,key,makeSocket=(url,options)=>new WebSocket(url,options)){
- if(typeof text!=='string'||text.length>700||!key)throw Error('Invalid fixed prompt');
- return new Promise((ok,fail)=>{
-  const ws=makeSocket('wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini',{headers:{Authorization:'Bearer '+key}});
-  let state='connect',bytes=0,chunks=[],settled=false,transcript='';
-  const finish=(err,val)=>{if(settled)return;settled=true;clearTimeout(timer);try{ws.close()}catch{};err?fail(err):ok(val)};
-  const timer=setTimeout(()=>finish(Error('Voice rendering timed out')),45000);
-  const send=obj=>ws.send(JSON.stringify(obj));
-  ws.addEventListener('error',()=>finish(Error('Voice provider connection failed')));
-  ws.addEventListener('close',()=>{if(!settled)finish(Error('Voice provider closed before completion'))});
-  ws.addEventListener('message',ev=>{try{
-   const e=JSON.parse(ev.data);
-   if(e.type==='error')return finish(Error('Voice provider rejected request'));
-   if(e.type==='session.created'&&state==='connect'){
-    state='configure';send({type:'session.update',session:{type:'realtime',instructions:'Read the supplied approved text aloud verbatim. No additions, explanations or conversation.',output_modalities:['audio'],audio:{output:{format:{type:'audio/pcm',rate:24000},voice:'marin'}},tools:[]}});
-   }else if(e.type==='session.updated'&&state==='configure'){
-    state='render';send({type:'response.create',response:{conversation:'none',output_modalities:['audio'],max_output_tokens:2048,input:[{type:'message',role:'user',content:[{type:'input_text',text:'Read this exact text aloud: '+text}]}]}});
-   }else if(e.type==='response.output_audio.delta'&&state==='render'){
-    const b=Buffer.from(e.delta,'base64');bytes+=b.length;if(bytes>60*48000)return finish(Error('Voice prompt too long'));chunks.push(b);
-   }else if(e.type==='response.output_audio_transcript.done'&&state==='render'){
-    transcript=String(e.transcript??'').slice(0,1000);
-   }else if(e.type==='response.done'&&state==='render'){
-    if(e.response?.status!=='completed'||!bytes)return finish(Error('Incomplete voice prompt'));
-    const pcm=Buffer.concat(chunks);finish(null,{wav:pcmToWav(pcm.subarray(0,pcm.length-pcm.length%6)),transcript});
-   }
-  }catch{finish(Error('Invalid voice provider response'))}});
- });
+export async function render(
+  text,
+  key,
+  makeSocket = (url, options) => new WebSocket(url, options),
+) {
+  if (typeof text !== "string" || text.length > 700 || !key)
+    throw Error("Invalid fixed prompt")
+  return new Promise((ok, fail) => {
+    const ws = makeSocket(
+      "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini",
+      { headers: { Authorization: "Bearer " + key } },
+    )
+    let state = "connect",
+      bytes = 0,
+      chunks = [],
+      settled = false,
+      transcript = ""
+    const finish = (err, val) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      try {
+        ws.close()
+      } catch {}
+      err ? fail(err) : ok(val)
+    }
+    const timer = setTimeout(
+      () => finish(Error("Voice rendering timed out")),
+      45000,
+    )
+    const send = (obj) => ws.send(JSON.stringify(obj))
+    ws.addEventListener("error", () =>
+      finish(Error("Voice provider connection failed")),
+    )
+    ws.addEventListener("close", () => {
+      if (!settled) finish(Error("Voice provider closed before completion"))
+    })
+    ws.addEventListener("message", (ev) => {
+      try {
+        const e = JSON.parse(ev.data)
+        if (e.type === "error")
+          return finish(Error("Voice provider rejected request"))
+        if (e.type === "session.created" && state === "connect") {
+          state = "configure"
+          send({
+            type: "session.update",
+            session: {
+              type: "realtime",
+              instructions:
+                "Read the supplied approved text aloud verbatim. No additions, explanations or conversation.",
+              output_modalities: ["audio"],
+              audio: {
+                output: {
+                  format: { type: "audio/pcm", rate: 24000 },
+                  voice: "marin",
+                },
+              },
+              tools: [],
+            },
+          })
+        } else if (e.type === "session.updated" && state === "configure") {
+          state = "render"
+          send({
+            type: "response.create",
+            response: {
+              conversation: "none",
+              output_modalities: ["audio"],
+              max_output_tokens: 2048,
+              input: [
+                {
+                  type: "message",
+                  role: "user",
+                  content: [
+                    {
+                      type: "input_text",
+                      text: "Read this exact text aloud: " + text,
+                    },
+                  ],
+                },
+              ],
+            },
+          })
+        } else if (
+          e.type === "response.output_audio.delta" &&
+          state === "render"
+        ) {
+          const b = Buffer.from(e.delta, "base64")
+          bytes += b.length
+          if (bytes > 60 * 48000) return finish(Error("Voice prompt too long"))
+          chunks.push(b)
+        } else if (
+          e.type === "response.output_audio_transcript.done" &&
+          state === "render"
+        ) {
+          transcript = String(e.transcript ?? "").slice(0, 1000)
+        } else if (e.type === "response.done" && state === "render") {
+          if (e.response?.status !== "completed" || !bytes)
+            return finish(Error("Incomplete voice prompt"))
+          const pcm = Buffer.concat(chunks)
+          finish(null, {
+            wav: pcmToWav(pcm.subarray(0, pcm.length - (pcm.length % 6))),
+            transcript,
+          })
+        }
+      } catch {
+        finish(Error("Invalid voice provider response"))
+      }
+    })
+  })
 }
-async function main(){
- if(!process.argv.includes('--approved-one-time-render'))throw Error('Explicit one-time render approval is required');
- const target=resolve(process.argv[2]??'');
- if(existsSync(target))throw Error('Output directory must not already exist');
- const key=process.env.TAS_OPENAI_KEY;if(!key)throw Error('OpenAI credential unavailable');
- const temp=target+'.partial';if(existsSync(temp))throw Error('Partial output exists; inspect first');
- mkdirSync(temp,{mode:0o700});const manifest=[];
- try{
-  for(const [lang,topics] of Object.entries(entries)){
-   mkdirSync(join(temp,lang),{mode:0o700});
-   for(const [topic,text] of Object.entries(topics)){
-    const {wav,transcript}=await render(text,key);writeFileSync(join(temp,lang,topic+'.wav'),wav,{mode:0o600,flag:'wx'});
-    manifest.push({lang,topic,sha256:createHash('sha256').update(wav).digest('hex'),transcript,text});
-   }
+async function main() {
+  if (!process.argv.includes("--approved-one-time-render"))
+    throw Error("Explicit one-time render approval is required")
+  const target = resolve(process.argv[2] ?? "")
+  if (existsSync(target)) throw Error("Output directory must not already exist")
+  const key = process.env.TAS_OPENAI_KEY
+  if (!key) throw Error("OpenAI credential unavailable")
+  const temp = target + ".partial"
+  if (existsSync(temp)) throw Error("Partial output exists; inspect first")
+  mkdirSync(temp, { mode: 0o700 })
+  const manifest = []
+  try {
+    for (const [lang, topics] of Object.entries(entries)) {
+      mkdirSync(join(temp, lang), { mode: 0o700 })
+      for (const [topic, text] of Object.entries(topics)) {
+        const { wav, transcript } = await render(text, key)
+        writeFileSync(join(temp, lang, topic + ".wav"), wav, {
+          mode: 0o600,
+          flag: "wx",
+        })
+        manifest.push({
+          lang,
+          topic,
+          sha256: createHash("sha256").update(wav).digest("hex"),
+          transcript,
+          text,
+        })
+      }
+    }
+    writeFileSync(
+      join(temp, "review-manifest.json"),
+      JSON.stringify({ approved: false, files: manifest }, null, 2),
+      { mode: 0o600, flag: "wx" },
+    )
+    renameSync(temp, target)
+    console.log(
+      "Fixed prompts rendered; human audio and transcript review required before routing.",
+    )
+  } catch (e) {
+    rmSync(temp, { recursive: true, force: true })
+    throw e
   }
-  writeFileSync(join(temp,'review-manifest.json'),JSON.stringify({approved:false,files:manifest},null,2),{mode:0o600,flag:'wx'});renameSync(temp,target);
-  console.log('Fixed prompts rendered; human audio and transcript review required before routing.');
- }catch(e){rmSync(temp,{recursive:true,force:true});throw e;}
 }
-if(process.argv[1]&&resolve(process.argv[1])===new URL(import.meta.url).pathname)main().catch(e=>{console.error(e.message);process.exitCode=1});
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === new URL(import.meta.url).pathname
+)
+  main().catch((e) => {
+    console.error(e.message)
+    process.exitCode = 1
+  })
