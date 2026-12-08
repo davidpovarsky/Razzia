@@ -22,7 +22,7 @@ import {
   type VerifiedSocialIdentity,
 } from "./social-identity"
 
-let directory: string
+let directory = ""
 beforeEach(() => {
   closeAccountDb()
   directory = mkdtempSync(join(tmpdir(), "tadazz-social-store-"))
@@ -105,7 +105,9 @@ describe("social identity ownership", () => {
     const external = { ...identity, emailAuthoritative: false }
     const pending = handoff(external)
     await expect(
-      completeSocialLogin(pending.token, pending.browser, "google"),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+      }),
     ).rejects.toThrow("social-email-verification-required")
     for (const table of ["accounts", "social_identities", "sessions"]) {
       expect(
@@ -115,42 +117,40 @@ describe("social identity ownership", () => {
     }
     const registered = await existingAccount(false)
     await expect(
-      completeSocialLogin(
-        pending.token,
-        pending.browser,
-        "google",
-        "existing-secure-password",
-      ),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+        password: "existing-secure-password",
+      }),
     ).rejects.toThrow("social-account-unavailable")
     consumeCode(registered.email, "verify", issueCode(registered.id, "verify"))
     expect(
-      await completeSocialLogin(pending.token, pending.browser, "google"),
+      await completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+      }),
     ).toMatchObject({
       status: "link_required",
       returnTo: "/studio/oauth-consent",
     })
     await expect(
-      completeSocialLogin(
-        pending.token,
-        pending.browser,
-        "google",
-        "incorrect-password-value",
-      ),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+        password: "incorrect-password-value",
+      }),
     ).rejects.toThrow("invalid-credentials")
     expect(
-      await completeSocialLogin(
-        pending.token,
-        pending.browser,
-        "google",
-        "existing-secure-password",
-      ),
+      await completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+        password: "existing-secure-password",
+      }),
     ).toMatchObject({
       status: "authenticated",
       account: { id: registered.id },
     })
     const returning = handoff({ ...external, email: null })
     expect(
-      await completeSocialLogin(returning.token, returning.browser, "google"),
+      await completeSocialLogin(returning.token, returning.browser, {
+        provider: "google",
+      }),
     ).toMatchObject({
       status: "authenticated",
       account: { id: registered.id },
@@ -184,11 +184,9 @@ describe("social identity ownership", () => {
   })
   it("creates a new verified account once and reuses its stable identity without another email", async () => {
     const first = handoff()
-    const result = await completeSocialLogin(
-      first.token,
-      first.browser,
-      "google",
-    )
+    const result = await completeSocialLogin(first.token, first.browser, {
+      provider: "google",
+    })
     expect(result.status).toBe("authenticated")
 
     if (result.status !== "authenticated") {
@@ -199,11 +197,13 @@ describe("social identity ownership", () => {
       await authenticate(identity.email!, "invented-password-value"),
     ).toBeNull()
     await expect(
-      completeSocialLogin(first.token, first.browser, "google"),
+      completeSocialLogin(first.token, first.browser, { provider: "google" }),
     ).rejects.toThrow("social-session-expired")
     const next = handoff({ ...identity, email: null })
     expect(
-      await completeSocialLogin(next.token, next.browser, "google"),
+      await completeSocialLogin(next.token, next.browser, {
+        provider: "google",
+      }),
     ).toMatchObject({
       account: { id: result.account.id, email: identity.email },
     })
@@ -216,15 +216,15 @@ describe("social identity ownership", () => {
     const existing = await existingAccount()
     const pending = handoff()
     expect(
-      await completeSocialLogin(pending.token, pending.browser, "google"),
+      await completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+      }),
     ).toMatchObject({ status: "link_required", email: existing.email })
     await expect(
-      completeSocialLogin(
-        pending.token,
-        pending.browser,
-        "google",
-        "incorrect-password-value",
-      ),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+        password: "incorrect-password-value",
+      }),
     ).rejects.toThrow("invalid-credentials")
     expect(
       getAccountDb()
@@ -232,46 +232,42 @@ describe("social identity ownership", () => {
         .get()!.count,
     ).toBe(0)
     expect(
-      await completeSocialLogin(
-        pending.token,
-        pending.browser,
-        "google",
-        "existing-secure-password",
-      ),
+      await completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+        password: "existing-secure-password",
+      }),
     ).toMatchObject({ status: "authenticated", account: { id: existing.id } })
   })
   it("rejects unverified or disabled existing accounts", async () => {
     const existing = await existingAccount(false)
     const first = handoff()
     await expect(
-      completeSocialLogin(
-        first.token,
-        first.browser,
-        "google",
-        "existing-secure-password",
-      ),
+      completeSocialLogin(first.token, first.browser, {
+        provider: "google",
+        password: "existing-secure-password",
+      }),
     ).rejects.toThrow("social-account-unavailable")
     getAccountDb()
       .prepare("UPDATE accounts SET verified_at=?,disabled=1 WHERE id=?")
       .run(Date.now(), existing.id)
     const second = handoff()
     await expect(
-      completeSocialLogin(second.token, second.browser, "google"),
+      completeSocialLogin(second.token, second.browser, { provider: "google" }),
     ).rejects.toThrow("social-account-unavailable")
   })
   it("does not cross identities when different issuers share the same subject", async () => {
     const first = handoff()
-    await completeSocialLogin(first.token, first.browser, "google")
+    await completeSocialLogin(first.token, first.browser, {
+      provider: "google",
+    })
     const apple = handoff({
       ...identity,
       provider: "apple",
       email: "relay@privaterelay.appleid.com",
     })
-    const result = await completeSocialLogin(
-      apple.token,
-      apple.browser,
-      "apple",
-    )
+    const result = await completeSocialLogin(apple.token, apple.browser, {
+      provider: "apple",
+    })
     expect(result).toMatchObject({
       account: { email: "relay@privaterelay.appleid.com" },
     })
@@ -283,42 +279,46 @@ describe("social identity ownership", () => {
   it("cannot consume a handoff in another browser, with another provider, or after expiry", async () => {
     const pending = handoff()
     await expect(
-      completeSocialLogin(pending.token, opaqueSocialValue(), "google"),
+      completeSocialLogin(pending.token, opaqueSocialValue(), {
+        provider: "google",
+      }),
     ).rejects.toThrow()
     await expect(
-      completeSocialLogin(pending.token, pending.browser, "apple"),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "apple",
+      }),
     ).rejects.toThrow()
     getAccountDb()
       .prepare("UPDATE social_login_handoffs SET expires_at=0")
       .run()
     await expect(
-      completeSocialLogin(pending.token, pending.browser, "google"),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+      }),
     ).rejects.toThrow("social-session-expired")
   })
   it("requires a verified email for a new identity and stops after five link password attempts", async () => {
     const missing = handoff({ ...identity, email: null })
     await expect(
-      completeSocialLogin(missing.token, missing.browser, "google"),
+      completeSocialLogin(missing.token, missing.browser, {
+        provider: "google",
+      }),
     ).rejects.toThrow("social-email-required")
     await existingAccount()
     const pending = handoff()
-    for (let attempt = 0; attempt < 5; attempt++) {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
       await expect(
-        completeSocialLogin(
-          pending.token,
-          pending.browser,
-          "google",
-          "incorrect-password-value",
-        ),
+        completeSocialLogin(pending.token, pending.browser, {
+          provider: "google",
+          password: "incorrect-password-value",
+        }),
       ).rejects.toThrow("invalid-credentials")
     }
     await expect(
-      completeSocialLogin(
-        pending.token,
-        pending.browser,
-        "google",
-        "existing-secure-password",
-      ),
+      completeSocialLogin(pending.token, pending.browser, {
+        provider: "google",
+        password: "existing-secure-password",
+      }),
     ).rejects.toThrow("social-session-expired")
   })
 })

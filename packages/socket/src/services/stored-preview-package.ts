@@ -57,7 +57,10 @@ export function readStoredPreviewPackage(
     }
 
     const context = packageInstallerEnabled()
-      ? readPackageReceipt(ownerId, selection, definition, sourceAssets)
+      ? readPackageReceipt(ownerId, selection, {
+          definition,
+          sourceAssets,
+        })
       : undefined
 
     if (context) {
@@ -102,8 +105,13 @@ export function readStoredPreviewPackage(
 function readPackageReceipt(
   ownerId: string,
   selection: ShowThemeSelection,
-  definition: ShowThemeDefinition,
-  sourceAssets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>,
+  {
+    definition,
+    sourceAssets,
+  }: {
+    definition: ShowThemeDefinition
+    sourceAssets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>
+  },
 ): ApplicationPackagePreview | undefined {
   const store = packageStore()
   const rows = store.db

@@ -190,7 +190,10 @@ const routes = new Hono()
         claims?.sub ?? newClientId(),
         SESSION_ROLES.MANAGER,
       )
-      await activityLogin(session.clientId, session.token, c, "password")
+      await activityLogin(session.clientId, session.token, {
+        context: c,
+        method: "password",
+      })
 
       return c.json(session)
     },

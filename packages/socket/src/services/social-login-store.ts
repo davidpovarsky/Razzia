@@ -36,13 +36,16 @@ export function socialReturnTo(value: unknown): string {
     return "/studio"
   }
 
+  const game = url.searchParams.get("game")
+
   if (
     url.pathname === "/" &&
     url.searchParams.size === 2 &&
     url.searchParams.get("view") === "product" &&
-    /^[A-Za-z0-9_-]{1,160}$/u.test(url.searchParams.get("game") ?? "")
+    game !== null &&
+    /^[A-Za-z0-9_-]{1,160}$/u.test(game)
   ) {
-    return `/?view=product&game=${encodeURIComponent(url.searchParams.get("game")!)}`
+    return `/?view=product&game=${encodeURIComponent(game)}`
   }
 
   if (url.search) {
@@ -209,8 +212,7 @@ export type SocialCompletion =
 export async function completeSocialLogin(
   token: string | undefined,
   browser: string | undefined,
-  provider: SocialProvider,
-  password?: string,
+  { provider, password }: { provider: SocialProvider; password?: string },
 ): Promise<SocialCompletion> {
   const pending = pendingHandoff(token, browser)
 
@@ -289,7 +291,7 @@ export async function completeSocialLogin(
       )
       .get(socialIssuer(provider), pending.subject) as
       { user_id: string } | undefined
-    let account: PublicAccount | null
+    let account: PublicAccount | null = null
     let createdAccount = false
 
     if (identity) {
