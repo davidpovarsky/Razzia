@@ -23,6 +23,7 @@ async function expectFixtureLobbyFrame(page: Page, layout: string) {
   await expect(main).toHaveAttribute("data-theme-layout", layout)
   await expect(main).toHaveAttribute("data-phase", "lobby")
   await expect(main.locator(".answers button")).toHaveCount(0)
+  await expect(main.locator(".answers [data-tadazz-answer]")).toHaveCount(0)
   await expect(main.locator('aside[aria-label="timer"]')).toHaveCount(0)
 
   return main
