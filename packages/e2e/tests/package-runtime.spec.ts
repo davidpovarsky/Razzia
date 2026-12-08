@@ -416,7 +416,10 @@ test("one-file complete React installation without review, independent layouts, 
   await page.goto(`/party/manager/${game.gameId}`)
   await page.getByTestId("platform-opening-start").click()
   await page.getByTestId("platform-opening-skip").click()
-  await expectRuntimeLobby(page, game.inviteCode)
+  await expectRuntimeLobby(page, game.inviteCode, {
+    kind: "sandbox",
+    layout: style,
+  })
   const playerContext = await browser.newContext({
     ignoreHTTPSErrors: true,
     viewport: { width: 390, height: 844 },
@@ -433,10 +436,16 @@ test("one-file complete React installation without review, independent layouts, 
     await player.goto(`http://127.0.0.1:3190/game?pin=${game.inviteCode}`)
     await player.getByPlaceholder("Username here").fill("Package Player")
     await player.getByRole("button", { name: "Submit", exact: true }).click()
-    await expectRuntimePlayerWait(player, game.gameId)
+    await expectRuntimePlayerWait(player, game.gameId, {
+      kind: "sandbox",
+      layout: style,
+    })
     await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
     await display.goto(`http://127.0.0.1:3190/display/${game.gameId}`)
-    await expectRuntimeLobby(display, game.inviteCode)
+    await expectRuntimeLobby(display, game.inviteCode, {
+      kind: "sandbox",
+      layout: style,
+    })
     await page.getByRole("button", { name: "Start", exact: true }).click()
     await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
       "data-voting-open",

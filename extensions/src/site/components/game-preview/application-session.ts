@@ -213,7 +213,11 @@ export function createApplicationPreviewSession(options: {
     native?.mediaElement(Boolean(foregroundPolicy())) ?? null
   const playbackDuration = () => {
     const policy = foregroundPolicy()
-    if (policy) return policy.durationMs
+
+    if (policy) {
+      return policy.durationMs
+    }
+
     return demoPlaybackDuration(
       options.source,
       chapters[chapterIndex],
@@ -232,33 +236,42 @@ export function createApplicationPreviewSession(options: {
       media && Number.isFinite(media.currentTime)
         ? Math.max(0, media.currentTime)
         : lastMediaPosition
+
     if (Math.abs(position - lastMediaPosition) > 0.001) {
       lastMediaProgressAt = performance.now()
       lastMediaPosition = position
     }
+
     const wasPaused = clock.snapshot().paused
     clock.seek(Math.min(86_400_000, position * 1000))
-    if (!wasPaused) clock.play()
+
+    if (!wasPaused) {
+      clock.play()
+    }
   }
-  const frame = (): ApplicationPreviewFrame => ({
-    show,
-    scopeIds: options.scopeIds ?? {},
-    chapterIndex,
-    clock: clock.snapshot(),
-    role,
-    soundEnabled,
-    audioContext:
-      options.source.kind === "published-demo" ? "gallery-preview" : "gameplay",
-    mediaRevealed,
-    ...(stagePhase ? { stagePhase } : {}),
-    ...(audioAudition ? { audioAudition } : {}),
-    ...options.preferences,
-    appearanceRevision,
-    ...(frameAppearance() ? { appearance: frameAppearance() } : {}),
-    ...(options.getPackageContext
-      ? { packageContext: options.getPackageContext() }
-      : {}),
-  })
+  const frame = (): ApplicationPreviewFrame => {
+    const packageContext = options.getPackageContext?.()
+
+    return {
+      show,
+      scopeIds: options.scopeIds ?? {},
+      chapterIndex,
+      clock: clock.snapshot(),
+      role,
+      soundEnabled,
+      audioContext:
+        options.source.kind === "published-demo"
+          ? "gallery-preview"
+          : "gameplay",
+      mediaRevealed,
+      ...(stagePhase ? { stagePhase } : {}),
+      ...(audioAudition ? { audioAudition } : {}),
+      ...options.preferences,
+      appearanceRevision,
+      ...(frameAppearance() ? { appearance: frameAppearance() } : {}),
+      ...(packageContext !== undefined ? { packageContext } : {}),
+    }
+  }
   const render = async (presentQuestion = false) => {
     const nextFrame = frame()
 
@@ -326,9 +339,11 @@ export function createApplicationPreviewSession(options: {
     }
 
     clear()
+
     if (foregroundPolicy()?.followsMedia && !clock.snapshot().paused) {
       syncForegroundClock(activeMedia())
     }
+
     clock.pause()
   }
   const playAfterQuestionPresentation = async (
@@ -378,16 +393,23 @@ export function createApplicationPreviewSession(options: {
     const chapter = chapters[chapterIndex]
     const policy = foregroundPolicy()
     const media = activeMedia()
+
     if (policy?.followsMedia) {
       syncForegroundClock(media)
+
       if (media?.ended && !policy.advanceOnEnd) {
         // Hold the actual last frame. Repeated play() on an ended cinematic
         // video would otherwise restart it while the presenter is waiting.
         stop()
         await render()
-        if (!disposed && ticket === generation) emit()
+
+        if (!disposed && ticket === generation) {
+          emit()
+        }
+
         return
       }
+
       // An unavailable/blocked clip is an explicit playback failure, not a
       // successful advance. Bound lack of progress, never total clip length.
       if (
@@ -397,6 +419,7 @@ export function createApplicationPreviewSession(options: {
         throw new Error("Preview foreground media unavailable")
       }
     }
+
     const { elapsedMs } = clock.snapshot()
     const mediaEnded = policy
       ? policy.advanceOnEnd && media?.ended && !media.loop
