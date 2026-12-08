@@ -89,7 +89,10 @@ export function NativePreviewStage({
       }),
     [frame.role, resolvedTheme],
   )
-  const labels = useMemo(() => previewNativeLabels(locale), [locale])
+  const labels = useMemo(
+    () => previewNativeLabels(locale, theme.definition),
+    [locale, theme.definition],
+  )
 
   useLayoutEffect(() => {
     if (!stage.current) {

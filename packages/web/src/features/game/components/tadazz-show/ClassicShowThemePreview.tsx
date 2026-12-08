@@ -6,10 +6,13 @@ import {
 } from "@razzia/extensions/presentation"
 import {
   themeSlotAsset,
+  presentationLanguageDirection,
+  resolvePresentationLocale,
   resolveThemeBackdrop,
   type ResolvedShowTheme,
   type ShowThemeSlotId,
 } from "@razzia/extensions/core"
+import { useTranslation } from "react-i18next"
 import { useTadazzV4Labels } from "./useTadazzLabels"
 
 export interface ShowThemePreviewProps {
@@ -44,7 +47,14 @@ export function ClassicShowThemePreview({
   reducedMotion,
   previewTitle,
 }: ShowThemePreviewProps) {
-  const labels = useTadazzV4Labels()
+  const labels = useTadazzV4Labels(theme.definition)
+  const { i18n } = useTranslation()
+  const direction = presentationLanguageDirection(
+    resolvePresentationLocale(
+      undefined,
+      i18n.resolvedLanguage ?? i18n.language,
+    ),
+  )
   const poster = theme.definition.assets.find(
     (asset) => asset.id === theme.definition.posterAssetId,
   )?.url
@@ -61,6 +71,7 @@ export function ClassicShowThemePreview({
   if (slot === "opening") {
     return (
       <TadazzV4Stage
+        direction={direction}
         reducedMotion={reducedMotion}
         initialData={backgroundData}
         customScreen={
@@ -90,6 +101,7 @@ export function ClassicShowThemePreview({
 
   return (
     <TadazzV4Stage
+      direction={direction}
       initialScene={scenes[slot]}
       reducedMotion={reducedMotion}
       initialData={{

@@ -283,8 +283,8 @@ function NativeApplicationPreviewStage({
     [card?.kind, suppliedSceneData, frame.locale, celebrationResult],
   )
   const labels = useMemo(
-    () => previewNativeLabels(frame.locale),
-    [frame.locale],
+    () => previewNativeLabels(frame.locale, theme.definition),
+    [frame.locale, theme.definition],
   )
   const originalFamily =
     theme.definition.rendererId === "tadazz-original-stage" &&
