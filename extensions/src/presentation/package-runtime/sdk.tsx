@@ -174,6 +174,7 @@ export function mount(
                 if (
                   !snapshot.canResolveStoryTie ||
                   snapshot.role !== "manager" ||
+                  snapshot.phase !== "interlude" ||
                   snapshot.paused ||
                   !Number.isSafeInteger(candidateIndex) ||
                   candidateIndex < 0 ||

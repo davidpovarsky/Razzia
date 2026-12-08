@@ -609,7 +609,18 @@ try {
     ),
     ties,
   )
-  await send({ canResolveStoryTie: false })
+  await send({ phase: "voting" })
+  assert(await child.locator("[data-tadazz-story-tie] button").isDisabled())
+  await child.evaluate(() => window.sdkQA.resolveTie(0))
+  assert.equal(
+    await page.evaluate(
+      () =>
+        window.sdkHost.messages.filter((m) => m.type === "STORY_TIE_INTENT")
+          .length,
+    ),
+    ties,
+  )
+  await send({ phase: "interlude", canResolveStoryTie: false })
   assert(await child.locator("[data-tadazz-story-tie] button").isDisabled())
   await child.evaluate(() => window.sdkQA.resolveTie(0))
   assert.equal(

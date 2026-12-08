@@ -361,22 +361,33 @@ describe("theme SDK public presentation components", () => {
     expect(
       render(createElement(StoryTieChoices, {}), {
         role: "manager",
+        phase: "interlude",
         canResolveStoryTie: true,
         fullShow,
       }),
     ).not.toContain('disabled=""')
     for (const changes of [
       { role: "player" as const, canResolveStoryTie: true },
+      {
+        role: "manager" as const,
+        phase: "voting" as const,
+        canResolveStoryTie: true,
+      },
       { role: "manager" as const, canResolveStoryTie: false },
       { role: "manager" as const, canResolveStoryTie: true, paused: true },
     ])
       expect(
-        render(createElement(StoryTieChoices, {}), { ...changes, fullShow }),
+        render(createElement(StoryTieChoices, {}), {
+          phase: "interlude",
+          ...changes,
+          fullShow,
+        }),
       ).toContain('disabled=""')
     expect(
       render(createElement(StoryTieChoices, {}), {
         role: "manager",
         canResolveStoryTie: true,
+        phase: "interlude",
         fullShow: { ...fullShow, tieResolvedIndex: 0 },
       }),
     ).toContain('disabled=""')

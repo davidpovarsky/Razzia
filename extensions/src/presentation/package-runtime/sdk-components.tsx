@@ -920,6 +920,7 @@ export function StoryTieChoices({
   const allowed =
     snapshot.canResolveStoryTie === true &&
     snapshot.role === "manager" &&
+    snapshot.phase === "interlude" &&
     !snapshot.paused &&
     snapshot.fullShow?.tieResolvedIndex == null
   return (
