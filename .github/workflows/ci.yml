@@ -202,6 +202,7 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       TQL_SOCKET_CI_ISOLATED: "1"
+      TQL_SHUTDOWN_OBSERVE: "1"
       NODE_ENV: "test"
     steps:
       - name: Checkout candidate head
@@ -231,6 +232,7 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       TQL_SOCKET_CI_ISOLATED: "1"
+      TQL_SHUTDOWN_OBSERVE: "1"
       NODE_ENV: "test"
     steps:
       - name: Checkout candidate head
