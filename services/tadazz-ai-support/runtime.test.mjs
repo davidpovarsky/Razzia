@@ -615,3 +615,32 @@ test("unresolved repeated blocking report produces clearly labelled incident", a
     "customer_reported_unresolved",
   )
 })
+
+test("bridge signature keeps the documented wire frame independently of verify", () => {
+  const key = "wire-contract-0123456789012345678901234567"
+  const raw = Buffer.from('{"gameId":"q","accountId":"a"}')
+  const headers = sign(key, {
+    role: "site",
+    path: "/internal/issue",
+    raw,
+    now: NOW,
+  })
+  assert.equal(headers["x-tas-time"], String(NOW))
+  assert.match(headers["x-tas-nonce"], /^[a-f0-9]{32}$/)
+  const prefix = Buffer.from(
+    [
+      "tadazz-support-v1",
+      "site",
+      "POST",
+      "/internal/issue",
+      String(NOW),
+      headers["x-tas-nonce"],
+      "",
+    ].join("\n"),
+  )
+  const expected = createHmac("sha256", key)
+    .update(Buffer.concat([prefix, raw]))
+    .digest("hex")
+  assert.equal(headers["x-tas-signature"], expected)
+  assert.equal(headers["content-type"], "application/json")
+})

@@ -60,3 +60,19 @@ test("synthetic realtime render protocol uses fixed prompt and completes", async
   assert.ok(validWav(result.wav))
   assert.equal(result.transcript, "Approved fixed text.")
 })
+
+test("fixed prompt validation and socket construction reject through promises", async () => {
+  let constructed = 0
+  const factory = () => {
+    constructed += 1
+    throw Error("synthetic construction failure")
+  }
+  const invalid = render(null, "synthetic", factory)
+  assert.ok(invalid instanceof Promise)
+  await assert.rejects(invalid, /Invalid fixed prompt/)
+  assert.equal(constructed, 0)
+  const failed = render("Approved fixed text.", "synthetic", factory)
+  assert.ok(failed instanceof Promise)
+  await assert.rejects(failed, /synthetic construction failure/)
+  assert.equal(constructed, 1)
+})
