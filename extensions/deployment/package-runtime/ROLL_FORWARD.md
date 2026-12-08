@@ -63,7 +63,8 @@ python3 -B extensions/qa/phase3-recovery/linux-verify.py native-launch \
 Native-launch automatically invokes production-launch after its native matrix
 passes, forwards the same image/cache/QA pins and retains that result. Do not
 launch a duplicate production-launch qualification. The native acceptance also
-requires the `sdk-cache-contracts` regression label. Browser, full-show and
+requires the `sdk-cache-contracts` and `production-launch-csp-contracts`
+regression labels. Browser, full-show and
 original-theme qualification must use the same source run and five QA/cache
 arguments; preserve their existing independent acceptance gates.
 
@@ -152,6 +153,9 @@ source/native-build evidence, not from an old preparation JSON:
 python3 -B "$TADAZZ_QUALIFIER" \
   --candidate-sha "$TADAZZ_RELEASE_SHA" \
   --source-run "$TADAZZ_SOURCE_RUN" \
+  --qa-container "$TADAZZ_QA_CONTAINER" \
+  --qa-evidence-root "$TADAZZ_QA_EVIDENCE_ROOT" \
+  --base-image "$TADAZZ_WORKER_BASE_IMAGE" \
   --source-root "$TADAZZ_SOURCE_ROOT" \
   --source-tree-sha256 "$TADAZZ_SOURCE_TREE_SHA256" \
   --input-manifest "$TADAZZ_INPUT_MANIFEST" \
@@ -161,6 +165,21 @@ python3 -B "$TADAZZ_QUALIFIER" \
   --driver "$TADAZZ_WORKER_DRIVER" \
   --driver-sha256 "$TADAZZ_WORKER_DRIVER_SHA256"
 ```
+
+For the fresh route, `TADAZZ_WORKER_BASE_IMAGE` must equal the exact
+`sdkCache.qaImage` bound by the successful native receipt. This compiler image
+is independent of `TADAZZ_BASE_IMAGE`, the application launch/proxy/stage base.
+The qualifier inspects the actual Linux/arm64 image and records the running
+Node version and ABI; the Node version must match the cache identity.
+Historical invocation without a fresh cache retains its original fixed worker
+base and evidence root.
+
+Stage also takes the paired `--qa-container` and `--qa-evidence-root`
+arguments. It requires all seven source/launch/web/browser/full-show/proxy/
+original-theme receipts to carry the same complete fresh cache identity,
+before/after cache verification and exact frozen lock hashes. Its stage manifest
+records that evidence root and cache provenance. A new path by itself cannot
+qualify a source tree.
 
 The controller requires 3 GiB available memory and at least 2 GiB Docker disk
 headroom, or four times the source size if greater. It creates a fresh

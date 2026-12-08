@@ -73,7 +73,7 @@ widget_html=(widget/'full-show.html').read_bytes()
 assert widget_manifest['origin']=='https://tadazz.com'
 assert widget_manifest['resourceUri']=='ui://tadazz/full-show/v3.html'
 assert widget_manifest['mimeType']=='text/html;profile=mcp-app'
-assert widget_manifest['csp']=={'connectDomains':['https://tadazz.com'],'resourceDomains':['https://tadazz.com'],'frameDomains':[],'baseUriDomains':['https://tadazz.com']}
+assert widget_manifest['csp']=={'connectDomains':['https://tadazz.com'],'resourceDomains':['https://tadazz.com'],'frameDomains':['https://www.tadazz.com'],'baseUriDomains':['https://tadazz.com']}
 assert widget_manifest['bytes']==len(widget_html)<=4_000_000
 assert widget_manifest['sha256']==hashlib.sha256(widget_html).hexdigest()
 assert widget_manifest['rendererBuildId']==hashlib.sha256(json.dumps(widget_manifest['physicalSources'],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
@@ -109,7 +109,7 @@ for origin,target,readonly in [(str(source),internal,True),(str(build),'/candida
 docker+=['--entrypoint','/bin/sleep',image,'infinity']
 created=subprocess.run(docker,capture_output=True,text=True)
 assert created.returncode==0,created.stderr
-argv=['docker','exec','-w',internal,'-e','TMPDIR='+fixture,'-e','TSX_DISABLE_CACHE=1','-e','NODE_OPTIONS=--max-old-space-size=768','-e','TADAZZ_ISOLATED_LAUNCH_QA=1','-e','TADAZZ_NATIVE_HOST_ARTIFACT=/candidate/index.cjs',c['run'],'nice','-n','19','timeout','-s','KILL','100','node','/cleanup/extensions/node_modules/tsx/dist/cli.mjs','--tsconfig',internal+'/tsconfig.json','--test','--test-concurrency=1','extensions/qa/phase3-native-consent/production-config.nodecheck.ts','extensions/qa/phase3-native-consent/production-launch.nodecheck.ts']
+argv=['docker','exec','-w',internal,'-e','TMPDIR='+fixture,'-e','TSX_DISABLE_CACHE=1','-e','NODE_OPTIONS=--max-old-space-size=768','-e','TADAZZ_ISOLATED_LAUNCH_QA=1','-e','TADAZZ_PACKAGE_RUNTIME_ORIGIN=https://www.tadazz.com','-e','TADAZZ_NATIVE_HOST_ARTIFACT=/candidate/index.cjs',c['run'],'nice','-n','19','timeout','-s','KILL','100','node','/cleanup/extensions/node_modules/tsx/dist/cli.mjs','--tsconfig',internal+'/tsconfig.json','--test','--test-concurrency=1','extensions/qa/phase3-native-consent/production-config.nodecheck.ts','extensions/qa/phase3-native-consent/production-launch.nodecheck.ts']
 started=time.time()
 try:
     created_facts=json.loads(subprocess.check_output(['docker','inspect',c['run']]))[0]

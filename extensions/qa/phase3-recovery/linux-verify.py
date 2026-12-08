@@ -339,6 +339,7 @@ def check_legacy_lint():
     return check("semantic-integration-lint-baseline", 240, command)
 if c["suite"] == "native-launch":
     check("sdk-cache-contracts", 60, ["python3", "-B", "extensions/qa/test_sdk_cache.py"])
+    check("production-launch-csp-contracts", 60, ["python3", "-B", "extensions/qa/test_production_launch_csp.py"])
 
 if c["suite"] in ("full-show-assets", "full-show-selection"):
     scope = ["extensions/src/mcp-app/server/full-show-assets.ts", "extensions/qa/phase3-full-show/assets.nodecheck.ts"]
@@ -455,7 +456,7 @@ print(json.dumps({"sha": SHA, "evidence": str(EVIDENCE), "sourceFilesVerified": 
 required_gate = SUITE if SUITE.startswith("full-show-") else "ext4-full8" if SUITE == "recovery" else "native-http" if SUITE == "native-proxy" else "native-launch-build" if SUITE == "native-launch" else "native-site-build"
 passed = receipt["allHashesVerifiedBeforeAfter"] and all(item["exit"] == 0 for item in receipt["checks"]) and any(item["label"] == required_gate for item in receipt["checks"])
 if SUITE == "native-launch":
-    passed = passed and {"sdk-cache-contracts", "package-runtime-deploy-self-test", "package-runtime-operator-tests", "native-site-build", "native-application-preview-build", "native-application-package", "semantic-types", "full-show-widget-types", "full-show-widget-lint", "full-show-widget-format", "semantic-lint", "semantic-format", "semantic-integration-lint-baseline"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
+    passed = passed and {"sdk-cache-contracts", "production-launch-csp-contracts", "package-runtime-deploy-self-test", "package-runtime-operator-tests", "native-site-build", "native-application-preview-build", "native-application-package", "semantic-types", "full-show-widget-types", "full-show-widget-lint", "full-show-widget-format", "semantic-lint", "semantic-format", "semantic-integration-lint-baseline"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
 if SUITE == "full-show-selection":
     passed = passed and {"semantic-edits", "semantic-integration-lint-baseline"}.issubset({item["label"] for item in receipt["checks"] if item["exit"] == 0})
 if LINT_BASELINE is not None:

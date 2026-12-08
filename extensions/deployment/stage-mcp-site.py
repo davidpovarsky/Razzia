@@ -832,6 +832,7 @@ def synthetic_smoke(stage, image, revision, suffix, native_files):
     environment = {"CONFIG_PATH": "/app/config", "SOCKET_PORT": "3001", "NODE_ENV": "production",
                    "TMPDIR": "/tmp", "TADAZZ_MCP_SERVICE_ENABLED": "true", "TADAZZ_ACCOUNTS_ENABLED": "true",
                    "TADAZZ_INLINE_GAME_PREVIEW_ENABLED": "true",
+                   "TADAZZ_PACKAGE_RUNTIME_ORIGIN": PACKAGE_RUNTIME_ORIGIN,
                    "JWT_SECRET": "synthetic-stage-" + secrets.token_hex(32),
                    "RESEND_API_KEY": "qa-no-network", "TADAZZ_AUTH_EMAIL_FROM": "qa@example.invalid"}
     command = ["docker", "create", "--pull=never", "--name", name, "--network", "none",
@@ -929,12 +930,50 @@ def qualified_nginx_config(original):
     return configured
 
 
+def qualified_evidence_root(args, identities, source_files):
+    """Bind the selected QA route to complete receipt provenance, never a path hint."""
+    container = getattr(args, "qa_container", None)
+    root = getattr(args, "qa_evidence_root", None)
+    need((container is None) == (root is None), "QA_ROUTE_PAIR_REQUIRED")
+    explicit = container is not None
+    if explicit:
+        need(isinstance(container, str) and
+             re.fullmatch(r"tadazz-qa-source-[a-z0-9][a-z0-9-]{0,95}", container),
+             "QA_CONTAINER_NAMESPACE")
+        need(root == "/home/ubuntu/" + container + "/evidence", "QA_EVIDENCE_ROOT_MISMATCH")
+    else:
+        container, root = "tadazz-phase2-20261116", str(EVIDENCE_ROOT)
+    need(bool(identities), "QA_PROVENANCE_REQUIRED")
+    if all(identity is None for identity in identities):
+        need(not explicit, "EXPLICIT_QA_REQUIRES_PROVENANCE")
+        return Path(root), None
+    identity = identities[0]
+    need(isinstance(identity, dict) and all(value == identity for value in identities),
+         "QA_RECEIPT_PROVENANCE_DIFFERS")
+    need(identity.get("qaContainer") == container and identity.get("evidenceRoot") == root,
+         "QA_RECEIPT_ROUTE_MISMATCH")
+    need(identity.get("format") == "tadazz-sdk-cache-v1" and
+         identity.get("environmentKind") == "fresh-frozen-lock" and
+         re.fullmatch(r"sha256:[a-f0-9]{64}", str(identity.get("qaImage", ""))) and
+         all(re.fullmatch(r"[a-f0-9]{64}", str(identity.get(key, ""))) for key in
+             ("manifestSha256", "treeSha256")) and
+         re.fullmatch(r"/home/ubuntu/tadazz-qa-sdk-[a-z0-9][a-z0-9-]{0,95}/cache",
+                      str(identity.get("cachePath", ""))), "QA_CACHE_IDENTITY_INVALID")
+    inputs = identity.get("inputHashes")
+    need(isinstance(inputs, dict) and set(inputs) == {
+             "extensions/src/mcp-app/package.json", "extensions/src/mcp-app/pnpm-lock.yaml"} and
+         all(re.fullmatch(r"[a-f0-9]{64}", str(pin)) and source_files.get(name) == pin
+             for name, pin in inputs.items()), "QA_CACHE_SOURCE_LOCK_MISMATCH")
+    need(identity.get("sdkVersions") == {"server": "2.4.0", "client": "2.4.0", "core": "2.4.0"} and
+         re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", str(identity.get("nodeVersion", ""))),
+         "QA_CACHE_TOOLCHAIN_MISMATCH")
+    return Path(root), identity
+
+
 def qualify_inputs(args):
     need(re.fullmatch(r"[a-f0-9]{40}", args.revision), "REVISION_NOT_EXACT")
     for value in (args.source_run, args.web_source_run):
         need(re.fullmatch(r"tadazz-codex-" + args.revision[:12] + r"-[a-f0-9]{8}", value), "SOURCE_RUN_NOT_EXACT")
-    source = plain(EVIDENCE_ROOT / args.source_run / "source", directory=True)
-    web_source = plain(EVIDENCE_ROOT / args.web_source_run / "source", directory=True)
     receipts = {key: json_file(getattr(args, key + "_receipt"))
                 for key in ("host", "launch", "web", "browser", "full_show", "proxy", "originals")}
     required = {"native-http", "native-types", "native-lint", "native-format"}
@@ -948,10 +987,17 @@ def qualify_inputs(args):
         other = matrix_receipt(receipts["web"], args.revision, args.web_source_run, "native-consent",
                                required | {"native-widget-build", "native-site-build"} | NATIVE_APP_CHECKS)
     need(manifest == other, "SOURCE_INPUTS_DIFFER")
+    evidence_root, sdk_identity = qualified_evidence_root(
+        args, [receipt.get("sdkCache") for receipt in receipts.values()], manifest)
+    if sdk_identity is not None:
+        need(all(receipt.get("sdkCacheHashesVerifiedBeforeAfter") is True for receipt in receipts.values()),
+             "QA_CACHE_VERIFICATION_MISSING")
+    source = plain(evidence_root / args.source_run / "source", directory=True)
+    web_source = plain(evidence_root / args.web_source_run / "source", directory=True)
     verify_source(source, manifest)
     if web_source != source:
         verify_source(web_source, manifest)
-    built = plain(EVIDENCE_ROOT / args.source_run / "fixtures/native-host-build", directory=True)
+    built = plain(evidence_root / args.source_run / "fixtures/native-host-build", directory=True)
     artifact = json_file(built / "artifact.json")
     backend = read_bytes(built / "index.cjs")
     need(artifact.get("format") == "tadazz-native-host-artifact" and artifact.get("version") == 1 and
@@ -1030,6 +1076,7 @@ def qualify_inputs(args):
                                  {"web": web_files, "widget": tree(widget_root),
                                   "application": tree(native_root), "backend": tree(built)})
     return {"source": source, "webSource": web_source, "manifest": manifest, "built": built,
+            "qaEvidenceRoot": str(evidence_root), "sdkCache": sdk_identity,
             "artifact": artifact, "widget": widget, "widgetPin": widget_pin, "widgetRoot": widget_root,
             "webRoot": web_root, "webFiles": web_files, "receipts": receipts,
             "nativeApplication": native_application, "nativeRoot": native_root, "originalThemes": originals}
@@ -1118,6 +1165,7 @@ RUN chmod -R a+rX /app/web && chmod 600 /app/socket/index.cjs /app/mcp/full-show
         stage_manifest = {
             "format": "tadazz-mcp-stage", "version": 2, "sourceSha": args.revision,
             "sourceRun": args.source_run, "webSourceRun": args.web_source_run,
+            "qaEvidenceRoot": inputs["qaEvidenceRoot"], "sdkCache": inputs["sdkCache"],
             "baseImage": args.base_image, "image": args.image, "imageId": built_image["Id"],
             "backendSha256": inputs["artifact"]["sha256"],
             "widgetManifestSha256": inputs["widgetPin"], "widgetHtmlSha256": inputs["widget"]["sha256"],
@@ -1746,6 +1794,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-run", required=True)
     parser.add_argument("--web-source-run")
+    parser.add_argument("--qa-container")
+    parser.add_argument("--qa-evidence-root")
     parser.add_argument("--revision", required=True)
     parser.add_argument("--release-dir", required=True)
     parser.add_argument("--image", required=True)
