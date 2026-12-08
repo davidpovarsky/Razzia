@@ -55,7 +55,7 @@ test("deployed homepage, account routes and guest boundary stay on the productio
   await expect(page.getByLabel("Password", { exact: true })).toBeVisible()
   await page.goto("/signup")
   await expect(
-    page.getByRole("button", { name: "Create account", exact: true }),
+    page.getByRole("button", { name: "Create free account", exact: true }),
   ).toBeVisible()
   await page.goto("/forgot")
   await expect(page.getByLabel("Email address", { exact: true })).toBeVisible()

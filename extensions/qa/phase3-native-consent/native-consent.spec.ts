@@ -112,7 +112,7 @@ async function signupVerifyAndLoginUi(options: {
   await page.getByLabel("Email address", { exact: true }).fill(email)
   await page.getByLabel("Password", { exact: true }).fill(password)
   await page
-    .getByRole("button", { name: "Create account", exact: true })
+    .getByRole("button", { name: "Create free account", exact: true })
     .click()
   await expect(
     page.getByRole("heading", { name: "Check your inbox." }),
