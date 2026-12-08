@@ -13,24 +13,35 @@ import { ToolError } from "./errors.ts"
 export const privateThemeAssetUrl = (url: string) =>
   /^\/media\/[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/u.test(url)
 
-const mimeFor = (url: string): string | undefined => {
-  const ext = url.split(".").at(-1)?.toLowerCase()
-  const types: Record<string, string> = {
-    png: "image/png",
-    jpg: "image/jpeg",
-    jpeg: "image/jpeg",
-    webp: "image/webp",
-    gif: "image/gif",
-    avif: "image/avif",
-    svg: "image/svg+xml",
-    mp3: "audio/mpeg",
-    wav: "audio/wav",
-    ogg: "audio/ogg",
-    m4a: "audio/mp4",
-    aac: "audio/aac",
+const mimeFor = (
+  asset: ShowThemeDefinition["assets"][number],
+): string | undefined => {
+  const ext = asset.url.split(".").at(-1)?.toLowerCase()
+  const types: Record<
+    ShowThemeDefinition["assets"][number]["kind"],
+    Record<string, string>
+  > = {
+    image: {
+      png: "image/png",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      webp: "image/webp",
+      gif: "image/gif",
+      avif: "image/avif",
+      svg: "image/svg+xml",
+    },
+    audio: {
+      mp3: "audio/mpeg",
+      wav: "audio/wav",
+      ogg: "audio/ogg",
+      m4a: "audio/mp4",
+      aac: "audio/aac",
+    },
+    video: { mp4: "video/mp4", webm: "video/webm" },
+    lottie: { json: "application/json", lottie: "application/zip" },
   }
 
-  return ext ? types[ext] : undefined
+  return ext ? types[asset.kind][ext] : undefined
 }
 
 /** Immutable installed definitions are scoped to one account by the caller. */
@@ -68,9 +79,11 @@ export function withThemeDefinitions(
     return [...definition.assets, ...installedAssets].filter(
       (asset) =>
         privateThemeAssetUrl(asset.url) &&
-        (context.purpose === "audio"
-          ? asset.kind === "audio"
-          : asset.kind === "image"),
+        asset.kind ===
+          (context.purpose === "background" ||
+          context.purpose === "answer-image"
+            ? "image"
+            : context.purpose),
     )
   }
   for (const asset of installedAssets) {
@@ -90,7 +103,7 @@ export function withThemeDefinitions(
     asset: ShowThemeDefinition["assets"][number],
     context: SemanticAssetContext,
   ): SemanticAssetChoice | undefined => {
-    const mime = mimeFor(asset.url)
+    const mime = mimeFor(asset)
 
     if (!mime) {
       return undefined

@@ -279,8 +279,36 @@ export function storedSemanticAdmission(
           purpose = "answer-image"
         }
 
-        if (next.some((part) => /audio|music/iu.test(part))) {
+        if (
+          next.some((part) => /audio|music/iu.test(part)) ||
+          path.at(-1) === "song"
+        ) {
           purpose = "audio"
+        }
+
+        // Media kind comes from the authored field, never from an arbitrary URL.
+        // Images remain the only candidates for backgrounds and answer pictures.
+        if (record(value)) {
+          let mediaKind: unknown = null
+
+          if (key === "mediaUrl") {
+            mediaKind = value.mediaType
+          } else if (key === "url" && path.at(-1) === "media") {
+            mediaKind = value.type
+          } else if (key === "url" && path.at(-1) === "interlude") {
+            mediaKind = value.kind
+          }
+
+          if (mediaKind === "video" || mediaKind === "audio") {
+            purpose = mediaKind
+          }
+        }
+
+        if (
+          key === "lottieUrl" ||
+          (key === "assetUrl" && path.at(-2) === "overlayAnimations")
+        ) {
+          purpose = "lottie"
         }
 
         resolveStored(

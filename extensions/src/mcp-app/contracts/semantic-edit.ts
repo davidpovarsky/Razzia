@@ -16,6 +16,8 @@ export const semanticAssetPurposeSchema = z.enum([
   "background",
   "answer-image",
   "audio",
+  "video",
+  "lottie",
 ])
 
 export const semanticAssetRefSchema = z.strictObject({
@@ -135,6 +137,7 @@ export const semanticAssetChoiceSchema = z.strictObject({
       if (!parsed.success) {
         return false
       }
+
       const url = new URL(value)
 
       return (

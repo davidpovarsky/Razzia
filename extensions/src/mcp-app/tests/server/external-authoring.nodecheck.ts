@@ -108,6 +108,27 @@ const capabilities = await createProductionMcpCapabilities({
             url: "/media/game_only_photo.png",
             kind: "image" as const,
           },
+          {
+            ...external.assets[0],
+            id: "game-only-video",
+            url: "/media/game_only_video.mp4",
+            sha256: "c".repeat(64),
+            kind: "video" as const,
+          },
+          {
+            ...external.assets[0],
+            id: "game-only-animation",
+            url: "/media/game_only_animation.json",
+            sha256: "d".repeat(64),
+            kind: "lottie" as const,
+          },
+          {
+            ...external.assets[0],
+            id: "game-only-audio",
+            url: "/media/game_only_audio.mp3",
+            sha256: "e".repeat(64),
+            kind: "audio" as const,
+          },
         ]
       : [],
 })
@@ -497,6 +518,227 @@ test("OAuth draft edit, assets, read, replace, replay, undo, native save and exp
   }
 
   assert.equal((await get(current.draftId)).summary.themeId, external.id)
+})
+
+test("OAuth stored video and Lottie reopen and export with exact account media kinds", async () => {
+  // A package containing only game media does not require any installed theme.
+  const gameOnly = resolveAuthoringPolicy(
+    { ...authoring, installedThemes: () => [] },
+    a.accountId,
+  )
+  const nativeMedia = normalizeStoredDraft(
+    canonicalJson({
+      ...show,
+      cards: [
+        {
+          ...show.cards[0],
+          media: { type: "video", url: "/media/game_only_video.mp4" },
+        },
+        {
+          key: "native-animation",
+          kind: "animation",
+          lottieUrl: "/media/game_only_animation.json",
+        },
+      ],
+    }),
+    gameOnly,
+  )
+  assert.equal(nativeMedia.summary.themeId, showThemeRegistry.classic().id)
+  assert.deepEqual(nativeMedia.summary.diagnostics, [])
+
+  let current = await draft()
+  const patch = async (value: SemanticPatch) => {
+    await semantic.patch(a, command(current, value), { correlationId: key() })
+    current = await get(current.draftId)
+  }
+
+  await patch({
+    kind: "select-theme",
+    theme: { id: external.id, version: external.version },
+  })
+  await patch({
+    kind: "add-card",
+    cardJson: canonicalJson({
+      key: "opening-video",
+      kind: "opening",
+      title: "Installed video",
+      mediaType: "video",
+      mediaUrl: "/media/game_only_video.mp4",
+      overlayAnimations: [
+        {
+          id: "installed-overlay",
+          assetUrl: "/media/game_only_animation.json",
+        },
+      ],
+    }),
+  })
+  await patch({
+    kind: "add-card",
+    cardJson: canonicalJson({
+      key: "installed-animation",
+      kind: "animation",
+      lottieUrl: "/media/game_only_animation.json",
+    }),
+  })
+  await patch({
+    kind: "add-card",
+    cardJson: canonicalJson({
+      key: "installed-audio",
+      kind: "media",
+      mediaType: "audio",
+      mediaUrl: "/media/game_only_audio.mp3",
+    }),
+  })
+  await patch({
+    kind: "update-card",
+    cardKey: "q1",
+    changesJson: canonicalJson({
+      media: { type: "video", url: "/media/game_only_video.mp4" },
+      questionDecoration: {
+        enabled: true,
+        preset: "lottie",
+        lottieUrl: "/media/game_only_animation.json",
+      },
+      interlude: {
+        kind: "video",
+        url: "/media/game_only_video.mp4",
+        durationMs: 3000,
+        advance: "auto",
+        song: { url: "/media/game_only_audio.mp3" },
+      },
+    }),
+  })
+
+  const reopened = await readDraft(
+    { authoring, drafts: repo },
+    a,
+    current.draftId,
+  )
+  assert.deepEqual(reopened, current)
+  const parsed = tadaShowV1Schema.parse(JSON.parse(reopened.authoredShowJson))
+  const question = parsed.cards.find((card) => card.key === "q1")
+  assert(question?.kind === "quiz")
+  assert.equal(question.media?.type, "video")
+  assert.equal(question.media.url, "/media/game_only_video.mp4")
+  assert.equal(
+    question.questionDecoration?.lottieUrl,
+    "/media/game_only_animation.json",
+  )
+  const opening = parsed.cards.find((card) => card.key === "opening-video")
+  assert(opening?.kind === "opening")
+  assert.equal(
+    opening.overlayAnimations?.[0]?.assetUrl,
+    "/media/game_only_animation.json",
+  )
+
+  const finalized = current
+  for (const purpose of ["video", "lottie"] as const) {
+    const assets = await semantic.assets(a, {
+      contractVersion: "0.1.0",
+      draftId: current.draftId,
+      expectedRevision: current.revision,
+      purpose,
+      locale: "en",
+    })
+    const asset = assets.assets.find(
+      (entry) =>
+        entry.ref.assetId ===
+        (purpose === "video" ? "game-only-video" : "game-only-animation"),
+    )
+    assert(asset)
+    assert.equal(
+      asset.mime,
+      purpose === "video" ? "video/mp4" : "application/json",
+    )
+    const own = resolveAuthoringPolicy(authoring, a.accountId)
+    assert.equal(
+      own.semantic?.assets?.resolveAsset(
+        { ...asset.ref, sha256: "f".repeat(64) },
+        { theme: asset.ref.theme, purpose, operation: "preview" },
+      ),
+      undefined,
+    )
+    await assert.rejects(() =>
+      semantic.patch(
+        a,
+        command(finalized, { kind: "set-background", asset: asset.ref }),
+        { correlationId: key() },
+      ),
+    )
+  }
+  const choices = await semantic.assets(a, {
+    contractVersion: "0.1.0",
+    draftId: current.draftId,
+    expectedRevision: current.revision,
+    purpose: "background",
+    locale: "en",
+  })
+  assert(choices.assets.every((asset) => asset.mime.startsWith("image/")))
+  await assert.rejects(() =>
+    semantic.patch(
+      a,
+      command(current, {
+        kind: "update-card",
+        cardKey: "q1",
+        changesJson: canonicalJson({
+          media: { type: "image", url: "/media/game_only_video.mp4" },
+        }),
+      }),
+      { correlationId: key() },
+    ),
+  )
+  await assert.rejects(() => repo.get(b, current.draftId))
+  assert.throws(() =>
+    normalizeStoredDraft(
+      current.authoredShowJson,
+      resolveAuthoringPolicy(authoring, b.accountId),
+    ),
+  )
+
+  assert(issuer.exports)
+  const exportInput = {
+    contractVersion: "0.1.0",
+    draftId: current.draftId,
+    expectedRevision: current.revision,
+    format: "tada-json" as const,
+    idempotencyKey: key(),
+  }
+  const exported = dataSchemas.export_game.parse(
+    await issuer.exports.createAuthorizedDownload(
+      a,
+      { draftId: current.draftId, expectedRevision: current.revision },
+      exportInput.format,
+      {
+        idempotencyKey: exportInput.idempotencyKey,
+        correlationId: key(),
+        inputDigest: hashJson(exportInput),
+      },
+    ),
+  )
+  const download = new Request(exported.downloadUrl)
+  download.headers.set("host", new URL(origin).host)
+  const response = await issuer.fetch(download)
+  assert.equal(response.status, 200)
+  assert.deepEqual(tadaShowV1Schema.parse(await response.json()), parsed)
+  const own = resolveAuthoringPolicy(authoring, a.accountId)
+  assert.throws(() =>
+    normalizeStoredDraft(current.authoredShowJson, own, "export"),
+  )
+  installed = false
+
+  try {
+    await assert.rejects(() => repo.get(a, current.draftId))
+    assert.equal(
+      capabilities.exportPolicy.canExport(
+        { accountId: a.accountId, grantId: a.grantId, clientId: a.clientId },
+        current,
+        "tada-json",
+      ),
+      false,
+    )
+  } finally {
+    installed = true
+  }
 })
 
 test("authenticated catalog includes exact installed versions only for the owning account", async () => {

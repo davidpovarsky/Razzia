@@ -79,7 +79,10 @@ for a saved game. Editing, undo, replacement, preview and export retain that
 same version. list_editing_assets returns admitted built-in or private package
 references; private /media/ paths remain account protected and grant no public
 access. Games may reuse their own package media even when it is not listed as a
-theme asset. Do not copy another account's media or invent asset digests.
+theme asset. Request video or lottie assets with their matching purpose; set
+media.type or scene mediaType for video/audio, and use lottieUrl or
+overlayAnimations[].assetUrl for Lottie. Background and answer-image choices
+contain only images. Do not copy another account's media or invent asset digests.
 
 Choose its exact id/version in Studio or /studio/theme-builder. Installed external
 themes use the same shared entrances, visual/audio slots, global/card/role
