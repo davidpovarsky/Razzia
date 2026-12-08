@@ -98,7 +98,8 @@ export default defineConfig({
         viewport: { width: 1440, height: 1000 },
         launchOptions: {
           executablePath:
-            process.env.TADAZZ_CHROME ?? "/opt/credit-monitor/browser/chrome",
+            process.env.TADAZZ_CHROME ??
+            (process.env.CI ? undefined : "/opt/credit-monitor/browser/chrome"),
           args: ["--no-sandbox"],
         },
       },

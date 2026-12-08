@@ -873,6 +873,23 @@
     ],
     "existingGuardedCases": []
   },
+  "nativeFamilyAcceptance": {
+    "name": "native-family-entrance",
+    "config": "playwright.family-entrance.config.ts",
+    "projects": ["chromium"],
+    "browsers": "chromium",
+    "buildOrdinarySite": false,
+    "remoteQa": "1",
+    "gameSpeed": 1,
+    "files": ["native-family-entrance.spec.ts"],
+    "cases": [
+      {
+        "file": "native-family-entrance.spec.ts",
+        "title": "native Family default runs sequential entrances in a real three-role room"
+      }
+    ],
+    "existingGuardedCases": []
+  },
   "originalCaseBaseline": {
     "path": "packages/e2e/ci-original-case-identities.json",
     "sha256": "1145b115fc46f3934ea3b5b8599a3a8d38b51598ef1b014619e372963f645315"

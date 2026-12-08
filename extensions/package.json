@@ -46,7 +46,10 @@
     "./presentation/package-runtime/use-package-background-fill": "./src/presentation/package-runtime/use-package-background-fill.ts",
     "./core/background-fill": "./src/core/background-fill.ts",
     "./core/show-themes/original-audio-assets.json": "./src/core/show-themes/original-audio-assets.json",
-    "./presentation/tadazz-v4/types": "./src/presentation/tadazz-v4/types.ts"
+    "./presentation/tadazz-v4/types": "./src/presentation/tadazz-v4/types.ts",
+    "./presentation/package-runtime/media-slots": "./src/presentation/package-runtime/media-slots.tsx",
+    "./presentation/show-themes/scene": "./src/presentation/show-themes/scene.ts",
+    "./presentation/package-runtime/native-scene-media": "./src/presentation/package-runtime/native-scene-media.tsx"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.9.1",

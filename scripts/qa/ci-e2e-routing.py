@@ -59,7 +59,11 @@ def read_ledger():
     normal = ledger["normalSpeedAcceptance"]
     assert len(normal["cases"]) == 7
     assert not set(map(identity, normal["cases"])) & set(identities)
-    all_lanes = [*ledger["lanes"], *ledger["operatorLanes"], normal]
+    family = ledger["nativeFamilyAcceptance"]
+    assert len(family["cases"]) == 1
+    assert not set(map(identity, family["cases"])) & (set(identities) | set(map(identity, normal["cases"])))
+    assert family["existingGuardedCases"] == []
+    all_lanes = [*ledger["lanes"], *ledger["operatorLanes"], normal, family]
     names = [lane["name"] for lane in all_lanes]
     assert len(names) == len(set(names))
     for lane in all_lanes:
@@ -82,7 +86,7 @@ def selected_lane(ledger, name):
             "projects": ["chromium"],
             "cases": [case for lane in [*ledger["lanes"], *ledger["operatorLanes"]] for case in lane["cases"]],
         }
-    matches = [lane for lane in [*ledger["lanes"], ledger["normalSpeedAcceptance"]] if lane["name"] == name]
+    matches = [lane for lane in [*ledger["lanes"], ledger["normalSpeedAcceptance"], ledger["nativeFamilyAcceptance"]] if lane["name"] == name]
     assert len(matches) == 1, "Unknown or operator-only lane"
     return matches[0]
 
