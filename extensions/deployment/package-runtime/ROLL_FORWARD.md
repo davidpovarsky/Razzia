@@ -88,6 +88,18 @@ The stage gate requires both current site build flags above, the isolated
 catalogue from `publishedGameIds`. Historical original-theme qualification stays
 mandatory without republishing those historical sample games.
 
+The source run and immutable build base are also explicit proxy-runner inputs:
+
+```bash
+python3 -B extensions/qa/phase3-native-consent/proxy-verify.py \
+  --source-run "$TADAZZ_SOURCE_RUN" --immutable \
+  --base-image "$TADAZZ_BASE_IMAGE"
+```
+
+The proxy runner verifies the local image's exact ID and Linux/arm64 platform
+before it creates its qualification container. Its receipt is required by stage;
+an old receipt from another base image cannot qualify this release.
+
 ## Qualify the actual final package worker and runtime
 
 The reusable controller and its driver live in:
@@ -249,12 +261,82 @@ and localhost/public HTTP boundaries. Its result deliberately reports
 `imageBytesVerified:false`: inspecting actual candidate artifact bytes is
 the next deployment gate, completed while that candidate is still stopped.
 
+## Owned room admission gate across the release
+
+Before the runtime, restored-backup qualification, application or worker
+activation, one release owner must hold native room admission closed across the
+whole transaction. Existing rooms continue running; a drain does not make them
+safe to stop until the native registry reports exactly zero.
+
+Use the existing reviewed `OwnedDrainFlag` primitive from
+`scripts/activity/deploy-activity.py`, as the activity upgrade operator does.
+It creates `CONFIG_PATH/tadazz-release-drain.json` exclusively, with mode 0600,
+a transaction identity and no symlink following; it verifies inode and exact
+contents before removing only its own flag. Bind its source hash, transaction
+identity, actual config mount and current application container/image IDs in
+the private release plan. If a flag already exists, reconcile its owner; do not
+adopt or delete it.
+
+All canonical mutating helpers use `/run/lock/tadazz-mcp-deploy.lock`.
+The release owner must coordinate those lock acquisitions and verify its
+unchanged admission flag before each activation and after each helper returns.
+Do not hold a second independent descriptor to the same lock while invoking a
+helper that acquires it itself. The old `/var/lock/tadazz-release.lock` is a
+different lock and is not a substitute. A single release owner and the
+exclusively owned native flag cover the intervals between helper invocations;
+each helper still rechecks its own exact mutable state under the canonical lock.
+
+`deploy-mcp-site.py` reads only the existing authenticated loopback
+`GET /api/internal/activity-release` endpoint. It obtains the operator key
+from the freshly inspected application environment in memory and sends it only
+as the request header. Never copy that key into command arguments, environment
+overrides, reports, receipts or log output. The probe disables proxies and
+redirects, bounds the body and socket reads, validates the exact response
+schema and timestamp, and pins the container, image, configuration and start
+time before and after the request. The reported revision is checked against
+that exact container's `TADAZZ_RELEASE_REVISION`; a legitimate `unknown`
+remains `unknown` in evidence and does not qualify a source revision.
+
+Both `qualify-backup` and `deploy` require a fresh zero count and
+`draining:true` immediately before their first Docker stop. Missing keys,
+unavailable or stale status, changed identity, active rooms or unheld admission
+stop the operation before any application stop. Generic startup messages, a
+quiet log and absent room events never establish zero active rooms. Preflight
+can report an unheld zero-room observation, but this does not authorize a stop
+and does not assert ownership of the admission flag.
+
+The release owner must use this sequence:
+
+1. Verify the current exact container and mounted config, create its owned
+   native admission flag, and obtain a fresh authenticated zero-room proof.
+   If rooms remain, keep them running and defer activation; do not force-close
+   a room. A missing operator key or endpoint is a release blocker to resolve
+   through a separately reviewed bootstrap, never a reason to infer zero.
+2. Keep the same owned flag through runtime activation, restored-backup and
+   candidate-boot qualification, application cutover and worker activation.
+   Recheck ownership and fresh native zero-room evidence before each helper;
+   the two application pre-stops independently enforce their own evidence.
+3. On success, verify the intended application is healthy, remove only this
+   transaction's flag through `OwnedDrainFlag.remove()`, and confirm a fresh
+   authenticated response reports `draining:false`.
+4. On any failure, finish or reconcile the affected helper's rollback, verify
+   which exact application is healthy, and execute the same compensating
+   admission resume in the owner's `finally` path. Preserve receipts of the
+   actual activation and resume outcomes. If ownership changed or application
+   identity/health is unresolved, retain the flag, record that admission remains
+   closed and reconcile the conflict; never remove another owner's gate.
+
+This ownership/resume plan is required release evidence. The read-only room
+probe does not create, adopt or remove the flag and reports
+`checkStopRaceEliminated:false` because it does not own the release-wide
+transaction.
+
 ## Activation sequence and recovery
 
-Before activation, the release owner must confirm the active-game drain and
-restorable application backup required by the existing application operator.
-The runtime helper uses the same `/run/lock/tadazz-mcp-deploy.lock` lock as
-the application operator. It cannot enforce a release-wide human drain.
+After the release owner holds and verifies the admission gate above, confirm
+the restorable application backup required by the existing application
+operator. The runtime helper uses the same canonical lock but does not itself
+own or resume native admission.
 
 1. Run the runtime helper with the freshly reviewed exact plan.
 2. Re-inspect the new runtime ID, image and revision. Use those exact pins for
@@ -344,6 +426,8 @@ make no production, Docker, systemd or network changes:
 python3 -B -m unittest discover -s extensions/deployment \
   -p test_roll_forward_package_runtime.py -v
 python3 -B extensions/deployment/test-deploy-mcp-site-runtime.py
+python3 -B extensions/deployment/test-release-room-gate.py
+python3 -B extensions/deployment/deploy-mcp-site.py --self-test
 ```
 
 Coverage includes read-only inspection/preflight, exact policy preservation,
