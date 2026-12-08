@@ -362,6 +362,8 @@ def source_refs(lane):
         "packages/e2e/ci-case-routing.json",
         "extensions/qa/package-builder.ts", "extensions/qa/package-runtime-server.ts",
         "extensions/qa/package-runtime-tls-server.ts", "extensions/src/testkit/package-fixtures.ts",
+        "extensions/src/testkit/package-theme-source.ts",
+        "extensions/src/testkit/package-heavy-workload.ts",
         "packages/e2e/utils/package-install.ts", "packages/e2e/utils/package-auth.ts",
         "packages/e2e/utils/package-lobby.ts",
         "packages/e2e/" + lane["config"],
