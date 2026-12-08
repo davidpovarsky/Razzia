@@ -5,31 +5,44 @@ import { getRole, getToken } from "@razzia/web/lib/session"
 import { SESSION_ROLES } from "@razzia/common/constants"
 
 type Channel = "web" | "voice" | "whatsapp"
-type Options = {
+interface Options {
   games: Array<{ id: string; title: string; paid: boolean }>
   channels: Record<Channel, boolean>
   phone: string | null
   whatsapp: string | null
 }
-type Credential = { ok: boolean; code?: string; expires?: number }
+interface Credential {
+  ok: boolean
+  code?: string
+  expires?: number
+}
 const enabled = import.meta.env.VITE_TADAZZ_AI_SUPPORT_ENABLED === "true"
 async function supportRequest<T>(path: string, body?: object): Promise<T> {
   const token = getToken()
-  if (!token) throw new Error("Sign in required")
-  const response = await fetch("/api/support/" + path, {
+
+  if (!token) {
+    throw new Error("Sign in required")
+  }
+
+  const response = await fetch(`/api/support/${path}`, {
     method: body ? "POST" : "GET",
     credentials: "same-origin",
     cache: "no-store",
     headers: {
-      Authorization: "Bearer " + token,
+      Authorization: `Bearer ${token}`,
       ...(body ? { "Content-Type": "application/json" } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
     signal: AbortSignal.timeout(10_000),
   })
-  if (!response.ok) throw new Error("Support unavailable")
+
+  if (!response.ok) {
+    throw new Error("Support unavailable")
+  }
+
   return response.json() as Promise<T>
 }
+
 export function SupportAccess() {
   const { i18n } = useTranslation("tadazzSite")
   const he = (i18n.resolvedLanguage ?? i18n.language).startsWith("he")
@@ -45,50 +58,74 @@ export function SupportAccess() {
   } | null>(null)
   const [status, setStatus] = useState("")
   useEffect(() => {
-    if (!enabled || getRole() !== SESSION_ROLES.MANAGER) return
+    if (!enabled || getRole() !== SESSION_ROLES.MANAGER) {
+      return
+    }
+
     let cancelled = false
     void supportRequest<Options>("options")
       .then((data) => {
-        if (cancelled || !Array.isArray(data.games)) return
+        if (cancelled || !Array.isArray(data.games)) {
+          return
+        }
+
         setOptions(data)
-        setGame(data.games.find((g) => g.paid)?.id ?? data.games[0]?.id ?? "")
+        setGame(
+          data.games.find((g) => g.paid)?.id ?? data.games.at(0)?.id ?? "",
+        )
       })
       .catch(() => {
         /* Existing human chat remains available. */
       })
+
     return () => {
       cancelled = true
     }
   }, [])
   useEffect(() => {
-    if (!credential) return
+    if (!credential) {
+      return
+    }
+
     const timer = window.setTimeout(
       () => setCredential(null),
       Math.max(0, credential.expires - Date.now()),
     )
+
     return () => window.clearTimeout(timer)
   }, [credential])
-  if (!options) return null
+
+  if (!options) {
+    return null
+  }
+
   const selected = options.games.find((g) => g.id === game)
   const request = async (channel: Channel) => {
-    if (!selected?.paid || busy) return
+    if (!selected?.paid || busy) {
+      return
+    }
+
     setBusy(true)
     setStatus("")
     setCredential(null)
+
     try {
       const res = await supportRequest<Credential>("code", {
         gameId: game,
         channel,
       })
+
       if (
         !res.ok ||
         typeof res.code !== "string" ||
         typeof res.expires !== "number"
-      )
+      ) {
         throw Error("Unavailable")
+      }
+
       setCredential({
         channel,
-        code: channel === "voice" ? res.code : "TADAZZ SUPPORT " + res.code,
+        code: channel === "voice" ? res.code : `TADAZZ SUPPORT ${res.code}`,
         expires: res.expires,
       })
     } catch {
@@ -103,15 +140,23 @@ export function SupportAccess() {
     }
   }
   const reportPayment = async () => {
-    if (!game || busy) return
+    if (!game || busy) {
+      return
+    }
+
     setBusy(true)
     setStatus("")
+
     try {
       const r = await supportRequest<{ ok: boolean }>("intake", {
         gameId: game,
         reason: "payment",
       })
-      if (!r.ok) throw Error("Unavailable")
+
+      if (!r.ok) {
+        throw Error("Unavailable")
+      }
+
       setStatus(
         tr(
           "Your payment issue was recorded for human review.",
@@ -129,6 +174,7 @@ export function SupportAccess() {
       setBusy(false)
     }
   }
+
   return (
     <div className="tadazz-support-access" dir={he ? "rtl" : "ltr"}>
       <TadazzButton
@@ -268,14 +314,12 @@ export function SupportAccess() {
                 </TadazzButton>
                 {credential.channel === "voice" &&
                   /^\+?[0-9]{8,15}$/.test(options.phone ?? "") && (
-                    <a href={"tel:" + options.phone}>{options.phone}</a>
+                    <a href={`tel:${options.phone}`}>{options.phone}</a>
                   )}
                 {credential.channel === "whatsapp" &&
                   /^\+?[0-9]{8,15}$/.test(options.whatsapp ?? "") && (
                     <a
-                      href={
-                        "https://wa.me/" + options.whatsapp?.replace(/^\+/, "")
-                      }
+                      href={`https://wa.me/${options.whatsapp?.replace(/^\+/, "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
