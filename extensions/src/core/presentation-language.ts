@@ -32,6 +32,18 @@ export function normalizePresentationLocale(
   return PRESENTATION_LOCALES.find((locale) => locale === language)
 }
 
+/** Resolve a saved show language before the interface/preview language. */
+export function resolvePresentationLocale(
+  saved: unknown,
+  fallback: unknown,
+): PresentationLocaleId {
+  return (
+    normalizePresentationLocale(saved) ??
+    normalizePresentationLocale(fallback) ??
+    "en"
+  )
+}
+
 /** Also preserve direction for legacy sandbox snapshots outside the supported set. */
 export function presentationLanguageDirection(value: unknown): "ltr" | "rtl" {
   return ["he", "ar", "fa", "ur"].includes(baseLanguage(value)) ? "rtl" : "ltr"

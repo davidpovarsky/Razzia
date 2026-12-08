@@ -3,6 +3,7 @@ import { useFormContext, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { useQuery } from "@tanstack/react-query"
 import {
+  resolvePresentationLocale,
   createDefaultShowTheme,
   isQuizExtrasV2,
   nativeBundleToAuthoredShow,
@@ -239,7 +240,10 @@ export function useStudioPreviewSource() {
   const { control } = useFormContext<QuizzFormValues>()
   const questions = useWatch({ control, name: "questions" })
   const subject = useWatch({ control, name: "subject" })
-  const locale = defaults.presentationLocale ?? i18n.language
+  const locale = resolvePresentationLocale(
+    defaults.presentationLocale,
+    i18n.resolvedLanguage ?? i18n.language,
+  )
   const source = useMemo(() => {
     if (!extras) {
       return null
@@ -311,7 +315,10 @@ export function useStudioPreviewSource() {
 export function useStudioCatalogueSource() {
   const { defaults } = useStudioEditor()
   const { i18n } = useTranslation()
-  const locale = defaults.presentationLocale ?? i18n.language
+  const locale = resolvePresentationLocale(
+    defaults.presentationLocale,
+    i18n.resolvedLanguage ?? i18n.language,
+  )
   const registry = useInstalledThemeCatalog()
   const source = useMemo(() => {
     const he = locale.startsWith("he")

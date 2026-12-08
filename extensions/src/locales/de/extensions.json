@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "Studio-Einstellungen & Standardwerte",
       "subtitle": "Standardwerte für die Show, Kartenerstellung und globale Präsentationsregeln anpassen.",
+      "presentationLanguage": "Spielsprache",
+      "presentationLanguageAutomatic": "Sprache der Benutzeroberfläche übernehmen",
+      "presentationLanguageDescription": "Legt Sprache und Leserichtung der Show fest. Fragen, Antworten und Medien bleiben unverändert.",
       "newQuestionMode": "Standardmodus für neue Karten",
       "newCardsDescription": "Neue Fragenkarten auf der Zeitleiste verwenden automatisch diesen Modus.",
       "applyAllQuestions": "Auf alle bestehenden Fragen anwenden",

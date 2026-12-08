@@ -4,6 +4,7 @@ import {
 } from "../studio/studio-canvas-editor"
 import { useStudioPreviewSource } from "../studio/studio-preview-source"
 import {
+  resolvePresentationLocale,
   resolveCardStageAnimations,
   resolveQuestionDecoration,
   resolveShowTheme,
@@ -439,7 +440,10 @@ export function QuestionLivePreview({
                 packageContext={packageContext}
                 authoredKey={authoredKey}
                 phase={phase === "answers" ? "voting" : phase}
-                locale={defaults.presentationLocale ?? i18n.language}
+                locale={resolvePresentationLocale(
+                  defaults.presentationLocale,
+                  i18n.resolvedLanguage ?? i18n.language,
+                )}
                 timeline={timeline}
                 paused={animatedQuestion !== question}
                 elapsedMs={previewElapsedMs}

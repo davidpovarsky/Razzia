@@ -1,3 +1,4 @@
+import { presentationLanguageDirection } from "../../core/presentation-language.ts"
 import { FullShowRuntimeStageV3 } from "./full-show-runtime.tsx"
 import { hashJson } from "../contracts/canonical.ts"
 import { FullShowAudioV3 } from "./full-show-audio.tsx"
@@ -205,7 +206,9 @@ function NativeScene({
       {cinematic ? (
         <TadazzV4StageAdapter
           ref={stage}
-          direction={input.inventory.context.locale === "he" ? "rtl" : "ltr"}
+          direction={presentationLanguageDirection(
+            input.inventory.context.locale,
+          )}
           labels={labels.labels}
           v4Labels={labels.v4Labels}
           reducedMotion={input.inventory.context.reducedMotion}
@@ -357,6 +360,8 @@ export function FullShowNativeStageV3({
       <ShowThemeScope theme={theme}>
         <div
           ref={stageElement}
+          lang={input.inventory.context.locale}
+          dir={presentationLanguageDirection(input.inventory.context.locale)}
           data-full-show-stage={content.kind}
           data-full-show-theme={input.theme.id}
           data-full-show-chapter={input.inventory.selectedChapterId}

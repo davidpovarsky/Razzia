@@ -526,6 +526,9 @@
     "settings": {
       "globalTitle": "スタジオ設定とデフォルト",
       "subtitle": "タイムラインのデフォルト設定、カード作成時の挙動、全体プレゼンテーション方針を設定します。",
+      "presentationLanguage": "ゲームの言語",
+      "presentationLanguageAutomatic": "インターフェースの言語に従う",
+      "presentationLanguageDescription": "ゲームの言語と読み方向を設定します。質問、回答、メディアは変更されません。",
       "newQuestionMode": "新しいカードのデフォルトモード",
       "newCardsDescription": "タイムラインに追加される新しい質問カードは自動的にこのモードになります。",
       "applyAllQuestions": "既存のすべての問題に適用",

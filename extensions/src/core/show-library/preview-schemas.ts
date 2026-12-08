@@ -1,5 +1,6 @@
 import { compareIdentityKeys } from "./identity-rule"
 import { z } from "zod"
+import { PRESENTATION_LOCALES } from "../presentation-language"
 import { assetReferenceSchema } from "./schemas"
 import {
   digestSchema,
@@ -12,7 +13,7 @@ import {
 export const previewContextSchema = z.strictObject({
   mode: z.literal("demo"),
   role: previewRoleSchema,
-  locale: z.enum(["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"]),
+  locale: z.enum(PRESENTATION_LOCALES),
   reducedMotion: z.boolean(),
   join: z.literal("unavailable-demo"),
   actions: z.literal("synthetic-only"),
