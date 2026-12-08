@@ -11,6 +11,7 @@ import {
 } from "./interlude-presenter"
 import { StageFitContainer } from "./stage-fit"
 import {
+  authoredScenePlayback,
   createMediaCompletionCommand,
   mediaCompletionScope,
 } from "./media-completion-command"
@@ -89,6 +90,11 @@ export const ExtensionStageContent = ({
           serverStartedAt={extensionState.startedAt}
           epoch={extensionState.epoch}
           controlledPaused={extensionState.pause?.paused}
+          controlledTimeMs={
+            extensionState.pause?.paused
+              ? authoredScenePlayback(extensionState)?.elapsedMs
+              : undefined
+          }
           isManager={isManager}
           onMediaEnded={(url) => {
             const command = createMediaCompletionCommand(

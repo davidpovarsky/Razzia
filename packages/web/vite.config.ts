@@ -1,4 +1,5 @@
 import { ACCEPTED_MEDIA_TYPES } from "@razzia/common/src/constants.ts"
+import { resolveMediaByteRange } from "@razzia/common/src/media-byte-range.ts"
 import tailwindcss from "@tailwindcss/vite"
 import { tanstackRouter } from "@tanstack/router-plugin/vite"
 import react from "@vitejs/plugin-react"
@@ -41,7 +42,7 @@ const mediaMimeTypes: Record<string, string> = {
   ".json": "application/json; charset=utf-8",
 }
 
-const serveDir =
+export const serveDir =
   (prefix: string, dir: string, mimeTypes: Record<string, string>) =>
   (req: IncomingMessage, res: ServerResponse, next: () => void): void => {
     if (!req.url?.startsWith(prefix)) {
@@ -71,7 +72,38 @@ const serveDir =
       mimeTypes[path.extname(filePath)] ?? "application/octet-stream",
     )
 
-    fs.createReadStream(filePath).pipe(res)
+    const { size } = fs.statSync(filePath)
+    const range = resolveMediaByteRange(req.headers.range, size)
+    res.setHeader("Accept-Ranges", "bytes")
+
+    if (range.status === 416) {
+      res.statusCode = 416
+      res.setHeader("Content-Range", `bytes */${size}`)
+      res.setHeader("Content-Length", "0")
+      res.end()
+
+      return
+    }
+
+    res.statusCode = range.status
+    res.setHeader("Content-Length", String(range.end - range.start + 1))
+
+    if (range.status === 206) {
+      res.setHeader(
+        "Content-Range",
+        `bytes ${range.start}-${range.end}/${size}`,
+      )
+    }
+
+    if (req.method === "HEAD" || size === 0) {
+      res.end()
+
+      return
+    }
+
+    fs.createReadStream(filePath, { start: range.start, end: range.end }).pipe(
+      res,
+    )
   }
 
 const serveBranding = serveDir(

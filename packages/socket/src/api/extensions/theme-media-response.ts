@@ -1,5 +1,6 @@
 /* oxlint-disable typescript/no-non-null-assertion -- Regex group is read only after the explicit successful range match. */
 import type { Context } from "hono"
+import { resolveMediaByteRange } from "@razzia/common/media-byte-range"
 import type { ShowThemeDefinition } from "@razzia/extensions/core"
 const mime: Record<string, string> = {
   png: "image/png",
@@ -30,47 +31,30 @@ export function themeMediaResponse(
   c.header("X-Content-Type-Options", "nosniff")
   c.header("Cross-Origin-Resource-Policy", "same-origin")
   c.header("Content-Security-Policy", "default-src 'none'; sandbox")
+
+  return byteRangeResponse(c, bytes)
+}
+
+/** Send exact stored bytes without changing the caller's authorization or MIME/security headers. */
+export function byteRangeResponse(c: Context, bytes: Uint8Array) {
   c.header("Accept-Ranges", "bytes")
-  const range = c.req.header("Range")
+  const range = resolveMediaByteRange(c.req.header("Range"), bytes.length)
 
-  if (!range) {
-    c.header("Content-Length", String(bytes.length))
-
-    return c.body(Uint8Array.from(bytes).buffer, 200)
-  }
-
-  const match = /^bytes=(\d*)-(\d*)$/u.exec(range)
-  let start = 0
-  let end = bytes.length - 1
-
-  if (match && (match[1] || match[2])) {
-    if (!match[1]) {
-      start = Math.max(0, bytes.length - Number(match[2]))
-    } else {
-      start = Number(match[1])
-
-      if (match[2]) {
-        end = Math.min(end, Number(match[2]))
-      }
-    }
-  }
-
-  if (
-    !match ||
-    (!match[1] && !match[2]) ||
-    !Number.isSafeInteger(start) ||
-    !Number.isSafeInteger(end) ||
-    start > end ||
-    start >= bytes.length
-  ) {
+  if (range.status === 416) {
     c.header("Content-Range", `bytes */${bytes.length}`)
 
     return c.body(null, 416)
   }
 
-  const chunk = bytes.subarray(start, end + 1)
-  c.header("Content-Range", `bytes ${start}-${end}/${bytes.length}`)
+  const chunk = bytes.subarray(range.start, range.end + 1)
   c.header("Content-Length", String(chunk.length))
 
-  return c.body(Uint8Array.from(chunk).buffer, 206)
+  if (range.status === 206) {
+    c.header(
+      "Content-Range",
+      `bytes ${range.start}-${range.end}/${bytes.length}`,
+    )
+  }
+
+  return c.body(Uint8Array.from(chunk).buffer, range.status)
 }
