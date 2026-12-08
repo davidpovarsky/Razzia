@@ -35,7 +35,7 @@ export function createExternalParityFixture(version = "1.0.0") {
       properties: ["opacity", "hidden", "rotation"],
       placement: {
         assetId: "backdrop",
-        slots: ["question", "results"],
+        slots: ["question", "resultsReveal"],
         x: 88,
         y: 3,
         width: 5,

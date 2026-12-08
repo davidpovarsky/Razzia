@@ -149,7 +149,7 @@ function packageFixture() {
   }))
   const url = `https://isolated.example/render?ticket=synthetic.receipt&theme=${definition.id}`
   mocks.request.mockImplementation(async (path: string) => {
-    if (path === "/api/packages/") {
+    if (path === "/api/packages") {
       return {
         packages: [
           {

@@ -200,7 +200,7 @@ export async function loadStudioPreviewAdmission({
   if (!runtime) throw new SiteApiError(409, "preview-package-unavailable")
 
   const listing = installedPackagesSchema.parse(
-    await siteRequest("/api/packages/", { signal }),
+    await siteRequest("/api/packages", { signal }),
   )
   assertAccount()
   const row = listing.packages.find(

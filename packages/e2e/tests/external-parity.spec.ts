@@ -345,7 +345,7 @@ test("external package creation, editing, publication and real three-role game p
   )
   await page
     .getByTestId("theme-builder")
-    .getByRole("button", { name: "Save", exact: true })
+    .getByRole("button", { name: "Save draft", exact: true })
     .click()
   expect((await savedResponse).ok()).toBe(true)
   const saved = await (await request.get(documentPath, { headers })).json()
@@ -401,6 +401,10 @@ test("external package creation, editing, publication and real three-role game p
     .click()
   await page.getByTestId("editor-question-card-0").click()
   let editorFrame = await runtime(page)
+  const canvasElement = page
+    .getByRole("region", { name: "Live preview", exact: true })
+    .frameLocator("iframe")
+    .locator('[data-studio-element="theme:emblem"]')
   expect((await snapshot(editorFrame)).presentation.editing).toBe(true)
   await editorFrame.locator('[data-studio-element="theme:emblem"]').click()
   const inspector = page.getByTestId("studio-element-inspector")
@@ -415,9 +419,7 @@ test("external package creation, editing, publication and real three-role game p
   await inspector
     .getByRole("spinbutton", { name: "Opacity", exact: true })
     .press("Tab")
-  await expect(
-    editorFrame.locator('[data-studio-element="theme:emblem"]'),
-  ).toHaveCSS("opacity", "0.7")
+  await expect(canvasElement).toHaveCSS("opacity", "0.7")
   const gameSaved = page.waitForResponse(
     (response) =>
       response.request().method() === "PUT" &&
@@ -429,12 +431,8 @@ test("external package creation, editing, publication and real three-role game p
   await page.reload()
   await page.getByTestId("editor-question-card-0").click()
   editorFrame = await runtime(page)
-  await expect(
-    editorFrame.locator('[data-studio-element="theme:emblem"]'),
-  ).toHaveCSS("opacity", "0.7")
-  await expect(
-    editorFrame.locator('[data-studio-element="theme:emblem"]'),
-  ).toHaveCSS("color", "rgb(253, 240, 219)")
+  await expect(canvasElement).toHaveCSS("opacity", "0.7")
+  await expect(canvasElement).toHaveCSS("color", "rgb(253, 240, 219)")
   proof.checks.publishedCompositionAppliedAndCanvasEditSaved = true
   save("real-room-and-three-roles")
   const roomResponse = await request.post("/api/games", {
