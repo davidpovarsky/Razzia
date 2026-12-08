@@ -17,7 +17,10 @@ BASE = ROOT / "docs/extensions/plans/phase3-takeover-20261117"
 parser = argparse.ArgumentParser()
 parser.add_argument("--source-run", default="tadazz-codex-3741f5fa43b3-b739cd6a")
 parser.add_argument("--immutable", action="store_true")
+parser.add_argument("--base-image", required=True, help="Exact immutable sha256 image used for release staging")
 args = parser.parse_args()
+if not re.fullmatch(r"sha256:[a-f0-9]{64}", args.base_image):
+    parser.error("--base-image must be an exact immutable sha256 image ID")
 source_run = args.source_run
 assert re.fullmatch(r"tadazz-codex-[a-f0-9]{12}-[a-f0-9]{8}",source_run)
 inputs = json.loads((BASE/source_run/"input-manifest.json").read_text(encoding="utf8"))
@@ -32,10 +35,14 @@ if args.immutable:
 run = f"tadazz-codex-proxy-{inputs['sha'][:12]}-{uuid.uuid4().hex[:8]}"
 evidence = BASE/run
 evidence.mkdir()
-config = {"run": run, "sourceRun": source_run, "sha": inputs["sha"], "manifest": inputs["files"], "files": files, "immutable":args.immutable, "controllerSha256":controller_hash}
+config = {"run": run, "sourceRun": source_run, "sha": inputs["sha"], "manifest": inputs["files"], "files": files, "immutable":args.immutable, "controllerSha256":controller_hash,"baseImage":args.base_image}
 REMOTE = r'''
 import hashlib,json,pathlib,subprocess,time,re,shutil
 c=CONFIG
+image=c['baseImage']
+assert re.fullmatch(r'sha256:[a-f0-9]{64}',image), 'Immutable release image required'
+image_facts=json.loads(subprocess.check_output(['docker','image','inspect',image]))[0]
+assert image_facts['Id']==image and image_facts.get('Os')=='linux' and image_facts.get('Architecture')=='arm64', 'Release image identity or platform changed'
 facts=json.loads(subprocess.check_output(['docker','inspect','tadazz-phase2-20261116']))[0]
 assert facts['State']['Running'] and facts['HostConfig']['NetworkMode']=='none' and not facts['HostConfig']['PortBindings']
 base=pathlib.Path('/home/ubuntu/tadazz-phase2-20261116/evidence')
@@ -58,7 +65,6 @@ code='/evidence/'+c['run']+'/overlay'
 fixture='/evidence/'+c['run']+'/fixtures'
 (owned/'fixtures').mkdir(mode=0o700)
 container=c['run']
-image='sha256:417cc204da575626fb32c9a74435802e5222c3ef86fbce1578414bfa61ab4346'
 rootfs=pathlib.Path('/var/lib/docker/rootfs/overlayfs')/facts['Id']
 original_deps=pathlib.Path('/proc')/str(facts['State']['Pid'])/'root/tmp/phase3-999ed90c/deps'
 def dependency_hashes(root):
@@ -109,5 +115,5 @@ receipt = json.loads(result.stdout)
 (evidence/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8",newline="\n")
 print(json.dumps({k:receipt[k] for k in ["sha","sourceRun","baseHashesUnchanged","newFileHashesUnchanged","combinedImmutableGate","sdkCacheHashesVerifiedBeforeAfter","privacyProof","exit","seconds","stdout","stderr"]},indent=2))
 privacy_expected={"version":1,"passed":True,"ordinaryAccessControl":True,"ordinaryUpstreamErrorControl":True,"sensitiveAccessLogAbsent":True,"sensitiveErrorLogAbsent":True,"protectedSuccess":True,"protectedDenial":True,"protectedUpstreamFailure":True}
-passed=receipt["exit"]==0 and receipt["baseHashesUnchanged"] and receipt["newFileHashesUnchanged"] and receipt["sdkCacheHashesVerifiedBeforeAfter"] and receipt["privacyProof"]==privacy_expected
+passed=receipt.get("runnerImage")==args.base_image and receipt["exit"]==0 and receipt["baseHashesUnchanged"] and receipt["newFileHashesUnchanged"] and receipt["sdkCacheHashesVerifiedBeforeAfter"] and receipt["privacyProof"]==privacy_expected
 raise SystemExit(0 if passed and (not args.immutable or receipt["combinedImmutableGate"]) else 1)
