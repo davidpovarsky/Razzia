@@ -485,7 +485,20 @@ export function RazziaApplicationStage({
             widthOverride={fit.width}
             heightOverride={fit.height}
           >
-            <NativeGameSurface theme={theme}>
+            <NativeGameSurface
+              theme={theme}
+              answerEntrancePlayback={
+                (card?.kind === "quiz" || card?.kind === "survey") &&
+                ["answers", "voting"].includes(chapter.phase)
+                  ? {
+                      epoch: String(questionEpoch ?? card.key),
+                      paused: frame.clock.paused,
+                      reducedMotion: frame.reducedMotion,
+                      elapsedMs: frame.clock.elapsedMs,
+                    }
+                  : undefined
+              }
+            >
               {heading}
               {content}
             </NativeGameSurface>

@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { answerEntrancePresetSchema } from "../answer-entrances"
 import { familyMixupEditableElements } from "./family-mixup-editable-elements"
 import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
 import { runtimePinSchema, sandboxDefinitionSchema } from "../packages/protocol"
@@ -190,6 +191,7 @@ export const showThemeDefinitionSchema = z
         "dark-on-light-with-selected-outline",
       ]),
     }),
+    defaultAnswerEntrance: answerEntrancePresetSchema.optional(),
     editableElements: themeEditableElementsSchema.optional(),
     slots: z.record(z.enum(SHOW_THEME_SLOTS), slot),
     audioEvents: z.record(z.enum(SHOW_THEME_AUDIO_EVENTS), audioEvent),
