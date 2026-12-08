@@ -353,7 +353,7 @@ export function admitRoomThemeSequence(
     !isQuizExtrasV2(extras) ||
     !hasThemeSequence(extras.timeline)
   ) {
-    return { definitions: [], compositions }
+    return { definitions: [], compositions, showTitle: title.slice(0, 240) }
   }
 
   for (const { selection, composition } of sequenceAppearanceReferences(
@@ -393,5 +393,9 @@ export function admitRoomThemeSequence(
     }
   }
 
-  return { definitions: [...definitions.values()], compositions }
+  return {
+    definitions: [...definitions.values()],
+    compositions,
+    showTitle: title.slice(0, 240),
+  }
 }

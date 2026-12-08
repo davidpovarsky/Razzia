@@ -144,6 +144,7 @@ export class ExtensionGameSession {
     composition:
       (ApplicationCompositionAppearance & { showTitle?: string }) | null = null,
     resources?: {
+      showTitle?: string
       definitions: readonly ShowThemeDefinition[]
       compositions: ReadonlyMap<
         string,
@@ -161,7 +162,8 @@ export class ExtensionGameSession {
     this.publicCompositionDefinitionJson = appearance
       ? JSON.stringify(projectApplicationComposition(appearance, false))
       : null
-    this.compositionTitle = composition?.showTitle?.slice(0, 240) ?? ""
+    this.compositionTitle =
+      (resources?.showTitle ?? composition?.showTitle)?.slice(0, 240) ?? ""
     this.compositionMediaNames = new Set(
       appearance ? publicApplicationCompositionMediaNames(appearance) : [],
     )
@@ -560,10 +562,15 @@ export class ExtensionGameSession {
         : null
     if (compositionJson) {
       extrasPayload.applicationCompositionJson = compositionJson
-      extrasPayload.applicationCompositionTitle =
-        activeComposition?.showTitle ?? this.compositionTitle
     } else if (activePin) {
       extrasPayload.applicationCompositionUnavailable = true
+    }
+
+    // The saved game title also belongs to built-in themes without a composition.
+    const showTitle =
+      this.compositionTitle || activeComposition?.showTitle || ""
+    if (showTitle || compositionJson) {
+      extrasPayload.applicationCompositionTitle = showTitle
     }
 
     const launch = this.delegate?.getPresentationLaunch?.()
