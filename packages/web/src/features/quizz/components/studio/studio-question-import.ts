@@ -1,3 +1,4 @@
+import { QUESTION_LEAD_IN_SECONDS } from "@razzia/common/constants"
 import type { Question } from "@razzia/common/types/game"
 import { quizzValidator } from "@razzia/common/validators/quizz"
 import {
@@ -32,9 +33,13 @@ const lastQuestionIndex = (items: readonly TimelineItem[]) =>
     -1,
   )
 
-/** Only the untouched, sole blank scaffold may disappear on an ordinary add. */
-export function hasEmptyQuestionScaffold(snapshot: StudioSnapshot) {
+/** Only a new game with one untouched blank scaffold may replace it on an add. */
+export function hasEmptyQuestionScaffold(
+  snapshot: StudioSnapshot,
+  quizzId: string | null,
+) {
   if (
+    quizzId !== null ||
     !isQuizExtrasV2(snapshot.extras) ||
     snapshot.questionIds.length !== 1 ||
     snapshot.extras.timeline.length !== 1 ||
@@ -58,11 +63,20 @@ export function hasEmptyQuestionScaffold(snapshot: StudioSnapshot) {
     question.solutions?.length === 1 &&
     question.solutions[0] === 0 &&
     question.time === 20 &&
+    question.cooldown === QUESTION_LEAD_IN_SECONDS &&
     !question.media &&
-    Object.keys(question).every((key) =>
-      ["type", "question", "answers", "solutions", "time", "cooldown"].includes(
-        key,
-      ),
+    // Mounted form controls register optional keys without authoring a value.
+    Object.entries(question).every(
+      ([key, value]) =>
+        value === undefined ||
+        [
+          "type",
+          "question",
+          "answers",
+          "solutions",
+          "time",
+          "cooldown",
+        ].includes(key),
     )
   )
 }
@@ -130,8 +144,13 @@ export function mergeImportedQuestions(
   questions: readonly ImportedQuestion[],
   {
     insertion: requestedInsertion,
+    quizzId,
     makeId = () => crypto.randomUUID(),
-  }: { insertion: QuestionInsertion; makeId?: () => string },
+  }: {
+    insertion: QuestionInsertion
+    quizzId: string | null
+    makeId?: () => string
+  },
 ): StudioSnapshot | null {
   if (
     !questions.length ||
@@ -142,7 +161,8 @@ export function mergeImportedQuestions(
   }
 
   const insertion =
-    requestedInsertion === "append" && hasEmptyQuestionScaffold(snapshot)
+    requestedInsertion === "append" &&
+    hasEmptyQuestionScaffold(snapshot, quizzId)
       ? "replace"
       : requestedInsertion
 
