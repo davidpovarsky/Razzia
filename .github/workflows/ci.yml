@@ -616,6 +616,11 @@ jobs:
             browsers: chromium
             buildOrdinarySite: true
             remoteQa: "1"
+          - lane: native-family-entrance
+            config: playwright.family-entrance.config.ts
+            browsers: chromium
+            buildOrdinarySite: false
+            remoteQa: "1"
           - lane: answers-only-normal
             config: playwright.answers-only-acceptance.config.ts
             browsers: chromium
@@ -671,6 +676,18 @@ jobs:
           --output work/ci-e2e/tadazz-show/school-native
           --dist packages/web/dist
           --build-step-outcome "${{ steps.native_build.outcome }}"
+
+      - name: Build exact Family entrance account preview
+        if: matrix.lane == 'native-family-entrance'
+        env:
+          TADAZZ_SITE_ENABLED: "true"
+          VITE_TADAZZ_INLINE_GAME_PREVIEW: "true"
+          VITE_TADAZZ_THEME_BUILDER_ENABLED: "true"
+          WEB_PORT: "3290"
+          SOCKET_PORT: "3291"
+        run: |
+          pnpm --dir extensions preview:build
+          pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
 
       - name: Get Playwright version
         id: playwright
@@ -758,6 +775,7 @@ jobs:
             work/next-acceptance-results
             work/ui-fidelity-results
             work/tadazz-show-results
+            .parity-evidence/family-entrance-browser
           retention-days: 7
 
   operator_e2e:

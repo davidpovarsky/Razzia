@@ -767,7 +767,7 @@ describe("managed-client HTTP/native boundaries", () => {
     const room = (await launched.json()) as ManagedClientLaunchResponse
     const game = Registry.getInstance().getGameById(room.gameId)
     expect(game).toBeDefined()
-    expect(reserve).toHaveBeenCalledWith(owner, room.gameId, quizId)
+    expect(reserve).toHaveBeenCalledWith(owner, room.gameId, quizId, "live")
     expect(game?.sourceQuizId).toBe(quizId)
     const host = fake.createSocket("managed-host", created.client.id)
     game?.reconnect(host)

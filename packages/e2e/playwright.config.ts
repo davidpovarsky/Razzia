@@ -28,6 +28,7 @@ export default defineConfig({
   // These journeys require their dedicated server/account fixtures and configs.
   testIgnore: [
     "**/external-parity.spec.ts",
+    "**/native-family-entrance.spec.ts",
     "**/theme-lab.spec.ts",
     "**/quality-lab-golden.spec.ts",
     "**/managed-client-native-preview.spec.ts",
