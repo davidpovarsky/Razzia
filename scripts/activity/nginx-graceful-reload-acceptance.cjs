@@ -8,14 +8,22 @@ const assert = (value, code) => {
     throw new Error(code)
   }
 }
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const sleep = (ms) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
 const until = async (predicate, code, milliseconds = 8000) => {
   const deadline = Date.now() + milliseconds
 
-  while (!predicate()) {
-    assert(Date.now() < deadline, code)
-    await sleep(25)
+  const poll = async () => {
+    if (!predicate()) {
+      assert(Date.now() < deadline, code)
+      await sleep(25)
+      await poll()
+    }
   }
+
+  await poll()
 }
 const digest = (bytes) =>
   crypto.createHash("sha256").update(bytes).digest("hex")
@@ -36,13 +44,13 @@ const nginxProcesses = () =>
       }
     })
     .map(Number)
-let origin,
-  idleAgent,
-  activeRequest,
-  wsRequest,
-  wsSocket,
-  upstreamWs,
-  heldResponse
+let origin = undefined,
+  idleAgent = undefined,
+  activeRequest = undefined,
+  wsRequest = undefined,
+  wsSocket = undefined,
+  upstreamWs = undefined,
+  heldResponse = undefined
 const checks = []
 let activeBody = "",
   activeCompleted = false,
@@ -99,12 +107,10 @@ const deadline = setTimeout(() => {
     )
     const accept = crypto
       .createHash("sha1")
-      .update(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")
+      .update(`${key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`)
       .digest("base64")
     socket.write(
-      "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " +
-        accept +
-        "\r\n\r\n",
+      `HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`,
     )
     upstreamWs = socket
     socket.write(Buffer.from([0x81, 6, ...Buffer.from("before")]))
@@ -114,7 +120,7 @@ const deadline = setTimeout(() => {
     origin.listen(3001, "127.0.0.1", resolve)
   })
   idleAgent = new http.Agent({ keepAlive: true, maxSockets: 1 })
-  let idleSocket
+  let idleSocket = undefined
   await new Promise((resolve, reject) => {
     const request = http.get(
       {
@@ -269,6 +275,8 @@ const deadline = setTimeout(() => {
     upstreamWs?.destroy()
 
     if (origin) {
-      await new Promise((resolve) => origin.close(resolve))
+      await new Promise((resolve) => {
+        origin.close(resolve)
+      })
     }
   })

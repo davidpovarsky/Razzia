@@ -69,22 +69,26 @@ async function smallBody(c: Context, max: number): Promise<string> {
   const chunks: Uint8Array[] = []
   let size = 0
 
-  try {
-    for (;;) {
-      const { value, done } = await reader.read()
+  const readNextChunk = async (): Promise<void> => {
+    const { value, done } = await reader.read()
 
-      if (done) {
-        break
-      }
-
-      size += value.byteLength
-
-      if (size > max) {
-        throw new Error("request-too-large")
-      }
-
-      chunks.push(value)
+    if (done) {
+      return
     }
+
+    size += value.byteLength
+
+    if (size > max) {
+      throw new Error("request-too-large")
+    }
+
+    chunks.push(value)
+
+    return readNextChunk()
+  }
+
+  try {
+    await readNextChunk()
   } finally {
     await reader.cancel().catch(() => undefined)
   }
@@ -130,7 +134,7 @@ export function createSocialAuthRoutes(
       return c.json({ error: "too-many-requests" }, 429)
     }
 
-    let returnTo: unknown
+    let returnTo: unknown = undefined
 
     try {
       const body: unknown = JSON.parse(await smallBody(c, 2048))
@@ -139,7 +143,7 @@ export function createSocialAuthRoutes(
         throw new Error()
       }
 
-      returnTo = (body as { returnTo?: unknown }).returnTo
+      ;({ returnTo } = body as { returnTo?: unknown })
     } catch {
       return c.json({ error: "invalid-request" }, 400)
     }
@@ -151,12 +155,11 @@ export function createSocialAuthRoutes(
     })
 
     return c.json({
-      url: socialAuthorizationUrl(
-        config,
-        flow.state,
-        flow.nonce,
-        flow.verifier,
-      ),
+      url: socialAuthorizationUrl(config, {
+        state: flow.state,
+        nonce: flow.nonce,
+        verifier: flow.verifier,
+      }),
     })
   })
 
@@ -218,7 +221,7 @@ export function createSocialAuthRoutes(
         browser,
       )
 
-      if (!flow) {
+      if (!flow || !browser) {
         return failed()
       }
 
@@ -226,14 +229,13 @@ export function createSocialAuthRoutes(
         return failed("cancelled", flow.return_path)
       }
 
-      const identity = await identityVerifier.exchange(
-        config,
-        parameters.get("code") ?? "",
-        flow.nonce,
-        flow.verifier,
-        flow.created_at,
-      )
-      const handoff = createSocialHandoff(identity, browser!, flow.return_path)
+      const identity = await identityVerifier.exchange(config, {
+        code: parameters.get("code") ?? "",
+        nonce: flow.nonce,
+        verifier: flow.verifier,
+        startedAt: flow.created_at,
+      })
+      const handoff = createSocialHandoff(identity, browser, flow.return_path)
       setCookie(c, cookieName("complete"), `${config.provider}.${handoff}`, {
         ...cookieOptions(),
         maxAge: SOCIAL_HANDOFF_SECONDS,
@@ -270,7 +272,7 @@ export function createSocialAuthRoutes(
       return c.json({ error: "social-session-expired" }, 401)
     }
 
-    let password: string | undefined
+    let password: string | undefined = undefined
 
     try {
       const body: unknown = JSON.parse(await smallBody(c, 2048))
@@ -291,7 +293,7 @@ export function createSocialAuthRoutes(
         throw new Error()
       }
 
-      password = value as string | undefined
+      password = value
     } catch {
       return c.json({ error: "invalid-request" }, 400)
     }
@@ -300,8 +302,7 @@ export function createSocialAuthRoutes(
       const result = await completeSocialLogin(
         pending.token,
         getCookie(c, cookieName(pending.provider)),
-        pending.provider,
-        password,
+        { provider: pending.provider, password },
       )
 
       if (result.status === "link_required") {
@@ -334,7 +335,10 @@ export function createSocialAuthRoutes(
         cookieName(pending.provider),
         cookieOptions(pending.provider),
       )
-      await activityLogin(result.account.id, session.token, c, "unknown")
+      await activityLogin(result.account.id, session.token, {
+        context: c,
+        method: "unknown",
+      })
 
       return c.json({
         ...session,
@@ -361,7 +365,7 @@ export function createSocialAuthRoutes(
       )
     }
   })
-  routes.post("/social/cancel", async (c) => {
+  routes.post("/social/cancel", (c) => {
     noStore(c)
 
     if (!accountsEnabled()) {

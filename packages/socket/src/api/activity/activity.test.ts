@@ -5,7 +5,6 @@ import type { SessionClaims } from "@razzia/common/types/auth"
 import type { ActivityEvent } from "@razzia/common/types/activity"
 import { ActivityStore } from "../../services/activity-store"
 import { createActivityRouter, resolveActivityAdmin } from "./index"
-
 const stores: ActivityStore[] = []
 const NOW = Date.now()
 const claims = (
@@ -70,16 +69,19 @@ function router(
   return createActivityRouter({
     store: () => s,
     enabled: () => opts.enabled ?? true,
-    authenticate: async () =>
-      opts.identity === null ? undefined : (opts.identity ?? claims()),
+    authenticate: () =>
+      Promise.try(() =>
+        opts.identity === null ? undefined : (opts.identity ?? claims()),
+      ),
     isAccountActive: () => opts.active ?? true,
     adminEnvironment: () => opts.env ?? baseEnv,
   })
 }
 afterEach(() => {
-  for (const s of stores.splice(0)) s.close()
+  for (const s of stores.splice(0)) {
+    s.close()
+  }
 })
-
 describe("activity administration trust boundary", () => {
   it("fails closed without server membership, never equates ordinary managers with admins", () => {
     expect(resolveActivityAdmin(claims(), {})).toBeNull()
@@ -140,7 +142,12 @@ describe("activity administration trust boundary", () => {
     seed(s, "tenant-b")
     const app = router(s)
     const response = await app.request("/events")
-    const data = await response.json()
+    const data = (await response.json()) as {
+      items: Array<{
+        tenantId: string | null
+        environment: string
+      }>
+    }
     expect(response.status).toBe(200)
     expect(response.headers.get("cache-control")).toBe("no-store")
     expect(data.items).toHaveLength(1)
@@ -159,9 +166,25 @@ describe("activity administration trust boundary", () => {
     const app = router(s, {
       env: { ...baseEnv, TADAZZ_ACTIVITY_GLOBAL_ADMINS: "tenant-a" },
     })
-    expect((await (await app.request("/events")).json()).items).toHaveLength(2)
     expect(
-      (await (await app.request("/events?tenantId=tenant-b")).json()).items,
+      (
+        (await (await app.request("/events")).json()) as {
+          items: Array<{
+            tenantId: string | null
+            environment: string
+          }>
+        }
+      ).items,
+    ).toHaveLength(2)
+    expect(
+      (
+        (await (await app.request("/events?tenantId=tenant-b")).json()) as {
+          items: Array<{
+            tenantId: string | null
+            environment: string
+          }>
+        }
+      ).items,
     ).toHaveLength(1)
     expect((await app.request("/health")).status).toBe(200)
   })
@@ -180,7 +203,6 @@ describe("activity administration trust boundary", () => {
     }
   })
 })
-
 describe("activity administration behavior", () => {
   it("defaults to this runtime environment and exposes other environments only by explicit selection", async () => {
     const s = store()
@@ -188,35 +210,71 @@ describe("activity administration behavior", () => {
     seed(s, "tenant-a", { environment: "production" })
     const app = router(s)
     expect(
-      (await (await app.request("/capabilities")).json()).environment,
+      (
+        (await (await app.request("/capabilities")).json()) as {
+          environment: string
+        }
+      ).environment,
     ).toBe("test")
-    const defaultPage = await (await app.request("/events")).json()
+    const defaultPage = (await (await app.request("/events")).json()) as {
+      items: Array<{
+        tenantId: string | null
+        environment: string
+      }>
+    }
     expect(defaultPage.items).toHaveLength(1)
     expect(defaultPage.items[0].environment).toBe("test")
     expect(
-      (await (await app.request("/events?environment=all")).json()).items,
+      (
+        (await (await app.request("/events?environment=all")).json()) as {
+          items: Array<{
+            tenantId: string | null
+            environment: string
+          }>
+        }
+      ).items,
     ).toHaveLength(2)
     expect(
-      (await (await app.request("/events?environment=production")).json())
-        .items[0].environment,
+      (
+        (await (
+          await app.request("/events?environment=production")
+        ).json()) as {
+          items: Array<{
+            tenantId: string | null
+            environment: string
+          }>
+        }
+      ).items[0].environment,
     ).toBe("production")
   })
   it("audits access and provides measured/null overview states with optional real-registry overlay", async () => {
     const s = store()
     seed(s)
     const app = router(s)
-    const result = await (await app.request("/overview")).json()
+    const result = (await (await app.request("/overview")).json()) as {
+      liveRooms: number | null
+      coverage: {
+        historyComplete: boolean
+      }
+    }
     expect(result.liveRooms).toBeNull()
     expect(result.coverage.historyComplete).toBe(false)
     const real = createActivityRouter({
       store: () => s,
       enabled: () => true,
-      authenticate: async () => claims(),
+      authenticate: () => Promise.try(() => claims()),
       isAccountActive: () => true,
       adminEnvironment: () => baseEnv,
       liveSnapshot: () => ({ liveRooms: 2, peakParticipants: 24 }),
     })
-    expect(await (await real.request("/overview")).json()).toMatchObject({
+    expect(
+      (await (await real.request("/overview")).json()) as {
+        liveRooms: number | null
+        coverage: {
+          historyComplete: boolean
+        }
+      },
+    ).toMatchObject({
       liveRooms: 2,
       peakParticipants: 24,
     })
@@ -241,7 +299,9 @@ describe("activity administration behavior", () => {
     expect(text).toContain("checkout.succeeded")
     expect(text).not.toContain("b".repeat(64))
     expect(text).not.toContain("metadata")
-    const json = await (await app.request("/export?format=json")).json()
+    const json = (await (await app.request("/export?format=json")).json()) as {
+      items: unknown[]
+    }
     expect(json.items[0]).not.toHaveProperty("sessionId")
     expect(json.items[0]).not.toHaveProperty("metadata")
     expect((await app.request("/export?format=sql")).status).toBe(400)
@@ -270,7 +330,7 @@ describe("activity administration behavior", () => {
       body,
     })
     expect(result.status).toBe(200)
-    expect(await result.json()).toEqual({
+    expect((await result.json()) as unknown).toEqual({
       deletedEvents: 1,
       purchaseLedgerChanged: false,
     })
@@ -325,7 +385,11 @@ describe("activity administration behavior", () => {
   })
   it("communicates disabled telemetry rather than serving invented empty activity", async () => {
     const app = router(store(), { enabled: false })
-    expect(await (await app.request("/capabilities")).json()).toMatchObject({
+    expect(
+      (await (await app.request("/capabilities")).json()) as {
+        environment: string
+      },
+    ).toMatchObject({
       enabled: false,
       role: "activity_admin",
     })

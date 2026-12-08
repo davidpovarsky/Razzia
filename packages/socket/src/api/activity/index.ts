@@ -1,6 +1,7 @@
 import { Hono, type Context } from "hono"
 import { streamSSE } from "hono/streaming"
 import { bodyLimit } from "hono/body-limit"
+import { createMiddleware } from "hono/factory"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import type { SessionClaims } from "@razzia/common/types/auth"
 import type {
@@ -32,8 +33,14 @@ export interface ActivityAdmin {
   expiresAt: number
 }
 
-type ActivityApiEnv = { Variables: { activityAdmin: ActivityAdmin } }
+interface ActivityApiEnv {
+  Variables: {
+    activityAdmin: ActivityAdmin
+  }
+}
 const ID = /^[A-Za-z0-9_:-]{1,128}$/u
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
 const list = (value: string | undefined) =>
   new Set(
     (value ?? "")
@@ -42,8 +49,8 @@ const list = (value: string | undefined) =>
       .filter((s) => ID.test(s)),
   )
 
-/** Deliberately independent of customer MANAGER role. Browser headers cannot
- * grant membership, a tenant, a test identity or global scope. */
+// Deliberately independent of customer MANAGER role. Browser headers cannot
+// grant membership, a tenant, a test identity or global scope.
 export function resolveActivityAdmin(
   claims: SessionClaims | undefined,
   env: NodeJS.ProcessEnv = process.env,
@@ -74,15 +81,11 @@ export function resolveActivityAdmin(
     return null
   }
 
-  if (
-    !configured ||
-    typeof configured !== "object" ||
-    Array.isArray(configured)
-  ) {
+  if (!isRecord(configured)) {
     return null
   }
 
-  const value = (configured as Record<string, unknown>)[claims.sub]
+  const value = configured[claims.sub]
   const tenants = value === undefined ? [claims.sub] : value
 
   if (
@@ -133,10 +136,9 @@ const queryFields = [
   "cursor",
   "limit",
 ] as const
-
 function parseFilters(c: Context): ActivityFilters {
   const to = new Date().toISOString(),
-    from = new Date(Date.now() - 7 * 86_400_000).toISOString()
+    from = new Date(Date.now() - 7 * 86400000).toISOString()
   const values: Record<string, unknown> = {
     from,
     to,
@@ -185,14 +187,20 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   const directory =
     options.customerDirectory ??
     (options.store ? undefined : new ActivityCustomerDirectory())
-  const buckets = new Map<string, { at: number; count: number }>()
+  const buckets = new Map<
+    string,
+    {
+      at: number
+      count: number
+    }
+  >()
   const streams = new Map<string, number>()
   const limited = (key: string, limit: number) => {
     const now = Date.now()
 
     if (buckets.size > 1000) {
       for (const [k, v] of buckets) {
-        if (now - v.at >= 60_000) {
+        if (now - v.at >= 60000) {
           buckets.delete(k)
         }
       }
@@ -200,7 +208,7 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
 
     const bucket = buckets.get(key)
 
-    if (!bucket || now - bucket.at >= 60_000) {
+    if (!bucket || now - bucket.at >= 60000) {
       if (buckets.size > 2000) {
         return true
       }
@@ -210,40 +218,43 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       return false
     }
 
-    bucket.count++
+    bucket.count += 1
 
     return bucket.count > limit
   }
   const router = new Hono<ActivityApiEnv>()
-  router.use("*", async (c, next) => {
-    c.header("Cache-Control", "no-store")
-    c.header("X-Content-Type-Options", "nosniff")
-    const claims = await authenticate(c)
+  router.use(
+    "*",
+    createMiddleware<ActivityApiEnv>(async (c, next) => {
+      c.header("Cache-Control", "no-store")
+      c.header("X-Content-Type-Options", "nosniff")
+      const claims = await authenticate(c)
 
-    if (!claims) {
-      return c.json({ error: "unauthorized" }, 401)
-    }
+      if (!claims) {
+        return c.json({ error: "unauthorized" }, 401)
+      }
 
-    const admin = resolveActivityAdmin(
-      claims,
-      options.adminEnvironment?.() ?? process.env,
-    )
+      const admin = resolveActivityAdmin(
+        claims,
+        options.adminEnvironment?.() ?? process.env,
+      )
 
-    if (
-      !admin ||
-      admin.expiresAt <= Date.now() ||
-      !accountActive(admin.accountId)
-    ) {
-      return c.json({ error: "activity-admin-required" }, 403)
-    }
+      if (
+        !admin ||
+        admin.expiresAt <= Date.now() ||
+        !accountActive(admin.accountId)
+      ) {
+        return c.json({ error: "activity-admin-required" }, 403)
+      }
 
-    if (limited(`${admin.accountId}:requests`, 120)) {
-      return c.json({ error: "rate-limited" }, 429)
-    }
+      if (limited(`${admin.accountId}:requests`, 120)) {
+        return c.json({ error: "rate-limited" }, 429)
+      }
 
-    c.set("activityAdmin", admin)
-    await next()
-  })
+      c.set("activityAdmin", admin)
+      await next()
+    }),
+  )
   router.onError((error, c) => {
     // No SQL, request path, query, event or exception payload enters responses.
     if (error.name === "ZodError" || /Invalid .*cursor/u.test(error.message)) {
@@ -291,12 +302,22 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   const audit = (
     store: ActivityStore,
     admin: ActivityAdmin,
-    filters: ActivityFilters,
-    view: string,
-    count: number,
+    {
+      filters,
+      view,
+      count,
+    }: {
+      filters: ActivityFilters
+      view: string
+      count: number
+    },
   ) => {
     // Audit before serializing authorized data; unavailable audit fails closed.
-    store.audit(admin.accountId, view, admin.scope, filters, count)
+    store.audit(admin.accountId, view, {
+      scope: admin.scope,
+      filters,
+      resultCount: count,
+    })
   }
   router.get("/overview", (c) => {
     const ctx = context(c)
@@ -324,7 +345,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       )
     }
 
-    audit(ctx.store, ctx.admin, ctx.filters, "overview", 1)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "overview",
+      count: 1,
+    })
 
     return c.json(value)
   })
@@ -340,7 +365,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     }
 
     const value = ctx.store.events(ctx.filters, ctx.admin.scope)
-    audit(ctx.store, ctx.admin, ctx.filters, "events", value.items.length)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "events",
+      count: value.items.length,
+    })
 
     return c.json(value)
   })
@@ -373,7 +402,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       value.searchTruncated = true
     }
 
-    audit(ctx.store, ctx.admin, ctx.filters, "customers", value.items.length)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "customers",
+      count: value.items.length,
+    })
 
     return c.json(value)
   })
@@ -412,7 +445,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     }
 
     const value = ctx.store.events(ctx.filters, ctx.admin.scope)
-    audit(ctx.store, ctx.admin, ctx.filters, "timeline", value.items.length)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "timeline",
+      count: value.items.length,
+    })
 
     return c.json(value)
   })
@@ -431,7 +468,7 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       hours = Number(c.req.query("windowHours") ?? 24)
 
     if (
-      !["account", "session"].includes(unit) ||
+      (unit !== "account" && unit !== "session") ||
       !Number.isInteger(hours) ||
       hours < 1 ||
       hours > 168
@@ -439,13 +476,15 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       return c.json({ error: "invalid-funnel" }, 400)
     }
 
-    const value = ctx.store.funnel(
-      ctx.filters,
-      ctx.admin.scope,
-      unit as "account" | "session",
-      hours,
-    )
-    audit(ctx.store, ctx.admin, ctx.filters, "funnel", value.stages.length)
+    const value = ctx.store.funnel(ctx.filters, ctx.admin.scope, {
+      unit,
+      windowHours: hours,
+    })
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "funnel",
+      count: value.stages.length,
+    })
 
     return c.json(value)
   })
@@ -459,9 +498,9 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     if (ctx.forbidden) {
       return c.json({ error: "tenant-forbidden" }, 403)
     }
+
     // Ingestion/storage counters are system-wide. Scoped tenant admins may use
     // their error-event filters, but may not read other tenants' global counts.
-
     if (!ctx.admin.global) {
       return c.json({ error: "platform-scope-required" }, 403)
     }
@@ -469,7 +508,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     const value = options.store
       ? ctx.store.health(ctx.filters, ctx.admin.scope)
       : activityHealth(ctx.filters, ctx.admin.scope)
-    audit(ctx.store, ctx.admin, ctx.filters, "health", 1)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "health",
+      count: 1,
+    })
 
     return c.json(value)
   })
@@ -495,7 +538,7 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     }
 
     const rows: Array<ReturnType<typeof exportRow>> = []
-    let cursor: string | undefined
+    let cursor: string | undefined = undefined
 
     do {
       const page = ctx.store.events(
@@ -506,7 +549,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       cursor = page.nextCursor ?? undefined
     } while (cursor && rows.length < 10000)
 
-    audit(ctx.store, ctx.admin, ctx.filters, "export", rows.length)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "export",
+      count: rows.length,
+    })
     recordActivity({
       name: "admin.exported",
       accountId: ctx.admin.accountId,
@@ -554,11 +601,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
     if (ctx.forbidden) {
       return c.json({ error: "tenant-forbidden" }, 403)
     }
+
     // An omitted end means a live tail for this bounded stream lifetime. An
     // explicit historical end remains authoritative in eventsSince.
-
     if (c.req.query("to") === undefined) {
-      ctx.filters.to = new Date(Date.now() + 121_000).toISOString()
+      ctx.filters.to = new Date(Date.now() + 121000).toISOString()
     }
 
     if ((streams.get(ctx.admin.accountId) ?? 0) >= 2) {
@@ -572,7 +619,11 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       return c.json({ error: "invalid-stream-cursor" }, 400)
     }
 
-    audit(ctx.store, ctx.admin, ctx.filters, "stream", 0)
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "stream",
+      count: 0,
+    })
     streams.set(
       ctx.admin.accountId,
       (streams.get(ctx.admin.accountId) ?? 0) + 1,
@@ -594,7 +645,7 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         }
 
         try {
-          // readClaims rechecks the original bearer token against its revocable
+          // ReadClaims rechecks the original bearer token against its revocable
           // account session. Do not keep a once-authorized stream alive after
           // logout, account disablement or an administrator/scope change.
           const claims = await authenticate(c)
@@ -617,57 +668,77 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         }
       }
 
-      try {
-        while (
-          !closed &&
-          Date.now() - started < 120_000 &&
-          Date.now() < ctx.admin.expiresAt
-        ) {
-          if (!(await stillAuthorized())) {
-            break
-          }
-
-          const events = ctx.store.eventsSince(
-            cursor,
-            ctx.filters,
-            ctx.admin.scope,
-          )
-          for (const event of events) {
-            // A slow reader can hold a batch in memory. Revalidate before each
-            // emission so backpressure cannot prolong revoked access.
-            if (!(await stillAuthorized())) {
-              closed = true
-
-              break
-            }
-
-            cursor = event.sequence
-            await stream.writeSSE({
-              id: String(cursor),
-              event: "activity",
-              data: JSON.stringify({
-                type: "event",
-                cursor: String(cursor),
-                event,
-                generatedAt: new Date().toISOString(),
-              }),
-            })
-          }
-
-          if (!(await stillAuthorized())) {
-            break
-          }
-
-          await stream.writeSSE({
-            event: "heartbeat",
-            data: JSON.stringify({
-              type: "heartbeat",
-              cursor: String(cursor),
-              generatedAt: new Date().toISOString(),
-            }),
-          })
-          await stream.sleep(2000)
+      const emitEvents = async (
+        events: ReturnType<ActivityStore["eventsSince"]>,
+        index = 0,
+      ): Promise<void> => {
+        if (index >= events.length) {
+          return
         }
+
+        const event = events[index]
+
+        // A slow reader can hold a batch in memory. Revalidate before each
+        // emission so backpressure cannot prolong revoked access.
+        if (!(await stillAuthorized())) {
+          closed = true
+
+          return
+        }
+
+        cursor = event.sequence
+        await stream.writeSSE({
+          id: String(cursor),
+          event: "activity",
+          data: JSON.stringify({
+            type: "event",
+            cursor: String(cursor),
+            event,
+            generatedAt: new Date().toISOString(),
+          }),
+        })
+
+        return emitEvents(events, index + 1)
+      }
+      const poll = async (): Promise<void> => {
+        if (
+          closed ||
+          Date.now() - started >= 120000 ||
+          Date.now() >= ctx.admin.expiresAt
+        ) {
+          return
+        }
+
+        if (!(await stillAuthorized())) {
+          return
+        }
+
+        const events = ctx.store.eventsSince(
+          cursor,
+          ctx.filters,
+          ctx.admin.scope,
+        )
+        await emitEvents(events)
+
+        if (!(await stillAuthorized())) {
+          return
+        }
+
+        await stream.writeSSE({
+          event: "heartbeat",
+          data: JSON.stringify({
+            type: "heartbeat",
+            cursor: String(cursor),
+            generatedAt: new Date().toISOString(),
+          }),
+        })
+        await stream.sleep(2000)
+
+        return poll()
+      }
+
+      try {
+        await poll()
       } finally {
         const remaining = (streams.get(ctx.admin.accountId) ?? 1) - 1
 
@@ -710,18 +781,21 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         return c.json({ error: "request-too-large" }, 413)
       }
 
-      let body: Record<string, unknown>
+      let parsedBody: unknown = undefined
 
       try {
-        body = JSON.parse(text)
+        parsedBody = JSON.parse(text)
       } catch {
         return c.json({ error: "invalid-request" }, 400)
       }
 
+      if (!isRecord(parsedBody)) {
+        return c.json({ error: "invalid-request" }, 400)
+      }
+
+      const body = parsedBody
+
       if (
-        !body ||
-        typeof body !== "object" ||
-        Array.isArray(body) ||
         body.confirm !== true ||
         typeof body.tenantId !== "string" ||
         !ID.test(body.tenantId)
@@ -748,35 +822,36 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         return c.json({ error: "invalid-subject" }, 400)
       }
 
-      audit(
-        ctx.store,
-        ctx.admin,
-        { ...ctx.filters, tenantId: body.tenantId },
-        "erase-request",
-        0,
-      )
+      audit(ctx.store, ctx.admin, {
+        filters: { ...ctx.filters, tenantId: body.tenantId },
+        view: "erase-request",
+        count: 0,
+      })
       const deleted = ctx.store.eraseSubject(body.tenantId, {
         [keys[0]]: String(body[keys[0]]),
       })
-      audit(
-        ctx.store,
-        ctx.admin,
-        { ...ctx.filters, tenantId: body.tenantId },
-        "erase-complete",
-        deleted,
-      )
+      audit(ctx.store, ctx.admin, {
+        filters: { ...ctx.filters, tenantId: body.tenantId },
+        view: "erase-complete",
+        count: deleted,
+      })
       recordActivity({
         name: "privacy.subject.deleted",
         accountId: ctx.admin.accountId,
         outcome: "success",
         metadata: {
           deletedEvents: deleted,
-          scope:
-            keys[0] === "accountId"
-              ? "account"
-              : keys[0] === "clientId"
-                ? "client"
-                : "session",
+          scope: (() => {
+            if (keys[0] === "accountId") {
+              return "account"
+            }
+
+            if (keys[0] === "clientId") {
+              return "client"
+            }
+
+            return "session"
+          })(),
         },
       })
 

@@ -1,4 +1,4 @@
-import playwright from "../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js"
+import playwright from "@playwright/test"
 import { writeFile } from "node:fs/promises"
 import { isDeepStrictEqual } from "node:util"
 import { builderDocumentFixture } from "../../src/components/theme-builder/document.fixture"
@@ -8,7 +8,7 @@ import {
   type BuilderDocument,
 } from "../../src/components/theme-builder/document"
 const { test, expect } =
-  playwright as unknown as typeof import("../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js")
+  playwright as unknown as typeof import("@playwright/test")
 
 function isRawBoundaryDocument(value: unknown): value is BuilderDocument {
   return isDeepStrictEqual(parseBuilderDocument(value), value)

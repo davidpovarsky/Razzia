@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Button, Input, Select } from "../../platform-ui"
 import { siteRequest } from "../../site/adapters/client"
-import { showThemeRegistry } from "../../core/show-themes/registry"
 import {
   SHOW_THEME_ROLES,
   SHOW_THEME_SLOTS,
@@ -16,7 +15,11 @@ import {
   defaultEditableElements,
   resolveEditableElementPolicy,
 } from "../../core/show-themes/definition"
-import type { BuilderDocument, BuilderEdit } from "./document"
+import {
+  builderThemeDefinition,
+  type BuilderDocument,
+  type BuilderEdit,
+} from "./document"
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
 
 type Property = ThemeEditableElement["properties"][number]
@@ -61,9 +64,20 @@ const defaultProperties: Property[] = [
   "offsetX",
   "offsetY",
 ]
+const effectFrameBounds = {
+  opacity: [0, 1],
+  scale: [0.2, 2],
+  rotation: [-180, 180],
+  x: [-100, 100],
+  y: [-100, 100],
+} as const
 const ownImage = /^\/media\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|gif|avif)$/iu
 type Placement = NonNullable<ThemeEditableElement["placement"]>
-type ImageChoice = { url: string; name: string; type: string }
+interface ImageChoice {
+  url: string
+  name: string
+  type: string
+}
 
 function NumberField({
   label,
@@ -129,10 +143,7 @@ export function EditableElementsPanel({
 }) {
   const he = locale === "he",
     say = (h: string, e: string) => (he ? h : e)
-  const base = showThemeRegistry.get(
-    document.content.selection.id,
-    document.content.selection.version,
-  )
+  const base = builderThemeDefinition(document)
   const elements =
     document.content.editableElements ??
     (base ? defaultEditableElements(base) : [])
@@ -174,12 +185,15 @@ export function EditableElementsPanel({
       "tadazz-classic-stage",
       "tadazz-original-stage",
       "razzia-native-stage",
+      "tadazz-sandbox-stage",
     ].includes(base.rendererId)
   ) {
     return null
   }
 
-  const current = elements.find((item) => item.id === selected) ?? elements[0]
+  const current =
+    elements.find((item) => item.id === selected) ?? elements.at(0)
+  const placement = current?.placement
   const builtin = base.assets.filter((item) => item.kind === "image")
   const label = (item: { label: { en: string; he?: string } }) =>
     (he && item.label.he) || item.label.en
@@ -215,7 +229,7 @@ export function EditableElementsPanel({
       return
     }
 
-    const id = "theme:decoration-" + crypto.randomUUID()
+    const id = `theme:decoration-${crypto.randomUUID()}`
 
     if (
       apply([
@@ -324,7 +338,7 @@ export function EditableElementsPanel({
       return
     }
 
-    const id = "custom-" + crypto.randomUUID()
+    const id = `custom-${crypto.randomUUID()}`
     const effect = customThemeEffectSchema.parse({
       id,
       label: { en: "Custom effect", he: "אפקט אישי" },
@@ -360,14 +374,13 @@ export function EditableElementsPanel({
     }
 
     const effects = (current.effects ?? []).filter((id) => id !== custom.id)
+    const remainingEffects = effects.length ? effects : ["none"]
     update({
       customEffects: current.customEffects?.filter(
         (item) => item.id !== custom.id,
       ),
       effects: current.properties.includes("effect")
-        ? effects.length
-          ? effects
-          : ["none"]
+        ? remainingEffects
         : undefined,
       defaultEffect:
         current.defaultEffect === custom.id ? undefined : current.defaultEffect,
@@ -375,8 +388,8 @@ export function EditableElementsPanel({
     setEffectId("")
   }
   const updatePlacement = (patch: Partial<Placement>) => {
-    if (current?.placement) {
-      update({ placement: { ...current.placement, ...patch } })
+    if (placement) {
+      update({ placement: { ...placement, ...patch } })
     }
   }
   const propertyLabel = (property: Property) =>
@@ -473,15 +486,15 @@ export function EditableElementsPanel({
               ))}
             </fieldset>
           )}
-          {current.placement && (
+          {placement && (
             <>
               <Select
                 label={say("תמונת ברירת מחדל", "Default image")}
                 disabled={readOnly}
                 value={
-                  current.placement.assetId
-                    ? "asset:" + current.placement.assetId
-                    : current.placement.imageUrl
+                  placement.assetId
+                    ? `asset:${placement.assetId}`
+                    : placement.imageUrl
                 }
                 onChange={(e) =>
                   updatePlacement(
@@ -495,16 +508,14 @@ export function EditableElementsPanel({
                 }
               >
                 {builtin.map((item) => (
-                  <option key={item.id} value={"asset:" + item.id}>
+                  <option key={item.id} value={`asset:${item.id}`}>
                     {item.id}
                   </option>
                 ))}
-                {current.placement.imageUrl &&
-                  !images.some(
-                    (item) => item.url === current.placement?.imageUrl,
-                  ) && (
-                    <option value={current.placement.imageUrl}>
-                      {current.placement.imageUrl}
+                {placement.imageUrl &&
+                  !images.some((item) => item.url === placement.imageUrl) && (
+                    <option value={placement.imageUrl}>
+                      {placement.imageUrl}
                     </option>
                   )}
                 {images.map((item) => (
@@ -516,9 +527,8 @@ export function EditableElementsPanel({
               <img
                 alt=""
                 src={
-                  current.placement.imageUrl ??
-                  builtin.find((item) => item.id === current.placement?.assetId)
-                    ?.url
+                  placement.imageUrl ??
+                  builtin.find((item) => item.id === placement.assetId)?.url
                 }
                 style={{
                   maxWidth: "100%",
@@ -532,10 +542,10 @@ export function EditableElementsPanel({
                   <label key={slot} style={{ display: "block" }}>
                     <input
                       type="checkbox"
-                      checked={current.placement?.slots.includes(slot)}
+                      checked={placement.slots.includes(slot)}
                       disabled={readOnly}
                       onChange={(e) => {
-                        const old = current.placement!.slots
+                        const old = placement.slots
                         const next = e.target.checked
                           ? [...old, slot]
                           : old.filter((item) => item !== slot)
@@ -555,14 +565,12 @@ export function EditableElementsPanel({
                   <label key={role} style={{ display: "block" }}>
                     <input
                       type="checkbox"
-                      checked={(
-                        current.placement?.roles ?? SHOW_THEME_ROLES
-                      ).includes(role)}
+                      checked={(placement.roles ?? SHOW_THEME_ROLES).includes(
+                        role,
+                      )}
                       disabled={readOnly}
                       onChange={(e) => {
-                        const old = current.placement?.roles ?? [
-                          ...SHOW_THEME_ROLES,
-                        ]
+                        const old = placement.roles ?? [...SHOW_THEME_ROLES]
                         const next = e.target.checked
                           ? [...old, role]
                           : old.filter((item) => item !== role)
@@ -579,8 +587,8 @@ export function EditableElementsPanel({
               {(["x", "y", "width", "height"] as const).map((key) => (
                 <NumberField
                   key={current.id + key}
-                  label={key + " (%)"}
-                  value={current.placement![key]}
+                  label={`${key} (%)`}
+                  value={placement[key]}
                   min={key === "x" || key === "y" ? 0 : 1}
                   max={100}
                   disabled={readOnly}
@@ -719,7 +727,7 @@ export function EditableElementsPanel({
                     }
                   />
                   <NumberField
-                    key={custom.id + "duration"}
+                    key={`${custom.id}duration`}
                     label={say("משך (ms)", "Duration (ms)")}
                     value={custom.durationMs}
                     min={250}
@@ -767,26 +775,10 @@ export function EditableElementsPanel({
                       ).map((key) => (
                         <NumberField
                           key={custom.id + frame + key}
-                          label={frame + " " + key}
+                          label={`${frame} ${key}`}
                           value={custom[frame][key]}
-                          min={
-                            key === "opacity"
-                              ? 0
-                              : key === "scale"
-                                ? 0.2
-                                : key === "rotation"
-                                  ? -180
-                                  : -100
-                          }
-                          max={
-                            key === "opacity"
-                              ? 1
-                              : key === "scale"
-                                ? 2
-                                : key === "rotation"
-                                  ? 180
-                                  : 100
-                          }
+                          min={effectFrameBounds[key][0]}
+                          max={effectFrameBounds[key][1]}
                           step={key === "opacity" || key === "scale" ? 0.05 : 1}
                           disabled={readOnly}
                           onCommit={(value) =>

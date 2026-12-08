@@ -390,7 +390,6 @@ export const PhotoCardGrid = ({
                 ) : showImage ? (
                   <span className="sr-only">{winner.label}</span>
                 ) : null}
-
               </div>
             )
           })}
@@ -534,7 +533,6 @@ export const PhotoCardGrid = ({
                   ) : showImage ? (
                     <span className="sr-only">{runner.label}</span>
                   ) : null}
-
                 </div>
               )
             })}
@@ -670,7 +668,10 @@ export const PhotoCardGrid = ({
                       data-testid={`photo-card-overlay-${index}`}
                       data-studio-element="results"
                     >
-                      <span className="text-xs font-black whitespace-nowrap tabular-nums drop-shadow-md sm:text-sm" dir="ltr">
+                      <span
+                        className="text-xs font-black whitespace-nowrap tabular-nums drop-shadow-md sm:text-sm"
+                        dir="ltr"
+                      >
                         {pct}%
                       </span>
                       {count !== undefined && (
@@ -706,7 +707,8 @@ export const PhotoCardGrid = ({
                   data-testid={`photo-card-media-${index}`}
                   data-media-kind={showImage ? "image" : "text"}
                   style={{
-                    backgroundColor: showImage || !hasResults ? cardBg : "transparent",
+                    backgroundColor:
+                      showImage || !hasResults ? cardBg : "transparent",
                     height: `${votingPhotoHeightPx}px`,
                     maxHeight: `${votingPhotoHeightPx}px`,
                   }}
@@ -766,7 +768,6 @@ export const PhotoCardGrid = ({
                 ) : showImage ? (
                   <span className="sr-only">{answer}</span>
                 ) : null}
-
               </NativeButton>
             </div>
           )

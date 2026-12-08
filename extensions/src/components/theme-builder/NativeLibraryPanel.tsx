@@ -1,13 +1,25 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Manifest localizations are sparse JSON maps at runtime.
 import { Button, Select } from "../../platform-ui"
 import { getNativeShowLibrary } from "../../core/show-library/native-library"
-import { getNativeAudioLibrary } from "../../core/show-library/native-media-library"
+import {
+  SHOW_THEME_AUDIO_EVENTS,
+  SHOW_THEME_SLOTS,
+  type ThemeOverrides,
+} from "../../core/show-themes/selection"
+import {
+  ANSWER_ENTRANCE_LIBRARY,
+  ANSWER_ENTRANCE_PRESETS,
+  answerEntrancePresetSchema,
+} from "../../core/answer-entrances"
 import { getExtensionResources } from "../../locales"
 import { createInstance } from "i18next"
 import type { PreviewLocale } from "../../presentation/show-library-preview/i18n"
-import type { BuilderDocument, BuilderEdit } from "./document"
+import {
+  builderThemeDefinition,
+  type BuilderDocument,
+  type BuilderEdit,
+} from "./document"
 import type { BuilderTextKey } from "./strings"
-import type { ThemeOverrides } from "../../core/show-themes/selection"
 import { NativeMediaPanel, type BuilderBrandMedia } from "./native-media-panel"
 
 const labels = createInstance()
@@ -57,25 +69,29 @@ export function NativeLibraryPanel({
   text: (key: BuilderTextKey) => string
   brand?: BuilderBrandMedia
 }) {
-  const family = getNativeShowLibrary().families.find(
-    (f) =>
-      f.ref.id === document.content.selection.id &&
-      f.ref.version === document.content.selection.version,
-  )
+  const definition = builderThemeDefinition(document)
 
-  if (!family) {
+  if (!definition) {
     return <p>{text("unavailable")}</p>
   }
 
-  const audioEvents = getNativeAudioLibrary().events.flatMap((entry) => {
-    const specification = entry.families.find(
-      (value) =>
-        value.theme.id === family.ref.id &&
-        value.theme.version === family.ref.version,
-    )
-
-    return specification ? [{ event: entry.event, ...specification }] : []
-  })
+  const family = {
+    ref: { id: definition.id, version: definition.version },
+    definition,
+    visualSlots: SHOW_THEME_SLOTS.map((slot) => ({
+      slot,
+      ...definition.slots[slot],
+    })),
+    audioEvents: SHOW_THEME_AUDIO_EVENTS.map((event) => ({
+      event,
+      ...definition.audioEvents[event],
+    })),
+  }
+  const { audioEvents } = family
+  const label = (key: string) =>
+    definition.localizations?.[locale]?.[key] ??
+    definition.localizations?.en[key] ??
+    nativeBuilderText(locale, key)
   const local = document.content.scopes.find(
     (s) => s.scopeId === scopeId,
   )?.selection
@@ -88,7 +104,9 @@ export function NativeLibraryPanel({
     ? localOverrides
     : document.content.selection.overrides
   const section = role === "all" ? overrides : (overrides.roles?.[role] ?? {})
-  const change = (next: Pick<ThemeOverrides, "slots" | "audio">) =>
+  const change = (
+    next: Pick<ThemeOverrides, "slots" | "audio" | "answerEntrance">,
+  ) =>
     edit({
       type: "native-overrides",
       ...(scopeId ? { scopeId } : {}),
@@ -132,7 +150,7 @@ export function NativeLibraryPanel({
               <option value="inherit">{text("inherited")}</option>
               {slot.variants.map((variant) => (
                 <option key={variant.id} value={variant.id}>
-                  {nativeBuilderText(locale, variant.labelKey)}
+                  {label(variant.labelKey)}
                 </option>
               ))}
             </Select>
@@ -146,7 +164,7 @@ export function NativeLibraryPanel({
         change={change}
         readOnly={readOnly}
         text={text}
-        label={(key) => nativeBuilderText(locale, key)}
+        label={label}
       />
       <fieldset className="theme-builder-native-group">
         <legend>{text("audio")}</legend>
@@ -180,16 +198,43 @@ export function NativeLibraryPanel({
               <option value="mute">{text("mute")}</option>
               {audio.variants.map((variant) => (
                 <option key={variant.id} value={variant.id}>
-                  {nativeBuilderText(locale, variant.labelKey)}
+                  {label(variant.labelKey)}
                 </option>
               ))}
             </Select>
           ))}
         </div>
       </fieldset>
+      <Select
+        label={locale === "he" ? "כניסת תשובות" : "Answer entrance"}
+        value={section.answerEntrance ?? "inherit"}
+        disabled={readOnly}
+        onChange={(event) =>
+          change({
+            answerEntrance:
+              event.target.value === "inherit"
+                ? undefined
+                : answerEntrancePresetSchema.parse(event.target.value),
+          })
+        }
+      >
+        <option value="inherit">{text("inherited")}</option>
+        <option value="native">
+          {locale === "he" ? "אנימציה מקורית" : "Original motion"}
+        </option>
+        {ANSWER_ENTRANCE_PRESETS.map((preset) => (
+          <option key={preset} value={preset}>
+            {locale === "he"
+              ? ANSWER_ENTRANCE_LIBRARY[preset].heName
+              : ANSWER_ENTRANCE_LIBRARY[preset].name}
+          </option>
+        ))}
+      </Select>
       <Button
         disabled={readOnly}
-        onClick={() => change({ slots: {}, audio: {} })}
+        onClick={() =>
+          change({ slots: {}, audio: {}, answerEntrance: undefined })
+        }
       >
         {text("reset")}
       </Button>

@@ -165,7 +165,10 @@ export const accounts = new Hono()
         maxAge: 12 * 60 * 60,
       })
 
-      await activityLogin(user.id, session.token, c, "password")
+      await activityLogin(user.id, session.token, {
+        context: c,
+        method: "password",
+      })
 
       return c.json({ ...session, email: user.email })
     }),

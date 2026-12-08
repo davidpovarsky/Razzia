@@ -9,6 +9,7 @@ const { createRequire } = require("node:module")
 const req = createRequire("/cleanup/packages/web/package.json")
 const tool = createRequire(req.resolve("vite"))
 const esbuild = tool("esbuild")
+const buildPackageCaptureBridge = require("/cleanup/extensions/deployment/package-runtime/build-capture.cjs")
 const manifest = JSON.parse(
   fs.readFileSync("/input/source-manifest.json", "utf8"),
 )
@@ -18,6 +19,7 @@ if (esbuild.version !== "0.28.2") {
 }
 
 ;(async () => {
+  const capture = await buildPackageCaptureBridge(esbuild, "/cleanup")
   const result = await esbuild.build({
     entryPoints: ["/cleanup/extensions/qa/package-runtime-server.ts"],
     absWorkingDir: "/cleanup",
@@ -29,6 +31,9 @@ if (esbuild.version !== "0.28.2") {
     write: false,
     metafile: true,
     minify: false,
+    define: {
+      __TADAZZ_PACKAGE_CAPTURE_SOURCE__: JSON.stringify(capture.source),
+    },
     banner: {
       js: 'import { createRequire as __tadazzCreateRequire } from "node:module"; const require = __tadazzCreateRequire(import.meta.url);',
     },
@@ -45,7 +50,13 @@ if (esbuild.version !== "0.28.2") {
 
   const sourceInputs = {}
   const dependencyInputs = {}
-  for (const input of Object.keys(result.metafile.inputs)) {
+  const inputs = new Set([
+    ...Object.keys(result.metafile.inputs),
+    ...Object.keys(capture.metafile.inputs),
+    "extensions/deployment/package-runtime/build-runtime.cjs",
+    "extensions/deployment/package-runtime/build-capture.cjs",
+  ])
+  for (const input of inputs) {
     const absolute = path.resolve("/cleanup", input)
     const relative = path
       .relative("/cleanup", absolute)
@@ -73,6 +84,10 @@ if (esbuild.version !== "0.28.2") {
     sourceInputs,
     dependencyInputs,
     runtimeSha256: crypto.createHash("sha256").update(bytes).digest("hex"),
+    captureBridgeSha256: crypto
+      .createHash("sha256")
+      .update(capture.source)
+      .digest("hex"),
   }
   fs.writeFileSync(
     "/output/runtime-source-manifest.json",

@@ -1,3 +1,4 @@
+import { writeFixtureLocales } from "../fixture-locales.mjs"
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
 import { readFile, writeFile } from "node:fs/promises"
@@ -20,9 +21,7 @@ const music = catalog.items.find(
 )
 const effect = catalog.items.find((item) => item.category === "sfx")
 const background = catalog.items.find((item) => item.category === "background")
-const resources = JSON.parse(
-  await readFile(path.join(here, "fixture-locales.json"), "utf8"),
-)
+const resources = await writeFixtureLocales(root, here)
 await build({
   entryPoints: [path.join(here, "fixture.tsx")],
   outfile: path.join(here, "fixture.js"),
@@ -75,7 +74,7 @@ const server = createServer(async (req, res) => {
       return
     }
 
-    let file
+    let file = undefined
 
     if (["/fixture.js", "/fixture.css"].includes(url.pathname)) {
       file = path.join(here, path.basename(url.pathname))
@@ -84,7 +83,7 @@ const server = createServer(async (req, res) => {
       url.pathname.startsWith("/sounds/")
     ) {
       file = roots
-        .map((base) => ({ base, file: path.resolve(base, "." + url.pathname) }))
+        .map((base) => ({ base, file: path.resolve(base, `.${url.pathname}`) }))
         .find(
           (value) =>
             value.file.startsWith(value.base + path.sep) &&
@@ -119,7 +118,7 @@ const server = createServer(async (req, res) => {
           )
 
         if (start > end) {
-          res.writeHead(416, { "Content-Range": "bytes */" + bytes.length })
+          res.writeHead(416, { "Content-Range": `bytes */${bytes.length}` })
           res.end()
 
           return
@@ -164,8 +163,10 @@ const server = createServer(async (req, res) => {
     res.end(String(error))
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const origin = "http://127.0.0.1:" + server.address().port
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+const origin = `http://127.0.0.1:${server.address().port}`
 const report = {
   at: new Date().toISOString(),
   scope:
@@ -205,9 +206,16 @@ const mark = (name, details = {}) => {
   report.checks.push({ name, passed: true, ...details })
   console.log(JSON.stringify({ passed: name }))
 }
+const compareUrls = (left, right) => {
+  if (left === right) {
+    return 0
+  }
+
+  return left < right ? -1 : 1
+}
 const pick = async (entry, event) => {
   await page
-    .getByTestId("theme-audio-" + event)
+    .getByTestId(`theme-audio-${event}`)
     .getByRole("button", {
       name: resources.en.extensions.themes.customMedia,
       exact: true,
@@ -219,7 +227,7 @@ const pick = async (entry, event) => {
     .click()
   await page.getByRole("searchbox").fill(entry.title)
   const button = page.getByTestId(
-    "builtin-sound-select-" + path.basename(entry.url),
+    `builtin-sound-select-${path.basename(entry.url)}`,
   )
   await expect(button).toBeEnabled()
   await button.click()
@@ -259,7 +267,7 @@ try {
     .click()
   await page.getByRole("searchbox").fill(background.title)
   await page
-    .getByTestId("media-select-" + path.basename(background.url))
+    .getByTestId(`media-select-${path.basename(background.url)}`)
     .click()
   await page.waitForFunction(() => {
     const image = document.querySelector("#selected-backdrop")
@@ -361,8 +369,8 @@ try {
   )
   assert.equal(report.associations.length, 3)
   assert.deepEqual(
-    report.associations.map((value) => value.item.url).sort(),
-    [music.url, effect.url, background.url].sort(),
+    report.associations.map((value) => value.item.url).sort(compareUrls),
+    [music.url, effect.url, background.url].sort(compareUrls),
   )
   assert.deepEqual(report.pageErrors, [])
   assert.deepEqual(report.blockedRequests, [])
@@ -387,10 +395,12 @@ try {
       type: "jpeg",
       quality: 80,
     })
-    .catch(() => {})
+    .catch(() => undefined)
 } finally {
   await browser.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 report.requests = requests
@@ -399,7 +409,7 @@ report.fixtureCssSha256 = createHash("sha256")
   .digest("hex")
 await writeFile(
   path.join(here, "browser-results.json"),
-  JSON.stringify(report, null, 2) + "\n",
+  `${JSON.stringify(report, null, 2)}\n`,
 )
 console.log(JSON.stringify(report))
 

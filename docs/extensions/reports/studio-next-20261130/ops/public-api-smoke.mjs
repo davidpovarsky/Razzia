@@ -35,14 +35,13 @@ const seedReceipt = JSON.parse(
 )
 const runtime = JSON.parse(readFileSync(join(stateDir, "runtime.json"), "utf8"))
 assert.equal(runtime.siteIndexSha256, expectedIndexHash)
-const run =
-  new Date().toISOString().replace(/[:.]/gu, "-") +
-  "-" +
-  randomUUID().slice(0, 8)
+const run = `${new Date()
+  .toISOString()
+  .replace(/[:.]/gu, "-")}-${randomUUID().slice(0, 8)}`
 const reportPath = join(
   root,
   "docs/extensions/reports/studio-next-20261130/ops",
-  "public-api-smoke-" + run + ".json",
+  `public-api-smoke-${run}.json`,
 )
 const hash = (value) => createHash("sha256").update(value).digest("hex")
 const report = {
@@ -59,13 +58,17 @@ const report = {
   cleanup: [],
   success: false,
 }
-let token, boundaryToken, ownGameId, ownMediaName, originalSeedHash
+let token = undefined,
+  boundaryToken = undefined,
+  ownGameId = undefined,
+  ownMediaName = undefined,
+  originalSeedHash = undefined
 const seedId = seedReceipt.games[0].quizId
-const request = (path, bearer, body, method) =>
+const request = (path, bearer, { body, method } = {}) =>
   fetch(origin + path, {
     method: method ?? (body === undefined ? "GET" : "POST"),
     headers: {
-      ...(bearer ? { Authorization: "Bearer " + bearer } : {}),
+      ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}),
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -73,11 +76,12 @@ const request = (path, bearer, body, method) =>
   })
 async function json(path, bearer) {
   const response = await request(path, bearer)
-  assert.equal(response.status, 200, "Read " + path)
+  assert.equal(response.status, 200, `Read ${path}`)
+
   return response.json()
 }
 async function login(account) {
-  const response = await request("/api/accounts/login", null, account)
+  const response = await request("/api/accounts/login", null, { body: account })
   assert.equal(response.status, 200, "Normal native password login")
   const cookie = response.headers.get("set-cookie") ?? ""
   assert.match(cookie, /tdz_media_auth=/u)
@@ -85,26 +89,31 @@ async function login(account) {
   assert.match(cookie, /HttpOnly/iu)
   const value = await response.json()
   assert.equal(typeof value.token, "string")
+
   return value.token
 }
 async function readGame(id) {
   const [native, sidecar] = await Promise.all([
-    json("/api/quizz/" + id, token),
-    json("/api/extensions/quizzes/" + id, token),
+    json(`/api/quizz/${id}`, token),
+    json(`/api/extensions/quizzes/${id}`, token),
   ])
   const { id: _id, ...quizz } = native
+
   return { quizz, extras: sidecar.extras }
 }
 async function certificate() {
-  return new Promise((accept, reject) => {
-    const req = https.get(origin + "/api/review-environment", (response) => {
-      const socket = response.socket
+  return await new Promise((accept, reject) => {
+    const req = https.get(`${origin}/api/review-environment`, (response) => {
+      const { socket } = response
       const cert = socket.getPeerCertificate()
       response.resume()
+
       if (!socket.authorized) {
         reject(Error("Public TLS was not authorized"))
+
         return
       }
+
       accept({
         authorized: true,
         subject: cert.subject?.CN,
@@ -121,9 +130,9 @@ async function certificate() {
   })
 }
 async function websocketHandshake() {
-  return new Promise((accept, reject) => {
+  return await new Promise((accept, reject) => {
     const socket = new WebSocket(
-      origin.replace(/^https:/u, "wss:") + "/ws/?EIO=4&transport=websocket",
+      `${origin.replace(/^https:/u, "wss:")}/ws/?EIO=4&transport=websocket`,
     )
     const timeout = setTimeout(() => {
       socket.close()
@@ -158,6 +167,7 @@ async function websocketHandshake() {
     )
   })
 }
+
 try {
   const [metadata, home, tls] = await Promise.all([
     request("/api/review-environment"),
@@ -182,21 +192,26 @@ try {
   assert.equal(
     (
       await request("/api/accounts/login", null, {
-        email: credentials.reviewer.email,
-        password: "intentionally incorrect review QA password",
+        body: {
+          email: credentials.reviewer.email,
+          password: "intentionally incorrect review QA password",
+        },
       })
     ).status,
     401,
   )
   assert.equal(
-    (await request("/api/accounts/register", null, credentials.reviewer))
-      .status,
+    (
+      await request("/api/accounts/register", null, {
+        body: credentials.reviewer,
+      })
+    ).status,
     403,
   )
   token = await login(credentials.reviewer)
   boundaryToken = await login(credentials.boundaryReviewer)
   assert.equal(
-    (await request("/api/quizz/" + seedId, boundaryToken)).status,
+    (await request(`/api/quizz/${seedId}`, boundaryToken)).status,
     404,
   )
   report.checks.push(
@@ -205,11 +220,13 @@ try {
   const seed = await readGame(seedId)
   originalSeedHash = hash(JSON.stringify(seed))
   const bundle = structuredClone(seed)
-  bundle.quizz.subject = "Studio OPS API QA " + run
+  bundle.quizz.subject = `Studio OPS API QA ${run}`
   bundle.extras.quizId = "temp-new"
   bundle.extras.revision = 1
   bundle.extras.baseDigest = computeCanonicalBaseDigest(bundle.quizz)
-  const created = await request("/api/extensions/quizzes", token, bundle)
+  const created = await request("/api/extensions/quizzes", token, {
+    body: bundle,
+  })
   assert.equal(created.status, 201, "Create only this run's disposable copy")
   ownGameId = (await created.json()).quizId
   assert.ok(
@@ -223,11 +240,11 @@ try {
   const form = new FormData()
   form.append(
     "file",
-    new File([png], "studio-ops-api-" + run + ".png", { type: "image/png" }),
+    new File([png], `studio-ops-api-${run}.png`, { type: "image/png" }),
   )
-  const upload = await fetch(origin + "/api/media", {
+  const upload = await fetch(`${origin}/api/media`, {
     method: "POST",
-    headers: { Authorization: "Bearer " + token },
+    headers: { Authorization: `Bearer ${token}` },
     body: form,
     signal: AbortSignal.timeout(15000),
   })
@@ -256,23 +273,19 @@ try {
   }
   assert.equal(
     (
-      await request(
-        "/api/extensions/quizzes/" + ownGameId,
-        token,
-        payload,
-        "PUT",
-      )
+      await request(`/api/extensions/quizzes/${ownGameId}`, token, {
+        body: payload,
+        method: "PUT",
+      })
     ).status,
     200,
   )
   assert.equal(
     (
-      await request(
-        "/api/extensions/quizzes/" + ownGameId,
-        token,
-        payload,
-        "PUT",
-      )
+      await request(`/api/extensions/quizzes/${ownGameId}`, token, {
+        body: payload,
+        method: "PUT",
+      })
     ).status,
     409,
     "An obsolete revision must fail without overwriting a saved edit",
@@ -296,7 +309,7 @@ try {
     mediaPath,
   )
   assert.equal(
-    (await request("/api/quizz/" + ownGameId, boundaryToken)).status,
+    (await request(`/api/quizz/${ownGameId}`, boundaryToken)).status,
     404,
   )
   report.checks.push(
@@ -304,7 +317,7 @@ try {
   )
   assert.equal((await request(mediaPath)).status, 401)
   const authorizedImage = await fetch(origin + mediaPath, {
-    headers: { Cookie: "tdz_media_auth=" + token },
+    headers: { Cookie: `tdz_media_auth=${token}` },
     signal: AbortSignal.timeout(15000),
   })
   assert.equal(authorizedImage.status, 200)
@@ -315,14 +328,14 @@ try {
   assert.equal(
     (
       await fetch(origin + mediaPath, {
-        headers: { Cookie: "tdz_media_auth=" + boundaryToken },
+        headers: { Cookie: `tdz_media_auth=${boundaryToken}` },
         signal: AbortSignal.timeout(15000),
       })
     ).status,
     404,
   )
   const range = await fetch(origin + mediaPath, {
-    headers: { Cookie: "tdz_media_auth=" + token, Range: "bytes=0-7" },
+    headers: { Cookie: `tdz_media_auth=${token}`, Range: "bytes=0-7" },
     signal: AbortSignal.timeout(15000),
   })
   assert.equal(range.status, 206)
@@ -349,10 +362,9 @@ try {
     try {
       assert.ok(!seedReceipt.games.some((game) => game.quizId === ownGameId))
       const response = await request(
-        "/api/extensions/quizzes/" + ownGameId,
+        `/api/extensions/quizzes/${ownGameId}`,
         token,
-        undefined,
-        "DELETE",
+        { body: undefined, method: "DELETE" },
       )
       assert.equal(response.status, 204)
       report.cleanup.push({
@@ -371,13 +383,13 @@ try {
       })
     }
   }
+
   if (ownMediaName && token) {
     try {
       const response = await request(
-        "/api/media/" + encodeURIComponent(ownMediaName),
+        `/api/media/${encodeURIComponent(ownMediaName)}`,
         token,
-        undefined,
-        "DELETE",
+        { body: undefined, method: "DELETE" },
       )
       assert.equal(response.status, 204)
       report.cleanup.push({ kind: "own-upload", deleted: true })
@@ -392,14 +404,15 @@ try {
       })
     }
   }
+
   report.finishedAt = new Date().toISOString()
-  writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n")
+  writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`)
   writeFileSync(
     join(
       root,
       "docs/extensions/reports/studio-next-20261130/ops/public-api-smoke.json",
     ),
-    JSON.stringify(report, null, 2) + "\n",
+    `${JSON.stringify(report, null, 2)}\n`,
   )
   console.log(
     JSON.stringify({

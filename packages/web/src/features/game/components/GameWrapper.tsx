@@ -103,6 +103,7 @@ const GameWrapperView = ({
   onBack,
   manager,
   viewRole,
+  roomId,
   presentationRootRef,
 }: Props & {
   presentationRootRef: RefObject<HTMLDivElement | null>
@@ -124,7 +125,10 @@ const GameWrapperView = ({
     total: number
   } | null>(null)
   const { socket, clientId } = useSocket()
-  const { extensionState, roomMediaReady } = useGameExtensionConnection(manager)
+  const { extensionState, roomMediaReady } = useGameExtensionConnection(
+    manager,
+    roomId,
+  )
   const theme = useResolvedShowTheme(extensionState, effectiveRole)
   const composition = useNativeCompositionResolution(
     extensionState,
@@ -515,7 +519,30 @@ const GameWrapperView = ({
                 role={effectiveRole}
                 statusName={statusName}
               >
-                <NativeGameSurface theme={theme}>
+                <NativeGameSurface
+                  theme={theme}
+                  answerEntrancePlayback={
+                    effectiveRole !== "player" &&
+                    statusName === STATUS.SELECT_ANSWER
+                      ? {
+                          epoch: String(
+                            extensionState?.questionId ??
+                              questionStates?.current ??
+                              "question",
+                          ),
+                          paused: extensionState?.pause?.paused,
+                          ...(extensionState?.startedAt
+                            ? {
+                                elapsedMs: Math.max(
+                                  0,
+                                  Date.now() - extensionState.startedAt,
+                                ),
+                              }
+                            : {}),
+                        }
+                      : undefined
+                  }
+                >
                   <ViewportBackdropLayer
                     component={LegacyStageBackdrops}
                     contained
@@ -700,7 +727,11 @@ const GameWrapper = (props: Props) => {
         className="h-dvh w-full max-w-full"
         data-testid="game-viewport"
       >
-        <GameWrapperView {...props} presentationRootRef={presentationRootRef} />
+        <GameWrapperView
+          {...props}
+          roomId={gameId ?? undefined}
+          presentationRootRef={presentationRootRef}
+        />
       </div>
     </AudioPreferencesScope>
   )

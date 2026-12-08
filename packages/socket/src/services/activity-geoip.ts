@@ -3,9 +3,10 @@ import { isIP } from "node:net"
 import { DatabaseSync } from "node:sqlite"
 
 /** Country-only local lookup. No request or IP is ever sent to a provider. */
-export function activityIpBytes(
-  input: string,
-): { family: number; bytes: Buffer } | null {
+export function activityIpBytes(input: string): {
+  family: number
+  bytes: Buffer
+} | null {
   let address = input.toLowerCase()
 
   if (address.startsWith("::ffff:") && isIP(address.slice(7)) === 4) {
@@ -28,19 +29,21 @@ export function activityIpBytes(
       .slice(last + 1)
       .split(".")
       .map(Number)
-    address =
-      address.slice(0, last + 1) +
-      ((octets[0] << 8) | octets[1]).toString(16) +
-      ":" +
-      ((octets[2] << 8) | octets[3]).toString(16)
+    address = `${address.slice(0, last + 1) + ((octets[0] << 8) | octets[1]).toString(16)}:${((octets[2] << 8) | octets[3]).toString(16)}`
   }
 
-  const [prefix, suffix] = address.split("::")
+  const parts = address.split("::")
+  const [prefix] = parts
+  const suffix = parts.at(1)
   const left = prefix ? prefix.split(":") : []
   const right = suffix ? suffix.split(":") : []
   const words =
     suffix !== undefined
-      ? [...left, ...Array(8 - left.length - right.length).fill("0"), ...right]
+      ? [
+          ...left,
+          ...Array<string>(8 - left.length - right.length).fill("0"),
+          ...right,
+        ]
       : left
 
   if (words.length !== 8) {
@@ -48,9 +51,9 @@ export function activityIpBytes(
   }
 
   const bytes = Buffer.alloc(16)
-  words.forEach((value, index) =>
-    bytes.writeUInt16BE(parseInt(value, 16), index * 2),
-  )
+  words.forEach((value, index) => {
+    bytes.writeUInt16BE(parseInt(value, 16), index * 2)
+  })
 
   return { family, bytes }
 }
@@ -74,8 +77,8 @@ function publicAddress(family: number, bytes: Buffer): boolean {
       (a === 203 && b === 0 && c === 113)
     )
   }
-  // Global unicast only, excluding the documentation prefix.
 
+  // Global unicast only, excluding the documentation prefix.
   return (
     (bytes[0] & 0xe0) === 0x20 &&
     !(
@@ -90,7 +93,7 @@ function publicAddress(family: number, bytes: Buffer): boolean {
 export function createActivityGeoLookup(path: string) {
   const info = lstatSync(path)
 
-  if (!info.isFile() || info.isSymbolicLink() || info.size > 150_000_000) {
+  if (!info.isFile() || info.isSymbolicLink() || info.size > 150000000) {
     throw new Error("Invalid local country database")
   }
 
@@ -143,8 +146,8 @@ export function createActivityGeoLookup(path: string) {
   }
 }
 
-let cached: ReturnType<typeof createActivityGeoLookup> | undefined
-let currentPath: string | undefined
+let cached: ReturnType<typeof createActivityGeoLookup> | undefined = undefined
+let currentPath: string | undefined = undefined
 let checkedAt = 0
 let currentMtime = 0
 
@@ -156,7 +159,7 @@ export function localActivityCountry(address: string): string | null {
       return null
     }
 
-    if (path !== currentPath || Date.now() - checkedAt > 60_000) {
+    if (path !== currentPath || Date.now() - checkedAt > 60000) {
       checkedAt = Date.now()
       const mtime = existsSync(path) ? statSync(path).mtimeMs : 0
 

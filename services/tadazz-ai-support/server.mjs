@@ -1,89 +1,362 @@
-import {createServer} from 'node:http';
-import {verify,safeId} from './protocol.mjs';
-import {crispEvents,metaEvents,resendEvents} from './ingress.mjs';
-import {createHmac,timingSafeEqual} from 'node:crypto';
-const strict=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>keys.includes(k));
-function same(a,b){return typeof a==='string'&&typeof b==='string'&&a.length<=256&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));}
-async function rawBody(req,max){
- let size=0;const chunks=[];
- for await(const chunk of req){size+=chunk.length;if(size>max)throw Error('oversized');chunks.push(chunk);}
- return Buffer.concat(chunks);
+import { createServer } from "node:http"
+import { verify, safeId } from "./protocol.mjs"
+import { crispEvents, metaEvents, resendEvents } from "./ingress.mjs"
+import { timingSafeEqual } from "node:crypto"
+const strict = (o, keys) =>
+  o &&
+  typeof o === "object" &&
+  !Array.isArray(o) &&
+  Object.keys(o).every((k) => keys.includes(k))
+function same(a, b) {
+  return (
+    typeof a === "string" &&
+    typeof b === "string" &&
+    a.length <= 256 &&
+    Buffer.byteLength(a) === Buffer.byteLength(b) &&
+    timingSafeEqual(Buffer.from(a), Buffer.from(b))
+  )
 }
-function json(res,status,data){
- res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'",'Referrer-Policy':'no-referrer'});
- res.end(JSON.stringify(data));
+async function rawBody(req, max) {
+  let size = 0
+  const chunks = []
+  for await (const chunk of req) {
+    size += chunk.length
+
+    if (size > max) {
+      throw Error("oversized")
+    }
+
+    chunks.push(chunk)
+  }
+
+  return Buffer.concat(chunks)
 }
-export function createSupportServer({runtime,store,alerts,keys,crisp={},meta={},resend={},send={},clock=Date.now}){
- const server=createServer({requestTimeout:15000,headersTimeout:5000,maxHeaderSize:8192},async(req,res)=>{
-   try{
-     const url=new URL(req.url,'http://localhost'),path=url.pathname;
-     if(req.method==='GET'&&path==='/health')return json(res,200,{status:'ok',channels:{web:runtime.enabled('web'),whatsapp:runtime.enabled('whatsapp'),voice:runtime.enabled('voice')}});
-     if(req.method==='GET'&&path==='/webhooks/whatsapp'){
-       const challenge=url.searchParams.get('hub.challenge');
-       if(meta.enabled===true&&url.searchParams.get('hub.mode')==='subscribe'&&same(url.searchParams.get('hub.verify_token'),meta.verifyToken)&&/^\d{1,64}$/.test(challenge??'')){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});return res.end(challenge);}
-       return json(res,404,{error:'not-found'});
-     }
-     if(req.method!=='POST'||url.search)return json(res,404,{error:'not-found'});
-     const web=path==='/webhooks/crisp'||path==='/webhooks/whatsapp'||path==='/webhooks/resend';
-     const max=path==='/internal/voice/turn'?300000:web?262144:16384;
-     if(Number(req.headers['content-length']??0)>max)return json(res,413,{error:'too-large'});
-     const raw=await rawBody(req,max);
-     if(web){
-       const events=path.endsWith('crisp')?crispEvents(raw,req.headers,crisp,clock()):path.endsWith('resend')?resendEvents(raw,req.headers,resend,clock()):metaEvents(raw,req.headers,meta,clock());
-       if(events===null)return json(res,403,{error:'forbidden'});
-       for(const e of events){
-         if(e.kind==='receipt')alerts.receipt({...e,providerAuthenticated:true});
-         else if(!runtime.enabled(e.channel))continue;
-         else if(e.kind==='takeover')store.takeover(e.channel,e.actor);
-         else if(e.kind==='unsupported')store.intake(e.channel,e.actor,'unsupported_attachment');
-         else if(e.kind==='message'&&!store.enqueue(e))return json(res,503,{error:'intake-busy'});
-       }
-       return json(res,200,{received:true});
-     }
-     const role=path.startsWith('/internal/voice/')?'gateway':path.startsWith('/internal/operator/')?'operator':path==='/internal/issue'||path==='/internal/customer-intake'?'site':null;
-     if(!role||!verify(keys[role],role,path,raw,req.headers,(n,ts)=>store.nonce(n,ts),clock()))return json(res,404,{error:'not-found'});
-     let body;try{body=JSON.parse(raw);}catch{return json(res,400,{error:'invalid-request'});}
-     if(path==='/internal/issue'&&strict(body,['accountId','gameId','channel']))return json(res,200,await runtime.issue(body));
-     if(path==='/internal/customer-intake'&&strict(body,['accountId','gameId','reason'])&&safeId(body.accountId)&&safeId(body.gameId)&&['payment','access','technical'].includes(body.reason)){
-       return json(res,200,{ok:store.customerIntake(body.accountId,body.gameId,'customer_'+body.reason)});
-     }
-     if(path==='/internal/voice/begin'&&strict(body,['actor','code'])&&safeId(body.actor))return json(res,200,await runtime.beginVoice(body.actor,body.code));
-     if(path==='/internal/voice/turn'&&strict(body,['actor','eventId','audio','lang'])&&typeof body.audio==='string'&&/^[A-Za-z0-9+/]+={0,2}$/.test(body.audio)&&['he','en'].includes(body.lang)){
-       const r=await runtime.voiceTurn({...body,wav:Buffer.from(body.audio,'base64')});return json(res,200,r?{topic:r.topic,handoff:!!r.handoff}:{topic:'limit',handoff:true});
-     }
-     if(path==='/internal/voice/end'&&strict(body,['actor','seconds'])&&safeId(body.actor))return json(res,200,{ok:runtime.endVoice(body.actor,body.seconds)});
-     if(path==='/internal/operator/overview'&&strict(body,[]))return json(res,200,{...store.overview(),usage:{day:runtime.policy.rollingUsage(86400000,clock()),month:runtime.policy.rollingUsage(30*86400000,clock())}});
-     if(path==='/internal/operator/ack'&&strict(body,['incidentId','owner'])&&safeId(body.incidentId))return json(res,200,{ok:alerts.acknowledge({...body,authenticatedOperator:true})});
-     if(path==='/internal/operator/intake'&&strict(body,['id','action'])&&safeId(body.id)){
-       if(body.action==='contact')return json(res,200,{contact:store.operatorContact(body.id)});
-       if(body.action==='ack')return json(res,200,{ok:store.acknowledgeIntake(body.id)});
-       if(body.action==='takeover')return json(res,200,{ok:store.operatorTakeover(body.id)});
-     }
-     return json(res,404,{error:'not-found'});
-   }catch{if(!res.headersSent)json(res,503,{error:'support-unavailable'});else res.end();}
- });
- server.maxConnections=64;
- // Single worker per actor; claims and leases persist across restarts.
- let ticking=false;
- async function tick(){
-   if(ticking)return;ticking=true;
-   try{
-         const jobs=[];
-     for(let i=0;i<4;i++){const j=store.claim();if(!j)break;jobs.push(j);}
-     await Promise.all(jobs.map(async j=>{
-       try{
-         const answer=await runtime.handle(j.event);
-         if(!answer){store.finish(j,'human');return;}
-         // A queued bot response is never sent after explicit operator takeover,
-         // except its final handoff message.
-         const binding=store.binding(j.event.channel,j.event.actor);
-         if(binding?.human&&!answer.handoff){store.finish(j,'human');return;}
-         const sent=await send[j.event.channel]?.(j.event.actor,answer.text);
-         store.finish(j,sent?'done':'uncertain');
-       }catch{store.finish(j,'failed');}
-     }));
-     runtime.policy.pendingVoiceDisconnects();store.maintain();
-   }finally{ticking=false;}
- }
- return {server,tick};
+function json(res, status, data) {
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'",
+    "Referrer-Policy": "no-referrer",
+  })
+  res.end(JSON.stringify(data))
+}
+
+export function createSupportServer({
+  runtime,
+  store,
+  alerts,
+  keys,
+  crisp = {},
+  meta = {},
+  resend = {},
+  send = {},
+  clock = Date.now,
+}) {
+  const server = createServer(
+    { requestTimeout: 15000, headersTimeout: 5000, maxHeaderSize: 8192 },
+    async (req, res) => {
+      try {
+        const url = new URL(req.url, "http://localhost"),
+          path = url.pathname
+
+        if (req.method === "GET" && path === "/health") {
+          return json(res, 200, {
+            status: "ok",
+            channels: {
+              web: runtime.enabled("web"),
+              whatsapp: runtime.enabled("whatsapp"),
+              voice: runtime.enabled("voice"),
+            },
+          })
+        }
+
+        if (req.method === "GET" && path === "/webhooks/whatsapp") {
+          const challenge = url.searchParams.get("hub.challenge")
+
+          if (
+            meta.enabled === true &&
+            url.searchParams.get("hub.mode") === "subscribe" &&
+            same(url.searchParams.get("hub.verify_token"), meta.verifyToken) &&
+            /^\d{1,64}$/.test(challenge ?? "")
+          ) {
+            res.writeHead(200, {
+              "Content-Type": "text/plain",
+              "Cache-Control": "no-store",
+            })
+
+            return res.end(challenge)
+          }
+
+          return json(res, 404, { error: "not-found" })
+        }
+
+        if (req.method !== "POST" || url.search) {
+          return json(res, 404, { error: "not-found" })
+        }
+
+        const web =
+          path === "/webhooks/crisp" ||
+          path === "/webhooks/whatsapp" ||
+          path === "/webhooks/resend"
+        let max = 16384
+
+        if (path === "/internal/voice/turn") {
+          max = 300000
+        } else if (web) {
+          max = 262144
+        }
+
+        if (Number(req.headers["content-length"] ?? 0) > max) {
+          return json(res, 413, { error: "too-large" })
+        }
+
+        const raw = await rawBody(req, max)
+
+        if (web) {
+          let events = undefined
+
+          if (path.endsWith("crisp")) {
+            events = crispEvents(raw, req.headers, {
+              config: crisp,
+              now: clock(),
+            })
+          } else if (path.endsWith("resend")) {
+            events = resendEvents(raw, req.headers, {
+              config: resend,
+              now: clock(),
+            })
+          } else {
+            events = metaEvents(raw, req.headers, {
+              config: meta,
+              now: clock(),
+            })
+          }
+
+          if (events === null) {
+            return json(res, 403, { error: "forbidden" })
+          }
+
+          for (const e of events) {
+            if (e.kind === "receipt") {
+              alerts.receipt({ ...e, providerAuthenticated: true })
+            } else if (!runtime.enabled(e.channel)) {
+              continue
+            } else if (e.kind === "takeover") {
+              store.takeover(e.channel, e.actor)
+            } else if (e.kind === "unsupported") {
+              store.intake(e.channel, e.actor, "unsupported_attachment")
+            } else if (e.kind === "message" && !store.enqueue(e)) {
+              return json(res, 503, { error: "intake-busy" })
+            }
+          }
+
+          return json(res, 200, { received: true })
+        }
+
+        let role = null
+
+        if (path.startsWith("/internal/voice/")) {
+          role = "gateway"
+        } else if (path.startsWith("/internal/operator/")) {
+          role = "operator"
+        } else if (
+          path === "/internal/issue" ||
+          path === "/internal/customer-intake"
+        ) {
+          role = "site"
+        }
+
+        if (
+          !role ||
+          !verify(keys[role], {
+            role,
+            path,
+            raw,
+            headers: req.headers,
+            consume: (n, ts) => store.nonce(n, ts),
+            now: clock(),
+          })
+        ) {
+          return json(res, 404, { error: "not-found" })
+        }
+
+        let body = undefined
+
+        try {
+          body = JSON.parse(raw)
+        } catch {
+          return json(res, 400, { error: "invalid-request" })
+        }
+
+        if (
+          path === "/internal/issue" &&
+          strict(body, ["accountId", "gameId", "channel"])
+        ) {
+          return json(res, 200, await runtime.issue(body))
+        }
+
+        if (
+          path === "/internal/customer-intake" &&
+          strict(body, ["accountId", "gameId", "reason"]) &&
+          safeId(body.accountId) &&
+          safeId(body.gameId) &&
+          ["payment", "access", "technical"].includes(body.reason)
+        ) {
+          return json(res, 200, {
+            ok: store.customerIntake(
+              body.accountId,
+              body.gameId,
+              `customer_${body.reason}`,
+            ),
+          })
+        }
+
+        if (
+          path === "/internal/voice/begin" &&
+          strict(body, ["actor", "code"]) &&
+          safeId(body.actor)
+        ) {
+          return json(res, 200, await runtime.beginVoice(body.actor, body.code))
+        }
+
+        if (
+          path === "/internal/voice/turn" &&
+          strict(body, ["actor", "eventId", "audio", "lang"]) &&
+          typeof body.audio === "string" &&
+          /^[A-Za-z0-9+/]+={0,2}$/.test(body.audio) &&
+          ["he", "en"].includes(body.lang)
+        ) {
+          const r = await runtime.voiceTurn({
+            ...body,
+            wav: Buffer.from(body.audio, "base64"),
+          })
+
+          return json(
+            res,
+            200,
+            r
+              ? { topic: r.topic, handoff: Boolean(r.handoff) }
+              : { topic: "limit", handoff: true },
+          )
+        }
+
+        if (
+          path === "/internal/voice/end" &&
+          strict(body, ["actor", "seconds"]) &&
+          safeId(body.actor)
+        ) {
+          return json(res, 200, {
+            ok: runtime.endVoice(body.actor, body.seconds),
+          })
+        }
+
+        if (path === "/internal/operator/overview" && strict(body, [])) {
+          return json(res, 200, {
+            ...store.overview(),
+            usage: {
+              day: runtime.policy.rollingUsage(86400000, clock()),
+              month: runtime.policy.rollingUsage(30 * 86400000, clock()),
+            },
+          })
+        }
+
+        if (
+          path === "/internal/operator/ack" &&
+          strict(body, ["incidentId", "owner"]) &&
+          safeId(body.incidentId)
+        ) {
+          return json(res, 200, {
+            ok: alerts.acknowledge({ ...body, authenticatedOperator: true }),
+          })
+        }
+
+        if (
+          path === "/internal/operator/intake" &&
+          strict(body, ["id", "action"]) &&
+          safeId(body.id)
+        ) {
+          if (body.action === "contact") {
+            return json(res, 200, { contact: store.operatorContact(body.id) })
+          }
+
+          if (body.action === "ack") {
+            return json(res, 200, { ok: store.acknowledgeIntake(body.id) })
+          }
+
+          if (body.action === "takeover") {
+            return json(res, 200, { ok: store.operatorTakeover(body.id) })
+          }
+        }
+
+        return json(res, 404, { error: "not-found" })
+      } catch {
+        if (!res.headersSent) {
+          json(res, 503, { error: "support-unavailable" })
+        } else {
+          res.end()
+        }
+      }
+    },
+  )
+  server.maxConnections = 64
+  // Single worker per actor; claims and leases persist across restarts.
+  let ticking = false
+  async function tick() {
+    if (ticking) {
+      return
+    }
+
+    ticking = true
+
+    try {
+      const jobs = []
+      for (let i = 0; i < 4; i += 1) {
+        const j = store.claim()
+
+        if (!j) {
+          break
+        }
+
+        jobs.push(j)
+      }
+      await Promise.all(
+        jobs.map(async (j) => {
+          try {
+            const answer = await runtime.handle(j.event)
+
+            if (!answer) {
+              store.finish(j, "human")
+
+              return
+            }
+
+            // A queued bot response is never sent after explicit operator takeover,
+            // except its final handoff message.
+            const binding = store.binding(j.event.channel, j.event.actor)
+
+            if (binding?.human && !answer.handoff) {
+              store.finish(j, "human")
+
+              return
+            }
+
+            const sent = await send[j.event.channel]?.(
+              j.event.actor,
+              answer.text,
+            )
+            store.finish(j, sent ? "done" : "uncertain")
+          } catch {
+            store.finish(j, "failed")
+          }
+        }),
+      )
+      runtime.policy.pendingVoiceDisconnects()
+      store.maintain()
+    } finally {
+      ticking = false
+    }
+  }
+
+  return { server, tick }
 }

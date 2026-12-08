@@ -27,6 +27,7 @@ import {
   hasThemeSequence,
   isQuizExtrasV2,
   type HostPresenceSnapshot,
+  type ExtensionStateEnvelope,
   type LobbyPresentation,
   type RevealDistributionSnapshot,
   type RosterParticipant,
@@ -118,6 +119,11 @@ class Game {
   private lastCompletedDistribution: RevealDistributionSnapshot | null = null
   private managerGraceTimer: NodeJS.Timeout | null = null
   private answerPresenceTask: ReturnType<typeof setImmediate> | null = null
+  private finishedPresenceTask: ReturnType<typeof setImmediate> | null = null
+  private finishedPresenceFrame: {
+    snapshot: ExtensionStateEnvelope
+    recipients: string[]
+  } | null = null
 
   private lastBroadcastStatus: {
     name: Status
@@ -138,6 +144,7 @@ class Game {
   readonly contentOwnerId: string
   readonly managedClientId?: string
   readonly sourceQuizId?: string
+  readonly billingMode: "live" | "practice"
   private readonly activityCreatedAt = Date.now()
   private activityStartedAt: number | null = null
   private activityEndedAt: number | null = null
@@ -163,7 +170,9 @@ class Game {
       managedClientId: string
       sourceQuizId: string
     },
+    billingMode: "live" | "practice" = "live",
   ) {
+    this.billingMode = billingMode
     this.io = io
     this.quizz = quizz
     this.contentOwnerId = delegation?.contentOwnerId ?? managerClientId
@@ -235,7 +244,12 @@ class Game {
       runtimeExtras,
       quizz.subject,
     )
-    reserveBilledGame(this.contentOwnerId, this.gameId, this.sourceQuizId)
+    reserveBilledGame(
+      this.contentOwnerId,
+      this.gameId,
+      this.sourceQuizId,
+      this.billingMode,
+    )
     const isCreatingWorlds = isCreatingWorldsProgram(sidecar)
     this.isCreatingWorldsShow = isCreatingWorlds
     this.hasMixedThemes = Boolean(
@@ -339,6 +353,11 @@ class Game {
         this.broadcastHostPresence()
       },
       onResultsReady: (result) => {
+        // A practice run is never an official customer result.
+        if (this.billingMode === "practice") {
+          return true
+        }
+
         const savedResult = quizzId ? { ...result, quizId: quizzId } : result
 
         return accountsEnabled()
@@ -392,13 +411,15 @@ class Game {
       locked: () => this._locked,
       session: () => this.extensionSession,
       coordinator: () => this.showCoordinator,
-      admitPhone: (identity, callId, join) =>
+      // oxlint-disable-next-line eslint/max-params -- Native phone admission port.
+      admitPhone: (identity, callId, join, licenceIdentity) =>
         admitBilledPhone(
           this.contentOwnerId,
           this.gameId,
           identity,
           callId,
           join,
+          licenceIdentity,
         ),
       finishPhone: (callId) => finishBilledPhone(this.gameId, callId),
       notifyPlayerUpdated: (previous, player, timedOut) =>
@@ -417,7 +438,7 @@ class Game {
             roomId: this.gameId,
             quizId: this.sourceQuizId ?? null,
             actorClass: this.activitySnapshot.actorClass,
-            mode: "live",
+            mode: this.billingMode === "practice" ? "preview" : "live",
           },
           event,
         )
@@ -582,7 +603,7 @@ class Game {
       roomId: this.gameId,
       quizId: this.sourceQuizId ?? this.quizId ?? null,
       actorClass: snapshot.actorClass,
-      mode: "live",
+      mode: this.billingMode === "practice" ? "preview" : "live",
       outcome: input.outcome ?? "success",
       metadata: {
         participantCount: snapshot.participantCount,
@@ -843,6 +864,9 @@ class Game {
         this.round.getAnsweredPlayerIds(),
       ),
       allowUnregisteredPlayers: this.allowUnregisteredPlayers,
+      ...(this.billingMode === "practice"
+        ? { billingMode: "practice" as const }
+        : {}),
     }
   }
 
@@ -865,7 +889,60 @@ class Game {
     }
   }
 
-  broadcastHostPresence(): void {
+  private canDeferFinishedPresence(): boolean {
+    return (
+      registry.getGameById(this.gameId) === this &&
+      !this.started &&
+      this.managerStatus?.name === STATUS.FINISHED &&
+      this.extensionSession?.currentPhase === "finished" &&
+      !this.showCoordinator?.isSceneActive()
+    )
+  }
+
+  private cancelFinishedPresence(): void {
+    if (this.finishedPresenceTask) {
+      clearImmediate(this.finishedPresenceTask)
+    }
+
+    this.finishedPresenceTask = null
+    this.finishedPresenceFrame = null
+  }
+
+  private flushFinishedPresence(): void {
+    const frame = this.finishedPresenceFrame
+    this.cancelFinishedPresence()
+
+    if (
+      !frame ||
+      !this.canDeferFinishedPresence() ||
+      frame.snapshot.gameId !== this.gameId ||
+      frame.snapshot.phase !== "finished" ||
+      frame.snapshot.epoch !== this.extensionSession?.currentEpoch ||
+      frame.snapshot.seq !== this.extensionSession?.currentSeq
+    ) {
+      return
+    }
+
+    this.io.to(frame.recipients).emit(EVENTS.EXTENSIONS.STATE, frame.snapshot)
+  }
+
+  private queueFinishedPresence(
+    snapshot: ExtensionStateEnvelope,
+    recipients: string[],
+  ): void {
+    this.finishedPresenceFrame = { snapshot, recipients }
+
+    if (this.finishedPresenceTask) {
+      return
+    }
+
+    this.finishedPresenceTask = setImmediate(() => {
+      this.flushFinishedPresence()
+    })
+    this.finishedPresenceTask.unref()
+  }
+
+  broadcastHostPresence(deferFinishedPublicPresence = false): void {
     // A phase, score, roster or security transition publishes its current state
     // now and supersedes any queued answer-only refresh.
     this.cancelAnswerPresence()
@@ -873,7 +950,7 @@ class Game {
     // Displays receive the live roster through the extension envelope as well.
     // Give presence changes a new sequence so clients accept the update.
     this.extensionSession?.onPresenceChanged()
-    this.broadcastExtensionState()
+    this.broadcastExtensionState(deferFinishedPublicPresence)
 
     if (!this._manager.id) {
       return
@@ -896,6 +973,7 @@ class Game {
   }
 
   setLocked(locked: boolean) {
+    this.flushFinishedPresence()
     this._locked = locked
     this.io.to(this._manager.id).emit(EVENTS.MANAGER.LOCK_UPDATED, locked)
   }
@@ -911,6 +989,7 @@ class Game {
   }
 
   joinSpectator(socket: Socket) {
+    this.flushFinishedPresence()
     socket.join(this.gameId)
     this.spectatorSocketIds.add(socket.id)
     const { claims, managedRoomIds } = socket.data
@@ -940,6 +1019,7 @@ class Game {
   }
 
   leaveSpectator(socket: Socket) {
+    this.flushFinishedPresence()
     socket.leave(this.gameId)
     this.spectatorSocketIds.delete(socket.id)
   }
@@ -993,17 +1073,36 @@ class Game {
     this.broadcastExtensionState()
   }
 
-  private broadcastExtensionState() {
+  private broadcastExtensionState(deferFinishedPublicPresence = false) {
+    const deferPublic =
+      deferFinishedPublicPresence && this.canDeferFinishedPresence()
+
+    if (!deferPublic) {
+      // Every ordinary phase/score/security publication supersedes a pending
+      // finished-room presence frame before any newer state is emitted.
+      this.cancelFinishedPresence()
+    }
+
     broadcastSessionSnapshot({
       session: this.extensionSession,
       io: this.io,
       managerId: this._manager.id,
       players: this.players,
       spectatorIds: this.spectatorSocketIds,
+      ...(deferPublic
+        ? {
+            publishPublic: (
+              snapshot: ExtensionStateEnvelope,
+              recipients: string[],
+            ) => this.queueFinishedPresence(snapshot, recipients),
+          }
+        : {}),
     })
   }
 
   handleExtensionCommand(command: unknown) {
+    this.flushFinishedPresence()
+
     if (!this.extensionSession) {
       return { success: false }
     }
@@ -1051,6 +1150,7 @@ class Game {
       source?: "web" | "phone"
     },
   ): string | null {
+    this.flushFinishedPresence()
     const clientId = getClientId(socket)
 
     if (
@@ -1093,6 +1193,21 @@ class Game {
           !normalizedPhone
         ) {
           return "errors:game.playerAlreadyConnected"
+        }
+
+        // Roster names and IDs are host-editable. Count the signed browser
+        // principal on a new-device rebind before any player mutation.
+        const admission = admitBilledParticipant(
+          this.contentOwnerId,
+          this.gameId,
+          `roster:${rosterEntry.rosterPlayerId}`,
+          () => null,
+          `client:${clientId}`,
+          true,
+        )
+
+        if (admission) {
+          return admission
         }
 
         const oldClientId = existingPlayer.clientId
@@ -1212,6 +1327,7 @@ class Game {
       this.gameId,
       billingIdentity,
       () => this.playerManager.join(socket, finalUsername),
+      `client:${clientId}`,
     )
 
     if (error) {
@@ -1272,6 +1388,7 @@ class Game {
   }
 
   dispose() {
+    this.cancelFinishedPresence()
     this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
     this.presentationLaunch?.dispose()
@@ -1326,6 +1443,7 @@ class Game {
   // Reconnect
 
   reconnect(socket: Socket) {
+    this.flushFinishedPresence()
     const clientId = getClientId(socket)
 
     if (this._manager.clientId === clientId) {
@@ -1518,9 +1636,19 @@ class Game {
     return player
   }
 
-  setPlayerDisconnected(socketId: string, timedOut = false) {
+  setPlayerDisconnected(
+    socketId: string,
+    timedOut = false,
+    publication: "immediate" | "native-disconnect" = "immediate",
+  ) {
     const wasConnected =
       this.playerManager.findById(socketId)?.connected === true
+    // Decide before endIfEveryoneAnswered can advance an active round. Keep
+    // ordinary callers, active gameplay and survey SUMMARY synchronous.
+    const deferFinishedPublicPresence =
+      publication === "native-disconnect" &&
+      wasConnected &&
+      this.canDeferFinishedPresence()
     this.playerManager.setDisconnected(socketId)
     this.playerManager.broadcastCount()
     this.round.endIfEveryoneAnswered()
@@ -1533,7 +1661,7 @@ class Game {
       this.notifyPlayerUpdated(socketId, player, timedOut)
     }
 
-    this.broadcastHostPresence()
+    this.broadcastHostPresence(deferFinishedPublicPresence)
 
     if (wasConnected) {
       this.recordActivityParticipant(
@@ -1560,6 +1688,7 @@ class Game {
   // Game flow
 
   abortCooldown() {
+    this.flushFinishedPresence()
     this.round.noteManualVoteCompletion()
     this.cooldown.abort()
   }
@@ -1569,6 +1698,8 @@ class Game {
   }
 
   async start(socket: Socket) {
+    this.flushFinishedPresence()
+
     // Product launch is host-owned, before billing or any game/theme timeline.
     if (!this.started && this.presentationLaunch) {
       if (socket.id !== this._manager.id || this.presentationLaunch.advance()) {
@@ -1649,6 +1780,8 @@ class Game {
   }
 
   advance() {
+    this.flushFinishedPresence()
+
     if (this.showCoordinator?.isSceneActive()) {
       this.showCoordinator.advanceScene()
 

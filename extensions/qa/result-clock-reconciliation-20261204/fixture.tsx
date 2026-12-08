@@ -7,12 +7,54 @@ import { ShowThemeScope } from "../../src/presentation/show-themes/context"
 import { resolveShowTheme } from "../../src/core/show-themes/resolve"
 import { showThemeRegistry } from "../../src/core/show-themes/registry"
 import { TadazzV4Stage } from "../../src/presentation/tadazz-v4/TadazzV4Stage"
-import type { TadazzV4StageHandle } from "../../src/presentation/tadazz-v4/types"
+import type {
+  TadazzV4StageHandle,
+  TadazzV4Data,
+  TadazzV4Cue,
+} from "../../src/presentation/tadazz-v4/types"
 import {
   usePackageRevealClock,
   usePackageRevealAudio,
 } from "../../src/presentation/package-runtime/use-package-reveal"
 import { calculateRevealState } from "../../src/presentation/reveal-timeline"
+type RevealConfig = Partial<
+  Pick<
+    Parameters<typeof usePackageRevealClock>[0],
+    "startedAt" | "elapsedMs" | "paused" | "transportKey"
+  >
+> & {
+  theme?: string
+  version?: string
+  packageActive?: boolean
+  survey?: boolean
+  reduced?: boolean
+  package?: boolean
+  resultElapsedMs?: TadazzV4Data["resultElapsedMs"]
+  livePaused?: boolean
+}
+
+// Matches the optional detail accepted by the native audio event listener.
+interface SoundCueDetail {
+  name?: string
+  identity?: string
+  url?: string
+  volume?: number
+}
+type RecordedCue = (TadazzV4Cue | (SoundCueDetail & { package: true })) & {
+  at: number
+}
+
+function requireFixtureValue<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  if (value === null || value === undefined) {
+    throw new Error(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -20,17 +62,19 @@ await i18n.init({
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing fixture root"),
+)
 let stage = createRef<TadazzV4StageHandle>()
 let serial = 0
-let config: any = {}
-let cues: any[] = []
-let completed: any[] = []
+let config: RevealConfig = {}
+let cues: RecordedCue[] = []
+let completed: number[] = []
 const frame = () =>
-  new Promise<void>((r) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => r())),
-  )
-function PackageProbe({ value }: { value: any }) {
+  new Promise<void>((r) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => r()))
+  })
+function PackageProbe({ value }: { value: RevealConfig }) {
   const clock = usePackageRevealClock({
     active: value.packageActive !== false,
     transportKey: value.transportKey,
@@ -63,7 +107,7 @@ function render() {
   const def = showThemeRegistry.get(
     config.theme ?? "family-mixup",
     config.version ?? "1.1.0",
-  )!
+  )
 
   if (!def) {
     throw Error("Missing theme")
@@ -71,11 +115,11 @@ function render() {
 
   const theme = resolveShowTheme({
     selection: { id: def.id, version: def.version, overrides: {} },
-    role: "audience",
+    role: "spectator",
   })
-  const data: any = {
+  const data: TadazzV4Data = {
     question: "Which answer matches this question?",
-    questionKey: "qa:" + serial,
+    questionKey: `qa:${serial}`,
     number: 1,
     answerCount: 4,
     answers: [
@@ -118,14 +162,18 @@ function render() {
           />
         </ShowThemeScope>
         {config.package ? (
-          <PackageProbe key={"p" + serial} value={config} />
+          <PackageProbe key={`p${serial}`} value={config} />
         ) : null}
       </I18nextProvider>,
     ),
   )
 }
-window.addEventListener("tadazz:sfx", (event: any) =>
-  cues.push({ ...event.detail, package: true, at: performance.now() }),
+window.addEventListener("tadazz:sfx", (event) =>
+  cues.push({
+    ...(event as CustomEvent<SoundCueDetail | undefined>).detail,
+    package: true,
+    at: performance.now(),
+  }),
 )
 Object.assign(window, {
   revealQA: {
@@ -135,9 +183,9 @@ Object.assign(window, {
       renderer: d.rendererId,
       slots: Object.keys(d.slots),
     })),
-    async load(next: any) {
+    async load(next: RevealConfig) {
       config = next
-      serial++
+      serial += 1
       cues = []
       completed = []
       stage = createRef<TadazzV4StageHandle>()
@@ -147,9 +195,10 @@ Object.assign(window, {
       return { started: performance.now() }
     },
     async seek(ms: number) {
-      for (const a of document
-        .querySelector(".tzv4-stage")!
-        .getAnimations({ subtree: true })) {
+      for (const a of requireFixtureValue(
+        document.querySelector(".tzv4-stage"),
+        "Missing fixture stage",
+      ).getAnimations({ subtree: true })) {
         a.pause()
         a.currentTime = ms
       }
@@ -164,7 +213,7 @@ Object.assign(window, {
     skip() {
       stage.current?.skipToEnd()
     },
-    async patch(next: any) {
+    async patch(next: RevealConfig) {
       config = { ...config, ...next }
       render()
       await frame()
@@ -218,7 +267,7 @@ Object.assign(window, {
         nativeClock: (() => {
           const a = document
             .getAnimations()
-            .find((a) => a.id === "tadazz-result-clock")
+            .find((candidate) => candidate.id === "tadazz-result-clock")
 
           return a
             ? { currentTime: Number(a.currentTime), playState: a.playState }

@@ -1,3 +1,7 @@
+import {
+  defaultAnswerEntrance,
+  type AnswerEntrancePreset,
+} from "../answer-entrances"
 import type { BackgroundFill } from "../background-fill"
 import type { BackgroundTreatment } from "../background-treatment"
 import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
@@ -36,6 +40,7 @@ export interface ThemeDiagnostic {
 
 export interface ResolvedShowTheme {
   role: ShowThemeRole
+  answerEntrance?: AnswerEntrancePreset
   scopeOverrides: ThemeOverrides
   elements?: NonNullable<ThemeOverrides["elements"]>
   editableElements?: readonly ThemeEditableElement[]
@@ -331,6 +336,12 @@ export function resolveShowTheme(input: {
   return {
     elements,
     editableElements,
+    answerEntrance:
+      scope.roles?.[input.role]?.answerEntrance ??
+      scope.answerEntrance ??
+      show.roles?.[input.role]?.answerEntrance ??
+      show.answerEntrance ??
+      defaultAnswerEntrance(definition.id, definition.defaultAnswerEntrance),
     definition,
     requested,
     diagnostics,

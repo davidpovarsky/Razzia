@@ -148,9 +148,9 @@ function packageFixture() {
     bytes,
   }))
   const url = `https://isolated.example/render?ticket=synthetic.receipt&theme=${definition.id}`
-  mocks.request.mockImplementation(async (path: string) => {
-    if (path === "/api/packages/") {
-      return {
+  mocks.request.mockImplementation((path: string) => {
+    if (path === "/api/packages") {
+      return Promise.resolve({
         packages: [
           {
             upload: receipt.uploadId,
@@ -161,18 +161,18 @@ function packageFixture() {
             build: receipt.buildDigest,
           },
         ],
-      }
+      })
     }
 
     if (path === "/api/packages/uploads/private-upload") {
-      return receipt
+      return Promise.resolve(receipt)
     }
 
     if (path.startsWith("/api/packages/runtime/")) {
-      return { url }
+      return Promise.resolve({ url })
     }
 
-    throw new Error(`Unexpected request: ${path}`)
+    return Promise.reject(new Error(`Unexpected request: ${path}`))
   })
   mocks.authorizeMedia.mockResolvedValue(assets)
 
@@ -205,38 +205,43 @@ beforeEach(() => {
 describe("Studio theme admission", () => {
   it("admits exact published native templates", () => {
     expect(
-      admitStudioComposition(appearance(), selection, pin, showThemeRegistry)
-        .document.selection,
+      admitStudioComposition(appearance(), {
+        selection,
+        pin,
+        registry: showThemeRegistry,
+      }).document.selection,
     ).toEqual(selection)
   })
   it("rejects a stale renderer build and a changed selected theme", () => {
     expect(() =>
-      admitStudioComposition(
-        appearance(),
+      admitStudioComposition(appearance(), {
         selection,
-        { ...pin, rendererBuildSha256: "f".repeat(64) },
-        showThemeRegistry,
-      ),
+        pin: { ...pin, rendererBuildSha256: "f".repeat(64) },
+        registry: showThemeRegistry,
+      }),
     ).toThrow("preview-composition-changed")
     expect(() =>
-      admitStudioComposition(
-        appearance(),
-        { id: "razzia-original", version: "1.0.0", overrides: {} },
+      admitStudioComposition(appearance(), {
+        selection: { id: "razzia-original", version: "1.0.0", overrides: {} },
         pin,
-        showThemeRegistry,
-      ),
+        registry: showThemeRegistry,
+      }),
     ).toThrow("preview-composition-changed")
   })
   it("rejects caller changes to the fixed component registry", () => {
     const value = appearance()
     value.registry.components[0].id = "foreign-component"
     expect(() =>
-      admitStudioComposition(value, selection, pin, showThemeRegistry),
+      admitStudioComposition(value, {
+        selection,
+        pin,
+        registry: showThemeRegistry,
+      }),
     ).toThrow()
   })
   it("reuses exact published-pin access and authorizes current account media", async () => {
     mocks.readComposition.mockResolvedValue(appearance())
-    const signal = new AbortController().signal
+    const { signal } = new AbortController()
     const result = await loadStudioPreviewAdmission({
       accountId: mocks.account,
       selection,
@@ -265,6 +270,34 @@ describe("Studio theme admission", () => {
     })
     expect(result.packageContext?.definitions[0].id).toBe(f.definition.id)
   })
+  it("keeps external published composition and executable admission together", async () => {
+    const fixture = packageFixture()
+    const value = appearance()
+    value.document.selection = fixture.options.selection
+    value.document.composition.baseTheme = {
+      id: fixture.definition.id,
+      version: fixture.definition.version,
+    }
+    mocks.readComposition.mockResolvedValue(value)
+    const publishedPin = {
+      ...pin,
+      rendererBuildSha256: fixture.receipt.buildDigest,
+    }
+    const result = await loadStudioPreviewAdmission({
+      ...fixture.options,
+      pin: publishedPin,
+    })
+    expect(result.appearance?.document.selection).toEqual(
+      fixture.options.selection,
+    )
+    expect(result.packageContext?.runtimeUrls).toEqual({
+      [fixture.definition.id]: fixture.url,
+    })
+    expect(mocks.readComposition).toHaveBeenCalledWith(
+      publishedPin,
+      fixture.options.signal,
+    )
+  })
   it("rejects package receipt drift before requesting an executable runtime", async () => {
     const f = packageFixture()
     f.receipt.sourceDigest = "f".repeat(64)
@@ -288,8 +321,10 @@ describe("Studio theme admission", () => {
   })
   it("never continues admission across an account switch", async () => {
     const f = packageFixture()
-    mocks.assertSession.mockImplementationOnce(async () => {
+    mocks.assertSession.mockImplementationOnce(() => {
       mocks.account = "00000000-0000-4000-8000-000000000002"
+
+      return Promise.resolve()
     })
     await expect(loadStudioPreviewAdmission(f.options)).rejects.toThrow(
       "preview-account-changed",

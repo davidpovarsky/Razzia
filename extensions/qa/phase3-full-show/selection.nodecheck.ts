@@ -718,6 +718,7 @@ test("V3 emits only the selected native chapter and reveals correct answers only
       }
     } else {
       assert.doesNotMatch(text, /FUTURE_QUESTION/u)
+      assert(frame.content.kind === "scene")
       assert.equal(frame.content.scene.kind, chapter.kind)
     }
   }
@@ -1118,9 +1119,16 @@ test("semantic silhouette projection survives the actual full-show wire without 
   const original = JSON.parse(stored.authoredShowJson) as typeof source
   let questionOrdinal = 0
   const cards = original.cards.map((card) => {
-    if (card.kind !== "quiz" && card.kind !== "survey") return card
+    if (card.kind !== "quiz" && card.kind !== "survey") {
+      return card
+    }
+
     questionOrdinal += 1
-    if (questionOrdinal !== 3) return card
+
+    if (questionOrdinal !== 3) {
+      return card
+    }
+
     return {
       ...card,
       answers: card.answers.map((answer, index) => ({
@@ -1172,9 +1180,9 @@ test("semantic silhouette projection survives the actual full-show wire without 
     ["silhouette", "silhouette", "silhouette", "silhouette", undefined],
   )
   assert.equal(projected.admitted.at(-1)?.length, 5)
-  const originalQuestion = source.cards.filter(
+  const [, , originalQuestion] = source.cards.filter(
     (card) => card.kind === "quiz" || card.kind === "survey",
-  )[2]
+  )
   assert.deepEqual(
     wire.presentation.answerVisuals.map((visual) => visual.url),
     originalQuestion.answers.map((answer) => answer.imageUrl),
@@ -1207,15 +1215,30 @@ test("full-show accepts every exact advertised native theme version", async () =
         import.meta.url,
       ),
     )
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"))
+  const manifest = z
+    .object({
+      publicAssets: z.array(
+        z.object({
+          path: z.string(),
+          sha256: z.string(),
+          bytes: z.number().int().nonnegative(),
+        }),
+      ),
+    })
+    .parse(JSON.parse(readFileSync(manifestPath, "utf8")))
   const assets = createBuiltinAssetResolver({
     origin: "https://tadazz.com",
     publicAssets: manifest.publicAssets,
     verifyCurrentAsset(entry) {
       const file = resolve(root, entry.path)
       const stat = lstatSync(file)
-      if (!stat.isFile() || stat.isSymbolicLink()) return false
+
+      if (!stat.isFile() || stat.isSymbolicLink()) {
+        return false
+      }
+
       const bytes = readFileSync(file)
+
       return (
         bytes.length === entry.bytes &&
         createHash("sha256").update(bytes).digest("hex") === entry.sha256
@@ -1223,9 +1246,9 @@ test("full-show accepts every exact advertised native theme version", async () =
     },
   })
   for (const family of [...getNativeShowLibrary().families].sort(
-    (a, b) =>
-      Number(b.ref.id === "family-mixup" && b.ref.version === "1.1.0") -
-      Number(a.ref.id === "family-mixup" && a.ref.version === "1.1.0"),
+    (left, right) =>
+      Number(right.ref.id === "family-mixup" && right.ref.version === "1.1.0") -
+      Number(left.ref.id === "family-mixup" && left.ref.version === "1.1.0"),
   )) {
     const data = show(
       `Exact native theme ${family.ref.id} ${family.ref.version}`,
@@ -1244,7 +1267,7 @@ test("full-show accepts every exact advertised native theme version", async () =
     )
     const initial = await preview
       .render(a, selection(record))
-      .catch((cause) => {
+      .catch((cause: unknown) => {
         throw new Error(
           `Native theme ${family.ref.id}@${family.ref.version} initial frame`,
           { cause },
@@ -1272,6 +1295,7 @@ test("full-show accepts every exact advertised native theme version", async () =
         false,
       )
     }
+
     if (family.ref.id === "razzia-original") {
       assert.equal(
         fullShowFrameV3Schema.safeParse({

@@ -25,6 +25,7 @@ import type {
   VerifiedPrincipal,
 } from "../server/dependencies.ts"
 import type { SemanticDraftPort } from "../server/semantic-drafts.ts"
+import { resolveAuthoringPolicy } from "../server/authoring-policy.ts"
 import { normalizeStoredDraft } from "../server/authoring.ts"
 import { checkedDraft } from "../server/drafts.ts"
 import {
@@ -112,12 +113,18 @@ const conflict = (current: DraftRecord, expected: number | undefined) => {
 }
 
 export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
-  const checked = (value: unknown) =>
-    checkedDraft(value, { authoring: ledger.authoring })
-  const checkPatch = (value: unknown, digest: unknown) => {
+  const policyFor = (p: VerifiedPrincipal) =>
+    resolveAuthoringPolicy(ledger.authoring, p.accountId)
+  const checked = (p: VerifiedPrincipal, value: unknown) =>
+    checkedDraft(value, { authoring: ledger.authoring }, p.accountId)
+  const checkPatch = (
+    p: VerifiedPrincipal,
+    value: unknown,
+    digest: unknown,
+  ) => {
     const receipt = patchReceipt.parse(decoded(value))
-    const before = checked(receipt.before),
-      after = checked(receipt.after)
+    const before = checked(p, receipt.before),
+      after = checked(p, receipt.after)
 
     if (
       digest !== commandDigest(PATCH, receipt.command) ||
@@ -134,9 +141,9 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
       applySemanticPatch(
         before.authoredShowJson,
         receipt.command.patch,
-        ledger.authoring,
+        policyFor(p),
       ),
-      ledger.authoring,
+      policyFor(p),
     )
 
     if (
@@ -159,7 +166,7 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
       throw new ToolError("NOT_FOUND")
     }
 
-    return checkPatch(row.outcome, row.digest)
+    return checkPatch(p, row.outcome, row.digest)
   }
   const checkUndo = (
     db: DatabaseSync,
@@ -167,8 +174,8 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
     entry: { outcome: unknown; digest: unknown },
   ) => {
     const receipt = undoReceipt.parse(decoded(entry.outcome))
-    const before = checked(receipt.before),
-      after = checked(receipt.after)
+    const before = checked(p, receipt.before),
+      after = checked(p, receipt.after)
     const original = readPatch(db, p, receipt.command.undoOperationId)
 
     if (
@@ -233,7 +240,7 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
               throw new ToolError("REQUEST_KEY_REUSED")
             }
 
-            return checkPatch(prior.outcome, prior.digest).result
+            return checkPatch(p, prior.outcome, prior.digest).result
           }
 
           quota(db)
@@ -243,9 +250,9 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
             applySemanticPatch(
               before.authoredShowJson,
               input.patch,
-              ledger.authoring,
+              policyFor(p),
             ),
-            ledger.authoring,
+            policyFor(p),
           )
           const after = ledger.write(db, p, { current: before, next })
           const result = outcome(after, input.idempotencyKey)
@@ -313,7 +320,7 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
               original.before.authoredShowJson,
               original.command.patch,
             ),
-            ledger.authoring,
+            policyFor(p),
           )
 
           if (
@@ -364,7 +371,7 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
             return outcome(current)
           }
 
-          const receipt = checkPatch(row.outcome, row.digest)
+          const receipt = checkPatch(p, row.outcome, row.digest)
 
           if (
             !same(receipt.after, current) ||
@@ -391,7 +398,7 @@ export function createSemanticDraftPort(ledger: Ledger): SemanticDraftPort {
             assets: listSemanticAssets(
               current.authoredShowJson,
               { purpose: input.purpose, language: input.locale },
-              ledger.authoring,
+              policyFor(p),
             ),
           })
 

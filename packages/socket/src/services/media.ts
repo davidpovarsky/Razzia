@@ -94,32 +94,38 @@ export const saveMedia = async (file: File): Promise<UploadedMedia> => {
 
   // Exclusive creation prevents a collision or a filesystem link from
   // replacing existing content. Large writes do not block the event loop.
-  for (;;) {
+  const createUniqueFile = async (): Promise<{
+    name: string
+    handle: Awaited<ReturnType<typeof fs.promises.open>>
+  }> => {
     const name = generateName()
-    let handle: Awaited<ReturnType<typeof fs.promises.open>>
 
     try {
-      handle = await fs.promises.open(join(dir, name), "wx", 0o644)
+      const handle = await fs.promises.open(join(dir, name), "wx", 0o644)
+
+      return { name, handle }
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "EEXIST") {
-        continue
+        // Retry only after the previous exclusive create has failed.
+        return createUniqueFile()
       }
 
       throw error
     }
-
-    try {
-      await handle.writeFile(buffer)
-    } catch (error) {
-      await handle.close()
-      await fs.promises.unlink(join(dir, name)).catch(() => undefined)
-      throw error
-    }
-
-    await handle.close()
-
-    return toUploadedMedia(name, type)
   }
+  const { name, handle } = await createUniqueFile()
+
+  try {
+    await handle.writeFile(buffer)
+  } catch (error) {
+    await handle.close()
+    await fs.promises.unlink(join(dir, name)).catch(() => undefined)
+    throw error
+  }
+
+  await handle.close()
+
+  return toUploadedMedia(name, type)
 }
 
 export const deleteMedia = (name: string): void => {

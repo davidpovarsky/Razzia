@@ -153,9 +153,11 @@ export const pkceChallenge = (verifier: string) =>
 
 export function socialAuthorizationUrl(
   config: SocialProviderConfig,
-  state: string,
-  nonce: string,
-  verifier: string,
+  {
+    state,
+    nonce,
+    verifier,
+  }: { state: string; nonce: string; verifier: string },
 ): string {
   const url = new URL(endpoints[config.provider].authorize)
   url.searchParams.set("client_id", config.clientId)
@@ -246,22 +248,26 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
   const chunks: Uint8Array[] = []
   let size = 0
 
-  try {
-    for (;;) {
-      const { done, value } = await reader.read()
+  const readNextChunk = async (): Promise<void> => {
+    const { done, value } = await reader.read()
 
-      if (done) {
-        break
-      }
-
-      size += value.byteLength
-
-      if (size > 64 * 1024) {
-        throw new Error("social-provider-failed")
-      }
-
-      chunks.push(value)
+    if (done) {
+      return
     }
+
+    size += value.byteLength
+
+    if (size > 64 * 1024) {
+      throw new Error("social-provider-failed")
+    }
+
+    chunks.push(value)
+
+    return readNextChunk()
+  }
+
+  try {
+    await readNextChunk()
   } finally {
     await reader.cancel().catch(() => undefined)
   }
@@ -272,7 +278,7 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
 interface CachedKeys {
   until: number
   fetchedAt: number
-  keys: Record<string, unknown>[]
+  keys: Array<Record<string, unknown>>
 }
 
 export class SocialIdentityVerifier {
@@ -328,7 +334,7 @@ export class SocialIdentityVerifier {
       throw new Error("social-invalid-identity")
     }
 
-    const jwk = matches[0]
+    const [jwk] = matches
 
     if (
       typeof jwk.n !== "string" ||
@@ -348,8 +354,7 @@ export class SocialIdentityVerifier {
   async verify(
     token: string,
     config: SocialProviderConfig,
-    nonce: string,
-    startedAt: number,
+    { nonce, startedAt }: { nonce: string; startedAt: number },
   ): Promise<VerifiedSocialIdentity> {
     if (
       token.length > 16_384 ||
@@ -449,13 +454,29 @@ export class SocialIdentityVerifier {
 
   async exchange(
     config: SocialProviderConfig,
-    code: string,
-    nonce: string,
-    verifier: string,
-    startedAt: number,
+    {
+      code,
+      nonce,
+      verifier,
+      startedAt,
+    }: {
+      code: string
+      nonce: string
+      verifier: string
+      startedAt: number
+    },
   ): Promise<VerifiedSocialIdentity> {
     if (!code || code.length > 4096) {
       throw new Error("social-invalid-identity")
+    }
+
+    const clientSecret =
+      config.provider === "google"
+        ? config.clientSecret
+        : appleClientSecret(config, this.now())
+
+    if (!clientSecret) {
+      throw new Error("social-provider-unavailable")
     }
 
     const body = new URLSearchParams({
@@ -463,10 +484,7 @@ export class SocialIdentityVerifier {
       code,
       client_id: config.clientId,
       redirect_uri: config.redirectUri,
-      client_secret:
-        config.provider === "google"
-          ? config.clientSecret!
-          : appleClientSecret(config, this.now()),
+      client_secret: clientSecret,
     })
 
     if (config.provider === "google") {
@@ -491,7 +509,10 @@ export class SocialIdentityVerifier {
     }
     // Access/refresh tokens are neither needed nor retained by Tadazz login.
 
-    return await this.verify(result.id_token, config, nonce, startedAt)
+    return await this.verify(result.id_token, config, {
+      nonce,
+      startedAt,
+    })
   }
 }
 

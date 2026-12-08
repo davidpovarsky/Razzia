@@ -10,6 +10,7 @@ import {
 import type { ThemePrincipal } from "./review"
 import type { BuilderDocument } from "../../components/theme-builder/document"
 import type { BuilderPublicationAdmission } from "./application-composition-admission"
+import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 
 // Mount inside the existing manager-authenticated theme installer route only.
 // Authenticated assignment is supplied by the existing host, never request JSON.
@@ -22,6 +23,7 @@ export function createThemeBuilderRoutes(options: {
     tenantId: string,
   ) => Promise<ThemePrincipal> | ThemePrincipal
   store: () => ThemeInstallationStore
+  catalog?: (principal: ThemePrincipal) => readonly ShowThemeDefinition[]
   admitPublication?: (
     principal: ThemePrincipal,
     document: BuilderDocument,
@@ -73,6 +75,15 @@ export function createThemeBuilderRoutes(options: {
 
     return p
   }
+  app.get("/:tenantId/catalog", async (c) => {
+    const p = await principal(c.get("claims"), c.req.param("tenantId"))
+
+    if (!p.grants.includes("author")) {
+      throw new ThemeInstallationError("Forbidden", 403)
+    }
+
+    return c.json({ definitions: options.catalog?.(p) ?? [] })
+  })
   app.get("/:tenantId/documents", async (c) => {
     const p = await principal(c.get("claims"), c.req.param("tenantId"))
 

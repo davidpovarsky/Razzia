@@ -25,31 +25,33 @@ window.audioEvents = []
 window.audioCommands = []
 window.blockPlayback = false
 const BrowserAudio = window.Audio
-window.Audio = function (...args: ConstructorParameters<typeof Audio>) {
-  const audio = new BrowserAudio(...args)
-  window.observedAudio.push(audio)
-  for (const kind of [
-    "loadedmetadata",
-    "seeking",
-    "seeked",
-    "playing",
-    "pause",
-    "ended",
-  ]) {
-    audio.addEventListener(kind, () => {
-      if (audio.getAttribute("src")?.startsWith("/media/")) {
-        window.audioEvents.push({
-          kind,
-          url: audio.getAttribute("src"),
-          at: performance.now(),
-          time: audio.currentTime,
-        })
-      }
-    })
-  }
+window.Audio = new Proxy(BrowserAudio, {
+  construct(_target, args: ConstructorParameters<typeof BrowserAudio>) {
+    const audio = new BrowserAudio(...args)
+    window.observedAudio.push(audio)
+    for (const kind of [
+      "loadedmetadata",
+      "seeking",
+      "seeked",
+      "playing",
+      "pause",
+      "ended",
+    ]) {
+      audio.addEventListener(kind, () => {
+        if (audio.getAttribute("src")?.startsWith("/media/")) {
+          window.audioEvents.push({
+            kind,
+            url: audio.getAttribute("src"),
+            at: performance.now(),
+            time: audio.currentTime,
+          })
+        }
+      })
+    }
 
-  return audio
-} as typeof Audio
+    return audio
+  },
+})
 const play = HTMLMediaElement.prototype.play
 HTMLMediaElement.prototype.play = function () {
   return window.blockPlayback

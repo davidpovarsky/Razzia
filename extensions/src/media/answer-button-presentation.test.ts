@@ -1,11 +1,16 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { AnswerPercentageBar, AnswerPercentageLabel } from "./answer-button-presentation"
+import {
+  AnswerPercentageBar,
+  AnswerPercentageLabel,
+} from "./answer-button-presentation"
 
 describe("native answer card result fill", () => {
   const render = (percentage?: number, correct?: boolean) =>
-    renderToStaticMarkup(createElement(AnswerPercentageBar, { percentage, correct }))
+    renderToStaticMarkup(
+      createElement(AnswerPercentageBar, { percentage, correct }),
+    )
   it("has no result layer while voting", () => {
     expect(render()).toBe("")
   })
@@ -24,7 +29,9 @@ describe("native answer card result fill", () => {
     expect(render(42, false)).toContain("#f8717173")
   })
   it("does not wrap or reverse the percentage label", () => {
-    const html = renderToStaticMarkup(createElement(AnswerPercentageLabel, { percentage: 100 }))
+    const html = renderToStaticMarkup(
+      createElement(AnswerPercentageLabel, { percentage: 100 }),
+    )
     expect(html).toContain("whitespace-nowrap")
     expect(html).toContain('dir="ltr"')
     expect(html).toContain("100%")

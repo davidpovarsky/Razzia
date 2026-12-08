@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_SAFE",
+  "status": "SCOPED_NATIVE_AND_SOURCE_QUALIFIED_ORIGINAL_FIVE250_SHUTDOWN_FAIL",
+  "sourceCommit": "06f280c89ad6682c3155f0ffd8d9ebc603c22792",
+  "base": "77748b3106453c94725309b99dce9981fc8df635",
+  "runtimeScope": "Only native player disconnect at the genuine scored FINISHED boundary may defer a computed public presence frame with explicit recipients. Direct/general callers, SUMMARY and active phases remain immediate.",
+  "preservedContracts": [
+    "Every changing player count remains immediate.",
+    "Manager-private publication and public snapshot computation remain unchanged.",
+    "Every genuine durable Activity fact is retained; no synthetic shutdown facts are added.",
+    "Host commands, bootstrap/join/reconnect and later ordinary publication flush or invalidate queued state.",
+    "Registered instance, exact phase, session epoch and sequence guards prevent stale or private-state overwrite; dispose cancels."
+  ],
+  "firstNativeQualification": {
+    "newCasesPassed": 12,
+    "failed": 0,
+    "pendingOrSkipped": 0,
+    "reportReceiptSha256": "441db7246ef399a583713f08338619929b824606f75a4f7614d93e4dfa8ff804",
+    "note": "Executed before final mechanical/helper lint changes; exact source pins retained in original receipt."
+  },
+  "originalAdjacentQualification": {
+    "audience": {
+      "passed": 7,
+      "failed": 0,
+      "receiptSha256": "ab253d3d5dfa4966528c3a67113d69bd41e5adf5c2ad7a309e13e47762efc113"
+    },
+    "lifecycle": {
+      "passed": 2,
+      "failed": 0,
+      "caseMilliseconds": 30000,
+      "shutdownGuardMilliseconds": 5000,
+      "receiptSha256": "21a2633282dee677b30cbb1f9857748382bf81709111510511e0870e621d3afe",
+      "note": "Only after exact existing picture-cloud PNG prerequisite restoration. Previous two setup failures remain."
+    }
+  },
+  "finalSourceQualification": {
+    "format": "PASS",
+    "lint": {
+      "status": "PASS",
+      "files": 4,
+      "rules": 233,
+      "threads": 1,
+      "errors": 0,
+      "warnings": 0,
+      "rawSha256": "80452bc328123e6a058ffe4a5f7e1578f084b7c77e4696ef6a93767c7dde61ba"
+    },
+    "extensionsTs7": "PASS",
+    "socketTs7": "PASS",
+    "typescriptVersion": "7.0.2",
+    "nodeVersion": "24.22.0",
+    "nodeBinarySha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+    "summarySha256": "ad917fef2482f5ce98fca34ec4621db861cbb91b59c0d12a340b216c5008169d"
+  },
+  "finalPrincipal": {
+    "passed": 1,
+    "failed": 0,
+    "filterExcludedIdentities": 11,
+    "notAFinalTwelveCaseRerun": true,
+    "caseMilliseconds": 40000,
+    "outerSeconds": 60,
+    "workers": 1,
+    "retries": 0,
+    "actualCaseDurationMs": 11640.673659,
+    "observation": {
+      "genuineFact": 1,
+      "expectedGenuineFact": 1,
+      "publicFrame": 1,
+      "expectedPublicFrame": 1
+    },
+    "receiptSha256": "5b87b88fe7fe492ef80b5e95776f3f35e771ef91fc44807be91b2715f979f969"
+  },
+  "negativeEvidence": [
+    {
+      "control": "old-source public frame",
+      "expected": 1,
+      "observed": 2,
+      "actualTest": "FAIL",
+      "admission": "specific expected preimage failure"
+    },
+    {
+      "control": "active phase guard bypass",
+      "expected": 2,
+      "observed": 0,
+      "actualTest": "FAIL",
+      "restored": "PASS"
+    },
+    {
+      "control": "durable fact bypass",
+      "expected": 1,
+      "observed": 0,
+      "actualTest": "FAIL",
+      "restored": "PASS"
+    },
+    {
+      "control": "registered-instance guard bypass",
+      "expected": 0,
+      "observed": 1,
+      "actualTest": "FAIL",
+      "originalController": "INCOMPLETE / qualified=false due positive-zero display parser",
+      "separateRootCounterexampleReview": "2aaef191c2419a8c759226fcbe6e6fd8b8758733e60be271ff6a9b1eb455ac2e",
+      "restored": "PASS",
+      "limit": "Assertions after first failing registration assertion were not counted as executed."
+    },
+    {
+      "control": "same-epoch later-sequence guard bypass",
+      "expected": 0,
+      "observed": 1,
+      "sameEpoch": true,
+      "seqDelta": 1,
+      "actualTest": "FAIL",
+      "restored": "PASS"
+    }
+  ],
+  "retainedFailures": [
+    "Original registration controller INCOMPLETE remains immutable; separate offline parser10 and Root raw evidence review do not rewrite it.",
+    "Original lifecycle0PASS/2FAIL occurred before fixture readiness because exact tracked example PNG was absent;351 TSX temporary entries remain private.",
+    "Lifecycle launcher missing owned directory stopped before enqueue; preparation-only failure remains.",
+    "Original source format check failed; one formatter ran, then original proof falsely compared SourceFile raw text and failed. Corrected proof accepted actual formatting and rejected literal/operator/assertion alterations.",
+    "Next source group retained9 lint errors and4 extensions TS7 diagnostics. Final exact9 source repairs and3 original QA prerequisite files are separately documented.",
+    "Source preparation case-count regex failed before any write; full suite-body byte preservation replaced that assumption.",
+    "Prepared launcher v1 hour conversion multiplier was incorrect and never executed; v2 restored the exact hours conversion before the sole final launch.",
+    "Historical controller737375d7 became unavailable after scratch loss; actual native628d was separately declared/reviewed, never represented as a reconstruction."
+  ],
+  "custody": {
+    "finalTerminal": {
+      "sha256": "8a9a2ea59e537fc95b1d0a0b8f03963cffe050dcdc99f559177d09767d7a3be9",
+      "naturalResult": "success",
+      "execMainCode": 1,
+      "execMainStatus": 0,
+      "forcedCleanup": false
+    },
+    "finalRelease": {
+      "sha256": "bef700acba41466190c85c854a929659091f77632f11fdd3017e71f9e3cf06ec",
+      "utc": "2026-12-08T00:01:49.002295+00:00",
+      "unitAbsent": true,
+      "cgroupAbsent": true,
+      "processAndZombieCensusEmpty": true,
+      "ephemeralLoopbackListenerAbsent": true,
+      "plainAndReuseBindPassed": true
+    },
+    "privateManifest": {
+      "relativePath": "work/finished-public-presence/FINAL_PRIVATE_EVIDENCE_MANIFEST.json",
+      "bytes": 174520,
+      "sha256": "6bbb70fe06fe911dc5cbd2f0ba879bccddc8e2df13c014d8c70df14d2a07391c",
+      "fileCount": 682,
+      "totalBytes": 3073218,
+      "fileCountIsNotExecutionCount": true
+    },
+    "phaseLedger": {
+      "relativePath": "work/finished-public-presence/FINAL_CUMULATIVE_PHASE_LEDGER.json",
+      "sha256": "9664a3a23e1a55311f16b97f753f8ce96e78a0747dae04d41e8424fa194a4851"
+    }
+  },
+  "limitations": [
+    "One separately authorized original five-room/250-player measurement completed on the bound runtime: gameplay PASS, strict5,000ms normal shutdown FAIL/SIGKILL. All prior failures remain.",
+    "No latency SLO, capacity, Node-version causality, provider, PSTN, browser, deployment or production acceptance is inferred.",
+    "The native tests use owned seeded participants/game state and actual local Socket.IO/Game/ExtensionGameSession/Activity code, not a charged or external-provider journey.",
+    "Global lint is not claimed passing; only the stated four-file original233-rule scope passed."
+  ],
+  "nextGate": "Read-only end-state/cost-path RCA; any corrective change or diagnostic run requires a new reviewed source binding and explicit resource grant. No retry is authorized.",
+  "historicalSourceHandoff": {
+    "status": "SCOPED_NATIVE_AND_SOURCE_QUALIFICATION_COMPLETE_LOAD_PENDING",
+    "nextGate": "One separately reviewed integrated original5x250 measurement with unchanged strict shutdown bound; NOT_RUN at this handoff.",
+    "publicSafeResultSha256": "120bb05eb4cbfe9d3f69a8e0cf434187b156ed5d8c7211647dec4f57f878a87a"
+  },
+  "originalFiveBy250Measurement": {
+    "measuredUtc": {
+      "driverStartedAt": "2026-12-08T00:32:06.109Z",
+      "gameplayCompletedAt": "2026-12-08T00:33:41.817Z",
+      "controllerFinishedAt": "2026-12-08T00:33:50.106267+00:00",
+      "releasedUtc": "2026-12-08T00:34:33.063360+00:00"
+    },
+    "actualOwnCandidate": "5b997cc363d02a80bd9846e83abe20a386bf007a",
+    "equivalentRootRuntime": "284e98dd75389a74d68c19285d658a7009589eb0",
+    "wholeTreeEqualityClaim": false,
+    "invocations": 1,
+    "retries": 0,
+    "optionalDiagnosticsEnabled": false,
+    "originalDriverSeconds": 240,
+    "originalProcessRssLimitBytes": 1073741824,
+    "originalShutdownGuardMs": 5000,
+    "result": "FAIL",
+    "failure": "Original owned server did not stop normally",
+    "originalWrapperExit": 1,
+    "driverSubprocessExit": 0,
+    "driverGameplayStatus": "PASS",
+    "serverExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "rooms": 5,
+    "participantsPerRoom": 250,
+    "actualParticipants": 1250,
+    "maximumObservedConnectionsIncludingManagers": 1255,
+    "reconnects": 125,
+    "answerRounds": [
+      {
+        "round": 1,
+        "accepted": 1250,
+        "duplicateRejections": 1250,
+        "ackIncludingDuplicateMs": {
+          "count": 1250,
+          "p50": 9251.426804999996,
+          "p95": 9367.606889999995,
+          "p99": 9369.332008999998,
+          "max": 9376.522241000006
+        },
+        "burstAndResultFanoutMs": 10524.798771000009
+      },
+      {
+        "round": 2,
+        "accepted": 1250,
+        "duplicateRejections": 1250,
+        "ackIncludingDuplicateMs": {
+          "count": 1250,
+          "p50": 8755.92798600001,
+          "p95": 8865.703712000002,
+          "p99": 8868.40353299999,
+          "max": 8872.685687999998
+        },
+        "burstAndResultFanoutMs": 10067.449370999995
+      }
+    ],
+    "acceptedTotal": 2500,
+    "duplicateRejectedTotal": 2500,
+    "finalParticipantStatusCounts": {
+      "FINISHED": 1250
+    },
+    "durableLedgers": 5,
+    "durablePlayersPerRoom": [
+      250,
+      250,
+      250,
+      250,
+      250
+    ],
+    "durableQuestionsPerRoom": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "latencyScope": "Each ackIncludingDuplicateMs sample spans the accepted answer ACK followed by its duplicate-rejection ACK, including queueing. BurstAndResultFanoutMs includes the original fan-out completion. Neither is a single-ACK latency or an admitted SLO/capacity threshold.",
+    "sourceCustody": {
+      "presentTrackedFiles": 1418,
+      "declaredAbsentTrackedFiles": 16274,
+      "dependencyLinks": 116,
+      "beforeAfterHashes": "MATCHED",
+      "originalIndexUnchanged": true,
+      "originalDriverWorkingTreeDirty": true,
+      "alternateIndexCleanScope": "clean within declared sparse checkout/alternate index only",
+      "fullCheckoutOrHostedCiCleanClaim": false,
+      "postRunStatus": {
+        "utc": "2026-12-08T00:37:42.621092+00:00",
+        "command": "git status --porcelain",
+        "stdout": "?? work/\n",
+        "returnCode": 0,
+        "scope": "Fresh post-run observation with the same declared alternate index; the original driver retained only a boolean. It is a consistent explanation, not a reconstruction of the original status output.",
+        "receiptSha256": "e9c0127dd49ad329b37e695b85b8547dad47682e110c83268928f793584f719d"
+      }
+    },
+    "cleanup": {
+      "outerTimeout": false,
+      "outerForcedCleanup": false,
+      "terminalResult": "exit-code",
+      "execMainCode": 1,
+      "execMainStatus": 1,
+      "unitAndCgroupAbsent": true,
+      "ownedLiveProcessesAndZombiesAbsent": true,
+      "listeners": 0,
+      "plainBindAndListen": {
+        "ok": false,
+        "errno": 98
+      },
+      "reuseBindAndListen": {
+        "ok": true
+      },
+      "configRemoved": true
+    },
+    "originalEvidence": {
+      "summarySha256": "3e8335499b73391048aeb41b9dfb97f89406f30135c36fbaf4397716336c102f",
+      "driverSha256": "7c1cd7174ef277e2114b866d41eedf6d6916c78f33c943e37bed42db5850134d",
+      "matrixSha256": "1620b8f321ebbdc8960820246a480ad80e98a78c9fee78f25ae5e42798f46519",
+      "terminalSha256": "01f775bb6e1254fcf1912714351dfacb5d44a5afd512c00ea01fca496fa12fac",
+      "releaseSha256": "ca9d4279ec3849f6c27dfc3421b2ba73e314af793109c6e2cfcc5802f95ab52b",
+      "derivedV2SealSha256": "46b446d69643d5b17e37e45fd58e08f5d21978db52718c220f58b10fd4bdc99d"
+    },
+    "limits": [
+      "No optional signal-entry or cost-attribution collector ran; the run cannot identify which shutdown stage consumed the guard.",
+      "Original strict shutdown FAIL remains open independently of scoped native/source qualification.",
+      "No production, provider, paid-licence, PSTN, rendered-browser, latency-SLO, capacity or Node-version-causality acceptance."
+    ]
+  }
+}

@@ -17,6 +17,7 @@ import {
   outputs,
   type ToolName,
 } from "../contracts/tools.ts"
+import { resolveAuthoringPolicy } from "./authoring-policy.ts"
 import { normalizeDraft, normalizeStoredDraft } from "./authoring.ts"
 import { preserveSemanticState, readSemanticShow } from "./semantic-state.ts"
 import {
@@ -65,7 +66,7 @@ function modelQuestionRefs(record: DraftRecord) {
 }
 
 export async function dispatch(
-  ...[name, raw, p, deps, config]: [
+  ...[name, raw, p, sourceDeps, config]: [
     name: ToolName,
     raw: unknown,
     p: VerifiedPrincipal,
@@ -83,6 +84,13 @@ export async function dispatch(
     if (!inputs[name].safeParse(raw).success) {
       throw new ToolError("VALIDATION_FAILED")
     }
+
+    const deps = sourceDeps.authoring
+      ? {
+          ...sourceDeps,
+          authoring: resolveAuthoringPolicy(sourceDeps.authoring, p.accountId),
+        }
+      : sourceDeps
 
     let data: unknown = undefined
 

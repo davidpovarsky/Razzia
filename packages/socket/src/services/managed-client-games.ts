@@ -108,8 +108,10 @@ export async function launchManagedClientGame(
         hostUrl: `/party/manager/${game.gameId}`,
       }
     } catch (error) {
-      if (error instanceof ThemeInstallationError)
+      if (error instanceof ThemeInstallationError) {
         throw new ManagedClientFailure("client-game-theme-unavailable", 409)
+      }
+
       if (error instanceof GameCreationRequestConflict) {
         throw new ManagedClientFailure("client-launch-request-conflict", 409)
       }

@@ -1,6 +1,6 @@
-import playwright from "../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js"
+import playwright from "@playwright/test"
 const { defineConfig } =
-  playwright as unknown as typeof import("../../../node_modules/.pnpm/playwright@1.64.0/node_modules/playwright/test.js")
+  playwright as unknown as typeof import("@playwright/test")
 const url = new URL(process.env.TADAZZ_QA_BASE ?? "")
 
 if (url.protocol !== "http:" || url.hostname !== "127.0.0.1" || !url.port) {

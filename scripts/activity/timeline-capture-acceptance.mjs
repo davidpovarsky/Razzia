@@ -1,6 +1,6 @@
-/** Fresh single-page visual acceptance of an existing completed synthetic journey.
- * Does not replay gameplay, seed events, start servers or access production.
- */
+// Fresh single-page visual acceptance of an existing completed synthetic journey.
+// Does not replay gameplay, seed events, start servers or access production.
+//
 import { createRequire } from "node:module"
 import { createHash } from "node:crypto"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -13,12 +13,12 @@ const require = createRequire(
 const { chromium, expect } = require("@playwright/test")
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
 const checks = []
-let browser,
-  output,
-  geometry,
-  priorJourney,
-  fixture,
-  prior,
+let browser = undefined,
+  output = undefined,
+  geometry = undefined,
+  priorJourney = undefined,
+  fixture = undefined,
+  prior = undefined,
   stage = "configuration",
   pageErrors = 0
 const check = (condition, code) => {
@@ -130,7 +130,7 @@ try {
   page.setDefaultTimeout(20000)
   page.setDefaultNavigationTimeout(45000)
   page.on("pageerror", () => {
-    pageErrors++
+    pageErrors += 1
   })
 
   stage = "fixture-login"

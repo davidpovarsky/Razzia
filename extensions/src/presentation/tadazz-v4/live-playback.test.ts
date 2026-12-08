@@ -3,6 +3,7 @@ import {
   pausedCountdownRemainingMsFor,
   scenePlaybackFor,
   resultElapsedMsToReconcile,
+  readLiveResultElapsedMs,
   shouldSettleLockedResultTransition,
 } from "./live-playback"
 import { TADAZZ_V4_SCENES } from "./types"
@@ -251,5 +252,97 @@ describe("already committed vote-lock before a paused authoritative result", () 
     expect(shouldSettleLockedResultTransition("vote-locked", undefined)).toBe(
       false,
     )
+  })
+})
+
+describe("fresh authoritative result time after awaited native choreography", () => {
+  it("reads the authority at commit instead of replaying its earlier scalar", () => {
+    let authoritativeElapsed = 600
+    let reads = 0
+    const playback = {
+      paused: false,
+      resultElapsedMs: 600,
+      readResultElapsedMs: () => {
+        reads += 1
+
+        return authoritativeElapsed
+      },
+    }
+    authoritativeElapsed = 2400
+
+    expect(readLiveResultElapsedMs(playback)).toBe(2400)
+    expect(reads).toBe(1)
+    expect(playback.resultElapsedMs).toBe(600)
+  })
+
+  it("uses the current frozen sample at pause and the fresh running sample on resume", () => {
+    const running = { paused: false, resultElapsedMs: 600, transportKey: "a" }
+    const paused = {
+      ...running,
+      paused: true,
+      resultElapsedMs: 1125,
+      readResultElapsedMs: () => 1125,
+    }
+    expect(resultElapsedMsToReconcile(running, paused)).toBe(1125)
+    expect(readLiveResultElapsedMs(paused)).toBe(1125)
+    expect(
+      resultElapsedMsToReconcile(paused, {
+        ...paused,
+        paused: false,
+        readResultElapsedMs: () => 1300,
+      }),
+    ).toBe(1300)
+  })
+
+  it("does not read or restart the clock for ordinary running presence snapshots", () => {
+    let reads = 0
+    const previous = {
+      paused: false,
+      transportKey: "same",
+      resultElapsedMs: 600,
+    }
+    const next = {
+      ...previous,
+      readResultElapsedMs: () => {
+        reads += 1
+
+        return 2400
+      },
+    }
+
+    expect(resultElapsedMsToReconcile(previous, next)).toBeUndefined()
+    expect(reads).toBe(0)
+    expect(
+      resultElapsedMsToReconcile(previous, { ...next, transportKey: "new" }),
+    ).toBe(2400)
+    expect(reads).toBe(1)
+  })
+
+  it("retains scalar callers and the absence of a live imperative-preview clock", () => {
+    expect(readLiveResultElapsedMs(undefined)).toBeUndefined()
+    expect(readLiveResultElapsedMs({ paused: false })).toBeUndefined()
+    for (const value of [0, 1125, 2999, 3000, 5000]) {
+      expect(
+        readLiveResultElapsedMs({ paused: false, resultElapsedMs: value }),
+      ).toBe(value)
+    }
+  })
+
+  it("does not substitute a stale scalar when a supplied authority is unavailable", () => {
+    for (const value of [undefined, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(
+        readLiveResultElapsedMs({
+          paused: false,
+          resultElapsedMs: 5000,
+          readResultElapsedMs: () => value,
+        }),
+      ).toBeUndefined()
+    }
+    expect(
+      readLiveResultElapsedMs({
+        paused: false,
+        readResultElapsedMs: () => -1,
+      }),
+    ).toBe(0)
   })
 })

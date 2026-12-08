@@ -105,7 +105,6 @@ async function startPersistedGame(game: Game, question: Question) {
 
     return readPlatformOpening(state?.extras.presentationLaunch)?.stage
   }
-
   expect(launchStage()).toBe("standby")
   await game.start(manager)
   expect(launchStage()).toBe("opening")
@@ -150,7 +149,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
     expect(game).toBeDefined()
-
     // 1. Join phone caller via join_or_poll
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -174,7 +172,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     expect(joinData.joined).toBe(true)
     expect(joinData.rosterPlayerId).toBeDefined()
     expect(joinData.state.acceptingAnswers).toBe(false)
-
     // Polling an existing roster identity requires the verified caller phone.
     for (const phone of [undefined, "+972509999998"]) {
       const mismatchedCaller = await request("/games/pilot-phone", {
@@ -193,10 +190,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         reason: "caller_binding_mismatch",
       })
     }
-
     // 2. Start game and reach answering
     await startPersistedGame(game, q1)
-
     // 3. Poll question state
     const pollRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -220,7 +215,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     expect(pollData.state.answersCount).toBe(5)
     expect(pollData.state.maxAnswerIndex).toBe(4)
     expect(pollData.state.isSurvey).toBe(true)
-
     // 4. Submit DTMF key 5 -> answerIndex 4
     const answerRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -242,8 +236,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     expect(answerData.ok).toBe(true)
     expect(answerData.accepted).toBe(true)
     expect(answerData.isSurvey).toBe(true)
-
-    // 5. End timer / advance to reveal and check tally
     ;(
       game as unknown as {
         round: {
@@ -300,7 +292,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       inviteCode: string
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
-
     // Join caller
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -315,10 +306,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     const { rosterPlayerId } = await json<{
       rosterPlayerId: string
     }>(joinRes)
-
     // Start Question 1 (5 options)
     await startPersistedGame(game, q5)
-
     // Test out-of-bounds: index 5 (would be key 6) on 5-option question
     const outOfBounds = await request("/games/pilot-phone", {
       method: "POST",
@@ -338,7 +327,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(outOfBounds)
     expect(oobData.accepted).toBe(false)
     expect(oobData.reason).toBe("invalid_answer_index")
-
     // Test negative index: index -1 rejected by schema validator
     const negativeRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -352,7 +340,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       },
     })
     expect(negativeRes.status).toBe(StatusCodes.BAD_REQUEST)
-
     // Test non-integer index: 2.7 rejected by schema validator
     const floatRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -366,7 +353,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       },
     })
     expect(floatRes.status).toBe(StatusCodes.BAD_REQUEST)
-
     // Vote valid index 2
     const validVote = await request("/games/pilot-phone", {
       method: "POST",
@@ -384,7 +370,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       accepted: boolean
     }>(validVote)
     expect(validData.accepted).toBe(true)
-
     // Duplicate answer in same question -> duplicate_answer
     const dupVote = await request("/games/pilot-phone", {
       method: "POST",
@@ -404,8 +389,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(dupVote)
     expect(dupData.accepted).toBe(false)
     expect(dupData.reason).toBe("duplicate_answer")
-
-    // Expire timer on Q5 to reach responses
     ;(
       game as unknown as {
         round: {
@@ -421,7 +404,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     await vi.advanceTimersByTimeAsync(
       NEXT_QUESTION_DELAY_MS + QUESTION_LEAD_IN_MS,
     )
-
     // In 4-option question: verify maxAnswerIndex is 3
     const pollQ4 = await request("/games/pilot-phone", {
       method: "POST",
@@ -441,7 +423,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(pollQ4)
     expect(q4Data.state.answersCount).toBe(4)
     expect(q4Data.state.maxAnswerIndex).toBe(3)
-
     // In 4-option question: answerIndex 4 (key 5) MUST be rejected!
     const rejectKey5On4Options = await request("/games/pilot-phone", {
       method: "POST",
@@ -461,7 +442,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(rejectKey5On4Options)
     expect(rejectData.accepted).toBe(false)
     expect(rejectData.reason).toBe("invalid_answer_index")
-
     // In 4-option question: answerIndex 3 (key 4) is accepted
     const acceptKey4On4Options = await request("/games/pilot-phone", {
       method: "POST",
@@ -479,8 +459,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       accepted: boolean
     }>(acceptKey4On4Options)
     expect(acceptData.accepted).toBe(true)
-
-    // Persisted legacy quizzes use the runtime card-only leaderboard policy.
     ;(
       game as unknown as {
         round: {
@@ -502,7 +480,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     await vi.advanceTimersByTimeAsync(
       NEXT_QUESTION_DELAY_MS + QUESTION_LEAD_IN_MS,
     )
-
     // Estimation is not single-choice PSTN supported
     const estVote = await request("/games/pilot-phone", {
       method: "POST",
@@ -542,7 +519,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       const { inviteCode } = await json<{
         inviteCode: string
       }>(createRes)
-
       // Request without secret -> 401
       const noSecretRes = await request("/games/pilot-phone", {
         method: "POST",
@@ -555,7 +531,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         },
       })
       expect(noSecretRes.status).toBe(StatusCodes.UNAUTHORIZED)
-
       // Request with wrong secret -> 401
       const wrongSecretRes = await request("/games/pilot-phone", {
         method: "POST",
@@ -570,7 +545,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         },
       })
       expect(wrongSecretRes.status).toBe(StatusCodes.UNAUTHORIZED)
-
       // Request with correct secret -> 200
       const correctSecretRes = await request("/games/pilot-phone", {
         method: "POST",
@@ -585,7 +559,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         },
       })
       expect(correctSecretRes.status).toBe(StatusCodes.OK)
-
       // An unset server secret must remain fail-closed, even with a supplied header.
       delete process.env.TADA_PILOT_SECRET
       const unconfiguredRes = await request("/games/pilot-phone", {
@@ -623,7 +596,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       inviteCode: string
     }>(createRes)
     const game = Registry.getInstance().getGameById(gameId)!
-
     // Join phone participant
     const joinRes = await request("/games/pilot-phone", {
       method: "POST",
@@ -637,11 +609,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     const { rosterPlayerId } = await json<{
       rosterPlayerId: string
     }>(joinRes)
-
     // Start game
     await startPersistedGame(game, q1)
     const initialEpoch = game.getCurrentQuestionPstnSupport().epoch
-
     // 1. Initial vote: DTMF 2 (answerIndex 1 - wrong)
     const vote1 = await request("/games/pilot-phone", {
       method: "POST",
@@ -660,19 +630,16 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       accepted: boolean
     }>(vote1)
     expect(vote1Data.accepted).toBe(true)
-
     // Advance to reveal
     game.advance()
     await vi.advanceTimersByTimeAsync(1000)
     expect(game.roundManager.currentStepName).toBe("reveal")
-
     // 2. Host clicks Previous Screen to reopen question for fresh vote
     const canPrev = game.roundManager.canPrevious()
     expect(canPrev.can).toBe(true)
     expect(canPrev.willReopenQuestion).toBe(true)
     const reopened = game.roundManager.previousScreen()
     expect(reopened).toBe(true)
-
     // A reopened question uses the same platform-owned reading interval.
     await vi.advanceTimersByTimeAsync(
       NEXT_QUESTION_DELAY_MS + QUESTION_LEAD_IN_MS,
@@ -681,7 +648,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     expect(game.roundManager.getAnswerCount()).toBe(0)
     const newEpoch = game.getCurrentQuestionPstnSupport().epoch
     expect(newEpoch).toBeGreaterThan(initialEpoch)
-
     // 3. Stale epoch vote is rejected
     const staleVote = await request("/games/pilot-phone", {
       method: "POST",
@@ -703,7 +669,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(staleVote)
     expect(staleData.accepted).toBe(false)
     expect(staleData.reason).toBe("stale_question_epoch")
-
     // 4. Fresh revote with new epoch: DTMF 1 (answerIndex 0 - correct!)
     const revote = await request("/games/pilot-phone", {
       method: "POST",
@@ -723,7 +688,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(revote)
     expect(revoteData.accepted).toBe(true)
     expect(game.roundManager.getAnswerCount()).toBe(1)
-
     // 5. Duplicate vote in SAME epoch is rejected
     const dupVote = await request("/games/pilot-phone", {
       method: "POST",
@@ -744,7 +708,6 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     }>(dupVote)
     expect(dupData.accepted).toBe(false)
     expect(dupData.reason).toBe("duplicate_answer")
-
     // Advance to reveal: Option 0 has 1 count, Option 1 has 0 count
     game.advance()
     await vi.advanceTimersByTimeAsync(1000)
@@ -781,10 +744,12 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         body: { action: "join_or_poll", inviteCode, callId, phone },
       })
       expect(joined.status).toBe(StatusCodes.OK)
-      const { rosterPlayerId } = await json<{ rosterPlayerId: string }>(joined)
+      const { rosterPlayerId } = await json<{
+        rosterPlayerId: string
+      }>(joined)
       game.updateSettings({ endOnAllAnswered })
       await startPersistedGame(game, question)
-      const epoch = game.getCurrentQuestionPstnSupport().epoch
+      const { epoch } = game.getCurrentQuestionPstnSupport()
       const vote = await request("/games/pilot-phone", {
         method: "POST",
         body: {
@@ -809,7 +774,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       })
       expect(acknowledged.correct).toBeUndefined()
 
-      if (!endOnAllAnswered) game.advance()
+      if (!endOnAllAnswered) {
+        game.advance()
+      }
 
       await vi.advanceTimersByTimeAsync(1000)
       expect(game.roundManager.currentStepName).toBe("reveal")
@@ -818,7 +785,11 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
           ?.data as ExtensionStateEnvelope
       expect(snapshot().phase).toBe("responses")
       expect(
-        (snapshot().extras.resultPlayback as { elapsedMs: number }).elapsedMs,
+        (
+          snapshot().extras.resultPlayback as {
+            elapsedMs: number
+          }
+        ).elapsedMs,
       ).toBeLessThan(3000)
       const poll = async () => {
         const response = await request("/games/pilot-phone", {
@@ -858,7 +829,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       command("PAUSE_GAME")
       expect(game.roundManager.isPaused).toBe(true)
       const pausedElapsed = (
-        snapshot().extras.resultPlayback as { elapsedMs: number }
+        snapshot().extras.resultPlayback as {
+          elapsedMs: number
+        }
       ).elapsedMs
       await vi.advanceTimersByTimeAsync(9000)
       expect((await poll()).state.lastVerdict).toBeNull()
@@ -891,7 +864,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         cooldown: 3,
         time: 60,
       })
-      let game: Game
+      let game: Game | undefined = undefined
 
       if (survey) {
         const { id: quizzId } = saveQuizz(
@@ -903,7 +876,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
           body: { quizzId },
         })
         expect(created.ok).toBe(true)
-        const room = await json<{ gameId: string }>(created)
+        const room = await json<{
+          gameId: string
+        }>(created)
         game = Registry.getInstance().getGameById(room.gameId)!
       } else {
         game = new Game(runtimeIo.io, "manager", createQuizz([question]))
@@ -922,7 +897,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         },
       })
       expect(joined.status).toBe(StatusCodes.OK)
-      const { rosterPlayerId } = await json<{ rosterPlayerId: string }>(joined)
+      const { rosterPlayerId } = await json<{
+        rosterPlayerId: string
+      }>(joined)
       game.updateSettings({ endOnAllAnswered: false })
 
       if (survey) {
@@ -935,7 +912,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         await started
       }
 
-      const epoch = game.getCurrentQuestionPstnSupport().epoch
+      const { epoch } = game.getCurrentQuestionPstnSupport()
       const response = await request("/games/pilot-phone", {
         method: "POST",
         body: {
@@ -970,7 +947,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         state: {
           points: number
           isSurvey: boolean
-          lastVerdict: { correct: boolean } | null
+          lastVerdict: {
+            correct: boolean
+          } | null
         }
       }>(polled)
 

@@ -4,6 +4,8 @@ import assert from "node:assert/strict"
 // from the imported game, its renderer, its score calculator or its results.
 export const SCHOOL_TITLE = "School Files"
 
+export const SCHOOL_POSTER_URL = "/tadazz-show/school-files/poster.png"
+
 export const SCHOOL_THEME = { id: "school-files", version: "1.1.0" } as const
 
 export const SCHOOL_PLAYERS = [
@@ -177,7 +179,7 @@ export function assertAuthoredSchool(value: unknown) {
       questionType: "single",
       question: expected.question,
       timeSeconds: 25,
-      cooldownSeconds: 3,
+      cooldownSeconds: 2,
       maxPoints: expected.solution === null ? 0 : 1000,
       penalty: 0,
       correctAnswers: expected.solution === null ? [] : [expected.solution + 1],
@@ -237,13 +239,59 @@ export function assertNativeQuestions(value: unknown) {
     assert.deepEqual(question.answers, expected.answers)
     assert.deepEqual(
       question.solutions,
-      expected.solution === null ? [] : [expected.solution],
+      expected.solution === null ? undefined : [expected.solution],
     )
     assert.equal(question.time, 25)
-    assert.equal(question.cooldown, 3)
+    assert.equal(question.cooldown, 2)
     assert.equal(question.maxPoints, expected.solution === null ? 0 : 1000)
     assert.equal(question.penalty, 0)
   })
+}
+
+export function assertSchoolLibraryListing(
+  value: unknown,
+  expected: {
+    quizId: string
+    importStartedAt: number
+    listedAt: number
+  },
+) {
+  const { quizId, importStartedAt, listedAt } = expected
+  assert.match(quizId, /^[A-Za-z0-9_-]+$/u)
+  assert(Number.isSafeInteger(importStartedAt) && importStartedAt > 0)
+  assert(Number.isSafeInteger(listedAt) && listedAt >= importStartedAt)
+  const rows = array(record(value).quizz).map(record)
+  const bySubject = rows.filter((row) => row.subject === SCHOOL_TITLE)
+  const byId = rows.filter((row) => row.id === quizId)
+  assert.equal(bySubject.length, 1)
+  assert.equal(byId.length, 1)
+  const row = bySubject.at(0)
+  assert(row)
+  assert.equal(row, byId.at(0))
+  assert.deepEqual(Object.keys(row).sort(), [
+    "id",
+    "posterUrl",
+    "questionCount",
+    "subject",
+    "updatedAt",
+  ])
+  assert.equal(row.id, quizId)
+  assert.equal(row.subject, SCHOOL_TITLE)
+  assert.equal(row.questionCount, 8)
+  assert.equal(row.posterUrl, SCHOOL_POSTER_URL)
+  const updatedAt = text(row.updatedAt)
+  const updatedMs = Date.parse(updatedAt)
+  assert(Number.isFinite(updatedMs))
+  assert.equal(new Date(updatedMs).toISOString(), updatedAt)
+  assert(updatedMs >= importStartedAt && updatedMs <= listedAt)
+
+  return {
+    id: quizId,
+    subject: SCHOOL_TITLE,
+    questionCount: 8,
+    posterUrl: SCHOOL_POSTER_URL,
+    updatedAt,
+  }
 }
 
 export interface VoteWindow {
@@ -343,7 +391,7 @@ export function assertFinalLedger(
     assert.equal(question.question, expected.question)
     assert.equal(question.type, "single")
     assert.equal(question.time, 25)
-    assert.equal(question.cooldown, 3)
+    assert.equal(question.cooldown, 2)
     assert.equal(
       question.playMode,
       expected.solution === null ? "survey" : "quiz",

@@ -1,13 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { DatabaseSync } from "node:sqlite"
 import { randomUUID } from "node:crypto"
-import type {
-  ActivityEvent,
-  ActivityFilters,
-} from "@razzia/common/types/activity"
+import type { ActivityFilters } from "@razzia/common/types/activity"
 import { ActivityCustomerDirectory } from "./activity-directory"
 import { ActivityStore } from "./activity-store"
-
 const sources: DatabaseSync[] = [],
   stores: ActivityStore[] = []
 function fixture() {
@@ -53,14 +49,17 @@ function seed(s: ActivityStore, tenantId: string, clientId: string | null) {
     device: "unknown",
     browser: "unknown",
     metadata: {},
-  } as Omit<ActivityEvent, "sequence" | "receivedAt">)
+  })
   s.drain()
 }
 afterEach(() => {
-  for (const s of stores.splice(0)) s.close()
-  for (const db of sources.splice(0)) db.close()
+  for (const s of stores.splice(0)) {
+    s.close()
+  }
+  for (const db of sources.splice(0)) {
+    db.close()
+  }
 })
-
 describe("live authorized customer directory", () => {
   it("joins labels by both owner and stable client ID, without persisting names in events", () => {
     const { directory } = fixture(),
@@ -71,10 +70,25 @@ describe("live authorized customer directory", () => {
     seed(s, "tenant-b", "client-b")
     const page = s.customers(filters, { tenants: ["tenant-a"] })
     const result = directory.enrich(page.items, { tenants: ["tenant-a"] })
-    expect(result.map((r) => r.displayName).sort()).toEqual([
-      "Chani Family",
-      "alice@example.invalid",
-    ])
+    expect(
+      result
+        .map((r) => r.displayName)
+        .sort((left, right) => {
+          if (left === right) {
+            return 0
+          }
+
+          if (left === undefined) {
+            return 1
+          }
+
+          if (right === undefined) {
+            return -1
+          }
+
+          return left < right ? -1 : 1
+        }),
+    ).toEqual(["Chani Family", "alice@example.invalid"])
     expect(
       JSON.stringify(s.db.prepare("SELECT payload FROM activity_events").all()),
     ).not.toMatch(/Chani Family|alice@/u)
@@ -117,8 +131,9 @@ describe("live authorized customer directory", () => {
   it("reads current directory changes at request time and explicitly reports bounded truncation", () => {
     const { db, directory } = fixture()
     const insert = db.prepare("INSERT INTO managed_clients VALUES(?,?,?)")
-    for (let i = 0; i < 501; i++)
+    for (let i = 0; i < 501; i += 1) {
       insert.run(`large-${i}`, "tenant-a", "Large matched directory")
+    }
     const result = directory.search("Large", { tenants: ["tenant-a"] })
     expect(result.matches).toHaveLength(500)
     expect(result.truncated).toBe(true)

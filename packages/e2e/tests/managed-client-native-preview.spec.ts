@@ -1,4 +1,7 @@
 /* oxlint-disable no-await-in-loop -- Real preview chapter and account transitions are sequential. */
+import type { readAccountPreviewSource } from "../../../extensions/src/server/api/account-preview-source"
+import type { QuizzWithId } from "../../common/src/types/game"
+import type { CompositeStorageService } from "../../../extensions/src/server/storage/service"
 import { test, expect, type Page } from "@playwright/test"
 import { observeAdvancingPreviewAudio } from "../fixtures/observe-preview-audio"
 import { EXTENSION_EVENTS } from "../../../extensions/src/core/constants"
@@ -7,12 +10,29 @@ import {
   computeCanonicalBaseDigest,
 } from "../../../extensions/src/core"
 import { join } from "node:path"
-
+type PreviewSource = ReturnType<typeof readAccountPreviewSource>
+interface LaunchedRoom {
+  gameId: string
+  inviteCode: string
+}
+interface CreatedQuizReceipt extends ReturnType<
+  CompositeStorageService["createCompositeQuiz"]
+> {
+  quizz?: Pick<QuizzWithId, "id">
+  id?: string
+}
 const managed = { "X-Tadazz-Session": "managed-client" }
-type LiveState = {
+interface LiveState {
   phase: string
-  pause?: { paused: boolean }
-  extras: { resultPlayback?: { elapsedMs: number; sampledAt: number } }
+  pause?: {
+    paused: boolean
+  }
+  extras: {
+    resultPlayback?: {
+      elapsedMs: number
+      sampledAt: number
+    }
+  }
 }
 async function observeStates(page: Page) {
   const states: LiveState[] = []
@@ -20,17 +40,27 @@ async function observeStates(page: Page) {
     states.push(state),
   )
   const install = (eventName: string) => {
-    type ObservableSocket = {
+    interface ObservableSocket {
       on: (
         event: string,
         listener: (value: {
           phase: string
           epoch: number
           seq: number
-          pause?: { paused: boolean }
+          pause?: {
+            paused: boolean
+          }
           extras: {
-            resultPlayback?: { elapsedMs: number; sampledAt: number }
-            defaults?: { showTheme?: { id: string; version: string } }
+            resultPlayback?: {
+              elapsedMs: number
+              sampledAt: number
+            }
+            defaults?: {
+              showTheme?: {
+                id: string
+                version: string
+              }
+            }
           }
         }) => void,
       ) => void
@@ -42,7 +72,10 @@ async function observeStates(page: Page) {
     let current = scope.__socket
     const observed = new WeakSet<ObservableSocket>()
     const attach = (socket?: ObservableSocket) => {
-      if (!socket || observed.has(socket)) return
+      if (!socket || observed.has(socket)) {
+        return
+      }
+
       observed.add(socket)
       socket.on(eventName, (value) => {
         void scope.__qaExtensionReceived({
@@ -67,16 +100,16 @@ async function observeStates(page: Page) {
   }
   await page.addInitScript(install, EXTENSION_EVENTS.STATE)
   await page.evaluate(install, EXTENSION_EVENTS.STATE)
+
   return states
 }
-
 test("assigned client rehearses a built-in native game with private audio, then pauses and reconnects its live room", async ({
   browser,
   request,
   browserName,
   baseURL,
 }, info) => {
-  test.setTimeout(300_000)
+  test.setTimeout(300000)
   const auth = await request.post("/api/accounts/login", {
     data: {
       email: "package-author@example.invalid",
@@ -84,7 +117,9 @@ test("assigned client rehearses a built-in native game with private audio, then 
     },
   })
   expect(auth.ok()).toBe(true)
-  const owner = (await auth.json()) as { token: string }
+  const owner = (await auth.json()) as {
+    token: string
+  }
   const headers = { Authorization: `Bearer ${owner.token}` }
   const samples = 24000
   const wav = Buffer.alloc(44 + samples * 2)
@@ -100,11 +135,12 @@ test("assigned client rehearses a built-in native game with private audio, then 
   wav.writeUInt16LE(16, 34)
   wav.write("data", 36)
   wav.writeUInt32LE(samples * 2, 40)
-  for (let i = 0; i < samples; i += 1)
+  for (let i = 0; i < samples; i += 1) {
     wav.writeInt16LE(
       Math.round(Math.sin((i * 2 * Math.PI * 220) / 8000) * 1800),
       44 + i * 2,
     )
+  }
   const uploaded = await request.post("/api/media", {
     headers,
     multipart: {
@@ -116,7 +152,9 @@ test("assigned client rehearses a built-in native game with private audio, then 
     },
   })
   expect(uploaded.ok(), await uploaded.text()).toBe(true)
-  const privateAudio = (await uploaded.json()) as { url: string }
+  const privateAudio = (await uploaded.json()) as {
+    url: string
+  }
   const ids: string[] = []
   for (const title of [
     "Assigned native Preview QA",
@@ -164,7 +202,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
       data: { quizz, extras },
     })
     expect(save.ok(), await save.text()).toBe(true)
-    const saved = await save.json()
+    const saved = (await save.json()) as CreatedQuizReceipt
     ids.push(saved.quizz?.id ?? saved.id ?? saved.quizId)
     expect(ids.at(-1)).toBeTruthy()
   }
@@ -172,12 +210,12 @@ test("assigned client rehearses a built-in native game with private audio, then 
   const sourcePath = `/api/extensions/preview/quizzes/${quizId}`
   const ownedPreview = await request.get(sourcePath, { headers })
   expect(ownedPreview.ok(), await ownedPreview.text()).toBe(true)
-  const ownedSource = await ownedPreview.json()
+  const ownedSource = (await ownedPreview.json()) as PreviewSource
   expect(ownedSource.packageContext).toBeUndefined()
-  const original = await (
+  const original = (await (
     await request.get(`/api/quizz/${quizId}`, { headers })
-  ).json()
-  const originalSidecar = await (
+  ).json()) as QuizzWithId
+  const originalSidecar: unknown = await (
     await request.get(`/api/extensions/quizzes/${quizId}`, { headers })
   ).json()
   const create = await request.post("/api/managed-clients", {
@@ -191,7 +229,9 @@ test("assigned client rehearses a built-in native game with private audio, then 
   expect(create.status()).toBe(201)
   const created = (await create.json()) as {
     code: string
-    client: { id: string }
+    client: {
+      id: string
+    }
   }
   const context = await browser.newContext({
     baseURL,
@@ -205,6 +245,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
         : { width: 1440, height: 900 },
   })
   let hostReceipts: LiveState[] = []
+
   try {
     await context.addCookies([
       {
@@ -217,14 +258,24 @@ test("assigned client rehearses a built-in native game with private audio, then 
       },
     ])
     await context.addInitScript((token) => {
-      if (window !== window.top || !/^https?:$/u.test(location.protocol)) return
+      if (window !== window.top || !/^https?:$/u.test(location.protocol)) {
+        return
+      }
+
       localStorage.setItem("token", token)
       localStorage.setItem("i18nextLng", "en")
       const observed: HTMLMediaElement[] = []
       Object.defineProperty(window, "__qaPreviewAudio", { value: observed })
-      const play = HTMLMediaElement.prototype.play
-      HTMLMediaElement.prototype.play = function () {
-        if (!observed.includes(this)) observed.push(this)
+      const { play } = HTMLMediaElement.prototype as {
+        play: (this: HTMLMediaElement) => Promise<void>
+      }
+      HTMLMediaElement.prototype.play = function observePreviewAudioPlay(
+        this: HTMLMediaElement,
+      ) {
+        if (!observed.includes(this)) {
+          observed.push(this)
+        }
+
         return play.call(this)
       }
     }, owner.token)
@@ -242,8 +293,9 @@ test("assigned client rehearses a built-in native game with private audio, then 
       if (
         new URL(req.url()).pathname.startsWith("/api/") &&
         req.headers().authorization
-      )
+      ) {
         leaks.push(new URL(req.url()).pathname)
+      }
     })
     await page.goto("/client")
     await page
@@ -267,7 +319,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
       { headers: managed },
     )
     expect(sourceResponse.status()).toBe(200)
-    const clientSource = await sourceResponse.json()
+    const clientSource = (await sourceResponse.json()) as PreviewSource
     expect(clientSource).toEqual(ownedSource)
     expect(
       (
@@ -294,8 +346,11 @@ test("assigned client rehearses a built-in native game with private audio, then 
       "family-mixup",
     )
     const controls = viewer.getByTestId("game-preview-play-pause")
-    if ((await controls.getAttribute("aria-label")) === "Pause")
+
+    if ((await controls.getAttribute("aria-label")) === "Pause") {
       await controls.click()
+    }
+
     await expect(controls).toHaveAttribute("aria-label", "Resume")
     const timeline = viewer.getByRole("slider", {
       name: "Chapters",
@@ -304,6 +359,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
     const seek = async (target: number | "last") => {
       await timeline.press(target === "last" ? "End" : "Home")
       await expect(timeline).toHaveAttribute("aria-busy", "false")
+
       if (target !== "last") {
         for (let i = 0; i < target; i += 1) {
           await timeline.press("ArrowRight")
@@ -319,12 +375,18 @@ test("assigned client rehearses a built-in native game with private audio, then 
       visited.push(
         (await native.getAttribute("data-preview-phase")) ?? "unknown",
       )
-      if (visited.at(-1) === "voting") break
+
+      if (visited.at(-1) === "voting") {
+        break
+      }
     }
     expect(visited).toContain("voting")
     const sound = viewer.getByTestId("game-preview-sound")
-    if ((await sound.getAttribute("aria-pressed")) !== "true")
+
+    if ((await sound.getAttribute("aria-pressed")) !== "true") {
       await sound.click()
+    }
+
     await expect(sound).toHaveAttribute("aria-pressed", "true")
     await controls.click()
     await expect(controls).toHaveAttribute("aria-label", "Pause")
@@ -334,7 +396,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
     expect(expectedAudio).toBeDefined()
     const firstAudio = await observeAdvancingPreviewAudio(
       page,
-      expectedAudio.url,
+      expectedAudio!.url,
     )
     expect(
       firstAudio,
@@ -359,8 +421,10 @@ test("assigned client rehearses a built-in native game with private audio, then 
       const response = await fetch(url, { credentials: "same-origin" })
       const bytes = await response.arrayBuffer()
       const audio = new AudioContext()
+
       try {
         const buffer = await audio.decodeAudioData(bytes.slice(0))
+
         return {
           status: response.status,
           duration: buffer.duration,
@@ -370,7 +434,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
       } finally {
         await audio.close()
       }
-    }, audioAsset.url)
+    }, audioAsset!.url)
     expect(decoded.status).toBe(200)
     expect(decoded.duration).toBeGreaterThan(0.5)
     expect(decoded.channels).toBeGreaterThan(0)
@@ -381,7 +445,9 @@ test("assigned client rehearses a built-in native game with private audio, then 
       .poll(() =>
         page.evaluate(() =>
           (
-            window as unknown as { __qaPreviewAudio: HTMLMediaElement[] }
+            window as unknown as {
+              __qaPreviewAudio: HTMLMediaElement[]
+            }
           ).__qaPreviewAudio.every((audio) => audio.paused),
         ),
       )
@@ -394,12 +460,12 @@ test("assigned client rehearses a built-in native game with private audio, then 
         await request.get(`/api/extensions/quizzes/${quizId}`, { headers })
       ).json(),
     ).toEqual(originalSidecar)
-    let launchedRoom: { gameId: string; inviteCode: string } | undefined
+    let launchedRoom: LaunchedRoom | undefined = undefined
     await page.route(
       `**/api/client-access/games/${quizId}/launch`,
       async (route) => {
         const response = await route.fetch()
-        launchedRoom = await response.json()
+        launchedRoom = (await response.json()) as LaunchedRoom
         await route.fulfill({ response })
       },
       { times: 1 },
@@ -410,22 +476,28 @@ test("assigned client rehearses a built-in native game with private audio, then 
     await page.getByRole("button", { name: "Open game", exact: true }).click()
     console.info("QA checkpoint: launching original assigned room")
     expect((await launched).status()).toBe(201)
-    await page.getByTestId("platform-opening-start").click({ timeout: 60_000 })
+    await page.getByTestId("platform-opening-start").click({ timeout: 60000 })
     await page.getByTestId("platform-opening-skip").click()
     await page
       .getByRole("button", { name: "Game settings", exact: true })
       .click()
     const settings = page.getByRole("dialog")
     const allAnswered = settings.getByTestId("settings-end-on-all-answered")
-    if ((await allAnswered.getAttribute("aria-checked")) === "true")
+
+    if ((await allAnswered.getAttribute("aria-checked")) === "true") {
       await allAnswered.click()
+    }
+
     await expect(allAnswered).toHaveAttribute("aria-checked", "false")
     const advance = settings.getByRole("switch", {
       name: "Auto-advance",
       exact: true,
     })
-    if ((await advance.getAttribute("aria-checked")) === "true")
+
+    if ((await advance.getAttribute("aria-checked")) === "true") {
       await advance.click()
+    }
+
     await expect(advance).toHaveAttribute("aria-checked", "false")
     await settings.getByRole("button", { name: "Save", exact: true }).click()
     await expect(settings).toBeHidden()
@@ -438,14 +510,17 @@ test("assigned client rehearses a built-in native game with private audio, then 
       "family-mixup",
     )
     const guestJoin = page.getByTestId("host-guest-join-toggle")
-    if ((await guestJoin.getAttribute("aria-checked")) !== "true")
+
+    if ((await guestJoin.getAttribute("aria-checked")) !== "true") {
       await guestJoin.click()
+    }
+
     await expect(guestJoin).toHaveAttribute("aria-checked", "true")
     const popup = page.waitForEvent("popup")
     await page.getByTestId("host-open-display-btn").click()
     const display = await popup
     const displayStates = await observeStates(display)
-    await display.waitForLoadState("domcontentloaded", { timeout: 60_000 })
+    await display.waitForLoadState("domcontentloaded", { timeout: 60000 })
     display.on("pageerror", (error) => errors.push(error.message))
     await display.setViewportSize({ width: 1280, height: 720 })
     await expect(display.getByTestId("audience-display")).toHaveAttribute(
@@ -465,11 +540,20 @@ test("assigned client rehearses a built-in native game with private audio, then 
       viewport: { width: 390, height: 844 },
     })
     let capturingEmbargo = true
-    const prematureVerdicts: { kind: string }[] = []
+    const prematureVerdicts: Array<{
+      kind: string
+    }> = []
     await participantContext.exposeBinding(
       "__qaObservedVerdict",
-      (_source, value: { kind: string }) => {
-        if (capturingEmbargo) prematureVerdicts.push(value)
+      (
+        _source,
+        value: {
+          kind: string
+        },
+      ) => {
+        if (capturingEmbargo) {
+          prematureVerdicts.push(value)
+        }
       },
     )
     await participantContext.addInitScript(() => {
@@ -487,12 +571,20 @@ test("assigned client rehearses a built-in native game with private audio, then 
           painted = true
           void observed.__qaObservedVerdict({ kind: "native-verdict-painted" })
         }
+
         requestAnimationFrame(observePaint)
       }
       requestAnimationFrame(observePaint)
       window.addEventListener("message", (event) => {
         const message = event.data as
-          { type?: string; snapshot?: { personalResult?: unknown } } | undefined
+          | {
+              type?: string
+              snapshot?: {
+                personalResult?: unknown
+              }
+            }
+          | undefined
+
         if (
           (message?.type === "BOOTSTRAP" ||
             message?.type === "STATE_SNAPSHOT") &&
@@ -502,9 +594,16 @@ test("assigned client rehearses a built-in native game with private audio, then 
         }
       })
       window.addEventListener("tadazz:sfx", (event) => {
-        const detail = (event as CustomEvent<{ name?: string }>).detail
-        if (detail?.name === "personal-correct")
+        const { detail } = event as CustomEvent<
+          | {
+              name?: string
+            }
+          | undefined
+        >
+
+        if (detail?.name === "personal-correct") {
           void observed.__qaObservedVerdict({ kind: "personal-correct-cue" })
+        }
       })
     })
     let nativeResultGeometry:
@@ -515,8 +614,9 @@ test("assigned client rehearses a built-in native game with private audio, then 
           winnerFont: number
           siblingFont: number
         }
-      | undefined
-    let pausedResultMs: number | undefined
+      | undefined = undefined
+    let pausedResultMs: number | undefined = undefined
+
     try {
       const player = await participantContext.newPage()
       const playerStates = await observeStates(player)
@@ -532,7 +632,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
       await expect(page.getByTestId("tadazz-show")).toHaveAttribute(
         "data-voting-open",
         "true",
-        { timeout: 40_000 },
+        { timeout: 40000 },
       )
       await expect(
         player
@@ -576,7 +676,10 @@ test("assigned client rehearses a built-in native game with private audio, then 
           }
         ).__socket
         const pauseAtResponses = (state: { phase: string }) => {
-          if (state.phase !== "responses") return
+          if (state.phase !== "responses") {
+            return
+          }
+
           socket.off(eventName, pauseAtResponses)
           document
             .querySelector<HTMLButtonElement>(
@@ -596,10 +699,12 @@ test("assigned client rehearses a built-in native game with private audio, then 
         const result = states.at(-1)
         expect(result?.phase).toBe("responses")
         expect(result?.extras.resultPlayback?.elapsedMs).toBeLessThan(3000)
-        if (pausedResultMs === undefined)
+
+        if (pausedResultMs === undefined) {
           pausedResultMs = result?.extras.resultPlayback?.elapsedMs
-        else
+        } else {
           expect(result?.extras.resultPlayback?.elapsedMs).toBe(pausedResultMs)
+        }
       }
       await expect(display.locator(".is-correct")).toHaveCount(0)
       await Promise.all([display.reload(), player.reload()])
@@ -607,7 +712,6 @@ test("assigned client rehearses a built-in native game with private audio, then 
         "data-game-paused",
         "true",
       )
-
       await expect(display.getByTestId("tadazz-show")).toHaveAttribute(
         "data-show-scene",
         "results",
@@ -635,7 +739,6 @@ test("assigned client rehearses a built-in native game with private audio, then 
       )
       expect(prematureVerdicts).toEqual([])
       capturingEmbargo = false
-
       await page.getByTestId("host-pause-resume-btn").click()
       await expect(display.locator(".is-correct")).toHaveCount(1, {
         timeout: 8000,
@@ -661,8 +764,13 @@ test("assigned client rehearses a built-in native game with private audio, then 
           ".answer-index",
         ].filter((selector) => {
           const element = winner.querySelector(selector)
-          if (!element) return true
+
+          if (!element) {
+            return true
+          }
+
           const other = element.getBoundingClientRect()
+
           return (
             Math.min(rect.right, other.right) -
               Math.max(rect.left, other.left) >
@@ -672,6 +780,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
               0.5
           )
         })
+
         return {
           position: getComputedStyle(badge).position,
           labelFits:
@@ -714,6 +823,7 @@ test("assigned client rehearses a built-in native game with private audio, then 
       await participantContext.close()
       await display.close()
     }
+
     await page.getByTestId("host-exit-btn").click()
     await page
       .getByRole("alertdialog")

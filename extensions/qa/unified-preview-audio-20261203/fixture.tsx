@@ -10,18 +10,20 @@ const OriginalAudio = window.Audio
 const observed: HTMLAudioElement[] = []
 const plays: string[] = []
 Object.assign(window, { observedAudio: observed, audioPlays: plays })
-window.Audio = function (url?: string) {
-  const element = new OriginalAudio(url)
-  const play = element.play.bind(element)
-  element.play = () => {
-    plays.push(element.getAttribute("src") ?? "")
+window.Audio = new Proxy(OriginalAudio, {
+  construct(_target, [url]: ConstructorParameters<typeof OriginalAudio>) {
+    const element = new OriginalAudio(url)
+    const play = element.play.bind(element)
+    element.play = () => {
+      plays.push(element.getAttribute("src") ?? "")
 
-    return play()
-  }
-  observed.push(element)
+      return play()
+    }
+    observed.push(element)
 
-  return element
-} as typeof Audio
+    return element
+  },
+})
 
 const audio = selectSoundPack(createDefaultAudioExtras(), CLASSIC_SOUND_PACK)
 audio.effects = {

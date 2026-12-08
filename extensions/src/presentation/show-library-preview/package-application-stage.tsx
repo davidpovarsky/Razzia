@@ -1,6 +1,22 @@
-import { projectLobbyJoin } from "../../core/studio-timeline-schema"
+import {
+  packageMediaSlots,
+  packageMediaLayers,
+} from "../package-runtime/media-slots"
+import { useStudioElementSelection } from "./studio-element-selection"
+import {
+  resolveCardStageAnimations,
+  resolveQuestionDecoration,
+} from "../../core/card-appearance"
+import { NativeQuestionMedia } from "../tadazz-show/native-question-media"
+import { PackageNativeSceneMedia } from "../package-runtime/native-scene-media"
+import { createPreviewStageContinuity } from "./preview-stage-continuity"
+import {
+  projectLobbyJoin,
+  type ActiveSceneData,
+} from "../../core/studio-timeline-schema"
 import {
   useEffect,
+  useCallback,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -28,6 +44,8 @@ import { ThemeSandboxHost } from "../package-runtime/ThemeSandboxHost"
 import {
   projectPackageClock,
   projectPackageScene,
+  projectPackagePresentation,
+  packageSceneImageUrls,
 } from "../package-runtime/projection"
 import {
   packageQuestionContentSupported,
@@ -57,13 +75,19 @@ export function PackageApplicationPreviewStage({
   onCommitted,
   onUnavailable,
   renderNative,
+  activeSceneData,
+  questionPosition,
 }: {
   frame: ApplicationPreviewFrame
+  activeSceneData?: ActiveSceneData | null
+  questionPosition?: { number: number; total: number }
   onCommitted: () => void
   onUnavailable: () => void
   renderNative: (nativeFrame: ApplicationPreviewFrame) => ReactNode
 }) {
   const context = frame.packageContext
+  const editor = useStudioElementSelection()
+  const container = useRef<HTMLDivElement>(null)
   const effectiveLocale =
     frame.show.defaults?.presentationLocale ?? frame.locale
   const registry = useMemo(
@@ -137,13 +161,14 @@ export function PackageApplicationPreviewStage({
     }) !== true
   const platformSlot =
     sandbox &&
-    (phase === "opening" ||
-      phase === "closing" ||
-      unsupportedQuestion ||
+    (unsupportedQuestion ||
       !packageUsesSandboxForPhase(theme.definition.sandbox?.slots, phase))
   const scene =
     chapter && card && native.ok && native.bundleDraft
-      ? packagePreviewScene(frame, chapter)
+      ? packagePreviewScene(frame, chapter, {
+          activeSceneData,
+          questionPosition,
+        })
       : null
   const backdrop = scene
     ? resolveThemeBackdrop(
@@ -156,24 +181,70 @@ export function PackageApplicationPreviewStage({
     sandbox && !platformSlot ? backdrop?.fill : undefined,
     sandbox && !platformSlot,
   )
+  const observeContainer = useCallback(
+    (node: HTMLDivElement | null) => {
+      container.current = node
+      observeViewport(node)
+    },
+    [observeViewport],
+  )
   const [readyUrl, setReadyUrl] = useState("")
-  const imagesKey = JSON.stringify(
-    card && (card.kind === "quiz" || card.kind === "survey")
+  const imagesKey = JSON.stringify([
+    ...(card && (card.kind === "quiz" || card.kind === "survey")
       ? [
           ...(card.media?.type === "image" ? [card.media.url] : []),
           ...card.answers.flatMap((answer) =>
             answer.imageUrl ? [answer.imageUrl] : [],
           ),
         ]
-      : [],
-  )
+      : []),
+    ...(scene ? packageSceneImageUrls(scene) : []),
+    ...[
+      theme.slots[scene ? themeSlotForScene(scene) : "lobby"].logoAssetId,
+      theme.slots[scene ? themeSlotForScene(scene) : "lobby"].mediaAssetId,
+      theme.slots[scene ? themeSlotForScene(scene) : "lobby"].overlayAssetId,
+    ].flatMap((id) => {
+      const asset = theme.definition.assets.find(
+        (item) => item.id === id && item.kind === "image",
+      )
+
+      return asset ? [asset.url] : []
+    }),
+    ...(theme.editableElements ?? []).flatMap((element) => {
+      const url =
+        element.placement?.imageUrl ??
+        theme.definition.assets.find(
+          (asset) => asset.id === element.placement?.assetId,
+        )?.url
+
+      return url ? [url] : []
+    }),
+    ...Object.values(theme.elements ?? {}).flatMap((element) =>
+      element.imageUrl ? [element.imageUrl] : [],
+    ),
+    ...(!backdrop?.fill && backdrop?.url ? [backdrop.url] : []),
+  ])
+  const [continuity] = useState(() => createPreviewStageContinuity())
+  const stageIdentity = continuity.select({
+    cardKey:
+      !frame.stagePhase &&
+      card &&
+      (card.kind === "quiz" || card.kind === "survey")
+        ? card.key
+        : null,
+    phase,
+    clockEpoch: frame.clock.epoch,
+    appearanceRevision: frame.appearanceRevision,
+    renderer: runtimeUrl ?? theme.definition.id,
+    role: frame.role,
+  })
   const [images, setImages] = useState<{
     key: string
     urls: Record<string, string>
   }>({ key: "", urls: {} })
   useLayoutEffect(() => {
     setReadyUrl("")
-  }, [runtimeUrl, imagesKey, platformSlot])
+  }, [runtimeUrl, platformSlot])
   useEffect(() => {
     if (!context || !sandbox || platformSlot) {
       return
@@ -317,7 +388,7 @@ export function PackageApplicationPreviewStage({
   if (fillImage.status === "unavailable") {
     return (
       <div
-        ref={observeViewport}
+        ref={observeContainer}
         data-runtime-error={fillImage.reason}
         role="status"
         style={{ width: "100%", height: "100%" }}
@@ -330,7 +401,7 @@ export function PackageApplicationPreviewStage({
   if (fillImage.status === "pending") {
     return (
       <div
-        ref={observeViewport}
+        ref={observeContainer}
         data-preview-ready="false"
         data-background-fill-pending
         aria-busy="true"
@@ -343,6 +414,13 @@ export function PackageApplicationPreviewStage({
     return null
   }
 
+  const questionDecoration = resolveQuestionDecoration({
+    questionDecoration:
+      card.kind === "quiz" || card.kind === "survey"
+        ? card.questionDecoration
+        : undefined,
+    globalDecoration: frame.show.defaults?.questionDecoration,
+  })
   const now = Date.now()
   const count = frame.show.cards.filter(
     (item) => item.kind === "quiz" || item.kind === "survey",
@@ -366,6 +444,7 @@ export function PackageApplicationPreviewStage({
     paused: frame.clock.paused,
     voteLocked: phase === "voteLocked",
     images: images.urls,
+    backgroundUrl: backdrop?.url,
     backgroundFillImage:
       fillImage.status === "ready" ? fillImage.image : undefined,
     questionNumber,
@@ -398,6 +477,24 @@ export function PackageApplicationPreviewStage({
     role: frame.role,
     locale: effectiveLocale,
     reducedMotion: frame.reducedMotion,
+    presentation: projectPackagePresentation({
+      theme,
+      editing: Boolean(editor?.editing),
+      questionDecoration,
+      scene,
+      background: backdrop,
+      slot: themeSlotForScene(scene),
+      images: images.urls,
+      answerEntranceKey: `${card.key}:${stageIdentity}`,
+      answerEntranceElapsedMs: frame.clock.elapsedMs,
+      stageAnimations: resolveCardStageAnimations({
+        questionEntrance:
+          "questionEntrance" in card ? card.questionEntrance : undefined,
+        stageAnimations: card.stageAnimations,
+        globalStageAnimations: frame.show.defaults?.stageAnimations,
+      }),
+    }),
+    mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
     serverTime: now,
     ...projectPackageClock({
       phase,
@@ -406,6 +503,7 @@ export function PackageApplicationPreviewStage({
     }),
     paused: frame.clock.paused,
     canAnswer: false,
+    canResolveStoryTie: false,
     labels: {
       submit: labels.i18n.t("game:confirm"),
       waiting: labels.i18n.t("extensions:packages.preview"),
@@ -447,9 +545,10 @@ export function PackageApplicationPreviewStage({
     <I18nextProvider i18n={labels.i18n}>
       <ShowThemeScope theme={theme}>
         <div
-          ref={observeViewport}
+          ref={observeContainer}
           data-native-application-preview
           data-preview-engine="tadazz-sandbox-stage"
+          data-preview-phase={phase}
           data-preview-ready={readyUrl === runtimeUrl}
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}
@@ -461,7 +560,7 @@ export function PackageApplicationPreviewStage({
                     receipt.sourceDigest ===
                       theme.definition.runtime?.sourceDigest &&
                     receipt.buildDigest ===
-                      theme.definition.runtime?.buildDigest,
+                      theme.definition.runtime.buildDigest,
                 )?.uploadId
               : context.uploadId
           }
@@ -475,10 +574,83 @@ export function PackageApplicationPreviewStage({
           }}
         >
           <ThemeSandboxHost
+            allowPosterCapture
             url={runtimeUrl}
             snapshot={snapshot}
             title={frame.show.title}
             onAnswer={() => undefined}
+            onSelectElement={(elementId, rect, action) => {
+              if (!editor?.editing) {
+                return
+              }
+
+              const bounds = container.current?.getBoundingClientRect()
+              editor.onSelectElement(
+                elementId,
+                rect && bounds
+                  ? {
+                      x: bounds.x + rect.x * bounds.width,
+                      y: bounds.y + rect.y * bounds.height,
+                      width: rect.width * bounds.width,
+                      height: rect.height * bounds.height,
+                    }
+                  : null,
+                action,
+              )
+            }}
+            minimumSnapshotMetadataVersion={
+              ["lobby", "opening", "closing"].includes(phase) ||
+              Boolean(snapshot.fullShow?.tieCandidates?.length) ||
+              snapshot.questionType === "estimation" ||
+              snapshot.media?.type === "video" ||
+              snapshot.media?.type === "lottie" ||
+              snapshot.media?.type === "audio"
+                ? 3
+                : undefined
+            }
+            trustedMediaSlots={packageMediaLayers({
+              theme,
+              scene,
+              questionDecoration,
+              paused: frame.clock.paused,
+              elapsedMs: frame.clock.elapsedMs,
+            })}
+            trustedMedia={
+              (scene.kind === "question" || scene.kind === "voting") &&
+              scene.media ? (
+                <NativeQuestionMedia
+                  media={scene.media}
+                  alt={scene.question.question}
+                  muted={!frame.soundEnabled || phase === "voting"}
+                  controls={false}
+                  controlledTimeMs={
+                    frame.mediaRevealed &&
+                    (card.kind === "quiz" || card.kind === "survey") &&
+                    card.reveal?.trigger === "manual"
+                      ? card.reveal.durationMs
+                      : frame.clock.elapsedMs
+                  }
+                  controlledPaused={frame.clock.paused}
+                  reveal={
+                    card.kind === "quiz" || card.kind === "survey"
+                      ? card.reveal
+                      : undefined
+                  }
+                  isManuallyRevealed={frame.mediaRevealed}
+                  isManager={frame.role === "manager"}
+                  reducedMotion={frame.reducedMotion}
+                />
+              ) : (
+                <PackageNativeSceneMedia
+                  scene={scene}
+                  paused={frame.clock.paused}
+                  elapsedMs={frame.clock.elapsedMs}
+                  soundEnabled={frame.soundEnabled}
+                  epoch={frame.clock.epoch}
+                  showAutoplayControl={frame.soundEnabled}
+                />
+              )
+            }
             onReady={() => {
               setReadyUrl(runtimeUrl)
               callbacks.current.onCommitted()

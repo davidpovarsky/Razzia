@@ -11,3 +11,7 @@ Initial baseline had five failures; its SFX fixture wrongly chose Classic answer
 Whole-file lint retains43 inherited structural/style diagnostics in three existing files. The exact unchanged source/rule comparison reports no new diagnostics and two resolved curly diagnostics. Baseline copies generated additional unresolved-import type errors; these are explicitly excluded from the structural/style comparison, preserved as raw evidence, and are not represented as production defects or successful type checks.
 
 The preceding61-file public inventory remains unchanged: ../catalog-inventory-20261204/static-public-inventory.json. Parent owns integrated release builds, deployment and final runtime hash qualification.
+
+## Preserved initial Audio observation input
+
+The original initial browser input is retained byte-for-byte at archive/initial-fixture-58866acc7aae.tsx.txt; the existing strict checksum gate continues to verify its original SHA-256. Historical browser and compiler outcomes remain attached to those bytes. The compiled initial-fixture.tsx keeps the same instrumentation body and surrounding fixture, with only its Audio constructor wrapper expressed through the typed Proxy already used by maintained fixture.tsx. The browser runner still builds fixture.tsx; its assertions and entry point are unchanged.

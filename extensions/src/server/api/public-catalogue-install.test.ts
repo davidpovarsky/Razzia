@@ -9,7 +9,8 @@ import {
   getPublicDemo,
 } from "../../core/show-library/public-demo-catalogue"
 import { CompositeStorageService } from "../storage/service"
-import type { StorageInjections } from "../storage/sidecar"
+import { createStudioNativeAuthoring } from "../storage/studio-authoring"
+import { writeSidecar, type StorageInjections } from "../storage/sidecar"
 import { installPublicCatalogueGame } from "./public-catalogue-install"
 import { createExtensionRoutes } from "./routes"
 
@@ -80,6 +81,12 @@ describe("public gallery installation", () => {
       }
 
       expect(saved.extras.defaults.showTheme?.id).toBe(metadata.themeId)
+      expect(saved.extras.defaults.showTheme?.version).toBe(
+        getPublicDemo(metadata.id)?.show.defaults?.showTheme?.version,
+      )
+      expect(saved.extras.authoring?.posterUrl).toBe(
+        getPublicDemo(metadata.id)?.show.posterUrl,
+      )
       expect(saved.quizz.questions).toHaveLength(metadata.questionCount)
       expect(installed.editorUrl).toBe(`/manager/quizz/${installed.quizzId}`)
       expect(installed.launchUrl).toBe(
@@ -108,6 +115,149 @@ describe("public gallery installation", () => {
     )
     expect(alice.quizzes.size).toBe(1)
     expect(bob.quizzes.size).toBe(1)
+  })
+
+  it("preserves a legacy School copy and installs the current approved revision instead of reopening the old design", () => {
+    vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
+    const owner = account()
+    const service = new CompositeStorageService(owner.injections)
+    const first = installPublicCatalogueGame(owner.injections, "classroom")
+    const saved = service.getCompositeQuiz(first.quizzId)
+
+    if (saved.extras?.schemaVersion !== 2) {
+      throw new Error("Missing native show")
+    }
+
+    const old = {
+      ...saved.extras,
+      defaults: {
+        ...saved.extras.defaults,
+        showTheme: { id: "school-files", version: "1.0.0", overrides: {} },
+      },
+      authoring: {
+        ...saved.extras.authoring,
+        posterUrl: "/tadazz-show/gallery/classroom-backdrop.png",
+      },
+    }
+    writeSidecar(owner.injections.getPath, first.quizzId, old)
+    const receiptPath = owner.injections.getPath(
+      "extensions/gallery-installs/classroom.json",
+    )
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        version: 1,
+        catalogueId: "classroom",
+        quizId: first.quizzId,
+      }),
+    )
+    const oldBytes = fs.readFileSync(
+      owner.injections.getPath(`extensions/quizzes/${first.quizzId}.json`),
+    )
+    const second = installPublicCatalogueGame(owner.injections, "classroom")
+    expect(second.created).toBe(true)
+    expect(second.quizzId).not.toBe(first.quizzId)
+    const current = service.getCompositeQuiz(second.quizzId)
+    expect(current.extras).toMatchObject({
+      defaults: { showTheme: { id: "school-files", version: "1.1.0" } },
+      authoring: { posterUrl: "/tadazz-show/school-files/poster.png" },
+    })
+    expect(
+      fs.readFileSync(
+        owner.injections.getPath(`extensions/quizzes/${first.quizzId}.json`),
+      ),
+    ).toEqual(oldBytes)
+    expect(
+      installPublicCatalogueGame(owner.injections, "classroom"),
+    ).toMatchObject({ quizzId: second.quizzId, created: false })
+    expect(owner.quizzes.size).toBe(2)
+  })
+
+  it("uses the same engine for native Studio API theme changes and persists cover, IDs, settings and history", () => {
+    vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
+    const owner = account()
+    const service = new CompositeStorageService(owner.injections)
+    const installed = installPublicCatalogueGame(owner.injections, "classroom")
+    const before = service.getCompositeQuiz(installed.quizzId)
+
+    if (before.extras?.schemaVersion !== 2) {
+      throw new Error("Missing native show")
+    }
+
+    const studio = createStudioNativeAuthoring(owner.injections)
+    const request = {
+      expectedRevision: before.extras.revision,
+      idempotencyKey: "theme-change-test-key-12345",
+      patch: {
+        kind: "select-theme" as const,
+        theme: { id: "royal-quiz", version: "1.1.0" },
+      },
+    }
+    const result = studio.edit(installed.quizzId, request, "test-owner")
+    expect(result.revision).toBe(before.extras.revision + 1)
+    const after = service.getCompositeQuiz(installed.quizzId)
+
+    if (after.extras?.schemaVersion !== 2) {
+      throw new Error("Missing native show")
+    }
+
+    expect(after.quizz).toEqual(before.quizz)
+    expect(after.extras.questionIds).toEqual(before.extras.questionIds)
+    expect(after.extras.timeline).toEqual(before.extras.timeline)
+    expect(after.extras.scenes).toEqual(before.extras.scenes)
+    expect(after.extras.audio).toEqual(before.extras.audio)
+    expect(after.extras.roster).toEqual(before.extras.roster)
+    expect(after.extras.defaults.showTheme).toMatchObject(request.patch.theme)
+    expect(after.extras.authoring?.posterUrl).toBe(
+      "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+    )
+    expect(after.extras.defaults.themeHistory).toContainEqual(
+      before.extras.defaults.showTheme,
+    )
+    const reopened: unknown = JSON.parse(
+      studio.get(installed.quizzId).authoredShowJson,
+    )
+    expect(reopened).toMatchObject({
+      posterUrl: after.extras.authoring?.posterUrl,
+      defaults: { showTheme: request.patch.theme },
+    })
+    expect(studio.edit(installed.quizzId, request, "test-owner")).toEqual(
+      result,
+    )
+    expect(service.getCompositeQuiz(installed.quizzId).extras?.revision).toBe(
+      result.revision,
+    )
+  })
+
+  it("treats a changed catalogue revision as a new copy without overwriting the previous game", () => {
+    vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
+    const owner = account()
+    const first = installPublicCatalogueGame(owner.injections, "great-guessoff")
+    const receiptPath = owner.injections.getPath(
+      "extensions/gallery-installs/great-guessoff.json",
+    )
+    fs.writeFileSync(
+      receiptPath,
+      JSON.stringify({
+        version: 2,
+        catalogueId: "great-guessoff",
+        quizId: first.quizzId,
+        templateRevision: "0".repeat(64),
+      }),
+    )
+    owner.quizzes.get(first.quizzId)!.subject = "Personalised original"
+    const second = installPublicCatalogueGame(
+      owner.injections,
+      "great-guessoff",
+    )
+    expect(second.created).toBe(true)
+    expect(second.quizzId).not.toBe(first.quizzId)
+    expect(owner.quizzes.get(first.quizzId)?.subject).toBe(
+      "Personalised original",
+    )
+    expect(
+      installPublicCatalogueGame(owner.injections, "great-guessoff").quizzId,
+    ).toBe(second.quizzId)
   })
 
   it("allows a deleted copy to be recreated without reusing its old native IDs", () => {

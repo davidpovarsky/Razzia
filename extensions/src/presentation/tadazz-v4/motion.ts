@@ -14,6 +14,14 @@ import {
   RESULT_PERCENTAGE_MS,
   RESULT_CORRECT_EMPHASIS_MS,
 } from "../reveal-timeline"
+import {
+  isSharedAnswerEntrance,
+  type AnswerEntrancePreset,
+} from "../../core/answer-entrances"
+import {
+  planAnswerEntrance,
+  sharedAnswerCards,
+} from "../answer-entrance-motion"
 import { correctRevealFrames } from "../original-themes/correct-reveal-motion"
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
@@ -43,6 +51,7 @@ export const V4_FRAME_SIZE = {
 
 export interface MotionConfig {
   originalFamily?: OriginalThemeId
+  answerEntrance?: AnswerEntrancePreset
   motionScale?: number
   reducedMotion?: boolean
   onCue?: (cue: TadazzV4Cue) => void
@@ -54,6 +63,8 @@ interface AnimOptions {
   delay?: number
   easing?: string
   iterations?: number
+  exactFrames?: boolean
+  fill?: FillMode
 }
 interface RollingScore {
   node: HTMLElement
@@ -88,6 +99,7 @@ function all<T extends Element = HTMLElement>(
 
 export class TadazzV4Motion {
   private active: Animation[] = []
+  private enteredAnswerCards = new Set<HTMLElement>()
   private tickerFrames: number[] = []
   private finalizers: Array<() => void> = []
   private token = 0
@@ -118,6 +130,7 @@ export class TadazzV4Motion {
       }
     }
     this.active = []
+    this.enteredAnswerCards.clear()
     this.countdownSweep = null
     this.resultSweep = null
     this.resultEffects = []
@@ -201,7 +214,7 @@ export class TadazzV4Motion {
     })
   }
   /** Seek existing result choreography without replaying a scene or result cue. */
-  syncResults(elapsedMs: number) {
+  syncResults(elapsedMs: number, resultStartTime?: number) {
     if (
       this.scene !== "survey-results" ||
       !this.resultSweep ||
@@ -212,7 +225,16 @@ export class TadazzV4Motion {
 
     for (const animation of this.resultEffects) {
       try {
-        animation.currentTime = Math.max(0, elapsedMs)
+        if (
+          typeof animation.timeline?.currentTime === "number" &&
+          typeof resultStartTime === "number" &&
+          Number.isFinite(resultStartTime)
+        ) {
+          // A running reconnect/resume uses the same fresh authority as commit.
+          animation.startTime = resultStartTime
+        } else {
+          animation.currentTime = Math.max(0, elapsedMs)
+        }
       } catch {
         /* Stale effect */
       }
@@ -358,7 +380,9 @@ export class TadazzV4Motion {
       return null
     }
 
-    const visual = originalThemeMotion(this.config.originalFamily, node, frames)
+    const visual = options.exactFrames
+      ? { frames, easing: options.easing }
+      : originalThemeMotion(this.config.originalFamily, node, frames)
     // Retained answer cards keep their readable colours after voting locks.
     // Classic result cards also settle on one baseline after the reveal accent.
     const classicCard =
@@ -369,7 +393,7 @@ export class TadazzV4Motion {
       (this.config.originalFamily === "family-mixup" &&
         node.matches(".fm-choice"))
     const keyframes =
-      readableCard && frames[0]?.opacity !== 0
+      !options.exactFrames && readableCard && frames[0]?.opacity !== 0
         ? visual.frames.map((frame, index) => ({
             ...frame,
             opacity: 1,
@@ -386,7 +410,7 @@ export class TadazzV4Motion {
             (options.delay || 0) / Math.max(0.2, this.config.motionScale ?? 1),
           ),
       easing: visual.easing || options.easing || V4_EASE,
-      fill: "both",
+      fill: options.fill ?? "both",
       iterations: options.iterations || 1,
     })
     this.active.push(a)
@@ -520,7 +544,33 @@ export class TadazzV4Motion {
       },
     )
   }
+  private sharedCardsMotion(baseDelay: number): boolean {
+    const preset = this.config.answerEntrance
+    if (!isSharedAnswerEntrance(preset)) return false
+    if (this.config.reducedMotion) return true
+    const cards = sharedAnswerCards(this.root()).filter(
+      (card) => !this.enteredAnswerCards.has(card),
+    )
+    for (const card of cards) this.enteredAnswerCards.add(card)
+    for (const track of planAnswerEntrance(
+      preset,
+      cards,
+      this.stage,
+      baseDelay,
+    )) {
+      const animation = this.animate(track.target, track.frames, {
+        duration: track.duration,
+        delay: track.delay,
+        easing: "linear",
+        exactFrames: true,
+        fill: "backwards",
+      })
+      if (animation) animation.id = "tadazz-answer-entrance"
+    }
+    return true
+  }
   private cardsMotion(baseDelay = 460) {
+    if (this.sharedCardsMotion(baseDelay)) return
     all(this.root(), ".choice-slot").forEach((slot, i) => {
       const side = i % 2 ? 1 : -1
       this.animate(
@@ -1010,15 +1060,24 @@ export class TadazzV4Motion {
       })
     }
   }
-  /** Fixed result clock, independent of theme entrance speed. The native
-   * animations remain owned by this engine for pause, seek and cancellation. */
+  // Fixed result clock, independent of theme entrance speed. The native
+  // animations remain owned by this engine for pause, seek and cancellation.
   private resultEffect(
     node: Element | null,
     frames: Keyframe[],
-    duration: number,
-    delay = 0,
-    fill: FillMode = "both",
-    elapsedMs = 0,
+    {
+      duration,
+      delay = 0,
+      fill = "both",
+      elapsedMs = 0,
+      resultStartTime,
+    }: {
+      duration: number
+      delay?: number
+      fill?: FillMode
+      elapsedMs?: number
+      resultStartTime?: number
+    },
   ): Animation | null {
     if (!node || typeof node.animate !== "function") {
       return null
@@ -1034,11 +1093,21 @@ export class TadazzV4Motion {
     this.resultEffects.push(a)
     const time = a.timeline?.currentTime
 
-    if (typeof time === "number") {
-      a.startTime = time
-    }
+    if (
+      typeof time === "number" &&
+      typeof resultStartTime === "number" &&
+      Number.isFinite(resultStartTime)
+    ) {
+      // A running live authority is sampled against fresh monotonic time.
+      // Seeking currentTime against a stale native timeline adds its lag again.
+      a.startTime = resultStartTime
+    } else if (elapsedMs > 0) {
+      // Positive snapshots retain their native seek path. A zero-seed result
+      // keeps native pending play instead of backdating to a stale sample.
+      if (typeof time === "number") {
+        a.startTime = time
+      }
 
-    if (elapsedMs > 0) {
       a.currentTime = elapsedMs
     }
 
@@ -1047,7 +1116,7 @@ export class TadazzV4Motion {
     return a
   }
 
-  private results(data: TadazzV4Data) {
+  private results(data: TadazzV4Data, resultStartTime?: number) {
     const root = this.root()
     const cards = all(root, ".choice-slot, .photo-option[data-v4-choice]")
     const percentages = percentagesFor(data, cards.length)
@@ -1106,7 +1175,7 @@ export class TadazzV4Motion {
         }
       })
     }
-    // useLayoutEffect runs before the results frame is painted: neutralize
+    // The useLayoutEffect callback runs before the results frame: neutralize
     // the final React classes and badges until the authoritative milestone.
     const conceal = () => {
       for (const [i, slot] of cards.entries()) {
@@ -1145,10 +1214,14 @@ export class TadazzV4Motion {
     const clock = this.resultEffect(
       query(root, '[data-v4="answer-cards"]') ?? root,
       [{ opacity: 1 }, { opacity: 1 }],
-      RESULT_PERCENTAGE_MS + (quiz ? RESULT_CORRECT_EMPHASIS_MS : 0),
-      0,
-      "both",
-      initialElapsedMs,
+      {
+        duration:
+          RESULT_PERCENTAGE_MS + (quiz ? RESULT_CORRECT_EMPHASIS_MS : 0),
+        delay: 0,
+        fill: "both",
+        elapsedMs: initialElapsedMs,
+        resultStartTime,
+      },
     )
     this.resultSweep = clock
 
@@ -1170,14 +1243,13 @@ export class TadazzV4Motion {
           const frames = correctRevealFrames(this.config.originalFamily).map(
             (frame) => ({ ...frame, zIndex: 40 }),
           )
-          this.resultEffect(
-            slot,
-            frames,
-            RESULT_CORRECT_EMPHASIS_MS,
-            RESULT_PERCENTAGE_MS,
-            "none",
-            initialElapsedMs,
-          )
+          this.resultEffect(slot, frames, {
+            duration: RESULT_CORRECT_EMPHASIS_MS,
+            delay: RESULT_PERCENTAGE_MS,
+            fill: "none",
+            elapsedMs: initialElapsedMs,
+            resultStartTime,
+          })
         } else if (this.config.originalFamily === "family-mixup") {
           this.resultEffect(
             slot,
@@ -1187,10 +1259,13 @@ export class TadazzV4Motion {
               { opacity: 0.68, offset: 0.76 },
               { opacity: 1 },
             ],
-            RESULT_CORRECT_EMPHASIS_MS,
-            RESULT_PERCENTAGE_MS,
-            "none",
-            initialElapsedMs,
+            {
+              duration: RESULT_CORRECT_EMPHASIS_MS,
+              delay: RESULT_PERCENTAGE_MS,
+              fill: "none",
+              elapsedMs: initialElapsedMs,
+              resultStartTime,
+            },
           )
         }
       }
@@ -1352,25 +1427,27 @@ export class TadazzV4Motion {
     }
 
     const root = this.root()
-    all(root, ".photo-option").forEach((option, i) => {
-      this.animate(
-        option,
-        [
+    if (!this.sharedCardsMotion(data.questionAlreadyOnStage ? 0 : 740)) {
+      all(root, ".photo-option").forEach((option, i) => {
+        this.animate(
+          option,
+          [
+            {
+              opacity: 0,
+              transform: "translate3d(75px,35px,0)",
+            },
+            {
+              opacity: 1,
+              transform: "none",
+            },
+          ],
           {
-            opacity: 0,
-            transform: "translate3d(75px,35px,0)",
+            duration: 850,
+            delay: data.questionAlreadyOnStage ? i * 90 : 740 + i * 90,
           },
-          {
-            opacity: 1,
-            transform: "none",
-          },
-        ],
-        {
-          duration: 850,
-          delay: data.questionAlreadyOnStage ? i * 90 : 740 + i * 90,
-        },
-      )
-    })
+        )
+      })
+    }
 
     if (data.questionAlreadyOnStage) {
       return
@@ -1874,7 +1951,11 @@ export class TadazzV4Motion {
       },
     )
   }
-  play(scene: TadazzV4Scene, data: TadazzV4Data = {}): Promise<boolean> {
+  play(
+    scene: TadazzV4Scene,
+    data: TadazzV4Data = {},
+    resultStartTime?: number,
+  ): Promise<boolean> {
     this.stop()
     this.scene = scene
     this.cue(`scene:${scene}`)
@@ -2028,7 +2109,7 @@ export class TadazzV4Motion {
         break
 
       case "survey-results":
-        this.results(data)
+        this.results(data, resultStartTime)
 
         break
 

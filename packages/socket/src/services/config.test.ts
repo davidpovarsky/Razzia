@@ -1,6 +1,8 @@
 import { EXAMPLE_QUIZZ_IMAGE, QUIZZ_MODES } from "@razzia/common/constants"
 import type { GameResult } from "@razzia/common/types/game"
 import { CompositeStorageService } from "@razzia/extensions/server"
+import { computeCanonicalBaseDigest } from "@razzia/extensions/core"
+import { getPublicDemo } from "../../../../extensions/src/core/show-library/public-demo-catalogue"
 import { readAccountPreviewSource } from "../../../../extensions/src/server/api/account-preview-source"
 import { createHash } from "node:crypto"
 import {
@@ -219,6 +221,51 @@ describe("quizz storage", () => {
       "quizz 2",
       "Quizz 10",
     ])
+  })
+
+  it("derives the exact pinned cover of an imported game without a saved cover, retaining explicit personal covers", () => {
+    const service = new CompositeStorageService({
+      getPath,
+      getQuizzById,
+      saveQuizz,
+      updateQuizz,
+      deleteQuizz,
+    })
+    const demo = getPublicDemo("classroom")
+
+    if (!demo) {
+      throw new Error("Missing catalogue")
+    }
+
+    const show = structuredClone(demo.show)
+    delete show.posterUrl
+    const first = service.importEnhancedBundle(show)
+    expect(getQuizzMeta().find((q) => q.id === first.quizId)?.posterUrl).toBe(
+      "/tadazz-show/school-files/poster.png",
+    )
+    const saved = service.getCompositeQuiz(first.quizId)
+
+    if (saved.extras?.schemaVersion !== 2) {
+      throw new Error("Missing native show")
+    }
+
+    const { id: _storageId, ...quizz } = saved.quizz
+    service.saveCompositeQuiz({
+      quizId: first.quizId,
+      expectedRevision: saved.extras.revision,
+      quizz,
+      extras: {
+        ...saved.extras,
+        baseDigest: computeCanonicalBaseDigest(quizz),
+        authoring: {
+          ...saved.extras.authoring,
+          posterUrl: "/media/owner-cover.webp",
+        },
+      },
+    })
+    expect(getQuizzMeta().find((q) => q.id === first.quizId)?.posterUrl).toBe(
+      "/media/owner-cover.webp",
+    )
   })
 
   it("includes the saved quiz timestamp and carries a result's quiz identity", () => {

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { Hono } from "hono"
-
 const recorded = vi.hoisted(() =>
   vi.fn((event: { eventId: string }) => ({
     accepted: true,
@@ -13,7 +12,9 @@ vi.mock("../services/activity-runtime", () => ({
   activityEnabled: () => process.env.TADAZZ_ACTIVITY_ENABLED === "true",
   recordActivity: recorded,
 }))
-vi.mock("./middleware", () => ({ readClaims: async () => undefined }))
+vi.mock("./middleware", () => ({
+  readClaims: () => Promise.try(() => undefined),
+}))
 vi.mock("../services/activity-instrumentation", () => ({
   activityContextForClaims: () => ({
     actorClass: "unknown",
@@ -24,7 +25,6 @@ vi.mock("../services/activity-instrumentation", () => ({
 }))
 import { activityBrowser } from "./activity-browser"
 import { activityPseudonym } from "../services/activity-privacy"
-
 const app = new Hono().route("/api/activity/collect", activityBrowser)
 const makeBatch = () => ({
   schemaVersion: 1,
@@ -48,7 +48,6 @@ const post = (body: unknown, extra: Record<string, string> = {}) =>
     },
     body: JSON.stringify(body),
   })
-
 describe("optional first-party activity collection", () => {
   beforeEach(() => {
     vi.stubEnv("TADAZZ_ACTIVITY_ENABLED", "true")
@@ -83,7 +82,7 @@ describe("optional first-party activity collection", () => {
     expect(cookie).toContain("HttpOnly")
     expect(cookie).toContain("Path=/")
     const value = decodeURIComponent(cookie.split(";")[0].split("=")[1])
-    const raw = value.split(".")[0]
+    const [raw] = value.split(".")
     const event = recorded.mock.calls[0][0] as unknown as Record<
       string,
       unknown
@@ -118,7 +117,9 @@ describe("optional first-party activity collection", () => {
         events: [{ ...makeBatch().events[0], countryCode: "GB" }],
       },
     ]
-    for (const body of cases) expect((await post(body)).status).toBe(400)
+    for (const body of cases) {
+      expect((await post(body)).status).toBe(400)
+    }
     expect(recorded).not.toHaveBeenCalled()
   })
   it("denies cross-origin collection and arbitrary URL metadata", async () => {
@@ -134,10 +135,10 @@ describe("optional first-party activity collection", () => {
     expect(recorded).not.toHaveBeenCalled()
   })
   it("has bounded input and never replays events preceding consent", async () => {
-    expect((await post({ padding: "x".repeat(40_000) })).status).toBe(413)
+    expect((await post({ padding: "x".repeat(40000) })).status).toBe(413)
     const body = makeBatch()
     body.events[0].occurredAt = new Date(
-      Date.now() - 2 * 86_400_000,
+      Date.now() - 2 * 86400000,
     ).toISOString()
     expect((await post(body)).status).toBe(400)
     expect(recorded).not.toHaveBeenCalled()

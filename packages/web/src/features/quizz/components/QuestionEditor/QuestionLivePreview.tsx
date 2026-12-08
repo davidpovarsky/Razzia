@@ -448,7 +448,18 @@ export function QuestionLivePreview({
                 mediaRevealed={revealed}
                 onQuestionCommitted={onQuestionCommitted}
               >
-                <NativeGameSurface theme={theme}>
+                <NativeGameSurface
+                  theme={theme}
+                  answerEntrancePlayback={
+                    phase === "answers"
+                      ? {
+                          epoch: key,
+                          paused: animatedQuestion !== question,
+                          elapsedMs: playback.elapsedMs,
+                        }
+                      : undefined
+                  }
+                >
                   <NativeQuestionHeading
                     question={title}
                     stageAnimations={animations}

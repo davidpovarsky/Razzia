@@ -1,3 +1,10 @@
+import type { Socket as ClientSocket } from "socket.io-client"
+import type {
+  AnswerSubmissionAck,
+  ClientToServerEvents,
+  ExtensionCommandAck,
+  ServerToClientEvents,
+} from "@razzia/common/types/game/socket"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import path from "node:path"
@@ -5,15 +12,139 @@ import { createHash, randomUUID } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import { chromium, expect as baseExpect } from "@playwright/test"
 import { EVENTS } from "@razzia/common/constants"
-import { STATUS } from "@razzia/common/types/game/status"
+import { STATUS, type StatusDataMap } from "@razzia/common/types/game/status"
 import {
   computeCanonicalBaseDigest,
   createDefaultQuizExtrasV2,
   lobbyPresentationSchema,
+  type ExtensionCommand,
+  type ExtensionStateEnvelope,
 } from "../../../extensions/src/core"
 import { createGame } from "../../../packages/e2e/utils/manager"
 import { joinGame } from "../../../packages/e2e/utils/player"
 import { t } from "../../../packages/e2e/utils/i18n"
+
+type ObservedEvent =
+  | typeof EVENTS.EXTENSIONS.STATE
+  | typeof EVENTS.GAME.STATUS
+  | typeof EVENTS.GAME.UPDATE_QUESTION
+  | typeof EVENTS.MANAGER.STATUS_UPDATE
+  | typeof EVENTS.GAME.PLAYER_ANSWER
+  | typeof EVENTS.MANAGER.SUCCESS_RECONNECT
+  | typeof EVENTS.PLAYER.SUCCESS_RECONNECT
+
+// The wire observer records only the existing whitelist. Extension envelopes
+// use the native schema type rather than the legacy socket map's open payload.
+type ObservedData<Event extends ObservedEvent> =
+  Event extends typeof EVENTS.EXTENSIONS.STATE
+    ? FixtureEnvelope
+    : Parameters<ServerToClientEvents[Event]>[0]
+type Observation = {
+  [Event in ObservedEvent]: {
+    event: Event
+    data: ObservedData<Event>
+    at: number
+  }
+}[ObservedEvent]
+type ObservedPacket = {
+  [Event in ObservedEvent]: [event: Event, data: ObservedData<Event>]
+}[ObservedEvent]
+interface ResultObservation {
+  event: typeof EVENTS.GAME.STATUS
+  data: {
+    name: typeof STATUS.SHOW_RESULT
+    data: StatusDataMap[typeof STATUS.SHOW_RESULT]
+  }
+  at: number
+}
+// Polling must retain the original missing-data guards while a snapshot arrives.
+interface PendingObservation<Event extends ObservedEvent> {
+  data?: Partial<ObservedData<Event>>
+}
+type NativeSocket = ClientSocket<ServerToClientEvents, ClientToServerEvents>
+type AnswerPayload = Parameters<
+  ClientToServerEvents[typeof EVENTS.PLAYER.SELECTED_ANSWER]
+>[0]
+
+// The existing fixture intercepts Socket.IO 4.8.4's mutable emission boundary.
+// Payloads crossing this deliberately generic boundary are narrowed per event.
+interface InspectableSocket {
+  connected: NativeSocket["connected"]
+  connect(): InspectableSocket
+  disconnect(): InspectableSocket
+  emit: (
+    this: InspectableSocket,
+    event: string,
+    ...args: unknown[]
+  ) => InspectableSocket
+  sendBuffer: Array<
+    Omit<NativeSocket["sendBuffer"][number], "data"> & { data?: unknown[] }
+  >
+  flags: {
+    compress?: boolean
+    volatile?: boolean
+    timeout?: number
+    fromQueue?: boolean
+  }
+}
+
+type FixtureEnvelope = ExtensionStateEnvelope
+interface CommandObservation {
+  command: ExtensionCommand | AnswerPayload
+  at: number
+  ackId?: string
+  ack?: ExtensionCommandAck | AnswerSubmissionAck
+  ackAt?: number
+}
+type VoteAckArgs =
+  | [result: AnswerSubmissionAck]
+  | [error: Error | null, result?: AnswerSubmissionAck]
+type VoteAckCallback = (...received: VoteAckArgs) => void
+type CapturedAnswerResult =
+  | AnswerSubmissionAck
+  | (Error & { accepted?: never; reason?: never })
+  | null
+  | undefined
+interface VoteCapture {
+  payload: AnswerPayload
+  userAck?: VoteAckCallback
+  result: CapturedAnswerResult
+  ackArgs?: VoteAckArgs
+}
+interface HeldVote extends VoteCapture {
+  event: string
+  transportFlags: InspectableSocket["flags"]
+}
+interface SubmissionSound {
+  name: string
+  identity?: string
+}
+interface VoteFault {
+  mode: "normal" | "hold-packet" | "hold-ack"
+  packets: HeldVote[]
+  acknowledgements: Array<VoteCapture | undefined>
+  sfx: SubmissionSound[]
+  voteEvent: string
+  releasePacket(index: number): void
+  releaseAck(index: number): void
+}
+interface VoteDetails {
+  __socket: InspectableSocket
+  __qaVoteFault: VoteFault
+}
+
+// This browser-realm boundary includes fixture-owned fields beyond the unrelated
+// tds-browser Window socket observer. The transport and wire payloads remain typed.
+type VoteWindow = Window & VoteDetails
+
+function requireObserved<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  assert(value !== null && value !== undefined, message)
+
+  return value
+}
 
 const baseURL = "http://127.0.0.1:33751"
 // The unaccelerated native start sequence exceeds Playwright's default 5 s matcher budget.
@@ -75,17 +206,12 @@ for (const page of [host, player, display]) {
 }
 const errors: string[] = []
 const checks: Array<{ name: string; passed: boolean; detail?: unknown }> = []
-const observations: Record<
-  string,
-  Array<{ event: string; data: any; at: number }>
-> = { host: [], player: [], display: [] }
-const commands: Array<{
-  command: any
-  at: number
-  ackId?: string
-  ack?: any
-  ackAt?: number
-}> = []
+const observations: Record<string, Observation[]> = {
+  host: [],
+  player: [],
+  display: [],
+}
+const commands: CommandObservation[] = []
 const connectionCounts = { host: 0, player: 0, display: 0 }
 for (const [role, page] of [
   ["host", host],
@@ -101,7 +227,10 @@ for (const [role, page] of [
       connections.set(sid, new Map())
     }
 
-    return connections.get(sid)!
+    return requireObserved(
+      connections.get(sid),
+      "Expected registered polling connection",
+    )
   }
   const receive = (
     text: string,
@@ -117,7 +246,9 @@ for (const [role, page] of [
       const row = pending.get(text.slice(2, start))
 
       if (row) {
-        row.ack = JSON.parse(text.slice(start))[0]
+        ;[row.ack] = JSON.parse(text.slice(start)) as [
+          ExtensionCommandAck | AnswerSubmissionAck,
+        ]
         row.ackAt = Date.now()
       }
 
@@ -128,7 +259,7 @@ for (const [role, page] of [
       return
     }
 
-    const [event, data] = JSON.parse(text.slice(start))
+    const [event, data] = JSON.parse(text.slice(start)) as ObservedPacket
 
     if (
       [
@@ -141,7 +272,7 @@ for (const [role, page] of [
         EVENTS.PLAYER.SUCCESS_RECONNECT,
       ].includes(event)
     ) {
-      observations[role].push({ event, data, at: Date.now() })
+      observations[role].push({ event, data, at: Date.now() } as Observation)
     }
   }
   const send = (
@@ -158,7 +289,10 @@ for (const [role, page] of [
       return
     }
 
-    const [event, data] = JSON.parse(text.slice(start))
+    const [event, data] = JSON.parse(text.slice(start)) as [
+      string,
+      ExtensionCommand | AnswerPayload,
+    ]
 
     if (!(
       (role === "host" && event === EVENTS.EXTENSIONS.COMMAND) ||
@@ -210,7 +344,8 @@ for (const [role, page] of [
           receive(packet, pendingFor(response.url()))
         }
       })
-      .catch(() => undefined) // An intentionally disconnected long poll may not have a response body.
+      // An intentionally disconnected long poll may not have a response body.
+      .catch(() => undefined)
   })
   page.on("websocket", (socket) => {
     if (new URL(socket.url()).pathname.replace(/\/$/u, "") !== "/ws") {
@@ -227,8 +362,9 @@ for (const [role, page] of [
     })
   })
 }
-const latest = (role: string, event: string) =>
-  observations[role].filter((row) => row.event === event).at(-1)
+const latest = <Event extends ObservedEvent>(role: string, event: Event) =>
+  observations[role].filter((row) => row.event === event).at(-1) as
+    Extract<Observation, { event: Event }> | undefined
 const state = () => latest("host", EVENTS.EXTENSIONS.STATE)?.data
 const playerResult = () =>
   observations.player
@@ -237,17 +373,17 @@ const playerResult = () =>
         row.event === EVENTS.GAME.STATUS &&
         row.data.name === STATUS.SHOW_RESULT,
     )
-    .at(-1)
+    .at(-1) as ResultObservation | undefined
 const pass = (name: string, detail?: unknown) => {
   checks.push({ name, passed: true, detail })
   console.log("PASS", name)
 }
-const double = async (key: string) => {
+const _double = async (key: string) => {
   await host.keyboard.press(key)
   await host.keyboard.press(key)
 }
 const shell = host.getByTestId("tadazz-show")
-const focusStage = async () => {
+const _focusStage = async () => {
   await shell.evaluate((node: HTMLElement) => {
     node.tabIndex = -1
     node.focus()
@@ -260,7 +396,7 @@ const next = async () => {
 }
 let failure: string | null = null
 let gameId = ""
-const earlierInputTrace: unknown[] = []
+const _earlierInputTrace: unknown[] = []
 
 try {
   const ids = [randomUUID(), randomUUID()]
@@ -301,14 +437,17 @@ try {
     data: { password: "e2e-password" },
   })
   assert.equal(auth.status(), 200)
-  const { token } = await auth.json()
+  const { token } = (await auth.json()) as { token: string }
   const save = await host.request.post("/api/extensions/quizzes", {
     headers: { Authorization: `Bearer ${token}` },
     data: { quizz, extras },
   })
   assert.equal(save.ok(), true, await save.text())
   const pin = await createGame(host, title)
-  gameId = /manager\/([^/?#]+)/u.exec(host.url())![1]
+  ;[, gameId] = requireObserved(
+    /manager\/([^/?#]+)/u.exec(host.url()),
+    "Expected created manager room URL",
+  )
   await host.getByRole("button", { name: "Game settings", exact: true }).click()
   const settings = host.getByRole("dialog")
   const completion = settings.getByTestId("settings-end-on-all-answered")
@@ -341,37 +480,43 @@ try {
   })
   await expect(firstButton).toBeEnabled()
   await player.evaluate((voteEvent) => {
-    const win = window as any,
-      socket = win.__socket
+    const win = window as unknown as VoteWindow,
+      socket = win.__socket as InspectableSocket | undefined
 
     if (!socket?.connected) {
       throw new Error("Native player Socket.IO transport is not connected")
     }
 
     const original = socket.emit
-    const fault: any = {
+    const fault: Omit<VoteFault, "releasePacket" | "releaseAck"> &
+      Partial<Pick<VoteFault, "releasePacket" | "releaseAck">> = {
       mode: "normal",
       packets: [],
       acknowledgements: [],
       sfx: [],
       voteEvent,
     }
-    socket.emit = function (event: string, ...args: any[]) {
+    socket.emit = function interceptVoteEmit(
+      event: string,
+      ...args: unknown[]
+    ) {
       if (event !== voteEvent || fault.mode === "normal") {
         return original.apply(socket, [event, ...args])
       }
 
-      const mode = fault.mode
+      const { mode } = fault
       fault.mode = "normal"
       const userAck =
-        typeof args.at(-1) === "function" ? args.at(-1) : undefined
+        typeof args.at(-1) === "function"
+          ? (args.at(-1) as VoteAckCallback)
+          : undefined
       const transportFlags = { ...socket.flags }
       socket.flags = {}
 
       if (mode === "hold-packet") {
         fault.packets.push({
           event,
-          payload: args[0],
+          payload: args[0] as AnswerPayload,
           userAck,
           transportFlags,
           result: undefined,
@@ -380,14 +525,23 @@ try {
         return socket
       }
 
-      const entry: any = { payload: args[0], userAck, result: undefined }
+      const entry: VoteCapture = {
+        payload: args[0] as AnswerPayload,
+        userAck,
+        result: undefined,
+      }
       fault.acknowledgements.push(entry)
       socket.flags = transportFlags
 
-      return original.call(socket, event, args[0], (...received: any[]) => {
-        entry.ackArgs = received
-        entry.result = received.length > 1 ? received[1] : received[0]
-      })
+      return original.call(
+        socket,
+        event,
+        args[0],
+        (...received: VoteAckArgs) => {
+          entry.ackArgs = received
+          entry.result = received.length > 1 ? received[1] : received[0]
+        },
+      )
     }
     fault.releasePacket = (index: number) => {
       const entry = fault.packets[index]
@@ -396,7 +550,7 @@ try {
         socket,
         entry.event,
         entry.payload,
-        (...received: any[]) => {
+        (...received: VoteAckArgs) => {
           entry.result = received.length > 1 ? received[1] : received[0]
           entry.userAck?.(...received)
         },
@@ -409,16 +563,20 @@ try {
         throw new Error("No authoritative ACK captured")
       }
 
+      if (!entry.ackArgs) {
+        throw new Error("No authoritative ACK arguments captured")
+      }
+
       entry.userAck?.(...entry.ackArgs)
     }
     window.addEventListener("tadazz:sfx", (event: Event) => {
-      const detail = (event as CustomEvent).detail
+      const { detail } = event as CustomEvent<SubmissionSound | undefined>
 
       if (detail?.name === "answer-submitted") {
         fault.sfx.push({ name: detail.name, identity: detail.identity })
       }
     })
-    win.__qaVoteFault = fault
+    win.__qaVoteFault = fault as VoteFault
   }, EVENTS.PLAYER.SELECTED_ANSWER)
   pass(
     "native authenticated manager, browser player and independent display reach real voting",
@@ -435,7 +593,10 @@ try {
     await expect.poll(() => state()?.phase).toBe("responses")
   }
   const reopen = async () => {
-    const oldEpoch = state().epoch
+    const oldEpoch = requireObserved(
+      state(),
+      "Expected authoritative room state",
+    ).epoch
     await host.getByTestId("host-previous-screen-btn").click()
     const confirm = host.getByTestId("confirm-reopen-question-btn")
     await expect(confirm).toBeVisible()
@@ -443,18 +604,28 @@ try {
     await expect.poll(() => state()?.epoch).toBeGreaterThan(oldEpoch)
     await expect(secondButton).toBeEnabled()
 
-    return { oldEpoch, newEpoch: state().epoch }
+    return {
+      oldEpoch,
+      newEpoch: requireObserved(state(), "Expected authoritative room state")
+        .epoch,
+    }
   }
 
   // Hold the genuine first question's payload, then deliver it over the same actual socket in Q2.
-  const oldQuestion = { epoch: state().epoch, questionId: state().questionId }
+  const oldQuestion = {
+    epoch: requireObserved(state(), "Expected authoritative room state").epoch,
+    questionId: requireObserved(state(), "Expected authoritative room state")
+      .questionId,
+  }
   await player.evaluate(() => {
-    ;(window as any).__qaVoteFault.mode = "hold-packet"
+    ;(window as unknown as VoteWindow).__qaVoteFault.mode = "hold-packet"
   })
   await firstButton.click()
   await expect
     .poll(() =>
-      player.evaluate(() => (window as any).__qaVoteFault.packets.length),
+      player.evaluate(
+        () => (window as unknown as VoteWindow).__qaVoteFault.packets.length,
+      ),
     )
     .toBe(1)
   await end()
@@ -462,25 +633,39 @@ try {
   await expect(secondButton).toBeEnabled()
   await expect.poll(() => state()?.questionId).toBe(ids[1])
   await expect.poll(() => state()?.phase).toBe("question")
-  const newQuestion = { epoch: state().epoch, questionId: state().questionId }
+  const newQuestion = {
+    epoch: requireObserved(state(), "Expected authoritative room state").epoch,
+    questionId: requireObserved(state(), "Expected authoritative room state")
+      .questionId,
+  }
   assert.notEqual(newQuestion.questionId, oldQuestion.questionId)
-  await player.evaluate(() => (window as any).__qaVoteFault.releasePacket(0))
+  await player.evaluate(() =>
+    (window as unknown as VoteWindow).__qaVoteFault.releasePacket(0),
+  )
   await expect
     .poll(() =>
       player.evaluate(
-        () => (window as any).__qaVoteFault.packets[0].result !== undefined,
+        () =>
+          (window as unknown as VoteWindow).__qaVoteFault.packets[0].result !==
+          undefined,
       ),
     )
     .toBe(true)
   const delayedPacket = await player.evaluate(() => {
-    const row = (window as any).__qaVoteFault.packets[0]
+    const [row] = (window as unknown as VoteWindow).__qaVoteFault.packets
+
+    if (!row.result) {
+      throw new Error("Expected delayed packet response")
+    }
 
     return { payload: row.payload, result: row.result }
   })
   check(
     "a genuine delayed Q1 payload cannot be accepted as a Q2 answer",
     delayedPacket.result.accepted === false &&
-      ["stale_epoch", "stale_question"].includes(delayedPacket.result.reason),
+      (["stale_epoch", "stale_question"] as Array<string | undefined>).includes(
+        delayedPacket.result.reason,
+      ),
     { oldQuestion, newQuestion, ...delayedPacket },
   )
   await player.screenshot({
@@ -490,7 +675,9 @@ try {
   await reopen()
 
   // Exercise the real Socket.IO disconnected send buffer through an ordinary answer click.
-  await player.evaluate(() => (window as any).__socket.disconnect())
+  await player.evaluate(() =>
+    (window as unknown as VoteWindow).__socket.disconnect(),
+  )
   const offlineEnabled = await secondButton.isEnabled()
 
   if (offlineEnabled) {
@@ -499,8 +686,8 @@ try {
 
   const bufferedVotes = await player.evaluate(
     (event) =>
-      (window as any).__socket.sendBuffer.filter(
-        (packet: any) => packet.data?.[0] === event,
+      (window as unknown as VoteWindow).__socket.sendBuffer.filter(
+        (packet) => packet.data?.[0] === event,
       ).length,
     EVENTS.PLAYER.SELECTED_ANSWER,
   )
@@ -513,45 +700,60 @@ try {
     path: path.join(out, "offline-answer-control.png"),
   })
   const reconnectCount = connectionCounts.player
-  await player.evaluate(() => (window as any).__socket.connect())
+  await player.evaluate(() =>
+    (window as unknown as VoteWindow).__socket.connect(),
+  )
   await expect
     .poll(() => connectionCounts.player)
     .toBeGreaterThan(reconnectCount)
   await expect
-    .poll(() => latest("player", EVENTS.PLAYER.SUCCESS_RECONNECT)?.data?.gameId)
+    .poll(
+      () =>
+        (
+          latest("player", EVENTS.PLAYER.SUCCESS_RECONNECT) as
+            | PendingObservation<typeof EVENTS.PLAYER.SUCCESS_RECONNECT>
+            | undefined
+        )?.data?.gameId,
+    )
     .toBe(gameId)
   await end()
   await reopen()
 
   // Let the engine accept a vote, hold only its actual ACK, then reopen under a new epoch.
-  const ackEpoch = state().epoch
+  const ackEpoch = requireObserved(
+    state(),
+    "Expected authoritative room state",
+  ).epoch
   await player.evaluate(() => {
-    ;(window as any).__qaVoteFault.mode = "hold-ack"
+    ;(window as unknown as VoteWindow).__qaVoteFault.mode = "hold-ack"
   })
   await secondButton.click()
   await expect
     .poll(() =>
       player.evaluate(
         () =>
-          (window as any).__qaVoteFault.acknowledgements[0]?.result?.accepted,
+          (window as unknown as VoteWindow).__qaVoteFault.acknowledgements[0]
+            ?.result?.accepted,
       ),
     )
     .toBe(true)
   await end()
   const reopened = await reopen()
   const sfxBefore = await player.evaluate(
-    () => (window as any).__qaVoteFault.sfx.length,
+    () => (window as unknown as VoteWindow).__qaVoteFault.sfx.length,
   )
-  await player.evaluate(() => (window as any).__qaVoteFault.releaseAck(0))
+  await player.evaluate(() =>
+    (window as unknown as VoteWindow).__qaVoteFault.releaseAck(0),
+  )
   await player.evaluate(
     () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
+      new Promise<number>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      }),
   )
   const enabledAfterOldAck = await secondButton.isEnabled()
   const sfxAfter = await player.evaluate(
-    () => (window as any).__qaVoteFault.sfx.length,
+    () => (window as unknown as VoteWindow).__qaVoteFault.sfx.length,
   )
   check(
     "a delayed successful ACK cannot lock or select an answer in a reopened question",
@@ -576,10 +778,10 @@ try {
   if (!baseline) {
     // The real control must recover from a missing ACK; no automatic resend is permitted.
     const heldIndex = await player.evaluate(
-      () => (window as any).__qaVoteFault.packets.length,
+      () => (window as unknown as VoteWindow).__qaVoteFault.packets.length,
     )
     await player.evaluate(() => {
-      ;(window as any).__qaVoteFault.mode = "hold-packet"
+      ;(window as unknown as VoteWindow).__qaVoteFault.mode = "hold-packet"
     })
     const began = Date.now()
     await secondButton.click()
@@ -587,7 +789,7 @@ try {
     await expect(secondButton).toBeEnabled()
     const elapsedMs = Date.now() - began
     const packetsAfterTimeout = await player.evaluate(
-      () => (window as any).__qaVoteFault.packets.length,
+      () => (window as unknown as VoteWindow).__qaVoteFault.packets.length,
     )
     check(
       "a missing ACK releases the real input after its bound without replaying the answer",
@@ -599,22 +801,30 @@ try {
     await end()
     await reopen()
     await player.evaluate(
-      (index) => (window as any).__qaVoteFault.releasePacket(index),
+      (index) =>
+        (window as unknown as VoteWindow).__qaVoteFault.releasePacket(index),
       heldIndex,
     )
     await expect
       .poll(() =>
         player.evaluate(
           (index) =>
-            (window as any).__qaVoteFault.packets[index].result !== undefined,
+            (window as unknown as VoteWindow).__qaVoteFault.packets[index]
+              .result !== undefined,
           heldIndex,
         ),
       )
       .toBe(true)
-    const lateTimedOut = await player.evaluate(
-      (index) => (window as any).__qaVoteFault.packets[index].result,
-      heldIndex,
-    )
+    const lateTimedOut = await player.evaluate((index) => {
+      const { result } = (window as unknown as VoteWindow).__qaVoteFault
+        .packets[index]
+
+      if (!result) {
+        throw new Error("Expected expired attempt response")
+      }
+
+      return result
+    }, heldIndex)
     check(
       "an expired attempt cannot become a new vote after reopening the same question",
       lateTimedOut.accepted === false && lateTimedOut.reason === "stale_epoch",
@@ -623,7 +833,9 @@ try {
   }
 
   const currentSfxBefore = await player.evaluate(
-    () => (window as any).__qaVoteFault?.sfx.length ?? 0,
+    () =>
+      (window as unknown as Window & Partial<VoteDetails>).__qaVoteFault?.sfx
+        .length ?? 0,
   )
   await secondButton.click()
   await expect
@@ -633,7 +845,9 @@ try {
   if (!baseline) {
     await expect
       .poll(() =>
-        player.evaluate(() => (window as any).__qaVoteFault.sfx.length),
+        player.evaluate(
+          () => (window as unknown as VoteWindow).__qaVoteFault.sfx.length,
+        ),
       )
       .toBe(currentSfxBefore + 1)
     check(
@@ -658,8 +872,24 @@ try {
         ).length,
     )
     .toBe(priorResults + 1)
-  await expect.poll(() => playerResult()?.data?.data?.points > 0).toBe(true)
-  const result = playerResult()!.data.data
+  await expect
+    .poll(
+      () =>
+        ((
+          playerResult() as
+            | {
+                data?: {
+                  data?: Partial<StatusDataMap[typeof STATUS.SHOW_RESULT]>
+                }
+              }
+            | undefined
+        )?.data?.data?.points ?? 0) > 0,
+    )
+    .toBe(true)
+  const result = requireObserved(
+    playerResult(),
+    "Expected observed player result",
+  ).data.data
   check(
     "a deliberate current-epoch answer still earns one score after the fault scenarios",
     result.myPoints === result.points && result.points > 0,

@@ -48,7 +48,7 @@ for (const name of Object.keys(manifest.files).sort()) {
   finally { fs.closeSync(fd); }
   files[name] = {sha256: hash.digest('hex'), bytes: info.size};
 }
-console.log(JSON.stringify({format:'tadazz-worker-base-source-inventory-v1',files}));
+console.log(JSON.stringify({format:'tadazz-worker-base-source-inventory-v1',files,platform:process.platform,architecture:process.arch,nodeVersion:process.version,nodeAbi:process.versions.modules}));
 """
 
 
@@ -120,6 +120,76 @@ def inspect(kind, identity):
     return json.loads(subprocess.check_output(["docker", kind, "inspect", identity], timeout=25))[0]
 
 
+EVIDENCE_ROOT = Path("/home/ubuntu/tadazz-phase2-20261116/evidence")
+
+
+def need(value, code):
+    assert value, code
+
+
+def qualified_evidence_root(args, identities, source_files):
+    """Bind the selected QA route to complete receipt provenance, never a path hint."""
+    container = getattr(args, "qa_container", None)
+    root = getattr(args, "qa_evidence_root", None)
+    need((container is None) == (root is None), "QA_ROUTE_PAIR_REQUIRED")
+    explicit = container is not None
+    if explicit:
+        need(isinstance(container, str) and
+             re.fullmatch(r"tadazz-qa-source-[a-z0-9][a-z0-9-]{0,95}", container),
+             "QA_CONTAINER_NAMESPACE")
+        need(root == "/home/ubuntu/" + container + "/evidence", "QA_EVIDENCE_ROOT_MISMATCH")
+    else:
+        container, root = "tadazz-phase2-20261116", str(EVIDENCE_ROOT)
+    need(bool(identities), "QA_PROVENANCE_REQUIRED")
+    if all(identity is None for identity in identities):
+        need(not explicit, "EXPLICIT_QA_REQUIRES_PROVENANCE")
+        return Path(root), None
+    identity = identities[0]
+    need(isinstance(identity, dict) and all(value == identity for value in identities),
+         "QA_RECEIPT_PROVENANCE_DIFFERS")
+    need(identity.get("qaContainer") == container and identity.get("evidenceRoot") == root,
+         "QA_RECEIPT_ROUTE_MISMATCH")
+    need(identity.get("format") == "tadazz-sdk-cache-v1" and
+         identity.get("environmentKind") == "fresh-frozen-lock" and
+         re.fullmatch(r"sha256:[a-f0-9]{64}", str(identity.get("qaImage", ""))) and
+         all(re.fullmatch(r"[a-f0-9]{64}", str(identity.get(key, ""))) for key in
+             ("manifestSha256", "treeSha256")) and
+         re.fullmatch(r"/home/ubuntu/tadazz-qa-sdk-[a-z0-9][a-z0-9-]{0,95}/cache",
+                      str(identity.get("cachePath", ""))), "QA_CACHE_IDENTITY_INVALID")
+    inputs = identity.get("inputHashes")
+    need(isinstance(inputs, dict) and set(inputs) == {
+             "extensions/src/mcp-app/package.json", "extensions/src/mcp-app/pnpm-lock.yaml"} and
+         all(re.fullmatch(r"[a-f0-9]{64}", str(pin)) and source_files.get(name) == pin
+             for name, pin in inputs.items()), "QA_CACHE_SOURCE_LOCK_MISMATCH")
+    need(identity.get("sdkVersions") == {"server": "2.4.0", "client": "2.4.0", "core": "2.4.0"} and
+         re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", str(identity.get("nodeVersion", ""))),
+         "QA_CACHE_TOOLCHAIN_MISMATCH")
+    return Path(root), identity
+
+
+def qualified_worker_base(args, sdk_identity, build):
+    base_image = args.base_image or BASE_IMAGE
+    assert re.fullmatch(r"sha256:[a-f0-9]{64}", base_image), "WORKER_BASE_IMAGE_PIN_REQUIRED"
+    if sdk_identity is not None:
+        assert args.base_image is not None and base_image == sdk_identity["qaImage"], "WORKER_BASE_QA_IMAGE_MISMATCH"
+        assert build.get("runnerImage") == base_image and build.get("sdkCacheHashesVerifiedBeforeAfter") is True, "NATIVE_BUILD_TOOLCHAIN_MISMATCH"
+    else:
+        assert base_image == BASE_IMAGE, "LEGACY_WORKER_BASE_CHANGED"
+    return base_image
+
+
+def verify_worker_base_platform(base_facts, base_image):
+    assert base_facts["Id"] == base_image and base_facts.get("Os") == "linux" and base_facts.get("Architecture") == "arm64", "WORKER_BASE_PLATFORM_MISMATCH"
+
+
+def verify_compiler_toolchain(base_inventory, sdk_identity):
+    assert base_inventory.get("platform") == "linux" and base_inventory.get("architecture") == "arm64", "WORKER_NODE_PLATFORM_MISMATCH"
+    assert re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", str(base_inventory.get("nodeVersion", ""))) and re.fullmatch(r"[0-9]+", str(base_inventory.get("nodeAbi", ""))), "WORKER_NODE_IDENTITY_INVALID"
+    if sdk_identity is not None:
+        assert base_inventory["nodeVersion"] == sdk_identity["nodeVersion"], "WORKER_NODE_VERSION_MISMATCH"
+    return {key: base_inventory[key] for key in ("platform", "architecture", "nodeVersion", "nodeAbi")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate-sha", required=True)
@@ -133,6 +203,9 @@ def main():
     parser.add_argument("--driver", required=True, type=Path)
     parser.add_argument("--driver-sha256", required=True)
     parser.add_argument("--runtime-directory", type=Path)
+    parser.add_argument("--base-image", help="Exact worker/compiler base; independent of the application build base")
+    parser.add_argument("--qa-container")
+    parser.add_argument("--qa-evidence-root")
     args = parser.parse_args()
     assert sys.platform == "linux" and os.geteuid() == 0, "Oracle Linux root required"
     os.umask(0o077)
@@ -142,7 +215,6 @@ def main():
     for pin in (args.source_tree_sha256, args.input_manifest_sha256, args.native_build_receipt_sha256, args.driver_sha256):
         assert re.fullmatch(r"[a-f0-9]{64}", pin)
     source = plain(args.source_root, directory=True)
-    assert source == Path("/home/ubuntu/tadazz-phase2-20261116/evidence") / args.source_run / "source"
     for path, pin in ((args.input_manifest, args.input_manifest_sha256), (args.native_build_receipt, args.native_build_receipt_sha256), (args.driver, args.driver_sha256)):
         assert sha(plain(path)) == pin, str(path)
     assert args.driver.name == "final-package-worker-driver.mts"
@@ -155,6 +227,10 @@ def main():
     assert build["checks"] and all(item["exit"] == 0 for item in build["checks"])
     assert {"native-site-build", "native-application-preview-build", "native-widget-build", "native-launch-build"} <= {item["label"] for item in build["checks"]}
     files = inputs["files"]
+    evidence_root, sdk_identity = qualified_evidence_root(
+        args, [inputs.get("sdkCache"), build.get("sdkCache")], files)
+    assert source == evidence_root / args.source_run / "source", "QUALIFIED_SOURCE_ROUTE_MISMATCH"
+    base_image = qualified_worker_base(args, sdk_identity, build)
     assert isinstance(files, dict) and 0 < len(files) < 20000 and REQUIRED_INPUTS <= files.keys()
     total_source_bytes = 0
     for name, pin in files.items():
@@ -169,7 +245,8 @@ def main():
     available = next(int(line.split()[1]) * 1024 for line in Path("/proc/meminfo").read_text().splitlines() if line.startswith("MemAvailable:"))
     assert available >= 3 * 1024**3, "Need3GiB for the sequential1CPU2GiB qualification"
     assert shutil.disk_usage("/var/lib/docker").free >= max(2 * 1024**3, total_source_bytes * 4), "Insufficient bounded Docker build headroom"
-    assert inspect("image", BASE_IMAGE)["Id"] == BASE_IMAGE
+    base_facts = inspect("image", base_image)
+    verify_worker_base_platform(base_facts, base_image)
 
     root = Path("/home/ubuntu") / ("tadazz-package-worker-" + revision[:12] + "-" + uuid.uuid4().hex[:8])
     root.mkdir(mode=0o700, exist_ok=False)
@@ -187,7 +264,8 @@ def main():
     shutil.copyfile(source / BROKER, broker)
     assert sha(broker) == files[BROKER]
     manifest = {"revision": revision, "appRevision": revision, "sourceRun": args.source_run,
-                "inputManifestSha256": args.input_manifest_sha256, "baseImage": BASE_IMAGE, "files": files}
+                "inputManifestSha256": args.input_manifest_sha256, "baseImage": base_image,
+                "qaEvidenceRoot": str(evidence_root), "sdkCache": sdk_identity, "files": files}
     manifest_file = root / "source-manifest.json"
     manifest_pin = write(manifest_file, manifest)
     write(proof_root / "qualification-plan.json", {"revision": revision, "sourceRun": args.source_run,
@@ -202,7 +280,8 @@ def main():
     runtime.mkdir(mode=0o700, exist_ok=False)
     report = {"format": "tadazz-same-candidate-worker-qualification-v1", "ok": False,
               "revision": revision, "sourceRun": args.source_run, "qualifiedRoot": str(root),
-              "baseImage": BASE_IMAGE, "sourceManifestSha256": manifest_pin, "workerSha256": files[BROKER],
+              "baseImage": base_image, "sourceManifestSha256": manifest_pin, "workerSha256": files[BROKER],
+              "qaEvidenceRoot": str(evidence_root), "sdkCache": sdk_identity,
               "driverSha256": args.driver_sha256, "inputManifestSha256": args.input_manifest_sha256,
               "nativeBuildReceiptSha256": args.native_build_receipt_sha256, "sourceTreeBeforeSha256": canonical(before),
               "productionChanged": False, "customerStorageAccessed": False, "activationPerformed": False,
@@ -263,9 +342,10 @@ def main():
 
     try:
         run_container("base-inputs", ["node", "-e", BASE_INVENTORY_JS],
-                      [(manifest_file, "/input/source-manifest.json", True)], 120, selected_image=BASE_IMAGE)
+                      [(manifest_file, "/input/source-manifest.json", True)], 120, selected_image=base_image)
         base_inventory = json.loads((logs / "base-inputs.stdout.log").read_text())
         assert base_inventory["format"] == "tadazz-worker-base-source-inventory-v1"
+        report["compilerToolchain"] = verify_compiler_toolchain(base_inventory, sdk_identity)
         base_files = base_inventory["files"]
         assert set(base_files) == set(files)
         for item in base_files.values():
@@ -275,7 +355,7 @@ def main():
         delta_files = {name: {"sha256": pin, "bytes": before[name]["bytes"]} for name, pin in delta.items()}
         delta_bytes = sum(item["bytes"] for item in delta_files.values())
         delta_manifest = {"format": "tadazz-worker-verified-delta-context-v1", "revision": revision,
-                          "baseImage": BASE_IMAGE, "sourceManifestSha256": manifest_pin,
+                          "baseImage": base_image, "sourceManifestSha256": manifest_pin,
                           "baseInventorySha256": sha(logs / "base-inputs.stdout.log"),
                           "baseMatchingFileCount": len(matching), "candidateFileCount": len(files),
                           "deltaFileCount": len(delta), "deltaBytes": delta_bytes, "files": delta_files}
@@ -283,7 +363,7 @@ def main():
         report.update(baseMatchingFileCount=len(matching), candidateFileCount=len(files),
                       baseInventorySha256=delta_manifest["baseInventorySha256"], deltaFileCount=len(delta),
                       deltaManifestSha256=delta_pin, deltaSourceSha256=canonical(delta_files), contextSourceBytes=delta_bytes)
-        dockerfile = ("FROM " + BASE_IMAGE + ("\nCOPY source/ /cleanup/\n" if delta else "\n")).encode()
+        dockerfile = ("FROM " + base_image + ("\nCOPY source/ /cleanup/\n" if delta else "\n")).encode()
         (root / "worker.Dockerfile").write_bytes(dockerfile)
         tag = "tadazz-package-worker:" + root.name.removeprefix("tadazz-package-worker-")
         labels = {"org.opencontainers.image.revision": revision,

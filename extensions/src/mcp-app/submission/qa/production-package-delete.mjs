@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
 import { createHash, randomBytes } from "node:crypto"
 import { spawnSync } from "node:child_process"
-import { createServer } from "node:http"
+import "node:http"
 
 const mcpRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -62,7 +62,7 @@ const receipt = {
   status: "running",
 }
 const record = () =>
-  fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n", {
+  fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, {
     mode: 0o600,
   })
 need(
@@ -72,26 +72,23 @@ need(
 )
 record()
 let stage = "preflight",
-  browser,
-  loginContext,
-  hostContext,
-  server,
-  mcp,
-  auth,
-  nativeToken,
-  credentials,
-  page
-let currentPacket,
-  widgetHtml,
-  allowedDraft,
-  accessExpiry = 0,
-  tokens,
-  refreshPending
+  browser = undefined,
+  loginContext = undefined
+const hostContext = undefined,
+  server = undefined
+let mcp = undefined,
+  auth = undefined,
+  nativeToken = undefined,
+  credentials = undefined,
+  page = undefined
+let accessExpiry = 0,
+  tokens = undefined,
+  refreshPending = undefined
 
 function loadDedicatedCredentials() {
   const script =
     "import json,sys; from pathlib import Path; p=Path('/home/ubuntu/.config/tadazz-social-auth-20261129'); json.dump({'reviewer':json.loads((p/'directory-reviewer.credentials.json').read_text()),'client':json.loads((p/'claude-client.credentials.json').read_text())},sys.stdout)"
-  const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'"
+  const quote = (value) => `'${value.replaceAll("'", "'\\''")}'`
   const result = spawnSync(
     "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
     [
@@ -103,12 +100,12 @@ function loadDedicatedCredentials() {
       "-i",
       "C:\\Users\\DAVID\\.ssh\\tadazz_oracle_2026",
       "ubuntu@132.145.25.168",
-      "sudo -n python3 -c " + quote(script),
+      `sudo -n python3 -c ${quote(script)}`,
     ],
     { stdio: ["ignore", "pipe", "pipe"], timeout: 30000, maxBuffer: 32768 },
   )
   need(result.status === 0, "PRIVATE_CREDENTIAL_READ_FAILED")
-  let parsed
+  let parsed = undefined
 
   try {
     parsed = JSON.parse(result.stdout.toString("utf8"))
@@ -135,7 +132,7 @@ function loadDedicatedCredentials() {
 }
 
 async function tokenRequest(fields) {
-  const response = await fetch(origin + "/oauth/token", {
+  const response = await fetch(`${origin}/oauth/token`, {
     method: "POST",
     redirect: "error",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -143,11 +140,11 @@ async function tokenRequest(fields) {
       ...fields,
       client_id: expectedClient,
       client_secret: credentials.client.clientSecret,
-      resource: origin + "/mcp",
+      resource: `${origin}/mcp`,
     }),
     signal: AbortSignal.timeout(20000),
   })
-  need(response.status === 200, "TOKEN_EXCHANGE_FAILED_" + response.status)
+  need(response.status === 200, `TOKEN_EXCHANGE_FAILED_${response.status}`)
   const body = await response.json()
   need(
     typeof body.access_token === "string" &&
@@ -198,7 +195,7 @@ async function call(name, args, allowBlocked = false) {
   record()
 
   if (!allowBlocked) {
-    need(item.ok, "TOOL_FAILED_" + name + "_" + (item.errorCode ?? "UNKNOWN"))
+    need(item.ok, `TOOL_FAILED_${name}_${item.errorCode ?? "UNKNOWN"}`)
   }
 
   return result
@@ -210,7 +207,7 @@ try {
   )
   const requireMcp = createRequire(path.join(mcpRoot, "package.json"))
   const { chromium } = requireExtensions("@playwright/test")
-  const { build } = requireExtensions("esbuild")
+  void requireExtensions("esbuild").build
   const { Client, StreamableHTTPClientTransport } = requireMcp(
     "@modelcontextprotocol/client",
   )
@@ -246,7 +243,7 @@ try {
     "acceptance-927bc4db-20261129/acceptance.json"
   credentials = loadDedicatedCredentials()
   stage = "reviewer_login"
-  await page.goto(origin + "/login", { waitUntil: "domcontentloaded" })
+  await page.goto(`${origin}/login`, { waitUntil: "domcontentloaded" })
   await page
     .locator('.account-fields input[type="email"]')
     .fill(credentials.reviewer.email)
@@ -267,8 +264,8 @@ try {
   await page.waitForURL((u) => u.pathname.startsWith("/studio"))
   nativeToken = await page.evaluate(() => window.localStorage.getItem("token"))
   need(typeof nativeToken === "string", "NATIVE_SESSION_MISSING")
-  const meResponse = await fetch(origin + "/api/accounts/me", {
-    headers: { Authorization: "Bearer " + nativeToken },
+  const meResponse = await fetch(`${origin}/api/accounts/me`, {
+    headers: { Authorization: `Bearer ${nativeToken}` },
     redirect: "error",
     signal: AbortSignal.timeout(15000),
   })
@@ -286,11 +283,11 @@ try {
     verifier: randomBytes(32).toString("base64url"),
     state: randomBytes(24).toString("base64url"),
   }
-  let callbackResult
+  let callbackResult = undefined
   const callbackPromise = new Promise((resolve) => {
     callbackResult = resolve
   })
-  await page.route(callback + "**", async (route) => {
+  await page.route(`${callback}**`, async (route) => {
     const url = new URL(route.request().url())
     callbackResult(url)
     await route.fulfill({
@@ -299,13 +296,13 @@ try {
       body: "<!doctype html><title>Owner acceptance callback</title><p>OAuth response captured by the isolated owner test harness.</p>",
     })
   })
-  const authorization = new URL(origin + "/oauth/authorize")
+  const authorization = new URL(`${origin}/oauth/authorize`)
   authorization.search = new URLSearchParams({
     response_type: "code",
     client_id: expectedClient,
     redirect_uri: callback,
     scope: scopes.join(" "),
-    resource: origin + "/mcp",
+    resource: `${origin}/mcp`,
     state: auth.state,
     code_challenge: createHash("sha256")
       .update(auth.verifier)
@@ -324,7 +321,7 @@ try {
     .getByText(expectedClient, { exact: true })
     .waitFor({ state: "visible" })
   await page.getByRole("button", { name: "Allow access", exact: true }).click()
-  let callbackTimer
+  let callbackTimer = undefined
   const returned = await Promise.race([
     callbackPromise,
     new Promise((_, reject) => {
@@ -337,7 +334,7 @@ try {
   need(
     returned.origin + returned.pathname === callback &&
       returned.searchParams.get("state") === auth.state &&
-      returned.searchParams.get("iss") === origin + "/oauth",
+      returned.searchParams.get("iss") === `${origin}/oauth`,
     "CALLBACK_BINDING_FAILED",
   )
   const code = returned.searchParams.get("code")
@@ -363,7 +360,7 @@ try {
     version: "0.2.0",
   })
   await mcp.connect(
-    new StreamableHTTPClientTransport(new URL(origin + "/mcp"), {
+    new StreamableHTTPClientTransport(new URL(`${origin}/mcp`), {
       authProvider: {
         token: async () => {
           if (Date.now() >= accessExpiry - 30000) {
@@ -419,7 +416,7 @@ try {
     ),
   )
   const filename = "reviewer-original-delete.tadazz"
-  const stableBeginKey = priorKeys[filename + ":begin"]
+  const stableBeginKey = priorKeys[`${filename}:begin`]
   need(typeof stableBeginKey === "string", "PRIOR_UPLOAD_KEY_MISSING")
   receipt.priorCoverageSha256 = sha(priorBytes)
   receipt.priorRateLimitedAt = prior.finishedAt
@@ -482,24 +479,33 @@ try {
     stableOriginalBeginKeyReused: true,
   }
   record()
-  for (let offset = 0; offset < bytes.length; offset += begun.chunkBytes) {
-    const chunk = bytes.subarray(
-      offset,
-      Math.min(bytes.length, offset + begun.chunkBytes),
-    )
-    const result = (
-      await call("write_package_upload_chunk", {
-        transferId: begun.transferId,
+  {
+    const uploadDisposableChunks = async (offset = 0) => {
+      if (!(offset < bytes.length)) {
+        return
+      }
+
+      const chunk = bytes.subarray(
         offset,
-        bytesBase64: chunk.toString("base64"),
-        sha256: sha(chunk),
-        idempotencyKey: key("chunk:" + offset),
-      })
-    ).structuredContent.data
-    need(
-      result.receivedBytes === offset + chunk.length,
-      "DISPOSABLE_CHUNK_ACK_MISMATCH",
-    )
+        Math.min(bytes.length, offset + begun.chunkBytes),
+      )
+      const result = (
+        await call("write_package_upload_chunk", {
+          transferId: begun.transferId,
+          offset,
+          bytesBase64: chunk.toString("base64"),
+          sha256: sha(chunk),
+          idempotencyKey: key(`chunk:${offset}`),
+        })
+      ).structuredContent.data
+      need(
+        result.receivedBytes === offset + chunk.length,
+        "DISPOSABLE_CHUNK_ACK_MISMATCH",
+      )
+
+      return uploadDisposableChunks(offset + begun.chunkBytes)
+    }
+    await uploadDisposableChunks()
   }
   const complete = (
     await call("complete_package_upload", {
@@ -545,9 +551,9 @@ try {
   )
   receipt.draftRestored = prior.draftRestored
   const response = await fetch(
-    origin + "/api/quizz/" + encodeURIComponent(prior.originalSave.quizId),
+    `${origin}/api/quizz/${encodeURIComponent(prior.originalSave.quizId)}`,
     {
-      headers: { Authorization: "Bearer " + nativeToken },
+      headers: { Authorization: `Bearer ${nativeToken}` },
       redirect: "error",
       signal: AbortSignal.timeout(15000),
     },
@@ -600,11 +606,13 @@ try {
 
   process.exitCode = 1
 } finally {
-  await mcp?.close().catch(() => {})
+  await mcp?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
 
   if (tokens?.refresh_token && credentials) {
     try {
-      const response = await fetch(origin + "/oauth/revoke", {
+      const response = await fetch(`${origin}/oauth/revoke`, {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
@@ -623,10 +631,10 @@ try {
 
   if (nativeToken) {
     try {
-      const response = await fetch(origin + "/api/auth/logout", {
+      const response = await fetch(`${origin}/api/auth/logout`, {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + nativeToken,
+          Authorization: `Bearer ${nativeToken}`,
           "Content-Type": "application/json",
           Origin: origin,
         },
@@ -650,12 +658,20 @@ try {
     process.exitCode = 1
   }
 
-  await hostContext?.close().catch(() => {})
-  await loginContext?.close().catch(() => {})
-  await browser?.close().catch(() => {})
+  await hostContext?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
+  await loginContext?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
+  await browser?.close().catch(() => {
+    /* Best-effort cleanup keeps the original ignored rejection. */
+  })
 
   if (server) {
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
   }
 
   credentials = undefined

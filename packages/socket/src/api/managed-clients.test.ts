@@ -69,7 +69,6 @@ import Registry from "@razzia/socket/services/registry"
 import { closeThemeInstallationStore } from "@razzia/socket/services/theme-installation"
 import { createFakeIo } from "@razzia/socket/test/fake-io"
 import { createQuestion, createQuizz } from "@razzia/socket/test/fixtures"
-
 const owner = "b1cffc45-c0e2-4866-9e22-7e927c2059a3"
 const stranger = "94fe4d50-9240-4c52-bd56-690c1fc3e035"
 let directory = ""
@@ -80,7 +79,6 @@ let secondId = ""
 let strangerQuizId = ""
 let fake = createFakeIo()
 const sockets: ClientSocket[] = []
-
 interface RequestOptions {
   method?: string
   body?: unknown
@@ -90,7 +88,6 @@ interface RequestOptions {
   managedValue?: string
   origin?: string
 }
-
 function request(path: string, options: RequestOptions = {}) {
   return app.request(`http://localhost/api${path}`, {
     method: options.method ?? "GET",
@@ -111,7 +108,6 @@ function request(path: string, options: RequestOptions = {}) {
       : { body: JSON.stringify(options.body) }),
   })
 }
-
 async function createClient(gameIds = [quizId]) {
   const response = await request("/managed-clients", {
     method: "POST",
@@ -122,7 +118,6 @@ async function createClient(gameIds = [quizId]) {
 
   return (await response.json()) as ManagedClientCodeResponse
 }
-
 async function exchange(code: string) {
   const response = await request("/client-access/session", {
     method: "POST",
@@ -148,7 +143,6 @@ async function exchange(code: string) {
 
   return { cookie: cookie!, response }
 }
-
 function launch(cookie: string, id = quizId, requestId = randomUUID()) {
   return request(`/client-access/games/${encodeURIComponent(id)}/launch`, {
     method: "POST",
@@ -157,7 +151,6 @@ function launch(cookie: string, id = quizId, requestId = randomUUID()) {
     body: { requestId },
   })
 }
-
 beforeEach(async () => {
   closeAccountDb()
   closePackageStore()
@@ -173,7 +166,6 @@ beforeEach(async () => {
   vi.stubEnv("TADAZZ_BILLING_ENABLED", "false")
   fake = createFakeIo()
   setIo(fake.io)
-
   for (const id of [owner, stranger]) {
     getAccountDb()
       .prepare(
@@ -188,7 +180,6 @@ beforeEach(async () => {
         Date.now(),
       )
   }
-
   ;({ token } = await mintToken(owner, "manager"))
   ;({ token: strangerToken } = await mintToken(stranger, "manager"))
   await withAccount(owner, () =>
@@ -219,16 +210,13 @@ beforeEach(async () => {
     )
   ).id
 })
-
 afterEach(() => {
   for (const socket of sockets.splice(0)) {
     socket.disconnect()
   }
-
   for (const game of Registry.getInstance().getAllGames()) {
     Registry.getInstance().removeGame(game.gameId)
   }
-
   closePackageStore()
   closeThemeInstallationStore()
   closeAccountDb()
@@ -236,9 +224,7 @@ afterEach(() => {
   vi.unstubAllEnvs()
   rmSync(directory, { recursive: true, force: true })
 })
-
 afterAll(() => Registry.getInstance().stopCleanupTask())
-
 describe("managed-client HTTP/native boundaries", () => {
   it("creates once, lists no credentials, and denies assigning another owner's game", async () => {
     const requestId = randomUUID()
@@ -289,7 +275,6 @@ describe("managed-client HTTP/native boundaries", () => {
       new ManagedClientStore().get(owner, created.client.id).gameIds,
     ).toEqual([quizId])
   })
-
   it("uses HttpOnly client mode without exposing owner credentials or falling back to them", async () => {
     const created = await createClient()
     const { cookie, response } = await exchange(created.code)
@@ -390,7 +375,6 @@ describe("managed-client HTTP/native boundaries", () => {
       ).status,
     ).toBe(401)
   })
-
   it("starts only assigned games with host-scoped retry identity and immediately enforces unassign/rotation", async () => {
     const created = await createClient([quizId, secondId])
     const { cookie } = await exchange(created.code)
@@ -522,7 +506,6 @@ describe("managed-client HTTP/native boundaries", () => {
       ).status,
     ).toBe(401)
   })
-
   it("routes an assigned native room only through its content owner's explicit shared phone line", async () => {
     const created = await createClient()
     const { cookie } = await exchange(created.code)
@@ -533,14 +516,15 @@ describe("managed-client HTTP/native boundaries", () => {
     expect(delegated).toBeDefined()
     expect(delegated?.manager.clientId).toBe(created.client.id)
     expect(delegated?.contentOwnerId).toBe(owner)
-
     const foreignResponse = await request("/games", {
       method: "POST",
       bearer: strangerToken,
       body: { quizzId: strangerQuizId },
     })
     expect(foreignResponse.status).toBe(201)
-    const foreignRoom = (await foreignResponse.json()) as { gameId: string }
+    const foreignRoom = (await foreignResponse.json()) as {
+      gameId: string
+    }
     const foreign = Registry.getInstance().getGameById(foreignRoom.gameId)
     expect(foreign).toBeDefined()
 
@@ -565,7 +549,6 @@ describe("managed-client HTTP/native boundaries", () => {
       selectDialedPilotTarget(games, dialed, config(owner, [secondId])).game,
     ).toBeNull()
   })
-
   it("charges incorrect and malformed login attempts against a durable bound", async () => {
     for (let attempt = 0; attempt < 30; attempt += 1) {
       const response = await request("/client-access/session", {
@@ -575,7 +558,6 @@ describe("managed-client HTTP/native boundaries", () => {
       })
       expect(response.status).toBe(401)
     }
-
     closeAccountDb()
     const denied = await request("/client-access/session", {
       method: "POST",
@@ -585,7 +567,6 @@ describe("managed-client HTTP/native boundaries", () => {
     expect(denied.status).toBe(429)
     expect(Number(denied.headers.get("Retry-After"))).toBeGreaterThan(0)
   })
-
   it("binds real HTTP login budgets to the canonical ingress host and rejects spoofed or duplicate address headers", async () => {
     vi.stubEnv("TADAZZ_MANAGED_CLIENT_TRUST_PROXY", "loopback")
     vi.stubEnv("TADAZZ_MANAGED_CLIENT_PROXY_HOST", "tadazz.com")
@@ -671,7 +652,6 @@ describe("managed-client HTTP/native boundaries", () => {
       })
     }
   })
-
   it("launches the original installed custom theme with its music/media and charges/saves under its owner", async () => {
     vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "true")
     const store = packageStore()
@@ -736,7 +716,10 @@ describe("managed-client HTTP/native boundaries", () => {
     })
     expect(preview.status).toBe(200)
     const source = (await preview.json()) as {
-      packageContext: { definitions: ShowThemeDefinition[]; assets: unknown[] }
+      packageContext: {
+        definitions: ShowThemeDefinition[]
+        assets: unknown[]
+      }
       assets: unknown[]
     }
     expect(source.packageContext.definitions).toEqual([theme])
@@ -767,7 +750,7 @@ describe("managed-client HTTP/native boundaries", () => {
     const room = (await launched.json()) as ManagedClientLaunchResponse
     const game = Registry.getInstance().getGameById(room.gameId)
     expect(game).toBeDefined()
-    expect(reserve).toHaveBeenCalledWith(owner, room.gameId, quizId)
+    expect(reserve).toHaveBeenCalledWith(owner, room.gameId, quizId, "live")
     expect(game?.sourceQuizId).toBe(quizId)
     const host = fake.createSocket("managed-host", created.client.id)
     game?.reconnect(host)
@@ -779,7 +762,11 @@ describe("managed-client HTTP/native boundaries", () => {
     expect(definition.id).toBe("fixture-managed-private")
     const resolved = resolveShowTheme({
       selection: (
-        snapshot.extras.defaults as { showTheme?: unknown } | undefined
+        snapshot.extras.defaults as
+          | {
+              showTheme?: unknown
+            }
+          | undefined
       )?.showTheme,
       role: "manager",
       registry: createShowThemeRegistry([definition]),
@@ -801,7 +788,6 @@ describe("managed-client HTTP/native boundaries", () => {
       ),
     ).toBe(original)
   })
-
   it("rejects a missing custom theme instead of silently replacing the assigned show", async () => {
     await withAccount(owner, () => {
       const quiz = getQuizzById(quizId)
@@ -827,7 +813,6 @@ describe("managed-client HTTP/native boundaries", () => {
     })
     expect(Registry.getInstance().getAllGames()).toHaveLength(0)
   })
-
   it("inspects an existing client and owned quiz without changing assignments or access", async () => {
     const created = await createClient([secondId])
     const before = getAccountDb()
@@ -842,7 +827,6 @@ describe("managed-client HTTP/native boundaries", () => {
       clientId: created.client.id,
       quizId,
     })
-
     expect(result).toEqual({ client: created.client, assigned: false })
     expect(result).not.toHaveProperty("code")
     expect(
@@ -856,7 +840,6 @@ describe("managed-client HTTP/native boundaries", () => {
         .all(created.client.id),
     ).toEqual(assignments)
   })
-
   it("adds one game idempotently while preserving the existing client code, session and other assignments", async () => {
     const created = await createClient([secondId])
     const { cookie } = await exchange(created.code)
@@ -875,7 +858,6 @@ describe("managed-client HTTP/native boundaries", () => {
       quizId,
     }
     const assigned = await executeManagedClientOwnerCommand(command)
-
     expect(assigned).not.toHaveProperty("code")
     expect(assigned.client?.id).toBe(created.client.id)
     expect(assigned.client?.gameIds).toHaveLength(2)
@@ -894,8 +876,7 @@ describe("managed-client HTTP/native boundaries", () => {
         .prepare("SELECT code_digest,enabled FROM managed_clients WHERE id=?")
         .get(created.client.id),
     ).toEqual(credential)
-
-    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5_000)
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 5000)
     expect(await executeManagedClientOwnerCommand(command)).toEqual(assigned)
     expect(
       await executeManagedClientOwnerCommand({
@@ -920,11 +901,9 @@ describe("managed-client HTTP/native boundaries", () => {
     await exchange(created.code)
     expect(new ManagedClientStore().list(owner)).toHaveLength(1)
   })
-
   it("rejects operator inspect and assignment across owner, client and quiz boundaries", async () => {
     const created = await createClient([secondId])
     const store = new ManagedClientStore()
-
     for (const operation of ["inspect", "assign"]) {
       await expect(
         executeManagedClientOwnerCommand({
@@ -951,7 +930,6 @@ describe("managed-client HTTP/native boundaries", () => {
         }),
       ).rejects.toMatchObject({ code: "client-not-found" })
     }
-
     expect(store.get(owner, created.client.id)).toEqual(created.client)
     getAccountDb()
       .prepare("UPDATE accounts SET disabled=1 WHERE id=?")
@@ -965,7 +943,6 @@ describe("managed-client HTTP/native boundaries", () => {
       }),
     ).rejects.toMatchObject({ code: "client-not-found" })
   })
-
   it("keeps a disabled client's code and disabled state when adding an owned game", async () => {
     const created = await createClient([])
     const store = new ManagedClientStore()
@@ -979,7 +956,6 @@ describe("managed-client HTTP/native boundaries", () => {
       clientId: created.client.id,
       quizId,
     })
-
     expect(result.client).toMatchObject({
       id: created.client.id,
       enabled: false,
@@ -992,7 +968,6 @@ describe("managed-client HTTP/native boundaries", () => {
         .get(created.client.id),
     ).toEqual(credential)
   })
-
   it("enforces the existing 100-game limit atomically without replacing assignments", async () => {
     const ids = await withAccount(owner, () =>
       Array.from(
@@ -1007,7 +982,6 @@ describe("managed-client HTTP/native boundaries", () => {
       clientId: created.client.id,
       quizId,
     }
-
     await expect(
       executeManagedClientOwnerCommand(command),
     ).rejects.toMatchObject({ code: "client-invalid-request" })
@@ -1018,7 +992,6 @@ describe("managed-client HTTP/native boundaries", () => {
       await executeManagedClientOwnerCommand({ ...command, quizId: ids[0] }),
     ).toEqual({ client: created.client })
   })
-
   it("runs read-only owner inspection through the enabled production entry without starting MCP", async () => {
     const created = await createClient([secondId])
     const result = spawnSync(
@@ -1043,10 +1016,9 @@ describe("managed-client HTTP/native boundaries", () => {
         }),
         encoding: "utf8",
         env: { ...process.env, TADAZZ_MCP_SERVICE_ENABLED: "true" },
-        timeout: 20_000,
+        timeout: 20000,
       },
     )
-
     expect(result.error).toBeUndefined()
     expect(result.status, result.stderr).toBe(0)
     expect(JSON.parse(result.stdout)).toEqual({
@@ -1058,8 +1030,7 @@ describe("managed-client HTTP/native boundaries", () => {
     expect(new ManagedClientStore().get(owner, created.client.id)).toEqual(
       created.client,
     )
-  }, 25_000)
-
+  }, 25000)
   it("uses the same validated owner service for operator create/recovery without accepting a foreign quiz", async () => {
     const requestId = randomUUID()
     const command = {
@@ -1106,7 +1077,7 @@ describe("managed-client HTTP/native boundaries", () => {
         }),
         encoding: "utf8",
         env: process.env,
-        timeout: 20_000,
+        timeout: 20000,
       },
     )
     expect(result.error).toBeUndefined()
@@ -1115,7 +1086,6 @@ describe("managed-client HTTP/native boundaries", () => {
     expect(result.stdout.trim().split("\n")).toHaveLength(1)
   })
 })
-
 it("keeps cookie-bearing HTTP writes origin-bound despite same-origin polling metadata", async () => {
   const created = await createClient()
   const { cookie } = await exchange(created.code)
@@ -1138,7 +1108,6 @@ it("keeps cookie-bearing HTTP writes origin-bound despite same-origin polling me
   expect(response.status).toBe(401)
   expect(Registry.getInstance().getAllGames()).toHaveLength(0)
 })
-
 it.each(["websocket", "polling"] as const)(
   "authenticates real scoped host/display sockets over %s, denies foreign rooms, and retires active controls on unassign/rotation",
   async (transport) => {
@@ -1276,13 +1245,15 @@ it.each(["websocket", "polling"] as const)(
         [url, "invalid"],
       ] as const) {
         const invalid = makeSocket(origin, mode)
-        const error = await event<Error & { data?: { code: string } }>(
-          invalid,
-          "connect_error",
-        )
+        const error = await event<
+          Error & {
+            data?: {
+              code: string
+            }
+          }
+        >(invalid, "connect_error")
         expect(error.data?.code).toBe("TOKEN_INVALID")
       }
-
       for (const [origin, metadata] of [
         [undefined, {}],
         [undefined, { ...pollingMetadata, "Sec-Fetch-Site": "cross-site" }],
@@ -1295,14 +1266,16 @@ it.each(["websocket", "polling"] as const)(
         ["", pollingMetadata],
       ] as const) {
         const invalid = makeSocket(origin, "managed", metadata)
-        const error = await event<Error & { data?: { code: string } }>(
-          invalid,
-          "connect_error",
-        )
+        const error = await event<
+          Error & {
+            data?: {
+              code: string
+            }
+          }
+        >(invalid, "connect_error")
         expect(error.data?.code).toBe("TOKEN_INVALID")
         invalid.disconnect()
       }
-
       const client = makeAllowedSocket()
       await event(client, "connect")
       const handshake = io.sockets.sockets.get(client.id!)?.request
@@ -1338,7 +1311,6 @@ it.each(["websocket", "polling"] as const)(
           expect(await deniedDisplay).toBe("errors:auth.unauthorized")
         }
       }
-
       expect(
         Registry.getInstance()
           .getGameById(foreignRoom.gameId)
@@ -1362,7 +1334,6 @@ it.each(["websocket", "polling"] as const)(
           })
         ).status,
       ).toBe(404)
-
       new ManagedClientStore().assign(owner, created.client.id, [quizId])
       const restoredHost = makeAllowedSocket()
       await event(restoredHost, "connect")
@@ -1384,22 +1355,23 @@ it.each(["websocket", "polling"] as const)(
         "io server disconnect",
       ])
       const retired = makeAllowedSocket()
-      const retiredError = await event<Error & { data?: { code: string } }>(
-        retired,
-        "connect_error",
-      )
+      const retiredError = await event<
+        Error & {
+          data?: {
+            code: string
+          }
+        }
+      >(retired, "connect_error")
       expect(retiredError.data?.code).toBe("TOKEN_INVALID")
     } finally {
       for (const socket of sockets.splice(0)) {
         socket.disconnect()
       }
-
       await io.close()
       setIo(fake.io)
     }
   },
 )
-
 it("revalidates an ordinary owner's retained authority after display conversion and explicit logout", async () => {
   const server = createAdaptorServer({ fetch: app.fetch })
   const io = createSocketServer(server)
@@ -1413,7 +1385,9 @@ it("revalidates an ordinary owner's retained authority after display conversion 
     body: { quizzId: quizId },
   })
   expect(response.status).toBe(201)
-  const room = (await response.json()) as { gameId: string }
+  const room = (await response.json()) as {
+    gameId: string
+  }
   const game = Registry.getInstance().getGameById(room.gameId)
   expect(game).toBeDefined()
   const socket = connect(url, {
@@ -1462,15 +1436,12 @@ it("revalidates an ordinary owner's retained authority after display conversion 
     for (const active of sockets.splice(0)) {
       active.disconnect()
     }
-
     await io.close()
     setIo(fake.io)
   }
 })
-
 describe("assigned-client native preview", () => {
   beforeEach(() => vi.stubEnv("TADAZZ_INLINE_GAME_PREVIEW_ENABLED", "true"))
-
   it("projects the identical owner source without creating rooms, games or sidecars", async () => {
     const created = await createClient()
     const { cookie } = await exchange(created.code)
@@ -1497,13 +1468,12 @@ describe("assigned-client native preview", () => {
     })
     expect(preview.status).toBe(200)
     expect(preview.headers.get("Cache-Control")).toBe("no-store")
-    const projected = await preview.json()
+    const projected: unknown = await preview.json()
     expect(projected).toEqual(await ownerSource.json())
     expect(JSON.stringify(projected)).not.toContain(owner)
     expect(Registry.getInstance().getAllGames()).toHaveLength(0)
     expect(await capture()).toEqual(before)
   })
-
   it("refuses unassigned, foreign and forged source/asset requests", async () => {
     const created = await createClient()
     const { cookie } = await exchange(created.code)
@@ -1552,7 +1522,6 @@ describe("assigned-client native preview", () => {
       ).status,
     ).toBe(401)
   })
-
   it("serves only media referenced by current assigned shows and revokes it on unassignment", async () => {
     const assignedId = (
       await withAccount(owner, () =>
@@ -1638,7 +1607,6 @@ describe("assigned-client native preview", () => {
     ).toBeGreaterThanOrEqual(400)
     expect(Registry.getInstance().getAllGames()).toHaveLength(0)
   })
-
   it("invalidates an existing preview when the client code is rotated", async () => {
     const created = await createClient()
     const { cookie } = await exchange(created.code)

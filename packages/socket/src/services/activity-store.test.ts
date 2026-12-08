@@ -8,7 +8,6 @@ import type {
   ActivityFilters,
 } from "@razzia/common/types/activity"
 import { ActivityStore } from "./activity-store"
-
 const BASE = Date.parse("2026-12-04T00:00:00.000Z")
 const dirs: string[] = [],
   stores: ActivityStore[] = []
@@ -66,10 +65,13 @@ function open(
   return store
 }
 afterEach(() => {
-  for (const s of stores.splice(0)) s.close()
-  for (const p of dirs.splice(0)) rmSync(p, { recursive: true, force: true })
+  for (const s of stores.splice(0)) {
+    s.close()
+  }
+  for (const p of dirs.splice(0)) {
+    rmSync(p, { recursive: true, force: true })
+  }
 })
-
 describe("durable activity ingestion", () => {
   it("recovers accepted but undrained events after restart and preserves private file permissions", () => {
     const path = file(),
@@ -184,17 +186,17 @@ describe("durable activity ingestion", () => {
     ).not.toContain("raw-jwt-secret")
   })
 })
-
 describe("authorized activity queries", () => {
   it("enforces tenant intersection, default customer filtering, safe search and stable event pagination", () => {
     const s = open()
-    for (let i = 0; i < 4; i++)
+    for (let i = 0; i < 4; i += 1) {
       s.enqueue(
         event({
           clientId: `client-${i}`,
           tenantId: i === 3 ? "tenant-b" : "tenant-a",
         }),
       )
+    }
     s.enqueue(event({ actorClass: "automated_test" }))
     s.drain()
     const first = s.events(filters({ limit: 2 }), { tenants: ["tenant-a"] })
@@ -239,10 +241,10 @@ describe("authorized activity queries", () => {
         accountId: "tenant-b",
         clientId: "client-a",
       }),
-    ])
+    ]) {
       expect(s.enqueue(input).accepted).toBe(true)
+    }
     expect(s.drain()).toBe(4)
-
     const result = s.customers(filters(), { tenants: ["tenant-a"] })
     expect(result.items).toHaveLength(2)
     expect(result.items[0]).toMatchObject({
@@ -319,7 +321,7 @@ describe("authorized activity queries", () => {
     for (const [currency, amount] of [
       ["GBP", 10000],
       ["USD", 2000],
-    ] as const)
+    ] as const) {
       s.enqueue(
         event({
           name: "checkout.succeeded",
@@ -328,6 +330,7 @@ describe("authorized activity queries", () => {
           metadata: { amountMinor: amount, currency },
         }),
       )
+    }
     s.enqueue(
       event({
         name: "billing.refunded",
@@ -363,7 +366,7 @@ describe("authorized activity queries", () => {
       "checkout.succeeded",
       "room.started",
     ] as const
-    for (let i = 0; i < names.length; i++)
+    for (let i = 0; i < names.length; i += 1) {
       s.enqueue(
         event({
           name: names[i],
@@ -375,6 +378,7 @@ describe("authorized activity queries", () => {
               : {},
         }),
       )
+    }
     s.enqueue(
       event({
         name: "editor.created",
@@ -386,7 +390,9 @@ describe("authorized activity queries", () => {
     s.enqueue(event({ name: "checkout.attempted", accountId: "other" }))
     s.drain()
     const result = s.funnel(filters())
-    expect(result.stages.map((s) => s.uniqueActors)).toEqual([2, 1, 1, 1, 1])
+    expect(result.stages.map((stage) => stage.uniqueActors)).toEqual([
+      2, 1, 1, 1, 1,
+    ])
     expect(result.stages[1].conversionFromPrevious).toBe(0.5)
   })
   it("returns measured latency percentiles and explicit unknown empty measurements", () => {
@@ -397,13 +403,14 @@ describe("authorized activity queries", () => {
       p95: null,
       p99: null,
     })
-    for (const latencyMs of [10, 20, 30, 40, 100])
+    for (const latencyMs of [10, 20, 30, 40, 100]) {
       s.enqueue(
         event({
           name: "health.sample",
           metadata: { component: "api", latencyMs, statusCode: 200 },
         }),
       )
+    }
     s.enqueue(
       event({
         name: "phone.failed",
@@ -432,7 +439,7 @@ describe("authorized activity queries", () => {
       "CREATE TABLE purchase_ledger(id TEXT PRIMARY KEY); INSERT INTO purchase_ledger VALUES('must-remain')",
     )
     s.enqueue(
-      event({ occurredAt: new Date(BASE - 3 * 86_400_000).toISOString() }),
+      event({ occurredAt: new Date(BASE - 3 * 86400000).toISOString() }),
     )
     s.enqueue(event({ clientId: "client-a" }))
     s.enqueue(event({ clientId: "client-a", tenantId: "tenant-b" }))
@@ -447,10 +454,13 @@ describe("authorized activity queries", () => {
   })
   it("promotes a bounded synthetic load with monotonic cursors and no missing accepted events", () => {
     const s = open(":memory:", { maxPending: 1200 })
-    for (let i = 0; i < 1000; i++)
+    for (let i = 0; i < 1000; i += 1) {
       expect(s.enqueue(event()).accepted).toBe(true)
+    }
     let count = 0
-    for (let i = 0; i < 10; i++) count += s.drain(100)
+    for (let i = 0; i < 10; i += 1) {
+      count += s.drain(100)
+    }
     expect(count).toBe(1000)
     expect(s.latestSequence()).toBe(1000)
     expect(s.health(filters()).queueDepth).toBe(0)
@@ -480,7 +490,7 @@ describe("authorized activity queries", () => {
       retryable: false,
     })
     expect(resumed.drain()).toBe(0)
-    now += 61_000
+    now += 61000
     expect(
       resumed.enqueue(
         event({
@@ -496,7 +506,7 @@ describe("authorized activity queries", () => {
     const old = event({
       source: "backfill",
       evidence: "historical_source",
-      occurredAt: new Date(BASE - 3 * 86_400_000).toISOString(),
+      occurredAt: new Date(BASE - 3 * 86400000).toISOString(),
       metadata: { provenance: "accounts" },
     })
     expect(s.enqueue(old)).toMatchObject({ accepted: true, duplicate: true })

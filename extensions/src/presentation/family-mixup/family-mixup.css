@@ -31,7 +31,7 @@
   overflow: hidden;
   color: var(--fm-ink);
   font-family: inherit;
-  direction: ltr;
+  direction: inherit;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-world * {
   box-sizing: border-box;
@@ -609,6 +609,7 @@
   .fm-choice-number {
   top: auto;
   bottom: -27px;
+  inset-inline: auto;
   left: calc(50% - 45px);
   width: 90px;
   height: 72px;
@@ -1209,8 +1210,7 @@
   .fm-choice-number {
   top: 10px;
   bottom: 10px;
-  left: -24px;
-  right: auto;
+  inset-inline: -24px auto;
   height: auto;
 }
 .tzv4-stage[data-original-family="family-mixup"]
@@ -2435,19 +2435,22 @@
   min-height: 0;
   max-height: none;
 }
-/* Center shorter answer lists alongside the photo and fit four or five rows to its frame. */
+/* Preserve answer slot coordinates and size the photo to the occupied rows. */
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture
   .fm-answers[data-images="false"] {
   top: var(--fm-question-photo-top);
   height: var(--fm-question-photo-height);
-  align-content: center;
+  align-content: start;
+  bottom: auto;
+  width: auto;
   grid-auto-rows: 110px;
   row-gap: 26px;
 }
 .tzv4-stage[data-original-family="family-mixup"]
   .fm-world.fm-with-picture
   .fm-answers[data-images="false"][data-count="5"] {
+  top: var(--fm-question-photo-top);
   grid-auto-rows: 88px;
   row-gap: 20px;
 }
@@ -2569,4 +2572,321 @@
   color: #173269;
   font-size: 25px;
   list-style-position: inside;
+}
+
+/* Hebrew stage composition follows reading order without flipping artwork or
+ * changing the semantic answer index. English retains the original layout. */
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-copy {
+  left: auto;
+  right: 220px;
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-title,
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-sub {
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-calm
+  .fm-event-copy {
+  left: auto;
+  right: 140px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-refined-interim
+  .fm-event-copy {
+  left: auto;
+  right: 132px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world.fm-event
+  .fm-emblem-hero {
+  left: 140px;
+  right: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world.fm-event
+  .fm-buzzer {
+  left: auto;
+  right: 300px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-event
+  .fm-feature-art,
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-winner
+  .fm-feature-art {
+  left: 60px;
+  right: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-refined-interim
+  .fm-feature-art {
+  inset: 146px auto auto 66px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-feature-fit {
+  justify-content: flex-start;
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-event-title::after {
+  margin-left: auto;
+  margin-right: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-answers[data-images="false"]
+  .fm-choice-body {
+  padding-inline-start: 100px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-answers[data-images="false"]
+  .fm-answer-title {
+  text-align: right;
+  justify-content: flex-start;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .fm-choice-number,
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-world
+  .result-percentage {
+  unicode-bidi: isolate;
+}
+
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-board
+  .fm-board-heading {
+  left: auto;
+  right: 118px;
+  text-align: right;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-board
+  .fm-board {
+  left: auto;
+  right: 120px;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-board
+  .fm-feature-art {
+  left: 65px;
+  right: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]:dir(rtl)
+  .fm-feature-winner
+  .fm-trophy-art {
+  left: 30px;
+  right: auto;
+}
+
+/* Stable Family question geometry, including the result animation's 1.14x
+   scale and the separate locked-status strip. Keep semantic indices intact. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world:not(.fm-with-picture):not(.fm-recap-world)
+  .fm-answers[data-images="false"][data-count] {
+  grid-auto-rows: 130px;
+  column-gap: 96px;
+  row-gap: 72px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world:not(.fm-with-picture):not(.fm-recap-world)
+  .fm-answers[data-images="false"][data-count="5"] {
+  grid-auto-rows: 90px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="1"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="1"]) {
+  --fm-question-photo-height: 110px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="2"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="2"]) {
+  --fm-question-photo-height: 246px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="3"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="3"]) {
+  --fm-question-photo-height: 382px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="false"][data-count="4"]
+  ),
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:not(.fm-with-answer-images):not(
+    :has(.fm-answers)
+  ):has(.fm-question[data-answer-count="4"]) {
+  --fm-question-photo-height: 518px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"] {
+  top: var(--fm-question-photo-top);
+  bottom: auto;
+  width: auto;
+  align-content: start;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"]) {
+  grid-auto-rows: 228px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"]:not([data-count="5"])
+  .fm-choice:last-child {
+  grid-column: auto;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture
+  .fm-answers[data-images="true"][data-count="5"] {
+  top: var(--fm-question-photo-top);
+  grid-auto-rows: 80px;
+  row-gap: 30px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="true"][data-count="2"]
+  ) {
+  --fm-question-photo-height: 228px;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-with-picture:has(
+    .fm-answers[data-images="true"][data-count="1"]
+  ) {
+  --fm-question-photo-height: 228px;
+}
+.tzv4-stage[data-original-family="family-mixup"][data-v4-scene="vote-locked"]
+  .fm-world.fm-question-world
+  .fm-status {
+  inset: auto 320px 54px;
+  height: 52px;
+  width: auto;
+  margin: 0;
+  padding: 8px 24px;
+  clip-path: none;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 750;
+  color: var(--fm-ink);
+  white-space: normal;
+  text-align: center;
+}
+
+/* Authored round titles get a separate, legible hierarchy without baking the
+   text into the foreground artwork or animating the background. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-round-interim
+  .fm-event-copy {
+  top: 230px;
+  font-family: "Rubik Variable", Rubik, Arial, sans-serif;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-round-interim
+  .fm-round-heading {
+  margin: 0 0 18px;
+  font-size: 42px;
+  font-weight: 700;
+  color: #986019;
+  letter-spacing: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-round-interim.fm-dark
+  .fm-round-heading {
+  color: #f8d975;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-round-interim
+  .fm-feature-fit {
+  height: 310px;
+  font-size: 130px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-round-interim
+  .fm-event-title::after {
+  display: none;
+}
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-round-interim
+  .fm-event-sub {
+  margin-top: 22px;
+  font-size: 38px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.tzv4-stage[data-original-family="family-mixup"] .fm-stars-illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 17px 13px #321e5226);
+  transform-origin: center 65%;
+  animation:
+    fm-interim-art-in 1050ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    fm-interim-art-float 4.8s 1170ms ease-in-out infinite;
+}
+.tzv4-stage[data-original-family="family-mixup"][data-scene-paused="true"]
+  .fm-round-interim
+  :is(
+    .fm-feature-fit,
+    .fm-event-sub,
+    .fm-feature-art img,
+    .fm-stars-illustration
+  ) {
+  animation-play-state: paused;
+}
+.tzv4-stage[data-original-family="family-mixup"][data-reduced-motion="true"]
+  .fm-round-interim
+  :is(
+    .fm-feature-fit,
+    .fm-event-sub,
+    .fm-feature-art img,
+    .fm-stars-illustration
+  ) {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tzv4-stage[data-original-family="family-mixup"]
+    .fm-round-interim
+    :is(
+      .fm-feature-fit,
+      .fm-event-sub,
+      .fm-feature-art img,
+      .fm-stars-illustration
+    ) {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }

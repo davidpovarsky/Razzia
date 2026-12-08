@@ -29,9 +29,11 @@ for (const theme of showThemeRegistry.listLatest()) {
         spec.variants.some((variant) => variant.assetId === asset.id),
       )
       .map(([event]) => event)
+    const { kind, ...assetFields } = asset
+
     add(
       asset.url,
-      { kind: "theme", theme: theme.id, version: theme.version, ...asset },
+      { kind, theme: theme.id, version: theme.version, ...assetFields },
       background ? "background" : undefined,
     )
 

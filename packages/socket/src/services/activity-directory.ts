@@ -1,3 +1,4 @@
+import { stripAsciiControls } from "./activity-text"
 import type { DatabaseSync } from "node:sqlite"
 import type { ActivityCustomer } from "@razzia/common/types/activity"
 import { getAccountDb } from "./account-db"
@@ -18,14 +19,11 @@ const permits = (scope: ActivityScope, tenant: string) =>
   !scope.tenants || scope.tenants.includes(tenant)
 const label = (value: unknown) =>
   typeof value === "string"
-    ? value
-        .replace(/[\u0000-\u001f\u007f]/gu, "")
-        .trim()
-        .slice(0, 200)
+    ? stripAsciiControls(value).trim().slice(0, 200)
     : undefined
 
-/** Authorized names are joined from the existing directory only at read time.
- * Analytics storage, outbox, exports and event payloads never receive names. */
+// Authorized names are joined from the existing directory only at read time.
+// Analytics storage, outbox, exports and event payloads never receive names.
 export class ActivityCustomerDirectory {
   private readonly database: () => DatabaseSync
   constructor(database: () => DatabaseSync = getAccountDb) {
@@ -42,7 +40,7 @@ export class ActivityCustomerDirectory {
         return customer
       }
 
-      let record: Record<string, unknown> | undefined
+      let record: Record<string, unknown> | undefined = undefined
 
       if (customer.clientId) {
         record = db
@@ -83,12 +81,17 @@ export class ActivityCustomerDirectory {
       .prepare(
         `SELECT id FROM accounts WHERE email LIKE ? ESCAPE '\\'${condition("id")} ORDER BY id LIMIT 501`,
       )
-      .all(q, ...(scopeIds ?? [])) as Array<{ id: string }>
+      .all(q, ...(scopeIds ?? [])) as Array<{
+      id: string
+    }>
     const clients = db
       .prepare(
         `SELECT id,owner_id FROM managed_clients WHERE name LIKE ? ESCAPE '\\'${condition("owner_id")} ORDER BY owner_id,id LIMIT 501`,
       )
-      .all(q, ...(scopeIds ?? [])) as Array<{ id: string; owner_id: string }>
+      .all(q, ...(scopeIds ?? [])) as Array<{
+      id: string
+      owner_id: string
+    }>
     const matches = [
       ...accounts.map((r) => ({
         tenantId: r.id,

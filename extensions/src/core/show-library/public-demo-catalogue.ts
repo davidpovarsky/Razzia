@@ -1,4 +1,5 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
+import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
 import {
@@ -745,7 +746,10 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       const illustration = occasionExamples.find(([id]) => id === item.id)?.[5]
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
-      if (item.id === "story") {
+      const celebrationArtwork = celebrationCover(item.id)
+      if (celebrationArtwork) {
+        coverUrl = celebrationArtwork.url
+      } else if (item.id === "story") {
         coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
       } else if (item.themeId === "family-mixup") {
         coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
@@ -827,7 +831,9 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
       scene("story-live", round),
     )
 
-    if (round === 1) cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+    if (round === 1) {
+      cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+    }
   }
   cards.push(scene("grand-finale", 2))
 
@@ -837,7 +843,9 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   const celebration = celebrationGame(metadata.id)
 
-  if (celebration) return celebrationShow(celebration)
+  if (celebration) {
+    return celebrationShow(celebration)
+  }
 
   const questions = structuredClone(rounds[metadata.id])
 
