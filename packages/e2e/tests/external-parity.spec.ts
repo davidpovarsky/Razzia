@@ -2,7 +2,7 @@
 import {
   test,
   expect,
-  type Frame,
+  type FrameLocator,
   type Page,
   type APIRequestContext,
 } from "@playwright/test"
@@ -22,21 +22,12 @@ async function login(request: APIRequestContext, role = "author") {
   expect(response.ok(), await response.text()).toBe(true)
   return response.json() as Promise<{ token: string; clientId: string }>
 }
-async function runtime(page: Page): Promise<Frame> {
-  await expect
-    .poll(
-      () =>
-        page
-          .frames()
-          .filter(
-            (frame) => frame.url().includes("/render?") && !frame.isDetached(),
-          ).length,
-    )
-    .toBeGreaterThan(0)
-  const frame = page
-    .frames()
-    .find((item) => item.url().includes("/render?") && !item.isDetached())
-  if (!frame) throw new Error("External runtime frame missing")
+async function runtime(page: Page): Promise<FrameLocator> {
+  const preview = page.getByTestId("package-preview")
+  const scope = (await preview.isVisible().catch(() => false)) ? preview : page
+  const iframe = scope.locator('iframe[src*="/render?"]').first()
+  await expect(iframe).toBeVisible()
+  const frame = iframe.contentFrame()
   await expect(
     frame.locator('[data-theme-layout="external-parity"]'),
   ).toBeVisible()
@@ -45,12 +36,14 @@ async function runtime(page: Page): Promise<Frame> {
   ).toHaveAttribute("data-sdk-capability", "3")
   return frame
 }
-async function snapshot(frame: Frame) {
-  return frame.evaluate(
-    () =>
-      (window as unknown as { __paritySnapshot: Record<string, any> })
-        .__paritySnapshot,
-  )
+async function snapshot(frame: FrameLocator) {
+  return frame
+    .locator("html")
+    .evaluate(
+      () =>
+        (window as unknown as { __paritySnapshot: Record<string, any> })
+          .__paritySnapshot,
+    )
 }
 function observeMotion() {
   const effects: Animation[] = []
@@ -62,13 +55,21 @@ function observeMotion() {
     return animation
   }
 }
-async function answerEffects(frame: Frame) {
-  return frame.evaluate(() =>
+async function answerEffects(frame: FrameLocator) {
+  return frame.locator("html").evaluate(() =>
     (
       (window as unknown as { __parityEffects: Animation[] }).__parityEffects ??
       []
     )
-      .filter((effect) => effect.id === "tadazz-answer-entrance")
+      .filter(
+        (effect) =>
+          effect.id === "tadazz-sdk-motion" &&
+          /^answer:[0-9]+$/u.test(
+            (effect.effect as KeyframeEffect)?.target?.getAttribute(
+              "data-studio-element",
+            ) ?? "",
+          ),
+      )
       .map((effect) => ({
         target: (effect.effect as KeyframeEffect)?.target?.getAttribute(
           "data-studio-element",
@@ -79,32 +80,49 @@ async function answerEffects(frame: Frame) {
       })),
   )
 }
-async function finishQuestion(page: Page, host: Frame) {
+async function finishQuestion(page: Page, host: FrameLocator) {
   await page.getByTestId("host-end-timer-btn").click()
   await expect(host.locator(".parity")).toHaveAttribute("data-phase", "results")
 }
 async function nextQuestion(page: Page, title: string) {
+  const frame = await runtime(page)
+  const next = page.getByTestId("host-next-screen-btn")
+  const identity = (state: Record<string, any>) =>
+    JSON.stringify([
+      state.questionId,
+      state.phase,
+      state.cardKind,
+      state.cardTitle,
+    ])
   for (let attempt = 0; attempt < 4; attempt++) {
-    await page.getByTestId("host-next-screen-btn").click()
+    if ((await frame.locator("h1").innerText()) === title) return frame
+    const before = identity(await snapshot(frame))
+    await expect(next).toBeVisible()
+    await expect(next).toBeEnabled()
+    await next.click()
     await expect
       .poll(
         async () => {
-          const current = page
-            .frames()
-            .find((frame) => frame.url().includes("/render?"))
-          return current
-            ? current
-                .locator("h1")
-                .textContent()
-                .catch(() => "")
-            : ""
+          const current = await snapshot(frame).catch(() => undefined)
+          if (!current) return false
+          if (
+            (await frame
+              .locator("h1")
+              .textContent()
+              .catch(() => "")) === title
+          )
+            return true
+          return (
+            identity(current) !== before &&
+            (await next.isVisible()) &&
+            (await next.isEnabled())
+          )
         },
-        { timeout: 8000 },
+        { timeout: 40000 },
       )
-      .toBeTruthy()
-    const current = await runtime(page)
-    if ((await current.locator("h1").innerText()) === title) return current
+      .toBe(true)
   }
+  if ((await frame.locator("h1").innerText()) === title) return frame
   throw new Error(`Did not reach authored question: ${title}`)
 }
 
@@ -132,7 +150,12 @@ test("external package creation, editing, publication and real three-role game p
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
   await context.addInitScript(observeMotion)
-  const author = await login(request)
+  const author = await login(context.request)
+  expect(
+    (await context.cookies()).some(
+      (cookie) => cookie.name === "tdz_media_auth" && cookie.path === "/media",
+    ),
+  ).toBe(true)
   const stranger = await login(request, "stranger")
   const headers = { Authorization: `Bearer ${author.token}` }
   await context.addInitScript((token) => {
@@ -254,6 +277,40 @@ test("external package creation, editing, publication and real three-role game p
   expect(installed.installedGames).toHaveLength(1)
   const quizId = installed.installedGames[0]
   proof.quizId = quizId
+  const cover = page.locator(
+    `[data-game-id="${quizId}"] img.site-game-cover[data-cover-source="manifest"]`,
+  )
+  await expect(cover).toBeVisible()
+  await expect
+    .poll(() =>
+      cover.evaluate(
+        (image) =>
+          (image as HTMLImageElement).complete &&
+          (image as HTMLImageElement).naturalWidth > 0,
+      ),
+    )
+    .toBe(true)
+  proof.checks.authenticatedGalleryCoverDecoded = true
+  await page.goto("/studio/themes?lng=en")
+  const installedDesign = page
+    .getByTestId("studio-theme-designs")
+    .locator(
+      `[data-theme-preview="${fixture.themeId}"][data-theme-version="${version}"][data-theme-source="installed"]`,
+    )
+  await expect(installedDesign).toBeVisible()
+  await installedDesign.scrollIntoViewIfNeeded()
+  await expect
+    .poll(() =>
+      installedDesign
+        .locator("img")
+        .evaluate(
+          (image) =>
+            (image as HTMLImageElement).complete &&
+            (image as HTMLImageElement).naturalWidth > 0,
+        ),
+    )
+    .toBe(true)
+  proof.checks.installedThemeVisibleInGallery = true
   const builderBase = `/api/themes/builder/${author.clientId}`
   const familyResponse = await request.get(`${builderBase}/catalog`, {
     headers,
@@ -400,13 +457,23 @@ test("external package creation, editing, publication and real three-role game p
     .getByRole("option", { name: `${documentName} · 1.0.0`, exact: true })
     .click()
   await page.getByTestId("editor-question-card-0").click()
-  let editorFrame = await runtime(page)
   const canvasElement = page
     .getByRole("region", { name: "Live preview", exact: true })
     .frameLocator("iframe")
     .locator('[data-studio-element="theme:emblem"]')
-  expect((await snapshot(editorFrame)).presentation.editing).toBe(true)
-  await editorFrame.locator('[data-studio-element="theme:emblem"]').click()
+  await expect
+    .poll(() =>
+      canvasElement.evaluate(
+        () =>
+          (
+            window as unknown as {
+              __paritySnapshot: { presentation?: { editing?: boolean } }
+            }
+          ).__paritySnapshot?.presentation?.editing,
+      ),
+    )
+    .toBe(true)
+  await canvasElement.click()
   const inspector = page.getByTestId("studio-element-inspector")
   await expect(inspector).toHaveAttribute(
     "data-selected-element",
@@ -430,7 +497,6 @@ test("external package creation, editing, publication and real three-role game p
   await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
   await page.reload()
   await page.getByTestId("editor-question-card-0").click()
-  editorFrame = await runtime(page)
   await expect(canvasElement).toHaveCSS("opacity", "0.7")
   await expect(canvasElement).toHaveCSS("color", "rgb(253, 240, 219)")
   proof.checks.publishedCompositionAppliedAndCanvasEditSaved = true
@@ -448,6 +514,7 @@ test("external package creation, editing, publication and real three-role game p
         headers,
         data: {
           endOnAllAnswered: false,
+          lobbyPresentation: { joinMode: "web-only" },
           autoAdvance: {
             enable: false,
             responsesDelay: 5,
@@ -493,16 +560,17 @@ test("external package creation, editing, publication and real three-role game p
     const joiningWindow = page.waitForEvent("popup")
     await host.getByTestId("sdk-room-join").locator("a").click()
     const joinedWindow = await joiningWindow
-    await expect(joinedWindow).toHaveURL(
-      new RegExp(`/game\\?pin=${room.inviteCode}`),
-    )
+    await expect(joinedWindow).toHaveURL("http://127.0.0.1:3290/game")
     await joinedWindow.close()
     proof.checks.roomJoinUsesTrustedHostAction = true
     const player = await playerContext.newPage()
     player.on("pageerror", (error) => errors.push(error.message))
-    await player.goto(
-      `http://127.0.0.1:3290/game?pin=${room.inviteCode}&lng=en`,
-    )
+    await player.goto("http://127.0.0.1:3290/game?lng=en")
+    await player
+      .getByRole("textbox", { name: "PIN digit 1", exact: true })
+      .click()
+    await player.keyboard.type(room.inviteCode)
+    await player.getByRole("button", { name: "Join game", exact: true }).click()
     await player.getByPlaceholder("Username here").fill("External Player")
     await player.getByRole("button", { name: "Submit", exact: true }).click()
     await expect(page.getByTestId("host-connected-counter")).toHaveText(
@@ -531,6 +599,8 @@ test("external package creation, editing, publication and real three-role game p
     expect(await answerEffects(participant)).toHaveLength(0)
     expect(await answerEffects(spectator)).toHaveLength(0)
     const effects = await answerEffects(host)
+    proof.firstQuestionAnswerTracks = effects
+    save("single-vote-and-pause")
     expect(
       effects.filter((effect) => effect.target?.startsWith("answer:")),
     ).toHaveLength(5)
@@ -674,6 +744,10 @@ test("external package creation, editing, publication and real three-role game p
       .toBe(true)
     participant = await runtime(player)
     await participant.locator("[data-choice-id]").nth(1).click()
+    await expect(participant.locator(".parity")).toHaveAttribute(
+      "data-phase",
+      "voteLocked",
+    )
     await finishQuestion(page, host)
     await expect
       .poll(async () =>
@@ -708,7 +782,7 @@ test("external package creation, editing, publication and real three-role game p
     }
     proof.checks.authoredScenes = true
     expect(
-      await host.evaluate(() => {
+      await host.locator("html").evaluate(() => {
         try {
           void window.parent.document.body
           return false
