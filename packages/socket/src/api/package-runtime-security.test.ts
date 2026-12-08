@@ -188,6 +188,7 @@ async function roomFixture(mixed = false) {
       legacyPolicy: "theme-defaults",
       overrides: {},
     }
+
     if (mixed) {
       extras.defaults.showTheme = createDefaultShowTheme()
       extras.timeline[1].themeAssignment = {
@@ -206,9 +207,10 @@ async function roomFixture(mixed = false) {
         [selectedId, siblingId].sort(),
       )
       expect(Object.keys(preview?.runtimeUrls ?? {}).sort()).toEqual(
-        [selectedId + "@1.0.0", siblingId + "@1.0.0"].sort(),
+        [`${selectedId}@1.0.0`, `${siblingId}@1.0.0`].sort(),
       )
     }
+
     writeSidecar(getPath, quiz.id, extras)
 
     return launchNativeGame({ managerId: owner, quiz })
@@ -275,7 +277,7 @@ afterAll(() => Registry.getInstance().stopCleanupTask())
 describe("room and package capability boundaries", () => {
   it("switches between installed package themes in one authorized room and on reverse seeks", async () => {
     const { game, receipt, runtime, privateName } = await roomFixture(true)
-    const session = game["extensionSession"]!
+    const session = game.extensionSession!
     const pin = game.inviteCode
     const roomId = game.gameId
     const defaultId = createDefaultShowTheme().id
@@ -289,9 +291,10 @@ describe("room and package capability boundaries", () => {
         expect(state.extras.defaults).toMatchObject({
           showTheme: { id, version: "1.0.0" },
         })
-        if (id === defaultId)
+
+        if (id === defaultId) {
           expect(state.extras.themeDefinitionJson).toBeUndefined()
-        else
+        } else {
           expect(
             JSON.parse(String(state.extras.themeDefinitionJson)),
           ).toMatchObject({
@@ -301,6 +304,7 @@ describe("room and package capability boundaries", () => {
               buildDigest: receipt.buildDigest,
             },
           })
+        }
       }
       expect(game.inviteCode).toBe(pin)
     }
@@ -315,7 +319,7 @@ describe("room and package capability boundaries", () => {
       expect(
         game.canViewRuntimeTheme(receipt.sourceDigest, id, "wrong-build"),
       ).toBe(false)
-      const response = await request(runtime + id + "?roomId=" + roomId)
+      const response = await request(`${runtime + id}?roomId=${roomId}`)
       expect(response.status).toBe(200)
       const url = new URL(((await response.json()) as { url: string }).url)
       const access = readRuntimeAccess(
@@ -325,13 +329,13 @@ describe("room and package capability boundaries", () => {
       )
       expect(Object.keys(access.bundle)).toEqual([id])
     }
-    const display = await request("/api/games/" + roomId + "/display-media")
+    const display = await request(`/api/games/${roomId}/display-media`)
     const cookie = display.headers
       .getSetCookie()
       .find((c) => c.startsWith("tdz_room="))!
       .split(";")[0]
     expect(
-      (await request("/api/media/raw/" + privateName, { cookie })).status,
+      (await request(`/api/media/raw/${privateName}`, { cookie })).status,
     ).toBe(404)
   })
 

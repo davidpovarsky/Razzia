@@ -153,7 +153,8 @@ export function createSocialHandoff(
       identity.provider,
       identity.subject,
       identity.email,
-      identity.emailAuthoritative === true ? 1 : 0,
+
+      identity.emailAuthoritative ? 1 : 0,
       socialReturnTo(returnPath),
       Date.now() + SOCIAL_HANDOFF_SECONDS * 1000,
     )
@@ -296,7 +297,7 @@ export async function completeSocialLogin(
     } else {
       const candidate = db
         .prepare("SELECT id FROM accounts WHERE email=?")
-        .get(pending.email!) as { id: string } | undefined
+        .get(pending.email) as { id: string } | undefined
 
       if (candidate) {
         if (!linkOwner || candidate.id !== linkOwner.id) {

@@ -291,7 +291,7 @@ export function createSocialAuthRoutes(
         throw new Error()
       }
 
-      password = value as string | undefined
+      password = value
     } catch {
       return c.json({ error: "invalid-request" }, 400)
     }

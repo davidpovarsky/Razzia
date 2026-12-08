@@ -385,10 +385,11 @@ describe("activity privacy: verified edge geography", () => {
       "127.0.0.1:8080",
       "::1",
       "bad",
-    ])
+    ]) {
       expect(
         resolveActivityCountry({ peerAddress: ip }, { geoLookup: () => "GB" }),
       ).toEqual(unknownCountry)
+    }
     expect(
       resolveActivityCountry(
         { peerAddress: "8.8.8.8" },
@@ -413,8 +414,9 @@ describe("activity privacy: spreadsheet-safe export", () => {
       "  =1",
       "\t=1",
       "\r=1",
-    ])
+    ]) {
       expect(safeActivityCsvCell(value).startsWith("\"'")).toBe(true)
+    }
     expect(safeActivityCsvCell(null)).toBe('""')
     expect(safeActivityCsvCell(120)).toBe('"120"')
   })

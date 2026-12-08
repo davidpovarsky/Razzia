@@ -28,11 +28,9 @@ export function activityIpBytes(
       .slice(last + 1)
       .split(".")
       .map(Number)
-    address =
-      address.slice(0, last + 1) +
-      ((octets[0] << 8) | octets[1]).toString(16) +
-      ":" +
-      ((octets[2] << 8) | octets[3]).toString(16)
+    address = `${
+      address.slice(0, last + 1) + ((octets[0] << 8) | octets[1]).toString(16)
+    }:${((octets[2] << 8) | octets[3]).toString(16)}`
   }
 
   const [prefix, suffix] = address.split("::")

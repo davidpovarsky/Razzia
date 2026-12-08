@@ -53,12 +53,16 @@ function seed(s: ActivityStore, tenantId: string, clientId: string | null) {
     device: "unknown",
     browser: "unknown",
     metadata: {},
-  } as Omit<ActivityEvent, "sequence" | "receivedAt">)
+  })
   s.drain()
 }
 afterEach(() => {
-  for (const s of stores.splice(0)) s.close()
-  for (const db of sources.splice(0)) db.close()
+  for (const s of stores.splice(0)) {
+    s.close()
+  }
+  for (const db of sources.splice(0)) {
+    db.close()
+  }
 })
 
 describe("live authorized customer directory", () => {
@@ -117,8 +121,9 @@ describe("live authorized customer directory", () => {
   it("reads current directory changes at request time and explicitly reports bounded truncation", () => {
     const { db, directory } = fixture()
     const insert = db.prepare("INSERT INTO managed_clients VALUES(?,?,?)")
-    for (let i = 0; i < 501; i++)
+    for (let i = 0; i < 501; i++) {
       insert.run(`large-${i}`, "tenant-a", "Large matched directory")
+    }
     const result = directory.search("Large", { tenants: ["tenant-a"] })
     expect(result.matches).toHaveLength(500)
     expect(result.truncated).toBe(true)

@@ -24,8 +24,8 @@ const label = (value: unknown) =>
         .slice(0, 200)
     : undefined
 
-/** Authorized names are joined from the existing directory only at read time.
- * Analytics storage, outbox, exports and event payloads never receive names. */
+// Authorized names are joined from the existing directory only at read time.
+// Analytics storage, outbox, exports and event payloads never receive names.
 export class ActivityCustomerDirectory {
   private readonly database: () => DatabaseSync
   constructor(database: () => DatabaseSync = getAccountDb) {

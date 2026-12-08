@@ -15,7 +15,7 @@ let directory: string,
   accountId: string,
   token: string,
   sid: string
-const readers: ReadableStreamDefaultReader<Uint8Array>[] = []
+const readers: Array<ReadableStreamDefaultReader<Uint8Array>> = []
 const decode = (value?: Uint8Array) => new TextDecoder().decode(value)
 
 beforeEach(async () => {
@@ -47,8 +47,9 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  for (const reader of readers.splice(0))
+  for (const reader of readers.splice(0)) {
     await reader.cancel().catch(() => undefined)
+  }
   store.close()
   closeAccountDb()
   vi.unstubAllEnvs()
@@ -153,23 +154,30 @@ describe("live activity authorization and replay across real account sessions", 
       expect(decode((await reader.read()).value)).toContain("event: activity")
       expect(decode((await reader.read()).value)).toContain("event: heartbeat")
 
-      if (reason === "logout") revokeAccountSession(sid)
+      if (reason === "logout") {
+        revokeAccountSession(sid)
+      }
 
-      if (reason === "account-disabled")
+      if (reason === "account-disabled") {
         getAccountDb()
           .prepare("UPDATE accounts SET disabled=1 WHERE id=?")
           .run(accountId)
+      }
 
-      if (reason === "admin-removed") vi.stubEnv("TADAZZ_ACTIVITY_ADMINS", "")
+      if (reason === "admin-removed") {
+        vi.stubEnv("TADAZZ_ACTIVITY_ADMINS", "")
+      }
 
-      if (reason === "scope-changed")
+      if (reason === "scope-changed") {
         vi.stubEnv(
           "TADAZZ_ACTIVITY_ADMIN_TENANTS",
           JSON.stringify({ [accountId]: ["different-tenant"] }),
         )
+      }
 
-      if (reason === "feature-disabled")
+      if (reason === "feature-disabled") {
         vi.stubEnv("TADAZZ_ACTIVITY_ENABLED", "false")
+      }
 
       seed()
       expect(await reader.read()).toEqual({ value: undefined, done: true })
@@ -182,7 +190,7 @@ describe("live activity authorization and replay across real account sessions", 
         const next = reconnect.body!.getReader()
         readers.push(next)
         expect(decode((await next.read()).value)).toContain("event: heartbeat")
-      } else
+      } else {
         expect(reconnect.status).toBe(
           reason === "logout" || reason === "account-disabled"
             ? 401
@@ -190,6 +198,7 @@ describe("live activity authorization and replay across real account sessions", 
               ? 503
               : 403,
         )
+      }
     },
     5000,
   )
@@ -206,7 +215,9 @@ describe("live activity authorization and replay across real account sessions", 
     for (;;) {
       const chunk = await reader.read()
 
-      if (chunk.done) break
+      if (chunk.done) {
+        break
+      }
 
       text += decode(chunk.value)
     }

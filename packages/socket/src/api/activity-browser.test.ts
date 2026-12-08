@@ -118,7 +118,9 @@ describe("optional first-party activity collection", () => {
         events: [{ ...makeBatch().events[0], countryCode: "GB" }],
       },
     ]
-    for (const body of cases) expect((await post(body)).status).toBe(400)
+    for (const body of cases) {
+      expect((await post(body)).status).toBe(400)
+    }
     expect(recorded).not.toHaveBeenCalled()
   })
   it("denies cross-origin collection and arbitrary URL metadata", async () => {

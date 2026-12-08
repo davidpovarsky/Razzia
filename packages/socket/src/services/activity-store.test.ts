@@ -66,8 +66,12 @@ function open(
   return store
 }
 afterEach(() => {
-  for (const s of stores.splice(0)) s.close()
-  for (const p of dirs.splice(0)) rmSync(p, { recursive: true, force: true })
+  for (const s of stores.splice(0)) {
+    s.close()
+  }
+  for (const p of dirs.splice(0)) {
+    rmSync(p, { recursive: true, force: true })
+  }
 })
 
 describe("durable activity ingestion", () => {
@@ -188,13 +192,14 @@ describe("durable activity ingestion", () => {
 describe("authorized activity queries", () => {
   it("enforces tenant intersection, default customer filtering, safe search and stable event pagination", () => {
     const s = open()
-    for (let i = 0; i < 4; i++)
+    for (let i = 0; i < 4; i++) {
       s.enqueue(
         event({
           clientId: `client-${i}`,
           tenantId: i === 3 ? "tenant-b" : "tenant-a",
         }),
       )
+    }
     s.enqueue(event({ actorClass: "automated_test" }))
     s.drain()
     const first = s.events(filters({ limit: 2 }), { tenants: ["tenant-a"] })
@@ -239,8 +244,9 @@ describe("authorized activity queries", () => {
         accountId: "tenant-b",
         clientId: "client-a",
       }),
-    ])
+    ]) {
       expect(s.enqueue(input).accepted).toBe(true)
+    }
     expect(s.drain()).toBe(4)
 
     const result = s.customers(filters(), { tenants: ["tenant-a"] })
@@ -319,7 +325,7 @@ describe("authorized activity queries", () => {
     for (const [currency, amount] of [
       ["GBP", 10000],
       ["USD", 2000],
-    ] as const)
+    ] as const) {
       s.enqueue(
         event({
           name: "checkout.succeeded",
@@ -328,6 +334,7 @@ describe("authorized activity queries", () => {
           metadata: { amountMinor: amount, currency },
         }),
       )
+    }
     s.enqueue(
       event({
         name: "billing.refunded",
@@ -363,7 +370,7 @@ describe("authorized activity queries", () => {
       "checkout.succeeded",
       "room.started",
     ] as const
-    for (let i = 0; i < names.length; i++)
+    for (let i = 0; i < names.length; i++) {
       s.enqueue(
         event({
           name: names[i],
@@ -375,6 +382,7 @@ describe("authorized activity queries", () => {
               : {},
         }),
       )
+    }
     s.enqueue(
       event({
         name: "editor.created",
@@ -397,13 +405,14 @@ describe("authorized activity queries", () => {
       p95: null,
       p99: null,
     })
-    for (const latencyMs of [10, 20, 30, 40, 100])
+    for (const latencyMs of [10, 20, 30, 40, 100]) {
       s.enqueue(
         event({
           name: "health.sample",
           metadata: { component: "api", latencyMs, statusCode: 200 },
         }),
       )
+    }
     s.enqueue(
       event({
         name: "phone.failed",
@@ -447,10 +456,13 @@ describe("authorized activity queries", () => {
   })
   it("promotes a bounded synthetic load with monotonic cursors and no missing accepted events", () => {
     const s = open(":memory:", { maxPending: 1200 })
-    for (let i = 0; i < 1000; i++)
+    for (let i = 0; i < 1000; i++) {
       expect(s.enqueue(event()).accepted).toBe(true)
+    }
     let count = 0
-    for (let i = 0; i < 10; i++) count += s.drain(100)
+    for (let i = 0; i < 10; i++) {
+      count += s.drain(100)
+    }
     expect(count).toBe(1000)
     expect(s.latestSequence()).toBe(1000)
     expect(s.health(filters()).queueDepth).toBe(0)

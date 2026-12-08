@@ -272,7 +272,7 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
 interface CachedKeys {
   until: number
   fetchedAt: number
-  keys: Record<string, unknown>[]
+  keys: Array<Record<string, unknown>>
 }
 
 export class SocialIdentityVerifier {

@@ -206,7 +206,9 @@ it("uses the source game's latest saved roster for future managed-client rooms",
   await withAccount(ownerId, () => {
     const extras = readSidecar(getPath, quizId)
 
-    if (!extras) throw new Error("Missing source game metadata")
+    if (!extras) {
+      throw new Error("Missing source game metadata")
+    }
 
     writeSidecar(getPath, quizId, {
       ...extras,

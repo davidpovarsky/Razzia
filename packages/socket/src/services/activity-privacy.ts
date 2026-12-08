@@ -141,7 +141,7 @@ export function sanitizeActivityMetadata(
       .filter(Boolean),
   ),
 ): ActivityMetadata {
-  if (!Object.prototype.hasOwnProperty.call(activityMetadataSchemas, name)) {
+  if (!Object.hasOwn(activityMetadataSchemas, name)) {
     return {}
   }
 
@@ -153,7 +153,7 @@ export function sanitizeActivityMetadata(
   const projected: ActivityMetadata = Object.create(null)
   const source = input as Record<string, unknown>
   for (const key of Object.keys(schema.shape)) {
-    if (!Object.prototype.hasOwnProperty.call(source, key)) {
+    if (!Object.hasOwn(source, key)) {
       continue
     }
 
@@ -198,7 +198,7 @@ export function sanitizeActivityMetadata(
   }
   const parsed = schema.safeParse(projected)
 
-  return parsed.success ? (parsed.data as ActivityMetadata) : {}
+  return parsed.success ? parsed.data : {}
 }
 
 export type ActivityConsent = "granted" | "denied" | "unset"

@@ -784,7 +784,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       const { rosterPlayerId } = await json<{ rosterPlayerId: string }>(joined)
       game.updateSettings({ endOnAllAnswered })
       await startPersistedGame(game, question)
-      const epoch = game.getCurrentQuestionPstnSupport().epoch
+      const { epoch } = game.getCurrentQuestionPstnSupport()
       const vote = await request("/games/pilot-phone", {
         method: "POST",
         body: {
@@ -809,7 +809,9 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       })
       expect(acknowledged.correct).toBeUndefined()
 
-      if (!endOnAllAnswered) game.advance()
+      if (!endOnAllAnswered) {
+        game.advance()
+      }
 
       await vi.advanceTimersByTimeAsync(1000)
       expect(game.roundManager.currentStepName).toBe("reveal")
@@ -935,7 +937,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         await started
       }
 
-      const epoch = game.getCurrentQuestionPstnSupport().epoch
+      const { epoch } = game.getCurrentQuestionPstnSupport()
       const response = await request("/games/pilot-phone", {
         method: "POST",
         body: {

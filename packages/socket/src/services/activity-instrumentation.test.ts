@@ -158,8 +158,9 @@ beforeEach(async () => {
 })
 
 afterEach(() => {
-  for (const game of Registry.getInstance().getAllGames())
+  for (const game of Registry.getInstance().getAllGames()) {
     Registry.getInstance().removeGame(game.gameId)
+  }
   Registry.getInstance().stopCleanupTask()
   stopActivity()
   closeAccountDb()

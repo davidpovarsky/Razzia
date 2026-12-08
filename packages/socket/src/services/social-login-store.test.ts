@@ -55,7 +55,9 @@ async function existingAccount(verified = true) {
     "existing-secure-password",
   )
 
-  if (verified) consumeCode(user.email, "verify", issueCode(user.id, "verify"))
+  if (verified) {
+    consumeCode(user.email, "verify", issueCode(user.id, "verify"))
+  }
 
   return user
 }
@@ -189,7 +191,9 @@ describe("social identity ownership", () => {
     )
     expect(result.status).toBe("authenticated")
 
-    if (result.status !== "authenticated") throw new Error("Expected account")
+    if (result.status !== "authenticated") {
+      throw new Error("Expected account")
+    }
 
     expect(
       await authenticate(identity.email!, "invented-password-value"),

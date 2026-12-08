@@ -18,7 +18,10 @@ import {
 } from "./activity-privacy"
 
 type Row = Record<string, string | number | null>
-type Cursor = { at: number; row: number }
+interface Cursor {
+  at: number
+  row: number
+}
 type Emit = (
   event: ActivityEventInput,
 ) => Pick<ActivityIngestReceipt, "accepted" | "retryable" | "reason">
@@ -29,9 +32,9 @@ const validTime = (n: unknown): n is number =>
   n > 0 &&
   n <= Date.now() + 60_000
 
-/** Read-only source scans. Only the activity store's private cursor advances.
- * Source timestamps describe exactly the recorded fact; an expiring session is
- * never converted into a fabricated login or human code-redemption event. */
+// Read-only source scans. Only the activity store's private cursor advances.
+// Source timestamps describe exactly the recorded fact; an expiring session is
+// never converted into a fabricated login or human code-redemption event.
 export class AccountActivityReconciler {
   private blocked = false
   constructor(
@@ -297,7 +300,7 @@ export function startAccountActivityReconciliation(): boolean {
       try {
         reconcileAccountActivity()
       } catch {
-        /* next bounded pass retries the unchanged durable cursor */
+        /* Next bounded pass retries the unchanged durable cursor */
       }
     }, 30_000)
     timer.unref?.()

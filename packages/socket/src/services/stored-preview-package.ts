@@ -29,7 +29,7 @@ import {
 export function readStoredPreviewPackage(
   ownerId: string,
   show: TadaShowV1,
-  sourceAssets: readonly { url: string; bytes: number; sha256: string }[],
+  sourceAssets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>,
 ) {
   const contexts: ApplicationPackagePreview[] = []
   const definitions: ShowThemeDefinition[] = []
@@ -39,20 +39,34 @@ export function readStoredPreviewPackage(
     show.defaults,
     show.cards,
   )) {
-    if (!selection || showThemeRegistry.get(selection.id, selection.version))
+    if (!selection || showThemeRegistry.get(selection.id, selection.version)) {
       continue
+    }
+
     const key = `${selection.id}@${selection.version}`
-    if (seen.has(key)) continue
+
+    if (seen.has(key)) {
+      continue
+    }
+
     seen.add(key)
     const definition = installedThemeForSelection(ownerId, selection)
-    if (!definition) throw new PreviewSourceError(409)
+
+    if (!definition) {
+      throw new PreviewSourceError(409)
+    }
+
     const context = packageInstallerEnabled()
       ? readPackageReceipt(ownerId, selection, definition, sourceAssets)
       : undefined
-    if (context) contexts.push(context)
-    else {
-      if (definition.kind === "sandboxed-react")
+
+    if (context) {
+      contexts.push(context)
+    } else {
+      if (definition.kind === "sandboxed-react") {
         throw new PreviewSourceError(409)
+      }
+
       definitions.push(definition)
       const retained = readAccountPreviewAssets(
         {
@@ -68,14 +82,20 @@ export function readStoredPreviewPackage(
         ],
       )
       for (const asset of definition.assets) {
-        if (!ownedMediaPath(asset.url)) continue
+        if (!ownedMediaPath(asset.url)) {
+          continue
+        }
+
         const actual = retained.find((entry) => entry.url === asset.url)
-        if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes)
+
+        if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes) {
           throw new PreviewSourceError(409)
+        }
       }
       assets.push(...retained)
     }
   }
+
   return mergeApplicationThemeContexts(contexts, definitions, assets)
 }
 
@@ -83,7 +103,7 @@ function readPackageReceipt(
   ownerId: string,
   selection: ShowThemeSelection,
   definition: ShowThemeDefinition,
-  sourceAssets: readonly { url: string; bytes: number; sha256: string }[],
+  sourceAssets: ReadonlyArray<{ url: string; bytes: number; sha256: string }>,
 ): ApplicationPackagePreview | undefined {
   const store = packageStore()
   const rows = store.db
@@ -91,19 +111,33 @@ function readPackageReceipt(
       "SELECT upload FROM packages WHERE tenant=? AND phase='installed' AND EXISTS (SELECT 1 FROM json_each(packages.definitions) WHERE json_extract(value,'$.id')=? AND json_extract(value,'$.version')=?)",
     )
     .all(ownerId, selection.id, selection.version)
-  if (!rows.length) return undefined
-  if (rows.length !== 1) throw new PreviewSourceError(409)
+
+  if (!rows.length) {
+    return undefined
+  }
+
+  if (rows.length !== 1) {
+    throw new PreviewSourceError(409)
+  }
+
   const uploadId = String(rows[0].upload)
   const principal = { tenantId: ownerId, userId: ownerId, grants: [] }
   const receipt = store.details(principal, uploadId)
-  if (!receipt.buildDigest || (definition.sandbox && !packageRuntimeEnabled()))
+
+  if (
+    !receipt.buildDigest ||
+    (definition.sandbox && !packageRuntimeEnabled())
+  ) {
     throw new PreviewSourceError(409)
+  }
+
   if (
     definition.runtime &&
     (definition.runtime.sourceDigest !== receipt.sourceDigest ||
       definition.runtime.buildDigest !== receipt.buildDigest)
-  )
+  ) {
     throw new PreviewSourceError(409)
+  }
 
   const retained = readAccountPreviewAssets(
     {
@@ -114,8 +148,10 @@ function readPackageReceipt(
   )
   for (const asset of definition.assets) {
     const actual = retained.find((item) => item.url === asset.url)
-    if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes)
+
+    if (actual?.sha256 !== asset.sha256 || actual.bytes !== asset.bytes) {
       throw new PreviewSourceError(409)
+    }
   }
   const assets = new Map(
     sourceAssets
@@ -124,24 +160,31 @@ function readPackageReceipt(
   )
   for (const asset of retained) {
     const existing = assets.get(asset.url)
+
     if (
       existing &&
       (existing.sha256 !== asset.sha256 || existing.bytes !== asset.bytes)
-    )
+    ) {
       throw new PreviewSourceError(409)
+    }
+
     assets.set(asset.url, asset)
   }
   const runtimeUrls: Record<string, string> = {}
+
   if (definition.sandbox) {
     const origin = process.env.TADAZZ_PACKAGE_RUNTIME_ORIGIN
     const parent = process.env.TADAZZ_PACKAGE_PARENT_ORIGIN
+
     if (
       !origin ||
       !parent ||
       new URL(origin).protocol !== "https:" ||
       new URL(origin).origin === new URL(parent).origin
-    )
+    ) {
       throw new PreviewSourceError(409)
+    }
+
     const ticket = issueRuntimeAccess(
       store,
       principal,
@@ -152,6 +195,7 @@ function readPackageReceipt(
     runtimeUrls[definition.id] =
       `${new URL(origin).origin}/render?ticket=${encodeURIComponent(ticket)}&theme=${encodeURIComponent(definition.id)}`
   }
+
   return {
     uploadId,
     revision: receipt.revision,

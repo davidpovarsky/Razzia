@@ -85,7 +85,7 @@ finally { db.close(); }`,
 
 function sidecarIdentities() {
   return ["-wal", "-shm"].map((suffix) => {
-    const stat = statSync(join(directory, "tadazz-accounts.sqlite" + suffix))
+    const stat = statSync(join(directory, `tadazz-accounts.sqlite${suffix}`))
 
     return [stat.dev, stat.ino]
   })

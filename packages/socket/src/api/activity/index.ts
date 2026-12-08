@@ -32,7 +32,9 @@ export interface ActivityAdmin {
   expiresAt: number
 }
 
-type ActivityApiEnv = { Variables: { activityAdmin: ActivityAdmin } }
+interface ActivityApiEnv {
+  Variables: { activityAdmin: ActivityAdmin }
+}
 const ID = /^[A-Za-z0-9_:-]{1,128}$/u
 const list = (value: string | undefined) =>
   new Set(
@@ -42,8 +44,8 @@ const list = (value: string | undefined) =>
       .filter((s) => ID.test(s)),
   )
 
-/** Deliberately independent of customer MANAGER role. Browser headers cannot
- * grant membership, a tenant, a test identity or global scope. */
+// Deliberately independent of customer MANAGER role. Browser headers cannot
+// grant membership, a tenant, a test identity or global scope.
 export function resolveActivityAdmin(
   claims: SessionClaims | undefined,
   env: NodeJS.ProcessEnv = process.env,
@@ -594,7 +596,7 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
         }
 
         try {
-          // readClaims rechecks the original bearer token against its revocable
+          // ReadClaims rechecks the original bearer token against its revocable
           // account session. Do not keep a once-authorized stream alive after
           // logout, account disablement or an administrator/scope change.
           const claims = await authenticate(c)

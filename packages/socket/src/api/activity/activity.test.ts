@@ -77,7 +77,9 @@ function router(
   })
 }
 afterEach(() => {
-  for (const s of stores.splice(0)) s.close()
+  for (const s of stores.splice(0)) {
+    s.close()
+  }
 })
 
 describe("activity administration trust boundary", () => {
