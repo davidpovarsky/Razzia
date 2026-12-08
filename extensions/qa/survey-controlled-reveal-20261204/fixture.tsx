@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import { TadazzSurveyCards } from "../../src/presentation/tadazz-answer-cards"
@@ -5,18 +6,45 @@ import { PlatformControlsProvider } from "../../src/presentation/platform-contro
 import Button from "../../../packages/web/src/components/Button"
 import { calculateRevealState } from "../../src/presentation/reveal-timeline"
 
-const root = createRoot(document.getElementById("root")!)
+interface SurveyConfig {
+  dir?: "ltr" | "rtl"
+  reduced?: boolean
+  elapsedMs?: number
+  epoch?: string | number
+  startedAt?: ComponentProps<typeof TadazzSurveyCards>["serverRevealStartedAt"]
+  controlled?: boolean
+  paused?: boolean
+  leaderLabel?: ComponentProps<typeof TadazzSurveyCards>["leaderLabel"]
+}
+
+function requireFixtureValue<Value>(
+  value: Value | null | undefined,
+  message: string,
+): Value {
+  if (value === null || value === undefined) {
+    throw new Error(message)
+  }
+
+  return value
+}
+
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing fixture root"),
+)
 const nativeRAF = window.requestAnimationFrame.bind(window)
 let rafRequests = 0
 window.requestAnimationFrame = (callback) => {
-  rafRequests++
+  rafRequests += 1
 
   return nativeRAF(callback)
 }
 let serial = 0
-let config: any = {}
+let config: SurveyConfig = {}
 const target = { 0: 80, 1: 20 }
-const settle = () => new Promise((resolve) => setTimeout(resolve, 90))
+const settle = () =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 90)
+  })
 const slot = {
   preset: "none",
   durationMs: 800,
@@ -110,15 +138,15 @@ function sample() {
 }
 Object.assign(window, {
   surveyQA: {
-    async load(next: any) {
+    async load(next: SurveyConfig) {
       config = next
-      serial++
+      serial += 1
       render()
       await settle()
 
       return sample()
     },
-    async patch(next: any) {
+    async patch(next: SurveyConfig) {
       config = { ...config, ...next }
       render()
       await settle()
