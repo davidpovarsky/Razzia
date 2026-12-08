@@ -449,7 +449,7 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
           legacy
           returnFocusTo='[data-testid="host-bottom-players-btn"]'
         >
-          <Dialog.Overlay className="tds-overlay" />
+          <Dialog.Overlay className="tds-overlay host-live-overlay" />
           <Dialog.Content
             className="host-roster-dialog"
             data-testid="host-players-modal"
@@ -470,6 +470,20 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
                     {snapshot.connectedNow}{" "}
                     {t("extensions:roster.connectedNow", "Connected Now")}
                   </span>
+                  <span aria-hidden="true">·</span>
+                  <span data-testid="kpi-disconnected">
+                    {snapshot.disconnectedNow}{" "}
+                    {t("extensions:roster.filterDisconnected")}
+                  </span>
+                  {(snapshot.notJoinedNow ?? 0) > 0 && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span data-testid="kpi-not-joined">
+                        {snapshot.notJoinedNow}{" "}
+                        {t("extensions:roster.filterNotJoined")}
+                      </span>
+                    </>
+                  )}
                 </Dialog.Description>
               </div>
               <Dialog.Close asChild>
@@ -905,7 +919,10 @@ const HostPlayersModal = ({ open, onOpenChange }: Props) => {
                           <strong
                             data-testid={`host-player-name-${person.rosterPlayerId}`}
                           >
-                            {person.displayName}
+                            {person.displayName ||
+                              (person.phoneE164
+                                ? formatFullPhoneDisplay(person.phoneE164)
+                                : "—")}
                           </strong>
                           <div className="host-roster-person-details">
                             {person.phoneE164 ? (

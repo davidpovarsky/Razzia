@@ -8,9 +8,9 @@
   flex-direction: column;
   gap: var(--tds-space-4);
   box-sizing: border-box;
-  width: min(64rem, calc(100vw - 2rem));
-  height: min(48rem, calc(100dvh - 2rem));
-  max-height: calc(100dvh - 2rem);
+  width: min(52rem, calc(100vw - 2rem));
+  height: min(38rem, 76dvh);
+  max-height: 76dvh;
   padding: var(--tds-space-6);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -194,8 +194,8 @@
     padding: var(--tds-space-4);
     gap: var(--tds-space-3);
     width: calc(100vw - 1rem);
-    height: calc(100dvh - 1rem);
-    max-height: calc(100dvh - 1rem);
+    height: min(38rem, 78dvh);
+    max-height: min(38rem, 78dvh);
   }
   .tds-scope .host-roster-toolbar {
     grid-template-columns: minmax(0, 1fr) auto auto;

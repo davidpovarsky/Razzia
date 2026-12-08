@@ -27,8 +27,7 @@ import { useEffect, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { useHostGameCommand } from "./use-host-game-command"
 import ManagerControlToolbar from "./ManagerControlToolbar"
-import GameSettingsModal from "@razzia/web/features/game/components/GameSettingsModal"
-import HostGuestJoinToggle from "./HostGuestJoinToggle"
+import { HostLiveRoomControls } from "./HostLiveRoomControls"
 import { useTadazzShellText } from "./tadazz-show/useTadazzLabels"
 import { NativeAudioCuePlayer } from "./tadazz-show/NativeAudioCuePlayer"
 import { usePlatformClock } from "./use-platform-clock"
@@ -238,8 +237,11 @@ export function PlatformGameOpening({
         />
         {manager && !isHostPresenting && (
           <HostControlBar className="ms-auto flex max-w-full flex-wrap items-center gap-2 p-2">
-            <HostGuestJoinToggle />
-            <GameSettingsModal />
+            <HostLiveRoomControls
+              extensionState={extensionState}
+              isConnected={isConnected}
+              totalPlayers={null}
+            />
           </HostControlBar>
         )}
       </HostFooter>
