@@ -680,6 +680,44 @@ class SourceControls(unittest.TestCase):
             check.qualified_school_sources(rows)
 
 
+class CurrentRoutingSourceControls(unittest.TestCase):
+    def source_rows(self):
+        repository = Path(check.__file__).resolve().parents[2]
+        names = (check.ROUTING, check.CONFIG, check.ORIGINAL_CONFIG, *check.QUALIFIED_SCHOOL_QA)
+        rows = {name: {"sha256": hashlib.sha256((repository / name).read_bytes()).hexdigest()}
+                for name in names}
+        return rows, json.loads((repository / check.ROUTING).read_bytes())
+
+    def test_current_routing_keeps_original_six_and_separate_family_acceptance(self):
+        rows, ledger = self.source_rows()
+        check.qualified_school_sources(rows)
+        self.assertEqual(ledger["originalSourceCases"], 153)
+        lane = next(row for row in ledger["lanes"] if row["name"] == "tadazz-show")
+        self.assertEqual(lane["projects"], ["chromium", "webkit-ipad"])
+        self.assertEqual(len(lane["cases"]) * len(lane["projects"]), 6)
+        self.assertEqual(check.original_argv(ledger), ["pnpm", "test:e2e", "--config=playwright.tadazz-show.config.ts",
+                         r"(^|/)tadazz\-full\-show\-parity\.spec\.ts$", "--reporter=list,json,github"])
+        self.assertEqual(ledger["nativeFamilyAcceptance"], {
+            "name": "native-family-entrance", "config": "playwright.family-entrance.config.ts",
+            "projects": ["chromium"], "browsers": "chromium", "buildOrdinarySite": False,
+            "remoteQa": "1", "gameSpeed": 1, "files": ["native-family-entrance.spec.ts"],
+            "cases": [{"file": "native-family-entrance.spec.ts",
+                       "title": "native Family default runs sequential entrances in a real three-role room"}],
+            "existingGuardedCases": [],
+        })
+
+    def test_changed_original_case_is_rejected_with_family_acceptance_present(self):
+        rows, ledger = self.source_rows()
+        check.qualified_school_sources(rows)
+        lane = next(row for row in ledger["lanes"] if row["name"] == "tadazz-show")
+        lane["cases"][0]["title"] += " changed original identity"
+        rows[check.ROUTING]["sha256"] = hashlib.sha256(json.dumps(ledger).encode()).hexdigest()
+        with self.assertRaises(ValueError) as caught:
+            check.qualified_school_sources(rows)
+        self.assertEqual(str(caught.exception),
+                         "Qualified original/School contract changed: packages/e2e/ci-case-routing.json")
+
+
 class OriginalAndControlInventory(unittest.TestCase):
     def test_exact_original_six_pass_are_eligible(self):
         ledger, report = ledger_and_report()
