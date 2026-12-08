@@ -759,6 +759,39 @@ export class PackageStore {
 
     return output
   }
+  /** Owner-bound metadata for installed package media, including game-only assets. */
+  installedMediaCatalog(tenant: string): ShowThemeDefinition["assets"] {
+    const rows = this.db
+      .prepare("SELECT * FROM packages WHERE tenant=? AND phase='installed'")
+      .all(tenant) as unknown as Row[]
+    const assets = new Map<string, ShowThemeDefinition["assets"][number]>()
+    for (const row of rows) {
+      const report = row.report
+        ? (JSON.parse(row.report) as ReturnType<
+            typeof inspectPackage
+          >["report"])
+        : inspectPackage(fs.readFileSync(this.archivePath(row))).report
+      for (const file of report.manifest.files) {
+        if (!["image", "video", "audio", "lottie"].includes(file.kind)) {
+          continue
+        }
+
+        const name = `pkg_${row.source.slice(0, 24)}_${file.sha256}.${file.path.split(".").at(-1)!.toLowerCase()}`
+        assets.set(name, {
+          id: name,
+          url: `/media/${name}`,
+          kind: file.kind as "image" | "video" | "audio" | "lottie",
+          sha256: file.sha256,
+          bytes: file.bytes,
+          provenance: file.provenance,
+          rights: file.rights,
+          preload: "slot",
+        })
+      }
+    }
+
+    return [...assets.values()]
+  }
   readMedia(tenant: string, name: string, previewSource = "") {
     if (!/^pkg_[a-f0-9]{24}_[a-f0-9]{64}\.[a-z0-9]+$/u.test(name)) {
       return null

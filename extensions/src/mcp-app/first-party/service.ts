@@ -237,6 +237,16 @@ function assertTimeoutMs(value: number | undefined): number {
 function cloneAuthoringPolicy(policy: AuthoringPolicy): AuthoringPolicy {
   return {
     allowedPublicAssetUrls: new Set(policy.allowedPublicAssetUrls),
+    ...(policy.installedAssets
+      ? { installedAssets: policy.installedAssets.bind(policy) }
+      : {}),
+    ...(policy.installedThemes
+      ? { installedThemes: policy.installedThemes.bind(policy) }
+      : {}),
+    ...(policy.themeRegistry ? { themeRegistry: policy.themeRegistry } : {}),
+    ...(policy.allowedPrivateAssetUrls
+      ? { allowedPrivateAssetUrls: new Set(policy.allowedPrivateAssetUrls) }
+      : {}),
     ...(policy.semantic
       ? {
           semantic: Object.freeze({

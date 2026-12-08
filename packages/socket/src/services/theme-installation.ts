@@ -199,6 +199,27 @@ export function themeWorkspacePrincipal(
   return { userId, tenantId, grants }
 }
 
+/** Exact definitions visible to one account; private packages never enter a global registry. */
+export function installedThemeDefinitions(
+  tenantId: string,
+): ShowThemeDefinition[] {
+  const definitions = enabledDemoThemes().concat(
+    themeInstallerEnabled() ? themeInstallationStore().catalog(tenantId) : [],
+    installedPackageThemes(tenantId),
+    themeInstallerEnabled() ? themeInstallationStore().catalog("platform") : [],
+  )
+  const unique = new Map<string, ShowThemeDefinition>()
+  for (const definition of definitions) {
+    const key = `${definition.id}@${definition.version}`
+
+    if (!unique.has(key)) {
+      unique.set(key, definition)
+    }
+  }
+
+  return [...unique.values()]
+}
+
 /** Capture approved definitions once per room. Later publishing cannot mutate an active room. */
 export function installedThemeForSelection(
   tenantId: string,
@@ -210,28 +231,10 @@ export function installedThemeForSelection(
 
   const { id, version } = selection as { id?: unknown; version?: unknown }
 
-  const demo = enabledDemoThemes().find(
-    (theme) => theme.id === id && theme.version === version,
-  )
-
-  if (demo) {
-    return demo
-  }
-
-  if (!themeInstallerEnabled()) {
-    return (
-      installedPackageThemes(tenantId).find(
-        (theme) => theme.id === id && theme.version === version,
-      ) ?? null
-    )
-  }
-
   return (
-    themeInstallationStore()
-      .catalog(tenantId)
-      .concat(installedPackageThemes(tenantId))
-      .concat(themeInstallationStore().catalog("platform"))
-      .find((theme) => theme.id === id && theme.version === version) ?? null
+    installedThemeDefinitions(tenantId).find(
+      (theme) => theme.id === id && theme.version === version,
+    ) ?? null
   )
 }
 

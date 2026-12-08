@@ -22,6 +22,7 @@ import type {
   NormalizedDraft,
   VerifiedPrincipal,
 } from "../server/dependencies.ts"
+import { resolveAuthoringPolicy } from "../server/authoring-policy.ts"
 import { normalizeDraft, normalizeStoredDraft } from "../server/authoring.ts"
 import { preserveSemanticState } from "../server/semantic-state.ts"
 import type { SemanticDraftPort } from "../server/semantic-drafts.ts"
@@ -1139,7 +1140,11 @@ export class FirstPartyOAuthGrants {
     policy: FirstPartyExportPolicy
   }) {
     const receipt = exportReceiptSchema.parse(raw)
-    const draft = checkedDraft(receipt.draft, { authoring: policy.authoring })
+    const draft = checkedDraft(
+      receipt.draft,
+      { authoring: policy.authoring },
+      accountId,
+    )
     const { data } = receipt
     const issuer = new URL(this.protocol.config.issuer)
     const prefix = `${issuer.pathname.replace(/\/$/u, "")}/downloads/`
@@ -1339,6 +1344,7 @@ export class FirstPartyOAuthGrants {
                   ...(row.locale === null ? {} : { locale: row.locale }),
                 },
                 { authoring: policy.authoring },
+                p.accountId,
               )
 
               if (draft.revision !== selected.expectedRevision) {
@@ -1503,8 +1509,8 @@ export class FirstPartyOAuthGrants {
     policy: AuthoringPolicy,
     assertIssued: (p: VerifiedPrincipal) => void,
   ): DraftRepository & { semantic: SemanticDraftPort } {
-    const checked = (value: unknown) =>
-      checkedDraft(value, { authoring: policy })
+    const checked = (p: VerifiedPrincipal, value: unknown) =>
+      checkedDraft(value, { authoring: policy }, p.accountId)
     const authority = (
       db: DatabaseSync,
       p: VerifiedPrincipal,
@@ -1538,7 +1544,7 @@ export class FirstPartyOAuthGrants {
         throw new ToolError("NOT_FOUND")
       }
 
-      return checked({
+      return checked(p, {
         draftId: row.id,
         revision: row.revision,
         authoredShowJson: row.authored,
@@ -1552,7 +1558,7 @@ export class FirstPartyOAuthGrants {
       change: { current: DraftRecord; next: NormalizedDraft },
     ): DraftRecord => {
       const { current, next } = change
-      const result = checked({
+      const result = checked(p, {
         ...current,
         ...next,
         revision: current.revision + 1,
@@ -1590,7 +1596,8 @@ export class FirstPartyOAuthGrants {
       selected?: { id: string; revision: number }
     }): DraftRecord => {
       assertIssued(p)
-      const normalized = normalizeDraft(draft.authoredShowJson, policy)
+      const scoped = resolveAuthoringPolicy(policy, p.accountId)
+      const normalized = normalizeDraft(draft.authoredShowJson, scoped)
 
       if (canonicalJson(normalized.summary) !== canonicalJson(draft.summary)) {
         throw new ToolError("VALIDATION_FAILED")
@@ -1643,7 +1650,7 @@ export class FirstPartyOAuthGrants {
             throw unavailable()
           }
 
-          const replay = checked(JSON.parse(prior.outcome))
+          const replay = checked(p, JSON.parse(prior.outcome))
           authority(db, p, required)
 
           return replay
@@ -1672,9 +1679,9 @@ export class FirstPartyOAuthGrants {
             preserveSemanticState(
               current.authoredShowJson,
               normalized.authoredShowJson,
-              policy,
+              scoped,
             ),
-            policy,
+            scoped,
           )
           result = write(db, p, { current, next: preserved })
         } else {
@@ -1686,7 +1693,7 @@ export class FirstPartyOAuthGrants {
             throw new ToolError("QUOTA_EXCEEDED")
           }
 
-          result = checked({
+          result = checked(p, {
             ...normalized,
             draftId: randomOpaque(),
             revision: 1,

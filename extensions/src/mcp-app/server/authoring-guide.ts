@@ -3,7 +3,7 @@ export const AUTHORING_GUIDE = `# Tadazz authored-show v1
 
 Use format tada-show/version 1, unique stable card keys, 1-based answer indices
 and empty settings. Existing schema refinements and preflight remain authoritative.
-Use apply_game_edit for bounded native theme/audio/background/picture changes and
+Use apply_game_edit for bounded theme/audio/background/picture changes and
 list_editing_assets for exact authorized asset references. Raw authored JSON does
 not admit arbitrary media URLs or raw theme/audio overrides. Existing account,
 revision and media-rights checks apply to every operation. Preview is a demo with
@@ -72,6 +72,14 @@ A phase marked classic in sandbox.slots explicitly chooses the compiled stage;
 implemented numeric or media scenes can retain the external theme's design.
 
 ## Edit an installed external theme
+
+list_themes includes exact theme versions installed for the current account.
+Use select-theme through apply_game_edit for a draft or apply_studio_game_edit
+for a saved game. Editing, undo, replacement, preview and export retain that
+same version. list_editing_assets returns admitted built-in or private package
+references; private /media/ paths remain account protected and grant no public
+access. Games may reuse their own package media even when it is not listed as a
+theme asset. Do not copy another account's media or invent asset digests.
 
 Choose its exact id/version in Studio or /studio/theme-builder. Installed external
 themes use the same shared entrances, visual/audio slots, global/card/role
