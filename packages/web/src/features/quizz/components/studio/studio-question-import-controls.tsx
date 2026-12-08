@@ -328,9 +328,10 @@ export function StudioQuestionImportControls() {
             {!loadingLibrary && !error && (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <button
+                  <Button
                     type="button"
-                    className="text-primary underline"
+                    size="sm"
+                    className="text-primary bg-transparent p-0 text-xs font-normal underline"
                     onClick={() =>
                       setSelected([
                         ...new Set([
@@ -344,14 +345,15 @@ export function StudioQuestionImportControls() {
                     }
                   >
                     {label("selectShown")}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
-                    className="text-primary underline"
+                    size="sm"
+                    className="text-primary bg-transparent p-0 text-xs font-normal underline"
                     onClick={() => setSelected([])}
                   >
                     {label("clear")}
-                  </button>
+                  </Button>
                 </div>
                 <div className="border-accent max-h-[42dvh] overflow-y-auto rounded-md border">
                   {filtered.slice(0, visible).map((entry) => (
