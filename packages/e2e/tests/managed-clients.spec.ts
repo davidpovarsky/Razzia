@@ -359,7 +359,10 @@ test("managed client code opens only assigned canonical games with the native cu
       "data-show-theme",
       packageGame.themeId,
     )
-    await expectRuntimeLobby(client, launched.inviteCode)
+    await expectRuntimeLobby(client, launched.inviteCode, {
+      kind: "sandbox",
+      layout: packageGame.style,
+    })
     const displayPromise = client.waitForEvent("popup")
     const displayMediaRequest = clientContext.waitForEvent("request", {
       predicate: (req) =>
@@ -374,7 +377,10 @@ test("managed client code opens only assigned canonical games with the native cu
     await expect(display).toHaveURL(
       `${baseURL}/display/${launched.gameId}?client=1`,
     )
-    await expectRuntimeLobby(display, launched.inviteCode)
+    await expectRuntimeLobby(display, launched.inviteCode, {
+      kind: "sandbox",
+      layout: packageGame.style,
+    })
     await expect(display.getByTestId("audience-display")).toHaveAttribute(
       "data-role",
       "spectator",
@@ -388,7 +394,10 @@ test("managed client code opens only assigned canonical games with the native cu
     await player.goto(`/game?pin=${launched.inviteCode}`)
     await player.getByPlaceholder("Username here").fill("Client Game Player")
     await player.getByRole("button", { name: "Submit", exact: true }).click()
-    await expectRuntimePlayerWait(player, launched.gameId)
+    await expectRuntimePlayerWait(player, launched.gameId, {
+      kind: "sandbox",
+      layout: packageGame.style,
+    })
     await expect(client.getByTestId("host-connected-counter")).toHaveText(
       "1 / 1",
     )

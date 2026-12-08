@@ -548,6 +548,7 @@ export function PackageApplicationPreviewStage({
           ref={observeContainer}
           data-native-application-preview
           data-preview-engine="tadazz-sandbox-stage"
+          data-preview-phase={phase}
           data-preview-ready={readyUrl === runtimeUrl}
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}
