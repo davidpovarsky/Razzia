@@ -14,6 +14,7 @@ async function expectFaqBelowHeader(page: Page) {
     .poll(async () => {
       const target = await heading.boundingBox()
       const header = await page.locator(".site-header").boundingBox()
+
       return target && header ? target.y - header.y - header.height : -1
     })
     .toBeGreaterThanOrEqual(0)
@@ -44,10 +45,13 @@ for (const language of ["en", "he"] as const) {
           ),
         ),
       ).toBe(true)
-      const destination = new URL(
-        (await link.getAttribute("href"))!,
-        page.url(),
-      )
+      const href = await link.getAttribute("href")
+
+      if (href === null) {
+        throw new Error("The FAQ link did not render an href")
+      }
+
+      const destination = new URL(href, page.url())
       expect(destination.searchParams.get("faq")).toBe("1")
       await link.click()
       await expect(page).toHaveURL(/\?view=how&faq=1$/)

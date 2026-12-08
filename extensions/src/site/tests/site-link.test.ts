@@ -22,7 +22,12 @@ async function renderedHref(href: string, download?: boolean) {
   const html = renderToStaticMarkup(createElement(RouterProvider, { router }))
   const rendered = /<a\b[^>]*\bhref="([^"]*)"/u.exec(html)?.[1]
   expect(rendered, html).toBeDefined()
-  return new URL(rendered!.replaceAll("&amp;", "&"), origin)
+
+  if (rendered === undefined) {
+    throw new Error("SiteLink did not render an anchor href")
+  }
+
+  return new URL(rendered.replaceAll("&amp;", "&"), origin)
 }
 
 describe("managed site link destinations", () => {
