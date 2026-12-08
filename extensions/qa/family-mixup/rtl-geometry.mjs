@@ -21,6 +21,7 @@ const browser = await chromium.launch({
     ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE }
     : {}),
 })
+
 try {
   const page = await browser.newPage({
     viewport: { width: 1920, height: 1080 },
@@ -48,8 +49,10 @@ try {
             const r = n.getBoundingClientRect()
             const c = (el) => {
               const b = el.getBoundingClientRect()
+
               return b.x + b.width / 2
             }
+
             return {
               x: r.x,
               y: r.y,
@@ -69,17 +72,19 @@ try {
       for (const [a, b] of [
         [0, 1],
         [2, 3],
-      ])
+      ]) {
         assert.ok(
           dir === "rtl" ? boxes[a].x > boxes[b].x : boxes[a].x < boxes[b].x,
           JSON.stringify({ family, dir, boxes }),
         )
+      }
       assert.ok(boxes[0].y < boxes[2].y)
       for (const b of boxes) {
         assert.ok(
           dir === "rtl" ? b.badge > b.center : b.badge < b.center,
           JSON.stringify({ family, dir, b }),
         )
+
         if (dir === "rtl") {
           assert.ok(b.percent < b.center, JSON.stringify({ family, dir, b }))
           assert.equal(b.align, "right")
@@ -99,11 +104,14 @@ try {
     "fm-feature-winner fm-calm",
   ]) {
     for (const dir of ["ltr", "rtl"]) {
-      const art = variant.includes("winner")
-        ? "fm-feature-art fm-trophy-art"
-        : variant.includes("refined")
-          ? "fm-feature-art"
-          : "fm-emblem fm-emblem-hero"
+      let art = "fm-emblem fm-emblem-hero"
+
+      if (variant.includes("winner")) {
+        art = "fm-feature-art fm-trophy-art"
+      } else if (variant.includes("refined")) {
+        art = "fm-feature-art"
+      }
+
       await page.setContent(
         stage(
           dir,
@@ -114,8 +122,10 @@ try {
       const r = await page.evaluate(() => {
         const center = (s) => {
           const b = document.querySelector(s).getBoundingClientRect()
+
           return b.x + b.width / 2
         }
+
         return {
           copy: center(".fm-event-copy"),
           art: center(".fm-feature-art,.fm-emblem-hero"),
@@ -142,8 +152,10 @@ try {
     const r = await page.evaluate(() => {
       const center = (s) => {
         const b = document.querySelector(s).getBoundingClientRect()
+
         return b.x + b.width / 2
       }
+
       return {
         title: center(".fm-board-heading"),
         board: center(".fm-board"),

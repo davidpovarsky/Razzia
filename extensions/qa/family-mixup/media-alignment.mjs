@@ -20,6 +20,7 @@ const browser = await chromium.launch({
 })
 const image =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150'%3E%3Crect width='300' height='150' fill='gold'/%3E%3C/svg%3E"
+
 try {
   const page = await browser.newPage({
     viewport: { width: 1920, height: 1080 },
@@ -38,6 +39,7 @@ try {
         const result = await page.evaluate(() => {
           const box = (el) => {
             const r = el.getBoundingClientRect()
+
             return {
               left: r.left,
               right: r.right,
@@ -46,14 +48,15 @@ try {
             }
           }
           const photo = document.querySelector(".fm-question-image")
-          const cards = Array.from(document.querySelectorAll(".fm-choice")).map(
-            box,
-          )
+          const cardBounds = Array.from(
+            document.querySelectorAll(".fm-choice"),
+          ).map(box)
+
           return {
             photo: box(photo),
             fit: getComputedStyle(photo).objectFit,
-            top: Math.min(...cards.map((r) => r.top)),
-            bottom: Math.max(...cards.map((r) => r.bottom)),
+            top: Math.min(...cardBounds.map((r) => r.top)),
+            bottom: Math.max(...cardBounds.map((r) => r.bottom)),
             clock: box(document.querySelector(".fm-clock")),
             round: box(document.querySelector(".fm-round-pill")),
             status: box(document.querySelector(".fm-status")),
