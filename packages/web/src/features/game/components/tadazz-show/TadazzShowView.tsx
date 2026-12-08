@@ -29,7 +29,6 @@ import {
   type ExtensionStateEnvelope,
   type QuizExtrasV1,
   type QuestionReveal,
-  shouldShowLobbyPin,
   type TeamDefinition,
 } from "@razzia/extensions/core"
 import {
@@ -66,13 +65,9 @@ import {
   type StageStep,
   type TadazzStageHandle,
 } from "@razzia/extensions/presentation"
-import Tooltip from "@razzia/web/components/Tooltip"
-import GameSettingsModal from "@razzia/web/features/game/components/GameSettingsModal"
-import HostPlayersModal from "@razzia/web/features/game/components/HostPlayersModal"
+import { HostLiveRoomControls } from "../HostLiveRoomControls"
 import ManagerControlToolbar from "@razzia/web/features/game/components/ManagerControlToolbar"
 import QuestionDialog from "@razzia/web/features/game/components/QuestionDialog"
-import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
-import HostGuestJoinToggle from "@razzia/web/features/game/components/HostGuestJoinToggle"
 import { ExtensionStateProvider } from "@razzia/web/features/game/contexts/extension-state-context"
 import {
   useEvent,
@@ -90,9 +85,7 @@ import {
   CircleQuestionMark,
   Image,
   LogOut,
-  PhoneCall,
   SkipForward,
-  Users,
   Video,
 } from "lucide-react"
 import {
@@ -228,7 +221,6 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const playerStatus = usePlayerStore((s) => s.status)
   const { questionStates } = useQuestionStore()
   const currentQuestionNumber = questionStates?.current
-  const [playersModalOpen, setPlayersModalOpen] = useState(false)
   const tieRequestPendingRef = useRef(false)
   const reduced = useMemo(prefersReducedMotion, [])
   const sampledServerClockOffset = useServerClockOffset()
@@ -1544,10 +1536,6 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const connectedCount =
     managerState.hostPresence?.connectedNow ??
     managerState.players.filter((p) => p.connected).length
-  const registeredCount =
-    managerState.hostPresence?.registeredTotal ??
-    totalPlayers ??
-    managerState.players.length
   const participation = extensionState?.extras.participation as
     | {
         connected: number
@@ -2030,66 +2018,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     className="z-50 ms-auto box-border flex max-w-full flex-wrap items-center gap-2 p-2 sm:gap-3"
                     data-testid="tadazz-host-controls"
                   >
-                    {managerState.inviteCode &&
-                      props.statusName !== STATUS.SHOW_ROOM && (
-                        <div
-                          className="tz-x-pill flex shrink-0 items-center gap-2"
-                          style={{
-                            fontSize: 16,
-                            padding: "6px 14px",
-                          }}
-                        >
-                          {!managerState.locked &&
-                            shouldShowLobbyPin(
-                              readPublicLobbyDirectory(
-                                extensionState?.extras.lobbyFullShow,
-                              ),
-                            ) && (
-                              <>
-                                <span>{managerState.inviteCode}</span>
-                              </>
-                            )}
-                          <RoomLockButton className="-mx-1 rounded-md p-1 hover:bg-white/20" />
-                        </div>
-                      )}
-                    <HostGuestJoinToggle />
-                    <Tooltip
-                      content={t(
-                        "extensions:roster.liveModalTitle",
-                        "Players & Live Connection Status",
-                      )}
-                    >
-                      <NativeButton
-                        size="sm"
-                        type="button"
-                        onClick={() => setPlayersModalOpen(true)}
-                        data-testid="host-bottom-players-btn"
-                        className="tz-x-pill ml-auto flex shrink-0 items-center gap-1.5"
-                        style={{
-                          fontSize: 16,
-                          padding: "6px 14px",
-                          opacity: isConnected ? 1 : 0.6,
-                        }}
-                      >
-                        <Users className="size-5" />
-                        <span data-testid="host-connected-counter">
-                          {registeredCount > 0 &&
-                          (registeredCount !== connectedCount ||
-                            managerState.hostPresence)
-                            ? `${connectedCount} / ${registeredCount}`
-                            : String(
-                                totalPlayers ?? managerState.players.length,
-                              )}
-                        </span>
-                        <PhoneCall className="size-3" />
-                      </NativeButton>
-                    </Tooltip>
-                    <GameSettingsModal
-                      onOpenRoster={() => setPlayersModalOpen(true)}
-                    />
-                    <HostPlayersModal
-                      open={playersModalOpen}
-                      onOpenChange={setPlayersModalOpen}
+                    <HostLiveRoomControls
+                      extensionState={extensionState}
+                      totalPlayers={totalPlayers}
+                      isConnected={isConnected}
+                      showLock={props.statusName !== STATUS.SHOW_ROOM}
                     />
                   </HostControlBar>
                 )
