@@ -231,6 +231,15 @@ export function MyGames({
                     ? "Try another search."
                     : "Create a game or import an existing show.",
                 )}
+                action={
+                  games.length === 0 && !search ? (
+                    <div className="button-row">
+                      <SiteLink className="btn ghost" href="/studio/explore">
+                        {t("Browse games")}
+                      </SiteLink>
+                    </div>
+                  ) : undefined
+                }
               />
             </div>
           )}
@@ -238,11 +247,6 @@ export function MyGames({
             <SiteLink className="game-card new-card" href="/studio/create">
               <div className="newicon">+</div>
               <h3>{t("Create game")}</h3>
-            </SiteLink>
-          )}
-          {games.length === 0 && !search && (
-            <SiteLink className="btn ghost" href="/studio/explore">
-              {t("Browse games")}
             </SiteLink>
           )}
         </div>
