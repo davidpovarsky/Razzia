@@ -136,7 +136,14 @@ export class SupportRuntime {
       correlationId,
     }).incidentId
   }
-  async handle({ channel, actor, eventId, text, lang: preferred }) {
+  async handle({
+    channel,
+    actor,
+    eventId,
+    text,
+    lang: preferred,
+    preReservedId = null,
+  }) {
     const lang =
       preferred === "he" || preferred === "en"
         ? preferred
@@ -159,6 +166,8 @@ export class SupportRuntime {
 
     if (pairing && channel !== "voice") {
       if (await this.link(channel, actor, pairing[1])) {
+        this.store.setLang?.(channel, actor, lang)
+
         return result("linked", lang)
       }
 
@@ -179,6 +188,8 @@ export class SupportRuntime {
     if (b.human) {
       return null
     }
+
+    this.store.setLang?.(channel, actor, lang)
 
     const c = classify(text)
 
@@ -232,6 +243,8 @@ export class SupportRuntime {
       return result("human", lang, { incidentId: incident, handoff: true })
     }
 
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
+
     const prev = b.sessionId
       ? this.policy.db
           .prepare("SELECT state FROM sessions WHERE id=?")
@@ -249,6 +262,7 @@ export class SupportRuntime {
         principal: b.principal,
         entitlement: a.entitlement,
         channel,
+        emergencyIncidentId,
       })
 
       if (!s.ok) {
@@ -282,6 +296,8 @@ export class SupportRuntime {
       eventId,
       intent: c.intent,
       inputChars: text.length,
+      emergencyIncidentId,
+      preReservedId,
     })
 
     if (t.code === "duplicate") {
@@ -308,7 +324,19 @@ export class SupportRuntime {
     let { topic } = c
 
     if (this.selector) {
-      const selected = await this.selector(text)
+      let actualUsageMicroUsd = null
+      const selected = await this.selector(text, {
+        onUsage: (microUsd) => {
+          actualUsageMicroUsd = microUsd
+        },
+      })
+
+      if (t.reservationId && actualUsageMicroUsd !== null) {
+        this.policy.settleUsage({
+          reservationId: t.reservationId,
+          actualMicroUsd: actualUsageMicroUsd,
+        })
+      }
 
       if (selected === "human") {
         this.report(channel, actor, {
@@ -390,10 +418,12 @@ export class SupportRuntime {
       return { ok: false }
     }
 
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
     const s = this.policy.admit({
       principal: b.principal,
       entitlement: a.entitlement,
       channel: "voice",
+      emergencyIncidentId,
     })
 
     if (!s.ok) {
@@ -436,7 +466,11 @@ export class SupportRuntime {
       return result("limit", lang, { handoff: true })
     }
 
-    // Reserve ASR cost before transcription and enforce call/turn bounds.
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
+    let preReservedId = null
+
+    // Reserve turn/ASR cost ONCE before transcription and pass preReservedId
+    // into handle()->policy.turn() to prevent double-charging.
     const ok = this.policy.tx(() => {
       const now = this.clock()
       this.policy.expire(now)
@@ -470,16 +504,19 @@ export class SupportRuntime {
         return false
       }
 
-      if (
-        this.policy.reserve(s.account, now, {
-          voice: 0,
-          turns: 0,
-          cost: this.policy.config.textReserveMicroUsdPerTurn,
-          trustedEmergency: false,
-        }) !== "allowed"
-      ) {
+      const res = this.policy.reserveEntry(s.account, now, {
+        voice: 0,
+        turns: 0,
+        cost: this.policy.config.textReserveMicroUsdPerTurn,
+        trustedEmergency: Boolean(emergencyIncidentId),
+        sessionId: s.id,
+      })
+
+      if (res.code !== "allowed") {
         return false
       }
+
+      preReservedId = res.reservationId
 
       this.policy.db
         .prepare("INSERT INTO tas_voice_turns VALUES(?,?)")
@@ -497,7 +534,7 @@ export class SupportRuntime {
       return result("limit", lang, { handoff: true })
     }
 
-    const text = await this.transcribe?.(wav)
+    const text = await this.transcribe?.(wav, { lang })
 
     if (!text) {
       this.report("voice", actor, {
@@ -510,7 +547,14 @@ export class SupportRuntime {
       return result("human", lang, { handoff: true })
     }
 
-    return this.handle({ channel: "voice", actor, eventId, text, lang })
+    return this.handle({
+      channel: "voice",
+      actor,
+      eventId,
+      text,
+      lang,
+      preReservedId,
+    })
   }
   endVoice(actor, actualSeconds) {
     // Voice hook is trusted and signed, not a customer API.

@@ -15,7 +15,7 @@ const productionSite = ["tadazz.com", "www.tadazz.com"].includes(
 )
 const websiteId =
   import.meta.env.VITE_TADAZZ_CRISP_WEBSITE_ID ??
-  (productionSite ? "f6d46852-8268-450a-b959-5b71f6a3db0d" : undefined)
+  (productionSite ? "1fd2a6d8-82de-4d91-a0aa-8fe14d51a81d" : undefined)
 const setting = import.meta.env.VITE_TADAZZ_SUPPORT_CHAT_ENABLED
 const enabled = setting === undefined ? productionSite : setting === "true"
 

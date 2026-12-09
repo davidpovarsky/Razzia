@@ -1,5 +1,7 @@
 // Provider adapters are opt-in; only owner allowlisted destinations.
 // Do not log credentials, request payloads or provider response bodies.
+import { createHash, createHmac, timingSafeEqual } from "node:crypto"
+
 const recipients = new Set(["owner_a", "owner_b"])
 const safeId = (x) =>
   typeof x === "string" && /^[A-Za-z0-9_.:-]{1,256}$/.test(x)
@@ -15,6 +17,7 @@ const valid = (a) =>
   ["P0", "P1"].includes(a.severity) &&
   safeId(a.code) &&
   safeId(a.idempotencyKey)
+
 async function request(fetcher, url, { headers, body } = {}) {
   let response = undefined
 
@@ -49,10 +52,18 @@ async function request(fetcher, url, { headers, body } = {}) {
   }
 }
 
+export function skippedUnconfiguredTransport() {
+  return async () => ({ kind: "skipped_unconfigured" })
+}
+
 export function resendTransport(config, fetcher = fetch) {
-  const { enabled, key, from, contacts } = config
+  const { enabled, key, from, contacts, skipWhenUnconfigured } = config ?? {}
 
   return async (a) => {
+    if (skipWhenUnconfigured === true && (enabled !== true || !key || !from)) {
+      return { kind: "skipped_unconfigured" }
+    }
+
     if (
       enabled !== true ||
       !key ||
@@ -63,6 +74,10 @@ export function resendTransport(config, fetcher = fetch) {
       return { kind: "permanent" }
     }
 
+    const reminderSuffix =
+      Number.isSafeInteger(a.reminderCount) && a.reminderCount > 0
+        ? ` (Reminder ${a.reminderCount})`
+        : ""
     const r = await request(fetcher, "https://api.resend.com/emails", {
       headers: {
         Authorization: `Bearer ${key}`,
@@ -71,8 +86,8 @@ export function resendTransport(config, fetcher = fetch) {
       body: {
         from,
         to: [contacts[a.recipient]],
-        subject: `Tadazz support: ${a.severity}`,
-        text: `Urgent Tadazz support incident ${a.incidentId} (${a.code}). Open https://tadazz.com/studio/activity (authenticated Tadazz support dashboard). No customer details are included.`,
+        subject: `Tadazz support: ${a.severity}${reminderSuffix}`,
+        text: `Urgent Tadazz support incident ${a.incidentId} (${a.code})${reminderSuffix}. Open https://tadazz.com/studio/activity (authenticated Tadazz support dashboard). No customer details are included.`,
       },
     })
 
@@ -95,9 +110,17 @@ export function metaTemplateTransport(config, fetcher = fetch) {
     template,
     language,
     contacts,
-  } = config
+    skipWhenUnconfigured,
+  } = config ?? {}
 
   return async (a) => {
+    if (
+      skipWhenUnconfigured === true &&
+      (enabled !== true || !token || !phoneNumberId)
+    ) {
+      return { kind: "skipped_unconfigured" }
+    }
+
     if (
       enabled !== true ||
       !token ||
@@ -148,8 +171,6 @@ export function metaTemplateTransport(config, fetcher = fetch) {
       : { kind: "uncertain" }
   }
 }
-
-import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 
 export const receiptKey = (id) => createHash("sha256").update(id).digest("hex")
 

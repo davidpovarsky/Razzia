@@ -52,6 +52,10 @@ export const topics = Object.freeze({
     en: "Verified. I am Tadazz's AI support. What is happening with your game?",
     he: "האימות הצליח. אני סוכן התמיכה של Tadazz. מה קורה במשחק?",
   },
+  attachment: {
+    en: "Attachments (images, audio, or files) cannot be processed by AI support. A human operator has been notified to review your message.",
+    he: "סוכן ה־AI אינו מעבד קבצים מצורפים (תמונות, שמע או מסמכים). נציג אנושי קיבל התראה לטיפול בפנייתך.",
+  },
 })
 
 export const language = (text) => (/[\u0590-\u05ff]/u.test(text) ? "he" : "en")
