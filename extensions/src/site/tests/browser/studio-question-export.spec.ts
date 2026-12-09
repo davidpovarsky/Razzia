@@ -192,7 +192,7 @@ async function shot(page: Page, name: string) {
 }
 
 // Actual wheel interaction in the rotated viewport; no DOM scroll mutation.
-async function reachRotatedExport(
+async function reachRotatedAction(
   page: Page,
   library: Locator,
   button: Locator,
@@ -201,16 +201,21 @@ async function reachRotatedExport(
 
   for (let attempt = 0; attempt < 9; attempt += 1) {
     const box = await button.boundingBox()
+    const surface = await library.boundingBox()
     const viewport = page.viewportSize()!
     const visible =
       box &&
-      box.x >= 0 &&
-      box.y >= 0 &&
-      box.x + box.width <= viewport.width + 1 &&
-      box.y + box.height <= viewport.height + 1
+      surface &&
+      box.x >= Math.max(0, surface.x) &&
+      box.y >= Math.max(0, surface.y) &&
+      box.x + box.width <=
+        Math.min(viewport.width, surface.x + surface.width) + 1 &&
+      box.y + box.height <=
+        Math.min(viewport.height, surface.y + surface.height) + 1
     samples.push({
       attempt,
       box,
+      dialogBox: surface,
       viewport,
       documentScroll: await page.evaluate(() => ({ x: scrollX, y: scrollY })),
     })
@@ -218,8 +223,6 @@ async function reachRotatedExport(
     if (visible) {
       break
     }
-
-    const surface = await library.boundingBox()
 
     if (!surface) {
       throw new Error("Original library dialog is not rendered")
@@ -390,7 +393,7 @@ for (const scenario of [
       const exportButton = library.getByTestId(
         "studio-question-export-download",
       )
-      const rotatedScroll = await reachRotatedExport(
+      const rotatedScroll = await reachRotatedAction(
         page,
         library,
         exportButton,
@@ -427,6 +430,37 @@ for (const scenario of [
       const untouched = await observedSnapshot(page)
       expect(untouched).toEqual(before)
       expect(await persisted(page, quizId)).toEqual(savedBefore)
+      const reviewButton = library.getByRole("button", {
+        name: scenario.locale === "he" ? /^בדיקה \(/u : /^Review \(/u,
+      })
+      const rotatedReviewScroll = await reachRotatedAction(
+        page,
+        library,
+        reviewButton,
+      )
+      await page.screenshot({
+        path: join(
+          evidence,
+          "screenshots",
+          `${scenario.name}-export-rotated-review-footer.png`,
+        ),
+        fullPage: false,
+      })
+      writeFileSync(
+        join(evidence, `${scenario.name}-export-rotated-actions.json`),
+        JSON.stringify(
+          {
+            viewport: scenario.rotated,
+            exportScroll: rotatedScroll,
+            reviewScroll: rotatedReviewScroll,
+            realWorkbookDownloaded: true,
+            originalWorkbookParserPassed: true,
+            authoredDataUnchanged: true,
+          },
+          null,
+          2,
+        ),
+      )
       await library.locator("select").first().selectOption(second!.gameId)
       await expect(
         library
@@ -435,6 +469,9 @@ for (const scenario of [
       ).toBeChecked()
       await page.keyboard.press("Escape")
       await expect(library).toBeHidden()
+      await expect(
+        page.getByTestId("studio-question-library-button"),
+      ).toBeEnabled()
       await expect(
         page.getByTestId("studio-question-library-button"),
       ).toBeFocused()
@@ -504,6 +541,7 @@ for (const scenario of [
             locale: scenario.locale,
             rotatedExportViewport: scenario.rotated,
             rotatedScroll,
+            rotatedReviewScroll,
             landscapeDownloadPerformed:
               scenario.rotated.width > scenario.rotated.height,
             returnedFocusToLibraryTrigger: true,
