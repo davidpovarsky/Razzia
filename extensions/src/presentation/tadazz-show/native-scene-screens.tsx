@@ -27,8 +27,8 @@ import {
 import { hasAuthoredCinematicContent } from "./show-director"
 import { themeSlotForSceneKind } from "../show-themes/scene"
 
-/** Shared native data screens retain their content while the selected theme
- * owns the surrounding frame. Family is the first compiled implementation. */
+// Shared native data screens retain their content while the selected theme
+// owns the surrounding frame. Family is the first compiled implementation.
 function NativeSceneFrame({
   slot,
   children,
@@ -59,7 +59,7 @@ function NativeSceneFrame({
   }
 
   const tone = theme.slots[activeSlot].surfaceTone
-  const tokens = theme.definition.tokens
+  const { tokens } = theme.definition
   const isDark = tone === "dark"
   const ink = isDark ? "#fff5db" : tokens.foreground
   const content = (
@@ -167,7 +167,9 @@ export function TadazzMessageScreen({
         element={element}
         visualSlot={slot}
         backgroundUrl={backdrop?.url}
-        hasAuthoredBackground={Boolean(backdrop?.fill || backdrop?.treatment)}
+        hasAuthoredBackground={
+          Boolean(backdrop?.fill) || Boolean(backdrop?.treatment)
+        }
         hasAuthoredMedia={hasAuthoredMedia}
         testId="tadazz-screen-message"
       />

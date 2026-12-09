@@ -868,9 +868,9 @@ export function InterludeV4({ data }: { data: TadazzV4Data }) {
         title={data.title}
         subtitle={data.subtitle}
         backgroundUrl={data.backgroundUrl}
-        hasAuthoredBackground={Boolean(
-          data.backgroundFill || data.backgroundTreatment,
-        )}
+        hasAuthoredBackground={
+          Boolean(data.backgroundFill) || Boolean(data.backgroundTreatment)
+        }
         interlude
         testId="tadazz-screen-interlude"
       />

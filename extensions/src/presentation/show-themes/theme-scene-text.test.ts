@@ -21,10 +21,17 @@ import {
 
 const render = (
   child: ReactElement,
-  id = "perfect-pair",
-  version = "1.1.0",
-  slot: ShowThemeSlotId = "interlude",
-  scope?: unknown,
+  {
+    id = "perfect-pair",
+    version = "1.1.0",
+    slot = "interlude",
+    scope,
+  }: {
+    id?: string
+    version?: string
+    slot?: ShowThemeSlotId
+    scope?: unknown
+  } = {},
 ) => {
   const theme = resolveShowTheme({
     selection: { id, version, overrides: {} },
@@ -57,7 +64,7 @@ describe("shared native scene typography", () => {
         createElement(InterludeV4, { data: { title, subtitle } }),
         createElement(TadazzMessageScreen, { headline: title, sub: subtitle }),
       ]) {
-        const html = render(child, id)
+        const html = render(child, { id })
         expect(html).toContain(`data-theme-scene-text="${id}"`)
         expect(html).toContain('data-theme-scene-version="1.1.0"')
         expect(html).toContain("Georgia")
@@ -74,8 +81,7 @@ describe("shared native scene typography", () => {
   it("keeps original code-backed renderers on their existing path", () => {
     const classic = render(
       createElement(InterludeV4, { data: { title: "Original Classic" } }),
-      "tadazz-classic",
-      "1.0.0",
+      { id: "tadazz-classic", version: "1.0.0" },
     )
     expect(classic).toContain('class="interlude-ray"')
     expect(classic).not.toContain("data-theme-scene-text")
@@ -92,8 +98,7 @@ describe("shared native scene typography", () => {
   it("does not resolve newer cover typography for a saved older theme pin", () => {
     const html = render(
       createElement(InterludeV4, { data: { title: "Saved version" } }),
-      "perfect-pair",
-      "1.0.0",
+      { id: "perfect-pair", version: "1.0.0" },
     )
     expect(html).toContain('data-theme-scene-version="1.0.0"')
     expect(html).toContain("Rubik Variable")
@@ -120,9 +125,7 @@ describe("shared native scene typography", () => {
         headline: "My own opening",
         sub: "My own subtitle",
       }),
-      "perfect-pair",
-      "1.1.0",
-      "opening",
+      { slot: "opening" },
     )
     expect(html).not.toContain("data-theme-scene-text")
     expect(html).toContain("My own opening")
@@ -176,10 +179,12 @@ describe("shared native scene typography", () => {
           background: { url: "/media/dormant-card-background.png" },
         },
       }),
-      selection.id,
-      selection.version,
-      "interlude",
-      scope,
+      {
+        id: selection.id,
+        version: selection.version,
+        slot: "interlude",
+        scope,
+      },
     )
     expect(html).toContain("var(--theme-scene-text-inset")
   })
@@ -194,9 +199,7 @@ describe("shared native scene typography", () => {
           element: "results",
         }),
       ),
-      "perfect-pair",
-      "1.1.0",
-      "resultsReveal",
+      { slot: "resultsReveal" },
     )
     expect(html).toContain('data-studio-element="results"')
     expect(html).toContain("inset:14% 12%")
@@ -223,9 +226,7 @@ describe("shared native scene typography", () => {
         paused: true,
         epoch: 0,
       }),
-      "perfect-pair",
-      "1.1.0",
-      "closing",
+      { slot: "closing" },
     )
     expect(html).toContain('data-testid="cinematic-layer-stack-closing"')
     expect(html).toContain('data-testid="scene-video"')
