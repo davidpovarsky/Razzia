@@ -9,6 +9,7 @@ export * from "./show-themes/index"
 export * from "./bundle"
 
 export * from "./card-appearance"
+
 export * from "./answer-entrances"
 
 export * from "./background-treatment"
@@ -60,6 +61,8 @@ export * from "./show-authoring-schema"
 export * from "./show-authoring-convert"
 
 export * from "./show-workbook"
+
+export * from "./simple-question-export"
 
 export * from "./show-import-preflight"
 
