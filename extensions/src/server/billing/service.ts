@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "./checkout-identity"
 import {
   billingCurrencies,
   isEventLicence,
@@ -142,14 +143,30 @@ export class BillingService {
     tenantId: string,
     request: CheckoutRequest,
   ): "stripe" | "creem" | "paddle" {
+    // A retained purchase identity precedes today's provider routing.
+    const prior = checkoutRequestProvider(
+      this.database,
+      tenantId,
+      request.requestId,
+    )
+
+    if (prior) {
+      if (
+        (prior === "stripe" && !this.stripe) ||
+        (prior === "creem" && !this.creem) ||
+        (prior === "paddle" && this.config.provider === "creem")
+      ) {
+        throw new BillingError("checkoutPending")
+      }
+
+      return prior
+    }
+
     if (
       this.stripe &&
-      (this.stripe.ownsRequest(tenantId, request) ||
-        (request.currency === "GBP" &&
-          stripeCheckoutConfigured(this.stripe.config) &&
-          this.stripe.config.catalog.some(
-            (plan) => plan.id === request.planId,
-          )))
+      request.currency === "GBP" &&
+      stripeCheckoutConfigured(this.stripe.config) &&
+      this.stripe.config.catalog.some((plan) => plan.id === request.planId)
     ) {
       return "stripe"
     }
