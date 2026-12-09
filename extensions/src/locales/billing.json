@@ -67,7 +67,16 @@
     "legacyAccess": "Your existing account access is preserved. No purchase is required.",
     "licenceUnique": "Licence: {{count}} / {{limit}} unique participants",
     "licencePractice": "Practice: {{count}} / {{limit}}",
-    "practiceRoom": "Practice room · up to 5 participants"
+    "practiceRoom": "Practice room · up to 5 participants",
+    "upgradeLicence": "Upgrade licence",
+    "upgradeDescription": "Pay only the difference. Your game stays open while checkout opens in another tab.",
+    "upgradeCurrent": "Current capacity: {{count}} participants",
+    "upgradeConfirmed": "Payment confirmed. Your participant limit has been increased.",
+    "upgradeCancelled": "The checkout expired. No upgrade was applied.",
+    "upgradeOpenPayment": "Open secure checkout",
+    "upgradeResume": "Resume payment for {{count}} participants",
+    "upgradeTo": "Upgrade to {{count}} participants",
+    "upgradeAwaitingCapacity": "Payment confirmed. Checking your current licence capacity…"
   },
   "fr": {
     "tab": "Facturation",
@@ -137,7 +146,16 @@
     "legacyAccess": "Votre accès actuel est conservé. Aucun achat n’est nécessaire.",
     "licenceUnique": "Licence : {{count}} / {{limit}} participants uniques",
     "licencePractice": "Test : {{count}} / {{limit}}",
-    "practiceRoom": "Salle de test · 5 participants maximum"
+    "practiceRoom": "Salle de test · 5 participants maximum",
+    "upgradeLicence": "Mettre à niveau la licence",
+    "upgradeDescription": "Payez uniquement la différence. Le jeu reste ouvert pendant le paiement dans un autre onglet.",
+    "upgradeCurrent": "Capacité actuelle : {{count}} participants",
+    "upgradeConfirmed": "Paiement confirmé. La limite de participants a été augmentée.",
+    "upgradeCancelled": "La session de paiement a expiré. La licence reste inchangée.",
+    "upgradeOpenPayment": "Ouvrir le paiement sécurisé",
+    "upgradeResume": "Reprendre le paiement pour {{count}} participants",
+    "upgradeTo": "Passer à {{count}} participants",
+    "upgradeAwaitingCapacity": "Paiement confirmé. Vérification de la capacité actuelle…"
   },
   "de": {
     "tab": "Abrechnung",
@@ -207,7 +225,16 @@
     "legacyAccess": "Ihr bestehender Kontozugang bleibt erhalten. Ein Kauf ist nicht erforderlich.",
     "licenceUnique": "Lizenz: {{count}} / {{limit}} eindeutige Teilnehmer",
     "licencePractice": "Test: {{count}} / {{limit}}",
-    "practiceRoom": "Testraum · bis zu 5 Teilnehmer"
+    "practiceRoom": "Testraum · bis zu 5 Teilnehmer",
+    "upgradeLicence": "Lizenz erweitern",
+    "upgradeDescription": "Zahlen Sie nur die Differenz. Das Spiel bleibt geöffnet, während die Zahlung in einem neuen Tab erfolgt.",
+    "upgradeCurrent": "Aktuelle Kapazität: {{count}} Teilnehmende",
+    "upgradeConfirmed": "Zahlung bestätigt. Das Teilnehmerlimit wurde erhöht.",
+    "upgradeCancelled": "Die Zahlungsseite ist abgelaufen. Die Lizenz bleibt unverändert.",
+    "upgradeOpenPayment": "Sichere Zahlung öffnen",
+    "upgradeResume": "Zahlung für {{count}} Teilnehmende fortsetzen",
+    "upgradeTo": "Auf {{count}} Teilnehmende erweitern",
+    "upgradeAwaitingCapacity": "Zahlung bestätigt. Aktuelle Lizenzkapazität wird geprüft…"
   },
   "es": {
     "tab": "Facturación",
@@ -277,7 +304,16 @@
     "legacyAccess": "Se mantiene el acceso de tu cuenta actual. No necesitas comprar.",
     "licenceUnique": "Licencia: {{count}} / {{limit}} participantes únicos",
     "licencePractice": "Prueba: {{count}} / {{limit}}",
-    "practiceRoom": "Sala de prueba · hasta 5 participantes"
+    "practiceRoom": "Sala de prueba · hasta 5 participantes",
+    "upgradeLicence": "Ampliar licencia",
+    "upgradeDescription": "Paga solo la diferencia. El juego sigue abierto mientras pagas en otra pestaña.",
+    "upgradeCurrent": "Capacidad actual: {{count}} participantes",
+    "upgradeConfirmed": "Pago confirmado. Se ha ampliado el límite de participantes.",
+    "upgradeCancelled": "La sesión de pago ha caducado. La licencia no ha cambiado.",
+    "upgradeOpenPayment": "Abrir pago seguro",
+    "upgradeResume": "Continuar pago para {{count}} participantes",
+    "upgradeTo": "Ampliar a {{count}} participantes",
+    "upgradeAwaitingCapacity": "Pago confirmado. Comprobando la capacidad de la licencia…"
   },
   "it": {
     "tab": "Fatturazione",
@@ -347,7 +383,16 @@
     "legacyAccess": "L’accesso esistente al tuo account è mantenuto. Non è necessario acquistare.",
     "licenceUnique": "Licenza: {{count}} / {{limit}} partecipanti unici",
     "licencePractice": "Prova: {{count}} / {{limit}}",
-    "practiceRoom": "Sala di prova · fino a 5 partecipanti"
+    "practiceRoom": "Sala di prova · fino a 5 partecipanti",
+    "upgradeLicence": "Amplia licenza",
+    "upgradeDescription": "Paga solo la differenza. Il gioco resta aperto mentre il pagamento si apre in un'altra scheda.",
+    "upgradeCurrent": "Capacità attuale: {{count}} partecipanti",
+    "upgradeConfirmed": "Pagamento confermato. Il limite dei partecipanti è aumentato.",
+    "upgradeCancelled": "La sessione di pagamento è scaduta. La licenza non è cambiata.",
+    "upgradeOpenPayment": "Apri pagamento sicuro",
+    "upgradeResume": "Riprendi il pagamento per {{count}} partecipanti",
+    "upgradeTo": "Passa a {{count}} partecipanti",
+    "upgradeAwaitingCapacity": "Pagamento confermato. Verifica della capacità della licenza…"
   },
   "ja": {
     "tab": "お支払い",
@@ -417,7 +462,16 @@
     "legacyAccess": "既存のアカウントのアクセスは維持されます。購入は不要です。",
     "licenceUnique": "ライセンス：ユニーク参加者 {{count}} / {{limit}} 名",
     "licencePractice": "テスト：{{count}} / {{limit}} 名",
-    "practiceRoom": "テストルーム · 最大5名"
+    "practiceRoom": "テストルーム · 最大5名",
+    "upgradeLicence": "ライセンスをアップグレード",
+    "upgradeDescription": "差額のみお支払いください。別のタブで決済する間もゲームは開いたままです。",
+    "upgradeCurrent": "現在の上限：{{count}} 人",
+    "upgradeConfirmed": "支払いが確認され、参加者の上限が増えました。",
+    "upgradeCancelled": "決済の有効期限が切れました。ライセンスは変更されていません。",
+    "upgradeOpenPayment": "安全な決済を開く",
+    "upgradeResume": "{{count}} 人分の決済を再開",
+    "upgradeTo": "{{count}} 人にアップグレード",
+    "upgradeAwaitingCapacity": "支払いが確認されました。現在のライセンス上限を確認しています…"
   },
   "tr": {
     "tab": "Faturalandırma",
@@ -487,7 +541,16 @@
     "legacyAccess": "Mevcut hesap erişiminiz korunur. Satın alma gerekmez.",
     "licenceUnique": "Lisans: {{count}} / {{limit}} benzersiz katılımcı",
     "licencePractice": "Test: {{count}} / {{limit}}",
-    "practiceRoom": "Test odası · en fazla 5 katılımcı"
+    "practiceRoom": "Test odası · en fazla 5 katılımcı",
+    "upgradeLicence": "Lisansı yükselt",
+    "upgradeDescription": "Yalnızca fiyat farkını ödeyin. Ödeme başka bir sekmede açılırken oyun açık kalır.",
+    "upgradeCurrent": "Mevcut kapasite: {{count}} katılımcı",
+    "upgradeConfirmed": "Ödeme onaylandı. Katılımcı sınırı artırıldı.",
+    "upgradeCancelled": "Ödeme oturumu sona erdi. Lisans değişmedi.",
+    "upgradeOpenPayment": "Güvenli ödemeyi aç",
+    "upgradeResume": "{{count}} katılımcı için ödemeye devam et",
+    "upgradeTo": "{{count}} katılımcıya yükselt",
+    "upgradeAwaitingCapacity": "Ödeme onaylandı. Mevcut lisans kapasitesi kontrol ediliyor…"
   },
   "vi": {
     "tab": "Thanh toán",
@@ -557,7 +620,16 @@
     "legacyAccess": "Quyền truy cập hiện tại của tài khoản được giữ nguyên. Bạn không cần mua.",
     "licenceUnique": "Giấy phép: {{count}} / {{limit}} người tham gia duy nhất",
     "licencePractice": "Thử: {{count}} / {{limit}}",
-    "practiceRoom": "Phòng thử · tối đa 5 người"
+    "practiceRoom": "Phòng thử · tối đa 5 người",
+    "upgradeLicence": "Nâng cấp giấy phép",
+    "upgradeDescription": "Chỉ trả phần chênh lệch. Trò chơi vẫn mở khi thanh toán ở thẻ khác.",
+    "upgradeCurrent": "Sức chứa hiện tại: {{count}} người tham gia",
+    "upgradeConfirmed": "Đã xác nhận thanh toán. Giới hạn người tham gia đã tăng.",
+    "upgradeCancelled": "Phiên thanh toán đã hết hạn. Giấy phép không thay đổi.",
+    "upgradeOpenPayment": "Mở trang thanh toán bảo mật",
+    "upgradeResume": "Tiếp tục thanh toán cho {{count}} người tham gia",
+    "upgradeTo": "Nâng cấp lên {{count}} người tham gia",
+    "upgradeAwaitingCapacity": "Đã xác nhận thanh toán. Đang kiểm tra sức chứa giấy phép…"
   },
   "he": {
     "tab": "תשלומים",
@@ -627,6 +699,15 @@
     "legacyAccess": "הגישה הקיימת לחשבונך נשמרת. אין צורך ברכישה.",
     "licenceUnique": "רישיון: {{count}} / {{limit}} משתתפים ייחודיים",
     "licencePractice": "ניסיון: {{count}} / {{limit}}",
-    "practiceRoom": "חדר ניסיון · עד 5 משתתפים"
+    "practiceRoom": "חדר ניסיון · עד 5 משתתפים",
+    "upgradeLicence": "שדרוג רישיון",
+    "upgradeDescription": "משלמים רק את ההפרש. המשחק נשאר פתוח והתשלום נפתח בכרטיסייה נפרדת.",
+    "upgradeCurrent": "מכסה נוכחית: {{count}} משתתפים",
+    "upgradeConfirmed": "התשלום אושר. מכסת המשתתפים הוגדלה.",
+    "upgradeCancelled": "תוקף התשלום פג. הרישיון לא שודרג.",
+    "upgradeOpenPayment": "פתיחת תשלום מאובטח",
+    "upgradeResume": "המשך תשלום עבור {{count}} משתתפים",
+    "upgradeTo": "שדרוג ל־{{count}} משתתפים",
+    "upgradeAwaitingCapacity": "התשלום אושר. בודקים את מכסת הרישיון הנוכחית…"
   }
 }

@@ -1,6 +1,7 @@
 import { createHmac, randomUUID } from "node:crypto"
 import { describe, it, expect, vi } from "vitest"
 import { BillingService } from "../service"
+import type { BillingPlan } from "../../../core/billing"
 import { config as paddleConfig, plan as paddlePlan } from "../test-fixture"
 import { isBillingCheckoutConfigured } from "../config"
 import { creemCheckoutUrl } from "./client"
@@ -292,6 +293,41 @@ describe("Creem server-owned purchases", () => {
       f.s.close()
     }
   })
+  it("polls pending checkout whose order omits amount_paid without failing", async () => {
+    const f = fixture()
+
+    try {
+      const created = await f.s.creem!.create("tenant-pending", input())
+      f.setCheckout(
+        f.complete({
+          status: "pending",
+          order: {
+            id: "ord_PendingNoPaid00001",
+            mode: "test",
+            product: product.id,
+            amount: 6013,
+            currency: "USD",
+            status: "pending",
+            amount_due: 6013,
+          },
+        }),
+      )
+      const polled = await f.s.creem!.status(
+        "tenant-pending",
+        created.transactionId,
+      )
+      expect(polled.completed).toBe(false)
+    } finally {
+      f.s.close()
+    }
+  })
+  it.each([
+    "https://creem.io/test/checkout/prod_1234567890/ch_1234567890",
+    "https://www.creem.io/checkout/prod_1234567890/ch_1234567890",
+    "https://checkout.creem.io/ch_1234567890",
+  ])("accepts official Creem checkout host %s", (url) => {
+    expect(creemCheckoutUrl(url)).toBe(url)
+  })
   it.each([
     "http://creem.io/x",
     "https://creem.io.evil.invalid/x",
@@ -299,5 +335,175 @@ describe("Creem server-owned purchases", () => {
     "https://creem.io:444/x",
   ])("rejects checkout redirect %s", (url) => {
     expect(() => creemCheckoutUrl(url)).toThrow()
+  })
+})
+
+describe("Creem fixed-price event licence upgrade", () => {
+  it("uses the original subtotal, preserves the licence and rejects a second pending upgrade", async () => {
+    // oxlint-disable-next-line eslint/max-params -- Synthetic fixed-price offer coordinates.
+    const make = (
+      id: string,
+      participants: number,
+      amountMinor: number,
+      kind: "single" | "upgrade" = "single",
+    ): BillingPlan => ({
+      ...plan,
+      id,
+      kind,
+      participants,
+      phoneMinutes: 0,
+      prices: [
+        {
+          currency: "USD",
+          priceId: `prod_UpgradeExample${id.replaceAll("-", "")}`,
+          amountMinor,
+        },
+      ],
+    })
+    const first = make("single-20", 20, 6013)
+    const second = make("single-50", 50, 8351)
+    const upgrade = make("upgrade-20-50", 50, 2338, "upgrade")
+    const catalog = [first, second, upgrade]
+    const cfg = { ...config, catalog }
+    let counter = 0
+    const sessions = new Map<string, Record<string, unknown>>()
+    const request = vi.fn<typeof fetch>((fetchInput, init) =>
+      Promise.resolve(
+        (() => {
+          const url = new URL(
+            fetchInput instanceof Request
+              ? fetchInput.url
+              : fetchInput.toString(),
+          )
+
+          if (url.pathname.endsWith("/products")) {
+            const p = catalog.find(
+              (x) => x.prices[0].priceId === url.searchParams.get("product_id"),
+            )!
+
+            return Response.json({
+              id: p.prices[0].priceId,
+              mode: "test",
+              price: p.prices[0].amountMinor,
+              currency: "USD",
+              billing_type: "onetime",
+              status: "active",
+            })
+          }
+
+          if (init?.method === "POST") {
+            const body = JSON.parse(init.body as string) as {
+              product_id: string
+              request_id: string
+              metadata: { tadazz_intent_id: string }
+            }
+            counter += 1
+            const id = `ch_UpgradeExample${counter}0000`
+            const session = {
+              id,
+              mode: "test",
+              status: "pending",
+              product: body.product_id,
+              units: 1,
+              request_id: body.request_id,
+              metadata: body.metadata,
+              checkout_url: `https://www.creem.io/test/payment/${id}`,
+            }
+            sessions.set(id, session)
+
+            return Response.json(session)
+          }
+
+          return Response.json(
+            sessions.get(url.searchParams.get("checkout_id") ?? "") ?? {},
+          )
+        })(),
+      ),
+    )
+    const s = new BillingService(cfg, ":memory:", request)
+    function pay(id: string, offer: BillingPlan) {
+      const amount = offer.prices[0].amountMinor
+      const updated = {
+        ...sessions.get(id),
+        status: "completed",
+        order: {
+          id: id.replace("ch_", "ord_"),
+          mode: "test",
+          product: offer.prices[0].priceId,
+          amount,
+          currency: "USD",
+          status: "paid",
+          amount_due: amount + 100,
+          amount_paid: amount + 100,
+        },
+      }
+      sessions.set(id, updated)
+      const raw = JSON.stringify({
+        id: `evt_${randomUUID().replaceAll("-", "")}`,
+        eventType: "checkout.completed",
+        object: updated,
+      })
+      const signature = createHmac("sha256", cfg.webhookSecret)
+        .update(raw)
+        .digest("hex")
+      s.creem!.receive(raw, signature)
+      s.creem!.receive(raw, signature)
+    }
+
+    try {
+      const original = await s.createCheckout("tenant-a", {
+        planId: first.id,
+        currency: "USD",
+        requestId: randomUUID(),
+        quizId: "q",
+      })
+      pay(original.transactionId, first)
+      const [licence] = s.snapshot("tenant-a").eventLicences!
+      expect(s.snapshot("tenant-a").licenceUpgradeOffers).toEqual([
+        {
+          grantId: licence.id,
+          planId: upgrade.id,
+          currency: "USD",
+          amountMinor: 2338,
+          participants: 50,
+        },
+      ])
+      const req = {
+        grantId: licence.id,
+        planId: upgrade.id,
+        currency: "USD" as const,
+        requestId: randomUUID(),
+      }
+      s.entitlements.reserve("tenant-a", "room", Date.now(), "q")
+      s.entitlements.start("tenant-a", "room")
+      const pending = await s.createCheckout("tenant-a", req)
+      expect(s.snapshot("tenant-a").eventLicences![0]).toEqual(licence)
+      await expect(
+        s.createCheckout("tenant-a", { ...req, requestId: randomUUID() }),
+      ).rejects.toThrow("invalidRequest")
+      expect((await s.createCheckout("tenant-a", req)).transactionId).toBe(
+        pending.transactionId,
+      )
+      pay(pending.transactionId, upgrade)
+      expect(s.snapshot("tenant-a").eventLicences).toEqual([
+        { ...licence, participants: 50 },
+      ])
+      expect(s.snapshot("tenant-a").grants).toHaveLength(1)
+      expect(s.entitlements.usage("tenant-a")).toContainEqual(
+        expect.objectContaining({
+          gameId: "room",
+          participantLimit: 50,
+          started: true,
+        }),
+      )
+      expect(
+        s.database.sql
+          .prepare("SELECT COUNT(*) AS n FROM billing_purchases")
+          .get()?.n,
+      ).toBe(2)
+      expect(s.snapshot("tenant-a").licenceUpgradeOffers).toEqual([])
+    } finally {
+      s.close()
+    }
   })
 })

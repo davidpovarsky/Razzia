@@ -43,7 +43,7 @@ export const creemCheckoutSchema = z.object({
       currency: z.enum(["USD", "EUR"]),
       status: z.string(),
       amount_due: money,
-      amount_paid: money,
+      amount_paid: money.nullish(),
       discount_amount: money.nullish(),
     })
     .nullish(),
@@ -56,7 +56,7 @@ export function creemCheckoutUrl(value: string): string {
 
   if (
     url.protocol !== "https:" ||
-    !["creem.io", "www.creem.io"].includes(url.hostname) ||
+    !["creem.io", "www.creem.io", "checkout.creem.io"].includes(url.hostname) ||
     url.username ||
     url.password ||
     url.port ||

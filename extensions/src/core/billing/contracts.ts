@@ -107,11 +107,14 @@ export interface BillingGrant {
   expiresAt: number | null
   revoked: number
   targetGame: string | null
+  targetGrant?: string | null
   sourceQuizId?: string | null
 }
 
 export interface BillingUsage {
   gameId: string
+  licenceId?: string
+  roomMode?: "live" | "practice"
   participants: number
   participantLimit: number
   started: boolean
@@ -132,6 +135,15 @@ export interface EventLicence {
   status: "active" | "unassigned" | "expired" | "revoked"
 }
 
+export interface LicenceUpgradeOffer {
+  grantId: string
+  planId: string
+  currency: BillingCurrency
+  participants: number
+  amountMinor: number
+  pendingRequestId?: string
+}
+
 export interface BillingSnapshot {
   legacyAccess?: boolean
   enabled: boolean
@@ -141,6 +153,7 @@ export interface BillingSnapshot {
   plans: Array<BillingPlan & { phoneUnlimited?: true; validityDays?: number }>
   grants: Array<BillingGrant & { remainingGames: number }>
   eventLicences?: EventLicence[]
+  licenceUpgradeOffers?: LicenceUpgradeOffer[]
   games: BillingUsage[]
   hasCustomer: boolean
   subscriptions: Array<{

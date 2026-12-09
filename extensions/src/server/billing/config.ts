@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { billingCatalogSchema, type BillingPlan } from "../../core/billing"
 import { BillingError } from "./errors"
+import { validLicenceUpgradePlan } from "./upgrade-plans"
 import {
   readStripeBillingConfig,
   stripeCheckoutConfigured,
@@ -98,7 +99,8 @@ export function isPrimaryBillingCheckoutConfigured(
       config.catalog.length &&
       config.catalog.every(
         (plan) =>
-          plan.kind === "single" &&
+          (plan.kind === "single" ||
+            validLicenceUpgradePlan(plan, config.catalog)) &&
           plan.games === 1 &&
           plan.prices.every(
             (price) =>

@@ -10,6 +10,14 @@ import { BillingError } from "../errors"
 import type { IntentRow } from "../paddle/transactions"
 import { recordPurchase, recomputePurchaseGrant } from "../purchases"
 import {
+  existingUpgradeMatches,
+  markLicenceUpgradeCancelled,
+  markLicenceUpgradeCompleted,
+  reserveLicenceUpgrade,
+  settledLicenceUpgrade,
+  validateLicenceUpgrade,
+} from "../licence-upgrades"
+import {
   recordBillingFinancialFact,
   recordBillingRefund,
 } from "../activity-ledger"
@@ -82,6 +90,7 @@ export class CreemBilling {
           request.planId ||
         prior.currency !== request.currency ||
         request.gameId ||
+        !existingUpgradeMatches(this.db, id, request) ||
         prior.source_quiz_id !== (request.quizId ?? null)
       ) {
         throw new BillingError("invalidRequest", 400)
@@ -102,13 +111,22 @@ export class CreemBilling {
     if (
       !plan ||
       !price ||
-      plan.kind !== "single" ||
+      (plan.kind !== "single" && plan.kind !== "upgrade") ||
       plan.games !== 1 ||
       request.gameId ||
       (request.quizId && !isEventLicence(plan.id))
     ) {
       throw new BillingError("notConfigured", 503)
     }
+
+    validateLicenceUpgrade(
+      this.db,
+      tenantId,
+      request,
+      plan,
+      "creem",
+      this.config,
+    )
 
     const recent = this.db.sql
       .prepare(
@@ -155,6 +173,15 @@ export class CreemBilling {
           Date.now(),
           request.quizId ?? null,
         )
+      reserveLicenceUpgrade(
+        this.db,
+        tenantId,
+        request,
+        plan,
+        "creem",
+        this.config,
+        id,
+      )
       this.recovery.remember(id, this.recoveryScope(), {
         product_id: price.priceId,
         request_id: id,
@@ -286,6 +313,8 @@ export class CreemBilling {
 
       if (checkout.status === "completed") {
         this.db.transaction(() => this.complete(checkout))
+      } else if (checkout.status === "expired" && !checkout.order) {
+        this.db.transaction(() => markLicenceUpgradeCancelled(this.db, row.id))
       }
 
       this.drain()
@@ -299,6 +328,13 @@ export class CreemBilling {
       provider: "creem" as const,
       transactionId: checkoutId,
       completed: fresh.completed === 1,
+      ...(this.db.sql
+        .prepare(
+          "SELECT 1 FROM billing_licence_upgrade_intents WHERE intent_id=? AND state='cancelled'",
+        )
+        .get(row.id)
+        ? { status: "cancelled" }
+        : {}),
       ...(row.checkout_url
         ? { checkoutUrl: creemCheckoutUrl(row.checkout_url) }
         : {}),
@@ -355,7 +391,7 @@ export class CreemBilling {
 
     if (
       !price ||
-      plan.kind !== "single" ||
+      (plan.kind !== "single" && plan.kind !== "upgrade") ||
       checkout.status !== "completed" ||
       !order ||
       !this.client.validMode(order.mode) ||
@@ -364,6 +400,7 @@ export class CreemBilling {
       order.currency !== price.currency ||
       order.amount !== price.amountMinor ||
       order.amount_due < price.amountMinor ||
+      typeof order.amount_paid !== "number" ||
       order.amount_paid !== order.amount_due ||
       order.discount_amount
     ) {
@@ -397,17 +434,19 @@ export class CreemBilling {
         startsAt: paidAt,
         expiresAt: null,
         sourceQuizId: intent.source_quiz_id,
+        ...settledLicenceUpgrade(this.db, intent, plan),
       })
       recordBillingFinancialFact(this.db, {
         transactionId: `creem:${order.id}`,
         tenantId: intent.tenant_id,
         provider: "creem",
         providerEnvironment: this.config.environment,
-        amountMinor: order.amount_paid,
+        amountMinor: order.amount_paid ?? order.amount_due,
         currency: order.currency,
         purchasedAt: paidAt,
         grantId,
       })
+      markLicenceUpgradeCompleted(this.db, intent.id)
       this.db.sql
         .prepare("UPDATE billing_intents SET completed=1 WHERE id=?")
         .run(id)

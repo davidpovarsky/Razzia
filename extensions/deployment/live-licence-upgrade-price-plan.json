@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Provider provisioning handoff only; not a deployable billing catalog. No live or sandbox provider identifiers are asserted.",
+  "providerCurrencies": {
+    "stripe": "GBP",
+    "creem": "USD"
+  },
+  "observedBaseAmountsMinor": {
+    "20": {
+      "GBP": 5000,
+      "USD": 6013
+    },
+    "50": {
+      "GBP": 7000,
+      "USD": 8351
+    },
+    "100": {
+      "GBP": 10000,
+      "USD": 10689
+    },
+    "250": {
+      "GBP": 20000,
+      "USD": 16702
+    }
+  },
+  "offers": [
+    {
+      "id": "upgrade-20-50",
+      "version": 1,
+      "kind": "upgrade",
+      "fromParticipants": 20,
+      "participants": 50,
+      "games": 1,
+      "phoneMinutes": 0,
+      "amountMinor": {
+        "GBP": 2000,
+        "USD": 2338
+      }
+    },
+    {
+      "id": "upgrade-20-100",
+      "version": 1,
+      "kind": "upgrade",
+      "fromParticipants": 20,
+      "participants": 100,
+      "games": 1,
+      "phoneMinutes": 0,
+      "amountMinor": {
+        "GBP": 5000,
+        "USD": 4676
+      }
+    },
+    {
+      "id": "upgrade-20-250",
+      "version": 1,
+      "kind": "upgrade",
+      "fromParticipants": 20,
+      "participants": 250,
+      "games": 1,
+      "phoneMinutes": 0,
+      "amountMinor": {
+        "GBP": 15000,
+        "USD": 10689
+      }
+    },
+    {
+      "id": "upgrade-50-100",
+      "version": 1,
+      "kind": "upgrade",
+      "fromParticipants": 50,
+      "participants": 100,
+      "games": 1,
+      "phoneMinutes": 0,
+      "amountMinor": {
+        "GBP": 3000,
+        "USD": 2338
+      }
+    },
+    {
+      "id": "upgrade-50-250",
+      "version": 1,
+      "kind": "upgrade",
+      "fromParticipants": 50,
+      "participants": 250,
+      "games": 1,
+      "phoneMinutes": 0,
+      "amountMinor": {
+        "GBP": 13000,
+        "USD": 8351
+      }
+    },
+    {
+      "id": "upgrade-100-250",
+      "version": 1,
+      "kind": "upgrade",
+      "fromParticipants": 100,
+      "participants": 250,
+      "games": 1,
+      "phoneMinutes": 0,
+      "amountMinor": {
+        "GBP": 10000,
+        "USD": 6013
+      }
+    }
+  ]
+}

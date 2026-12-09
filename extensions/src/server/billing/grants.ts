@@ -7,6 +7,7 @@ import {
 import { BillingError } from "./errors"
 import type { BillingDatabase } from "./database"
 import { eventLicenceExpiry } from "./event-licence"
+import { upgradeTiers } from "./upgrade-plans"
 import {
   countLicenceParticipants,
   PRACTICE_PARTICIPANT_LIMIT,
@@ -15,7 +16,7 @@ import {
 
 export const grantColumns = `id, tenant_id AS tenantId, plan_id AS planId,
   participants, games, phone_minutes AS phoneMinutes, starts_at AS startsAt,
-  COALESCE(expires_at,legacy_event_expires_at) AS expiresAt, revoked, target_game AS targetGame, source_quiz_id AS sourceQuizId`
+  COALESCE(expires_at,legacy_event_expires_at) AS expiresAt, revoked, target_game AS targetGame, target_grant_id AS targetGrant, source_quiz_id AS sourceQuizId`
 
 export function activeGrants(
   db: BillingDatabase,
@@ -56,6 +57,7 @@ export function insertGrant(
     subscriptionId?: string | null
     transactionId: string
     targetGame?: string | null
+    targetGrant?: string | null
     sourceQuizId?: string | null
   },
 ) {
@@ -67,8 +69,8 @@ export function insertGrant(
   db.sql
     .prepare(
       `INSERT OR IGNORE INTO billing_grants
-    (id,tenant_id,plan_id,participants,games,phone_minutes,starts_at,expires_at,subscription_id,transaction_id,target_game,paid_ends_at,source_quiz_id,unique_participants)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    (id,tenant_id,plan_id,participants,games,phone_minutes,starts_at,expires_at,subscription_id,transaction_id,target_game,paid_ends_at,source_quiz_id,unique_participants,target_grant_id)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     )
     .run(
       args.id,
@@ -85,6 +87,7 @@ export function insertGrant(
       expiresAt,
       isEventLicence(args.plan.id) ? (args.sourceQuizId ?? null) : null,
       isEventLicence(args.plan.id) ? 1 : 0,
+      args.targetGrant ?? null,
     )
 }
 
@@ -115,19 +118,38 @@ export function licenceParticipantLimit(
     grantId: string
     base: number
     now: number
+    includeRoomUpgrades?: boolean
   },
 ): number {
   const upgrades = activeGrants(db, input.tenantId, input.now).filter(
     (grant) =>
-      grant.targetGame &&
-      db.sql
-        .prepare(
-          "SELECT 1 FROM billing_games WHERE game_id=? AND tenant_id=? AND grant_id=?",
-        )
-        .get(grant.targetGame, input.tenantId, input.grantId),
+      grant.targetGrant === input.grantId ||
+      (input.includeRoomUpgrades !== false &&
+        grant.targetGame &&
+        db.sql
+          .prepare(
+            "SELECT 1 FROM billing_games WHERE game_id=? AND tenant_id=? AND grant_id=?",
+          )
+          .get(grant.targetGame, input.tenantId, input.grantId)),
   )
 
-  return Math.max(input.base, ...upgrades.map((grant) => grant.participants))
+  let limit = Math.max(
+    input.base,
+    ...upgrades.filter((g) => !g.targetGrant).map((g) => g.participants),
+  )
+  // Stable upgrades may be purchased successively. A refunded earlier step
+  // must not leave an unsupported later step independently effective.
+  for (const grant of upgrades
+    .filter((g) => g.targetGrant)
+    .sort((a, b) => a.participants - b.participants)) {
+    const pair = upgradeTiers(grant.planId)
+
+    if (pair && pair.from <= limit && pair.to === grant.participants) {
+      limit = Math.max(limit, pair.to)
+    }
+  }
+
+  return limit
 }
 
 /** This list is account-scoped and includes expired grants for the account UI. */
@@ -166,14 +188,13 @@ export function eventLicences(
       return {
         id: g.id,
         sourceQuizId: g.sourceQuizId ?? null,
-        participants: unique
-          ? licenceParticipantLimit(db, {
-              tenantId,
-              grantId: g.id,
-              base: g.participants,
-              now,
-            })
-          : g.participants,
+        participants: licenceParticipantLimit(db, {
+          tenantId,
+          grantId: g.id,
+          base: g.participants,
+          now,
+          includeRoomUpgrades: unique,
+        }),
         ...(unique
           ? {
               uniqueParticipantsUsed: countLicenceParticipants(

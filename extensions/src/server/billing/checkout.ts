@@ -13,6 +13,7 @@ export interface CheckoutRequest {
   requestId: string
   gameId?: string
   quizId?: string
+  grantId?: string
 }
 
 export class BillingCheckout {
@@ -33,6 +34,10 @@ export class BillingCheckout {
     this.entitlements = entitlements
   }
   async create(tenantId: string, request: CheckoutRequest) {
+    if (request.grantId) {
+      throw new BillingError("invalidRequest", 400)
+    }
+
     const id = createHash("sha256")
       .update(`${tenantId}:${request.requestId}`)
       .digest("hex")

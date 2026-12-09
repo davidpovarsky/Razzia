@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { z } from "zod"
 import { billingCatalogSchema, type BillingPlan } from "../../../core/billing"
+import { validLicenceUpgradePlan } from "../upgrade-plans"
 
 export const approvedSterlingAmounts = new Map([
   [20, 5000],
@@ -76,6 +77,7 @@ export function stripeCheckoutConfigured(
   }
 
   const live = config.environment === "live"
+  const singles = config.catalog.filter((p) => p.kind !== "upgrade")
 
   if (
     !(
@@ -89,25 +91,26 @@ export function stripeCheckoutConfigured(
     live &&
     (!config.merchantApproved ||
       !config.readinessVerified ||
-      config.catalog.length !== 4)
+      singles.length !== 4)
   ) {
     return false
   }
 
   return (
-    config.catalog.length > 0 &&
-    new Set(config.catalog.map((p) => p.participants)).size ===
-      config.catalog.length &&
+    singles.length > 0 &&
+    new Set(singles.map((p) => p.participants)).size === singles.length &&
     config.catalog.every(
       (p) =>
-        p.id === `single-${p.participants}` &&
-        p.kind === "single" &&
-        p.games === 1 &&
-        p.phoneMinutes === 0 &&
+        (p.kind === "upgrade"
+          ? validLicenceUpgradePlan(p, singles)
+          : p.id === `single-${p.participants}` &&
+            p.kind === "single" &&
+            p.games === 1 &&
+            p.phoneMinutes === 0 &&
+            p.prices[0].amountMinor ===
+              approvedSterlingAmounts.get(p.participants)) &&
         p.prices.length === 1 &&
         p.prices[0].currency === "GBP" &&
-        p.prices[0].amountMinor ===
-          approvedSterlingAmounts.get(p.participants) &&
         /^price_[A-Za-z0-9]{8,80}$/u.test(p.prices[0].priceId) &&
         /^prod_[A-Za-z0-9]{8,80}$/u.test(
           config.products[p.prices[0].priceId] ?? "",
