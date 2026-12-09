@@ -697,8 +697,8 @@
       "practiceParticipantLimit": "מכסת חמשת משתתפי הניסיון מוצתה. לאירוע יש לפתוח חדר רגיל."
     },
     "legacyAccess": "הגישה הקיימת לחשבונך נשמרת. אין צורך ברכישה.",
-    "licenceUnique": "רישיון: {{count}} / {{limit}} משתתפים ייחודיים",
-    "licencePractice": "ניסיון: {{count}} / {{limit}}",
+    "licenceUnique": "רישיון: {{count}} מתוך {{limit}} משתתפים ייחודיים",
+    "licencePractice": "ניסיון: {{count}} מתוך {{limit}}",
     "practiceRoom": "חדר ניסיון · עד 5 משתתפים",
     "upgradeLicence": "שדרוג רישיון",
     "upgradeDescription": "משלמים רק את ההפרש. המשחק נשאר פתוח והתשלום נפתח בכרטיסייה נפרדת.",
