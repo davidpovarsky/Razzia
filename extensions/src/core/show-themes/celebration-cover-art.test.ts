@@ -47,7 +47,29 @@ describe("original celebration cover identity", () => {
       )!
       expect(cover.url).toBe(artwork.url)
       expect(legacy.posterAssetId).not.toBe(definition.posterAssetId)
-      expect(definition.slots).toEqual(legacy.slots)
+      for (const [slot, spec] of Object.entries(definition.slots)) {
+        if (slot !== "opening") {
+          expect(spec).toEqual(legacy.slots[slot as keyof typeof legacy.slots])
+        }
+      }
+      for (const variant of definition.slots.opening.variants) {
+        expect(variant.openingCover).toEqual(artwork.opening.layout)
+        const opening = definition.assets.find(
+          (item) => item.id === variant.backgroundAssetId,
+        )!
+        expect(opening.url).toBe(artwork.opening.url)
+        const bytes = readFileSync(
+          join(
+            import.meta.dirname,
+            "../../../../packages/web/public",
+            opening.url,
+          ),
+        )
+        expect(bytes.byteLength).toBe(opening.bytes)
+        expect(createHash("sha256").update(bytes).digest("hex")).toBe(
+          opening.sha256,
+        )
+      }
       expect(definition.audioEvents).toEqual(legacy.audioEvents)
       expect(getPublicDemo(game.id)?.metadata.coverUrl).toBe(cover.url)
       expect(getPublicDemo(game.id)?.show.posterUrl).toBe(cover.url)
@@ -67,7 +89,7 @@ describe("original celebration cover identity", () => {
       ).toHaveLength(20)
       expect(gamePosterUrlSchema.safeParse(cover.url).success).toBe(true)
       expect(
-        gamePosterUrlSchema.safeParse(cover.url + "?bad=true").success,
+        gamePosterUrlSchema.safeParse(`${cover.url}?bad=true`).success,
       ).toBe(false)
       const bytes = readFileSync(
         join(import.meta.dirname, "../../../../packages/web/public", cover.url),

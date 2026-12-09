@@ -1,5 +1,11 @@
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useOptionalShowTheme } from "../show-themes/context"
+import {
+  resolveOpeningCover,
+  hasAuthoredOpeningBackground,
+} from "../../core/show-themes/opening-cover"
+import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
+import { OpeningCover } from "../show-themes/OpeningCover"
 import { FamilyMixupWinner } from "../family-mixup/FamilyMixupScene"
 import { StageFitText } from "../stage-fit-text"
 import {
@@ -919,6 +925,65 @@ export const TadazzV4StageAdapter = forwardRef<
       reducedMotion={reducedMotion}
     />
   ) : null
+  const openingCover = resolveOpeningCover(theme, {
+    backgroundUrl: backdropUrl,
+    backgroundFill: backdropFill,
+    backgroundTreatment: backdropTreatment,
+  })
+  const authoredOpeningBackground = hasAuthoredOpeningBackground(theme, {
+    backgroundUrl: backdropUrl,
+    backgroundFill: backdropFill,
+    backgroundTreatment: backdropTreatment,
+  })
+  let introContent: ReactNode = null
+
+  if (openingCover) {
+    introContent = (
+      <OpeningCover
+        cover={openingCover}
+        title={screenText.title ?? stageLabels.introCaption}
+        subtitle={screenText.subtitle}
+      />
+    )
+  } else if (schoolFiles) {
+    introContent = (
+      <SchoolFilesOpening
+        title={screenText.title}
+        subtitle={screenText.subtitle}
+        paused={screenMode !== "intro" || Boolean(livePlayback?.paused)}
+        reducedMotion={reducedMotion}
+      />
+    )
+  } else {
+    introContent = (
+      <>
+        {authoredOpeningBackground && (
+          <BackgroundTreatmentLayers
+            url={backdropUrl ?? undefined}
+            fill={backdropFill}
+            fit={backdropFit}
+            position={backdropPosition}
+            overlayOpacity={backdropOverlayOpacity}
+            treatment={backdropTreatment}
+            reducedMotion={reducedMotion}
+          />
+        )}
+        <div ref={shockRef} className="tz-shock" />
+        <img
+          ref={introLogoRef}
+          className="tz-intro-logo"
+          src={TADAZZ_LOGO_URL}
+          alt="TADAZZ!"
+        />
+        <StageSceneCaption
+          text={screenText}
+          variant="intro"
+          fallbackTitle={stageLabels.introCaption}
+        />
+      </>
+    )
+  }
+
   const customSlot: ReactNode = (
     <>
       <div
@@ -927,31 +992,7 @@ export const TadazzV4StageAdapter = forwardRef<
           .join(" ")}
         data-testid="tadazz-intro-screen"
       >
-        <div className="tz-screen-inner">
-          {schoolFiles ? (
-            <SchoolFilesOpening
-              title={screenText.title}
-              subtitle={screenText.subtitle}
-              paused={screenMode !== "intro" || Boolean(livePlayback?.paused)}
-              reducedMotion={reducedMotion}
-            />
-          ) : (
-            <>
-              <div ref={shockRef} className="tz-shock" />
-              <img
-                ref={introLogoRef}
-                className="tz-intro-logo"
-                src={TADAZZ_LOGO_URL}
-                alt="TADAZZ!"
-              />
-              <StageSceneCaption
-                text={screenText}
-                variant="intro"
-                fallbackTitle={stageLabels.introCaption}
-              />
-            </>
-          )}
-        </div>
+        <div className="tz-screen-inner">{introContent}</div>
       </div>
 
       <div

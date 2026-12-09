@@ -1,4 +1,7 @@
 import { celebrationGame } from "../../../core/show-library/celebration-games"
+import { resolveOpeningCover } from "../../../core/show-themes/opening-cover"
+import { OpeningCover } from "../../../presentation/show-themes/OpeningCover"
+import { hasAuthoredCinematicContent } from "../../../presentation/tadazz-show/show-director"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { useTranslation } from "react-i18next"
@@ -235,6 +238,23 @@ function CataloguePlayer({
     visualSlot,
     activeCard?.background,
   )
+  const openingCover =
+    currentAuthoredScene?.kind === "opening"
+      ? resolveOpeningCover(theme, {
+          backgroundUrl: visualBackdrop.url,
+          backgroundFill: visualBackdrop.fill,
+          backgroundTreatment: visualBackdrop.treatment,
+          hasAuthoredMedia: hasAuthoredCinematicContent(currentAuthoredScene),
+        })
+      : undefined
+  const openingScreen =
+    openingCover && currentAuthoredScene?.kind === "opening" ? (
+      <OpeningCover
+        cover={openingCover}
+        title={currentAuthoredScene.title}
+        subtitle={currentAuthoredScene.subtitle}
+      />
+    ) : undefined
   const { playEffect, musicUrl, audioPlayer, unlockAudio } = useCatalogueAudio({
     enabled: sound,
     slot:
@@ -1061,7 +1081,8 @@ function CataloguePlayer({
             <TadazzV4StageAdapter
               ref={stage}
               customScreen={
-                familyDemo &&
+                openingScreen ??
+                (familyDemo &&
                 currentAuthoredScene &&
                 ["opening", "transition", "closing"].includes(
                   currentAuthoredScene.kind,
@@ -1092,7 +1113,7 @@ function CataloguePlayer({
                   </section>
                 ) : familyMedia ? (
                   <div />
-                ) : undefined
+                ) : undefined)
               }
               overlay={
                 familyMedia ? (
