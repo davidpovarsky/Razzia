@@ -293,6 +293,41 @@ describe("Creem server-owned purchases", () => {
       f.s.close()
     }
   })
+  it("polls pending checkout whose order omits amount_paid without failing", async () => {
+    const f = fixture()
+
+    try {
+      const created = await f.s.creem!.create("tenant-pending", input())
+      f.setCheckout(
+        f.complete({
+          status: "pending",
+          order: {
+            id: "ord_PendingNoPaid00001",
+            mode: "test",
+            product: product.id,
+            amount: 6013,
+            currency: "USD",
+            status: "pending",
+            amount_due: 6013,
+          },
+        }),
+      )
+      const polled = await f.s.creem!.status(
+        "tenant-pending",
+        created.transactionId,
+      )
+      expect(polled.completed).toBe(false)
+    } finally {
+      f.s.close()
+    }
+  })
+  it.each([
+    "https://creem.io/test/checkout/prod_1234567890/ch_1234567890",
+    "https://www.creem.io/checkout/prod_1234567890/ch_1234567890",
+    "https://checkout.creem.io/ch_1234567890",
+  ])("accepts official Creem checkout host %s", (url) => {
+    expect(creemCheckoutUrl(url)).toBe(url)
+  })
   it.each([
     "http://creem.io/x",
     "https://creem.io.evil.invalid/x",

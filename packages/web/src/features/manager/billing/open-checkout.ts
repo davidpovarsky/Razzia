@@ -22,7 +22,7 @@ export function hostedCheckoutUrl(checkout: CheckoutResponse): string {
     url.pathname.endsWith(`/${checkout.transactionId}`)
   const creem =
     checkout.provider === "creem" &&
-    ["creem.io", "www.creem.io"].includes(url.hostname)
+    ["creem.io", "www.creem.io", "checkout.creem.io"].includes(url.hostname)
 
   if (!validOrigin || (!stripe && !creem)) {
     throw new Error("extensions:billing.errors.providerUnavailable")

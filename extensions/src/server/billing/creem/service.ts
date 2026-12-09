@@ -400,6 +400,7 @@ export class CreemBilling {
       order.currency !== price.currency ||
       order.amount !== price.amountMinor ||
       order.amount_due < price.amountMinor ||
+      typeof order.amount_paid !== "number" ||
       order.amount_paid !== order.amount_due ||
       order.discount_amount
     ) {
@@ -440,7 +441,7 @@ export class CreemBilling {
         tenantId: intent.tenant_id,
         provider: "creem",
         providerEnvironment: this.config.environment,
-        amountMinor: order.amount_paid,
+        amountMinor: order.amount_paid ?? order.amount_due,
         currency: order.currency,
         purchasedAt: paidAt,
         grantId,

@@ -199,7 +199,7 @@ export function LicenceUpgradeControl({
         </Button>
       }
     >
-      <div className="grid gap-3">
+      <div className="grid gap-3" style={{ display: "grid", gap: "0.75rem" }}>
         {licence && (
           <p className="text-sm">
             {label("upgradeCurrent", { count: licence.participants })}
@@ -246,6 +246,7 @@ export function LicenceUpgradeControl({
             <Button
               key={`${offer.planId}:${offer.currency}`}
               size="md"
+              style={{ width: "100%", justifyContent: "space-between" }}
               disabled={checkout.isPending}
               onClick={() => {
                 setNotice(undefined)
