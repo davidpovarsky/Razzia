@@ -898,7 +898,7 @@ test.describe("phase 3 authenticated direct save Studio integration", () => {
         )
         await page.getByTestId("editor-question-card-2").click()
         await expect(
-          page.locator('input[name="questions.2.question"]'),
+          page.locator('textarea[name="questions.2.question"]'),
         ).toHaveValue(editedSnapshot.questionText)
         for (const [index, asset] of editedSnapshot.pictures.entries()) {
           const picture = page.getByTestId(`answer-image-preview-${index}`)
@@ -1234,7 +1234,7 @@ test.describe("phase 3 authenticated direct save Studio integration", () => {
           card.getByRole("link", { name: labels["Edit game"], exact: true }),
         ).toHaveAttribute("href", `/manager/quizz/${quizId}`)
         await expect(
-          card.getByRole("link", { name: labels["Prepare show"], exact: true }),
+          card.getByRole("link", { name: labels["Host"], exact: true }),
         ).toHaveAttribute("href", `/studio/prepare?quiz=${quizId}`)
         await expect(page.getByTestId("native-save-snapshot")).toHaveCount(0)
       }
