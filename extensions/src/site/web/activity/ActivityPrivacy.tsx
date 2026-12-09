@@ -14,6 +14,7 @@ import { browserErrorMetadata } from "./browser-error-metadata"
 import { activityPrivacyNotice } from "../marketing/legal-policies.public"
 import { SiteLink } from "../shared/SiteLink"
 import styles from "./activity-privacy.css?inline"
+import { ModalLayerPortal } from "../../components/ModalLayerPortal"
 
 const EDITOR_IDLE_MS = 15 * 60_000
 
@@ -229,7 +230,7 @@ export function ActivityPrivacy() {
     setOpen(false)
   }
 
-  return (
+  const content = (
     <PlatformScope
       context="platform.studio"
       dir={dir}
@@ -302,4 +303,6 @@ export function ActivityPrivacy() {
       )}
     </PlatformScope>
   )
+
+  return <ModalLayerPortal>{content}</ModalLayerPortal>
 }
