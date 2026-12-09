@@ -17,7 +17,10 @@ import {
 describe("Live event licence upgrade — synthetic confirmed purchase", () => {
   it.each([
     [20, 50],
+    [20, 100],
+    [20, 250],
     [50, 100],
+    [50, 250],
     [100, 250],
   ])(
     "increases %i to %i seats in the running room without restarting or resetting players",
