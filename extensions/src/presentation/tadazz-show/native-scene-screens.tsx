@@ -20,7 +20,12 @@ import { StageFitText } from "../stage-fit-text"
 import { resolveThemeBackdrop } from "../../core/show-themes/resolve"
 import { resolveOpeningCover } from "../../core/show-themes/opening-cover"
 import { OpeningCover } from "../show-themes/OpeningCover"
+import {
+  ThemeSceneText,
+  usesThemeSceneText,
+} from "../show-themes/ThemeSceneText"
 import { hasAuthoredCinematicContent } from "./show-director"
+import { themeSlotForSceneKind } from "../show-themes/scene"
 
 /** Shared native data screens retain their content while the selected theme
  * owns the surrounding frame. Family is the first compiled implementation. */
@@ -133,12 +138,42 @@ export function TadazzMessageScreen({
   headline,
   sub,
   element,
+  backdrop,
+  hasAuthoredMedia,
+  visualSlot,
 }: {
   eyebrow?: string
   headline?: string
   sub?: string
   element?: "results" | "leaderboard"
+  backdrop?: ReturnType<typeof resolveThemeBackdrop>
+  hasAuthoredMedia?: boolean
+  visualSlot?: ShowThemeSlotId
 }) {
+  const theme = useOptionalShowTheme()
+  const slot =
+    useThemeVisualSlot() ??
+    visualSlot ??
+    (element === "leaderboard" ? "leaderboard" : "resultsReveal")
+
+  // Authored openings keep their already-qualified background/text treatment.
+  if (slot !== "opening" && usesThemeSceneText(theme)) {
+    return (
+      <ThemeSceneText
+        theme={theme}
+        title={headline}
+        subtitle={sub}
+        eyebrow={eyebrow}
+        element={element}
+        visualSlot={slot}
+        backgroundUrl={backdrop?.url}
+        hasAuthoredBackground={Boolean(backdrop?.fill || backdrop?.treatment)}
+        hasAuthoredMedia={hasAuthoredMedia}
+        testId="tadazz-screen-message"
+      />
+    )
+  }
+
   return (
     <NativeSceneFrame
       slot={element === "leaderboard" ? "leaderboard" : "resultsReveal"}
@@ -295,8 +330,13 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
+  const slot = useThemeVisualSlot() ?? themeSlotForSceneKind(scene.kind)
   const backdrop = theme
-    ? resolveThemeBackdrop(theme, "opening", scene.background)
+    ? resolveThemeBackdrop(
+        theme,
+        scene.kind === "opening" ? "opening" : slot,
+        scene.background,
+      )
     : undefined
   const cover =
     scene.kind === "opening"
@@ -349,6 +389,9 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
     <TadazzMessageScreen
       headline={scene.title}
       sub={scene.subtitle ?? scene.description}
+      visualSlot={slot}
+      backdrop={backdrop}
+      hasAuthoredMedia={hasAuthoredCinematicContent(scene)}
     />
   )
 }

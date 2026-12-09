@@ -22,6 +22,7 @@ import {
   ThemeVisualSlotProvider,
 } from "../show-themes/context"
 import { EditableThemeDecorations } from "../show-themes/EditableThemeDecorations"
+import { ThemeSceneBackdropProvider } from "../show-themes/ThemeSceneText"
 import { themeSlotForStageScene } from "../show-themes/scene"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import {
@@ -717,12 +718,23 @@ export const TadazzV4Stage = forwardRef<
                 alt={data.photoAlt || ""}
               />
             )}
-          <div className="tzv4-scene-root" key={view?.contentRevision}>
-            {sceneContent}
-          </div>
-          {customScreen ? (
-            <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
-          ) : null}
+          <ThemeSceneBackdropProvider
+            value={{
+              url: data.backgroundUrl,
+              hasFillOrTreatment: Boolean(
+                data.backgroundFill || data.backgroundTreatment,
+              ),
+            }}
+          >
+            <div className="tzv4-scene-root" key={view?.contentRevision}>
+              {sceneContent}
+            </div>
+            {customScreen ? (
+              <div className="tzv4-custom-root">
+                {customScreen as ReactNode}
+              </div>
+            ) : null}
+          </ThemeSceneBackdropProvider>
           <div
             className="tzv4-decorations-root"
             style={{

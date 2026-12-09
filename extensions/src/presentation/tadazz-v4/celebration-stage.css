@@ -818,3 +818,14 @@
   background: #f8da79;
   box-shadow: 0 6px #c79548;
 }
+
+/* The original book/trophy artwork occupies the physical left side. Keep the
+   shared semantic title/instruction panel in the existing clear title region.
+   Big 12's centered stationery deliberately keeps the generic centered area. */
+.tzv4-stage:is(
+  [data-theme-palette="perfect-pair"],
+  [data-theme-palette="birthday-spotlight"],
+  [data-theme-palette="through-the-years"]
+) {
+  --theme-scene-text-inset: 18% 9% 15% 38%;
+}
