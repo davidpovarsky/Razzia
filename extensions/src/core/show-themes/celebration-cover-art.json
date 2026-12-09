@@ -6,7 +6,50 @@
     "bytes": 120914,
     "width": 836,
     "height": 470,
-    "source_sha256": "23cc5053f9914cc13ff673f72d0178199a2bb974aee119f11789b0c10e9930a0"
+    "source_sha256": "23cc5053f9914cc13ff673f72d0178199a2bb974aee119f11789b0c10e9930a0",
+    "opening": {
+      "url": "/tadazz-show/celebrations/perfect-pair/1.1.0/opening.webp",
+      "sha256": "689e792d049ba605c2191aa2a4c2ecac57fd82ec0ce9daa833dcacd03166d286",
+      "bytes": 327428,
+      "width": 1674,
+      "height": 940,
+      "source_sha256": "0ef5cb29f68e75fc2e671a308f0f1a6c065b88edf186aee619af8991d8cd7cb5",
+      "original_poster_sha256": "f7f0decfab7513e5a341cea4cb3952d17517a98aeef8a7eca0305502cd0305d2",
+      "layout": {
+        "fallbackColor": "#f4e5c8",
+        "title": {
+          "x": 35,
+          "y": 14,
+          "width": 49,
+          "height": 44,
+          "fontSize": 190,
+          "color": "#073d2a",
+          "font": "celebration-serif",
+          "fontWeight": "700",
+          "textAlign": "center",
+          "lineHeight": 0.9,
+          "uppercase": true,
+          "relief": "soft"
+        },
+        "subtitle": {
+          "x": 45,
+          "y": 68,
+          "width": 37,
+          "height": 11,
+          "fontSize": 42,
+          "color": "#073d2a",
+          "font": "celebration-serif",
+          "fontWeight": "400",
+          "textAlign": "center",
+          "lineHeight": 1.12,
+          "italic": true
+        },
+        "titleLeadingWord": {
+          "scale": 0.5,
+          "heightPercent": 22
+        }
+      }
+    }
   },
   {
     "id": "birthday-spotlight",
@@ -15,7 +58,45 @@
     "bytes": 107834,
     "width": 836,
     "height": 471,
-    "source_sha256": "9c601019cc55dabd7af439914539720de98191b175cc6046dfb3be7ae8fb7b15"
+    "source_sha256": "9c601019cc55dabd7af439914539720de98191b175cc6046dfb3be7ae8fb7b15",
+    "opening": {
+      "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/opening.webp",
+      "sha256": "e1f41fc7a096462b0eda2422c030f539e3caf615895f0f53648d9705895d055d",
+      "bytes": 201356,
+      "width": 1672,
+      "height": 941,
+      "source_sha256": "2d5a0ab938f1c1493a784e44e2a7cfddd8cea3458b47a05740f2fcbf375d53ef",
+      "original_poster_sha256": "d77bf800f084bf30b053fa567e36837da94ced99eaf81f2cd4d0f1e1bd8311f6",
+      "layout": {
+        "fallbackColor": "#10234e",
+        "title": {
+          "x": 25,
+          "y": 28,
+          "width": 58,
+          "height": 29,
+          "fontSize": 186,
+          "color": "#fff1c9",
+          "font": "celebration-serif",
+          "fontWeight": "900",
+          "textAlign": "center",
+          "lineHeight": 0.96,
+          "uppercase": true,
+          "relief": "raised-gold"
+        },
+        "subtitle": {
+          "x": 30,
+          "y": 59,
+          "width": 50,
+          "height": 6,
+          "fontSize": 30,
+          "color": "#fff1c9",
+          "font": "theme",
+          "fontWeight": "600",
+          "textAlign": "center",
+          "lineHeight": 1.12
+        }
+      }
+    }
   },
   {
     "id": "through-the-years",
@@ -24,7 +105,46 @@
     "bytes": 139204,
     "width": 836,
     "height": 471,
-    "source_sha256": "a4dfe3acc40205b307d70fe62df2a9ce759de7e8a0a572e91ded526e538e0f0a"
+    "source_sha256": "a4dfe3acc40205b307d70fe62df2a9ce759de7e8a0a572e91ded526e538e0f0a",
+    "opening": {
+      "url": "/tadazz-show/celebrations/through-the-years/1.1.0/opening.webp",
+      "sha256": "570301455f1c23b44910e7608d0437ed0b75f2a4cdf6c6b041f3da69a479d9c0",
+      "bytes": 406968,
+      "width": 1672,
+      "height": 941,
+      "source_sha256": "95f77fe960848777aebda11766f4c21f06e8a27859689900da9d194f6f830514",
+      "original_poster_sha256": "22114b7fc3adbc19c24c095123ceef3440a894c6d528e38896145ef906da99c6",
+      "layout": {
+        "fallbackColor": "#571c20",
+        "title": {
+          "x": 27,
+          "y": 15,
+          "width": 54,
+          "height": 32,
+          "fontSize": 162,
+          "color": "#f7dcab",
+          "font": "celebration-serif",
+          "fontWeight": "600",
+          "textAlign": "center",
+          "lineHeight": 1,
+          "uppercase": true,
+          "relief": "soft"
+        },
+        "subtitle": {
+          "x": 34,
+          "y": 60,
+          "width": 41,
+          "height": 12,
+          "fontSize": 44,
+          "color": "#f7dcab",
+          "font": "celebration-serif",
+          "fontWeight": "500",
+          "textAlign": "center",
+          "lineHeight": 1.15,
+          "italic": true
+        }
+      }
+    }
   },
   {
     "id": "the-big-12",
@@ -33,6 +153,42 @@
     "bytes": 137080,
     "width": 1600,
     "height": 900,
-    "source_sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8"
+    "source_sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8",
+    "opening": {
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/opening.webp",
+      "sha256": "294e8c499922c4a32b4849530f097ffda18610cac13bbb1d030da9b042cb2d0c",
+      "bytes": 160244,
+      "width": 1672,
+      "height": 941,
+      "source_sha256": "c38e8e62f06fae2c85ebd889bf0b9db2387663ca310ff7e08f5eb850ee2e33d3",
+      "original_poster_sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8",
+      "layout": {
+        "fallbackColor": "#fff0db",
+        "title": {
+          "x": 52,
+          "y": 29,
+          "width": 39,
+          "height": 17,
+          "fontSize": 130,
+          "color": "#561431",
+          "font": "celebration-serif",
+          "fontWeight": "700",
+          "textAlign": "center",
+          "lineHeight": 1.05
+        },
+        "subtitle": {
+          "x": 56,
+          "y": 54,
+          "width": 32,
+          "height": 13,
+          "fontSize": 48,
+          "color": "#561431",
+          "font": "theme",
+          "fontWeight": "600",
+          "textAlign": "center",
+          "lineHeight": 1.2
+        }
+      }
+    }
   }
 ]

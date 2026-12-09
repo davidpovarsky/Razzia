@@ -1,3 +1,4 @@
+import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
@@ -628,7 +629,11 @@ const legacyCelebrations = celebrationContent.map((game) =>
 
 const celebrationCoverThemes = legacyCelebrations.map((previous) => {
   const cover = celebrationCover(previous.id)
-  if (!cover) throw new Error(`Missing celebration cover: ${previous.id}`)
+
+  if (!cover) {
+    throw new Error(`Missing celebration cover: ${previous.id}`)
+  }
+
   const theme = structuredClone(previous)
   theme.version = CELEBRATION_COVER_VERSION
   const assetId = `${theme.id}.approved.cover`
@@ -639,12 +644,30 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
     sha256: cover.sha256,
     bytes: cover.bytes,
     rights: "owner-authorized",
-    provenance:
-      "Original generated photo-free celebration title artwork. Source SHA-256: " +
-      cover.source_sha256,
+    provenance: `Original generated photo-free celebration title artwork. Source SHA-256: ${
+      cover.source_sha256
+    }`,
     preload: "slot",
   })
   theme.posterAssetId = assetId
+  const openingAssetId = `${theme.id}.approved.opening`
+  theme.assets.push({
+    id: openingAssetId,
+    url: cover.opening.url,
+    kind: "image",
+    sha256: cover.opening.sha256,
+    bytes: cover.opening.bytes,
+    rights: "owner-authorized",
+    provenance: `Title-free derivative of the original approved cover, retaining live editable titles. Original poster SHA-256: ${
+      cover.opening.original_poster_sha256
+    }`,
+    preload: "slot",
+  })
+  for (const variant of theme.slots.opening.variants) {
+    variant.backgroundAssetId = openingAssetId
+    variant.openingCover = openingCoverLayoutSchema.parse(cover.opening.layout)
+  }
+
   return showThemeDefinitionSchema.parse(theme)
 })
 

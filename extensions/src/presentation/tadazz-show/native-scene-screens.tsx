@@ -17,6 +17,10 @@ import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 import type { SceneDescriptor } from "./presentation-scene"
 import { CLASSIC_RECAP_MAX_ITEMS } from "./recap-page-limit"
 import { StageFitText } from "../stage-fit-text"
+import { resolveThemeBackdrop } from "../../core/show-themes/resolve"
+import { resolveOpeningCover } from "../../core/show-themes/opening-cover"
+import { OpeningCover } from "../show-themes/OpeningCover"
+import { hasAuthoredCinematicContent } from "./show-director"
 
 /** Shared native data screens retain their content while the selected theme
  * owns the surrounding frame. Family is the first compiled implementation. */
@@ -291,6 +295,28 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
+  const backdrop = theme
+    ? resolveThemeBackdrop(theme, "opening", scene.background)
+    : undefined
+  const cover =
+    scene.kind === "opening"
+      ? resolveOpeningCover(theme, {
+          backgroundUrl: backdrop?.url,
+          backgroundFill: backdrop?.fill,
+          backgroundTreatment: backdrop?.treatment,
+          hasAuthoredMedia: hasAuthoredCinematicContent(scene),
+        })
+      : undefined
+
+  if (cover) {
+    return (
+      <OpeningCover
+        cover={cover}
+        title={scene.title}
+        subtitle={scene.subtitle ?? scene.description}
+      />
+    )
+  }
 
   if (
     theme?.definition.id === "school-files" &&
