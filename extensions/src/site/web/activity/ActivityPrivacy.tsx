@@ -14,7 +14,10 @@ import { browserErrorMetadata } from "./browser-error-metadata"
 import { activityPrivacyNotice } from "../marketing/legal-policies.public"
 import { SiteLink } from "../shared/SiteLink"
 import styles from "./activity-privacy.css?inline"
-import { ModalLayerPortal } from "../../components/ModalLayerPortal"
+import {
+  ModalLayerPortal,
+  type ModalLayerPortalHandle,
+} from "../../components/ModalLayerPortal"
 
 const EDITOR_IDLE_MS = 15 * 60_000
 
@@ -53,6 +56,7 @@ export function ActivityPrivacy() {
     select: (state) => state.location.pathname,
   })
   const [open, setOpen] = useState(false)
+  const privacyPortal = useRef<ModalLayerPortalHandle>(null)
   const lastPage = useRef<string | null>(null)
   const page = activityPageKey(pathname)
   const liveStage =
@@ -225,9 +229,14 @@ export function ActivityPrivacy() {
     return null
   }
 
-  const choose = (value: "granted" | "denied") => {
-    void controller.choose(value)
+  const hide = () => {
+    // Some routes retain the collapsed trigger, so the portal does not unmount.
+    privacyPortal.current?.restoreFocus()
     setOpen(false)
+  }
+  const choose = (value: "granted" | "denied") => {
+    hide()
+    void controller.choose(value)
   }
 
   const content = (
@@ -248,11 +257,7 @@ export function ActivityPrivacy() {
             <ShieldCheck size={21} />
             <h2>{t("consentTitle")}</h2>
             {state.consent !== null && (
-              <Button
-                variant="ghost"
-                aria-label={t("hide")}
-                onClick={() => setOpen(false)}
-              >
+              <Button variant="ghost" aria-label={t("hide")} onClick={hide}>
                 <X size={17} />
               </Button>
             )}
@@ -304,5 +309,5 @@ export function ActivityPrivacy() {
     </PlatformScope>
   )
 
-  return <ModalLayerPortal>{content}</ModalLayerPortal>
+  return <ModalLayerPortal ref={privacyPortal}>{content}</ModalLayerPortal>
 }
