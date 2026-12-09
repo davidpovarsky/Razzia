@@ -8,6 +8,7 @@ import { SiteLink } from "../shared/SiteLink"
 import { LicenceUpgradeControl } from "@razzia/web/features/manager/billing/LicenceUpgradeControl"
 import type { QuizMeta } from "./MyGames"
 import "./event-licences.css"
+import eventLicenceStyles from "./event-licences.css?inline"
 
 export function useLicenceSnapshot(accountId: string) {
   const config = useQuery({
@@ -227,6 +228,7 @@ export function EventLicenceCards({
 
   return (
     <section className="site-event-licences" aria-label={t("Your licences")}>
+      <style>{eventLicenceStyles}</style>
       <h2>{t("Your licences")}</h2>
       <div className="site-event-licence-grid">
         {items.map((licence) => (
