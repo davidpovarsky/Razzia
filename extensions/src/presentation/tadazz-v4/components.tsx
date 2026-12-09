@@ -1,6 +1,10 @@
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
+import {
+  ThemeSceneText,
+  usesThemeSceneText,
+} from "../show-themes/ThemeSceneText"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
 import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
@@ -855,6 +859,24 @@ export function RoundRecapV4({ data }: { data: TadazzV4Data }) {
 }
 
 export function InterludeV4({ data }: { data: TadazzV4Data }) {
+  const theme = useOptionalShowTheme()
+
+  if (usesThemeSceneText(theme)) {
+    return (
+      <ThemeSceneText
+        theme={theme}
+        title={data.title}
+        subtitle={data.subtitle}
+        backgroundUrl={data.backgroundUrl}
+        hasAuthoredBackground={Boolean(
+          data.backgroundFill || data.backgroundTreatment,
+        )}
+        interlude
+        testId="tadazz-screen-interlude"
+      />
+    )
+  }
+
   const titleLength = data.title?.length ?? 0
   let titleFontSize: number | undefined = undefined
 
