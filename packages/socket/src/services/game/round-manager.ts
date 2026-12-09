@@ -1049,6 +1049,7 @@ export class RoundManager {
     const currentEntry: LedgerQuestionEntry = {
       questionIndex: this.currentQuestion,
       question: this.question,
+      playMode: this.isSurvey() ? "survey" : "quiz",
       answers: [...this.playersAnswers],
       skipped: false,
     }

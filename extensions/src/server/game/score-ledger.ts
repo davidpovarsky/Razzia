@@ -9,6 +9,8 @@ export type LedgerScoredPlayer = Player & {
 export interface LedgerQuestionEntry {
   questionIndex: number
   question: Question
+  /** Effective mode resolved by the round, including the game default. */
+  playMode?: "quiz" | "survey"
   answers: Answer[]
   skipped?: boolean
 }
@@ -67,7 +69,10 @@ export const recomputeScoresFromLedger = (
   }
 
   for (const entry of sortedEntries) {
-    if (entry.skipped) {
+    if (
+      entry.skipped ||
+      (entry.playMode ?? entry.question.playMode) === "survey"
+    ) {
       continue
     }
 
