@@ -721,9 +721,9 @@ export const TadazzV4Stage = forwardRef<
           <ThemeSceneBackdropProvider
             value={{
               url: data.backgroundUrl,
-              hasFillOrTreatment: Boolean(
-                data.backgroundFill || data.backgroundTreatment,
-              ),
+              hasFillOrTreatment:
+                Boolean(data.backgroundFill) ||
+                Boolean(data.backgroundTreatment),
             }}
           >
             <div className="tzv4-scene-root" key={view?.contentRevision}>

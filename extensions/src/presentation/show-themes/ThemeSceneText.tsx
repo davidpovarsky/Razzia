@@ -4,8 +4,8 @@ import type { ResolvedShowTheme } from "../../core/show-themes/resolve"
 import { StageFitText } from "../stage-fit-text"
 import { useThemeVisualSlot } from "./context"
 
-/** The stage publishes the same final backdrop data it paints. Text uses it only
- * for safe placement; it never owns or replaces media/treatment layers. */
+// The stage publishes the same final backdrop data it paints. Text uses it only
+// for safe placement; it never owns or replaces media/treatment layers.
 const ThemeSceneBackdropContext = createContext<{
   url?: string | null
   hasFillOrTreatment: boolean
@@ -35,9 +35,9 @@ const fitStyle: CSSProperties = {
   alignItems: "center",
 }
 
-/** Reuse the selected theme's fonts and palette; authored copy stays separate,
- * editable DOM. Fixed logical stage slots let the existing fitter measure both
- * lines and width instead of guessing from character count or language. */
+// Reuse the selected theme's fonts and palette; authored copy stays separate,
+// editable DOM. Fixed logical stage slots let the existing fitter measure both
+// lines and width instead of guessing from character count or language.
 export function ThemeSceneText({
   theme,
   title,
@@ -63,7 +63,7 @@ export function ThemeSceneText({
   hasAuthoredMedia?: boolean
   visualSlot?: ShowThemeSlotId
 }) {
-  const tokens = theme.definition.tokens
+  const { tokens } = theme.definition
   const cover = theme.slots.opening.openingCover
   const slot = useThemeVisualSlot() ?? visualSlot ?? "interlude"
   const stageBackdrop = useContext(ThemeSceneBackdropContext)
