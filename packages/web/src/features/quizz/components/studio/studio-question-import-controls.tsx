@@ -5,8 +5,6 @@ import { Dialog } from "@razzia/extensions/platform-ui"
 import {
   isQuizExtrasV2,
   preflightShowImport,
-  type AuthoredQuizCard,
-  type AuthoredSurveyCard,
   type ShowPreflightResult,
 } from "@razzia/extensions/core"
 import Button from "@razzia/web/components/Button"
@@ -26,15 +24,8 @@ import {
   type QuestionInsertion,
 } from "./studio-question-import"
 
-interface LibraryEntry {
-  id: string
-  gameId: string
-  gameTitle: string
-  question: string
-  kind: "quiz" | "survey"
-  reason?: "linked" | "personalise"
-  card?: AuthoredQuizCard | AuthoredSurveyCard
-}
+import { QuestionLibraryExport } from "./QuestionLibraryExport"
+import type { QuestionLibraryEntry as LibraryEntry } from "./studio-question-library-export"
 
 export function StudioQuestionImportControls() {
   const { t, i18n } = useTranslation()
@@ -417,6 +408,7 @@ export function StudioQuestionImportControls() {
                   {filtered.slice(0, visible).map((entry) => (
                     <div
                       key={entry.id}
+                      data-question-library-id={entry.id}
                       className="border-accent flex items-start gap-2 border-b p-3 text-sm"
                     >
                       <input
@@ -485,6 +477,12 @@ export function StudioQuestionImportControls() {
                 </div>
               </>
             )}
+            <QuestionLibraryExport
+              entries={library}
+              selectedIds={selected}
+              gameId={game}
+              loading={loadingLibrary}
+            />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span role="status" className="text-muted-foreground text-xs">
                 {label("selected", { count: selectedCards.length })}

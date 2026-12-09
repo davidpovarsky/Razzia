@@ -499,7 +499,23 @@
       "mergeError": "Không thể nhập câu hỏi. Trò chơi không thay đổi.",
       "questionOnly": "Tệp chứa chương trình đầy đủ hoặc cảnh liên kết không hỗ trợ. Hãy nhập riêng câu hỏi hoặc dùng chức năng nhập toàn bộ chương trình.",
       "linked": "Câu hỏi cần phần quan sát, tiết lộ hoặc chuỗi câu chuyện gốc.",
-      "personalise": "Cần cá nhân hóa, ảnh đã phê duyệt hoặc câu trả lời đã xác minh."
+      "personalise": "Cần cá nhân hóa, ảnh đã phê duyệt hoặc câu trả lời đã xác minh.",
+      "export": {
+        "button": "Tải Excel",
+        "scope": "Câu hỏi cần tải",
+        "selected": "Câu hỏi đã chọn",
+        "game": "Tất cả câu hỏi trong trò chơi này",
+        "description": "Bao gồm nội dung câu hỏi, các đáp án, đáp án đúng, thời gian trả lời và loại câu hỏi.",
+        "summary": "Có thể xuất: {{ready}}/{{total}} câu hỏi",
+        "excluded": "Không được đưa vào: {{count}}",
+        "media": "Thêm câu hỏi này từ thư viện câu hỏi để giữ nguyên hình ảnh và nội dung đa phương tiện.",
+        "settings": "Thêm câu hỏi này từ thư viện câu hỏi để giữ nguyên các thiết lập.",
+        "type": "Thêm câu hỏi này từ thư viện câu hỏi để giữ nguyên loại câu hỏi.",
+        "invalid": "Không thể đưa câu hỏi này vào tệp Excel đơn giản.",
+        "download": "Tải câu hỏi ({{count}})",
+        "error": "Không thể tải câu hỏi. Vui lòng thử lại.",
+        "limit": "Bạn có thể tải tối đa {{count}} câu hỏi trong mỗi tệp Excel."
+      }
     },
     "editing": {
       "fixedQuestionLeadIn": "Câu hỏi xuất hiện trước. Sau 2 giây, câu trả lời và bộ đếm giờ xuất hiện cùng lúc trong mọi trò chơi và giao diện.",
