@@ -160,18 +160,22 @@ export class BillingService {
 
     return "paddle"
   }
-  async createCheckout(tenantId: string, request: CheckoutRequest) {
+  async createCheckout(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     const provider = this.checkoutProvider(tenantId, request)
 
     if (provider === "stripe" && this.stripe) {
-      return this.stripe.create(tenantId, request)
+      return this.stripe.create(tenantId, request, validateSourceQuiz)
     }
 
     if (provider === "creem" && this.creem) {
-      return this.creem.create(tenantId, request)
+      return this.creem.create(tenantId, request, validateSourceQuiz)
     }
 
-    return this.checkout.create(tenantId, request)
+    return this.checkout.create(tenantId, request, validateSourceQuiz)
   }
   close() {
     this.database.close()

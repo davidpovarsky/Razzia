@@ -67,7 +67,11 @@ export class CreemBilling {
       id TEXT PRIMARY KEY, payload TEXT NOT NULL, processed INTEGER NOT NULL DEFAULT 0,
       attempts INTEGER NOT NULL DEFAULT 0, received_at INTEGER NOT NULL);`)
   }
-  async create(tenantId: string, request: CheckoutRequest) {
+  async create(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     const id = createHash("sha256")
       .update(`creem:${tenantId}:${request.requestId}`)
       .digest("hex")
@@ -141,6 +145,9 @@ export class CreemBilling {
       ) {
         throw new BillingError("checkoutPending")
       }
+
+      // Recheck the saved source under the same write lock as deletion.
+      validateSourceQuiz?.()
 
       this.db.sql
         .prepare(
