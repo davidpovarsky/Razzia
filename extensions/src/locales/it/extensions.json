@@ -499,7 +499,23 @@
       "mergeError": "Importazione non riuscita. Il gioco non è stato modificato.",
       "questionOnly": "Il file contiene uno spettacolo completo o scene collegate non supportate. Importa solo le domande o usa l’importazione completa.",
       "linked": "Questa domanda richiede la sequenza originale di osservazione, rivelazione o storia.",
-      "personalise": "Sono necessarie personalizzazione, foto approvate o risposte verificate."
+      "personalise": "Sono necessarie personalizzazione, foto approvate o risposte verificate.",
+      "export": {
+        "button": "Scarica Excel",
+        "scope": "Domande da scaricare",
+        "selected": "Domande selezionate",
+        "game": "Tutte le domande di questo gioco",
+        "description": "Include il testo delle domande, le risposte, le risposte corrette, i tempi di risposta e i tipi di domanda.",
+        "summary": "Domande esportabili: {{ready}} su {{total}}",
+        "excluded": "Non incluse: {{count}}",
+        "media": "Aggiungi questa domanda dalla libreria per conservare le immagini e i contenuti multimediali.",
+        "settings": "Aggiungi questa domanda dalla libreria per conservare le sue impostazioni.",
+        "type": "Aggiungi questa domanda dalla libreria per conservare il tipo di domanda.",
+        "invalid": "Questa domanda non può essere inclusa in un file Excel semplice.",
+        "download": "Scarica domande ({{count}})",
+        "error": "Impossibile scaricare le domande. Riprova.",
+        "limit": "Puoi scaricare fino a {{count}} domande per file Excel."
+      }
     },
     "editing": {
       "fixedQuestionLeadIn": "Prima appare la domanda. Risposte e timer si aprono insieme dopo 2 secondi in tutti i giochi e temi.",
