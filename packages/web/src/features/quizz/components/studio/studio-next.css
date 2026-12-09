@@ -1537,7 +1537,10 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
 .studio-next .studio-transport-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
   flex-shrink: 0;
 }
 .studio-next .studio-stage-transport .studio-transport-button {

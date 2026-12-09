@@ -42,6 +42,7 @@ export function GamePreviewSurface({
   onClose,
   quick = false,
   showTrigger = true,
+  triggerPlacement = "overlay",
   primaryAction,
 }: {
   selection: PreviewSelection
@@ -69,6 +70,7 @@ export function GamePreviewSurface({
   inlineTeaser?: boolean
   onClose?: () => void
   showTrigger?: boolean
+  triggerPlacement?: "overlay" | "below"
   quick?: boolean
   primaryAction?: { label: string; onClick: () => void }
 }) {
@@ -459,6 +461,7 @@ export function GamePreviewSurface({
       data-preview-active={active || undefined}
       data-preview-mode={active ? mode : undefined}
       data-inline-teaser={inlineTeaser || undefined}
+      data-trigger-placement={triggerPlacement}
       {...gesture}
     >
       <style>{gamePreviewCss}</style>
@@ -523,6 +526,7 @@ export function GamePreviewSurface({
               <div
                 className="game-preview-bottom"
                 data-compact={publishedDemo || undefined}
+                data-rehearsal={accountRehearsal || undefined}
               >
                 <PresentationControls
                   previous={
@@ -645,6 +649,7 @@ export function GamePreviewSurface({
                   }
                 />
                 <div
+                  className="game-preview-timeline-region"
                   onPointerDownCapture={() => setQuickRunning(false)}
                   onKeyDownCapture={() => setQuickRunning(false)}
                 >
