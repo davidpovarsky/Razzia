@@ -352,7 +352,7 @@ export function Prepare({
   return (
     <>
       <h1>{t("Prepare show")}</h1>
-      <section className="editor-panel">
+      <section className="editor-panel site-prepare-panel">
         <div className="site-prepare-fields" aria-busy={busy}>
           {!direct && (
             <Select
@@ -375,75 +375,80 @@ export function Prepare({
           )}
           {selectedGame && (
             <div className="ux-preflight">
-              <GamePreviewSurface
-                selection={{ kind: "account-owned", quizId: selected }}
-                label={selectedGame.subject}
-              >
-                <GamePoster game={selectedGame} className="site-game-cover" />
-              </GamePreviewSurface>
-              <h3 dir="auto">{selectedGame.subject}</h3>
-              <QuizLicenceStatus
-                licence={quizLicence(billing.data?.eventLicences, selected)}
-                known={Boolean(
-                  billing.data?.eventLicences && !billing.data.legacyAccess,
+              <div className="ux-preflight-art">
+                <GamePreviewSurface
+                  selection={{ kind: "account-owned", quizId: selected }}
+                  label={selectedGame.subject}
+                  triggerPlacement="below"
+                >
+                  <GamePoster game={selectedGame} className="site-game-cover" />
+                </GamePreviewSurface>
+              </div>
+              <div className="ux-preflight-info">
+                <h3 dir="auto">{selectedGame.subject}</h3>
+                <QuizLicenceStatus
+                  licence={quizLicence(billing.data?.eventLicences, selected)}
+                  known={Boolean(
+                    billing.data?.eventLicences && !billing.data.legacyAccess,
+                  )}
+                />
+                {selectedGame.questionCount !== undefined && (
+                  <p>
+                    {t("{{count}} questions", {
+                      count: selectedGame.questionCount,
+                    })}
+                  </p>
                 )}
-              />
-              {selectedGame.questionCount !== undefined && (
                 <p>
-                  {t("{{count}} questions", {
-                    count: selectedGame.questionCount,
-                  })}
+                  {t(
+                    "Use Preview to practise privately and check your picture and sound.",
+                  )}
                 </p>
-              )}
-              <p>
-                {t(
-                  "Use Preview to practise privately and check your picture and sound.",
+                <details>
+                  <summary>{t("Before you open the waiting room")}</summary>
+                  <ul>
+                    <li>
+                      {t(
+                        "Save your latest changes and check the host computer’s internet connection.",
+                      )}
+                    </li>
+                    <li>
+                      {t(
+                        "Connect your projector or large screen and test the speakers.",
+                      )}
+                    </li>
+                    <li>
+                      {t(
+                        "Check that your package covers the number of guests playing.",
+                      )}{" "}
+                      <SiteLink href="/?view=pricing">{t("Pricing")}</SiteLink>
+                    </li>
+                    <li>
+                      {t(
+                        "Choose how guests will join. Use the displayed phone number and room PIN for telephone play, or share the QR code or link for web play.",
+                      )}
+                    </li>
+                  </ul>
+                </details>
+                {details.data?.extras?.roster && (
+                  <p>
+                    {t("{{count}} registered players", {
+                      count: details.data.extras.roster.participants.length,
+                    })}
+                  </p>
                 )}
-              </p>
-              <details>
-                <summary>{t("Before you open the waiting room")}</summary>
-                <ul>
-                  <li>
-                    {t(
-                      "Save your latest changes and check the host computer’s internet connection.",
-                    )}
-                  </li>
-                  <li>
-                    {t(
-                      "Connect your projector or large screen and test the speakers.",
-                    )}
-                  </li>
-                  <li>
-                    {t(
-                      "Check that your package covers the number of guests playing.",
-                    )}{" "}
-                    <SiteLink href="/?view=pricing">{t("Pricing")}</SiteLink>
-                  </li>
-                  <li>
-                    {t(
-                      "Choose how guests will join. Use the displayed phone number and room PIN for telephone play, or share the QR code or link for web play.",
-                    )}
-                  </li>
-                </ul>
-              </details>
-              {details.data?.extras?.roster && (
                 <p>
-                  {t("{{count}} registered players", {
-                    count: details.data.extras.roster.participants.length,
-                  })}
+                  {t(
+                    "Open the waiting room, let players join, then start the game when everyone is ready.",
+                  )}
                 </p>
-              )}
-              <p>
-                {t(
-                  "Open the waiting room, let players join, then start the game when everyone is ready.",
-                )}
-              </p>
-              <p role="note">
-                {t("A licence may be required for your group size.")}
-              </p>
+                <p role="note">
+                  {t("A licence may be required for your group size.")}
+                </p>
+              </div>
             </div>
           )}
-          {
+          <div className="site-prepare-actions">
             <SiteButton
               disabled={!selected || busy}
               className="btn primary"
@@ -451,28 +456,28 @@ export function Prepare({
             >
               {openLabel}
             </SiteButton>
-          }
-          {canPractice && (
-            <SiteButton
-              disabled={!selected || busy}
-              className="btn ghost"
-              onClick={() => void start("practice")}
-            >
-              {t(
-                openedQuizId === selected && openedMode === "practice"
-                  ? "Open practice room"
-                  : "Test game (up to 5 participants)",
-              )}
-            </SiteButton>
-          )}
-          {direct && (
-            <SiteLink
-              className="btn ghost"
-              href={`/manager/quizz/${encodeURIComponent(selected)}`}
-            >
-              {t("Back to editing")}
-            </SiteLink>
-          )}
+            {canPractice && (
+              <SiteButton
+                disabled={!selected || busy}
+                className="btn ghost"
+                onClick={() => void start("practice")}
+              >
+                {t(
+                  openedQuizId === selected && openedMode === "practice"
+                    ? "Open practice room"
+                    : "Test game (up to 5 participants)",
+                )}
+              </SiteButton>
+            )}
+            {direct && (
+              <SiteLink
+                className="btn ghost"
+                href={`/manager/quizz/${encodeURIComponent(selected)}`}
+              >
+                {t("Back to editing")}
+              </SiteLink>
+            )}
+          </div>
           {selected &&
             billing.data?.eventLicences &&
             !billing.data.legacyAccess && (

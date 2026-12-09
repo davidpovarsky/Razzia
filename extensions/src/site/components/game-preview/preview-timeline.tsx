@@ -155,30 +155,37 @@ export function PreviewTimeline({
         }}
       />
       <output>
-        {chapter.title} · {index + 1}/{stops.length}
+        {text("chapter", {
+          number: index + 1,
+          count: stops.length,
+          title: chapter.title,
+        })}
       </output>
       {session.seekMedia &&
         state.snapshot.media &&
         state.snapshot.media.seekable.length > 0 && (
-          <input
-            type="range"
-            aria-label={text("mediaSeek")}
-            min={0}
-            max={state.snapshot.media.durationSeconds}
-            step={0.1}
-            value={state.snapshot.media.timeSeconds}
-            onChange={(event) => {
-              const seconds = Number(event.target.value)
+          <label className="game-preview-media-position">
+            <span>{text("mediaSeek")}</span>
+            <input
+              type="range"
+              aria-label={text("mediaSeek")}
+              min={0}
+              max={state.snapshot.media.durationSeconds}
+              step={0.1}
+              value={state.snapshot.media.timeSeconds}
+              onChange={(event) => {
+                const seconds = Number(event.target.value)
 
-              if (isSeekableMediaTime(state.snapshot.media, seconds)) {
-                void run((s, signal) =>
-                  requireLibraryValue(s.seekMedia?.bind(s))(seconds, signal),
-                )
-              }
-            }}
-            onPointerDown={(event) => event.stopPropagation()}
-            onClick={(event) => event.stopPropagation()}
-          />
+                if (isSeekableMediaTime(state.snapshot.media, seconds)) {
+                  void run((s, signal) =>
+                    requireLibraryValue(s.seekMedia?.bind(s))(seconds, signal),
+                  )
+                }
+              }}
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </label>
         )}
     </div>
   )
