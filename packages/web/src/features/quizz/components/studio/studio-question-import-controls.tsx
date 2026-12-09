@@ -34,6 +34,7 @@ export function StudioQuestionImportControls() {
   const { extrasStatus, quizzId, questions } = useQuizzEditor()
   const { captureStudioSnapshot, editStudioContent } = useStudioEditor()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const libraryTriggerRef = useRef<HTMLButtonElement>(null)
   const inFlight = useRef(false)
   const owner = useRef(quizzId)
   useLayoutEffect(() => {
@@ -290,7 +291,10 @@ export function StudioQuestionImportControls() {
           type="button"
           className="studio-next-question-import-action"
           disabled={!ready || busy}
-          onClick={() => void browse()}
+          onClick={(event) => {
+            libraryTriggerRef.current = event.currentTarget
+            void browse()
+          }}
           data-testid="studio-question-library-button"
         >
           <BookOpen size={15} aria-hidden="true" />
@@ -333,6 +337,7 @@ export function StudioQuestionImportControls() {
           description={label("libraryDescription")}
           open={openLibrary}
           onOpenChange={setOpenLibrary}
+          returnFocusRef={libraryTriggerRef}
           closeLabel={t("common:close")}
           className="studio-question-library-dialog"
           data-testid="studio-question-library"

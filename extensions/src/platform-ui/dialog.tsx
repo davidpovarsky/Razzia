@@ -25,6 +25,7 @@ export interface DialogProps {
   open?: boolean
   onOpenChange?: (open: boolean) => void
   onClose?: () => void
+  returnFocusRef?: RefObject<HTMLElement | null>
   closeLabel?: string
   className?: string
   "data-testid"?: string
@@ -83,10 +84,13 @@ export function NativeDialog({
   dismissible?: boolean
   dismissOnOutside?: boolean
   role?: "dialog" | "alertdialog"
-  returnFocusRef?: RefObject<HTMLElement | null>
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const previousFocus = useRef<HTMLElement | null>(null)
+  const preferredFocus = useRef(returnFocusRef)
+  useLayoutEffect(() => {
+    preferredFocus.current = returnFocusRef
+  }, [returnFocusRef])
   const [portalRoot, setPortalRoot] = useState<HTMLDialogElement | null>(null)
   const attach = useCallback((node: HTMLDialogElement | null) => {
     ref.current = node
@@ -98,7 +102,8 @@ export function NativeDialog({
   const finishClose = useCallback(() => {
     ref.current?.close()
 
-    const target = returnFocusRef?.current ?? previousFocus.current
+    const preferred = returnFocusRef?.current
+    const target = preferred?.isConnected ? preferred : previousFocus.current
 
     if (target?.isConnected) {
       target.focus({ preventScroll: true })
@@ -146,8 +151,11 @@ export function NativeDialog({
     return () => {
       dialog?.close()
 
-      if (previousFocus.current?.isConnected) {
-        previousFocus.current.focus({ preventScroll: true })
+      const preferred = preferredFocus.current?.current
+      const target = preferred?.isConnected ? preferred : previousFocus.current
+
+      if (target?.isConnected) {
+        target.focus({ preventScroll: true })
       }
     }
   }, [])
@@ -268,6 +276,7 @@ function HostDialog({
   children,
   trigger,
   closeLabel,
+  returnFocusRef,
   className = "",
   ...props
 }: DialogProps) {
@@ -282,6 +291,14 @@ function HostDialog({
         <RadixDialog.Content
           className={`tds-dialog-surface ${className}`}
           data-testid={props["data-testid"]}
+          onCloseAutoFocus={(event) => {
+            const target = returnFocusRef?.current
+
+            if (target?.isConnected) {
+              event.preventDefault()
+              target.focus({ preventScroll: true })
+            }
+          }}
           {...(description ? {} : { "aria-describedby": undefined })}
         >
           <RadixDialog.Close asChild>
