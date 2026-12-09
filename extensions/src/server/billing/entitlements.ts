@@ -111,7 +111,7 @@ export class Entitlements {
           : remainingGames(this.db, g) > 0) &&
         !this.db.sql
           .prepare(
-            "SELECT 1 FROM billing_grants WHERE id=? AND target_game IS NOT NULL",
+            "SELECT 1 FROM billing_grants WHERE id=? AND (target_game IS NOT NULL OR target_grant_id IS NOT NULL)",
           )
           .get(g.id),
     )
@@ -258,7 +258,10 @@ export class Entitlements {
           .get(gameId, key)
 
         if (!known) {
-          if (!unique && this.count(gameId) >= game.participants) {
+          if (
+            !unique &&
+            this.count(gameId) >= this.gameParticipantLimit(game, now)
+          ) {
             throw new BillingError("participantLimit")
           }
 
@@ -343,7 +346,7 @@ export class Entitlements {
     }
   }
   private gameParticipantLimit(game: GameRow, now: number): number {
-    if (game.unique_participants !== 1) {
+    if (!isEventLicence(game.plan_id)) {
       return game.participants
     }
 
@@ -351,12 +354,17 @@ export class Entitlements {
       return PRACTICE_PARTICIPANT_LIMIT
     }
 
-    return licenceParticipantLimit(this.db, {
+    const limit = licenceParticipantLimit(this.db, {
       tenantId: game.tenant_id,
       grantId: game.grant_id,
       base: game.grant_participants,
       now,
+      includeRoomUpgrades: game.unique_participants === 1,
     })
+
+    return game.unique_participants === 1
+      ? limit
+      : Math.max(game.participants, limit)
   }
   usage(tenantId: string): BillingUsage[] {
     return (
@@ -367,6 +375,9 @@ export class Entitlements {
         .all(tenantId) as unknown as GameRow[]
     ).map((game) => ({
       gameId: game.game_id,
+      ...(isEventLicence(game.plan_id)
+        ? { licenceId: game.grant_id, roomMode: game.room_mode }
+        : {}),
       participantLimit: this.gameParticipantLimit(game, Date.now()),
       participants: this.count(game.game_id),
       started: game.started_at !== null,

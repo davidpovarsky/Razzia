@@ -8,6 +8,14 @@ import type { BillingDatabase } from "../database"
 import { BillingError } from "../errors"
 import type { IntentRow } from "../paddle/transactions"
 import { recordPurchase, recomputePurchaseGrant } from "../purchases"
+import {
+  existingUpgradeMatches,
+  markLicenceUpgradeCancelled,
+  markLicenceUpgradeCompleted,
+  reserveLicenceUpgrade,
+  settledLicenceUpgrade,
+  validateLicenceUpgrade,
+} from "../licence-upgrades"
 import { stripeCheckoutConfigured, type StripeBillingConfig } from "./config"
 import {
   recordBillingFinancialFact,
@@ -131,6 +139,7 @@ export class StripeBilling {
           request.planId ||
         prior.currency !== request.currency ||
         request.gameId ||
+        !existingUpgradeMatches(this.db, id, request) ||
         prior.source_quiz_id !== (request.quizId ?? null)
       ) {
         throw new BillingError("invalidRequest", 400)
@@ -161,6 +170,15 @@ export class StripeBilling {
     ) {
       throw new BillingError("invalidRequest", 400)
     }
+
+    validateLicenceUpgrade(
+      this.db,
+      tenantId,
+      request,
+      plan,
+      "stripe",
+      this.config,
+    )
 
     const recent = this.db.sql
       .prepare(
@@ -238,6 +256,15 @@ export class StripeBilling {
           Date.now(),
           request.quizId ?? null,
         )
+      reserveLicenceUpgrade(
+        this.db,
+        tenantId,
+        request,
+        plan,
+        "stripe",
+        this.config,
+        id,
+      )
       this.db.sql
         .prepare(
           "INSERT INTO billing_stripe_intents(intent_id,product_id,automatic_tax) VALUES (?,?,?)",
@@ -392,6 +419,7 @@ export class StripeBilling {
           startsAt: paidAt,
           expiresAt: null,
           sourceQuizId: intent.source_quiz_id,
+          ...settledLicenceUpgrade(this.db, intent, plan),
         })
         recordBillingFinancialFact(this.db, {
           transactionId: `stripe:${pi}`,
@@ -403,6 +431,7 @@ export class StripeBilling {
           purchasedAt: paidAt,
           grantId,
         })
+        markLicenceUpgradeCompleted(this.db, intent.id)
         this.db.sql
           .prepare("UPDATE billing_intents SET completed=1 WHERE id=?")
           .run(intent.id)
@@ -414,6 +443,7 @@ export class StripeBilling {
         )
         .run(session.id)
     } else if (session.status === "expired" && !intent.completed) {
+      markLicenceUpgradeCancelled(this.db, intent.id)
       recordBillingCheckoutOutcome(
         this.db,
         "stripe",

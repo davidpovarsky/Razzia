@@ -8,6 +8,7 @@ import {
   billingOfferPlans,
   compatibleStripeConfig,
   isBillingCheckoutConfigured,
+  isPrimaryBillingCheckoutConfigured,
   type BillingConfig,
 } from "./config"
 import { BillingDatabase } from "./database"
@@ -26,6 +27,11 @@ import { CreemBilling } from "./creem/service"
 import { StripeBilling } from "./stripe/service"
 import { stripeCheckoutConfigured } from "./stripe/config"
 import { BillingError } from "./errors"
+import {
+  licenceUpgradeOffers,
+  pendingUpgradeProvider,
+} from "./licence-upgrades"
+import { upgradeTiers } from "./upgrade-plans"
 
 export class BillingService {
   readonly database: BillingDatabase
@@ -78,15 +84,17 @@ export class BillingService {
               ),
             ]
           : billingCurrencies,
-      plans: catalog.map((plan) =>
-        isEventLicence(plan.id)
-          ? {
-              ...plan,
-              phoneUnlimited: true as const,
-              validityDays: eventLicenceDays(),
-            }
-          : plan,
-      ),
+      plans: catalog
+        .filter((plan) => !upgradeTiers(plan.id))
+        .map((plan) =>
+          isEventLicence(plan.id)
+            ? {
+                ...plan,
+                phoneUnlimited: true as const,
+                validityDays: eventLicenceDays(),
+              }
+            : plan,
+        ),
       hasCustomer:
         !this.creem &&
         Boolean(
@@ -95,12 +103,27 @@ export class BillingService {
             .get(tenantId),
         ),
       grants: activeGrants(this.database, tenantId, Date.now())
-        .filter((grant) => grant.targetGame === null)
+        .filter((grant) => grant.targetGame === null && !grant.targetGrant)
         .map((g) => ({
           ...g,
           remainingGames: remainingGames(this.database, g),
         })),
       eventLicences: eventLicences(this.database, tenantId, Date.now()),
+      licenceUpgradeOffers: [
+        ...(this.config.enabled &&
+        this.stripe &&
+        stripeCheckoutConfigured(this.stripe.config)
+          ? licenceUpgradeOffers(
+              this.database,
+              tenantId,
+              "stripe",
+              this.stripe.config,
+            )
+          : []),
+        ...(this.creem && isPrimaryBillingCheckoutConfigured(this.config)
+          ? licenceUpgradeOffers(this.database, tenantId, "creem", this.config)
+          : []),
+      ],
       games: this.entitlements.usage(tenantId),
       subscriptions: this.database.sql
         .prepare(
@@ -142,6 +165,12 @@ export class BillingService {
     tenantId: string,
     request: CheckoutRequest,
   ): "stripe" | "creem" | "paddle" {
+    const existing = pendingUpgradeProvider(this.database, tenantId, request)
+
+    if (existing) {
+      return existing
+    }
+
     if (
       this.stripe &&
       (this.stripe.ownsRequest(tenantId, request) ||

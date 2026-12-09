@@ -15,6 +15,7 @@ import {
 import { stripeCheckoutUrl } from "./client"
 import { StripeBilling } from "./service"
 import { BillingDatabase } from "../database"
+import type { BillingPlan } from "../../../core/billing"
 
 const participants = [20, 50, 100, 250],
   amounts = [5000, 7000, 10000, 20000]
@@ -72,10 +73,12 @@ function fetchUrl(input: RequestInfo | URL): string {
   return input instanceof Request ? input.url : input.toString()
 }
 
+// oxlint-disable-next-line eslint/max-params -- Synthetic provider session coordinates.
 function mockSession(
-  p: (typeof plans)[number],
+  p: BillingPlan,
   body: URLSearchParams,
   counter: number,
+  products = stripe.products,
 ) {
   const id = `cs_test_ExampleSession000${counter}`
   const price = {
@@ -85,7 +88,7 @@ function mockSession(
     currency: "gbp",
     unit_amount: p.prices[0].amountMinor,
     type: "one_time",
-    product: stripe.products[p.prices[0].priceId],
+    product: products[p.prices[0].priceId],
     tax_behavior: "inclusive",
     recurring: null,
     custom_unit_amount: null,
@@ -179,7 +182,7 @@ function fixture(
         }
 
         if (path.startsWith("/v1/prices/")) {
-          const p = plans.find(
+          const p = cfg.stripe!.catalog.find(
             (candidate) =>
               candidate.prices[0].priceId === path.split("/").at(-1),
           )!
@@ -191,7 +194,7 @@ function fixture(
             currency: "gbp",
             unit_amount: p.prices[0].amountMinor,
             type: "one_time",
-            product: stripe.products[p.prices[0].priceId],
+            product: cfg.stripe!.products[p.prices[0].priceId],
             tax_behavior: "inclusive",
             recurring: null,
             custom_unit_amount: null,
@@ -213,12 +216,12 @@ function fixture(
             typeof init.body === "string" ? init.body : "",
           )
           last = Object.fromEntries(body)
-          const p = plans.find(
+          const p = cfg.stripe!.catalog.find(
             (candidate) =>
               candidate.prices[0].priceId === body.get("line_items[0][price]"),
           )!
           counter += 1
-          const session = mockSession(p, body, counter)
+          const session = mockSession(p, body, counter, cfg.stripe!.products)
           sessions.set(session.id, session)
 
           if (options.failPost) {
@@ -1137,5 +1140,144 @@ describe("additional fixed GBP Stripe provider", () => {
     "https://checkout.stripe.com/wrong",
   ])("rejects an unsafe hosted checkout URL: %s", (url) => {
     expect(() => stripeCheckoutUrl(url)).toThrow()
+  })
+})
+
+describe("Stable paid event licence upgrades", () => {
+  const upgrade: BillingPlan = {
+    ...plans[1],
+    id: "upgrade-20-50",
+    kind: "upgrade",
+    prices: [
+      {
+        currency: "GBP",
+        priceId: "price_Upgrade2050Example",
+        amountMinor: 2000,
+      },
+    ],
+  }
+  const upgradeConfig = {
+    ...config,
+    stripe: {
+      ...stripe,
+      catalog: [...plans, upgrade],
+      products: {
+        ...stripe.products,
+        [upgrade.prices[0].priceId]: "prod_Upgrade2050Example",
+      },
+    },
+  }
+  it("charges only the verified difference, locks pending purchases and grants access after confirmed payment", async () => {
+    const f = fixture({ config: upgradeConfig })
+    const tenant = "tenant-a"
+
+    try {
+      const original = await f.service.createCheckout(tenant, {
+        ...f.input(),
+        quizId: "quiz",
+      })
+      f.paid(original.transactionId)
+      await f.service.stripe!.status(tenant, original.transactionId)
+      const [licence] = f.service.snapshot(tenant).eventLicences!
+      const request = {
+        requestId: randomUUID(),
+        planId: upgrade.id,
+        currency: "GBP" as const,
+        grantId: licence.id,
+      }
+      expect(f.service.snapshot(tenant).licenceUpgradeOffers).toEqual([
+        {
+          grantId: licence.id,
+          planId: upgrade.id,
+          currency: "GBP",
+          participants: 50,
+          amountMinor: 2000,
+        },
+      ])
+      await expect(
+        f.service.createCheckout("tenant-b", request),
+      ).rejects.toThrow("invalidRequest")
+      await expect(
+        f.service.createCheckout(tenant, { ...request, grantId: undefined }),
+      ).rejects.toThrow("invalidRequest")
+      f.service.entitlements.reserve(tenant, "live", Date.now(), "quiz")
+      f.service.entitlements.start(tenant, "live")
+      const pending = await f.service.createCheckout(tenant, request)
+      expect(f.sessions.get(pending.transactionId)?.amount_total).toBe(2000)
+      expect(f.service.snapshot(tenant).eventLicences![0].participants).toBe(20)
+      expect(
+        f.service.snapshot(tenant).licenceUpgradeOffers?.[0].pendingRequestId,
+      ).toBe(request.requestId)
+      await expect(
+        f.service.createCheckout(tenant, {
+          ...request,
+          requestId: randomUUID(),
+        }),
+      ).rejects.toThrow("invalidRequest")
+      expect(
+        (await f.service.createCheckout(tenant, request)).transactionId,
+      ).toBe(pending.transactionId)
+      f.paid(pending.transactionId)
+      await f.service.stripe!.status(tenant, pending.transactionId)
+      const event = f.event("checkout.session.completed", pending.transactionId)
+      f.deliver(event)
+      f.deliver(event)
+      await f.service.stripe!.drain()
+      const snapshot = f.service.snapshot(tenant)
+      expect(snapshot.eventLicences).toEqual([{ ...licence, participants: 50 }])
+      expect(snapshot.grants).toHaveLength(1)
+      expect(snapshot.games).toContainEqual(
+        expect.objectContaining({
+          gameId: "live",
+          participantLimit: 50,
+          started: true,
+        }),
+      )
+      expect(snapshot.licenceUpgradeOffers).toEqual([])
+      expect(
+        f.service.database.sql
+          .prepare("SELECT COUNT(*) AS n FROM billing_purchases")
+          .get()?.n,
+      ).toBe(2)
+      f.service.entitlements.reserve(tenant, "next", Date.now(), "quiz")
+      expect(f.service.entitlements.usage(tenant)).toContainEqual(
+        expect.objectContaining({ gameId: "next", participantLimit: 50 }),
+      )
+    } finally {
+      f.service.close()
+    }
+  })
+  it("does not grant an expired checkout, and permits a fresh attempt only after provider expiry", async () => {
+    const f = fixture({ config: upgradeConfig })
+    const tenant = "tenant-a"
+
+    try {
+      const original = await f.service.createCheckout(tenant, f.input())
+      f.paid(original.transactionId)
+      await f.service.stripe!.status(tenant, original.transactionId)
+      const [licence] = f.service.snapshot(tenant).eventLicences!
+      const request = {
+        requestId: randomUUID(),
+        planId: upgrade.id,
+        currency: "GBP" as const,
+        grantId: licence.id,
+      }
+      const pending = await f.service.createCheckout(tenant, request)
+      f.sessions.get(pending.transactionId)!.status = "expired"
+      expect(
+        await f.service.stripe!.status(tenant, pending.transactionId),
+      ).toMatchObject({ status: "cancelled", completed: false })
+      expect(f.service.snapshot(tenant).eventLicences![0]).toEqual(licence)
+      expect(
+        f.service.snapshot(tenant).licenceUpgradeOffers?.[0].pendingRequestId,
+      ).toBeUndefined()
+      const next = await f.service.createCheckout(tenant, {
+        ...request,
+        requestId: randomUUID(),
+      })
+      expect(next.transactionId).not.toBe(pending.transactionId)
+    } finally {
+      f.service.close()
+    }
   })
 })

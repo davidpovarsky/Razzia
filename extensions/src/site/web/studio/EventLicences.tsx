@@ -5,6 +5,7 @@ import type { BillingSnapshot, EventLicence } from "@razzia/extensions/core"
 import { useSiteText } from "../../locales"
 import { siteKey, siteRequest } from "../../adapters/client"
 import { SiteLink } from "../shared/SiteLink"
+import { LicenceUpgradeControl } from "@razzia/web/features/manager/billing/LicenceUpgradeControl"
 import type { QuizMeta } from "./MyGames"
 import "./event-licences.css"
 
@@ -145,13 +146,9 @@ function LicenceCard({
           </strong>
         </div>
       )}
-      {licence.status === "active" &&
-        licence.uniqueParticipantsUsed !== undefined &&
-        licence.uniqueParticipantsUsed >= licence.participants && (
-          <SiteLink className="btn ghost" href="/studio/account">
-            {t("Manage licence or upgrade")}
-          </SiteLink>
-        )}
+      {(licence.status === "active" || licence.status === "unassigned") && (
+        <LicenceUpgradeControl accountId={accountId} grantId={licence.id} />
+      )}
       <p>{t("Unlimited game sessions")}</p>
       <p>{t("Unlimited phone participation")}</p>
       {licence.status === "unassigned" && (

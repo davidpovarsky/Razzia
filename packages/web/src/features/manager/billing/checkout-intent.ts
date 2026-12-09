@@ -11,8 +11,9 @@ export function checkoutRequestId(
   currency: string,
   gameId?: string,
   quizId?: string,
+  grantId?: string,
 ) {
-  const key = `tadazz-checkout:${account}:${planId}:${currency}:${gameId ?? ""}${quizId ? `:quiz:${quizId}` : ""}`
+  const key = `tadazz-checkout:${account}:${planId}:${currency}:${gameId ?? ""}${quizId ? `:quiz:${quizId}` : ""}${grantId ? `:licence:${grantId}` : ""}`
   let stored: string | null = null
   let readable = true
 

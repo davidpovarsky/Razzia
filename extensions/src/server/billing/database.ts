@@ -129,9 +129,25 @@ export class BillingDatabase {
           AND plan_id IN ('single-20','single-50','single-100','single-250')`,
           )
           .run(Date.now(), eventLicenceDays() * 86_400_000)
-        this.sql.exec(
-          "CREATE INDEX IF NOT EXISTS billing_grants_quiz ON billing_grants(tenant_id,source_quiz_id)",
-        )
+
+        if (!columns.some((column) => column.name === "target_grant_id")) {
+          this.sql.exec(
+            "ALTER TABLE billing_grants ADD COLUMN target_grant_id TEXT REFERENCES billing_grants(id)",
+          )
+        }
+
+        this.sql.exec(`
+          CREATE INDEX IF NOT EXISTS billing_grants_quiz ON billing_grants(tenant_id,source_quiz_id);
+          CREATE TABLE IF NOT EXISTS billing_licence_upgrade_intents (
+            intent_id TEXT PRIMARY KEY REFERENCES billing_intents(id),
+            base_grant_id TEXT NOT NULL REFERENCES billing_grants(id),
+            provider TEXT NOT NULL CHECK(provider IN ('stripe','creem')),
+            request_id TEXT NOT NULL,
+            state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','completed','cancelled'))
+          );
+          CREATE UNIQUE INDEX IF NOT EXISTS billing_licence_one_pending_upgrade
+            ON billing_licence_upgrade_intents(base_grant_id) WHERE state='pending';
+        `)
       })
 
       const financialColumns = this.sql

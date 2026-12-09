@@ -65,6 +65,7 @@ const checkoutBody = z.strictObject({
   requestId: z.uuid(),
   gameId: z.string().min(1).max(128).optional(),
   quizId: z.string().min(1).max(128).optional(),
+  grantId: z.string().min(1).max(256).optional(),
 })
 
 export const billingRoutes = new Hono<ApiEnv>()
@@ -180,6 +181,10 @@ export const billingRoutes = new Hono<ApiEnv>()
   .post("/checkout", async (c) => {
     const body = checkoutBody.parse(await c.req.json())
     const billing = requireBilling()
+
+    if (body.grantId && (body.gameId || body.quizId)) {
+      throw new BillingError("invalidRequest", 400)
+    }
 
     if (
       body.quizId &&

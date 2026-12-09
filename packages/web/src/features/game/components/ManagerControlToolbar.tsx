@@ -22,6 +22,7 @@ import {
 import HistoryDialog from "@razzia/web/features/game/components/HistoryDialog"
 import HostShortcutsDialog from "@razzia/web/features/game/components/HostShortcutsDialog"
 import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
+import { LicenceUpgradeControl } from "@razzia/web/features/manager/billing/LicenceUpgradeControl"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { useHostGameCommand } from "./use-host-game-command"
 import { isManagedClientMode } from "@razzia/web/lib/managed-client-session"
@@ -127,6 +128,7 @@ export const ManagerControlToolbar = ({
     number | null
   >(null)
 
+  const storedGameId = useManagerStore((state) => state.gameId)
   const gameId = extensionState?.gameId
   const inviteCode = useManagerStore((state) =>
     gameId && state.gameId === gameId ? state.inviteCode : undefined,
@@ -350,6 +352,7 @@ export const ManagerControlToolbar = ({
     canPrevious,
     willReopenQuestion,
     executePreviousScreen,
+    setReopenConfirmOpen,
   ])
 
   // 3. Skip Question action
@@ -532,8 +535,7 @@ export const ManagerControlToolbar = ({
       data-host-skip-available={canSkipQuestion ? "true" : "false"}
       style={actionLabelStyles}
       onFocusCapture={(event) => {
-        const toolbar = event.currentTarget
-        const target = event.target
+        const { currentTarget: toolbar, target } = event
 
         if (
           toolbar.scrollWidth > toolbar.clientWidth &&
@@ -610,6 +612,15 @@ export const ManagerControlToolbar = ({
               )}
             </div>
           )}
+
+          {!isFinished &&
+            !isManagedClientMode() &&
+            (gameId || storedGameId) && (
+              <LicenceUpgradeControl
+                key={gameId ?? storedGameId}
+                gameId={gameId ?? storedGameId ?? undefined}
+              />
+            )}
 
           <HostDisplayControls
             gameId={gameId}

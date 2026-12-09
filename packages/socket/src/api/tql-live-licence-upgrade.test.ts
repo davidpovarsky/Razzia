@@ -15,16 +15,22 @@ import {
 } from "@razzia/socket/test/tql-commercial-runtime"
 
 describe("Live event licence upgrade — synthetic confirmed purchase", () => {
-  it.each([
+  const tiers = [
     [20, 50],
     [20, 100],
     [20, 250],
     [50, 100],
     [50, 250],
     [100, 250],
-  ])(
-    "increases %i to %i seats in the running room without restarting or resetting players",
-    async (from, to) => {
+  ] as const
+
+  it.each(
+    tiers.flatMap(([from, to]) =>
+      (["room", "licence"] as const).map((scope) => ({ from, to, scope })),
+    ),
+  )(
+    "increases $from to $to seats ($scope upgrade) without restarting or resetting players",
+    async ({ from, to, scope }) => {
       const f = await fixture(from)
       const r = await room(f.token, f.quiz)
       const billing = requireBilling()
@@ -77,7 +83,9 @@ describe("Live event licence upgrade — synthetic confirmed purchase", () => {
           startsAt: Date.now(),
           expiresAt: null,
           transactionId: `synthetic-upgrade:${f.tenant}`,
-          targetGame: r.gameId,
+          ...(scope === "room"
+            ? { targetGame: r.gameId }
+            : { targetGrant: f.grantId }),
         })
         expect(
           r.native.joinOrRebindPhoneCaller({
@@ -133,6 +141,8 @@ describe("Live event licence upgrade — synthetic confirmed purchase", () => {
             started: true,
             participants: from + 2,
             participantLimit: to,
+            licenceId: f.grantId,
+            roomMode: "live",
           }),
         )
         player.disconnect()
