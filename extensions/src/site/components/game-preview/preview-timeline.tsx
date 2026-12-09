@@ -131,7 +131,7 @@ export function PreviewTimeline({
         value={inputIndex}
         aria-busy={controller.pending}
         aria-label={text("chapters")}
-        aria-valuetext={`${controller.pending ? `${text("loading")} ` : ""}${text("chapter", { number: inputIndex + 1, count: stops.length, title: inputChapter.title })}`}
+        aria-valuetext={`${controller.pending ? `${text("loading")} ` : ""}${text("chapter", { number: inputIndex + 1, count: stops.length, title: `\u2068${inputChapter.title}\u2069` })}`}
         disabled={!canSeekChapter(session, chapter)}
         onPointerDown={(event) => {
           event.stopPropagation()
@@ -158,7 +158,7 @@ export function PreviewTimeline({
         {text("chapter", {
           number: index + 1,
           count: stops.length,
-          title: chapter.title,
+          title: `\u2068${chapter.title}\u2069`,
         })}
       </output>
       {session.seekMedia &&
