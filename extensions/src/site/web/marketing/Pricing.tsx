@@ -124,6 +124,16 @@ export function Pricing({ custom }: { custom: () => void }) {
                 return null
               }
 
+              let validityNote: string | null = null
+
+              if (plan.kind === "monthly") {
+                validityNote = t("Billed monthly")
+              } else if (plan.validityDays) {
+                validityNote = t("Valid for {{days}} days", {
+                  days: number(plan.validityDays),
+                })
+              }
+
               return (
                 <article
                   className="compare-card"
@@ -141,13 +151,7 @@ export function Pricing({ custom }: { custom: () => void }) {
                   >
                     <bdi>{formatBillingPrice(price, locale)}</bdi>
                   </p>
-                  <p className="note">
-                    {t(
-                      plan.kind === "monthly"
-                        ? "Billed monthly"
-                        : "One-time licence",
-                    )}
-                  </p>
+                  {validityNote && <p className="note">{validityNote}</p>}
                 </article>
               )
             })}

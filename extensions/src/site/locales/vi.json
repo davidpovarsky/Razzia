@@ -257,6 +257,7 @@
   "Available licences": "Giấy phép hiện có",
   "Monthly subscription": "Gói đăng ký hằng tháng",
   "One-time licence": "Giấy phép mua một lần",
+  "Valid for {{days}} days": "Có hiệu lực trong {{days}} ngày",
   "Billed monthly": "Thanh toán hằng tháng",
   "One-time payment": "Thanh toán một lần",
   "Games per paid month": "Số trò chơi mỗi tháng đã thanh toán",

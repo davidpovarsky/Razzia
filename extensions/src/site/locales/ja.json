@@ -257,6 +257,7 @@
   "Available licences": "利用可能なライセンス",
   "Monthly subscription": "月額サブスクリプション",
   "One-time licence": "買い切りライセンス",
+  "Valid for {{days}} days": "有効期間：{{days}}日間",
   "Billed monthly": "毎月請求",
   "One-time payment": "一回払い",
   "Games per paid month": "支払い済みの月ごとのゲーム数",
