@@ -1,9 +1,11 @@
 import {
+  useImperativeHandle,
   useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
+  type Ref,
 } from "react"
 import { createPortal } from "react-dom"
 import {
@@ -22,8 +24,18 @@ function focusedElement() {
   return element
 }
 
+export interface ModalLayerPortalHandle {
+  restoreFocus: () => void
+}
+
 /** Keep one non-modal surface accessible inside the active native modal layer. */
-export function ModalLayerPortal({ children }: { children: ReactNode }) {
+export function ModalLayerPortal({
+  children,
+  ref,
+}: {
+  children: ReactNode
+  ref?: Ref<ModalLayerPortalHandle>
+}) {
   const layer = useSyncExternalStore(
     subscribeNativeModalLayer,
     nativeModalLayerSnapshot,
@@ -41,6 +53,21 @@ export function ModalLayerPortal({ children }: { children: ReactNode }) {
     return element
   })
   const returnFocus = useRef<HTMLElement | null>(null)
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      restoreFocus: () => {
+        if (
+          container?.contains(focusedElement()) &&
+          returnFocus.current?.isConnected
+        ) {
+          returnFocus.current.focus({ preventScroll: true })
+        }
+      },
+    }),
+    [container],
+  )
 
   useLayoutEffect(() => {
     if (!container) {
