@@ -1234,7 +1234,7 @@ test.describe("phase 3 authenticated direct save Studio integration", () => {
           card.getByRole("link", { name: labels["Edit game"], exact: true }),
         ).toHaveAttribute("href", `/manager/quizz/${quizId}`)
         await expect(
-          card.getByRole("link", { name: labels["Host"], exact: true }),
+          card.getByRole("link", { name: labels.Host, exact: true }),
         ).toHaveAttribute("href", `/studio/prepare?quiz=${quizId}`)
         await expect(page.getByTestId("native-save-snapshot")).toHaveCount(0)
       }
