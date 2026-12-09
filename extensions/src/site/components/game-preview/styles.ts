@@ -19,7 +19,7 @@ export const gamePreviewCss = `
 .game-preview-slide-picker{display:block;max-width:min(100%,24rem);width:100%;padding:4px 8px;margin:0 0 5px;border:1px solid #ffffff45;border-radius:6px;background:#201833;color:#fff;font-size:12px;text-overflow:ellipsis}
 .game-preview-timeline input{display:block;width:100%;height:20px;margin:0;touch-action:none;cursor:pointer;accent-color:var(--preview-action)}
 .game-preview-timeline input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.game-preview-timeline output{display:block;margin-block-start:4px;font-size:11px;line-height:16px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.game-preview-timeline output{display:block;margin-block-start:4px;font-size:11px;line-height:16px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--tds-muted-text,#b9afc7)}
 .game-preview-segments{display:flex;gap:2px;height:3px}
 .game-preview-segments span{flex:1;background:var(--preview-border)}
 .game-preview-segments span[data-passed]{background:var(--preview-action)}
@@ -38,7 +38,7 @@ export const gamePreviewCss = `
 .game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control:not([data-presentation-action="playback"],[data-presentation-action="replay"]) .tds-presentation-control-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .game-preview-bottom[data-compact] .game-preview-segments{display:none}
 .game-preview-bottom[data-compact] .game-preview-timeline{flex:1 1 auto}
-.game-preview-bottom[data-compact] .game-preview-timeline output{font-size:12px;color:var(--tds-muted-text,#b9afc7)}
+.game-preview-bottom[data-compact] .game-preview-timeline output{font-size:12px}
 @media(hover:hover) and (pointer:fine){.game-preview-surface[data-inline-teaser]:not(:hover):not(:focus-within) .game-preview-trigger{opacity:0;transform:translateY(4px)}}
 @media(max-width:700px){.game-preview-bottom[data-compact]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.game-preview-bottom[data-compact]>.tds-presentation-controls{width:auto;min-width:0;justify-content:flex-start;flex-wrap:wrap;gap:2px}.game-preview-bottom[data-compact]>.game-preview-timeline-region{grid-column:1/-1;grid-row:2}.game-preview-bottom[data-compact]>[data-testid="catalogue-play-sample"]{min-width:0;max-width:100%;min-height:44px;margin:0;padding:9px 12px!important;white-space:nowrap;justify-content:center;gap:6px}}
 @media(max-width:420px){.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control:is([data-presentation-action="playback"],[data-presentation-action="replay"]){min-width:40px}.game-preview-bottom[data-compact] .tds-scope.tds-presentation-controls .tds-presentation-control-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}}
