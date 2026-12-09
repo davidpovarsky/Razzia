@@ -499,7 +499,23 @@
       "mergeError": "Import fehlgeschlagen. Das Spiel bleibt unverändert.",
       "questionOnly": "Die Datei enthält eine vollständige Show oder nicht unterstützte verknüpfte Szenen. Bitte nur Fragen importieren oder den Show-Import nutzen.",
       "linked": "Diese Frage benötigt ihre ursprüngliche Beobachtungs-, Auflösungs- oder Storysequenz.",
-      "personalise": "Personalisierung, freigegebene Bilder oder geprüfte Antworten erforderlich."
+      "personalise": "Personalisierung, freigegebene Bilder oder geprüfte Antworten erforderlich.",
+      "export": {
+        "button": "Excel herunterladen",
+        "scope": "Fragen zum Herunterladen",
+        "selected": "Ausgewählte Fragen",
+        "game": "Alle Fragen aus diesem Spiel",
+        "description": "Enthält Fragetexte, Antworten, richtige Antworten, Antwortzeiten und Fragetypen.",
+        "summary": "Für den Export verfügbar: {{ready}} von {{total}}",
+        "excluded": "Nicht enthalten: {{count}}",
+        "media": "Diese Frage aus der Fragenbibliothek hinzufügen, um ihre Bilder und Medien zu behalten.",
+        "settings": "Diese Frage aus der Fragenbibliothek hinzufügen, um ihre Einstellungen zu behalten.",
+        "type": "Diese Frage aus der Fragenbibliothek hinzufügen, um ihren Fragetyp zu behalten.",
+        "invalid": "Diese Frage kann nicht in eine einfache Excel-Datei aufgenommen werden.",
+        "download": "Fragen herunterladen ({{count}})",
+        "error": "Die Fragen konnten nicht heruntergeladen werden. Bitte erneut versuchen.",
+        "limit": "Pro Excel-Datei können bis zu {{count}} Fragen heruntergeladen werden."
+      }
     },
     "editing": {
       "fixedQuestionLeadIn": "Zuerst erscheint die Frage. Antworten und Timer werden in jedem Spiel und Design nach 2 Sekunden gemeinsam eingeblendet.",

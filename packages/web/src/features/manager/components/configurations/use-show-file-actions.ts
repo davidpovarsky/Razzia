@@ -38,7 +38,7 @@ const downloadJson = (data: unknown, filename: string) => {
   downloadBlob(blob, filename)
 }
 
-const downloadBuffer = (
+export const downloadBuffer = (
   bytes: Uint8Array,
   filename: string,
   mimeType: string,
