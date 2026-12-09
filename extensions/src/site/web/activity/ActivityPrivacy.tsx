@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { Button, Card, PlatformScope } from "@razzia/extensions/platform-ui"
 import { FileText, ShieldCheck, X } from "lucide-react"
@@ -25,7 +31,11 @@ export function ActivityPrivacyPreference({
   className = "side-account",
 }: { className?: string } = {}) {
   const controller = browserActivity()
-  const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
+  const subscribe = useCallback(
+    (listener: () => void) => controller.subscribe(listener),
+    [controller],
+  )
+  const state = useSyncExternalStore(subscribe, controller.snapshot)
   const { t } = useActivityText()
 
   if (!state.enabled && state.consent !== "granted") {
@@ -48,12 +58,16 @@ export function ActivityPrivacyPreference({
 /** First-party optional observations, without interference in a live show. */
 export function ActivityPrivacy() {
   const controller = browserActivity()
-  const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
+  const subscribe = useCallback(
+    (listener: () => void) => controller.subscribe(listener),
+    [controller],
+  )
+  const state = useSyncExternalStore(subscribe, controller.snapshot)
   const { t, dir } = useActivityText()
   const noticeLanguage = dir === "rtl" ? "he" : "en"
   const notice = activityPrivacyNotice[noticeLanguage]
   const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+    select: (routerState) => routerState.location.pathname,
   })
   const [open, setOpen] = useState(false)
   const privacyPortal = useRef<ModalLayerPortalHandle>(null)
@@ -127,7 +141,9 @@ export function ActivityPrivacy() {
         windowAt = Date.now()
       }
 
-      if (errors++ >= 5) {
+      errors += 1
+
+      if (errors > 5) {
         return
       }
 
@@ -139,8 +155,9 @@ export function ActivityPrivacy() {
       }
     }
     const checkout = (event: Event) => {
-      const provider = (event as CustomEvent<{ provider?: unknown }>).detail
-        ?.provider
+      const provider = (
+        event as CustomEvent<{ provider?: unknown } | null | undefined>
+      ).detail?.provider
 
       if (
         provider !== "stripe" &&

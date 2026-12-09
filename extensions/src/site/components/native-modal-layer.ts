@@ -26,7 +26,9 @@ const publish = () => {
 }
 
 export const nativeModalLayerSnapshot = () => current
+
 export const nativeModalLayerServerSnapshot = () => null
+
 export const subscribeNativeModalLayer = (listener: () => void) => {
   listeners.add(listener)
 
@@ -41,7 +43,7 @@ export function registerNativeModalLayer(
   host: HTMLDivElement,
 ) {
   if (!dialog.open || !dialog.matches(":modal")) {
-    return () => {}
+    return () => undefined
   }
 
   const layer = { dialog, host }
