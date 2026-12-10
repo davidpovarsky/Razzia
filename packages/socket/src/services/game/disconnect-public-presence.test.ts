@@ -1012,7 +1012,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
     40_000,
   )
 
-  it.each(["direct-finished", "native-summary", "native-active"] as const)(
+  it.each(["native-then-direct", "native-summary", "native-active"] as const)(
     "keeps %s COUNT events immediate without a host or audience",
     async (scope) => {
       const value =
@@ -1028,9 +1028,9 @@ describe("FINISHED participant-only COUNT snapshots", () => {
       }
       await leaveObservers(value)
 
-      for (const player of value.players.slice(0, 2)) {
+      for (const [index, player] of value.players.slice(0, 2).entries()) {
         const socket = native(player)
-        if (scope === "direct-finished") {
+        if (scope === "native-then-direct" && index === 1) {
           value.game.setPlayerDisconnected(socket.id)
         } else {
           socket.disconnect(true)
@@ -1047,6 +1047,45 @@ describe("FINISHED participant-only COUNT snapshots", () => {
     },
     40_000,
   )
+
+  it("flushes a pending terminal count before replay and publishes no stale finished state", async () => {
+    const value = await finished()
+    await leaveObservers(value)
+    const epoch = sessions.get(value.game.gameId)?.currentEpoch
+    native(value.players[0]).disconnect(true)
+    const facts = disconnectFacts(value.game)
+    expect(facts).toHaveLength(1)
+    expect(counts(value.game)).toEqual([])
+    expect(
+      value.game.handleExtensionCommand({
+        v: 1,
+        gameId: value.game.gameId,
+        requestId: randomUUID(),
+        action: "REPLAY_FROM_CHECKPOINT",
+        payload: { questionIndex: 0, confirmed: true },
+      }),
+    ).toMatchObject({ success: true })
+    expect(counts(value.game)[0]).toBe(2)
+    const atBoundary = counts(value.game)
+    await settle()
+    expect(counts(value.game)).toEqual(atBoundary)
+    await until(
+      () => value.game.roundManager.isCurrentlyAcceptingAnswers,
+      "participant-only checkpoint replay",
+    )
+    await settle()
+    const states = value.players[2].states
+    const firstActive = states.findIndex((state) => state.phase !== "finished")
+    expect(firstActive).toBeGreaterThanOrEqual(0)
+    expect(
+      states.slice(firstActive).every((state) => state.phase !== "finished"),
+    ).toBe(true)
+    expect(sessions.get(value.game.gameId)?.currentEpoch).toBeGreaterThan(
+      epoch ?? -1,
+    )
+    expect(states.at(-1)?.phase).toBe("question")
+    expect(disconnectFacts(value.game)).toEqual(facts)
+  }, 40_000)
 
   it.each(["dispose", "registry-cleanup"] as const)(
     "cancels a participant-only terminal count at %s and preserves the real fact",

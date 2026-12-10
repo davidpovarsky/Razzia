@@ -1720,15 +1720,19 @@ class Game {
       publication === "native-disconnect" &&
       wasConnected &&
       this.canDeferFinishedPresence()
-    this.playerManager.setDisconnected(socketId)
-    // Once the host and every audience display have left a finished game,
-    // remaining participants need the latest count, not each intermediate one.
-    // Keep every host/audience, active-game and direct-call COUNT synchronous.
-    if (
+    const deferFinishedPlayerCount =
       deferFinishedPublicPresence &&
       !this._manager.connected &&
       this.spectatorSocketIds.size === 0
-    ) {
+
+    if (!deferFinishedPlayerCount) {
+      this.flushFinishedPlayerCount()
+    }
+
+    this.playerManager.setDisconnected(socketId)
+    // Publish the latest terminal participant count after same-turn disconnects.
+    // Every host/audience, active-game and direct-call COUNT stays synchronous.
+    if (deferFinishedPlayerCount) {
       this.queueFinishedPlayerCount()
     } else {
       this.playerManager.broadcastCount()
