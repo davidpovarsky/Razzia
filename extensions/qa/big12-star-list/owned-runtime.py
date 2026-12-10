@@ -14,10 +14,10 @@ import sys
 import time
 
 PREP = Path(__file__).resolve().parent
-EVIDENCE = Path("/mnt/development/projects/tadazz-quality-private-20261207/big12-star-list-design-494bee86-20261210")
+EVIDENCE = Path("/mnt/development/projects/tadazz-quality-private-20261207/big12-ribbon-design-494bee86-20261210")
 BINDING = EVIDENCE / "harness-prep-v1/SOURCE_BINDING.json"
-RUN = EVIDENCE / "big12-native-runtime-v1"
-UNIT = "tadazz-big12-star-list-design-494bee86-v1.service"
+RUN = EVIDENCE / "big12-ribbon-native-runtime-v1"
+UNIT = "tadazz-big12-ribbon-design-494bee86-v1.service"
 CGROUP = "/system.slice/" + UNIT
 SELF = Path(__file__).resolve()
 WRAPPER = PREP / "run-native.py"

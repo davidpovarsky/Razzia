@@ -1,6 +1,6 @@
-# Big12 native Star List component gate
+# Big12 native Star List ribbon successor gate
 
-Status: **prepared, not run**. This gate must receive the Design/Quality runtime reservation before launch. It does not install a theme, create a game, join a participant, change customer content, publish, merge, or deploy.
+Status: **successor prepared, not run**. The original a4b56c79841fed41bcdc7e281f494e14dec019f9 gate remains immutable and unlaunched. This successor includes the blank ribbon product at 1dd3480852fa3c341fc7d2a1934ae267151cb76d on top of asset-only 7445a395ee739dd1f798588781d20ba0bb2d521a. This gate must receive the Design/Quality runtime reservation before launch. It does not install a theme, create a game, join a participant, change customer content, publish, merge, or deploy.
 
 ## Evidence boundary
 
@@ -12,24 +12,24 @@ The independent full application gate remains separate. It needs Engineering's n
 
 ## Prepared coverage
 
-| Phase     | Scope                                                                                                                                                                   |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Models    | 24 assertions through the actual registered theme resolver, slot/backdrop resolution, scoped authoring helpers, and effective-state ownership guard.                    |
-| Before    | Chromium and WebKit, English/LTR and Hebrew/RTL, projector, tablet, and phone: 12 native captures.                                                                      |
-| Candidate | The same 12 cells; 7 authored/default/theme guards per engine; one-entry and separate final-podium guards per engine.                                                   |
-| Motion    | Both engines: real fifth-to-first rank and score animation, CSS glint, native pause/clock hold/resume, actual replay remount and clock reset, terminal rows, and video. |
+| Phase     | Scope                                                                                                                                                                                                             |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Models    | 24 assertions through the actual registered theme resolver, slot/backdrop resolution, scoped authoring helpers, and effective-state ownership guard.                                                              |
+| Before    | Chromium and WebKit, English/LTR and Hebrew/RTL, projector, tablet, and phone: 12 native captures.                                                                                                                |
+| Candidate | The same 12 cells; 7 authored/default/theme guards per engine; one-entry and separate final-podium guards per engine; two additional editable-title phone cases per engine (34 static cases).                     |
+| Motion    | Both engines: real fifth-to-first rank and score animation, CSS glint, native pause/clock hold/resume, actual replay remount and clock reset, ribbon remount and retained live heading, terminal rows, and video. |
 
 The static matrix uses 1920×1080, 820×1180, and 390×844 browser viewports. Its Stage surfaces are 1920×1080, 806×453.375, and 376×211.5. This is viewport emulation of the native 16:9 component, not physical hardware testing or proof of the complete application's mobile layout.
 
-The geometry checks retain exact names, ranks and final scores; examine rendered text ranges and row bounds; require a 12 CSS-pixel primary-text floor and 10-pixel secondary-points floor with subpixel tolerance; detect row/text/trophy overlaps; and verify English/Hebrew direction and glow removal. The visible trophy bounds use decoded alpha pixels, not transparent image margins. The guard cases exercise typography, explicit inherited defaults, same-origin absolute default artwork, authored fill, authored media, custom geometry, and another theme.
+The geometry checks retain exact names, ranks and final scores; examine rendered text ranges and row bounds; require a 12 CSS-pixel primary-text floor and 10-pixel secondary-points floor with subpixel tolerance; detect row/text/trophy overlaps; and verify English/Hebrew direction and glow removal. The visible trophy bounds use decoded alpha pixels, not transparent image margins. The ribbon checks verify the exact served PNG hash, decoded dimensions and 1.3.0 identity; its visible wrapper remains within the native stage and outside every plaque. The actual native heading must be the only heading, match its supplied editable value, retain the effective 12-pixel floor and fit inside the independently measured opaque ribbon face (source pixels x=330..1830, y=215..430). Both English and Hebrew editable-title phone captures are additional to the unchanged original matrix. The guard cases exercise typography, explicit inherited defaults, same-origin absolute default artwork, authored fill, authored media, custom geometry, and another theme.
 
-The original-derived prop is served only at its pinned source bytes: 1180×1333 PNG, SHA-256 `eff7814d4dcd4fe7c1de4ca7da2d4d12b6083a5122977bb5f1907a724ee4714b`. It was extracted with imagegen from the full original reference and is a labelled derivative, not an exact crop. The original full PNG remains in `source/04_How_to_play.png`; its hash and the original ZIP are recorded in `provenance.json`. The tiny 380×270 Star List storyboard is a layout reference only and is never shipped or upscaled.
+The original-derived trophy prop is served only at its pinned source bytes: 1180×1333 PNG, SHA-256 `eff7814d4dcd4fe7c1de4ca7da2d4d12b6083a5122977bb5f1907a724ee4714b`. It was extracted with imagegen from the full original reference and is a labelled derivative, not an exact crop. The original full PNG remains in `source/04_How_to_play.png`; its hash and the original ZIP are recorded in `provenance.json`. The tiny 380×270 Star List storyboard is a layout reference only and is never shipped or upscaled.
 
 ## Required visual review
 
 Open the actual PNGs and both motion videos after execution. Check the original physical-left trophy against the five native plaques, the lower-right flower and frame, long names, large scores, rank prominence, Hebrew ordering, and the original art's apparent scale. Assertions do not substitute for this review.
 
-Remaining source fidelity gap: the tiny original Star List reference shows a pink ribbon behind its heading. This bounded candidate retains the existing native heading with dark raspberry ink and no glow. The ribbon is not recreated and the whole Asana task must not be marked complete. Desktop plaque placement against the original lower frame remains a visual unknown until the native gate is opened.
+The missing pink heading ribbon is now reconstructed as a clean blank derivative, preserving the editable native heading, dark raspberry ink and no glow. Exact PNG: 2163×727, 1,161,139 bytes, SHA-256 cb0d3108fa0ad25e291949d4a4b2987ce71cbb039bfc5188b3043f03cdd21b8b. Parent source-composition review accepted the transparent asset, not the native implementation. Its full original references, prompts and alpha proof remain in ../big12-star-list-ribbon/. Native title fit, ribbon/trophy balance, five plaque placement against the lower-right flower and frame, real rank/score motion, and the whole task remain pending actual native screenshots/video and independent review.
 
 ## Exact-source execution contract
 
@@ -40,7 +40,7 @@ The existing pnpm dependency store is read-only. The fixture resolves from a rea
 Pure source/hash/resolution preflight is permitted while waiting:
 
 ```bash
-python3 extensions/qa/big12-star-list/run-native.py preflight --binding /mnt/development/projects/tadazz-quality-private-20261207/big12-star-list-design-494bee86-20261210/harness-prep-v1/SOURCE_BINDING.json
+python3 extensions/qa/big12-star-list/run-native.py preflight --binding /mnt/development/projects/tadazz-quality-private-20261207/big12-ribbon-design-494bee86-20261210/harness-prep-v1/SOURCE_BINDING.json
 python3 extensions/qa/big12-star-list/owned-runtime.py plan
 ```
 
@@ -49,3 +49,5 @@ After a specific runtime reservation only, the one-attempt owned launcher is `ow
 After termination, `owned-runtime.py capture` records the exact invocation, PID/start ticks, cgroup, configured caps, observed descendants and loopback ports. It requires all observed process identities gone, the exact cgroup absent and ports closed. Browser or test exit alone is not physical-closure proof.
 
 Reports, source input hashes, built bundle inputs, screenshots and videos stay in the owned evidence run directory. Even a passing component run leaves independent visual review, adopted-app host/display/player acceptance, physical devices and deployment pending.
+
+The complete planned successor run comprises 24 real registry/helper tests, 12 before static cases, 34 candidate static cases, 2 candidate motion cases, 52 prospective PNGs and 2 prospective videos. These are planned counts, not executed results. Both browsers are viewport emulations. Source-only binding and syntax checks do not establish visual acceptance.

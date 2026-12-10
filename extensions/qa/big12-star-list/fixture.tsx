@@ -34,6 +34,7 @@ interface FixtureConfig {
   reduced?: boolean
   count?: number
   podium?: boolean
+  title?: string
   surface?: { width: number; height: number }
 }
 
@@ -121,14 +122,13 @@ function prepare(config: FixtureConfig) {
   const backdrop = resolveThemeBackdrop(theme, "leaderboard", authored)
   const count = config.podium ? 3 : (config.count ?? 5)
   data = {
-    title: locale === "he" ? "רשימת הכוכבים" : "THE STAR LIST",
-    teams: names[locale]
-      .slice(0, count)
-      .map((name, index) => ({
-        id: "synthetic-component-" + index,
-        name,
-        score: scores[index],
-      })),
+    title:
+      config.title ?? (locale === "he" ? "רשימת הכוכבים" : "THE STAR LIST"),
+    teams: names[locale].slice(0, count).map((name, index) => ({
+      id: "synthetic-component-" + index,
+      name,
+      score: scores[index],
+    })),
     teamMode: false,
     revealFromRank: config.podium ? 3 : 5,
     round: 1,
@@ -156,6 +156,7 @@ function prepare(config: FixtureConfig) {
     effectiveSlot: theme.slots.leaderboard,
     effectiveElements: theme.elements,
     sourceTeams: data.teams,
+    sourceTitle: data.title,
     revealFromRank: data.revealFromRank,
   }
   return theme
@@ -219,13 +220,17 @@ Object.assign(window, {
     sample() {
       const node = document.querySelector(".tzv4-stage")
       const art = node?.querySelector("[data-big12-star-list-art]")
+      const ribbon = node?.querySelector("[data-big12-star-list-ribbon]")
       if (art && !identities.has(art)) identities.set(art, ++nextIdentity)
+      if (ribbon && !identities.has(ribbon))
+        identities.set(ribbon, ++nextIdentity)
       return {
         at: performance.now(),
         route,
         current,
         generation,
         propIdentity: art ? identities.get(art) : null,
+        ribbonIdentity: ribbon ? identities.get(ribbon) : null,
         cues: [...cues],
         completed: [...completed],
         errors: [...errors],

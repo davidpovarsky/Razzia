@@ -154,6 +154,18 @@ async function observe(page) {
       "[data-testid=tadazz-leaderboard-screen]",
     )
     const art = stage?.querySelector("[data-big12-star-list-art] img")
+    const ribbon = stage?.querySelector("[data-big12-star-list-ribbon]")
+    const ribbonImage = ribbon?.querySelector("img")
+    const ribbonBox = ribbonImage?.getBoundingClientRect()
+    // Independently measured opaque face of the pinned PNG, not the CSS box.
+    const ribbonTitleFace = ribbonBox
+      ? {
+          x: ribbonBox.x + (ribbonBox.width * 330) / 2163,
+          y: ribbonBox.y + (ribbonBox.height * 215) / 727,
+          right: ribbonBox.x + (ribbonBox.width * 1830) / 2163,
+          bottom: ribbonBox.y + (ribbonBox.height * 430) / 727,
+        }
+      : null
     let alpha = null
     if (art instanceof HTMLImageElement && art.complete && art.naturalWidth) {
       const canvas = document.createElement("canvas")
@@ -193,6 +205,21 @@ async function observe(page) {
       frame: box(document.getElementById("root")),
       scale: stage ? stage.getBoundingClientRect().width / 1920 : null,
       heading: text(board?.querySelector(".leader-head h2")),
+      headingCount: board?.querySelectorAll(".leader-head h2").length ?? 0,
+      ribbon: box(ribbon),
+      ribbonTitleFace,
+      ribbonVersion: ribbon?.getAttribute("data-big12-star-list-ribbon"),
+      ribbonImage:
+        ribbonImage instanceof HTMLImageElement
+          ? {
+              src: ribbonImage.getAttribute("src"),
+              complete: ribbonImage.complete,
+              naturalWidth: ribbonImage.naturalWidth,
+              naturalHeight: ribbonImage.naturalHeight,
+              alt: ribbonImage.alt,
+              decorative: ribbon?.getAttribute("aria-hidden") === "true",
+            }
+          : null,
       art: box(art),
       alpha,
       image:
@@ -282,6 +309,10 @@ async function staticCase(page, engine, label, viewport, surface, config = {}) {
       "decorative ownership matches effective native theme",
     )
     check(
+      Boolean(actual.ribbon) === expectedArt,
+      "ribbon ownership follows the same effective native theme guards",
+    )
+    check(
       actual.rows.length === (config.podium ? 3 : (config.count ?? 5)),
       "native row count",
     )
@@ -295,6 +326,39 @@ async function staticCase(page, engine, label, viewport, surface, config = {}) {
       "stage fits actual fixture surface",
     )
     if (expectedArt) {
+      check(
+        actual.ribbonVersion === "1.3.0" &&
+          actual.ribbonImage?.complete &&
+          actual.ribbonImage?.naturalWidth === 2163 &&
+          actual.ribbonImage?.naturalHeight === 727 &&
+          actual.ribbonImage?.src ===
+            "/tadazz-show/celebrations/the-big-12/1.3.0/star-list-ribbon.png",
+        "exact original-derived ribbon version, URL and decoded dimensions",
+      )
+      check(
+        actual.ribbonImage?.decorative && actual.ribbonImage?.alt === "",
+        "blank ribbon stays decorative; live heading supplies the accessible title",
+      )
+      check(
+        actual.headingCount === 1 &&
+          actual.heading?.text === actual.native.route.sourceTitle,
+        "one real native editable heading retains the actual supplied title",
+      )
+      check(
+        inside(actual.ribbon, actual.stage, 1),
+        "visible alpha-content ribbon fits the native stage",
+      )
+      check(
+        actual.heading?.glyphs.length > 0 &&
+          actual.heading.glyphs.every((glyph) =>
+            inside(glyph, actual.ribbonTitleFace, 1),
+          ),
+        "native title glyphs fit the measured opaque ribbon face, not PNG padding",
+      )
+      check(
+        actual.heading?.fontSize * actual.scale >= 11.8,
+        "native heading keeps an effective 12px text floor",
+      )
       check(
         actual.image?.complete &&
           actual.image?.naturalWidth === 1180 &&
@@ -345,6 +409,10 @@ async function staticCase(page, engine, label, viewport, surface, config = {}) {
         check(
           !overlap(row.row, actual.alpha),
           "visible trophy does not overlap row " + i,
+        )
+        check(
+          !overlap(row.row, actual.ribbon),
+          "visible ribbon does not overlap native plaque " + i,
         )
         check(
           !overlap(row.rank, row.nameFrame) &&
@@ -531,14 +599,27 @@ async function motionCase(launcher, engine, origin) {
       "native replay remounts actual scene content",
     )
     check(
+      replay.ribbonIdentity != null &&
+        replay.ribbonIdentity !== pausedStart.ribbonIdentity,
+      "native replay remounts the exact decorative ribbon with the real heading",
+    )
+    check(
       (glint(replay)?.currentTime ?? Infinity) < 600,
       "native replay restarts glint clock",
     )
     await shot(page, entry.label + "-replay")
     await page.evaluate(() => window.big12QA.finish())
     await frame(page)
+    await settle(page)
     const terminal = await observe(page)
     entry.terminal = terminal
+    check(
+      terminal.ribbonVersion === "1.3.0" &&
+        terminal.ribbonImage?.complete &&
+        terminal.ribbonImage?.naturalWidth === 2163 &&
+        terminal.heading?.text === terminal.native.route.sourceTitle,
+      "terminal native scene retains decoded ribbon and live title",
+    )
     check(
       terminal.rows.every((r) => r.row.opacity >= 0.99),
       "all native rows remain visible",
@@ -756,6 +837,18 @@ try {
           locale,
         })
     if (mode === "candidate") {
+      for (const [locale, title] of [
+        ["en", "OUR STAR LIST"],
+        ["he", "כוכבות האירוע"],
+      ])
+        await staticCase(
+          page,
+          engine,
+          locale + "-editable-title-phone",
+          devices[2][1],
+          devices[2][2],
+          { locale, title },
+        )
       for (const guard of [
         "typography",
         "inherited",
@@ -808,6 +901,20 @@ try {
             "eff7814d4dcd4fe7c1de4ca7da2d4d12b6083a5122977bb5f1907a724ee4714b",
         ),
       "actual served original-derived asset identity",
+    )
+  const ribbonRequests = report.assetRequests.filter((x) =>
+    x.url.endsWith("/1.3.0/star-list-ribbon.png"),
+  )
+  if (mode === "candidate")
+    assert(
+      ribbonRequests.length > 0 &&
+        ribbonRequests.every(
+          (x) =>
+            x.sha256 ===
+              "cb0d3108fa0ad25e291949d4a4b2987ce71cbb039bfc5188b3043f03cdd21b8b" &&
+            x.bytes === 1161139,
+        ),
+      "actual served original-derived blank ribbon identity",
     )
   report.status =
     report.errors.length ||

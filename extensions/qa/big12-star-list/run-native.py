@@ -62,6 +62,8 @@ def preflight(manifest):
     if config.get("status") != "FROZEN_NOT_RUN":
         raise RuntimeError("Final source/assets binding is not frozen")
     source = Path(config["sourceRoot"])
+    if (source / "extensions/qa/big12-star-list").resolve() != ROOT:
+        raise RuntimeError("Binding belongs to another source tree")
     if git(source, "rev-parse", "HEAD") != config["sourceHead"]:
         raise RuntimeError("Exact source HEAD changed")
     if git(source, "status", "--porcelain"):
