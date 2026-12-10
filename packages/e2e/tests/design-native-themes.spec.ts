@@ -19,6 +19,10 @@ import {
 } from "../../../extensions/src/components/theme-builder/document"
 import type { ShowThemeDefinition } from "../../../extensions/src/core/show-themes/definition"
 import { digest, json } from "./helpers/number-quest-native-fixture"
+import {
+  openNativeThemeInspection,
+  type NativeThemeInspectionManifest,
+} from "./helpers/native-theme-inspection"
 
 import { nativeThemeProfile } from "./helpers/design-native-theme-profiles"
 import {
@@ -259,25 +263,22 @@ test("original travel and staff themes: native install, publication, save/reopen
     )
     expect(installedPackage).toBeDefined()
     const uploadPath = `/api/packages/uploads/${installedPackage!.upload}`
-    const built = await json<{ sourceDigest: string; buildDigest: string }>(
-      await request.get(uploadPath, { headers }),
-    )
+    const built = await json<{
+      sourceDigest: string
+      buildDigest: string
+      manifest: NativeThemeInspectionManifest
+    }>(await request.get(uploadPath, { headers }))
     expect(built.sourceDigest).toBe(expectedArchive)
     expect(built.buildDigest).toMatch(/^[a-f0-9]{64}$/u)
     proof.packageBuild = { uploadId: installedPackage!.upload, ...built }
     await preflight
       .getByRole("button", { name: "Preview", exact: true })
       .click()
-    const preview = page.getByTestId("package-preview")
-    const playback = preview.getByTestId("game-preview-play-pause")
-    if ((await playback.getAttribute("aria-label")) === "Pause")
-      await playback.click()
-    const chapters = preview.getByRole("slider", {
-      name: "Chapters",
-      exact: true,
+    const preview = await openNativeThemeInspection({
+      page,
+      manifest: built.manifest,
+      themeId: THEME,
     })
-    await chapters.press("Home")
-    await expect(chapters).toHaveAttribute("aria-busy", "false")
     await assertOriginalCover(page)
     await capture(page, "preinstall-original-opening", "opening")
     await preview.getByTestId("game-viewer-close").click()
@@ -297,6 +298,7 @@ test("original travel and staff themes: native install, publication, save/reopen
         `[data-theme-preview="${THEME}"][data-theme-version="${VERSION}"][data-theme-source="installed"]`,
       )
     await expect(tile).toBeVisible()
+    await tile.scrollIntoViewIfNeeded()
     await expect
       .poll(() =>
         tile
@@ -365,23 +367,35 @@ test("original travel and staff themes: native install, publication, save/reopen
       definition!.defaultAnswerEntrance === "snap-build"
         ? "cascade-drop"
         : "snap-build"
+    const saveBuilderDraft = async (expectedEntrance: string) => {
+      const savedResponse = page.waitForResponse(
+        (response) =>
+          response.url().endsWith(documentPath) &&
+          response.request().method() === "PUT",
+      )
+      await page
+        .getByTestId("theme-builder")
+        .getByRole("button", { name: "Save draft", exact: true })
+        .click()
+      expect((await savedResponse).ok()).toBe(true)
+      const saved = await json<{
+        revision: number
+        document: BuilderDocument
+      }>(await request.get(documentPath, { headers }))
+      expect(saved.document.content.selection.overrides.answerEntrance).toBe(
+        expectedEntrance,
+      )
+      return saved
+    }
+    // Persist the actual edit before restoring the original entrance. Restoring
+    // it first returns to the saved digest and correctly disables native Save.
     await entrance.selectOption(alternateEntrance)
-    await entrance.selectOption(
-      definition!.defaultAnswerEntrance ?? "cascade-drop",
-    )
-    const savedResponse = page.waitForResponse(
-      (response) =>
-        response.url().endsWith(documentPath) &&
-        response.request().method() === "PUT",
-    )
-    await page
-      .getByTestId("theme-builder")
-      .getByRole("button", { name: "Save draft", exact: true })
-      .click()
-    expect((await savedResponse).ok()).toBe(true)
-    const saved = await json<{ revision: number; document: BuilderDocument }>(
-      await request.get(documentPath, { headers }),
-    )
+    await expect(entrance).toHaveValue(alternateEntrance)
+    await saveBuilderDraft(alternateEntrance)
+    const originalEntrance = definition!.defaultAnswerEntrance ?? "cascade-drop"
+    await entrance.selectOption(originalEntrance)
+    await expect(entrance).toHaveValue(originalEntrance)
+    const saved = await saveBuilderDraft(originalEntrance)
     await json(
       await request.post(`${documentPath}/publish`, {
         headers,
@@ -428,12 +442,17 @@ test("original travel and staff themes: native install, publication, save/reopen
       .getByTestId("show-theme-settings")
       .locator("details.ux-advanced-options > summary")
       .click()
-    await page
-      .getByRole("combobox", { name: "Published theme", exact: true })
-      .click()
+    const publishedTheme = page.getByRole("combobox", {
+      name: "Published theme",
+      exact: true,
+    })
+    await publishedTheme.click()
     await page
       .getByRole("option", { name: `${documentName} · 1.0.0`, exact: true })
       .click()
+    // Native publication fetch and identity validation precede the controlled
+    // selection update; wait for that update before saving the actual game.
+    await expect(publishedTheme).toHaveText(`${documentName} · 1.0.0`)
     const saveResponse = page.waitForResponse(
       (response) =>
         response.request().method() === "PUT" &&
