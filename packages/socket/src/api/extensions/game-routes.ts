@@ -480,12 +480,11 @@ export const gameExtensionRoutes = apiFactory
 
       if (c.res.status === 404 && closedContext) {
         recordPhoneActivity(closedContext, {
-          name: "phone.room.closed",
+          name: "phone.disconnected",
           callId: body.callId,
           ...line,
           latencyMs: performance.now() - began,
           reasonCode: "room_closed",
-          operation: body.action,
         })
       } else if (c.res.status >= 400) {
         recordPhoneActivity(context, {
@@ -494,7 +493,6 @@ export const gameExtensionRoutes = apiFactory
           ...line,
           latencyMs: performance.now() - began,
           reasonCode,
-          operation: body.action,
         })
       }
     },

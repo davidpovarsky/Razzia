@@ -106,11 +106,9 @@ export interface PhoneObservation {
     | PhoneActivitySignal["name"]
     | "phone.inbound"
     | "phone.room.verified"
-    | "phone.room.closed"
     | "phone.playback"
   callId: string
   reasonCode?: string
-  operation?: "join_or_poll" | "answer" | "hangup"
   durationMs?: number
   latencyMs?: number
   provider?: PhoneProvider
@@ -144,15 +142,7 @@ export function recordPhoneActivity(
     return undefined
   }
 
-  const {
-    name,
-    reasonCode,
-    operation,
-    durationMs,
-    latencyMs,
-    asset,
-    verification,
-  } = event
+  const { name, reasonCode, durationMs, latencyMs, asset, verification } = event
 
   const remembered = callLines.get(callId)
   const line =
@@ -172,7 +162,6 @@ export function recordPhoneActivity(
     callId,
     ...(lineId && /^[A-Za-z0-9_:-]{1,128}$/u.test(lineId) ? { lineId } : {}),
     ...(reasonCode ? { reasonCode } : {}),
-    ...(operation ? { operation } : {}),
     ...(durationMs === undefined ? {} : { durationMs }),
     ...(latencyMs === undefined ? {} : { latencyMs }),
     ...(name === "phone.playback"
@@ -192,7 +181,7 @@ export function recordPhoneActivity(
   if (
     name === "phone.playback" ||
     name === "phone.inbound" ||
-    name === "phone.room.closed"
+    (name === "phone.disconnected" && reasonCode === "room_closed")
   ) {
     outcome = "observed"
   }

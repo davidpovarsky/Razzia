@@ -190,11 +190,11 @@ describe("minimized phone activity", () => {
       gameId: context.roomId,
     })
     expect(hangup.status).toBe(404)
-    expect(events("phone.room.closed")).toHaveLength(1)
-    expect(events("phone.room.closed")[0]).toMatchObject({
+    expect(events("phone.disconnected")).toHaveLength(1)
+    expect(events("phone.disconnected")[0]).toMatchObject({
       roomId: context.roomId,
       outcome: "observed",
-      metadata: { reasonCode: "room_closed", operation: "join_or_poll" },
+      metadata: { reasonCode: "room_closed" },
     })
     expect(events("phone.failed")).toHaveLength(0)
     const rejected = await send({
@@ -207,9 +207,9 @@ describe("minimized phone activity", () => {
     expect(events("phone.failed")[0]).toMatchObject({
       roomId: null,
       outcome: "failure",
-      metadata: { reasonCode: "invalid_room", operation: "join_or_poll" },
+      metadata: { reasonCode: "invalid_room" },
     })
-    expect(events("phone.room.closed")).toHaveLength(1)
+    expect(events("phone.disconnected")).toHaveLength(1)
     expect(JSON.stringify(events())).not.toContain(callId)
   })
 

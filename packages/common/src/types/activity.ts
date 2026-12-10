@@ -33,7 +33,6 @@ export const ACTIVITY_EVENT_NAMES = [
   "phone.room.verified",
   "phone.joined",
   "phone.disconnected",
-  "phone.room.closed",
   "phone.failed",
   "phone.playback",
   "checkout.opened",

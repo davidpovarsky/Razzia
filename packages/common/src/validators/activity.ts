@@ -152,7 +152,6 @@ const phone = {
   durationMs: durationMs.optional(),
   latencyMs: durationMs.optional(),
   reasonCode: reasonCode.optional(),
-  operation: z.enum(["join_or_poll", "answer", "hangup"]).optional(),
 }
 const billing = {
   ...provenance,
@@ -249,7 +248,6 @@ export const activityMetadataSchemas = {
   "phone.room.verified": z.strictObject(phone),
   "phone.joined": z.strictObject(phone),
   "phone.disconnected": z.strictObject(phone),
-  "phone.room.closed": z.strictObject(phone),
   "phone.failed": z.strictObject(phone),
   "phone.playback": z.strictObject({
     ...phone,
