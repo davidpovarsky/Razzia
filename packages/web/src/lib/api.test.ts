@@ -84,6 +84,7 @@ describe("unauthorized response ownership", () => {
     const expired = vi.fn()
     const replace = vi.fn()
     vi.stubGlobal("window", {
+      addEventListener: events.addEventListener.bind(events),
       dispatchEvent: events.dispatchEvent.bind(events),
       location: { pathname: "/party/manager/isolated-room", replace },
     })
