@@ -208,12 +208,23 @@ async function selectQuestion(page: Page, touch: boolean) {
   await expect(card).toHaveAttribute("data-editor-selected", "true")
 }
 
-async function save(page: Page, touch: boolean) {
+async function changeHistory(page: Page, action: "undo" | "redo", touch: boolean) {
   await closeTimelineDrawer(page, touch)
-  await activate(page.getByTestId("editor-save-btn"), touch)
-  await expect(page.getByTestId("editor-save-status")).toHaveText(
-    /^(?:Saved|נשמר)$/u,
+  await activate(page.getByTestId("studio-navigation-menu"), touch)
+  await activate(page.getByTestId(`studio-${action}`), touch)
+}
+
+async function save(page: Page, quizId: string, touch: boolean) {
+  await closeTimelineDrawer(page, touch)
+  const status = page.getByTestId("editor-save-status")
+  await expect(status).toHaveText(/^(?:Saved|נשמר)$/u)
+  const response = page.waitForResponse((candidate) =>
+    candidate.request().method() === "PUT" &&
+    new URL(candidate.url()).pathname === `/api/extensions/quizzes/${quizId}`,
   )
+  await activate(page.getByTestId("editor-save-btn"), touch)
+  expect((await response).ok()).toBe(true)
+  await expect(status).toHaveText(/^(?:Saved|נשמר)$/u)
 }
 async function persisted(page: Page, quizId: string) {
   const token = await page.evaluate(() => localStorage.getItem("token"))
@@ -420,6 +431,7 @@ for (const scenario of [
       const button = page.getByTestId("studio-question-shuffle-button")
       await expect(button).toHaveAccessibleName(expectedName)
       if (touch) {
+        expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(44)
         await activate(button, touch)
       } else {
         await button.focus()
@@ -433,17 +445,11 @@ for (const scenario of [
       expect(await scroller.evaluate((node) => node.scrollTop)).toBe(
         priorScroll,
       )
-      await closeTimelineDrawer(page, touch)
-      const undoName = scenario.locale === "he" ? "ביטול" : "Undo"
-      const undo = page
-        .locator(".studio-question-shuffle-toast")
-        .getByRole("button", { name: undoName, exact: true })
-      await activate(undo, touch)
+      await changeHistory(page, "undo", touch)
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .toEqual(initial.questionIds)
-      await page.getByTestId("studio-navigation-menu").click()
-      await page.getByTestId("studio-redo").click()
+      await changeHistory(page, "redo", touch)
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .toEqual(shuffled.questionIds)
@@ -454,10 +460,7 @@ for (const scenario of [
       await openTimeline(page, touch)
       await shot(page, `${scenario.name}-after`)
       await closeTimelineDrawer(page, touch)
-      await expect(page.getByTestId("editor-save-status")).not.toHaveText(
-        /^(?:Saved|נשמר)$/u,
-      )
-      await save(page, touch)
+      await save(page, quizId, touch)
       const saved = await persisted(page, quizId)
       expect(saved.extras.questionIds).toEqual(shuffled.questionIds)
       expect(saved.extras.timeline).toEqual(shuffled.extras.timeline)
@@ -479,7 +482,7 @@ for (const scenario of [
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .not.toEqual(shuffled.questionIds)
-      await activate(undo, touch)
+      await changeHistory(page, "undo", touch)
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .toEqual(shuffled.questionIds)
