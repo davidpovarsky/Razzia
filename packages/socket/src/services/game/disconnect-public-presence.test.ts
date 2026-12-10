@@ -934,8 +934,13 @@ describe("FINISHED participant-only COUNT snapshots", () => {
     const value = await finished()
     await leaveObservers(value)
     const received: number[] = []
+    const publicationOrder: string[] = []
     value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
       received.push(count)
+      publicationOrder.push("count")
+    })
+    value.players[2].socket.on(EVENTS.EXTENSIONS.STATE, () => {
+      publicationOrder.push("state")
     })
     native(value.players[0]).disconnect(true)
     const first = disconnectFacts(value.game)
@@ -960,11 +965,87 @@ describe("FINISHED participant-only COUNT snapshots", () => {
     await settle()
     expect(counts(value.game)).toEqual([1])
     expect(received).toEqual([1])
+    expect(publicationOrder).toEqual(["count", "state"])
     expect(value.players[2].states).toHaveLength(1)
     expect(value.players[2].states[0]?.extras.participation).toMatchObject({
       connected: 1,
     })
     expect(disconnectFacts(value.game)).toEqual(facts)
+  }, 40_000)
+
+  it("supersedes a queued count at the unchanged real PLAYER.LEAVE handler", async () => {
+    const value = await finished()
+    await leaveObservers(value)
+    const first = native(value.players[0])
+    const leaving = native(value.players[1])
+    const leavingId = leaving.id
+    const received: number[] = []
+    value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
+      received.push(count)
+    })
+    const existingHandlers = leaving.listeners(EVENTS.PLAYER.LEAVE)
+    expect(existingHandlers.length).toBeGreaterThan(0)
+    let queuedInsideLeave = false
+    // Arrange a genuine disconnect immediately before the unchanged production
+    // handler processes the real client's authorized LEAVE packet.
+    leaving.prependOnceListener(EVENTS.PLAYER.LEAVE, () => {
+      first.disconnect(true)
+      queuedInsideLeave = true
+      expect(counts(value.game)).toEqual([])
+      expect(disconnectFacts(value.game)).toHaveLength(1)
+    })
+    value.players[1].socket.emit(EVENTS.PLAYER.LEAVE, {
+      gameId: value.game.gameId,
+    })
+    await until(
+      () => !value.game.players.some((player) => player.id === leavingId),
+      "original participant LEAVE handler",
+    )
+    await settle()
+    expect(queuedInsideLeave).toBe(true)
+    expect(leaving.listeners(EVENTS.PLAYER.LEAVE)).toEqual(existingHandlers)
+    expect(counts(value.game)).toEqual([1])
+    expect(received).toEqual([1])
+    const facts = disconnectFacts(value.game)
+    expect(facts).toHaveLength(2)
+    expect(
+      facts
+        .map((fact) => fact.metadata.participantCount)
+        .sort((left, right) => right - left),
+    ).toEqual([2, 1])
+    expect(value.players[2].states.at(-1)?.extras.participation).toMatchObject({
+      connected: 1,
+    })
+    await settle()
+    expect(counts(value.game)).toEqual([1])
+    expect(received).toEqual([1])
+    expect(disconnectFacts(value.game)).toEqual(facts)
+  }, 40_000)
+
+  it("delivers each later-turn terminal count and preserves both durable facts", async () => {
+    const value = await finished()
+    await leaveObservers(value)
+    const received: number[] = []
+    value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
+      received.push(count)
+    })
+    native(value.players[0]).disconnect(true)
+    expect(disconnectFacts(value.game)).toHaveLength(1)
+    await settle()
+    expect(counts(value.game)).toEqual([2])
+    expect(received).toEqual([2])
+    native(value.players[1]).disconnect(true)
+    expect(disconnectFacts(value.game)).toHaveLength(2)
+    await settle()
+    expect(counts(value.game)).toEqual([2, 1])
+    expect(received).toEqual([2, 1])
+    expect(value.players[2].states).toHaveLength(2)
+    expect(value.players[2].states[1]?.seq).toBeGreaterThan(
+      value.players[2].states[0]?.seq ?? -1,
+    )
+    expect(value.players[2].states[1]?.extras.participation).toMatchObject({
+      connected: 1,
+    })
   }, 40_000)
 
   it.each(["player", "manager", "spectator"] as const)(

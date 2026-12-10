@@ -120,7 +120,6 @@ class Game {
   private managerGraceTimer: NodeJS.Timeout | null = null
   private answerPresenceTask: ReturnType<typeof setImmediate> | null = null
   private finishedPresenceTask: ReturnType<typeof setImmediate> | null = null
-  private finishedPlayerCountTask: ReturnType<typeof setImmediate> | null = null
   private finishedPresenceFrame: {
     session: ExtensionGameSession
     gameId: string
@@ -905,36 +904,6 @@ class Game {
     )
   }
 
-  private cancelFinishedPlayerCount(): void {
-    if (this.finishedPlayerCountTask) {
-      clearImmediate(this.finishedPlayerCountTask)
-      this.finishedPlayerCountTask = null
-    }
-  }
-
-  private flushFinishedPlayerCount(): void {
-    if (!this.finishedPlayerCountTask) {
-      return
-    }
-
-    this.cancelFinishedPlayerCount()
-
-    if (this.canDeferFinishedPresence()) {
-      this.playerManager.broadcastCount()
-    }
-  }
-
-  private queueFinishedPlayerCount(): void {
-    if (this.finishedPlayerCountTask) {
-      return
-    }
-
-    this.finishedPlayerCountTask = setImmediate(() => {
-      this.flushFinishedPlayerCount()
-    })
-    this.finishedPlayerCountTask.unref()
-  }
-
   private cancelFinishedPresence(): void {
     if (this.finishedPresenceTask) {
       clearImmediate(this.finishedPresenceTask)
@@ -945,7 +914,7 @@ class Game {
   }
 
   private flushFinishedPresence(): void {
-    this.flushFinishedPlayerCount()
+    this.playerManager.flushQueuedCount()
     const frame = this.finishedPresenceFrame
     this.cancelFinishedPresence()
 
@@ -1458,7 +1427,7 @@ class Game {
   }
 
   dispose() {
-    this.cancelFinishedPlayerCount()
+    this.playerManager.cancelQueuedCount()
     this.cancelFinishedPresence()
     this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
@@ -1726,14 +1695,14 @@ class Game {
       this.spectatorSocketIds.size === 0
 
     if (!deferFinishedPlayerCount) {
-      this.flushFinishedPlayerCount()
+      this.playerManager.flushQueuedCount()
     }
 
     this.playerManager.setDisconnected(socketId)
     // Publish the latest terminal participant count after same-turn disconnects.
     // Every host/audience, active-game and direct-call COUNT stays synchronous.
     if (deferFinishedPlayerCount) {
-      this.queueFinishedPlayerCount()
+      this.playerManager.queueCount(() => this.canDeferFinishedPresence())
     } else {
       this.playerManager.broadcastCount()
     }
