@@ -798,6 +798,7 @@
   .ap-royal-rails
   .og-answers[data-images="false"]
   .og-choice-number {
+  --og-choice-number-color: #041025;
   border: 0;
   background: none;
   isolation: isolate;
