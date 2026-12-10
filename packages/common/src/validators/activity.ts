@@ -23,7 +23,6 @@ const timestamp = z.iso.datetime({ precision: 3 })
 const count = z.number().int().min(0).max(1_000_000_000)
 const durationMs = z
   .number()
-  .finite()
   .min(0)
   .max(366 * 86_400_000)
 const money = z.number().int().min(0).max(1_000_000_000_000)
@@ -383,12 +382,12 @@ export function validateActivityMetadata(
   name: ActivityEventName,
   value: unknown,
 ): ActivityMetadata {
-  return activityMetadataSchemas[name].parse(value) as ActivityMetadata
+  return activityMetadataSchemas[name].parse(value)
 }
 
 const metadata = z.record(
   z.string().max(64),
-  z.union([z.string().max(240), z.number().finite(), z.boolean(), z.null()]),
+  z.union([z.string().max(240), z.number(), z.boolean(), z.null()]),
 )
 const eventFields = {
   schemaVersion: z.literal(1),
@@ -530,9 +529,10 @@ export const activityFiltersSchema = z
       .default("UTC")
       .refine((value) => {
         try {
-          new Intl.DateTimeFormat("en", { timeZone: value })
-
-          return true
+          return (
+            new Intl.DateTimeFormat("en", { timeZone: value }).resolvedOptions()
+              .timeZone.length > 0
+          )
         } catch {
           return false
         }
@@ -550,7 +550,7 @@ export const activityFiltersSchema = z
       .string()
       .min(1)
       .max(80)
-      .regex(/^[^\u0000-\u001f\u007f]*$/u)
+      .regex(/^[\u0020-\u007e\u0080-\u{10ffff}]*$/u)
       .optional(),
     cursor: z
       .string()
