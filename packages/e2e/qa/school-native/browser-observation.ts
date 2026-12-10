@@ -3,7 +3,7 @@ import type { Page, Locator } from "@playwright/test"
 // Serialized unchanged into the actual page. Read-only DOM/native-WAAPI
 // observation: no seek, finish, rate, clock, event, answer or result mutation.
 export function inspectSchoolSurface(
-  startButton?: Element,
+  startButtonOrFrame?: Element | { frameWaitMs: number },
   request?: SchoolObservationRequest,
 ) {
   function paint(element: Element | null) {
@@ -219,6 +219,77 @@ export function inspectSchoolSurface(
     }
   }
 
+  if (startButtonOrFrame && "frameWaitMs" in startButtonOrFrame) {
+    const { frameWaitMs } = startButtonOrFrame
+
+    return new Promise<ReturnType<typeof readFrame>>((resolve, reject) => {
+      let scheduledFrame: number | undefined = undefined
+      let expirationTimer: ReturnType<typeof setTimeout> | undefined = undefined
+      const timeoutError = new Error(
+        "The real School result observation exceeded its bounded evidence window",
+      )
+
+      function disposeCapture() {
+        if (scheduledFrame !== undefined) {
+          cancelAnimationFrame(scheduledFrame)
+          scheduledFrame = undefined
+        }
+
+        if (expirationTimer !== undefined) {
+          clearTimeout(expirationTimer)
+          expirationTimer = undefined
+        }
+      }
+
+      function rejectCapture(error: unknown) {
+        disposeCapture()
+        reject(error instanceof Error ? error : new Error(String(error)))
+      }
+
+      if (
+        !Number.isFinite(frameWaitMs) ||
+        frameWaitMs <= 0 ||
+        frameWaitMs > 20_000
+      ) {
+        rejectCapture(timeoutError)
+
+        return
+      }
+
+      const expiresAt = performance.now() + frameWaitMs
+
+      try {
+        expirationTimer = setTimeout(
+          () => rejectCapture(timeoutError),
+          frameWaitMs,
+        )
+        // The result engine already queued its paint callback. Read the complete
+        // DOM/clock frame after it, without selecting samples by their values.
+        scheduledFrame = requestAnimationFrame(() => {
+          try {
+            if (performance.now() >= expiresAt) {
+              throw timeoutError
+            }
+
+            const capturedFrame = readFrame()
+
+            if (performance.now() >= expiresAt) {
+              throw timeoutError
+            }
+
+            disposeCapture()
+            resolve(capturedFrame)
+          } catch (error) {
+            rejectCapture(error)
+          }
+        })
+      } catch (error) {
+        rejectCapture(error)
+      }
+    })
+  }
+
+  const startButton = startButtonOrFrame
   const frame = readFrame()
 
   if (!startButton) {
@@ -481,7 +552,7 @@ export function inspectSchoolSurface(
   return frame
 }
 
-export type SchoolFrame = ReturnType<typeof inspectSchoolSurface>
+export type SchoolFrame = Awaited<ReturnType<typeof inspectSchoolSurface>>
 
 export const schoolFrame = (page: Page) =>
   page.evaluate(inspectSchoolSurface, undefined)
@@ -497,7 +568,9 @@ export async function observeReveal(
   const start = Date.now()
 
   async function sampleUntilFinal(): Promise<void> {
-    const frame = await schoolFrame(page)
+    const frame = await page.evaluate(inspectSchoolSurface, {
+      frameWaitMs: 20_000 - (Date.now() - start),
+    })
     samples.push(frame)
     const clock = frame.clocks.at(0)
 
