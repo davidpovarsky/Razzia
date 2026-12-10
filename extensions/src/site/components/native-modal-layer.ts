@@ -9,11 +9,17 @@ const listeners = new Set<() => void>()
 let current: NativeModalLayer | null = null
 
 const publish = () => {
-  const next =
-    layers.findLast(
-      ({ dialog, host }) =>
-        dialog.isConnected && host.isConnected && dialog.matches(":modal"),
-    ) ?? null
+  let next: NativeModalLayer | null = null
+
+  for (let index = layers.length - 1; index >= 0; index -= 1) {
+    const layer = layers[index]
+    const { dialog, host } = layer
+
+    if (dialog.isConnected && host.isConnected && dialog.matches(":modal")) {
+      next = layer
+      break
+    }
+  }
 
   if (next === current) {
     return
