@@ -97,6 +97,21 @@ async function ready(page, phase) {
     { timeout: 10000 },
   )
   await page.evaluate(async () => {
+    // FontFaceSet.ready does not request an unused locale subset. Load only the
+    // actual rendered text/font, preserving the glyph/geometry oracles below.
+    await Promise.all(
+      [
+        ...document.querySelectorAll(
+          ".native-question-text, .answer-text-fit, .photo-option-label",
+        ),
+      ].map((node) => {
+        const style = getComputedStyle(node)
+        return document.fonts.load(
+          `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,
+          node.textContent ?? "",
+        )
+      }),
+    )
     await document.fonts.ready
     await Promise.all(
       [...document.images].map((image) =>
