@@ -29,6 +29,10 @@ export function gamePreviewCover(id: string): string | undefined {
   const celebrationArtwork = celebrationCover(id)
   if (celebrationArtwork) return celebrationArtwork.url
 
+  if (id === "royal-quiz" || id === "mystery-noir") {
+    return `/tadazz-show/originals/${id}/1.1.0/poster.webp`
+  }
+
   if (id === "classroom") {
     return "/tadazz-show/school-files/poster.png"
   }

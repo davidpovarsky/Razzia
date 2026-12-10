@@ -1364,7 +1364,7 @@
     font-size: 2.3cqw;
   }
   .bms-quiz-footer {
-    font-size: 2cqw;
+    font-size: 3.75cqw;
     margin-top: 1cqw;
     letter-spacing: 0.03em;
   }
@@ -1710,6 +1710,55 @@
   justify-content: flex-start;
   text-align: start;
 }
+/* Restore the authored School palette on the native state classes.
+   Geometry, opacity, verdict timing and answer input remain native-owned. */
+.sf-original.bms-stage .og-choice {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0.25cqw 0.35cqw 0 #1c1329aa;
+}
+.sf-original.bms-stage .og-choice:not(:disabled):hover {
+  background: #f0e5ff;
+  border-color: var(--lilac);
+}
+.sf-original.bms-stage .og-choice.is-selected {
+  background: #fff0e8;
+  border-color: var(--coral);
+  outline: none;
+}
+.sf-original.bms-stage .og-choice.is-correct {
+  background: #effff7;
+  border-color: #5cc7a6;
+  box-shadow: 0.3cqw 0.4cqw 0 #4e987e;
+}
+.sf-original.bms-stage .og-choice:focus-visible {
+  outline: 0.38cqw solid var(--gold);
+  outline-offset: 0.4cqw;
+}
+.sf-original.bms-stage .og-choice .og-choice-title {
+  color: var(--ink);
+}
+.sf-original.bms-stage .og-choice .og-choice-number {
+  background: var(--lilac);
+  color: #332041;
+  border-color: transparent;
+}
+.sf-original.bms-stage
+  .og-choice:is(.is-selected, .is-favourite)
+  .og-choice-number {
+  color: #332041;
+  border-color: transparent;
+}
+.sf-original.bms-stage .og-choice .answer-result-badge {
+  background: var(--mint);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0.2cqw 0.25cqw #261b34aa;
+}
+.sf-original.bms-stage .og-choice .og-choice-result .result-percentage {
+  color: #5d496c;
+}
 .sf-original .og-choice:before,
 .sf-original .og-choice:after {
   display: none;
@@ -1920,8 +1969,117 @@
   animation-play-state: paused;
 }
 @container school-surface (max-aspect-ratio: 1/1) {
-  .sf-original .og-answers {
+  .sf-original.bms-stage .bms-quiz {
+    pointer-events: auto;
+  }
+  /* Authored portrait text grows its page instead of filling a landscape slot. */
+  .sf-original.bms-stage .og-question {
+    flex: none;
+  }
+  .sf-original.bms-stage .og-question .og-question-text {
+    flex: none;
+    display: block;
+    height: auto;
+    padding: 0;
+    font-size: 6.5cqw;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  .sf-original.bms-stage .og-answers {
+    display: flex;
+    flex-direction: column;
+    height: auto;
     gap: 3cqw;
+  }
+  .sf-original.bms-stage .og-choice-body {
+    align-items: stretch;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .sf-original.bms-stage .og-choice-title {
+    flex: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    font-size: 4cqw;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .sf-original.bms-stage
+    :is(.og-question-text, .og-choice-title)
+    > .stage-fit-text {
+    /* Keep the authored size when the shared fitter writes a fixed-slot size. */
+    font-size: inherit !important;
+  }
+  /* Reserve a real row for native verdict labels so readable, wrapped copy
+     never covers an answer. Hidden labels keep the same row before reveal. */
+  .sf-original.bms-stage .og-answers .og-choice {
+    display: grid;
+    grid-template-columns: 9cqw minmax(0, 1fr);
+    grid-template-rows: minmax(7cqw, auto) auto;
+    column-gap: 3cqw;
+    row-gap: 1.2cqw;
+  }
+  .sf-original.bms-stage .og-answers .og-choice-number {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+  .sf-original.bms-stage
+    .og-answers
+    .og-choice[data-v4-choice]
+    .og-choice-body {
+    grid-column: 2;
+    grid-row: 2;
+    /* The shared absolute badge strip is replaced by the reserved grid row. */
+    padding-block-start: 0 !important;
+  }
+  .sf-original.bms-stage .og-choice .og-choice-result {
+    align-items: flex-start;
+    max-width: 100%;
+    min-height: 5.4cqw;
+  }
+  .sf-original.bms-stage .og-choice .og-choice-result .result-percentage {
+    font-size: 4.5cqw;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage .og-answers .og-choice .answer-result-badge {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+    gap: 1cqw;
+    max-width: 100%;
+    height: auto;
+    min-height: 7cqw;
+    padding: 0.8cqw 1.8cqw;
+    font-family: inherit;
+    font-size: 3.75cqw;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage .og-choice .answer-result-badge > svg {
+    width: 3.75cqw;
+    height: 3.75cqw;
+    flex: 0 0 3.75cqw;
+  }
+  .sf-original.bms-stage
+    .og-choice
+    .answer-result-badge
+    > .answer-result-label {
+    min-width: 0;
+    height: auto;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage .answer-result-label > .stage-fit-text {
+    /* Authored portrait copy wraps instead of shrinking to stage-pixel type. */
+    font-size: inherit !important;
   }
   .sf-original .og-clock {
     font-size: 3cqw;
@@ -1973,4 +2131,544 @@
 }
 .sf-original .sf-native-paper .tz-x-underline {
   background: var(--coral);
+}
+
+/* Class Files: keep the original archive paper and palette, but isolate
+   geometry and ink from Classic's higher-specificity presentation rules.
+   The result layer, native controls, stage fitter and scores remain owned
+   by the shared engine. */
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] {
+  --school-badge-violet: #68449b;
+  --school-badge-coral: #aa483d;
+  --school-badge-aqua: #14746a;
+  --school-badge-gold: #886014;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice {
+  --school-badge: var(--school-badge-violet);
+  --result-card-verdict-strength: 32%;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0.18cqw solid transparent;
+  border-radius: 1.1cqw;
+  box-shadow: 0.25cqw 0.35cqw #1c1329aa;
+  text-shadow: none;
+  align-items: center;
+  justify-content: flex-start;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice:nth-child(2) {
+  --school-badge: var(--school-badge-coral);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice:nth-child(3) {
+  --school-badge: var(--school-badge-aqua);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice:nth-child(4) {
+  --school-badge: var(--school-badge-gold);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice.is-selected {
+  background: #fff0e8;
+  border-color: var(--coral);
+  outline: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice.is-correct {
+  background: #effff7;
+  border-color: #5cc7a6;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice .og-choice-number.answer-index {
+  position: static;
+  inset: auto;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 5cqw;
+  min-width: 5cqw;
+  height: 5cqw;
+  margin: 0;
+  padding: 0;
+  color: var(--paper);
+  background: var(--school-badge);
+  border: 0;
+  border-radius: 0.9cqw;
+  font-family: Georgia, serif;
+  font-size: 3.15cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transform: none;
+  text-shadow: none;
+  box-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice .og-choice-number.answer-index::before,
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice .og-choice-number.answer-index::after {
+  content: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice .og-choice-body.answer-card {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.45cqw;
+  padding: 0 !important;
+  overflow: visible;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .og-choice-body .og-choice-title.answer-title {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  color: var(--ink);
+  text-align: start;
+  font: 800 2.5cqw/1.18 "Trebuchet MS", Verdana, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  padding: 0;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .og-choice-result {
+  display: flex;
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 1.6cqw;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .og-choice-result .result-percentage {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.55cqw;
+  font-weight: 900;
+  text-shadow: none;
+  box-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .answer-result-badge {
+  box-shadow: none;
+  text-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-question-footer {
+  justify-content: flex-end;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-score-paper {
+  display: flex;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  transform: none;
+  padding: 2.6cqw 2.7cqw;
+  gap: 1cqw;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-score-paper .og-leaderboard {
+  position: relative;
+  inset: auto;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-leaderboard .leader-head {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  text-align: start;
+  margin: 0;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-leaderboard .leader-head h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font: 700 2.45cqw/1.15 Georgia, serif;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-leaderboard .og-board.leader-board {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  width: 100%;
+  height: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0.7cqw;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader.team-row {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0.85cqw 1cqw;
+  gap: 1cqw;
+  background: #eee4f0;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0.7cqw;
+  box-shadow: none;
+  text-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader:nth-child(1) { background: var(--lilac); }
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader:nth-child(2) { background: #ffe0b8; }
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader:nth-child(3) { background: #dbf4e9; }
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .og-rank {
+  position: static;
+  width: 3.4cqw;
+  min-width: 3.4cqw;
+  height: 3.4cqw;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  background: var(--school-badge-violet);
+  border: 0;
+  border-radius: 0.7cqw;
+  font: 700 2.1cqw/1 Georgia, serif;
+  text-shadow: none;
+  box-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader:nth-child(2) .og-rank { background: var(--school-badge-gold); }
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader:nth-child(3) .og-rank { background: var(--school-badge-aqua); }
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader:nth-child(4) .og-rank { background: var(--school-badge-coral); }
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .team-name {
+  position: static;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  text-align: start;
+  color: var(--ink);
+  font: 800 1.8cqw/1.2 "Trebuchet MS", Verdana, sans-serif;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .team-score {
+  position: static;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font: 900 2.05cqw/1.15 "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  text-shadow: none;
+  background: none;
+  white-space: nowrap;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .team-score small {
+  display: block;
+  margin: 0;
+  color: #58466b;
+  font-size: 0.85cqw;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-score-note {
+  flex: 0 0 auto;
+  color: #58466b;
+  text-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 2cqw;
+  justify-items: center;
+  padding: 5cqw 9cqw;
+  background: radial-gradient(circle at 50% 20%, #5f4675, #261d38 75%);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(100%, 58cqw);
+  min-height: 5cqw;
+  padding: 1.2cqw 3cqw;
+  border-radius: 1.35cqw;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0.55cqw 0.65cqw #150c23;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-brand .bms-brand {
+  color: var(--ink);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .og-interlude,
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .tz-x-center {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  gap: 1.4cqw;
+  padding: 0;
+  margin: 0;
+  color: var(--paper);
+  text-align: center;
+  background: transparent;
+  box-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content :is(.interlude-title, .tz-x-headline) {
+  position: static;
+  inset: auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font: 700 5.7cqw/1.08 Georgia, serif;
+  color: var(--paper);
+  text-shadow: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content :is(.interlude-sub, .tz-x-sub) {
+  position: static;
+  inset: auto;
+  max-width: 85%;
+  margin: 0;
+  padding: 0;
+  font: 600 2.05cqw/1.35 "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #e4d6ed;
+  text-shadow: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .og-scene-symbol {
+  color: var(--gold);
+  font-size: 3.4cqw;
+  line-height: 1;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .interlude-rule {
+  position: static;
+  width: 9cqw;
+  height: 0.25cqw;
+  margin: 0;
+  background: var(--gold);
+  box-shadow: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-finale .bms-winner-name {
+  font-size: 3.3cqw;
+  text-shadow: none;
+  transform: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-finale .bms-rosette {
+  background: radial-gradient(circle at 35% 28%, #fff1ae, #f1bd50 55%, #a76522);
+  outline-color: var(--gold);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-finale .bms-rosette svg {
+  display: block;
+  filter: drop-shadow(0 0.3cqw 0.15cqw #75401866);
+}
+@container school-surface (min-aspect-ratio: 1001/1000) {
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 1cqw;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 0;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-answers[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-answers .og-choice {
+    display: grid;
+    grid-template-columns: 5cqw minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 0.9cqw;
+    row-gap: 0.3cqw;
+    min-height: 0;
+    padding: 0.9cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-answers .og-choice-number {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-choice .og-choice-body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-choice .answer-result-badge {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+    min-height: 1.5cqw;
+    height: auto;
+    padding: 0.15cqw 0.5cqw;
+    font-size: 0.9cqw;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-choice .answer-result-label {
+    height: auto;
+    white-space: normal;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-choice .og-choice-image {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    background: none;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-quiz .og-answers[data-images="true"] .og-choice-title {
+    flex: 0 1 auto;
+    font-size: 1.85cqw;
+  }
+}
+@container school-surface (max-aspect-ratio: 1/1) {
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice {
+    border-radius: 2.8cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice .og-choice-number.answer-index {
+    width: 9cqw;
+    min-width: 9cqw;
+    height: 9cqw;
+    border-radius: 1.7cqw;
+    font-size: 5.8cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-answers .og-choice .og-choice-body.answer-card {
+    height: auto;
+    gap: 1.2cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .og-choice-body .og-choice-title.answer-title {
+    display: block;
+    font-size: 4.6cqw;
+    line-height: 1.24;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .og-choice-result {
+    min-height: 5.4cqw;
+    align-items: flex-start;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-choice .og-choice-result .result-percentage {
+    font-size: 4.5cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-score-paper {
+    flex: none;
+    width: 100%;
+    min-height: 74cqw;
+    padding: 4cqw;
+    gap: 2cqw;
+    overflow: visible;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-leaderboard .leader-head h2 { font-size: 5.8cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-leaderboard .og-board.leader-board { gap: 2cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader.team-row {
+    padding: 2.1cqw;
+    gap: 2cqw;
+    min-height: 12cqw;
+    border-radius: 2cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .og-rank {
+    width: 8cqw;
+    min-width: 8cqw;
+    height: 8cqw;
+    border-radius: 1.7cqw;
+    font-size: 5cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .team-name { font-size: 4.2cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .team-score { font-size: 4.6cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .og-board .og-leader .team-score small { font-size: 2.4cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition {
+    padding: 9cqw 5cqw;
+    gap: 4cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-brand {
+    width: 100%;
+    min-height: 13cqw;
+    border-radius: 3cqw;
+  }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content { gap: 4cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content :is(.interlude-title, .tz-x-headline) { font-size: 10cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content :is(.interlude-sub, .tz-x-sub) { font-size: 4.6cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .og-scene-symbol { font-size: 9cqw; }
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-finale .bms-winner-name { font-size: 6.4cqw; }
+}
+
+/* Preserve editor-authored media and independent backdrop/branding overrides. */
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"][data-school-custom-backdrop="true"] > .bms-transition {
+  background: transparent;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"][data-school-inheritance="independent"] .bms-transition {
+  grid-template-rows: minmax(0, 1fr);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"][data-school-inheritance="independent"] .bms-transition-brand {
+  display: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .interlude-mini {
+  position: static;
+  color: #e4d6ed;
+  font-size: 1.45cqw;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+@container school-surface (max-aspect-ratio: 1/1) {
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .interlude-mini {
+    font-size: 3.6cqw;
+  }
 }
