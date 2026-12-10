@@ -48,6 +48,7 @@ interface Config {
   reduced?: boolean
   backdrop?: "default" | "authored-url" | "authored-fill"
   surface?: { width: number; height: number }
+  surfacePurpose?: "full-phone"
 }
 
 const element = document.getElementById("root")

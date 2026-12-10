@@ -15,15 +15,15 @@ import time
 
 PREP = Path(__file__).resolve().parent
 EVIDENCE = Path("/mnt/development/projects/tadazz-perfect-pair-instructions-evidence-494bee86-20261210")
-BINDING = EVIDENCE / "harness-prep-v1/SOURCE_BINDING.json"
-RUN = EVIDENCE / "pp-instructions-runtime-v1"
-UNIT = "tadazz-pp-instructions-design-494bee86-v1.service"
+BINDING = EVIDENCE / "harness-prep-v2/SOURCE_BINDING.json"
+RUN = EVIDENCE / "pp-instructions-runtime-v2"
+UNIT = "tadazz-pp-instructions-design-494bee86-v2.service"
 CGROUP = "/system.slice/" + UNIT
 SELF = Path(__file__).resolve()
 WRAPPER = PREP / "run-native.py"
-RUNTIME_SECONDS = 115
+RUNTIME_SECONDS = 145
 STOP_SECONDS = 5
-WORK_SECONDS = 110
+WORK_SECONDS = 140
 MEMORY_MAX = "2G"
 
 def utc():

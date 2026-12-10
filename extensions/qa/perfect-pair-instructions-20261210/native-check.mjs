@@ -38,7 +38,7 @@ const factoryBytes = await readFile(factoryInput)
 const fixtureBytes = await readFile(fixtureInput)
 await mkdir(output, { recursive: false })
 const report = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   status: "INCOMPLETE",
   mode,
   startedAt: new Date().toISOString(),
@@ -58,6 +58,15 @@ const report = {
   browserVersions: [],
   independentVisualAcceptance: false,
   physicalDeviceTest: false,
+  priorRun: {
+    status: "FAIL_RETAINED",
+    sourceHead: "ce96721370c38d735017b4d43b425b893695459a",
+    evidence:
+      "/mnt/development/projects/tadazz-perfect-pair-instructions-evidence-494bee86-20261210/pp-instructions-runtime-v1",
+    reusedAsFreshEvidence: false,
+  },
+  surfaceContract:
+    "All original embedded 16:9 readability assertions remain active. Full-phone cases are the actual native Stage filling a component viewport; they are not full-application or physical-device acceptance. Any gallery-teaser scope decision belongs to independent QA after evidence.",
 }
 const save = (name, value) =>
   writeFile(path.join(output, name), JSON.stringify(value, null, 2) + "\n", {
@@ -73,6 +82,35 @@ const frame = (page) =>
   )
 async function settle(page) {
   await page.evaluate(async () => {
+    await document.fonts.ready
+    const captions = [...document.querySelectorAll(".pp-instructions__caption")]
+    window.perfectPairCaptionFontLoads = await Promise.all(
+      captions.map(async (caption) => {
+        const style = getComputedStyle(caption)
+        const text = caption.textContent?.trim() ?? ""
+        const font = [
+          style.fontStyle,
+          style.fontWeight,
+          style.fontSize,
+          style.fontFamily,
+        ].join(" ")
+        const faces = await document.fonts.load(font, text)
+        return {
+          text,
+          font,
+          family: style.fontFamily,
+          weight: style.fontWeight,
+          checked: document.fonts.check(font, text),
+          faces: faces.map((face) => ({
+            family: face.family,
+            weight: face.weight,
+            style: face.style,
+            status: face.status,
+            unicodeRange: face.unicodeRange,
+          })),
+        }
+      }),
+    )
     await document.fonts.ready
     await Promise.all(
       [...document.images].map((image) =>
@@ -131,6 +169,8 @@ async function observe(page) {
         color: s.color,
         fontSize: Number.parseFloat(s.fontSize),
         fontFamily: s.fontFamily,
+        fontWeight: s.fontWeight,
+        fontStyle: s.fontStyle,
         lineHeight: s.lineHeight,
         textShadow: s.textShadow,
         background: s.background,
@@ -175,6 +215,16 @@ async function observe(page) {
       },
       frame: box(document.getElementById("root")),
       stage: box(stage),
+      nativeLayout: stage?.getAttribute("data-native-layout") ?? null,
+      nativeResponsive:
+        document
+          .querySelector(".tzv4-viewport")
+          ?.getAttribute("data-native-responsive") ?? null,
+      stageLogicalSize: stage
+        ? { width: stage.clientWidth, height: stage.clientHeight }
+        : null,
+      sectionPortrait:
+        section?.getAttribute("data-instructions-portrait") ?? null,
       section: box(section),
       stageScale: stage
         ? getComputedStyle(stage).getPropertyValue("--scale").trim()
@@ -185,7 +235,12 @@ async function observe(page) {
       direction: section?.getAttribute("dir") ?? null,
       header: box(section?.querySelector(".pp-instructions__header")),
       brand: text(section?.querySelector(".pp-instructions__brand")),
-      heading: text(section?.querySelector(".pp-instructions__title-fit")),
+      heading: text(
+        section?.querySelector(".pp-instructions__title-fit > .stage-fit-text"),
+      ),
+      headingFitContainer: box(
+        section?.querySelector(".pp-instructions__title-fit"),
+      ),
       headingFrame: box(section?.querySelector(".pp-instructions__title")),
       footer: text(section?.querySelector(".pp-instructions__poll-note")),
       cards: [...document.querySelectorAll(".pp-instructions__card")].map(
@@ -215,10 +270,14 @@ async function observe(page) {
       ),
       legacyPhoneCount: document.querySelectorAll(".full-phone").length,
       normalBody: document.body.textContent,
-      rubikLoaded: document.fonts.check(
-        '600 16px "Rubik Variable"',
-        "עונים נכון",
-      ),
+      captionFonts: window.perfectPairCaptionFontLoads ?? [],
+      fontFaceSet: [...document.fonts].map((face) => ({
+        family: face.family,
+        weight: face.weight,
+        style: face.style,
+        status: face.status,
+        unicodeRange: face.unicodeRange,
+      })),
       currentBackground: [
         ...document.querySelectorAll(
           '[data-testid="tadazz-backdrop"], [data-testid="tadazz-backdrop"] *',
@@ -364,8 +423,15 @@ function checkCandidate(observation, config, failures) {
     "actual native text direction",
   )
   check(
-    observation.rubikLoaded,
-    "same installed Rubik font as the real preview is loaded",
+    observation.captionFonts.length === 3 &&
+      observation.captionFonts.every(
+        (font) =>
+          font.checked &&
+          font.faces.length > 0 &&
+          font.faces.every((face) => face.status === "loaded") &&
+          font.faces.some((face) => face.family.includes("Rubik Variable")),
+      ),
+    "actual rendered caption text has loaded matching installed Rubik font faces",
   )
   check(
     observation.cards.length === 3,
@@ -385,6 +451,35 @@ function checkCandidate(observation, config, failures) {
     Number.isFinite(scale) && scale > 0,
     "positive observed native transform scale",
   )
+  if (config.surfacePurpose === "full-phone") {
+    check(
+      observation.nativeResponsive === "portrait" &&
+        observation.nativeLayout === "portrait" &&
+        observation.sectionPortrait === "true",
+      "real registered capability activates the native portrait layout",
+    )
+    check(
+      observation.stageLogicalSize?.width === 960 &&
+        Math.abs(
+          observation.stageLogicalSize.height -
+            (960 * config.surface.height) / config.surface.width,
+        ) <= 1,
+      "actual native Stage uses the owner's responsive logical dimensions",
+    )
+    check(
+      Math.abs(observation.stage.width - config.surface.width) <= 1 &&
+        Math.abs(observation.stage.height - config.surface.height) <= 1 &&
+        inside(observation.stage, observation.frame, 1),
+      "functional full-phone native Stage fills its local viewport",
+    )
+  } else {
+    check(
+      observation.nativeLayout === null &&
+        observation.stageLogicalSize?.width === 1920 &&
+        observation.stageLogicalSize?.height === 1080,
+      "original embedded and desktop cases retain canonical native geometry",
+    )
+  }
   if (observation.section)
     check(
       inside(observation.section, observation.stage, 2),
@@ -559,7 +654,11 @@ const devices = [
 ]
 async function staticCase(page, engine, label, viewport, config) {
   activeIdentity = { engine, label, viewport, config }
-  const entry = { ...activeIdentity, failures: [] }
+  const entry = {
+    ...activeIdentity,
+    surfaceClass: config.surfacePurpose ?? "original-embedded-or-desktop",
+    failures: [],
+  }
   try {
     await page.setViewportSize(viewport)
     await page.evaluate((config) => window.perfectPairQA.load(config), {
@@ -636,6 +735,8 @@ async function motionCase(browser, origin, engine) {
     const pausedStart = await page.evaluate(() => window.perfectPairQA.sample())
     await page.waitForTimeout(180)
     const pausedEnd = await page.evaluate(() => window.perfectPairQA.sample())
+    // Retain real controller evidence even if the unchanged screenshot deadline fails.
+    entry.samples = { initial, pausedStart, pausedEnd }
     const steps = (sample) =>
       sample.animations.filter((a) =>
         String(a.target).includes("pp-instructions__card"),
@@ -661,6 +762,7 @@ async function motionCase(browser, origin, engine) {
     await page.evaluate(() => window.perfectPairQA.resume())
     await page.waitForTimeout(200)
     const resumed = await page.evaluate(() => window.perfectPairQA.sample())
+    entry.samples.resumed = resumed
     check(
       steps(resumed).some(
         (a, i) =>
@@ -670,6 +772,7 @@ async function motionCase(browser, origin, engine) {
     )
     await settle(page)
     const terminal = await observe(page)
+    entry.samples.terminal = terminal
     check(
       terminal.cards.length === 3 &&
         terminal.cards.every((item) => Number(item.card.opacity) >= 0.99),
@@ -679,6 +782,7 @@ async function motionCase(browser, origin, engine) {
     await page.evaluate(() => window.perfectPairQA.replay())
     await page.waitForTimeout(100)
     const replay = await page.evaluate(() => window.perfectPairQA.sample())
+    entry.samples.replay = replay
     check(
       steps(replay).length === 3 &&
         steps(replay).some((a) => Number(a.currentTime) < 400),
@@ -824,6 +928,12 @@ try {
     })
   }
   await save("BUILD_INPUTS.json", sourceInputs)
+  report.fontInputs = sourceInputs.filter(
+    (input) =>
+      /\.(?:woff2?|ttf)$/.test(input.path) ||
+      (input.path.includes("@fontsource-variable") &&
+        input.path.endsWith(".css")),
+  )
   await save("BUILD_METAFILE.json", bundle.metafile)
   const script = await readFile(path.join(output, "fixture.mjs")),
     stylesheet = await readFile(path.join(output, "fixture.css"))
@@ -992,6 +1102,40 @@ try {
           { locale: "en", backdrop, surface: devices[0][2] },
         )
       }
+      for (const locale of ["en", "he"]) {
+        for (const viewport of [
+          { width: 320, height: 720 },
+          { width: 390, height: 844 },
+        ]) {
+          await staticCase(
+            page,
+            engine,
+            locale + "-full-phone-" + viewport.width,
+            viewport,
+            {
+              locale,
+              surface: { ...viewport },
+              surfacePurpose: "full-phone",
+            },
+          )
+        }
+        const title =
+          locale === "en"
+            ? "Before the celebration begins, listen carefully, choose your answer and enjoy every moment together"
+            : "לפני שהחגיגה מתחילה, מקשיבים היטב, בוחרים את התשובה ונהנים מכל רגע יחד עם המשפחה והחברים"
+        await staticCase(
+          page,
+          engine,
+          locale + "-full-phone-320-long-authored-heading",
+          { width: 320, height: 720 },
+          {
+            locale,
+            title,
+            surface: { width: 320, height: 720 },
+            surfacePurpose: "full-phone",
+          },
+        )
+      }
     }
     await page.evaluate(() => window.perfectPairQA.unmount())
     await context.close()
@@ -1032,6 +1176,21 @@ try {
   report.failCount = report.cases.filter(
     (entry) => entry.status === "FAIL",
   ).length
+  report.surfaceResults = ["original-embedded-or-desktop", "full-phone"].map(
+    (surfaceClass) => {
+      const cases = report.cases.filter(
+        (entry) => entry.surfaceClass === surfaceClass,
+      )
+      return {
+        surfaceClass,
+        cases: cases.length,
+        passed: cases.filter((entry) => entry.status === "PASS").length,
+        failed: cases.filter((entry) => entry.status === "FAIL").length,
+      }
+    },
+  )
+  report.scopeDecision =
+    "No embedded failure excluded from overall status; independent acceptance scope remains undecided."
   await save("NATIVE_REPORT.json", report)
   console.log(
     JSON.stringify({

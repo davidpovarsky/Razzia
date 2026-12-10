@@ -72,17 +72,31 @@ def preflight(manifest):
     for item in config["pins"]:
         if sha(item["path"]) != item["sha256"]:
             raise RuntimeError("Pinned input changed: " + item["path"])
-    for relative in [
-        "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
-        "extensions/src/presentation/tadazz-v4/components.tsx",
-        "extensions/src/presentation/tadazz-v4/motion.ts",
-        "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
-        "extensions/src/presentation/tadazz-show/show-director.ts",
-        "extensions/src/presentation/school-files/school-files.css",
-        "extensions/src/presentation/original-themes/ApprovedThemeScene.tsx",
-    ]:
-        if git(source, "diff", config["base"], config["sourceHead"], "--", relative):
-            raise RuntimeError("Unowned shared source changed: " + relative)
+    # Only the shared owner's exact approved dependency commits may differ
+    # from the retained School foundation. No fixture copy replaces real Stage.
+    shared_dependencies = {
+        "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/presentation/tadazz-v4/components.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx": "fae2e3458d837ba57f7e6bf09620f2ab6756f084",
+        "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/presentation/tadazz-v4/native-portrait.css": "c14b1e3b442e5fae2901d6627bf32dc8e07b217b",
+        "extensions/src/presentation/show-themes/context.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/site/components/game-viewer/GameViewer.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/site/components/game-viewer/styles.ts": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/presentation/tadazz-v4/motion.ts": config["base"],
+        "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx": config["base"],
+        "extensions/src/presentation/tadazz-show/show-director.ts": config["base"],
+        "extensions/src/presentation/school-files/school-files.css": config["base"],
+        "extensions/src/presentation/original-themes/ApprovedThemeScene.tsx": config["base"],
+    }
+    if shared_dependencies != config["sharedSourceCommits"]:
+        raise RuntimeError("Reviewed shared dependency mapping changed")
+    for relative, original_commit in shared_dependencies.items():
+        expected = subprocess.check_output(
+            ["git", "-C", str(source), "show", original_commit + ":" + relative]
+        )
+        if (source / relative).read_bytes() != expected:
+            raise RuntimeError("Exact shared owner source changed: " + relative)
     if not Path(config["dependencyNodePath"]).is_dir():
         raise RuntimeError("Pinned dependency lookup directory absent")
     resolution = resolution_preflight(config)
