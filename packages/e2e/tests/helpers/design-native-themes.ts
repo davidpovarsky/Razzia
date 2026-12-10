@@ -338,6 +338,24 @@ export function nativeThemeJourney(profile: NativeThemeProfile) {
     const frame = await runtime(page)
     const poster = frame.locator(profile.poster.selector)
     await expect(poster).toBeVisible()
+    // Explicit image dimensions can be visible before the native image loads.
+    // Keep the exact asset oracle; wait for its natural dimensions before paint
+    // geometry is measured, including on an uncached mobile connection.
+    await expect
+      .poll(
+        () =>
+          poster.evaluate((node) => {
+            const image = node as HTMLImageElement
+            return image.complete
+              ? [image.naturalWidth, image.naturalHeight]
+              : null
+          }),
+        {
+          timeout: 10_000,
+          message: "Original cover loaded with its exact natural dimensions",
+        },
+      )
+      .toEqual([profile.poster.width, profile.poster.height])
     const src = await poster.getAttribute("src")
     expect(src).toMatch(/^data:image\/webp;base64,/u)
     const bytes = Buffer.from(src!.split(",")[1], "base64")
