@@ -101,6 +101,15 @@
   :is(.answers.text-answers, .answers[data-count="1"]) {
   grid-template-columns: minmax(0, 1fr);
 }
+/* The native text list has one full-width column, including an odd last choice. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answers.text-answers:is([data-count="3"], [data-count="5"])
+  > .choice-slot:last-child {
+  width: 100%;
+  justify-self: stretch;
+}
 .tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
     [data-original-family]
   )
@@ -204,6 +213,7 @@
   .result-percentage {
   position: static;
   inset: auto;
+  translate: none;
   align-self: flex-end;
   width: max-content;
   height: auto;
@@ -278,6 +288,7 @@
   .answer-index {
   position: static;
   inset: auto;
+  transform: none;
   grid-column: 2;
   grid-row: 2;
   justify-self: end;
