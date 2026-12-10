@@ -40,7 +40,7 @@ The existing pnpm dependency store is read-only. The fixture resolves from a rea
 Pure source/hash/resolution preflight is permitted while waiting:
 
 ```bash
-python3 extensions/qa/big12-star-list/run-native.py preflight --binding /mnt/development/projects/tadazz-quality-private-20261207/big12-ribbon-design-494bee86-20261210/harness-prep-v1/SOURCE_BINDING.json
+python3 extensions/qa/big12-star-list/run-native.py preflight --binding /mnt/development/projects/tadazz-quality-private-20261207/big12-ribbon-design-494bee86-20261210/harness-prep-v2/SOURCE_BINDING.json
 python3 extensions/qa/big12-star-list/owned-runtime.py plan
 ```
 
