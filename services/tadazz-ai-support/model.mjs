@@ -42,19 +42,22 @@ export function estimateUsageMicroUsd(usage) {
     return null
   }
 
-  const input = Number(usage.input_tokens ?? 0)
-  const output = Number(usage.output_tokens ?? 0)
+  // Incomplete usage must leave the conservative policy reservation intact.
+  const input = usage.input_tokens
+  const output = usage.output_tokens
 
   if (
-    !Number.isFinite(input) ||
-    !Number.isFinite(output) ||
+    !Number.isSafeInteger(input) ||
+    !Number.isSafeInteger(output) ||
     input < 0 ||
     output < 0
   ) {
     return null
   }
 
-  return Math.max(1, Math.ceil(input * 1 + output * 4))
+  const estimate = Math.max(1, Math.ceil(input * 1 + output * 4))
+
+  return Number.isSafeInteger(estimate) ? estimate : null
 }
 
 export function topicSelector({ enabled, key, model }, fetcher = fetch) {
