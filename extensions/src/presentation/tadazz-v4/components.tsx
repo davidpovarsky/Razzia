@@ -1,4 +1,5 @@
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
+import { Big12StarListArt } from "../celebrations/Big12StarListArt"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
 import {
@@ -767,6 +768,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-reveal-from-rank={data.revealFromRank}
       data-big12-podium={big12 && data.revealFromRank === 3 ? "" : undefined}
     >
+      <Big12StarListArt data={data} />
       <header className="leader-head">
         <h2 data-studio-element="title">
           {data.title ||

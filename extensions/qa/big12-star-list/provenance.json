@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1221199798869966",
+  "baseCommit": "bfa3bdc455727255f8340335de5131045bb0ce4b",
+  "ownershipAck": "msg-44bcd341279b4246b5924035a2510ff7",
+  "originalCollection": {
+    "driveId": "1I-gSxYhLmzcKq1U9ugqAQF9QJcxsyQbE",
+    "url": "https://drive.google.com/file/d/1I-gSxYhLmzcKq1U9ugqAQF9QJcxsyQbE/view",
+    "bytes": 44744922,
+    "sha256": "cb67270a48f7d18297905dc74b9b13434f26bf0c9935cccab6fcbf484477b4d7"
+  },
+  "originalFullImage": {
+    "archiveMember": "04_How_to_play.png",
+    "path": "source/04_How_to_play.png",
+    "bytes": 1997599,
+    "sha256": "49fe5e4ac32251405aebca63eb7b9ef83c75b1779dd91d97142e7bc02d42d026",
+    "width": 1672,
+    "height": 941
+  },
+  "layoutReference": {
+    "archiveMember": "17_The_star_list_leaderboard_storyboard_crop.png",
+    "sha256": "a1a47827b5569755dd2c6f0487252da17fe7e8a544d5452aa844ab08456a4eb9",
+    "width": 380,
+    "height": 270,
+    "usage": "Composition reference only. Not shipped or upscaled."
+  },
+  "derivedArtwork": {
+    "path": "packages/web/public/tadazz-show/celebrations/the-big-12/1.2.0/star-list-trophy.png",
+    "sha256": "eff7814d4dcd4fe7c1de4ca7da2d4d12b6083a5122977bb5f1907a724ee4714b",
+    "bytes": 1441890,
+    "width": 1180,
+    "height": 1333,
+    "transparent": true,
+    "method": "Built-in image_gen background extraction from full-resolution approved source",
+    "sourcePixelIdentity": "Derived artwork; not a byte-exact crop. The occluded lower cylinder was completed by imagegen.",
+    "prompt": "Use case: background-extraction. Asset type: a transparent decorative prop for the existing Tadazz The Big 12 native leaderboard. The input is the ORIGINAL APPROVED full-resolution 1672×941 How to Play artwork and is the edit target, not a loose style reference. Extract ONLY the gold two-handled trophy at the physical right, its raspberry satin bow and ribbon tails, its gold foot, and its lilac cylindrical display plinth. Preserve the actual original trophy silhouette, handles, reflective gold material, perspective, light, raspberry ribbon shape/color, and visible lilac plinth. Do not redesign, recolor, add a star, add engraving, or add decorative objects. Remove the cream background and every other item: no microphone, no phone, no flower, no surrounding ribbons, no title plaque, no foreground Earn points plaque, and no text at all. Where the foreground text plaque occludes the bottom of the simple lilac cylinder, complete only that small cylinder continuation with the same existing material and perspective; no new pedestal tiers. This is a faithful extraction derived from the approved original, not a new concept. Keep the whole resulting trophy/bow/plinth visible and centered with a small transparent margin on all sides. Return an actual alpha-transparent PNG; no checkerboard, solid background, border, vignette or floor scene. Portrait-ish compact framing appropriate for the left side of the existing scoreboard.",
+    "selectedVariant": "First extraction. A later edge-cleanup candidate was inspected but not selected.",
+    "approvalStatus": "SOURCE_CANDIDATE_AWAITING_NATIVE_AND_OWNER_VISUAL_ACCEPTANCE"
+  },
+  "runtime": {
+    "nativeData": "Existing LeaderboardV4 teams, IDs, ranks, names, rolling scores and motion remain unchanged.",
+    "scope": "Default Big12 populated five-place interim leaderboard only; no custom backgrounds, scoped styles, other themes, final podium or winner.",
+    "assetVersion": "1.2.0 decoration; existing selected theme identity/version is retained.",
+    "reducedMotion": "Native stage attribute and media query disable decorative glint; scene pause freezes it."
+  },
+  "validation": {
+    "pureGuardCases": 6,
+    "pureGuardRunner": "Node24 --experimental-strip-types with node:test equivalent runner in local source preparation",
+    "projectVitest": "NOT_RUN",
+    "nativeBrowser": "NOT_RUN",
+    "independentVisualAcceptance": "PENDING",
+    "deployment": "NOT_DEPLOYED"
+  }
+}
