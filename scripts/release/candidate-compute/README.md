@@ -4,13 +4,22 @@ This new lane is **unarmed**. It does not publish or retain a release artifact.
 The predecessor artifact toolkit at `059b7219a009eed2a3ec1f8d9aafe198ce2435a1`
 remains unchanged, including its unresolved artifact-storage admission.
 
-The checked-in input currently names aggregate
-`4ddda73bf1e97e54a9e636f5d22daac9bffa93ff`, tree
-`ab1e9edfd40af30db6b985330e43e799f9a23d97`, with its actual independent
-source-only review receipt `a493ce75e8ffcb8673b75df2b7c1d2e0b0b1f34004f384a7c85c63bb742728e4`.
-The source input is explicit. A later composed candidate requires its own full
-SHA, tree and independent source receipt; neither a branch name nor this older
-receipt can substitute for that exact new source.
+The checked-in input names aggregate
+`ef89c3fc9936e00739b71f4426e22a917bb536a0`, tree
+`664ec91b408f618b92c26cfd062e0043f27e5e0f`. Engineering's independent
+source-composition review is
+`/mnt/development/projects/agent-evidence/tadazz-engineering-candidate-next-8f36-20261210/ROOT_INDEPENDENT_COMPOSITION_REVIEW_v1.json`,
+SHA-256 `35b85ac23948306f73109ab3aa90139a8a048ae88a804cc86bffc3ecf05fb375`.
+This records Engineering source acceptance. The combined-source Quality review
+and the original 31-case qualification outcome remain required before activation;
+no Quality acceptance or runtime result is asserted by this binding.
+
+The independently reviewed compute toolkit is
+`4248cac832cca227f07e58fa0ff3581d1e9fa399`. Its source-only acceptance is
+`/mnt/development/projects/agent-evidence/tadazz-candidate-compute-independent-8f36-20261210/SUCCESSOR_4248_SOURCE_REVIEW_v1.json`,
+SHA-256 `b7dffce8fb8c4cad81101de2d3d2f6064171f5978f66df007374233755a856da`.
+The source input is explicit. Any later candidate requires its own full SHA, tree
+and independent source receipt. This binding remains a local unarmed proposal.
 
 ## What one admitted run does
 
@@ -107,13 +116,15 @@ custody, final release ownership and production gates remain separate.
 
 ## Activation remains a separate reviewed action
 
-Before any push, root must inspect the final exact branch-trigger delta,
-independently accept this toolkit, bind any final candidate's exact source
-review and record an explicit activation reference. Only that reviewed
-admission may change state to `ACCEPTED_SOURCE_AND_COMPUTE_TOOLKIT`. The three
-review/activation fields are deliberately null now, so this checkout cannot
-execute. No workflow, branch, artifact or cache has been published by preparing
-this code.
+Before any push, root must inspect the final exact branch-trigger delta and
+this candidate binding, review the original 31-case qualification outcome and
+the combined-source Quality receipt, and record an explicit activation reference.
+Only that reviewed admission may change state to
+`ACCEPTED_SOURCE_AND_COMPUTE_TOOLKIT`. Both source/toolkit review pairs now contain
+the concrete receipts above; `state` remains `UNARMED_SOURCE_PROPOSAL` and
+`activationReference` remains null, so this checkout cannot execute. A push to
+the exact trigger branch is an activation action requiring that review. No
+workflow, branch, artifact or cache has been published by preparing this code.
 
 Local tests exercise only the unarmed/public/compute admission boundaries with
 temporary synthetic JSON and mocked identity reads. They do not execute a
