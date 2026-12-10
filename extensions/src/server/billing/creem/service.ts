@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "../checkout-identity"
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
@@ -159,7 +160,8 @@ export class CreemBilling {
     // Freeze the request before POST; retries must retain this purchase identity.
     this.db.transaction(() => {
       if (
-        this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
+        checkoutRequestProvider(this.db, tenantId, request.requestId) !==
+        undefined
       ) {
         throw new BillingError("checkoutPending")
       }
