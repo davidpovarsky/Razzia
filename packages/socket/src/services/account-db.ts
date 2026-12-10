@@ -612,6 +612,11 @@ export function getAccountDb(): DatabaseSync {
       created_at INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS managed_client_sessions_client ON managed_client_sessions(client_id);
+    CREATE TABLE IF NOT EXISTS account_support_phones (
+      user_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+      support_phone_e164 TEXT UNIQUE NOT NULL,
+      updated_at INTEGER NOT NULL
+    );
   `)
     // Existing short-lived handoffs have no proof of provider mailbox authority.
     // An additive default keeps them fail-closed without changing account data.

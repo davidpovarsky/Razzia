@@ -254,6 +254,45 @@ export function createSupportServer({
         }
 
         if (
+          path === "/internal/voice/eligible" &&
+          strict(body, ["caller", "lineLanguage"]) &&
+          typeof body.caller === "string" &&
+          (body.lineLanguage === undefined ||
+            body.lineLanguage === null ||
+            ["he", "en"].includes(body.lineLanguage))
+        ) {
+          return json(
+            res,
+            200,
+            await runtime.checkVoiceEligible({
+              caller: body.caller,
+              lineLanguage:
+                body.lineLanguage === "he" || body.lineLanguage === "en"
+                  ? body.lineLanguage
+                  : undefined,
+            }),
+          )
+        }
+
+        if (
+          path === "/internal/voice/begin-caller" &&
+          strict(body, ["actor", "caller", "lang"]) &&
+          safeId(body.actor) &&
+          typeof body.caller === "string" &&
+          ["he", "en"].includes(body.lang)
+        ) {
+          return json(
+            res,
+            200,
+            await runtime.beginVoiceCaller({
+              actor: body.actor,
+              caller: body.caller,
+              lang: body.lang,
+            }),
+          )
+        }
+
+        if (
           path === "/internal/voice/begin" &&
           strict(body, ["actor", "code"]) &&
           safeId(body.actor)
@@ -277,7 +316,11 @@ export function createSupportServer({
             res,
             200,
             r
-              ? { topic: r.topic, handoff: Boolean(r.handoff) }
+              ? {
+                  topic: r.topic,
+                  handoff: Boolean(r.handoff),
+                  ...(r.returnToGame ? { returnToGame: true } : {}),
+                }
               : { topic: "limit", handoff: true },
           )
         }

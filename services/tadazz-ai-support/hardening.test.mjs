@@ -12,7 +12,8 @@ import {
   policyConfigFromEnv,
 } from "./policy.mjs"
 import { SupportIdentity, IDENTITY_SCHEMA_VERSION } from "./identity.mjs"
-import { ChannelStore } from "./channel-store.mjs"
+import { ChannelStore, CHANNEL_STORE_SCHEMA_VERSION } from "./channel-store.mjs"
+import { isSensitiveRequest, isReturnToGame, reply } from "./knowledge.mjs"
 import { SupportRuntime } from "./runtime.mjs"
 import { AlertWorker } from "./outbox.mjs"
 import {
@@ -776,6 +777,10 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
+  assert.equal(
+    policy.db.prepare("PRAGMA user_version").get().user_version,
+    POLICY_SCHEMA_VERSION,
+  )
   const store = new ChannelStore(policy, KEY, clock)
   t.after(() => {
     identity.close()
@@ -784,7 +789,7 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
 
   assert.equal(
     policy.db.prepare("PRAGMA user_version").get().user_version,
-    POLICY_SCHEMA_VERSION,
+    CHANNEL_STORE_SCHEMA_VERSION,
   )
   assert.equal(
     identity.db.prepare("PRAGMA user_version").get().user_version,
@@ -945,5 +950,543 @@ test("6b. deployment/backup-restore.sh online backup, 0600 permissions, verify &
   assert.equal(
     restoredDb.prepare("SELECT code FROM incidents WHERE account='bAcc'").get().code,
     "join_failure",
+  )
+})
+
+test("7. ChannelStore tier column migration, idempotency, upgrade & downgrade protection", (t) => {
+  let now = NOW
+  const clock = () => now
+  const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
+  t.after(() => policy.close())
+
+  // Simulate legacy tas_bindings table without tier column at schema version 2
+  policy.db.exec(
+    "CREATE TABLE tas_bindings(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,account TEXT NOT NULL,game TEXT NOT NULL,expires INTEGER NOT NULL,session TEXT,human INTEGER NOT NULL DEFAULT 0,lang TEXT NOT NULL DEFAULT 'en')",
+  )
+  policy.db.exec("PRAGMA user_version = 2")
+
+  const store = new ChannelStore(policy, KEY, clock)
+  const cols = new Set(
+    policy.db
+      .prepare("PRAGMA table_info(tas_bindings)")
+      .all()
+      .map((c) => c.name),
+  )
+  assert.equal(cols.has("tier"), true)
+  assert.equal(
+    policy.db.prepare("PRAGMA user_version").get().user_version,
+    CHANNEL_STORE_SCHEMA_VERSION,
+  )
+
+  // Re-initializing ChannelStore is idempotent
+  const store2 = new ChannelStore(policy, KEY, clock)
+  assert.equal(
+    policy.db.prepare("PRAGMA user_version").get().user_version,
+    CHANNEL_STORE_SCHEMA_VERSION,
+  )
+
+  const principal = { verified: true, accountId: "accTier", gameId: "gameTier" }
+  assert.equal(
+    store2.bind({
+      channel: "whatsapp",
+      actor: "447700900555",
+      principal,
+      expiresAt: now + 600_000,
+      tier: "caller_id_general",
+    }),
+    true,
+  )
+  assert.equal(store2.binding("whatsapp", "447700900555").tier, "caller_id_general")
+  assert.equal(store2.setSession("whatsapp", "447700900555", "sess-preserve-1"), true)
+
+  // Upgrading caller_id_general -> verified_web preserves active session and updates tier
+  assert.equal(
+    store2.bind({
+      channel: "whatsapp",
+      actor: "447700900555",
+      principal,
+      expiresAt: now + 900_000,
+      tier: "verified_web",
+    }),
+    true,
+  )
+  const upgraded = store2.binding("whatsapp", "447700900555")
+  assert.equal(upgraded.tier, "verified_web")
+  assert.equal(upgraded.sessionId, "sess-preserve-1")
+
+  // Downgrading verified_web -> caller_id_general is rejected
+  assert.equal(
+    store2.bind({
+      channel: "whatsapp",
+      actor: "447700900555",
+      principal,
+      expiresAt: now + 900_000,
+      tier: "caller_id_general",
+    }),
+    false,
+  )
+  assert.equal(store2.binding("whatsapp", "447700900555").tier, "verified_web")
+})
+
+test("7b. Knowledge guards: isSensitiveRequest & isReturnToGame (EN + HE)", () => {
+  // General troubleshooting remains allowed
+  assert.equal(isSensitiveRequest("check my game licence status"), false)
+  assert.equal(isSensitiveRequest("players cannot join"), false)
+  assert.equal(isSensitiveRequest("audio is not playing on host screen"), false)
+  assert.equal(isSensitiveRequest("השחקנים לא מצליחים להצטרף למשחק"), false)
+
+  // Sensitive EN & HE requests trigger extra_verify
+  for (const s of [
+    "what is my email",
+    "I want a refund",
+    "please cancel subscription",
+    "change password for my account",
+    "delete my account",
+    "export my data",
+    "show my credit card",
+    "send me my invoice",
+    "מה האימייל שלי",
+    "אני רוצה החזר כספי",
+    "שנה סיסמה",
+    "מחק חשבון",
+    "שלח לי חשבונית",
+    "פרטי כרטיס אשראי",
+    "תראה לי פרטים אישיים",
+  ]) {
+    assert.equal(isSensitiveRequest(s), true, `Expected sensitive: ${s}`)
+  }
+
+  // Return-to-game EN & HE phrases
+  for (const r of [
+    "return to game",
+    "back to game",
+    "join the game",
+    "enter room code",
+    "חזרה למשחק",
+    "לחזור למשחק",
+    "להצטרף למשחק",
+    "קוד חדר",
+  ]) {
+    assert.equal(isReturnToGame(r), true, `Expected return_to_game: ${r}`)
+  }
+  assert.equal(isReturnToGame("players cannot join the game"), false)
+  assert.equal(isReturnToGame("how to join the game"), false)
+  assert.match(reply("extra_verify", "en"), /extra verification/i)
+  assert.match(reply("extra_verify", "he"), /אימות נוסף/)
+  assert.match(reply("return_to_game", "en"), /game join menu/i)
+  assert.match(reply("return_to_game", "he"), /לתפריט ההצטרפות למשחק/)
+})
+
+test("7c. WhatsApp auto-recognition, sensitive guard, pairing upgrade, and unrecognized/expired rejections", async (t) => {
+  let now = NOW
+  const clock = () => now
+  const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
+  const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
+  const store = new ChannelStore(policy, KEY, clock)
+  t.after(() => {
+    identity.close()
+    policy.close()
+  })
+
+  const lookupCalls = []
+  const directory = {
+    "+447700900111": {
+      eligible: true,
+      verificationTier: "caller_id_general",
+      accountId: "waAcc1",
+      gameId: "waGame1",
+      entitlement: {
+        verified: true,
+        active: true,
+        accountId: "waAcc1",
+        gameId: "waGame1",
+        checkedAt: now,
+        expiresAt: now + 3600_000,
+      },
+      diagnostic: { available: true, liveRooms: 0, failures: {} },
+    },
+    "+447700900222": {
+      eligible: false,
+      verificationTier: "none",
+      accountId: "waAccExp",
+      gameId: "waGameExp",
+      entitlement: {
+        verified: true,
+        active: false,
+        accountId: "waAccExp",
+        gameId: "waGameExp",
+        checkedAt: now,
+        expiresAt: now - 1000,
+      },
+      diagnostic: { available: true, liveRooms: 0, failures: {} },
+    },
+  }
+
+  let selectorCalls = 0
+  const rt = new SupportRuntime({
+    policy,
+    identity,
+    store,
+    clock,
+    flags: { whatsapp: true },
+    authority: async (p) => ({
+      entitlement: {
+        ...p,
+        active: p.accountId === "waAcc1",
+        checkedAt: now,
+        expiresAt: now + 3600_000,
+      },
+      diagnostic: { available: true, liveRooms: 0, failures: {} },
+    }),
+    phoneLookup: async (args) => {
+      lookupCalls.push(args)
+
+      return directory[args.phone] ?? { eligible: false }
+    },
+    selector: async () => {
+      selectorCalls += 1
+
+      return null
+    },
+  })
+
+  // 1. Licensed customer gets general technical help on FIRST turn without pairing code!
+  const first = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900111",
+    eventId: "wa-1",
+    text: "players cannot join my room",
+  })
+  assert.equal(first.topic, "join")
+  assert.equal(lookupCalls.length, 1)
+  assert.deepEqual(lookupCalls[0], { phone: "+447700900111", channel: "whatsapp" })
+  assert.equal(store.binding("whatsapp", "447700900111").tier, "caller_id_general")
+  assert.equal(selectorCalls, 1)
+
+  // 2. Sensitive request on caller_id_general is blocked with extra_verify (EN + HE) without calling selector!
+  const sensEn = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900111",
+    eventId: "wa-2",
+    text: "what is my email and send me my invoice",
+  })
+  assert.equal(sensEn.topic, "extra_verify")
+  assert.match(sensEn.text, /extra verification/i)
+  assert.equal(selectorCalls, 1)
+
+  const sensHe = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900111",
+    eventId: "wa-3",
+    text: "אני רוצה החזר כספי וחשבונית",
+  })
+  assert.equal(sensHe.topic, "extra_verify")
+  assert.match(sensHe.text, /אימות נוסף/)
+  assert.equal(selectorCalls, 1)
+
+  // 3. Pairing with TADAZZ SUPPORT <code> upgrades tier to verified_web while keeping active session
+  const { code } = await rt.issue({
+    accountId: "waAcc1",
+    gameId: "waGame1",
+    channel: "whatsapp",
+  })
+  const linked = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900111",
+    eventId: "wa-4",
+    text: `TADAZZ SUPPORT ${code}`,
+  })
+  assert.equal(linked.topic, "linked")
+  assert.equal(store.binding("whatsapp", "447700900111").tier, "verified_web")
+
+  // After upgrade to verified_web, billing/refund question is no longer blocked by extra_verify
+  const afterUpgrade = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900111",
+    eventId: "wa-5",
+    text: "I want a refund for my payment",
+  })
+  assert.equal(afterUpgrade.topic, "billing")
+  assert.equal(selectorCalls, 2)
+
+  // 4. Expired licence phone rejected cleanly
+  const expRes = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900222",
+    eventId: "wa-exp-1",
+    text: "players cannot join",
+  })
+  assert.equal(expRes.topic, "denied")
+  assert.equal(store.binding("whatsapp", "447700900222"), null)
+
+  // 5. Unrecognized phone rejected cleanly
+  const unkRes = await rt.handle({
+    channel: "whatsapp",
+    actor: "447700900999",
+    eventId: "wa-unk-1",
+    text: "players cannot join",
+  })
+  assert.equal(unkRes.topic, "denied")
+  assert.equal(store.binding("whatsapp", "447700900999"), null)
+})
+
+test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_to_game & extra_verify over signed HTTP", async (t) => {
+  let now = NOW
+  const clock = () => now
+  const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
+  const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
+  const store = new ChannelStore(policy, KEY, clock)
+  t.after(() => {
+    identity.close()
+    policy.close()
+  })
+
+  let nextTranscript = "how to use phone keypad"
+  const phoneDirectory = {
+    "+447700900333": {
+      eligible: true,
+      verificationTier: "caller_id_general",
+      accountId: "vCallerAcc",
+      gameId: "vCallerGame",
+      entitlement: {
+        verified: true,
+        active: true,
+        accountId: "vCallerAcc",
+        gameId: "vCallerGame",
+        checkedAt: now,
+        expiresAt: now + 3600_000,
+      },
+      diagnostic: { available: true, liveRooms: 0, failures: {} },
+    },
+    "+447700900444": {
+      eligible: false,
+      verificationTier: "none",
+      accountId: "vExpiredAcc",
+      gameId: "vExpiredGame",
+      entitlement: {
+        verified: true,
+        active: false,
+        accountId: "vExpiredAcc",
+        gameId: "vExpiredGame",
+        checkedAt: now,
+        expiresAt: now - 1000,
+      },
+    },
+  }
+
+  let lookupCount = 0
+  const rt = new SupportRuntime({
+    policy,
+    identity,
+    store,
+    clock,
+    flags: { voice: true },
+    authority: async (p) => ({
+      entitlement: {
+        ...p,
+        active: p.accountId === "vCallerAcc",
+        checkedAt: now,
+        expiresAt: now + 3600_000,
+      },
+      diagnostic: { available: true, liveRooms: 0, failures: {} },
+    }),
+    phoneLookup: async (args) => {
+      lookupCount += 1
+
+      return phoneDirectory[args.phone] ?? { eligible: false }
+    },
+    transcribe: async () => nextTranscript,
+  })
+
+  const alerts = new AlertWorker(policy, {}, clock)
+  const { server } = createSupportServer({
+    runtime: rt,
+    store,
+    alerts,
+    keys: { site: KEY, gateway: `${KEY}g`, operator: `${KEY}o` },
+    clock,
+  })
+  await new Promise((r) => server.listen(0, "127.0.0.1", r))
+  t.after(() => new Promise((r) => server.close(r)))
+  const base = `http://127.0.0.1:${server.address().port}`
+
+  const postGateway = (path, body) => {
+    const raw = Buffer.from(JSON.stringify(body))
+
+    return fetch(base + path, {
+      method: "POST",
+      body: raw,
+      headers: sign(`${KEY}g`, { role: "gateway", path, raw, now }),
+    })
+  }
+
+  // Wrong role rejected (404)
+  {
+    const raw = Buffer.from(JSON.stringify({ caller: "+447700900333" }))
+    const bad = await fetch(`${base}/internal/voice/eligible`, {
+      method: "POST",
+      body: raw,
+      headers: sign(KEY, {
+        role: "site",
+        path: "/internal/voice/eligible",
+        raw,
+        now,
+      }),
+    })
+    assert.equal(bad.status, 404)
+  }
+
+  // /internal/voice/eligible: licensed vs expired vs unrecognized vs anonymous
+  const eligLicensed = await (
+    await postGateway("/internal/voice/eligible", {
+      caller: "+447700900333",
+      lineLanguage: "en",
+    })
+  ).json()
+  assert.deepEqual(eligLicensed, { eligible: true })
+
+  const eligNoLang = await (
+    await postGateway("/internal/voice/eligible", { caller: "+447700900333" })
+  ).json()
+  assert.deepEqual(eligNoLang, { eligible: true })
+
+  const eligExpired = await (
+    await postGateway("/internal/voice/eligible", {
+      caller: "+447700900444",
+      lineLanguage: "en",
+    })
+  ).json()
+  assert.deepEqual(eligExpired, { eligible: false })
+
+  const eligUnknown = await (
+    await postGateway("/internal/voice/eligible", {
+      caller: "+447700900999",
+      lineLanguage: "he",
+    })
+  ).json()
+  assert.deepEqual(eligUnknown, { eligible: false })
+
+  const beforeAnon = lookupCount
+  for (const anon of ["anonymous", "withheld", "private", ""]) {
+    const res = await (
+      await postGateway("/internal/voice/eligible", {
+        caller: anon,
+        lineLanguage: "en",
+      })
+    ).json()
+    assert.deepEqual(res, { eligible: false })
+  }
+  assert.equal(lookupCount, beforeAnon)
+
+  // /internal/voice/begin-caller: rejected for expired, unrecognized, anonymous
+  assert.equal(
+    (
+      await (
+        await postGateway("/internal/voice/begin-caller", {
+          actor: "call-exp",
+          caller: "+447700900444",
+          lang: "en",
+        })
+      ).json()
+    ).ok,
+    false,
+  )
+  assert.equal(
+    (
+      await (
+        await postGateway("/internal/voice/begin-caller", {
+          actor: "call-unk",
+          caller: "+447700900999",
+          lang: "en",
+        })
+      ).json()
+    ).ok,
+    false,
+  )
+  assert.equal(
+    (
+      await (
+        await postGateway("/internal/voice/begin-caller", {
+          actor: "call-anon",
+          caller: "anonymous",
+          lang: "en",
+        })
+      ).json()
+    ).ok,
+    false,
+  )
+
+  // /internal/voice/begin-caller: licensed succeeds without 10-digit code!
+  const beginRes = await (
+    await postGateway("/internal/voice/begin-caller", {
+      actor: "call-auto-1",
+      caller: "+447700900333",
+      lang: "he",
+    })
+  ).json()
+  assert.equal(beginRes.ok, true)
+  assert.equal(beginRes.tier, "caller_id_general")
+  assert.ok(Number.isSafeInteger(beginRes.deadline))
+  assert.equal(store.binding("voice", "call-auto-1").tier, "caller_id_general")
+  assert.equal(store.binding("voice", "call-auto-1").lang, "he")
+
+  const audio = sampleWav().toString("base64")
+
+  // Turn 1: General troubleshooting works in caller_id_general tier
+  nextTranscript = "how to use phone keypad"
+  const turn1 = await (
+    await postGateway("/internal/voice/turn", {
+      actor: "call-auto-1",
+      eventId: "vt-1",
+      audio,
+      lang: "en",
+    })
+  ).json()
+  assert.deepEqual(turn1, { topic: "phone", handoff: false })
+
+  // Turn 2: Sensitive request blocked with extra_verify (handoff: false)
+  nextTranscript = "what is my email and delete my account"
+  const turn2 = await (
+    await postGateway("/internal/voice/turn", {
+      actor: "call-auto-1",
+      eventId: "vt-2",
+      audio,
+      lang: "en",
+    })
+  ).json()
+  assert.deepEqual(turn2, { topic: "extra_verify", handoff: false })
+
+  // Turn 3: Hebrew return_to_game returns { topic: "return_to_game", handoff: false, returnToGame: true }
+  nextTranscript = "חזרה למשחק"
+  const turn3 = await (
+    await postGateway("/internal/voice/turn", {
+      actor: "call-auto-1",
+      eventId: "vt-3",
+      audio,
+      lang: "he",
+    })
+  ).json()
+  assert.deepEqual(turn3, {
+    topic: "return_to_game",
+    handoff: false,
+    returnToGame: true,
+  })
+})
+
+test("7e. resolveSupportConfig derives phoneLookupUrl from authorityUrl and honors TAS_PHONE_LOOKUP_URL", () => {
+  const derived = resolveSupportConfig(baseEnv())
+  assert.equal(
+    derived.phoneLookupUrl,
+    "http://127.0.0.1:3000/api/internal/support/phone-lookup",
+  )
+
+  const overridden = resolveSupportConfig(
+    baseEnv({
+      TAS_PHONE_LOOKUP_URL: "http://127.0.0.1:4000/custom/phone-lookup",
+    }),
+  )
+  assert.equal(
+    overridden.phoneLookupUrl,
+    "http://127.0.0.1:4000/custom/phone-lookup",
   )
 })

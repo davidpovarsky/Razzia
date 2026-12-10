@@ -27,6 +27,7 @@ export interface Account {
   id: string
   email: string
   verified: boolean
+  supportPhoneE164?: string | null
 }
 
 export const siteKey = (account: string, ...parts: string[]) =>

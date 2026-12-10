@@ -189,6 +189,11 @@ export function resolveSupportConfig(env = process.env) {
     retention,
     reminders,
     authorityUrl: env.TAS_AUTHORITY_URL,
+    phoneLookupUrl:
+      env.TAS_PHONE_LOOKUP_URL ||
+      (env.TAS_AUTHORITY_URL
+        ? env.TAS_AUTHORITY_URL.replace(/\/authority$/, "/phone-lookup")
+        : ""),
     openai: {
       modelEnabled: active && flag("TAS_MODEL_ENABLED"),
       key: env.TAS_OPENAI_KEY,
@@ -264,11 +269,22 @@ export function startSupportService(env = process.env) {
       body: { accountId: p.accountId, gameId: p.gameId },
     })
 
+  const phoneLookup = cfg.phoneLookupUrl
+    ? (body) =>
+        signedPost({
+          url: cfg.phoneLookupUrl,
+          role: "authority",
+          key: cfg.secrets.bridge,
+          body,
+        })
+    : undefined
+
   const runtime = new SupportRuntime({
     policy,
     identity,
     store,
     authority,
+    phoneLookup,
     selector: cfg.openai.modelEnabled
       ? topicSelector({
           enabled: true,

@@ -8,6 +8,8 @@ import {
 } from "node:crypto"
 import { safeId } from "./protocol.mjs"
 
+export const CHANNEL_STORE_SCHEMA_VERSION = 3
+
 export class ChannelStore {
   constructor(policy, secret, clock = Date.now) {
     if (typeof secret !== "string" || secret.length < 32) {
@@ -22,7 +24,7 @@ export class ChannelStore {
       .digest()
     this.policy.tx(() => {
       this.db.exec(
-        "CREATE TABLE IF NOT EXISTS tas_nonces(id TEXT PRIMARY KEY, at INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_bindings(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,account TEXT NOT NULL,game TEXT NOT NULL,expires INTEGER NOT NULL,session TEXT,human INTEGER NOT NULL DEFAULT 0,lang TEXT NOT NULL DEFAULT 'en'); CREATE TABLE IF NOT EXISTS tas_inbox(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,payload BLOB NOT NULL,created INTEGER NOT NULL,state TEXT NOT NULL DEFAULT 'pending',lease_until INTEGER,lease TEXT); CREATE INDEX IF NOT EXISTS tas_inbox_due ON tas_inbox(state,created); CREATE TABLE IF NOT EXISTS tas_contacts(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,encrypted BLOB NOT NULL,updated INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_intake(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,reason TEXT NOT NULL,account TEXT,game TEXT,created INTEGER NOT NULL,ack INTEGER); CREATE INDEX IF NOT EXISTS tas_intake_actor ON tas_intake(actor,created);",
+        "CREATE TABLE IF NOT EXISTS tas_nonces(id TEXT PRIMARY KEY, at INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_bindings(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,account TEXT NOT NULL,game TEXT NOT NULL,expires INTEGER NOT NULL,session TEXT,human INTEGER NOT NULL DEFAULT 0,lang TEXT NOT NULL DEFAULT 'en',tier TEXT NOT NULL DEFAULT 'verified_web'); CREATE TABLE IF NOT EXISTS tas_inbox(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,payload BLOB NOT NULL,created INTEGER NOT NULL,state TEXT NOT NULL DEFAULT 'pending',lease_until INTEGER,lease TEXT); CREATE INDEX IF NOT EXISTS tas_inbox_due ON tas_inbox(state,created); CREATE TABLE IF NOT EXISTS tas_contacts(actor TEXT PRIMARY KEY,channel TEXT NOT NULL,encrypted BLOB NOT NULL,updated INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS tas_intake(id TEXT PRIMARY KEY,actor TEXT NOT NULL,channel TEXT NOT NULL,reason TEXT NOT NULL,account TEXT,game TEXT,created INTEGER NOT NULL,ack INTEGER); CREATE INDEX IF NOT EXISTS tas_intake_actor ON tas_intake(actor,created);",
       )
       const cols = new Set(
         this.db
@@ -35,6 +37,18 @@ export class ChannelStore {
         this.db.exec(
           "ALTER TABLE tas_bindings ADD COLUMN lang TEXT NOT NULL DEFAULT 'en'",
         )
+      }
+
+      if (!cols.has("tier")) {
+        this.db.exec(
+          "ALTER TABLE tas_bindings ADD COLUMN tier TEXT NOT NULL DEFAULT 'verified_web'",
+        )
+      }
+
+      const version = this.db.prepare("PRAGMA user_version").get().user_version
+
+      if (version < CHANNEL_STORE_SCHEMA_VERSION) {
+        this.db.exec(`PRAGMA user_version = ${CHANNEL_STORE_SCHEMA_VERSION}`)
       }
     })
   }
@@ -74,11 +88,38 @@ export class ChannelStore {
       )
     })
   }
-  bind(channel, actor, { p, expires } = {}) {
-    const a = this.actor(channel, actor),
-      now = this.clock()
+  bind(channelOrOpts, actorArg, optsArg = {}) {
+    let channel, actor, p, expires, rawTier
+
+    if (channelOrOpts && typeof channelOrOpts === "object") {
+      channel = channelOrOpts.channel
+      actor = channelOrOpts.actor
+      p = channelOrOpts.principal ?? channelOrOpts.p
+      expires = channelOrOpts.expiresAt ?? channelOrOpts.expires
+      rawTier = channelOrOpts.tier ?? "verified_web"
+    } else {
+      channel = channelOrOpts
+      actor = actorArg
+      p = optsArg?.principal ?? optsArg?.p
+      expires = optsArg?.expiresAt ?? optsArg?.expires
+      rawTier = optsArg?.tier ?? "verified_web"
+    }
+
+    const tier =
+      rawTier === "caller_id_general"
+        ? "caller_id_general"
+        : rawTier === "verified_web"
+          ? "verified_web"
+          : null
+
+    const now = this.clock()
 
     if (
+      typeof channel !== "string" ||
+      !channel ||
+      typeof actor !== "string" ||
+      !actor ||
+      !tier ||
       !p?.verified ||
       !safeId(p.accountId) ||
       !safeId(p.gameId) ||
@@ -88,27 +129,54 @@ export class ChannelStore {
       return false
     }
 
+    const a = this.actor(channel, actor)
+
     return this.policy.tx(() => {
       const old = this.db
         .prepare("SELECT * FROM tas_bindings WHERE actor=?")
         .get(a)
+      let nextSession = null
 
-      if (
-        old &&
-        old.expires > now &&
-        (old.account !== p.accountId ||
-          old.game !== p.gameId ||
+      if (old && old.expires > now) {
+        const oldTier =
+          old.tier === "caller_id_general"
+            ? "caller_id_general"
+            : "verified_web"
+        const isUpgrade =
+          oldTier === "caller_id_general" && tier === "verified_web"
+
+        if (
           old.human ||
-          old.session)
-      ) {
-        return false
+          old.account !== p.accountId ||
+          (oldTier === "verified_web" && tier === "caller_id_general")
+        ) {
+          return false
+        }
+
+        if (isUpgrade) {
+          if (old.game === p.gameId) {
+            nextSession = old.session ?? null
+          } else if (old.session) {
+            this.policy.end({
+              principal: {
+                verified: true,
+                accountId: old.account,
+                gameId: old.game,
+              },
+              sessionId: old.session,
+            })
+            nextSession = null
+          }
+        } else if (old.game !== p.gameId || old.session) {
+          return false
+        }
       }
 
       this.db
         .prepare(
-          "INSERT INTO tas_bindings(actor,channel,account,game,expires) VALUES(?,?,?,?,?) ON CONFLICT(actor) DO UPDATE SET account=excluded.account,game=excluded.game,expires=excluded.expires,session=NULL,human=0",
+          "INSERT INTO tas_bindings(actor,channel,account,game,expires,tier) VALUES(?,?,?,?,?,?) ON CONFLICT(actor) DO UPDATE SET channel=excluded.channel,account=excluded.account,game=excluded.game,expires=excluded.expires,session=?,human=0,tier=excluded.tier",
         )
-        .run(a, channel, p.accountId, p.gameId, expires)
+        .run(a, channel, p.accountId, p.gameId, expires, tier, nextSession)
 
       return true
     })
@@ -127,6 +195,10 @@ export class ChannelStore {
           human: Boolean(r.human),
           expires: r.expires,
           lang: r.lang === "he" ? "he" : "en",
+          tier:
+            r.tier === "caller_id_general"
+              ? "caller_id_general"
+              : "verified_web",
         }
       : null
   }
@@ -484,7 +556,7 @@ export class ChannelStore {
       .all(accountId)
     const bindings = this.db
       .prepare(
-        "SELECT channel,game,expires,human,lang FROM tas_bindings WHERE account=?",
+        "SELECT channel,game,expires,human,lang,tier FROM tas_bindings WHERE account=?",
       )
       .all(accountId)
 

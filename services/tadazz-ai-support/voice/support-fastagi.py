@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import signal
 import socketserver
@@ -40,16 +41,32 @@ TOPICS = {
     "denied",
     "limit",
     "linked",
+    "lang_select",
+    "shared_menu",
+    "support_greeting",
+    "extra_verify",
+    "return_to_game",
 }
+ALLOWED_PROMPT_TOPICS = TOPICS | {"welcome", "code"}
 SAFE_ACTOR_CHARS = set(
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
 )
+CALLER_PATTERN = re.compile(r"^(?:\+[1-9][0-9]{6,14}|[0-9]{7,15})$")
 
 
 def valid_actor(actor: str) -> bool:
     return bool(actor) and len(actor) <= 128 and all(
         c in SAFE_ACTOR_CHARS for c in actor
     )
+
+
+def allowed_caller(env: dict) -> str | None:
+    if env.get("agi_callingpres") not in ("0", "1", "2", "3"):
+        return None
+    caller = env.get("agi_callerid", "").strip()
+    if CALLER_PATTERN.fullmatch(caller):
+        return caller
+    return None
 
 
 def verify_manifest(prompts_dir: Path) -> bool:
@@ -60,18 +77,23 @@ def verify_manifest(prompts_dir: Path) -> bool:
     if manifest.get("approved") is not True:
         return False
     files = manifest.get("files", [])
-    if len(files) != 2 * (len(TOPICS) + 2):
+    if len(files) != 2 * len(ALLOWED_PROMPT_TOPICS):
         return False
-    allowed = TOPICS | {"welcome", "code"}
+    seen = set()
     for item in files:
-        if item.get("lang") not in ("he", "en") or item.get("topic") not in allowed:
+        lang = item.get("lang")
+        topic = item.get("topic")
+        if lang not in ("he", "en") or topic not in ALLOWED_PROMPT_TOPICS:
             return False
-        fpath = prompts_dir / item["lang"] / f"{item['topic']}.wav"
+        if (lang, topic) in seen:
+            return False
+        seen.add((lang, topic))
+        fpath = prompts_dir / lang / f"{topic}.wav"
         if not fpath.is_file():
             return False
         if hashlib.sha256(fpath.read_bytes()).hexdigest() != item.get("sha256"):
             return False
-    return True
+    return len(seen) == 2 * len(ALLOWED_PROMPT_TOPICS)
 
 
 def post_signed(conf: dict, path: str, body: dict, timeout: float = 15.0) -> dict:
@@ -153,6 +175,14 @@ class CallTracker:
             self._calls.pop(k, None)
 
 
+def _agi_result_int(resp: str) -> int:
+    raw = resp.partition("result=")[2].split(" ", 1)[0].strip()
+    try:
+        return int(raw)
+    except ValueError:
+        return 0
+
+
 class FastAGIConnection:
     def __init__(self, rfile, wfile, prompts_dir: Path):
         self.rfile = rfile
@@ -180,11 +210,11 @@ class FastAGIConnection:
             raise EOFError("hangup")
         return line
 
-    def prompt(self, lang: str, topic: str) -> str:
+    def prompt(self, lang: str, topic: str, escape_digits: str = "") -> str:
         safe_lang = "he" if lang == "he" else "en"
-        safe_topic = topic if topic in TOPICS | {"welcome", "code"} else "human"
+        safe_topic = topic if topic in ALLOWED_PROMPT_TOPICS else "human"
         path = self.prompts_dir / safe_lang / safe_topic
-        return self.cmd(f'STREAM FILE {path} ""')
+        return self.cmd(f'STREAM FILE {path} "{escape_digits}"')
 
     def digits(self, lang: str, topic: str, count: int) -> str:
         safe_lang = "he" if lang == "he" else "en"
@@ -256,25 +286,47 @@ class SupportFastAGIHandler(socketserver.StreamRequestHandler):
         if not srv.skip_manifest_check and not verify_manifest(srv.prompts_dir):
             return
 
+        caller_mode = script_path in ("caller", "shared") or arg1 in ("caller", "begin-caller")
         lang = "en"
         began_session = False
+        returned_to_game = False
         start_mono = srv.tracker.start(actor)
 
         try:
             agi.cmd("ANSWER")
             agi.cmd("SET AUTOHANGUP 90")
-            lang = "he" if agi.digits("en", "welcome", 1) == "2" else "en"
-            code = agi.digits(lang, "code", 10)
-            try:
-                resp = post_signed(
-                    srv.conf,
-                    "/internal/voice/begin",
-                    {"actor": actor, "code": code},
-                )
-            except (urllib.error.URLError, TimeoutError, OSError, ValueError):
-                # Localized fallback announcement on HTTP outage (no dead air).
-                agi.prompt(lang, "human")
-                return
+            if caller_mode:
+                caller = allowed_caller(agi.env)
+                if not caller:
+                    agi.prompt(lang, "denied")
+                    return
+                arg_lang = agi.env.get("agi_arg_2", "").strip()
+                if arg_lang in ("he", "en"):
+                    lang = arg_lang
+                else:
+                    lang = "he" if agi.digits("en", "lang_select", 1) == "2" else "en"
+                try:
+                    resp = post_signed(
+                        srv.conf,
+                        "/internal/voice/begin-caller",
+                        {"actor": actor, "caller": caller, "lang": lang},
+                    )
+                except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                    agi.prompt(lang, "human")
+                    return
+            else:
+                lang = "he" if agi.digits("en", "welcome", 1) == "2" else "en"
+                code = agi.digits(lang, "code", 10)
+                try:
+                    resp = post_signed(
+                        srv.conf,
+                        "/internal/voice/begin",
+                        {"actor": actor, "code": code},
+                    )
+                except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                    # Localized fallback announcement on HTTP outage (no dead air).
+                    agi.prompt(lang, "human")
+                    return
 
             if not resp.get("ok"):
                 agi.prompt(lang, "denied")
@@ -286,40 +338,70 @@ class SupportFastAGIHandler(socketserver.StreamRequestHandler):
                 max(1, int((resp["deadline"] - time.time() * 1000) / 1000)),
             )
             agi.cmd(f"SET AUTOHANGUP {remaining}")
-            agi.prompt(lang, "linked")
+            if caller_mode:
+                greet_res = agi.prompt(lang, "support_greeting", escape_digits="*")
+                if _agi_result_int(greet_res) == ord("*"):
+                    returned_to_game = True
+            else:
+                agi.prompt(lang, "linked")
 
-            with tempfile.TemporaryDirectory(
-                prefix="tas-", dir=srv.tmp_dir
-            ) as tmpdir:
-                for i in range(30):
-                    if time.monotonic() - start_mono > 710:
-                        break
-                    turn_stem = Path(tmpdir) / "turn"
-                    agi.cmd(f'RECORD FILE {turn_stem} wav "#" 12000 0 BEEP s=3')
-                    wav_path = turn_stem.with_suffix(".wav")
-                    if not wav_path.is_file() or wav_path.stat().st_size > 200000:
-                        break
-                    data = wav_path.read_bytes()
-                    wav_path.unlink()
-                    try:
-                        answer = post_signed(
-                            srv.conf,
-                            "/internal/voice/turn",
-                            {
-                                "actor": actor,
-                                "eventId": str(i),
-                                "audio": base64.b64encode(data).decode("ascii"),
-                                "lang": lang,
-                            },
+            if not returned_to_game:
+                with tempfile.TemporaryDirectory(
+                    prefix="tas-", dir=srv.tmp_dir
+                ) as tmpdir:
+                    for i in range(30):
+                        if time.monotonic() - start_mono > 710:
+                            break
+                        turn_stem = Path(tmpdir) / "turn"
+                        rec_escape = "#*" if caller_mode else "#"
+                        rec_resp = agi.cmd(
+                            f'RECORD FILE {turn_stem} wav "{rec_escape}" 15000 0 BEEP s=2'
+                            if caller_mode
+                            else f'RECORD FILE {turn_stem} wav "#" 12000 0 BEEP s=3'
                         )
-                    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
-                        agi.prompt(lang, "human")
-                        break
+                        if caller_mode and _agi_result_int(rec_resp) == ord("*"):
+                            returned_to_game = True
+                            break
+                        wav_path = turn_stem.with_suffix(".wav")
+                        if not wav_path.is_file() or wav_path.stat().st_size > 200000:
+                            break
+                        data = wav_path.read_bytes()
+                        wav_path.unlink()
+                        try:
+                            answer = post_signed(
+                                srv.conf,
+                                "/internal/voice/turn",
+                                {
+                                    "actor": actor,
+                                    "eventId": str(i),
+                                    "audio": base64.b64encode(data).decode("ascii"),
+                                    "lang": lang,
+                                },
+                            )
+                        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                            agi.prompt(lang, "human")
+                            break
 
-                    topic = answer.get("topic", "human")
-                    agi.prompt(lang, topic if topic in TOPICS else "human")
-                    if answer.get("handoff"):
-                        break
+                        if answer.get("returnToGame"):
+                            returned_to_game = True
+                            break
+
+                        topic = answer.get("topic", "human")
+                        play_res = agi.prompt(
+                            lang,
+                            topic if topic in TOPICS else "human",
+                            escape_digits="*" if caller_mode else "",
+                        )
+                        if caller_mode and _agi_result_int(play_res) == ord("*"):
+                            returned_to_game = True
+                            break
+                        if answer.get("handoff"):
+                            break
+
+            if returned_to_game:
+                self._report_end(srv, actor)
+                agi.prompt(lang, "return_to_game")
+                agi.cmd("SET VARIABLE TAS_RETURN_TO_GAME 1")
         except (EOFError, OSError, ValueError):
             pass
         finally:
