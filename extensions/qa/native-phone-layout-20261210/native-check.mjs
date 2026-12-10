@@ -162,7 +162,7 @@ async function observe(page) {
         clientHeight: node.clientHeight,
         scrollTop: node.scrollTop,
         tabIndex: node.tabIndex,
-        text: node.textContent?.trim() ?? "",
+        text: node.textContent ?? "",
         dir: s.direction,
       }
     }
