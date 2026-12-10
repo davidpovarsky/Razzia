@@ -1,0 +1,1056 @@
+{
+  "manifestVersion": 1,
+  "id": "staff-party-original",
+  "version": "1.0.0",
+  "nameKey": "staff-party-original.name",
+  "descriptionKey": "staff-party-original.description",
+  "category": "show",
+  "kind": "sandboxed-react",
+  "rendererApiVersion": 1,
+  "rendererId": "tadazz-sandbox-stage",
+  "posterAssetId": "staff-party-original.poster",
+  "provenance": "Owner-authorized Out of Office original 3D cover, independently matched to Goldy Drive 1nGwnMzUhUJCSCeEUbRj3lm1RSGEZLXLB. Original staff-party concept SVG geometry from HTML ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c, palette adapted to the approved red, blue and cream office artwork. Public Tadazz SDK; native visual acceptance pending.",
+  "capabilities": {
+    "playModes": ["quiz", "survey"],
+    "questionTypes": ["single", "multi", "estimation"],
+    "roles": ["manager", "player", "spectator"],
+    "minAnswers": 2,
+    "maxAnswers": 5,
+    "reducedMotion": "same-theme-static",
+    "animationPresets": [
+      "company-opening",
+      "grand-opening",
+      "representative-directory",
+      "phone-instructions",
+      "connection-readiness",
+      "round-one",
+      "story-progress",
+      "tie-break",
+      "story-assembly",
+      "story-live",
+      "round-two",
+      "grand-finale",
+      "top-pick",
+      "round-recap",
+      "interlude",
+      "z-wipe"
+    ]
+  },
+  "tokens": {
+    "background": "#fff5e3",
+    "foreground": "#132938",
+    "accent": "#cc301f",
+    "fontId": "rubik",
+    "stageAspect": "16:9",
+    "imageSizing": "square-contain",
+    "palette": {
+      "night": "#132938",
+      "purple": "#73b9d4",
+      "violet": "#73b9d4",
+      "pink": "#de3426",
+      "blue": "#73b9d4",
+      "royal": "#132938",
+      "lime": "#ffd940",
+      "gold": "#ffd940",
+      "cream": "#fff5e3",
+      "ink": "#132938"
+    },
+    "effects": "original-theme-v1",
+    "contrast": "dark-on-light-with-selected-outline"
+  },
+  "slots": {
+    "firstPaint": {
+      "defaultVariantId": "staff-party-original.firstPaint.default",
+      "variants": [
+        {
+          "id": "staff-party-original.firstPaint.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-shell",
+          "animationId": "classic.firstPaint",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "opening": {
+      "defaultVariantId": "staff-party-original.opening.default",
+      "variants": [
+        {
+          "id": "staff-party-original.opening.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-opening",
+          "animationId": "classic.opening",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "lobby": {
+      "defaultVariantId": "staff-party-original.lobby.default",
+      "variants": [
+        {
+          "id": "staff-party-original.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lobby",
+          "animationId": "classic.lobby",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "question": {
+      "defaultVariantId": "staff-party-original.question.default",
+      "variants": [
+        {
+          "id": "staff-party-original.question.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-question",
+          "animationId": "classic.question",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "answerCards": {
+      "defaultVariantId": "staff-party-original.answerCards.default",
+      "variants": [
+        {
+          "id": "staff-party-original.answerCards.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-cards",
+          "animationId": "classic.answerCards",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "voting": {
+      "defaultVariantId": "staff-party-original.voting.default",
+      "variants": [
+        {
+          "id": "staff-party-original.voting.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-voting",
+          "animationId": "classic.voting",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "timer": {
+      "defaultVariantId": "staff-party-original.timer.default",
+      "variants": [
+        {
+          "id": "staff-party-original.timer.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-timer",
+          "animationId": "classic.timer",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "voteLock": {
+      "defaultVariantId": "staff-party-original.voteLock.default",
+      "variants": [
+        {
+          "id": "staff-party-original.voteLock.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lock",
+          "animationId": "classic.voteLock",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "resultsReveal": {
+      "defaultVariantId": "staff-party-original.resultsReveal.default",
+      "variants": [
+        {
+          "id": "staff-party-original.resultsReveal.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-results",
+          "animationId": "classic.resultsReveal",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "leaderboard": {
+      "defaultVariantId": "staff-party-original.leaderboard.default",
+      "variants": [
+        {
+          "id": "staff-party-original.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-leaderboard",
+          "animationId": "classic.leaderboard",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "rankUpdate": {
+      "defaultVariantId": "staff-party-original.rankUpdate.default",
+      "variants": [
+        {
+          "id": "staff-party-original.rankUpdate.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-rank",
+          "animationId": "classic.rankUpdate",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "zzTransition": {
+      "defaultVariantId": "staff-party-original.zzTransition.default",
+      "variants": [
+        {
+          "id": "staff-party-original.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-zz",
+          "animationId": "classic.zzTransition",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "interlude": {
+      "defaultVariantId": "staff-party-original.interlude.default",
+      "variants": [
+        {
+          "id": "staff-party-original.interlude.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-interlude",
+          "animationId": "classic.interlude",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "closing": {
+      "defaultVariantId": "staff-party-original.closing.default",
+      "variants": [
+        {
+          "id": "staff-party-original.closing.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-closing",
+          "animationId": "classic.closing",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "personalResult": {
+      "defaultVariantId": "staff-party-original.personalResult.default",
+      "variants": [
+        {
+          "id": "staff-party-original.personalResult.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-personal-result",
+          "animationId": "classic.personalResult",
+          "backgroundAssetId": "staff-party-original.backdrop",
+          "logoAssetId": "staff-party-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    }
+  },
+  "audioEvents": {
+    "opening": {
+      "defaultVariantId": "staff-party-original.audio.opening.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.opening.default",
+          "labelKey": "extensions:themes.default",
+          "inheritPlatform": true,
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "lobby": {
+      "defaultVariantId": "staff-party-original.audio.lobby.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        },
+        {
+          "id": "staff-party-original.audio.lobby.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "showQuestion": {
+      "defaultVariantId": "staff-party-original.audio.showQuestion.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.showQuestion.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.showQuestion.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "answersMusic": {
+      "defaultVariantId": "staff-party-original.audio.answersMusic.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.answersMusic.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.answersMusic.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "answerSelected": {
+      "defaultVariantId": "staff-party-original.audio.answerSelected.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.answerSelected.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["player"]
+        }
+      ],
+      "customMedia": false
+    },
+    "answerSubmitted": {
+      "defaultVariantId": "staff-party-original.audio.answerSubmitted.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.answerSubmitted.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["player"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.answerSubmitted.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["player"]
+        }
+      ],
+      "customMedia": false
+    },
+    "timerWarning": {
+      "defaultVariantId": "staff-party-original.audio.timerWarning.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.timerWarning.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.timerWarning.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        },
+        {
+          "id": "staff-party-original.audio.timerWarning.urgent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.timerWarning.final",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": false
+    },
+    "timerExpired": {
+      "defaultVariantId": "staff-party-original.audio.timerExpired.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.timerExpired.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.timerExpired.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "voteLocked": {
+      "defaultVariantId": "staff-party-original.audio.voteLocked.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.voteLocked.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.voteLocked.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "revealResults": {
+      "defaultVariantId": "staff-party-original.audio.revealResults.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.revealResults.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.revealResults.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        },
+        {
+          "id": "staff-party-original.audio.revealResults.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.revealResults.music",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.revealResults.fallback",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.revealResults.story-mixer",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.revealResults.story-reveal",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "leaderboard": {
+      "defaultVariantId": "staff-party-original.audio.leaderboard.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.leaderboard.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "zzTransition": {
+      "defaultVariantId": "staff-party-original.audio.zzTransition.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.zzTransition.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "podium1": {
+      "defaultVariantId": "staff-party-original.audio.podium1.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.podium1.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.podium1.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium2": {
+      "defaultVariantId": "staff-party-original.audio.podium2.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.podium2.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.podium2.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium3": {
+      "defaultVariantId": "staff-party-original.audio.podium3.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.podium3.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.podium3.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "closing": {
+      "defaultVariantId": "staff-party-original.audio.closing.default",
+      "variants": [
+        {
+          "id": "staff-party-original.audio.closing.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "staff-party-original.audio.closing.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    }
+  },
+  "choreographyCues": {
+    "timer-ended": {
+      "event": "timerExpired",
+      "variantId": "staff-party-original.audio.timerExpired.default"
+    },
+    "vote-locked": {
+      "event": "voteLocked",
+      "variantId": "staff-party-original.audio.voteLocked.default"
+    },
+    "countdown-ended": {
+      "event": "voteLocked",
+      "variantId": "staff-party-original.audio.voteLocked.default"
+    },
+    "survey-reveal": {
+      "event": "revealResults",
+      "variantId": "staff-party-original.audio.revealResults.default"
+    },
+    "top-pick-reveal": {
+      "event": "revealResults",
+      "variantId": "staff-party-original.audio.revealResults.accent"
+    },
+    "timer-tick": {
+      "event": "timerWarning",
+      "variantId": "staff-party-original.audio.timerWarning.default"
+    },
+    "timer-urgent": {
+      "event": "timerWarning",
+      "variantId": "staff-party-original.audio.timerWarning.urgent"
+    },
+    "timer-final": {
+      "event": "timerWarning",
+      "variantId": "staff-party-original.audio.timerWarning.final"
+    },
+    "story-begin": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "wipe-covered": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "company-ident": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "tadazz-welcome": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "opening-portal": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "opening-logo": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "directory-loaded": {
+      "event": "lobby",
+      "variantId": "staff-party-original.audio.lobby.accent"
+    },
+    "phone-ready": {
+      "event": "lobby",
+      "variantId": "staff-party-original.audio.lobby.accent"
+    },
+    "readiness-grid": {
+      "event": "lobby",
+      "variantId": "staff-party-original.audio.lobby.accent"
+    },
+    "round-launch": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "story-progress-update": {
+      "event": "lobby",
+      "variantId": "staff-party-original.audio.lobby.accent"
+    },
+    "story-assembled": {
+      "event": "revealResults",
+      "variantId": "staff-party-original.audio.revealResults.default"
+    },
+    "story-live-hold": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "finale-impact": {
+      "event": "closing",
+      "variantId": "staff-party-original.audio.closing.default"
+    },
+    "curtains-closed": {
+      "event": "zzTransition",
+      "variantId": "staff-party-original.audio.zzTransition.default"
+    },
+    "story-mixer-track": {
+      "event": "revealResults",
+      "variantId": "staff-party-original.audio.revealResults.story-mixer"
+    },
+    "story-reveal-track": {
+      "event": "revealResults",
+      "variantId": "staff-party-original.audio.revealResults.story-reveal"
+    }
+  },
+  "assets": [
+    {
+      "id": "staff-party-original.poster",
+      "url": "../shared/art/poster.webp",
+      "kind": "image",
+      "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+      "bytes": 400318,
+      "rights": "owner-authorized",
+      "provenance": "Approved original Out of Office cover. Same 1672x941 pixels, WebP quality93; original PNG retained outside installable version, SHA eafeed9ed64ca13686759de22bcfe62ba627bc6089618fa1768dfcfc72927c19.",
+      "preload": "slot"
+    },
+    {
+      "id": "staff-party-original.backdrop",
+      "url": "../shared/art/backdrop.webp",
+      "kind": "image",
+      "sha256": "ac2dd00e12d2220a572e7c7d5278f6c19bbbe1209ccb962086fbb827a868ed85",
+      "bytes": 23074,
+      "rights": "owner-authorized",
+      "provenance": "Original Staff concept question SVG office-note geometry, approved-cover palette adaptation on cream paper; trusted classic fallback.",
+      "preload": "critical"
+    },
+    {
+      "id": "staff-party-original.brand",
+      "url": "../shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "bytes": 151654,
+      "rights": "owner-authorized",
+      "provenance": "Unchanged original native Tadazz motion/logo.webp.",
+      "preload": "critical"
+    }
+  ],
+  "adapterAssets": {
+    "questionBackdrop": "staff-party-original.backdrop",
+    "showBackdrop": "staff-party-original.backdrop",
+    "brandLogo": "staff-party-original.brand"
+  },
+  "localizations": {
+    "en": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "The staff room comes to the stage, with colourful files, paper notes and the original Out of Office cover.",
+      "extensions:themes.silent": "Silent",
+      "extensions:themes.default": "Theme default"
+    },
+    "fr": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "Le jeu de l’équipe, avec dossiers colorés, notes et couverture originale Out of Office.",
+      "extensions:themes.silent": "Silence",
+      "extensions:themes.default": "Valeur du thème"
+    },
+    "de": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "Die Team-Spielshow mit bunten Ordnern, Notizen und dem originalen Out-of-Office-Cover.",
+      "extensions:themes.silent": "Stumm",
+      "extensions:themes.default": "Designstandard"
+    },
+    "es": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "El concurso del equipo con carpetas de colores, notas y la portada original Out of Office.",
+      "extensions:themes.silent": "Silencio",
+      "extensions:themes.default": "Valor del tema"
+    },
+    "it": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "Il quiz della squadra con cartelle colorate, appunti e la copertina originale Out of Office.",
+      "extensions:themes.silent": "Silenzio",
+      "extensions:themes.default": "Valore del tema"
+    },
+    "ja": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "カラフルなファイルやメモ、オリジナル表紙で楽しむチームのゲームショー。",
+      "extensions:themes.silent": "無音",
+      "extensions:themes.default": "テーマの既定値"
+    },
+    "tr": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "Renkli dosyalar, notlar ve özgün Out of Office kapağıyla ekip yarışması.",
+      "extensions:themes.silent": "Sessiz",
+      "extensions:themes.default": "Tema varsayılanı"
+    },
+    "vi": {
+      "staff-party-original.name": "Out of Office",
+      "staff-party-original.description": "Chương trình cho cả đội với bìa hồ sơ đầy màu sắc, giấy ghi chú và bìa Out of Office gốc.",
+      "extensions:themes.silent": "Im lặng",
+      "extensions:themes.default": "Mặc định của chủ đề"
+    },
+    "he": {
+      "staff-party-original.name": "מחוץ למשרד",
+      "staff-party-original.description": "הצוות עולה לבמה בעיצוב תיקיות צבעוניות, פתקים ועטיפת מחוץ למשרד המקורית.",
+      "extensions:themes.silent": "ללא שמע",
+      "extensions:themes.default": "ברירת המחדל של הערכה"
+    }
+  },
+  "sandbox": {
+    "runtimeApi": 1,
+    "entry": "theme/src/entry.tsx",
+    "slots": {
+      "opening": "implemented",
+      "lobby": "implemented",
+      "question": "implemented",
+      "answerCards": "implemented",
+      "voting": "implemented",
+      "voteLocked": "implemented",
+      "results": "implemented",
+      "leaderboard": "implemented",
+      "interlude": "implemented",
+      "closing": "implemented",
+      "personalResult": "implemented"
+    },
+    "roles": ["manager", "player", "spectator"],
+    "assetPaths": [
+      "shared/art/poster.webp",
+      "shared/art/backdrop.webp",
+      "shared/art/tadazz-logo.webp"
+    ]
+  },
+  "defaultAnswerEntrance": "cascade-drop",
+  "editableElements": [
+    {
+      "id": "theme:brand",
+      "label": {
+        "en": "Tadazz brand",
+        "he": "מותג Tadazz"
+      },
+      "properties": ["width", "opacity", "offsetX", "offsetY", "hidden"]
+    },
+    {
+      "id": "theme:trophy",
+      "label": {
+        "en": "Winner trophy",
+        "he": "גביע הזוכה"
+      },
+      "properties": [
+        "width",
+        "opacity",
+        "offsetX",
+        "offsetY",
+        "rotation",
+        "effect",
+        "effectDurationMs",
+        "hidden"
+      ],
+      "effects": ["none", "fade", "zoom-soft", "spotlight"],
+      "defaultEffect": "none"
+    },
+    {
+      "id": "theme:cover",
+      "label": {
+        "en": "Original Out of Office cover",
+        "he": "עטיפת מחוץ למשרד המקורית"
+      },
+      "properties": ["width", "opacity", "offsetX", "offsetY", "hidden"]
+    }
+  ]
+}
