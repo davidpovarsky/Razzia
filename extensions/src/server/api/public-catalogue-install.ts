@@ -103,7 +103,15 @@ export function installPublicCatalogueGame(
         return installationResult(receipt.quizId, false)
       }
 
-      if (receipt.version === 1 && legacyMatches) {
+      /*
+       * A legacy receipt cannot attest the new publication opening. Create a
+       * current copy without altering the customer's earlier authored game.
+       */
+      if (
+        receipt.version === 1 &&
+        legacyMatches &&
+        !example.publicationOpeningAdded
+      ) {
         existingId = receipt.quizId
       }
     } catch (error) {

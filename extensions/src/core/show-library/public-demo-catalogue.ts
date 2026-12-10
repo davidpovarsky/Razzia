@@ -1,4 +1,5 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
+import { ensurePublicationOpening } from "./publication-opening"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
@@ -44,6 +45,7 @@ export interface PublicDemoMetadata {
 export interface PublicDemo {
   metadata: PublicDemoMetadata
   show: TadaShowV1
+  publicationOpeningAdded?: true
 }
 
 const rounds: Record<string, Round[]> = {
@@ -978,5 +980,16 @@ export function getAuthoredDemo(id: string): PublicDemo | undefined {
 export function getPublicDemo(id: string): PublicDemo | undefined {
   const metadata = publicDemoCatalogue.find((item) => item.id === id)
 
-  return metadata ? { metadata, show: makeShow(metadata) } : undefined
+  if (!metadata) {
+    return undefined
+  }
+
+  const authored = makeShow(metadata)
+  const show = ensurePublicationOpening(authored)
+
+  return {
+    metadata,
+    show,
+    ...(show === authored ? {} : { publicationOpeningAdded: true as const }),
+  }
 }

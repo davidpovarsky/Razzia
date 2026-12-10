@@ -98,7 +98,19 @@ describe("published gallery games", () => {
       expect(questions.length).toBeGreaterThanOrEqual(5)
 
       if (metadata.id === "story") {
+        expect(demo.publicationOpeningAdded).toBe(true)
         expect(show.cards[0]).toMatchObject({
+          key: "publication-opening",
+          kind: "opening",
+          title: metadata.title,
+          background: { url: metadata.coverUrl },
+        })
+        const authored = getAuthoredDemo(metadata.id)
+        expect(authored).toBeDefined()
+        expect(show.cards.slice(1)).toEqual(
+          tadaShowV1Schema.parse(authored?.show).cards,
+        )
+        expect(show.cards[1]).toMatchObject({
           kind: "animation",
           preset: "grand-opening",
         })
