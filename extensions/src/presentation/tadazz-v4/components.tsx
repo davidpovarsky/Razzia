@@ -248,6 +248,7 @@ export function AnswerSlotV4({
       data-multi={multiSelect ? "true" : undefined}
       data-answer-layout={hasImage ? "image" : "text"}
       data-result={result ? "true" : "false"}
+      data-result-visible={isResultActive ? "true" : "false"}
       aria-pressed={interactive ? Boolean(selected) : undefined}
       aria-label={interactive ? `${index + 1} ${displayTitle}` : undefined}
       onClick={interactive ? () => onSelect?.(index) : undefined}
