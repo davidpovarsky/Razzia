@@ -654,10 +654,12 @@ test("Studio shows only registered built-in choices, previews locally, and persi
   ).toEqual([...registeredThemeIds, "show-theme-razzia-original"].sort())
   const original = retainedSettings.getByTestId("show-theme-razzia-original")
   await expect(original).toHaveAttribute("data-theme-version", "1.0.0")
-  await original.getByRole("button", { name: "Select", exact: true }).click()
+  await original
+    .getByRole("button", { name: "Use this theme", exact: true })
+    .click()
   await page
     .getByRole("alertdialog")
-    .getByRole("button", { name: "Select", exact: true })
+    .getByRole("button", { name: "Use this theme", exact: true })
     .click()
   await saveStudioQuiz(page, retained.quizId)
   const savedOriginal = await request.get(
