@@ -122,13 +122,25 @@ const routes = new Hono()
       return c.json((await resumeAccountBrowser(c)) ?? await freshPlayerSession())
     }
 
-    try {
-      const claims = await verifyToken(token)
+    let claims: SessionClaims | undefined
+    let expiredClaims: SessionClaims | undefined
 
+    try {
+      claims = await verifyToken(token)
+    } catch (error) {
+      if (error instanceof JwtTokenExpired) {
+        try {
+          expiredClaims = await verifyIgnoringExpiry(token)
+        } catch {
+          /* An invalid token is not an owner credential. */
+        }
+      }
+    }
+
+    if (claims) {
       if (claims.managedClientId) {
         return c.json({ error: "client-session-expired" }, 401)
       }
-
       if (
         claims.role === SESSION_ROLES.MANAGER &&
         claims.exp - Math.floor(Date.now() / 1000) <= 60
@@ -136,35 +148,25 @@ const routes = new Hono()
         const renewed = await resumeAccountBrowser(c, claims)
         if (renewed) return c.json(renewed)
       }
-
       return c.json({
         token,
         clientId: claims.sub,
         role: claims.role,
         expiresAt: claims.exp,
       } satisfies SessionResponse)
-    } catch (error) {
-      if (error instanceof JwtTokenExpired) {
-        try {
-          const claims = await verifyIgnoringExpiry(token)
+    }
 
-          if (canRefreshAsPlayer(claims)) {
-            return c.json(await mintToken(claims.sub, SESSION_ROLES.PLAYER))
-          }
-
-          // A separate, unexpired HttpOnly credential may resume the exact
-          // owner session. Never grant access based on the expired JWT alone.
-          const renewed = await resumeAccountBrowser(c, claims)
-          if (renewed) return c.json(renewed)
-
-          // Preserve the retained anchor for consented external connections.
-          // Ordinary expiry is not an explicit logout.
-        } catch {
-          /* Empty */
-        }
+    if (expiredClaims) {
+      if (canRefreshAsPlayer(expiredClaims)) {
+        return c.json(await mintToken(expiredClaims.sub, SESSION_ROLES.PLAYER))
       }
+      // Independently authenticate the browser, never the expired JWT.
+      // A transient persistence error propagates instead of becoming logout.
+      const renewed = await resumeAccountBrowser(c, expiredClaims)
+      if (renewed) return c.json(renewed)
+    }
 
-      deleteCookie(c, "tdz_media_auth", { path: "/media" })
+    deleteCookie(c, "tdz_media_auth", { path: "/media" })
 
       return c.json(await freshPlayerSession())
     }

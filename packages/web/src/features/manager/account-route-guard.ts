@@ -31,9 +31,12 @@ export async function managerAuthBeforeLoad() {
     const session = (await response.json()) as { role?: string; token?: string }
     isManager = session.role === SESSION_ROLES.MANAGER
 
+    if (getToken() !== token) {
+      return
+    }
     if (!isManager) {
       clearToken()
-    } else if (session.token && getToken() === token) {
+    } else if (session.token) {
       setToken(session.token)
     }
   } catch {
