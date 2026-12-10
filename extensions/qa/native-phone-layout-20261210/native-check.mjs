@@ -328,17 +328,34 @@ function checksFor(state, config, phase, expectedPortrait) {
   const check = (name, pass, actual) =>
     checks.push({ name, pass: Boolean(pass), actual })
   const route = state.sample.route
+  const authoredQuestion = route.authoredQuestion.question
+  const authoredAnswers = route.authoredQuestion.answers.map(
+    (answer) => answer.text,
+  )
   check(
     "actual factory remains unchanged",
     route.originalFactoryUnchanged === true,
     route.originalQuestionCount,
   )
   check(
-    "real native authoring roundtrip preserves copy",
-    route.roundtripQuestion.question === route.expectedQuestion &&
+    "real authored-to-native conversion preserves original copy",
+    route.nativeQuestion.question === authoredQuestion &&
+      JSON.stringify(route.nativeQuestion.answers) ===
+        JSON.stringify(authoredAnswers),
+    route.nativeQuestion,
+  )
+  check(
+    "real native stage conversion preserves original copy",
+    route.expectedQuestion === authoredQuestion &&
+      JSON.stringify(route.expectedAnswers) === JSON.stringify(authoredAnswers),
+    { question: route.expectedQuestion, answers: route.expectedAnswers },
+  )
+  check(
+    "real native authoring roundtrip preserves original copy",
+    route.roundtripQuestion.question === authoredQuestion &&
       JSON.stringify(
         route.roundtripQuestion.answers.map((answer) => answer.text),
-      ) === JSON.stringify(route.expectedAnswers),
+      ) === JSON.stringify(authoredAnswers),
     route.roundtripQuestion,
   )
   check(
@@ -364,7 +381,7 @@ function checksFor(state, config, phase, expectedPortrait) {
   )
   check(
     "real host answer controls mounted",
-    state.cards.length === route.expectedAnswers.length &&
+    state.cards.length === authoredAnswers.length &&
       state.cards.every((card) => card.hostControl === "razzia"),
     state.cards.map((card) => card.hostControl),
   )
@@ -399,7 +416,7 @@ function checksFor(state, config, phase, expectedPortrait) {
   }
   check(
     "authored question stays intact",
-    state.q?.text === route.expectedQuestion,
+    state.q?.text === authoredQuestion,
     state.q?.text,
   )
   if (config.content === "image-only")
@@ -412,7 +429,7 @@ function checksFor(state, config, phase, expectedPortrait) {
     check(
       "authored captions stay intact",
       JSON.stringify(state.cards.map((card) => card.caption?.text)) ===
-        JSON.stringify(route.expectedAnswers),
+        JSON.stringify(authoredAnswers),
       state.cards.map((card) => card.caption?.text),
     )
   check(

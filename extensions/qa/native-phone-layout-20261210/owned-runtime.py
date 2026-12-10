@@ -16,7 +16,7 @@ import time
 
 PREP = Path(__file__).resolve().parent
 EVIDENCE = Path("/mnt/development/projects/tadazz-native-phone-layout-qa-evidence-494bee86-20261210")
-BINDING = EVIDENCE / "harness-prep-v1/SOURCE_BINDING_v2.json"
+BINDING = EVIDENCE / "harness-prep-v1/SOURCE_BINDING_v3.json"
 RUN = EVIDENCE / "native-phone-runtime-v1"
 UNIT = "tadazz-native-phone-design-494bee86-v1.service"
 CGROUP = "/system.slice/" + UNIT
