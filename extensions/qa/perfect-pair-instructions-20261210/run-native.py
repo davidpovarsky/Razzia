@@ -79,7 +79,7 @@ def preflight(manifest):
     shared_dependencies = {
         "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
         "extensions/src/presentation/tadazz-v4/components.tsx": "e486b95d45916f10dbf7d9b7d51fad2c8fb8d6f5",
-        "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx": "fae2e3458d837ba57f7e6bf09620f2ab6756f084",
+        "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
         "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts": "2302993997ad9cdfd01ff4dc228750efd946a82f",
         "extensions/src/presentation/tadazz-v4/native-portrait.css": "c14b1e3b442e5fae2901d6627bf32dc8e07b217b",
         "extensions/src/presentation/show-themes/context.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
