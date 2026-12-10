@@ -305,6 +305,7 @@ export function SupportOperations({ accountId }: { accountId?: string }) {
     <Card className="activity-table-card" dir={he ? "rtl" : "ltr"}>
       <SiteButton
         variant="secondary"
+        aria-expanded={opened}
         onClick={() => {
           setOpened(!opened)
           setContact(null)
