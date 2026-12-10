@@ -50,3 +50,52 @@ export async function openNativeThemeInspection({
   await expect(details).not.toHaveAttribute("open", "")
   return preview
 }
+
+/** Open the actual saved account game and exercise its native full-game player. */
+export async function openInstalledGamePreviewControls({
+  page,
+  quizId,
+}: {
+  page: Page
+  quizId: string
+}) {
+  await page.goto("/studio/games?lng=en")
+  const game = page.locator(`[data-game-id="${quizId}"]`)
+  await expect(game).toBeVisible()
+  await game.getByRole("button", { name: "Preview", exact: true }).click()
+  const viewer = game
+    .locator(".ux-owned-preview")
+    .getByTestId("game-viewer-dialog")
+  await expect(viewer).toBeVisible()
+  await expect(viewer).toHaveAttribute("data-modal", "true")
+  await expect(
+    viewer.locator('.game-preview-bottom[data-rehearsal="true"]'),
+  ).toBeVisible()
+
+  const playback = viewer.getByTestId("game-preview-play-pause")
+  await expect(playback).toBeVisible()
+  if ((await playback.getAttribute("aria-label")) === "Pause")
+    await playback.click()
+  await expect(playback).toHaveAttribute("aria-label", "Resume")
+  await playback.click()
+  await expect(playback).toHaveAttribute("aria-label", "Pause")
+  await playback.click()
+  await expect(playback).toHaveAttribute("aria-label", "Resume")
+
+  const chapters = viewer.getByRole("slider", {
+    name: "Chapters",
+    exact: true,
+  })
+  await expect(chapters).toBeEnabled()
+  await chapters.press("Home")
+  await expect(chapters).toHaveValue("0")
+  await expect(chapters).toHaveAttribute("aria-busy", "false")
+  // Seek away first so the final Home proves an actual native transition.
+  await chapters.press("ArrowRight")
+  await expect(chapters).toHaveValue("1")
+  await expect(chapters).toHaveAttribute("aria-busy", "false")
+  await chapters.press("Home")
+  await expect(chapters).toHaveValue("0")
+  await expect(chapters).toHaveAttribute("aria-busy", "false")
+  return viewer
+}

@@ -25,6 +25,7 @@ import {
 } from "./helpers/number-quest-native-fixture"
 import {
   openNativeThemeInspection,
+  openInstalledGamePreviewControls,
   type NativeThemeInspectionManifest,
 } from "./helpers/native-theme-inspection"
 
@@ -358,8 +359,12 @@ test("original Number Quest native install, publication, save/reopen and real ga
     await info.attach(name, { path: file, contentType: "image/png" })
     save(name)
   }
-  const assertOriginalCover = async (target: Page, defaultTitle = true) => {
-    const frame = await runtime(target)
+  const assertOriginalCover = async (
+    target: Page,
+    defaultTitle = true,
+    inspectedFrame?: FrameLocator,
+  ) => {
+    const frame = inspectedFrame ?? (await runtime(target))
     const poster = frame.locator(
       'img[data-number-quest-original-poster="true"]',
     )
@@ -621,6 +626,24 @@ test("original Number Quest native install, publication, save/reopen and real ga
     expect(persisted.extras.defaults.showTheme).toMatchObject(ref)
     expect(persisted.extras.defaults.showComposition).toBeTruthy()
     proof.nativeSelectSaveReopen = true
+
+    save("native-installed-full-game-preview")
+    const installedPreview = await openInstalledGamePreviewControls({
+      page,
+      quizId: copy.quizId,
+    })
+    const installedFrame = installedPreview.frameLocator(
+      'iframe[src*="/render?"]',
+    )
+    await expect(installedFrame.locator(".nq-stage")).toHaveAttribute(
+      "data-nq-scene",
+      "opening",
+    )
+    await assertOriginalCover(page, true, installedFrame)
+    await platformCapture(page, "00-installed-full-game-preview")
+    await installedPreview.getByTestId("game-viewer-close").click()
+    await expect(installedPreview).not.toBeVisible()
+    proof.nativeFullGamePreviewControls = true
 
     save("native-room-and-join")
     const room = await json<{ gameId: string; inviteCode: string }>(
