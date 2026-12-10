@@ -27,14 +27,23 @@ export function celebrationShow(
       subtitle: `${game.subtitle} · ${game.headline}`,
       logoPosition: "hidden",
     },
-    {
-      ...pause,
-      key: "how-to-play",
-      kind: "transition",
-      title: "How to play",
-      description:
-        "Read the question on the shared screen. On the call, press the number of your answer. Correct quiz answers earn points. Opinion polls are just for fun.",
-    },
+    game.id === "perfect-pair"
+      ? {
+          ...pause,
+          key: "how-to-play",
+          kind: "animation",
+          preset: "phone-instructions",
+          // An absent authored title uses the native localized heading.
+          // A title added in the editor remains an explicit content override.
+        }
+      : {
+          ...pause,
+          key: "how-to-play",
+          kind: "transition",
+          title: "How to play",
+          description:
+            "Read the question on the shared screen. On the call, press the number of your answer. Correct quiz answers earn points. Opinion polls are just for fun.",
+        },
   ]
 
   game.rounds.forEach(([title, description], round) => {
