@@ -1710,6 +1710,55 @@
   justify-content: flex-start;
   text-align: start;
 }
+/* Restore the authored School palette on the native state classes.
+   Geometry, opacity, verdict timing and answer input remain native-owned. */
+.sf-original.bms-stage .og-choice {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0.25cqw 0.35cqw 0 #1c1329aa;
+}
+.sf-original.bms-stage .og-choice:not(:disabled):hover {
+  background: #f0e5ff;
+  border-color: var(--lilac);
+}
+.sf-original.bms-stage .og-choice.is-selected {
+  background: #fff0e8;
+  border-color: var(--coral);
+  outline: none;
+}
+.sf-original.bms-stage .og-choice.is-correct {
+  background: #effff7;
+  border-color: #5cc7a6;
+  box-shadow: 0.3cqw 0.4cqw 0 #4e987e;
+}
+.sf-original.bms-stage .og-choice:focus-visible {
+  outline: 0.38cqw solid var(--gold);
+  outline-offset: 0.4cqw;
+}
+.sf-original.bms-stage .og-choice .og-choice-title {
+  color: var(--ink);
+}
+.sf-original.bms-stage .og-choice .og-choice-number {
+  background: var(--lilac);
+  color: #332041;
+  border-color: transparent;
+}
+.sf-original.bms-stage
+  .og-choice:is(.is-selected, .is-favourite)
+  .og-choice-number {
+  color: #332041;
+  border-color: transparent;
+}
+.sf-original.bms-stage .og-choice .answer-result-badge {
+  background: var(--mint);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0.2cqw 0.25cqw #261b34aa;
+}
+.sf-original.bms-stage .og-choice .og-choice-result .result-percentage {
+  color: #5d496c;
+}
 .sf-original .og-choice:before,
 .sf-original .og-choice:after {
   display: none;
@@ -1920,8 +1969,118 @@
   animation-play-state: paused;
 }
 @container school-surface (max-aspect-ratio: 1/1) {
-  .sf-original .og-answers {
+  .sf-original.bms-stage .bms-quiz {
+    pointer-events: auto;
+  }
+  /* Authored portrait text grows its page instead of filling a landscape slot. */
+  .sf-original.bms-stage .og-question {
+    flex: none;
+  }
+  .sf-original.bms-stage .og-question .og-question-text {
+    flex: none;
+    display: block;
+    height: auto;
+    padding: 0;
+    font-size: 6.5cqw;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  .sf-original.bms-stage .og-answers {
+    display: flex;
+    flex-direction: column;
+    height: auto;
     gap: 3cqw;
+  }
+  .sf-original.bms-stage .og-choice-body {
+    align-items: stretch;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .sf-original.bms-stage .og-choice-title {
+    flex: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    font-size: 4cqw;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .sf-original.bms-stage
+    :is(.og-question-text, .og-choice-title)
+    > .stage-fit-text {
+    /* Keep the authored size when the shared fitter writes a fixed-slot size. */
+    font-size: inherit !important;
+  }
+  /* Reserve a real row for native verdict labels so readable, wrapped copy
+     never covers an answer. Hidden labels keep the same row before reveal. */
+  .sf-original.bms-stage .og-answers .og-choice {
+    display: grid;
+    grid-template-columns: 9cqw minmax(0, 1fr);
+    grid-template-rows: minmax(7cqw, auto) auto;
+    column-gap: 3cqw;
+    row-gap: 1.2cqw;
+  }
+  .sf-original.bms-stage .og-answers .og-choice-number {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+  .sf-original.bms-stage
+    .og-answers
+    .og-choice[data-v4-choice]
+    .og-choice-body {
+    grid-column: 2;
+    grid-row: 2;
+    /* The shared absolute badge strip is replaced by the reserved grid row. */
+    padding-block-start: 0 !important;
+  }
+  .sf-original.bms-stage .og-choice .og-choice-result {
+    align-items: flex-start;
+    max-width: 100%;
+    min-height: 5.4cqw;
+  }
+  .sf-original.bms-stage .og-choice .og-choice-result .result-percentage {
+    color: var(--ink);
+    font-size: 4.5cqw;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage .og-answers .og-choice .answer-result-badge {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: end;
+    gap: 1cqw;
+    max-width: 100%;
+    height: auto;
+    min-height: 7cqw;
+    padding: 0.8cqw 1.8cqw;
+    font-family: inherit;
+    font-size: 3.75cqw;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage .og-choice .answer-result-badge > svg {
+    width: 3.75cqw;
+    height: 3.75cqw;
+    flex: 0 0 3.75cqw;
+  }
+  .sf-original.bms-stage
+    .og-choice
+    .answer-result-badge
+    > .answer-result-label {
+    min-width: 0;
+    height: auto;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .sf-original.bms-stage .answer-result-label > .stage-fit-text {
+    /* Authored portrait copy wraps instead of shrinking to stage-pixel type. */
+    font-size: inherit !important;
   }
   .sf-original .og-clock {
     font-size: 3cqw;
