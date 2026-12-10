@@ -1,4 +1,5 @@
 import { zValidator } from "@hono/zod-validator"
+import { BillingError } from "@razzia/extensions/server"
 import { quizzValidator } from "@razzia/common/validators/quizz"
 import { apiFactory } from "@razzia/socket/api/factory"
 import { requireManager } from "@razzia/socket/api/middleware"
@@ -42,9 +43,17 @@ const routes = apiFactory
     return c.json(result)
   })
   .delete("/:id", (c) => {
-    deleteQuizz(c.req.param("id"))
+    try {
+      deleteQuizz(c.req.param("id"))
 
-    return c.body(null, StatusCodes.NO_CONTENT)
+      return c.body(null, StatusCodes.NO_CONTENT)
+    } catch (error) {
+      if (error instanceof BillingError) {
+        return c.json({ error: error.message }, error.status)
+      }
+
+      throw error
+    }
   })
 
 export const quizz = routes
