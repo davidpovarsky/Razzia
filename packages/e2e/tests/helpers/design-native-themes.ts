@@ -334,8 +334,12 @@ export function nativeThemeJourney(profile: NativeThemeProfile) {
       },
     )
   }
-  async function originalCover(page: Page, expectedTitle?: string) {
-    const frame = await runtime(page)
+  async function originalCover(
+    page: Page,
+    expectedTitle?: string,
+    previewFrame?: FrameLocator,
+  ) {
+    const frame = previewFrame ?? (await runtime(page))
     const poster = frame.locator(profile.poster.selector)
     await expect(poster).toBeVisible()
     // Explicit image dimensions can be visible before the native image loads.

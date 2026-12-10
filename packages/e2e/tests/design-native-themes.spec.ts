@@ -21,6 +21,7 @@ import type { ShowThemeDefinition } from "../../../extensions/src/core/show-them
 import { digest, json } from "./helpers/number-quest-native-fixture"
 import {
   openNativeThemeInspection,
+  openInstalledGamePreviewControls,
   type NativeThemeInspectionManifest,
 } from "./helpers/native-theme-inspection"
 
@@ -155,8 +156,13 @@ test("original travel and staff themes: native install, publication, save/reopen
   }
   await observe(context)
   page.on("pageerror", (error) => errors.push(error.message))
-  const capture = async (target: Page, name: string, scene?: Scene) => {
-    const frame = await runtime(target)
+  const capture = async (
+    target: Page,
+    name: string,
+    scene?: Scene,
+    previewFrame?: FrameLocator,
+  ) => {
+    const frame = previewFrame ?? (await runtime(target))
     if (scene) {
       await expect(frame.locator(ui.stage)).toHaveAttribute(
         ui.sceneAttribute,
@@ -215,8 +221,12 @@ test("original travel and staff themes: native install, publication, save/reopen
   }
   const coverChecks: Array<Record<string, unknown>> = []
   proof.originalCoverChecks = coverChecks
-  const assertOriginalCover = async (target: Page, expectedTitle?: string) => {
-    const observed = await originalCover(target, expectedTitle)
+  const assertOriginalCover = async (
+    target: Page,
+    expectedTitle?: string,
+    previewFrame?: FrameLocator,
+  ) => {
+    const observed = await originalCover(target, expectedTitle, previewFrame)
     coverChecks.push({ route: new URL(target.url()).pathname, ...observed })
   }
   const author = await login(context.request)
@@ -484,6 +494,33 @@ test("original travel and staff themes: native install, publication, save/reopen
     expect(persisted.extras.defaults.showTheme).toMatchObject(ref)
     expect(persisted.extras.defaults.showComposition).toBeTruthy()
     proof.nativeSelectSaveReopen = true
+
+    save("native-installed-full-game-preview")
+    const installedPreview = await openInstalledGamePreviewControls({
+      page,
+      quizId: copy.quizId,
+    })
+    const installedFrame = installedPreview.frameLocator(
+      'iframe[src*="/render?"]',
+    )
+    await expect(installedFrame.locator(ui.stage)).toHaveAttribute(
+      profile.versionAttribute,
+      VERSION,
+    )
+    await expect(installedFrame.locator(ui.stage)).toHaveAttribute(
+      ui.sceneAttribute,
+      "opening",
+    )
+    await assertOriginalCover(page, expectedWords.title, installedFrame)
+    await capture(
+      page,
+      "installed-full-game-opening",
+      "opening",
+      installedFrame,
+    )
+    await installedPreview.getByTestId("game-viewer-close").click()
+    await expect(installedPreview).not.toBeVisible()
+    proof.nativeFullGamePreviewControls = true
 
     save("native-room-and-join")
     const room = await json<{ gameId: string; inviteCode: string }>(
