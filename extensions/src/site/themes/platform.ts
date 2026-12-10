@@ -15,7 +15,11 @@ export const sitePlatformStyle = `
 .tds-scope .list-toolbar .tds-field{min-width:10rem}
 .tds-scope .list-toolbar .tds-select{margin:0;height:100%;min-height:var(--tds-button-min-height);border-radius:var(--tds-button-radius);font-size:var(--tds-type-label);font-weight:var(--tds-weight-label)}
 .tds-scope .list-toolbar .button-row{align-items:stretch}
-.tds-scope .site-prepare-fields{display:grid;gap:var(--tds-space-4);max-width:36rem}
+.tds-scope .site-prepare-panel{max-inline-size:72rem;margin-inline:auto;container-type:inline-size;container-name:tds-prepare}
+.tds-scope .site-prepare-fields{display:grid;gap:var(--tds-space-5);min-width:0;width:100%}
+.tds-scope .site-prepare-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--tds-space-3)}
+.tds-scope .site-prepare-actions>.btn{margin:0;white-space:normal;text-align:center}
+@container tds-prepare (max-width:28rem){.tds-scope .site-prepare-actions{align-items:stretch;flex-direction:column}.tds-scope .site-prepare-actions>.btn{width:100%}}
 .tds-scope .site-prepare-fields .tds-select{margin:0}
 .tds-scope .site-prepare-fields>.btn{justify-self:start;margin:0}
 .tds-scope .site-contact-form{display:grid;gap:var(--tds-space-5);width:100%;max-width:38rem}

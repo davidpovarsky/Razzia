@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import { answerEntrancePresetSchema } from "../answer-entrances"
 import { familyMixupEditableElements } from "./family-mixup-editable-elements"
 import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
@@ -61,6 +62,7 @@ const variant = z.strictObject({
   mediaAssetId: id.optional(),
   overlayAssetId: id.optional(),
   animationId: id.optional(),
+  openingCover: openingCoverLayoutSchema.optional(),
 })
 const slot = z.strictObject({
   defaultVariantId: id,
@@ -415,6 +417,18 @@ export const showThemeDefinitionSchema = z
                 code: "custom",
                 message: "Renderer does not support this slot",
                 path: [group, key],
+              })
+            }
+
+            if (
+              choice.openingCover &&
+              (key !== "opening" || !choice.backgroundAssetId)
+            ) {
+              ctx.addIssue({
+                code: "custom",
+                message:
+                  "Opening cover requires the opening slot and an image background",
+                path: [group, key, "openingCover"],
               })
             }
 

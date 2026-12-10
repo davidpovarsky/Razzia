@@ -131,7 +131,7 @@ export function PreviewTimeline({
         value={inputIndex}
         aria-busy={controller.pending}
         aria-label={text("chapters")}
-        aria-valuetext={`${controller.pending ? `${text("loading")} ` : ""}${text("chapter", { number: inputIndex + 1, count: stops.length, title: inputChapter.title })}`}
+        aria-valuetext={`${controller.pending ? `${text("loading")} ` : ""}${text("chapter", { number: inputIndex + 1, count: stops.length, title: `\u2068${inputChapter.title}\u2069` })}`}
         disabled={!canSeekChapter(session, chapter)}
         onPointerDown={(event) => {
           event.stopPropagation()
@@ -155,30 +155,37 @@ export function PreviewTimeline({
         }}
       />
       <output>
-        {chapter.title} · {index + 1}/{stops.length}
+        {text("chapter", {
+          number: index + 1,
+          count: stops.length,
+          title: `\u2068${chapter.title}\u2069`,
+        })}
       </output>
       {session.seekMedia &&
         state.snapshot.media &&
         state.snapshot.media.seekable.length > 0 && (
-          <input
-            type="range"
-            aria-label={text("mediaSeek")}
-            min={0}
-            max={state.snapshot.media.durationSeconds}
-            step={0.1}
-            value={state.snapshot.media.timeSeconds}
-            onChange={(event) => {
-              const seconds = Number(event.target.value)
+          <label className="game-preview-media-position">
+            <span>{text("mediaSeek")}</span>
+            <input
+              type="range"
+              aria-label={text("mediaSeek")}
+              min={0}
+              max={state.snapshot.media.durationSeconds}
+              step={0.1}
+              value={state.snapshot.media.timeSeconds}
+              onChange={(event) => {
+                const seconds = Number(event.target.value)
 
-              if (isSeekableMediaTime(state.snapshot.media, seconds)) {
-                void run((s, signal) =>
-                  requireLibraryValue(s.seekMedia?.bind(s))(seconds, signal),
-                )
-              }
-            }}
-            onPointerDown={(event) => event.stopPropagation()}
-            onClick={(event) => event.stopPropagation()}
-          />
+                if (isSeekableMediaTime(state.snapshot.media, seconds)) {
+                  void run((s, signal) =>
+                    requireLibraryValue(s.seekMedia?.bind(s))(seconds, signal),
+                  )
+                }
+              }}
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </label>
         )}
     </div>
   )

@@ -208,7 +208,9 @@ export function GameViewer({
         >
           <header className="game-viewer-header">
             <div className="game-viewer-heading">
-              <h2>{title}</h2>
+              <h2>
+                <bdi>{title}</bdi>
+              </h2>
               {status && <div role="status">{status}</div>}
             </div>
             <PresentationControls
