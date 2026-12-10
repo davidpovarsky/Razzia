@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "state": "UNARMED_SOURCE_PROPOSAL",
+  "mode": "COMPUTE_ONLY_NO_RETAINED_ARTIFACT",
+  "repository": "davidpovarsky/Razzia",
+  "sourceSha": "4ddda73bf1e97e54a9e636f5d22daac9bffa93ff",
+  "sourceTreeOid": "ab1e9edfd40af30db6b985330e43e799f9a23d97",
+  "sourceAcceptanceReference": "/mnt/development/projects/agent-evidence/tadazz-quality-master-c639b0d4/asana/aggregate4dd-independent-composition-01/independent-review.json",
+  "sourceAcceptanceReceiptSha256": "a493ce75e8ffcb8673b75df2b7c1d2e0b0b1f34004f384a7c85c63bb742728e4",
+  "toolkitReviewReference": null,
+  "toolkitReviewReceiptSha256": null,
+  "activationReference": null,
+  "computeOnly": {
+    "runner": "ubuntu-24.04",
+    "repositoryVisibility": "public",
+    "actionsArtifacts": false,
+    "actionsCaches": false,
+    "customRunnerImages": false,
+    "cms": false,
+    "retainedReleaseArtifact": false,
+    "maxGeneratedBytes": 1610612736
+  }
+}

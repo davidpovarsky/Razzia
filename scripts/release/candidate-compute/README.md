@@ -1,0 +1,107 @@
+# Exact-source compute-only proposal
+
+This new lane is **unarmed**. It does not publish or retain a release artifact.
+The predecessor artifact toolkit at `059b7219a009eed2a3ec1f8d9aafe198ce2435a1`
+remains unchanged, including its unresolved artifact-storage admission.
+
+The checked-in input currently names aggregate
+`4ddda73bf1e97e54a9e636f5d22daac9bffa93ff`, tree
+`ab1e9edfd40af30db6b985330e43e799f9a23d97`, with its actual independent
+source-only review receipt `a493ce75e8ffcb8673b75df2b7c1d2e0b0b1f34004f384a7c85c63bb742728e4`.
+The source input is explicit. A later composed candidate requires its own full
+SHA, tree and independent source receipt; neither a branch name nor this older
+receipt can substitute for that exact new source.
+
+## What one admitted run does
+
+The new workflow accepts only a push to
+`review/tadazz-candidate-compute-20261210-8f36`. It uses `contents: read`, the
+standard `ubuntu-24.04` runner, a public-repository condition and a 25-minute job
+ceiling. The contract also verifies the actual public push payload, toolkit
+commit, workflow path, GitHub-hosted Linux x64 environment and Ubuntu24.04.
+It does not accept a private repository or self-hosted runner.
+
+It checks out the reviewed toolkit and the separately accepted exact product
+source into different directories. Existing pinned checkout/pnpm/setup-node
+actions remain in use. Pnpm caching and setup-node automatic caching are
+explicitly disabled; there is no cache, artifact-upload or custom-image action.
+The original frozen-lock install uses `--ignore-scripts`; the original single
+Chromium installation is followed by physical browser-byte attestation.
+
+The original six stages are unchanged:
+
+| Stage | Command and source |
+| --- | --- |
+| Focus lifecycle | Original `focus-lifecycle/run.mjs`, exact source SHA, six original checks |
+| Native renderer | `node extensions/qa/build-application-preview.mjs` |
+| Native verification | Same builder with `--verify-manifest` |
+| Canonical web | `node extensions/deployment/build-production-site.mjs --out-dir <owned output>/overlay/web` |
+| Canonical MCP | `node extensions/src/mcp-app/widget/build-full-show.mjs` |
+| Native host | `node extensions/deployment/build-native-host.mjs`, with the original output-directory environment |
+
+The eight builder/fixture source hashes,117 dependency package identities,
+Node24.22.0 x64 ABI137 binary hash, pnpm11 constraint, lock hash and Chromium1248
+identity are preserved. The original producer receipts and complete physical
+runtime inventory verification remain, including native/web/MCP/host pairing.
+There is no CMS, sealer import, encryption or upload operation in this lane.
+
+## Resource and physical completion contract
+
+The build requires fresh available disk of **10,200,547,328 bytes**: the original
+8GiB reserve plus1.5GiB generated-output budget. It retains the original2GiB
+memory cap, zero swap, CPU100%, Node1400MiB heap, GOMAXPROCS1,120-second maximum
+per stage,180-second inner budget,210-second unit,10-second stop grace and
+235-second controller watchdog. Fresh available memory must be at least3GiB.
+No GCP runtime slot is consumed by a separately authorized hosted attempt.
+
+The original ordinary-user/private-network systemd worker, exact cgroup path,
+PID birth-time tracking, observed resource checks, two physical closure probes,
+OOM rejection, intervention rejection and source/dependency checks remain.
+An actual timeout or capacity failure stays a failure; there is no automatic
+retry, lower reserve or weaker deadline.
+
+## Path mapping
+
+| Existing GCP role | Disposable hosted-runner location |
+| --- | --- |
+| Exact source workspace | `$GITHUB_WORKSPACE/candidate-source` |
+| External immutable build controller | `$GITHUB_WORKSPACE/scripts/release/candidate-compute/` at exact toolkit SHA |
+| Original dependency cache identities | Isolated frozen install under candidate `node_modules/.pnpm`, compared to the same117 package hashes |
+| Original Node binary | setup-node's resolved exact24.22.0 binary, compared to the same SHA256 |
+| Original Chromium cache | `$RUNNER_TEMP/tadazz-browsers-gh-<run>-<attempt>` with complete byte inventory |
+| Build metadata and overlays | Candidate-local `work/candidate-compute/gh-<run>-<attempt>` |
+| Source/toolchain admission receipt | `$RUNNER_TEMP/tadazz-compute-gh-<run>-<attempt>` |
+
+These output directories are temporary runner-local build data. They are not
+Actions artifacts or caches and are not a new persistent storage route.
+
+## Evidence and limits
+
+After the build, `report` verifies the original worker receipt hash against
+physical closure, all six actual stage results and complete producer output
+bindings. A fixed allowlist of metadata and original compiler/fixture logs is
+emitted as JSON to ordinary Actions logs, with hashes and an aggregate16MiB log
+ceiling. Workflow-command parsing is suspended during these records. No built
+JS/HTML/media content, checkout, dependency cache, home, DB or credential input
+is selected. If complete bounded evidence cannot be reported, the lane fails;
+it never falls back to an upload.
+
+Only `PASS_COMPUTE_ONLY` is eligible as the final success label. The summary
+states `runtimeArtifactRetained=false` and `releaseReady=false`. Runner-local
+compiled outputs are not a usable retained release artifact. Independent
+product acceptance, source composition of later fixes, full reusable artifact
+custody, final release ownership and production gates remain separate.
+
+## Activation remains a separate reviewed action
+
+Before any push, root must inspect the final exact branch-trigger delta,
+independently accept this toolkit, bind any final candidate's exact source
+review and record an explicit activation reference. Only that reviewed
+admission may change state to `ACCEPTED_SOURCE_AND_COMPUTE_TOOLKIT`. The three
+review/activation fields are deliberately null now, so this checkout cannot
+execute. No workflow, branch, artifact or cache has been published by preparing
+this code.
+
+Local tests exercise only the unarmed/public/compute admission boundaries with
+temporary synthetic JSON and mocked identity reads. They do not execute a
+build, browser, provider, CMS operation or workflow.

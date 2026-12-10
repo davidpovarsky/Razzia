@@ -1,0 +1,117 @@
+name: Tadazz exact candidate compute only
+
+# Source-only and unarmed. Root must review the exact source/toolkit/branch
+# activation before any push. No artifact, cache, image upload or CMS step.
+on:
+  push:
+    branches:
+      - review/tadazz-candidate-compute-20261210-8f36
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tadazz-candidate-compute-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate-compute:
+    name: Six original stages / compute evidence only
+    if: github.repository == 'davidpovarsky/Razzia' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TADAZZ_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+    steps:
+      - name: Checkout the exact reviewed build toolkit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/tadazz-candidate-compute.yml
+            /scripts/release/candidate-compute/
+
+      - name: Validate exact source and public compute-only admission
+        id: admission
+        run: python3 scripts/release/candidate-compute/ci_contract.py prepare
+
+      - name: Checkout the separately accepted full candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: davidpovarsky/Razzia
+          ref: ${{ steps.admission.outputs.source_sha }}
+          path: candidate-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Use the existing pnpm 11 setup route
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        with:
+          version: 11
+          run_install: false
+          cache: false
+
+      - name: Use the original exact build Node version
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.22.0"
+          package-manager-cache: false
+          # No cache input or cache action; this lane retains no Actions artifacts.
+
+      - name: Install only the reviewed frozen dependencies
+        working-directory: candidate-source
+        timeout-minutes: 5
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Install the original single Chromium fixture engine
+        working-directory: candidate-source
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ steps.admission.outputs.browsers }}
+        run: pnpm --dir extensions exec playwright install --with-deps chromium
+
+      - name: Bind exact compiler and browser bytes
+        id: toolchain
+        env:
+          TADAZZ_STATE: ${{ steps.admission.outputs.state }}
+          TADAZZ_BROWSERS: ${{ steps.admission.outputs.browsers }}
+        run: |
+          TADAZZ_NODE_PATH="$(command -v node)"
+          python3 scripts/release/candidate-compute/ci_contract.py attest \
+            --repo "$GITHUB_WORKSPACE/candidate-source" \
+            --state "$TADAZZ_STATE" --node "$TADAZZ_NODE_PATH" \
+            --browsers "$TADAZZ_BROWSERS"
+
+      - name: Run six original stages under unchanged bounded admission
+        id: build
+        timeout-minutes: 6
+        env:
+          TADAZZ_SOURCE: ${{ steps.admission.outputs.source_sha }}
+          TADAZZ_LABEL: ${{ steps.admission.outputs.label }}
+          TADAZZ_BROWSERS: ${{ steps.admission.outputs.browsers }}
+          TADAZZ_NODE: ${{ steps.toolchain.outputs.node }}
+          TADAZZ_TOOLCHAIN: ${{ steps.toolchain.outputs.toolchain }}
+          TADAZZ_TOOLCHAIN_SHA: ${{ steps.toolchain.outputs.toolchain_sha256 }}
+          TADAZZ_SOURCE_REFERENCE: ${{ steps.admission.outputs.source_reference }}
+          TADAZZ_SLOT_REFERENCE: ${{ steps.admission.outputs.slot_reference }}
+        run: |
+          python3 scripts/release/candidate-compute/build-candidate.py "$TADAZZ_SOURCE" \
+            --label "$TADAZZ_LABEL" --repo "$GITHUB_WORKSPACE/candidate-source" \
+            --node "$TADAZZ_NODE" --browsers "$TADAZZ_BROWSERS" \
+            --toolchain "$TADAZZ_TOOLCHAIN" --toolchain-sha256 "$TADAZZ_TOOLCHAIN_SHA" \
+            --execute --source-reference "$TADAZZ_SOURCE_REFERENCE" \
+            --slot-reference "$TADAZZ_SLOT_REFERENCE"
+
+      - name: Report original producer receipts and physical closure in ordinary logs
+        if: always() && steps.toolchain.outcome == 'success' && steps.build.outcome != 'skipped'
+        timeout-minutes: 2
+        env:
+          TADAZZ_LABEL: ${{ steps.admission.outputs.label }}
+          TADAZZ_STATE: ${{ steps.admission.outputs.state }}
+        run: |
+          python3 scripts/release/candidate-compute/ci_contract.py report \
+            --repo "$GITHUB_WORKSPACE/candidate-source" \
+            --state "$TADAZZ_STATE" --label "$TADAZZ_LABEL"

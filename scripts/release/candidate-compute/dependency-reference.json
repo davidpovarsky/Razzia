@@ -1,0 +1,593 @@
+[
+  {
+    "path": "node_modules/@vitest/coverage-v8",
+    "firstParty": false,
+    "packageSha256": "bfc6f986a1b53d6e1d116dc587423d8ecaf85a0b963123fcec6b9f9ec2eca544"
+  },
+  {
+    "path": "node_modules/vitest",
+    "firstParty": false,
+    "packageSha256": "df72ec137c86d8454d129967ed88c640012fa8db7950d58f79cee8a94df437f1"
+  },
+  {
+    "path": "node_modules/@stylistic/eslint-plugin",
+    "firstParty": false,
+    "packageSha256": "58612c607540c32de1e3bdfe99e9baab59755a1bff89146335d8065c5ea6884b"
+  },
+  {
+    "path": "node_modules/typescript",
+    "firstParty": false,
+    "packageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+  },
+  {
+    "path": "node_modules/dotenv-cli",
+    "firstParty": false,
+    "packageSha256": "427d444953cb8307247729294ac8b0046ce77c776408d70bf4768c72f2b53bc6"
+  },
+  {
+    "path": "node_modules/prettier",
+    "firstParty": false,
+    "packageSha256": "8cb38508278b3e618eb0fc3df5425c48db1f66202b58cfd430f84bb9dc6a9903"
+  },
+  {
+    "path": "node_modules/oxlint-tsgolint",
+    "firstParty": false,
+    "packageSha256": "e179b536403c4b6aac24da9530aa78caf90b8b883cd0bc78e3d6256a782b306d"
+  },
+  {
+    "path": "node_modules/prettier-plugin-tailwindcss",
+    "firstParty": false,
+    "packageSha256": "de487be9e9491d9c8b4e40e470c0c5d3a545eb362b56139275ac1b906e5cf811"
+  },
+  {
+    "path": "node_modules/oxlint",
+    "firstParty": false,
+    "packageSha256": "731b6491d8c1d6b85b1df289e779f2b1c8cb4453a72850553760279182754da2"
+  },
+  {
+    "path": "extensions/node_modules/lucide-react",
+    "firstParty": false,
+    "packageSha256": "6c5f1e997272f696ef64e213ad3362a4e8bdfb38821d6fe7b2dfa78a1aefb48d"
+  },
+  {
+    "path": "extensions/node_modules/@babel/parser",
+    "firstParty": false,
+    "packageSha256": "fa70cca00587bdb335e8249fa40e9356ed7b7c9a4fc92b1e74245ab1b852cda1"
+  },
+  {
+    "path": "extensions/node_modules/react",
+    "firstParty": false,
+    "packageSha256": "6e003e4e9ed25afa7fdd55613f8aa877cefa9b359d9c13f81ee704030248e24e"
+  },
+  {
+    "path": "extensions/node_modules/@tanstack/react-router",
+    "firstParty": false,
+    "packageSha256": "b956a7c8c88e1e7bcb7247fb33163b878eac7d7c25d125a96a31714519c22800"
+  },
+  {
+    "path": "extensions/node_modules/@tanstack/react-query",
+    "firstParty": false,
+    "packageSha256": "8e747c939b5ba98420d21118a689d52c17bee3407be126608c3591e82841c19c"
+  },
+  {
+    "path": "extensions/node_modules/uuid",
+    "firstParty": false,
+    "packageSha256": "da6bb61e393eb364b83daab9e897e88acbf4c32e7d1d2af20597cbeff866b429"
+  },
+  {
+    "path": "extensions/node_modules/react-dom",
+    "firstParty": false,
+    "packageSha256": "136d4af63de473392ea79d6a21932b0ed9eb37fe518ce70f4621250f3d79e9bb"
+  },
+  {
+    "path": "extensions/node_modules/vitest",
+    "firstParty": false,
+    "packageSha256": "df72ec137c86d8454d129967ed88c640012fa8db7950d58f79cee8a94df437f1"
+  },
+  {
+    "path": "extensions/node_modules/@razzia/common",
+    "firstParty": true,
+    "packageSha256": "8573c6e7985cad2d3ff9292588be16fcafa474ee144fd1fa27280b122cd45c53",
+    "workspaceTarget": "packages/common"
+  },
+  {
+    "path": "extensions/node_modules/radix-ui",
+    "firstParty": false,
+    "packageSha256": "3d57ced22eace53290e0fc7bda9c0beb131819e15fdd8f0b9e983075cb4976b5"
+  },
+  {
+    "path": "extensions/node_modules/i18next",
+    "firstParty": false,
+    "packageSha256": "ae3cb0d0bdb0e4136f392bcb26b96dee777e0c1183ed7f2600fb590d59d66f18"
+  },
+  {
+    "path": "extensions/node_modules/zod",
+    "firstParty": false,
+    "packageSha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a"
+  },
+  {
+    "path": "extensions/node_modules/typescript",
+    "firstParty": false,
+    "packageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+  },
+  {
+    "path": "extensions/node_modules/@lottiefiles/dotlottie-react",
+    "firstParty": false,
+    "packageSha256": "24fb83ebe06010edae4026381979c444f6b9344f92440fa8a0a1d2e79bc5ee05"
+  },
+  {
+    "path": "extensions/node_modules/motion",
+    "firstParty": false,
+    "packageSha256": "7d40de4928cb13fd2b4c1384c17066bd48c1a3ba9a4669b78f7791a6e8c6feb0"
+  },
+  {
+    "path": "extensions/node_modules/@fontsource-variable/rubik",
+    "firstParty": false,
+    "packageSha256": "10a0e96b78e2aa2810b638f056a2456fcc9eca48ec90bfd505382b98bfc6b0a9"
+  },
+  {
+    "path": "extensions/node_modules/@playwright/test",
+    "firstParty": false,
+    "packageSha256": "fdf7f73664765c38b043241c72e3b0ce6db74fc80fe90f5b17c3768bc39fb1e3"
+  },
+  {
+    "path": "extensions/node_modules/socket.io-client",
+    "firstParty": false,
+    "packageSha256": "8df41267a412d30761aea8850bb56e3d8b33aa7e0e4b1698565b080721c20ece"
+  },
+  {
+    "path": "extensions/node_modules/react-i18next",
+    "firstParty": false,
+    "packageSha256": "3dcf3ea277da256212cebdf94d56825145e0cf28d11b8ba7b6383dae36ac0e9c"
+  },
+  {
+    "path": "extensions/node_modules/@types/react",
+    "firstParty": false,
+    "packageSha256": "505c0df4cd73d6a02c946bd9b81451584bd9c83ea72d75cff9b826efceaa19c2"
+  },
+  {
+    "path": "extensions/node_modules/@types/react-dom",
+    "firstParty": false,
+    "packageSha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+  },
+  {
+    "path": "extensions/node_modules/@types/node",
+    "firstParty": false,
+    "packageSha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+  },
+  {
+    "path": "extensions/node_modules/esbuild",
+    "firstParty": false,
+    "packageSha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+  },
+  {
+    "path": "extensions/node_modules/tailwindcss",
+    "firstParty": false,
+    "packageSha256": "3dc86b46c511947ca00838aa3f1776243abe923ac347c092e60a0cbc7ae68559"
+  },
+  {
+    "path": "extensions/node_modules/qrcode.react",
+    "firstParty": false,
+    "packageSha256": "b0248f9c9160668e749361e90ffb2138bf8ed6c260d5790e4275799797a39069"
+  },
+  {
+    "path": "extensions/node_modules/modern-screenshot",
+    "firstParty": false,
+    "packageSha256": "2ea4c60ad3906eebfe52c3f6efb632765f9c94118406d9f6bfc4c1a89f05b6c8"
+  },
+  {
+    "path": "extensions/node_modules/hono",
+    "firstParty": false,
+    "packageSha256": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9"
+  },
+  {
+    "path": "extensions/node_modules/vite",
+    "firstParty": false,
+    "packageSha256": "260a0a7a96a35e1b657480014c0f3b592b70061e42099edefc8fe97972f05fd4"
+  },
+  {
+    "path": "extensions/node_modules/@hono/zod-validator",
+    "firstParty": false,
+    "packageSha256": "860c35f665aa096362a8042b1f918a30d6ac1b8db3cc0e9bf92660f2f1d140fb"
+  },
+  {
+    "path": "extensions/node_modules/@hono/node-server",
+    "firstParty": false,
+    "packageSha256": "a4ba06f0f93910b1358d6454e4635422fdc8a078bf33860ac35abae88adb4428"
+  },
+  {
+    "path": "extensions/node_modules/@vitejs/plugin-react",
+    "firstParty": false,
+    "packageSha256": "b40248af3bd75adf396d903d042c09ca4f585dcdd9460d51eeeeb83c01a48643"
+  },
+  {
+    "path": "extensions/node_modules/tsx",
+    "firstParty": false,
+    "packageSha256": "ab5f14c4251638844ade3905d3cfc52fc1c833644694d655a05f6d0ca746b83c"
+  },
+  {
+    "path": "extensions/node_modules/http-status-codes",
+    "firstParty": false,
+    "packageSha256": "98d6da60c21baffd8d71779edfdf67424e92332edead59b84191dbd8977895ea"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/uuid",
+    "firstParty": false,
+    "packageSha256": "da6bb61e393eb364b83daab9e897e88acbf4c32e7d1d2af20597cbeff866b429"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/zod",
+    "firstParty": false,
+    "packageSha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/typescript",
+    "firstParty": false,
+    "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/@types/node",
+    "firstParty": false,
+    "packageSha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/@modelcontextprotocol/client",
+    "firstParty": false,
+    "packageSha256": "a93ec75fda93a16032c092b30a36d16c7ade5eab6306ef429dce3e80ae53af45"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/@modelcontextprotocol/core",
+    "firstParty": false,
+    "packageSha256": "b98e66c50eae2a8bf234d929cd6114e091fd5027be201a4ad9057628efa449a9"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/@modelcontextprotocol/ext-apps",
+    "firstParty": false,
+    "packageSha256": "9e07f52b3b55e80f3c87a41cc7ef3454ccff9e4063ba37ca1ae96aed76c02599"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/@modelcontextprotocol/server",
+    "firstParty": false,
+    "packageSha256": "c82767fbf0247c56e39a2b757245d56109a538a12ea0b6162fd65a1d3c0a3c52"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/hono",
+    "firstParty": false,
+    "packageSha256": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/tsx",
+    "firstParty": false,
+    "packageSha256": "6e764b21991c21595441f82387c1451ccd10a3e7a3f0973cc5e3649a12dea7d2"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/http-status-codes",
+    "firstParty": false,
+    "packageSha256": "98d6da60c21baffd8d71779edfdf67424e92332edead59b84191dbd8977895ea"
+  },
+  {
+    "path": "extensions/src/mcp-app/node_modules/socket.io",
+    "firstParty": false,
+    "packageSha256": "6ecffdc4e5b6e9b3495c5262c11d5c1188e15d542dc0b657896218a2a7ae67d6"
+  },
+  {
+    "path": "packages/web/node_modules/lucide-react",
+    "firstParty": false,
+    "packageSha256": "6c5f1e997272f696ef64e213ad3362a4e8bdfb38821d6fe7b2dfa78a1aefb48d"
+  },
+  {
+    "path": "packages/web/node_modules/react",
+    "firstParty": false,
+    "packageSha256": "6e003e4e9ed25afa7fdd55613f8aa877cefa9b359d9c13f81ee704030248e24e"
+  },
+  {
+    "path": "packages/web/node_modules/@tanstack/react-router",
+    "firstParty": false,
+    "packageSha256": "b956a7c8c88e1e7bcb7247fb33163b878eac7d7c25d125a96a31714519c22800"
+  },
+  {
+    "path": "packages/web/node_modules/@tanstack/react-query",
+    "firstParty": false,
+    "packageSha256": "8e747c939b5ba98420d21118a689d52c17bee3407be126608c3591e82841c19c"
+  },
+  {
+    "path": "packages/web/node_modules/@tanstack/router-plugin",
+    "firstParty": false,
+    "packageSha256": "5860cf8190e408fc75b63dbc576e7edb6b5da80e36badccbc57f430fd105355f"
+  },
+  {
+    "path": "packages/web/node_modules/react-hook-form",
+    "firstParty": false,
+    "packageSha256": "2e820a6e2d2ca01f5e34e4063f87f97ca814645fdf3f928d1c83ffb3631a56db"
+  },
+  {
+    "path": "packages/web/node_modules/uuid",
+    "firstParty": false,
+    "packageSha256": "da6bb61e393eb364b83daab9e897e88acbf4c32e7d1d2af20597cbeff866b429"
+  },
+  {
+    "path": "packages/web/node_modules/react-dom",
+    "firstParty": false,
+    "packageSha256": "136d4af63de473392ea79d6a21932b0ed9eb37fe518ce70f4621250f3d79e9bb"
+  },
+  {
+    "path": "packages/web/node_modules/@razzia/socket",
+    "firstParty": true,
+    "packageSha256": "adfc10bc038bc2dbb919f21576034d83e7d94559041f609e83b8b453d521aa0f",
+    "workspaceTarget": "packages/socket"
+  },
+  {
+    "path": "packages/web/node_modules/@razzia/extensions",
+    "firstParty": true,
+    "packageSha256": "82826958b3f1a2c8c848a844cae793ba5f733cfc4e0aa7a92686bbe74c0e5a66",
+    "workspaceTarget": "extensions"
+  },
+  {
+    "path": "packages/web/node_modules/@razzia/common",
+    "firstParty": true,
+    "packageSha256": "8573c6e7985cad2d3ff9292588be16fcafa474ee144fd1fa27280b122cd45c53",
+    "workspaceTarget": "packages/common"
+  },
+  {
+    "path": "packages/web/node_modules/radix-ui",
+    "firstParty": false,
+    "packageSha256": "3d57ced22eace53290e0fc7bda9c0beb131819e15fdd8f0b9e983075cb4976b5"
+  },
+  {
+    "path": "packages/web/node_modules/i18next",
+    "firstParty": false,
+    "packageSha256": "ae3cb0d0bdb0e4136f392bcb26b96dee777e0c1183ed7f2600fb590d59d66f18"
+  },
+  {
+    "path": "packages/web/node_modules/zod",
+    "firstParty": false,
+    "packageSha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a"
+  },
+  {
+    "path": "packages/web/node_modules/typescript",
+    "firstParty": false,
+    "packageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+  },
+  {
+    "path": "packages/web/node_modules/zustand",
+    "firstParty": false,
+    "packageSha256": "b53b4d5e7f6baeb1e832792390354f8af54edaefbd6fe23b490a4d2d2e37dff1"
+  },
+  {
+    "path": "packages/web/node_modules/tailwind-merge",
+    "firstParty": false,
+    "packageSha256": "048ace99e7a0c877d540e21fd3991795bfca07efe409aacd54465dfc51845939"
+  },
+  {
+    "path": "packages/web/node_modules/motion",
+    "firstParty": false,
+    "packageSha256": "7d40de4928cb13fd2b4c1384c17066bd48c1a3ba9a4669b78f7791a6e8c6feb0"
+  },
+  {
+    "path": "packages/web/node_modules/@fontsource-variable/rubik",
+    "firstParty": false,
+    "packageSha256": "10a0e96b78e2aa2810b638f056a2456fcc9eca48ec90bfd505382b98bfc6b0a9"
+  },
+  {
+    "path": "packages/web/node_modules/socket.io-client",
+    "firstParty": false,
+    "packageSha256": "8df41267a412d30761aea8850bb56e3d8b33aa7e0e4b1698565b080721c20ece"
+  },
+  {
+    "path": "packages/web/node_modules/react-i18next",
+    "firstParty": false,
+    "packageSha256": "3dcf3ea277da256212cebdf94d56825145e0cf28d11b8ba7b6383dae36ac0e9c"
+  },
+  {
+    "path": "packages/web/node_modules/@types/react",
+    "firstParty": false,
+    "packageSha256": "505c0df4cd73d6a02c946bd9b81451584bd9c83ea72d75cff9b826efceaa19c2"
+  },
+  {
+    "path": "packages/web/node_modules/@types/react-dom",
+    "firstParty": false,
+    "packageSha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+  },
+  {
+    "path": "packages/web/node_modules/@types/node",
+    "firstParty": false,
+    "packageSha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+  },
+  {
+    "path": "packages/web/node_modules/react-confetti",
+    "firstParty": false,
+    "packageSha256": "588128ac72f8a74c6df1c3bfc1f66f800c94409ffad2d82b8f77575dfb411070"
+  },
+  {
+    "path": "packages/web/node_modules/tailwindcss-animated",
+    "firstParty": false,
+    "packageSha256": "08ae932010bca2761a6be141b632bcac467950cf9d0730b9fea5884ec0e713b8"
+  },
+  {
+    "path": "packages/web/node_modules/@dnd-kit/core",
+    "firstParty": false,
+    "packageSha256": "4da9a60c80aa9c0564d1f31ba1502058f2b84240842269c6d54801c8d3175d77"
+  },
+  {
+    "path": "packages/web/node_modules/@dnd-kit/modifiers",
+    "firstParty": false,
+    "packageSha256": "03e24881bbf1ed6ea59ef748d1e6d70bd1b2841c2dd4119a265a6e7e241b6b0c"
+  },
+  {
+    "path": "packages/web/node_modules/@dnd-kit/utilities",
+    "firstParty": false,
+    "packageSha256": "c1f7cb1b258509c1fdccf9b23d072f0b81fc56498be0a6334189342b5cb8a477"
+  },
+  {
+    "path": "packages/web/node_modules/@dnd-kit/sortable",
+    "firstParty": false,
+    "packageSha256": "c3b9c43549eb627d12edae5d2e1ae38e334fee774ddfe20acf1008b915f0d565"
+  },
+  {
+    "path": "packages/web/node_modules/tailwindcss",
+    "firstParty": false,
+    "packageSha256": "3dc86b46c511947ca00838aa3f1776243abe923ac347c092e60a0cbc7ae68559"
+  },
+  {
+    "path": "packages/web/node_modules/@hookform/resolvers",
+    "firstParty": false,
+    "packageSha256": "a5cdf8132ff7ad86c33c65d698405d44bead4250bc8e1d3e8fef7afdc016e47d"
+  },
+  {
+    "path": "packages/web/node_modules/use-sound",
+    "firstParty": false,
+    "packageSha256": "b1d030fa0beb80b19e50c07bf1c20d0260ffdde30825bd3fef7cb4bd88e7f39d"
+  },
+  {
+    "path": "packages/web/node_modules/qrcode.react",
+    "firstParty": false,
+    "packageSha256": "b0248f9c9160668e749361e90ffb2138bf8ed6c260d5790e4275799797a39069"
+  },
+  {
+    "path": "packages/web/node_modules/@tailwindcss/vite",
+    "firstParty": false,
+    "packageSha256": "cba2bb8613106ca608bbd757998b2cf56a464584e3848310338fe3fe3b4761aa"
+  },
+  {
+    "path": "packages/web/node_modules/hono",
+    "firstParty": false,
+    "packageSha256": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9"
+  },
+  {
+    "path": "packages/web/node_modules/vite",
+    "firstParty": false,
+    "packageSha256": "260a0a7a96a35e1b657480014c0f3b592b70061e42099edefc8fe97972f05fd4"
+  },
+  {
+    "path": "packages/web/node_modules/i18next-browser-languagedetector",
+    "firstParty": false,
+    "packageSha256": "4eb8529733c434db53fd2dd6fd468d1adfc1cddd664bfeb5795f9144838421e1"
+  },
+  {
+    "path": "packages/web/node_modules/react-hot-toast",
+    "firstParty": false,
+    "packageSha256": "177ac102d8dd4fc63bcd68d995d0ed9c071fa472bd708bb437957e0e5f70dca9"
+  },
+  {
+    "path": "packages/web/node_modules/@vitejs/plugin-react",
+    "firstParty": false,
+    "packageSha256": "b40248af3bd75adf396d903d042c09ca4f585dcdd9460d51eeeeb83c01a48643"
+  },
+  {
+    "path": "packages/web/node_modules/clsx",
+    "firstParty": false,
+    "packageSha256": "a5e616b9883177fb47c1fca22b6a4ab42be1c3ed6ffae8595a5c7d88630eeec2"
+  },
+  {
+    "path": "packages/web/node_modules/http-status-codes",
+    "firstParty": false,
+    "packageSha256": "98d6da60c21baffd8d71779edfdf67424e92332edead59b84191dbd8977895ea"
+  },
+  {
+    "path": "packages/socket/node_modules/uuid",
+    "firstParty": false,
+    "packageSha256": "da6bb61e393eb364b83daab9e897e88acbf4c32e7d1d2af20597cbeff866b429"
+  },
+  {
+    "path": "packages/socket/node_modules/@razzia/extensions",
+    "firstParty": true,
+    "packageSha256": "82826958b3f1a2c8c848a844cae793ba5f733cfc4e0aa7a92686bbe74c0e5a66",
+    "workspaceTarget": "extensions"
+  },
+  {
+    "path": "packages/socket/node_modules/@razzia/common",
+    "firstParty": true,
+    "packageSha256": "8573c6e7985cad2d3ff9292588be16fcafa474ee144fd1fa27280b122cd45c53",
+    "workspaceTarget": "packages/common"
+  },
+  {
+    "path": "packages/socket/node_modules/zod",
+    "firstParty": false,
+    "packageSha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a"
+  },
+  {
+    "path": "packages/socket/node_modules/file-type",
+    "firstParty": false,
+    "packageSha256": "47f9a6ec9b3af8c43012dd2c9335e0fd4f21e58d7a591c7f125eb6b350088347"
+  },
+  {
+    "path": "packages/socket/node_modules/typescript",
+    "firstParty": false,
+    "packageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+  },
+  {
+    "path": "packages/socket/node_modules/socket.io-client",
+    "firstParty": false,
+    "packageSha256": "8df41267a412d30761aea8850bb56e3d8b33aa7e0e4b1698565b080721c20ece"
+  },
+  {
+    "path": "packages/socket/node_modules/@types/node",
+    "firstParty": false,
+    "packageSha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+  },
+  {
+    "path": "packages/socket/node_modules/hono",
+    "firstParty": false,
+    "packageSha256": "169a02072e32d85aacb089ad14b62b027d975479d811f741771fbd0f559fb5c9"
+  },
+  {
+    "path": "packages/socket/node_modules/nanoid",
+    "firstParty": false,
+    "packageSha256": "db4529bba6a049e176f5a43b131f903047b72c9b609f4cc12f9230c83e379682"
+  },
+  {
+    "path": "packages/socket/node_modules/@hono/zod-validator",
+    "firstParty": false,
+    "packageSha256": "860c35f665aa096362a8042b1f918a30d6ac1b8db3cc0e9bf92660f2f1d140fb"
+  },
+  {
+    "path": "packages/socket/node_modules/@hono/node-server",
+    "firstParty": false,
+    "packageSha256": "a4ba06f0f93910b1358d6454e4635422fdc8a078bf33860ac35abae88adb4428"
+  },
+  {
+    "path": "packages/socket/node_modules/rolldown",
+    "firstParty": false,
+    "packageSha256": "2b7a7eb200cef2191475439e441690ac69aaf85e6677c699e7916efa2af7e8a7"
+  },
+  {
+    "path": "packages/socket/node_modules/dayjs",
+    "firstParty": false,
+    "packageSha256": "680d74784223a074188617adc534fa5460171176d9904501241bbea087c3963b"
+  },
+  {
+    "path": "packages/socket/node_modules/tsx",
+    "firstParty": false,
+    "packageSha256": "ab5f14c4251638844ade3905d3cfc52fc1c833644694d655a05f6d0ca746b83c"
+  },
+  {
+    "path": "packages/socket/node_modules/http-status-codes",
+    "firstParty": false,
+    "packageSha256": "98d6da60c21baffd8d71779edfdf67424e92332edead59b84191dbd8977895ea"
+  },
+  {
+    "path": "packages/socket/node_modules/socket.io",
+    "firstParty": false,
+    "packageSha256": "6ecffdc4e5b6e9b3495c5262c11d5c1188e15d542dc0b657896218a2a7ae67d6"
+  },
+  {
+    "path": "packages/common/node_modules/zod",
+    "firstParty": false,
+    "packageSha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a"
+  },
+  {
+    "path": "packages/common/node_modules/typescript",
+    "firstParty": false,
+    "packageSha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+  },
+  {
+    "path": "packages/common/node_modules/@types/node",
+    "firstParty": false,
+    "packageSha256": "e9bf302124358d90ec233c509c4f9fb2223129b988da8147b5c1bf835f652e86"
+  },
+  {
+    "path": "packages/common/node_modules/socket.io",
+    "firstParty": false,
+    "packageSha256": "6ecffdc4e5b6e9b3495c5262c11d5c1188e15d542dc0b657896218a2a7ae67d6"
+  }
+]
