@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "./checkout-identity"
 import { createHash } from "node:crypto"
 import { isEventLicence, type BillingCurrency } from "../../core/billing"
 import type { BillingConfig } from "./config"
@@ -136,7 +137,8 @@ export class BillingCheckout {
     // Persist before the network call. An uncertain response is never retried as a new charge.
     this.db.transaction(() => {
       if (
-        this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
+        checkoutRequestProvider(this.db, tenantId, request.requestId) !==
+        undefined
       ) {
         throw new BillingError("checkoutPending")
       }
