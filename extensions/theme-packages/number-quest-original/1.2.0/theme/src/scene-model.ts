@@ -94,3 +94,30 @@ export function formatPercent(locale: string, percentage: number) {
     return `${Math.round(percentage)}%`
   }
 }
+
+/** Public vote counts select audience favourites after the host finishes revealing.
+ * This presentation badge never asserts correctness or invents respondents. */
+export function audienceFavoriteIds(snapshot: Snapshot): string[] {
+  if (
+    snapshot.phase !== "results" ||
+    snapshot.revealStage !== "correct" ||
+    snapshot.answers.length === 0 ||
+    snapshot.answers.some(
+      (answer) =>
+        answer.correct !== undefined ||
+        answer.votes === undefined ||
+        !Number.isSafeInteger(answer.votes) ||
+        answer.votes < 0,
+    )
+  ) {
+    return []
+  }
+  const mostVotes = Math.max(
+    ...snapshot.answers.map((answer) => answer.votes ?? 0),
+  )
+  return mostVotes > 0
+    ? snapshot.answers
+        .filter((answer) => answer.votes === mostVotes)
+        .map((answer) => answer.id)
+    : []
+}

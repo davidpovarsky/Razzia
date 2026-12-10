@@ -31,6 +31,7 @@ import {
 import { numberQuestCopy } from "./messages"
 import {
   authoredRound,
+  audienceFavoriteIds,
   confirmedWinners,
   displayRoster,
   formatNumber,
@@ -141,12 +142,20 @@ function Opening({ sdk }: SceneProps) {
       </ThemeMotion>
       <div className={authoredCopy ? "nq-opening-authored-copy" : undefined}>
         <QuestionTitle
-          className={defaultTitle ? "nq-opening-accessible-title" : "nq-opening-authored-title"}
+          className={
+            defaultTitle
+              ? "nq-opening-accessible-title"
+              : "nq-opening-authored-title"
+          }
         >
           {title}
         </QuestionTitle>
         {subtitle ? (
-          <p className="nq-opening-authored-subtitle" data-studio-element="subtitle" dir="auto">
+          <p
+            className="nq-opening-authored-subtitle"
+            data-studio-element="subtitle"
+            dir="auto"
+          >
             {subtitle}
           </p>
         ) : null}
@@ -296,6 +305,7 @@ function QuestionScene({ sdk }: SceneProps) {
   const copy = numberQuestCopy(s.locale)
   const labels = themeControlLabels(s.locale)
   const results = s.phase === "results"
+  const favoriteIds = audienceFavoriteIds(s)
   const choicesVisible = s.phase !== "question"
   const round = authoredRound(s)
   const count = responseCount(s)
@@ -403,7 +413,21 @@ function QuestionScene({ sdk }: SceneProps) {
                   answer.correct === true &&
                   s.revealStage !== "pending" &&
                   s.revealStage !== "audience" ? (
-                    <span className="nq-verdict">{copy.correct}</span>
+                    <span
+                      className="nq-verdict"
+                      data-nq-verdict="correct-answer"
+                    >
+                      {copy.correct}
+                    </span>
+                  ) : results && favoriteIds.includes(answer.id) ? (
+                    <span
+                      className="nq-verdict nq-audience-verdict"
+                      data-nq-verdict="audience-favorite"
+                    >
+                      {favoriteIds.length > 1
+                        ? copy.tiedFavorites
+                        : copy.favorite}
+                    </span>
                   ) : null}
                 </AnswerCard>
               )

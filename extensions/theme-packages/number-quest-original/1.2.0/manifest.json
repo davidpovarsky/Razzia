@@ -57,8 +57,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 22545,
-      "sha256": "47370344443ed8ad0cff636ea00b7d473d217315ae012dd279fb9c14bfcd1993",
+      "bytes": 23254,
+      "sha256": "7ed93b7fc5f2d01bd54be3d47e7d2248e4384c8f10b94683f2e64ab73a668326",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -66,8 +66,8 @@
     {
       "path": "theme/src/messages.ts",
       "kind": "source",
-      "bytes": 9083,
-      "sha256": "2d1235c2be4311c12c521097c4ebcf30f4915df25e83ad0d7255ab6aabe042db",
+      "bytes": 9863,
+      "sha256": "e92f4e7a8247f365b8c18c113a0ea9497d2b69735269441b54c936ac57a394c4",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -84,8 +84,8 @@
     {
       "path": "theme/src/scene-model.ts",
       "kind": "source",
-      "bytes": 2692,
-      "sha256": "db523b2c9138f89a854bd7669f5c73db8c5f9b47819c464979117115ae6ac178",
+      "bytes": 3517,
+      "sha256": "242b5ccd84dbdefe2fceaba8dcd1595b6c2379dc37fcc7a9965637c7e10d9978",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -93,8 +93,8 @@
     {
       "path": "theme/src/style.css",
       "kind": "style",
-      "bytes": 24300,
-      "sha256": "bba7207cb9dd8b3187cb8d1536b5910c4da354133f999a0530a54c3cad70de56",
+      "bytes": 25067,
+      "sha256": "0da4fc33805eb0a7187b9d1e90a04b0b010a32e488ef2a5e076ca1b2e11405aa",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
