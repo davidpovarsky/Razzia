@@ -1,0 +1,62 @@
+{
+  "base": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "head": "3ef5fc13bf36edd4793874528e0f50c3035a3f74",
+  "patterns": [
+    "/AGENTS.md",
+    "/package.json",
+    "/pnpm-lock.yaml",
+    "/pnpm-workspace.yaml",
+    "/tsconfig.json",
+    "/vitest.config.ts",
+    "/.gitignore",
+    "/.prettierrc.json",
+    "/extensions/.gitignore",
+    "/extensions/src/",
+    "/extensions/package.json",
+    "/extensions/tsconfig*.json",
+    "/extensions/*.config.ts",
+    "/extensions/deployment/package-runtime/",
+    "/extensions/qa/package-authoring.ts",
+    "/extensions/qa/package-builder.ts",
+    "/extensions/qa/package-media-probe.ts",
+    "/extensions/theme-packages/around-the-world-original/",
+    "/extensions/theme-packages/time-travellers-original/",
+    "/packages/common/",
+    "/packages/web/src/",
+    "/packages/web/package.json",
+    "/packages/web/tsconfig*.json",
+    "/packages/web/vite.config.ts",
+    "/packages/socket/src/",
+    "/packages/socket/package.json",
+    "/packages/socket/tsconfig*.json",
+    "/scripts/qa/package-build-worker-systemd.py",
+    "/scripts/qa/package-build-worker.py"
+  ],
+  "sourceBytes": 25459147,
+  "aliases": 108,
+  "missingTargets": [],
+  "verifiedExactBaseFiles": [
+    {
+      "path": "extensions/src/core/packages/protocol.ts",
+      "sha256": "2d404ee2ce19bbf620b293e0001cf5e4b4665659598eaa77fc99cc1a87b83367"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk.tsx",
+      "sha256": "cd3efb7227f4293c522acbfb72dd8d95e91dd6b244d094e3ebb21ddb305d98b6"
+    },
+    {
+      "path": "extensions/qa/package-builder.ts",
+      "sha256": "0e79ba225e80a9cf12dbd5c95ae40c6b2a86a51d3fb98ef1b837f2df5cd88d18"
+    },
+    {
+      "path": "extensions/qa/package-authoring.ts",
+      "sha256": "b1ca8f9efc7b9242ec4d11d605d9e9c36df1212caef7e74513ff4cc270d17ae3"
+    },
+    {
+      "path": "scripts/qa/package-build-worker.py",
+      "sha256": "b5cb4f5d9c252ca1638613f4c9e8ebe0f0f983d9c3d800ee37bbc145efb9492f"
+    }
+  ],
+  "runtimeLaunched": false,
+  "installPerformed": false
+}
