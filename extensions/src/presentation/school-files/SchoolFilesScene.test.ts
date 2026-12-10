@@ -211,6 +211,18 @@ describe("original School Files composition on native controls", () => {
     expect(visible(scene("leaderboard", {}))).not.toContain("Team Maple")
   })
 
+  it("renders the school interlude brand in a separate row from editable copy", () => {
+    const html = visible(scene("interlude", {
+      title: "Keep the momentum",
+      subtitle: "There is still time for a surprise.",
+    }))
+    expect(html).toContain("bms-transition-brand")
+    expect(html).toContain("bms-transition-content")
+    expect(html).toContain('data-studio-element="title"')
+    expect(html).toContain("Keep the momentum")
+    expect(html).toContain("There is still time for a surprise.")
+  })
+
   it("retains real controlled countdown values inside the archive paper frame", () => {
     const html = visible(
       render(

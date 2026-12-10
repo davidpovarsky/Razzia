@@ -321,7 +321,9 @@ export function SchoolFilesWinner({
             data-studio-element="subtitle"
             dir="auto"
           >
-            {subtitle || copy.yourClassYourMemories}
+            {subtitle?.trim() === "Keep the laughter. Take the memories."
+              ? copy.yourClassYourMemories
+              : subtitle || copy.yourClassYourMemories}
           </p>
         </div>
       </section>
@@ -462,6 +464,15 @@ export function SchoolFilesScene({
           {parts.event}
           <p className="bms-score-note">{copy.memoriesMatter}</p>
         </div>
+      </section>
+    )
+  } else if (scene === "interlude") {
+    content = (
+      <section className="bms-scene bms-transition">
+        <header className="bms-transition-brand">
+          <Brand />
+        </header>
+        <div className="bms-transition-content">{parts.event}</div>
       </section>
     )
   } else if (scene === "z-wipe") {
