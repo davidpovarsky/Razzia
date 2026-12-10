@@ -31,6 +31,9 @@ export function BuilderVersions({
   const supported = Boolean(
     client?.versions && client.createVersion && client.restoreVersion,
   )
+  const canRestoreSelected = versions.some(
+    (item) => item.version === selected && item.restorable,
+  )
   useEffect(() => {
     if (!revision || !client?.versions) {
       return
@@ -42,7 +45,7 @@ export function BuilderVersions({
       .then((result) => {
         if (!abort.signal.aborted) {
           setVersions(result)
-          setSelected(result[0]?.version ?? "")
+          setSelected(result.find((item) => item.restorable)?.version ?? "")
         }
       })
       .catch(() => {
@@ -55,7 +58,14 @@ export function BuilderVersions({
   }, [client, id, revision])
   useEffect(() => () => request.current?.abort(), [])
   const perform = async (restore: boolean) => {
-    if (!client || disabled || request.current || !revision || !supported) {
+    if (
+      !client ||
+      disabled ||
+      request.current ||
+      !revision ||
+      !supported ||
+      (restore && !canRestoreSelected)
+    ) {
       return
     }
 
@@ -150,7 +160,7 @@ export function BuilderVersions({
           ))}
         </Select>
         <Button
-          disabled={disabled || busy || !selected || !supported}
+          disabled={disabled || busy || !canRestoreSelected || !supported}
           onClick={() => void perform(true)}
         >
           {text("restoreVersion")}
