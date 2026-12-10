@@ -167,9 +167,7 @@ const routes = new Hono()
     }
 
     deleteCookie(c, "tdz_media_auth", { path: "/media" })
-
-      return c.json(await freshPlayerSession())
-    }
+    return c.json(await freshPlayerSession())
   })
   .post(
     "/manager",
