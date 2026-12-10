@@ -914,6 +914,7 @@ class Game {
   }
 
   private flushFinishedPresence(): void {
+    this.playerManager.flushQueuedCount()
     const frame = this.finishedPresenceFrame
     this.cancelFinishedPresence()
 
@@ -1426,6 +1427,7 @@ class Game {
   }
 
   dispose() {
+    this.playerManager.cancelQueuedCount()
     this.cancelFinishedPresence()
     this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
@@ -1687,8 +1689,23 @@ class Game {
       publication === "native-disconnect" &&
       wasConnected &&
       this.canDeferFinishedPresence()
+    const deferFinishedPlayerCount =
+      deferFinishedPublicPresence &&
+      !this._manager.connected &&
+      this.spectatorSocketIds.size === 0
+
+    if (!deferFinishedPlayerCount) {
+      this.playerManager.flushQueuedCount()
+    }
+
     this.playerManager.setDisconnected(socketId)
-    this.playerManager.broadcastCount()
+    // Publish the latest terminal participant count after same-turn disconnects.
+    // Every host/audience, active-game and direct-call COUNT stays synchronous.
+    if (deferFinishedPlayerCount) {
+      this.playerManager.queueCount(() => this.canDeferFinishedPresence())
+    } else {
+      this.playerManager.broadcastCount()
+    }
     this.round.endIfEveryoneAnswered()
 
     const player = this.playerManager.findById(socketId)
