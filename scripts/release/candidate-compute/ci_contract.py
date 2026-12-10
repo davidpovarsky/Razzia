@@ -25,6 +25,7 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 RESERVE = 8 * GIB
 BUILD_BUDGET = 1536 * MIB
+REPORT_STDOUT_BUDGET = 16 * MIB
 NODE_VERSION = "v24.22.0"
 NODE_SHA256 = "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c"
 LOCK_SHA256 = "d192ab3fcbb89595483a3fb69fcdae41b65ebe62b673b536c1c0fff9fac36abd"
@@ -393,6 +394,51 @@ def verify_producer_binding(out, receipt, closure):
     return current
 
 
+def verify_stage_logs(out, results):
+    """Bind all six original log byte strings to the producer's recorded hashes."""
+    need([stage["name"] for stage in results] == list(STAGES),
+         "Original six stage-log identities required")
+    bound = {}
+    total = 0
+    for stage in results:
+        name = stage["name"] + ".log"
+        path = out / name
+        need(path.is_file() and not path.is_symlink()
+             and stat.S_ISREG(path.lstat().st_mode), "Original stage log missing or irregular: " + name)
+        need(full_sha(stage.get("logSha256"), 64), "Original producer stage-log digest missing")
+        total += path.stat().st_size
+        need(total <= REPORT_STDOUT_BUDGET, "Original stage logs exceed the existing raw-read bound")
+        raw = path.read_bytes()
+        need(hashlib.sha256(raw).hexdigest() == stage["logSha256"],
+             "Original stage log differs from producer bytes: " + name)
+        bound[name] = {"bytes":len(raw), "sha256":stage["logSha256"]}
+    return bound
+
+
+def encode_report_stdout(records, report, budget=REPORT_STDOUT_BUDGET, token=None):
+    """Measure the exact stdout packet before emitting any of its bytes."""
+    need(type(budget) is int and 0 < budget <= REPORT_STDOUT_BUDGET, "Invalid reporter stdout bound")
+    token = token or hashlib.sha256(os.urandom(32)).hexdigest()
+    need(full_sha(token, 64), "Invalid workflow-command suspension token")
+    chunks = []
+    total = 0
+
+    def append(raw):
+        nonlocal total
+        total += len(raw)
+        need(total <= budget, "Encoded reporter stdout byte ceiling exceeded")
+        chunks.append(raw)
+
+    append(("::stop-commands::" + token + "\n").encode("ascii"))
+    for record in records:
+        append((json.dumps(record, ensure_ascii=True) + "\n").encode("utf-8"))
+    append(("::" + token + "::\n").encode("ascii"))
+    append((json.dumps(report, ensure_ascii=True) + "\n").encode("utf-8"))
+    packet = b"".join(chunks)
+    need(len(packet) == total, "Reporter byte-accounting mismatch")
+    return packet
+
+
 def compute_report(args):
     """Print bounded producer evidence to ordinary Actions logs; never upload files."""
     data = admission()
@@ -420,6 +466,7 @@ def compute_report(args):
         "limitations":"Runner-local outputs only. Logs/summary preserve compute evidence, not a reusable release artifact. No independent product/runtime acceptance is inferred.",
     }
     error = None
+    bound_stage_logs = {}
     try:
         out = physical_directory(out)
         receipt = read_json(out / "receipt.json")
@@ -437,6 +484,7 @@ def compute_report(args):
              "Six original stages did not pass without intervention")
         candidate(root, data["sourceSha"], data["sourceTreeOid"], generated=True)
         runtime = verify_producer_binding(out, receipt, closure)
+        bound_stage_logs = verify_stage_logs(out, receipt["results"])
         report.update(
             status="PASS_COMPUTE_ONLY", stages=receipt["results"],
             workerReceiptSha256=digest(out / "receipt.json"),
@@ -446,6 +494,7 @@ def compute_report(args):
             directories={name:{"files":len(rows), "bytes":sum(row["bytes"] for row in rows)}
                          for name, rows in runtime.items()},
             completePhysicalRuntimeChecked=True,
+            stageLogBinding=bound_stage_logs,
         )
     except Exception as caught:
         error = type(caught).__name__ + ":" + str(caught)
@@ -460,50 +509,75 @@ def compute_report(args):
         "dialog-focus-lifecycle/receipt.json",
     ] + [stage + ".log" for stage in STAGES]
     metadata = []
+    records = []
     total = 0
     try:
         for name in names:
             path = out / name
             if not path.exists():
+                need(name not in bound_stage_logs, "Verified original stage log disappeared: " + name)
                 continue
             need(path.resolve(strict=True).is_relative_to(out)
                  and not path.is_symlink() and stat.S_ISREG(path.lstat().st_mode),
                  "Compute evidence is not an owned regular file")
             total += path.stat().st_size
-            need(total <= 16 * MIB, "Bounded ordinary log evidence exceeds16MiB; no upload fallback")
-            metadata.append((name, path.read_bytes()))
-        # JSON encoding preserves newlines without interpreting compiler text
-        # as Actions workflow commands. Stop commands also covers unusual text.
-        token = hashlib.sha256(os.urandom(32)).hexdigest()
-        print("::stop-commands::" + token)
-        try:
-            for name, raw in metadata:
-                print(json.dumps({"computeEvidenceFile":name, "bytes":len(raw),
-                                  "sha256":hashlib.sha256(raw).hexdigest(),
-                                  "utf8":raw.decode("utf-8")}, ensure_ascii=True))
-        finally:
-            print("::" + token + "::")
+            need(total <= REPORT_STDOUT_BUDGET, "Bounded raw log evidence exceeds16MiB; no upload fallback")
+            raw = path.read_bytes()
+            if name in bound_stage_logs:
+                need(len(raw) == bound_stage_logs[name]["bytes"]
+                     and hashlib.sha256(raw).hexdigest() == bound_stage_logs[name]["sha256"],
+                     "Original stage log changed while preparing stdout: " + name)
+            metadata.append((name, raw))
+        if report["status"] == "PASS_COMPUTE_ONLY":
+            need(set(bound_stage_logs) <= {name for name, _raw in metadata},
+                 "Complete original compiler logs were not selected")
+        records = [{"computeEvidenceFile":name, "bytes":len(raw),
+                    "sha256":hashlib.sha256(raw).hexdigest(), "utf8":raw.decode("utf-8")}
+                   for name, raw in metadata]
         report["loggedEvidence"] = [{"path":name, "bytes":len(raw),
                                      "sha256":hashlib.sha256(raw).hexdigest()}
                                     for name, raw in metadata]
-        report["loggedEvidenceBytes"] = total
+        report["rawEvidenceInputBytes"] = total
+        report["completeOriginalStageLogsInStdout"] = report["status"] == "PASS_COMPUTE_ONLY"
     except Exception as caught:
         report["status"] = "FAIL_EVIDENCE_REPORT"
         report["evidenceError"] = type(caught).__name__ + ":" + str(caught)
+        report["completeOriginalStageLogsInStdout"] = False
         error = error or report["evidenceError"]
-    print(json.dumps(report, ensure_ascii=True))
+        records = [{"computeEvidenceFile":name, "bytes":len(raw),
+                    "sha256":hashlib.sha256(raw).hexdigest(), "contentOmitted":True}
+                   for name, raw in metadata]
+    report["controlledReporterStdoutBudgetBytes"] = REPORT_STDOUT_BUDGET
+    report["stdoutBudgetScope"] = "This reporter's JSON/envelopes/newlines/command frames/final status only; excludes other Actions logs, GitHub framing, stderr and step summary."
+    try:
+        packet = encode_report_stdout(records, report)
+    except Exception as caught:
+        report["status"] = "FAIL_EVIDENCE_REPORT"
+        report["evidenceError"] = type(caught).__name__ + ":" + str(caught)
+        report["completeOriginalStageLogsInStdout"] = False
+        report["rawContentsOmittedFromStdout"] = True
+        error = error or report["evidenceError"]
+        # Preserve bounded partial failure metadata without claiming complete
+        # raw logs and without falling back to an artifact/cache upload.
+        records = [{"computeEvidenceFile":name, "bytes":len(raw),
+                    "sha256":hashlib.sha256(raw).hexdigest(), "contentOmitted":True}
+                   for name, raw in metadata]
+        packet = encode_report_stdout(records, report)
+    sys.stdout.buffer.write(packet)
+    sys.stdout.buffer.flush()
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as summary:
         summary.write("## Exact candidate compute-only result\n\n")
         summary.write("- Status: `" + report["status"] + "`\n")
         summary.write("- Source: `" + data["sourceSha"] + "`\n")
         summary.write("- Source tree: `" + data["sourceTreeOid"] + "`\n")
         summary.write("- Toolkit: `" + observed["toolkitSha"] + "`\n")
+        summary.write("- Controlled reporter stdout bytes: `" + str(len(packet)) + "` / `" + str(REPORT_STDOUT_BUDGET) + "`\n")
         summary.write("- Runtime artifact retained: **false**\n")
         summary.write("- Actions artifact/cache/custom-image upload and CMS: **none**\n")
         summary.write("- Release ready: **false**\n\n")
         summary.write("Source-bound build/closure receipts and bounded original logs are in this job's ordinary log. "
                       "Reusable artifact custody and independent product gates remain separate.\n")
-    need(error is None and report["status"] == "PASS_COMPUTE_ONLY", "Compute build/evidence did not pass")
+    return 0 if error is None and report["status"] == "PASS_COMPUTE_ONLY" else 1
 
 
 def main():
@@ -523,12 +597,13 @@ def main():
     else:
         need(re.fullmatch("gh-[0-9]{1,16}-[0-9]{1,5}", args.label or ""),
              "Invalid original attempt label")
-        compute_report(args)
+        return compute_report(args)
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except Exception as error:
-        print(json.dumps({"status":"BLOCKED_OR_FAILED", "error":str(error), "atUtc":now()}))
+        # A later failure cannot append unaccounted bytes to the stdout packet.
+        print(json.dumps({"status":"BLOCKED_OR_FAILED", "error":str(error)[:2000], "atUtc":now()}), file=sys.stderr)
         sys.exit(1)

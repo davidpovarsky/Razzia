@@ -1,6 +1,7 @@
 """Tiny local admission-boundary checks; never launch a workflow/build/provider."""
 import copy
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -82,6 +83,51 @@ class ComputeAdmissionBoundaries(unittest.TestCase):
             os.environ["RUNNER_ENVIRONMENT"] = "self-hosted"
             with self.assertRaisesRegex(RuntimeError, "standard GitHub-hosted"):
                 contract.workflow_context(self.root)
+
+
+class ComputeReporterBoundaries(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="tadazz-compute-reporter-")
+        self.root = Path(self.tmp.name)
+        self.results = []
+        for name in contract.STAGES:
+            raw = ("original " + name + "\n").encode()
+            (self.root / (name + ".log")).write_bytes(raw)
+            self.results.append({"name":name, "logSha256":hashlib.sha256(raw).hexdigest()})
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_success_requires_every_original_stage_log(self):
+        self.assertEqual(set(contract.verify_stage_logs(self.root, self.results)),
+                         {name + ".log" for name in contract.STAGES})
+        (self.root / (contract.STAGES[2] + ".log")).unlink()
+        with self.assertRaisesRegex(RuntimeError, "missing or irregular"):
+            contract.verify_stage_logs(self.root, self.results)
+
+    def test_tampered_bytes_cannot_keep_the_producer_log_identity(self):
+        path = self.root / (contract.STAGES[0] + ".log")
+        original = path.read_bytes()
+        path.write_bytes(bytes([original[0] ^ 1]) + original[1:])
+        self.assertEqual(path.stat().st_size, len(original))
+        with self.assertRaisesRegex(RuntimeError, "differs from producer bytes"):
+            contract.verify_stage_logs(self.root, self.results)
+
+    def test_encoded_boundary_counts_json_framing_and_final_status(self):
+        text = "é\x00\n"
+        records = [{"computeEvidenceFile":"synthetic.log", "utf8":text}]
+        report = {"status":"SYNTHETIC_TEST_ONLY", "releaseReady":False}
+        token = "c" * 64
+        packet = contract.encode_report_stdout(records, report, token=token)
+        expected = (("::stop-commands::" + token + "\n")
+                    + json.dumps(records[0], ensure_ascii=True) + "\n"
+                    + "::" + token + "::\n"
+                    + json.dumps(report, ensure_ascii=True) + "\n").encode("utf-8")
+        self.assertEqual(packet, expected)
+        self.assertGreater(len(packet), len(text.encode("utf-8")))
+        self.assertEqual(contract.encode_report_stdout(records, report, budget=len(packet), token=token), packet)
+        with self.assertRaisesRegex(RuntimeError, "Encoded reporter stdout byte ceiling"):
+            contract.encode_report_stdout(records, report, budget=len(packet) - 1, token=token)
 
 
 if __name__ == "__main__":

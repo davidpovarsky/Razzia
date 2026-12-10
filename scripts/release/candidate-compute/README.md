@@ -80,11 +80,24 @@ Actions artifacts or caches and are not a new persistent storage route.
 After the build, `report` verifies the original worker receipt hash against
 physical closure, all six actual stage results and complete producer output
 bindings. A fixed allowlist of metadata and original compiler/fixture logs is
-emitted as JSON to ordinary Actions logs, with hashes and an aggregate16MiB log
-ceiling. Workflow-command parsing is suspended during these records. No built
-JS/HTML/media content, checkout, dependency cache, home, DB or credential input
-is selected. If complete bounded evidence cannot be reported, the lane fails;
-it never falls back to an upload.
+emitted as JSON to ordinary Actions logs. Success additionally requires all six
+original stage logs to exist and their actual byte strings to match the
+producer's `logSha256`; those bindings are checked again for the emitted bytes.
+Partial failure evidence may be reported, but it cannot produce a success or
+complete-log claim.
+
+The16MiB ceiling is on **this controlled reporter's encoded stdout packet**:
+JSON envelopes and escaping, every newline, workflow-command suspension frames
+and the final status record are all measured before any bytes are emitted.
+The original16MiB raw-read bound is also retained. This is not a ceiling on
+other Actions/setup/install logs, GitHub-added framing, stderr or step-summary
+storage. A reporting failure returns a nonzero status without an extra stdout
+record; unexpected top-level diagnostics are bounded and written to stderr.
+If encoded evidence exceeds the limit, the reporter emits bounded partial
+hash/size metadata with an explicit failure and omitted-content flags. It
+never substitutes that metadata for complete compiler logs or falls back to
+an upload. No built JS/HTML/media, checkout, dependency cache, home, DB or
+credential input is selected.
 
 Only `PASS_COMPUTE_ONLY` is eligible as the final success label. The summary
 states `runtimeArtifactRetained=false` and `releaseReady=false`. Runner-local
