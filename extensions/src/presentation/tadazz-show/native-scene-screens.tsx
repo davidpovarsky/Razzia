@@ -156,6 +156,38 @@ export function TadazzMessageScreen({
     visualSlot ??
     (element === "leaderboard" ? "leaderboard" : "resultsReveal")
 
+  // Match the original School interlude in both native presentation routes.
+  if (
+    slot === "interlude" &&
+    theme?.definition.id === "school-files" &&
+    theme.definition.version === SCHOOL_FILES_THEME_VERSION &&
+    !hasAuthoredMedia
+  ) {
+    return (
+      <SchoolFilesNativeFrame slot={slot} transition>
+        <section
+          className="og-interlude interlude-panel"
+          data-testid="tadazz-screen-message"
+          data-studio-element={element}
+        >
+          <span className="og-scene-symbol" aria-hidden="true">✦</span>
+          {eyebrow && <span className="interlude-mini">{eyebrow}</span>}
+          {headline && (
+            <h2 className="interlude-title" data-studio-element="title" dir="auto">
+              {headline}
+            </h2>
+          )}
+          {headline && sub && <div className="interlude-rule" aria-hidden="true" />}
+          {sub && (
+            <p className="interlude-sub" data-studio-element="subtitle" dir="auto">
+              {sub}
+            </p>
+          )}
+        </section>
+      </SchoolFilesNativeFrame>
+    )
+  }
+
   // Authored openings keep their already-qualified background/text treatment.
   if (slot !== "opening" && usesThemeSceneText(theme)) {
     return (

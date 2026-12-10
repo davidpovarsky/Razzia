@@ -2649,3 +2649,26 @@
   .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .og-scene-symbol { font-size: 9cqw; }
   .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-finale .bms-winner-name { font-size: 6.4cqw; }
 }
+
+/* Preserve editor-authored media and independent backdrop/branding overrides. */
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"][data-school-custom-backdrop="true"] > .bms-transition {
+  background: transparent;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"][data-school-inheritance="independent"] .bms-transition {
+  grid-template-rows: minmax(0, 1fr);
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"][data-school-inheritance="independent"] .bms-transition-brand {
+  display: none;
+}
+.sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .interlude-mini {
+  position: static;
+  color: #e4d6ed;
+  font-size: 1.45cqw;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+@container school-surface (max-aspect-ratio: 1/1) {
+  .sf-original.bms-stage[data-original-layout="school-files-original-archive"] .bms-transition-content .interlude-mini {
+    font-size: 3.6cqw;
+  }
+}

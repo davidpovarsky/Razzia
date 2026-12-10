@@ -188,22 +188,39 @@ function OpeningComposition({
   )
 }
 
+function SchoolTransitionComposition({ children }: { children: ReactNode }) {
+  return (
+    <section className="bms-scene bms-transition">
+      <header className="bms-transition-brand">
+        <Brand />
+      </header>
+      <div className="bms-transition-content">{children}</div>
+    </section>
+  )
+}
+
 /** Native recap, messages and countdowns keep their real children and data. */
 export function SchoolFilesNativeFrame({
   children,
   slot,
+  transition = false,
 }: {
   children: ReactNode
   slot: ShowThemeSlotId
+  transition?: boolean
 }) {
   return (
     <SchoolFrame slot={slot}>
-      <section className="bms-scene bms-personal sf-native-paper">
-        <article className="bms-personal-paper">
-          <Brand />
-          {children}
-        </article>
-      </section>
+      {transition ? (
+        <SchoolTransitionComposition>{children}</SchoolTransitionComposition>
+      ) : (
+        <section className="bms-scene bms-personal sf-native-paper">
+          <article className="bms-personal-paper">
+            <Brand />
+            {children}
+          </article>
+        </section>
+      )}
     </SchoolFrame>
   )
 }
@@ -450,9 +467,9 @@ export function SchoolFilesScene({
           <span className="bms-score-kicker">✦ {copy.classCheckIn}</span>
           <h1>
             {copy.whos}
-            <br />
+            <br />{" "}
             {copy.topOf}
-            <br />
+            <br />{" "}
             <em>{copy.theClass}</em>
           </h1>
           <p>{copy.payingAttention}</p>
@@ -468,12 +485,7 @@ export function SchoolFilesScene({
     )
   } else if (scene === "interlude") {
     content = (
-      <section className="bms-scene bms-transition">
-        <header className="bms-transition-brand">
-          <Brand />
-        </header>
-        <div className="bms-transition-content">{parts.event}</div>
-      </section>
+      <SchoolTransitionComposition>{parts.event}</SchoolTransitionComposition>
     )
   } else if (scene === "z-wipe") {
     content = parts.event

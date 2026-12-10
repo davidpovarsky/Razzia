@@ -223,6 +223,24 @@ describe("original School Files composition on native controls", () => {
     expect(html).toContain("There is still time for a surprise.")
   })
 
+  it("uses the same branded composition for the native transition route", () => {
+    const html = visible(render(
+      createElement(TadazzSceneTitleScreen, {
+        scene: {
+          kind: "transition",
+          title: "Keep the momentum",
+          description: "There is still time for a surprise.",
+        },
+      }),
+      "interlude",
+    ))
+    expect(html).toContain("bms-transition-brand")
+    expect(html).toContain("bms-transition-content")
+    expect(html).toContain("Keep the momentum")
+    expect(html).toContain("There is still time for a surprise.")
+    expect(html).not.toContain("bms-personal-paper")
+  })
+
   it("retains real controlled countdown values inside the archive paper frame", () => {
     const html = visible(
       render(
