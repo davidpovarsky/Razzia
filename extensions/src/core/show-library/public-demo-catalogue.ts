@@ -957,7 +957,8 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
                     metadata.id === "story"
                       ? "Every great story starts together"
                       : "Thanks for playing together!",
-                  ...(metadata.id === "great-guessoff"
+                  ...(metadata.id === "great-guessoff" ||
+                  metadata.themeId === "school-files"
                     ? {}
                     : { subtitle: "Keep the laughter. Take the memories." }),
                   durationMs: 5000,

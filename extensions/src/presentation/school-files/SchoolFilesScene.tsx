@@ -264,7 +264,33 @@ export function SchoolFilesWinner({
         <div className="bms-finale-inner">
           <p className="bms-winner-label">✦ {copy.unforgettable} ✦</p>
           <div className="bms-rosette" aria-hidden="true">
-            ★
+            <svg
+              data-school-trophy="true"
+              viewBox="0 0 120 120"
+              width="78%"
+              height="78%"
+              focusable="false"
+            >
+              <path
+                d="M33 22H14v12c0 19 13 29 29 29M87 22h19v12c0 19-13 29-29 29"
+                fill="none"
+                stroke="#e7ac37"
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
+              <path
+                d="M30 14h60v22c0 23-12 37-30 37S30 59 30 36Z"
+                fill="#f7c85d"
+                stroke="#a86c1e"
+                strokeWidth="3"
+              />
+              <path d="M34 19h15v20c0 15 5 25 11 30-16-1-26-14-26-33Z" fill="#fff1af" />
+              <path d="M82 18h5v19c0 20-10 31-24 33 12-8 19-20 19-36Z" fill="#dc982c" />
+              <path d="m60 25 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#fff8db" />
+              <path d="M54 72h12v18h15v8H39v-8h15Z" fill="#d69835" />
+              <rect x="31" y="97" width="58" height="12" rx="4" fill="#8c5528" />
+              <rect x="37" y="99" width="46" height="5" rx="2" fill="#f6cf78" />
+            </svg>
           </div>
           <h1 data-studio-element="title" dir="auto">
             {title || (
@@ -356,10 +382,11 @@ function QuestionComposition({
             {copy.fromArchives} <span aria-hidden="true">✦</span>
           </p>
           {parts.question}
-          <footer className="bms-question-footer">
-            <span className="bms-mini-stamp">{copy.classHistory}</span>
-            {number ? <span>Q · {number}</span> : null}
-          </footer>
+          {number ? (
+            <footer className="bms-question-footer">
+              <span>Q · {number}</span>
+            </footer>
+          ) : null}
         </article>
         <div className="bms-answer-region">
           <div className="bms-answers-heading">
