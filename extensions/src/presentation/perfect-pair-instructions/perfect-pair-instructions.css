@@ -282,7 +282,7 @@
   .full-show-root
   .pp-instructions__header {
   inset: 28px 7% auto;
-  height: 244px;
+  height: 260px;
   grid-template-rows: 84px minmax(0, 1fr);
   gap: 12px;
 }
@@ -306,7 +306,7 @@
 .tzv4-stage[data-native-layout="portrait"]
   .full-show-root
   .pp-instructions__steps {
-  inset: 304px 7% 128px;
+  inset: 320px 7% 128px;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 28px;
