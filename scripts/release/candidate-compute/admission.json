@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "UNARMED_SOURCE_PROPOSAL",
+  "state": "ACCEPTED_SOURCE_AND_COMPUTE_TOOLKIT",
   "mode": "COMPUTE_ONLY_NO_RETAINED_ARTIFACT",
   "repository": "davidpovarsky/Razzia",
   "sourceSha": "ef89c3fc9936e00739b71f4426e22a917bb536a0",
@@ -9,7 +9,7 @@
   "sourceAcceptanceReceiptSha256": "35b85ac23948306f73109ab3aa90139a8a048ae88a804cc86bffc3ecf05fb375",
   "toolkitReviewReference": "/mnt/development/projects/agent-evidence/tadazz-candidate-compute-independent-8f36-20261210/SUCCESSOR_4248_SOURCE_REVIEW_v1.json",
   "toolkitReviewReceiptSha256": "b7dffce8fb8c4cad81101de2d3d2f6064171f5978f66df007374233755a856da",
-  "activationReference": null,
+  "activationReference": "/mnt/development/projects/agent-evidence/tadazz-candidate-compute-ef89-8f36-20261210/ROOT_COMPUTE_ACTIVATION_SCOPE_v1.json",
   "computeOnly": {
     "runner": "ubuntu-24.04",
     "repositoryVisibility": "public",
