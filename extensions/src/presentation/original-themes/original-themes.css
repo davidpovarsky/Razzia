@@ -351,6 +351,10 @@
   transform: none;
   box-shadow: none;
 }
+/* Native index styles must not blur the authored original-theme numerals. */
+.tzv4-stage[data-original-family] .og-choice .og-choice-number.answer-index {
+  text-shadow: none;
+}
 .tzv4-stage[data-original-family] .og-choice-body {
   position: relative;
   inset: auto;
