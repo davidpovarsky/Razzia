@@ -158,7 +158,20 @@ export const TadazzV4Stage = forwardRef<
       // an enclosing editor/preview transform and would apply its scale twice.
       const vw = Math.max(1, viewport.clientWidth)
       const vh = Math.max(1, viewport.clientHeight)
-      const scale = Math.min(vw / 1920, vh / 1080)
+      const schoolPortrait =
+        originalFamily === "school-files" &&
+        viewport.clientWidth > 0 &&
+        viewport.clientHeight >= viewport.clientWidth
+      const stageHeight = schoolPortrait ? (1920 * vh) / vw : 1080
+
+      // The original School portrait composition follows its local surface.
+      if (originalFamily === "school-files") {
+        element.style.setProperty("--school-native-height", `${stageHeight}px`)
+      } else {
+        element.style.removeProperty("--school-native-height")
+      }
+
+      const scale = Math.min(vw / 1920, vh / stageHeight)
       element.style.setProperty("--scale", String(scale > 0 ? scale : 0.0001))
     }
     let frame = 0
@@ -188,7 +201,7 @@ export const TadazzV4Stage = forwardRef<
       observer?.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [fitRevision])
+  }, [fitRevision, originalFamily])
   const start = useCallback(
     (scene: TadazzV4Scene, data: TadazzV4Data): Promise<boolean> => {
       const revision = sequence.current + 1
@@ -603,7 +616,10 @@ export const TadazzV4Stage = forwardRef<
   const stageStyle: CSSProperties = {
     ...(paletteTheme ? showThemeStyle(paletteTheme) : {}),
     width: 1920,
-    height: 1080,
+    height:
+      originalFamily === "school-files"
+        ? "var(--school-native-height, 1080px)"
+        : 1080,
   }
   let sceneContent: ReactNode = null
 
