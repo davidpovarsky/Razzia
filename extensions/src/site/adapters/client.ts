@@ -1,6 +1,8 @@
 import { publicDemoCatalogue } from "../../core/show-library/public-demo-catalogue"
 import {
   clearToken,
+  ensureSession,
+  isExpired,
   getClientId,
   getRole,
   getToken,
@@ -41,6 +43,11 @@ export async function siteRequest<T>(
     throw new Error("Invalid API path")
   }
 
+  // Account requests must not send an expired access token while a
+  // persistent browser session can still renew it. Logout is never renewed.
+  if (!isManagedClientMode() && path !== "/api/auth/logout" && getToken() && isExpired()) {
+    await ensureSession()
+  }
   const managed = isManagedClientMode()
   const headers = managed
     ? managedClientHeaders(options.headers)

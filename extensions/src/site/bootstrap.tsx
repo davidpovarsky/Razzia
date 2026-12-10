@@ -25,6 +25,7 @@ import { SiteMetadata } from "./web/shared/SiteMetadata"
 import { SupportChat } from "./web/shared/SupportChat"
 import { ActivityPrivacy } from "./web/activity/ActivityPrivacy"
 import { hasManagerSession } from "./adapters/client"
+import { ensureSession, getToken } from "@razzia/web/lib/session"
 import {
   enterManagedClientMode,
   isManagedClientMode,
@@ -78,7 +79,7 @@ const routeTree: AnyRoute = nativeEntry
 
 // A managed hosting session has its own library. Existing owner credentials in
 // another context must never be reached through a host exit or legacy URL.
-routeTree.options.beforeLoad = ({
+routeTree.options.beforeLoad = async ({
   location,
 }: {
   location: { pathname: string }
@@ -88,6 +89,15 @@ routeTree.options.beforeLoad = ({
     /^\/(?:studio|site\/studio|manager)(?:\/|$)/u.test(location.pathname)
   ) {
     return redirect({ href: "/client", replace: true, throw: true })
+  }
+
+  if (!isManagedClientMode()) {
+    if (/^\/(?:studio|site\/studio|manager)(?:\/|$)/u.test(location.pathname)) {
+      // A network failure is a route error, not proof that login has expired.
+      await ensureSession()
+    } else if (location.pathname === "/" && getToken()) {
+      await ensureSession().catch(() => undefined)
+    }
   }
 }
 

@@ -6,6 +6,7 @@ import type {
 } from "@razzia/common/types/auth"
 
 const TOKEN_KEY = "token"
+const SIGNED_OUT_KEY = "tadazz.explicit-sign-out"
 
 const EXPIRY_SKEW_SECONDS = 30
 
@@ -52,19 +53,50 @@ const decodeClaims = (token: string): SessionClaims | null => {
   }
 }
 
-export const getToken = (): string | null =>
-  memoryToken ?? readStorage(TOKEN_KEY)
+const explicitlySignedOut = () => readStorage(SIGNED_OUT_KEY) === "1"
 
-export const setToken = (token: string) => {
+export const getToken = (): string | null => {
+  const token = memoryToken ?? readStorage(TOKEN_KEY)
+  if (
+    token && explicitlySignedOut() &&
+    decodeClaims(token)?.role === SESSION_ROLES.MANAGER
+  ) return null
+  return token
+}
+
+const writeSessionToken = (token: string) => {
   sessionRevision += 1
   memoryToken = token
   writeStorage(TOKEN_KEY, token)
+}
+
+/** An explicit successful account login ends a prior local sign-out. */
+export const setToken = (token: string) => {
+  if (decodeClaims(token)?.role === SESSION_ROLES.MANAGER) {
+    removeStorage(SIGNED_OUT_KEY)
+  }
+  writeSessionToken(token)
 }
 
 export const clearToken = () => {
   sessionRevision += 1
   memoryToken = null
   removeStorage(TOKEN_KEY)
+}
+
+/** Even an offline sign-out must not silently reuse a persistent cookie. */
+export const markExplicitLogout = () => {
+  writeStorage(SIGNED_OUT_KEY, "1")
+  clearToken()
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (!event.key || event.key === TOKEN_KEY || event.key === SIGNED_OUT_KEY) {
+      sessionRevision += 1
+      memoryToken = null
+    }
+  })
 }
 
 const getClaims = (): SessionClaims | null => {
@@ -104,6 +136,8 @@ const requestSession = async (
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(token ? { token } : {}),
+      credentials: explicitlySignedOut() ? "omit" : "same-origin",
+      cache: "no-store",
     })
 
     if (!response.ok) {
@@ -125,7 +159,13 @@ const requestSession = async (
     return ensureSession()
   }
 
-  setToken(session.token)
+  if (explicitlySignedOut() && session.role === SESSION_ROLES.MANAGER) {
+    // A response started by another tab before sign-out cannot undo it.
+    clearToken()
+    return ensureSession()
+  }
+
+  writeSessionToken(session.token)
 
   return session
 }
