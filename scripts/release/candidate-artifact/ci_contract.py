@@ -36,6 +36,7 @@ STAGES = (
     "dialog-focus-lifecycle", "native-renderer", "native-verify",
     "canonical-web", "canonical-mcp", "canonical-native-host",
 )
+RUNTIME_DIRECTORIES = ("overlay/web", "overlay/mcp", "overlay/socket", "native-metadata")
 
 
 def need(value, message):
@@ -275,6 +276,111 @@ def attest(args):
         handle.write("toolchain_sha256=" + digest(path) + "\n")
 
 
+def runtime_inventory(out):
+    """Inventory physical runtime bytes independently of the sealer's filters."""
+    result = {}
+    for name in RUNTIME_DIRECTORIES:
+        folder = physical_directory(out / name)
+        rows = []
+
+        def unreadable(error):
+            raise RuntimeError("Runtime inventory directory could not be read") from error
+
+        for directory, directories, files in os.walk(folder, followlinks=False, onerror=unreadable):
+            for entry in sorted(directories + files):
+                path = Path(directory) / entry
+                need(not entry.startswith("."),
+                     "Runtime contains a hidden descendant excluded by the original sealer")
+                info = path.lstat()
+                need(stat.S_ISDIR(info.st_mode) if entry in directories
+                     else stat.S_ISREG(info.st_mode),
+                     "Runtime inventory contains a symlink or non-regular entry")
+                if entry in files:
+                    rows.append({"path":str(path.relative_to(folder)), "bytes":info.st_size,
+                                 "mode":stat.S_IMODE(info.st_mode), "sha256":digest(path)})
+        need(rows, "Complete runtime directory has no files")
+        result[name] = sorted(rows, key=lambda item: item["path"])
+    return result
+
+
+def verify_producer_binding(out, receipt, closure):
+    """Bind current outputs to the worker receipt already pinned by closure."""
+    need(digest(out / "receipt.json") == closure.get("runnerReceiptSha256")
+         and read_json(out / "receipt.json") == receipt,
+         "Original worker receipt does not match physical closure")
+    artifact = receipt["artifact"]
+    need(digest(out / "runtime-inventory.json") == artifact.get("runtimeInventorySha256"),
+         "Producer runtime inventory digest is missing or changed")
+    produced = read_json(out / "runtime-inventory.json")
+    need(set(produced) == {"schemaVersion", "sourceHead", "directories"}
+         and type(produced["schemaVersion"]) is int and produced["schemaVersion"] == 1
+         and produced["sourceHead"] == receipt["sourceHead"],
+         "Producer runtime inventory belongs to another source or schema")
+    current = runtime_inventory(out)
+    need(produced["directories"] == current,
+         "Complete runtime bytes, modes or file set changed after the producer receipt")
+    web = current["overlay/web"]
+    expected_web = [{key: row[key] for key in ("path", "bytes", "sha256")} for row in web]
+    need(digest(out / "web-inventory.json") == artifact["webInventorySha256"]
+         and read_json(out / "web-inventory.json") == expected_web,
+         "Original web inventory no longer matches the complete physical web output")
+    need(artifact["webRoot"] == str(out / "overlay/web")
+         and type(artifact["webFiles"]) is int and artifact["webFiles"] == len(web)
+         and type(artifact["webBytes"]) is int
+         and artifact["webBytes"] == sum(row["bytes"] for row in web),
+         "Original web path/count/byte binding changed")
+    scalar_paths = {
+        "webIndexSha256":"overlay/web/index.html",
+        "nativeManifestSha256":"native-metadata/application-preview-build.json",
+        "nativeArtifactSha256":"native-metadata/artifact.json",
+        "mcpHtmlSha256":"overlay/mcp/full-show.html",
+        "mcpManifestSha256":"overlay/mcp/full-show-artifact.json",
+        "hostIndexSha256":"overlay/socket/index.cjs",
+        "hostArtifactSha256":"overlay/socket/artifact.json",
+    }
+    for key, path in scalar_paths.items():
+        need(digest(out / path) == artifact[key], "Recorded producer artifact changed: " + key)
+    native = read_json(out / "native-metadata/application-preview-build.json")
+    native_artifact = read_json(out / "native-metadata/artifact.json")
+    verification = read_json(out / "native-metadata/verification.json")
+    need(native["files"] == artifact["nativeFiles"] == native_artifact["files"] == verification["files"],
+         "Original native file manifests no longer agree")
+    web_by_path = {row["path"]:row for row in web}
+    for item in artifact["nativeFiles"]:
+        need(type(item) is dict and set(item) == {"name", "bytes", "sha256"}
+             and isinstance(item["name"], str) and type(item["bytes"]) is int
+             and full_sha(item["sha256"], 64), "Invalid original native file record")
+        actual = web_by_path.get("tadazz-application-runtime/" + item["name"])
+        need(actual is not None and actual["bytes"] == item["bytes"]
+             and actual["sha256"] == item["sha256"],
+             "Packaged native file differs from the original producer manifest")
+    need(verification["verifiedManifest"] is True
+         and verification["generatedSourceChanged"] is False
+         and verification["liveAuthorityInputs"] == [] and verification["productionChanged"] is False
+         and verification["manifestSha256"] == artifact["nativeManifestSha256"]
+         and verification["artifactSha256"] == artifact["nativeArtifactSha256"]
+         and verification["registrySha256"] == digest(out / "native-metadata/registry.json"),
+         "Native verification/registry producer binding changed")
+    mcp = read_json(out / "overlay/mcp/full-show-artifact.json")
+    host = read_json(out / "overlay/socket/artifact.json")
+    need(mcp["sha256"] == artifact["mcpHtmlSha256"]
+         and mcp["bytes"] == (out / "overlay/mcp/full-show.html").stat().st_size
+         and mcp["resourceUri"] == "ui://tadazz/full-show/v3.html"
+         and host["sha256"] == artifact["hostIndexSha256"]
+         and host["bytes"] == (out / "overlay/socket/index.cjs").stat().st_size
+         and host["fullShowManifestSha256"] == artifact["mcpManifestSha256"],
+         "MCP/native-host producer pairing changed")
+    return current
+
+
+def require_complete_runtime_selection(out, files, inventory):
+    expected = {out / name / row["path"] for name in RUNTIME_DIRECTORIES
+                for row in inventory[name]}
+    selected = {path for path in files
+                if any(path.is_relative_to(out / name) for name in RUNTIME_DIRECTORIES)}
+    need(selected == expected, "Original sealer selection omits or adds a runtime file")
+
+
 def sealed_custody(args):
     data = admission()
     root = physical_directory(args.repo)
@@ -295,23 +401,25 @@ def sealed_custody(args):
     need(closure["closed"] is True and len(closure["physicalProbes"]) == 2,
          "Original two-probe physical closure is required before artifact custody")
     success = receipt is not None and receipt["status"] == closure["status"] == "PASS_BUILD_ONLY"
+    runtime = None
     if success:
         candidate(root, data["sourceSha"], data["sourceTreeOid"], generated=True)
         need([stage["name"] for stage in receipt["results"]] == list(STAGES)
              and all(stage["status"] == "PASS" for stage in receipt["results"]),
              "Six original build stages were not all accepted")
+        runtime = verify_producer_binding(out, receipt, closure)
     allowed = [
         "launch.json", "preflight.json", "source-before.json", "source-after.json",
         "commands.json", "build-public-settings.json", "receipt.json", "slot-release.json",
         "resource-observations.json", "active-stage.json", "progress.json",
-        "web-inventory.json", "application-preview-build.before.json",
+        "web-inventory.json", "runtime-inventory.json", "application-preview-build.before.json",
         "toolchain.json", "unit.log",
     ] + [stage + ".log" for stage in STAGES]
     patterns = [str(out / name) for name in allowed if (out / name).is_file()]
     if (out / "dialog-focus-lifecycle").is_dir():
         patterns.append(str(out / "dialog-focus-lifecycle"))
     if success:
-        for name in ("overlay/web", "overlay/mcp", "overlay/socket", "native-metadata"):
+        for name in RUNTIME_DIRECTORIES:
             need((out / name).is_dir(), "Complete canonical artifact directory is missing")
             patterns.append(str(out / name))
     sealer_path = root / "scripts/qa/seal_artifact.py"
@@ -322,6 +430,8 @@ def sealed_custody(args):
     temp = physical_directory(args.runner_temp)
     files = sealer.select_files("\n".join(patterns), root, temp)
     need(files, "No original build evidence exists")
+    if success:
+        require_complete_runtime_selection(out, files, runtime)
     total = sum(path.stat().st_size for path in files)
     need(total <= BUILD_BUDGET, "Original 1.5 GiB artifact ceiling exceeded")
     for path in files:
@@ -340,6 +450,12 @@ def sealed_custody(args):
         "fullRuntimeIncluded":success, "retentionDays":1,
         "originalWorkerReceiptPresent":receipt is not None,
         "originalWorkerReceiptReadError":receipt_error,
+        "producerBinding":{
+            "workerReceiptSha256":closure["runnerReceiptSha256"],
+            "runtimeInventorySha256":receipt["artifact"]["runtimeInventorySha256"],
+            "webInventorySha256":receipt["artifact"]["webInventorySha256"],
+            "completeRuntimeSelectionVerified":True,
+        } if success else None,
         "trackedSourceStatusObserved":git(root, "status", "--porcelain", "--untracked-files=no"),
         "sourceAcceptance":data["sourceAcceptanceReference"],
         "sourceAcceptanceReceiptSha256":data["sourceAcceptanceReceiptSha256"],
@@ -381,6 +497,9 @@ def sealed_custody(args):
              and stat.S_IMODE(path.stat().st_mode) == item["mode"],
              "Artifact changed after source-bound sealing")
     if success:
+        need(verify_producer_binding(out, receipt, closure) == runtime,
+             "Runtime producer binding changed during sealing")
+        require_complete_runtime_selection(out, sealer.select_files("\n".join(patterns), root, temp), runtime)
         candidate(root, data["sourceSha"], data["sourceTreeOid"], generated=True)
     else:
         need(git(root, "rev-parse", "HEAD") == data["sourceSha"],

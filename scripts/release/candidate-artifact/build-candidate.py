@@ -55,7 +55,7 @@ BUILDER_PINS = {
     'packages/web/src/features/quizz/components/studio/studio-question-import-controls.tsx': '75019fc06c3729400737e514acd5972b335d84e99f115bc8b2e12d6a3d23fff7',
 }
 HELPER_PINS = {
-    'ci_contract.py': '461e37bd713116c1bd2a9f225d61795e7a9ce25b386f60c8dc6e21020eda43d5',
+    'ci_contract.py': '8f597ab225946e617d7c45cf3eac6d56ebcf42f78f6fb4fc01fe9f6eb9f4c28c',
     'focus-lifecycle/run.mjs': 'ec8ff7eddf9203f378b51a1bddbb3a69101abc2c3c6bfeb7241f1cd508ca7452',
     'focus-lifecycle/fixture.tsx': '5ed6f376d8c7af3b9456a77c33659dc962a3680e5dc633741db8cf436adac66c',
     'dependency-reference.json': '083289f9313b995ea70c0b0e121759362bfb39081cef402d36b5ce490e0942cc',
@@ -241,6 +241,8 @@ def worker(expected, out):
         verify_inputs(host['files'])
         need(sum(p.stat().st_size for folder in [out, REPO / NATIVE, REPO / WIDGET] for p in folder.rglob('*') if p.is_file()) <= OUTPUT_BUDGET, 'Recorded build allocation exceeded bounded output budget')
         report['artifact'] = {'webRoot': str(out / 'overlay/web'), 'webFiles': len(web), 'webBytes': sum(x['bytes'] for x in web), 'webIndexSha256': sha(out / 'overlay/web/index.html'), 'webInventorySha256': sha(out / 'web-inventory.json'), 'nativeFiles': manifest['files'], 'nativeManifestSha256': sha(REPO / MANIFEST), 'nativeArtifactSha256': sha(out / 'native-metadata/artifact.json'), 'mcpHtmlSha256': mcp['sha256'], 'mcpManifestSha256': sha(out / 'overlay/mcp/full-show-artifact.json'), 'hostIndexSha256': host['sha256'], 'hostArtifactSha256': sha(out / 'overlay/socket/artifact.json')}
+        save(out / 'runtime-inventory.json', {'schemaVersion': 1, 'sourceHead': expected, 'directories': contract.runtime_inventory(out)})
+        report['artifact']['runtimeInventorySha256'] = sha(out / 'runtime-inventory.json')
         need(time.monotonic() - started <= INNER_SECONDS, 'Finite inner deadline exceeded during artifact verification')
         report['status'] = 'PASS_BUILD_ONLY'
     except Exception as error:
