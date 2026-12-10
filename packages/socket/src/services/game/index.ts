@@ -120,6 +120,7 @@ class Game {
   private managerGraceTimer: NodeJS.Timeout | null = null
   private answerPresenceTask: ReturnType<typeof setImmediate> | null = null
   private finishedPresenceTask: ReturnType<typeof setImmediate> | null = null
+  private finishedPlayerCountTask: ReturnType<typeof setImmediate> | null = null
   private finishedPresenceFrame: {
     session: ExtensionGameSession
     gameId: string
@@ -904,6 +905,36 @@ class Game {
     )
   }
 
+  private cancelFinishedPlayerCount(): void {
+    if (this.finishedPlayerCountTask) {
+      clearImmediate(this.finishedPlayerCountTask)
+      this.finishedPlayerCountTask = null
+    }
+  }
+
+  private flushFinishedPlayerCount(): void {
+    if (!this.finishedPlayerCountTask) {
+      return
+    }
+
+    this.cancelFinishedPlayerCount()
+
+    if (this.canDeferFinishedPresence()) {
+      this.playerManager.broadcastCount()
+    }
+  }
+
+  private queueFinishedPlayerCount(): void {
+    if (this.finishedPlayerCountTask) {
+      return
+    }
+
+    this.finishedPlayerCountTask = setImmediate(() => {
+      this.flushFinishedPlayerCount()
+    })
+    this.finishedPlayerCountTask.unref()
+  }
+
   private cancelFinishedPresence(): void {
     if (this.finishedPresenceTask) {
       clearImmediate(this.finishedPresenceTask)
@@ -914,6 +945,7 @@ class Game {
   }
 
   private flushFinishedPresence(): void {
+    this.flushFinishedPlayerCount()
     const frame = this.finishedPresenceFrame
     this.cancelFinishedPresence()
 
@@ -1426,6 +1458,7 @@ class Game {
   }
 
   dispose() {
+    this.cancelFinishedPlayerCount()
     this.cancelFinishedPresence()
     this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
@@ -1688,7 +1721,18 @@ class Game {
       wasConnected &&
       this.canDeferFinishedPresence()
     this.playerManager.setDisconnected(socketId)
-    this.playerManager.broadcastCount()
+    // Once the host and every audience display have left a finished game,
+    // remaining participants need the latest count, not each intermediate one.
+    // Keep every host/audience, active-game and direct-call COUNT synchronous.
+    if (
+      deferFinishedPublicPresence &&
+      !this._manager.connected &&
+      this.spectatorSocketIds.size === 0
+    ) {
+      this.queueFinishedPlayerCount()
+    } else {
+      this.playerManager.broadcastCount()
+    }
     this.round.endIfEveryoneAnswered()
 
     const player = this.playerManager.findById(socketId)
