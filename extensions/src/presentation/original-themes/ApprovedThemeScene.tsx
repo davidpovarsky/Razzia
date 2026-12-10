@@ -217,7 +217,7 @@ export function ApprovedThemeScene(parts: ApprovedThemeParts) {
 
   return (
     <div
-      className={`og-world ap-world ap-${family}${questionMode ? "ap-gameplay" : "ap-event"}`}
+      className={`og-world ap-world ap-${family} ${questionMode ? "ap-gameplay" : "ap-event"}`}
       data-original-layout={`${family}-approved-stage`}
       data-approved-scene={scene}
       data-ap-picture-answers={hasPictures ? "true" : "false"}
