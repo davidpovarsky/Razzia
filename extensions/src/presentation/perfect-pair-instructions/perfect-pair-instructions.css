@@ -3,6 +3,7 @@
   position: absolute;
   inset: 0;
   isolation: isolate;
+  --pp-panel-art: url("/tadazz-show/celebrations/perfect-pair/1.2.0/instructions/panel.webp");
   color: var(--pp-instructions-ink, #153927);
   text-shadow: none;
   letter-spacing: normal;
@@ -19,17 +20,18 @@
 
 .tzv4-stage .full-show-root .pp-instructions__header {
   position: absolute;
-  inset: 7% 12% auto;
-  height: 19%;
+  inset: 2% 12% auto;
+  height: 25%;
   display: grid;
-  grid-template-rows: 30% minmax(0, 1fr);
+  grid-template-rows: 92px minmax(0, 1fr);
   gap: 9px;
   text-align: center;
 }
 
 .tzv4-stage .full-show-root .pp-instructions__brand {
   margin: 0;
-  color: var(--pp-instructions-ink, #17472f);
+  position: relative;
+  color: #fff9eb;
   font-size: 43px;
   font-weight: 700;
   line-height: 1.05;
@@ -141,13 +143,15 @@
 }
 
 .tzv4-stage .full-show-root .pp-instructions__phone {
-  height: 100%;
+  box-sizing: border-box;
+  container-type: size;
+  height: 86%;
   aspect-ratio: 0.62;
   display: grid;
-  grid-template-rows: 4% 22% minmax(0, 1fr) 3%;
-  gap: 7%;
-  padding: 8% 8% 6%;
-  border: 5px solid #d8aa53;
+  grid-template-rows: 4% 20% minmax(0, 1fr) 3%;
+  gap: 5%;
+  padding: 12px 10px 10px;
+  border: 4px solid #d8aa53;
   border-radius: 31px;
   background: linear-gradient(140deg, #1c5b3a, #08271c 70%);
   box-shadow:
@@ -171,7 +175,7 @@
   border-radius: 9px;
   background: #f2e9cd;
   color: #123c27;
-  font-size: 29px;
+  font-size: clamp(12px, 15cqh, 29px);
   font-weight: 700;
   line-height: 1;
   text-shadow: none;
@@ -181,7 +185,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 5px;
+  gap: clamp(1px, 2cqh, 4px);
 }
 
 .tzv4-stage .full-show-root .pp-instructions__key {
@@ -191,7 +195,7 @@
   border-radius: 5px;
   color: #f9f1dd;
   background: #16462e;
-  font-size: 18px;
+  font-size: clamp(7px, 9cqh, 18px);
   font-weight: 700;
   line-height: 1;
   box-shadow: 0 2px 0 #041e15;
@@ -207,24 +211,24 @@
    shared stage remains landscape. Portrait sizing is owned by the stage. */
 @media (max-width: 700px) {
   .tzv4-stage .full-show-root .pp-instructions__header {
-    inset-block-start: 4%;
-    height: 23%;
+    inset-block-start: 2%;
+    height: 25%;
   }
   .tzv4-stage .full-show-root .pp-instructions__brand {
     font-size: 64px;
   }
   .tzv4-stage .full-show-root .pp-instructions__steps {
-    inset-block-end: 12%;
+    inset-block-end: 8%;
   }
   .tzv4-stage .full-show-root .pp-instructions__title {
     font-size: 110px;
   }
   .tzv4-stage .full-show-root .pp-instructions__illustration {
     inset-block-start: 23%;
-    height: 27%;
+    height: 20%;
   }
   .tzv4-stage .full-show-root .pp-instructions__caption {
-    inset-block-start: 53%;
+    inset-block-start: 46%;
     inset-block-end: 7%;
     font-size: 72px;
     line-height: 1.1;
@@ -232,4 +236,133 @@
   .tzv4-stage .full-show-root .pp-instructions__poll-note {
     font-size: 64px;
   }
+}
+
+/* Original panel material and corners form a faithful nine-slice derivative.
+   The brand remains live localized text; this is not a flattened source header. */
+.tzv4-stage .full-show-root .pp-instructions__brand-plaque {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(640px, 100%);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 14px 52px;
+}
+.tzv4-stage .full-show-root .pp-instructions__sculpted-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tzv4-stage .full-show-root .pp-instructions__sculpted-frame::before,
+.tzv4-stage .full-show-root .pp-instructions__sculpted-frame::after {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 44px 38px;
+  border-image-source: var(--pp-panel-art);
+  border-image-slice: 32% 10% 10% fill;
+  border-image-repeat: stretch;
+  content: "";
+}
+.tzv4-stage .full-show-root .pp-instructions__sculpted-frame::after {
+  inset-block-end: auto;
+  height: 62px;
+  transform: rotate(180deg);
+}
+.tzv4-stage .full-show-root .pp-instructions__portrait-frame {
+  display: none;
+}
+
+/* Only the actual portrait Stage uses the full-height three-row composition.
+   Embedded landscape previews retain the canonical three-column scene. */
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__header {
+  inset: 28px 7% auto;
+  height: 244px;
+  grid-template-rows: 84px minmax(0, 1fr);
+  gap: 12px;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__brand-plaque {
+  width: min(600px, 100%);
+  padding: 12px 50px;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__brand {
+  font-size: max(42px, calc(12px / var(--scale, 1)));
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__title {
+  font-size: 76px;
+  line-height: 1.08;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__steps {
+  inset: 304px 7% 128px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__panel {
+  visibility: hidden;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__portrait-frame {
+  display: block;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__number {
+  inset: calc(50% - 48px) auto auto;
+  inset-inline-start: 4%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-image: var(--pp-panel-art);
+  background-size: 475% auto;
+  background-position: 50% 4.5%;
+  font-size: max(48px, calc(12px / var(--scale, 1)));
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__illustration {
+  inset: 12% auto 12%;
+  inset-inline-start: 20%;
+  width: 25%;
+  height: auto;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__caption {
+  inset: 12% 8% 12% 47%;
+  font-size: max(48px, calc(14px / var(--scale, 1)));
+  line-height: 1.14;
+}
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions__poll-note {
+  inset: auto 8% 30px;
+  font-size: max(42px, calc(12px / var(--scale, 1)));
+  line-height: 1.2;
+}
+
+/* Geometry follows the scene direction even when caption text has dir=auto. */
+.tzv4-stage[data-native-layout="portrait"]
+  .full-show-root
+  .pp-instructions[dir="rtl"]
+  .pp-instructions__caption {
+  inset-inline: auto;
+  left: 8%;
+  right: 47%;
 }

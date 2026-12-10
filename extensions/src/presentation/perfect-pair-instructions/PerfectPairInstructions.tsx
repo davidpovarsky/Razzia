@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react"
 import { useTranslation } from "react-i18next"
 import type { TadazzV4Data } from "../tadazz-v4/types"
+import {
+  supportsNativeStagePortrait,
+  useNativeStageCapability,
+  useNativeStageLayout,
+} from "../tadazz-v4/native-stage-layout"
 import { StageFitText } from "../stage-fit-text"
 import {
   useOptionalShowTheme,
@@ -52,13 +57,25 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
   const { t, i18n } = useTranslation("extensions")
   const theme = useOptionalShowTheme()
   const visualSlot = useThemeVisualSlot()
+  const layout = useNativeStageLayout()
+  const assetBaseUrl =
+    typeof document === "undefined" ? undefined : document.baseURI
   const { useOriginalBackdrop, headingInk } = resolveInstructionBackdrop({
     theme,
     data,
     visualSlot: visualSlot ?? undefined,
-    assetBaseUrl:
-      typeof document === "undefined" ? undefined : document.baseURI,
+    assetBaseUrl,
   })
+  const portraitCapable =
+    useOriginalBackdrop &&
+    supportsNativeStagePortrait(
+      theme,
+      visualSlot ?? "interlude",
+      data,
+      assetBaseUrl,
+    )
+  useNativeStageCapability("perfect-pair-instructions", portraitCapable)
+  const titleMinimum = layout.portrait ? Math.max(44, 14 / layout.scale) : 64
   const bodyFont = 'var(--show-theme-font, "Rubik Variable", Rubik, sans-serif)'
   const titleFont =
     theme?.slots.opening.openingCover?.title.font === "celebration-serif"
@@ -80,6 +97,10 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
       className="pp-instructions"
       data-testid="perfect-pair-instructions"
       data-instructions-layout="three-original-panels"
+      data-instructions-portrait={layout.portrait ? "true" : "false"}
+      data-native-capability={
+        portraitCapable ? "perfect-pair-instructions" : undefined
+      }
       dir={i18n.dir()}
       style={
         {
@@ -97,9 +118,18 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
         />
       )}
       <header className="pp-instructions__header">
-        <p className="pp-instructions__brand" style={{ fontFamily: titleFont }}>
-          {t("perfectPairInstructions.brand")}
-        </p>
+        <div className="pp-instructions__brand-plaque">
+          <span
+            className="pp-instructions__sculpted-frame"
+            aria-hidden="true"
+          />
+          <p
+            className="pp-instructions__brand"
+            style={{ fontFamily: titleFont }}
+          >
+            {t("perfectPairInstructions.brand")}
+          </p>
+        </div>
         <h2
           className="pp-instructions__title"
           data-studio-element="title"
@@ -113,11 +143,12 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
               theme?.definition.version,
               theme?.definition.tokens.fontId,
               titleFont,
+              layout.portrait,
               JSON.stringify(theme?.elements?.title),
             ].join(":")}
             className="pp-instructions__title-fit"
             text={title}
-            minFontSize={64}
+            minFontSize={titleMinimum}
             style={fitStyle}
           />
         </h2>
@@ -133,6 +164,10 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
               className="pp-instructions__panel"
               src={`${assetBase}/panel.webp`}
               alt=""
+              aria-hidden="true"
+            />
+            <span
+              className="pp-instructions__sculpted-frame pp-instructions__portrait-frame"
               aria-hidden="true"
             />
             <span className="pp-instructions__number" aria-hidden="true">
