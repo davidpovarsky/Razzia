@@ -790,6 +790,8 @@ export const publishedGameIds = [
   "number-quest",
   "time-travellers",
   "around-the-world",
+  "royal-quiz",
+  "mystery-noir",
 ] as const
 
 export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(

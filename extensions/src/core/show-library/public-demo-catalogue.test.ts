@@ -71,12 +71,33 @@ describe("published gallery games", () => {
       "number-quest",
       "time-travellers",
       "around-the-world",
+      "royal-quiz",
+      "mystery-noir",
     ])
     for (const game of authoredDemoCatalogue) {
       if (!(publishedGameIds as readonly string[]).includes(game.id))
         expect(getPublicDemo(game.id)).toBeUndefined()
     }
     expect(getPublicDemo("private-customer-game")).toBeUndefined()
+  })
+
+  it.each([
+    ["royal-quiz", "The Crown Challenge"],
+    ["mystery-noir", "The Midnight Case"],
+  ] as const)("restores %s exactly once without changing its authored show", (id, title) => {
+    const original = getAuthoredDemo(id)!
+    const restored = getPublicDemo(id)!
+    expect(publicDemoCatalogue.filter((game) => game.id === id)).toHaveLength(1)
+    expect(restored.metadata.title).toBe(title)
+    expect(restored.show).toEqual(original.show)
+    expect(restored.show.defaults?.showTheme).toEqual({
+      id,
+      version: "1.1.0",
+      overrides: {},
+    })
+    expect(restored.metadata.coverUrl).toBe(
+      `/tadazz-show/originals/${id}/1.1.0/poster.webp`,
+    )
   })
 
   it.each(publicDemoCatalogue)(
