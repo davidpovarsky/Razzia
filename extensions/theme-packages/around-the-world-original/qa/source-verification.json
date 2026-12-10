@@ -1,0 +1,29 @@
+{
+  "status": "NOT_ACCEPTED",
+  "implementationBase": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "packageId": "around-the-world-original",
+  "version": "1.0.0",
+  "sourceTests": {
+    "node": 10,
+    "passed": true,
+    "svgGeometryPairs": 10,
+    "exactGeometry": true
+  },
+  "nativeBuild": "NOT_RUN",
+  "chromium": "NOT_RUN",
+  "webkit": "NOT_RUN",
+  "physicalDevices": "NOT_RUN",
+  "audioReview": "NOT_RUN",
+  "animationVideo": "NOT_RUN",
+  "independentQA": "PENDING",
+  "deployment": "NOT_DEPLOYED",
+  "blocking": [
+    "An adequate approved original3Dcover is not yet established; current poster is explicitly concept-only."
+  ],
+  "commonRemaining": [
+    "Native compiler/type contract must pass against exact base.",
+    "Review long/short EN+HE text,2–5 image/text answers,surveys,QR/phone modes and actual standings/winner ties.",
+    "Desktop/tablet/phone/wide projector inChromiumandWebKit; physicaldevice testing separate.",
+    "Originalsoundtrack andtransition timing not claimed completed; platformaudio authority retained."
+  ]
+}

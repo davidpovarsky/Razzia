@@ -1,0 +1,112 @@
+{
+  "format": "tadazz-package",
+  "formatVersion": 1,
+  "id": "around-the-world-original",
+  "version": "1.0.0",
+  "displayName": "Around the World — Original Source Candidate",
+  "author": "Tadazz / owner-authorized Design Master",
+  "requires": {
+    "packageApi": 1,
+    "runtimeApi": 1
+  },
+  "contents": [
+    {
+      "kind": "sandboxed-react-theme",
+      "id": "around-the-world-original",
+      "path": "theme/theme.json",
+      "demo": false
+    }
+  ],
+  "files": [
+    {
+      "path": "original-artwork.provenance.json",
+      "kind": "descriptor",
+      "bytes": 3776,
+      "sha256": "839fae1ab40c2a91b84447bd2e4e4e0e926a171ea4ba7637cf38fdbf6db9fe7c",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/backdrop.png",
+      "kind": "image",
+      "bytes": 154088,
+      "sha256": "d41943d261d57dcc353db408efc2b7abaf0e309e5c928f552bed8b94f115dc6d",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/poster.png",
+      "kind": "image",
+      "bytes": 154481,
+      "sha256": "42334eff2e0cc62147ed49af0bda0828b404acd95e04f3d2047487fb7bc1aa98",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/entry.tsx",
+      "kind": "source",
+      "bytes": 22821,
+      "sha256": "11327ab68de43f3f70c42b76e67ffe6bc3f5c5eccbfef86cc7dfdec2db5c6e37",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/messages.ts",
+      "kind": "source",
+      "bytes": 9375,
+      "sha256": "671aebbbf981c3df61a63255333f124a8053b26bfd5be729f0f747747621a4d6",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/original-artwork.tsx",
+      "kind": "source",
+      "bytes": 62401,
+      "sha256": "1499161e9f7883548ef9443410518cb4c007b3b24b88d8136824416f1d73bc4d",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/scene-model.ts",
+      "kind": "source",
+      "bytes": 3579,
+      "sha256": "3cd8f3a6505f709024d35db3fb949f35ac9e572609bd3ef5b99b81504c8919ea",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/style.css",
+      "kind": "style",
+      "bytes": 26409,
+      "sha256": "ac76796f24a93c389b907f62338a2ad3e92aaba015f0742ea09a38d0b99146bf",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    },
+    {
+      "path": "theme/theme.json",
+      "kind": "descriptor",
+      "bytes": 36324,
+      "sha256": "181a3e12e812a4cb9c9bc3ca8e8272598c1b7c8133be90bfa25235bc3b63b0db",
+      "rights": "owner-authorized",
+      "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
+      "exportable": true
+    }
+  ]
+}

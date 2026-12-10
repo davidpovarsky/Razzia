@@ -1,0 +1,1182 @@
+{
+  "manifestVersion": 1,
+  "id": "around-the-world-original",
+  "version": "1.0.0",
+  "nameKey": "around-the-world-original.name",
+  "descriptionKey": "around-the-world-original.description",
+  "category": "show",
+  "kind": "sandboxed-react",
+  "rendererApiVersion": 1,
+  "rendererId": "tadazz-sandbox-stage",
+  "posterAssetId": "around-the-world-original.poster",
+  "provenance": "Owner-supplied Dec8 Around the World composition concept; approved full-resolution3Dcover remains unresolved. Isolated native implementation candidate. NOT_ACCEPTED; no catalogue/customer binding or deployment.",
+  "capabilities": {
+    "playModes": [
+      "quiz",
+      "survey"
+    ],
+    "questionTypes": [
+      "single",
+      "multi",
+      "estimation"
+    ],
+    "roles": [
+      "manager",
+      "player",
+      "spectator"
+    ],
+    "minAnswers": 2,
+    "maxAnswers": 5,
+    "reducedMotion": "same-theme-static",
+    "animationPresets": [
+      "company-opening",
+      "grand-opening",
+      "representative-directory",
+      "phone-instructions",
+      "connection-readiness",
+      "round-one",
+      "story-progress",
+      "tie-break",
+      "story-assembly",
+      "story-live",
+      "round-two",
+      "grand-finale",
+      "top-pick",
+      "round-recap",
+      "interlude",
+      "z-wipe"
+    ]
+  },
+  "tokens": {
+    "background": "#062e37",
+    "foreground": "#fff9eb",
+    "accent": "#ffda82",
+    "fontId": "rubik",
+    "stageAspect": "16:9",
+    "imageSizing": "square-contain",
+    "palette": {
+      "night": "#062e37",
+      "purple": "#185c62",
+      "violet": "#185c62",
+      "pink": "#fa906b",
+      "blue": "#a8f3cf",
+      "royal": "#185c62",
+      "lime": "#ffda82",
+      "gold": "#ffda82",
+      "cream": "#fff9eb",
+      "ink": "#062e37"
+    },
+    "effects": "original-theme-v1",
+    "contrast": "light-on-dark-with-selected-outline"
+  },
+  "slots": {
+    "firstPaint": {
+      "defaultVariantId": "around-the-world-original.firstPaint.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.firstPaint.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-shell",
+          "animationId": "classic.firstPaint",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "opening": {
+      "defaultVariantId": "around-the-world-original.opening.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.opening.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-opening",
+          "animationId": "classic.opening",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "lobby": {
+      "defaultVariantId": "around-the-world-original.lobby.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lobby",
+          "animationId": "classic.lobby",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "question": {
+      "defaultVariantId": "around-the-world-original.question.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.question.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-question",
+          "animationId": "classic.question",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "answerCards": {
+      "defaultVariantId": "around-the-world-original.answerCards.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.answerCards.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-cards",
+          "animationId": "classic.answerCards",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "voting": {
+      "defaultVariantId": "around-the-world-original.voting.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.voting.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-voting",
+          "animationId": "classic.voting",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "timer": {
+      "defaultVariantId": "around-the-world-original.timer.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.timer.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-timer",
+          "animationId": "classic.timer",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "voteLock": {
+      "defaultVariantId": "around-the-world-original.voteLock.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.voteLock.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lock",
+          "animationId": "classic.voteLock",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "resultsReveal": {
+      "defaultVariantId": "around-the-world-original.resultsReveal.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.resultsReveal.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-results",
+          "animationId": "classic.resultsReveal",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "leaderboard": {
+      "defaultVariantId": "around-the-world-original.leaderboard.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-leaderboard",
+          "animationId": "classic.leaderboard",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "rankUpdate": {
+      "defaultVariantId": "around-the-world-original.rankUpdate.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.rankUpdate.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-rank",
+          "animationId": "classic.rankUpdate",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "zzTransition": {
+      "defaultVariantId": "around-the-world-original.zzTransition.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-zz",
+          "animationId": "classic.zzTransition",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "interlude": {
+      "defaultVariantId": "around-the-world-original.interlude.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.interlude.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-interlude",
+          "animationId": "classic.interlude",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "closing": {
+      "defaultVariantId": "around-the-world-original.closing.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.closing.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-closing",
+          "animationId": "classic.closing",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "personalResult": {
+      "defaultVariantId": "around-the-world-original.personalResult.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.personalResult.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-personal-result",
+          "animationId": "classic.personalResult",
+          "backgroundAssetId": "around-the-world-original.backdrop",
+          "logoAssetId": "around-the-world-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    }
+  },
+  "audioEvents": {
+    "opening": {
+      "defaultVariantId": "around-the-world-original.audio.opening.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.opening.default",
+          "labelKey": "extensions:themes.default",
+          "inheritPlatform": true,
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "lobby": {
+      "defaultVariantId": "around-the-world-original.audio.lobby.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        },
+        {
+          "id": "around-the-world-original.audio.lobby.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "showQuestion": {
+      "defaultVariantId": "around-the-world-original.audio.showQuestion.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.showQuestion.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.showQuestion.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "answersMusic": {
+      "defaultVariantId": "around-the-world-original.audio.answersMusic.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.answersMusic.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.answersMusic.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "answerSelected": {
+      "defaultVariantId": "around-the-world-original.audio.answerSelected.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.answerSelected.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "player"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "answerSubmitted": {
+      "defaultVariantId": "around-the-world-original.audio.answerSubmitted.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.answerSubmitted.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "player"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.answerSubmitted.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "player"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "timerWarning": {
+      "defaultVariantId": "around-the-world-original.audio.timerWarning.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.timerWarning.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.timerWarning.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        },
+        {
+          "id": "around-the-world-original.audio.timerWarning.urgent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.timerWarning.final",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": false
+    },
+    "timerExpired": {
+      "defaultVariantId": "around-the-world-original.audio.timerExpired.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.timerExpired.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.timerExpired.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "voteLocked": {
+      "defaultVariantId": "around-the-world-original.audio.voteLocked.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.voteLocked.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.voteLocked.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "revealResults": {
+      "defaultVariantId": "around-the-world-original.audio.revealResults.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.revealResults.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.revealResults.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        },
+        {
+          "id": "around-the-world-original.audio.revealResults.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.revealResults.music",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.revealResults.fallback",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.revealResults.story-mixer",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.revealResults.story-reveal",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "leaderboard": {
+      "defaultVariantId": "around-the-world-original.audio.leaderboard.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.leaderboard.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "zzTransition": {
+      "defaultVariantId": "around-the-world-original.audio.zzTransition.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.zzTransition.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "podium1": {
+      "defaultVariantId": "around-the-world-original.audio.podium1.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.podium1.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.podium1.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium2": {
+      "defaultVariantId": "around-the-world-original.audio.podium2.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.podium2.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.podium2.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium3": {
+      "defaultVariantId": "around-the-world-original.audio.podium3.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.podium3.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.podium3.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "closing": {
+      "defaultVariantId": "around-the-world-original.audio.closing.default",
+      "variants": [
+        {
+          "id": "around-the-world-original.audio.closing.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "around-the-world-original.audio.closing.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    }
+  },
+  "choreographyCues": {
+    "timer-ended": {
+      "event": "timerExpired",
+      "variantId": "around-the-world-original.audio.timerExpired.default"
+    },
+    "vote-locked": {
+      "event": "voteLocked",
+      "variantId": "around-the-world-original.audio.voteLocked.default"
+    },
+    "countdown-ended": {
+      "event": "voteLocked",
+      "variantId": "around-the-world-original.audio.voteLocked.default"
+    },
+    "survey-reveal": {
+      "event": "revealResults",
+      "variantId": "around-the-world-original.audio.revealResults.default"
+    },
+    "top-pick-reveal": {
+      "event": "revealResults",
+      "variantId": "around-the-world-original.audio.revealResults.accent"
+    },
+    "timer-tick": {
+      "event": "timerWarning",
+      "variantId": "around-the-world-original.audio.timerWarning.default"
+    },
+    "timer-urgent": {
+      "event": "timerWarning",
+      "variantId": "around-the-world-original.audio.timerWarning.urgent"
+    },
+    "timer-final": {
+      "event": "timerWarning",
+      "variantId": "around-the-world-original.audio.timerWarning.final"
+    },
+    "story-begin": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "wipe-covered": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "company-ident": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "tadazz-welcome": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "opening-portal": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "opening-logo": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "directory-loaded": {
+      "event": "lobby",
+      "variantId": "around-the-world-original.audio.lobby.accent"
+    },
+    "phone-ready": {
+      "event": "lobby",
+      "variantId": "around-the-world-original.audio.lobby.accent"
+    },
+    "readiness-grid": {
+      "event": "lobby",
+      "variantId": "around-the-world-original.audio.lobby.accent"
+    },
+    "round-launch": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "story-progress-update": {
+      "event": "lobby",
+      "variantId": "around-the-world-original.audio.lobby.accent"
+    },
+    "story-assembled": {
+      "event": "revealResults",
+      "variantId": "around-the-world-original.audio.revealResults.default"
+    },
+    "story-live-hold": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "finale-impact": {
+      "event": "closing",
+      "variantId": "around-the-world-original.audio.closing.default"
+    },
+    "curtains-closed": {
+      "event": "zzTransition",
+      "variantId": "around-the-world-original.audio.zzTransition.default"
+    },
+    "story-mixer-track": {
+      "event": "revealResults",
+      "variantId": "around-the-world-original.audio.revealResults.story-mixer"
+    },
+    "story-reveal-track": {
+      "event": "revealResults",
+      "variantId": "around-the-world-original.audio.revealResults.story-reveal"
+    }
+  },
+  "assets": [
+    {
+      "id": "around-the-world-original.poster",
+      "url": "../shared/art/poster.png",
+      "kind": "image",
+      "bytes": 154481,
+      "sha256": "42334eff2e0cc62147ed49af0bda0828b404acd95e04f3d2047487fb7bc1aa98",
+      "rights": "owner-authorized",
+      "provenance": "Exact rasterization of the supplied composition-concept SVG opening art. NOT an approved3Dcover. Private review candidate only; must not replace catalogue cover.",
+      "preload": "slot"
+    },
+    {
+      "id": "around-the-world-original.backdrop",
+      "url": "../shared/art/backdrop.png",
+      "kind": "image",
+      "bytes": 154088,
+      "sha256": "d41943d261d57dcc353db408efc2b7abaf0e309e5c928f552bed8b94f115dc6d",
+      "rights": "owner-authorized",
+      "provenance": "Exact rasterization of supplied Dec8 question-scene SVG geometry. Original source SVG preserved with hash; live scene uses native DOM and original inline SVG, never the reference fake question/roster/results.",
+      "preload": "critical"
+    },
+    {
+      "id": "around-the-world-original.brand",
+      "url": "../shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "rights": "owner-authorized",
+      "provenance": "Unchanged native Tadazz motion logo, source Number Quest1.2.0 SHA4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672.",
+      "preload": "critical"
+    }
+  ],
+  "adapterAssets": {
+    "questionBackdrop": "around-the-world-original.backdrop",
+    "showBackdrop": "around-the-world-original.backdrop",
+    "brandLogo": "around-the-world-original.brand"
+  },
+  "localizations": {
+    "en": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "Goldy’s original globe, compass and brass travel composition, with eight live show scenes.",
+      "extensions:themes.silent": "Silent",
+      "extensions:themes.default": "Theme default"
+    },
+    "fr": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "La création originale de Goldy : globe, boussole et laiton, avec huit scènes de jeu dynamiques.",
+      "extensions:themes.silent": "Silence",
+      "extensions:themes.default": "Valeur du thème"
+    },
+    "de": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "Goldys Originaldesign mit Globus, Kompass und Messing für acht dynamische Spielszenen.",
+      "extensions:themes.silent": "Stumm",
+      "extensions:themes.default": "Designstandard"
+    },
+    "es": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "El diseño original de Goldy con globo, brújula y latón para ocho escenas de juego dinámicas.",
+      "extensions:themes.silent": "Silencio",
+      "extensions:themes.default": "Valor del tema"
+    },
+    "it": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "Il design originale di Goldy con globo, bussola e ottone per otto scene di gioco dinamiche.",
+      "extensions:themes.silent": "Silenzio",
+      "extensions:themes.default": "Valore del tema"
+    },
+    "ja": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "地球儀、コンパス、真鍮が彩るGoldyのオリジナルデザイン。8つのゲームシーンに対応。",
+      "extensions:themes.silent": "無音",
+      "extensions:themes.default": "テーマの既定値"
+    },
+    "tr": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "Goldy’nin küre, pusula ve pirinç ayrıntılı özgün tasarımı; sekiz dinamik oyun sahnesi.",
+      "extensions:themes.silent": "Sessiz",
+      "extensions:themes.default": "Tema varsayılanı"
+    },
+    "vi": {
+      "around-the-world-original.name": "Around the World",
+      "around-the-world-original.description": "Thiết kế nguyên bản của Goldy với địa cầu, la bàn và sắc đồng thau cho tám cảnh chơi động.",
+      "extensions:themes.silent": "Im lặng",
+      "extensions:themes.default": "Mặc định của chủ đề"
+    },
+    "he": {
+      "around-the-world-original.name": "מסביב לעולם",
+      "around-the-world-original.description": "עיצוב המסע המקורי של גולדי עם גלובוס, מצפן ופליז, בשמונה מסכי משחק חיים.",
+      "extensions:themes.silent": "ללא שמע",
+      "extensions:themes.default": "ברירת המחדל של הערכה"
+    }
+  },
+  "sandbox": {
+    "runtimeApi": 1,
+    "entry": "theme/src/entry.tsx",
+    "slots": {
+      "opening": "implemented",
+      "lobby": "implemented",
+      "question": "implemented",
+      "answerCards": "implemented",
+      "voting": "implemented",
+      "voteLocked": "implemented",
+      "results": "implemented",
+      "leaderboard": "implemented",
+      "interlude": "implemented",
+      "closing": "implemented",
+      "personalResult": "implemented"
+    },
+    "roles": [
+      "manager",
+      "player",
+      "spectator"
+    ],
+    "assetPaths": [
+      "shared/art/poster.png",
+      "shared/art/backdrop.png",
+      "shared/art/tadazz-logo.webp"
+    ]
+  },
+  "defaultAnswerEntrance": "cascade-drop",
+  "editableElements": [
+    {
+      "id": "theme:brand",
+      "label": {
+        "en": "Tadazz brand",
+        "he": "מותג Tadazz"
+      },
+      "properties": [
+        "width",
+        "opacity",
+        "offsetX",
+        "offsetY",
+        "hidden"
+      ]
+    },
+    {
+      "id": "theme:trophy",
+      "label": {
+        "en": "Winner trophy",
+        "he": "גביע הזוכה"
+      },
+      "properties": [
+        "width",
+        "opacity",
+        "offsetX",
+        "offsetY",
+        "rotation",
+        "effect",
+        "effectDurationMs",
+        "hidden"
+      ],
+      "effects": [
+        "none",
+        "fade",
+        "zoom-soft",
+        "spotlight"
+      ],
+      "defaultEffect": "none"
+    }
+  ]
+}

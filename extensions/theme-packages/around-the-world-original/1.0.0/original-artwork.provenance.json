@@ -1,0 +1,99 @@
+{
+  "format": "tadazz-original-artwork-provenance",
+  "version": 1,
+  "author": "Tadazz owner-supplied design reference; native implementation by Design Master",
+  "source": {
+    "repositoryPath": "extensions/theme-packages/around-the-world-original/original-source/section.html",
+    "bytes": 63550,
+    "sha256": "719639efcae5c3fba025b92cbf8d053ebabb40a42b42c42d126b8d681604ec39",
+    "fullDocumentSha256": "ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c",
+    "driveFileId": "1JDWDRwC8FVLBB0x0gF7AgxXEZpVQFeb1",
+    "gmailMessageId": "1a25649f378aa6a5",
+    "asanaTaskId": "1221285717770842"
+  },
+  "derivation": "Original SVG geometry, colours, filters and decorative placement retained. JSX attribute names adapted and noninteractive SVG focus disabled. Responsive DOM uses live public SDK state; original example PIN, roster, question, votes and scores are not runtime data.",
+  "svgSources": [
+    {
+      "sceneIndex": 0,
+      "component": "OpeningArtwork",
+      "bytes": 5793,
+      "sha256": "32177b157ea9db6837f2ca93994e5a71ef3e02727d1aa61d16902d6d4ba15ae5"
+    },
+    {
+      "sceneIndex": 1,
+      "component": "LobbyArtwork",
+      "bytes": 5796,
+      "sha256": "12a191403161512251e9f19fe73f52618eebb536adabed3c677a8521e013f68c"
+    },
+    {
+      "sceneIndex": 2,
+      "component": "RoundArtwork",
+      "bytes": 5788,
+      "sha256": "8389228ac67625eebf8719ea51dfc5bb94c18806874ca8f9c0723e5cba90ca64"
+    },
+    {
+      "sceneIndex": 3,
+      "component": "QuestionArtwork",
+      "bytes": 5799,
+      "sha256": "dd8acdc0bec8ec57de9799a18715c291616bd56e1ceb310e07a9b6a80d616a1a"
+    },
+    {
+      "sceneIndex": 4,
+      "component": "RevealArtwork",
+      "bytes": 5794,
+      "sha256": "f94ac3610ca21c8dc0ac8c3fb29ed98d11bc829f5ee7785f8d20573d1a5b44fd"
+    },
+    {
+      "sceneIndex": 5,
+      "component": "LeaderboardArtwork",
+      "bytes": 5797,
+      "sha256": "bae66bfa39b68d0f29014a976d44ccef8037fde881c74233eec0bb56378e0037"
+    },
+    {
+      "sceneIndex": 6,
+      "component": "WinnerArtwork",
+      "bytes": 5797,
+      "sha256": "0e4c4f39770d810fcb20497bcaccbcb461cb63a70d5aafc1fc1a3d802ddb41d4"
+    },
+    {
+      "sceneIndex": 7,
+      "component": "OriginalConfetti",
+      "bytes": 8355,
+      "sha256": "6f73dea6a62b9e1c7f654ac1fb5b1bff0451e4d2d724bc89266f2ee1d313eb8d"
+    },
+    {
+      "sceneIndex": 8,
+      "component": "OriginalTrophy",
+      "bytes": 1409,
+      "sha256": "778b7b61b2ca9f5bd3f9ac0a4cc5834e7de6cc455540a18e6192cfc09a56eed7"
+    },
+    {
+      "sceneIndex": 9,
+      "component": "ClosingArtwork",
+      "bytes": 5803,
+      "sha256": "95ceb9205e020b5e548c3e12f591aa063111ef0c34d58e918573ee38b6aaada6"
+    }
+  ],
+  "sourceModuleSha256": "1499161e9f7883548ef9443410518cb4c007b3b24b88d8136824416f1d73bc4d",
+  "originalCss": {
+    "bytes": 12211,
+    "sha256": "a791026d7e6c4ed1481af051ff2b30f29f9aba07e2441da80768fff00fe3b939"
+  },
+  "implementationBase": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "sdkPatternSource": "45cbce92cb6e39099d3c21f2a56654ce52c9851c — Number Quest original portable package",
+  "acceptance": "NOT_ACCEPTED. Source/geometry tests only. Native build, actual Chromium/WebKit matrix, physical devices, animation/audio review and independent acceptance pending. No catalogue/customer binding.",
+  "derivedRuntimeAssets": {
+    "shared/art/tadazz-logo.webp": {
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672"
+    },
+    "shared/art/backdrop.png": {
+      "bytes": 154088,
+      "sha256": "d41943d261d57dcc353db408efc2b7abaf0e309e5c928f552bed8b94f115dc6d"
+    },
+    "shared/art/poster.png": {
+      "bytes": 154481,
+      "sha256": "42334eff2e0cc62147ed49af0bda0828b404acd95e04f3d2047487fb7bc1aa98"
+    }
+  }
+}
