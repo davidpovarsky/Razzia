@@ -3,6 +3,10 @@ import content from "./celebration-game-content.json" with { type: "json" }
 import { poll, quiz } from "./public-demo-authoring"
 import { celebrationMedia } from "./celebration-media"
 import {
+  PERFECT_PAIR_CHAPTER_VERSION,
+  perfectPairChapterScope,
+} from "../show-themes/perfect-pair-chapter-art"
+import {
   CELEBRATION_COVER_VERSION,
   celebrationCover,
 } from "../show-themes/celebration-cover-art"
@@ -47,12 +51,17 @@ export function celebrationShow(
   ]
 
   game.rounds.forEach(([title, description], round) => {
+    const chapterScope =
+      game.id === "perfect-pair"
+        ? perfectPairChapterScope(round + 1)
+        : undefined
     cards.push({
       ...pause,
       key: `round-${round + 1}`,
       kind: "transition",
       title,
       description,
+      ...(chapterScope ? { themeOverrides: chapterScope } : {}),
     })
 
     const first = round * 5
@@ -172,7 +181,10 @@ export function celebrationShow(
     defaults: {
       showTheme: {
         id: game.id,
-        version: CELEBRATION_COVER_VERSION,
+        version:
+          game.id === "perfect-pair"
+            ? PERFECT_PAIR_CHAPTER_VERSION
+            : CELEBRATION_COVER_VERSION,
         overrides: {},
       },
     },

@@ -1,4 +1,5 @@
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
+import { createPerfectPairChapterTheme } from "./perfect-pair-chapters"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
@@ -671,9 +672,20 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
   return showThemeDefinitionSchema.parse(theme)
 })
 
+const perfectPairCoverTheme = celebrationCoverThemes.find(
+  (theme) => theme.id === "perfect-pair",
+)
+if (!perfectPairCoverTheme) {
+  throw new Error("Missing original Perfect Pair cover definition")
+}
+const perfectPairChapterTheme = createPerfectPairChapterTheme(
+  perfectPairCoverTheme,
+)
+
 export const bundledGalleryThemes = Object.freeze([
   ...styles.map(makeGalleryTheme),
   ...legacyCelebrations,
   ...celebrationCoverThemes,
+  perfectPairChapterTheme,
   storyBuilderTheme,
 ])

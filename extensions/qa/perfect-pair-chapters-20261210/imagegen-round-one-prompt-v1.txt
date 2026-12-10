@@ -1,0 +1,13 @@
+Use case: precise-object-edit.
+Asset type: title-free original background for Tadazz Gameshow, The Perfect Pair, Round One.
+Input image 1 is the EDIT TARGET, the original full-size 1672×941 PNG. Preserve its entire original composition and framing.
+
+Primary request: remove ONLY these three pieces of lettering from the image:
+1. The words "ROUND ONE" inside the small dark-green gold-outlined label at the top center.
+2. The large words "ONCE UPON A TIME" on the long cream-and-gold title plaque.
+3. The italic subtitle "Before they were the chosson and kallah..." below the plaque.
+
+Replace only the letter pixels and their letter shadows with the immediate underlying original surface: dark green velvet within the top label, the matching warm cream plaque material within the title plaque, and matching dark green velvet behind the subtitle. Leave all three areas clean and empty so the application can overlay live editable text later.
+
+Strict invariants: preserve the exact outer and inner gold borders of both plaques, the cream plaque shape, highlight and texture; all gold decorative lines and the central diamond below the subtitle; the green curtains, tassels and velvet lighting; the open album and its page shapes, gold photo corners and page illustrations; the same two children's photographs with their faces, expressions, clothing and positions; the teddy bear, stacked books, wooden toy train, spinning top and foreground photographs; all colors, lighting, textures, shadows, object sizes, camera framing and object locations. Keep the letters A, B and C on the wooden toy blocks EXACTLY as in the original—these are part of the toys and must not be removed.
+Do not add any new text, symbols, logos, objects, panel, blur, vignette or watermark. Do not redesign, crop, zoom, move, replace or simplify any other part of the artwork. Keep the original wide image aspect ratio and full edge-to-edge composition. Preserve the original 1672×941 dimensions if possible. Opaque background, no transparency.

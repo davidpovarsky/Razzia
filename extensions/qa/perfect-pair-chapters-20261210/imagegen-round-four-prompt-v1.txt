@@ -1,0 +1,12 @@
+Use case: precise-object-edit.
+Asset type: title-free original background for Tadazz Gameshow, The Perfect Pair, Looking Ahead chapter.
+Input image 1 is the EDIT TARGET, the original full-size 1672×941 PNG. Preserve its complete original composition and framing.
+
+Primary request: remove ONLY these two blocks of baked-in lettering:
+1. The large two-line words "LOOKING AHEAD" inside the dark green, gold-edged plaque on the upper right.
+2. The two-line italic subtitle "What does the future have in store?" on the cream wall below that plaque.
+
+Replace only the lettering and its lettering shadows with the matching immediate original underlying surface: the dark green plaque material behind the heading, and the cream textured wall behind the subtitle. Leave both regions clean and empty for the application to overlay live editable text later.
+
+Strict invariants: preserve every edge, ornament, outline, bevel, highlight and exact shape of the gold plaque and cream arch; the little house icon above the plaque and its horizontal gold lines; the gold divider and small diamond below the subtitle; green velvet curtains and their folds; the miniature stone house, windows, warm interior lights, roof, chimney, door, lamps and steps; the plant and gold pot; the clock including its Roman numerals and hands; the books and their original gold cover/spine markings; the large gold key; the white and gold lidded bowl; the wicker basket and folded fabric; the tabletop, foreground cloth, original palette, reflections, lighting, shadows, proportions and all object positions.
+Do not remove markings on books, clock numerals or any decorative line. Do not add a round-number label: the original does not have one. Do not add any text, logos, objects, panels, blur or watermark. Do not crop, zoom, redesign, simplify or recompose. Keep the original full wide aspect ratio and edge-to-edge framing. Preserve 1672×941 dimensions if possible. Opaque image, no transparency.

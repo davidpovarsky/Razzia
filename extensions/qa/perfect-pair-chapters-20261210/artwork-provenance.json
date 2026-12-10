@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "purpose": "Perfect Pair 1.2 native chapter artwork candidates",
+  "status": "SOURCE_CANDIDATE_NATIVE_VISUAL_ACCEPTANCE_NOT_RUN",
+  "reporter": {
+    "agent_id": "agent-3a9d054fbe174d2bbc1e89a4920a318f",
+    "conversation_id": "conv-494bee868b2341258f0a07e37678c247",
+    "run_id": "chat-4a3b5ff63fab44c8834b23fea880042d"
+  },
+  "source_zip": {
+    "filename": "Perfect_Pair_Original_26_Screen_Concepts.zip",
+    "sha256": "8d68ff4f6db7a523838f97a6fff8118e2e9ff984ccf7b38161e3914534d92945",
+    "bytes": 19949878
+  },
+  "source_inventory": [
+    {
+      "name": "01_Tadazz_opening.png",
+      "bytes": 2441501,
+      "sha256": "b3e6e314551b3406fd47ff245c7da9fcdad3641360a489bf1c22f1725e24c8f5",
+      "crc32": "c7983313",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "02_Personalised_welcome.png",
+      "bytes": 2194027,
+      "sha256": "5ed4ed86e2ce5f0f82d2c3c561bfd8530c857b9dc8464b24931331700a92ea7b",
+      "crc32": "c4fce56f",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "03_Join_the_celebration.png",
+      "bytes": 2047966,
+      "sha256": "103cfcffe8188ead4e59de38b3901fac977b4d7a8dcb20a92d3c896190c1ff0a",
+      "crc32": "2fa1cec5",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "04_Our_guests.png",
+      "bytes": 2324851,
+      "sha256": "ed647c5b14bfc2d92f9af9b37b40f6ecea9b682456f6f711cb2a02e4a08a1612",
+      "crc32": "bf56970c",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "05_How_to_play.png",
+      "bytes": 2140199,
+      "sha256": "1d72681392f6c3daf4e92075c3b11802c4fc9d0d7966692a1d726f495800c049",
+      "crc32": "c39b2a01",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "06_Round_one_Once_upon_a_time.png",
+      "bytes": 2322069,
+      "sha256": "3a9ecd20336bbb6cdeb9fd1394b28c01c3d518d633304fe0c54fdbc215ab22bb",
+      "crc32": "94dc784a",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "07_Childhood_photograph_question.png",
+      "bytes": 2745262,
+      "sha256": "ff624cb1f44eefa0d3c51a7c6f866bc4353a31b1852ce96fdb326c59e3f10bcc",
+      "crc32": "06eee82d",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "08_Correct_answer_reveal.png",
+      "bytes": 101546,
+      "sha256": "bc6a02e092a46810bcd3377c41f9f8d645b48b4061ec84ba9f79b1320ed153c3",
+      "crc32": "4dca6acc",
+      "dimensions": [
+        324,
+        223
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "09_Childhood_story_reveal.png",
+      "bytes": 112726,
+      "sha256": "125cb9c788754f8545e448f1d447ffcc8aedc596419de4b8ab447f933bb1b04f",
+      "crc32": "72b9fb89",
+      "dimensions": [
+        319,
+        223
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "10_Round_two_Its_all_in_the_family.png",
+      "bytes": 117738,
+      "sha256": "9ae7638605fed0c35d31998caddb130cf0aa8bd6d84b0be24ed41e78f2b6197e",
+      "crc32": "a1e4e068",
+      "dimensions": [
+        324,
+        223
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "11_Food_image_question.png",
+      "bytes": 109924,
+      "sha256": "8c1c43e5b84b4d5a6862428c86e22a135df1348c645abe3368061751becf96cf",
+      "crc32": "c439071a",
+      "dimensions": [
+        326,
+        225
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "12_Family_survey_results.png",
+      "bytes": 78161,
+      "sha256": "06ae677f37ef51a20f6d98a3f1f9304aa98cbb757fc4ed0c8b4827a0fb433852",
+      "crc32": "1d72d180",
+      "dimensions": [
+        328,
+        164
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "13_Round_three_The_little_things.png",
+      "bytes": 108258,
+      "sha256": "221b330a189fb1c4b882203b33315eafd6af35defdf4bd8369f198c33005d411",
+      "crc32": "d63e89c0",
+      "dimensions": [
+        322,
+        225
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "14_Standard_multiple_choice.png",
+      "bytes": 101077,
+      "sha256": "920aca537b68d4f12e5535dfca27c2b7b483919d015a4a8198a6f2977b84f31a",
+      "crc32": "93d76175",
+      "dimensions": [
+        324,
+        225
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "15_Round_four_Looking_ahead.png",
+      "bytes": 2566370,
+      "sha256": "4ef9bacca0c0634b9e251a1229b3d4b964e51184bd637de728cbba25c9993f59",
+      "crc32": "d1dd792d",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "full_size_reference": true
+    },
+    {
+      "name": "16_Prediction_survey_results.png",
+      "bytes": 99720,
+      "sha256": "d5365453737e1c333daafbd638b9f2b87351ee02df2230ab614d3b687b2b57a3",
+      "crc32": "e0f60a35",
+      "dimensions": [
+        324,
+        225
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "17_Leaderboard.png",
+      "bytes": 96428,
+      "sha256": "12098cb773a40563fe39d9f5d7712283a6d9a7604b80feb0ce3d7b37e79ed892",
+      "crc32": "03c2ecf1",
+      "dimensions": [
+        326,
+        224
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "18_Final_question_announcement.png",
+      "bytes": 90825,
+      "sha256": "e5129814c2f35001c80c5f74142eeaf7b17f00980ae488ca5e324f591a8f67b5",
+      "crc32": "be10ca21",
+      "dimensions": [
+        322,
+        224
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "19_The_results_are_in.png",
+      "bytes": 111586,
+      "sha256": "46b6ad381a1c1dd8145566f5a301ac6b92a10f95837b649677a7ddece18a549b",
+      "crc32": "a7a53c5f",
+      "dimensions": [
+        324,
+        224
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "20_The_podium.png",
+      "bytes": 103877,
+      "sha256": "b0ddc70c60dd31192eebb2378a2fdc20e0b0378b39c64b6ada7513d1a587c22d",
+      "crc32": "5f6f9adc",
+      "dimensions": [
+        319,
+        224
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "21_Our_winner.png",
+      "bytes": 76014,
+      "sha256": "6b4313124ada67c46f8351769441c6660284ae35477cb52f8b9ac998e6d1b1b8",
+      "crc32": "de6885fd",
+      "dimensions": [
+        324,
+        140
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "22_Mazel_Tov_closing.png",
+      "bytes": 110557,
+      "sha256": "de41286611964de5d51670914266c691ff2b14d3e2daf2650bad9f8e0754dad4",
+      "crc32": "d8fb19cb",
+      "dimensions": [
+        324,
+        224
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "23_Picture_mystery.png",
+      "bytes": 75912,
+      "sha256": "b8685aa5262605758693ea90476d3c6be8afe82fddf9de8e57cfc319253b0f2a",
+      "crc32": "2bf97cec",
+      "dimensions": [
+        326,
+        128
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "24_Who_said_it.png",
+      "bytes": 65114,
+      "sha256": "6d90701549266d1df5e9d9f43a3dce4aef0b302ec80346dac85ba3b6971b027e",
+      "crc32": "5c4b15f4",
+      "dimensions": [
+        329,
+        128
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "25_The_secret_answer.png",
+      "bytes": 70382,
+      "sha256": "b59797c63cc8002721112865bb72fb33d492bbf7a9bc8aa7ca7d4d22fb2c02ff",
+      "crc32": "fe3fd313",
+      "dimensions": [
+        320,
+        128
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "26_Believe_it_or_not.png",
+      "bytes": 65495,
+      "sha256": "858dbfa49b3bb9aed90c8c16b1f9ba0001742541eb419411e6218335a8872ade",
+      "crc32": "098a9103",
+      "dimensions": [
+        324,
+        128
+      ],
+      "full_size_reference": false
+    },
+    {
+      "name": "README.txt",
+      "bytes": 808,
+      "sha256": "ded3e81c27ae2be4629ce6be090db07b25ad357f9aead6cbc74f2b7af1180715",
+      "crc32": "9b294d7e"
+    }
+  ],
+  "notes": [
+    "The original ZIP README identifies eight full-size renders and eighteen storyboard crops; concepts contain illustrative content.",
+    "Only original06 and original15 are full-size chapter sources. Original10 and original13 remain source gaps and are not upscaled or replaced.",
+    "Generated edits remove baked text for native editable headings. They are derivatives, not pixel-identical originals.",
+    "Manual source-image review observed the requested lettering absent and original composition retained. Native browser and independent acceptance remain pending."
+  ],
+  "edits": [
+    {
+      "chapter": "once-upon-a-time",
+      "source_member": "06_Round_one_Once_upon_a_time.png",
+      "source_sha256": "3a9ecd20336bbb6cdeb9fd1394b28c01c3d518d633304fe0c54fdbc215ab22bb",
+      "source_bytes": 2322069,
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "tool": "image_gen.imagegen (built-in)",
+      "model": "Not exposed by tool result",
+      "started_at_utc": "2026-12-10T04:49:26.699Z",
+      "finished_at_utc": "2026-12-10T04:50:01.324Z",
+      "elapsed_seconds": 34.625,
+      "prompt_file": "imagegen-round-one-prompt-v1.txt",
+      "prompt_sha256": "533e99adc1a381295c1ce9bcd5651f5eced271e8ed0231e18c5dc8241f132467",
+      "output_file": "once-upon-a-time-title-free-v1.png",
+      "output_sha256": "788fc3b0270a266a4a2b4aaad6a82227da245ae3773e4e2b7c0def7c044160cb",
+      "output_bytes": 2067224,
+      "output_dimensions": [
+        1672,
+        941
+      ],
+      "generated_id": "exec-11b8c5f3-cb60-4dd3-ac70-64ee07f88139",
+      "removed_text": [
+        "ROUND ONE",
+        "ONCE UPON A TIME",
+        "Before they were the chosson and kallah..."
+      ],
+      "preserved_toy_letters": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "chapter": "looking-ahead",
+      "source_member": "15_Round_four_Looking_ahead.png",
+      "source_sha256": "4ef9bacca0c0634b9e251a1229b3d4b964e51184bd637de728cbba25c9993f59",
+      "source_bytes": 2566370,
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "tool": "image_gen.imagegen (built-in)",
+      "model": "Not exposed by tool result",
+      "started_at_utc": "2026-12-10T04:53:44.810Z",
+      "finished_at_utc": "2026-12-10T04:54:25.741Z",
+      "elapsed_seconds": 40.931,
+      "prompt_file": "imagegen-round-four-prompt-v1.txt",
+      "prompt_sha256": "5f12842fa6d9693b6057ebf0d58bb3acbc41523b779c30a1623623fd41eb00ff",
+      "output_file": "looking-ahead-title-free-v1.png",
+      "output_sha256": "531a02653e0939564d4a31e9a90c2ecf85173f53f87f2500b903fe565ed4dfd2",
+      "output_bytes": 2353596,
+      "output_dimensions": [
+        1672,
+        941
+      ],
+      "generated_id": "exec-6997cc58-5c8c-4ad1-b043-4aaeaf7adab4",
+      "removed_text": [
+        "LOOKING AHEAD",
+        "What does the future have in store?"
+      ],
+      "preserved_clock_and_book_markings": true
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import {
   celebrationCover,
 } from "./celebration-cover-art"
 import { showThemeRegistry } from "./registry"
+import { PERFECT_PAIR_CHAPTER_VERSION } from "./perfect-pair-chapter-art"
 
 describe("original celebration cover identity", () => {
   it("retains the owner-approved full-resolution Big 12 cover from the current catalogue", () => {
@@ -80,7 +81,10 @@ describe("original celebration cover identity", () => {
       expect(editable.posterUrl).toBe(cover.url)
       expect(editable.defaults?.showTheme).toMatchObject({
         id: game.id,
-        version: CELEBRATION_COVER_VERSION,
+        version:
+          game.id === "perfect-pair"
+            ? PERFECT_PAIR_CHAPTER_VERSION
+            : CELEBRATION_COVER_VERSION,
       })
       expect(
         editable.cards.filter(

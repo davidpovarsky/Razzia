@@ -2,6 +2,8 @@ import { createContext, useContext, type CSSProperties } from "react"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import type { ResolvedShowTheme } from "../../core/show-themes/resolve"
 import { StageFitText } from "../stage-fit-text"
+import { resolvePerfectPairChapterLayout } from "../perfect-pair-chapters/chapter-layout"
+import { PerfectPairChapterText } from "../perfect-pair-chapters/PerfectPairChapterText"
 import { useThemeVisualSlot } from "./context"
 
 // The stage publishes the same final backdrop data it paints. Text uses it only
@@ -72,6 +74,27 @@ export function ThemeSceneText({
     : backgroundUrl
   const hasBackgroundTreatment =
     stageBackdrop?.hasFillOrTreatment ?? hasAuthoredBackground
+  const chapter = resolvePerfectPairChapterLayout({
+    theme,
+    slot,
+    backgroundUrl: effectiveBackgroundUrl,
+    hasFillOrTreatment: hasBackgroundTreatment,
+    hasAuthoredMedia,
+    assetBaseUrl:
+      typeof document === "undefined" ? undefined : document.baseURI,
+  })
+  if (chapter && (!eyebrow || chapter.eyebrow)) {
+    return (
+      <PerfectPairChapterText
+        chapter={chapter}
+        theme={theme}
+        title={title}
+        subtitle={subtitle}
+        eyebrow={eyebrow}
+        testId={testId}
+      />
+    )
+  }
   const visual = theme.slots[slot]
   const declaredBackdrop = theme.definition.assets.find(
     (asset) => asset.id === visual.backgroundAssetId,

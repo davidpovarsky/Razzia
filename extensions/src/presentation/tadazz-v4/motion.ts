@@ -1773,6 +1773,26 @@ export class TadazzV4Motion {
   }
   private interlude() {
     const root = this.root()
+    const chapter = query(
+      root,
+      '.pp-chapter-text[data-perfect-pair-chapter-version="1.2.0"]',
+    )
+    if (chapter) {
+      // The exact registered chapter composition owns fixed painted plaques.
+      // Keep native interlude timing and the shared pause/replay/cancel lifecycle;
+      // a small text entrance avoids moving the composition across its artwork.
+      for (const node of all(chapter, "[data-pp-chapter-text]")) {
+        this.animate(
+          node,
+          [
+            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 1310, delay: 220, easing: V4_EASE_DRAMATIC },
+        )
+      }
+      return
+    }
 
     if (this.config.originalFamily === "family-mixup") {
       // No stage-wide impact, rays or zoom: only the title and foreground move.
