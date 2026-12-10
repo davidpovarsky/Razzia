@@ -443,7 +443,7 @@ afterAll(async () => {
 })
 
 describe("FINISHED native public presence over real Socket.IO", () => {
-  it("publishes one final public frame while every count, private update, projection and durable fact remains", async () => {
+  it("projects one final public frame while every count, private update and durable fact remains", async () => {
     const value = await finished()
     const unrelated = await room()
     await settle()
@@ -504,8 +504,15 @@ describe("FINISHED native public presence over real Socket.IO", () => {
       projections
         .filter((projection) => projection.gameId === value.game.gameId)
         .map((projection) => projection.role),
-    ).toEqual(["manager", "player", "manager", "player"])
+    ).toEqual(["manager", "manager"])
     await settle()
+    // Public projection now follows the existing coalesced publication boundary.
+    // Every original wire, private-update and durable-fact assertion stays intact.
+    expect(
+      projections
+        .filter((projection) => projection.gameId === value.game.gameId)
+        .map((projection) => projection.role),
+    ).toEqual(["manager", "manager", "player"])
     // Original source produces two distinct frames here; this is the preimage oracle.
     console.info(
       "TQL_FINISHED_PRESENCE_OBSERVATION",
@@ -591,6 +598,100 @@ describe("FINISHED native public presence over real Socket.IO", () => {
     expect(publicFrames(survey.game)).toHaveLength(2)
     await settle()
     expect(publicFrames(survey.game)).toHaveLength(2)
+  }, 40_000)
+
+  it("projects only the final same-turn public presence when no manager is connected", async () => {
+    const value = await finished()
+    native(value.manager).disconnect(true)
+    await settle()
+    clearObservations()
+    native(value.players[0]).disconnect(true)
+    native(value.players[1]).disconnect(true)
+    const factsBeforeFlush = disconnectFacts(value.game)
+    expect(factsBeforeFlush).toHaveLength(2)
+    expect(
+      factsBeforeFlush
+        .map((fact) => fact.metadata.participantCount)
+        .sort((left, right) => right - left),
+    ).toEqual([2, 1])
+    expect(
+      emitted
+        .filter((packet) => packet.event === EVENTS.GAME.TOTAL_PLAYERS)
+        .map((packet) => packet.value),
+    ).toEqual([2, 1])
+    expect(projections).toHaveLength(0)
+    expect(publicFrames(value.game)).toHaveLength(0)
+    await settle()
+    expect(projections.map((projection) => projection.role)).toEqual(["player"])
+    expect(publicFrames(value.game)).toHaveLength(1)
+    expect(value.display.states).toHaveLength(1)
+    expect(value.display.states[0]?.extras.participation).toMatchObject({
+      connected: 1,
+    })
+    expect(value.players[2].states).toEqual(value.display.states)
+    expect(value.display.states[0]?.extras).not.toHaveProperty(
+      "hostLobbyPresentation",
+    )
+    expect(value.display.states[0]?.extras).not.toHaveProperty(
+      "hostAudioLibrary",
+    )
+    expect(disconnectFacts(value.game)).toEqual(factsBeforeFlush)
+  }, 40_000)
+
+  it("retains the real paused closing clock when a resume command flushes pending presence", async () => {
+    const value = await finished()
+    expect(
+      value.game.handleExtensionCommand({
+        v: 1,
+        gameId: value.game.gameId,
+        requestId: randomUUID(),
+        action: "PAUSE_GAME",
+      }),
+    ).toMatchObject({ success: true })
+    await settle()
+    const paused = value.display.states.at(-1)
+    expect(paused?.phase).toBe("finished")
+    expect(paused?.extras.presentationLaunch).toMatchObject({
+      stage: "closing",
+    })
+    expect(paused?.pause).toMatchObject({ paused: true, deadline: null })
+    expect(paused?.pause?.remainingMs).toBeGreaterThan(0)
+    clearObservations()
+    native(value.players[0]).disconnect(true)
+    native(value.players[1]).disconnect(true)
+    expect(publicFrames(value.game)).toHaveLength(0)
+    expect(projections.map((projection) => projection.role)).toEqual([
+      "manager",
+      "manager",
+    ])
+    expect(
+      value.game.handleExtensionCommand({
+        v: 1,
+        gameId: value.game.gameId,
+        requestId: randomUUID(),
+        action: "RESUME_GAME",
+      }),
+    ).toMatchObject({ success: true })
+    await settle()
+    const [flushed] = value.display.states
+    expect(flushed.pause).toEqual(paused?.pause)
+    expect(flushed.extras.presentationLaunch).toEqual(
+      paused?.extras.presentationLaunch,
+    )
+    expect(flushed.extras.participation).toMatchObject({ connected: 1 })
+    const firstResumed = value.display.states.findIndex(
+      (state) => state.pause?.paused === false,
+    )
+    expect(firstResumed).toBeGreaterThan(0)
+    expect(
+      value.display.states
+        .slice(firstResumed)
+        .every((state) => state.pause?.paused === false),
+    ).toBe(true)
+    const delivered = value.display.states.length
+    await settle()
+    expect(value.display.states).toHaveLength(delivered)
+    expect(disconnectFacts(value.game)).toHaveLength(2)
   }, 40_000)
 
   it("delivers separate-turn latest presence with no manager, retaining every genuine disconnect", async () => {
@@ -713,11 +814,13 @@ describe("FINISHED native public presence over real Socket.IO", () => {
 
     native(value.players[0]).disconnect(true)
     const originalEpoch = session.currentEpoch
+    const projected = projections.length
     // A guard control through the real session API, not an injected wire packet.
     session.onQuestionStart(0)
     session.setPhase("finished")
     expect(session.currentEpoch).toBeGreaterThan(originalEpoch)
     await settle()
+    expect(projections).toHaveLength(projected)
     console.info(
       "TQL_FINISHED_PRESENCE_OBSERVATION",
       JSON.stringify({
@@ -751,6 +854,7 @@ describe("FINISHED native public presence over real Socket.IO", () => {
     expect(session.currentSeq).toBe(queuedSeq + 1)
     expect(projections).toHaveLength(projected)
     await settle()
+    expect(projections).toHaveLength(projected)
     console.info(
       "TQL_FINISHED_PRESENCE_OBSERVATION",
       JSON.stringify({
@@ -772,6 +876,7 @@ describe("FINISHED native public presence over real Socket.IO", () => {
       const value = await finished()
       native(value.players[0]).disconnect(true)
       const before = disconnectFacts(value.game)
+      const projected = projections.length
       expect(before).toHaveLength(1)
 
       if (boundary === "dispose") {
@@ -791,6 +896,7 @@ describe("FINISHED native public presence over real Socket.IO", () => {
         }),
       )
       expect(publicFrames(value.game)).toHaveLength(0)
+      expect(projections).toHaveLength(projected)
       expect(disconnectFacts(value.game)).toEqual(before)
 
       if (boundary === "registry-cleanup") {
