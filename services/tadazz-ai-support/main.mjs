@@ -1,223 +1,401 @@
 import { mkdirSync, statSync, chmodSync } from "node:fs"
 import { resolve, join } from "node:path"
-import { SupportPolicy } from "./policy.mjs"
+import { pathToFileURL } from "node:url"
+import { SupportPolicy, policyConfigFromEnv } from "./policy.mjs"
 import { SupportIdentity } from "./identity.mjs"
 import { ChannelStore } from "./channel-store.mjs"
 import { SupportRuntime } from "./runtime.mjs"
 import { AlertWorker } from "./outbox.mjs"
-import { resendTransport, metaTemplateTransport } from "./transports.mjs"
+import {
+  resendTransport,
+  metaTemplateTransport,
+  skippedUnconfiguredTransport,
+} from "./transports.mjs"
 import { topicSelector, transcriber } from "./model.mjs"
 import { signedPost } from "./protocol.mjs"
 import { crispReply, metaReply } from "./ingress.mjs"
 import { createSupportServer } from "./server.mjs"
-process.umask(0o077)
-const { env } = process
-const flag = (k) => env[k] === "true"
-const active = flag("TAS_ENABLED") && flag("TAS_APPROVED_PILOT")
-const flags = {
-  web: active && flag("TAS_CRISP_ENABLED"),
-  whatsapp: active && flag("TAS_WHATSAPP_ENABLED"),
-  voice: active && flag("TAS_VOICE_ENABLED"),
-}
-const any = Object.values(flags).some(Boolean)
-const need = (k) => {
-  const v = env[k]
 
-  if (!v) {
-    throw Error(`Missing configuration: ${k}`)
+const META_KEYS = [
+  "TAS_META_TOKEN",
+  "TAS_META_PHONE_ID",
+  "TAS_META_BUSINESS_ID",
+  "TAS_META_APP_SECRET",
+  "TAS_META_VERIFY_TOKEN",
+  "TAS_META_VERSION",
+  "TAS_META_TEMPLATE",
+  "TAS_OWNER_A_WHATSAPP",
+  "TAS_OWNER_B_WHATSAPP",
+]
+
+const RESEND_KEYS = [
+  "TAS_RESEND_API_KEY",
+  "TAS_RESEND_SIGNING_SECRET",
+  "TAS_EMAIL_FROM",
+  "TAS_OWNER_A_EMAIL",
+  "TAS_OWNER_B_EMAIL",
+]
+
+const CRISP_KEYS = [
+  "TAS_CRISP_WEBSITE_ID",
+  "TAS_CRISP_IDENTIFIER",
+  "TAS_CRISP_KEY",
+  "TAS_CRISP_SIGNING_SECRET",
+]
+
+function parseIntEnv(env, key, fallback, { min = 0, max = 3650 } = {}) {
+  const raw = env[key]
+
+  if (raw === undefined || raw === "") {
+    return fallback
   }
 
-  return v
-}
-const secret = (k) => {
-  const v = need(k)
+  const val = Number(raw)
 
-  if (v.length < 32) {
-    throw Error(`Secret too short: ${k}`)
+  if (!Number.isSafeInteger(val) || val < min || val > max) {
+    throw Error(`Invalid integer configuration: ${key}`)
   }
 
-  return v
-}
-const data = resolve(need("TAS_DATA_DIR"))
-mkdirSync(data, { recursive: true, mode: 0o700 })
-
-if ((statSync(data).mode & 0o077) !== 0) {
-  throw Error("Data directory must be private")
+  return val
 }
 
-const key = secret("TAS_STORAGE_SECRET"),
-  bridge = secret("TAS_SITE_KEY"),
-  gateway = secret("TAS_GATEWAY_KEY"),
-  operator = secret("TAS_OPERATOR_KEY")
+export function resolveSupportConfig(env = process.env) {
+  const flag = (k) => env[k] === "true"
+  const active = flag("TAS_ENABLED") && flag("TAS_APPROVED_PILOT")
+  const flags = {
+    web: active && flag("TAS_CRISP_ENABLED"),
+    whatsapp: active && flag("TAS_WHATSAPP_ENABLED"),
+    voice: active && flag("TAS_VOICE_ENABLED"),
+  }
+  const any = Object.values(flags).some(Boolean)
+  const need = (k) => {
+    const v = env[k]
 
-if (new Set([key, bridge, gateway, operator]).size !== 4) {
-  throw Error("Separate secrets required")
-}
+    if (!v) {
+      throw Error(`Missing configuration: ${k}`)
+    }
 
-if (any) {
-  for (const k of [
-    "TAS_AUTHORITY_URL",
-    "TAS_RESEND_API_KEY",
-    "TAS_RESEND_SIGNING_SECRET",
-    "TAS_EMAIL_FROM",
-    "TAS_OWNER_A_EMAIL",
-    "TAS_OWNER_B_EMAIL",
+    return v
+  }
+  const secret = (k) => {
+    const v = need(k)
+
+    if (v.length < 32) {
+      throw Error(`Secret too short: ${k}`)
+    }
+
+    return v
+  }
+
+  const data = resolve(need("TAS_DATA_DIR"))
+  const key = secret("TAS_STORAGE_SECRET"),
+    bridge = secret("TAS_SITE_KEY"),
+    gateway = secret("TAS_GATEWAY_KEY"),
+    operator = secret("TAS_OPERATOR_KEY")
+
+  if (new Set([key, bridge, gateway, operator]).size !== 4) {
+    throw Error("Separate secrets required")
+  }
+
+  const anyMetaSet = [
     "TAS_META_TOKEN",
     "TAS_META_PHONE_ID",
     "TAS_META_BUSINESS_ID",
     "TAS_META_APP_SECRET",
     "TAS_META_VERIFY_TOKEN",
-    "TAS_META_VERSION",
-    "TAS_META_TEMPLATE",
-    "TAS_OWNER_A_WHATSAPP",
-    "TAS_OWNER_B_WHATSAPP",
-  ]) {
-    need(k)
-  }
+  ].some((k) => Boolean(env[k]))
 
-  if (flags.web) {
-    for (const k of [
-      "TAS_CRISP_WEBSITE_ID",
-      "TAS_CRISP_IDENTIFIER",
-      "TAS_CRISP_KEY",
-      "TAS_CRISP_SIGNING_SECRET",
-    ]) {
-      need(k)
+  const metaAlertsActive =
+    any && (flags.whatsapp || flag("TAS_WHATSAPP_ALERTS_ENABLED") || anyMetaSet)
+  const emailAlertsActive = any && env.TAS_RESEND_ENABLED !== "false"
+
+  if (any) {
+    need("TAS_AUTHORITY_URL")
+
+    if (!emailAlertsActive && !metaAlertsActive) {
+      throw Error(
+        "At least one owner alert channel (Resend email or Meta WhatsApp) must be configured",
+      )
+    }
+
+    if (emailAlertsActive) {
+      for (const k of RESEND_KEYS) {
+        need(k)
+      }
+    }
+
+    if (metaAlertsActive) {
+      for (const k of META_KEYS) {
+        need(k)
+      }
+    }
+
+    if (flags.web) {
+      for (const k of CRISP_KEYS) {
+        need(k)
+      }
+    }
+
+    if (flags.voice || flag("TAS_MODEL_ENABLED")) {
+      need("TAS_OPENAI_KEY")
+    }
+
+    if (flag("TAS_MODEL_ENABLED")) {
+      need("TAS_OPENAI_MODEL")
     }
   }
 
-  if (flags.voice || flag("TAS_MODEL_ENABLED")) {
-    need("TAS_OPENAI_KEY")
+  const port = Number(env.TAS_PORT ?? 18778)
+
+  if (!Number.isSafeInteger(port) || port < 1024 || port > 65535) {
+    throw Error("Invalid port")
   }
 
-  if (flag("TAS_MODEL_ENABLED")) {
-    need("TAS_OPENAI_MODEL")
+  const crispTier =
+    env.TAS_CRISP_TIER === "website" ? "website" : "plugin"
+  const policyOverrides = policyConfigFromEnv(env)
+  const retention = {
+    operationalDays: parseIntEnv(env, "TAS_OPERATIONAL_RETENTION_DAYS", 30, {
+      min: 1,
+      max: 365,
+    }),
+    auditDays: parseIntEnv(env, "TAS_AUDIT_RETENTION_DAYS", 90, {
+      min: 31,
+      max: 3650,
+    }),
+  }
+  const reminders = {
+    reminderIntervalMs:
+      parseIntEnv(env, "TAS_P0_REMINDER_INTERVAL_MIN", 10, {
+        min: 1,
+        max: 1440,
+      }) * 60_000,
+    maxReminders: parseIntEnv(env, "TAS_P0_REMINDER_MAX", 2, {
+      min: 0,
+      max: 10,
+    }),
+  }
+
+  return {
+    active,
+    any,
+    flags,
+    emailAlertsActive,
+    metaAlertsActive,
+    data,
+    port,
+    secrets: { key, bridge, gateway, operator },
+    policyConfig: { enabled: any, ...policyOverrides },
+    retention,
+    reminders,
+    authorityUrl: env.TAS_AUTHORITY_URL,
+    phoneLookupUrl:
+      env.TAS_PHONE_LOOKUP_URL ||
+      (env.TAS_AUTHORITY_URL
+        ? env.TAS_AUTHORITY_URL.replace(/\/authority$/, "/phone-lookup")
+        : ""),
+    openai: {
+      modelEnabled: active && flag("TAS_MODEL_ENABLED"),
+      key: env.TAS_OPENAI_KEY,
+      model: env.TAS_OPENAI_MODEL,
+      asrModel: env.TAS_OPENAI_ASR_MODEL || "gpt-transcribe",
+    },
+    crisp: {
+      enabled: flags.web,
+      tier: crispTier,
+      websiteId: env.TAS_CRISP_WEBSITE_ID,
+      identifier: env.TAS_CRISP_IDENTIFIER,
+      key: env.TAS_CRISP_KEY,
+      signingSecret: env.TAS_CRISP_SIGNING_SECRET,
+    },
+    meta: {
+      enabled: metaAlertsActive,
+      customerEnabled: flags.whatsapp,
+      appSecret: env.TAS_META_APP_SECRET,
+      businessAccountId: env.TAS_META_BUSINESS_ID,
+      phoneNumberId: env.TAS_META_PHONE_ID,
+      verifyToken: env.TAS_META_VERIFY_TOKEN,
+      token: env.TAS_META_TOKEN,
+      graphVersion: env.TAS_META_VERSION,
+      template: env.TAS_META_TEMPLATE,
+      language: env.TAS_META_TEMPLATE_LANGUAGE ?? "en_GB",
+      contacts: {
+        owner_a: env.TAS_OWNER_A_WHATSAPP,
+        owner_b: env.TAS_OWNER_B_WHATSAPP,
+      },
+    },
+    resend: {
+      enabled: emailAlertsActive,
+      key: env.TAS_RESEND_API_KEY,
+      signingSecret: env.TAS_RESEND_SIGNING_SECRET,
+      from: env.TAS_EMAIL_FROM,
+      contacts: {
+        owner_a: env.TAS_OWNER_A_EMAIL,
+        owner_b: env.TAS_OWNER_B_EMAIL,
+      },
+    },
   }
 }
 
-const policy = new SupportPolicy(join(data, "support.sqlite"), { enabled: any })
-const identity = new SupportIdentity(
-  join(data, "identity.sqlite"),
-  Buffer.from(key),
-  Date.now,
-)
-const store = new ChannelStore(policy, key)
-for (const f of ["support.sqlite", "identity.sqlite"]) {
-  chmodSync(join(data, f), 0o600)
-}
-const authority = (p) =>
-  signedPost({
-    url: env.TAS_AUTHORITY_URL,
-    role: "authority",
-    key: bridge,
-    body: { accountId: p.accountId, gameId: p.gameId },
-  })
-const runtime = new SupportRuntime({
-  policy,
-  identity,
-  store,
-  authority,
-  selector:
-    active && flag("TAS_MODEL_ENABLED")
+export function startSupportService(env = process.env) {
+  process.umask(0o077)
+  const cfg = resolveSupportConfig(env)
+
+  mkdirSync(cfg.data, { recursive: true, mode: 0o700 })
+
+  if ((statSync(cfg.data).mode & 0o077) !== 0) {
+    throw Error("Data directory must be private")
+  }
+
+  const policy = new SupportPolicy(
+    join(cfg.data, "support.sqlite"),
+    cfg.policyConfig,
+  )
+  const identity = new SupportIdentity(
+    join(cfg.data, "identity.sqlite"),
+    Buffer.from(cfg.secrets.key),
+    Date.now,
+  )
+  const store = new ChannelStore(policy, cfg.secrets.key)
+  for (const f of ["support.sqlite", "identity.sqlite"]) {
+    chmodSync(join(cfg.data, f), 0o600)
+  }
+
+  const authority = (p) =>
+    signedPost({
+      url: cfg.authorityUrl,
+      role: "authority",
+      key: cfg.secrets.bridge,
+      body: { accountId: p.accountId, gameId: p.gameId },
+    })
+
+  const phoneLookup = cfg.phoneLookupUrl
+    ? (body) =>
+        signedPost({
+          url: cfg.phoneLookupUrl,
+          role: "authority",
+          key: cfg.secrets.bridge,
+          body,
+        })
+    : undefined
+
+  const runtime = new SupportRuntime({
+    policy,
+    identity,
+    store,
+    authority,
+    phoneLookup,
+    selector: cfg.openai.modelEnabled
       ? topicSelector({
           enabled: true,
-          key: env.TAS_OPENAI_KEY,
-          model: env.TAS_OPENAI_MODEL,
+          key: cfg.openai.key,
+          model: cfg.openai.model,
         })
       : undefined,
-  transcribe: flags.voice
-    ? transcriber({ enabled: true, key: env.TAS_OPENAI_KEY })
-    : undefined,
-  flags,
-})
-const meta = {
-  enabled: any,
-  appSecret: env.TAS_META_APP_SECRET,
-  businessAccountId: env.TAS_META_BUSINESS_ID,
-  phoneNumberId: env.TAS_META_PHONE_ID,
-  verifyToken: env.TAS_META_VERIFY_TOKEN,
-  token: env.TAS_META_TOKEN,
-  graphVersion: env.TAS_META_VERSION,
-}
-const crisp = {
-  enabled: flags.web,
-  websiteId: env.TAS_CRISP_WEBSITE_ID,
-  identifier: env.TAS_CRISP_IDENTIFIER,
-  key: env.TAS_CRISP_KEY,
-  signingSecret: env.TAS_CRISP_SIGNING_SECRET,
-}
-const alerts = new AlertWorker(policy, {
-  email: resendTransport({
-    enabled: any,
-    key: env.TAS_RESEND_API_KEY,
-    from: env.TAS_EMAIL_FROM,
-    contacts: {
-      owner_a: env.TAS_OWNER_A_EMAIL,
-      owner_b: env.TAS_OWNER_B_EMAIL,
-    },
-  }),
-  whatsapp: metaTemplateTransport({
-    ...meta,
-    template: env.TAS_META_TEMPLATE,
-    language: env.TAS_META_TEMPLATE_LANGUAGE ?? "en_GB",
-    contacts: {
-      owner_a: env.TAS_OWNER_A_WHATSAPP,
-      owner_b: env.TAS_OWNER_B_WHATSAPP,
-    },
-  }),
-})
-const { server, tick } = createSupportServer({
-  runtime,
-  store,
-  alerts,
-  keys: { site: bridge, gateway, operator },
-  crisp,
-  meta,
-  resend: { enabled: any, signingSecret: env.TAS_RESEND_SIGNING_SECRET },
-  send: {
-    web: crispReply(crisp),
-    whatsapp: metaReply({ ...meta, enabled: flags.whatsapp }),
-  },
-})
-const port = Number(env.TAS_PORT ?? 18778)
-
-if (!Number.isSafeInteger(port) || port < 1024 || port > 65535) {
-  throw Error("Invalid port")
-}
-
-server.listen(port, "127.0.0.1", () =>
-  console.log(
-    `Tadazz support listening on loopback; channels ${JSON.stringify(flags)}`,
-  ),
-)
-const timer = setInterval(() => {
-  if (any) {
-    tick().catch(() => console.error("Support worker failure"))
-  }
-}, 1000)
-let alertRunning = false
-const alertTimer = setInterval(async () => {
-  if (!any || alertRunning) {
-    return
-  }
-
-  alertRunning = true
-
-  try {
-    await alerts.runBatch()
-  } catch {
-    console.error("Support alert worker failure")
-  } finally {
-    alertRunning = false
-  }
-}, 1000)
-function close() {
-  clearInterval(timer)
-  clearInterval(alertTimer)
-  server.close(() => {
-    identity.close()
-    policy.close()
+    transcribe: cfg.flags.voice
+      ? transcriber({
+          enabled: true,
+          key: cfg.openai.key,
+          model: cfg.openai.asrModel,
+        })
+      : undefined,
+    flags: cfg.flags,
   })
+
+  const unconfiguredChannels = []
+  if (!cfg.emailAlertsActive) {
+    unconfiguredChannels.push("email")
+  }
+  if (!cfg.metaAlertsActive) {
+    unconfiguredChannels.push("whatsapp")
+  }
+
+  const alerts = new AlertWorker(
+    policy,
+    {
+      email: cfg.emailAlertsActive
+        ? resendTransport(cfg.resend)
+        : skippedUnconfiguredTransport(),
+      whatsapp: cfg.metaAlertsActive
+        ? metaTemplateTransport(cfg.meta)
+        : skippedUnconfiguredTransport(),
+    },
+    Date.now,
+    {
+      ...cfg.reminders,
+      unconfiguredChannels,
+    },
+  )
+
+  const { server, tick } = createSupportServer({
+    runtime,
+    store,
+    alerts,
+    keys: {
+      site: cfg.secrets.bridge,
+      gateway: cfg.secrets.gateway,
+      operator: cfg.secrets.operator,
+    },
+    crisp: cfg.crisp,
+    meta: cfg.meta,
+    resend: {
+      enabled: cfg.resend.enabled,
+      signingSecret: cfg.resend.signingSecret,
+    },
+    retention: cfg.retention,
+    send: {
+      web: crispReply(cfg.crisp),
+      whatsapp: metaReply({ ...cfg.meta, enabled: cfg.flags.whatsapp }),
+    },
+  })
+
+  server.listen(cfg.port, "127.0.0.1", () =>
+    console.log(
+      `Tadazz support listening on loopback; channels ${JSON.stringify(cfg.flags)} alerts ${JSON.stringify({ email: cfg.emailAlertsActive, whatsapp: cfg.metaAlertsActive })}`,
+    ),
+  )
+
+  const timer = setInterval(() => {
+    if (cfg.any) {
+      tick().catch(() => console.error("Support worker failure"))
+    }
+  }, 1000)
+
+  let alertRunning = false
+  const alertTimer = setInterval(async () => {
+    if (!cfg.any || alertRunning) {
+      return
+    }
+
+    alertRunning = true
+
+    try {
+      await alerts.runBatch()
+    } catch {
+      console.error("Support alert worker failure")
+    } finally {
+      alertRunning = false
+    }
+  }, 1000)
+
+  function close() {
+    clearInterval(timer)
+    clearInterval(alertTimer)
+    server.close(() => {
+      identity.close()
+      policy.close()
+    })
+  }
+
+  process.once("SIGTERM", close)
+  process.once("SIGINT", close)
+
+  return { server, tick, alerts, runtime, store, policy, identity, close }
 }
-process.once("SIGTERM", close)
-process.once("SIGINT", close)
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  startSupportService(process.env)
+}

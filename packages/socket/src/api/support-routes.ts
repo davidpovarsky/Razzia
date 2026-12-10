@@ -1,4 +1,9 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
+import {
+  createHash,
+  createHmac,
+  randomBytes,
+  timingSafeEqual,
+} from "node:crypto"
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { z } from "zod"
@@ -6,6 +11,8 @@ import { requireManager } from "./middleware"
 import type { ApiEnv } from "./factory"
 import { accountsEnabled, withAccount } from "../services/account-scope"
 import { activeAccount, limitAction } from "../services/account-auth"
+import { findAccountIdBySupportPhone } from "../services/account-directory"
+import { normalizeSupportPhone } from "../services/support-phone"
 import { getQuizzMeta } from "../services/config"
 import { getBilling } from "../services/billing"
 import { isEventLicence } from "@razzia/extensions/core"
@@ -20,7 +27,16 @@ const enabled = () =>
 const identifier = z.string().regex(/^[A-Za-z0-9_.:-]{1,128}$/u)
 const coords = z.strictObject({ accountId: identifier, gameId: identifier })
 const channelSchema = z.enum(["web", "whatsapp", "voice"])
+const phoneLookupSchema = z.strictObject({
+  phone: z.string().max(64),
+  channel: z.enum(["voice", "whatsapp"]),
+  lineLanguage: z.enum(["he", "en"]).nullable().optional(),
+})
 const nonceCache = new Map<string, number>()
+const safeDiagToken = (value: unknown): string | null =>
+  typeof value === "string" && /^[A-Za-z0-9_.:-]{1,128}$/u.test(value)
+    ? value
+    : null
 const keyFor = (role: "site" | "authority" | "operator") =>
   role === "operator"
     ? process.env.TADAZZ_SUPPORT_OPERATOR_KEY
@@ -208,6 +224,19 @@ export async function supportAuthority(accountId: string, gameId: string) {
       audio: 0,
       launch: 0,
     }
+    const telephony = {
+      dtmfFailures: 0,
+      callRouteFailures: 0,
+    }
+    const recentErrors: Array<{
+      event: string
+      code: string
+      correlationId: string | null
+      occurredAt: string
+    }> = []
+    const correlationIdSet = new Set<string>()
+    let lastSavedAt: string | null = null
+    let lastPreviewedAt: string | null = null
     let available = false
 
     try {
@@ -230,26 +259,69 @@ export async function supportAuthority(accountId: string, gameId: string) {
           { tenants: [accountId] },
         )
         for (const event of items) {
+          if (event.tenantId !== accountId || event.quizId !== gameId) {
+            continue
+          }
+
           if (
-            event.tenantId !== accountId ||
-            event.quizId !== gameId ||
+            event.name === "editor.saved" &&
+            event.outcome === "success" &&
+            (!lastSavedAt || event.occurredAt > lastSavedAt)
+          ) {
+            lastSavedAt = event.occurredAt
+          }
+
+          if (
+            event.name === "editor.previewed" &&
+            (!lastPreviewedAt || event.occurredAt > lastPreviewedAt)
+          ) {
+            lastPreviewedAt = event.occurredAt
+          }
+
+          if (
             event.outcome !== "failure" ||
             !["server_confirmed", "provider_verified"].includes(event.evidence)
           ) {
             continue
           }
 
+          const reasonCode = safeDiagToken(event.metadata.reasonCode)
+
           if (event.name === "phone.failed") {
             failures.phone += 1
+
+            if (reasonCode && /dtmf|pin|digit|keypad|code/iu.test(reasonCode)) {
+              telephony.dtmfFailures += 1
+            } else {
+              telephony.callRouteFailures += 1
+            }
+          } else if (event.name === "phone.room.verified") {
+            failures.join += 1
+            telephony.dtmfFailures += 1
+          } else if (
+            event.name === "player.joined" ||
+            event.name === "client.code.failed"
+          ) {
+            failures.join += 1
           } else if (event.name === "checkout.failed") {
             failures.billing += 1
-          } else if (event.name === "editor.error") {
+          } else if (
+            event.name === "editor.error" ||
+            event.name === "editor.saved"
+          ) {
             failures.save += 1
           } else if (
             event.name === "phone.playback" &&
-            event.metadata.verification === "failed"
+            (event.metadata.verification === "failed" ||
+              event.outcome === "failure")
           ) {
             failures.audio += 1
+          } else if (
+            event.name === "game.launched" ||
+            event.name === "room.created" ||
+            event.name === "room.started"
+          ) {
+            failures.launch += 1
           } else if (event.name === "error.server") {
             const { component } = event.metadata
 
@@ -257,11 +329,38 @@ export async function supportAuthority(accountId: string, gameId: string) {
               failures.billing += 1
             } else if (component === "telephony") {
               failures.phone += 1
+              telephony.callRouteFailures += 1
             } else if (component === "editor") {
               failures.save += 1
             } else if (component === "game" || component === "room") {
               failures.launch += 1
+            } else if (
+              component === "join" ||
+              component === "socket" ||
+              component === "player"
+            ) {
+              failures.join += 1
             }
+          }
+
+          const code =
+            reasonCode ??
+            safeDiagToken(event.metadata.errorCode) ??
+            safeDiagToken(event.metadata.component) ??
+            event.name
+          const corr = safeDiagToken(event.correlationId)
+
+          if (recentErrors.length < 10) {
+            recentErrors.push({
+              event: event.name,
+              code,
+              correlationId: corr,
+              occurredAt: event.occurredAt,
+            })
+          }
+
+          if (corr && !correlationIdSet.has(corr) && correlationIdSet.size < 10) {
+            correlationIdSet.add(corr)
           }
         }
         available = true
@@ -283,11 +382,128 @@ export async function supportAuthority(accountId: string, gameId: string) {
         available,
         liveRooms: rooms.length,
         failures,
+        telephony,
+        editorStatus: {
+          lastSavedAt,
+          lastPreviewedAt,
+          saveErrors: failures.save,
+        },
+        recentErrors,
+        correlationIds: [...correlationIdSet],
+        serviceAvailability: {
+          activityStore: available,
+          roomRegistry: true,
+          liveRoomStates: rooms
+            .map((r) => r.activitySnapshot.status)
+            .slice(0, 5),
+        },
         observedWindowMinutes: 15,
         coverageComplete: false,
       },
     }
   })
+}
+
+export async function supportPhoneLookup(
+  phone: string,
+  _channel: "voice" | "whatsapp",
+  lineLanguage?: "he" | "en",
+) {
+  if (!enabled()) {
+    return { eligible: false as const, reason: "not_authorized" as const }
+  }
+
+  const e164 = normalizeSupportPhone(phone, {
+    defaultRegion: lineLanguage ?? null,
+  })
+
+  if (!e164) {
+    return { eligible: false as const, reason: "anonymous" as const }
+  }
+
+  const accountId = findAccountIdBySupportPhone(e164)
+
+  if (!accountId || !activeAccount(accountId)) {
+    return { eligible: false as const, reason: "unrecognized" as const }
+  }
+
+  const checkedAt = Date.now()
+  const selectedGameId = await withAccount(accountId, () => {
+    const billing = getBilling()
+
+    if (!billing) {
+      return null
+    }
+
+    const ownedQuizIds = new Set(getQuizzMeta().map((q) => q.id))
+    const { grants } = billing.snapshot(accountId)
+    const validGrants = grants
+      .filter(
+        (g): g is typeof g & { sourceQuizId: string; expiresAt: number } =>
+          g.tenantId === accountId &&
+          typeof g.sourceQuizId === "string" &&
+          ownedQuizIds.has(g.sourceQuizId) &&
+          isEventLicence(g.planId) &&
+          !g.revoked &&
+          g.targetGame === null &&
+          g.startsAt <= checkedAt &&
+          g.expiresAt !== null &&
+          g.expiresAt > checkedAt &&
+          Boolean(
+            billing.database.sql
+              .prepare(
+                "SELECT 1 FROM billing_purchases p JOIN billing_grants g ON g.id=p.grant_id WHERE p.grant_id=? AND g.tenant_id=? AND p.revoked=0",
+              )
+              .get(g.id, accountId),
+          ),
+      )
+      .sort((a, b) => b.expiresAt - a.expiresAt)
+
+    if (validGrants.length === 0) {
+      return null
+    }
+
+    const liveQuizIds = new Set(
+      Registry.getInstance()
+        .getAllGames()
+        .flatMap((g) =>
+          g.contentOwnerId === accountId &&
+          g.activitySnapshot.endedAt === null &&
+          typeof g.sourceQuizId === "string"
+            ? [g.sourceQuizId]
+            : [],
+        ),
+    )
+
+    const liveGrant = validGrants.find((g) => liveQuizIds.has(g.sourceQuizId))
+
+    return (liveGrant ?? validGrants[0]).sourceQuizId
+  })
+
+  if (!selectedGameId) {
+    return {
+      eligible: false as const,
+      reason: "no_active_paid_licence" as const,
+    }
+  }
+
+  const authority = await supportAuthority(accountId, selectedGameId)
+
+  if (!authority.entitlement.active) {
+    return {
+      eligible: false as const,
+      reason: "no_active_paid_licence" as const,
+    }
+  }
+
+  return {
+    eligible: true as const,
+    verificationTier: "caller_id_general" as const,
+    accountId,
+    gameId: selectedGameId,
+    entitlement: authority.entitlement,
+    diagnostic: authority.diagnostic,
+  }
 }
 
 const operatorRole = (account: string) => {
@@ -325,6 +541,43 @@ export const supportAuthorityRoutes = new Hono()
       }
 
       return c.json(await supportAuthority(b.accountId, b.gameId))
+    } catch {
+      return c.json({ error: "authority-unavailable" }, 503)
+    }
+  })
+  .post("/phone-lookup", async (c) => {
+    c.header("Cache-Control", "no-store")
+
+    if (!enabled()) {
+      return c.json({ error: "not-found" }, 404)
+    }
+
+    const raw = new Uint8Array(await c.req.arrayBuffer())
+
+    if (!verifyAuthority(raw, c.req.raw.headers, new URL(c.req.url).pathname)) {
+      return c.json({ error: "not-found" }, 404)
+    }
+
+    try {
+      const b = phoneLookupSchema.parse(
+        JSON.parse(Buffer.from(raw).toString("utf8")),
+      )
+      const phoneKey = createHash("sha256")
+        .update(b.phone)
+        .digest("hex")
+        .slice(0, 16)
+
+      if (!limitAction(`support-phone-lookup:${phoneKey}`, 120, 60_000)) {
+        return c.json({ error: "rate-limited" }, 429)
+      }
+
+      return c.json(
+        await supportPhoneLookup(
+          b.phone,
+          b.channel,
+          b.lineLanguage ?? undefined,
+        ),
+      )
     } catch {
       return c.json({ error: "authority-unavailable" }, 503)
     }
@@ -393,6 +646,20 @@ export const supportRoutes = new Hono<ApiEnv>()
     } catch {
       return c.json({ error: "support-unavailable" }, 503)
     }
+  })
+  .get("/operator/capabilities", (c) => {
+    const owner = operatorRole(c.get("claims").sub)
+
+    return c.json({
+      enabled: enabled(),
+      authorized: Boolean(owner),
+      owner,
+      channels: {
+        web: process.env.TADAZZ_SUPPORT_CRISP_ENABLED === "true",
+        voice: process.env.TADAZZ_SUPPORT_VOICE_ENABLED === "true",
+        whatsapp: process.env.TADAZZ_SUPPORT_WHATSAPP_ENABLED === "true",
+      },
+    })
   })
   .post("/code", async (c) => {
     try {
@@ -498,6 +765,44 @@ export const supportRoutes = new Hono<ApiEnv>()
 
       return c.json(
         await callSupport("operator", "/internal/operator/intake", b),
+      )
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
+  })
+  .post("/operator/privacy/export", async (c) => {
+    if (!operatorRole(c.get("claims").sub)) {
+      return c.json({ error: "not-found" }, 404)
+    }
+
+    try {
+      const { accountId } = z
+        .strictObject({ accountId: identifier })
+        .parse(await c.req.json())
+
+      return c.json(
+        await callSupport("operator", "/internal/operator/privacy/export", {
+          accountId,
+        }),
+      )
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
+  })
+  .post("/operator/privacy/delete", async (c) => {
+    if (!operatorRole(c.get("claims").sub)) {
+      return c.json({ error: "not-found" }, 404)
+    }
+
+    try {
+      const { accountId } = z
+        .strictObject({ accountId: identifier })
+        .parse(await c.req.json())
+
+      return c.json(
+        await callSupport("operator", "/internal/operator/privacy/delete", {
+          accountId,
+        }),
       )
     } catch {
       return c.json({ error: "support-unavailable" }, 503)

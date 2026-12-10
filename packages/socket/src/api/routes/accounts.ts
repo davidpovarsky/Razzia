@@ -21,7 +21,9 @@ import { requireManager } from "@razzia/socket/api/middleware"
 import {
   getAccount,
   ensureAccountStorage,
+  updateAccountSupportPhone,
 } from "@razzia/socket/services/account-directory"
+import { normalizeSupportPhone } from "@razzia/socket/services/support-phone"
 import { setCookie } from "hono/cookie"
 import { Hono, type Context } from "hono"
 import { PasswordWorkBusyError } from "@razzia/socket/services/password-work"
@@ -45,6 +47,9 @@ const emailOnly = credentials.pick({ email: true })
 const codeBody = emailOnly.extend({ code: z.string().regex(/^\d{6}$/u) })
 const verifyBody = credentials.extend({ code: z.string().regex(/^\d{6}$/u) })
 const passwordReset = codeBody.extend({ password: z.string().min(12).max(128) })
+const supportPhoneBody = z.object({
+  phone: z.union([z.string(), z.null()]),
+})
 const commonCookie = {
   path: "/media",
   httpOnly: true,
@@ -205,3 +210,42 @@ export const accounts = new Hono()
 
     return c.json(account)
   })
+  .patch(
+    "/me/support-phone",
+    requireManager,
+    zValidator("json", supportPhoneBody, (result, c) => {
+      if (!result.success) {
+        return c.json({ error: "invalid-phone" }, 400)
+      }
+    }),
+    (c) => {
+      const accountId = c.get("claims").sub
+
+      if (!limitAction(`support-phone:${accountId}`, 20, 900_000)) {
+        return c.json({ error: "too-many-requests" }, 429)
+      }
+
+      const { phone } = c.req.valid("json")
+      let normalized: string | null = null
+
+      if (phone !== null && phone !== "") {
+        normalized = normalizeSupportPhone(phone, { defaultRegion: null })
+
+        if (!normalized) {
+          return c.json({ error: "invalid-phone" }, 400)
+        }
+      }
+
+      const updated = updateAccountSupportPhone(accountId, normalized)
+
+      if (!updated.ok) {
+        if (updated.error === "phone_in_use") {
+          return c.json({ error: "phone-already-in-use" }, 409)
+        }
+
+        return c.json({ error: "unauthorized" }, 401)
+      }
+
+      return c.json({ supportPhoneE164: updated.supportPhoneE164 })
+    },
+  )
