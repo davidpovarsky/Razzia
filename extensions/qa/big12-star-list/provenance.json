@@ -39,16 +39,32 @@
   },
   "runtime": {
     "nativeData": "Existing LeaderboardV4 teams, IDs, ranks, names, rolling scores and motion remain unchanged.",
-    "scope": "Default Big12 populated five-place interim leaderboard only; no custom backgrounds, scoped styles, other themes, final podium or winner.",
+    "scope": "Effective default Big12 populated five-place interim leaderboard only; native typography and explicit inherited defaults keep the original composition. Authored media/backgrounds or changed title/leaderboard geometry, other themes, final podium and winner remain preserved.",
     "assetVersion": "1.2.0 decoration; existing selected theme identity/version is retained.",
-    "reducedMotion": "Native stage attribute and media query disable decorative glint; scene pause freezes it."
+    "reducedMotion": "Native stage attribute and media query disable decorative glint; scene pause freezes it.",
+    "assetIdentity": "Exact resolved URL identity using actual document.baseURI; origin, query and fragment remain significant. SSR never guesses an origin.",
+    "motionSourceContract": {
+      "stageAttributes": "TadazzV4Stage.tsx emits data-reduced-motion and data-scene-paused",
+      "imperativePause": "TadazzV4Motion.pause collects root.getAnimations({subtree:true}); resume plays captured paused animations",
+      "replay": "TadazzV4Stage.replay calls start; leaderboard contentRevision remounts the scene root",
+      "executionStatus": "SOURCE_TRACE_ONLY_NATIVE_BROWSER_PENDING"
+    }
   },
   "validation": {
-    "pureGuardCases": 6,
-    "pureGuardRunner": "Node24 --experimental-strip-types with node:test equivalent runner in local source preparation",
+    "historicalFixtureCheck": {
+      "commit": "f4c912db29bcd6a77c19f52057f2a811ac489b54",
+      "cases": 6,
+      "runner": "Local Node-equivalent structural fixture",
+      "status": "PASS_AT_HISTORICAL_CHECKPOINT; superseded by actual resolver contract suite"
+    },
+    "currentSuite": "Actual ShowThemeRegistry/resolveShowTheme/resolveThemeBackdrop and native elementStyleCss, both registered versions, EN-neutral role/scope/asset/layout contracts",
     "projectVitest": "NOT_RUN",
     "nativeBrowser": "NOT_RUN",
     "independentVisualAcceptance": "PENDING",
     "deployment": "NOT_DEPLOYED"
-  }
+  },
+  "remainingFidelityDifferences": [
+    "Original small Star List reference has a pink heading ribbon; this bounded source retains the existing native header with dark raspberry ink.",
+    "Derived transparent trophy is not an exact pixel crop or owner-approved final replacement."
+  ]
 }

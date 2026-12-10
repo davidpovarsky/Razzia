@@ -1,5 +1,8 @@
 import { useState } from "react"
-import { useOptionalShowTheme } from "../show-themes/context"
+import {
+  useOptionalShowTheme,
+  useThemeVisualSlot,
+} from "../show-themes/context"
 import type { TadazzV4Data } from "../tadazz-v4/types"
 import { BIG12_STAR_LIST_ART, usesBig12StarListArt } from "./big12-star-list"
 import starListCss from "./big12-star-list.css?inline"
@@ -7,9 +10,17 @@ import starListCss from "./big12-star-list.css?inline"
 /** Original decorative prop around the existing live leaderboard rows. */
 export function Big12StarListArt({ data }: { data: TadazzV4Data }) {
   const theme = useOptionalShowTheme()
+  const visualSlot = useThemeVisualSlot() ?? "leaderboard"
   const [unavailable, setUnavailable] = useState(false)
 
-  if (unavailable || !usesBig12StarListArt(theme, data)) {
+  if (
+    unavailable ||
+    !usesBig12StarListArt(theme, data, {
+      visualSlot,
+      assetBaseUrl:
+        typeof document === "undefined" ? undefined : document.baseURI,
+    })
+  ) {
     return null
   }
 
