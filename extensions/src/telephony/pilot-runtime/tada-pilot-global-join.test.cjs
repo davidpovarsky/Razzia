@@ -10,6 +10,7 @@ test("global Yemot lines select language and join only the entered active room",
     ["654321", "room-b"],
   ])
   const players = new Map()
+  const closedRooms = new Set()
   const requests = []
   const signatures = new Set()
   const backend = http.createServer(async (req, res) => {
@@ -26,7 +27,15 @@ test("global Yemot lines select language and join only the entered active room",
       body.inviteCode ??
       [...rooms].find(([, room]) => room === body.gameId)?.[0]
     const room = rooms.get(code)
-    if (!room) return send(404, { error: "errors:game.notFound" })
+    if (!room) {
+      const previous = players.get(body.gameId + ":" + body.phone)
+      const closed =
+        closedRooms.has(body.gameId) && previous?.callId === body.callId
+      return send(404, {
+        error: "errors:game.notFound",
+        ...(closed ? { reason: "room_closed" } : {}),
+      })
+    }
     const key = room + ":" + body.phone
     const player = players.get(key) ?? {
       score: 0,
@@ -176,6 +185,38 @@ test("global Yemot lines select language and join only the entered active room",
     await press("test-il-call-001", il, { td1: "2" }),
     "id_list_message=f-/9/902",
   )
+  // Explicit closure of a previously joined room: a new PIN is necessary;
+  // a stale keypad response or a stale PIN parameter cannot vote or join.
+  rooms.set("123456", "room-c")
+  rooms.set("234567", "room-d")
+  const transition = "test-transition-001"
+  assert.match(await press(transition, uk), /gameCode1/)
+  assert.match(await press(transition, uk, { gameCode1: "123456" }), /001=td1/)
+  rooms.delete("123456")
+  closedRooms.add("room-c")
+  assert.match(await press(transition, uk, { td1: "2" }), /910=gameCode3/)
+  const countBeforeStale = requests.length
+  assert.match(
+    await press(transition, uk, { gameCode1: "123456" }),
+    /gameCode3/,
+  )
+  assert.equal(requests.length, countBeforeStale)
+  assert.match(
+    await press(transition, uk, { gameCode3: "234567", td1: "2" }),
+    /001=td2/,
+  )
+  assert.equal(players.get("room-d:+12025550112").score, 0)
+  const answerCount = requests.filter(
+    ({ action }) => action === "answer",
+  ).length
+  await press(transition, uk, { td1: "2" })
+  assert.equal(
+    requests.filter(({ action }) => action === "answer").length,
+    answerCount,
+  )
+  await press(transition, uk, { td2: "2" })
+  assert.equal(players.get("room-d:+12025550112").score, 100)
+  await press(transition, uk, { hangup: "yes" })
   const count = requests.length
   await press("test-abandon-code", uk)
   await press("test-abandon-code", uk, { hangup: "yes" })

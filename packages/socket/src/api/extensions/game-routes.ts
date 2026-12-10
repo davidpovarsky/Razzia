@@ -23,6 +23,7 @@ import Registry from "@razzia/socket/services/registry"
 import { StatusCodes } from "http-status-codes"
 import { z } from "zod"
 import {
+  closedPhoneRoomContext,
   phoneLineMetadata,
   recordPhoneActivity,
   rememberPhoneLine,
@@ -441,6 +442,10 @@ export const gameExtensionRoutes = apiFactory
       const body = c.req.valid("json")
       const { game } = resolvePilotTargetGame(Registry.getInstance(), body)
       const context = phoneContext(game)
+      const closedContext =
+        !game && !body.dialedNumber && !body.inviteCode
+          ? closedPhoneRoomContext(body.callId, body.gameId)
+          : undefined
       const line = phoneLineMetadata(body.dialedNumber)
       rememberPhoneLine(body.callId, line)
 
@@ -473,13 +478,23 @@ export const gameExtensionRoutes = apiFactory
         })
       }
 
-      if (c.res.status >= 400) {
+      if (c.res.status === 404 && closedContext) {
+        recordPhoneActivity(closedContext, {
+          name: "phone.room.closed",
+          callId: body.callId,
+          ...line,
+          latencyMs: performance.now() - began,
+          reasonCode: "room_closed",
+          operation: body.action,
+        })
+      } else if (c.res.status >= 400) {
         recordPhoneActivity(context, {
           name: "phone.failed",
           callId: body.callId,
           ...line,
           latencyMs: performance.now() - began,
           reasonCode,
+          operation: body.action,
         })
       }
     },
@@ -489,10 +504,16 @@ export const gameExtensionRoutes = apiFactory
       const resolved = resolvePilotTargetGame(registry, body)
 
       if (!resolved.game) {
+        const closed =
+          !body.dialedNumber &&
+          !body.inviteCode &&
+          closedPhoneRoomContext(body.callId, body.gameId)
+
         return c.json(
           {
             ok: false,
             error: resolved.error ?? "errors:game.notFound",
+            ...(closed ? { reason: "room_closed" } : {}),
           },
           StatusCodes.NOT_FOUND,
         )
