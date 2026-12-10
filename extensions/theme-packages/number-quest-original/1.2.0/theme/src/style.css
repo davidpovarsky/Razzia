@@ -1067,3 +1067,67 @@ button.nq-answer:disabled {
   pointer-events: none;
   z-index: 0;
 }
+
+/* The approved 3D cover includes its own integrated title and Tadazz branding.
+   Keep its full 16:9 artwork visible; authored copy occupies its own flow below. */
+.nq-stage[data-nq-scene="opening"] .nq-frame::after,
+.nq-stage[data-nq-scene="opening"] .nq-shade {
+  display: none;
+}
+.nq-opening {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+}
+.nq-opening-artwork {
+  flex: 0 0 auto;
+  width: min(100%, 177.7778dvh);
+  min-width: 0;
+}
+.nq-original-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.nq-opening[data-authored-copy="true"] .nq-opening-artwork {
+  width: min(100%, 131.5556dvh);
+}
+.nq-opening-authored-copy {
+  flex: 0 0 auto;
+  width: min(100%, 78rem);
+  padding: clamp(20px, 3vh, 36px) var(--nq-body-inset);
+  text-align: center;
+}
+.nq-opening-authored-title {
+  margin: 0;
+  font-size: clamp(24px, 3.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--nq-cream);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: none;
+}
+.nq-opening-authored-subtitle {
+  margin: 0.65em 0 0;
+  font-size: clamp(17px, 1.8vw, 28px);
+  line-height: 1.45;
+  color: var(--nq-secondary);
+  overflow-wrap: anywhere;
+}
+.nq-opening-accessible-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

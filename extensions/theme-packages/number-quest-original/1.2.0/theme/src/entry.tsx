@@ -115,36 +115,42 @@ function Opening({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = numberQuestCopy(s.locale)
   const title = s.cardTitle || s.title || copy.themeName
-  const parts = /^(number quest|מסע המספרים)$/iu.test(title.trim())
-    ? title.trim().split(/\s+/u)
-    : [title]
+  const defaultTitle = /^(number\s+quest|מסע\s+המספרים)$/iu.test(title.trim())
+  const subtitle = s.scene?.subtitle
+  const authoredCopy = !defaultTitle || Boolean(subtitle)
   return (
-    <section className="nq-opening nq-scene" data-number-quest-scene="opening">
-      <Brand sdk={sdk} />
+    <section
+      className="nq-opening nq-scene"
+      data-number-quest-scene="opening"
+      data-authored-copy={authoredCopy ? "true" : "false"}
+    >
       <ThemeMotion
-        className="nq-cover-copy"
+        className="nq-opening-artwork"
         preset="fade"
         motionKey={`${s.questionId}:opening`}
         elapsedMs={s.phaseElapsedMs}
       >
-        <p className="nq-eyebrow">{copy.adventure}</p>
-        <QuestionTitle
-          className="nq-cover-title"
-          data-long-title={title.length > 25 ? "true" : "false"}
-        >
-          {parts.map((part, index) => (
-            <span key={index} dir="auto">
-              {part}
-            </span>
-          ))}
-        </QuestionTitle>
-        <p className="nq-cover-sub" data-studio-element="subtitle" dir="auto">
-          {s.scene?.subtitle || copy.tagline}
-        </p>
-        <div className="nq-rule" aria-hidden="true" />
-        <p className="nq-cover-kicker">{copy.kicker}</p>
+        <img
+          className="nq-original-poster"
+          data-number-quest-original-poster="true"
+          src={sdk.asset("shared/art/poster.png")}
+          width={1280}
+          height={720}
+          alt=""
+        />
       </ThemeMotion>
-      <p className="nq-cover-index">{copy.originalShow}</p>
+      <div className={authoredCopy ? "nq-opening-authored-copy" : undefined}>
+        <QuestionTitle
+          className={defaultTitle ? "nq-opening-accessible-title" : "nq-opening-authored-title"}
+        >
+          {title}
+        </QuestionTitle>
+        {subtitle ? (
+          <p className="nq-opening-authored-subtitle" data-studio-element="subtitle" dir="auto">
+            {subtitle}
+          </p>
+        ) : null}
+      </div>
       <MediaContent sdk={sdk} />
     </section>
   )
@@ -669,9 +675,11 @@ export default function NumberQuest(sdk: ThemeSDK) {
       data-nq-role={s.role}
     >
       <div className="nq-frame">
-        <div className="nq-art-layer" aria-hidden="true">
-          <OriginalArtwork scene={scene} />
-        </div>
+        {scene !== "opening" ? (
+          <div className="nq-art-layer" aria-hidden="true">
+            <OriginalArtwork scene={scene} />
+          </div>
+        ) : null}
         {customBackground ? (
           <ThemeBackground className="nq-custom-background" />
         ) : null}
