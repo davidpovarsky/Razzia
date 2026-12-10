@@ -296,7 +296,8 @@ describe("bounded activity queries", () => {
       { ...range, timezone: "Unreal/Timezone" },
       { ...range, cursor: "9007199254740992" },
       { ...range, q: "text\nforged" },
-    ])
+    ]) {
       expect(activityFiltersSchema.safeParse(input).success).toBe(false)
+    }
   })
 })
