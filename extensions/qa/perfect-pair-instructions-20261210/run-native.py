@@ -73,10 +73,12 @@ def preflight(manifest):
         if sha(item["path"]) != item["sha256"]:
             raise RuntimeError("Pinned input changed: " + item["path"])
     # Only the shared owner's exact approved dependency commits may differ
-    # from the retained School foundation. No fixture copy replaces real Stage.
+    # from the retained School foundation. The exact local components cherry
+    # retains its documented earlier one-marker preimage; it is not full-blob
+    # parity with the owner's later baseline. No fixture copy replaces Stage.
     shared_dependencies = {
         "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
-        "extensions/src/presentation/tadazz-v4/components.tsx": "2302993997ad9cdfd01ff4dc228750efd946a82f",
+        "extensions/src/presentation/tadazz-v4/components.tsx": "e486b95d45916f10dbf7d9b7d51fad2c8fb8d6f5",
         "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx": "fae2e3458d837ba57f7e6bf09620f2ab6756f084",
         "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts": "2302993997ad9cdfd01ff4dc228750efd946a82f",
         "extensions/src/presentation/tadazz-v4/native-portrait.css": "c14b1e3b442e5fae2901d6627bf32dc8e07b217b",
