@@ -1,6 +1,7 @@
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
+import { useNativeStageLayout } from "./native-stage-layout"
 import {
   ThemeSceneText,
   usesThemeSceneText,
@@ -100,6 +101,7 @@ export function QuestionFrameV4({
   results?: boolean
 }) {
   const tx = labelsFor(data)
+  const { portrait } = useNativeStageLayout()
   const question = data.question ?? ""
   const note = presentationNote(data.note)
   const hasResultNote = results && Boolean(note)
@@ -132,14 +134,21 @@ export function QuestionFrameV4({
       data-v4="question-frame"
       data-testid="tadazz-question-panel"
       data-studio-element="title"
+      tabIndex={portrait ? 0 : undefined}
     >
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-      <StageFitText
-        className="q-text"
-        text={question}
-        tabIndex={hasResultNote ? 0 : undefined}
-        style={size ? { fontSize: size } : undefined}
-      />
+      {portrait ? (
+        <span className="q-text native-question-text" dir="auto">
+          {question}
+        </span>
+      ) : (
+        <StageFitText
+          className="q-text"
+          text={question}
+          tabIndex={hasResultNote ? 0 : undefined}
+          style={size ? { fontSize: size } : undefined}
+        />
+      )}
       {note && results && (
         <div
           className="q-note"
@@ -198,6 +207,7 @@ export function AnswerSlotV4({
     ...TADAZZ_V4_LABELS,
     ...labels,
   }
+  const { portrait } = useNativeStageLayout()
   const displayTitle =
     answer.title ||
     answer.alt ||
@@ -284,11 +294,17 @@ export function AnswerSlotV4({
               data-has-caption="true"
               dir="auto"
             >
-              <StageFitText
-                className="answer-text-fit"
-                text={displayTitle}
-                minFontSize={12}
-              />
+              {portrait ? (
+                <span className="answer-text-fit native-answer-text">
+                  {displayTitle}
+                </span>
+              ) : (
+                <StageFitText
+                  className="answer-text-fit"
+                  text={displayTitle}
+                  minFontSize={12}
+                />
+              )}
             </figcaption>
           )}
         </figure>
@@ -328,6 +344,7 @@ export function FivePictureAnswersV4({
   results?: boolean
   recap?: boolean
 }) {
+  const { portrait } = useNativeStageLayout()
   const rawAnswers = (recap ? data.winners : data.answers) ?? []
   const page = Math.max(0, data.page ?? 0)
   const pageSize = recap ? (data.recapPageSize ?? 5) : 5
@@ -384,13 +401,17 @@ export function FivePictureAnswersV4({
         .filter(Boolean)
         .join(" ")}
       style={
-        !hasImages || (recap && answers.length === 5) ? undefined : dynamicStyle
+        portrait || !hasImages || (recap && answers.length === 5)
+          ? undefined
+          : dynamicStyle
       }
       data-answer-layout={hasImages ? "image" : "text"}
       data-count={answers.length}
       data-v4="answer-cards"
       data-studio-element={recap ? "results" : "answers"}
-      role={canSelect ? "group" : undefined}
+      role={canSelect || portrait ? "group" : undefined}
+      tabIndex={portrait ? 0 : undefined}
+      aria-label={portrait ? data.question : undefined}
     >
       {answers.map((answer, i) => {
         const isTop = top.includes(i)
