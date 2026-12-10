@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "state": "UNARMED_SOURCE_PROPOSAL",
+  "repository": "davidpovarsky/Razzia",
+  "sourceSha": null,
+  "sourceTreeOid": null,
+  "sourceAcceptanceReference": null,
+  "sourceAcceptanceReceiptSha256": null,
+  "toolkitReviewReference": null,
+  "artifactStorage": {
+    "state": "UNVERIFIED",
+    "reference": null,
+    "retentionDays": 1,
+    "maxRuntimeSourceBytes": 1610612736
+  }
+}

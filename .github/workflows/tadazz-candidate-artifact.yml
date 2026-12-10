@@ -1,0 +1,166 @@
+name: Tadazz exact candidate build artifact
+
+# This new source-only proposal is not armed. Publish only after independent
+# review and real source/storage receipts replace the unarmed admission record.
+on:
+  push:
+    branches:
+      - review/tadazz-candidate-artifact-20261210-8f36
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tadazz-candidate-artifact-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate-artifact:
+    name: Six original stages / complete source-bound artifact
+    if: github.repository == 'davidpovarsky/Razzia' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TADAZZ_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+    steps:
+      - name: Checkout the exact reviewed build toolkit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/tadazz-candidate-artifact.yml
+            /scripts/release/candidate-artifact/
+
+      - name: Validate unambiguous source and existing storage admission
+        id: admission
+        run: python3 scripts/release/candidate-artifact/ci_contract.py prepare
+
+      - name: Checkout the separately accepted full candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: davidpovarsky/Razzia
+          ref: ${{ steps.admission.outputs.source_sha }}
+          path: candidate-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Use the existing pnpm 11 setup route
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        with:
+          version: 11
+          run_install: false
+
+      - name: Use the original exact build Node version
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.22.0"
+          # No new Actions cache is created by this artifact proposal.
+
+      - name: Install only the reviewed frozen dependencies
+        working-directory: candidate-source
+        timeout-minutes: 5
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Install the original single Chromium fixture engine
+        working-directory: candidate-source
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ steps.admission.outputs.browsers }}
+        run: pnpm --dir extensions exec playwright install --with-deps chromium
+
+      - name: Bind exact compiler and browser bytes
+        id: toolchain
+        env:
+          TADAZZ_STATE: ${{ steps.admission.outputs.state }}
+          TADAZZ_BROWSERS: ${{ steps.admission.outputs.browsers }}
+        run: |
+          TADAZZ_NODE_PATH="$(command -v node)"
+          python3 scripts/release/candidate-artifact/ci_contract.py attest \
+            --repo "$GITHUB_WORKSPACE/candidate-source" \
+            --state "$TADAZZ_STATE" --node "$TADAZZ_NODE_PATH" \
+            --browsers "$TADAZZ_BROWSERS"
+
+      - name: Run six original stages under unchanged bounded admission
+        id: build
+        timeout-minutes: 6
+        env:
+          TADAZZ_SOURCE: ${{ steps.admission.outputs.source_sha }}
+          TADAZZ_LABEL: ${{ steps.admission.outputs.label }}
+          TADAZZ_BROWSERS: ${{ steps.admission.outputs.browsers }}
+          TADAZZ_NODE: ${{ steps.toolchain.outputs.node }}
+          TADAZZ_TOOLCHAIN: ${{ steps.toolchain.outputs.toolchain }}
+          TADAZZ_TOOLCHAIN_SHA: ${{ steps.toolchain.outputs.toolchain_sha256 }}
+          TADAZZ_SOURCE_REFERENCE: ${{ steps.admission.outputs.source_reference }}
+          TADAZZ_SLOT_REFERENCE: ${{ steps.admission.outputs.slot_reference }}
+        run: |
+          python3 scripts/release/candidate-artifact/build-candidate.py "$TADAZZ_SOURCE" \
+            --label "$TADAZZ_LABEL" --repo "$GITHUB_WORKSPACE/candidate-source" \
+            --node "$TADAZZ_NODE" --browsers "$TADAZZ_BROWSERS" \
+            --toolchain "$TADAZZ_TOOLCHAIN" --toolchain-sha256 "$TADAZZ_TOOLCHAIN_SHA" \
+            --execute --source-reference "$TADAZZ_SOURCE_REFERENCE" \
+            --slot-reference "$TADAZZ_SLOT_REFERENCE"
+
+      - name: Seal full runtime on success and original failure evidence otherwise
+        id: seal
+        if: always() && steps.toolchain.outcome == 'success' && steps.build.outcome != 'skipped'
+        # Original CMS encryption has its own 300-second bound; allow finite
+        # manifest/guard overhead without shortening that original bound.
+        timeout-minutes: 6
+        env:
+          TADAZZ_LABEL: ${{ steps.admission.outputs.label }}
+          TADAZZ_STATE: ${{ steps.admission.outputs.state }}
+        run: |
+          python3 scripts/release/candidate-artifact/ci_contract.py seal \
+            --repo "$GITHUB_WORKSPACE/candidate-source" \
+            --state "$TADAZZ_STATE" --label "$TADAZZ_LABEL" \
+            --runner-temp "$RUNNER_TEMP"
+
+      - name: Retain only the original guarded CMS envelope and receipt
+        id: upload
+        if: always() && steps.seal.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: candidate-build-${{ steps.admission.outputs.source_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.seal.outputs.upload_dir }}
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Record source and immutable upload locator for independent readback
+        if: always() && steps.upload.outcome == 'success'
+        env:
+          TADAZZ_SOURCE: ${{ steps.admission.outputs.source_sha }}
+          TADAZZ_TOOLKIT: ${{ github.sha }}
+          TADAZZ_ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          TADAZZ_ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          TADAZZ_ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          TADAZZ_ARTIFACT_STATUS: ${{ steps.seal.outputs.artifact_status }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          values = {key: os.environ['TADAZZ_' + key] for key in (
+              'SOURCE', 'TOOLKIT', 'ARTIFACT_ID', 'ARTIFACT_DIGEST',
+              'ARTIFACT_URL', 'ARTIFACT_STATUS',
+          )}
+          assert re.fullmatch('[0-9a-f]{40}', values['SOURCE'])
+          assert re.fullmatch('[0-9a-f]{40}', values['TOOLKIT'])
+          assert re.fullmatch('[0-9]+', values['ARTIFACT_ID'])
+          assert re.fullmatch('[0-9a-f]{64}', values['ARTIFACT_DIGEST'])
+          expected = ('https://github.com/davidpovarsky/Razzia/actions/runs/'
+                      + os.environ['GITHUB_RUN_ID'] + '/artifacts/'
+                      + values['ARTIFACT_ID'])
+          assert values['ARTIFACT_URL'] == expected
+          assert values['ARTIFACT_STATUS'] in (
+              'PASS_BUILD_ONLY', 'FAIL_ORIGINAL_EVIDENCE_ONLY',
+          )
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as summary:
+              summary.write('## Exact candidate artifact custody\n\n')
+              for key, value in values.items():
+                  summary.write('- ' + key + ': `' + value + '`\n')
+              summary.write('\nIndependent encrypted-artifact download, CMS authentication, '
+                            'source/manifest readback and product gates remain required. '
+                            'Release ready: false.\n')
+          PY
