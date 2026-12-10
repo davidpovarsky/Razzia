@@ -106,6 +106,7 @@ export function AccountPanel({
                 <article className="site-grant" key={grant.id}>
                   <p>
                     {upstream("extensions:billing.remaining", {
+                      count: grant.remainingGames,
                       games: grant.remainingGames,
                       participants: grant.participants,
                     })}

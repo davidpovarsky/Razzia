@@ -169,6 +169,6 @@ test("a second authenticated account sees no other account's allowance", async (
     page.getByText("No purchased allowance yet.", { exact: true }),
   ).toBeVisible()
   await expect(page.getByTestId("billing-panel")).not.toContainText(
-    "1 games remaining",
+    "1 game remaining",
   )
 })
