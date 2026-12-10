@@ -26,6 +26,7 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 RESERVE = 8 * GIB
 BUILD_BUDGET = 1536 * MIB
+UPLOAD_INPUT_BUDGET = 2 * GIB
 NODE_VERSION = "v24.22.0"
 NODE_SHA256 = "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c"
 LOCK_SHA256 = "d192ab3fcbb89595483a3fb69fcdae41b65ebe62b673b536c1c0fff9fac36abd"
@@ -122,7 +123,7 @@ def admission():
              "Concrete reviewed receipt reference is required")
     storage = data["artifactStorage"]
     need(type(storage) is dict and set(storage) == {
-        "state", "reference", "retentionDays", "maxRuntimeSourceBytes",
+        "state", "reference", "retentionDays", "maxRuntimeSourceBytes", "maxUploadInputBytes",
     }, "Artifact storage contract mismatch")
     need(storage["state"] == "VERIFIED_NO_NEW_CHARGE",
          "Existing no-new-charge artifact entitlement must be established")
@@ -134,6 +135,9 @@ def admission():
     need(type(storage["maxRuntimeSourceBytes"]) is int
          and storage["maxRuntimeSourceBytes"] == BUILD_BUDGET,
          "Original 1.5 GiB output ceiling must remain unchanged")
+    need(type(storage["maxUploadInputBytes"]) is int
+         and storage["maxUploadInputBytes"] == UPLOAD_INPUT_BUDGET,
+         "Admitted two-file upload input ceiling must remain 2 GiB")
     return data
 
 
@@ -381,6 +385,23 @@ def require_complete_runtime_selection(out, files, inventory):
     need(selected == expected, "Original sealer selection omits or adds a runtime file")
 
 
+def upload_input_size(output, maximum):
+    """Bound the two actual upload inputs, not GitHub's later ZIP/storage bytes."""
+    need(type(maximum) is int and maximum == UPLOAD_INPUT_BUDGET,
+         "Admitted two-file upload input ceiling must remain 2 GiB")
+    output = physical_directory(output)
+    names = {"evidence.cms", "receipt.json"}
+    need({path.name for path in output.iterdir()} == names,
+         "Upload inputs must contain exactly the original two sealed files")
+    total = 0
+    for name in names:
+        info = (output / name).lstat()
+        need(stat.S_ISREG(info.st_mode), "Upload input must be a regular file")
+        total += info.st_size
+    need(total <= maximum, "Admitted two-file upload input byte ceiling exceeded")
+    return total
+
+
 def sealed_custody(args):
     data = admission()
     root = physical_directory(args.repo)
@@ -504,13 +525,16 @@ def sealed_custody(args):
     else:
         need(git(root, "rev-parse", "HEAD") == data["sourceSha"],
              "Failure evidence source identity changed during sealing")
+    upload_bytes = upload_input_size(output, data["artifactStorage"]["maxUploadInputBytes"])
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as handle:
         handle.write("upload_dir=" + str(output) + "\n")
         handle.write("artifact_status=" + manifest["status"] + "\n")
     print(json.dumps({
         "sourceSha":data["sourceSha"], "status":manifest["status"],
         "handoffSha256":digest(handoff), "encryptedSha256":encrypted["encryptedSha256"],
-        "encryptedBytes":encrypted["encryptedBytes"], "releaseReady":False,
+        "encryptedBytes":encrypted["encryptedBytes"],
+        "uploadInputBytes":upload_bytes, "maxUploadInputBytes":UPLOAD_INPUT_BUDGET,
+        "releaseReady":False,
     }))
 
 

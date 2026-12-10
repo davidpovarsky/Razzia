@@ -55,7 +55,7 @@ BUILDER_PINS = {
     'packages/web/src/features/quizz/components/studio/studio-question-import-controls.tsx': '75019fc06c3729400737e514acd5972b335d84e99f115bc8b2e12d6a3d23fff7',
 }
 HELPER_PINS = {
-    'ci_contract.py': '8de4ed935f5dd66632b9214da3a154059d55a12343805676af1af6eb3f7c7d67',
+    'ci_contract.py': 'bfe88704f4a6334697b58536a09d50f85f97ddcb025ed4b1c4215f2fec8a1326',
     'focus-lifecycle/run.mjs': 'ec8ff7eddf9203f378b51a1bddbb3a69101abc2c3c6bfeb7241f1cd508ca7452',
     'focus-lifecycle/fixture.tsx': '5ed6f376d8c7af3b9456a77c33659dc962a3680e5dc633741db8cf436adac66c',
     'dependency-reference.json': '083289f9313b995ea70c0b0e121759362bfb39081cef402d36b5ce490e0942cc',

@@ -9,6 +9,7 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest import mock
 
 import ci_contract as contract
 
@@ -184,6 +185,32 @@ class RuntimeCustodyTests(unittest.TestCase):
         self.assertEqual(observed, self.inventory)
         self.assertEqual(self.sha("web-inventory.json"), original_digest)
         contract.require_complete_runtime_selection(self.out, self.select(), observed)
+
+    def test_upload_input_byte_boundary(self):
+        output = self.root / "upload"
+        output.mkdir()
+        encrypted = output / "evidence.cms"
+        encrypted.write_bytes(b"synthetic")
+        receipt = output / "receipt.json"
+        receipt.write_bytes(b"{}")
+        maximum = 2 * 1024 ** 3
+        real_lstat = Path.lstat
+        for total in (maximum - 1, maximum, maximum + 1):
+            with self.subTest(total=total):
+                def measured_lstat(path):
+                    info = real_lstat(path)
+                    if path == encrypted:
+                        values = list(info)
+                        values[6] = total - receipt.stat().st_size
+                        return os.stat_result(values)
+                    return info
+                # Real tiny files and custody checks; only logical size is mocked.
+                with mock.patch.object(Path, "lstat", measured_lstat):
+                    if total <= maximum:
+                        self.assertEqual(contract.upload_input_size(output, maximum), total)
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, "upload input byte ceiling"):
+                            contract.upload_input_size(output, maximum)
 
     def test_original_hidden_omission_is_rejected(self):
         path = "overlay/web/.hidden-asset"

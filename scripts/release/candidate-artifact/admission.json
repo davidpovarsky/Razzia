@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "state": "UNARMED_SOURCE_PROPOSAL",
   "repository": "davidpovarsky/Razzia",
-  "sourceSha": null,
-  "sourceTreeOid": null,
+  "sourceSha": "4ddda73bf1e97e54a9e636f5d22daac9bffa93ff",
+  "sourceTreeOid": "ab1e9edfd40af30db6b985330e43e799f9a23d97",
   "sourceAcceptanceReference": null,
   "sourceAcceptanceReceiptSha256": null,
   "toolkitReviewReference": null,
@@ -11,6 +11,7 @@
     "state": "UNVERIFIED",
     "reference": null,
     "retentionDays": 1,
-    "maxRuntimeSourceBytes": 1610612736
+    "maxRuntimeSourceBytes": 1610612736,
+    "maxUploadInputBytes": 2147483648
   }
 }
