@@ -4,8 +4,8 @@
   "files": [
     {
       "name": "renderer.mjs",
-      "bytes": 3597802,
-      "sha256": "916057f8b3697b03fee1d6a0b73e16d8dca9341f1480e8d40b03b3703f6eace5"
+      "bytes": 3604835,
+      "sha256": "09df8cf4654d48da35ad726cee294e71f5be10f68bb174c4b44945b68018ff18"
     },
     {
       "name": "renderer.css",
@@ -26,7 +26,7 @@
         "id": "tadazz-classic-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "6f572a3013bb6ea0f8b2ad55887074ea830f757e1ca3978fcbbebaadec1cc7a9"
+      "rendererBuildSha256": "c9f98d834958c111478abceb0ae9c244e2f21a700bf1342501203875e32aeef3"
     },
     {
       "portVersion": 3,
@@ -40,7 +40,7 @@
         "id": "razzia-native-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "6f572a3013bb6ea0f8b2ad55887074ea830f757e1ca3978fcbbebaadec1cc7a9"
+      "rendererBuildSha256": "c9f98d834958c111478abceb0ae9c244e2f21a700bf1342501203875e32aeef3"
     },
     {
       "portVersion": 3,
@@ -54,7 +54,7 @@
         "id": "tadazz-original-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "6f572a3013bb6ea0f8b2ad55887074ea830f757e1ca3978fcbbebaadec1cc7a9"
+      "rendererBuildSha256": "c9f98d834958c111478abceb0ae9c244e2f21a700bf1342501203875e32aeef3"
     }
   ]
 }

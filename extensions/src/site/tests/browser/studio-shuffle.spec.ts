@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -174,8 +174,43 @@ async function observedSnapshot(
   return result as StudioSnapshot & { extras: QuizExtrasV2 }
 }
 
-async function save(page: Page) {
-  await page.getByTestId("editor-save-btn").click()
+async function activate(control: Locator, touch: boolean) {
+  await expect(control).toBeVisible()
+  if (touch) {
+    await control.tap()
+  } else {
+    await control.click()
+  }
+}
+
+async function openTimeline(page: Page, touch: boolean) {
+  const panel = page.getByTestId("editor-panel-timeline")
+  if (!(await panel.isVisible())) {
+    const toggle = page.getByTestId("editor-panel-toggle-timeline")
+    await activate(toggle, touch)
+    await expect(toggle).toHaveAttribute("aria-expanded", "true")
+  }
+  await expect(panel).toBeVisible()
+}
+
+async function closeTimelineDrawer(page: Page, touch: boolean) {
+  const panel = page.getByTestId("editor-panel-timeline")
+  if ((await panel.getAttribute("aria-modal")) === "true") {
+    await activate(page.getByTestId("editor-panel-close-timeline"), touch)
+    await expect(panel).toBeHidden()
+  }
+}
+
+async function selectQuestion(page: Page, touch: boolean) {
+  await openTimeline(page, touch)
+  const card = page.getByTestId("editor-question-card-1")
+  await activate(card, touch)
+  await expect(card).toHaveAttribute("data-editor-selected", "true")
+}
+
+async function save(page: Page, touch: boolean) {
+  await closeTimelineDrawer(page, touch)
+  await activate(page.getByTestId("editor-save-btn"), touch)
   await expect(page.getByTestId("editor-save-status")).toHaveText(
     /^(?:Saved|נשמר)$/u,
   )
@@ -334,6 +369,7 @@ for (const scenario of [
     test("native Shuffle preserves rounds, undo, saved identity and export", async ({
       page,
     }) => {
+      const touch = scenario.name !== "desktop"
       const errors: string[] = []
       page.on("pageerror", (error) => errors.push(error.message))
       await register(page)
@@ -354,10 +390,8 @@ for (const scenario of [
         page.getByTestId("studio-question-shuffle-button"),
       ).toBeEnabled()
       const quizId = new URL(page.url()).pathname.split("/").at(-1)!
-      await save(page)
-      await page
-        .getByTestId("editor-question-card-1")
-        .click({ position: { x: 25, y: 25 } })
+      await expect(page.getByTestId("editor-save-status")).toHaveText("Saved")
+      await selectQuestion(page, touch)
       const before = await observedSnapshot(page)
       expect(before.questionIds).toHaveLength(8)
       expect(before.extras.timeline).toHaveLength(13)
@@ -366,9 +400,7 @@ for (const scenario of [
       if (scenario.locale === "he") {
         await page.evaluate(() => localStorage.setItem("i18nextLng", "he"))
         await page.reload()
-        await page
-          .getByTestId("editor-question-card-1")
-          .click({ position: { x: 25, y: 25 } })
+        await selectQuestion(page, touch)
       }
 
       const initial = await observedSnapshot(page)
@@ -387,8 +419,12 @@ for (const scenario of [
         scenario.locale === "he" ? "ערבוב שאלות" : "Shuffle questions"
       const button = page.getByTestId("studio-question-shuffle-button")
       await expect(button).toHaveAccessibleName(expectedName)
-      await button.focus()
-      await button.press("Enter")
+      if (touch) {
+        await activate(button, touch)
+      } else {
+        await button.focus()
+        await button.press("Enter")
+      }
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .not.toEqual(initial.questionIds)
@@ -397,17 +433,12 @@ for (const scenario of [
       expect(await scroller.evaluate((node) => node.scrollTop)).toBe(
         priorScroll,
       )
-      await expect(
-        page.getByTestId("question-preview-native-stage"),
-      ).toContainText(initial.values.questions[initial.currentIndex].question)
-      await expect(page.locator("[data-preview-admission]")).toHaveCount(0)
-      await shot(page, `${scenario.name}-after`)
-
+      await closeTimelineDrawer(page, touch)
       const undoName = scenario.locale === "he" ? "ביטול" : "Undo"
-      await page
+      const undo = page
         .locator(".studio-question-shuffle-toast")
         .getByRole("button", { name: undoName, exact: true })
-        .click()
+      await activate(undo, touch)
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .toEqual(initial.questionIds)
@@ -416,12 +447,23 @@ for (const scenario of [
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .toEqual(shuffled.questionIds)
-      await save(page)
+      await expect(
+        page.getByTestId("question-preview-native-stage"),
+      ).toContainText(initial.values.questions[initial.currentIndex].question)
+      await expect(page.locator("[data-preview-admission]")).toHaveCount(0)
+      await openTimeline(page, touch)
+      await shot(page, `${scenario.name}-after`)
+      await closeTimelineDrawer(page, touch)
+      await expect(page.getByTestId("editor-save-status")).not.toHaveText(
+        /^(?:Saved|נשמר)$/u,
+      )
+      await save(page, touch)
       const saved = await persisted(page, quizId)
       expect(saved.extras.questionIds).toEqual(shuffled.questionIds)
       expect(saved.extras.timeline).toEqual(shuffled.extras.timeline)
       expect(saved.quizz.questions).toEqual(shuffled.values.questions)
       await page.reload()
+      await openTimeline(page, touch)
       await expect(button).toBeEnabled()
       const reopened = await persisted(page, quizId)
       expect(reopened).toEqual(saved)
@@ -429,21 +471,20 @@ for (const scenario of [
         shuffled.questionIds,
       )
       await shot(page, `${scenario.name}-reopened`)
-      await page.getByTestId("studio-question-more-actions").click()
+      await activate(page.getByTestId("studio-question-more-actions"), touch)
       const menuItem = page.getByTestId("studio-question-shuffle-menu-item")
       await expect(menuItem).toContainText(expectedName)
-      await menuItem.click()
+      await activate(menuItem, touch)
+      await closeTimelineDrawer(page, touch)
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .not.toEqual(shuffled.questionIds)
-      await page
-        .locator(".studio-question-shuffle-toast")
-        .getByRole("button", { name: undoName, exact: true })
-        .click()
+      await activate(undo, touch)
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .toEqual(shuffled.questionIds)
       await page.setViewportSize(scenario.rotated)
+      await openTimeline(page, touch)
       await shot(page, `${scenario.name}-rotated`)
 
       await page.evaluate(
@@ -451,6 +492,7 @@ for (const scenario of [
         scenario.locale === "he" ? "en" : "he",
       )
       await page.reload()
+      await openTimeline(page, touch)
       await expect(button).toHaveAccessibleName(
         scenario.locale === "he" ? "Shuffle questions" : "ערבוב שאלות",
       )
@@ -486,7 +528,11 @@ for (const scenario of [
         )
         expect(exported.ok).toBe(true)
         const quizz = exported.normalizedBundleDraft?.quizz as Quizz | undefined
-        expect(quizz?.questions).toEqual(saved.quizz.questions)
+        // An import draft can have optional own keys with undefined values.
+        // Compare the same JSON representation that is saved to the server.
+        expect(JSON.parse(JSON.stringify(quizz?.questions))).toEqual(
+          saved.quizz.questions,
+        )
       }
 
       writeFileSync(

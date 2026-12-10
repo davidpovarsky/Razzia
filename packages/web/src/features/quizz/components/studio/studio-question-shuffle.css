@@ -53,3 +53,12 @@
   align-items: center;
   gap: 12px;
 }
+@media (pointer: coarse) {
+  .studio-question-shuffle-controls :is(
+    .studio-question-shuffle-button,
+    .studio-question-shuffle-overflow
+  ) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}

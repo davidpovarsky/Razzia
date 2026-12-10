@@ -32,17 +32,28 @@ export default defineConfig({
   use: {
     ...base.use,
     baseURL: "http://127.0.0.1:45160",
-    trace: "on",
-    screenshot: "on",
-    video: "on",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
   },
   projects: [
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      grep: /desktop|mobile/u,
+      grep: /desktop/u,
     },
-    { name: "webkit", use: { ...devices["Desktop Safari"] }, grep: /ipad/u },
+    {
+      name: "android",
+      use: { ...devices["Pixel 7"] },
+      grep: /mobile/u,
+    },
+    {
+      name: "webkit",
+      use: {
+        ...devices["iPad (gen 7) landscape"],
+        actionTimeout: 30000,
+      },
+      grep: /ipad/u,
+    },
   ],
   webServer: [
     {
