@@ -12,6 +12,18 @@ export const BIG12_STAR_LIST_ART = {
   sha256: "eff7814d4dcd4fe7c1de4ca7da2d4d12b6083a5122977bb5f1907a724ee4714b",
 } as const
 
+/** Reconstructed blank ribbon; the existing live heading remains native text. */
+export const BIG12_STAR_LIST_RIBBON = {
+  url: "/tadazz-show/celebrations/the-big-12/1.3.0/star-list-ribbon.png",
+  width: 2163,
+  height: 727,
+  sha256: "cb0d3108fa0ad25e291949d4a4b2987ce71cbb039bfc5188b3043f03cdd21b8b",
+  /** Measured visible alpha bounds; exclude the generated transparent padding. */
+  content: { x: 40, y: 135, width: 2079, height: 436 },
+  /** Broad blank face inside the real pixels, not the full PNG rectangle. */
+  title: { x: 330, y: 215, width: 1500, height: 215 },
+} as const
+
 interface StarListOptions {
   visualSlot?: ShowThemeSlotId
   /** Actual renderer document.baseURI; never guess a local origin during SSR. */
