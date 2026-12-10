@@ -3,6 +3,7 @@ import { activityMetadataSchemas } from "@razzia/common/validators/activity"
 import {
   ACTIVITY_PREFERENCE_KEY,
   activityPageKey,
+  activityPageIdentity,
   activityPageMetadata,
   createBrowserActivity,
 } from "./browser-telemetry"
@@ -166,6 +167,64 @@ describe("data minimization", () => {
     expect(activityPageKey("/client/private-access-code")).toBe("client_games")
     expect(activityPageKey("/party/manager/private-room-id")).toBe("game")
     expect(activityPageKey("/studio/activity")).toBe("studio")
+  })
+  it("distinguishes marketing views and signup without forwarding catalogue IDs or queries", () => {
+    expect(activityPageKey("/", "?view=pricing")).toBe("pricing")
+    expect(activityPageKey("/", "?view=product&game=family-quiz")).toBe(
+      "game_details",
+    )
+    expect(activityPageKey("/site", "?view=preview&game=family-quiz")).toBe(
+      "design_preview",
+    )
+    expect(activityPageKey("/", "?view=demo")).toBe("design_preview")
+    expect(activityPageKey("/", "?view=store")).toBe("gallery")
+    expect(activityPageKey("/signup", "?returnTo=/studio/create")).toBe(
+      "signup",
+    )
+    expect(activityPageKey("/verify")).toBe("signup_verify")
+    expect(activityPageKey("/site/login")).toBe("login")
+    expect(activityPageKey("/manager/checkout")).toBe("checkout")
+    expect(activityPageIdentity("/", "?view=pricing")).not.toBe(
+      activityPageIdentity("/", "?view=product"),
+    )
+    expect(activityPageIdentity("/", "?view=product&game=one")).not.toBe(
+      activityPageIdentity("/", "?view=product&game=two"),
+    )
+    expect(
+      activityPageIdentity("/", "?view=product&game=one&token=private"),
+    ).toBe(activityPageIdentity("/", "?view=product&game=one"))
+    expect(
+      activityPageMetadata(
+        "game_details",
+        "",
+        "?view=product&game=private-game&returnTo=private",
+        [],
+      ),
+    ).toEqual({ pageKey: "game_details" })
+  })
+  it("captures explicit create/registration-exit only after consent", async () => {
+    const f = fixture()
+    await f.client.initialize()
+    expect(
+      f.client.observe("editor.create.requested", { pageKey: "pricing" }),
+    ).toBe(false)
+    await f.client.choose("granted")
+    expect(
+      f.client.observe("editor.create.requested", { pageKey: "pricing" }),
+    ).toBe(true)
+    expect(
+      f.client.observe("auth.signup.abandoned", {
+        step: "register",
+        definition: "explicit_exit_before_verification",
+      }),
+    ).toBe(true)
+    await f.client.flush()
+    const body = JSON.parse(String(f.fetcher.mock.calls.at(-1)?.[1]?.body))
+    expect(body.events.map((e: { name: string }) => e.name)).toEqual([
+      "editor.create.requested",
+      "auth.signup.abandoned",
+    ])
+    f.client.discard()
   })
   it("strips referrer path/query and allows only vetted campaign tokens", () => {
     expect(

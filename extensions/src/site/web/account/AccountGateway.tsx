@@ -29,6 +29,7 @@ import {
   type SocialProvider,
 } from "./social-login"
 import "./social-provider-fonts.css"
+import { browserActivity, observeActivity } from "../activity/browser-telemetry"
 
 type Step = "login" | "register" | "verify" | "forgot" | "reset"
 const routeStep = (): Step => {
@@ -109,6 +110,26 @@ export function AccountGateway() {
   const creating = returnTo === "/studio/create"
   const contextual = creating || Boolean(selectedGame)
   const submitting = useRef(false)
+  const registrationJourney = useRef(step === "register")
+  const trackSignupExit = () => {
+    if (
+      registrationJourney.current &&
+      (step === "register" || step === "verify") &&
+      !submitting.current &&
+      !busy
+    ) {
+      registrationJourney.current = false
+
+      if (
+        observeActivity("auth.signup.abandoned", {
+          definition: "explicit_exit_before_verification",
+          step,
+        })
+      ) {
+        void browserActivity().flush()
+      }
+    }
+  }
   const title =
     step === "register"
       ? selectedGame
@@ -240,6 +261,11 @@ export function AccountGateway() {
   }, [])
 
   const switchTo = (next: Step, message = "") => {
+    if (next === "register") {
+      registrationJourney.current = true
+    } else if (next === "login" && !message) {
+      trackSignupExit()
+    }
     if (linkProvider) {
       void socialLoginRequest("social/cancel").catch(() => undefined)
       setLinkProvider(null)
@@ -255,6 +281,7 @@ export function AccountGateway() {
       "",
       `/${next === "register" ? "signup" : next}?returnTo=${encodeURIComponent(returnTo)}`,
     )
+    window.dispatchEvent(new Event("tadazz:activity-route-changed"))
   }
   const finishLogin = async (token: string, destination = returnTo) => {
     await queryClient.cancelQueries()
@@ -393,6 +420,7 @@ export function AccountGateway() {
       } else if (step === "register") {
         switchTo("verify", "Check your email for a six-digit code.")
       } else if (step === "verify") {
+        registrationJourney.current = false
         if (contextual) {
           // Use the normal login endpoint only after successful verification.
           try {
@@ -459,13 +487,37 @@ export function AccountGateway() {
       <style>{accountStyle}</style>
       <div className="account-page">
         <header className="account-header">
-          <SiteLink href="/" aria-label={t("Home")}>
+          <SiteLink
+            href="/"
+            aria-label={t("Home")}
+            onClick={(event) => {
+              if (
+                !event.ctrlKey &&
+                !event.metaKey &&
+                !event.shiftKey &&
+                !event.altKey
+              )
+                trackSignupExit()
+            }}
+          >
             <img
               src="/tadazz-design-reference/marketing-logo.webp"
               alt="Tadazz"
             />
           </SiteLink>
-          <SiteLink className="account-back" href={backTo}>
+          <SiteLink
+            className="account-back"
+            href={backTo}
+            onClick={(event) => {
+              if (
+                !event.ctrlKey &&
+                !event.metaKey &&
+                !event.shiftKey &&
+                !event.altKey
+              )
+                trackSignupExit()
+            }}
+          >
             <ArrowLeft
               size={18}
               className="site-directional-icon"

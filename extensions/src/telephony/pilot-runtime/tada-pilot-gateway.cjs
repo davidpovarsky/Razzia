@@ -336,6 +336,7 @@ const server = http.createServer((req, res) => {
         s = createSession({ phoneRaw: rawPhone || null })
         s.language = language
         s.codeAttempts = 0
+        s.codeSequence = 1
         s.codeKey = "gameCode1"
         live.set(id, s)
         reportActivity({
@@ -382,7 +383,7 @@ const server = http.createServer((req, res) => {
         }
         const code = params.get(s.codeKey)
         s.codeAttempts += 1
-        s.codeKey = "gameCode" + (s.codeAttempts + 1)
+        s.codeKey = "gameCode" + ++s.codeSequence
         if (!ROOM_CODE.test(code)) {
           retryCode()
           return
@@ -430,6 +431,25 @@ const server = http.createServer((req, res) => {
           // An explicit rejection did not join anyone. Allow a different code.
           s.inviteCode = undefined
           retryCode()
+          return
+        }
+        if (
+          pollRes.status === 404 &&
+          pollRes.data?.reason === "room_closed" &&
+          s.gameId &&
+          s.joinedConfirmed
+        ) {
+          // A server-confirmed previous room has ended. Require a fresh PIN.
+          // Keep read keys monotonic so old callbacks cannot become new votes.
+          const next = createSession({ phoneRaw: s.phoneRaw })
+          next.language = s.language
+          next.codeAttempts = 0
+          next.codeSequence = s.codeSequence + 1
+          next.codeKey = "gameCode" + next.codeSequence
+          next.seq = s.seq + 1
+          forgetSession(id)
+          live.set(id, next)
+          reply(res, 200, codePrompt(next))
           return
         }
         if (pollRes.status === 404) {
@@ -484,7 +504,7 @@ const server = http.createServer((req, res) => {
         }
         // Deliver the existing /9/001 exactly once via the normal confirmed
         // join path, without replaying the old /9/000 opening.
-        if (joining) s.seq = 1
+        if (joining) s.seq = Math.max(s.seq, 1)
       }
       const targetChanged = Boolean(
         s.gameId && targetGameId && s.gameId !== targetGameId,

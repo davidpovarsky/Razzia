@@ -13,6 +13,12 @@ export type ActivityConsent = "granted" | "denied" | null
 
 export type ActivityPageKey =
   | "landing"
+  | "pricing"
+  | "game_details"
+  | "design_preview"
+  | "signup"
+  | "signup_verify"
+  | "login"
   | "studio"
   | "editor"
   | "gallery"
@@ -47,9 +53,44 @@ interface Dependencies {
 }
 
 /** A coarse route label only. Never return a path, code, game ID or search string. */
-export function activityPageKey(pathname: string): ActivityPageKey {
-  if (pathname === "/") {
-    return "landing"
+export function activityPageKey(
+  pathname: string,
+  search = "",
+): ActivityPageKey {
+  if (pathname === "/" || /^\/site\/?$/u.test(pathname)) {
+    switch (new URLSearchParams(search).get("view")) {
+      case "pricing":
+        return "pricing"
+      case "product":
+        return "game_details"
+      case "preview":
+      case "demo":
+        return "design_preview"
+      case "store":
+        return "gallery"
+      default:
+        return "landing"
+    }
+  }
+
+  if (/^\/(?:site\/)?signup\/?$/u.test(pathname)) {
+    return "signup"
+  }
+
+  if (/^\/verify\/?$/u.test(pathname)) {
+    return "signup_verify"
+  }
+
+  if (/^\/(?:site\/)?login\/?$/u.test(pathname)) {
+    return "login"
+  }
+
+  if (pathname === "/manager/checkout") {
+    return "checkout"
+  }
+
+  if (pathname.startsWith("/studio/package-preview/")) {
+    return "design_preview"
   }
 
   if (/^\/client(?:\/access)?\/?$/u.test(pathname)) {
@@ -85,6 +126,19 @@ export function activityPageKey(pathname: string): ActivityPageKey {
   }
 
   return "unknown"
+}
+
+/** Used only in memory to distinguish catalogue navigation. Never send this key. */
+export function activityPageIdentity(pathname: string, search = ""): string {
+  const pageKey = activityPageKey(pathname, search)
+  const params = new URLSearchParams(search)
+  const game =
+    pageKey === "game_details" || pageKey === "design_preview"
+      ? params.get("game")
+      : null
+  const catalogueSlug = game && /^[a-z0-9-]{1,64}$/u.test(game) ? game : ""
+
+  return `${pathname}:${pageKey}:${catalogueSlug}`
 }
 
 export function activityPageMetadata(
@@ -411,6 +465,20 @@ export function observeActivity(
     return browserActivity().observe(name, metadata)
   } catch {
     return false
+  }
+}
+
+/** Capture the explicit action, not a successful game creation. */
+export function noteCreateGameRequested() {
+  if (
+    observeActivity("editor.create.requested", {
+      pageKey: activityPageKey(
+        window.location.pathname,
+        window.location.search,
+      ),
+    })
+  ) {
+    void browserActivity().flush()
   }
 }
 

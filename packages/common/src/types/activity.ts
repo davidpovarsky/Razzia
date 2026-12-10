@@ -7,6 +7,7 @@ export const ACTIVITY_EVENT_NAMES = [
   "client.session.recorded",
   "client.interaction.observed",
   "auth.signup",
+  "auth.signup.abandoned",
   "auth.login",
   "auth.logout",
   "auth.failure",
@@ -15,6 +16,7 @@ export const ACTIVITY_EVENT_NAMES = [
   "client.game.assigned",
   "client.game.opened",
   "editor.created",
+  "editor.create.requested",
   "editor.imported",
   "editor.saved",
   "editor.theme.changed",
@@ -33,6 +35,7 @@ export const ACTIVITY_EVENT_NAMES = [
   "phone.room.verified",
   "phone.joined",
   "phone.disconnected",
+  "phone.room.closed",
   "phone.failed",
   "phone.playback",
   "checkout.opened",
@@ -150,6 +153,8 @@ export type ActivityEventInput = Pick<ActivityEvent, "name"> &
 
 export const BROWSER_ACTIVITY_NAMES = [
   "page.viewed",
+  "auth.signup.abandoned",
+  "editor.create.requested",
   "client.link.opened",
   "client.interaction.observed",
   "editor.previewed",

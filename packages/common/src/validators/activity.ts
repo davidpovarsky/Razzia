@@ -55,6 +55,12 @@ const reasonCode = z.enum([
 
 export const activityPageKeySchema = z.enum([
   "landing",
+  "pricing",
+  "game_details",
+  "design_preview",
+  "signup",
+  "signup_verify",
+  "login",
   "studio",
   "editor",
   "gallery",
@@ -152,6 +158,7 @@ const phone = {
   durationMs: durationMs.optional(),
   latencyMs: durationMs.optional(),
   reasonCode: reasonCode.optional(),
+  operation: z.enum(["join_or_poll", "answer", "hangup"]).optional(),
 }
 const billing = {
   ...provenance,
@@ -195,6 +202,10 @@ export const activityMetadataSchemas = {
     action: z.enum(["continue", "redeem", "open_game", "launch"]),
   }),
   "auth.signup": z.strictObject(auth),
+  "auth.signup.abandoned": z.strictObject({
+    definition: z.literal("explicit_exit_before_verification"),
+    step: z.enum(["register", "verify"]),
+  }),
   "client.session.recorded": z.strictObject(provenance),
   "auth.login": z.strictObject(auth),
   "auth.logout": z.strictObject(auth),
@@ -210,6 +221,9 @@ export const activityMetadataSchemas = {
     pageKey: activityPageKeySchema.optional(),
   }),
   "editor.created": z.strictObject(editor),
+  "editor.create.requested": z.strictObject({
+    pageKey: activityPageKeySchema,
+  }),
   "editor.imported": z.strictObject({
     ...editor,
     format: z.enum(["xlsx", "csv", "json", "package", "unknown"]).optional(),
@@ -248,6 +262,7 @@ export const activityMetadataSchemas = {
   "phone.room.verified": z.strictObject(phone),
   "phone.joined": z.strictObject(phone),
   "phone.disconnected": z.strictObject(phone),
+  "phone.room.closed": z.strictObject(phone),
   "phone.failed": z.strictObject(phone),
   "phone.playback": z.strictObject({
     ...phone,
