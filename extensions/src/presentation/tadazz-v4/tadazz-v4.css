@@ -2353,6 +2353,21 @@
 }
 
 /* Classic show polish. Original theme and Family styling retain their own geometry. */
+.tzv4-stage:not([data-original-family])
+  .choice-slot[data-answer-layout="image"] {
+  --answer-results-space: 0px;
+}
+.tzv4-stage:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result-visible="true"] {
+  --answer-results-space: 92px;
+}
+.tzv4-stage:not([data-original-family])
+  .choice-slot[data-answer-layout="image"]
+  .answer-title {
+  color: var(--answer-caption-ink, var(--cream));
+  background: var(--answer-caption-surface, var(--night));
+  text-shadow: none;
+}
 .tzv4-stage:not([data-original-family]) .answer-index {
   display: flex;
   align-items: center;
@@ -2570,7 +2585,7 @@
 .tzv4-stage:not([data-original-family])
   .choice-slot[data-answer-layout="image"][data-result="true"]
   .answer-card {
-  padding: 32px 10px 78px;
+  padding: 32px 10px var(--answer-results-space, 0px);
 }
 .tzv4-stage:not([data-original-family])
   .choice-slot[data-answer-layout="image"][data-result="true"]
