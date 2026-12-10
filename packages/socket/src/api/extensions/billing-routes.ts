@@ -226,7 +226,18 @@ export const billingRoutes = new Hono<ApiEnv>()
     const startedAt = performance.now()
 
     try {
-      const checkout = await billing.createCheckout(c.get("claims").sub, body)
+      const checkout = await billing.createCheckout(
+        c.get("claims").sub,
+        body,
+        () => {
+          if (
+            body.quizId &&
+            !getQuizzMeta().some((quiz) => quiz.id === body.quizId)
+          ) {
+            throw new BillingError("invalidRequest", 400)
+          }
+        },
+      )
 
       return c.json({
         ...checkout,

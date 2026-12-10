@@ -33,7 +33,11 @@ export class BillingCheckout {
     this.provider = provider
     this.entitlements = entitlements
   }
-  async create(tenantId: string, request: CheckoutRequest) {
+  async create(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     if (request.grantId) {
       throw new BillingError("invalidRequest", 400)
     }
@@ -136,6 +140,9 @@ export class BillingCheckout {
       ) {
         throw new BillingError("checkoutPending")
       }
+
+      // Recheck the saved source under the same write lock as deletion.
+      validateSourceQuiz?.()
 
       this.db.sql
         .prepare(
