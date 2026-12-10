@@ -320,7 +320,7 @@ def verify_producer_binding(out, receipt, closure):
     need(produced["directories"] == current,
          "Complete runtime bytes, modes or file set changed after the producer receipt")
     web = current["overlay/web"]
-    expected_web = [{key: row[key] for key in ("path", "bytes", "sha256")} for row in web]
+    expected_web = [{key: row[key] for key in ("path", "bytes", "sha256")} for row in sorted(web, key=lambda row: Path(row["path"]))]
     need(digest(out / "web-inventory.json") == artifact["webInventorySha256"]
          and read_json(out / "web-inventory.json") == expected_web,
          "Original web inventory no longer matches the complete physical web output")

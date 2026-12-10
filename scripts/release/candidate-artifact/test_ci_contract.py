@@ -148,6 +148,43 @@ class RuntimeCustodyTests(unittest.TestCase):
         self.assertEqual(set(selected), {self.file(path) for path in self.paths})
         contract.require_complete_runtime_selection(self.out, selected, observed)
 
+    def test_original_web_path_order_is_preserved(self):
+        path = "overlay/web/assets-extra.js"
+        self.paths.append(path)
+        self.write(path, b"synthetic adjacent prefix asset\n")
+        web = self.inventory["overlay/web"]
+        web.append({"path":"assets-extra.js", "bytes":self.file(path).stat().st_size,
+                    "mode":stat.S_IMODE(self.file(path).stat().st_mode),
+                    "sha256":self.sha(path)})
+        web.sort(key=lambda row: row["path"])
+        # Original producer sorts Path components; this expected order is explicit.
+        producer_paths = [
+            "assets/app.js", "assets-extra.js", "index.html",
+            "tadazz-application-runtime/renderer.css",
+            "tadazz-application-runtime/renderer.mjs",
+        ]
+        self.assertNotEqual([row["path"] for row in web], producer_paths)
+        by_path = {row["path"]:row for row in web}
+        self.json("web-inventory.json", [
+            {key:by_path[path][key] for key in ("path", "bytes", "sha256")}
+            for path in producer_paths
+        ])
+        self.json("runtime-inventory.json", {
+            "schemaVersion":1, "sourceHead":self.source, "directories":self.inventory,
+        })
+        artifact = self.receipt["artifact"]
+        artifact.update({
+            "webFiles":len(web), "webBytes":sum(row["bytes"] for row in web),
+            "webInventorySha256":self.sha("web-inventory.json"),
+            "runtimeInventorySha256":self.sha("runtime-inventory.json"),
+        })
+        original_digest = self.sha("web-inventory.json")
+        self.repin_receipt()
+        observed = self.verify()
+        self.assertEqual(observed, self.inventory)
+        self.assertEqual(self.sha("web-inventory.json"), original_digest)
+        contract.require_complete_runtime_selection(self.out, self.select(), observed)
+
     def test_original_hidden_omission_is_rejected(self):
         path = "overlay/web/.hidden-asset"
         self.write(path, b"synthetic hidden bytes")
