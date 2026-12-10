@@ -5,10 +5,10 @@
   [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
   .big12-star-list-art {
   position: absolute;
-  left: 68px;
-  top: 290px;
-  width: 530px;
-  height: 660px;
+  left: 42px;
+  top: 208px;
+  width: 730px;
+  height: 850px;
   pointer-events: none;
   isolation: isolate;
 }
@@ -65,8 +65,8 @@
   [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
   .leader-board {
   top: 276px;
-  left: 638px;
-  right: 90px;
+  left: 726px;
+  right: 168px;
   width: auto;
   gap: 16px;
 }
@@ -198,7 +198,7 @@
     [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
     .leader-board {
     left: 426px;
-    right: 68px;
+    right: 168px;
   }
 
   .tzv4-stage[data-theme-palette="the-big-12"]
