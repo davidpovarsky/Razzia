@@ -236,7 +236,12 @@ export function GameViewer({
               }
             />
           </header>
-          <div className="game-viewer-stage">{children}</div>
+          <div
+            className="game-viewer-stage"
+            data-native-layout-host={embedded ? "fixed" : "responsive"}
+          >
+            {children}
+          </div>
           {controls && <div className="game-viewer-controls">{controls}</div>}
           {details && (
             <details className="game-viewer-details">

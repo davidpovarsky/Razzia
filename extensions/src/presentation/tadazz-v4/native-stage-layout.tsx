@@ -1,9 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useId,
-  useLayoutEffect,
-} from "react"
+import { createContext, useContext, useId, useLayoutEffect } from "react"
 import type { ResolvedShowTheme } from "../../core/show-themes/resolve"
 import type {
   ShowThemeSlotId,
@@ -31,12 +26,13 @@ export function resolveNativeStageLayout(
   viewportHeight: number,
   enabled: boolean,
 ): NativeStageLayout {
-  const valid = Number.isFinite(viewportWidth) &&
+  const valid =
+    Number.isFinite(viewportWidth) &&
     Number.isFinite(viewportHeight) &&
     viewportWidth > 0 &&
     viewportHeight > 0
-  const portrait = valid && enabled &&
-    viewportWidth <= 700 && viewportHeight >= viewportWidth
+  const portrait =
+    valid && enabled && viewportWidth <= 700 && viewportHeight >= viewportWidth
   const width = portrait ? 960 : 1920
   const height = portrait ? (width * viewportHeight) / viewportWidth : 1080
   const scale = valid
@@ -65,8 +61,9 @@ function sameAsset(
   if (first === second || (!first && !second)) return true
   if (!first || !second) return false
   try {
-    return new URL(first, assetBaseUrl).href ===
-      new URL(second, assetBaseUrl).href
+    return (
+      new URL(first, assetBaseUrl).href === new URL(second, assetBaseUrl).href
+    )
   } catch {
     return false
   }
@@ -88,7 +85,8 @@ export function supportsNativeStagePortrait(
     !["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) ||
     theme.definition.kind !== "declarative" ||
     theme.definition.rendererId !== "tadazz-classic-stage"
-  ) return false
+  )
+    return false
 
   const slot = theme.slots[visualSlot]
   const spec = theme.definition.slots[visualSlot]
@@ -103,7 +101,9 @@ export function supportsNativeStagePortrait(
   const defaultUrl = assetUrl(original.backgroundAssetId)
   const selectedUrl = assetUrl(slot.backgroundAssetId)
   const background = theme.elements?.background
-  const customGeometry = Object.values(theme.elements ?? {}).some(changesGeometry)
+  const customGeometry = Object.values(theme.elements ?? {}).some(
+    changesGeometry,
+  )
   const customBackground = Boolean(
     background?.backgroundColor ||
     (background?.opacity !== undefined && background.opacity !== 1) ||
@@ -120,14 +120,17 @@ export function supportsNativeStagePortrait(
     data.backgroundOverlayOpacity,
   )
 
-  return !customGeometry &&
+  return (
+    !customGeometry &&
     !customBackground &&
     slot.rendererId === original.rendererId &&
     slot.mediaAssetId === original.mediaAssetId &&
     slot.logoAssetId === original.logoAssetId &&
     slot.overlayAssetId === original.overlayAssetId &&
     sameAsset(selectedUrl, defaultUrl, assetBaseUrl) &&
-    (!data.backgroundUrl || sameAsset(data.backgroundUrl, selectedUrl, assetBaseUrl))
+    (!data.backgroundUrl ||
+      sameAsset(data.backgroundUrl, selectedUrl, assetBaseUrl))
+  )
 }
 
 export type NativeStageCapability = "perfect-pair-instructions"
@@ -137,12 +140,12 @@ export type RegisterNativeStageCapability = (
 ) => () => void
 
 const NativeStageLayoutContext = createContext(CANONICAL_STAGE_LAYOUT)
-const NativeStageCapabilityContext = createContext<RegisterNativeStageCapability>(
-  () => () => {},
-)
+const NativeStageCapabilityContext =
+  createContext<RegisterNativeStageCapability>(() => () => {})
 
 export const NativeStageLayoutProvider = NativeStageLayoutContext.Provider
-export const NativeStageCapabilityProvider = NativeStageCapabilityContext.Provider
+export const NativeStageCapabilityProvider =
+  NativeStageCapabilityContext.Provider
 
 export function useNativeStageLayout(): NativeStageLayout {
   return useContext(NativeStageLayoutContext)
@@ -156,7 +159,7 @@ export function useNativeStageCapability(
   const register = useContext(NativeStageCapabilityContext)
   const instanceId = useId()
   useLayoutEffect(
-    () => enabled ? register(instanceId, capability) : undefined,
+    () => (enabled ? register(instanceId, capability) : undefined),
     [capability, enabled, instanceId, register],
   )
 }
