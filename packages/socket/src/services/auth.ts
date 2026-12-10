@@ -17,6 +17,7 @@ import {
   isAccountSessionValid,
 } from "@razzia/socket/services/account-auth"
 import { sign, verify } from "hono/jwt"
+import { renewAccountBrowserSession } from "./account-browser-session"
 import { v7 as uuid } from "uuid"
 import {
   ManagedClientStore,
@@ -66,6 +67,34 @@ export const mintToken = async (
   )
 
   return { token, clientId: sub, role, expiresAt: exp }
+}
+
+/** Only the separate browser credential can renew owner access after expiry. */
+export async function refreshAccountBrowserToken(
+  credential: string,
+  expected?: { sub: string; sid?: string },
+): Promise<SessionResponse | null> {
+  if (!accountsEnabled()) return null
+  const owner = renewAccountBrowserSession(credential, MANAGER_TTL, expected)
+  if (!owner) return null
+  const iat = Math.floor(Date.now() / 1000)
+  const token = await sign(
+    {
+      sub: owner.sub,
+      sid: owner.sid,
+      role: SESSION_ROLES.MANAGER,
+      iat,
+      exp: owner.expiresAt,
+    },
+    jwtSecret,
+    ALGORITHM,
+  )
+  return {
+    token,
+    clientId: owner.sub,
+    role: SESSION_ROLES.MANAGER,
+    expiresAt: owner.expiresAt,
+  }
 }
 
 export const verifyToken = async (token: string): Promise<SessionClaims> => {

@@ -6,6 +6,7 @@ import {
   retireManagerClaims,
 } from "@razzia/socket/services/account-session-policy"
 import { deleteCookie } from "hono/cookie"
+import { resumeAccountBrowser, retireAccountBrowser } from "../../services/account-browser-cookie"
 import { zValidator } from "@hono/zod-validator"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import type { SessionClaims, SessionResponse } from "@razzia/common/types/auth"
@@ -118,7 +119,7 @@ const routes = new Hono()
     const token = await readRequestToken(c)
 
     if (!token) {
-      return c.json(await freshPlayerSession())
+      return c.json((await resumeAccountBrowser(c)) ?? await freshPlayerSession())
     }
 
     try {
@@ -126,6 +127,14 @@ const routes = new Hono()
 
       if (claims.managedClientId) {
         return c.json({ error: "client-session-expired" }, 401)
+      }
+
+      if (
+        claims.role === SESSION_ROLES.MANAGER &&
+        claims.exp - Math.floor(Date.now() / 1000) <= 60
+      ) {
+        const renewed = await resumeAccountBrowser(c, claims)
+        if (renewed) return c.json(renewed)
       }
 
       return c.json({
@@ -143,9 +152,13 @@ const routes = new Hono()
             return c.json(await mintToken(claims.sub, SESSION_ROLES.PLAYER))
           }
 
-          // Native manager access has expired, so return a fresh player below.
-          // Keep its retained session row as an external connection's revocation
-          // anchor; ordinary expiry must not act like an explicit logout.
+          // A separate, unexpired HttpOnly credential may resume the exact
+          // owner session. Never grant access based on the expired JWT alone.
+          const renewed = await resumeAccountBrowser(c, claims)
+          if (renewed) return c.json(renewed)
+
+          // Preserve the retained anchor for consented external connections.
+          // Ordinary expiry is not an explicit logout.
         } catch {
           /* Empty */
         }
@@ -204,8 +217,13 @@ const routes = new Hono()
     }
 
     const claims = await readLogoutClaims(c)
+    const retiredBrowser = retireAccountBrowser(c)
 
     if (!claims) {
+      if (retiredBrowser) {
+        deleteCookie(c, "tdz_media_auth", { path: "/media" })
+        return c.json(await freshPlayerSession())
+      }
       return c.json(
         { error: "errors:auth.unauthorized" },
         StatusCodes.UNAUTHORIZED,

@@ -6,6 +6,7 @@ import { checkAccountConfiguration } from "../../services/account-db"
 import { limitAction } from "../../services/account-auth"
 import { ensureAccountStorage } from "../../services/account-directory"
 import { mintToken } from "../../services/auth"
+import { rememberAccountBrowser } from "../../services/account-browser-cookie"
 import { retireManagedClientCookie } from "../../services/managed-client-session"
 import {
   activityContextForAccount,
@@ -322,6 +323,7 @@ export function createSocialAuthRoutes(
       ensureAccountStorage(result.account.id)
       const session = await mintToken(result.account.id, SESSION_ROLES.MANAGER)
       await retireManagedClientCookie(c)
+      await rememberAccountBrowser(c, session)
       setCookie(c, "tdz_media_auth", session.token, {
         path: "/media",
         httpOnly: true,
