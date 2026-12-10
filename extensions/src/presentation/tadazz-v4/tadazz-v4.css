@@ -2507,7 +2507,7 @@
     0 5px 18px color-mix(in srgb, var(--night) 65%, transparent);
 }
 .tzv4-stage:not([data-original-family])[data-theme-palette] .answer-index {
-  color: var(--lime);
+  color: var(--image-answer-badge-ink, var(--lime));
   text-shadow: none;
 }
 .tzv4-stage:not([data-original-family])[data-theme-palette]
@@ -2680,7 +2680,7 @@
 .tzv4-stage:not([data-original-family])[data-theme-palette]
   .choice-slot:is(.is-selected, .is-favourite)
   .answer-index {
-  color: var(--lime);
+  color: var(--image-answer-badge-ink, var(--lime));
   border-color: var(--pink);
 }
 .tzv4-stage:not([data-original-family])

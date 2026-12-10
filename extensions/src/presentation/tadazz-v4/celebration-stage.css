@@ -117,10 +117,11 @@
     0 9px 0 #321b40,
     0 14px 22px #321b4066;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .answer-index,
 .tzv4-stage[data-theme-palette="the-big-12"]
-  .choice-slot[data-answer-layout="image"]
-  .answer-index {
+  .choice-slot[data-answer-layout="image"] {
+  --image-answer-badge-ink: #482a54;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .answer-index {
   background: #fff5e8;
   color: #482a54;
   border-radius: 18px;
