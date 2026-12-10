@@ -61,6 +61,7 @@ export function BillingPanel(props: BillingPanelProps) {
               .map((grant) => (
                 <p className="text-sm" key={grant.id}>
                   {t("remaining", {
+                    count: grant.remainingGames,
                     games: grant.remainingGames,
                     participants: grant.participants,
                   })}
