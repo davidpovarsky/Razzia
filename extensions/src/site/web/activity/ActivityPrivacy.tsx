@@ -50,10 +50,10 @@ export function ActivityPrivacy() {
   const noticeLanguage = dir === "rtl" ? "he" : "en"
   const notice = activityPrivacyNotice[noticeLanguage]
   const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+    select: (routerState) => routerState.location.pathname,
   })
   const search = useRouterState({
-    select: (state) => state.location.searchStr,
+    select: (routerState) => routerState.location.searchStr,
   })
   const [open, setOpen] = useState(false)
   const lastPage = useRef<string | null>(null)

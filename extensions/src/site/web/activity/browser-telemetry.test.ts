@@ -33,6 +33,39 @@ function fixture(preference: string | null = null) {
 
   return { client, storage, fetcher, uuid, token, managed }
 }
+function holdCollectorPosts(f: ReturnType<typeof fixture>) {
+  const posts: Array<{
+    signal: AbortSignal
+    body: string
+    keepalive: boolean | undefined
+    headers: Headers
+  }> = []
+  f.fetcher.mockImplementation((_path, options) => {
+    if (options?.method !== "POST") {
+      return Promise.resolve(new Response(null, { status: 204 }))
+    }
+
+    const signal = options.signal
+
+    if (!signal) {
+      throw new Error("Collector request must remain abortable")
+    }
+
+    return new Promise<Response>((_resolve, reject) => {
+      posts.push({
+        signal,
+        body: String(options.body),
+        keepalive: options.keepalive,
+        headers: new Headers(options.headers),
+      })
+      signal.addEventListener("abort", () => reject(new Error("aborted")), {
+        once: true,
+      })
+    })
+  })
+
+  return posts
+}
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
 
@@ -135,6 +168,107 @@ describe("consent boundary", () => {
     expect(posts).toHaveLength(3)
     expect(JSON.parse(String(posts[0][1]?.body)).events).toHaveLength(25)
     expect(posts[0][1]?.body).toBe(posts[1][1]?.body)
+    f.client.discard()
+  })
+  it("starts navigation observations before an older POST finishes and revokes every in-flight request", async () => {
+    const f = fixture("granted")
+    await f.client.initialize()
+    f.token.mockReturnValue("synthetic-owned-session")
+    const posts = holdCollectorPosts(f)
+    f.client.observe("page.viewed", { pageKey: "pricing" })
+    const first = f.client.flush()
+    expect(posts).toHaveLength(1)
+    f.client.observe("editor.create.requested", { pageKey: "pricing" })
+    f.client.observe("auth.signup.abandoned", {
+      step: "register",
+      definition: "explicit_exit_before_verification",
+    })
+    const ordinary = f.client.flush()
+    expect(posts).toHaveLength(1)
+    const navigation = f.client.flushBeforeNavigation()
+    // The old document can leave immediately; do not resolve the first POST.
+    expect(posts).toHaveLength(2)
+    expect(
+      JSON.parse(posts[1].body).events.map(
+        (event: { name: string }) => event.name,
+      ),
+    ).toEqual(["editor.create.requested", "auth.signup.abandoned"])
+    expect(posts.every(({ keepalive }) => keepalive)).toBe(true)
+    expect(
+      posts.every(
+        ({ headers }) =>
+          headers.get("Authorization") === "Bearer synthetic-owned-session",
+      ),
+    ).toBe(true)
+    expect(posts.every(({ signal }) => !signal.aborted)).toBe(true)
+    const revoked = f.client.choose("denied")
+    expect(posts.every(({ signal }) => signal.aborted)).toBe(true)
+    await Promise.all([first, ordinary, navigation, revoked])
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(posts).toHaveLength(2)
+    expect(
+      f.fetcher.mock.calls.filter(
+        ([, options]) => options?.method === "DELETE",
+      ),
+    ).toHaveLength(1)
+    expect(
+      f.client.observe("editor.create.requested", { pageKey: "pricing" }),
+    ).toBe(false)
+    f.client.discard()
+  })
+
+  it("bounds concurrent navigation bodies together and discards the unsent remainder on revocation", async () => {
+    const f = fixture("granted")
+    const campaign = "a".repeat(64)
+    f.fetcher.mockResolvedValueOnce(
+      Response.json({
+        enabled: true,
+        consentRequired: true,
+        allowedCampaigns: [campaign],
+      }),
+    )
+    await f.client.initialize()
+    const metadata = activityPageMetadata(
+      "pricing",
+      `https://${"a".repeat(63)}.${"b".repeat(63)}.${"c".repeat(40)}.invalid`,
+      `?utm_source=${campaign}&utm_medium=${campaign}&utm_campaign=${campaign}`,
+      f.client.campaigns(),
+    )
+    expect(
+      activityMetadataSchemas["page.viewed"].safeParse(metadata).success,
+    ).toBe(true)
+    const posts = holdCollectorPosts(f)
+
+    for (let index = 0; index < 25; index += 1) {
+      expect(f.client.observe("page.viewed", metadata)).toBe(true)
+    }
+
+    const first = f.client.flush()
+
+    for (let index = 0; index < 100; index += 1) {
+      expect(f.client.observe("page.viewed", metadata)).toBe(true)
+    }
+
+    const navigation = f.client.flushBeforeNavigation()
+    const bytes = posts.map(
+      ({ body }) => new TextEncoder().encode(body).byteLength,
+    )
+    const total = bytes.reduce((sum, value) => sum + value, 0)
+    expect(posts.length).toBeGreaterThan(1)
+    expect(posts.length).toBeLessThan(5)
+    expect(total).toBeLessThanOrEqual(64 * 1024)
+    expect(total + bytes[0]).toBeGreaterThan(64 * 1024)
+    expect(
+      posts.every(({ body }) => JSON.parse(body).events.length === 25),
+    ).toBe(true)
+    const countBeforeRetry = posts.length
+    await f.client.flushBeforeNavigation()
+    expect(posts).toHaveLength(countBeforeRetry)
+    const revoked = f.client.choose("denied")
+    expect(posts.every(({ signal }) => signal.aborted)).toBe(true)
+    await Promise.all([first, navigation, revoked])
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(posts).toHaveLength(countBeforeRetry)
     f.client.discard()
   })
 })

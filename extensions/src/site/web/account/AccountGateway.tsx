@@ -126,7 +126,7 @@ export function AccountGateway() {
           step,
         })
       ) {
-        void browserActivity().flush()
+        void browserActivity().flushBeforeNavigation()
       }
     }
   }
@@ -496,8 +496,9 @@ export function AccountGateway() {
                 !event.metaKey &&
                 !event.shiftKey &&
                 !event.altKey
-              )
+              ) {
                 trackSignupExit()
+              }
             }}
           >
             <img
@@ -514,8 +515,9 @@ export function AccountGateway() {
                 !event.metaKey &&
                 !event.shiftKey &&
                 !event.altKey
-              )
+              ) {
                 trackSignupExit()
+              }
             }}
           >
             <ArrowLeft
