@@ -17,6 +17,7 @@ const publish = () => {
 
     if (dialog.isConnected && host.isConnected && dialog.matches(":modal")) {
       next = layer
+
       break
     }
   }
