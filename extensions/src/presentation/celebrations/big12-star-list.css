@@ -209,23 +209,23 @@
   .tzv4-stage[data-theme-palette="the-big-12"]
     [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
     .leader-board {
-    top: 160px;
+    top: 154px;
     left: 426px;
     right: 168px;
-    gap: 10px;
+    gap: 8px;
   }
 
   .tzv4-stage[data-theme-palette="the-big-12"]
     [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
     .team-row {
-    height: 148px;
-    padding-block: 7px;
+    height: 150px;
+    padding-block: 0;
   }
 
   .tzv4-stage[data-theme-palette="the-big-12"]
     [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
     .team-name {
-    height: 128px;
+    height: 142px;
     font-size: 64px;
     line-height: 1;
   }
