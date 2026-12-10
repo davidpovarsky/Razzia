@@ -1130,11 +1130,57 @@ describe("FINISHED participant-only COUNT snapshots", () => {
   )
 
   it("flushes a pending terminal count before replay and publishes no stale finished state", async () => {
+    function canonicalDisconnectFacts(
+      game: Game,
+    ): Array<Fact & { receivedAt: string }> {
+      const config = process.env.CONFIG_PATH
+      if (!config) {
+        throw new Error("The original socket test setup did not own a config")
+      }
+
+      const db = new DatabaseSync(join(config, "tadazz-activity.sqlite"), {
+        readOnly: true,
+      })
+      try {
+        return db
+          .prepare(
+            `SELECT event_id, payload, received_at AS accepted_at, 'events' AS storage
+             FROM activity_events
+             WHERE name='player.disconnected' AND json_extract(payload,'$.roomId')=?
+             UNION ALL
+             SELECT event_id, payload, accepted_at, 'outbox' AS storage
+             FROM activity_outbox
+             WHERE name='player.disconnected' AND json_extract(payload,'$.roomId')=?
+             ORDER BY event_id`,
+          )
+          .all(game.gameId, game.gameId)
+          .map((row) => {
+            const fact = JSON.parse(String(row.payload)) as Fact & {
+              receivedAt?: string
+            }
+            const acceptedAt = Number(row.accepted_at)
+            expect(Number.isSafeInteger(acceptedAt)).toBe(true)
+            expect(fact.eventId).toBe(row.event_id)
+            const receivedAt = new Date(acceptedAt).toISOString()
+
+            // Promotion materializes the receipt from the already-durable timestamp.
+            if (row.storage === "events") {
+              expect(fact.receivedAt).toBe(receivedAt)
+            } else {
+              expect(fact).not.toHaveProperty("receivedAt")
+            }
+            return { ...fact, receivedAt }
+          })
+      } finally {
+        db.close()
+      }
+    }
+
     const value = await finished()
     await leaveObservers(value)
     const epoch = sessions.get(value.game.gameId)?.currentEpoch
     native(value.players[0]).disconnect(true)
-    const facts = disconnectFacts(value.game)
+    const facts = canonicalDisconnectFacts(value.game)
     expect(facts).toHaveLength(1)
     expect(counts(value.game)).toEqual([])
     expect(
@@ -1165,7 +1211,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
       epoch ?? -1,
     )
     expect(states.at(-1)?.phase).toBe("question")
-    expect(disconnectFacts(value.game)).toEqual(facts)
+    expect(canonicalDisconnectFacts(value.game)).toEqual(facts)
   }, 40_000)
 
   it.each(["dispose", "registry-cleanup"] as const)(
