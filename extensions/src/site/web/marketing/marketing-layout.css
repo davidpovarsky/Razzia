@@ -22,6 +22,12 @@
   --marketing-header-height: 80px;
 }
 
+/* Clip Home lighting without scrolling the hero; keep its existing flow context. */
+.tds-scope[data-platform-scope="platform.marketing"] .cinema-home {
+  display: flow-root;
+  overflow: clip;
+}
+
 /* Section navigation must leave its heading below the shared sticky header. */
 .tds-scope[data-platform-scope="platform.marketing"] .ux-faq {
   scroll-margin-block-start: calc(

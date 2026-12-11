@@ -46,6 +46,9 @@ jobs:
           set -o pipefail
           sha256sum --check --strict scripts/qa/immutable-lint-evidence.sha256 2>&1 | tee work/quality-lab/root-checks/immutable-evidence.log
 
+      - name: Prepare original QA fixture locales
+        run: pnpm --dir extensions qa:prepare
+
       - name: Check formatting
         shell: bash
         run: |

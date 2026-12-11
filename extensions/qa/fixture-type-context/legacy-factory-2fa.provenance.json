@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Static QA resolution of the original native recovery virtual legacy-factory module; no handwritten declaration and no runtime harness change.",
+  "original": {
+    "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+    "path": "extensions/src/core/show-library/celebration-games.ts",
+    "sha256": "a0a5fb2b99a8efffa40d08edb816bc457db3262e70e652260ede00bbb6b21367",
+    "bytes": 5004,
+    "gitBlob": "1daac21e10e296efbef79abeb0c77b64f10bc272"
+  },
+  "projection": {
+    "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.ts",
+    "sha256": "3041ea7809ea594ed379aeb7897ae0e9372c71150308d29b1dbce7ea6608c5d2",
+    "bytes": 5106,
+    "changes": "Exactly five import-specifier literals; complete original export/function body retained byte-for-byte."
+  },
+  "nativeProducer": {
+    "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+    "sha256": "97cd680ee396a2e779a094e9432f09da81db0a806389174890a749beadce0d80",
+    "bytes": 29040,
+    "gitBlob": "46ecfa6c2c5cfac2ec2c53040af44657d02fc111"
+  },
+  "consumer": {
+    "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+    "sha256": "bc235595be0d33f40348cca49babfb4ed53ffee0dc2a2e01604c54062fb32f30",
+    "bytes": 16295,
+    "gitBlob": "c95aeba1adb9ac7d3c1cc915347abb6e2ac5b36c"
+  },
+  "dependencySemantics": "The actual native producer loads exact2fa factory bytes, then resolves its relative imports from the selected current source's extensions/src/core/show-library directory. This projection models that hybrid contract, not an all-2fa transitive graph.",
+  "sourceAtReview": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+  "importRebindings": [
+    {
+      "originalSpecifier": "../show-authoring-schema",
+      "projectedSpecifier": "../../src/core/show-authoring-schema",
+      "actualProducerDependency": {
+        "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+        "path": "extensions/src/core/show-authoring-schema.ts",
+        "sha256": "c8493f042f6938d1f1b34c5faca96a21e600ad6238bea38398d286e595766456",
+        "bytes": 29450,
+        "gitBlob": "e79853d031ecbd5e420a6783dca142e28a259ba0"
+      },
+      "sameDependencyBytesAs2fa": true
+    },
+    {
+      "originalSpecifier": "./celebration-game-content.json",
+      "projectedSpecifier": "../../src/core/show-library/celebration-game-content.json",
+      "actualProducerDependency": {
+        "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+        "path": "extensions/src/core/show-library/celebration-game-content.json",
+        "sha256": "5a96ae3b59637315b497ab3a97e886bd7e45335719145cfe63c7cacba21f81d9",
+        "bytes": 19314,
+        "gitBlob": "c9045a10a28164c073ef6390f192645fdebfa97e"
+      },
+      "sameDependencyBytesAs2fa": true
+    },
+    {
+      "originalSpecifier": "./public-demo-authoring",
+      "projectedSpecifier": "../../src/core/show-library/public-demo-authoring",
+      "actualProducerDependency": {
+        "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+        "path": "extensions/src/core/show-library/public-demo-authoring.ts",
+        "sha256": "84835c4d367f9ad8a9d35f44c1d4bc1c206cdf9e88133a90f60fe04107ff4c1d",
+        "bytes": 1488,
+        "gitBlob": "c9bedbf79dd1876f1aea8f60476e936878a5dafa"
+      },
+      "sameDependencyBytesAs2fa": true
+    },
+    {
+      "originalSpecifier": "./celebration-media",
+      "projectedSpecifier": "../../src/core/show-library/celebration-media",
+      "actualProducerDependency": {
+        "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+        "path": "extensions/src/core/show-library/celebration-media.ts",
+        "sha256": "114da90368ad9fb86e828e429a7b9746f41f061294dcafe588a8c7b99468b6d5",
+        "bytes": 2088,
+        "gitBlob": "7898ec496e46107d78a136fd800c30d0ed326825"
+      },
+      "sameDependencyBytesAs2fa": false
+    },
+    {
+      "originalSpecifier": "../show-themes/celebration-cover-art",
+      "projectedSpecifier": "../../src/core/show-themes/celebration-cover-art",
+      "actualProducerDependency": {
+        "source": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+        "path": "extensions/src/core/show-themes/celebration-cover-art.ts",
+        "sha256": "6f06499e067fd29c31aa0db554234f12b40b369d2ef0acc6ec6709a7c9101653",
+        "bytes": 458,
+        "gitBlob": "74a48d98a7619e6342e8b21c97304e4c325d6cfe"
+      },
+      "sameDependencyBytesAs2fa": false
+    }
+  ],
+  "runtimeLoaderStillReadsGit2fa": true,
+  "currentFactorySubstitution": false,
+  "inferredFromActualFunctionBodies": true,
+  "qualification": "Source proposal only; original compiler/lint qualification remains pending."
+}

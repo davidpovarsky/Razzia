@@ -153,6 +153,9 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      react-hook-form:
+        specifier: ^7.90.0
+        version: 7.90.0(@types/react@19.3.0)(react@19.3.0)
       socket.io-client:
         specifier: 'catalog:'
         version: 4.8.4
