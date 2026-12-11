@@ -26,7 +26,7 @@ let api: any = undefined
 function Fixture({ phase }: { phase: string }) {
   const [state, setState] = useState<any>({
     v: 1,
-    gameId: "fault-injected-room-" + generation,
+    gameId: `fault-injected-room-${generation}`,
     seq: 1,
     epoch: 7,
     phase,

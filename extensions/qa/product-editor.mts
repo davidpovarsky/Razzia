@@ -11,7 +11,24 @@ const page = await browser.newPage({
 })
 page.setDefaultTimeout(15000)
 page.setDefaultNavigationTimeout(25000)
-const results: any = {
+interface EditorCheck {
+  name: string
+  status: "PASS"
+  [detail: string]: unknown
+}
+interface EditorResults {
+  at: string
+  browser: string
+  evidenceType: string
+  checks: EditorCheck[]
+  errors: string[]
+  httpErrors: Array<{ status: number; path: string }>
+  quizId?: string
+  status?: "PASS" | "FAIL"
+  error?: string
+  body?: string
+}
+const results: EditorResults = {
   at: new Date().toISOString(),
   browser: browser.version(),
   evidenceType: "original UI and API, isolated synthetic account",
@@ -28,7 +45,7 @@ page.on("response", (r) => {
     })
   }
 })
-const record = (name: string, details: any = {}) => {
+const record = (name: string, details: Record<string, unknown> = {}) => {
   results.checks.push({ name, status: "PASS", ...details })
   writeFileSync(`${out}/editor-results.json`, JSON.stringify(results, null, 2))
   console.log(name, "PASS")
@@ -73,7 +90,7 @@ try {
   const game = await seedSynthetic(
     page,
     headers,
-    "TQL isolated slide selection " + Date.now(),
+    `TQL isolated slide selection ${Date.now()}`,
   )
   results.quizId = game.id
   await page.goto(`/manager/quizz/${game.id}?lng=en`)

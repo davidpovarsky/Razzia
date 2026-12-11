@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
   const base = ["/renderer.mjs", "/renderer.css"].includes(url.pathname)
     ? renderer
     : assets
-  const file = path.resolve(base, "." + decodeURIComponent(url.pathname))
+  const file = path.resolve(base, `.${decodeURIComponent(url.pathname)}`)
 
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403).end()
@@ -61,7 +61,7 @@ try {
     args: ["--no-sandbox"],
   })
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   const evidence = await page.evaluate(async () => {
     const { mount } = await import("/renderer.mjs")
     const css = await fetch("/renderer.css").then((r) => r.text())
@@ -93,7 +93,7 @@ try {
           questionType: "single",
           timeSeconds: 20,
           answers: [1, 2, 3, 4].map((i) => ({
-            text: "Choice " + i,
+            text: `Choice ${i}`,
             imageUrl:
               "/tadazz-show/family-mixup/family-emblem-jewish-20261203.webp",
             display: "both",
@@ -137,7 +137,7 @@ try {
 
     if (initial.length !== 4) {
       throw new Error(
-        "Expected four actual Family answer cards, received " + initial.length,
+        `Expected four actual Family answer cards, received ${initial.length}`,
       )
     }
 

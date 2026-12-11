@@ -54,7 +54,7 @@ await build({
             ({ path: filename }) => ({
               contents: execFileSync(
                 "git",
-                ["show", base + ":" + path.relative(root, filename)],
+                ["show", `${base}:${path.relative(root, filename)}`],
                 { cwd: root, encoding: "utf8" },
               ),
               loader: "tsx",
@@ -143,7 +143,7 @@ try {
   page.setDefaultTimeout(5000)
   page.setDefaultNavigationTimeout(30000)
   page.on("pageerror", (error) => errors.push(String(error.stack ?? error)))
-  await page.goto("http://127.0.0.1:" + server.address().port, {
+  await page.goto(`http://127.0.0.1:${server.address().port}`, {
     waitUntil: "domcontentloaded",
   })
   await page.waitForFunction(() => Boolean(window.openingQa), undefined, {
@@ -368,7 +368,7 @@ try {
       path: filename,
       sha256: hash(
         baseline
-          ? execFileSync("git", ["show", base + ":" + filename], { cwd: root })
+          ? execFileSync("git", ["show", `${base}:${filename}`], { cwd: root })
           : await readFile(path.join(root, filename)),
       ),
     })),
@@ -391,8 +391,8 @@ try {
     bundles: { js: hash(js), css: hash(css) },
   }
   await writeFile(
-    path.join(here, label + "-browser-results.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    path.join(here, `${label}-browser-results.json`),
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
   console.log(JSON.stringify(receipt))
 

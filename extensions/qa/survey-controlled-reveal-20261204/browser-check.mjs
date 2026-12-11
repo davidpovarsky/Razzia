@@ -75,7 +75,7 @@ try {
     reducedMotion: "no-preference",
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => !!window.surveyQA)
   const call = (method, ...args) =>
     page.evaluate(

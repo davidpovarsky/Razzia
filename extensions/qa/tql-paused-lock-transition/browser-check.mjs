@@ -237,7 +237,7 @@ try {
         )
 
       try {
-        await page.goto("http://127.0.0.1:" + receipt.port)
+        await page.goto(`http://127.0.0.1:${receipt.port}`)
         await page.waitForFunction(() => !!window.pausedLockQA, undefined, {
           timeout: 10000,
         })
@@ -412,7 +412,7 @@ try {
 
         await page
           .screenshot({
-            path: path.join(out, engine + "-" + name + "-failure.png"),
+            path: path.join(out, `${engine}-${name}-failure.png`),
             fullPage: true,
           })
           .catch(() => undefined)
@@ -421,7 +421,7 @@ try {
         await page.close()
         await writeFile(
           path.join(out, "receipt.json"),
-          JSON.stringify(receipt, null, 2) + "\n",
+          `${JSON.stringify(receipt, null, 2)}\n`,
         )
       }
     }
@@ -459,7 +459,7 @@ try {
   }
   await writeFile(
     path.join(out, "receipt.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
   console.log(
     JSON.stringify({

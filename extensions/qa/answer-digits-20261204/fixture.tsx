@@ -31,11 +31,9 @@ const names = [
   "Fourth choice",
   "Fifth choice",
 ]
-const photo =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#133878"/><circle cx="160" cy="120" r="80" fill="#ffc851"/></svg>',
-  )
+const photo = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#133878"/><circle cx="160" cy="120" r="80" fill="#ffc851"/></svg>',
+)}`
 let generation = 0
 const selections: Array<{ mode: string; indices: number[] }> = []
 const nextFrame = () =>

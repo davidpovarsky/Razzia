@@ -14,7 +14,7 @@ const fixtureClaims = {
   role: "manager",
   exp: Math.floor(Date.now() / 1000) + 3600,
 }
-setToken("fixture." + btoa(JSON.stringify(fixtureClaims)) + ".fixture")
+setToken(`fixture.${btoa(JSON.stringify(fixtureClaims))}.fixture`)
 await i18n.init({
   lng: language,
   fallbackLng: "en",

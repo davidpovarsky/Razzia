@@ -29,7 +29,7 @@ function showSource(count = 5) {
         questionType: "single",
         timeSeconds: 20,
         answers: Array.from({ length: count }, (_, i) => ({
-          text: "Choice " + (i + 1),
+          text: `Choice ${i + 1}`,
         })),
         correctAnswers: [4],
       },
@@ -69,6 +69,14 @@ async function seek(phase: string) {
     question: current.native.quizz.questions[0],
   }
 }
+interface ParityLoadOptions {
+  theme: string
+  kind?: string
+  role?: "manager" | "player" | "spectator"
+  survey?: boolean
+  inputMode?: "input" | "slider"
+  target?: number
+}
 Object.assign(window, {
   nativeParity: {
     async load({
@@ -78,7 +86,7 @@ Object.assign(window, {
       survey = false,
       inputMode = "input",
       target = -12.5,
-    }: any) {
+    }: ParityLoadOptions) {
       runtime?.dispose()
       runtime = mount(surface, css, () => {
         unavailable += 1

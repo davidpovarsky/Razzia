@@ -26,11 +26,9 @@ const nextFrame = () =>
   new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
   })
-const svg =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#849ac8"/><circle cx="200" cy="200" r="90" fill="#efce87"/></svg>',
-  )
+const svg = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#849ac8"/><circle cx="200" cy="200" r="90" fill="#efce87"/></svg>',
+)}`
 function Legacy({
   preset,
   count,

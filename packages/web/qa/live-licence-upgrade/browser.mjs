@@ -40,7 +40,7 @@ const server = await createServer({
 })
 await server.listen()
 const address = server.httpServer.address()
-const origin = "http://127.0.0.1:" + address.port
+const origin = `http://127.0.0.1:${address.port}`
 const browser = await chromium.launch({ headless: true })
 
 try {
@@ -58,7 +58,7 @@ try {
     const errors = []
     page.on("pageerror", (e) => errors.push(e.message))
     const checkoutId = "cs_test_FixtureUpgrade0001"
-    const checkoutUrl = "https://checkout.stripe.com/c/pay/" + checkoutId
+    const checkoutUrl = `https://checkout.stripe.com/c/pay/${checkoutId}`
     let interceptedProvider = 0
     await context.route(
       (url) => url.origin === "https://checkout.stripe.com",
@@ -100,7 +100,7 @@ try {
         })
       }
 
-      if (path === "/api/billing/checkout/" + checkoutId) {
+      if (path === `/api/billing/checkout/${checkoutId}`) {
         return route.fulfill({
           json: { completed: paid, status: paid ? "completed" : "pending" },
         })
@@ -157,13 +157,13 @@ try {
         },
       })
     })
-    await page.goto(origin + "/?surface=" + surface + "&language=" + language)
+    await page.goto(`${origin}/?surface=${surface}&language=${language}`)
     await page
-      .getByTestId(surface + "-upgrade-licence")
+      .getByTestId(`${surface}-upgrade-licence`)
       .click({ timeout: 15000 })
     await page.getByRole("dialog").waitFor()
     await page.screenshot({
-      path: resolve(out, surface + "-" + language + "-offer.png"),
+      path: resolve(out, `${surface}-${language}-offer.png`),
     })
     await page
       .getByRole("dialog")
@@ -204,7 +204,7 @@ try {
     assert.equal(checkoutCalls, 1)
     assert.deepEqual(errors, [])
     await page.screenshot({
-      path: resolve(out, surface + "-" + language + "-confirmed.png"),
+      path: resolve(out, `${surface}-${language}-confirmed.png`),
     })
     console.log(
       "PASS",

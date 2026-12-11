@@ -4,16 +4,16 @@ type Ack = (result: { success: boolean; error?: string }) => void
 const listeners = new Map<string, Set<() => void>>()
 const reactListeners = new Set<() => void>()
 
-export const sent: {
+export const sent: Array<{
   event: string
-  command: any
+  command: unknown
   ack?: Ack
   buffered: boolean
-}[] = []
+}> = []
 
 export const socket = {
   connected: true,
-  emit(event: string, command: any, ack?: Ack) {
+  emit(event: string, command: unknown, ack?: Ack) {
     sent.push({ event, command, ack, buffered: !socket.connected })
   },
   on(event: string, handler: () => void) {

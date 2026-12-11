@@ -89,7 +89,7 @@ const server = createServer(async (req, res) => {
 
   const filename = path.resolve(
     publicRoot,
-    "." + decodeURIComponent(url.pathname),
+    `.${decodeURIComponent(url.pathname)}`,
   )
 
   if (!filename.startsWith(publicRoot + path.sep)) {
@@ -135,7 +135,7 @@ try {
   })
   page.setDefaultTimeout(10000)
   page.on("pageerror", (e) => errors.push(String(e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.answerDigits))
   const load = (mode, result = false, count = 4) =>
     page.evaluate(
@@ -144,7 +144,7 @@ try {
       [mode, result, count],
     )
   const capture = async (name) => {
-    const filename = name + ".png"
+    const filename = `${name}.png`
     await page.screenshot({ path: path.join(evidence, filename) })
     const bytes = await readFile(path.join(evidence, filename))
     screenshots.push({
@@ -172,7 +172,7 @@ try {
       if (mode !== "razzia") {
         assert.match(
           await card.getAttribute("aria-label"),
-          new RegExp("^" + (i + 1) + "(?: |:)"),
+          new RegExp(`^${i + 1}(?: |:)`),
         )
       } else {
         assert.match(await card.innerText(), new RegExp(String(i + 1)))
@@ -192,10 +192,9 @@ try {
       assert.deepEqual(sent, { mode, indices: [i] })
     }
     record(
-      mode +
-        ": four numeric answer controls retain zero-based click payloads 0–3",
+      `${mode}: four numeric answer controls retain zero-based click payloads 0–3`,
     )
-    await capture(mode + "-voting")
+    await capture(`${mode}-voting`)
     await load(mode, true)
     const resultCards = mode.startsWith("razzia")
       ? page.locator("#root button")
@@ -214,8 +213,7 @@ try {
     }
 
     record(
-      mode +
-        ": locked/result view does not gain voting authority; photo labels remain numeric",
+      `${mode}: locked/result view does not gain voting authority; photo labels remain numeric`,
     )
   }
   await load("razzia-prepared")
@@ -224,8 +222,7 @@ try {
     ["1", "2", "3", "4"],
   )
   const expectedColors = [1, 2, 3, 4, 5].map(
-    (n) =>
-      "bg-[var(--color-answer-" + n + ")] text-answer-" + n + "-foreground",
+    (n) => `bg-[var(--color-answer-${n})] text-answer-${n}-foreground`,
   )
   assert.deepEqual(await page.evaluate(() => window.answerDigits.styles()), {
     colors: expectedColors,
@@ -239,7 +236,7 @@ try {
         .evaluate(
           (el, n) =>
             el.parentElement.classList.contains(
-              "bg-[var(--color-answer-" + n + ")]",
+              `bg-[var(--color-answer-${n})]`,
             ),
           i + 1,
         ),
@@ -317,7 +314,7 @@ const receipt = {
 }
 await writeFile(
   path.join(here, "browser-results.json"),
-  JSON.stringify(receipt, null, 2) + "\n",
+  `${JSON.stringify(receipt, null, 2)}\n`,
 )
 console.log(JSON.stringify(receipt, null, 2))
 

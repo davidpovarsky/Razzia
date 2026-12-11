@@ -58,9 +58,7 @@ try {
     return route.continue()
   })
   await page.goto(
-    "http://127.0.0.1:" +
-      port +
-      "/extensions/qa/shared-phone-pin-20261204/fixture.html",
+    `http://127.0.0.1:${port}/extensions/qa/shared-phone-pin-20261204/fixture.html`,
     { waitUntil: "domcontentloaded", timeout: 30000 },
   )
   await page.waitForFunction(
@@ -181,7 +179,7 @@ try {
         })
 
         if (mode === "phone-only") {
-          const file = "pin-" + theme.id + "-" + viewport.width + ".jpg"
+          const file = `pin-${theme.id}-${viewport.width}.jpg`
           await page.screenshot({
             path: path.join(evidence, file),
             type: "jpeg",
@@ -239,7 +237,7 @@ try {
   }
   fs.writeFileSync(
     path.join(evidence, "browser-results.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
   console.log(
     JSON.stringify({
@@ -257,11 +255,11 @@ try {
 } catch (error) {
   fs.writeFileSync(
     path.join(evidence, "browser-error.json"),
-    JSON.stringify(
+    `${JSON.stringify(
       { error: String(error), stack: error.stack, pageErrors: errors, results },
       null,
       2,
-    ) + "\n",
+    )}\n`,
   )
   console.error(error)
   process.exitCode = 1

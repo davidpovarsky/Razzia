@@ -12,7 +12,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const baseline = process.env.QA_BASELINE === "1",
   engine = process.env.QA_BROWSER ?? "chromium",
-  label = process.env.QA_LABEL ?? (baseline ? "before" : "after") + "-" + engine
+  label = process.env.QA_LABEL ?? `${baseline ? "before" : "after"}-${engine}`
 const out = path.join(root, ".answer-entrance-evidence", label)
 await mkdir(out, { recursive: true })
 await build({
@@ -143,7 +143,7 @@ try {
   )
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => !!window.entranceQA)
   const call = (method, ...args) =>
     page.evaluate(

@@ -53,7 +53,7 @@ await build({
             ({ path: filename }) => ({
               contents: execFileSync(
                 "git",
-                ["show", base + ":" + path.relative(root, filename)],
+                ["show", `${base}:${path.relative(root, filename)}`],
                 { cwd: root, encoding: "utf8" },
               ),
               loader: "tsx",
@@ -134,7 +134,7 @@ try {
   })
   page.setDefaultTimeout(5000)
   page.on("pageerror", (error) => errors.push(String(error.stack ?? error)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.hostCommandQa))
   const reset = (options) =>
     page.evaluate(
@@ -420,7 +420,7 @@ try {
 const files = []
 for (const filename of originalFiles) {
   const bytes = baseline
-    ? execFileSync("git", ["show", base + ":" + filename], { cwd: root })
+    ? execFileSync("git", ["show", `${base}:${filename}`], { cwd: root })
     : await readFile(path.join(root, filename))
   files.push({ path: filename, sha256: hash(bytes) })
 }
@@ -430,7 +430,7 @@ if (!baseline) {
     "host-command-channel.ts",
     "use-host-game-command.ts",
   ]) {
-    const relative = "packages/web/src/features/game/components/" + filename
+    const relative = `packages/web/src/features/game/components/${filename}`
     files.push({
       path: relative,
       sha256: hash(await readFile(path.join(root, relative))),
@@ -455,8 +455,8 @@ const receipt = {
   bundles: { js: hash(js), css: hash(css) },
 }
 await writeFile(
-  path.join(here, label + "-browser-results.json"),
-  JSON.stringify(receipt, null, 2) + "\n",
+  path.join(here, `${label}-browser-results.json`),
+  `${JSON.stringify(receipt, null, 2)}\n`,
 )
 console.log(
   JSON.stringify(
