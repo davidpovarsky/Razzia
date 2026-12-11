@@ -227,7 +227,7 @@ export function themeCatalogText(
     ...(controls[locale as keyof typeof controls] ?? controls.en),
   }
   return Object.entries(values).reduce(
-    (text, [name, value]) => text.replaceAll(`{{${name}}}`, value),
+    (text, [name, value]) => text.replaceAll(`{{${name}}}`, () => value),
     messages[key],
   )
 }

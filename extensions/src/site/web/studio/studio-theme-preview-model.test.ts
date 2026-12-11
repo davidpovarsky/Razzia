@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { showThemeRegistry, showThemeText } from "../../../core"
+import { themeCatalogText } from "@razzia/web/features/quizz/components/studio/theme-catalog-copy"
 import { compileFullShowPreviewTimeline } from "../../../core/show-library/full-show-preview-timeline"
 import { resolveSequenceTheme } from "../../../core/show-themes/sequence"
 import {
@@ -12,6 +13,13 @@ import {
 const definitions = showThemeRegistry.listLatest()
 
 describe("exact theme catalogue previews", () => {
+  it("retains literal characters in an authored theme name", () => {
+    const name = "Family $&"
+    for (const locale of ["en", "he"]) {
+      expect(themeCatalogText(locale, "useTitle", { name })).toContain(name)
+    }
+  })
+
   it("finds designs by their localized names and exact versions", () => {
     const definition = showThemeRegistry.get("the-big-12", "1.1.0")
     if (!definition) throw new Error("The approved Big 12 definition is required")
