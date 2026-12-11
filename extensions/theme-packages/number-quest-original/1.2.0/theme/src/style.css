@@ -811,6 +811,9 @@ button.nq-answer:disabled {
   margin: 12px 0 0;
   font-style: italic;
 }
+.nq-scene[data-number-quest-scene="closing"] {
+  padding-bottom: 0;
+}
 .nq-closing-copy {
   min-height: 100dvh;
   padding: 120px var(--nq-body-inset) 70px;

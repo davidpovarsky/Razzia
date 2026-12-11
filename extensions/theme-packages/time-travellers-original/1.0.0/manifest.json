@@ -102,8 +102,8 @@
     {
       "path": "theme/src/style.css",
       "kind": "style",
-      "bytes": 29888,
-      "sha256": "083f8e67b073be639f9f12a746a8dce6fc588cfb48fb546e6497b88d801f15ba",
+      "bytes": 29961,
+      "sha256": "055eded9d2ed3fb70ab40e7756ffdb7d48d818108f9b0f0925cb76daea391879",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true

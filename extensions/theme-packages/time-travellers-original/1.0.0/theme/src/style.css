@@ -789,6 +789,9 @@ button.tt-answer:disabled {
   margin: 12px 0 0;
   font-style: italic;
 }
+.tt-scene[data-time-travellers-scene="closing"] {
+  padding-bottom: 0;
+}
 .tt-closing-copy {
   min-height: 100dvh;
   padding: 120px var(--tt-body-inset) 70px;
