@@ -1,0 +1,28 @@
+{
+  "atUtc": "2026-12-11T19:32:53.591932+00:00",
+  "status": "PUBLISHED_EXACT_BRANCH_READBACK",
+  "url": "https://github.com/davidpovarsky/Razzia.git",
+  "branch": "recovery/tadazz-design-c8-locale-motion-20261211-a98c060f",
+  "productCommit": "fdaa02260fedbcc9e74bc8ac8790dc304dac3923",
+  "tree": "64031c317a2fdffac17445f8506fcb4b2e7a6f2e",
+  "ordinaryPush": true,
+  "forcePush": false,
+  "prePushReadback": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "push": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "remote: \nremote: Create a pull request for 'recovery/tadazz-design-c8-locale-motion-20261211-a98c060f' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/Razzia/pull/new/recovery/tadazz-design-c8-locale-motion-20261211-a98c060f        \nremote: \nTo https://github.com/davidpovarsky/Razzia.git\n * [new branch]          fdaa02260fedbcc9e74bc8ac8790dc304dac3923 -> recovery/tadazz-design-c8-locale-motion-20261211-a98c060f\n"
+  },
+  "remoteReadback": {
+    "returncode": 0,
+    "stdout": "fdaa02260fedbcc9e74bc8ac8790dc304dac3923\trefs/heads/recovery/tadazz-design-c8-locale-motion-20261211-a98c060f\n",
+    "stderr": ""
+  },
+  "readbackMeaning": "Git remote refs advertise the exact committed object; local immutable commit object binds the verified exact tree. No deployment or runtime acceptance is implied.",
+  "sourceOnly": true,
+  "testsRun": false
+}

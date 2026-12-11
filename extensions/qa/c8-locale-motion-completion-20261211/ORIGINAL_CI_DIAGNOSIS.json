@@ -1,0 +1,333 @@
+{
+  "candidate": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "status": "SOURCE_DIAGNOSIS_ONLY",
+  "originalLogPins": [
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-c8-original-ci-trigger-45bfb9f5/job-logs-initial-v1/150217071187.log",
+      "sha256": "d453f341211037b0cbcde398e653f066d882db0c15a98a2a1e3e8dc178364c22",
+      "bytes": 35888
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-c8-original-ci-trigger-45bfb9f5/job-logs-initial-v1/150217071307.log",
+      "sha256": "11c164d2d522dd7d5d427a0b8fd72162e1e9ff1b267caa3daea701c6727dd178",
+      "bytes": 421342
+    }
+  ],
+  "actualResults": {
+    "typescript": {
+      "job": 150217071187,
+      "errors": 2,
+      "kind": "TS18047"
+    },
+    "infrastructure": {
+      "job": 150217071307,
+      "failedFiles": 7,
+      "passedFiles": 317,
+      "failedTests": 27,
+      "passedTests": 3483,
+      "suiteLoadFailures": 1,
+      "remainingInfrastructureStepsNotInferred": true
+    }
+  },
+  "failureGroups": [
+    {
+      "file": "src/package-exports.test.ts",
+      "casesFailed": 1,
+      "cause": "Native interim missing workspace export; parent owns fix"
+    },
+    {
+      "file": "src/locales/hebrew.test.ts",
+      "casesFailed": 1,
+      "cause": "billing.planDetails_one missing {{games}} in Hebrew"
+    },
+    {
+      "file": "src/core/billing/locales.test.ts",
+      "casesFailed": 8,
+      "cause": "Seven languages missing planDetails_one/_other; Hebrew interpolation mismatch"
+    },
+    {
+      "file": "src/site/tests/locales.test.ts",
+      "casesFailed": 8,
+      "cause": "Eleven Home keys absent from seven locales; five accepted catalogue description keys only in Hebrew"
+    },
+    {
+      "file": "src/site/tests/ready-made-games-reentry.test.ts",
+      "casesFailed": 8,
+      "cause": "Incomplete English i18n fixture has no dir()"
+    },
+    {
+      "file": "src/presentation/tadazz-show/motion-spec.test.ts",
+      "casesFailed": 1,
+      "cause": "Accepted winner no-shadow edit is inside byte-preserved canonical generated CSS"
+    },
+    {
+      "file": "src/site/web/marketing/homepage-recent-games.test.ts",
+      "suiteLoadFailure": true,
+      "cause": "node:test registration inside Vitest discovered file"
+    }
+  ],
+  "dataAndMotionSourceDiagnosis": {
+    "billing": {
+      "path": "extensions/src/locales/billing.json",
+      "sha256": "1d7abaf8344e1cdcc15e51dd50576f8540c52e5576492d2de04f1d802e201271",
+      "bytes": 45151,
+      "planDetails": {
+        "en": {
+          "planDetails": "{{games}} games · up to {{participants}} participants per game",
+          "planDetails_one": "{{games}} game · up to {{participants}} participants per game",
+          "planDetails_other": "{{games}} games · up to {{participants}} participants per game"
+        },
+        "fr": {
+          "planDetails": "{{games}} parties · jusqu’à {{participants}} participants par partie"
+        },
+        "de": {
+          "planDetails": "{{games}} Spiele · bis zu {{participants}} Teilnehmende pro Spiel"
+        },
+        "es": {
+          "planDetails": "{{games}} partidas · hasta {{participants}} participantes por partida"
+        },
+        "it": {
+          "planDetails": "{{games}} partite · fino a {{participants}} partecipanti per partita"
+        },
+        "ja": {
+          "planDetails": "{{games}}ゲーム・各ゲーム最大{{participants}}人"
+        },
+        "tr": {
+          "planDetails": "{{games}} oyun · oyun başına en fazla {{participants}} katılımcı"
+        },
+        "vi": {
+          "planDetails": "{{games}} trò chơi · tối đa {{participants}} người mỗi trò"
+        },
+        "he": {
+          "planDetails": "{{games}} משחקים · עד {{participants}} משתתפים בכל משחק",
+          "planDetails_one": "משחק אחד · עד {{participants}} משתתפים בכל משחק",
+          "planDetails_other": "{{games}} משחקים · עד {{participants}} משתתפים בכל משחק"
+        }
+      }
+    },
+    "site": {
+      "en": {
+        "path": "extensions/src/site/locales/en.json",
+        "sha256": "799b51db17c8ff048045b0f22b82b2ff1c550f4d29731612e9b4ed258bb8ef59",
+        "bytes": 42166,
+        "keyCount": 586,
+        "missing": [],
+        "extra": []
+      },
+      "he": {
+        "path": "extensions/src/site/locales/he.json",
+        "sha256": "89a025a28e68986777ae8431b59a1e257c30ecb6e07aca57866494f77e79f45a",
+        "bytes": 52374,
+        "keyCount": 591,
+        "missing": [],
+        "extra": [
+          "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+          "Childhood memories, favourites and fun for her special day.",
+          "Discover countries, cities, landmarks and cultures.",
+          "Explore history through fascinating people, discoveries and events.",
+          "Maths challenges, mental arithmetic and number puzzles."
+        ]
+      },
+      "fr": {
+        "path": "extensions/src/site/locales/fr.json",
+        "sha256": "a50d05f38e5fe7dbacbce0e4eb223cea0fcf4574d8098c263351658face8aef3",
+        "bytes": 44842,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      },
+      "de": {
+        "path": "extensions/src/site/locales/de.json",
+        "sha256": "03463b483d3699afe77cd8d714af722e063e6577c87445718cad67363a2ef1ba",
+        "bytes": 44507,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      },
+      "es": {
+        "path": "extensions/src/site/locales/es.json",
+        "sha256": "19567c3e7e179336af391f2c8a21751808aadc997beda8812a90b4c06fd7ba02",
+        "bytes": 43734,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      },
+      "it": {
+        "path": "extensions/src/site/locales/it.json",
+        "sha256": "1bf59b239de08ea8cfd45fbc7cbdc040c8995832400a8e8c1aaf7fc5f79fc9f8",
+        "bytes": 43072,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      },
+      "ja": {
+        "path": "extensions/src/site/locales/ja.json",
+        "sha256": "3629c93bc517942dfdd72d272b104b902cce9d5bf6467f0789349e9d69315ab2",
+        "bytes": 48748,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      },
+      "tr": {
+        "path": "extensions/src/site/locales/tr.json",
+        "sha256": "c3914e97012bcf3197a41de5cee172ffc510d005ddf921d42623c7fbb952da3a",
+        "bytes": 43643,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      },
+      "vi": {
+        "path": "extensions/src/site/locales/vi.json",
+        "sha256": "07d09bc842f0bde5beb1c4ae09ac9f8ffd9d6dd45054aad2879424526bf4f765",
+        "bytes": 47911,
+        "keyCount": 575,
+        "missing": [
+          "1st",
+          "2nd",
+          "3rd",
+          "David Levy",
+          "Rachel Green",
+          "Sarah Cohen",
+          "The one looking for the phone in their hand",
+          "The one shouting “WE’RE LATE!” from the shower",
+          "The person who went back in “for one second”",
+          "The toddler who got dressed over their pyjamas",
+          "The whole family is leaving. Who’s holding everyone up?"
+        ],
+        "extra": []
+      }
+    },
+    "motion": {
+      "canonical": {
+        "path": "docs/extensions/references/TADAZZ_Motion_Showcase_One_Click_20261105.html",
+        "sha256": "1eea4698bc97080c7fc82f5c0376a6ac8c6efb25a8223a178062628fa14a8669",
+        "bytes": 993635
+      },
+      "analysisMethod": "Read-only literal transcription of stylesheet extraction on exact immutable canonical source; no generator/test execution",
+      "expected": {
+        "sha256": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8",
+        "bytes": 14120
+      },
+      "actual": {
+        "path": "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+        "sha256": "84aaba347faf3c5f19fae670e011f54f39d5fc5c9df899b6342cd105d2ec76f4",
+        "bytes": 14106
+      },
+      "provenance": {
+        "path": "extensions/src/presentation/tadazz-show/motion-assets.provenance.json",
+        "sha256": "c9ca6c05d84618f58e9e19bbf8f44b77082b7d0a9d2e9a9c97fa6f1d6c0594e1",
+        "stylesheet": {
+          "file": "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+          "sha256": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8",
+          "droppedDocumentAndDemoRules": [
+            ":root { color-scheme: dark; }",
+            "* { box-sizing: border-box; }",
+            "html,body { padding:0; margin:0; width:100%; height:100%; ba",
+            "button,input { font: inherit; }",
+            "#viewport { position:absolute; inset:0 0 96px; overflow:hidd",
+            "/* Demo controls intentionally outside the projected 16:9 st",
+            ".tz-demo-controls {position:absolute;left:0;right:0;bottom:0",
+            ".tz-demo-controls button {padding:12px 15px;border-radius:10",
+            ".tz-demo-controls button:hover {background:#4b1b81;border-co",
+            ".tz-demo-controls button:focus-visible {outline:3px solid #e",
+            ".tz-demo-controls button.accent {color:#251044;background:#e",
+            ".tz-demo-controls .tz-control-sep {width:1px;height:39px;bac",
+            ".tz-demo-controls .tz-helper {font-size:12px;color:#b4a3d1;f",
+            ".tz-demo-controls label {font-size:13px;color:#cdbcea;displa",
+            "/* When the stage viewport enters browser fullscreen, reclai",
+            "#viewport:fullscreen { position:fixed; inset:0; width:100vw;"
+          ]
+        }
+      },
+      "diff": "--- canonical-generator-text\n+++ C8/extensions/src/presentation/tadazz-show/tadazz-motion-kit.css\n@@ -82,7 +82,7 @@\n .tz-leader-row.champion .tz-team-score {color:#eaff57;}\n .tz-win-logo {position:absolute;left:50%;top:220px;width:770px;transform:translateX(-50%);filter:drop-shadow(0 0 50px #cb6fff38);}\n .tz-win-headline {position:absolute;top:680px;left:0;right:0;text-align:center;font-size:34px;letter-spacing:.24em;font-weight:900;color:#d7b7ff;}\n-.tz-win-name {position:absolute;top:740px;left:0;right:0;text-align:center;font-size:86px;font-weight:1000;color:#efff42;text-shadow:0 0 28px #eaff5755;}\n+.tz-win-name {position:absolute;top:740px;left:0;right:0;text-align:center;font-size:86px;font-weight:1000;color:#efff42;text-shadow:none;}\n .tz-win-score {position:absolute;top:859px;left:0;right:0;text-align:center;font-size:35px;font-weight:800;color:#fff3e0;}\n .tz-intro-logo {position:absolute;width:1100px;left:410px;top:360px;filter:drop-shadow(0 0 50px #c53bff77);transform-origin:55% 56%; }\n .tz-intro-caption {position:absolute;bottom:163px;left:0;right:0;text-align:center;letter-spacing:.32em;font-size:27px;font-weight:900;color:#fff0cc;}\n",
+      "history": "ad5cb1aa42960594c758bc3bdc16b96dde83e9b8 fix(presentation): compose reviewed winner name glow removal\n158c589675933a1fcaee59795a2e20ddce05e00a feat(tadazz-show): native 1:1 React+TS+WAAPI port of Goldy motion showcase + opening MP4/Lottie\n"
+    },
+    "nodeCaseDirectReferences": {
+      "exit": 1,
+      "text": "",
+      "scope": [
+        ".github",
+        "scripts",
+        "extensions/qa",
+        "docs"
+      ]
+    }
+  },
+  "sourcePreparationNotes": [
+    "A read attempted nonexistent extensions/src/site/web/i18n.ts; no writes occurred. Corrected producer read uses actual ReadyMadeGames react-i18next import.",
+    "Initial metadata freeze attempted nonexistent extensions/tsconfig.app.json after private proposal files were written. Those files and patch are retained byte-identically; final metadata binds actual extensions/tsconfig.json from Git. No application/runtime operation occurred."
+  ],
+  "noRuntime": true
+}

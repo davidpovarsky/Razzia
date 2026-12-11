@@ -1,0 +1,175 @@
+{
+  "status": "PRODUCT_COMMITTED_NOT_YET_PUBLISHED",
+  "atUtc": "2026-12-11T19:32:23.307277+00:00",
+  "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "productCommit": "fdaa02260fedbcc9e74bc8ac8790dc304dac3923",
+  "tree": "64031c317a2fdffac17445f8506fcb4b2e7a6f2e",
+  "branch": "recovery/tadazz-design-c8-locale-motion-20261211-a98c060f",
+  "privateGitDir": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/joint-product.git",
+  "privateIndex": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/joint-product.index",
+  "oracle": "/mnt/development/projects/tadazz-engineering-recovery-20261211-45bfb9f5",
+  "readOnlyAlternateObjectStores": [
+    "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/.git/objects",
+    "/mnt/development/projects/tadazz-engineering-app-wave1-8f36-20261210/.git/objects",
+    "/mnt/development/projects/tadazz-engineering-app-wave2-8f36-20261210/.git/objects",
+    "/mnt/development/projects/tadazz-engineering-app-wave3-8f36-20261210/.git/objects",
+    "/mnt/development/projects/tadazz-ai-support-v2-20261209/.git/objects",
+    "/mnt/development/projects/tadazz-ai-support-recovery-8f36-20261210/.git/objects",
+    "/mnt/development/projects/tadazz-engineering-candidate-8f36-20261210/.git/objects",
+    "/mnt/development/projects/tadazz-answer-membership-8f36-20261210/.git/objects"
+  ],
+  "sharedIndexOrSourceMutated": false,
+  "changedPathCount": 12,
+  "changedFiles": [
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/en.json",
+      "beforeSha256": "799b51db17c8ff048045b0f22b82b2ff1c550f4d29731612e9b4ed258bb8ef59",
+      "afterSha256": "1b365ff4b1c689bfa05ffaefaa577e3624e41860ae2260fd2489807a4ca19372",
+      "bytes": 42872,
+      "afterGitBlob": "f43b19f78ff9cd8fc07fa2683deb999bc0038f48",
+      "beforeGitBlob": "af0d55abf3d8d2372cf2e7a2c4a347e3a2ac8737"
+    },
+    {
+      "path": "extensions/src/site/locales/fr.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/fr.json",
+      "beforeSha256": "a50d05f38e5fe7dbacbce0e4eb223cea0fcf4574d8098c263351658face8aef3",
+      "afterSha256": "38208563502835ea37ceb3565d834957186b2bf9c8b67681c9f6d918cc38df5b",
+      "bytes": 46410,
+      "afterGitBlob": "d1dde1773bd0882d306b93770792df37b600ad2a",
+      "beforeGitBlob": "eda4c0156ad3237f2ef7b0dc5f81f79420cf239c"
+    },
+    {
+      "path": "extensions/src/site/locales/de.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/de.json",
+      "beforeSha256": "03463b483d3699afe77cd8d714af722e063e6577c87445718cad67363a2ef1ba",
+      "afterSha256": "9fc46fc143325b38455220e5f9d1692be2a3ed8f6edd081c1393c1e9b6c7e598",
+      "bytes": 46007,
+      "afterGitBlob": "32e0f8a9cfdab72b04fb2b29477700389b4d1203",
+      "beforeGitBlob": "88a9cd7dd25f3534e4554bb514f23218a801643c"
+    },
+    {
+      "path": "extensions/src/site/locales/es.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/es.json",
+      "beforeSha256": "19567c3e7e179336af391f2c8a21751808aadc997beda8812a90b4c06fd7ba02",
+      "afterSha256": "6f2cd2413df9b69fed77598509d934412dd7b18bd1f4fcffc186ac850e8cad31",
+      "bytes": 45187,
+      "afterGitBlob": "fd975d264546e4dd6a19b08b34c08f66cf8901b8",
+      "beforeGitBlob": "13c1081781e240555e9f9b9c69efed0b0f648105"
+    },
+    {
+      "path": "extensions/src/site/locales/it.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/it.json",
+      "beforeSha256": "1bf59b239de08ea8cfd45fbc7cbdc040c8995832400a8e8c1aaf7fc5f79fc9f8",
+      "afterSha256": "8d3679cebf933576c18d0352758f4710cd097f64f0c5c72e61a7d2a8f47ec8a2",
+      "bytes": 44490,
+      "afterGitBlob": "c72cf53ac8f67939be975c2741981c2bca1d3a9d",
+      "beforeGitBlob": "dce5f4157eec365f0cd6e999c12e4a54e8d5d135"
+    },
+    {
+      "path": "extensions/src/site/locales/ja.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/ja.json",
+      "beforeSha256": "3629c93bc517942dfdd72d272b104b902cce9d5bf6467f0789349e9d69315ab2",
+      "afterSha256": "ea74509d4436db3b6288f84801093061e40afa3322f3d378d1d0efefaa29ee25",
+      "bytes": 50385,
+      "afterGitBlob": "5b814ac5d227ec9dcb70cf3f4d00a16ee25cb196",
+      "beforeGitBlob": "cfdaf0c47b69349603dca04e303b8e21e72f7d1c"
+    },
+    {
+      "path": "extensions/src/site/locales/tr.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/tr.json",
+      "beforeSha256": "c3914e97012bcf3197a41de5cee172ffc510d005ddf921d42623c7fbb952da3a",
+      "afterSha256": "3a73520768e122324296ee0598bde6081e05fd4afd93d28452b23cea3365896e",
+      "bytes": 45070,
+      "afterGitBlob": "b65d4975b560eb8446482a715442ef2f3a575af6",
+      "beforeGitBlob": "52108ca13f33d40d29c10c7ce9b84ee25a787d3c"
+    },
+    {
+      "path": "extensions/src/site/locales/vi.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/vi.json",
+      "beforeSha256": "07d09bc842f0bde5beb1c4ae09ac9f8ffd9d6dd45054aad2879424526bf4f765",
+      "afterSha256": "a1ce88b9dae6f0dd4ca38f347bce178d0646fbb59a76b91fbc8f4a833c146f42",
+      "bytes": 49536,
+      "afterGitBlob": "b008a522767442028a9676722191997dbb232567",
+      "beforeGitBlob": "dd3cd0e4a72d0d5b62a79c2badcf352b29d26546"
+    },
+    {
+      "path": "extensions/src/site/locales/refinements.he.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/refinements.he.json",
+      "beforeSha256": "6febbdbef9502dffec31c7c8c782ede8ff84d3bbeda415661ed965fc933ef2be",
+      "afterSha256": "34f46ba641c4aceb6888fd8036b725a98eda327170ec165146e7f5daedac2055",
+      "bytes": 17126,
+      "afterGitBlob": "7465b781a43757fd217bdbf3f59c26ab6141d4d9",
+      "beforeGitBlob": "78f5ed18ebcd10d4eea771dd1df83259f851fd0a"
+    },
+    {
+      "path": "extensions/src/locales/billing.json",
+      "source": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/locales/billing.json",
+      "beforeSha256": "1d7abaf8344e1cdcc15e51dd50576f8540c52e5576492d2de04f1d802e201271",
+      "afterSha256": "702df55b4968bfa59b821d7a68142b1a719e55aa02417791b493a3560cec1dc3",
+      "bytes": 46493,
+      "afterGitBlob": "63152712bb192c338982f4a7fdde1f54102f33ac",
+      "beforeGitBlob": "f1f4d9e12b34cbe59e25b6ad4ff65031c194c72d"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/postimages/extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+      "beforeSha256": "84aaba347faf3c5f19fae670e011f54f39d5fc5c9df899b6342cd105d2ec76f4",
+      "afterSha256": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8",
+      "bytes": 14120,
+      "afterGitBlob": "81eb5fecd834456f16063d6f51e5457d061c0287",
+      "beforeGitBlob": "1e684cc6b87735f0ed2cf9014190581f96322c84"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/postimages/extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+      "beforeSha256": "2bdea868e66dc570bd0ba796fbfcc19be5b7db3e452c76746a869fb1f5c6f9d2",
+      "afterSha256": "1cbff3559b8b2b82fb4d63a73ae1ccbe5369cffad3d6f08cb436a3ffb3a20002",
+      "bytes": 25096,
+      "afterGitBlob": "2dced22364e74783c375c370c8bb526a36640c54",
+      "beforeGitBlob": "bcc3da10f358d5eef743e891e7e8d3338b0de38d"
+    }
+  ],
+  "mainHebrewByteIdentical": true,
+  "unchangedTestPaths": [
+    "extensions/src/site/tests/locales.test.ts",
+    "extensions/src/core/billing/locales.test.ts",
+    "extensions/src/locales/hebrew.test.ts",
+    "extensions/src/presentation/tadazz-show/motion-spec.test.ts"
+  ],
+  "inverse": {
+    "reversePatchAppliedToPrivateIndex": true,
+    "inverseTree": "d596ed6002e62556bf649c23c5f429b4d9bd3ec7",
+    "baseTree": "d596ed6002e62556bf649c23c5f429b4d9bd3ec7",
+    "exact": true
+  },
+  "jointDiff": {
+    "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/JOINT_PRODUCT.diff",
+    "bytes": 28631,
+    "sha256": "c0ba35690f2a6f3a51c7d2af16bf06104cee3998a400145a00972c3fce78c6b6"
+  },
+  "localeStaticChecks": {
+    "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/STATIC_CHECKS.json",
+    "bytes": 13698,
+    "sha256": "46a25dec589347ad435c434275bbb9eb681b2edabcbeaa65e0613af0abf88704"
+  },
+  "rootReview": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c8-design-locale-motion-root-review-v1/REVIEW.json",
+    "bytes": 4752,
+    "sha256": "2bdfdac3ae4166329e3d3d31922ff91d376ecf8bf5ade1930b761b5abf89a9bf"
+  },
+  "cssPostimages": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/POSTIMAGES.json",
+    "bytes": 2568,
+    "sha256": "abafc1eef39d6ddd9671c23c89b896ad06156f93b2d0e71143c2dc6fec2d558b"
+  },
+  "cssCascade": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/CASCADE_EVIDENCE.json",
+    "bytes": 11120,
+    "sha256": "a26ec83e81658cfd771a2b2f7de4d202b70fef1c1c33ef83fa8a70493e4547c9"
+  },
+  "runtimeExecuted": false,
+  "testsRun": false,
+  "newCSSImagesCaptured": false,
+  "finalMergeOrDeploy": false
+}

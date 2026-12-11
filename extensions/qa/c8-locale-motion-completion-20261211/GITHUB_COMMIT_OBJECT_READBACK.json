@@ -1,0 +1,13 @@
+{
+  "url": "https://api.github.com/repos/davidpovarsky/Razzia/git/commits/fdaa02260fedbcc9e74bc8ac8790dc304dac3923",
+  "commit": "fdaa02260fedbcc9e74bc8ac8790dc304dac3923",
+  "tree": "64031c317a2fdffac17445f8506fcb4b2e7a6f2e",
+  "parents": [
+    "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311"
+  ],
+  "responseBytes": 1697,
+  "responseSha256": "b566ce83208c361a16a7d06a025055377556fc6ff9b3a736a8cadd9bd43e2f2c",
+  "receiptWrittenAtUtc": "2026-12-11T19:36:39.669048+00:00",
+  "observationTimestampExact": null,
+  "observationOrigin": "Retained actual Sentinel read-only GitHub API output from this turn; no new network observation in this serialization."
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "tadazz-c8-winner-no-glow-cascade-source-evidence-v1",
+  "sourceCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "diagnosis": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-c8-types-infrastructure-recovery-45bfb9f5/source-proposal-v1/C8_ACTUAL_INFRASTRUCTURE_DIAGNOSIS_v1.json",
+    "bytes": 14396,
+    "sha256": "398d745c95017b163f697a6f69e479862e66d94be79bce0e481f510dd1171299"
+  },
+  "scope": "Read-only exact source/import/inline-concatenation and specificity analysis; no browser/computed-style or application test execution.",
+  "consumerReferenceSearch": {
+    "roots": [
+      "extensions/src",
+      "packages/web/src"
+    ],
+    "terms": [
+      "tadazz-motion-kit.css",
+      "tadazz-show-adaptations.css"
+    ],
+    "output": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/TadazzStage.tsx:49:import \"./tadazz-motion-kit.css\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/TadazzStage.tsx:50:import \"./tadazz-show-adaptations.css\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx:46:import \"./tadazz-motion-kit.css\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx:47:import \"./tadazz-show-adaptations.css\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/motion-assets.provenance.json:23:    \"file\": \"extensions/src/presentation/tadazz-show/tadazz-motion-kit.css\",\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/motion-spec.test.ts:164:    const css = readFileSync(resolve(here, \"tadazz-motion-kit.css\"), \"utf8\")\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/tadazz-motion-kit.css:6: * tadazz-show-adaptations.css.\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css:3: * Everything here is ADDITIVE to tadazz-motion-kit.css (which stays a verbatim\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/presentation/tadazz-v4/source-parity-export.test.ts:115:      join(__dirname, \"../tadazz-show/tadazz-motion-kit.css\"),\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/site/web/marketing/CatalogueGameDemo.tsx:52:import motionKitCss from \"../../../presentation/tadazz-show/tadazz-motion-kit.css?inline\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/site/web/marketing/CatalogueGameDemo.tsx:53:import stageAdaptationsCss from \"../../../presentation/tadazz-show/tadazz-show-adaptations.css?inline\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/site/web/marketing/GreatGuessOffDemo.tsx:27:import motionKitCss from \"../../../presentation/tadazz-show/tadazz-motion-kit.css?inline\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:extensions/src/site/web/marketing/GreatGuessOffDemo.tsx:28:import stageAdaptationsCss from \"../../../presentation/tadazz-show/tadazz-show-adaptations.css?inline\"\n0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311:packages/web/src/features/game/components/tadazz-show/TadazzScreens.tsx:30:// stage and only use canonical tokens (see tadazz-show-adaptations.css).\n",
+    "runtimeConsumersFound": 4,
+    "otherMatches": "Provenance, tests, comments only."
+  },
+  "consumers": [
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzStage.tsx",
+      "bytes": 51176,
+      "sha256": "e7f34564f1ce65cb7099964cb35b4352ba06e133e26c1ef1f779cad171dd956b",
+      "gitBlob": "c959af42f27cdf73c978d20170568445addc21ab",
+      "method": "Direct CSS imports: canonical kit immediately precedes adaptations; matching winner class exists in actual render markup.",
+      "proof": [
+        {
+          "line": 49,
+          "text": "import \"./tadazz-motion-kit.css\""
+        },
+        {
+          "line": 50,
+          "text": "import \"./tadazz-show-adaptations.css\""
+        }
+      ],
+      "genericEffectiveWinnerTextShadowBefore": "none",
+      "genericEffectiveWinnerTextShadowAfter": "none"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "bytes": 37921,
+      "sha256": "5f9e8ec0a5388d23946236d251892711d70e6e49bf8ec61a3b8bd3c50cbe2500",
+      "gitBlob": "417befce51626ba7aa1cdc5d62f6e54cfafa2cbb",
+      "method": "Direct CSS imports: canonical kit immediately precedes adaptations; matching winner class exists in actual render markup.",
+      "proof": [
+        {
+          "line": 46,
+          "text": "import \"./tadazz-motion-kit.css\""
+        },
+        {
+          "line": 47,
+          "text": "import \"./tadazz-show-adaptations.css\""
+        }
+      ],
+      "genericEffectiveWinnerTextShadowBefore": "none",
+      "genericEffectiveWinnerTextShadowAfter": "none"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/CatalogueGameDemo.tsx",
+      "bytes": 39498,
+      "sha256": "74976d5dae6f367a438e74a4719c35c956337c101737e9168dee83811ab390fc",
+      "gitBlob": "2445eefca8f1e28d3883fecb7891ca020149ac6a",
+      "method": "Actual inline nativeStageCss concatenation places motionKitCss before stageAdaptationsCss and renders that same value in a style element.",
+      "proof": [
+        {
+          "line": 52,
+          "text": "import motionKitCss from \"../../../presentation/tadazz-show/tadazz-motion-kit.css?inline\""
+        },
+        {
+          "line": 53,
+          "text": "import stageAdaptationsCss from \"../../../presentation/tadazz-show/tadazz-show-adaptations.css?inline\""
+        },
+        {
+          "line": 1003,
+          "text": "        <style>{nativeStageCss}</style>"
+        },
+        {
+          "concatenation": "const nativeStageCss = [\n  motionKitCss,\n  stageAdaptationsCss,\n  v4FullShowCss,\n  v4LayoutCss,\n  v4Css,\n].join(\"\\n\")"
+        }
+      ],
+      "genericEffectiveWinnerTextShadowBefore": "none",
+      "genericEffectiveWinnerTextShadowAfter": "none"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/GreatGuessOffDemo.tsx",
+      "bytes": 20867,
+      "sha256": "09c4d0177d78535ff231879a26374c63b405234d1a6b3a0f1747fafb396bc737",
+      "gitBlob": "a9cde32e07713b6d01f87b85f26c33428809d49e",
+      "method": "Actual inline nativeStageCss concatenation places motionKitCss before stageAdaptationsCss and renders that same value in a style element.",
+      "proof": [
+        {
+          "line": 27,
+          "text": "import motionKitCss from \"../../../presentation/tadazz-show/tadazz-motion-kit.css?inline\""
+        },
+        {
+          "line": 28,
+          "text": "import stageAdaptationsCss from \"../../../presentation/tadazz-show/tadazz-show-adaptations.css?inline\""
+        },
+        {
+          "line": 577,
+          "text": "      <style>{nativeStageCss}</style>"
+        },
+        {
+          "concatenation": "const nativeStageCss = [\n  motionKitCss,\n  stageAdaptationsCss,\n  v4FullShowCss,\n  v4LayoutCss,\n  v4Css,\n  winnerCss,\n].join(\"\\n\")"
+        }
+      ],
+      "genericEffectiveWinnerTextShadowBefore": "none",
+      "genericEffectiveWinnerTextShadowAfter": "none"
+    }
+  ],
+  "genericRule": {
+    "selector": ".tz-win-name",
+    "specificity": [
+      0,
+      1,
+      0
+    ],
+    "canonicalDeclarationRestored": "text-shadow:0 0 28px #eaff5755",
+    "adaptationDeclaration": "text-shadow: none",
+    "important": false,
+    "layer": "Both declarations unlayered, adaptation rule top-level",
+    "cascadeReason": "Identical selector and importance; all four actual consumers load/concatenate adaptations after the canonical kit. The later adaptation declaration preserves the previously approved generic none value."
+  },
+  "laterStyles": [
+    {
+      "path": "extensions/src/presentation/tadazz-show/guess-off-stage.css",
+      "bytes": 7985,
+      "sha256": "0224c6bd81f3473076ed2b62290019bf401f8b3c4d037b43241db161e8ffe012",
+      "unchangedByProposal": true,
+      "retainedWinnerRuleBody": "font-size: 103px !important;\n  color: #ecff4d !important;\n  text-shadow: none !important;"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/great-guessoff-winner.css",
+      "bytes": 2960,
+      "sha256": "acd728d68079c74a3fa598328aa122050edd0a7cdc5857c7bdcf778796406964",
+      "unchangedByProposal": true,
+      "retainedWinnerRuleBody": "font-size: 103px !important;\n  color: #ecff4d !important;\n  text-shadow: none !important;"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/full-show.css",
+      "bytes": 30400,
+      "sha256": "b50f72f81f0e5d1d6cea3bc9c095091483f7cfa948b0feda77cb2bc085e8fb38",
+      "unchangedByProposal": true,
+      "noWinnerNameSelector": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/source-layout.css",
+      "bytes": 17342,
+      "sha256": "0cbda768b1a54c078b3ce82880ddf41a2d19db67137881133736e1185ab1de8f",
+      "unchangedByProposal": true,
+      "noWinnerNameSelector": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+      "bytes": 66352,
+      "sha256": "ec89516537a6c13c74c2ac21a23d3ca9f3e03c2def81f67ce942d5fcbc973ecb",
+      "unchangedByProposal": true,
+      "noWinnerNameSelector": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/motion-assets.provenance.json",
+      "bytes": 2119,
+      "sha256": "c9ca6c05d84618f58e9e19bbf8f44b77082b7d0a9d2e9a9c97fa6f1d6c0594e1",
+      "unchangedByProposal": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/motion-spec.test.ts",
+      "bytes": 6622,
+      "sha256": "eee6438e7fe1d732da0108c9820fedc86a90c22268fba85cdc781d4f1b8c8a03",
+      "unchangedByProposal": true
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/source-parity-export.test.ts",
+      "bytes": 13569,
+      "sha256": "f8b55ab7a207032602ae4c1059e5ace738482b9b843a6b043bf3809c7f4e0051",
+      "unchangedByProposal": true
+    }
+  ],
+  "themeOverridePreservation": "No !important or extra specificity was added. Both existing native/public Guess-off none!important overrides remain byte-identical. Other original theme overrides, artwork, fonts, color, geometry and motion remain untouched; this receipt does not broaden any family visual acceptance.",
+  "canonicalByteProof": {
+    "before": "84aaba347faf3c5f19fae670e011f54f39d5fc5c9df899b6342cd105d2ec76f4",
+    "restored": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8",
+    "provenanceExpected": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8",
+    "restoredBytes": 14120,
+    "onlyOneDeclarationChanged": true,
+    "exactInverseToC8": true
+  },
+  "adaptationByteProof": {
+    "before": "2bdea868e66dc570bd0ba796fbfcc19be5b7db3e452c76746a869fb1f5c6f9d2",
+    "after": "1cbff3559b8b2b82fb4d63a73ae1ccbe5369cffad3d6f08cb436a3ffb3a20002",
+    "onlyAddedBlock": "/* Keep winner names clear without changing the canonical motion stylesheet. */\n.tz-win-name {\n  text-shadow: none;\n}\n\n",
+    "allPriorBytesPreserved": true,
+    "exactRemovalReturnsC8": true
+  },
+  "runtimeNotRun": true,
+  "canonicalGeneratorNotRun": true,
+  "testsAndProvenanceNotModified": true
+}

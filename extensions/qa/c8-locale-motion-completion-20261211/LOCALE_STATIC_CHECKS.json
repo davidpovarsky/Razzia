@@ -1,0 +1,318 @@
+{
+  "sourceCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "status": "SOURCE_ONLY_AWAITING_ROOT_REVIEW",
+  "atUtc": "2026-12-11T19:26:20.182246+00:00",
+  "changedFiles": [
+    "extensions/src/site/locales/en.json",
+    "extensions/src/site/locales/fr.json",
+    "extensions/src/site/locales/de.json",
+    "extensions/src/site/locales/es.json",
+    "extensions/src/site/locales/it.json",
+    "extensions/src/site/locales/ja.json",
+    "extensions/src/site/locales/tr.json",
+    "extensions/src/site/locales/vi.json",
+    "extensions/src/site/locales/refinements.he.json",
+    "extensions/src/locales/billing.json"
+  ],
+  "postimages": [
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/en.json",
+      "beforeSha256": "799b51db17c8ff048045b0f22b82b2ff1c550f4d29731612e9b4ed258bb8ef59",
+      "sha256": "1b365ff4b1c689bfa05ffaefaa577e3624e41860ae2260fd2489807a4ca19372",
+      "bytes": 42872,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/he.json",
+      "beforeSha256": "89a025a28e68986777ae8431b59a1e257c30ecb6e07aca57866494f77e79f45a",
+      "sha256": "89a025a28e68986777ae8431b59a1e257c30ecb6e07aca57866494f77e79f45a",
+      "bytes": 52374,
+      "changed": false
+    },
+    {
+      "path": "extensions/src/site/locales/fr.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/fr.json",
+      "beforeSha256": "a50d05f38e5fe7dbacbce0e4eb223cea0fcf4574d8098c263351658face8aef3",
+      "sha256": "38208563502835ea37ceb3565d834957186b2bf9c8b67681c9f6d918cc38df5b",
+      "bytes": 46410,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/de.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/de.json",
+      "beforeSha256": "03463b483d3699afe77cd8d714af722e063e6577c87445718cad67363a2ef1ba",
+      "sha256": "9fc46fc143325b38455220e5f9d1692be2a3ed8f6edd081c1393c1e9b6c7e598",
+      "bytes": 46007,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/es.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/es.json",
+      "beforeSha256": "19567c3e7e179336af391f2c8a21751808aadc997beda8812a90b4c06fd7ba02",
+      "sha256": "6f2cd2413df9b69fed77598509d934412dd7b18bd1f4fcffc186ac850e8cad31",
+      "bytes": 45187,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/it.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/it.json",
+      "beforeSha256": "1bf59b239de08ea8cfd45fbc7cbdc040c8995832400a8e8c1aaf7fc5f79fc9f8",
+      "sha256": "8d3679cebf933576c18d0352758f4710cd097f64f0c5c72e61a7d2a8f47ec8a2",
+      "bytes": 44490,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/ja.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/ja.json",
+      "beforeSha256": "3629c93bc517942dfdd72d272b104b902cce9d5bf6467f0789349e9d69315ab2",
+      "sha256": "ea74509d4436db3b6288f84801093061e40afa3322f3d378d1d0efefaa29ee25",
+      "bytes": 50385,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/tr.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/tr.json",
+      "beforeSha256": "c3914e97012bcf3197a41de5cee172ffc510d005ddf921d42623c7fbb952da3a",
+      "sha256": "3a73520768e122324296ee0598bde6081e05fd4afd93d28452b23cea3365896e",
+      "bytes": 45070,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/vi.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/vi.json",
+      "beforeSha256": "07d09bc842f0bde5beb1c4ae09ac9f8ffd9d6dd45054aad2879424526bf4f765",
+      "sha256": "a1ce88b9dae6f0dd4ca38f347bce178d0646fbb59a76b91fbc8f4a833c146f42",
+      "bytes": 49536,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/site/locales/refinements.he.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/site/locales/refinements.he.json",
+      "beforeSha256": "6febbdbef9502dffec31c7c8c782ede8ff84d3bbeda415661ed965fc933ef2be",
+      "sha256": "34f46ba641c4aceb6888fd8036b725a98eda327170ec165146e7f5daedac2055",
+      "bytes": 17126,
+      "changed": true
+    },
+    {
+      "path": "extensions/src/locales/billing.json",
+      "postimagePath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/postimages/extensions/src/locales/billing.json",
+      "beforeSha256": "1d7abaf8344e1cdcc15e51dd50576f8540c52e5576492d2de04f1d802e201271",
+      "sha256": "702df55b4968bfa59b821d7a68142b1a719e55aa02417791b493a3560cec1dc3",
+      "bytes": 46493,
+      "changed": true
+    }
+  ],
+  "siteChecks": {
+    "en": {
+      "beforeKeys": 586,
+      "afterKeys": 591,
+      "addedKeys": 5,
+      "existingValuesPreserved": true,
+      "beforeSha256": "799b51db17c8ff048045b0f22b82b2ff1c550f4d29731612e9b4ed258bb8ef59",
+      "afterSha256": "1b365ff4b1c689bfa05ffaefaa577e3624e41860ae2260fd2489807a4ca19372",
+      "byteIdentical": false
+    },
+    "he": {
+      "beforeKeys": 591,
+      "afterKeys": 591,
+      "addedKeys": 0,
+      "existingValuesPreserved": true,
+      "beforeSha256": "89a025a28e68986777ae8431b59a1e257c30ecb6e07aca57866494f77e79f45a",
+      "afterSha256": "89a025a28e68986777ae8431b59a1e257c30ecb6e07aca57866494f77e79f45a",
+      "byteIdentical": true
+    },
+    "fr": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "a50d05f38e5fe7dbacbce0e4eb223cea0fcf4574d8098c263351658face8aef3",
+      "afterSha256": "38208563502835ea37ceb3565d834957186b2bf9c8b67681c9f6d918cc38df5b",
+      "byteIdentical": false
+    },
+    "de": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "03463b483d3699afe77cd8d714af722e063e6577c87445718cad67363a2ef1ba",
+      "afterSha256": "9fc46fc143325b38455220e5f9d1692be2a3ed8f6edd081c1393c1e9b6c7e598",
+      "byteIdentical": false
+    },
+    "es": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "19567c3e7e179336af391f2c8a21751808aadc997beda8812a90b4c06fd7ba02",
+      "afterSha256": "6f2cd2413df9b69fed77598509d934412dd7b18bd1f4fcffc186ac850e8cad31",
+      "byteIdentical": false
+    },
+    "it": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "1bf59b239de08ea8cfd45fbc7cbdc040c8995832400a8e8c1aaf7fc5f79fc9f8",
+      "afterSha256": "8d3679cebf933576c18d0352758f4710cd097f64f0c5c72e61a7d2a8f47ec8a2",
+      "byteIdentical": false
+    },
+    "ja": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "3629c93bc517942dfdd72d272b104b902cce9d5bf6467f0789349e9d69315ab2",
+      "afterSha256": "ea74509d4436db3b6288f84801093061e40afa3322f3d378d1d0efefaa29ee25",
+      "byteIdentical": false
+    },
+    "tr": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "c3914e97012bcf3197a41de5cee172ffc510d005ddf921d42623c7fbb952da3a",
+      "afterSha256": "3a73520768e122324296ee0598bde6081e05fd4afd93d28452b23cea3365896e",
+      "byteIdentical": false
+    },
+    "vi": {
+      "beforeKeys": 575,
+      "afterKeys": 591,
+      "addedKeys": 16,
+      "existingValuesPreserved": true,
+      "beforeSha256": "07d09bc842f0bde5beb1c4ae09ac9f8ffd9d6dd45054aad2879424526bf4f765",
+      "afterSha256": "a1ce88b9dae6f0dd4ca38f347bce178d0646fbb59a76b91fbc8f4a833c146f42",
+      "byteIdentical": false
+    }
+  },
+  "allNineSiteKeySetsExactly591": true,
+  "allExistingSiteValuesPreserved": true,
+  "heSiteBytesUnchanged": true,
+  "refinementPromotion": {
+    "path": "extensions/src/site/locales/refinements.he.json",
+    "beforeSha256": "6febbdbef9502dffec31c7c8c782ede8ff84d3bbeda415661ed965fc933ef2be",
+    "afterSha256": "34f46ba641c4aceb6888fd8036b725a98eda327170ec165146e7f5daedac2055",
+    "removedOnly": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+    "oldValue": "48 שאלות, שישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+    "acceptedMainHEValue": "48 שאלות בשישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+    "remainingValuesPreserved": true,
+    "englishKeyCollisions": 0,
+    "placeholdersPreserved": true,
+    "rootApproved": true
+  },
+  "billingChanges": [
+    {
+      "locale": "fr",
+      "key": "planDetails_one",
+      "value": "{{games}} partie · jusqu’à {{participants}} participants par partie"
+    },
+    {
+      "locale": "fr",
+      "key": "planDetails_other",
+      "value": "{{games}} parties · jusqu’à {{participants}} participants par partie"
+    },
+    {
+      "locale": "de",
+      "key": "planDetails_one",
+      "value": "{{games}} Spiel · bis zu {{participants}} Teilnehmende pro Spiel"
+    },
+    {
+      "locale": "de",
+      "key": "planDetails_other",
+      "value": "{{games}} Spiele · bis zu {{participants}} Teilnehmende pro Spiel"
+    },
+    {
+      "locale": "es",
+      "key": "planDetails_one",
+      "value": "{{games}} partida · hasta {{participants}} participantes por partida"
+    },
+    {
+      "locale": "es",
+      "key": "planDetails_other",
+      "value": "{{games}} partidas · hasta {{participants}} participantes por partida"
+    },
+    {
+      "locale": "it",
+      "key": "planDetails_one",
+      "value": "{{games}} partita · fino a {{participants}} partecipanti per partita"
+    },
+    {
+      "locale": "it",
+      "key": "planDetails_other",
+      "value": "{{games}} partite · fino a {{participants}} partecipanti per partita"
+    },
+    {
+      "locale": "ja",
+      "key": "planDetails_one",
+      "value": "{{games}}ゲーム・各ゲーム最大{{participants}}人"
+    },
+    {
+      "locale": "ja",
+      "key": "planDetails_other",
+      "value": "{{games}}ゲーム・各ゲーム最大{{participants}}人"
+    },
+    {
+      "locale": "tr",
+      "key": "planDetails_one",
+      "value": "{{games}} oyun · oyun başına en fazla {{participants}} katılımcı"
+    },
+    {
+      "locale": "tr",
+      "key": "planDetails_other",
+      "value": "{{games}} oyun · oyun başına en fazla {{participants}} katılımcı"
+    },
+    {
+      "locale": "vi",
+      "key": "planDetails_one",
+      "value": "{{games}} trò chơi · tối đa {{participants}} người mỗi trò"
+    },
+    {
+      "locale": "vi",
+      "key": "planDetails_other",
+      "value": "{{games}} trò chơi · tối đa {{participants}} người mỗi trò"
+    },
+    {
+      "locale": "he",
+      "key": "planDetails_one",
+      "before": "משחק אחד · עד {{participants}} משתתפים בכל משחק",
+      "value": "{{games}} משחק · עד {{participants}} משתתפים בכל משחק"
+    }
+  ],
+  "billingAllLocaleFlatKeysAndPlaceholdersMatchEnglish": true,
+  "billingExistingOtherValuesPreserved": true,
+  "billingInverseExact": true,
+  "billingOneSamples": {
+    "en": "1 game · up to 50 participants per game",
+    "fr": "1 partie · jusqu’à 50 participants par partie",
+    "de": "1 Spiel · bis zu 50 Teilnehmende pro Spiel",
+    "es": "1 partida · hasta 50 participantes por partida",
+    "it": "1 partita · fino a 50 partecipanti per partita",
+    "ja": "1ゲーム・各ゲーム最大50人",
+    "tr": "1 oyun · oyun başına en fazla 50 katılımcı",
+    "vi": "1 trò chơi · tối đa 50 người mỗi trò",
+    "he": "1 משחק · עד 50 משתתפים בכל משחק"
+  },
+  "sourceDiff": {
+    "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/LOCALE_SOURCE.diff",
+    "bytes": 25388,
+    "sha256": "15991842ce215316b03d2f6f0acd897954349d3d3a89e2d7b4a5641923d5b946"
+  },
+  "proposal": {
+    "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/TRANSLATION_PROPOSAL.json",
+    "bytes": 9587,
+    "sha256": "b0619e49e82e1d6f8938635a85e8128be0d779813e6069e41a67f89c7c46a72a"
+  },
+  "preservedNonstart": {
+    "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/STATIC_PREWRITE_NONSTART_PRESERVED.json",
+    "bytes": 1402,
+    "sha256": "29ce713dda5788d3a6622ae48ed59dbf9269c7747de2bef29a2dd40e83294998"
+  },
+  "runtimeExecuted": false,
+  "originalTestsModified": false,
+  "testsRun": false,
+  "gitCommitted": false,
+  "published": false,
+  "scope": "Ten changed locale postimages plus unchanged he.json preservation control. Motion CSS remains separately owned by Visual and is absent from this locale patch."
+}

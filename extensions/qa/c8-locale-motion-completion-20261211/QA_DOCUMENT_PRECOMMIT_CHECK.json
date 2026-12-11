@@ -1,0 +1,12 @@
+{
+  "atUtc": "2026-12-11T19:37:31.900747+00:00",
+  "scope": "QA documentation only; product commit already published unchanged",
+  "firstCheck": {
+    "command": "git diff --cached --check fdaa02260fedbcc9e74bc8ac8790dc304dac3923",
+    "returncode": 2,
+    "stdout": "extensions/qa/c8-locale-motion-completion-20261211/JOINT_PRODUCT.diff:97: trailing whitespace.\n+ \n",
+    "meaning": "The preserved unified diff has a required single-space empty context line. No product whitespace failure."
+  },
+  "resolution": "Store the exact raw diff as a deterministic gzip, keep the uncompressed original outside the QA tree, and rerun the unchanged Git whitespace check.",
+  "runtimeExecuted": false
+}

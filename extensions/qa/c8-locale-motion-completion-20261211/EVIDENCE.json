@@ -1,0 +1,151 @@
+{
+  "status": "SOURCE_QUALIFIED_ORIGINAL_TESTS_NOT_RUN",
+  "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "productCommit": "fdaa02260fedbcc9e74bc8ac8790dc304dac3923",
+  "productTree": "64031c317a2fdffac17445f8506fcb4b2e7a6f2e",
+  "productChangedPaths": [
+    "extensions/src/site/locales/en.json",
+    "extensions/src/site/locales/fr.json",
+    "extensions/src/site/locales/de.json",
+    "extensions/src/site/locales/es.json",
+    "extensions/src/site/locales/it.json",
+    "extensions/src/site/locales/ja.json",
+    "extensions/src/site/locales/tr.json",
+    "extensions/src/site/locales/vi.json",
+    "extensions/src/site/locales/refinements.he.json",
+    "extensions/src/locales/billing.json",
+    "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+    "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css"
+  ],
+  "productChangedPathCount": 12,
+  "mainHebrewSitePreserved": {
+    "path": "extensions/src/site/locales/he.json",
+    "sha256": "89a025a28e68986777ae8431b59a1e257c30ecb6e07aca57866494f77e79f45a",
+    "keys": 591,
+    "byteIdenticalToC8": true
+  },
+  "completedSourceChecks": [
+    "Python strict JSON duplicate-key parsing",
+    "nine site key sets exactly591",
+    "all previous site values preserved",
+    "site and billing interpolation equality",
+    "billing additions14 and exact Hebrew singular correction",
+    "single promoted Family refinement removal/disjointness",
+    "exact reviewed CSS postimages/cascade",
+    "actual reverse joint patch reconstructs original C8 tree",
+    "all original tests unchanged",
+    "explicit HTTPS branch and GitHub commit/tree/parent readback"
+  ],
+  "originalTestsRun": false,
+  "formatterRun": false,
+  "buildRun": false,
+  "browserRun": false,
+  "newCSSVisualAcceptance": false,
+  "rawOriginalCIFailurePreserved": true,
+  "sourcePublicationDoesNotImplyMergeDeployOrAcceptance": true,
+  "originalCheckFilesUnchanged": [
+    "extensions/src/site/tests/locales.test.ts",
+    "extensions/src/core/billing/locales.test.ts",
+    "extensions/src/locales/hebrew.test.ts",
+    "extensions/src/presentation/tadazz-show/motion-spec.test.ts"
+  ],
+  "expectedOwnerValidation": "Engineering should run the original locale, Hebrew and motion-spec gates in its next admitted current-source validation. Do not weaken tests or infer success from these static receipts.",
+  "historicalReceiptNotes": [
+    "LOCALE_STATIC_CHECKS and CSS_POSTIMAGES keep their original prepared/uncommitted status as historical observations; JOINT_PRODUCT_COMMIT and PRODUCT_PUBLICATION record the later actual commit/publication.",
+    "Preparation nonstarts were Python/source-assembly assertions before any runtime or candidate file writes; the original traces remain preserved."
+  ],
+  "copiedReceipts": [
+    {
+      "file": "LOCALE_STATIC_CHECKS.json",
+      "source": {
+        "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/STATIC_CHECKS.json",
+        "bytes": 13698,
+        "sha256": "46a25dec589347ad435c434275bbb9eb681b2edabcbeaa65e0613af0abf88704"
+      },
+      "copiedSha256": "46a25dec589347ad435c434275bbb9eb681b2edabcbeaa65e0613af0abf88704"
+    },
+    {
+      "file": "TRANSLATION_PROPOSAL.json",
+      "source": {
+        "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/TRANSLATION_PROPOSAL.json",
+        "bytes": 9587,
+        "sha256": "b0619e49e82e1d6f8938635a85e8128be0d779813e6069e41a67f89c7c46a72a"
+      },
+      "copiedSha256": "b0619e49e82e1d6f8938635a85e8128be0d779813e6069e41a67f89c7c46a72a"
+    },
+    {
+      "file": "ROOT_INDEPENDENT_REVIEW.json",
+      "source": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c8-design-locale-motion-root-review-v1/REVIEW.json",
+        "bytes": 4752,
+        "sha256": "2bdfdac3ae4166329e3d3d31922ff91d376ecf8bf5ade1930b761b5abf89a9bf"
+      },
+      "copiedSha256": "2bdfdac3ae4166329e3d3d31922ff91d376ecf8bf5ade1930b761b5abf89a9bf"
+    },
+    {
+      "file": "CSS_POSTIMAGES.json",
+      "source": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/POSTIMAGES.json",
+        "bytes": 2568,
+        "sha256": "abafc1eef39d6ddd9671c23c89b896ad06156f93b2d0e71143c2dc6fec2d558b"
+      },
+      "copiedSha256": "abafc1eef39d6ddd9671c23c89b896ad06156f93b2d0e71143c2dc6fec2d558b"
+    },
+    {
+      "file": "CSS_CASCADE_EVIDENCE.json",
+      "source": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/CASCADE_EVIDENCE.json",
+        "bytes": 11120,
+        "sha256": "a26ec83e81658cfd771a2b2f7de4d202b70fef1c1c33ef83fa8a70493e4547c9"
+      },
+      "copiedSha256": "a26ec83e81658cfd771a2b2f7de4d202b70fef1c1c33ef83fa8a70493e4547c9"
+    },
+    {
+      "file": "ORIGINAL_CI_DIAGNOSIS.json",
+      "source": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-c8-types-infrastructure-recovery-45bfb9f5/source-proposal-v1/C8_ACTUAL_INFRASTRUCTURE_DIAGNOSIS_v1.json",
+        "bytes": 14396,
+        "sha256": "398d745c95017b163f697a6f69e479862e66d94be79bce0e481f510dd1171299"
+      },
+      "copiedSha256": "398d745c95017b163f697a6f69e479862e66d94be79bce0e481f510dd1171299"
+    },
+    {
+      "file": "PREPARATION_NONSTARTS.json",
+      "source": {
+        "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/STATIC_PREWRITE_NONSTART_PRESERVED.json",
+        "bytes": 1402,
+        "sha256": "29ce713dda5788d3a6622ae48ed59dbf9269c7747de2bef29a2dd40e83294998"
+      },
+      "copiedSha256": "29ce713dda5788d3a6622ae48ed59dbf9269c7747de2bef29a2dd40e83294998"
+    },
+    {
+      "file": "JOINT_PRODUCT_COMMIT.json",
+      "source": {
+        "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/JOINT_PRODUCT_COMMIT.json",
+        "bytes": 10151,
+        "sha256": "65b862b6629d847f88e8467b124697eaf39d3f3285a858b67c160ab95c92f5bc"
+      },
+      "copiedSha256": "65b862b6629d847f88e8467b124697eaf39d3f3285a858b67c160ab95c92f5bc"
+    },
+    {
+      "file": "PRODUCT_PUBLICATION.json",
+      "source": {
+        "path": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/GITHUB_PUBLICATION.json",
+        "bytes": 1422,
+        "sha256": "411ced7df250c123285e5999b22b9cd09f5ef20d55eef9027024b52ca888964c"
+      },
+      "copiedSha256": "411ced7df250c123285e5999b22b9cd09f5ef20d55eef9027024b52ca888964c"
+    }
+  ],
+  "runtimeExecutedByThisLane": false,
+  "exactPatchTransport": {
+    "file": "JOINT_PRODUCT.diff.gz",
+    "compression": "gzip; deterministic mtime0",
+    "compressedBytes": 7939,
+    "compressedSha256": "1358e2e310ea5e8cc834c1e98a9863aecc9ab923b4be0974410eb2bb3c562f6b",
+    "decodedBytes": 28631,
+    "decodedSha256": "c0ba35690f2a6f3a51c7d2af16bf06104cee3998a400145a00972c3fce78c6b6",
+    "decodedEqualsActualProductGitDiff": true,
+    "originalUnmodifiedPath": "/mnt/development/projects/tadazz-design-c8-locale-completion-20261211-a98c060f/JOINT_PRODUCT.diff"
+  }
+}

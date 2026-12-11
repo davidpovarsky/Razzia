@@ -1,0 +1,49 @@
+{
+  "status": "SOURCE_ONLY_HELD_UNCOMMITTED",
+  "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "files": [
+    {
+      "path": "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+      "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+      "beforeSha256": "84aaba347faf3c5f19fae670e011f54f39d5fc5c9df899b6342cd105d2ec76f4",
+      "beforeBytes": 14106,
+      "beforeGitBlob": "1e684cc6b87735f0ed2cf9014190581f96322c84",
+      "afterSha256": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8",
+      "afterBytes": 14120,
+      "afterGitBlob": "81eb5fecd834456f16063d6f51e5457d061c0287",
+      "postimage": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/postimages/extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+        "bytes": 14120,
+        "sha256": "2ddc7a17179f7d353a8440f9e6745d4a52f20de57edf9cdd0e7e6182c5298fa8"
+      }
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+      "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+      "beforeSha256": "2bdea868e66dc570bd0ba796fbfcc19be5b7db3e452c76746a869fb1f5c6f9d2",
+      "beforeBytes": 24977,
+      "beforeGitBlob": "bcc3da10f358d5eef743e891e7e8d3338b0de38d",
+      "afterSha256": "1cbff3559b8b2b82fb4d63a73ae1ccbe5369cffad3d6f08cb436a3ffb3a20002",
+      "afterBytes": 25096,
+      "afterGitBlob": "2dced22364e74783c375c370c8bb526a36640c54",
+      "postimage": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/postimages/extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+        "bytes": 25096,
+        "sha256": "1cbff3559b8b2b82fb4d63a73ae1ccbe5369cffad3d6f08cb436a3ffb3a20002"
+      }
+    }
+  ],
+  "productPathCount": 2,
+  "jointIntegrationOwner": "/root/goldy_requirements after Root review",
+  "noIndependentCommit": true,
+  "diff": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/EXACT_PRODUCT.diff",
+    "bytes": 1708,
+    "sha256": "d22dcec970860931ea7429376fd00f5ac2c3dc9965bd416942e74249668db6d5"
+  },
+  "cascadeEvidence": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/winner-no-glow-canonical-adaptation-c8-held-v1/CASCADE_EVIDENCE.json",
+    "bytes": 11120,
+    "sha256": "a26ec83e81658cfd771a2b2f7de4d202b70fef1c1c33ef83fa8a70493e4547c9"
+  }
+}

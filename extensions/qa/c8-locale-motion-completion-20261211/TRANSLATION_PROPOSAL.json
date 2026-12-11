@@ -1,0 +1,195 @@
+{
+  "source": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "catalogKeys": [
+    "Childhood memories, favourites and fun for her special day.",
+    "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+    "Maths challenges, mental arithmetic and number puzzles.",
+    "Explore history through fascinating people, discoveries and events.",
+    "Discover countries, cities, landmarks and cultures."
+  ],
+  "homeKeys": [
+    "The whole family is leaving. Who’s holding everyone up?",
+    "The one looking for the phone in their hand",
+    "The person who went back in “for one second”",
+    "The toddler who got dressed over their pyjamas",
+    "The one shouting “WE’RE LATE!” from the shower",
+    "Sarah Cohen",
+    "David Levy",
+    "Rachel Green",
+    "1st",
+    "2nd",
+    "3rd"
+  ],
+  "translations": {
+    "fr": {
+      "catalog": [
+        "Souvenirs d’enfance, coups de cœur et moments amusants pour sa journée spéciale.",
+        "48 questions, six manches, des faits surprenants, des sondages familiaux amusants et des défis visuels originaux.",
+        "Défis mathématiques, calcul mental et énigmes numériques.",
+        "Explorez l’histoire à travers des personnages fascinants, des découvertes et des événements.",
+        "Découvrez des pays, des villes, des sites emblématiques et des cultures."
+      ],
+      "home": [
+        "Toute la famille est prête à partir. Qui retarde tout le monde ?",
+        "La personne qui cherche le téléphone qu’elle tient à la main",
+        "La personne qui est retournée à l’intérieur « juste une seconde »",
+        "Le tout-petit qui s’est habillé par-dessus son pyjama",
+        "La personne qui crie « ON EST EN RETARD ! » sous la douche",
+        "Sarah Cohen",
+        "David Lévy",
+        "Rachel Green",
+        "1er",
+        "2e",
+        "3e"
+      ],
+      "billing_one": "{{games}} partie · jusqu’à {{participants}} participants par partie",
+      "billing_other": "{{games}} parties · jusqu’à {{participants}} participants par partie"
+    },
+    "de": {
+      "catalog": [
+        "Kindheitserinnerungen, Lieblingsdinge und Spaß für ihren besonderen Tag.",
+        "48 Fragen in sechs Runden, überraschende Fakten, lustige Familienumfragen und originelle visuelle Herausforderungen.",
+        "Mathematische Herausforderungen, Kopfrechnen und Zahlenrätsel.",
+        "Entdeckt die Geschichte anhand faszinierender Menschen, Entdeckungen und Ereignisse.",
+        "Entdeckt Länder, Städte, Sehenswürdigkeiten und Kulturen."
+      ],
+      "home": [
+        "Die ganze Familie will los. Wer hält alle auf?",
+        "Die Person, die das Handy sucht, das sie in der Hand hält",
+        "Die Person, die „nur ganz kurz“ noch mal reingegangen ist",
+        "Das Kleinkind, das sich über dem Schlafanzug angezogen hat",
+        "Die Person, die unter der Dusche „WIR SIND ZU SPÄT!“ ruft",
+        "Sarah Cohen",
+        "David Levy",
+        "Rachel Green",
+        "1.",
+        "2.",
+        "3."
+      ],
+      "billing_one": "{{games}} Spiel · bis zu {{participants}} Teilnehmende pro Spiel",
+      "billing_other": "{{games}} Spiele · bis zu {{participants}} Teilnehmende pro Spiel"
+    },
+    "es": {
+      "catalog": [
+        "Recuerdos de la infancia, cosas favoritas y diversión para su día especial.",
+        "48 preguntas, seis rondas, datos sorprendentes, divertidas encuestas familiares y retos visuales originales.",
+        "Retos matemáticos, cálculo mental y acertijos numéricos.",
+        "Explora la historia a través de personas fascinantes, descubrimientos y acontecimientos.",
+        "Descubre países, ciudades, lugares emblemáticos y culturas."
+      ],
+      "home": [
+        "Toda la familia se va. ¿Quién está haciendo esperar a todos?",
+        "Quien busca el teléfono que tiene en la mano",
+        "Quien volvió a entrar «solo un segundo»",
+        "El peque que se vistió encima del pijama",
+        "Quien grita «¡LLEGAMOS TARDE!» desde la ducha",
+        "Sara Cohen",
+        "David Levy",
+        "Raquel Green",
+        "1.º",
+        "2.º",
+        "3.º"
+      ],
+      "billing_one": "{{games}} partida · hasta {{participants}} participantes por partida",
+      "billing_other": "{{games}} partidas · hasta {{participants}} participantes por partida"
+    },
+    "it": {
+      "catalog": [
+        "Ricordi d’infanzia, cose preferite e divertimento per il suo giorno speciale.",
+        "48 domande, sei round, curiosità sorprendenti, divertenti sondaggi di famiglia e sfide visive originali.",
+        "Sfide matematiche, calcolo mentale ed enigmi con i numeri.",
+        "Esplora la storia attraverso personaggi affascinanti, scoperte ed eventi.",
+        "Scopri paesi, città, luoghi simbolici e culture."
+      ],
+      "home": [
+        "Tutta la famiglia sta per uscire. Chi sta facendo aspettare tutti?",
+        "Chi cerca il telefono che ha già in mano",
+        "Chi è rientrato «solo per un secondo»",
+        "Il piccolo che si è vestito sopra il pigiama",
+        "Chi urla «SIAMO IN RITARDO!» dalla doccia",
+        "Sara Cohen",
+        "Davide Levy",
+        "Rachele Green",
+        "1º",
+        "2º",
+        "3º"
+      ],
+      "billing_one": "{{games}} partita · fino a {{participants}} partecipanti per partita",
+      "billing_other": "{{games}} partite · fino a {{participants}} partecipanti per partita"
+    },
+    "ja": {
+      "catalog": [
+        "彼女の特別な日に、子どもの頃の思い出やお気に入りの話題をみんなで楽しみましょう。",
+        "48問、6ラウンド。驚きの豆知識、楽しい家族アンケート、オリジナルのビジュアルチャレンジ。",
+        "算数・数学のチャレンジ、暗算、数字のパズル。",
+        "魅力的な人物、発見、出来事を通して歴史を探求しましょう。",
+        "国や都市、名所、さまざまな文化を発見しましょう。"
+      ],
+      "home": [
+        "家族みんなで出かけます。みんなを待たせているのは誰？",
+        "手に持っているスマホを探している人",
+        "「ちょっとだけ」と家の中に戻った人",
+        "パジャマの上に服を着た小さな子",
+        "シャワーを浴びながら「遅れちゃう！」と叫んでいる人",
+        "サラ・コーエン",
+        "デイビッド・レヴィ",
+        "レイチェル・グリーン",
+        "1位",
+        "2位",
+        "3位"
+      ],
+      "billing_one": "{{games}}ゲーム・各ゲーム最大{{participants}}人",
+      "billing_other": "{{games}}ゲーム・各ゲーム最大{{participants}}人"
+    },
+    "tr": {
+      "catalog": [
+        "Onun özel günü için çocukluk anıları, sevdiği şeyler ve eğlence.",
+        "48 soru, altı tur, şaşırtıcı bilgiler, eğlenceli aile anketleri ve özgün görsel görevler.",
+        "Matematik görevleri, zihinden işlem ve sayı bulmacaları.",
+        "Büyüleyici insanlar, keşifler ve olaylar aracılığıyla tarihi keşfedin.",
+        "Ülkeleri, şehirleri, simge yapıları ve kültürleri keşfedin."
+      ],
+      "home": [
+        "Bütün aile dışarı çıkıyor. Herkesi kim bekletiyor?",
+        "Elindeki telefonu arayan kişi",
+        "“Bir saniyeliğine” tekrar içeri giren kişi",
+        "Pijamasının üstüne kıyafetlerini giyen minik",
+        "Duştan “GEÇ KALIYORUZ!” diye bağıran kişi",
+        "Sara Kohen",
+        "Davut Levi",
+        "Raşel Grin",
+        "1.",
+        "2.",
+        "3."
+      ],
+      "billing_one": "{{games}} oyun · oyun başına en fazla {{participants}} katılımcı",
+      "billing_other": "{{games}} oyun · oyun başına en fazla {{participants}} katılımcı"
+    },
+    "vi": {
+      "catalog": [
+        "Kỷ niệm tuổi thơ, những điều yêu thích và niềm vui dành cho ngày đặc biệt của cô ấy.",
+        "48 câu hỏi, sáu vòng chơi, những sự thật bất ngờ, các khảo sát gia đình vui nhộn và thử thách hình ảnh độc đáo.",
+        "Thử thách toán học, tính nhẩm và câu đố số học.",
+        "Tìm hiểu lịch sử qua những nhân vật thú vị, các khám phá và sự kiện.",
+        "Khám phá các quốc gia, thành phố, địa danh nổi tiếng và nền văn hóa."
+      ],
+      "home": [
+        "Cả nhà sắp ra ngoài. Ai đang làm mọi người phải chờ?",
+        "Người đang tìm chiếc điện thoại cầm trên tay",
+        "Người quay vào nhà “chỉ một giây thôi”",
+        "Em bé mặc quần áo chồng lên bộ đồ ngủ",
+        "Người đang tắm mà hét lên “MUỘN RỒI!”",
+        "Sarah Cohen",
+        "David Levy",
+        "Rachel Green",
+        "Hạng 1",
+        "Hạng 2",
+        "Hạng 3"
+      ],
+      "billing_one": "{{games}} trò chơi · tối đa {{participants}} người mỗi trò",
+      "billing_other": "{{games}} trò chơi · tối đa {{participants}} người mỗi trò"
+    }
+  },
+  "heBillingOne": "{{games}} משחק · עד {{participants}} משתתפים בכל משחק",
+  "namesPolicy": "Synthetic Home sample identities only. Conventional local spelling/transliteration is used where natural; French/German/Vietnamese retain proper names where those are normally written in Latin script. No customer/authored-game content or existing values are changed."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "STATIC_METADATA_ASSEMBLY_NONSTART",
+  "rawToolOutputs": [
+    "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ce2e8c2db5764e6b880783e737fb7c8b/script.py\", line 50, in <module>\n    assert not(set(ref)&set(models['en']))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_35c48c678c1f4ba4b4cbeedd54c4077a/script.py\", line 52, in <module>\n    assert refraw.decode().count(line)==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+  ],
+  "observationTimestamp": "Not recorded in the original tool output; no timestamp invented",
+  "receiptWrittenAtUtc": "2026-12-11T19:26:20.181970+00:00",
+  "candidateExistedAfterFailure": false,
+  "causes": [
+    "Original test contract forbids English/refinement key collision; adding required EN Family48 exposed old refinement entry",
+    "The first corrected source assembly expected a trailing comma on the promoted refinement entry, but it is the final property; stopped before writes. Final source-aware removal preserves valid JSON and all other entries."
+  ],
+  "scopeCorrection": "Root explicitly approved removing only the promoted duplicate refinement entry, preserving main591HE values",
+  "applicationRuntime": false,
+  "originalTestsModified": false
+}
