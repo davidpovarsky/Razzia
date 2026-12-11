@@ -50,7 +50,7 @@ export const gameOccasions: readonly GameOccasion[] = [
   {
     id: "general",
     title: "General Knowledge",
-    games: ["great-guessoff", "family-mixup"],
+    games: ["great-guessoff", "family-mixup", "royal-quiz", "mystery-noir"],
   },
   { id: "storytelling", title: "Storytelling", games: ["story"] },
   { id: "maths", title: "Maths", games: ["number-quest"] },
