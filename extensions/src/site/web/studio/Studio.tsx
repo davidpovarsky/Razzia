@@ -41,6 +41,8 @@ import {
   type Account,
 } from "../../adapters/client"
 import { useSiteText } from "../../locales"
+import { useTranslation } from "react-i18next"
+import { themeCatalogText } from "@razzia/web/features/quizz/components/studio/theme-catalog-copy"
 import { useManagedClientText } from "../../locales/clients"
 import { AccountPanel } from "./AccountPanel"
 import { GamePoster } from "./GamePoster"
@@ -245,6 +247,7 @@ export function Studio() {
 }
 
 function StudioWorkspace({ account }: { account: Account }) {
+  const { i18n } = useTranslation()
   const previewProvider = useMemo(
     () => createAccountPreviewProvider(account.id),
     [account.id],
@@ -615,8 +618,16 @@ function StudioWorkspace({ account }: { account: Account }) {
                     <Search size={16} />
                     <input
                       type="search"
-                      placeholder={t("Search games")}
-                      aria-label={t("Search games")}
+                      placeholder={
+                        section === "themes"
+                          ? themeCatalogText(i18n.language, "search")
+                          : t("Search games")
+                      }
+                      aria-label={
+                        section === "themes"
+                          ? themeCatalogText(i18n.language, "search")
+                          : t("Search games")
+                      }
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                     />
