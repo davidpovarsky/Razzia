@@ -1,0 +1,88 @@
+{
+  "format": "tadazz-original-artwork-provenance",
+  "version": 1,
+  "author": "Goldy / owner-authorized Tadazz design",
+  "source": {
+    "repositoryPath": "extensions/site-assets/number-quest/original-section.html",
+    "sha256": "81841267f28db22478527100efa930c5f76dbc6726dc948cee7068bb3686b643",
+    "bytes": 70621,
+    "fullDocumentSha256": "ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c",
+    "driveFileId": "1JDWDRwC8FVLBB0x0gF7AgxXEZpVQFeb1",
+    "gmailMessageId": "1a25649f378aa6a5",
+    "asanaTaskId": "1221285717770842"
+  },
+  "derivation": "Original SVG geometry, fills, filters, decorative numbers/operators and placement retained. JSX attribute names adapted, accessibility attributes added. No regenerated art and no example game data copied.",
+  "svgSources": [
+    {
+      "sceneIndex": 0,
+      "component": "OpeningArtwork",
+      "bytes": 6700,
+      "sha256": "5e2c67c754774be83c0afcc8f5ea00d5298e9f9f85d9314f927b47b09536b9a3"
+    },
+    {
+      "sceneIndex": 1,
+      "component": "LobbyArtwork",
+      "bytes": 6693,
+      "sha256": "b0d658dbd598374a63a0d569875a9cd556a7b6106cc80fa65e732ecf76411041"
+    },
+    {
+      "sceneIndex": 2,
+      "component": "RoundArtwork",
+      "bytes": 6697,
+      "sha256": "9e9404dacfa65f2322e3e5a3e82f1500a9d4e05a065d80eb423102a05c649c96"
+    },
+    {
+      "sceneIndex": 3,
+      "component": "QuestionArtwork",
+      "bytes": 6699,
+      "sha256": "763ea14000737463d65816b3438f007d814f0aca76e2f3306719eaa1ec1a73ac"
+    },
+    {
+      "sceneIndex": 4,
+      "component": "RevealArtwork",
+      "bytes": 6699,
+      "sha256": "10f662cab376975a965bc381b966a1563d368915fac143071b166d4d0ecec1a7"
+    },
+    {
+      "sceneIndex": 5,
+      "component": "LeaderboardArtwork",
+      "bytes": 6699,
+      "sha256": "d0e320a8f59508520fb152e10c6d90ce0df07568c55bb1dcb637093460bc82a3"
+    },
+    {
+      "sceneIndex": 6,
+      "component": "WinnerArtwork",
+      "bytes": 6697,
+      "sha256": "93ee55ddeb288955a2df15e0953cb928a253b8f4cb80981a044e3f7b31cb623e"
+    },
+    {
+      "sceneIndex": 7,
+      "component": "OriginalConfetti",
+      "bytes": 8391,
+      "sha256": "335908a1cf755752342017871657667b8c84fe81f6f14916d7ead6fe5a0ce168"
+    },
+    {
+      "sceneIndex": 8,
+      "component": "OriginalTrophy",
+      "bytes": 1377,
+      "sha256": "261bc14acfb8a8bb54e873a8cd2d684df104c572b847a36f779122274f9e8bd2"
+    },
+    {
+      "sceneIndex": 9,
+      "component": "ClosingArtwork",
+      "bytes": 6693,
+      "sha256": "34cbf5e77df7f87f0077472ec316ca554d2c7a8b854bd2cbccfed769ea40f044"
+    }
+  ],
+  "sourceModuleSha256": "ab3f70a78913f1791b8abac6ed62042da58a9ab7c4927af16866e0e891481aa2",
+  "historicalCoverFailure": {
+    "version": "v1",
+    "sha256": "e4b06b97b5c86065d2f0dbf422c27c3468b1e1d820c482ed9767a70d2833c878",
+    "status": "VISUAL_FAIL_PRESERVED",
+    "reason": "Small cyan kicker over cyan block; corrected only in v2 poster with opaque backing."
+  },
+  "acceptedPoster": {
+    "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+    "acceptance": "Root personally viewed static 1280x720 asset only. This is not eight-scene or native-product acceptance."
+  }
+}
