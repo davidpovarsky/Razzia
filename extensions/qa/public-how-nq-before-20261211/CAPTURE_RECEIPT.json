@@ -1,0 +1,96 @@
+{
+  "status": "ACTUAL_PUBLIC_BEFORE_SCREENSHOTS_OPENED_NOT_AFTER_ACCEPTANCE",
+  "observedUtcRange": [
+    "2026-12-11T10:29:53.232013+00:00",
+    "2026-12-11T10:32:30.117773+00:00"
+  ],
+  "viewport": {
+    "width": 1348,
+    "height": 926
+  },
+  "browser": "Cloud Chromium",
+  "physicalDevice": false,
+  "actualPublicSourceRevisionBound": false,
+  "urls": [
+    "https://tadazz.com/?view=how",
+    "https://tadazz.com/?view=preview&game=number-quest"
+  ],
+  "screenshots": [
+    {
+      "name": "tadazz-public-how-he-top-20261211.jpg",
+      "size": [
+        1348,
+        926
+      ],
+      "savedUtc": "2026-12-11T10:29:53.232013+00:00",
+      "bytes": 89970,
+      "sha256": "12b28ca85f3b9479672ac3e1276904ca104baa55a72f372d789fefb0785039fe",
+      "originalUpload": "/var/lib/sentinelx/uploads/tadazz-public-how-he-top-20261211.jpg",
+      "localOriginal": "/workspace/shared/tadazz-public-how-he-top-20261211.jpg"
+    },
+    {
+      "name": "tadazz-public-how-he-faq-20261211.jpg",
+      "size": [
+        1348,
+        926
+      ],
+      "savedUtc": "2026-12-11T10:30:31.623467+00:00",
+      "bytes": 78154,
+      "sha256": "4e5a6a151c48b11b7297079411c49ce4d1f64a5cbcfd44d1cc5b57b75bc5424b",
+      "originalUpload": "/var/lib/sentinelx/uploads/tadazz-public-how-he-faq-20261211.jpg",
+      "localOriginal": "/workspace/shared/tadazz-public-how-he-faq-20261211.jpg"
+    },
+    {
+      "name": "tadazz-public-nq-he-current-20261211.jpg",
+      "size": [
+        1348,
+        926
+      ],
+      "savedUtc": "2026-12-11T10:31:30.270627+00:00",
+      "bytes": 92425,
+      "sha256": "f751850f7cbb82cbdbde36fde82e92b8cc4eef181fe2a84e780454cb46d654b2",
+      "originalUpload": "/var/lib/sentinelx/uploads/tadazz-public-nq-he-current-20261211.jpg",
+      "localOriginal": "/workspace/shared/tadazz-public-nq-he-current-20261211.jpg"
+    },
+    {
+      "name": "tadazz-public-nq-he-ending-20261211.jpg",
+      "size": [
+        1348,
+        926
+      ],
+      "savedUtc": "2026-12-11T10:32:01.646180+00:00",
+      "bytes": 76702,
+      "sha256": "569bd45b6f48028d78eac94c818077937aa35fb70c990d03db629dba6bf4574e",
+      "originalUpload": "/var/lib/sentinelx/uploads/tadazz-public-nq-he-ending-20261211.jpg",
+      "localOriginal": "/workspace/shared/tadazz-public-nq-he-ending-20261211.jpg"
+    },
+    {
+      "name": "tadazz-public-nq-he-opening-20261211.jpg",
+      "size": [
+        1348,
+        926
+      ],
+      "savedUtc": "2026-12-11T10:32:30.117773+00:00",
+      "bytes": 79584,
+      "sha256": "b533da44782f36fb22cf714cb4be3e83f77487d1debffa38273907abe556d6f2",
+      "originalUpload": "/var/lib/sentinelx/uploads/tadazz-public-nq-he-opening-20261211.jpg",
+      "localOriginal": "/workspace/shared/tadazz-public-nq-he-opening-20261211.jpg"
+    }
+  ],
+  "observed": [
+    "How: four RTL step cards retain original illustrations; number03 appears partially obscured by its illustration and is a source-comparison follow-up, not a newly verified fix.",
+    "How: expanded import FAQ body and its create-game link were visually readable in this desktop viewport; no mobile or complete help-page acceptance.",
+    "NQ opening: generic Tadazz brand art with live Number Quest title, without original NQ poster.",
+    "NQ correct-answer frame: current native navy rendering, readable four values and0% badges in this screenshot; original SDK restoration not yet present.",
+    "NQ ending: neon blur visible around sample winner text; requires comparison to latest source before editing. Authored English content under Hebrew controls is documented, not silently translated."
+  ],
+  "claimsExcluded": [
+    "newly built source acceptance",
+    "all phases or animation acceptance",
+    "live room/socket",
+    "authenticated Studio",
+    "iPad/mobile/WebKit",
+    "persistent data change"
+  ],
+  "playbackNote": "Opening selected through native phase slider Home after the ending. Current-answer capture occurred during playback. No pause-behavior PASS inferred."
+}
