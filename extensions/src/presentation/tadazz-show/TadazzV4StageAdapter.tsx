@@ -637,8 +637,9 @@ export const TadazzV4StageAdapter = forwardRef<
             icon: e.name[0]?.toUpperCase() || "T",
             streak: e.streak,
           })),
-          round: questionRef.current?.round ?? 1,
-          number: questionRef.current?.number ?? 1,
+          // A seek or reconnect may have no preceding question context.
+          round: questionRef.current?.round ?? undefined,
+          number: questionRef.current?.number,
           totalQuestions: questionRef.current?.totalQuestions ?? null,
           backgroundUrl: p.backdropUrl,
           backgroundFit: p.backdropFit,
