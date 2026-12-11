@@ -1,5 +1,6 @@
 import type { PublicDemoMetadata } from "../../../core/show-library/public-demo-catalogue"
 import { gameOccasions } from "./game-occasions"
+import { staffPartyTemplate } from "./staff-party-template"
 
 /** Display three occasions, not six competing cards. Other occasions remain discoverable. */
 export const featuredOccasionIds = ["family", "staff", "school"] as const
@@ -11,7 +12,6 @@ export const featuredOccasions = featuredOccasionIds.map((id) =>
 const preferred: Record<string, string> = {
   family: "family-mixup",
   school: "classroom",
-  staff: "great-guessoff",
   "sheva-brachos": "perfect-pair",
   birthday: "birthday-spotlight",
   anniversary: "through-the-years",
@@ -28,8 +28,20 @@ export function occasionCoverGame(
   return ids.map((id) => games.find((game) => game.id === id)).find(Boolean)
 }
 
+/** Templates use their own approved art without impersonating a published demo. */
+export function occasionCover(
+  occasion: (typeof gameOccasions)[number],
+  games: readonly PublicDemoMetadata[],
+) {
+  return occasion.templates?.includes(staffPartyTemplate.id)
+    ? staffPartyTemplate
+    : occasionCoverGame(occasion, games)
+}
+
 /** Prioritise the event-specific, approved games without renaming published games. */
 const approvedOrder = [
+  "great-guessoff",
+  "staff-party",
   "perfect-pair",
   "birthday-spotlight",
   "through-the-years",

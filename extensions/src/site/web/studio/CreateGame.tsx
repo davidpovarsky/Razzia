@@ -1,7 +1,15 @@
 import { useRouterState } from "@tanstack/react-router"
+import { lazy, Suspense } from "react"
+import Loader from "@razzia/web/components/Loader"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { MyGames } from "./MyGames"
+
+const StaffPartyTemplateEntry = lazy(() =>
+  import("./StaffPartyTemplateEntry").then((module) => ({
+    default: module.StaffPartyTemplateEntry,
+  })),
+)
 
 export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
   const t = useSiteText()
@@ -12,6 +20,18 @@ export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
       return importMode === 1 || importMode === "1"
     },
   })
+
+  const staffTemplate = useRouterState({
+    select: (state) => state.location.search.template === "staff-party",
+  })
+
+  if (staffTemplate) {
+    return (
+      <Suspense fallback={<Loader />}>
+        <StaffPartyTemplateEntry refresh={refresh} />
+      </Suspense>
+    )
+  }
 
   if (importing) {
     return (

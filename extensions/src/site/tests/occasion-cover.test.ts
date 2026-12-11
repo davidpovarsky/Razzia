@@ -4,6 +4,7 @@ import { gameOccasions } from "../web/marketing/game-occasions"
 import { gamePreviewCover } from "../web/marketing/game-preview-covers"
 import {
   featuredOccasions,
+  occasionCover,
   occasionCoverGame,
   prioritiseCatalogue,
 } from "../web/marketing/occasion-cover"
@@ -16,10 +17,29 @@ describe("occasion-first website", () => {
       "school",
     ])
     const images = featuredOccasions.map(
-      (x) => occasionCoverGame(x, publicDemoCatalogue)?.id,
+      (x) => occasionCover(x, publicDemoCatalogue)?.id,
     )
-    expect(images).toEqual(["family-mixup", "great-guessoff", "classroom"])
+    expect(images).toEqual(["family-mixup", "staff-party", "classroom"])
     expect(new Set(images).size).toBe(3)
+  })
+  it("keeps the Staff customization template distinct from ready-to-play demos", () => {
+    const staff = featuredOccasions.find((occasion) => occasion.id === "staff")!
+    expect(staff.games).toEqual([])
+    expect(occasionCoverGame(staff, publicDemoCatalogue)).toBeUndefined()
+    expect(publicDemoCatalogue.some((game) => game.id === "staff-party")).toBe(
+      false,
+    )
+    const template = occasionCover(staff, publicDemoCatalogue)!
+    expect(gamePreviewCover(template.id)).toBe(template.coverUrl)
+    expect(template.coverUrl).not.toContain("/catalogue-previews/")
+    const entries = prioritiseCatalogue(
+      [...publicDemoCatalogue, { id: template.id }],
+      "",
+    )
+    expect(entries.slice(0, 2).map((entry) => entry.id)).toEqual([
+      "great-guessoff",
+      "staff-party",
+    ])
   })
   it("uses the approved Family opening artwork on shared catalogue surfaces", () => {
     const family = featuredOccasions.find(
@@ -36,7 +56,9 @@ describe("occasion-first website", () => {
   it("exposes no retired games or empty occasion categories", () => {
     const published = new Set(publicDemoCatalogue.map((game) => game.id))
     for (const occasion of gameOccasions) {
-      expect(occasion.games.length).toBeGreaterThan(0)
+      expect(
+        occasion.games.length + (occasion.templates?.length ?? 0),
+      ).toBeGreaterThan(0)
       expect(occasion.games.every((id) => published.has(id))).toBe(true)
     }
     for (const id of [
@@ -72,7 +94,8 @@ describe("occasion-first website", () => {
     expect(new Set(ordered.map((x) => x.id))).toEqual(
       new Set(publicDemoCatalogue.map((x) => x.id)),
     )
-    expect(ordered.slice(0, 4).map((x) => x.id)).toEqual([
+    expect(ordered.slice(0, 5).map((x) => x.id)).toEqual([
+      "great-guessoff",
       "perfect-pair",
       "birthday-spotlight",
       "through-the-years",

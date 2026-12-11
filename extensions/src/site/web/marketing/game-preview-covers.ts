@@ -1,5 +1,6 @@
 // Native game-frame previews and approved theme artwork.
 import { celebrationCover } from "../../../core/show-themes/celebration-cover-art"
+import { staffPartyTemplate } from "./staff-party-template"
 const covers = new Set<string>([
   "around-the-world",
   "birthday-quiz",
@@ -26,6 +27,8 @@ const covers = new Set<string>([
 ])
 
 export function gamePreviewCover(id: string): string | undefined {
+  if (id === staffPartyTemplate.id) return staffPartyTemplate.coverUrl
+
   const celebrationArtwork = celebrationCover(id)
   if (celebrationArtwork) return celebrationArtwork.url
 

@@ -14,6 +14,12 @@ import { matchesCatalogueSearch } from "./catalogue-search"
 import { prioritiseCatalogue } from "./occasion-cover"
 import { SiteButton } from "../shared/SiteButton"
 import { gameOccasions, getOccasion, matchesOccasion } from "./game-occasions"
+import { StaffPartyTemplateCard } from "./StaffPartyTemplateCard"
+import {
+  matchesStaffTemplateFilters,
+  staffPartyTemplate,
+} from "./staff-party-template"
+import { staffTemplateCopy } from "./staff-party-template-copy"
 
 const key = "tadazz-gallery-filters-v1"
 
@@ -59,13 +65,15 @@ export function ReadyMadeGames({
       /* A blocked store does not prevent browsing. */
     }
   }, [])
-  const leave = (action: (game: Game) => void, game: Game) => {
+  const rememberScroll = () => {
     try {
       sessionStorage.setItem(`${key}-scroll`, String(window.scrollY))
     } catch {
       /* Optional. */
     }
-
+  }
+  const leave = (action: (game: Game) => void, game: Game) => {
+    rememberScroll()
     action(game)
   }
   const games = prioritiseCatalogue(
@@ -86,6 +94,30 @@ export function ReadyMadeGames({
           locale,
         ),
     ),
+    filters.occasion,
+  )
+  const staffCopy = staffTemplateCopy(i18n.resolvedLanguage ?? i18n.language)
+  const includeStaffTemplate =
+    matchesStaffTemplateFilters(filters) &&
+    matchesCatalogueSearch(
+      [
+        staffPartyTemplate.title,
+        staffCopy.summary,
+        staffCopy.badge,
+        t("Staff Parties"),
+      ].join(" "),
+      `${filters.query} ${search}`.trim(),
+      locale,
+    )
+  type GalleryEntry =
+    { id: string; game: Game } | { id: string; template: true }
+  const entries = prioritiseCatalogue<GalleryEntry>(
+    [
+      ...games.map((game) => ({ id: game.id, game })),
+      ...(includeStaffTemplate
+        ? [{ id: staffPartyTemplate.id, template: true as const }]
+        : []),
+    ],
     filters.occasion,
   )
   const activeExtraCount = [
@@ -136,10 +168,12 @@ export function ReadyMadeGames({
           >
             <option value="">{t("All games")}</option>
             {gameOccasions
-              .filter((entryOccasion) =>
-                galleryCatalogue.some((entry) =>
-                  matchesOccasion(entry.id, entryOccasion.id),
-                ),
+              .filter(
+                (entryOccasion) =>
+                  Boolean(entryOccasion.templates?.length) ||
+                  galleryCatalogue.some((entry) =>
+                    matchesOccasion(entry.id, entryOccasion.id),
+                  ),
               )
               .map(({ id, title }) => (
                 <option key={id} value={id}>
@@ -236,18 +270,26 @@ export function ReadyMadeGames({
         )}
       </div>
       <div className="store-grid">
-        {games.map((game) => (
-          <GameCard
-            key={game.id}
-            game={game}
-            open={() => leave(open, game)}
-            preview={() => leave(preview, game)}
-            useGame={() => leave(useGame, game)}
-            busy={installing !== null && installing !== undefined}
-          />
-        ))}
+        {entries.map((entry) =>
+          "game" in entry ? (
+            <GameCard
+              key={entry.id}
+              game={entry.game}
+              open={() => leave(open, entry.game)}
+              preview={() => leave(preview, entry.game)}
+              useGame={() => leave(useGame, entry.game)}
+              busy={installing !== null && installing !== undefined}
+            />
+          ) : (
+            <StaffPartyTemplateCard
+              key={entry.id}
+              onOpen={rememberScroll}
+              busy={installing !== null && installing !== undefined}
+            />
+          ),
+        )}
       </div>
-      {!games.length && (
+      {!entries.length && (
         <div className="empty-results">
           <p>{t("No games found")}</p>
           <SiteButton

@@ -1,0 +1,70 @@
+{
+  "format": "tadazz-staff-template-source-gate",
+  "dateUtc": "2026-12-11",
+  "sourceBase": "03b0c39a6bd911ba5201cf5c66de32d0ec7e23cc",
+  "status": "PASS_SOURCE_ONLY",
+  "stages": [
+    {
+      "name": "scoped-format",
+      "exitCode": 0,
+      "seconds": 3.951
+    },
+    {
+      "name": "canonical-pack",
+      "exitCode": 0,
+      "seconds": 4.467
+    },
+    {
+      "name": "canonical-pack-reproduce",
+      "exitCode": 0,
+      "seconds": 2.449
+    },
+    {
+      "name": "two-focused-files",
+      "exitCode": 0,
+      "seconds": 3.413
+    }
+  ],
+  "focusedTests": {
+    "src/site/adapters/client-return.test.ts": 30,
+    "src/site/tests/occasion-cover.test.ts": 6
+  },
+  "seconds": 14.935,
+  "peakOwnedRssBytes": 208924672,
+  "cgroupLimitBytes": 536870912,
+  "forcedCleanup": false,
+  "physicalClosurePassed": true,
+  "rawEvidence": [
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/staff-template/source-gate-v2-attempt01/RECEIPT.json",
+      "sha256": "76aa16992394ba07bafd5efa254411c476f1638620c2c22ea3dd68e981bbf8b4"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/staff-template/source-gate-v2-attempt01/EXTERNAL_CLOSURE.json",
+      "sha256": "81552dd9c56d58ebf207a14623b98226d049a00d46b597f2e869ed23c2669516"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/staff-template/source-gate-v2-attempt01/canonical-pack.log",
+      "sha256": "878fc9e29375b0593b253bbdf590e595cb5dfaa6106deb0df7e5e727971fe097"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/staff-template/source-gate-v2-attempt01/canonical-pack-reproduce.log",
+      "sha256": "878fc9e29375b0593b253bbdf590e595cb5dfaa6106deb0df7e5e727971fe097"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/staff-template/source-gate-v2-attempt01/two-focused-files.log",
+      "sha256": "c58d313a9fbe5311b4ec3bfbd6d243551cf0fa62f121ecbb334c1d207f8de7ab"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/staff-template/source-gate-v2-attempt01/scoped-format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "postGateEdits": [
+    "This README and SOURCE.json were updated to state the completed source-only result.",
+    "One unrelated formatter-only line wrap in siteRequest was restored to the unchanged upstream source; the tested safeReturnTo function is identical."
+  ],
+  "nativeCompilation": "NOT_RUN",
+  "browserAndInstallation": "NOT_RUN",
+  "publicRegistry": "Existing 13 admitted public games are unchanged; Staff is a separate customizable template."
+}
