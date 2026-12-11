@@ -76,6 +76,10 @@ docs/design-reference/upstream/**
 /docs/quality-lab/product-evidence-20261207/**
 /docs/quality-lab/*-evidence-20261207/**
 
+# Preserve the recorded bytes of these exact finished-presence qualification outputs.
+/docs/quality-lab/finished-presence-qualification-20261208/PUBLIC_SAFE_RESULT.json
+/docs/quality-lab/finished-presence-qualification-20261208/README.md
+
 
 # Original dated QA reports and machine receipts keep their recorded bytes.
 # Dated executable QA drivers and fixtures remain covered by formatting.
