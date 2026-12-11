@@ -1,9 +1,9 @@
 {
-  "status": "ROOT_REVIEWED_ONE_COMPOSED_3D0CD_ORIGINAL_TOOL_ATTEMPT",
+  "status": "ROOT_REVIEWED_ONE_NEW_RUN_AFTER_SOURCE_PUBLICATION_NONSTARTS",
   "source": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
   "pendingFinalSourceBinding": false,
   "rootAdmission": true,
-  "independentControllerReview": "d8578311e4bee65823e8ddd2849d5fa01d9903a9d8aade05ad1a63de4dc3178e",
+  "independentControllerReview": "d85b27b68f04f4d56efadf552e0399a8724d2f82cd74309dcc9757eb9fb6c660",
   "sourceFilesSha256": "43a89d072ec1b4b6dc5150c0a291492c4b681f33519b4d97a7bbb8f7713f4eb0",
   "sourceCount": 3217,
   "sourceBytes": 61699917,
@@ -269,8 +269,41 @@
   "finalIntegrationPolicy": "All original192 lint/203format targets retained in order; append Studio state.test.mjs for lint/format and deployment tsconfig.json for format. The originally excluded qualified six+SIP2 and frozen Design four remain excluded from unrelated writes. Actual tool outputs remain independently reviewable candidates, never automatic integration.",
   "sourceCompositionProvenance": {
     "source": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
-    "publicationSha256": "f4ac75277a98a14a6eef6ee912e4278f437e1d3b44274d5047fc812f612af560",
+    "publicationSha256": "f4d1d43f16d76c1bddf9ae8785aa92964a637dfebde69bbf486afd75c8629efb",
     "priorActualRun": 48808229278,
     "priorActualOutcome": "Five stages completed; final784 errors/22 warnings and reviewable139-file patch; independent repairs/manual source now composed."
+  },
+  "sameSourceContinuation": {
+    "priorControllerCommit": "995aa14aaa58a95215a50057dfe0d0e217aa821e",
+    "purpose": "One new attempt1 after exact GitHub source publication; preserve both earlier nonstarts.",
+    "sourceRepository": "https://github.com/davidpovarsky/Razzia",
+    "sourceBranch": "refs/heads/recovery/tadazz-maintained-source-candidate-20261211-45bfb9f5",
+    "sourceCommit": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
+    "correctedNormalPushReceiptSha256": "f4d1d43f16d76c1bddf9ae8785aa92964a637dfebde69bbf486afd75c8629efb",
+    "independentApiReadbackReceiptSha256": "23f65c5119e330cd552826b7c8757374eca6e2cc4ff0fc84ddcaa3d917031f97",
+    "priorLocalOriginPublicationClaimSha256": "f4ac75277a98a14a6eef6ee912e4278f437e1d3b44274d5047fc812f612af560",
+    "priorPublicationLimitation": "The earlier receipt verified a local origin, not GitHub. Root confirmed the limitation; the exact explicit GitHub ref and commit are now independently verified.",
+    "priorNonstarts": [
+      {
+        "run": 48820250837,
+        "attempt": 1,
+        "job": 150106824326,
+        "outcome": "CHECKOUT_FAILED_NO_RECEIVER_NO_TOOL_STAGE",
+        "receiptSha256": "77ae674898707c10d743b45e1f443410e38f9e2cdd3a598caa35d0b5fa3d42fe"
+      },
+      {
+        "run": 48820250837,
+        "attempt": 2,
+        "job": 150112720838,
+        "outcome": "ROOT_INITIATED_RERUN_REJECTED_BY_UNCHANGED_ATTEMPT1_GUARDS_NO_TOOLS",
+        "receiptSha256": "6c1951f11825e74c3da730349e354b9178ac29955363beded1d7656ff730978a",
+        "rootActionReceiptSha256": "4c2f609fbcadd44f350506d8e397a08fc2132d92df8b4dd90015498a93b74b8b"
+      }
+    ],
+    "originalSingleAttemptGuardsUnchanged": true,
+    "trigger": "One normal nonforce push on the existing owned CI branch; a new GitHub run at attempt1, not rerun_workflow_job.",
+    "rootPreparationAuthorized": true,
+    "rootExecutionGrant": "d85b27b68f04f4d56efadf552e0399a8724d2f82cd74309dcc9757eb9fb6c660",
+    "allOriginalApplicationInputsScopesCommandsToolsAndRuntimeGuardsUnchanged": true
   }
 }
