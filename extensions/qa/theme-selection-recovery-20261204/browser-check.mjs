@@ -53,8 +53,12 @@ const server = createServer((req, res) => {
       : '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
   )
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-let browser, failure, observations
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
+let browser = undefined,
+  failure = undefined,
+  observations = undefined
 
 try {
   browser = await chromium.launch({
@@ -66,8 +70,10 @@ try {
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
   let current = "a",
     enteredA = false,
-    releaseA
-  const gate = new Promise((r) => (releaseA = r))
+    releaseA = undefined
+  const gate = new Promise((r) => {
+    releaseA = r
+  })
   const workspaces = {
     a: "11111111-1111-4111-8111-111111111111",
     b: "22222222-2222-4222-8222-222222222222",
@@ -86,7 +92,7 @@ try {
 
     const account = pathname.includes(workspaces.a) ? "a" : "b"
     const receipt = await page.evaluate(
-      (account) => window.themeSelectionQA.publications[account],
+      (workspaceAccount) => window.themeSelectionQA.publications[workspaceAccount],
       account,
     )
 
@@ -112,7 +118,9 @@ try {
       await gate
     }
 
-    await route.fulfill({ json: receipt }).catch(() => {})
+    await route.fulfill({ json: receipt }).catch(() => {
+      // The account-switch scenario may have already aborted this request.
+    })
   })
   await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.themeSelectionQA))
@@ -173,7 +181,9 @@ try {
 } finally {
   await browser?.close()
   server.closeAllConnections()
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
 }
 
 const receipt = {

@@ -54,14 +54,20 @@ await i18n.init({
     },
   },
 })
-const root = createRoot(document.getElementById("root")!)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing unified lobby fixture root")
+}
+
+const root = createRoot(rootElement)
 const themes = showThemeRegistry
   .listLatest()
   .map(({ id, version, rendererId }) => ({ id, version, rendererId }))
 const tick = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 let generation = 0
 Object.assign(window, {
   pinThemes: themes,
@@ -141,7 +147,7 @@ Object.assign(window, {
                 <LobbyPresentationSettings
                   value={policy}
                   pinRequired={directory.pinRequired}
-                  onChange={() => {}}
+                  onChange={() => undefined}
                 />
               </div>
             ) : (
@@ -173,16 +179,16 @@ Object.assign(window, {
                   </div>
                 ) : (
                   <TadazzV4StageAdapter
-                    key={++generation}
+                    key={(generation += 1)}
                     ref={stage}
                     customScreen={custom}
                     themeSlot="lobby"
-                    backdropUrl={backdrop?.url}
-                    backdropFit={backdrop?.fit}
-                    backdropPosition={backdrop?.position}
-                    backdropOverlayOpacity={backdrop?.overlayOpacity}
-                    backdropTreatment={backdrop?.treatment}
-                    backdropFill={backdrop?.fill}
+                    backdropUrl={backdrop.url}
+                    backdropFit={backdrop.fit}
+                    backdropPosition={backdrop.position}
+                    backdropOverlayOpacity={backdrop.overlayOpacity}
+                    backdropTreatment={backdrop.treatment}
+                    backdropFill={backdrop.fill}
                     reducedMotion
                   />
                 )}

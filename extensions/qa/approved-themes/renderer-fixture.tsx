@@ -91,7 +91,7 @@ interface FixtureAPI {
 }
 declare global {
   interface Window {
-    __approvedThemeQA: FixtureAPI
+    __approvedThemeQA?: FixtureAPI
   }
 }
 
@@ -183,9 +183,9 @@ const slots: Partial<Record<Slot, TadazzV4Scene>> = {
   topPick: "top-pick",
 }
 const paint = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 const text = (
   _key: string,
   fallback: string,
@@ -284,7 +284,13 @@ function Fixture() {
         winners: answers,
         interactive: current.role === "player",
         onSelectOption: (index) => {
-          window.__approvedThemeQA.selected.push(index)
+          const currentApi = window.__approvedThemeQA
+
+          if (!currentApi) {
+            throw new Error("Approved-theme fixture API is unavailable")
+          }
+
+          currentApi.selected.push(index)
           direct.current?.patchData({
             selectedIndices: [index],
             selectedIndex: index,
@@ -528,4 +534,10 @@ function Fixture() {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<Fixture />)
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Approved-theme fixture root is missing")
+}
+
+createRoot(root).render(<Fixture />)

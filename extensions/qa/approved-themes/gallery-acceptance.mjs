@@ -69,8 +69,17 @@ async function contextFor(browser, options = {}) {
         window.__audioElements.push(this)
         const result = original.call(this)
         result?.then(
-          () => (item.resolved = true),
-          (error) => (item.error = error.name),
+          () => {
+            item.resolved = true
+
+            return true
+          },
+          (error) => {
+            const { name: errorName } = error
+            item.error = errorName
+
+            return errorName
+          },
         )
 
         return result

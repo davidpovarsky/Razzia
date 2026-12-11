@@ -63,7 +63,7 @@ const report = {
   coverage: { themes: [] },
 }
 const browsers = []
-let currentPage
+let currentPage = undefined
 await fs.mkdir(out, { recursive: true })
 const record = (name, detail = {}) => {
   report.checks.push({ name, passed: true, ...detail })
@@ -71,16 +71,19 @@ const record = (name, detail = {}) => {
 }
 const persist = () =>
   fs.writeFile(path.join(out, "report.json"), JSON.stringify(report, null, 2))
-async function watch(page) {
-  currentPage = page
-  page.on("pageerror", (e) => report.errors.push(e.message))
-  page.on("response", (r) => {
-    if (
-      r.status() >= 400 &&
-      /\.(?:webp|png|mp3|mp4|woff2|css|m?js)(?:\?|$)/.test(r.url())
-    ) {
-      report.failedAssets.push({ url: r.url(), status: r.status() })
-    }
+function watch(page) {
+  return new Promise((resolve) => {
+    currentPage = page
+    page.on("pageerror", (e) => report.errors.push(e.message))
+    page.on("response", (r) => {
+      if (
+        r.status() >= 400 &&
+        /\.(?:webp|png|mp3|mp4|woff2|css|m?js)(?:\?|$)/.test(r.url())
+      ) {
+        report.failedAssets.push({ url: r.url(), status: r.status() })
+      }
+    })
+    resolve()
   })
 }
 async function contextFor(browser, options = {}) {
@@ -277,7 +280,7 @@ async function pressTimeline(range, key) {
   await range.press(key)
   await expect(range).toHaveAttribute("aria-busy", "false", { timeout: 15000 })
 }
-async function readyChapter(tile, range, chapter, index) {
+async function readyChapter(tile, range, { chapter, index }) {
   await expect(range).toHaveAttribute("aria-busy", "false", { timeout: 15000 })
   await expect(range).toHaveValue(String(index))
   const native = tile.locator(
@@ -311,14 +314,14 @@ async function gameFlow(page, game) {
   await pressTimeline(range, "Home")
   const seen = new Set(),
     flow = []
-  for (let i = 0; i < stops.length; i++) {
+  for (let i = 0; i < stops.length; i += 1) {
     const chapter = stops[i]
 
     if (i > 0) {
       await pressTimeline(range, "ArrowRight")
     }
 
-    await readyChapter(tile, range, chapter, i)
+    await readyChapter(tile, range, { chapter, index: i })
     await expect(stage).toBeVisible()
     assert.equal(await stage.getAttribute("data-original-theme"), game.id)
 
@@ -397,7 +400,7 @@ async function gameFlow(page, game) {
         `${game.id}-gallery-${chapter.index}-${chapter.phase}`,
         stage,
       )
-      await readyChapter(tile, range, chapter, i)
+      await readyChapter(tile, range, { chapter, index: i })
       flow.push({ chapter: chapter.index, phase: chapter.phase })
     }
   }
@@ -439,19 +442,24 @@ async function gameFlow(page, game) {
   })
   await persist()
 }
-async function fixtureCall(page, method, ...args) {
-  return page.evaluate(
-    async ({ method, args }) => {
-      const api = window.__approvedThemeQA
+function fixtureCall(page, fixtureMethod, ...fixtureArgs) {
+  return new Promise((resolve) => {
+    resolve(
+      page.evaluate(
+        ({ method, args }) =>
+          new Promise((resolveFixture) => {
+            const api = window.__approvedThemeQA
 
-      if (!api || typeof api[method] !== "function") {
-        throw Error(`Fixture method unavailable: ${method}`)
-      }
+            if (!api || typeof api[method] !== "function") {
+              throw Error(`Fixture method unavailable: ${method}`)
+            }
 
-      return api[method](...args)
-    },
-    { method, args },
-  )
+            resolveFixture(api[method](...args))
+          }),
+        { method: fixtureMethod, args: fixtureArgs },
+      ),
+    )
+  })
 }
 async function rendererCoverage(page, game) {
   const fixture =
@@ -599,9 +607,9 @@ async function rendererCoverage(page, game) {
   await fixtureCall(page, "pause")
   await page.evaluate(
     () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
+      new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      }),
   )
   const paused = await clock.textContent()
   await page.waitForTimeout(700)
@@ -621,9 +629,9 @@ async function rendererCoverage(page, game) {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.evaluate(
     () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
+      new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      }),
   )
   await settleEntrances(stage)
   await layout(stage, `${game.id}:narrow-rtl-reduced`)
@@ -670,7 +678,7 @@ try {
       .filter((c) => c.phase !== "question" && c.phase !== "answerCards")
       .findIndex((c) => c.phase === "voting")
     await pressTimeline(range, "Home")
-    for (let i = 0; i < first; i++) {
+    for (let i = 0; i < first; i += 1) {
       await pressTimeline(range, "ArrowRight")
     }
     await expect(stage.locator(".og-question-text")).toHaveText(
@@ -701,7 +709,9 @@ try {
     if (currentPage && !currentPage.isClosed()) {
       await shot(currentPage, "failure")
     }
-  } catch {}
+  } catch {
+    // A failed optional screenshot must not replace the recorded test failure.
+  }
 
   process.exitCode = 1
 } finally {
