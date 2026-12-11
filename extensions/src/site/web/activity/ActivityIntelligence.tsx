@@ -59,6 +59,7 @@ import {
 import { siteKey, siteRequest, SiteApiError } from "../../adapters/client"
 import { SiteButton } from "../shared/SiteButton"
 import {
+  activityChunks,
   activityDate,
   activityFrames,
   activityQuery,
@@ -76,14 +77,18 @@ import styles from "./activity.css?inline"
 import { SupportOperations } from "./SupportOperations"
 
 type View = "overview" | "live" | "customers" | "funnel" | "health"
-type QueryContext = { accountId: string; filters: ActivityFilters }
+interface QueryContext {
+  accountId: string
+  filters: ActivityFilters
+}
+
 const shorten = (value: string | null) =>
   value ? `${value.slice(0, 8)}…` : "—"
 const number = (value: number | null, locale: string, unknown: string) =>
   value === null ? unknown : new Intl.NumberFormat(locale).format(value)
 const defaultTimezone = () => {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
+    return new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
   } catch {
     return "UTC"
   }
@@ -92,8 +97,13 @@ const defaultTimezone = () => {
 function useActivityData<T>(
   path: string,
   context: QueryContext,
-  extra: Record<string, string | undefined> = {},
-  refresh = false,
+  {
+    extra = {},
+    refresh = false,
+  }: {
+    extra?: Record<string, string | undefined>
+    refresh?: boolean
+  } = {},
 ) {
   const query = activityQuery(context.filters, extra)
 
@@ -313,6 +323,22 @@ export function ActivityWorkspace({
       timezone,
     ]),
   ]
+  const exportMessage = ():
+    "exporting" | "exportError" | "exportTruncated" | "exported" => {
+    if (exportState === "busy") {
+      return "exporting"
+    }
+
+    if (exportState === "error") {
+      return "exportError"
+    }
+
+    if (exportState === "truncated") {
+      return "exportTruncated"
+    }
+
+    return "exported"
+  }
   const context = filters ? { accountId, filters } : null
   const pageKey = filters ? activityQuery(filters) : "invalid"
 
@@ -367,15 +393,7 @@ export function ActivityWorkspace({
           className="activity-message"
           role={exportState === "error" ? "alert" : "status"}
         >
-          {t(
-            exportState === "busy"
-              ? "exporting"
-              : exportState === "error"
-                ? "exportError"
-                : exportState === "truncated"
-                  ? "exportTruncated"
-                  : "exported",
-          )}
+          {t(exportMessage())}
         </p>
       )}
       <Card className="activity-filters" aria-label={t("filters")}>
@@ -516,10 +534,10 @@ export function ActivityWorkspace({
                   value={identifiers[key]}
                   maxLength={128}
                   dir="ltr"
-                  onChange={(event) =>
+                  onChange={(changeEvent) =>
                     setIdentifiers((previous) => ({
                       ...previous,
-                      [key]: event.target.value.replace(
+                      [key]: changeEvent.target.value.replace(
                         /[^A-Za-z0-9_:-]/gu,
                         "",
                       ),
@@ -656,7 +674,9 @@ function Overview({
   drill: (name: ActivityEventName) => void
 }) {
   const { t, locale } = useActivityText(),
-    query = useActivityData<ActivityOverview>("overview", context, {}, true)
+    query = useActivityData<ActivityOverview>("overview", context, {
+      refresh: true,
+    })
 
   if (query.isPending) {
     return <StatusState kind="loading" title={t("loading")} />
@@ -666,7 +686,7 @@ function Overview({
     return <Failure error={query.error} retry={() => void query.refetch()} />
   }
 
-  const data = query.data
+  const { data } = query
   const metrics = [
     {
       key: "visitors" as const,
@@ -804,10 +824,17 @@ function Overview({
 
 function useLiveEvents(
   context: QueryContext,
-  ready: boolean,
-  enabled: boolean,
-  seed: number,
-  onEvents: (events: ActivityEvent[]) => void,
+  {
+    ready,
+    enabled,
+    seed,
+    onEvents,
+  }: {
+    ready: boolean
+    enabled: boolean
+    seed: number
+    onEvents: (events: ActivityEvent[]) => void
+  },
 ) {
   const [state, setState] = useState<
     "connecting" | "connected" | "reconnecting" | "streamDenied"
@@ -823,7 +850,7 @@ function useLiveEvents(
 
     const owner = new AbortController()
     let cursor = Math.max(seed, durableCursor.current),
-      retryTimer: ReturnType<typeof setTimeout> | undefined
+      retryTimer: ReturnType<typeof setTimeout> | undefined = undefined
     const connect = async () => {
       try {
         setState("connecting")
@@ -841,14 +868,8 @@ function useLiveEvents(
         let buffer = ""
         setState("connected")
 
-        while (!owner.signal.aborted) {
-          const chunk = await reader.read()
-
-          if (chunk.done) {
-            break
-          }
-
-          buffer += decoder.decode(chunk.value, { stream: true })
+        for await (const chunk of activityChunks(reader, owner.signal)) {
+          buffer += decoder.decode(chunk, { stream: true })
           const parsed = activityFrames(buffer)
           buffer = parsed.remainder
           const events: ActivityEvent[] = []
@@ -897,6 +918,24 @@ function useLiveEvents(
   }, [context.accountId, query, ready, enabled, seed])
 
   return state
+}
+
+function outcomeTone(
+  outcome: ActivityEvent["outcome"],
+): "success" | "danger" | "warning" | "neutral" {
+  if (outcome === "success") {
+    return "success"
+  }
+
+  if (outcome === "failure") {
+    return "danger"
+  }
+
+  if (outcome === "cancelled") {
+    return "warning"
+  }
+
+  return "neutral"
 }
 
 function EventTable({
@@ -951,17 +990,7 @@ function EventTable({
               </small>
             </TableCell>
             <TableCell>
-              <Badge
-                tone={
-                  event.outcome === "success"
-                    ? "success"
-                    : event.outcome === "failure"
-                      ? "danger"
-                      : event.outcome === "cancelled"
-                        ? "warning"
-                        : "neutral"
-                }
-              >
+              <Badge tone={outcomeTone(event.outcome)}>
                 {t(event.outcome)}
               </Badge>
             </TableCell>
@@ -1016,8 +1045,10 @@ function ActivityEvents({
   const [incoming, setIncoming] = useState<ActivityEvent[]>([])
   const page = cursors.length - 1
   const query = useActivityData<ActivityPage<ActivityEvent>>(path, context, {
-    ...extra,
-    cursor: cursors[page],
+    extra: {
+      ...extra,
+      cursor: cursors[page],
+    },
   })
   const initialUpdatedAt = useRef(0)
   useEffect(() => {
@@ -1036,40 +1067,72 @@ function ActivityEvents({
       (largest, event) => Math.max(largest, event.sequence),
       0,
     ) ?? 0
-  const stream = useLiveEvents(
-    context,
-    query.isSuccess,
-    live && !paused && page === 0,
+  const stream = useLiveEvents(context, {
+    ready: query.isSuccess,
+    enabled: live && !paused && page === 0,
     seed,
-    add,
-  )
+    onEvents: add,
+  })
   const rows =
     live && page === 0
       ? mergeActivityEvents(query.data?.items ?? [], incoming)
       : (query.data?.items ?? [])
   const status = paused || page > 0 ? "paused" : stream
+  const statusTone = (): "success" | "danger" | "neutral" => {
+    if (status === "connected") {
+      return "success"
+    }
+
+    if (status === "streamDenied") {
+      return "danger"
+    }
+
+    return "neutral"
+  }
+  const lastRow = rows.at(-1)
   const olderCursor =
     live &&
     page === 0 &&
-    rows.length &&
+    lastRow &&
     (rows.length === 200 || query.data?.nextCursor)
-      ? String(rows.at(-1)!.sequence)
+      ? String(lastRow.sequence)
       : query.data?.nextCursor
+
+  const renderEventRows = () => {
+    if (query.isPending) {
+      return <StatusState kind="loading" title={t("loading")} />
+    }
+
+    if (query.isError) {
+      return <Failure error={query.error} retry={() => void query.refetch()} />
+    }
+
+    if (!rows.length) {
+      return (
+        <StatusState
+          kind="empty"
+          title={t("noEvents")}
+          description={t("noEventsDetail")}
+        />
+      )
+    }
+
+    return (
+      <Card className="activity-table-card">
+        <EventTable
+          events={rows}
+          timezone={context.filters.timezone}
+          select={select}
+        />
+      </Card>
+    )
+  }
 
   return (
     <div className="activity-panel">
       {live && (
         <div className="activity-live-toolbar">
-          <Badge
-            live
-            tone={
-              status === "connected"
-                ? "success"
-                : status === "streamDenied"
-                  ? "danger"
-                  : "neutral"
-            }
-          >
+          <Badge live tone={statusTone()}>
             <Radio size={14} />
             {t(status)}
           </Badge>
@@ -1094,25 +1157,7 @@ function ActivityEvents({
           {t("streamDenied")}
         </p>
       )}
-      {query.isPending ? (
-        <StatusState kind="loading" title={t("loading")} />
-      ) : query.isError ? (
-        <Failure error={query.error} retry={() => void query.refetch()} />
-      ) : !rows.length ? (
-        <StatusState
-          kind="empty"
-          title={t("noEvents")}
-          description={t("noEventsDetail")}
-        />
-      ) : (
-        <Card className="activity-table-card">
-          <EventTable
-            events={rows}
-            timezone={context.filters.timezone}
-            select={select}
-          />
-        </Card>
-      )}
+      {renderEventRows()}
       {query.data && (
         <div className="activity-pagination">
           <span>
@@ -1136,8 +1181,12 @@ function ActivityEvents({
               variant="secondary"
               disabled={!olderCursor}
               onClick={() => {
+                if (!olderCursor) {
+                  return
+                }
+
                 setPaused(true)
-                setCursors((previous) => [...previous, olderCursor!])
+                setCursors((previous) => [...previous, olderCursor])
               }}
             >
               {t("next")}
@@ -1259,7 +1308,7 @@ function Customers({
   const [cursors, setCursors] = useState<Array<string | undefined>>([undefined])
   const query = useActivityData<
     ActivityPage<ActivityCustomer> & { searchTruncated?: boolean }
-  >("customers", context, { cursor: cursors.at(-1) })
+  >("customers", context, { extra: { cursor: cursors.at(-1) } })
   const label = (item: ActivityCustomer) =>
     item.displayName ??
     t(item.clientId ? "clientLabel" : "accountLabel", {
@@ -1312,6 +1361,8 @@ function Customers({
   if (query.isError) {
     return <Failure error={query.error} retry={() => void query.refetch()} />
   }
+
+  const { nextCursor } = query.data
 
   if (!query.data.items.length) {
     return (
@@ -1405,10 +1456,14 @@ function Customers({
           </SiteButton>
           <SiteButton
             variant="secondary"
-            disabled={!query.data.nextCursor}
-            onClick={() =>
-              setCursors((previous) => [...previous, query.data!.nextCursor!])
-            }
+            disabled={!nextCursor}
+            onClick={() => {
+              if (!nextCursor) {
+                return
+              }
+
+              setCursors((previous) => [...previous, nextCursor])
+            }}
           >
             {t("next")}
           </SiteButton>
@@ -1423,9 +1478,72 @@ function Funnel({ context }: { context: QueryContext }) {
   const [unit, setUnit] = useState("account"),
     [hours, setHours] = useState("24")
   const query = useActivityData<ActivityFunnel>("funnel", context, {
-    unit,
-    windowHours: hours,
+    extra: {
+      unit,
+      windowHours: hours,
+    },
   })
+
+  const renderFunnel = () => {
+    if (query.isPending) {
+      return <StatusState kind="loading" title={t("loading")} />
+    }
+
+    if (query.isError) {
+      return <Failure error={query.error} retry={() => void query.refetch()} />
+    }
+
+    return (
+      <>
+        <Card className="activity-funnel">
+          <ol>
+            {query.data.stages.map((stage, index) => (
+              <li key={stage.name}>
+                <div className="activity-funnel-step">
+                  <span>{index + 1}</span>
+                  <div>
+                    <h3>
+                      {stage.eventNames
+                        .map((name) => activityEventLabel(name, locale))
+                        .join(" / ")}
+                    </h3>
+                    <small>
+                      {stage.conversionFromPrevious === null
+                        ? t("conversionUnknown")
+                        : `${t("conversion")}: ${new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(stage.conversionFromPrevious)} · ${t("dropoff")}: ${number(stage.dropoffFromPrevious, locale, "—")}`}
+                    </small>
+                  </div>
+                  <strong>{number(stage.uniqueActors, locale, "—")}</strong>
+                </div>
+                <div className="activity-funnel-track">
+                  <span
+                    style={{
+                      inlineSize: `${query.data.stages[0]?.uniqueActors ? (100 * stage.uniqueActors) / query.data.stages[0].uniqueActors : 0}%`,
+                    }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ol>
+          {query.data.stages.every((stage) => stage.uniqueActors === 0) && (
+            <p>{t("funnelNoData")}</p>
+          )}
+        </Card>
+        <p className="activity-muted">{t("funnelNote")}</p>
+        <details className="activity-coverage">
+          <summary>
+            <Info size={16} aria-hidden="true" />
+            {t("details")}
+          </summary>
+          <p>{query.data.definition}</p>
+        </details>
+        <Coverage
+          coverage={query.data.coverage}
+          timezone={context.filters.timezone}
+        />
+      </>
+    )
+  }
 
   return (
     <div className="activity-panel">
@@ -1450,62 +1568,26 @@ function Funnel({ context }: { context: QueryContext }) {
           ))}
         </Select>
       </div>
-      {query.isPending ? (
-        <StatusState kind="loading" title={t("loading")} />
-      ) : query.isError ? (
-        <Failure error={query.error} retry={() => void query.refetch()} />
-      ) : (
-        <>
-          <Card className="activity-funnel">
-            <ol>
-              {query.data.stages.map((stage, index) => (
-                <li key={stage.name}>
-                  <div className="activity-funnel-step">
-                    <span>{index + 1}</span>
-                    <div>
-                      <h3>
-                        {stage.eventNames
-                          .map((name) => activityEventLabel(name, locale))
-                          .join(" / ")}
-                      </h3>
-                      <small>
-                        {stage.conversionFromPrevious === null
-                          ? t("conversionUnknown")
-                          : `${t("conversion")}: ${new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(stage.conversionFromPrevious)} · ${t("dropoff")}: ${number(stage.dropoffFromPrevious, locale, "—")}`}
-                      </small>
-                    </div>
-                    <strong>{number(stage.uniqueActors, locale, "—")}</strong>
-                  </div>
-                  <div className="activity-funnel-track">
-                    <span
-                      style={{
-                        inlineSize: `${query.data.stages[0]?.uniqueActors ? (100 * stage.uniqueActors) / query.data.stages[0].uniqueActors : 0}%`,
-                      }}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {query.data.stages.every((stage) => stage.uniqueActors === 0) && (
-              <p>{t("funnelNoData")}</p>
-            )}
-          </Card>
-          <p className="activity-muted">{t("funnelNote")}</p>
-          <details className="activity-coverage">
-            <summary>
-              <Info size={16} aria-hidden="true" />
-              {t("details")}
-            </summary>
-            <p>{query.data.definition}</p>
-          </details>
-          <Coverage
-            coverage={query.data.coverage}
-            timezone={context.filters.timezone}
-          />
-        </>
-      )}
+      {renderFunnel()}
     </div>
   )
+}
+
+function healthStatusKey(
+  status: ActivityHealth["status"],
+):
+  | Exclude<ActivityHealth["status"], "unavailable" | "disabled">
+  | "unavailableStatus"
+  | "disabledStatus" {
+  if (status === "unavailable") {
+    return "unavailableStatus"
+  }
+
+  if (status === "disabled") {
+    return "disabledStatus"
+  }
+
+  return status
 }
 
 function Health({
@@ -1537,148 +1619,150 @@ function Health({
     value === null
       ? t("unknownCount")
       : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)} ms`
-  const data = query.data
+  const { data } = query
+
+  const renderHealth = () => {
+    if (!platform) {
+      return <p className="activity-message">{t("healthScope")}</p>
+    }
+
+    if (query.isPending) {
+      return <StatusState kind="loading" title={t("loading")} />
+    }
+
+    if (query.isError) {
+      return <Failure error={query.error} retry={() => void query.refetch()} />
+    }
+
+    return (
+      data && (
+        <>
+          <div className="activity-health-heading">
+            <Badge
+              live
+              tone={data.status === "healthy" ? "success" : "warning"}
+            >
+              <Activity size={16} />
+              {t(healthStatusKey(data.status))}
+            </Badge>
+            <span>
+              {t("lastUpdated", {
+                time: activityDate(
+                  data.generatedAt,
+                  context.filters.timezone,
+                  locale,
+                ),
+              })}
+            </span>
+          </div>
+          <div className="activity-health-metrics">
+            {(
+              [
+                ["ingestLag", milliseconds(data.ingestLagMs)],
+                ["queue", number(data.queueDepth, locale, "—")],
+                ["dropped", number(data.droppedEvents, locale, "—")],
+                ["rejected", number(data.rejectedEvents, locale, "—")],
+                ["duplicates", number(data.duplicateEvents, locale, "—")],
+                [
+                  "storage",
+                  data.storageBytes === null
+                    ? t("unknownCount")
+                    : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(data.storageBytes / 1_048_576)} MB`,
+                ],
+              ] as const
+            ).map(([label, value]) => (
+              <Card className="activity-small-metric" key={label}>
+                <span>{t(label)}</span>
+                <strong>{value}</strong>
+              </Card>
+            ))}
+          </div>
+          <div className="activity-overview-bottom">
+            <Card>
+              <h2>{t("latency")}</h2>
+              <div className="activity-latency">
+                {(["p50", "p95", "p99"] as const).map((key) => (
+                  <div key={key}>
+                    <span>{key.toUpperCase()}</span>
+                    <strong>{milliseconds(data.latency[key])}</strong>
+                  </div>
+                ))}
+              </div>
+              <p className="activity-muted">
+                {data.latency.count
+                  ? t("samples", { count: data.latency.count })
+                  : t("noLatency")}
+              </p>
+            </Card>
+            <Card>
+              <h2>{t("alerts")}</h2>
+              {data.alerts.length ? (
+                <ul className="activity-alerts">
+                  {data.alerts.map((alert, index) => (
+                    <li key={`${alert.code}:${index}`}>
+                      <TriangleAlert size={18} />
+                      <div>
+                        <strong>{alert.code.replaceAll("_", " ")}</strong>
+                        {alert.since && (
+                          <small>
+                            {activityDate(
+                              alert.since,
+                              context.filters.timezone,
+                              locale,
+                            )}
+                          </small>
+                        )}
+                      </div>
+                      <Badge
+                        tone={
+                          alert.severity === "critical" ? "danger" : "warning"
+                        }
+                      >
+                        {alert.severity}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="activity-muted">
+                  <CircleCheck size={16} /> {t("noAlerts")}
+                </p>
+              )}
+            </Card>
+          </div>
+          {data.errors.length > 0 && (
+            <Card className="activity-table-card">
+              <Table caption={t("errors")}>
+                <TableHead>
+                  <TableRow>
+                    <TableHeader>{t("reason")}</TableHeader>
+                    <TableHeader>{t("count")}</TableHeader>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {data.errors.map((error) => (
+                    <TableRow key={error.code}>
+                      <TableCell>{error.code.replaceAll("_", " ")}</TableCell>
+                      <TableCell>{number(error.count, locale, "—")}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          )}
+          <p className="activity-muted">
+            {t("noUptime")}
+            {data.lastPersistedAt &&
+              ` ${t("lastPersisted", { time: activityDate(data.lastPersistedAt, context.filters.timezone, locale) })}`}
+          </p>
+        </>
+      )
+    )
+  }
 
   return (
     <div className="activity-panel">
-      {!platform ? (
-        <p className="activity-message">{t("healthScope")}</p>
-      ) : query.isPending ? (
-        <StatusState kind="loading" title={t("loading")} />
-      ) : query.isError ? (
-        <Failure error={query.error} retry={() => void query.refetch()} />
-      ) : (
-        data && (
-          <>
-            <div className="activity-health-heading">
-              <Badge
-                live
-                tone={data.status === "healthy" ? "success" : "warning"}
-              >
-                <Activity size={16} />
-                {t(
-                  data.status === "unavailable"
-                    ? "unavailableStatus"
-                    : data.status === "disabled"
-                      ? "disabledStatus"
-                      : data.status,
-                )}
-              </Badge>
-              <span>
-                {t("lastUpdated", {
-                  time: activityDate(
-                    data.generatedAt,
-                    context.filters.timezone,
-                    locale,
-                  ),
-                })}
-              </span>
-            </div>
-            <div className="activity-health-metrics">
-              {(
-                [
-                  ["ingestLag", milliseconds(data.ingestLagMs)],
-                  ["queue", number(data.queueDepth, locale, "—")],
-                  ["dropped", number(data.droppedEvents, locale, "—")],
-                  ["rejected", number(data.rejectedEvents, locale, "—")],
-                  ["duplicates", number(data.duplicateEvents, locale, "—")],
-                  [
-                    "storage",
-                    data.storageBytes === null
-                      ? t("unknownCount")
-                      : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(data.storageBytes / 1_048_576)} MB`,
-                  ],
-                ] as const
-              ).map(([label, value]) => (
-                <Card className="activity-small-metric" key={label}>
-                  <span>{t(label)}</span>
-                  <strong>{value}</strong>
-                </Card>
-              ))}
-            </div>
-            <div className="activity-overview-bottom">
-              <Card>
-                <h2>{t("latency")}</h2>
-                <div className="activity-latency">
-                  {(["p50", "p95", "p99"] as const).map((key) => (
-                    <div key={key}>
-                      <span>{key.toUpperCase()}</span>
-                      <strong>{milliseconds(data.latency[key])}</strong>
-                    </div>
-                  ))}
-                </div>
-                <p className="activity-muted">
-                  {data.latency.count
-                    ? t("samples", { count: data.latency.count })
-                    : t("noLatency")}
-                </p>
-              </Card>
-              <Card>
-                <h2>{t("alerts")}</h2>
-                {data.alerts.length ? (
-                  <ul className="activity-alerts">
-                    {data.alerts.map((alert, index) => (
-                      <li key={`${alert.code}:${index}`}>
-                        <TriangleAlert size={18} />
-                        <div>
-                          <strong>{alert.code.replaceAll("_", " ")}</strong>
-                          {alert.since && (
-                            <small>
-                              {activityDate(
-                                alert.since,
-                                context.filters.timezone,
-                                locale,
-                              )}
-                            </small>
-                          )}
-                        </div>
-                        <Badge
-                          tone={
-                            alert.severity === "critical" ? "danger" : "warning"
-                          }
-                        >
-                          {alert.severity}
-                        </Badge>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="activity-muted">
-                    <CircleCheck size={16} /> {t("noAlerts")}
-                  </p>
-                )}
-              </Card>
-            </div>
-            {data.errors.length > 0 && (
-              <Card className="activity-table-card">
-                <Table caption={t("errors")}>
-                  <TableHead>
-                    <TableRow>
-                      <TableHeader>{t("reason")}</TableHeader>
-                      <TableHeader>{t("count")}</TableHeader>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {data.errors.map((error) => (
-                      <TableRow key={error.code}>
-                        <TableCell>{error.code.replaceAll("_", " ")}</TableCell>
-                        <TableCell>
-                          {number(error.count, locale, "—")}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
-            )}
-            <p className="activity-muted">
-              {t("noUptime")}
-              {data.lastPersistedAt &&
-                ` ${t("lastPersisted", { time: activityDate(data.lastPersistedAt, context.filters.timezone, locale) })}`}
-            </p>
-          </>
-        )
-      )}
+      {renderHealth()}
       <div className="activity-error-filter">
         <h2>{t("errors")}</h2>
         <Select

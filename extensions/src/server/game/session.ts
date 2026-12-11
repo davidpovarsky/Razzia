@@ -181,15 +181,25 @@ export class ExtensionGameSession {
         entry,
       ]),
     )
-    if (this.themeDefinition)
+
+    if (this.themeDefinition) {
       definitions.set(
         themeSelectionKey(this.themeDefinition),
         this.themeDefinition,
       )
+    }
+
     const registry = createShowThemeRegistry([...definitions.values()])
-    this.themeDefinitions = [...definitions.values()].map((entry) =>
-      registry.get(entry.id, entry.version)!,
-    )
+
+    this.themeDefinitions = [...definitions.values()].map((entry) => {
+      const definition = registry.get(entry.id, entry.version)
+
+      if (!definition) {
+        throw new Error("Registered room theme definition must be available")
+      }
+
+      return definition
+    })
     this.roomThemeDefinitions = new Map(
       this.themeDefinitions.map((entry) => [themeSelectionKey(entry), entry]),
     )
@@ -540,24 +550,32 @@ export class ExtensionGameSession {
     const installed = activeTheme
       ? this.roomThemeDefinitions.get(themeSelectionKey(activeTheme))
       : undefined
-    if (installed) extrasPayload.themeDefinitionJson = JSON.stringify(installed)
+
+    if (installed) {
+      extrasPayload.themeDefinitionJson = JSON.stringify(installed)
+    }
 
     const activeComposition = admittedComposition
     const original = isOriginalComposition
-    const compositionJson = activeComposition
-      ? JSON.stringify(
-          forRole === "manager"
-            ? {
-                registry: activeComposition.registry,
-                document: activeComposition.document,
-              }
-            : publicComposition,
-        )
-      : original
-        ? forRole === "manager"
+    let compositionJson: string | null | undefined = null
+
+    if (activeComposition) {
+      const compositionView =
+        forRole === "manager"
+          ? {
+              registry: activeComposition.registry,
+              document: activeComposition.document,
+            }
+          : publicComposition
+
+      compositionJson = JSON.stringify(compositionView)
+    } else if (original) {
+      compositionJson =
+        forRole === "manager"
           ? this.compositionDefinitionJson
           : this.publicCompositionDefinitionJson
-        : null
+    }
+
     if (compositionJson) {
       extrasPayload.applicationCompositionJson = compositionJson
       extrasPayload.applicationCompositionTitle =
