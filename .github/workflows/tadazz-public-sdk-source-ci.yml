@@ -1,0 +1,96 @@
+name: Tadazz exact ae80 public SDK source qualification
+
+on:
+  push:
+    branches:
+      - recovery/tadazz-public-sdk-source-ci-20261211-45bfb9f5
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tadazz-public-sdk-ae80-source
+  cancel-in-progress: false
+
+jobs:
+  sdk_original_28:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SDK_RECEIVER_ROOT: /opt/tadazz-sdk-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout reviewed qualification controls only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/seal-artifact/
+            /scripts/qa/seal_artifact.py
+            /scripts/qa/public-sdk-source-ci/
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Require explicitly enabled reviewed controller
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          tree=ast.parse(Path("scripts/qa/public-sdk-source-ci/sdk_source_qualification.py").read_text())
+          enabled=[node.value.value for node in tree.body if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=="LAUNCH_ENABLED" for target in node.targets)]
+          assert enabled==[True], "Proposal remains held; root must review and enable an explicit successor"
+          PY
+
+      - name: Fetch exact public source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ae80be17efa8699e7f15a7b13a3d4433c91afb02
+          path: source-git
+          persist-credentials: false
+          sparse-checkout: |
+            /package.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Prepare one frozen-lock receiver before admission
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          sudo -n install -d -m 0700 -o "$(id -u)" -g "$(id -g)" "$SDK_RECEIVER_ROOT"
+          timeout --signal=TERM --kill-after=10s 650s python3 scripts/qa/public-sdk-source-ci/prepare_receiver.py \
+            --git-root "$GITHUB_WORKSPACE/source-git" \
+            --root "$SDK_RECEIVER_ROOT" \
+            --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT"
+
+      - name: Run only the original 28 source-bound cases in the finite private unit
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          sudo -n python3 scripts/qa/public-sdk-source-ci/launch_sdk_qualification.py \
+            --receiver "$SDK_RECEIVER_ROOT/receiver.json"
+
+      - name: Export exact owned evidence to the original sealer allowed root
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          sudo -n timeout --signal=TERM --kill-after=5s 60s python3 scripts/qa/public-sdk-source-ci/export_owned_evidence.py \
+            --runner-temp "$RUNNER_TEMP" \
+            --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT" \
+            --uid "$(id -u)" \
+            --gid "$(id -g)" \
+            --repository "$GITHUB_REPOSITORY" \
+            --controller-commit "$GITHUB_SHA" \
+            --job-key "$GITHUB_JOB"
+
+      - name: Seal actual preparation and test evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: tadazz-public-sdk-ae80-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-public-sdk-ae80-${{ github.run_id }}-${{ github.run_attempt }}-sealed-input
+          if-no-files-found: warn
+          retention-days: 14
