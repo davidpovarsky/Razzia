@@ -7,6 +7,11 @@
  *   eyebrow         26px / .38em / 900 / #d1b1ff
  */
 
+/* Keep winner names clear without changing the canonical motion stylesheet. */
+.tz-win-name {
+  text-shadow: none;
+}
+
 /* Host container: plays the role of the reference #viewport. */
 .tz-viewport {
   position: absolute;
