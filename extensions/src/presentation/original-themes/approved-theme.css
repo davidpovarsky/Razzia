@@ -2142,6 +2142,42 @@
 .tzv4-stage[data-original-version="1.1.0"] .tz-custom-screen .tz-card {
   border-color: var(--ap-metal);
 }
+/* The original Crown podium has a painted crest around stage y=860.
+   Reserve separate live-name and score regions rather than painting on it. */
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  [data-royal-winner]
+  :is(.tz-win-name, .tz-win-score, .tz-win-headline) {
+  text-shadow: none;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  [data-royal-winner]
+  .tz-win-name {
+  inset: 670px 240px auto;
+  height: 120px;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  [data-royal-winner]
+  .tz-win-score {
+  inset: 930px 180px auto;
+  height: 110px;
+  font-size: max(56px, calc(14px / var(--scale)));
+  line-height: 1.1;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  :is(.royal-winning-name, .royal-winning-score) {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: 1.1;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"]
+  .royal-winning-name {
+  font-size: max(86px, calc(18px / var(--scale)));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tzv4-stage[data-original-version="1.1.0"] .ap-world *,
   .tzv4-stage[data-original-version="1.1.0"] .ap-full-show * {

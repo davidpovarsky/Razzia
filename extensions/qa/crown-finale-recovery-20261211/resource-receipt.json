@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-check-v04-sealed.mjs",
+    "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+    "/mnt/development/projects/tadazz-design-master-recovery-20261211-a98c060f",
+    "45ce63709d9be0591b1b885317ccf5dc0d62646a",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/fixture.tsx"
+  ],
+  "elapsedSeconds": 29.805,
+  "peakOwnedRssBytes": 212328448,
+  "budgetStop": null,
+  "returncode": 0,
+  "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04.log",
+  "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04"
+}
