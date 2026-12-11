@@ -1,4 +1,5 @@
 import type { TadaShowV1 } from "../show-authoring-schema"
+import { numberQuestCoverArt } from "../show-themes/number-quest-cover-art"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
@@ -747,7 +748,9 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
       const celebrationArtwork = celebrationCover(item.id)
-      if (celebrationArtwork) {
+      if (item.id === numberQuestCoverArt.id) {
+        coverUrl = numberQuestCoverArt.url
+      } else if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
       } else if (item.id === "story") {
         coverUrl = "/tadazz-show/gallery/story-builder-backdrop.png"
@@ -875,7 +878,10 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
     defaults: {
       showTheme: {
         id: metadata.themeId,
-        version: currentOriginalThemeVersion(metadata.themeId),
+        version:
+          metadata.themeId === numberQuestCoverArt.id
+            ? numberQuestCoverArt.version
+            : currentOriginalThemeVersion(metadata.themeId),
         overrides: {},
       },
     },

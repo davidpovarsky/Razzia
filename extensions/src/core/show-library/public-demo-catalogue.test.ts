@@ -445,11 +445,15 @@ describe("published gallery games", () => {
 
 describe("site-wide gallery themes", () => {
   it("makes all nine distinct themes available in every account registry and every game role", () => {
-    const educationThemes = bundledGalleryThemes.filter((theme) =>
-      ["number-quest", "time-travellers", "around-the-world"].includes(
-        theme.id,
-      ),
+    const registry = createShowThemeRegistry()
+    const educationIds = ["number-quest", "time-travellers", "around-the-world"]
+    const educationThemes = registry
+      .listLatest()
+      .filter((theme) => educationIds.includes(theme.id))
+    const legacyEducationThemes = bundledGalleryThemes.filter(
+      (theme) => educationIds.includes(theme.id) && theme.version === "1.0.0",
     )
+    expect(legacyEducationThemes).toHaveLength(3)
     expect(educationThemes).toHaveLength(3)
     expect(
       new Set(educationThemes.map((theme) => theme.posterAssetId)).size,
@@ -457,15 +461,19 @@ describe("site-wide gallery themes", () => {
     expect(
       new Set(educationThemes.map((theme) => theme.tokens.background)).size,
     ).toBe(3)
-    const registry = createShowThemeRegistry()
     for (const definition of bundledGalleryThemes) {
       for (const role of ["manager", "player", "spectator"] as const) {
         const theme = resolveShowTheme({
-          selection: { id: definition.id, version: "1.0.0", overrides: {} },
+          selection: {
+            id: definition.id,
+            version: definition.version,
+            overrides: {},
+          },
           role,
           registry,
         })
         expect(theme.definition.id).toBe(definition.id)
+        expect(theme.definition.version).toBe(definition.version)
         expect(theme.diagnostics).toEqual([])
       }
       for (const locale of [

@@ -1,4 +1,5 @@
 // Native game-frame previews and approved theme artwork.
+import { numberQuestCoverArt } from "../../../core/show-themes/number-quest-cover-art"
 import { celebrationCover } from "../../../core/show-themes/celebration-cover-art"
 const covers = new Set<string>([
   "around-the-world",
@@ -26,6 +27,8 @@ const covers = new Set<string>([
 ])
 
 export function gamePreviewCover(id: string): string | undefined {
+  if (id === numberQuestCoverArt.id) return numberQuestCoverArt.url
+
   const celebrationArtwork = celebrationCover(id)
   if (celebrationArtwork) return celebrationArtwork.url
 

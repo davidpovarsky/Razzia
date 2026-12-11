@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { numberQuestCoverArt } from "./show-themes/number-quest-cover-art"
 import { celebrationCoverArt } from "./show-themes/celebration-cover-art"
 import {
   APPROVED_THEME_IDS,
@@ -9,6 +10,7 @@ const posterPath =
   /^(?:\/media\/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp|gif)|\/tadazz-show\/(?:family-mixup\/poster\.webp|gallery\/[a-z0-9-]+-backdrop\.png|originals\/[a-z0-9-]+\/poster\.png|v4\/show-stage\.webp))$/u
 
 const approvedPosterPaths = new Set([
+  numberQuestCoverArt.url,
   "/tadazz-show/gallery/the-big-12-poster.webp",
   ...celebrationCoverArt.map((cover) => cover.url),
   "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
