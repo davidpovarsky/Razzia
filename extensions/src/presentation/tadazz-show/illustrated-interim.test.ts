@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
+import { usesAuthoredNativeInterim } from "../../core/show-themes/native-interim"
 import type {
   ThemeEditableElement,
   ThemeOverrides,
@@ -85,6 +86,10 @@ describe("Shared authored native interim foreground", () => {
       const original = renderScene(themeId, { withArt: false }).theme
 
       expect(theme.diagnostics).toEqual([])
+      expect(usesAuthoredNativeInterim(theme, "transition")).toBe(true)
+      expect(usesAuthoredNativeInterim(theme, "opening")).toBe(false)
+      expect(usesAuthoredNativeInterim(theme, "interlude")).toBe(false)
+      expect(usesAuthoredNativeInterim(original, "transition")).toBe(false)
       expect(theme.definition).toBe(original.definition)
       expect(theme.slots).toEqual(original.slots)
       expect(theme.audio).toEqual(original.audio)
@@ -191,6 +196,7 @@ describe("Shared authored native interim foreground", () => {
     (themeId) => {
       const { theme, html } = renderScene(themeId, { editableElements: [] })
       expect(theme.editableElements).toEqual([])
+      expect(usesAuthoredNativeInterim(theme, "transition")).toBe(false)
       expect(theme.elements?.["theme:interim-art"]).toBeUndefined()
       expect(html).not.toContain('data-testid="tadazz-illustrated-interim"')
     },
