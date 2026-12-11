@@ -56,7 +56,12 @@ function fixture(catalogueId: PublicPackageCatalogueId = "number-quest") {
     throw new Error("Missing synthetic descriptor")
   }
 
-  const descriptor = JSON.parse(descriptorBytes.toString()) as ShowThemeDefinition
+  const descriptor = JSON.parse(
+    descriptorBytes.toString().replaceAll(
+      `${content.id}.`,
+      `${target.themeId}.`,
+    ),
+  ) as ShowThemeDefinition
   descriptor.id = target.themeId
   descriptor.version = target.version
   const replacement = Buffer.from(JSON.stringify(descriptor))
