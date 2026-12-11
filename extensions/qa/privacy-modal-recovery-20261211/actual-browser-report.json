@@ -1,0 +1,1128 @@
+{
+  "sourceRoot": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f",
+  "sourceSha": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+  "fixtureSha256": "fe56e78ecddf84eef068cb071222c2149277a251a94bd9d229c1cf77fddf68b4",
+  "scope": "Actual public MarketingSite and digest-verified native runtime; real isolated source API; no consent injection",
+  "builds": [
+    {
+      "mode": "after",
+      "source": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "inputs": 3054,
+      "scriptBytes": 7497789,
+      "scriptSha256": "0d54408beee0c11a7e49fb9c0ada95ea9cd5bb2994e55058fe74902babac57c8",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "sealedArtifactDirectory": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-02/capture",
+      "recompiled": false
+    }
+  ],
+  "cases": [
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lifecycleCheck": true,
+      "keyboardChoice": false,
+      "name": "privacy-chromium-en-390",
+      "collector": {
+        "enabled": true,
+        "consentRequired": true,
+        "sessionLifetimeSeconds": 1800,
+        "allowedCampaigns": []
+      },
+      "geometry": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rootIsShadow": true,
+          "modal": true,
+          "inExplicitHost": true,
+          "card": {
+            "x": 12,
+            "y": 509.0625,
+            "width": 366,
+            "height": 258.9375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgb(32, 19, 51)",
+            "direction": "ltr",
+            "padding": "14px 16px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px",
+            "scrollHeight": 257,
+            "clientHeight": 257
+          },
+          "scope": {
+            "x": 12,
+            "y": 509.0625,
+            "width": 366,
+            "height": 258.9375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "ltr",
+            "padding": "0px",
+            "position": "fixed",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "heading": {
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "ltr",
+            "padding": "0px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "buttons": [
+            {
+              "x": 29,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 191,
+              "bottom": 753,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(251, 247, 255)",
+              "backgroundColor": "rgb(43, 27, 59)",
+              "direction": "ltr",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "Essential only",
+              "hitIsButton": true,
+              "disabled": false
+            },
+            {
+              "x": 199,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 361,
+              "bottom": 753,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(23, 16, 41)",
+              "backgroundColor": "rgb(231, 255, 55)",
+              "direction": "ltr",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "Allow optional measurement",
+              "hitIsButton": true,
+              "disabled": false
+            }
+          ],
+          "viewportOverflow": false,
+          "label": "fresh-direct-entry"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rootIsShadow": true,
+          "modal": true,
+          "inExplicitHost": true,
+          "card": {
+            "x": 12,
+            "y": 509.0625,
+            "width": 366,
+            "height": 258.9375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgb(32, 19, 51)",
+            "direction": "ltr",
+            "padding": "14px 16px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px",
+            "scrollHeight": 257,
+            "clientHeight": 257
+          },
+          "scope": {
+            "x": 12,
+            "y": 509.0625,
+            "width": 366,
+            "height": 258.9375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "ltr",
+            "padding": "0px",
+            "position": "fixed",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "heading": {
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "ltr",
+            "padding": "0px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "buttons": [
+            {
+              "x": 29,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 191,
+              "bottom": 753,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(251, 247, 255)",
+              "backgroundColor": "rgb(43, 27, 59)",
+              "direction": "ltr",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "Essential only",
+              "hitIsButton": true,
+              "disabled": false
+            },
+            {
+              "x": 199,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 361,
+              "bottom": 753,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(23, 16, 41)",
+              "backgroundColor": "rgb(231, 255, 55)",
+              "direction": "ltr",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "Allow optional measurement",
+              "hitIsButton": true,
+              "disabled": false
+            }
+          ],
+          "viewportOverflow": false,
+          "label": "reopened"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rootIsShadow": true,
+          "modal": true,
+          "inExplicitHost": true,
+          "card": {
+            "x": 12,
+            "y": 509.0625,
+            "width": 366,
+            "height": 258.9375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgb(32, 19, 51)",
+            "direction": "ltr",
+            "padding": "14px 16px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px",
+            "scrollHeight": 257,
+            "clientHeight": 257
+          },
+          "scope": {
+            "x": 12,
+            "y": 509.0625,
+            "width": 366,
+            "height": 258.9375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "ltr",
+            "padding": "0px",
+            "position": "fixed",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "heading": {
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "ltr",
+            "padding": "0px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "buttons": [
+            {
+              "x": 29,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 191,
+              "bottom": 753,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(251, 247, 255)",
+              "backgroundColor": "rgb(43, 27, 59)",
+              "direction": "ltr",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "Essential only",
+              "hitIsButton": true,
+              "disabled": false
+            },
+            {
+              "x": 199,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 361,
+              "bottom": 753,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(23, 16, 41)",
+              "backgroundColor": "rgb(231, 255, 55)",
+              "direction": "ltr",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "Allow optional measurement",
+              "hitIsButton": true,
+              "disabled": false
+            }
+          ],
+          "viewportOverflow": false,
+          "label": "history-return"
+        }
+      ],
+      "images": [
+        "privacy-chromium-en-390-direct-before-choice.png",
+        "privacy-chromium-en-390-details-open.png",
+        "privacy-chromium-en-390-details-open-expanded.png",
+        "privacy-chromium-en-390-after-escape-no-consent.png",
+        "privacy-chromium-en-390-privacy-link-no-consent.png",
+        "privacy-chromium-en-390-native-after-choice.png"
+      ],
+      "keyboard": [
+        {
+          "label": "Escape from privacy card",
+          "tabs": 2
+        }
+      ],
+      "lifecycle": {
+        "sameCardAcrossSizeChanges": true,
+        "escapeDidNotChoose": true,
+        "sameCardAfterCloseReopen": true,
+        "legalNavigationDidNotChoose": true,
+        "historyPreviewReopened": true
+      },
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual click",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-close",
+        "label": "Close",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "anonymousChoiceDeletes": 1,
+      "status": "TECHNICAL_PASS_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "webkit",
+      "locale": "he",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lifecycleCheck": false,
+      "keyboardChoice": false,
+      "name": "privacy-webkit-he-390",
+      "collector": {
+        "enabled": true,
+        "consentRequired": true,
+        "sessionLifetimeSeconds": 1800,
+        "allowedCampaigns": []
+      },
+      "geometry": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rootIsShadow": true,
+          "modal": true,
+          "inExplicitHost": true,
+          "card": {
+            "x": 12,
+            "y": 528.5625,
+            "width": 366,
+            "height": 239.4375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "Rubik Variable, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgb(32, 19, 51)",
+            "direction": "rtl",
+            "padding": "14px 16px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px",
+            "scrollHeight": 237,
+            "clientHeight": 237
+          },
+          "scope": {
+            "x": 12,
+            "y": 528.5625,
+            "width": 366,
+            "height": 239.4375,
+            "right": 378,
+            "bottom": 768,
+            "fontFamily": "Rubik Variable, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "rtl",
+            "padding": "0px",
+            "position": "fixed",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "heading": {
+            "fontFamily": "Rubik Variable, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "rtl",
+            "padding": "0px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "buttons": [
+            {
+              "x": 199,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 361,
+              "bottom": 753,
+              "fontFamily": "Rubik Variable, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(251, 247, 255)",
+              "backgroundColor": "rgb(43, 27, 59)",
+              "direction": "rtl",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.199999px",
+              "text": "חיוני בלבד",
+              "hitIsButton": true,
+              "disabled": false
+            },
+            {
+              "x": 29,
+              "y": 698.625,
+              "width": 162,
+              "height": 54.375,
+              "right": 191,
+              "bottom": 753,
+              "fontFamily": "Rubik Variable, sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(23, 16, 41)",
+              "backgroundColor": "rgb(231, 255, 55)",
+              "direction": "rtl",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.199999px",
+              "text": "אישור מדידה אופציונלית",
+              "hitIsButton": true,
+              "disabled": false
+            }
+          ],
+          "viewportOverflow": false,
+          "label": "fresh-direct-entry"
+        }
+      ],
+      "images": [
+        "privacy-webkit-he-390-direct-before-choice.png",
+        "privacy-webkit-he-390-details-open.png",
+        "privacy-webkit-he-390-native-after-choice.png"
+      ],
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual click",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-expand",
+        "label": "הקטנה",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "anonymousChoiceDeletes": 1,
+      "status": "TECHNICAL_PASS_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "lifecycleCheck": false,
+      "keyboardChoice": true,
+      "name": "privacy-chromium-he-820",
+      "collector": {
+        "enabled": true,
+        "consentRequired": true,
+        "sessionLifetimeSeconds": 1800,
+        "allowedCampaigns": []
+      },
+      "geometry": [
+        {
+          "viewport": {
+            "width": 820,
+            "height": 1180
+          },
+          "rootIsShadow": true,
+          "modal": true,
+          "inExplicitHost": true,
+          "card": {
+            "x": 384,
+            "y": 953.78125,
+            "width": 420,
+            "height": 210.21875,
+            "right": 804,
+            "bottom": 1164,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgb(32, 19, 51)",
+            "direction": "rtl",
+            "padding": "14px 16px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px",
+            "scrollHeight": 208,
+            "clientHeight": 208
+          },
+          "scope": {
+            "x": 384,
+            "y": 953.78125,
+            "width": 420,
+            "height": 210.21875,
+            "right": 804,
+            "bottom": 1164,
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "rtl",
+            "padding": "0px",
+            "position": "fixed",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "heading": {
+            "fontFamily": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "700",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "direction": "rtl",
+            "padding": "0px",
+            "position": "static",
+            "filter": "none",
+            "lineHeight": "22.5px"
+          },
+          "buttons": [
+            {
+              "x": 598,
+              "y": 1105,
+              "width": 189,
+              "height": 44,
+              "right": 787,
+              "bottom": 1149,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(251, 247, 255)",
+              "backgroundColor": "rgb(43, 27, 59)",
+              "direction": "rtl",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "חיוני בלבד",
+              "hitIsButton": true,
+              "disabled": false
+            },
+            {
+              "x": 401,
+              "y": 1105,
+              "width": 189,
+              "height": 44,
+              "right": 590,
+              "bottom": 1149,
+              "fontFamily": "\"Rubik Variable\", sans-serif",
+              "fontSize": "14px",
+              "fontWeight": "650",
+              "color": "rgb(23, 16, 41)",
+              "backgroundColor": "rgb(231, 255, 55)",
+              "direction": "rtl",
+              "padding": "8px 16px",
+              "position": "static",
+              "filter": "none",
+              "lineHeight": "18.2px",
+              "text": "אישור מדידה אופציונלית",
+              "hitIsButton": true,
+              "disabled": false
+            }
+          ],
+          "viewportOverflow": false,
+          "label": "fresh-direct-entry"
+        }
+      ],
+      "images": [
+        "privacy-chromium-he-820-direct-before-choice.png",
+        "privacy-chromium-he-820-details-open.png",
+        "privacy-chromium-he-820-native-after-choice.png"
+      ],
+      "keyboard": [
+        {
+          "label": "Essential-only choice",
+          "tabs": 2
+        }
+      ],
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual Tab/Enter",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-expand",
+        "label": "הקטנה",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "anonymousChoiceDeletes": 1,
+      "status": "TECHNICAL_PASS_PENDING_VISUAL_REVIEW"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca/renderer.mjs",
+      "status": 200,
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca",
+      "valid": true
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "webkit",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "engine": "webkit",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca/renderer.mjs",
+      "status": 200,
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca/renderer.mjs",
+      "status": 200,
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    }
+  ],
+  "blocked": [],
+  "screenshots": [
+    {
+      "label": "privacy-chromium-en-390-direct-before-choice",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-direct-before-choice.png",
+      "bytes": 167407,
+      "sha256": "934de72b34afe8716af22f77be136b30fd01209c5dccdfa9d18fecad6a170087"
+    },
+    {
+      "label": "privacy-chromium-en-390-details-open",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-details-open.png",
+      "bytes": 164993,
+      "sha256": "41e00eaa4bde41fbe51fbb937a305c410bfd736dd4f4ff18b0329a2b6fbbba19"
+    },
+    {
+      "label": "privacy-chromium-en-390-details-open-expanded",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-details-open-expanded.png",
+      "bytes": 164310,
+      "sha256": "6c0f6614150d1005fbd2616ec88ec7248a09abbba756c81d4c2c3fdcd8413f51"
+    },
+    {
+      "label": "privacy-chromium-en-390-after-escape-no-consent",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-after-escape-no-consent.png",
+      "bytes": 166435,
+      "sha256": "de2d4b9cdfb8fc33aca3207a30416f7ecc51f916e1420c9c29bc5e08b213a7ca"
+    },
+    {
+      "label": "privacy-chromium-en-390-privacy-link-no-consent",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-privacy-link-no-consent.png",
+      "bytes": 74024,
+      "sha256": "c6e6aac4b31ac1889d6ecdb269af2ec513e89841ea50504599b1aea88e6fced5"
+    },
+    {
+      "label": "privacy-chromium-en-390-native-after-choice",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-native-after-choice.png",
+      "bytes": 156369,
+      "sha256": "5d147175d8709515f007088d504f17f698c08413319a7ed0441b117cff01d1d7"
+    },
+    {
+      "label": "privacy-webkit-he-390-direct-before-choice",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-webkit-he-390-direct-before-choice.png",
+      "bytes": 192346,
+      "sha256": "e9db01f7864e640c0068779ebff7d4635cdc34ea4c91203eae03f9ed8e8f3981"
+    },
+    {
+      "label": "privacy-webkit-he-390-details-open",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-webkit-he-390-details-open.png",
+      "bytes": 212092,
+      "sha256": "c63174ac8e1dc3a6ac60cf0fd4ad04b476dc67ace710f10072dad367ea6c424e"
+    },
+    {
+      "label": "privacy-webkit-he-390-native-after-choice",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-webkit-he-390-native-after-choice.png",
+      "bytes": 151379,
+      "sha256": "2dcbd7282a90a0d7bef154d0dc0474a9b4a3f4c6ca9e872711d52804fe5d8caf"
+    },
+    {
+      "label": "privacy-chromium-he-820-direct-before-choice",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-he-820-direct-before-choice.png",
+      "bytes": 462734,
+      "sha256": "7c2ec0370692d1c7ab659bfffd1b2350ecec8759d00c2650d204a586dd51db80"
+    },
+    {
+      "label": "privacy-chromium-he-820-details-open",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-he-820-details-open.png",
+      "bytes": 403720,
+      "sha256": "af1305fc84d8546390742960e9d8a0011ce91458792c5573442a977862c9f73f"
+    },
+    {
+      "label": "privacy-chromium-he-820-native-after-choice",
+      "file": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-he-820-native-after-choice.png",
+      "bytes": 443041,
+      "sha256": "6247f30ca10ca2fc3b895b2f59810468019513eb026471d327891bcbb51b5524"
+    }
+  ],
+  "assetRequests": [
+    {
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "bytes": 137080,
+      "sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8"
+    },
+    {
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/opening.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/opening.webp",
+      "bytes": 160244,
+      "sha256": "294e8c499922c4a32b4849530f097ffda18610cac13bbb1d030da9b042cb2d0c"
+    },
+    {
+      "url": "/tadazz-show/v4/tadazz-brand-logo.png",
+      "sourcePath": "packages/web/public/tadazz-show/v4/tadazz-brand-logo.png",
+      "bytes": 1976726,
+      "sha256": "e50aaf5f62f60a83b5a84ea1d55a8068c2e754df5c917681da553771756ebabd"
+    },
+    {
+      "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+      "sourcePath": "packages/web/public/sounds/tadazz-reveal-bright-20261108.mp3",
+      "bytes": 28255,
+      "sha256": "f264ded0b6135806df49240840de23054d936c0bf0c3c0b26c6efb2d4d234823"
+    },
+    {
+      "url": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "sourcePath": "packages/web/public/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "bytes": 25974,
+      "sha256": "368edc1d95220e8255c853850f02b447a128c06b59e1a8756fb02b6b9f4ab8e4"
+    },
+    {
+      "url": "/sounds/tadazz-confirm-20261108.mp3",
+      "sourcePath": "packages/web/public/sounds/tadazz-confirm-20261108.mp3",
+      "bytes": 8193,
+      "sha256": "2d9152323b9061b99512b8876da2d26dac250ce17c3c7f132c62a6fbcba7da94"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "bytes": 2116310,
+      "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-backdrop.png",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-backdrop.png",
+      "bytes": 385907,
+      "sha256": "cfa592ffabb32de05cbedb28c3c341923b83099da50d756cf696d3c90b474c72"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-determination-20261106.mp3",
+      "bytes": 5231002,
+      "sha256": "6a9821e5320933dd0b4445847911287563ec794cf0162291b882ffbb07fa1ebc"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-1.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-1.webp",
+      "bytes": 30490,
+      "sha256": "e219b0b6624c0cab3347497e575393a25fdd8ff7e4d3d882c57b0c38d2d0b5c4"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-2.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-2.webp",
+      "bytes": 31040,
+      "sha256": "2797dbe90a2f2b9a816545295003d3615955931f04a6df10375796d2803cc389"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-3.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-3.webp",
+      "bytes": 30498,
+      "sha256": "606f13369265b67b1f17da8dbad31b16c6001a1dfac05839d618e8da81de1602"
+    },
+    {
+      "url": "/tadazz-show/music/cutie-patootie.mp3",
+      "sourcePath": "packages/web/public/tadazz-show/music/cutie-patootie.mp3",
+      "bytes": 784914,
+      "sha256": "1c3cafcf431726d25105ed8346271a9e69e35bdb09d40e418c55d46b6272f80c"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-4.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-4.webp",
+      "bytes": 29864,
+      "sha256": "2848030733bf38b8c469ae08dac28a42c971661d5f1cf548ff58e0f25c115cf4"
+    }
+  ],
+  "nativeManifestSha256": "d5dd28f9ab2e54830b12f29f74511bfccf5410494b778434866d37a8d38e8c4c",
+  "nativeFiles": {
+    "renderer.mjs": {
+      "name": "renderer.mjs",
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca"
+    },
+    "renderer.css": {
+      "name": "renderer.css",
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938"
+    }
+  },
+  "nativeArtifactSha256": "a4cb117a6fc9d8f9b9d7057859cd07b5924258a47a4618fdc5d0b1eda8c52bbc",
+  "nativeSourceInputsVerified": 4210,
+  "proxyTransport": "node:http request preserves actual browser Host and Origin; same-origin guard unchanged",
+  "frontendProductInputsVerified": true,
+  "status": "TECHNICAL_PASS_PENDING_VISUAL_REVIEW"
+}
