@@ -1624,6 +1624,14 @@
     0 10px #102778,
     0 17px 18px #412d752b;
 }
+/* Dark Family scoreboards keep the approved cream heading without a blue glow. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-dark.fm-feature-board
+  .fm-board-heading
+  h2 {
+  color: var(--fm-blue);
+  text-shadow: none;
+}
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board {
   top: 325px;
   left: 120px;
