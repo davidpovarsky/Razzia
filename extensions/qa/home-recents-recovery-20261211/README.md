@@ -5,7 +5,7 @@ SiteLink, native query client, native router, platform styles and i18n. It does
 not recreate the cards, header, hero, responsive layout or text styling.
 
 The fixture is prepared for the existing coordinated source-renderer harness.
-It has not been built or run in a browser as part of this source recovery.
+Native browser runs and personally opened before/after screenshots are now recorded in [the evidence review](evidence/README.md). The exact candidate and source hashes are in [the manifest](evidence/MANIFEST.json).
 
 ## Binding the source
 
