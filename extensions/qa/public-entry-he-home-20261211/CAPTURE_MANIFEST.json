@@ -1,0 +1,137 @@
+{
+  "utc": "2026-12-11T09:10:34.612000+00:00",
+  "captureIntervalUtc": "2026-12-11 08:59–09:02",
+  "publicSourceRevision": "not_bound",
+  "browser": "existing cloud Chromium",
+  "declaredViewport": {
+    "width": 1363,
+    "height": 936
+  },
+  "images": [
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-login-20261211.jpg",
+      "filename": "tadazz-public-login-20261211.jpg",
+      "bytes": 40066,
+      "sha256": "14f50261372c5c6e2bd75865480c6bd947c5b33636c45097a51866194aee3b49",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "EN login; empty form, no submission"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-password-recovery-20261211.jpg",
+      "filename": "tadazz-public-password-recovery-20261211.jpg",
+      "bytes": 38362,
+      "sha256": "a14297ecec8416e8acbba1bef6f35e4b6d0cb57e03c8b40660bc9dcedeb63644",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "EN password recovery; no reset request"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-signup-20261211.jpg",
+      "filename": "tadazz-public-signup-20261211.jpg",
+      "bytes": 43394,
+      "sha256": "2f511d9a5a36d26177694db276a2da41fa2ffc639ac2bcfc8aed1e8a2b02d72e",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "EN signup; no account created"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-join-en-20261211.jpg",
+      "filename": "tadazz-public-join-en-20261211.jpg",
+      "bytes": 59713,
+      "sha256": "8dac14d43212ee3e7442355282210dd8f882fd9fe6c2cf86a9b7d14091e62c13",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "EN join; empty PIN, no join"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-join-he-20261211.jpg",
+      "filename": "tadazz-public-join-he-20261211.jpg",
+      "bytes": 61198,
+      "sha256": "efe54f34432eea7085b3629e5e214cd2784af9813fdc5502692aa8235eadc852",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "HE join after ordinary language selector"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-login-he-20261211.jpg",
+      "filename": "tadazz-public-login-he-20261211.jpg",
+      "bytes": 33846,
+      "sha256": "025beb111d5732090b2bf7ffd36a8b6d9dec8491c08e40a5331ce19a7db5b8d3",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "HE login original full-page capture has shifted/clipped transition frame; not accepted as settled layout"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-password-recovery-he-20261211.jpg",
+      "filename": "tadazz-public-password-recovery-he-20261211.jpg",
+      "bytes": 35313,
+      "sha256": "0ab25fc262a714cd2d7fea5610d489d383eb964518b1ef0ea4cae2c08808f985",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "HE recovery ordinary viewport; no horizontal document overflow at observation"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-login-he-viewport-20261211.jpg",
+      "filename": "tadazz-public-login-he-viewport-20261211.jpg",
+      "bytes": 36870,
+      "sha256": "21c34ea2294477e37b278268fabcdb9166a62998311bc7d6f67660a56db8d2fe",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "HE login ordinary viewport, centered readable form; header transition not fully present in this frame"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-signup-he-20261211.jpg",
+      "filename": "tadazz-public-signup-he-20261211.jpg",
+      "bytes": 38433,
+      "sha256": "ea7cd69a8fa486d8d61b17022a3c8099b79165bb344a79ff912b8e4ae66cae39",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "observation": "HE signup settled ordinary viewport"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-home-he-20261211.jpg",
+      "filename": "tadazz-public-home-he-20261211.jpg",
+      "bytes": 120670,
+      "sha256": "b9de19e29a110f771b49476c0f7598638be665a729d2968aee5e44b13aa053fe",
+      "dimensions": [
+        1348,
+        926
+      ],
+      "observation": "HE home paused winner; localized heading with English sample name"
+    },
+    {
+      "path": "extensions/qa/public-entry-he-home-20261211/images/tadazz-public-home-he-question-20261211.jpg",
+      "filename": "tadazz-public-home-he-question-20261211.jpg",
+      "bytes": 139420,
+      "sha256": "e01f5491ca71257a850a090fe9b1e1745ba4a2e0df6352aaace5f47575831a0c",
+      "dimensions": [
+        1348,
+        926
+      ],
+      "observation": "HE home paused question; all question/answer copy still English"
+    }
+  ],
+  "actions": "Ordinary navigation, public language selector and demo pause only. No credentials, authentication submission, reset-code request, account creation, PIN submission, purchase or customer changes.",
+  "finding": "Hebrew Home UI contains literal English synthetic demo question, four answers, ordinal ranks and example names. Source872 and last-reported2fa have byte-identical HomepageShowPreview.tsx and CSS; this does not bind the served revision.",
+  "qualification": "Desktop visual/readability observations only. HE login transient frames retained honestly; no settled header acceptance or persistent horizontal-overflow bug claim. No mobile/tablet/physical-device, full animation, validation/error or authenticated-account acceptance.",
+  "productChanges": false
+}
