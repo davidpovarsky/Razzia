@@ -5,17 +5,26 @@ import { galleryCatalogue } from "../web/marketing/Catalogue"
 import { ReadyMadeGames } from "../web/marketing/ReadyMadeGames"
 import { matchesOccasion } from "../web/marketing/game-occasions"
 
+const testLocale = vi.hoisted(() => ({ language: "en" as "en" | "he" }))
+
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ i18n: { language: "en" } }),
+  useTranslation: () => ({
+    i18n: {
+      language: testLocale.language,
+      dir: () => (testLocale.language === "he" ? "rtl" : "ltr"),
+    },
+  }),
 }))
-vi.mock("../locales", () => {
+vi.mock("../locales", async () => {
+  const { getSiteResources } = await import("../../locales/site-resources")
+  const resources = getSiteResources()
   const translate = (
     key: string,
     values: Record<string, string | number> = {},
   ) =>
     Object.entries(values).reduce(
       (text, [name, value]) => text.replaceAll(`{{${name}}}`, String(value)),
-      key,
+      resources[testLocale.language].tadazzSite[key] ?? key,
     )
 
   return {
@@ -61,6 +70,7 @@ const searchValue = (html: string) =>
   /<input\b[^>]*type="search"[^>]*value="([^"]*)"/u.exec(html)?.[1]
 
 beforeEach(() => {
+  testLocale.language = "en"
   storage.clear()
   vi.stubGlobal("sessionStorage", {
     getItem: (key: string) => storage.get(key) ?? null,
@@ -147,4 +157,48 @@ describe("ready-made gallery re-entry", () => {
     ])
     expect(searchValue(html)).toBe("")
   })
+})
+
+// The catalogue name is School Files; Class Files is the approved cover/opening
+// brand for the same classroom game (owner directive Asana 1221245192670259).
+describe("ready-made gallery branded search", () => {
+  it.each([
+    "Class Files",
+    "School Files",
+    "cLaSs FiLeS",
+    "  CLASS\t\nFILES  ",
+    " SCHOOL  FILES ",
+  ])("finds one canonical game and Preview target for %j", (query) => {
+    const html = enterGallery(null, query)
+
+    expect(visibleIds(html)).toEqual(["classroom"])
+    expect(html).toContain(">School Files</button>")
+    expect(html).toContain('data-catalogue-cover="classroom"')
+    expect(html.match(/data-catalogue-preview="classroom"/gu)).toHaveLength(1)
+  })
+
+  it.each(["Class Files", "  cLaSs\tFILES ", "תיקי בית הספר"])(
+    "finds the same game in the Hebrew catalogue for %j",
+    (query) => {
+      testLocale.language = "he"
+      const html = enterGallery(null, query)
+
+      expect(visibleIds(html)).toEqual(["classroom"])
+      expect(html).toContain('dir="rtl"')
+      expect(html).toContain(">תיקי בית הספר</button>")
+      expect(html.match(/data-catalogue-preview="classroom"/gu)).toHaveLength(1)
+    },
+  )
+
+  it.each(["en", "he"] as const)(
+    "%s keeps the brand alias inside the selected occasion",
+    (language) => {
+      testLocale.language = language
+
+      expect(visibleIds(enterGallery("school", "Class Files"))).toEqual([
+        "classroom",
+      ])
+      expect(visibleIds(enterGallery("birthday", "Class Files"))).toEqual([])
+    },
+  )
 })

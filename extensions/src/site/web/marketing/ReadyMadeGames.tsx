@@ -79,6 +79,7 @@ export function ReadyMadeGames({
             t(game.desc),
             t(game.category),
             t(game.themeName),
+            ...(game.id === "classroom" ? ["Class Files"] : []),
             ...game.audience.map((a) => t(a)),
           ].join(" "),
           `${filters.query} ${search}`.trim(),
