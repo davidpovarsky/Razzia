@@ -1,0 +1,317 @@
+// Actual public MarketingSite/GamePreviewSurface/native digest-loader fixture.
+// Adapted from existing catalogue native-check; no product renderer substitutions.
+import assert from "node:assert/strict"
+import {createHash} from "node:crypto"
+import {readFile,writeFile,mkdir,readdir} from "node:fs/promises"
+import {createServer} from "node:http"
+import {execFileSync} from "node:child_process"
+import {createRequire} from "node:module"
+import path from "node:path"
+const [sourceRoot, sourceSha, outDir, fixturePath] = process.argv.slice(2)
+assert(sourceRoot && /^[a-f0-9]{40}$/.test(sourceSha) && outDir && fixturePath)
+const require=createRequire(path.join(sourceRoot,"extensions/package.json"))
+const {build}=require("esbuild")
+const {chromium,webkit}=require("@playwright/test")
+const {compile:compileTailwind}=require("/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tailwindcss+node@4.3.3/node_modules/@tailwindcss/node/dist/index.js")
+const {Scanner}=require("/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tailwindcss+oxide@4.3.3/node_modules/@tailwindcss/oxide")
+const sha=b=>createHash("sha256").update(b).digest("hex")
+const git=(root,args)=>execFileSync("git",["-C",root,...args],{encoding:"utf8",timeout:15000,maxBuffer:4*1024*1024}).trim()
+assert.equal(git(sourceRoot,["rev-parse","HEAD"]),sourceSha)
+const roots={after:sourceRoot},shas={after:sourceSha},bundles={}
+const report={sourceRoot,sourceSha,fixtureSha256:sha(await readFile(fixturePath)),scope:"Actual public MarketingSite and digest-verified native runtime; real isolated source API; no consent injection",builds:[],cases:[],errors:[],requests:[],blocked:[],screenshots:[],assetRequests:[]}
+const save=(name,data)=>writeFile(path.join(outDir,name),JSON.stringify(data,null,2)+"\n")
+await mkdir(outDir,{recursive:false})
+await writeFile(path.join(outDir,"fixture-source.tsx"),await readFile(fixturePath))
+await writeFile(path.join(outDir,"native-check-source.mjs"),await readFile(new URL(import.meta.url)))
+async function compile(mode) {
+  const sourceRoot = roots[mode]
+  const i18nPath = path.join(sourceRoot, "packages/web/src/i18n.ts"),
+    localeRoot = path.join(sourceRoot, "packages/web/src/locales")
+  const modules = {}
+  for (const lang of (await readdir(localeRoot, { withFileTypes: true }))
+    .filter((x) => x.isDirectory())
+    .map((x) => x.name)
+    .sort()) {
+    for (const filename of (
+      await readdir(path.join(localeRoot, lang))
+    ).sort()) {
+      if (filename.endsWith(".json"))
+        modules["./locales/" + lang + "/" + filename] = {
+          default: JSON.parse(
+            await readFile(path.join(localeRoot, lang, filename), "utf8"),
+          ),
+        }
+    }
+  }
+  const rawI18n = await readFile(i18nPath, "utf8"),
+    glob = 'import.meta.glob("./locales/*/*.json", { eager: true })'
+  assert.equal(
+    rawI18n.split(glob).length,
+    2,
+    "Exact native eager-glob expansion",
+  )
+  const cssByPath = new Map(),
+    tailwindCompilers = []
+  for (const relative of [
+    "packages/web/src/index.css",
+    "extensions/src/site/themes/native.css",
+  ]) {
+    const file = path.join(sourceRoot, relative),
+      raw = await readFile(file, "utf8"),
+      dependencies = []
+    const compiler = await compileTailwind(raw, {
+      base: path.dirname(file),
+      from: file,
+      onDependency: (p) => dependencies.push(p),
+    })
+    tailwindCompilers.push({ file, raw, compiler, dependencies })
+  }
+  const scanner = new Scanner({
+    sources: [
+      {
+        base: sourceRoot,
+        pattern: "extensions/src/**/*.{ts,tsx,html}",
+        negated: false,
+      },
+      {
+        base: sourceRoot,
+        pattern: "packages/web/src/**/*.{ts,tsx,html}",
+        negated: false,
+      },
+      ...tailwindCompilers.flatMap((x) => x.compiler.sources),
+    ],
+  })
+  const candidates = scanner.scan(),
+    tailwind = []
+  for (const entry of tailwindCompilers) {
+    const css = entry.compiler.build(candidates)
+    cssByPath.set(entry.file, css)
+    const dependencies = []
+    for (const file of entry.dependencies) {
+      const bytes = await readFile(file)
+      dependencies.push({ path: file, sha256: sha(bytes), bytes: bytes.length })
+    }
+    tailwind.push({
+      path: entry.file,
+      sourceSha256: sha(Buffer.from(entry.raw)),
+      compiledSha256: sha(Buffer.from(css)),
+      compiledBytes: css.length,
+      candidates: candidates.length,
+      scannedFiles: scanner.scannedFiles.length,
+      dependencies,
+    })
+  }
+  await save(mode + "-TAILWIND_INPUTS.json", tailwind)
+  const outfile = path.join(outDir, mode + ".mjs")
+  const result = await build({
+    absWorkingDir: sourceRoot,
+    entryPoints: [fixturePath],
+    outfile,
+    bundle: true,
+    format: "esm",
+    platform: "browser",
+    target: "es2022",
+    jsx: "automatic",
+    minify: false,
+    metafile: true,
+    nodePaths: [
+      path.join(sourceRoot, "extensions/node_modules"),
+      path.join(sourceRoot, "node_modules"),
+      "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/node_modules",
+    ],
+    alias: {
+      "@qa/source": sourceRoot,
+      "@razzia/extensions": path.join(sourceRoot, "extensions/src"),
+      "@razzia/common": path.join(sourceRoot, "packages/common/src"),
+      "@razzia/web": path.join(sourceRoot, "packages/web/src"),
+      "@razzia/socket": path.join(sourceRoot, "packages/socket/src"),
+    },
+    plugins: [
+      {
+        name: "retained-native-css-and-eager-glob-bridge",
+        setup(b) {
+          b.onLoad({ filter: /i18n\.ts$/ }, (a) =>
+            a.path === i18nPath
+              ? {
+                  contents: rawI18n.replace(glob, JSON.stringify(modules)),
+                  loader: "ts",
+                  resolveDir: path.dirname(i18nPath),
+                }
+              : undefined,
+          )
+          b.onResolve({ filter: /\.css\?inline$/ }, (a) => ({
+            path: path.resolve(
+              a.resolveDir,
+              a.path.replace(/^@qa\/source(?=\/)/, sourceRoot).slice(0, -7),
+            ),
+            namespace: "inline-css",
+          }))
+          b.onLoad({ filter: /.*/, namespace: "inline-css" }, async (a) => ({
+            contents: cssByPath.get(a.path) ?? (await readFile(a.path, "utf8")),
+            loader: "text",
+          }))
+          b.onLoad({ filter: /\.css$/ }, (a) =>
+            cssByPath.has(a.path)
+              ? {
+                  contents: cssByPath.get(a.path),
+                  loader: "css",
+                  resolveDir: path.dirname(a.path),
+                }
+              : undefined,
+          )
+        },
+      },
+    ],
+    external: ["/tadazz-show/*", "/fonts/*"],
+    loader: {
+      ".svg": "dataurl",
+      ".png": "dataurl",
+      ".webp": "dataurl",
+      ".woff2": "dataurl",
+      ".woff": "dataurl",
+      ".ttf": "dataurl",
+    },
+    define: { "process.env.NODE_ENV": '"production"' },
+  })
+  const inputs = []
+  for (const name of Object.keys(result.metafile.inputs)) {
+    const resolved = name.startsWith("inline-css:")
+      ? name.slice(11)
+      : path.resolve(sourceRoot, name)
+    const bytes = await readFile(resolved)
+    inputs.push({ path: resolved, bytes: bytes.length, sha256: sha(bytes) })
+  }
+  await save(mode + "-BUILD_INPUTS.json", inputs)
+  await save(mode + "-BUILD_METAFILE.json", result.metafile)
+  bundles[mode] = {
+    script: await readFile(outfile),
+    css: await readFile(path.join(outDir, mode + ".css")),
+  }
+  report.builds.push({
+    mode,
+    source: shas[mode],
+    inputs: inputs.length,
+    scriptBytes: bundles[mode].script.length,
+    scriptSha256: sha(bundles[mode].script),
+    cssBytes: bundles[mode].css.length,
+    cssSha256: sha(bundles[mode].css),
+    i18nSourceSha256: sha(Buffer.from(rawI18n)),
+    localeFiles: Object.keys(modules).length,
+  })
+  console.log(
+    JSON.stringify({ event: "compiled", mode, ...report.builds.at(-1) }),
+  )
+}
+
+const artifactDir=path.join(sourceRoot,"extensions/dist/application-preview")
+const manifestPath=path.join(sourceRoot,"extensions/src/core/show-library/application-preview-build.json")
+const manifest=JSON.parse(await readFile(manifestPath,"utf8"))
+const runtimeFiles={}
+for(const item of manifest.files){
+ const bytes=await readFile(path.join(artifactDir,item.name))
+ assert.equal(bytes.length,item.bytes);assert.equal(sha(bytes),item.sha256)
+ runtimeFiles[item.name]=item
+}
+report.nativeManifestSha256=sha(await readFile(manifestPath))
+report.nativeFiles=runtimeFiles
+report.nativeArtifactSha256=sha(await readFile(path.join(artifactDir,"artifact.json")))
+const artifact=JSON.parse(await readFile(path.join(artifactDir,"artifact.json"),"utf8"))
+for(const item of artifact.source){assert.equal(sha(await readFile(path.join(sourceRoot,item.path))),item.sha256,"Native source changed: "+item.path)}
+report.nativeSourceInputsVerified=artifact.source.length
+let browser,server,activePage
+const origin="http://127.0.0.1:45420",api="http://127.0.0.1:45421"
+const mime={".css":"text/css",".mjs":"text/javascript",".js":"text/javascript",".png":"image/png",".webp":"image/webp",".svg":"image/svg+xml",".woff2":"font/woff2",".woff":"font/woff",".ttf":"font/ttf",".mp3":"audio/mpeg",".ogg":"audio/ogg",".mp4":"video/mp4"}
+const assetCache=new Map()
+async function asset(url){
+ assert(/^\/(?:tadazz-show|tadazz-design-reference|fonts|sounds|favicon)[/.-]/.test(url),"Unknown asset "+url)
+ const rel=decodeURIComponent(url).slice(1);assert(!rel.split("/").includes("..")&&!rel.includes("\0"))
+ if(assetCache.has(rel))return assetCache.get(rel)
+ const sourcePath=rel.startsWith("tadazz-design-reference/")?"extensions/site-assets/"+rel.slice(24):"packages/web/public/"+rel
+ const bytes=execFileSync("git",["-C",sourceRoot,"show",sourceSha+":"+sourcePath],{timeout:10000,maxBuffer:20*1024*1024,stdio:["ignore","pipe","pipe"]})
+ report.assetRequests.push({url,sourcePath,bytes:bytes.length,sha256:sha(bytes)})
+ if(bytes.length<4*1024*1024)assetCache.set(rel,bytes)
+ return bytes
+}
+async function observe(page){return page.evaluate(()=>{
+ const roots=[document];for(let i=0;i<roots.length;i++)for(const el of roots[i].querySelectorAll("*"))if(el.shadowRoot)roots.push(el.shadowRoot)
+ const find=s=>roots.flatMap(r=>[...r.querySelectorAll(s)])
+ const rect=e=>{const b=e.getBoundingClientRect();return{x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}}
+ const take=e=>{const c=getComputedStyle(e);return{tag:e.tagName,classes:String(e.className),text:e.textContent.trim().slice(0,300),rect:rect(e),font:c.fontFamily,fontSize:c.fontSize,lineHeight:c.lineHeight,color:c.color,background:c.backgroundColor,transform:c.transform,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,scrollTop:e.scrollTop,pointerEvents:c.pointerEvents,aspectRatio:c.aspectRatio,flexBasis:c.flexBasis}}
+ return{url:location.href,viewport:{width:innerWidth,height:innerHeight},storageKeys:Object.keys(localStorage),consent:localStorage.getItem("tadazz.activity.preference.v1"),dialogs:find(".game-viewer-dialog").map(e=>({...take(e),open:e.open,modal:e.matches(":modal"),expanded:e.dataset.expanded})),stages:find(".game-viewer-stage").map(take),runtime:find("[data-native-application-preview]").map(e=>({...take(e),ready:e.dataset.previewReady,chapter:e.dataset.previewChapterIndex,phase:e.dataset.previewPhase})),native:find("[data-native-responsive],[data-native-layout]").map(e=>({...take(e),responsive:e.dataset.nativeResponsive,layout:e.dataset.nativeLayout})),timeline:find(".game-preview-timeline output").map(take),question:find(".tzv4-question-title,.q-text,.q-frame,.answer-title,.choice-slot,.tzv4-answers,.tzv4-timer").map(take),answerImages:find(".tzv4-stage .answer-image").map(e=>({src:e.currentSrc,complete:e.complete,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,rect:rect(e)})),photoFrames:find(".tzv4-stage .tz-photo-frame").map(take),answers:find(".tzv4-stage .answers").map(take),voteStatus:find(".tzv4-stage .vote-status").map(take),answerIndices:find(".tzv4-stage .answer-index").map(take),auxiliary:find(".tz-screen").map(e=>({...take(e),visible:e.classList.contains("is-visible")})),privacy:find(".activity-privacy-card").map(take),fonts:document.fonts.status}
+})}
+async function settle(page){await page.evaluate(async()=>{await document.fonts.ready;const roots=[document];for(let i=0;i<roots.length;i++)for(const e of roots[i].querySelectorAll("*"))if(e.shadowRoot)roots.push(e.shadowRoot);await Promise.race([Promise.allSettled(roots.flatMap(r=>[...r.querySelectorAll("img")]).map(e=>e.decode())),new Promise(r=>setTimeout(r,1600))]);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})}
+async function snapshot(page,label){await settle(page);const data=await observe(page);await save(label+".json",data);const file=path.join(outDir,label+".png");await page.screenshot({path:file,timeout:8000});const bytes=await readFile(file);report.screenshots.push({label,file,bytes:bytes.length,sha256:sha(bytes)});return data}
+async function seek(page,index){
+ const slider=page.locator('.game-preview-timeline input[type="range"]').first()
+ const current=Number(await slider.inputValue())
+ if(index===0)await slider.press("Home")
+ else for(let i=0;i<Math.abs(index-current);i++)await slider.press(index>current?"ArrowRight":"ArrowLeft")
+ await page.waitForFunction(n=>{const roots=[document];for(let i=0;i<roots.length;i++)for(const e of roots[i].querySelectorAll("*"))if(e.shadowRoot)roots.push(e.shadowRoot);return roots.some(r=>{const a=r.querySelector('.game-preview-timeline input[type="range"]');return a?.value===String(n)&&a.getAttribute("aria-busy")!=="true"})},index,{timeout:12000})
+ await page.locator('[data-native-application-preview][data-preview-ready="true"]').first().waitFor({state:"visible",timeout:12000})
+ await settle(page)
+}
+async function run(engine,locale){
+ const item={engine,locale,states:[],failures:[]};report.cases.push(item)
+ browser=await ({chromium,webkit}[engine]).launch({headless:true})
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:"reduce",locale:locale==="he"?"he-IL":"en-US"})
+ await context.route("**/*",async route=>{const req=route.request(),url=new URL(req.url());if(url.origin===origin||["data:","blob:"].includes(url.protocol))return route.continue();report.blocked.push({url:req.url(),method:req.method()});return route.abort("blockedbyclient")})
+ const page=await context.newPage();activePage=page
+ page.on("pageerror",e=>report.errors.push({engine,locale,type:"pageerror",message:String(e)}))
+ page.on("response",async response=>{const url=new URL(response.url());if(url.pathname.startsWith("/api/extensions/preview/public-runtime/")){const name=url.pathname.split("/").at(-1),expected=runtimeFiles[name];const bytes=await response.body();report.requests.push({engine,locale,type:"native-runtime",url:response.url(),status:response.status(),bytes:bytes.length,sha256:sha(bytes),valid:!!expected&&bytes.length===expected.bytes&&sha(bytes)===expected.sha256})}})
+ try{
+ await page.goto(origin+"/?view=preview&game=birthday-spotlight&lng="+locale,{waitUntil:"load",timeout:20000})
+ await page.getByTestId("game-preview-play-pause").waitFor({state:"visible",timeout:20000})
+ await page.getByTestId("game-preview-play-pause").click({timeout:8000})
+ await seek(page,17)
+ let data=await snapshot(page,engine+"-"+locale+"-chapter18-portrait-expanded");item.states.push(data)
+ assert(data.timeline.some(e=>/18.*75/.test(e.text)),"Exact chapter18/75 not reached")
+ assert(data.native.some(e=>e.layout==="portrait"),"Native portrait not admitted");assert(data.auxiliary.length>=3&&!data.auxiliary.some(e=>e.visible),"Persistent hidden auxiliary-layer regression control failed");assert.equal(data.answerImages.length,4);assert(data.answerImages.every(e=>e.complete&&e.naturalWidth>0&&e.rect.height>60&&e.rect.width>60),"Real native result photos collapsed or missing")
+ const answers=page.locator(".tzv4-stage .answers").first()
+ const beforeScroll=await answers.evaluate(e=>e.scrollTop)
+ await answers.hover({timeout:8000});await page.mouse.wheel(0,600);await page.waitForTimeout(250)
+ data=await snapshot(page,engine+"-"+locale+"-chapter18-real-wheel");item.states.push(data)
+ assert(data.answers[0].scrollTop>beforeScroll,"Actual wheel cannot reach native answer indices")
+ assert(data.answerIndices.slice(-2).every(e=>e.rect.bottom<=data.answers[0].rect.bottom+2&&e.rect.y>=data.answers[0].rect.y-2),"Lower answer numbers remain clipped after actual scroll")
+ const firstDialog=await page.getByTestId("game-viewer-dialog").evaluate(e=>{e.__qaIdentity="same-viewer";return e.__qaIdentity})
+ await page.getByTestId("game-viewer-expand").click({timeout:8000})
+ data=await snapshot(page,engine+"-"+locale+"-chapter18-portrait-normal");item.states.push(data)
+ assert.equal(await page.getByTestId("game-viewer-dialog").evaluate(e=>e.__qaIdentity),firstDialog)
+ if(engine==="chromium"){
+ await seek(page,16);data=await snapshot(page,engine+"-"+locale+"-chapter17-adjacent-state");item.states.push(data);assert.equal(data.voteStatus.length,1);assert(data.voteStatus[0].rect.bottom<=data.answers[0].rect.y+2,"Closed-vote status overlaps answers");assert(data.voteStatus[0].rect.x>=data.stages[0].rect.x&&data.voteStatus[0].rect.right<=data.stages[0].rect.right,"RTL status escapes native viewport")
+ await page.setViewportSize({width:844,height:390});await settle(page);await page.setViewportSize({width:390,height:844});data=await snapshot(page,engine+"-"+locale+"-closed-after-rotation");item.states.push(data);assert(data.voteStatus[0].rect.x>=data.stages[0].rect.x&&data.voteStatus[0].rect.right<=data.stages[0].rect.right,"Status anchor stale after actual rotation")
+ await seek(page,17);await page.setViewportSize({width:844,height:390});data=await snapshot(page,engine+"-"+locale+"-chapter18-landscape");item.states.push(data)
+ assert(!data.native.some(e=>e.layout==="portrait"),"Landscape kept portrait")
+ await page.setViewportSize({width:1920,height:1080});data=await snapshot(page,engine+"-"+locale+"-chapter18-projector");item.states.push(data);assert(!data.native.some(e=>e.layout==="portrait"),"Projector kept portrait");assert.equal(data.answerImages.length,4);assert(data.answerImages.every(e=>e.complete&&e.naturalWidth>0&&e.rect.height>60),"Projector photos missing")
+ await page.setViewportSize({width:390,height:844});await seek(page,0);data=await snapshot(page,engine+"-"+locale+"-opening-admission-control");item.states.push(data);assert(!data.native.some(e=>e.responsive==="portrait"),"Auxiliary opening retained native question capability")
+ await seek(page,17);await page.getByTestId("game-viewer-close").click({timeout:8000});await settle(page)
+ const count=await page.locator('[data-native-responsive="portrait"]').count();item.responsiveMarkersAfterClose=count;assert.equal(count,0,"Disposed runtime leaked marker")
+ }
+ item.status="TECHNICAL_PASS_PENDING_VISUAL_REVIEW"
+ }catch(e){item.status="FAIL";item.failures.push(String(e));await snapshot(page,engine+"-"+locale+"-failure").catch(()=>{})}
+ finally{await context.close();await browser.close();browser=undefined;activePage=undefined}
+}
+try{
+ await compile("after")
+ const list=git(sourceRoot,["ls-tree","-r",sourceSha]).split("\n");const blobs=new Map(list.map(line=>{const [info,name]=line.split("\t");return[name,info.split(" ")[2]]}))
+ const inputs=JSON.parse(await readFile(path.join(outDir,"after-BUILD_INPUTS.json"),"utf8"))
+ for(const entry of inputs){if(!entry.path.startsWith(sourceRoot+"/"))continue;const relative=entry.path.slice(sourceRoot.length+1);if(relative.includes("node_modules"))continue;if(relative==="extensions/src/core/show-library/application-preview-build.json"){assert.equal(entry.sha256,report.nativeManifestSha256);continue}const bytes=await readFile(entry.path);assert.equal(createHash("sha1").update(Buffer.from("blob "+bytes.length+"\0")).update(bytes).digest("hex"),blobs.get(relative),"Product input differs from source SHA: "+relative)}
+ report.frontendProductInputsVerified=true
+ server=createServer(async(req,res)=>{try{
+ const url=new URL(req.url,origin)
+ if(url.pathname.startsWith("/api/")){
+ assert(req.method==="GET"||(req.method==="DELETE"&&url.pathname==="/api/activity/collect"),"Unexpected local write")
+ const response=await fetch(api+url.pathname+url.search,{method:req.method,headers:{origin}})
+ const bytes=Buffer.from(await response.arrayBuffer());report.requests.push({type:"source-api",path:url.pathname,method:req.method,status:response.status,bytes:bytes.length,sha256:sha(bytes)})
+ res.writeHead(response.status,{"content-type":response.headers.get("content-type")||"application/octet-stream","cache-control":"no-store"});res.end(bytes);return
+ }
+ if(url.pathname==="/app.mjs"){res.writeHead(200,{"content-type":"text/javascript"});res.end(bundles.after.script);return}
+ if(url.pathname==="/app.css"){res.writeHead(200,{"content-type":"text/css"});res.end(bundles.after.css);return}
+ if(url.pathname==="/"){res.writeHead(200,{"content-type":"text/html"});res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body><div id="root"></div><script type="module" src="/app.mjs"></script></body></html>');return}
+ const bytes=await asset(url.pathname);res.writeHead(200,{"content-type":mime[path.extname(url.pathname)]||"application/octet-stream"});res.end(bytes)
+ }catch(e){report.errors.push({type:"server",path:req.url,error:String(e)});res.writeHead(404);res.end("Unavailable")}})
+ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(45420,"127.0.0.1",resolve)})
+ await run("chromium","he")
+ if(report.cases.every(c=>c.status==="TECHNICAL_PASS_PENDING_VISUAL_REVIEW"))await run("webkit","he")
+ report.status=report.cases.length===2&&report.cases.every(c=>c.status==="TECHNICAL_PASS_PENDING_VISUAL_REVIEW")&&report.errors.length===0&&report.requests.filter(r=>r.type==="native-runtime").every(r=>r.valid)?"TECHNICAL_PASS_PENDING_VISUAL_REVIEW":"FAILED_OR_BLOCKED"
+}catch(e){report.status="FAILED_OR_BLOCKED";report.errors.push({type:"fatal",message:String(e)})}
+finally{await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));await save("public-preview-report.json",report);console.log(JSON.stringify({status:report.status,cases:report.cases.map(c=>({engine:c.engine,status:c.status,failures:c.failures})),errors:report.errors,screenshots:report.screenshots}));process.exitCode=report.status==="TECHNICAL_PASS_PENDING_VISUAL_REVIEW"?0:1}
