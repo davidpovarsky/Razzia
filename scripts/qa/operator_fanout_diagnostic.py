@@ -41,7 +41,18 @@ ORIGINAL_CONTRACT = {'packages/e2e/tests/package-runtime-load.spec.ts': 'c871532
 
 def selected_lane():
     for name, digest in ORIGINAL_CONTRACT.items():
-        require(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest,
+        contents = (ROOT / name).read_bytes()
+        if name == "packages/e2e/tests/package-runtime-load.spec.ts":
+            # Admit only the reviewed locator correction and its exact inverse.
+            require(hashlib.sha256(contents).hexdigest() ==
+                    "8944f7fc4ec5fc933170cd150329cff7c35f517b8941fc8907cc0925e6b78cac",
+                    "Exact reviewed meter postimage required")
+            reviewed_selector = b'display.frameLocator("iframe").getByRole("meter")'
+            original_selector = b'display.frameLocator("iframe").locator(".answers strong")'
+            require(contents.count(reviewed_selector) == 1,
+                    "Exactly one reviewed meter selector required")
+            contents = contents.replace(reviewed_selector, original_selector, 1)
+        require(hashlib.sha256(contents).hexdigest() == digest,
                 "Original fanout case or configuration changed")
     original = operator_lane("package-runtime")
     cases = [case for case in original["cases"]
