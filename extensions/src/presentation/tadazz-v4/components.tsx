@@ -70,9 +70,16 @@ export function StageIdentityV4({
   const number = Math.max(1, data.number ?? 1)
   const round = Math.max(1, data.round ?? 1)
   const detail =
-    data.showQuestionNumber === false
-      ? ""
-      : ` · ${tx.questionLabel} ${id2(number)}${data.totalQuestions ? ` / ${data.totalQuestions}` : ""}`
+    data.showQuestionNumber === false ? null : (
+      <>
+        {" · "}
+        {tx.questionLabel}{" "}
+        <bdi dir="ltr">
+          {id2(number)}
+          {data.totalQuestions ? ` / ${data.totalQuestions}` : ""}
+        </bdi>
+      </>
+    )
 
   return (
     <>
