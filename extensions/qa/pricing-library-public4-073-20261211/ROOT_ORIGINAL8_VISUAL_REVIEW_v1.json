@@ -1,0 +1,133 @@
+{
+  "schema": "tadazz-design-root-public4-original8-visual-review-v1",
+  "reviewedAtUtc": "2026-12-11T18:11:29.764569+00:00",
+  "reviewer": "agent-50340b38039e429c87b5609c1f4c1a58 / Root",
+  "conversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "status": "ALL8_OPENED_SCOPED_LAYOUT_OBSERVED_EXISTING_READABILITY_AND_LOCALE_GAPS_REMAIN",
+  "images": [
+    {
+      "file": "pricing-en-phone-full-page.png",
+      "sha256": "986519ea55827061925c71bb1b12399f932b1b759ac43b01f43253acf85cd819",
+      "width": 390,
+      "height": 2158,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "pricing-en-phone-viewport.png",
+      "sha256": "44efbcc8b4a3e238c8c5598f12d6b241bb83872707a18d2a9a8349dc0ed29116",
+      "width": 390,
+      "height": 844,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "pricing-he-phone-full-page.png",
+      "sha256": "a20c2f748cd1a7c19e3e8b5853dd9ba550fb79d794e7a2845873097d4a516a6b",
+      "width": 390,
+      "height": 2082,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "pricing-he-phone-viewport.png",
+      "sha256": "5ec2f9504f3bf90ca098d463fd9d245f8fde49f5f27f4d884af11593eb79e0ba",
+      "width": 390,
+      "height": 844,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "library-en-phone-viewport.png",
+      "sha256": "c9f8b79f468f02e482d19c3c6d195e6136954c756cfdd8d0dc79d8d27167ebc5",
+      "width": 390,
+      "height": 844,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "library-en-phone-full-page.png",
+      "sha256": "bb81c42af60ea8d93d1507db1987307655283f84a1cf7d2aaca7245c280a73de",
+      "width": 390,
+      "height": 7604,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "library-he-phone-viewport.png",
+      "sha256": "d8f2e4b3ac45382d7ba5785eb31c1e3407eefe87dff7e79ac5f2ea6733c69168",
+      "width": 390,
+      "height": 844,
+      "personallyOpenedByRoot": true
+    },
+    {
+      "file": "library-he-phone-full-page.png",
+      "sha256": "38c23db4e4c4bbbe873c657735b008669e2a642f4e127f0c472b673201b11d68",
+      "width": 390,
+      "height": 7514,
+      "personallyOpenedByRoot": true
+    }
+  ],
+  "scope": {
+    "cases": 4,
+    "opened": 8,
+    "expected": 8,
+    "viewport": [
+      390,
+      844
+    ],
+    "devicePixelRatio": 1,
+    "syntheticGuest": true,
+    "readOnlyCatalogSnapshot": true,
+    "physicalDevice": false,
+    "production": false
+  },
+  "rawRun": {
+    "result": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/RESULT.json",
+      "bytes": 6617,
+      "sha256": "d0ed16509d25476f6ef5ff5cfcafb1b02fffe6aa51024e0570942028f1bfabc1"
+    },
+    "reportSha256": "021f15859760b227cbd4d6381256b470de5fd545d186e3d810fd1576ab75e921",
+    "status": "FAIL",
+    "controlledDriverExit": 1,
+    "outerWaitStatus": null,
+    "elapsedSeconds": 36.139,
+    "peakOwnedRssBytes": 881250304,
+    "runtimeErrors": 0,
+    "blockedRequests": 0,
+    "caseFailures": 0,
+    "pngBytes": 4250448,
+    "originalFindingsPreserved": true
+  },
+  "physicalClosure": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+    "bytes": 7701,
+    "sha256": "a1d363b6ed2335f340ba3755e2f6f3b246965689931f0a3d4173e627d4b8aa44"
+  },
+  "independentReviews": [
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-pricing4-independent-review-073-v1/REVIEW.json",
+      "bytes": 12746,
+      "sha256": "b40b047a4cfcae695a4af9c2bd5af6f2279cef166ab1ac9737d124cd049d787b"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/public4-library-073-independent-visual-review-v1/REVIEW.json",
+      "bytes": 13517,
+      "sha256": "4a16c4da6163c01b78d7473e0f8614eb587bdf4b538dc2fe06a4b2d397e265d8"
+    }
+  ],
+  "observations": {
+    "pricing": "All four plans, amounts, account action and booking button fit their own cards in both actual phone locales. No visible text overlap or essential glyph clipping. Validity/licence text remains small/muted before separate9ec readability fix; not accepted as its after-render.",
+    "library": "All13 cards and footer are visible in both full-page images, including Crown/Royal and MidnightCase/MysteryNoir. Recovered original asset hashes are pinned by the independent Library review. No visible card title/body/button collision; viewport-bottom cut is ordinary page continuation.",
+    "hebrew": "HE shell follows RTL and duration ranges appear ascending in exact073. Big12,NQ,Time,World descriptions remain English; Family48 is already visuallyHebrew. Exact073 he.json SHA93d5 has all five2916 Englishkeys absent, so this difference from public-desktop5 does not imply a conflictingexistingJSONtranslation.",
+    "headerFinding": "Raw0x0 signup refers to desktopheaderbutton hidden at mobile breakpoint. Actualheader containslogo/Join/hamburger; mobilemenu isclosed andmanagerLinks0. Exactsource reviewed byGoldy supports collapsed-menu explanation. OriginalFINDING/FAIL untouched; no opened-menu/authacceptance.",
+    "pricingCtaFinding": "Root read actualPricing.tsx and personallyopenedfullpage: onlybookingbutton is authored in full-cta and its text is complete. Independent review ties oversizedemptydecorativeellipse to overflow:hidden source. Decorativecause is supported inference, not a measuredpseudo-elementbox or reason to delete rawflag."
+  },
+  "preservePriorWork": [
+    "No changes to application source,harness,assertions,thresholds,originalimages or reports.",
+    "No substitute genericart or duplicatedCrown/Mystery recovery.",
+    "Pricing9ec,locale2916,Home4d79 remain separate actualsourcewaves requiring their own after acceptance.",
+    "Existing duration832891 isolation must survive composition; never replacewholelocale fromolderbase."
+  ],
+  "limits": [
+    "No overall site/P0 completion or productiondeployment.",
+    "No physicaliPad/WebKit/tablet,touch/zoom,expandedfilters/menu,account,payment,install/save/persistence or animationacceptance.",
+    "Source-bound073rendering differs from prior source-unbound public11-carddesktop; do not conflate them."
+  ]
+}

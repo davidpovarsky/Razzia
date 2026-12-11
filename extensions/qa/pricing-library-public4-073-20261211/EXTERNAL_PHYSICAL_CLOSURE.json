@@ -1,0 +1,331 @@
+{
+  "status": "PHYSICALLY_CLOSED",
+  "accepted": true,
+  "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "resourceReceipt": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/RESOURCE_RECEIPT.json",
+    "bytes": 28885,
+    "sha256": "fcec0414b3544cdf8ba3270c5f380dd54ae7839c10fb9f8ff430203fde6307de"
+  },
+  "actualWaitStatus": null,
+  "actualControlledDriverExit": 1,
+  "actualOuterWaitStatusNotCollected": true,
+  "controllerAndChildren": [
+    {
+      "pid": 1382099,
+      "startTicks": 95157577
+    },
+    {
+      "pid": 1382101,
+      "ppid": 1382099,
+      "group": 1382101,
+      "session": 1382101,
+      "startTicks": 95157649,
+      "state": "S",
+      "rssBytes": 260091904,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1382114,
+      "ppid": 1382101,
+      "group": 1382101,
+      "session": 1382101,
+      "startTicks": 95157670,
+      "state": "R",
+      "rssBytes": 8953856,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384476,
+      "ppid": 1382101,
+      "group": 1384476,
+      "session": 1384476,
+      "startTicks": 95159804,
+      "state": "S",
+      "rssBytes": 93073408,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384492,
+      "ppid": 1382099,
+      "group": 1384476,
+      "session": 1384476,
+      "startTicks": 95159847,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384493,
+      "ppid": 1382099,
+      "group": 1384476,
+      "session": 1384476,
+      "startTicks": 95159848,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384521,
+      "ppid": 1384492,
+      "group": 1384476,
+      "session": 1384476,
+      "startTicks": 95159872,
+      "state": "S",
+      "rssBytes": 67346432,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384524,
+      "ppid": 1384476,
+      "group": 1384476,
+      "session": 1384476,
+      "startTicks": 95159876,
+      "state": "S",
+      "rssBytes": 67706880,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384555,
+      "ppid": 1384493,
+      "group": 1384476,
+      "session": 1384476,
+      "startTicks": 95159893,
+      "state": "S",
+      "rssBytes": 203329536,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384597,
+      "ppid": 1382101,
+      "group": 1384597,
+      "session": 1384597,
+      "startTicks": 95160183,
+      "state": "S",
+      "rssBytes": 99975168,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384599,
+      "ppid": 1382099,
+      "group": 1384597,
+      "session": 1384597,
+      "startTicks": 95160186,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384600,
+      "ppid": 1382099,
+      "group": 1384597,
+      "session": 1384597,
+      "startTicks": 95160186,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384621,
+      "ppid": 1384599,
+      "group": 1384597,
+      "session": 1384597,
+      "startTicks": 95160189,
+      "state": "S",
+      "rssBytes": 73076736,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384623,
+      "ppid": 1384597,
+      "group": 1384597,
+      "session": 1384597,
+      "startTicks": 95160190,
+      "state": "S",
+      "rssBytes": 72003584,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384631,
+      "ppid": 1384600,
+      "group": 1384597,
+      "session": 1384597,
+      "startTicks": 95160191,
+      "state": "S",
+      "rssBytes": 208228352,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384663,
+      "ppid": 1382101,
+      "group": 1384663,
+      "session": 1384663,
+      "startTicks": 95160388,
+      "state": "R",
+      "rssBytes": 115576832,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384665,
+      "ppid": 1382099,
+      "group": 1384663,
+      "session": 1384663,
+      "startTicks": 95160391,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384666,
+      "ppid": 1382099,
+      "group": 1384663,
+      "session": 1384663,
+      "startTicks": 95160391,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384690,
+      "ppid": 1384665,
+      "group": 1384663,
+      "session": 1384663,
+      "startTicks": 95160394,
+      "state": "S",
+      "rssBytes": 118005760,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384692,
+      "ppid": 1384663,
+      "group": 1384663,
+      "session": 1384663,
+      "startTicks": 95160395,
+      "state": "S",
+      "rssBytes": 71729152,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384706,
+      "ppid": 1382099,
+      "group": 1384663,
+      "session": 1384663,
+      "startTicks": 95160398,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384745,
+      "ppid": 1382101,
+      "group": 1384745,
+      "session": 1384745,
+      "startTicks": 95160740,
+      "state": "R",
+      "rssBytes": 113733632,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384747,
+      "ppid": 1382099,
+      "group": 1384745,
+      "session": 1384745,
+      "startTicks": 95160743,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384748,
+      "ppid": 1382099,
+      "group": 1384745,
+      "session": 1384745,
+      "startTicks": 95160743,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384764,
+      "ppid": 1384747,
+      "group": 1384745,
+      "session": 1384745,
+      "startTicks": 95160745,
+      "state": "S",
+      "rssBytes": 103186432,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384766,
+      "ppid": 1384745,
+      "group": 1384745,
+      "session": 1384745,
+      "startTicks": 95160746,
+      "state": "S",
+      "rssBytes": 72241152,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384786,
+      "ppid": 1382099,
+      "group": 1384745,
+      "session": 1384745,
+      "startTicks": 95160748,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "public4-native-capture"
+    },
+    {
+      "pid": 1384836,
+      "ppid": 1382101,
+      "group": 1382101,
+      "session": 1382101,
+      "startTicks": 95161087,
+      "state": "R",
+      "rssBytes": 29892608,
+      "label": "public4-native-capture"
+    }
+  ],
+  "ownedPrivateNamespaces": [
+    "mnt:[4026532321]"
+  ],
+  "forcedSignals": [],
+  "forcedTermination": false,
+  "probes": [
+    {
+      "atUtc": "2026-12-11T18:02:58.500978+00:00",
+      "remainingIdentities": [],
+      "remainingOwnedSessions": [],
+      "remainingOwnedNamespaces": [],
+      "ports": {
+        "45434": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45435": {
+          "connectErrno": 111,
+          "refused": true
+        }
+      },
+      "globalBrowsers": []
+    },
+    {
+      "atUtc": "2026-12-11T18:02:58.826542+00:00",
+      "remainingIdentities": [],
+      "remainingOwnedSessions": [],
+      "remainingOwnedNamespaces": [],
+      "ports": {
+        "45434": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45435": {
+          "connectErrno": 111,
+          "refused": true
+        }
+      },
+      "globalBrowsers": []
+    }
+  ],
+  "scope": "Exact PID/start identities, child sessions, owned private mount namespace disappearance, refused ports and zero browsers; no dedicated cgroup claim."
+}

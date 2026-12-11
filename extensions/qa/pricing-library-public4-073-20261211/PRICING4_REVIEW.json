@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "reviewer": "agent-staff-a98c060f",
+  "reviewerTask": "/root/visual_surface_audit",
+  "createdUtc": "2026-12-11T18:08:16.812860+00:00",
+  "status": "BOUNDED_PRICING4_VISUAL_REVIEW_COMPLETE_RAW_FAIL_PRESERVED",
+  "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "sourceScope": "Actual compiled MarketingSite Pricing route, synthetic guest session, read-only exact public billing catalogue snapshot; before separate Pricing9ec, catalogue2916 and Home4d79 successors.",
+  "openedOriginalImages": 4,
+  "totalAssignedImages": 4,
+  "imageMethod": "Personally opened all four byte-identical original PNGs through sentinel_read_media; no editing, resizing or recomposition.",
+  "images": [
+    {
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-en-phone-full-page.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-en-phone-full-page.png",
+      "viewer": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/pricing-en-phone-full-page.png",
+      "sha256": "986519ea55827061925c71bb1b12399f932b1b759ac43b01f43253acf85cd819",
+      "bytes": 256017,
+      "width": 390,
+      "height": 2158,
+      "viewerNlink": 1,
+      "viewerDev": 2049,
+      "viewerInode": 531425
+    },
+    {
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-en-phone-viewport.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-en-phone-viewport.png",
+      "viewer": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/pricing-en-phone-viewport.png",
+      "sha256": "44efbcc8b4a3e238c8c5598f12d6b241bb83872707a18d2a9a8349dc0ed29116",
+      "bytes": 118817,
+      "width": 390,
+      "height": 844,
+      "viewerNlink": 1,
+      "viewerDev": 2049,
+      "viewerInode": 531426
+    },
+    {
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-he-phone-full-page.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-he-phone-full-page.png",
+      "viewer": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/pricing-he-phone-full-page.png",
+      "sha256": "a20c2f748cd1a7c19e3e8b5853dd9ba550fb79d794e7a2845873097d4a516a6b",
+      "bytes": 240443,
+      "width": 390,
+      "height": 2082,
+      "viewerNlink": 1,
+      "viewerDev": 2049,
+      "viewerInode": 531427
+    },
+    {
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-he-phone-viewport.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-he-phone-viewport.png",
+      "viewer": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/pricing-he-phone-viewport.png",
+      "sha256": "5ec2f9504f3bf90ca098d463fd9d245f8fde49f5f27f4d884af11593eb79e0ba",
+      "bytes": 113593,
+      "width": 390,
+      "height": 844,
+      "viewerNlink": 1,
+      "viewerDev": 2049,
+      "viewerInode": 531428
+    }
+  ],
+  "routes": [
+    "/?view=pricing&lng=en&case=guest",
+    "/?view=pricing&lng=he&case=guest"
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "devicePixelRatio": 1,
+    "browser": "Chromium",
+    "physicalDeviceClaim": false
+  },
+  "perImage": [
+    {
+      "file": "pricing-en-phone-viewport.png",
+      "judgment": "The header logo, Join a game control and hamburger are separated. Pricing heading and first plan cards fit at390px. The24px capacity labels and32px lime amounts are readable and have no visible dirty halo. The third card continues below the viewport as ordinary document content; this is not clipping of its own card."
+    },
+    {
+      "file": "pricing-he-phone-viewport.png",
+      "judgment": "The Hebrew header/heading and right-aligned cards mirror the English layout. Capacity and currency figures remain readable and separated. No visible RTL reversal, overlap or horizontal crop in the shown cards. The mobile menu remains closed."
+    },
+    {
+      "file": "pricing-en-phone-full-page.png",
+      "judgment": "All four plan cards, capacities20/50/100/250 and amounts50/70/100/200 GBP, licence explanation, account action, booking action and footer appear in the original390x2158 document. The booking action text is complete. Secondary validity/licence copy is visibly small and muted in this before-source; the separate Pricing readability wave is not evaluated here."
+    },
+    {
+      "file": "pricing-he-phone-full-page.png",
+      "judgment": "All four Hebrew plan cards, licence explanation, account action, booking action and footer appear in the original390x2082 document. The booking label is complete inside its card. No visibly missing essential CTA text supports the raw full-cta overflow flag. Supporting copy remains small/muted in this before-source."
+    }
+  ],
+  "recordedGeometry": {
+    "pricingCardWidthPx": 356,
+    "pricingCardHeightPx": 211.03125,
+    "capacityFontPx": 24,
+    "amountFontPx": 32,
+    "enDocument": [
+      390,
+      2158
+    ],
+    "heDocument": [
+      390,
+      2082
+    ]
+  },
+  "rawOutcome": {
+    "report": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 5522355,
+      "sha256": "021f15859760b227cbd4d6381256b470de5fd545d186e3d810fd1576ab75e921"
+    },
+    "status": "FAIL",
+    "controller": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/RESOURCE_RECEIPT.json",
+      "bytes": 28885,
+      "sha256": "fcec0414b3544cdf8ba3270c5f380dd54ae7839c10fb9f8ff430203fde6307de"
+    },
+    "controlledDriverExit": 1,
+    "allOriginalFindingsRetained": true,
+    "caseFindings": [
+      {
+        "id": "pricing-en-phone",
+        "findings": [
+          {
+            "kind": "binding-or-layout",
+            "message": "Actual guest header is missing or manager navigation appeared",
+            "detail": {
+              "signup": {
+                "tag": "A",
+                "className": "btn btn-outline",
+                "text": "Sign up free",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "visible": false,
+                "scrollWidth": 0,
+                "clientWidth": 0,
+                "scrollHeight": 0,
+                "clientHeight": 0,
+                "fontSize": "13px",
+                "lineHeight": "14.95px",
+                "color": "rgb(246, 239, 253)",
+                "backgroundColor": "rgba(255, 255, 255, 0.024)",
+                "textShadow": "none",
+                "direction": "ltr",
+                "overflowX": "visible",
+                "overflowY": "visible"
+              },
+              "loginPresent": true,
+              "managerLinks": 0,
+              "menuExpanded": "false"
+            }
+          }
+        ],
+        "failures": [],
+        "console": [],
+        "failedRequests": []
+      },
+      {
+        "id": "pricing-he-phone",
+        "findings": [
+          {
+            "kind": "binding-or-layout",
+            "message": "Actual guest header is missing or manager navigation appeared",
+            "detail": {
+              "signup": {
+                "tag": "A",
+                "className": "btn btn-outline",
+                "text": "הרשמה בחינם",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "visible": false,
+                "scrollWidth": 0,
+                "clientWidth": 0,
+                "scrollHeight": 0,
+                "clientHeight": 0,
+                "fontSize": "13px",
+                "lineHeight": "14.95px",
+                "color": "rgb(246, 239, 253)",
+                "backgroundColor": "rgba(255, 255, 255, 0.024)",
+                "textShadow": "none",
+                "direction": "rtl",
+                "overflowX": "visible",
+                "overflowY": "visible"
+              },
+              "loginPresent": true,
+              "managerLinks": 0,
+              "menuExpanded": "false"
+            }
+          },
+          {
+            "kind": "potential-hidden-horizontal-content",
+            "element": {
+              "tag": "DIV",
+              "className": "full-cta",
+              "text": "בירור לגבי הזמנה",
+              "box": {
+                "x": 17,
+                "y": 1344.9229736328125,
+                "top": 1344.9229736328125,
+                "right": 373,
+                "bottom": 1473.9229736328125,
+                "left": 17,
+                "width": 356,
+                "height": 129
+              },
+              "visible": true,
+              "scrollWidth": 698,
+              "clientWidth": 354,
+              "scrollHeight": 506,
+              "clientHeight": 127,
+              "fontSize": "15px",
+              "lineHeight": "22.5px",
+              "color": "rgb(251, 247, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "direction": "rtl",
+              "overflowX": "hidden",
+              "overflowY": "hidden"
+            },
+            "limit": "DOM geometry only; raster inspection remains required"
+          }
+        ],
+        "failures": [],
+        "console": [],
+        "failedRequests": []
+      }
+    ],
+    "runtimeErrors": [],
+    "blockedRequests": [],
+    "terminalImageBudgetFailure": null
+  },
+  "flagInterpretation": [
+    {
+      "flag": "Actual guest header is missing or manager navigation appeared",
+      "visualFact": "The screenshots show an intentional compact header with logo, Join and closed hamburger; they do not show manager navigation. Signup text exists in recorded DOM but its desktop header button has zero bounds.",
+      "limit": "Source/header oracle qualification belongs to the independent Library reviewer. Opening and keyboarding through the mobile menu were not performed. Raw FAIL remains unchanged."
+    },
+    {
+      "flag": "potential-hidden-horizontal-content: .full-cta",
+      "visualFact": "The complete Hebrew booking button/text is visible. Pricing.tsx renders only this button in the CTA; no expected title or paragraph is missing.",
+      "sourceEvidence": [
+        {
+          "path": "extensions/src/site/web/marketing/Pricing.tsx",
+          "sha256": "43dbcd4c329a0ec9967d9d56cd9660918d9f4a5e798de2e4d679881dafbcb36d",
+          "scope": "lines186-190: full-cta contains only the translated SiteButton"
+        },
+        {
+          "path": "extensions/site-assets/marketing.css",
+          "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309",
+          "scope": "full-cta overflow:hidden; decorative :before has empty content, pointer-events:none,570x410px rotated border ellipse; phone CTA padding30px"
+        }
+      ],
+      "interpretation": "The source and actual PNG support decorative overflow as the cause of this geometry finding; the pseudo-element box itself was not measured. This is a bounded interpretation, not a new runtime test or deletion of the flag."
+    }
+  ],
+  "limits": [
+    "No complete application PASS: original rawFAIL and all findings are preserved.",
+    "No new product fix is justified by clipping/overlap in these four Pricing images alone.",
+    "No tablet, WebKit, payment, account, authentication, purchase, full navigation or live production acceptance.",
+    "No after acceptance for Pricing9ec, catalogue2916 or Home4d79.",
+    "Public catalogue snapshot source revision is unbound; renderer/product source is exact073."
+  ],
+  "physicalClosure": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+    "bytes": 7701,
+    "sha256": "a1d363b6ed2335f340ba3755e2f6f3b246965689931f0a3d4173e627d4b8aa44"
+  },
+  "sourceOrOracleEdited": false,
+  "rerunExecuted": false
+}

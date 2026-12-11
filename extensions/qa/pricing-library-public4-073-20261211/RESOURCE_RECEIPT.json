@@ -1,0 +1,897 @@
+{
+  "startedUtc": "2026-12-11T18:01:29.113956+00:00",
+  "status": "FAIL",
+  "bindingPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/CAPTURE_BINDING_ADMITTED_01.json",
+  "bindingSha256": "7bd838340ddfbefa3f97d363c9301c369da76554e19c329fe907562d4fe9c024",
+  "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "caseIds": [
+    "pricing-en-phone",
+    "pricing-he-phone",
+    "library-en-phone",
+    "library-he-phone"
+  ],
+  "caps": {
+    "wallSeconds": 150,
+    "activeSeconds": 140,
+    "aggregateOwnedRssBytes": 1073741824,
+    "minAvailableRamBytes": 3221225472,
+    "minDiskFreeBytes": 536870912,
+    "maxOutputBytes": 83886080,
+    "workers": 1,
+    "retries": 0,
+    "minRemainingDiskFreeBytes": 134217728,
+    "maxOwnedTemporaryBytes": 134217728,
+    "caseSeconds": 30
+  },
+  "childSubreaper": true,
+  "measurement": "Summed owned /proc RSS including this outer controller; no PSS or cgroup claim",
+  "admission": {
+    "atUtc": "2026-12-11T18:01:29.161297+00:00",
+    "memAvailableBytes": 5118353408,
+    "diskFreeBytes": 2305187840,
+    "ports": {
+      "45434": {
+        "connectErrno": 111,
+        "refused": true
+      },
+      "45435": {
+        "connectErrno": 111,
+        "refused": true
+      }
+    },
+    "browsers": [],
+    "heavyUnits": []
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/confine-child.py",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/CAPTURE_BINDING_ADMITTED_01.json",
+    "capture",
+    "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01",
+    "--",
+    "/usr/local/bin/node",
+    "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture.mjs",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/CAPTURE_BINDING_ADMITTED_01.json",
+    "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01"
+  ],
+  "exitCode": 1,
+  "failure": "Native capture exit 1",
+  "endedUtc": "2026-12-11T18:02:05.252684+00:00",
+  "elapsedSeconds": 36.139,
+  "peakOwnedRssBytes": 881250304,
+  "peakSample": {
+    "seconds": 34.637,
+    "rssBytes": 881250304,
+    "roles": {
+      "controller": 21127168,
+      "public4-native-capture": 860123136
+    }
+  },
+  "closure": {
+    "controller": {
+      "pid": 1382099,
+      "startTicks": 95157577
+    },
+    "observedIdentities": [
+      {
+        "pid": 1382101,
+        "ppid": 1382099,
+        "group": 1382101,
+        "session": 1382101,
+        "startTicks": 95157649,
+        "state": "S",
+        "rssBytes": 260091904,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1382114,
+        "ppid": 1382101,
+        "group": 1382101,
+        "session": 1382101,
+        "startTicks": 95157670,
+        "state": "R",
+        "rssBytes": 8953856,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384476,
+        "ppid": 1382101,
+        "group": 1384476,
+        "session": 1384476,
+        "startTicks": 95159804,
+        "state": "S",
+        "rssBytes": 93073408,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384492,
+        "ppid": 1382099,
+        "group": 1384476,
+        "session": 1384476,
+        "startTicks": 95159847,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384493,
+        "ppid": 1382099,
+        "group": 1384476,
+        "session": 1384476,
+        "startTicks": 95159848,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384521,
+        "ppid": 1384492,
+        "group": 1384476,
+        "session": 1384476,
+        "startTicks": 95159872,
+        "state": "S",
+        "rssBytes": 67346432,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384524,
+        "ppid": 1384476,
+        "group": 1384476,
+        "session": 1384476,
+        "startTicks": 95159876,
+        "state": "S",
+        "rssBytes": 67706880,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384555,
+        "ppid": 1384493,
+        "group": 1384476,
+        "session": 1384476,
+        "startTicks": 95159893,
+        "state": "S",
+        "rssBytes": 203329536,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384597,
+        "ppid": 1382101,
+        "group": 1384597,
+        "session": 1384597,
+        "startTicks": 95160183,
+        "state": "S",
+        "rssBytes": 99975168,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384599,
+        "ppid": 1382099,
+        "group": 1384597,
+        "session": 1384597,
+        "startTicks": 95160186,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384600,
+        "ppid": 1382099,
+        "group": 1384597,
+        "session": 1384597,
+        "startTicks": 95160186,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384621,
+        "ppid": 1384599,
+        "group": 1384597,
+        "session": 1384597,
+        "startTicks": 95160189,
+        "state": "S",
+        "rssBytes": 73076736,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384623,
+        "ppid": 1384597,
+        "group": 1384597,
+        "session": 1384597,
+        "startTicks": 95160190,
+        "state": "S",
+        "rssBytes": 72003584,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384631,
+        "ppid": 1384600,
+        "group": 1384597,
+        "session": 1384597,
+        "startTicks": 95160191,
+        "state": "S",
+        "rssBytes": 208228352,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384663,
+        "ppid": 1382101,
+        "group": 1384663,
+        "session": 1384663,
+        "startTicks": 95160388,
+        "state": "R",
+        "rssBytes": 115576832,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384665,
+        "ppid": 1382099,
+        "group": 1384663,
+        "session": 1384663,
+        "startTicks": 95160391,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384666,
+        "ppid": 1382099,
+        "group": 1384663,
+        "session": 1384663,
+        "startTicks": 95160391,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384690,
+        "ppid": 1384665,
+        "group": 1384663,
+        "session": 1384663,
+        "startTicks": 95160394,
+        "state": "S",
+        "rssBytes": 118005760,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384692,
+        "ppid": 1384663,
+        "group": 1384663,
+        "session": 1384663,
+        "startTicks": 95160395,
+        "state": "S",
+        "rssBytes": 71729152,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384706,
+        "ppid": 1382099,
+        "group": 1384663,
+        "session": 1384663,
+        "startTicks": 95160398,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384745,
+        "ppid": 1382101,
+        "group": 1384745,
+        "session": 1384745,
+        "startTicks": 95160740,
+        "state": "R",
+        "rssBytes": 113733632,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384747,
+        "ppid": 1382099,
+        "group": 1384745,
+        "session": 1384745,
+        "startTicks": 95160743,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384748,
+        "ppid": 1382099,
+        "group": 1384745,
+        "session": 1384745,
+        "startTicks": 95160743,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384764,
+        "ppid": 1384747,
+        "group": 1384745,
+        "session": 1384745,
+        "startTicks": 95160745,
+        "state": "S",
+        "rssBytes": 103186432,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384766,
+        "ppid": 1384745,
+        "group": 1384745,
+        "session": 1384745,
+        "startTicks": 95160746,
+        "state": "S",
+        "rssBytes": 72241152,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384786,
+        "ppid": 1382099,
+        "group": 1384745,
+        "session": 1384745,
+        "startTicks": 95160748,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "public4-native-capture"
+      },
+      {
+        "pid": 1384836,
+        "ppid": 1382101,
+        "group": 1382101,
+        "session": 1382101,
+        "startTicks": 95161087,
+        "state": "R",
+        "rssBytes": 29892608,
+        "label": "public4-native-capture"
+      }
+    ],
+    "reapedOrphans": [
+      {
+        "pid": 1384492,
+        "startTicks": 95159847,
+        "status": 0
+      },
+      {
+        "pid": 1384493,
+        "startTicks": 95159848,
+        "status": 0
+      },
+      {
+        "pid": 1384599,
+        "startTicks": 95160186,
+        "status": 0
+      },
+      {
+        "pid": 1384600,
+        "startTicks": 95160186,
+        "status": 0
+      },
+      {
+        "pid": 1384665,
+        "startTicks": 95160391,
+        "status": 0
+      },
+      {
+        "pid": 1384666,
+        "startTicks": 95160391,
+        "status": 0
+      },
+      {
+        "pid": 1384706,
+        "startTicks": 95160398,
+        "status": 0
+      },
+      {
+        "pid": 1384747,
+        "startTicks": 95160743,
+        "status": 0
+      },
+      {
+        "pid": 1384748,
+        "startTicks": 95160743,
+        "status": 0
+      },
+      {
+        "pid": 1384786,
+        "startTicks": 95160748,
+        "status": 0
+      }
+    ],
+    "forcedSignals": [],
+    "forcedTermination": false,
+    "cleanupErrors": [],
+    "probes": [
+      {
+        "atUtc": "2026-12-11T18:02:04.616427+00:00",
+        "remainingIdentities": [],
+        "remainingOwnedSessions": [],
+        "ports": {
+          "45434": {
+            "connectErrno": 111,
+            "refused": true
+          },
+          "45435": {
+            "connectErrno": 111,
+            "refused": true
+          }
+        },
+        "globalBrowsers": []
+      },
+      {
+        "atUtc": "2026-12-11T18:02:04.913657+00:00",
+        "remainingIdentities": [],
+        "remainingOwnedSessions": [],
+        "ports": {
+          "45434": {
+            "connectErrno": 111,
+            "refused": true
+          },
+          "45435": {
+            "connectErrno": 111,
+            "refused": true
+          }
+        },
+        "globalBrowsers": []
+      }
+    ],
+    "physicallyClosed": true,
+    "accepted": true,
+    "externalParentProbeRequired": "The still-running outer controller identity is recorded; parent must prove it gone after this process exits."
+  },
+  "storage": {
+    "prepared": true,
+    "resourceContract": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-contract-enum-held-v5/RESOURCE_CONTRACT_HELD.json",
+      "bytes": 8170,
+      "sha256": "2975eed07d3bed40c1a5bf724d81b31a58b662d960f3e6b2d99067e738b5d049"
+    },
+    "temporaryRoot": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01",
+    "temporaryStage": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01/capture",
+    "owner": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01/OWNER.json",
+      "bytes": 475,
+      "sha256": "a277664cd537db5564f1e0c4ea0fcd533591392fbc89ce8819482096b2fb4455",
+      "dev": 26,
+      "inode": 137839,
+      "nlink": 1
+    },
+    "temporaryRootIdentity": [
+      26,
+      137838
+    ],
+    "retainedTemporaryLatestValidation": {
+      "origin": "observe",
+      "startedUtc": "2026-12-11T18:02:05.281156+00:00",
+      "status": "PASS",
+      "endedUtc": "2026-12-11T18:02:05.284688+00:00",
+      "observation": {
+        "roots": [
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 949,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4576,
+              "files": 1,
+              "directories": 8,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          }
+        ],
+        "inventory": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+          "bytes": 19852,
+          "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+        },
+        "usage": {
+          "logicalBytes": 3687,
+          "allocatedBytes": 12288,
+          "chargedBytes": 14568,
+          "files": 3,
+          "directories": 38,
+          "symlinks": 0,
+          "specialEntries": 0
+        }
+      }
+    },
+    "retainedTemporaryLastSuccess": {
+      "origin": "observe",
+      "startedUtc": "2026-12-11T18:02:05.281156+00:00",
+      "status": "PASS",
+      "endedUtc": "2026-12-11T18:02:05.284688+00:00",
+      "observation": {
+        "roots": [
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 949,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4576,
+              "files": 1,
+              "directories": 8,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          }
+        ],
+        "inventory": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+          "bytes": 19852,
+          "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+        },
+        "usage": {
+          "logicalBytes": 3687,
+          "allocatedBytes": 12288,
+          "chargedBytes": 14568,
+          "files": 3,
+          "directories": 38,
+          "symlinks": 0,
+          "specialEntries": 0
+        }
+      }
+    },
+    "retainedTemporaryLastFailure": null,
+    "retainedTemporaryMostRecentProbe": {
+      "startedUtc": "2026-12-11T18:02:05.279649+00:00",
+      "prepared": true,
+      "retainedValidationAttempted": true,
+      "status": "RETAINED_VALIDATION_REACHED",
+      "validation": {
+        "origin": "observe",
+        "startedUtc": "2026-12-11T18:02:05.281156+00:00",
+        "status": "PASS",
+        "endedUtc": "2026-12-11T18:02:05.284688+00:00",
+        "observation": {
+          "roots": [
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 19852,
+                "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+              },
+              "usage": {
+                "logicalBytes": 949,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4576,
+                "files": 1,
+                "directories": 8,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            },
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 19852,
+                "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+              },
+              "usage": {
+                "logicalBytes": 1369,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4996,
+                "files": 1,
+                "directories": 15,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            },
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 19852,
+                "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+              },
+              "usage": {
+                "logicalBytes": 1369,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4996,
+                "files": 1,
+                "directories": 15,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            }
+          ],
+          "inventory": {
+            "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+            "bytes": 19852,
+            "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+          },
+          "usage": {
+            "logicalBytes": 3687,
+            "allocatedBytes": 12288,
+            "chargedBytes": 14568,
+            "files": 3,
+            "directories": 38,
+            "symlinks": 0,
+            "specialEntries": 0
+          }
+        }
+      }
+    },
+    "retainedTemporaryRevalidatedDuringSerialization": false,
+    "aggregateIncludesPreservedFailedTemporary": true,
+    "hydrationAllocation": {
+      "workingTree": {
+        "logicalBytes": 21494592,
+        "allocatedBytes": 26177536,
+        "chargedBytes": 26230236,
+        "files": 2074,
+        "directories": 187,
+        "symlinks": 0,
+        "specialEntries": 0
+      },
+      "mutableGit": {
+        "logicalBytes": 2777881,
+        "allocatedBytes": 2793472,
+        "chargedBytes": 2793852,
+        "files": 5,
+        "directories": 2,
+        "symlinks": 0,
+        "specialEntries": 0
+      },
+      "mutableGitBaseline": {
+        "logicalBytes": 2777881,
+        "allocatedBytes": 2793472,
+        "chargedBytes": 2793852,
+        "files": 5,
+        "directories": 2,
+        "symlinks": 0,
+        "specialEntries": 0
+      },
+      "positiveGitGrowthBytes": 0,
+      "chargedHydrationBytes": 26230236,
+      "ceilingBytes": 34566144,
+      "readOnlyGitExcludedPaths": [
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/COMMIT_EDITMSG",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/HEAD",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/branches",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/description",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/hooks",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/logs",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/objects",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/packed-refs",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78/.git/refs"
+      ],
+      "boundary": "Full working-tree allocation plus positive mutable-Git metadata growth; existing readonly Git store excluded by child mount boundary."
+    },
+    "shared128MiBTempIncludesRetainedBothStages": true,
+    "temporaryCleanupPerformed": false,
+    "sampling": "No-follow lstat; charge max(logical, allocated) per entry plus unique owned same-filesystem open-unlinked files/deleted mappings; normal guard interval 200ms. Sampled watchdog, not a kernel disk quota.",
+    "samples": 139,
+    "peakTemporary": {
+      "logicalBytes": 86558,
+      "allocatedBytes": 163840,
+      "chargedBytes": 168820,
+      "files": 31,
+      "directories": 74,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "peakOutput": {
+      "logicalBytes": 15203288,
+      "allocatedBytes": 15241216,
+      "chargedBytes": 15241656,
+      "files": 20,
+      "directories": 1,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "minimumRemainingFreeBytes": 2289946624,
+    "last": {
+      "atUtc": "2026-12-11T18:02:05.284725+00:00",
+      "temporary": {
+        "logicalBytes": 5062,
+        "allocatedBytes": 16384,
+        "chargedBytes": 19564,
+        "files": 4,
+        "directories": 53,
+        "symlinks": 0,
+        "specialEntries": 0,
+        "unlinkedFiles": 0
+      },
+      "currentTemporary": {
+        "logicalBytes": 1375,
+        "allocatedBytes": 4096,
+        "chargedBytes": 4996,
+        "files": 1,
+        "directories": 15,
+        "symlinks": 0,
+        "specialEntries": 0,
+        "unlinkedFiles": 0
+      },
+      "retainedTemporary": {
+        "roots": [
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 949,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4576,
+              "files": 1,
+              "directories": 8,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 19852,
+              "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          }
+        ],
+        "inventory": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+          "bytes": 19852,
+          "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+        },
+        "usage": {
+          "logicalBytes": 3687,
+          "allocatedBytes": 12288,
+          "chargedBytes": 14568,
+          "files": 3,
+          "directories": 38,
+          "symlinks": 0,
+          "specialEntries": 0
+        }
+      },
+      "output": {
+        "logicalBytes": 15203288,
+        "allocatedBytes": 15241216,
+        "chargedBytes": 15241656,
+        "files": 20,
+        "directories": 1,
+        "symlinks": 0,
+        "specialEntries": 0,
+        "unlinkedFiles": 0
+      },
+      "openUnlinked": {
+        "totals": {
+          "temporary": {
+            "logicalBytes": 0,
+            "allocatedBytes": 0,
+            "chargedBytes": 0,
+            "files": 0
+          },
+          "output": {
+            "logicalBytes": 0,
+            "allocatedBytes": 0,
+            "chargedBytes": 0,
+            "files": 0
+          }
+        },
+        "files": [],
+        "boundary": "Only same-filesystem regular nlink=0 files held by exact owned PID/start identities; deleted mappings included; unknown same-device deleted file charged to temp conservatively."
+      },
+      "remainingFreeBytes": 2289946624
+    },
+    "childWriteBoundary": "Private mount namespace; root mounts recursively read-only, only current output/temp stage and hydration-only declared source writable; /tmp and /var/tmp bind to owned temp.",
+    "environmentKeys": [
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "XDG_CACHE_HOME",
+      "XDG_CONFIG_HOME",
+      "XDG_RUNTIME_DIR"
+    ],
+    "homeEnvironmentChanged": false
+  }
+}

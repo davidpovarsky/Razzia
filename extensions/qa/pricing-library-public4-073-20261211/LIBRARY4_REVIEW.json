@@ -1,0 +1,284 @@
+{
+  "schema": "tadazz-design-public4-library-visual-review-v1",
+  "reviewer": "goldy_requirements / agent-pp-a98c060f",
+  "recordedAt": "2026-12-11T18:08:50.438142+00:00",
+  "status": "SCOPED_LAYOUT_READABLE_WITH_UNTRANSLATED_HE_COPY_RAW_FAIL_PRESERVED",
+  "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "scope": "Two actual MarketingSite guest library cases, EN/HE390×844, four original PNGs. Read-only independent visual inspection; no new browser run.",
+  "captureStartedUtc": "2026-12-11T18:01:29.921Z",
+  "captureEndedUtc": "2026-12-11T18:02:04.291Z",
+  "coverage": {
+    "libraryCasesReviewed": 2,
+    "libraryCasesPlanned": 2,
+    "libraryImagesOpened": 4,
+    "libraryImagesProduced": 4,
+    "allPublic4Cases": 4,
+    "allPublic4Images": 8,
+    "thisReviewerPricingImagesOpened": 0
+  },
+  "images": [
+    {
+      "file": "library-en-phone-viewport.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-en-phone-viewport.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/library-en-phone-viewport.png",
+      "sha256": "c9f8b79f468f02e482d19c3c6d195e6136954c756cfdd8d0dc79d8d27167ebc5",
+      "bytes": 183082,
+      "width": 390,
+      "height": 844,
+      "personallyOpened": true,
+      "editedOrResized": false,
+      "judgment": "English heading/search/All games/filter and first approved Perfect Pair cover/title/body fit. Bottom-of-viewport action crop is ordinary page continuation; full page shows both complete actions."
+    },
+    {
+      "file": "library-en-phone-full-page.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-en-phone-full-page.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/library-en-phone-full-page.png",
+      "sha256": "bb81c42af60ea8d93d1507db1987307655283f84a1cf7d2aaca7245c280a73de",
+      "bytes": 1596416,
+      "width": 390,
+      "height": 7604,
+      "personallyOpened": true,
+      "editedOrResized": false,
+      "judgment": "All13 cards and footer are visible in one column. Crown/Midnight present with native original artwork. Titles, long descriptions and paired actions stay within each card without visible collision or cut glyphs."
+    },
+    {
+      "file": "library-he-phone-viewport.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-he-phone-viewport.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/library-he-phone-viewport.png",
+      "sha256": "d8f2e4b3ac45382d7ba5785eb31c1e3407eefe87dff7e79ac5f2ea6733c69168",
+      "bytes": 178323,
+      "width": 390,
+      "height": 844,
+      "personallyOpened": true,
+      "editedOrResized": false,
+      "judgment": "Hebrew heading/search/filter/header use RTL; full heading glyphs visible. Approved English artwork/title stays authored. Perfect Pair body is Hebrew; 25–35 range reads ascending."
+    },
+    {
+      "file": "library-he-phone-full-page.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-he-phone-full-page.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-public4-073-capture01-a98c060f/library-he-phone-full-page.png",
+      "sha256": "38c23db4e4c4bbbe873c657735b008669e2a642f4e127f0c472b673201b11d68",
+      "bytes": 1563757,
+      "width": 390,
+      "height": 7514,
+      "personallyOpened": true,
+      "editedOrResized": false,
+      "judgment": "All13 cards and footer visible. Four English descriptions remain:Big12,NumberQuest,TimeTravellers,AroundWorld. Family48 body is already Hebrew. Crown/Midnight Hebrew labels/descriptions fit; ranges including12–18 and50–65 remain ascending. No new visible card/action clipping."
+    }
+  ],
+  "rawEvidence": {
+    "reportPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/NATIVE_REPORT.json",
+    "reportSha256": "021f15859760b227cbd4d6381256b470de5fd545d186e3d810fd1576ab75e921",
+    "reportStatus": "FAIL",
+    "globalRuntimeErrors": [],
+    "resultPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/RESULT.json",
+    "resultSha256": "d0ed16509d25476f6ef5ff5cfcafb1b02fffe6aa51024e0570942028f1bfabc1",
+    "physicalClosure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 7701,
+      "sha256": "a1d363b6ed2335f340ba3755e2f6f3b246965689931f0a3d4173e627d4b8aa44"
+    },
+    "controlledExit": 1,
+    "libraryCases": [
+      {
+        "id": "library-en-phone",
+        "status": "FINDING",
+        "url": "http://127.0.0.1:45434/?view=store&lng=en&case=guest",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "cardIds": [
+          "perfect-pair",
+          "birthday-spotlight",
+          "through-the-years",
+          "the-big-12",
+          "family-mixup",
+          "great-guessoff",
+          "story",
+          "classroom",
+          "number-quest",
+          "time-travellers",
+          "around-the-world",
+          "royal-quiz",
+          "mystery-noir"
+        ],
+        "findings": [
+          {
+            "kind": "binding-or-layout",
+            "message": "Actual guest header is missing or manager navigation appeared",
+            "detail": {
+              "signup": {
+                "tag": "A",
+                "className": "btn btn-outline",
+                "text": "Sign up free",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "visible": false,
+                "scrollWidth": 0,
+                "clientWidth": 0,
+                "scrollHeight": 0,
+                "clientHeight": 0,
+                "fontSize": "13px",
+                "lineHeight": "14.95px",
+                "color": "rgb(246, 239, 253)",
+                "backgroundColor": "rgba(255, 255, 255, 0.024)",
+                "textShadow": "none",
+                "direction": "ltr",
+                "overflowX": "visible",
+                "overflowY": "visible"
+              },
+              "loginPresent": true,
+              "managerLinks": 0,
+              "menuExpanded": "false"
+            }
+          }
+        ],
+        "failures": []
+      },
+      {
+        "id": "library-he-phone",
+        "status": "FINDING",
+        "url": "http://127.0.0.1:45434/?view=store&lng=he&case=guest",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "devicePixelRatio": 1
+        },
+        "cardIds": [
+          "perfect-pair",
+          "birthday-spotlight",
+          "through-the-years",
+          "the-big-12",
+          "family-mixup",
+          "great-guessoff",
+          "story",
+          "classroom",
+          "number-quest",
+          "time-travellers",
+          "around-the-world",
+          "royal-quiz",
+          "mystery-noir"
+        ],
+        "findings": [
+          {
+            "kind": "binding-or-layout",
+            "message": "Actual guest header is missing or manager navigation appeared",
+            "detail": {
+              "signup": {
+                "tag": "A",
+                "className": "btn btn-outline",
+                "text": "הרשמה בחינם",
+                "box": {
+                  "x": 0,
+                  "y": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "visible": false,
+                "scrollWidth": 0,
+                "clientWidth": 0,
+                "scrollHeight": 0,
+                "clientHeight": 0,
+                "fontSize": "13px",
+                "lineHeight": "14.95px",
+                "color": "rgb(246, 239, 253)",
+                "backgroundColor": "rgba(255, 255, 255, 0.024)",
+                "textShadow": "none",
+                "direction": "rtl",
+                "overflowX": "visible",
+                "overflowY": "visible"
+              },
+              "loginPresent": true,
+              "managerLinks": 0,
+              "menuExpanded": "false"
+            }
+          }
+        ],
+        "failures": []
+      }
+    ]
+  },
+  "visualFindings": {
+    "cardLayout": "All13 complete card bodies and paired Preview/Use actions are visible in each full-page original. No card overlap, missing image, clipped heading glyph, or visible horizontal overflow found. Viewport-bottom crop is ordinary vertical-page continuation, not card clipping.",
+    "approvedArt": [
+      {
+        "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+        "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+        "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d",
+        "bytes": 260396
+      },
+      {
+        "sourcePath": "packages/web/public/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+        "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+        "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a",
+        "bytes": 266940
+      }
+    ],
+    "artBoundary": "Crown/Mystery source asset hashes match the already-recovered original poster hashes. Other familiar approved covers are visibly present; existing native question thumbnails for Guess/Story/NQ/Time/World are not treated as newly accepted original-package cover replacements.",
+    "rtl": "Hebrew shell/filter/card controls and right-aligned Hebrew paragraphs are coherent. Authored branded English text remains. Visible duration ranges ascend; this is exact073, not the source-unbound public desktop raster.",
+    "untranslatedDescriptions": [
+      "the-big-12",
+      "number-quest",
+      "time-travellers",
+      "around-the-world"
+    ],
+    "familyDescription": "The actual073 image already shows the48-question Family description in Hebrew. This is an image observation; the exact English Family key is still absent from he.json, so no duplicate he.json key/conflict is inferred.",
+    "localeVerification": {
+      "path": "extensions/src/site/locales/he.json",
+      "sha256": "93d5de539f0417b52d3f49f3e6543603eb50ae98efadeb8cb5f02adca0c648f9",
+      "five2916KeysAbsent": [
+        "Childhood memories, favourites and fun for her special day.",
+        "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+        "Maths challenges, mental arithmetic and number puzzles.",
+        "Explore history through fascinating people, discoveries and events.",
+        "Discover countries, cities, landmarks and cultures."
+      ],
+      "rangeEscaped": "\"\\u2066{{range}}\\u2069 \\u05d3\\u05e7\\u05d5\\u05ea\""
+    },
+    "separateSourceWave": "2916 adds five missing locale keys on eaa. Public desktop before shows five English descriptions;073 phone shows four. The difference must not be erased or transferred into a deployment/source claim. No new localization patch requested here."
+  },
+  "headerOracle": {
+    "rawOutcomePreserved": true,
+    "observed": "Both actual header images show Tadazz,Join and hamburger; report records loginPresent=true,managerLinks=0,menuExpanded=false and hidden0×0 desktop signup link.",
+    "sourcePins": [
+      {
+        "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+        "sha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c"
+      },
+      {
+        "path": "extensions/site-assets/marketing.css",
+        "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309"
+      }
+    ],
+    "sourcePredicate": "Atmax-width900px .header-actions>.btn is display:none. MarketingSite renders the mobile signup link only within menu && mobile-nav.",
+    "judgment": "The specific invisible-signup condition is consistent with the designed collapsed mobile menu. It does not establish a missing guest header or manager navigation. The fixed visible-signup expectation mismatches this closed-menu state; original FINDING/FAIL is not rewritten.",
+    "notTested": "No menu opening,keyboard traversal,auth submission or signup-route acceptance was performed by this review."
+  },
+  "limits": [
+    "Actual compiled073 source with synthetic nonsecret guest/publiccatalog fixture; not liveproduction.",
+    "No physicalphone/iPad,touch/zoom,filter-expanded/search interaction,account,purchase,install,persistence or animation acceptance.",
+    "No acceptance of later2916 descriptions,9ec pricing or4d79 Home overflow source.",
+    "Contrast judgment is visual readability in these PNGs, not a measured WCAG certification.",
+    "No overall product/site PASS; all original flags and bytes preserved."
+  ],
+  "mutations": {
+    "product": false,
+    "runtime": false,
+    "rawEvidence": false,
+    "assertions": false
+  }
+}

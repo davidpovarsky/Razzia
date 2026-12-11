@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "status": "BOUNDED_PHONE_VISUAL_REVIEWS_COMPLETE_RAW_FAIL_AND_LOCALIZATION_FINDINGS_PRESERVED",
+  "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "capturedUtc": "2026-12-11T18:01:29.015653+00:00",
+  "author": "agent-staff-a98c060f",
+  "scope": "Four actual MarketingSite guest routes on Chromium390x844: Pricing and Library in EN/HE. Original viewport plus full-page PNG for each; no customer/account/payment mutations.",
+  "independentReviewCoverage": {
+    "pricing": {
+      "reviewer": "agent-staff-a98c060f",
+      "opened": 4,
+      "assigned": 4,
+      "receipt": {
+        "file": "PRICING4_REVIEW.json",
+        "bytes": 12746,
+        "sha256": "b40b047a4cfcae695a4af9c2bd5af6f2279cef166ab1ac9737d124cd049d787b"
+      }
+    },
+    "library": {
+      "reviewer": "/root/goldy_requirements",
+      "opened": 4,
+      "assigned": 4,
+      "receipt": {
+        "file": "LIBRARY4_REVIEW.json",
+        "bytes": 13517,
+        "sha256": "4a16c4da6163c01b78d7473e0f8614eb587bdf4b538dc2fe06a4b2d397e265d8"
+      }
+    },
+    "root": {
+      "reviewer": "/root",
+      "opened": 8,
+      "assigned": 8,
+      "receipt": {
+        "file": "ROOT_ORIGINAL8_VISUAL_REVIEW_v1.json",
+        "bytes": 6334,
+        "sha256": "32c4abbc21d8efe897f0bda4113c6400447856648f6771a8419a8026e5e84174"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "pricing-en-phone",
+      "route": "pricing",
+      "view": "pricing",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=pricing&lng=en&case=guest",
+      "status": "FINDING",
+      "findings": [
+        {
+          "kind": "binding-or-layout",
+          "message": "Actual guest header is missing or manager navigation appeared",
+          "detail": {
+            "signup": {
+              "tag": "A",
+              "className": "btn btn-outline",
+              "text": "Sign up free",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0
+              },
+              "visible": false,
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "fontSize": "13px",
+              "lineHeight": "14.95px",
+              "color": "rgb(246, 239, 253)",
+              "backgroundColor": "rgba(255, 255, 255, 0.024)",
+              "textShadow": "none",
+              "direction": "ltr",
+              "overflowX": "visible",
+              "overflowY": "visible"
+            },
+            "loginPresent": true,
+            "managerLinks": 0,
+            "menuExpanded": "false"
+          }
+        }
+      ],
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "pricing-en-phone-viewport.png",
+          "bytes": 118817,
+          "sha256": "44efbcc8b4a3e238c8c5598f12d6b241bb83872707a18d2a9a8349dc0ed29116",
+          "width": 390,
+          "height": 844,
+          "scope": "Actual 390×844 viewport at the recorded scroll position, original PNG",
+          "fullPage": false,
+          "measuredDocument": {
+            "width": 390,
+            "height": 2158,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        },
+        {
+          "file": "pricing-en-phone-full-page.png",
+          "bytes": 256017,
+          "sha256": "986519ea55827061925c71bb1b12399f932b1b759ac43b01f43253acf85cd819",
+          "width": 390,
+          "height": 2158,
+          "scope": "Actual full document, original PNG",
+          "fullPage": true,
+          "measuredDocument": {
+            "width": 390,
+            "height": 2158,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        }
+      ],
+      "console": [],
+      "failedRequests": []
+    },
+    {
+      "id": "pricing-he-phone",
+      "route": "pricing",
+      "view": "pricing",
+      "locale": "he",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=pricing&lng=he&case=guest",
+      "status": "FINDING",
+      "findings": [
+        {
+          "kind": "binding-or-layout",
+          "message": "Actual guest header is missing or manager navigation appeared",
+          "detail": {
+            "signup": {
+              "tag": "A",
+              "className": "btn btn-outline",
+              "text": "הרשמה בחינם",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0
+              },
+              "visible": false,
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "fontSize": "13px",
+              "lineHeight": "14.95px",
+              "color": "rgb(246, 239, 253)",
+              "backgroundColor": "rgba(255, 255, 255, 0.024)",
+              "textShadow": "none",
+              "direction": "rtl",
+              "overflowX": "visible",
+              "overflowY": "visible"
+            },
+            "loginPresent": true,
+            "managerLinks": 0,
+            "menuExpanded": "false"
+          }
+        },
+        {
+          "kind": "potential-hidden-horizontal-content",
+          "element": {
+            "tag": "DIV",
+            "className": "full-cta",
+            "text": "בירור לגבי הזמנה",
+            "box": {
+              "x": 17,
+              "y": 1344.9229736328125,
+              "top": 1344.9229736328125,
+              "right": 373,
+              "bottom": 1473.9229736328125,
+              "left": 17,
+              "width": 356,
+              "height": 129
+            },
+            "visible": true,
+            "scrollWidth": 698,
+            "clientWidth": 354,
+            "scrollHeight": 506,
+            "clientHeight": 127,
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "direction": "rtl",
+            "overflowX": "hidden",
+            "overflowY": "hidden"
+          },
+          "limit": "DOM geometry only; raster inspection remains required"
+        }
+      ],
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "pricing-he-phone-viewport.png",
+          "bytes": 113593,
+          "sha256": "5ec2f9504f3bf90ca098d463fd9d245f8fde49f5f27f4d884af11593eb79e0ba",
+          "width": 390,
+          "height": 844,
+          "scope": "Actual 390×844 viewport at the recorded scroll position, original PNG",
+          "fullPage": false,
+          "measuredDocument": {
+            "width": 390,
+            "height": 2082,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        },
+        {
+          "file": "pricing-he-phone-full-page.png",
+          "bytes": 240443,
+          "sha256": "a20c2f748cd1a7c19e3e8b5853dd9ba550fb79d794e7a2845873097d4a516a6b",
+          "width": 390,
+          "height": 2082,
+          "scope": "Actual full document, original PNG",
+          "fullPage": true,
+          "measuredDocument": {
+            "width": 390,
+            "height": 2082,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        }
+      ],
+      "console": [],
+      "failedRequests": []
+    },
+    {
+      "id": "library-en-phone",
+      "route": "library",
+      "view": "store",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=store&lng=en&case=guest",
+      "status": "FINDING",
+      "findings": [
+        {
+          "kind": "binding-or-layout",
+          "message": "Actual guest header is missing or manager navigation appeared",
+          "detail": {
+            "signup": {
+              "tag": "A",
+              "className": "btn btn-outline",
+              "text": "Sign up free",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0
+              },
+              "visible": false,
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "fontSize": "13px",
+              "lineHeight": "14.95px",
+              "color": "rgb(246, 239, 253)",
+              "backgroundColor": "rgba(255, 255, 255, 0.024)",
+              "textShadow": "none",
+              "direction": "ltr",
+              "overflowX": "visible",
+              "overflowY": "visible"
+            },
+            "loginPresent": true,
+            "managerLinks": 0,
+            "menuExpanded": "false"
+          }
+        }
+      ],
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "library-en-phone-viewport.png",
+          "bytes": 183082,
+          "sha256": "c9f8b79f468f02e482d19c3c6d195e6136954c756cfdd8d0dc79d8d27167ebc5",
+          "width": 390,
+          "height": 844,
+          "scope": "Actual 390×844 viewport at the recorded scroll position, original PNG",
+          "fullPage": false,
+          "measuredDocument": {
+            "width": 390,
+            "height": 7604,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        },
+        {
+          "file": "library-en-phone-full-page.png",
+          "bytes": 1596416,
+          "sha256": "bb81c42af60ea8d93d1507db1987307655283f84a1cf7d2aaca7245c280a73de",
+          "width": 390,
+          "height": 7604,
+          "scope": "Actual full document, original PNG",
+          "fullPage": true,
+          "measuredDocument": {
+            "width": 390,
+            "height": 7604,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        }
+      ],
+      "console": [],
+      "failedRequests": []
+    },
+    {
+      "id": "library-he-phone",
+      "route": "library",
+      "view": "store",
+      "locale": "he",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=store&lng=he&case=guest",
+      "status": "FINDING",
+      "findings": [
+        {
+          "kind": "binding-or-layout",
+          "message": "Actual guest header is missing or manager navigation appeared",
+          "detail": {
+            "signup": {
+              "tag": "A",
+              "className": "btn btn-outline",
+              "text": "הרשמה בחינם",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0,
+                "width": 0,
+                "height": 0
+              },
+              "visible": false,
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "fontSize": "13px",
+              "lineHeight": "14.95px",
+              "color": "rgb(246, 239, 253)",
+              "backgroundColor": "rgba(255, 255, 255, 0.024)",
+              "textShadow": "none",
+              "direction": "rtl",
+              "overflowX": "visible",
+              "overflowY": "visible"
+            },
+            "loginPresent": true,
+            "managerLinks": 0,
+            "menuExpanded": "false"
+          }
+        }
+      ],
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "library-he-phone-viewport.png",
+          "bytes": 178323,
+          "sha256": "d8f2e4b3ac45382d7ba5785eb31c1e3407eefe87dff7e79ac5f2ea6733c69168",
+          "width": 390,
+          "height": 844,
+          "scope": "Actual 390×844 viewport at the recorded scroll position, original PNG",
+          "fullPage": false,
+          "measuredDocument": {
+            "width": 390,
+            "height": 7514,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        },
+        {
+          "file": "library-he-phone-full-page.png",
+          "bytes": 1563757,
+          "sha256": "38c23db4e4c4bbbe873c657735b008669e2a642f4e127f0c472b673201b11d68",
+          "width": 390,
+          "height": 7514,
+          "scope": "Actual full document, original PNG",
+          "fullPage": true,
+          "measuredDocument": {
+            "width": 390,
+            "height": 7514,
+            "viewportWidth": 390,
+            "viewportHeight": 844,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "resized": false,
+          "edited": false
+        }
+      ],
+      "console": [],
+      "failedRequests": []
+    }
+  ],
+  "images": [
+    {
+      "file": "images/library-en-phone-full-page.png",
+      "bytes": 1596416,
+      "sha256": "bb81c42af60ea8d93d1507db1987307655283f84a1cf7d2aaca7245c280a73de",
+      "width": 390,
+      "height": 7604,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/library-en-phone-full-page.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-en-phone-full-page.png"
+    },
+    {
+      "file": "images/library-en-phone-viewport.png",
+      "bytes": 183082,
+      "sha256": "c9f8b79f468f02e482d19c3c6d195e6136954c756cfdd8d0dc79d8d27167ebc5",
+      "width": 390,
+      "height": 844,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/library-en-phone-viewport.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-en-phone-viewport.png"
+    },
+    {
+      "file": "images/library-he-phone-full-page.png",
+      "bytes": 1563757,
+      "sha256": "38c23db4e4c4bbbe873c657735b008669e2a642f4e127f0c472b673201b11d68",
+      "width": 390,
+      "height": 7514,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/library-he-phone-full-page.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-he-phone-full-page.png"
+    },
+    {
+      "file": "images/library-he-phone-viewport.png",
+      "bytes": 178323,
+      "sha256": "d8f2e4b3ac45382d7ba5785eb31c1e3407eefe87dff7e79ac5f2ea6733c69168",
+      "width": 390,
+      "height": 844,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/library-he-phone-viewport.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/library-he-phone-viewport.png"
+    },
+    {
+      "file": "images/pricing-en-phone-full-page.png",
+      "bytes": 256017,
+      "sha256": "986519ea55827061925c71bb1b12399f932b1b759ac43b01f43253acf85cd819",
+      "width": 390,
+      "height": 2158,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-en-phone-full-page.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-en-phone-full-page.png"
+    },
+    {
+      "file": "images/pricing-en-phone-viewport.png",
+      "bytes": 118817,
+      "sha256": "44efbcc8b4a3e238c8c5598f12d6b241bb83872707a18d2a9a8349dc0ed29116",
+      "width": 390,
+      "height": 844,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-en-phone-viewport.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-en-phone-viewport.png"
+    },
+    {
+      "file": "images/pricing-he-phone-full-page.png",
+      "bytes": 240443,
+      "sha256": "a20c2f748cd1a7c19e3e8b5853dd9ba550fb79d794e7a2845873097d4a516a6b",
+      "width": 390,
+      "height": 2082,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-he-phone-full-page.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-he-phone-full-page.png"
+    },
+    {
+      "file": "images/pricing-he-phone-viewport.png",
+      "bytes": 113593,
+      "sha256": "5ec2f9504f3bf90ca098d463fd9d245f8fde49f5f27f4d884af11593eb79e0ba",
+      "width": 390,
+      "height": 844,
+      "original": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture-public4-07386c78-01/pricing-he-phone-viewport.png",
+      "durable": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/pricing-he-phone-viewport.png"
+    }
+  ],
+  "imageCount": 8,
+  "imageBytes": 4250448,
+  "imagesEditedOrResized": false,
+  "rawStatus": "FAIL",
+  "controlledDriverExit": 1,
+  "outerControllerWaitStatus": null,
+  "runtimeErrors": [],
+  "blockedRequests": [],
+  "terminalImageBudgetFailure": null,
+  "actualResult": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/RESULT.json",
+    "bytes": 6617,
+    "sha256": "d0ed16509d25476f6ef5ff5cfcafb1b02fffe6aa51024e0570942028f1bfabc1"
+  },
+  "actualReport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/raw-output/NATIVE_REPORT.json",
+    "bytes": 5522355,
+    "sha256": "021f15859760b227cbd4d6381256b470de5fd545d186e3d810fd1576ab75e921"
+  },
+  "viewerExport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/VIEWER_EXPORT.json",
+    "bytes": 5853,
+    "sha256": "4df9b42fa522606ccb7a77a61c99804194df6b89722369703d761956c5b9e51e"
+  },
+  "physicalClosure": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+    "bytes": 7701,
+    "sha256": "a1d363b6ed2335f340ba3755e2f6f3b246965689931f0a3d4173e627d4b8aa44"
+  },
+  "resourceOutcome": {
+    "seconds": 36.139,
+    "peakOwnedRssBytes": 881250304,
+    "forcedCleanup": false,
+    "externalProbesUtc": [
+      "2026-12-11T18:02:58.500978+00:00",
+      "2026-12-11T18:02:58.826542+00:00"
+    ],
+    "pidStartIdentitiesAbsent": 28,
+    "portsRefused": [
+      45434,
+      45435
+    ],
+    "globalBrowsers": 0
+  },
+  "dataBoundary": {
+    "guestSession": "Synthetic QA guest for every URL.",
+    "publicBillingCatalogue": "Exact anonymous live GET snapshot,1000 bytes,cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7; its production source revision is unbound. Prices were not invented.",
+    "renderer": "Genuine new compiled exact073 frontend; no old Home bundle or OWNER reused."
+  },
+  "observedFindings": [
+    "All four Pricing plans/capacities/amounts/account and booking actions fit in EN and HE; secondary copy remains small/muted before the separate Pricing readability wave.",
+    "Library full pages each contain13 cards, including restored original Crown Challenge and Mystery Noir artwork; no obvious card/CTA overlap was found in the opened originals.",
+    "Hebrew Library still shows English descriptions for Big12, NumberQuest, Time and AroundWorld in this exact073 capture.",
+    "The raw signup visibility flag targets an intentionally hidden desktop header button while the phone menu is closed; source qualification is in LIBRARY4_REVIEW, and actual mobile-menu interaction remains NOT_RUN.",
+    "HE Pricing full-cta geometry includes decorative overflowing art; its only authored button label is visibly complete, with source-qualified explanation in PRICING4_REVIEW."
+  ],
+  "limits": [
+    "RawFAIL is preserved; no overall application or production PASS.",
+    "This is before Pricing9ec, catalogue2916 and Home4d79; no successor visual acceptance.",
+    "Tablet820x1180 four-case scope remains NOT_RUN; no physical iPad/device claim.",
+    "No WebKit, authenticated account, checkout, purchase, installation, save/reopen or full navigation acceptance.",
+    "No rerun, altered assertion, injected repair CSS or changed product source."
+  ],
+  "supportingFiles": [
+    {
+      "file": "PRICING4_REVIEW.json",
+      "bytes": 12746,
+      "sha256": "b40b047a4cfcae695a4af9c2bd5af6f2279cef166ab1ac9737d124cd049d787b"
+    },
+    {
+      "file": "LIBRARY4_REVIEW.json",
+      "bytes": 13517,
+      "sha256": "4a16c4da6163c01b78d7473e0f8614eb587bdf4b538dc2fe06a4b2d397e265d8"
+    },
+    {
+      "file": "ROOT_ORIGINAL8_VISUAL_REVIEW_v1.json",
+      "bytes": 6334,
+      "sha256": "32c4abbc21d8efe897f0bda4113c6400447856648f6771a8419a8026e5e84174"
+    },
+    {
+      "file": "RESOURCE_RECEIPT.json",
+      "bytes": 28885,
+      "sha256": "fcec0414b3544cdf8ba3270c5f380dd54ae7839c10fb9f8ff430203fde6307de"
+    },
+    {
+      "file": "EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 7701,
+      "sha256": "a1d363b6ed2335f340ba3755e2f6f3b246965689931f0a3d4173e627d4b8aa44"
+    },
+    {
+      "file": "CAPTURE_BINDING_ADMITTED_01.json",
+      "bytes": 27501,
+      "sha256": "7bd838340ddfbefa3f97d363c9301c369da76554e19c329fe907562d4fe9c024"
+    },
+    {
+      "file": "NATIVE_REPORT.json.gz",
+      "bytes": 750611,
+      "sha256": "5d864bdcf014ac666aa7d125dab8d7d74cdbedab21716c840613d09cda99a173",
+      "losslessOriginalJsonBytes": 5522355,
+      "losslessOriginalJsonSha256": "021f15859760b227cbd4d6381256b470de5fd545d186e3d810fd1576ab75e921"
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "version": 2,
+  "nodeExecutable": "/usr/local/bin/node",
+  "playwrightRoot": "/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright-core@1.64.0/node_modules/playwright-core",
+  "browserCache": "/mnt/development/tooling/tadazz/ms-playwright",
+  "pythonExecutable": "/usr/bin/python3",
+  "requiredTailwindSources": [
+    "packages/web/src/index.css",
+    "extensions/src/site/themes/native.css"
+  ],
+  "htmlEntry": {
+    "path": "packages/web/index.html",
+    "gitMode": "100644",
+    "gitBlob": "5c70bcffdcb88fe742919b4552c94a279bc646b9",
+    "bytes": 952,
+    "sha256": "65f20eafb85f041d1b211e5f3a010323e17457d51de1dba8f5f9928dab2759f5"
+  },
+  "htmlTransformations": [
+    "Replace only /src/main.tsx module reference with /after.mjs",
+    "Add exact compiled /after.css; retain original body classes/root shell"
+  ],
+  "extraAssetPaths": [
+    "/tadazz-favicon-z-20261108.png"
+  ],
+  "browserPerCase": true,
+  "status": "ONE_ORIGINAL_PUBLIC4_CAPTURE_ADMITTED",
+  "ready": true,
+  "serialHandoff": {
+    "grant": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-public4-root-review-45bfb9f5/PUBLIC4_ONE_ORIGINAL_CAPTURE_GRANT_v1.json",
+      "bytes": 10995,
+      "sha256": "a20594321a6535a1d9c8b4f59b875c6d38ae326fd0085805c0cddc703655b1b2"
+    },
+    "actualPredecessorClosure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-compile-attempt02/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 3123,
+      "sha256": "2b9d68a8de635318d9b284553a9620880c9b9c307b535bad9b7c6d35f3e37498"
+    },
+    "assignedOwner": "agent-staff-a98c060f",
+    "onlyCurrentLocalRuntime": "Public4 original four-case capture"
+  },
+  "runtimeGrant": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-public4-root-review-45bfb9f5/PUBLIC4_ONE_ORIGINAL_CAPTURE_GRANT_v1.json",
+    "bytes": 10995,
+    "sha256": "a20594321a6535a1d9c8b4f59b875c6d38ae326fd0085805c0cddc703655b1b2"
+  },
+  "resourceEnvelopeApproval": {
+    "grant": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-public4-root-review-45bfb9f5/PUBLIC4_ONE_ORIGINAL_CAPTURE_GRANT_v1.json",
+      "bytes": 10995,
+      "sha256": "a20594321a6535a1d9c8b4f59b875c6d38ae326fd0085805c0cddc703655b1b2"
+    },
+    "contract": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-contract-enum-held-v5/RESOURCE_CONTRACT_HELD.json",
+      "bytes": 8170,
+      "sha256": "2975eed07d3bed40c1a5bf724d81b31a58b662d960f3e6b2d99067e738b5d049"
+    },
+    "originalCapsUnchanged": {
+      "wallSeconds": 150,
+      "activeSeconds": 140,
+      "aggregateOwnedRssBytes": 1073741824,
+      "minAvailableRamBytes": 3221225472,
+      "minDiskFreeBytes": 536870912,
+      "maxOutputBytes": 83886080,
+      "workers": 1,
+      "retries": 0,
+      "minRemainingDiskFreeBytes": 134217728,
+      "maxOwnedTemporaryBytes": 134217728,
+      "caseSeconds": 30
+    },
+    "planningGuard": {
+      "minAvailableRamBytes": 4635717632,
+      "minDiskFreeBytes": 536870912
+    },
+    "freshGuardsRequiredAtActualLaunch": true
+  },
+  "baseCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+  "candidateCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "productCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "gitObjectRepository": "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78",
+  "compiledSourceRoot": "/dev/shm/tadazz-home-e27-a98c060f/source-public4-07386c78",
+  "sourcePins": [
+    {
+      "path": "extensions/src/site/locales/en.json",
+      "baseSha256": "799b51db17c8ff048045b0f22b82b2ff1c550f4d29731612e9b4ed258bb8ef59",
+      "currentSha256": "799b51db17c8ff048045b0f22b82b2ff1c550f4d29731612e9b4ed258bb8ef59",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "baseSha256": "93d5de539f0417b52d3f49f3e6543603eb50ae98efadeb8cb5f02adca0c648f9",
+      "currentSha256": "93d5de539f0417b52d3f49f3e6543603eb50ae98efadeb8cb5f02adca0c648f9",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+      "baseSha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+      "currentSha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/homepage-show-preview.css",
+      "baseSha256": "62593d54f849186b8928286029b0a77594aeaba4e727de884e5a33b7ffa3d2bb",
+      "currentSha256": "3b39405ac82365735325809e1696327d11d3c4731f2fd3154441f0ec6d6b4acd",
+      "changedProductFile": true
+    },
+    {
+      "path": "packages/web/src/components/ApplicationDirection.tsx",
+      "baseSha256": "91fa61e87a8be7fc1ce0e27c534e4a43f15004752e4b24492499d428e26e81a2",
+      "currentSha256": "91fa61e87a8be7fc1ce0e27c534e4a43f15004752e4b24492499d428e26e81a2",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/shared/ReferenceCanvas.tsx",
+      "baseSha256": "a99f4a7c3f46fe8b041549aeca7c4e115a25db136536809881e78a807ac5ad3c",
+      "currentSha256": "a99f4a7c3f46fe8b041549aeca7c4e115a25db136536809881e78a807ac5ad3c",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/platform-ui/scope.tsx",
+      "baseSha256": "3801b235a0a5418131d48e15f7528f7bc9c0b506c9dc7151b623003e6c566bf6",
+      "currentSha256": "3801b235a0a5418131d48e15f7528f7bc9c0b506c9dc7151b623003e6c566bf6",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "baseSha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+      "currentSha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/HomepageGoldTrophy.tsx",
+      "baseSha256": "95209e4051ac69e6de858a9f36c0046250786ba2a38ef6dd9875b99dd5340d82",
+      "currentSha256": "95209e4051ac69e6de858a9f36c0046250786ba2a38ef6dd9875b99dd5340d82",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/GoldTrophy.tsx",
+      "baseSha256": "40221a7ea62c52c477817c1888dbcfae89091d91c916cb1ff4a3f1d10692e2ca",
+      "currentSha256": "40221a7ea62c52c477817c1888dbcfae89091d91c916cb1ff4a3f1d10692e2ca",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/presentation/platform-controls.tsx",
+      "baseSha256": "29e505427d5270f620f7e6772114a197606368f1360fba01faceb29cd72a8f27",
+      "currentSha256": "29e505427d5270f620f7e6772114a197606368f1360fba01faceb29cd72a8f27",
+      "changedProductFile": false
+    },
+    {
+      "path": "packages/web/src/components/Button.tsx",
+      "baseSha256": "8e17f24b55f5e112f8dcb64b3592d11e22da981d5d8e671217e9328009c63e10",
+      "currentSha256": "8e17f24b55f5e112f8dcb64b3592d11e22da981d5d8e671217e9328009c63e10",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/Pricing.tsx",
+      "baseSha256": "43dbcd4c329a0ec9967d9d56cd9660918d9f4a5e798de2e4d679881dafbcb36d",
+      "currentSha256": "43dbcd4c329a0ec9967d9d56cd9660918d9f4a5e798de2e4d679881dafbcb36d",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/ReadyMadeGames.tsx",
+      "baseSha256": "a77a9e497c171c70e4d6cf8ec6aeb09d948402b94d863ea857989840a4cd9c37",
+      "currentSha256": "a77a9e497c171c70e4d6cf8ec6aeb09d948402b94d863ea857989840a4cd9c37",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/Catalogue.tsx",
+      "baseSha256": "c9f7b2e97d4f5e341edce29fca4c96e90997b8ad702843a2f2a1ea8be2d1c478",
+      "currentSha256": "c9f7b2e97d4f5e341edce29fca4c96e90997b8ad702843a2f2a1ea8be2d1c478",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/pricing-display.ts",
+      "baseSha256": "c687ce3b3ca0fa16e16a8641862e76d996073f8f03b0db1c35b1c0158016809e",
+      "currentSha256": "c687ce3b3ca0fa16e16a8641862e76d996073f8f03b0db1c35b1c0158016809e",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/core/billing/contracts.ts",
+      "baseSha256": "c0b16aa1469e73aadc93856306b086e94d98a52d7289c070320d02c3ede76ac5",
+      "currentSha256": "c0b16aa1469e73aadc93856306b086e94d98a52d7289c070320d02c3ede76ac5",
+      "changedProductFile": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "baseSha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+      "currentSha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+      "changedProductFile": false
+    }
+  ],
+  "plan": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/CAPTURE_PLAN_HELD.json",
+    "bytes": 5001,
+    "sha256": "76b0014b002a08f2a6120938ca353968d8b86aa85d2581f49d6232bbfe6c479c"
+  },
+  "cases": [
+    {
+      "id": "pricing-en-phone",
+      "route": "pricing",
+      "view": "pricing",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=pricing&lng=en&case=guest",
+      "images": [
+        "viewport",
+        "full-page"
+      ]
+    },
+    {
+      "id": "pricing-he-phone",
+      "route": "pricing",
+      "view": "pricing",
+      "locale": "he",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=pricing&lng=he&case=guest",
+      "images": [
+        "viewport",
+        "full-page"
+      ]
+    },
+    {
+      "id": "library-en-phone",
+      "route": "library",
+      "view": "store",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=store&lng=en&case=guest",
+      "images": [
+        "viewport",
+        "full-page"
+      ]
+    },
+    {
+      "id": "library-he-phone",
+      "route": "library",
+      "view": "store",
+      "locale": "he",
+      "width": 390,
+      "height": 844,
+      "path": "/?view=store&lng=he&case=guest",
+      "images": [
+        "viewport",
+        "full-page"
+      ]
+    }
+  ],
+  "caps": {
+    "wallSeconds": 150,
+    "activeSeconds": 140,
+    "aggregateOwnedRssBytes": 1073741824,
+    "minAvailableRamBytes": 3221225472,
+    "minDiskFreeBytes": 536870912,
+    "maxOutputBytes": 83886080,
+    "workers": 1,
+    "retries": 0,
+    "minRemainingDiskFreeBytes": 134217728,
+    "maxOwnedTemporaryBytes": 134217728,
+    "caseSeconds": 30
+  },
+  "expectedText": {
+    "en": {
+      "pricingHeading": "Pricing",
+      "libraryHeading": "Find the perfect game for your occasion",
+      "libraryLabel": "Ready-made games",
+      "searchLabel": "Search games",
+      "signup": "Sign up free"
+    },
+    "he": {
+      "pricingHeading": "מחירים",
+      "libraryHeading": "מצאו את המשחק המתאים לאירוע שלכם",
+      "libraryLabel": "משחקים מוכנים",
+      "searchLabel": "חיפוש משחקים",
+      "signup": "הרשמה בחינם"
+    }
+  },
+  "imageBudget": {
+    "maxImages": 8,
+    "maxDocumentHeight": 12000,
+    "maxDocumentWidth": 780,
+    "maxPixelsPerImage": 5000000,
+    "maxBytesPerImage": 12582912,
+    "maxTotalImageBytes": 50331648,
+    "maxWheelSteps": 20,
+    "wheelStepPixels": 640
+  },
+  "publicCatalog": {
+    "snapshot": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public-billing-catalog.json",
+      "bytes": 1000,
+      "sha256": "cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7"
+    },
+    "getReceipt": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/PUBLIC_GET_RECEIPT.json",
+      "bytes": 726,
+      "sha256": "5d9b9806471520ece38917c4432f750c7439e6ee19094149db7612c5928ab49c"
+    },
+    "planIds": [
+      "single-20",
+      "single-50",
+      "single-100",
+      "single-250"
+    ],
+    "retrievedFrom": "https://tadazz.com/api/billing/catalog",
+    "sourceRevision": "UNBOUND",
+    "synthetic": false,
+    "scope": "Exact anonymous public GET bytes embedded only in copied local QA fixture. No purchase/authentication or current-price guarantee."
+  },
+  "assetManifest": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/HYDRATION_MANIFEST_HELD.json",
+    "bytes": 538912,
+    "sha256": "d35e6c97b1ce3310c9639139edcfda506d4af066388c3e0ea476f4325fbc769e"
+  },
+  "fixture": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/fixture/fixture.tsx",
+    "bytes": 7427,
+    "sha256": "295ff7d51deefd7d7b7293b03b9c166be0aa84ef0efff0f1c4c1dc88d60ea54b"
+  },
+  "sessionFixture": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/fixture/session-fixture.ts",
+    "bytes": 1126,
+    "sha256": "f0cea8a7a1dc59126d479c99a950e49ce213fc4efb55903d098b51ac9c148c72"
+  },
+  "frontend": {
+    "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+    "fixtureSha256": "295ff7d51deefd7d7b7293b03b9c166be0aa84ef0efff0f1c4c1dc88d60ea54b",
+    "mutableOutputPaths": [
+      "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after.mjs",
+      "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after.css",
+      "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after-BUILD_INPUTS.json",
+      "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after-BUILD_METAFILE.json",
+      "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after-TAILWIND_INPUTS.json",
+      "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/COMPILER_CLOSURE_FOR_BINDING.json"
+    ],
+    "compilerClosure": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/sealed/COMPILER_CLOSURE_FOR_BINDING.json",
+      "bytes": 3799,
+      "sha256": "1e59daaa25da1cf5290bd4d3f43cf3dcc77dae1602ef49e6a1d3eecb9bd1ee2f"
+    },
+    "script": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/sealed/after.mjs",
+      "bytes": 7660493,
+      "sha256": "2134eea8e20863c740231200a297a8cd92c0272ce1eaac683a5c7611a5fdc3e1",
+      "dev": 26,
+      "inode": 137866,
+      "nlink": 1,
+      "mutableOriginalPath": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after.mjs"
+    },
+    "css": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/sealed/after.css",
+      "bytes": 588804,
+      "sha256": "e35fef6cb57a10e3807594f71512159fbcc0db4fa361b50254fec37261a5e6e8",
+      "dev": 26,
+      "inode": 137867,
+      "nlink": 1,
+      "mutableOriginalPath": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after.css"
+    },
+    "inputManifest": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/sealed/after-BUILD_INPUTS.json",
+      "bytes": 2530111,
+      "sha256": "74f832c5f701d165264482d28ce7ed31c88c3efa3a28d33a2ec9225e5e68b549",
+      "dev": 26,
+      "inode": 137868,
+      "nlink": 1,
+      "mutableOriginalPath": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after-BUILD_INPUTS.json"
+    },
+    "metafile": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/sealed/after-BUILD_METAFILE.json",
+      "bytes": 3990641,
+      "sha256": "b0b6e723be38795b9114081c1b2cad4e5521550bc003e874300c92e6ec0920f1",
+      "dev": 26,
+      "inode": 137869,
+      "nlink": 1,
+      "mutableOriginalPath": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after-BUILD_METAFILE.json"
+    },
+    "tailwindManifest": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/sealed/after-TAILWIND_INPUTS.json",
+      "bytes": 5184,
+      "sha256": "4dacb04b6b5bf68356370c26c26daa35e94a77adb38a4ae4dfc11616b70c6f60",
+      "dev": 26,
+      "inode": 137870,
+      "nlink": 1,
+      "mutableOriginalPath": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-compile-v1/compile-public4-07386c78-02/frontend/after-TAILWIND_INPUTS.json"
+    }
+  },
+  "resourceTemporaryOwner": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01/OWNER.json",
+    "bytes": 475,
+    "sha256": "a277664cd537db5564f1e0c4ea0fcd533591392fbc89ce8819482096b2fb4455",
+    "dev": 26,
+    "inode": 137839,
+    "nlink": 1
+  },
+  "resourceContract": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-contract-enum-held-v5/RESOURCE_CONTRACT_HELD.json",
+    "bytes": 8170,
+    "sha256": "2975eed07d3bed40c1a5bf724d81b31a58b662d960f3e6b2d99067e738b5d049"
+  },
+  "retainedTemporaryInventory": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/RETAINED_TEMPORARY_ROOTS.json",
+    "bytes": 19852,
+    "sha256": "81e91c88dfa525090c667e27ad91d1d4731e5e82e8cb3483691057a4e9503553"
+  },
+  "ports": [
+    45434,
+    45435
+  ],
+  "scope": "Actual MarketingSite Pricing and unfiltered Library guest routes, phone viewport only; no full navigation/auth/payments/public deployment acceptance.",
+  "toolPins": [
+    {
+      "path": "/usr/local/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright-core@1.64.0/node_modules/playwright-core/package.json",
+      "bytes": 876,
+      "sha256": "1d6b6f80ffb0c52865af0f9fe01abf2140df019e49ae6ac134605e462d583f3a"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright-core@1.64.0/node_modules/playwright-core/index.js",
+      "bytes": 697,
+      "sha256": "a58fb2cec4293e7dcf73c58a179898a4f3986666451a19da4e731fa3af63265b"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-weekly-integrated-20261204-55282519/node_modules/.pnpm/playwright-core@1.64.0/node_modules/playwright-core/lib/coreBundle.js",
+      "bytes": 3584989,
+      "sha256": "2325ca4c1c83070e89dc49fb82525508f0a68e0cf12e2a624277968da216b7e0"
+    },
+    {
+      "path": "/usr/bin/python3",
+      "realpath": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/bounded_metadata.py",
+      "bytes": 3538,
+      "sha256": "408ef3ffedceea0600be22e95934ddbe6ef769ad9aad7b7d7a6b96fcf71fef3a",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/bounded_metadata.py"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/capture.mjs",
+      "bytes": 35066,
+      "sha256": "5d477be634c4854b3fa1f0d2e6c933ede7367fd2c4daaaf80e6033b412713aee",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v2/public4-native-capture-v1/capture.mjs"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/confine-child.py",
+      "bytes": 6768,
+      "sha256": "a6011decb5c3bdb427419c35316b19c0e91592c4dcd8800e7083a9353ddb5812",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/confine-child.py"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/owned_processes.py",
+      "bytes": 5450,
+      "sha256": "059e721f727161d2cddfd54fd5675bf458d3161dd3264c0410cc6e2b46688dcd",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/owned_processes.py"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/owned_storage.py",
+      "bytes": 12743,
+      "sha256": "af73589ada488f4be750668e1e0b9828effa5492dcbc7adc9359a581a841b02b",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/owned_storage.py"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/owned_storage_retained_roots.py",
+      "bytes": 17471,
+      "sha256": "063a29107d5fa1e380c3932ce2f16f11841ce012c23f40697df1d581a3221278",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/owned_storage_retained_roots.py"
+    },
+    {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/run-bounded.py",
+      "bytes": 9905,
+      "sha256": "1634028c9334a7f35c94d4751abe66a713be4944e4e81db1527e3e38d975231b",
+      "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/run-bounded.py"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public-billing-catalog.json",
+      "bytes": 1000,
+      "sha256": "cf23131ee289ed1dab967a11f9cfc55f5737c8dbca60f891c6bacb57696173d7"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/PUBLIC_GET_RECEIPT.json",
+      "bytes": 726,
+      "sha256": "5d9b9806471520ece38917c4432f750c7439e6ee19094149db7612c5928ab49c"
+    }
+  ],
+  "controller": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/public4-native-capture-v1/run-bounded.py",
+    "bytes": 9905,
+    "sha256": "1634028c9334a7f35c94d4751abe66a713be4944e4e81db1527e3e38d975231b",
+    "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/public4-native-capture-v1/run-bounded.py"
+  },
+  "frontendContract": "Only newly compiled073 Public4 fixture bytes with fresh independent seals and actual natural compiler closure qualify.",
+  "noOldBundleOrOwnerReuse": true,
+  "requiredBeforeReady": [
+    "Original Home073 gate and physical serial handoff",
+    "Independent Public4 source review",
+    "New exact staged source and retained-root inventory",
+    "Fresh compiler result and external physical closure",
+    "New owner bound by unchanged actual compiler binder",
+    "Fresh resource/tool/dependency/browser/port guards"
+  ],
+  "requiredLaunchEnvironment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_CONFIG_COUNT": "2",
+    "GIT_CONFIG_KEY_0": "gc.auto",
+    "GIT_CONFIG_VALUE_0": "0",
+    "GIT_CONFIG_KEY_1": "maintenance.auto",
+    "GIT_CONFIG_VALUE_1": "false",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "preservedPublic4V1Binding": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-held-v1/CAPTURE_BINDING_HELD.json",
+    "bytes": 17429,
+    "sha256": "50f1297cbc3e04a30c2d3e0136392810bc94cba813bea51804e3e4abcd0dac42"
+  },
+  "imageBudgetCorrection": "Original screenshot buffer validated before writing; actual dimensions/per-image and remaining aggregate bytes; terminal failure prevents later PNG/browser work.",
+  "closedPreviousHome073": {
+    "status": "HOME073_PHYSICALLY_CLOSED_RAW_FAIL_AND_VISUAL_HOLD_PRESERVED",
+    "closure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 5868,
+      "sha256": "221d17d1c249092dafc8541ebc1dfd98f3d1938f068dff245339688e82d88201"
+    },
+    "result": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/RESULT.json",
+      "bytes": 3082,
+      "sha256": "918487c1b208406add50903ed0b5a1413299378c76dce8dde2b4781905d9c648"
+    },
+    "rawReport": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 2667412,
+      "sha256": "cbb6541176417a748ed2259e963fe2e67888a0f6eee470a1d8cd659f7af745aa"
+    },
+    "rootVisualReview": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/ROOT_VISUAL_REVIEW_073_v1.json",
+      "bytes": 5452,
+      "sha256": "ce3bb2e4143723799ca7ed1ff9feba3d6d4bfe907a5dd7825f2b7821fbba241b"
+    },
+    "visualGalleryCommit": "b9a76e129b937d7a239ded7b606123b959babb9e",
+    "doesNotConveyPublic4Acceptance": true,
+    "scopeSeparation": "Public4 exact073 phone Pricing/Library routes are independent of the separate Home RTL fix. No claim that Home073 passed visually."
+  },
+  "independentReviews": {
+    "lifecycle": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-lifecycle-independent-review-v1/REVIEW.json",
+      "bytes": 6899,
+      "sha256": "a36966edf9f80311309ffcacfa92cb9fa2bf49a062a63ca8b6963848d1a10315"
+    },
+    "uiFinalV2": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-ui-independent-review-v2/REVIEW.json",
+      "bytes": 4587,
+      "sha256": "fc9fbe6b4c05a8843eab84f6360b6bac01a5433afeb85ff3cfa946c7d5aa4830"
+    }
+  },
+  "sourceStagingPlan": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-post-home-held-v3/SOURCE_STAGING_PLAN_HELD.json",
+    "bytes": 4731,
+    "sha256": "50167929ff5bf0afb4096576f38d0695a52273d7a566006efb81310e3f054730"
+  },
+  "sourceStagingBinding": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-staged-held-v4/SOURCE_STAGING_BINDING.json",
+    "bytes": 2935,
+    "sha256": "e82be0d44b22305cd0d308296921890c94fccadad53bac7d8c2554a56cb57376"
+  },
+  "sourceStagingAuthorization": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-public4-root-review-45bfb9f5/PUBLIC4_SOURCE_REVIEW_AND_STAGING_AUTHORIZATION_v1.json",
+    "bytes": 5421,
+    "sha256": "01889a8bee009be6effbfa307ea73017f774d97f0a77c968fd9334cb7fc56e8e"
+  },
+  "stagedControllerFiles": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/pricing-library-public4-073-source-staging-completion-v1/STAGED_CONTROLLER_FILES.json",
+    "bytes": 6272,
+    "sha256": "487eb8034893dad002906ba15961be41e3f4780cf85e2aec34a49ddac9c9de31"
+  }
+}
