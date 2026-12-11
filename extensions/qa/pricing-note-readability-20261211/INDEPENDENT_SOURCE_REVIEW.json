@@ -1,0 +1,123 @@
+{
+  "status": "NO_CONCRETE_SOURCE_BLOCKER_RUNTIME_NOT_RUN",
+  "reviewer": "agent-source-recovery-a98c060f",
+  "rootConversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "createdUtc": "2026-12-11T17:26:20.765790+00:00",
+  "candidateCommit": "9ec8270d0a1adf976e36710b1733f8580e446560",
+  "parentCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "branch": "design/tadazz-pricing-note-readability-20261211-a98c060f",
+  "primaryNewSourceAccess": "GitHub connector fetch_commit/fetch_file plus raw GitHub commit metadata; no fetch or source writes on GCP",
+  "commitUrl": "https://github.com/davidpovarsky/Razzia/commit/9ec8270d0a1adf976e36710b1733f8580e446560",
+  "changedFiles": [
+    "extensions/src/site/web/marketing/Pricing.tsx",
+    "extensions/src/site/web/marketing/marketing-layout.css"
+  ],
+  "exactSourcePins": [
+    {
+      "role": "candidatePricing",
+      "url": "https://github.com/davidpovarsky/Razzia/blob/9ec8270d0a1adf976e36710b1733f8580e446560/extensions/src/site/web/marketing/Pricing.tsx",
+      "gitBlob": "fb514a5cbefcd8fc9cd411b2b66d537b4290e02f",
+      "bytes": 6188,
+      "sha256": "030e9943db995ade50a3b794182cc8be0089e0092061bdbbc54f9e3d347eb290"
+    },
+    {
+      "role": "parentPricing",
+      "url": "https://github.com/davidpovarsky/Razzia/blob/07386c78a91f8e6ba8f515de7fe7dba276dd7219/extensions/src/site/web/marketing/Pricing.tsx",
+      "gitBlob": "646b9f10e65164a44cdada605aa2a5f81d4f08a2",
+      "bytes": 6175,
+      "sha256": "43dbcd4c329a0ec9967d9d56cd9660918d9f4a5e798de2e4d679881dafbcb36d"
+    },
+    {
+      "role": "candidateLayout",
+      "url": "https://github.com/davidpovarsky/Razzia/blob/9ec8270d0a1adf976e36710b1733f8580e446560/extensions/src/site/web/marketing/marketing-layout.css",
+      "gitBlob": "9360c8f8de7beb2318100e4c59890f1bc5c05c7b",
+      "bytes": 10242,
+      "sha256": "1b1dc55bfa83f2987fd7dd4b180716657454b904fc1a3480c10aecdb862e048d"
+    },
+    {
+      "role": "parentLayout",
+      "url": "https://github.com/davidpovarsky/Razzia/blob/07386c78a91f8e6ba8f515de7fe7dba276dd7219/extensions/src/site/web/marketing/marketing-layout.css",
+      "gitBlob": "50f858aaf9f6d75c9207a2d393d46c456b6d215a",
+      "bytes": 10039,
+      "sha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a"
+    },
+    {
+      "role": "tokens",
+      "url": "https://github.com/davidpovarsky/Razzia/blob/9ec8270d0a1adf976e36710b1733f8580e446560/extensions/src/platform-ui/tokens.ts",
+      "gitBlob": "6326545e4c56bb895cac95863078147769aaae58",
+      "bytes": 7768,
+      "sha256": "5d4baf614a59df7ef3d1e44ee738c2df4447ec34527b5f829229d8595a1ead94"
+    },
+    {
+      "role": "platformScope",
+      "url": "https://github.com/davidpovarsky/Razzia/blob/9ec8270d0a1adf976e36710b1733f8580e446560/extensions/src/platform-ui/scope.tsx",
+      "gitBlob": "f4f7d7fff788dc56163c81d55d3da3481a386128",
+      "bytes": 3469,
+      "sha256": "3801b235a0a5418131d48e15f7528f7bc9c0b506c9dc7151b623003e6c566bf6"
+    }
+  ],
+  "inverseChecks": {
+    "pricingInverse": true,
+    "cssInverse": true,
+    "pricingNewRootOccurrences": 1,
+    "cssRuleOccurrences": 1,
+    "tokenBody": true,
+    "noteConsumerOccurrences": 3
+  },
+  "scopeReview": {
+    "pricingComponentDelta": "Only root className wrap -> wrap pricing-page; removing added class returns exact parent bytes.",
+    "cssDelta": "Only six-line comment/scoped rule addition; removing the block returns exact parent bytes.",
+    "selector": ".tds-scope[data-platform-scope=\"platform.marketing\"] .pricing-page .note",
+    "newProperties": {
+      "font-size": "var(--tds-type-body)",
+      "line-height": "1.5"
+    },
+    "existingNoteConsumers": 3,
+    "consumerMeaning": [
+      "Per-price licence validity note",
+      "Saved-game licence duration / unlimited sessions / phone participation",
+      "Unique-participant capacity and practice-participant policy"
+    ],
+    "otherNoteTreatments": "Global .note rule is untouched. New selector needs both marketing platform scope and Pricing root class. No existing pricing-page match in bounded parent site/web search.",
+    "fontFamilyWeightColorMargins": "Unchanged; only font size and line height are added.",
+    "pricesBillingCurrencySelectionAndLocale": "All Pricing code except root class is byte-identical; no API, calculation, formatting, purchase flow, translations or contract edits."
+  },
+  "governedTokenTrace": {
+    "definition": "extensions/src/platform-ui/tokens.ts PRIMITIVE_TOKENS.type.body = \"1rem\"",
+    "generation": "platformVariables maps primitive group type / key body to --tds-type-body; platformTokenCss emits owned .tds-scope[data-platform-scope=\"platform.marketing\"] variables.",
+    "scopeMount": "ReferenceCanvas variant=marketing mounts PlatformScope context=platform.marketing; MarketingSite imports/injects marketing-layout.css within that existing scope.",
+    "existingGovernedUsage": "Platform catalogue body and platform lg buttons/demo-choice already use --tds-type-body.",
+    "expectedSize": "1rem with unitless line-height1.5. At a16px document root this is16px/24px; no candidate computed browser value is claimed.",
+    "oldSourceNote": "extensions/site-assets/marketing.css defines .note font-size12px; its color remains unchanged.",
+    "responsiveAndRTL": "No direction, physical alignment, breakpoint, fixed-height or font-family change. Larger natural text wrapping still needs actual rendered review."
+  },
+  "engineeringMembership": {
+    "access": "Read-only local Git objects only; no fetch/checkout",
+    "namedComposition": "c6b2ec6ddc3b1f319eceb3aa8c35ee7db311fb83",
+    "observedWorkingHead": "eaa842ab4e660565feef2b9d195eb861681d597f",
+    "bothFilesMatchParent": true,
+    "pricingSha256": "43dbcd4c329a0ec9967d9d56cd9660918d9f4a5e798de2e4d679881dafbcb36d",
+    "layoutSha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+    "newPricingClassAndRuleAbsent": true,
+    "limitation": "These exact observed commits do not contain this candidate; no claim about deployment or other Engineering branches. Home4d79 remains a separate disjoint candidate to preserve when composing."
+  },
+  "visualEvidenceBoundary": {
+    "ownerReportedLiveObservation": "Hebrew desktop decision notes12px/18px in three originalJPEG observations.",
+    "ownerLibraryFile": "libfile_fde3_f-675d10beb84c8191bac1e208f72f6b66_d52b211aea588191a4774fdc87e8f421",
+    "personallyOpenedByThisReviewer": false,
+    "scope": "Source review only; no new visual acceptance inferred from owner baseline or Public4 preparations."
+  },
+  "remainingQualification": "Actual candidate pricing notes must be opened in the agreed responsive/locale cases after exact composed-source build; preserve prices and complete policy text, inspect wrapping/spacing. No new runner/cases requested.",
+  "notExecuted": [
+    "Node",
+    "formatter",
+    "tests",
+    "compiler",
+    "browser",
+    "source hydration",
+    "dependency or donor mutation",
+    "Public4 source/runtime mutation"
+  ],
+  "productFilesEditedByReviewer": false,
+  "receiptOnlyWrite": true
+}

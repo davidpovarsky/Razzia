@@ -1,0 +1,66 @@
+{
+  "status": "SOURCE_REVIEW_ACCEPTED_ACTUAL_CANDIDATE_RENDER_NOT_RUN",
+  "productCommit": "9ec8270d0a1adf976e36710b1733f8580e446560",
+  "parent": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "branch": "design/tadazz-pricing-note-readability-20261211-a98c060f",
+  "changedFiles": [
+    "extensions/src/site/web/marketing/Pricing.tsx",
+    "extensions/src/site/web/marketing/marketing-layout.css"
+  ],
+  "sourceInverseExact": true,
+  "scope": "One root class and one marketing/Pricing-only rule: existing body typography and1.5 line height for the three licence and participant note locations.",
+  "unchanged": [
+    "Prices and plan selection",
+    "Currency and number formatting",
+    "API and billing behaviour",
+    "Translations and policy content",
+    "Fonts, colors, title and price sizes",
+    "Global note treatment",
+    "Public4 original073 source and runner",
+    "Home4d79 separate fix"
+  ],
+  "token": {
+    "source": "extensions/src/platform-ui/tokens.ts",
+    "value": "PRIMITIVE_TOKENS.type.body = 1rem",
+    "css": "--tds-type-body",
+    "lineHeight": 1.5,
+    "expectedAt16pxRoot": "16px /24px",
+    "afterComputedValue": "NOT_MEASURED"
+  },
+  "baseline": {
+    "kind": "Actual live Hebrew desktop observation, deployment source unbound",
+    "noteMeasured": "12px /18px",
+    "image": "pricing-he-desktop-before.jpg",
+    "sha256": "3a6cbb80f7caf312a1b6165e6620947d9ccad2cfcc28ac4405cd4ca7b308b389",
+    "imageDimensions": [
+      1348,
+      926
+    ],
+    "domViewport": [
+      1363,
+      936
+    ],
+    "evidenceUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-675d10beb84c8191bac1e208f72f6b66_d52b211aea588191a4774fdc87e8f421&account_id=personal"
+  },
+  "independentReview": {
+    "file": "INDEPENDENT_SOURCE_REVIEW.json",
+    "sha256": "0e9738be13b59b18563aefee4e477804b9ce4febd66eb5d0343baadc66c793e8",
+    "bytes": 7055,
+    "reviewer": "source_recovery",
+    "verdict": "NO_CONCRETE_SOURCE_BLOCKER_RUNTIME_NOT_RUN"
+  },
+  "acceptance": {
+    "status": "NOT_RUN",
+    "existingScope": "Pricing EN/HE phone and agreed tablet/desktop counterparts, using existing Public4 renderers and real public catalog fixture.",
+    "inspect": [
+      "Open actual original screenshots",
+      "Full licence duration and unique-participant policy visible",
+      "Readable notes and natural wrapping without overlap",
+      "Titles/prices/CTA/card hierarchy preserved",
+      "RTL and LTR alignment intact"
+    ],
+    "noNewRunnerOrAssertions": true,
+    "public4CurrentSource": "07386c78; its current run is BEFORE this change",
+    "productionAcceptance": false
+  }
+}
