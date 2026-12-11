@@ -27,7 +27,114 @@ const reportActivity = createActivityReporter({
 })
 const GLOBAL_JOIN = process.env.TADA_YEMOT_GLOBAL_JOIN === "1"
 const ROOM_CODE = /^[0-9]{6}$/
+const RECOGNIZABLE_CALLER = /^(?:\+[1-9][0-9]{6,14}|[0-9]{7,15})$/
 const MAX_CODE_ATTEMPTS = 3
+const SUPPORT_ELIGIBLE_TIMEOUT_MS = 400
+const SUPPORT_API_TIMEOUT_MS = 5000
+const SUPPORT_MAX_RESPONSE_BYTES = 65536
+
+const YEMOT_SUPPORT_ENABLED = process.env.TADA_YEMOT_SUPPORT_ENABLED === "1"
+const YEMOT_SUPPORT_URL = parseLoopbackSupportUrl(
+  process.env.TADA_YEMOT_SUPPORT_URL || process.env.TADA_AA_SUPPORT_URL || "",
+)
+const YEMOT_SUPPORT_GATEWAY_KEY =
+  process.env.TADA_YEMOT_SUPPORT_GATEWAY_KEY ||
+  process.env.TADA_AA_SUPPORT_GATEWAY_KEY ||
+  ""
+
+function parseLoopbackSupportUrl(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null
+  try {
+    const parsed = new URL(raw.trim())
+    if (
+      parsed.protocol !== "http:" ||
+      parsed.hostname !== "127.0.0.1" ||
+      !parsed.port ||
+      parsed.username ||
+      parsed.password ||
+      parsed.search ||
+      parsed.hash ||
+      (parsed.pathname !== "/" && parsed.pathname !== "")
+    ) {
+      return null
+    }
+    return parsed.origin
+  } catch {
+    return null
+  }
+}
+
+function isRecognizableCaller(rawPhone) {
+  if (typeof rawPhone !== "string") return false
+  return RECOGNIZABLE_CALLER.test(rawPhone.trim())
+}
+
+function signSupportHeaders(key, path, raw) {
+  const ts = String(Date.now())
+  const nonce = crypto.randomBytes(16).toString("hex")
+  const sig = crypto
+    .createHmac("sha256", key)
+    .update(`tadazz-support-v1\ngateway\nPOST\n${path}\n${ts}\n${nonce}\n`)
+    .update(raw)
+    .digest("hex")
+  return {
+    "content-type": "application/json",
+    "x-tas-time": ts,
+    "x-tas-nonce": nonce,
+    "x-tas-signature": sig,
+  }
+}
+
+async function callSupportBackend(path, payload, timeoutMs) {
+  if (
+    !YEMOT_SUPPORT_ENABLED ||
+    !YEMOT_SUPPORT_URL ||
+    YEMOT_SUPPORT_GATEWAY_KEY.length < 32
+  ) {
+    return { status: 0, ok: false, data: null }
+  }
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    const raw = Buffer.from(JSON.stringify(payload))
+    const res = await fetch(YEMOT_SUPPORT_URL + path, {
+      method: "POST",
+      headers: signSupportHeaders(YEMOT_SUPPORT_GATEWAY_KEY, path, raw),
+      body: raw,
+      redirect: "error",
+      signal: controller.signal,
+    })
+    const buf = Buffer.from(await res.arrayBuffer())
+    if (buf.length > SUPPORT_MAX_RESPONSE_BYTES) {
+      return { status: res.status, ok: false, data: null }
+    }
+    const data = JSON.parse(buf.toString("utf8"))
+    return { status: res.status, ok: res.ok, data }
+  } catch {
+    return { status: 0, ok: false, data: null }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function checkSupportEligible(rawPhone, lineLanguage) {
+  if (!YEMOT_SUPPORT_ENABLED || !isRecognizableCaller(rawPhone)) {
+    return { eligible: false }
+  }
+  const res = await callSupportBackend(
+    "/internal/voice/eligible",
+    {
+      caller: rawPhone.trim(),
+      lineLanguage: lineLanguage === "he" ? "he" : "en",
+    },
+    SUPPORT_ELIGIBLE_TIMEOUT_MS,
+  )
+  if (res.ok && res.data && res.data.eligible === true) {
+    return res.data
+  }
+  return { eligible: false }
+}
+
 function activityCallFacts(id, session) {
   return {
     callId: id.slice(0, 24),
@@ -48,8 +155,26 @@ const GLOBAL_LINES = new Map([
   ["443306131984", "en"],
 ])
 const CODE_AUDIO = {
-  he: { welcome: "900", retry: "901", unavailable: "902" },
-  en: { welcome: "910", retry: "911", unavailable: "912" },
+  he: {
+    welcome: "900",
+    retry: "901",
+    unavailable: "902",
+    welcomeSupport: "903",
+    supportGreeting: "904",
+    supportReturn: "905",
+    supportHuman: "906",
+    supportDenied: "907",
+  },
+  en: {
+    welcome: "910",
+    retry: "911",
+    unavailable: "912",
+    welcomeSupport: "913",
+    supportGreeting: "914",
+    supportReturn: "915",
+    supportHuman: "916",
+    supportDenied: "917",
+  },
 }
 
 if (GLOBAL_JOIN && (ACTIVE_GAME_ID || ACTIVE_INVITE_CODE)) {
@@ -57,12 +182,42 @@ if (GLOBAL_JOIN && (ACTIVE_GAME_ID || ACTIVE_INVITE_CODE)) {
 }
 
 function codePrompt(session, retry = false) {
-  const clip = CODE_AUDIO[session.language][retry ? "retry" : "welcome"]
+  const audioKey = retry
+    ? "retry"
+    : session.supportEligible && session.codeAttempts === 0
+      ? "welcomeSupport"
+      : "welcome"
+  const clip = CODE_AUDIO[session.language][audioKey]
   // Keep partial codes and timeouts in the gateway so it can respond in the
   // called line's language. No integer conversion, which would lose leading zeroes.
   return (
     "read=f-/9/" +
     clip +
+    "=" +
+    session.codeKey +
+    ",,6,1,15,No,no,no,,,,Ok,None,,no"
+  )
+}
+
+function supportPrompt(session, clipKey = "supportGreeting") {
+  const clip = CODE_AUDIO[session.language][clipKey]
+  return (
+    "read=f-/9/" +
+    clip +
+    "=" +
+    session.supportActionKey +
+    ",,1,1,15,No,no,no,,,,Ok,None,,no"
+  )
+}
+
+function returnToGamePrompt(session, prefixKey = "supportReturn") {
+  const prefix = CODE_AUDIO[session.language][prefixKey]
+  const welcome = CODE_AUDIO[session.language].welcome
+  return (
+    "read=f-/9/" +
+    prefix +
+    ".f-/9/" +
+    welcome +
     "=" +
     session.codeKey +
     ",,6,1,15,No,no,no,,,,Ok,None,,no"
@@ -115,6 +270,20 @@ async function callRazziaBackend(payload) {
   } finally {
     clearTimeout(timer)
   }
+}
+
+async function reportSupportEndOnce(id, session) {
+  if (!session?.supportBegan || session.supportEndReported) return
+  session.supportEndReported = true
+  const elapsed = Math.min(
+    720,
+    Math.max(0, Math.round((Date.now() - (session.supportStartedAt || Date.now())) / 1000)),
+  )
+  await callSupportBackend(
+    "/internal/voice/end",
+    { actor: id.slice(0, 24), seconds: elapsed },
+    SUPPORT_API_TIMEOUT_MS,
+  )
 }
 
 // Serialize one call's callbacks across backend awaits. A hangup closes the call
@@ -295,6 +464,9 @@ const server = http.createServer((req, res) => {
       if (isHangup) {
         const existing = live.get(id)
         forgetSession(id)
+        if (existing?.supportBegan && !existing.supportEndReported) {
+          await reportSupportEndOnce(id, existing)
+        }
         const closure = closedCalls.get(id)
         const target = roomTarget(existing, dialedNumber)
         if (!closure.retry && !target) {
@@ -335,10 +507,22 @@ const server = http.createServer((req, res) => {
         }
         s = createSession({ phoneRaw: rawPhone || null })
         s.language = language
+        s.mode = "game"
+        s.supportEligible = false
         s.codeAttempts = 0
         s.codeSequence = 1
         s.codeKey = "gameCode1"
         live.set(id, s)
+        if (GLOBAL_JOIN && YEMOT_SUPPORT_ENABLED && isRecognizableCaller(s.phoneRaw)) {
+          const elig = await checkSupportEligible(s.phoneRaw, s.language)
+          if (gate.closed) {
+            reply(res, 200, "hangup")
+            return
+          }
+          if (elig?.eligible === true) {
+            s.supportEligible = true
+          }
+        }
         reportActivity({
           name: "phone.inbound",
           ...activityCallFacts(id, s),
@@ -355,6 +539,31 @@ const server = http.createServer((req, res) => {
           (calledNumber && GLOBAL_LINES.get(calledNumber) !== s.language))
       ) {
         reply(res, 200, "hangup")
+        return
+      }
+
+      // Handle active Yemot AI Support mode for recognized licensed callers
+      if (GLOBAL_JOIN && s.mode === "support") {
+        const action = s.supportActionKey ? params.get(s.supportActionKey) : undefined
+        if (action === "*") {
+          await reportSupportEndOnce(id, s)
+          if (gate.closed) {
+            reply(res, 200, "hangup")
+            return
+          }
+          s.mode = "game"
+          s.supportEligible = false
+          s.codeAttempts = 0
+          s.codeSequence += 1
+          s.codeKey = "gameCode" + s.codeSequence
+          reply(res, 200, returnToGamePrompt(s, "supportReturn"))
+          return
+        }
+        if (s.supportActionKey && params.has(s.supportActionKey)) {
+          s.supportTurnSeq = (s.supportTurnSeq || 1) + 1
+          s.supportActionKey = "supportAction" + s.supportTurnSeq
+        }
+        reply(res, 200, supportPrompt(s, "supportGreeting"))
         return
       }
 
@@ -382,6 +591,43 @@ const server = http.createServer((req, res) => {
           return
         }
         const code = params.get(s.codeKey)
+        const canEnterSupport = s.supportEligible && s.codeAttempts === 0
+        if (
+          canEnterSupport &&
+          (code === "1" || code === "" || code === "None")
+        ) {
+          s.mode = "support"
+          s.supportStartedAt = Date.now()
+          s.supportTurnSeq = 1
+          s.supportActionKey = "supportAction1"
+          s.supportEndReported = false
+          s.supportBegan = false
+          const beginRes = await callSupportBackend(
+            "/internal/voice/begin-caller",
+            {
+              actor: id.slice(0, 24),
+              caller: s.phoneRaw.trim(),
+              lang: s.language === "he" ? "he" : "en",
+            },
+            SUPPORT_API_TIMEOUT_MS,
+          )
+          if (gate.closed) {
+            reply(res, 200, "hangup")
+            return
+          }
+          if (!beginRes.ok || beginRes.data?.ok !== true) {
+            s.mode = "game"
+            s.supportEligible = false
+            s.codeSequence += 1
+            s.codeKey = "gameCode" + s.codeSequence
+            const fallbackClip = !beginRes.ok ? "supportHuman" : "supportDenied"
+            reply(res, 200, returnToGamePrompt(s, fallbackClip))
+            return
+          }
+          s.supportBegan = true
+          reply(res, 200, supportPrompt(s, "supportGreeting"))
+          return
+        }
         s.codeAttempts += 1
         s.codeKey = "gameCode" + ++s.codeSequence
         if (!ROOM_CODE.test(code)) {
