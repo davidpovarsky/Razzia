@@ -1,0 +1,88 @@
+{
+  "capturedSource": "19714c98b413c41858447f8d2077eec4293b6abd",
+  "productSource": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+  "allNineOpened": true,
+  "originalCaptureRoot": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01",
+  "images": [
+    {
+      "case": "stern-entry-preview-round-1-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-preview-round-1-he-projector.png",
+      "sha256": "0d07af4fbef7c469cea191812a2e2b84a64c50fb9f731a37da02b08220aebde0",
+      "bytes": 1798448,
+      "opened": true,
+      "curated": true,
+      "file": "images/preview-round-01.png"
+    },
+    {
+      "case": "stern-entry-preview-round-2-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-preview-round-2-he-projector.png",
+      "sha256": "1f229c2c6a1f1cbf0f389ab084d70addb58edd269cf70fbaa0f6d9699db99dae",
+      "bytes": 1982975,
+      "opened": true,
+      "curated": true,
+      "file": "images/preview-round-02.png"
+    },
+    {
+      "case": "stern-entry-preview-round-3-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-preview-round-3-he-projector.png",
+      "sha256": "0c89fe155cf410058ab53d2190c707c5b3ee650e34a5823b020776c8598891bc",
+      "bytes": 2132390,
+      "opened": true,
+      "curated": true,
+      "file": "images/preview-round-03.png"
+    },
+    {
+      "case": "stern-entry-preview-round-4-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-preview-round-4-he-projector.png",
+      "sha256": "07287280e012b595df630a36ba8a4d30926fe9d63fdbe3e0e1979bb99feb8c1e",
+      "bytes": 1760914,
+      "opened": true,
+      "curated": true,
+      "file": "images/preview-round-04.png"
+    },
+    {
+      "case": "stern-entry-live-round-1-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-live-round-1-he-projector.png",
+      "sha256": "202cfcae119706f8827191f26bb88c957e28f4550ff2bfc0a114c21388e5755d",
+      "bytes": 1800594,
+      "opened": true,
+      "curated": true,
+      "file": "images/live-round-01.png"
+    },
+    {
+      "case": "stern-entry-live-round-2-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-live-round-2-he-projector.png",
+      "sha256": "369e35cea19b5c20964e85baa98c9d2ec415a42c8ef47c8597eaff63b800ae82",
+      "bytes": 1984976,
+      "opened": true,
+      "curated": true,
+      "file": "images/live-round-02.png"
+    },
+    {
+      "case": "stern-entry-live-round-3-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-live-round-3-he-projector.png",
+      "sha256": "a73b247d12d7d714254e7879fa8e15b85bbb5d508cf93388691b1c96f6c75596",
+      "bytes": 2133778,
+      "opened": true,
+      "curated": true,
+      "file": "images/live-round-03.png"
+    },
+    {
+      "case": "stern-entry-live-round-4-he-projector",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-live-round-4-he-projector.png",
+      "sha256": "90dbb2b2357f4106536230ab872c87d890bc35dada26cd6ada7e2580911a5b29",
+      "bytes": 1762698,
+      "opened": true,
+      "curated": true,
+      "file": "images/live-round-04.png"
+    },
+    {
+      "case": "stern-entry-live-round-1-pause-resume",
+      "source": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01/stern-entry-live-round-1-pause-resume.png",
+      "sha256": "ac99694a44d936da2ed3681476092490902f341057d7d84fe779497b930ba246",
+      "bytes": 1784584,
+      "opened": true,
+      "curated": false
+    }
+  ]
+}
