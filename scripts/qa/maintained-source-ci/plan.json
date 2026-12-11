@@ -1,9 +1,9 @@
 {
-  "status": "ROOT_REVIEWED_ONE_CORRECTED_CONFIG_HOSTED_ATTEMPT",
+  "status": "ROOT_REVIEWED_ONE_SINGLE_THREAD_HOSTED_ATTEMPT",
   "source": "84bbd9d81b85a3620879bd1f672814be1153d778",
   "pendingFinalSourceBinding": false,
   "rootAdmission": true,
-  "independentControllerReview": "3bb82c1452d6f69763c54d4b687432b0eab4a51fcbad727c099234584647d916",
+  "independentControllerReview": "6a8e679957dedbfce947a8997c67d49a488b3aef2c2b789491e48ab46aba0079",
   "sourceFilesSha256": "12721708c3227c54bae28fea06f262e6fcba262b61a78cd40f4cbeccffa64869",
   "sourceCount": 3215,
   "sourceBytes": 61677343,
@@ -182,7 +182,8 @@
       "name": "lint-before",
       "pnpmArgs": [
         "run",
-        "lint"
+        "lint",
+        "--threads=1"
       ],
       "scope": "lintPaths",
       "allowedExitCodes": [
@@ -194,7 +195,8 @@
       "name": "lint-fix",
       "pnpmArgs": [
         "run",
-        "lint:fix"
+        "lint:fix",
+        "--threads=1"
       ],
       "scope": "lintPaths",
       "allowedExitCodes": [
@@ -234,7 +236,8 @@
       "name": "lint-after",
       "pnpmArgs": [
         "run",
-        "lint"
+        "lint",
+        "--threads=1"
       ],
       "scope": "lintPaths",
       "allowedExitCodes": [
