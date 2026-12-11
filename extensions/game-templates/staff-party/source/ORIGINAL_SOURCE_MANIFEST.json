@@ -1,0 +1,268 @@
+{
+  "status": "UNPUBLISHED_DRAFT_REQUIRES_CUSTOMIZATION",
+  "sourceTask": "https://app.asana.com/0/0/1221279158790975",
+  "requirementEmails": [
+    "1a25649b23f0694c",
+    "1a25649f378aa6a5"
+  ],
+  "sourceWorkbook": {
+    "path": "source/Tadazz_Staff_Event_Questions.xlsx",
+    "bytes": 42858,
+    "sha256": "e35451b2c2081ac8d590c2e77496f0c7eb3269aeaf36124205c3e081e8ee37f1",
+    "libraryFileId": "file_000000002d04821083876a31082e23df"
+  },
+  "matchingDesignedWord": {
+    "name": "Tadazz_School_Staff_Quiz_Designed.docx",
+    "bytes": 39749,
+    "sha256": "8d8d9f8629e2aa69b3c949d5ab80b9fd3959f95d30e83d3bb578605042ba99b5"
+  },
+  "cover": {
+    "path": "package/shared/staff-party-cover.png",
+    "originalName": "Out of Office Staff Party.png",
+    "bytes": 2541525,
+    "sha256": "eafeed9ed64ca13686759de22bcfe62ba627bc6089618fa1768dfcfc72927c19",
+    "libraryFileId": "file_000000002bf081f48daad433868444f6",
+    "approvedDriveReference": "https://drive.google.com/file/d/1nGwnMzUhUJCSCeEUbRj3lm1RSGEZLXLB/view",
+    "driveByteIdentityIndependentlyChecked": false,
+    "regenerated": false
+  },
+  "counts": {
+    "questions": 34,
+    "quiz": 9,
+    "survey": 25,
+    "requiresCustomization": 18,
+    "requiresCreatorMedia": 4
+  },
+  "rounds": [
+    {
+      "firstQuestion": 1,
+      "lastQuestion": 6,
+      "category": "Staffroom survey"
+    },
+    {
+      "firstQuestion": 7,
+      "lastQuestion": 18,
+      "category": "How well do you know our school?"
+    },
+    {
+      "firstQuestion": 19,
+      "lastQuestion": 24,
+      "category": "Guess the staff member"
+    },
+    {
+      "firstQuestion": 25,
+      "lastQuestion": 33,
+      "category": "General knowledge and puzzles"
+    },
+    {
+      "firstQuestion": 34,
+      "lastQuestion": 34,
+      "category": "Final poll"
+    }
+  ],
+  "customization": [
+    {
+      "key": "staff-q07",
+      "questionNumber": 7,
+      "sourceSheetRow": 8,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q08",
+      "questionNumber": 8,
+      "sourceSheetRow": 9,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q09",
+      "questionNumber": 9,
+      "sourceSheetRow": 10,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q10",
+      "questionNumber": 10,
+      "sourceSheetRow": 11,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q11",
+      "questionNumber": 11,
+      "sourceSheetRow": 12,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q12",
+      "questionNumber": 12,
+      "sourceSheetRow": 13,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q13",
+      "questionNumber": 13,
+      "sourceSheetRow": 14,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q14",
+      "questionNumber": 14,
+      "sourceSheetRow": 15,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q15",
+      "questionNumber": 15,
+      "sourceSheetRow": 16,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q16",
+      "questionNumber": 16,
+      "sourceSheetRow": 17,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q17",
+      "questionNumber": 17,
+      "sourceSheetRow": 18,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": true
+    },
+    {
+      "key": "staff-q18",
+      "questionNumber": 18,
+      "sourceSheetRow": 19,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q19",
+      "questionNumber": 19,
+      "sourceSheetRow": 20,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": true
+    },
+    {
+      "key": "staff-q20",
+      "questionNumber": 20,
+      "sourceSheetRow": 21,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q21",
+      "questionNumber": 21,
+      "sourceSheetRow": 22,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": true
+    },
+    {
+      "key": "staff-q22",
+      "questionNumber": 22,
+      "sourceSheetRow": 23,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q23",
+      "questionNumber": 23,
+      "sourceSheetRow": 24,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": false
+    },
+    {
+      "key": "staff-q24",
+      "questionNumber": 24,
+      "sourceSheetRow": 25,
+      "requiresVerifiedChoicesAndAnswer": true,
+      "requiresCreatorMedia": true
+    }
+  ],
+  "sourceHelp": [
+    {
+      "topic": "Choose questions",
+      "instructions": "Keep the Questions sheet header (row 1). Delete whole rows you do not want, or copy complete rows into another Tadazz Questions sheet."
+    },
+    {
+      "topic": "Add questions",
+      "instructions": "Add one question per row with 2–5 consecutive answer choices. Leave unused answer cells empty."
+    },
+    {
+      "topic": "Quiz",
+      "instructions": "Set Type to quiz and Correct to the number of the correct answer (1–5). For multiple answers, separate the numbers with semicolons, e.g. 1;3."
+    },
+    {
+      "topic": "Survey",
+      "instructions": "Set Type to survey and leave Correct blank. No correct answer is scored."
+    },
+    {
+      "topic": "Yellow cells",
+      "instructions": "Replace the numbered example placeholders with real school-specific choices. These personalised questions are temporarily set to survey. Confirm the answer, enter its number in Correct and change Type to quiz before hosting."
+    },
+    {
+      "topic": "Peach question cells",
+      "instructions": "These questions need a photograph or handwriting image. Add the appropriate approved media in the Tadazz editor after importing; Excel imports text only."
+    },
+    {
+      "topic": "Timer",
+      "instructions": "Time in seconds. Blank defaults to 20; -1 means unlimited. Adjust the suggested timings to suit your event."
+    },
+    {
+      "topic": "Upload",
+      "instructions": "Save as .xlsx. Log in at tadazz.com, go to My Games, select Import, choose your file, review the summary and confirm."
+    },
+    {
+      "topic": "After import",
+      "instructions": "Choose your theme, add pictures and any opening, leaderboard or closing screens in the editor. Preview before playing."
+    },
+    {
+      "topic": "Important",
+      "instructions": "Do not rename or add columns, use formulas or add worksheets other than Help."
+    },
+    {
+      "topic": "Source",
+      "instructions": "Tadazz School Staff Quiz – latest designed Word sample (34 questions)."
+    },
+    {
+      "topic": "Round",
+      "instructions": "Rows in Questions sheet"
+    },
+    {
+      "topic": "Staffroom survey",
+      "instructions": "Rows 2–7"
+    },
+    {
+      "topic": "How well do you know our school?",
+      "instructions": "Rows 8–19"
+    },
+    {
+      "topic": "Guess the staff member",
+      "instructions": "Rows 20–25"
+    },
+    {
+      "topic": "General knowledge and puzzles",
+      "instructions": "Rows 26–34"
+    },
+    {
+      "topic": "Final poll",
+      "instructions": "Row 35"
+    }
+  ],
+  "remainingAcceptance": [
+    "Creator supplies and verifies school-specific choices, answers and four images.",
+    "Confirm latest filled Englander bank separately; this recovered workbook is a designed sample.",
+    "Dedicated theme composition and native editor, preview and live multi-device acceptance.",
+    "Authenticated package installation and saved-game reopening in an isolated test account.",
+    "Product acceptance before public catalogue or homepage admission."
+  ]
+}

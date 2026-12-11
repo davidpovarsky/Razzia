@@ -143,6 +143,12 @@ export function safeReturnTo(value: string | null): string {
     return `/studio/prepare?quiz=${encodeURIComponent(url.searchParams.get("quiz") ?? "")}`
   }
 
+  // Preserve this single first-party package choice across account sign-in.
+  // Other queries, duplicate keys, fragments and alternate template IDs stay rejected.
+  if (value === "/studio/create?template=staff-party") {
+    return value
+  }
+
   if (url.search) {
     return "/studio"
   }
