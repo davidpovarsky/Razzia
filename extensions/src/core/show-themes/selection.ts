@@ -5,6 +5,7 @@ import { backgroundTreatmentSchema } from "../background-treatment"
 import { z } from "zod"
 import { answerEntrancePresetSchema } from "../answer-entrances"
 import { STAGE_ANIMATION_PRESETS } from "../stage-animation-presets"
+import { readPublicPackageMediaPath } from "../packages/publication-paths"
 
 export const SHOW_THEME_SLOTS = [
   "firstPaint",
@@ -66,6 +67,10 @@ export function isSafeThemeAssetUrl(value: string): boolean {
   // oxlint-disable-next-line no-control-regex -- Control characters are explicitly rejected in persisted URLs.
   if (value.length > 2048 || /[\\\s\u0000-\u001f]/u.test(value)) {
     return false
+  }
+
+  if (readPublicPackageMediaPath(value)) {
+    return true
   }
 
   if (/^\/(media|sounds|tadazz-show)\/[A-Za-z0-9_@./-]+$/u.test(value)) {
