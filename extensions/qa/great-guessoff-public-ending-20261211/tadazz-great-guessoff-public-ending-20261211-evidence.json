@@ -1,0 +1,105 @@
+{
+  "schema": "tadazz.public.visual-observation.v1",
+  "reviewer": "/root/goldy_requirements",
+  "conversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "receiptWrittenAtUtc": "2026-12-11T15:20:13.311072+00:00",
+  "status": "BEFORE_EVIDENCE_CAPTURED_OPENED_SOURCE_UNBOUND",
+  "url": "https://tadazz.com/?view=preview&game=great-guessoff",
+  "browser": {
+    "name": "Chrome",
+    "surface": "cloud cdp",
+    "actualDomViewport": {
+      "width": 1363,
+      "height": 936,
+      "devicePixelRatio": 1
+    },
+    "documentLanguage": "he",
+    "documentDirection": "rtl",
+    "resized": false,
+    "originalScreenshotDimensionsKeptSeparate": true
+  },
+  "navigation": [
+    "Opened https://tadazz.com/",
+    "Clicked visible header Games control",
+    "Clicked visible Preview in Great Guess-off catalogue card",
+    "Used ordinary pause and visible stage slider to select final stage19 of19",
+    "Used previous/stage controls to select and pause adjacent stage18 of19",
+    "Returned to paused stage19 and marked tab as deliverable"
+  ],
+  "images": [
+    {
+      "path": "/workspace/shared/tadazz-great-guessoff-public-winner-20261211.jpg",
+      "phase": "settled winner / ending",
+      "stage": 19,
+      "stageTotal": 19,
+      "capturedAtUtc": "2026-12-11T15:17:50.153Z",
+      "bytes": 73155,
+      "sha256": "83fcf2c19b13b49711e9930abafdca12ded240b603b4d36ffd7c693cf5798381",
+      "format": "JPEG",
+      "originalPixelDimensions": [
+        1348,
+        926
+      ],
+      "openedForVisualReview": true
+    },
+    {
+      "path": "/workspace/shared/tadazz-great-guessoff-public-ranking-20261211.jpg",
+      "phase": "adjacent final scores",
+      "stage": 18,
+      "stageTotal": 19,
+      "capturedAtUtc": "2026-12-11T15:18:22.186Z",
+      "bytes": 115741,
+      "sha256": "8f2365873d096656a1da53fe02f5ead883042e99a45565194282ca940b8a0318",
+      "format": "JPEG",
+      "originalPixelDimensions": [
+        1348,
+        926
+      ],
+      "openedForVisualReview": true
+    }
+  ],
+  "visualFindings": [
+    {
+      "id": "winner-text-halo",
+      "scene": "stage19 ending",
+      "result": "VISIBLE_HALO",
+      "observation": "Diffuse lime glow is visible around the lime winner name. The name remains readable; heading, winner name and score do not overlap in this captured desktop still. The logo has its own artwork glow, distinct from the live winner text."
+    },
+    {
+      "id": "adjacent-ranking",
+      "scene": "stage18 final scores",
+      "result": "BOUNDED_READABLE_STILL",
+      "observation": "All four visible rank/name/score rows fit. Cream heading and lime numeric scores are readable on dark purple panels. No text or number overlap or clipped row is visible in this still. The displayed round/question pill reads01/01; no semantic correctness claim is made."
+    }
+  ],
+  "separateReadOnlyStyleObservation": {
+    "observedAtUtc": "2026-12-11T15:18:44.769Z",
+    "scene": "returned paused stage19",
+    "selector": ".tz-win-name",
+    "text": "שחקן לדוגמה 1",
+    "color": "rgb(239, 255, 66)",
+    "textShadow": "rgba(234, 255, 87, 0.333) 0px 0px 28px",
+    "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "computedFontSize": "86px",
+    "direction": "rtl",
+    "limitation": "Computed style was observed after returning to the same winner stage, separately from the original screenshot timestamp."
+  },
+  "sourceBoundary": {
+    "productionCommit": null,
+    "proposedFixReference": "736ec190",
+    "exactDeployedFixVerified": false,
+    "note": "This actual live public-theme before evidence is not a surrogate NQ ending image. The observed live28px shadow is not asserted to be the35px/90px source declaration referenced in the proposed fix."
+  },
+  "acceptanceLimits": [
+    "2 of2 captured original JPEGs personally opened. No global game/slide coverage denominator is implied.",
+    "Desktop only; no phone/tablet emulation or physical-device claim.",
+    "Paused stills do not qualify animation smoothness, motion timing, audio, focus traversal or live game persistence.",
+    "No login, account mutation, purchase, customer data write, local GCP runtime or product edit.",
+    "No after-fix acceptance or current production SHA binding."
+  ],
+  "browserClosure": {
+    "activityCompleted": true,
+    "deliverableAt": "paused stage19 winner",
+    "completionTitle": "Captured Great Guess-off ending"
+  }
+}
