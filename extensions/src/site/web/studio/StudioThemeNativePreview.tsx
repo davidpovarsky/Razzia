@@ -203,8 +203,15 @@ function InstalledRuntimePreview({
       }),
     [definition, registry, role],
   )
+  // Closing stays roster-free when an older SDK strips presentation metadata.
   const sceneData = useMemo(
-    () => previewSampleSceneData(phase === "leaderboard" ? "leaderboard" : "closing", undefined, locale),
+    () =>
+      previewSampleSceneData(
+        phase === "leaderboard" ? "leaderboard" : "closing",
+        undefined,
+        locale,
+        phase === "winner" || phase === "closing" ? phase : undefined,
+      ),
     [phase, locale],
   )
   const leaders = useMemo(
@@ -251,6 +258,15 @@ function InstalledRuntimePreview({
     locale,
     reducedMotion: thumbnail || Boolean(preference),
     title: name,
+    ...(phase === "winner"
+      ? { cardKind: "finale" }
+      : phase === "closing"
+        ? {
+            cardKind: "closing",
+            cardTitle: name,
+            scene: { subtitle: t("extensions:tadazzShow.finaleNoWinner") },
+          }
+        : {}),
     question: themeCatalogText(locale, "sampleQuestion"),
     questionNumber: 1,
     questionCount: 1,
@@ -260,7 +276,7 @@ function InstalledRuntimePreview({
       ...(phase === "results" ? { percent: [45, 30, 15, 10][index], correct: index === 1 } : {}),
     })),
     leaders,
-    finalLeaderboard: phase === "winner" || phase === "closing",
+    finalLeaderboard: phase === "winner",
     personalResult: null,
     phaseElapsedMs: elapsed,
     serverTime: startedAt + elapsed,
