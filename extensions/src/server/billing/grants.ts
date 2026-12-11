@@ -59,6 +59,7 @@ export function insertGrant(
     targetGame?: string | null
     targetGrant?: string | null
     sourceQuizId?: string | null
+    uniqueParticipants?: boolean
   },
 ) {
   const expiresAt = eventLicenceExpiry(
@@ -86,7 +87,9 @@ export function insertGrant(
       args.targetGame ?? null,
       expiresAt,
       isEventLicence(args.plan.id) ? (args.sourceQuizId ?? null) : null,
-      isEventLicence(args.plan.id) ? 1 : 0,
+      isEventLicence(args.plan.id)
+        ? Number(args.uniqueParticipants ?? true)
+        : 0,
       args.targetGrant ?? null,
     )
 }

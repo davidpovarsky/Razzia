@@ -148,8 +148,8 @@ export class BillingCheckout {
 
       this.db.sql
         .prepare(
-          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,game_id,created_at,source_quiz_id)
-        VALUES (?,?,?,?,?,?,?,?)`,
+          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,game_id,created_at,source_quiz_id,unique_participants)
+        VALUES (?,?,?,?,?,?,?,?,?)`,
         )
         .run(
           id,
@@ -160,6 +160,7 @@ export class BillingCheckout {
           request.gameId ?? null,
           now,
           request.quizId ?? null,
+          isEventLicence(plan.id) ? 1 : 0,
         )
     })
     const customer = this.db.sql
