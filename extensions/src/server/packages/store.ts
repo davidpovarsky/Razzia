@@ -8,7 +8,11 @@ import { z } from "zod"
 import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 import { showThemeSelectionSchema } from "../../core/show-themes/selection"
 import type { ThemePrincipal } from "../show-themes/review"
-import { inspectPackage, packageThemeDefinitions } from "./preflight"
+import {
+  derivePackageContentLabels,
+  inspectPackage,
+  packageThemeDefinitions,
+} from "./preflight"
 import {
   normalizePackageDocument,
   packageMediaName,
@@ -264,7 +268,11 @@ export class PackageStore {
 
     return this.details(p, upload)
   }
-  details(p: ThemePrincipal, upload: string) {
+  details(
+    p: ThemePrincipal,
+    upload: string,
+    options: { contentLabels?: boolean } = {},
+  ) {
     const row = this.own(p, upload)
     const report = row.report
       ? (JSON.parse(row.report) as ReturnType<typeof inspectPackage>["report"])
@@ -279,6 +287,9 @@ export class PackageStore {
       installedGames: JSON.parse(row.games) as string[],
       ...report,
       status: row.phase,
+      ...(options.contentLabels
+        ? { contentLabels: derivePackageContentLabels(this.readPackage(row)) }
+        : {}),
     }
   }
   list(p: ThemePrincipal) {

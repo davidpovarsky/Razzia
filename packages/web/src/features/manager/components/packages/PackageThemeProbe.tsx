@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { ThemeSandboxHost } from "@razzia/extensions/presentation"
-import { RUNTIME_PHASES, type RuntimeSnapshot } from "@razzia/extensions/core"
+import {
+  RUNTIME_PHASES,
+  packageContentDisplayName,
+  type RuntimeSnapshot,
+} from "@razzia/extensions/core"
 import Button from "@razzia/web/components/Button"
 import { GameViewer } from "../../../../../../../extensions/src/site/components/game-viewer/GameViewer"
 import { packageJson, type PackageReceipt } from "./package-api"
@@ -91,10 +95,24 @@ export function PackageThemeProbe({ receipt }: { receipt: PackageReceipt }) {
                     type="button"
                     key={theme.id}
                     size="sm"
+                    style={{
+                      maxWidth: "100%",
+                      height: "auto",
+                      whiteSpace: "normal",
+                      overflowWrap: "anywhere",
+                    }}
                     aria-pressed={theme.id === themeId}
                     onClick={() => setThemeId(theme.id)}
                   >
-                    {theme.id}
+                    <bdi>
+                      {packageContentDisplayName(
+                        receipt.contentLabels?.find(
+                          (label) =>
+                            label.id === theme.id && label.kind === theme.kind,
+                        ) ?? theme,
+                        i18n.resolvedLanguage ?? i18n.language,
+                      )}
+                    </bdi>
                   </Button>
                 ))}
               </div>

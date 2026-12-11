@@ -192,6 +192,107 @@ function selectedThemeFixture(
 }
 
 describe("portable package trust boundary", () => {
+  it("projects opt-in content labels from immutable descriptors without rewriting cached reports", () => {
+    const { store } = setup()
+    const fixture = createPackageFixture("complete")
+    const theme = JSON.parse(
+      fixture.files.get("theme/theme.json")!.toString(),
+    ) as ShowThemeDefinition
+    theme.localizations!.en[theme.nameKey] = "Approved English theme"
+    theme.localizations!.he = {
+      ...theme.localizations!.en,
+      [theme.nameKey]: "ערכת משחק מאושרת",
+    }
+    fixture.files.set("theme/theme.json", Buffer.from(JSON.stringify(theme)))
+    const manifest = {
+      ...fixture.manifest,
+      files: fixture.manifest.files.map((file) => {
+        const bytes = fixture.files.get(file.path)!
+
+        return { ...file, bytes: bytes.length, sha256: packageSha(bytes) }
+      }),
+    }
+    const draft = store.upload(
+      author,
+      packPackage(manifest, fixture.files),
+      randomUUID(),
+    )
+    const cachedReport = store.own(author, draft.uploadId).report
+    const changes = store.db.prepare("SELECT total_changes() AS count").get()
+    const read = vi.spyOn(store, "readPackage")
+    const legacy = store.details(author, draft.uploadId)
+    expect(store.details(author, draft.uploadId, { contentLabels: false })).toEqual(
+      legacy,
+    )
+    expect(read).not.toHaveBeenCalled()
+    expect(legacy).not.toHaveProperty("contentLabels")
+    expect(legacy.manifest).toEqual(manifest)
+
+    const { contentLabels, ...projected } = store.details(
+      author,
+      draft.uploadId,
+      { contentLabels: true },
+    )
+    expect(read).toHaveBeenCalledOnce()
+    expect(projected).toEqual(legacy)
+    expect(contentLabels).toEqual([
+      expect.objectContaining({
+        id: "fixture-arcade",
+        kind: "sandboxed-react-theme",
+        displayName: "Approved English theme",
+        displayNames: expect.objectContaining({
+          en: "Approved English theme",
+          he: "ערכת משחק מאושרת",
+        }),
+      }),
+      { id: "demo-game-1", kind: "game", displayName: "Package arcade game 1" },
+      { id: "demo-game-2", kind: "game", displayName: "Package arcade game 2" },
+    ])
+    expect(store.own(author, draft.uploadId).report).toBe(cachedReport)
+    expect(store.db.prepare("SELECT total_changes() AS count").get()).toEqual(
+      changes,
+    )
+  })
+
+  it("keeps long authored titles intact and checks owner and archive digest for content labels", () => {
+    const { store } = setup()
+    const fixture = createPackageFixture("game")
+    const game = JSON.parse(fixture.files.get("games/game-1.json")!.toString())
+    game.title = "א".repeat(1001)
+    fixture.files.set("games/game-1.json", Buffer.from(JSON.stringify(game)))
+    const manifest = {
+      ...fixture.manifest,
+      files: fixture.manifest.files.map((file) => {
+        const bytes = fixture.files.get(file.path)!
+
+        return { ...file, bytes: bytes.length, sha256: packageSha(bytes) }
+      }),
+    }
+    const draft = store.upload(
+      author,
+      packPackage(manifest, fixture.files),
+      randomUUID(),
+    )
+    expect(draft.games[0]!.summary?.title).toBe(game.title)
+    expect(
+      store.details(author, draft.uploadId, { contentLabels: true }).contentLabels,
+    ).toEqual([{ id: "demo-game-1", kind: "game" }])
+    expect(() =>
+      store.details(
+        { ...author, tenantId: "another-tenant" },
+        draft.uploadId,
+        { contentLabels: true },
+      ),
+    ).toThrow("PACKAGE_NOT_FOUND")
+    fs.writeFileSync(
+      path.join(store.tenantRoot(author.tenantId), draft.sourceDigest + ".tadazz"),
+      Buffer.from("changed archive"),
+    )
+    expect(() =>
+      store.details(author, draft.uploadId, { contentLabels: true }),
+    ).toThrow("PACKAGE_DIGEST_CHANGED")
+  })
+
   it("reclaims idle draft archives/jobs and permits same-key retry while counting orphan disk usage", () => {
     const { store } = setup()
     const fixture = createPackageFixture("game")

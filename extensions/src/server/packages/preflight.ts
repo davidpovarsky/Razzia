@@ -1,4 +1,11 @@
-import { showThemeDefinitionSchema } from "../../core/show-themes/definition"
+import {
+  SHOW_THEME_LOCALES,
+  showThemeDefinitionSchema,
+} from "../../core/show-themes/definition"
+import {
+  boundedPackageDisplayName,
+  type PackageContentLabel,
+} from "../../core/packages/content-labels"
 import { showThemeRegistry } from "../../core/show-themes/registry"
 import { sandboxDefinitionSchema } from "../../core/packages/protocol"
 import { preflightShowImport } from "../../core/show-import-preflight"
@@ -187,6 +194,70 @@ export function inspectPackage(bytes: Buffer) {
       status: "validated",
     },
   }
+}
+
+/** Presentation metadata from the accepted immutable inventory, never the manifest. */
+export function derivePackageContentLabels(
+  pkg: PortablePackage,
+): PackageContentLabel[] {
+  return pkg.manifest.contents.map((content) => {
+    const identity = { id: content.id, kind: content.kind }
+    const normalized = normalizePackageDocument(pkg, content.path)
+
+    if (content.kind === "game") {
+      const check = preflightShowImport(JSON.stringify(normalized), content.path)
+
+      if (!check.ok) {
+        throw new Error("PACKAGE_GAME_INVALID")
+      }
+
+      const displayName = boundedPackageDisplayName(check.summary?.title)
+
+      return {
+        ...identity,
+        ...(displayName === undefined ? {} : { displayName }),
+      }
+    }
+
+    const definition = showThemeDefinitionSchema.parse(normalized)
+
+    if (!definition.localizations) {
+      throw new Error("PACKAGE_THEME_LOCALES")
+    }
+
+    if (
+      definition.id !== content.id ||
+      definition.version !== pkg.manifest.version
+    ) {
+      throw new Error("PACKAGE_THEME_IDENTITY")
+    }
+
+    if (
+      content.kind === "sandboxed-react-theme"
+        ? definition.kind !== "sandboxed-react" ||
+          definition.rendererId !== "tadazz-sandbox-stage"
+        : definition.kind !== "declarative"
+    ) {
+      throw new Error("PACKAGE_THEME_IDENTITY")
+    }
+
+    const displayNames: NonNullable<PackageContentLabel["displayNames"]> = {}
+    for (const locale of SHOW_THEME_LOCALES) {
+      const displayName = boundedPackageDisplayName(
+        definition.localizations[locale]?.[definition.nameKey],
+      )
+
+      if (displayName !== undefined) {
+        displayNames[locale] = displayName
+      }
+    }
+
+    return {
+      ...identity,
+      ...(displayNames.en === undefined ? {} : { displayName: displayNames.en }),
+      ...(Object.keys(displayNames).length ? { displayNames } : {}),
+    }
+  })
 }
 
 export function packageThemeDefinitions(pkg: PortablePackage) {
