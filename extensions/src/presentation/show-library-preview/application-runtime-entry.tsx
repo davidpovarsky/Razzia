@@ -14,6 +14,7 @@ import "../legacy-effects.css"
 import "@fontsource-variable/rubik/wght.css"
 import { acquireNativePreviewFonts } from "./native-fonts"
 import { createApplicationFrameCommitOwner } from "./application-frame-commit"
+import { bridgeNativeStageHost } from "./native-stage-host"
 
 // Only immutable application CSS is shared. No frame, source, grant or root is retained.
 const compiledStyles = new WeakMap<
@@ -64,6 +65,7 @@ export function mount(
   }
 
   shadow.append(target)
+  const releaseNativeLayout = bridgeNativeStageHost(element, target)
   const commits = createApplicationFrameCommitOwner()
   const root = createRoot(target, {
     onUncaughtError: () =>
@@ -210,6 +212,7 @@ export function mount(
         shadow.adoptedStyleSheets = previousSheets
       }
 
+      releaseNativeLayout()
       root.unmount()
       fonts.dispose()
       shadow.replaceChildren()
