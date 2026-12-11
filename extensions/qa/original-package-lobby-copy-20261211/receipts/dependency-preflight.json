@@ -1,0 +1,478 @@
+{
+  "createdUtc": "2026-12-11T04:26:55.524766+00:00",
+  "sourceRoot": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210",
+  "candidateSourceRoot": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "candidateCommit": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "cacheRoot": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules",
+  "dependencyLinks": [
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/node_modules",
+      "target": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules",
+      "kind": "read-only bind source; shared cache unchanged"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@babel/parser",
+      "target": "../../../node_modules/.pnpm/@babel+parser@7.29.9/node_modules/@babel/parser",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@babel+parser@7.29.9/node_modules/@babel/parser"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@fontsource-variable/rubik",
+      "target": "../../../node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@hono/node-server",
+      "target": "../../../node_modules/.pnpm/@hono+node-server@2.1.4_hono@4.13.13/node_modules/@hono/node-server",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@hono+node-server@2.1.4_hono@4.13.13/node_modules/@hono/node-server"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@hono/zod-validator",
+      "target": "../../../node_modules/.pnpm/@hono+zod-validator@0.9.1_hono@4.13.13_zod@4.6.6/node_modules/@hono/zod-validator",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@hono+zod-validator@0.9.1_hono@4.13.13_zod@4.6.6/node_modules/@hono/zod-validator"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@lottiefiles/dotlottie-react",
+      "target": "../../../node_modules/.pnpm/@lottiefiles+dotlottie-react@0.17.1_react@19.3.0/node_modules/@lottiefiles/dotlottie-react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@lottiefiles+dotlottie-react@0.17.1_react@19.3.0/node_modules/@lottiefiles/dotlottie-react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@playwright/test",
+      "target": "../../../node_modules/.pnpm/@playwright+test@1.64.0/node_modules/@playwright/test",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@playwright+test@1.64.0/node_modules/@playwright/test"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@razzia/common",
+      "target": "../../../packages/common",
+      "resolved": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/common"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@tanstack/react-query",
+      "target": "../../../node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@tanstack/react-router",
+      "target": "../../../node_modules/.pnpm/@tanstack+react-router@1.170.42_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@tanstack/react-router",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-router@1.170.42_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@tanstack/react-router"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@types/node",
+      "target": "../../../node_modules/.pnpm/@types+node@26.6.5/node_modules/@types/node",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+node@26.6.5/node_modules/@types/node"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@types/react",
+      "target": "../../../node_modules/.pnpm/@types+react@19.3.0/node_modules/@types/react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+react@19.3.0/node_modules/@types/react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@types/react-dom",
+      "target": "../../../node_modules/.pnpm/@types+react-dom@19.3.0_@types+react@19.3.0/node_modules/@types/react-dom",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+react-dom@19.3.0_@types+react@19.3.0/node_modules/@types/react-dom"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/@vitejs/plugin-react",
+      "target": "../../../node_modules/.pnpm/@vitejs+plugin-react@6.1.2_vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_/node_modules/@vitejs/plugin-react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@vitejs+plugin-react@6.1.2_vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_/node_modules/@vitejs/plugin-react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/esbuild",
+      "target": "../../node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/hono",
+      "target": "../../node_modules/.pnpm/hono@4.13.13/node_modules/hono",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/hono@4.13.13/node_modules/hono"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/http-status-codes",
+      "target": "../../node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/i18next",
+      "target": "../../node_modules/.pnpm/i18next@26.4.3_typescript@7.0.2/node_modules/i18next",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/i18next@26.4.3_typescript@7.0.2/node_modules/i18next"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/lucide-react",
+      "target": "../../node_modules/.pnpm/lucide-react@1.55.0_@types+react@19.3.0_react@19.3.0/node_modules/lucide-react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/lucide-react@1.55.0_@types+react@19.3.0_react@19.3.0/node_modules/lucide-react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/modern-screenshot",
+      "target": "../../node_modules/.pnpm/modern-screenshot@4.7.0/node_modules/modern-screenshot",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/modern-screenshot@4.7.0/node_modules/modern-screenshot"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/motion",
+      "target": "../../node_modules/.pnpm/motion@14.1.0_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/motion",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/motion@14.1.0_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/motion"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/qrcode.react",
+      "target": "../../node_modules/.pnpm/qrcode.react@4.2.0_react@19.3.0/node_modules/qrcode.react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/qrcode.react@4.2.0_react@19.3.0/node_modules/qrcode.react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/radix-ui",
+      "target": "../../node_modules/.pnpm/radix-ui@1.7.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@19.3.0_react-d_c0043214f7c1e350093fa1c4499960a7/node_modules/radix-ui",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/radix-ui@1.7.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@19.3.0_react-d_c0043214f7c1e350093fa1c4499960a7/node_modules/radix-ui"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/react",
+      "target": "../../node_modules/.pnpm/react@19.3.0/node_modules/react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/react-dom",
+      "target": "../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/react-i18next",
+      "target": "../../node_modules/.pnpm/react-i18next@17.0.16_i18next@26.4.3_typescript@7.0.2__react-dom@19.3.0_react@19.3.0__react@19.3.0_typescript@7.0.2/node_modules/react-i18next",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-i18next@17.0.16_i18next@26.4.3_typescript@7.0.2__react-dom@19.3.0_react@19.3.0__react@19.3.0_typescript@7.0.2/node_modules/react-i18next"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/socket.io-client",
+      "target": "../../node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tailwindcss",
+      "target": "../../node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx",
+      "target": "../../node_modules/.pnpm/tsx@4.23.15/node_modules/tsx",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/typescript",
+      "target": "../../node_modules/.pnpm/typescript@7.0.2/node_modules/typescript",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/uuid",
+      "target": "../../node_modules/.pnpm/uuid@14.0.3/node_modules/uuid",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/vite",
+      "target": "../../node_modules/.pnpm/vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15/node_modules/vite",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15/node_modules/vite"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/vitest",
+      "target": "../../node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/vitest@5.0.3_@types+node@26.6.5_@vitest+coverage-v8@5.0.3_vite@8.3.4_@types+node@26.6.5_affc8359b79ad34843a9fe8364129462/node_modules/vitest"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/zod",
+      "target": "../../node_modules/.pnpm/zod@4.6.6/node_modules/zod",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/common/node_modules/@types/node",
+      "target": "../../../../node_modules/.pnpm/@types+node@26.6.5/node_modules/@types/node",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+node@26.6.5/node_modules/@types/node"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/common/node_modules/socket.io",
+      "target": "../../../node_modules/.pnpm/socket.io@4.8.4/node_modules/socket.io",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io@4.8.4/node_modules/socket.io"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/common/node_modules/typescript",
+      "target": "../../../node_modules/.pnpm/typescript@7.0.2/node_modules/typescript",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/common/node_modules/zod",
+      "target": "../../../node_modules/.pnpm/zod@4.6.6/node_modules/zod",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@dnd-kit/core",
+      "target": "../../../../node_modules/.pnpm/@dnd-kit+core@6.3.1_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@dnd-kit/core",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@dnd-kit+core@6.3.1_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@dnd-kit/core"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@dnd-kit/modifiers",
+      "target": "../../../../node_modules/.pnpm/@dnd-kit+modifiers@9.0.0_@dnd-kit+core@6.3.1_react-dom@19.3.0_react@19.3.0__react@19.3.0__react@19.3.0/node_modules/@dnd-kit/modifiers",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@dnd-kit+modifiers@9.0.0_@dnd-kit+core@6.3.1_react-dom@19.3.0_react@19.3.0__react@19.3.0__react@19.3.0/node_modules/@dnd-kit/modifiers"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@dnd-kit/sortable",
+      "target": "../../../../node_modules/.pnpm/@dnd-kit+sortable@10.0.0_@dnd-kit+core@6.3.1_react-dom@19.3.0_react@19.3.0__react@19.3.0__react@19.3.0/node_modules/@dnd-kit/sortable",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@dnd-kit+sortable@10.0.0_@dnd-kit+core@6.3.1_react-dom@19.3.0_react@19.3.0__react@19.3.0__react@19.3.0/node_modules/@dnd-kit/sortable"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@dnd-kit/utilities",
+      "target": "../../../../node_modules/.pnpm/@dnd-kit+utilities@3.2.2_react@19.3.0/node_modules/@dnd-kit/utilities",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@dnd-kit+utilities@3.2.2_react@19.3.0/node_modules/@dnd-kit/utilities"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@fontsource-variable/rubik",
+      "target": "../../../../node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@hookform/resolvers",
+      "target": "../../../../node_modules/.pnpm/@hookform+resolvers@5.9.1_react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0__zod@4.6.6/node_modules/@hookform/resolvers",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@hookform+resolvers@5.9.1_react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0__zod@4.6.6/node_modules/@hookform/resolvers"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@razzia/common",
+      "target": "../../../common",
+      "resolved": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/common"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@razzia/extensions",
+      "target": "../../../../extensions",
+      "resolved": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@razzia/socket",
+      "target": "../../../socket",
+      "resolved": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/socket"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@tailwindcss/vite",
+      "target": "../../../../node_modules/.pnpm/@tailwindcss+vite@4.3.3_vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_/node_modules/@tailwindcss/vite",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tailwindcss+vite@4.3.3_vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_/node_modules/@tailwindcss/vite"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@tanstack/react-query",
+      "target": "../../../../node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@tanstack/react-router",
+      "target": "../../../../node_modules/.pnpm/@tanstack+react-router@1.170.42_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@tanstack/react-router",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-router@1.170.42_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@tanstack/react-router"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@tanstack/router-plugin",
+      "target": "../../../../node_modules/.pnpm/@tanstack+router-plugin@1.168.43_@tanstack+react-router@1.170.42_react-dom@19.3.0_react_d0f42dda3f3176ba3c4d15aa1c3a589a/node_modules/@tanstack/router-plugin",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+router-plugin@1.168.43_@tanstack+react-router@1.170.42_react-dom@19.3.0_react_d0f42dda3f3176ba3c4d15aa1c3a589a/node_modules/@tanstack/router-plugin"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@types/node",
+      "target": "../../../../node_modules/.pnpm/@types+node@26.6.5/node_modules/@types/node",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+node@26.6.5/node_modules/@types/node"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@types/react",
+      "target": "../../../../node_modules/.pnpm/@types+react@19.3.0/node_modules/@types/react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+react@19.3.0/node_modules/@types/react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@types/react-dom",
+      "target": "../../../../node_modules/.pnpm/@types+react-dom@19.3.0_@types+react@19.3.0/node_modules/@types/react-dom",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@types+react-dom@19.3.0_@types+react@19.3.0/node_modules/@types/react-dom"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/@vitejs/plugin-react",
+      "target": "../../../../node_modules/.pnpm/@vitejs+plugin-react@6.1.2_vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_/node_modules/@vitejs/plugin-react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@vitejs+plugin-react@6.1.2_vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_/node_modules/@vitejs/plugin-react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/clsx",
+      "target": "../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/clsx@2.1.1/node_modules/clsx"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/hono",
+      "target": "../../../node_modules/.pnpm/hono@4.13.13/node_modules/hono",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/hono@4.13.13/node_modules/hono"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/http-status-codes",
+      "target": "../../../node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/http-status-codes@2.3.0/node_modules/http-status-codes"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/i18next",
+      "target": "../../../node_modules/.pnpm/i18next@26.4.3_typescript@7.0.2/node_modules/i18next",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/i18next@26.4.3_typescript@7.0.2/node_modules/i18next"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/i18next-browser-languagedetector",
+      "target": "../../../node_modules/.pnpm/i18next-browser-languagedetector@8.2.1/node_modules/i18next-browser-languagedetector",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/i18next-browser-languagedetector@8.2.1/node_modules/i18next-browser-languagedetector"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/lucide-react",
+      "target": "../../../node_modules/.pnpm/lucide-react@1.55.0_@types+react@19.3.0_react@19.3.0/node_modules/lucide-react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/lucide-react@1.55.0_@types+react@19.3.0_react@19.3.0/node_modules/lucide-react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/motion",
+      "target": "../../../node_modules/.pnpm/motion@14.1.0_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/motion",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/motion@14.1.0_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/motion"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/qrcode.react",
+      "target": "../../../node_modules/.pnpm/qrcode.react@4.2.0_react@19.3.0/node_modules/qrcode.react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/qrcode.react@4.2.0_react@19.3.0/node_modules/qrcode.react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/radix-ui",
+      "target": "../../../node_modules/.pnpm/radix-ui@1.7.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@19.3.0_react-d_c0043214f7c1e350093fa1c4499960a7/node_modules/radix-ui",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/radix-ui@1.7.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@19.3.0_react-d_c0043214f7c1e350093fa1c4499960a7/node_modules/radix-ui"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/react",
+      "target": "../../../node_modules/.pnpm/react@19.3.0/node_modules/react",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/react-confetti",
+      "target": "../../../node_modules/.pnpm/react-confetti@6.4.0_react@19.3.0/node_modules/react-confetti",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-confetti@6.4.0_react@19.3.0/node_modules/react-confetti"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/react-dom",
+      "target": "../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/react-hook-form",
+      "target": "../../../node_modules/.pnpm/react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0/node_modules/react-hook-form",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0/node_modules/react-hook-form"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/react-hot-toast",
+      "target": "../../../node_modules/.pnpm/react-hot-toast@2.6.1_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@19.3.0__37b0795842cf28ab52c427197b5b8364/node_modules/react-hot-toast",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-hot-toast@2.6.1_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@19.3.0__37b0795842cf28ab52c427197b5b8364/node_modules/react-hot-toast"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/react-i18next",
+      "target": "../../../node_modules/.pnpm/react-i18next@17.0.16_i18next@26.4.3_typescript@7.0.2__react-dom@19.3.0_react@19.3.0__react@19.3.0_typescript@7.0.2/node_modules/react-i18next",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-i18next@17.0.16_i18next@26.4.3_typescript@7.0.2__react-dom@19.3.0_react@19.3.0__react@19.3.0_typescript@7.0.2/node_modules/react-i18next"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/socket.io-client",
+      "target": "../../../node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/tailwind-merge",
+      "target": "../../../node_modules/.pnpm/tailwind-merge@3.7.0/node_modules/tailwind-merge",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwind-merge@3.7.0/node_modules/tailwind-merge"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/tailwindcss",
+      "target": "../../../node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss@4.3.3/node_modules/tailwindcss"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/tailwindcss-animated",
+      "target": "../../../node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/typescript",
+      "target": "../../../node_modules/.pnpm/typescript@7.0.2/node_modules/typescript",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/typescript@7.0.2/node_modules/typescript"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/use-sound",
+      "target": "../../../node_modules/.pnpm/use-sound@5.0.0_react@19.3.0/node_modules/use-sound",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/use-sound@5.0.0_react@19.3.0/node_modules/use-sound"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/uuid",
+      "target": "../../../node_modules/.pnpm/uuid@14.0.3/node_modules/uuid",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/vite",
+      "target": "../../../node_modules/.pnpm/vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15/node_modules/vite",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/vite@8.3.4_@types+node@26.6.5_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15/node_modules/vite"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/zod",
+      "target": "../../../node_modules/.pnpm/zod@4.6.6/node_modules/zod",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/packages/web/node_modules/zustand",
+      "target": "../../../node_modules/.pnpm/zustand@5.0.15_@types+react@19.3.0_react@19.3.0_use-sync-external-store@1.7.0_react@19.3.0_/node_modules/zustand",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zustand@5.0.15_@types+react@19.3.0_react@19.3.0_use-sync-external-store@1.7.0_react@19.3.0_/node_modules/zustand"
+    }
+  ],
+  "pins": [
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "d192ab3fcbb89595483a3fb69fcdae41b65ebe62b673b536c1c0fff9fac36abd"
+    },
+    {
+      "path": "package.json",
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd"
+    },
+    {
+      "path": "extensions/package.json",
+      "sha256": "82826958b3f1a2c8c848a844cae793ba5f733cfc4e0aa7a92686bbe74c0e5a66"
+    },
+    {
+      "path": "packages/common/package.json",
+      "sha256": "8573c6e7985cad2d3ff9292588be16fcafa474ee144fd1fa27280b122cd45c53"
+    },
+    {
+      "path": "packages/web/package.json",
+      "sha256": "b6f59de165d280fdc70c43498c53f324d2f7115cda8559f425cc638e01b81a02"
+    },
+    {
+      "path": "extensions/qa/package-authoring.ts",
+      "sha256": "b1ca8f9efc7b9242ec4d11d605d9e9c36df1212caef7e74513ff4cc270d17ae3"
+    },
+    {
+      "path": "extensions/src/server/packages/archive.ts",
+      "sha256": "8faf12897286353c8ab6c460eca236ffb76b35af79b05039ae8019a89202b31f"
+    },
+    {
+      "path": "extensions/src/server/packages/preflight.ts",
+      "sha256": "47d0d2a8928e8753463386508306374d4784babd3ae0d8454069e1920db4b079"
+    },
+    {
+      "path": "extensions/src/core/packages/manifest.ts",
+      "sha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019"
+    },
+    {
+      "path": "scripts/qa/package-build-worker-systemd.py",
+      "sha256": "e66826f04cf9796b1bb0b0ceeeaba646836f4555380642e0b39e711808bc9df1"
+    },
+    {
+      "path": "extensions/node_modules/tsx/package.json",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/package.json",
+      "sha256": "ab5f14c4251638844ade3905d3cfc52fc1c833644694d655a05f6d0ca746b83c"
+    },
+    {
+      "path": "extensions/node_modules/esbuild/package.json",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/package.json",
+      "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    },
+    {
+      "path": "extensions/node_modules/react/package.json",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react@19.3.0/node_modules/react/package.json",
+      "sha256": "6e003e4e9ed25afa7fdd55613f8aa877cefa9b359d9c13f81ee704030248e24e"
+    },
+    {
+      "path": "extensions/node_modules/zod/package.json",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/package.json",
+      "sha256": "cff7e142055a9dd9bc2947a71ca3fb5e3aacdfda966d7728993ff3656245b94a"
+    },
+    {
+      "path": "packages/web/node_modules/@fontsource-variable/rubik/package.json",
+      "resolved": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/package.json",
+      "sha256": "10a0e96b78e2aa2810b638f056a2456fcc9eca48ec90bfd505382b98bfc6b0a9"
+    }
+  ],
+  "installed": false,
+  "cacheChanged": false
+}

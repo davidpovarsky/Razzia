@@ -1,0 +1,20 @@
+{
+  "productCommit": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "baseCommit": "eb75b1596b7e98a020472acc5ab9c28e923bcfdb",
+  "nativeCases": 9,
+  "retainedScreenshots": 15,
+  "openedAndReviewed": [
+    "number-quest-he-phone-lobby-0.png",
+    "number-quest-he-phone-lobby-1.png",
+    "number-quest-he-phone-lobby-5-document-scrolled.png",
+    "time-travellers-he-phone-lobby-0.png",
+    "time-travellers-he-phone-lobby-1.png",
+    "time-travellers-he-phone-lobby-5-document-scrolled.png",
+    "staff-party-he-phone-lobby-0.png",
+    "staff-party-he-phone-lobby-1.png",
+    "staff-party-he-phone-lobby-5-document-scrolled.png"
+  ],
+  "additionalIntermediateScrollScreenshotsRetained": 6,
+  "observed": "Correct 0/1/5 Hebrew public count labels; original typefaces, artwork, colors, QR/PIN/phone/link, readable player labels and working native scrolling retained. Existing list clipping during scroll is the native scrolling viewport, not hidden players.",
+  "scope": "Actual ThemeSandboxHost / sandboxDocument and guarded canonical compiled original packages; synthetic local roster. No private install, customer session, public publishing, WebKit, physical-device or production acceptance."
+}

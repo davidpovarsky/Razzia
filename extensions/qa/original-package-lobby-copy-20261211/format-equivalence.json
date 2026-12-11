@@ -1,0 +1,16 @@
+{
+  "capturedSource": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "formattedSource": "1a25e2585a5a4a2d6315305bb904c9b8e9657683",
+  "wholeRuntimeBundleIdentical": true,
+  "capturedBundleSha256": "39a8b9287cd835912d801194b0cf161cf31be6de3e26c6dd9ea629031e58d42d",
+  "formattedBundleSha256": "39a8b9287cd835912d801194b0cf161cf31be6de3e26c6dd9ea629031e58d42d",
+  "jsCssAssetsIdentical": true,
+  "nativeCaptureReuse": "The exact emitted runtime bytes are unchanged. The original nine-case native capture remains at7702986e; no new browser execution is claimed.",
+  "unchangedOtherPackages": [
+    "number-quest-original/1.2.0",
+    "staff-party-original/1.0.0"
+  ],
+  "formatCheck": "All9 originally changed product files pass project Prettier. The4 formatting hunks in Time entry existed before the copy change; no behavior was edited.",
+  "compileSeconds": 6.12,
+  "peakCombinedBytes": 272048128
+}

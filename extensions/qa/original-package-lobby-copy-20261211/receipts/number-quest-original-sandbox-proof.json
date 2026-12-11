@@ -1,0 +1,16 @@
+{
+  "unit": "tadazz-parity-build-68fa98cb048e4aea8ba9dd918b13acfd",
+  "exitCode": 0,
+  "seconds": 6.838,
+  "sourceDigest": "22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b",
+  "privateNetwork": true,
+  "privateRoot": true,
+  "uid": 65534,
+  "readOnlySource": true,
+  "memoryMax": 805306368,
+  "tasksMax": 48,
+  "runtimeMaxSeconds": 45,
+  "sdkSha256": "cd3efb7227f4293c522acbfb72dd8d95e91dd6b244d094e3ebb21ddb305d98b6",
+  "builderSha256": "0e79ba225e80a9cf12dbd5c95ae40c6b2a86a51d3fb98ef1b837f2df5cd88d18",
+  "diagnostic": ""
+}
