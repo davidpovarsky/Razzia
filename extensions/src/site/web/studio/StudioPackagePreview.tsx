@@ -24,18 +24,46 @@ function PackagePage({ children }: { children: import("react").ReactNode }) {
   const { t } = useTranslation()
 
   return (
-    <main
-      className="font-display min-h-dvh p-4 md:p-8"
-      style={{ maxWidth: 1400, marginInline: "auto" }}
-    >
-      <header className="mb-5 flex items-center justify-between gap-4">
-        <SiteLink href="/studio/games" className="font-semibold">
-          Tadazz
-        </SiteLink>
-        <SiteLink href="/studio/games">{t("common:back")}</SiteLink>
-      </header>
-      {children}
-    </main>
+    <ReferenceCanvas variant="studio" styles={studio}>
+      <style>
+        {corrections}
+        {studioStyle}
+        {sitePlatformStyle}
+        {packageStyle}
+      </style>
+      <main
+        className="site-package-consent-page"
+        style={{
+          width: "100%",
+          maxWidth: 960,
+          marginInline: "auto",
+          padding: "clamp(16px, 4vw, 32px)",
+        }}
+      >
+        <header
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
+            marginBottom: 24,
+          }}
+        >
+          <SiteLink href="/studio/games" aria-label="Tadazz">
+            <img
+              src="/tadazz-design-reference/marketing-logo.webp"
+              alt="Tadazz"
+              style={{ display: "block", width: 120, maxWidth: "100%" }}
+            />
+          </SiteLink>
+          <SiteLink className="btn ghost" href="/studio/games">
+            {t("common:back")}
+          </SiteLink>
+        </header>
+        {children}
+      </main>
+    </ReferenceCanvas>
   )
 }
 
