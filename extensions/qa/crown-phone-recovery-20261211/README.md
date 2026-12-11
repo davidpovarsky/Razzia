@@ -46,3 +46,7 @@ This is Chromium static/reduced-motion source qualification. It does not accept 
 ## Narrow engineering delivery
 
 This review branch is based on Engineering wave4 a533b805ea412d7ff8a4fdde142181a5558d2718. It applies only product bfa62cdff0b226f8e1931746e9f07c68f340f1f3 and its immutable evidence. delivery-composition.json records the replay and all seven file hashes. The exact added/removed source lines match the captured original patch; pre-existing Stern and AP changes in the Engineering base are preserved. This source composition has not received a new browser run. It introduces no privacy/Birthday ancestry and does not replace their already-composed changes. Engineering must regenerate final runtime pins and obtain independent acceptance for the final build.
+
+### Immutable review base update
+
+The review branch now includes immutable Engineering base d57877f625ac97c0fef4b952b238c32cf9698b76 through an ordinary merge, with no force-push. The only product diff against this base is the original seven-file Crown edit; every product byte remains identical to the previous qualified review head. Current privacy/session/metrics code is retained. review-base-binding.json records this update. No new runtime acceptance is claimed.
