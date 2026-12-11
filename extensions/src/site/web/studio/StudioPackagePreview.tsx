@@ -58,7 +58,7 @@ function PackagePage({ children }: { children: import("react").ReactNode }) {
             />
           </SiteLink>
           <SiteLink className="btn ghost" href="/studio/games">
-            {t("common:back")}
+            {t("tadazzSite:Back")}
           </SiteLink>
         </header>
         {children}
@@ -115,7 +115,7 @@ export function StudioPackagePreview() {
             />
           </SiteLink>
           <SiteLink className="btn ghost" href="/studio/games">
-            {t("common:back")}
+            {t("tadazzSite:Back")}
           </SiteLink>
         </header>
         <div>
