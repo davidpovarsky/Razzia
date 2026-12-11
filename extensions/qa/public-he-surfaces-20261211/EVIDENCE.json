@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "capture_method": "Actual cloud Chromium screenshots; each image opened and visually inspected by root",
+  "served_source_commit": "UNBOUND",
+  "engineering_source_candidate": "8aa7ac9556165134673a6d81a440ff230f128676",
+  "candidate_deployed": false,
+  "after_candidate_capture": false,
+  "browser_tab": "1119241419",
+  "scope": "Four public Hebrew desktop frames only",
+  "screenshots": [
+    {
+      "file": "home-he.jpg",
+      "source": "tadazz-public-home-he-20261211T123154Z.jpg",
+      "sha256": "1be5adc57b4abeefe36f08b595b74d53d848810c5c5ad82dea42dc06a4a3c564",
+      "bytes": 138457,
+      "dimensions": [
+        1348,
+        926
+      ],
+      "capture_time_utc": "2026-12-11T12:31:54.955442Z",
+      "url": "https://tadazz.com/",
+      "finding": "BEFORE: Hebrew page still serves English demo question/answers. Existing Home e27 source addresses this; no new product patch in this evidence commit."
+    },
+    {
+      "file": "pricing-he.jpg",
+      "source": "tadazz-public-pricing-he-20261211.jpg",
+      "sha256": "3a6cbb80f7caf312a1b6165e6620947d9ccad2cfcc28ac4405cd4ca7b308b389",
+      "bytes": 59611,
+      "dimensions": [
+        1348,
+        926
+      ],
+      "capture_time_utc": "2026-12-11T12:32:04.115310Z",
+      "url": "https://tadazz.com/?view=pricing",
+      "finding": "Four live licence cards visually inspected: primary labels and prices readable without overlap in this desktop frame. No checkout, responsive or pricing correctness acceptance claimed."
+    },
+    {
+      "file": "how-he.jpg",
+      "source": "tadazz-public-how-he-20261211.jpg",
+      "sha256": "12b28ca85f3b9479672ac3e1276904ca104baa55a72f372d789fefb0785039fe",
+      "bytes": 89970,
+      "dimensions": [
+        1348,
+        926
+      ],
+      "capture_time_utc": "2026-12-11T12:32:25.423002Z",
+      "url": "https://tadazz.com/?view=how",
+      "finding": "Four instructional cards visually inspected. Step03 numeral appears partly obscured by its TV illustration; mapping to existing held How f3aa requested before any new change."
+    },
+    {
+      "file": "signup-he.jpg",
+      "source": "tadazz-public-signup-he-20261211T123243Z.jpg",
+      "sha256": "3dddc9a7a281a8624e88a7a3dfd02aa3a113a4da2a7ea3a2b13604f700502203",
+      "bytes": 42000,
+      "dimensions": [
+        1363,
+        936
+      ],
+      "capture_time_utc": "2026-12-11T12:32:43.846736Z",
+      "url": "https://tadazz.com/signup?returnTo=%2Fstudio%2Fcreate",
+      "finding": "Observed actual Create navigation leads to signup in this unauthenticated cloud session. Heading, empty fields and CTA fit without overlap in this frame. No credentials entered, account created or authenticated account/payment acceptance claimed."
+    }
+  ],
+  "limitations": [
+    "No mobile or physical iPad coverage",
+    "No authenticated Studio or payment flow",
+    "No candidate compile, runtime or after-image evidence",
+    "No whole-platform acceptance",
+    "Home and How findings belong to already owned source waves"
+  ],
+  "recorded_at_utc": "2026-12-11T12:34:51.419354+00:00"
+}
