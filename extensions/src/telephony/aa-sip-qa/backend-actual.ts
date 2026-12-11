@@ -22,14 +22,14 @@ const definitions = [
 mkdirSync(join(fixture, "quizz"), { recursive: true })
 for (const room of definitions) {
   writeFileSync(
-    join(fixture, "quizz", room.id + ".json"),
+    join(fixture, "quizz", `${room.id}.json`),
     JSON.stringify({
       id: room.id,
       subject: room.id,
       gameMode: "quiz",
       questions: [0, 1].map((index) => ({
         type: "single",
-        question: "Synthetic question " + index,
+        question: `Synthetic question ${index}`,
         answers: ["One", "Two", "Three", "Four", "Five"],
         solutions: [room.index],
         cooldown: 3,
@@ -49,7 +49,7 @@ const registry = Registry.getInstance()
 const base = "http://127.0.0.1:3019"
 
 type Game = NonNullable<ReturnType<typeof registry.getGameById>>
-type Room = {
+interface Room {
   game: Game
   socket: Socket
   code: string
@@ -160,25 +160,25 @@ const server = createAdaptorServer({
 
     if (frame.action === "join_or_poll" && frame.inviteCode) {
       if (!res.ok) {
-        counters.failures++
+        counters.failures += 1
       } else {
         const actualRoom = rooms.find(
           (room) => room.game.gameId === result.state.gameId,
         )
 
         if (!actualRoom || actualRoom !== expectedRoom) {
-          counters.wrongRoom++
+          counters.wrongRoom += 1
         } else {
           const prior = actualRoom.roster.get(frame.phone)
 
           if (prior) {
-            counters.reconnects++
+            counters.reconnects += 1
 
             if (prior !== result.rosterPlayerId) {
-              counters.changedRoster++
+              counters.changedRoster += 1
             }
           } else {
-            counters.joins++
+            counters.joins += 1
           }
 
           actualRoom.roster.set(frame.phone, result.rosterPlayerId)
@@ -187,38 +187,38 @@ const server = createAdaptorServer({
       }
     } else {
       if (!expectedRoom || frame.gameId !== expectedRoom.game.gameId) {
-        counters.wrongRoom++
+        counters.wrongRoom += 1
       }
 
       if (res.status === 403) {
-        counters.bindingErrors++
+        counters.bindingErrors += 1
       }
 
       if (!res.ok) {
-        counters.failures++
+        counters.failures += 1
       }
 
       if (frame.action === "join_or_poll") {
-        counters.polls++
+        counters.polls += 1
       }
 
       if (frame.action === "hangup" && result.disconnected) {
-        counters.hangups++
+        counters.hangups += 1
       }
 
       if (frame.action === "answer") {
-        counters.answerRequests++
+        counters.answerRequests += 1
 
         if (result.accepted) {
           const key =
             frame.gameId + ":" + frame.rosterPlayerId + ":" + frame.epoch
 
           if (answered.has(key)) {
-            counters.duplicateAnswers++
+            counters.duplicateAnswers += 1
           }
 
           answered.add(key)
-          counters.accepted++
+          counters.accepted += 1
         }
       }
     }
@@ -235,7 +235,7 @@ async function api(path: string, payload: object, token?: string) {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      ...(token ? { Authorization: "Bearer " + token } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(6_000),
@@ -248,7 +248,7 @@ async function api(path: string, payload: object, token?: string) {
 function waitEvent(socket: Socket, name: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(
-      () => reject(new Error("Socket event timed out: " + name)),
+      () => reject(new Error(`Socket event timed out: ${name}`)),
       5_000,
     )
     socket.once(name, () => {
