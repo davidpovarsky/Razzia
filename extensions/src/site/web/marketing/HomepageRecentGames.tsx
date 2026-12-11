@@ -100,6 +100,7 @@ export function HomepageRecentGames() {
 
 function AccountRecentGames({ accountId }: { accountId: string }) {
   const t = useSiteText()
+  const { i18n } = useTranslation()
   const previewProvider = useMemo(
     () => createAccountPreviewProvider(accountId, "poster"),
     [accountId],
@@ -181,6 +182,7 @@ function AccountRecentGames({ accountId }: { accountId: string }) {
       className="wide homepage-recents"
       aria-labelledby="homepage-recents-heading"
       data-homepage-recents="true"
+      dir={i18n.dir()}
     >
       <div className="homepage-recents__heading">
         <div>
