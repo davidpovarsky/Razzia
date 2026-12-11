@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/qa/build-application-preview.mjs"
+  ],
+  "seconds": 10.539,
+  "peakOwnedRssBytes": 729268224,
+  "budgetStop": null,
+  "returncode": 0,
+  "sourceHeadAfter": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+  "trackedChangesAfter": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ],
+  "artifactRoot": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/dist/application-preview",
+  "verification": {
+    "format": "tadazz-application-preview-verification",
+    "mode": "generate-manifest",
+    "verifiedManifest": false,
+    "manifestSha256": "d5dd28f9ab2e54830b12f29f74511bfccf5410494b778434866d37a8d38e8c4c",
+    "artifactSha256": "a4cb117a6fc9d8f9b9d7057859cd07b5924258a47a4618fdc5d0b1eda8c52bbc",
+    "registrySha256": "d4d442fce793f1ae938789fa49b1c93ee185cf83a4123c9ce8c9f84db2ef36ee",
+    "files": [
+      {
+        "name": "renderer.mjs",
+        "bytes": 3645725,
+        "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca"
+      },
+      {
+        "name": "renderer.css",
+        "bytes": 516950,
+        "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938"
+      }
+    ],
+    "inputFiles": 4210,
+    "generatedSourceChanged": true,
+    "liveAuthorityInputs": [],
+    "productionChanged": false
+  }
+}
