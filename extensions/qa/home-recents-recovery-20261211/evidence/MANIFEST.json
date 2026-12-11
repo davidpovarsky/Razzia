@@ -1,0 +1,186 @@
+{
+  "scope": "native-source-rendering-with-synthetic-labelled-QA-reads",
+  "source": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+  "baseline": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "intermediate": "4a61320274a3c85f943dd0a645fba05f1541f42e",
+  "visualReview": "PERSONALLY_OPENED_NO_RECENTS_LAYOUT_OR_READABILITY_DEFECT_OBSERVED_IN_CURATED_CASES",
+  "independentQualityAcceptance": false,
+  "deployed": false,
+  "customerData": false,
+  "physicalDevice": false,
+  "readmeSha256": "60186fb30e54bcf5325a2773c940cfeb9580f33a63100a1b600880570a2a915f",
+  "productFiles": [
+    {
+      "path": "extensions/src/site/web/marketing/HomepageRecentGames.tsx",
+      "gitBlob": "29567d90c0787dc83676340e761b25f4b3020d47",
+      "sha256": "ae182f6cba348f54c4b8144050b0b0e4557eebadfcb215ba54dac67c695dfa56",
+      "bytes": 10035
+    },
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "gitBlob": "f8253c77a505b9ae4f5b3050af1fd224dc66169d",
+      "sha256": "f272337b02f20750c3ad27a7d2b08f411c4e1cd3a8568dab8768ee2ff1174d4c",
+      "bytes": 24670
+    },
+    {
+      "path": "extensions/src/site/web/marketing/homepage-recent-games.css",
+      "gitBlob": "e44e2cefebd9f6ff434ee9cc23946c67ceed4f61",
+      "sha256": "57764d6d0da1b45b312db22d9dedcb8304c8c16d23030e18265f10b235d11917",
+      "bytes": 7310
+    },
+    {
+      "path": "extensions/src/site/web/marketing/homepage-recent-games.ts",
+      "gitBlob": "b0e08406d46bf0bb56d699e65b4032cd49809ac6",
+      "sha256": "d61da3a25a25ac70999536a84d02b1129f7aaac4da4f8cfd61a950870b1b744d",
+      "bytes": 1111
+    }
+  ],
+  "builds": [
+    {
+      "mode": "before",
+      "source": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "inputs": 3041,
+      "scriptBytes": 7422742,
+      "scriptSha256": "37925ec86623913a0dc5e661e962a6af1d68042b74942583eec4a8108178aceb",
+      "cssBytes": 573308,
+      "cssSha256": "6d182cdb06e1592c28aef3bcb5cb566d055c8675600ca026289130c0e232c613",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reusedExactBuild": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-02",
+      "inputManifestSha256": "de5a19ffa116dff9e44d4e25bce05eb1ec23a1110173e71d096e98c6337d7ff0"
+    },
+    {
+      "mode": "after",
+      "source": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+      "inputs": 3059,
+      "scriptBytes": 7544093,
+      "scriptSha256": "3a81f4fe167a4aa211887296417665c14aaf5c76e71f6fd0dc85a56ca65ad8a9",
+      "cssBytes": 574459,
+      "cssSha256": "c1c10d55248425284084a2e29e6610bbe01a723b53ff5b14d3caff66f72c00ba",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reusedExactBuild": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-05-build",
+      "inputManifestSha256": "9e473fdf2aab186f13a978460a76b500c78f3609476dd4efb0abe748b76a73fe"
+    }
+  ],
+  "runtimeSources": [
+    {
+      "path": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-v1/fixture.tsx",
+      "sha256": "69fc42a274833b5dc0f328f6870d71f82cc19f0e425ce60ed068ec165e9c70bc",
+      "bytes": 5603
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-v1/session-fixture.ts",
+      "sha256": "972a23f3c3e50243790b78b9a2df97ac5ebc0560b71986a5bc2cd461fe9757a7",
+      "bytes": 1283
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-v4/native-check.mjs",
+      "sha256": "9ca5c1559c0b576d7e66d73cf6976e73cf6539f72d3063b5bd97ed0354834e7d",
+      "bytes": 24391
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-v4/native-build.mjs",
+      "sha256": "68cdfed969cb03c30fb4dfd5fd622a5986766c0dce667614726309da3f9c5148",
+      "bytes": 11223
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/harness-v4/run-native.py",
+      "sha256": "47c0d04d85cce2608a7e925649febf753ef8cc689a538fb80167414b32d111a6",
+      "bytes": 3133
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/01-baseline-2fa-phone-he-header.png",
+      "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-04/before-recent-phone-he-header.png",
+      "bytes": 175485,
+      "sha256": "f5e892f66b038a8ac70043cab99f8b0050717745dea2470f7ae65e799e97fef7",
+      "personallyOpened": true,
+      "observation": "Phone header before: no My Games action visible."
+    },
+    {
+      "file": "screenshots/02-candidate-5e-phone-he-header.png",
+      "sourceCommit": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-05/after-recent-phone-he-header.png",
+      "bytes": 167486,
+      "sha256": "2811bf0f66064b5b4d0491435dc2d5815d5219a15ffcd539f6ce0bff4e95e33a",
+      "personallyOpened": true,
+      "observation": "Phone header after: visible My Games and Join actions."
+    },
+    {
+      "file": "screenshots/03-intermediate-4a-ipad-he-ltr-bug.png",
+      "sourceCommit": "4a61320274a3c85f943dd0a645fba05f1541f42e",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-04/after-recent-ipad-he-recents.png",
+      "bytes": 334301,
+      "sha256": "ccaacd06e55561651041773606138a8767a48e3e7b3879c1ec65fc9da93a04e3",
+      "personallyOpened": true,
+      "observation": "Recovered source before RTL correction: heading and cards still flow LTR."
+    },
+    {
+      "file": "screenshots/04-candidate-5e-ipad-he-rtl.png",
+      "sourceCommit": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-05/after-recent-ipad-he-recents.png",
+      "bytes": 306569,
+      "sha256": "57cb97019dfb7611fb6cf474848588b27d68ccf0f8ae651d107f96ac53a69c2d",
+      "personallyOpened": true,
+      "observation": "RTL correction: heading, recency order, metadata and actions flow RTL."
+    },
+    {
+      "file": "screenshots/05-candidate-5e-desktop-en-long-titles.png",
+      "sourceCommit": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-05/after-recent-desktop-en-recents.png",
+      "bytes": 496040,
+      "sha256": "a775cf0e298b81357950b7e2aa39077969df2a1a8c001bea162c9b6a44c71e69",
+      "personallyOpened": true,
+      "observation": "Three native recent cards with long English title and aligned actions."
+    },
+    {
+      "file": "screenshots/06-candidate-5e-phone-he-long-title.png",
+      "sourceCommit": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-05/after-recent-phone-he-recents.png",
+      "bytes": 209004,
+      "sha256": "9364a25022e3a5f72af62bce4873f2f1aef650e15352c618be5857a56edaae74",
+      "personallyOpened": true,
+      "observation": "Native single-column Hebrew card with full title and reachable actions."
+    },
+    {
+      "file": "screenshots/07-candidate-5e-phone-en-long-title.png",
+      "sourceCommit": "5e8b85d6cd9f2eac4f0a762faa9324e9cd1cf7d6",
+      "original": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-05/after-recent-phone-en-recents.png",
+      "bytes": 187865,
+      "sha256": "08af406ebe1ae9741e7b49bcaf6dcb94d6f0c157c9bdc44b8783ca3e0e9b8c43",
+      "personallyOpened": true,
+      "observation": "Native single-column English card with five-line title and reachable actions."
+    }
+  ],
+  "reports": [
+    {
+      "file": "pass-04-native-report.json",
+      "sha256": "ba890bbdb2c032fb9d9790010345bc23ec5ab288eb9cd1a2e6ad15f3cb8685fe",
+      "bytes": 245590
+    },
+    {
+      "file": "pass-04-resource-report.json",
+      "sha256": "325fb636116b130cb77286a77431016afe1fb29a563b428303a204ef2e8534fa",
+      "bytes": 899
+    },
+    {
+      "file": "pass-05-build-resource-report.json",
+      "sha256": "25a49add6c6b7ed268f7ce10bc39732d5300038198767891b01d14d1fcb3eee4",
+      "bytes": 917
+    },
+    {
+      "file": "pass-05-native-report.json",
+      "sha256": "8981d1f79b488f324e29076a7160752b5f910af81de777fd0904425b313495fd",
+      "bytes": 185362
+    },
+    {
+      "file": "pass-05-resource-report.json",
+      "sha256": "42da95bbad2a52a02187bc38439e77dfd51ba7e7a866db5106102bdb64facb0d",
+      "bytes": 899
+    }
+  ],
+  "fullEvidenceRoot": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f"
+}
