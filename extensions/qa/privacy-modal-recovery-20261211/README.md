@@ -51,3 +51,11 @@ The exact executed fixture, browser driver and finite runner are included as tex
 The first two attempts returned collector403 because the QA proxy rewrote Host to its upstream port. Node24 global fetch also discarded an explicitly supplied Host. A local header-echo probe identified that transport behavior. The final fixture uses `node:http` to preserve the actual browser Host and Origin through the reverse proxy. The product’s same-origin check was not altered. Both failed reports are retained and are not described as accepted product runs.
 
 No compiled runtime binaries, synthetic databases, cookies, tokens or secrets are included. Generated source pins are evidence here; Engineering must regenerate and verify the final integrated deployment artifact. Generic ResultDialog and managed-client retained-trigger flows were not exercised by this public-preview matrix, and physical iPad/Safari behavior is not claimed.
+
+## Narrow delivery on Engineering wave3
+
+The review branch `design/tadazz-privacy-qualified-20261211-a98c060f` is based on Engineering’s frozen `55376ac40eeddf4a18449115d524ce6ea77d6a40`. It applies only clearance `3de33678490f0179457dc78084f644cdfafc36b6` and portal `1640262e8e49943fce11d03c40f1cdc8959f0c5a`, then the unchanged original gallery. The complete captured Birthday/native-portrait ancestry is intentionally not duplicated.
+
+`delivery-composition.json` records exact hashes: ActivityPrivacy, Dialog and both portal helpers are byte-identical to the actual captured source. Reversing the four GameViewer portal additions restores the Engineering base byte-for-byte. Removing the exact 12-line clearance block likewise restores its stylesheet. The existing analytics baseline matches the frozen original hash. No current analytics code was dropped.
+
+The two shared viewer files consequently differ from the captured composition because PR39’s separate native portrait support is not part of this narrow delivery. Preserve both that support and these portal additions when Engineering composes the waves. The recorded browser acceptance remains bound to its original source; this new integrated branch has source-composition proof, not a new browser/deployment claim.
