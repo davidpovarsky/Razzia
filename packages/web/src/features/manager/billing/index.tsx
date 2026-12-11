@@ -79,8 +79,14 @@ export function AccountBilling({
     queryKey: key,
     queryFn: ({ signal }) =>
       billingRequest<BillingSnapshot>("", undefined, signal),
-    refetchInterval: () =>
-      !checkoutConfirmed && Date.now() < pollUntil ? 2000 : false,
+    refetchInterval: (current) =>
+      Date.now() < pollUntil &&
+      ((pendingTransactionId !== "" && !checkoutConfirmed) ||
+        current.state.data?.licenceUpgradeOffers?.some((offer) =>
+          Boolean(offer.pendingRequestId),
+        ))
+        ? 2000
+        : false,
   })
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: key })
