@@ -18,3 +18,10 @@ This lane does not implement live dynamic model responses or mount OpenUI in the
 - All 5 registry tests, 3 editor mapping tests and all 9 native support HTTP regression tests passed on this isolated source lane. The latter includes two new tests against the real local fixture server and synthetic saved accounts. TS/TSX syntax transformation passed for the edited route and mounted bridge.
 - A browser test was added to the existing Studio native parity suite; it is not yet executed. Do not mark browser coverage or production acceptance complete.
 - The server flags and per-bridge admission remain off by default. The generated OpenUI conversation surface is still a separate outstanding integration, not a live feature.
+
+## Engineering recovery native consumer
+
+The isolated recovery branch now implements the mounted native conversation consumer
+and signed generated-answer path described in NATIVE_CHAT.md. The historical
+qualification above remains tied to its original source. Native flags remain off;
+no live activation or new browser acceptance is implied by this source addition.

@@ -7,6 +7,7 @@ import {
   createEchoTracker,
 } from "./ingress.mjs"
 import { reply } from "./knowledge.mjs"
+import { createNativeChat } from "./native-chat.mjs"
 import { timingSafeEqual, randomUUID } from "node:crypto"
 const strict = (o, keys) =>
   o &&
@@ -60,6 +61,7 @@ export function createSupportServer({
   retention = {},
   clock = Date.now,
 }) {
+  const nativeChat = createNativeChat(runtime)
   const echoTracker = createEchoTracker({ clock })
   const sendReply = async (channel, actor, text) => {
     if (channel === "web") {
@@ -203,7 +205,8 @@ export function createSupportServer({
           role = "operator"
         } else if (
           path === "/internal/issue" ||
-          path === "/internal/customer-intake"
+          path === "/internal/customer-intake" ||
+          ["/internal/native/state", "/internal/native/turn", "/internal/native/handoff", "/internal/native/end"].includes(path)
         ) {
           role = "site"
         }
@@ -228,6 +231,33 @@ export function createSupportServer({
           body = JSON.parse(raw)
         } catch {
           return json(res, 400, { error: "invalid-request" })
+        }
+
+        if (path.startsWith("/internal/native/")) {
+          if (!runtime.enabled("native")) return json(res, 404, { error: "not-found" })
+          const action = path.slice("/internal/native/".length)
+          const fields = action === "turn"
+            ? ["accountId", "gameId", "eventId", "text", "lang", "navigationTargetIds"]
+            : ["accountId", "gameId"]
+          if (!strict(body, fields) || !safeId(body.accountId) || !safeId(body.gameId)) {
+            return json(res, 400, { error: "invalid-request" })
+          }
+          const disconnected = new AbortController()
+          res.once("close", () => disconnected.abort())
+          const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(13000)])
+          if (action !== "turn") return json(res, 200, await nativeChat[action](body, { signal }))
+          res.writeHead(200, {
+            "Content-Type": "text/event-stream", "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff", "X-Accel-Buffering": "no",
+          })
+          const emit = (event, data) => {
+            if (!signal.aborted && !res.destroyed) res.write("event: " + event + "\n" + "data: " + JSON.stringify(data) + "\n\n")
+          }
+          const answer = await nativeChat.turn(body, {
+            signal, onProgress: (kind) => emit("progress", { kind }),
+          })
+          emit("answer", answer)
+          return res.end()
         }
 
         if (

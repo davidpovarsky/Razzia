@@ -6,8 +6,10 @@ import {
 } from "node:crypto"
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
+import { streamSSE } from "hono/streaming"
+import { nativeResult, nativeState, readNativeEvents } from "@razzia/extensions/core"
 import { z } from "zod"
-import { requireManager } from "./middleware"
+import { readClaims, requireManager } from "./middleware"
 import type { ApiEnv } from "./factory"
 import { accountsEnabled, withAccount } from "../services/account-scope"
 import { activeAccount, limitAction } from "../services/account-auth"
@@ -97,11 +99,12 @@ function verifyAuthority(raw: Uint8Array, headers: Headers, path: string) {
 
   return true
 }
-async function callSupport(
+async function supportResponse(
   role: "site" | "operator",
   path: string,
   body: object,
-): Promise<unknown> {
+  signal = AbortSignal.timeout(6000),
+): Promise<Response> {
   const key = keyFor(role)
 
   if (!key || key.length < 32) {
@@ -142,13 +145,17 @@ async function callSupport(
       ),
     },
     redirect: "error",
-    signal: AbortSignal.timeout(6000),
+    signal,
   })
 
   if (!res.ok) {
     throw Error("Support unavailable")
   }
 
+  return res
+}
+async function callSupport(role: "site" | "operator", path: string, body: object): Promise<unknown> {
+  const res = await supportResponse(role, path, body)
   const bytes = await res.arrayBuffer()
 
   if (bytes.byteLength > 262144) {
@@ -689,6 +696,89 @@ export const supportRoutes = new Hono<ApiEnv>()
       return c.json({ error: "support-unavailable" }, 503)
     }
   })
+  .post("/native/v1/:action", async (c) => {
+    const action = c.req.param("action")
+    if (process.env.TADAZZ_SUPPORT_NATIVE_ENABLED !== "true" ||
+        !["state", "turn", "handoff", "end"].includes(action)) {
+      return c.json({ error: "not-found" }, 404)
+    }
+    const accountId = c.get("claims").sub
+    if (!limitAction(`support-native:${accountId}`, 30, 60_000)) {
+      return c.json({ error: "rate-limited" }, 429)
+    }
+    const baseSchema = z.strictObject({
+      gameId: identifier, locale: z.enum(["he", "en"]).optional(),
+    })
+    const parsed = (action === "turn" ? baseSchema.extend({
+      eventId: z.string().uuid(), text: z.string().trim().min(1).max(2000),
+    }) : baseSchema).safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+    const { gameId, locale = "en" } = parsed.data
+    if (!getQuizzMeta().some((game) => game.id === gameId)) {
+      return c.json({ error: "not-found" }, 404)
+    }
+    if (!["handoff", "end"].includes(action) && !(await supportAuthority(accountId, gameId)).entitlement.active) {
+      return c.json({ error: "active-paid-licence-required" }, 403)
+    }
+    try {
+      if (action !== "turn") {
+        const result = await callSupport("site", `/internal/native/${action}`, { accountId, gameId })
+        return c.json((action === "state" ? nativeState : nativeResult).parse(result))
+      }
+      if (!("text" in parsed.data) || !("eventId" in parsed.data)) {
+        return c.json({ error: "invalid-request" }, 400)
+      }
+      const context = supportNavigationContext(accountId, gameId)
+      const targets = context && process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true"
+        ? listSupportNavigation(context, locale) : []
+      const body = {
+        accountId, gameId, text: parsed.data.text, eventId: parsed.data.eventId,
+        lang: locale, navigationTargetIds: targets.map((target) => target.id),
+      }
+      return streamSSE(c, async (stream) => {
+        const cancelled = new AbortController()
+        stream.onAbort(() => cancelled.abort())
+        const signal = AbortSignal.any([
+          c.req.raw.signal, cancelled.signal, AbortSignal.timeout(15000),
+        ])
+        try {
+          const upstream = await supportResponse("site", "/internal/native/turn", body, signal)
+          for await (const event of readNativeEvents(upstream)) {
+            if (signal.aborted) break
+            if (event.event === "progress") {
+              await stream.writeSSE({ event: "progress", data: JSON.stringify(event.data) })
+              continue
+            }
+            const currentClaims = await readClaims(c)
+            if (!currentClaims || currentClaims.sub !== accountId || currentClaims.sid !== c.get("claims").sid ||
+                currentClaims.role !== c.get("claims").role || !activeAccount(accountId) ||
+                !enabled() || process.env.TADAZZ_SUPPORT_NATIVE_ENABLED !== "true" ||
+                !(await supportAuthority(accountId, gameId)).entitlement.active) {
+              await stream.writeSSE({ event: "answer", data: JSON.stringify({ ok: false, code: "unavailable" }) })
+              break
+            }
+            const current = supportNavigationContext(accountId, gameId)
+            const navigation = current && process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true"
+              ? (event.data.answer?.navigationTargetIds ?? []).flatMap((id) => {
+                  const target = resolveSupportNavigation(id, current, locale)
+                  return target ? [target] : []
+                }) : []
+            await stream.writeSSE({
+              event: "answer", data: JSON.stringify({ ...event.data, navigation }),
+            })
+          }
+        } catch {
+          if (!signal.aborted) {
+            await stream.writeSSE({ event: "answer", data: JSON.stringify({ ok: false, code: "unavailable" }) })
+          }
+        } finally {
+          cancelled.abort()
+        }
+      })
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
+  })
   .get("/options", (c) => {
     try {
       const accountId = c.get("claims").sub,
@@ -723,6 +813,7 @@ export const supportRoutes = new Hono<ApiEnv>()
           paid: paid.has(q.id),
         })),
         channels: {
+          native: process.env.TADAZZ_SUPPORT_NATIVE_ENABLED === "true",
           web: process.env.TADAZZ_SUPPORT_CRISP_ENABLED === "true",
           voice: process.env.TADAZZ_SUPPORT_VOICE_ENABLED === "true",
           whatsapp: process.env.TADAZZ_SUPPORT_WHATSAPP_ENABLED === "true",

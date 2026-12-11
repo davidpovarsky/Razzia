@@ -12,6 +12,7 @@ import { safeId } from "./protocol.mjs"
 import { validWav, redact } from "./model.mjs"
 import { retrieveSupportFacts, validSupportAnswer } from "./answers.mjs"
 import { validReplyWav } from "./voice-synthesis.mjs"
+import { validNativeUi } from "./native-ui.mjs"
 const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
 const BLOCKED_CALLER_IDS = new Set([
   "anonymous",
@@ -260,13 +261,14 @@ export class SupportRuntime {
     lang: preferred,
     preReservedId = null,
     signal,
+    native = null,
   }) {
     const lang =
       preferred === "he" || preferred === "en"
         ? preferred
         : language(text ?? "")
 
-    if (!this.enabled(channel)) {
+    if (native ? channel !== "web" || !this.enabled("native") : !this.enabled(channel)) {
       return null
     }
 
@@ -281,7 +283,7 @@ export class SupportRuntime {
 
     const pairing = /^TADAZZ SUPPORT ([A-Za-z0-9_-]{43})$/i.exec(text.trim())
 
-    if (pairing && channel !== "voice") {
+    if (pairing && channel !== "voice" && !native) {
       if (await this.link(channel, actor, pairing[1])) {
         this.store.setLang?.(channel, actor, lang)
 
@@ -355,6 +357,7 @@ export class SupportRuntime {
     }
 
     let c = classify(text)
+    native?.onProgress?.("lookup")
     const currentEvidence = retrieveSupportFacts(text, lang)
     // A known factual article can cover product areas outside the legacy seven
     // topics; the existing deterministic refusal predicate always wins.
@@ -511,12 +514,17 @@ export class SupportRuntime {
       text + " " + history.filter((item) => item.role === "user").map((item) => item.text).join(" "),
       lang, { clarification: c.intent === "clarification" },
     )
+    const scopedEvidence = native ? evidence.map((entry) => ({
+      ...entry, navigationTargetIds: entry.navigationTargetIds.filter((id) =>
+        native.navigationTargetIds.includes(id)),
+    })) : evidence
     let answer = null
     let actualUsageMicroUsd = null
-    if (this.respond && evidence.length && !signal?.aborted) {
+    if (this.respond && scopedEvidence.length && !signal?.aborted) {
       try {
+        native?.onProgress?.("compose")
         answer = await this.respond(text, {
-          evidence, lang, channel, tier: b.tier, history, signal,
+          evidence: scopedEvidence, lang, channel, tier: b.tier, history, signal, native: Boolean(native),
           maxCostMicroUsd: this.policy.config.textReserveMicroUsdPerTurn,
           onUsage: (cost) => { actualUsageMicroUsd = cost },
         })
@@ -561,7 +569,7 @@ export class SupportRuntime {
       return result("human", lang, { handoff: true, incidentId })
     }
 
-    if (!validSupportAnswer(answer, evidence, { channel }) || answer.handoff) {
+    if (!validSupportAnswer(answer, scopedEvidence, { channel, native: Boolean(native) }) || answer.handoff) {
       this.report(channel, actor, { b, topic, why: "grounded_answer_unavailable" })
       this.forget(channel, actor)
       this.store.takeover(channel, actor)
@@ -596,6 +604,7 @@ export class SupportRuntime {
       uncertain: answer.uncertain,
       verificationRequired: answer.verificationRequired,
       navigationTargetIds: answer.navigationTargetIds,
+      ...(native ? { openUi: validNativeUi(answer.openUi, answer.navigationTargetIds) ? answer.openUi : null } : {}),
       ...(audio ? { audio: { mimeType: "audio/wav", data: audio.toString("base64") } } : {}),
     }
   }

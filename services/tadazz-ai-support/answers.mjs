@@ -1,6 +1,7 @@
 // Customer-visible answers are generated from the versioned support facts.
 // The model has no tools, tenant identifiers, URLs, or authority to change state.
 import { readFileSync } from "node:fs"
+import { nativeUiInstructions, validNativeUi } from "./native-ui.mjs"
 import { estimateUsageMicroUsd, redact, validOpenAiModel } from "./model.mjs"
 
 const catalog = JSON.parse(
@@ -65,11 +66,20 @@ export function retrieveSupportFacts(text, lang = "en", { clarification = false 
   return selected
 }
 
+export function supportCitations(ids, lang = "en") {
+  const wanted = new Set(Array.isArray(ids) ? ids.slice(0, 4) : [])
+  return catalog.entries.filter((entry) => wanted.has(entry.id)).map((entry) => ({
+    id: entry.id, title: entry.title[lang === "he" ? "he" : "en"],
+  }))
+}
+
 const keys = ["text", "sourceIds", "uncertain", "verificationRequired", "handoff",
   "navigationTargetIds"]
-export function validSupportAnswer(value, evidence, { channel = "web" } = {}) {
+export function validSupportAnswer(value, evidence, { channel = "web", native = false } = {}) {
+  const expected = native ? [...keys, "openUi"] : keys
   if (!value || typeof value !== "object" || Array.isArray(value) ||
-      Object.keys(value).length !== keys.length || keys.some((key) => !Object.hasOwn(value, key)) ||
+      Object.keys(value).length !== expected.length || expected.some((key) => !Object.hasOwn(value, key)) ||
+      (native && value.openUi !== null && (typeof value.openUi !== "string" || value.openUi.length > 6000)) ||
       typeof value.text !== "string" || !value.text.trim() ||
       value.text.length > (channel === "voice" ? 500 : 700) ||
       /https?:|www\.|<\/?[a-z]|\u0000/iu.test(value.text) ||
@@ -120,12 +130,17 @@ const schema = {
 export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
   return async (text, {
     evidence, lang = "en", channel = "web", tier = "caller_id_general",
-    history = [], onUsage, signal, maxCostMicroUsd = 10000,
+    history = [], onUsage, signal, maxCostMicroUsd = 10000, native = false,
   } = {}) => {
     if (enabled !== true || !key || !validOpenAiModel(model) || signal?.aborted ||
         !Array.isArray(evidence) || !evidence.length ||
         !Number.isSafeInteger(maxCostMicroUsd) || maxCostMicroUsd <= 0) return null
     const selected = evidence.slice(0, 4)
+    const prompt = native ? instructions + " " + nativeUiInstructions : instructions
+    const responseSchema = native ? { ...schema,
+      properties: { ...schema.properties, openUi: { type: ["string", "null"] } },
+      required: [...keys, "openUi"],
+    } : schema
     const previous = history.slice(-4).map((item) => ({
       role: item.role === "assistant" ? "assistant" : "user",
       text: redact(String(item.text)).slice(0, 400),
@@ -138,7 +153,7 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
     }
     // Bound the existing $1/$4 token estimate by worst-case UTF-8 input bytes,
     // the fixed output limit and framing margin, before spending a reservation.
-    const fits = () => Buffer.byteLength(instructions) + Buffer.byteLength(JSON.stringify(data)) +
+    const fits = () => Buffer.byteLength(prompt) + Buffer.byteLength(JSON.stringify(data)) +
       768 * 4 + 512 <= maxCostMicroUsd
     while (!fits() && previous.length) previous.shift()
     while (!fits() && selected.length > 1) selected.pop()
@@ -151,8 +166,8 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
         signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
         body: JSON.stringify({
           model, store: false, tools: [], max_output_tokens: 768,
-          instructions, input: JSON.stringify(data),
-          text: { format: { type: "json_schema", name: "grounded_support_answer", strict: true, schema } },
+          instructions: prompt, input: JSON.stringify(data),
+          text: { format: { type: "json_schema", name: "grounded_support_answer", strict: true, schema: responseSchema } },
         }),
       })
       if (!res.ok) return null
@@ -166,7 +181,10 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
       const content = output.output.flatMap((item) => item.type === "message" ? item.content ?? [] : [])
       if (content.some((item) => item.type !== "output_text") || content.length !== 1) return null
       const value = JSON.parse(content[0].text)
-      return validSupportAnswer(value, selected, { channel }) ? value : null
+      if (!validSupportAnswer(value, selected, { channel, native })) return null
+      if (native && value.openUi !== null &&
+          !validNativeUi(value.openUi, value.navigationTargetIds)) value.openUi = null
+      return value
     } catch {
       return null
     }

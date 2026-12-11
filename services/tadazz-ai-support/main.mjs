@@ -66,6 +66,7 @@ export function resolveSupportConfig(env = process.env) {
   const active = flag("TAS_ENABLED") && flag("TAS_APPROVED_PILOT")
   const flags = {
     web: active && flag("TAS_CRISP_ENABLED"),
+    native: active && flag("TAS_NATIVE_ENABLED"),
     whatsapp: active && flag("TAS_WHATSAPP_ENABLED"),
     voice: active && flag("TAS_VOICE_ENABLED"),
   }
