@@ -150,7 +150,10 @@ try {
     timeout: 30000,
   })
   const reset = (options) =>
-    page.evaluate((qaResetOptions) => window.openingQa.reset(qaResetOptions), options)
+    page.evaluate(
+      (qaResetOptions) => window.openingQa.reset(qaResetOptions),
+      options,
+    )
   const records = () => page.evaluate(() => window.openingQa.records())
   const counts = () => page.evaluate(() => window.openingQa.counts())
   const nextKey = async () => {

@@ -137,7 +137,10 @@ try {
   await page.goto("http://127.0.0.1:" + server.address().port)
   await page.waitForFunction(() => Boolean(window.hostCommandQa))
   const reset = (options) =>
-    page.evaluate((qaResetOptions) => window.hostCommandQa.reset(qaResetOptions), options)
+    page.evaluate(
+      (qaResetOptions) => window.hostCommandQa.reset(qaResetOptions),
+      options,
+    )
   const records = () => page.evaluate(() => window.hostCommandQa.records())
   const keys = async (key) => {
     await page.getByTestId("public-game").click()

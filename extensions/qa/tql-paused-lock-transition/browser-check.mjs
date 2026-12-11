@@ -227,10 +227,14 @@ try {
         }
       })
       const call = (method, arg) =>
-        page.evaluate(({ method: qaMethod, arg: qaArg }) => window.pausedLockQA[qaMethod](qaArg), {
-          method,
-          arg,
-        })
+        page.evaluate(
+          ({ method: qaMethod, arg: qaArg }) =>
+            window.pausedLockQA[qaMethod](qaArg),
+          {
+            method,
+            arg,
+          },
+        )
 
       try {
         await page.goto("http://127.0.0.1:" + receipt.port)

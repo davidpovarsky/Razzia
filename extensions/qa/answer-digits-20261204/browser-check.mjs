@@ -139,7 +139,8 @@ try {
   await page.waitForFunction(() => Boolean(window.answerDigits))
   const load = (mode, result = false, count = 4) =>
     page.evaluate(
-      ([qaMode, qaResult, qaCount]) => window.answerDigits.load(qaMode, qaResult, qaCount),
+      ([qaMode, qaResult, qaCount]) =>
+        window.answerDigits.load(qaMode, qaResult, qaCount),
       [mode, result, count],
     )
   const capture = async (name) => {

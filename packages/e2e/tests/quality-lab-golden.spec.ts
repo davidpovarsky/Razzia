@@ -172,8 +172,7 @@ test("TQL-07 independent all-type score oracle, host/display agreement and reloa
       await test.step(`Question ${index + 1}: independently expected total ${expectedPoints[index]}`, async () => {
         if (index === 0) {
           await answer(player, "Right")
-        }
-        else if (index < 3) {
+        } else if (index < 3) {
           await answer(player, "Red")
           await confirm(player)
         } else {

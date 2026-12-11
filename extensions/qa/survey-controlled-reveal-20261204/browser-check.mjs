@@ -79,7 +79,8 @@ try {
   await page.waitForFunction(() => !!window.surveyQA)
   const call = (method, ...args) =>
     page.evaluate(
-      async ({ method: qaMethod, args: qaArgs }) => window.surveyQA[qaMethod](...qaArgs),
+      async ({ method: qaMethod, args: qaArgs }) =>
+        window.surveyQA[qaMethod](...qaArgs),
       { method, args },
     )
   const sample = () => call("sample")
