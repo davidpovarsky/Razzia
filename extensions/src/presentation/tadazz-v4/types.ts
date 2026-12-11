@@ -290,6 +290,8 @@ export interface TadazzV4StageProps {
   underlay?: unknown
   overlay?: unknown
   customScreen?: unknown
+  /** Active auxiliary surface; a mounted hidden layer is not a custom scene. */
+  customScreenActive?: boolean
   onCue?: (cue: TadazzV4Cue) => void
   onComplete?: (scene: TadazzV4Scene) => void
   /** First presented question frame, independent of entrance-animation completion. */
