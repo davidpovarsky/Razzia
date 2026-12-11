@@ -1,0 +1,137 @@
+{
+  "format": "tadazz-native-question-frame-spacing-source-handoff-v1",
+  "createdUtc": "2026-12-11T14:19:03.694468+00:00",
+  "productCommit": "e0afac5c246497920825ca7f5eaf5f7fb1d853dd",
+  "parentCommit": "f5b48d5d12b765e2fafe75d433ae041784649971",
+  "parentFourProductFilesEqualEngineeringCommit": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d",
+  "productFiles": [
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/style.css",
+      "bytes": 26105,
+      "sha256": "5c76990ee417d0aa054200acead033e98c8e99a8fdc99dd387e01fe7599db1b1"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
+      "bytes": 4532,
+      "sha256": "c0929281850104ef4571fcf7a293da0ef2bd2940e4f197d65854a42c74cf0066"
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css",
+      "bytes": 30186,
+      "sha256": "9aa93a68e4c02a78633bf60b9ccd85e915968ac20f85473fb733815751fdf40c"
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+      "bytes": 5507,
+      "sha256": "5eff2c96ab3cdbc355065b3dea8522caada21578a01aeae1f0fe2977e861f0b8"
+    }
+  ],
+  "beforeSourceCommit": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "beforeHostedRun": "48781811245",
+  "beforeReportSha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a",
+  "syntheticData": true,
+  "customerData": false,
+  "screenshots": [
+    {
+      "theme": "number-quest-original",
+      "scene": "question",
+      "filename": "number-quest-en-desktop-question.png",
+      "bytes": 375127,
+      "sha256": "222fb480b1394c18645efefd04614b7953accd0dbaebf8a540812394f1e5d8e6",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "documentBefore": {
+        "width": 1365,
+        "height": 789,
+        "scrollY": 0
+      },
+      "visualObservation": "All question/answer/footer text visible and separate; lower outer frame extends below viewport.",
+      "openedByRoot": true,
+      "afterScreenshot": false
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "filename": "number-quest-en-desktop-results.png",
+      "bytes": 374277,
+      "sha256": "5b36c55acc5b1a60c5a1ee8ff9a32f4c7ab3d3f27532e5d74dfdd23d705b648f",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "documentBefore": {
+        "width": 1365,
+        "height": 768,
+        "scrollY": 0
+      },
+      "visualObservation": "Control: complete outer frame and readable question/results text at768px.",
+      "openedByRoot": true,
+      "afterScreenshot": false
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "question",
+      "filename": "time-travellers-en-desktop-question.png",
+      "bytes": 563160,
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "documentBefore": {
+        "width": 1365,
+        "height": 808,
+        "scrollY": 0
+      },
+      "visualObservation": "All question/answer/footer text visible and separate; lower outer frame extends below viewport.",
+      "openedByRoot": true,
+      "afterScreenshot": false
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "filename": "time-travellers-en-desktop-results.png",
+      "bytes": 566297,
+      "sha256": "ce00abf8f2d948ffe077a5ef521efcdef8f1be8f48e738a86d4328d507bab37f",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "documentBefore": {
+        "width": 1365,
+        "height": 782,
+        "scrollY": 0
+      },
+      "visualObservation": "All question/answer/footer text visible and separate; lower outer frame extends below viewport.",
+      "openedByRoot": true,
+      "afterScreenshot": false
+    }
+  ],
+  "sourceReview": {
+    "reviewer": "/root/goldy_requirements",
+    "receivedVia": "collaboration message",
+    "noConcreteSourceBlocker": true,
+    "exactCssInverse": true,
+    "manifestOnlyMatchingStyleBytesAndSha": true,
+    "actualQuestionSceneSelectorsReadFromGit": true,
+    "priorLeaderboardAndClosingFixesUnchanged": true,
+    "noNewHeightMaxHeightOrOverflowClipping": true,
+    "originalFontsArtworkAnswerDimensionsJsUnchanged": true,
+    "gitDiffCheckPassed": true
+  },
+  "verificationHelperNote": "Initial source helper read failed because entry.tsx is not materialized in this sparse worktree. Reading the same committed Git blob completed the selector inspection; this was not an application test failure.",
+  "newCompilation": "NOT_RUN",
+  "newCapture": "NOT_RUN",
+  "afterVisualAcceptance": "NOT_RUN",
+  "productionDeployment": "NOT_PERFORMED",
+  "independentEngineering9acProducer": "Continues unchanged; do not delay the finished prior wave for this followup.",
+  "acceptance": [
+    "Build genuine packages from a composition including this product patch. Bind actual new archives/proofs/bundles to exact source.",
+    "Repeat the same four EN desktop1365x768 question/results cases. Open all four new images and compare with the corresponding original. Verify complete lower frame, all four answers, correct-answer state, percentages and footer.",
+    "Retain original phone/tablet HE results and long content/answer coverage. Natural growth and scrolling must remain available, including reaching the fourth answer/footer. Do not force all long content into a fixed viewport.",
+    "Preserve current leaderboard and closing checks; source overlap is limited to separate question/results selectors.",
+    "Keep original failures and before source identity. A source diff or document-height assertion alone is not visual acceptance."
+  ]
+}
