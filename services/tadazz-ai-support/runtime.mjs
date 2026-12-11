@@ -13,6 +13,8 @@ import { validWav, redact } from "./model.mjs"
 import { retrieveSupportFacts, validSupportAnswer } from "./answers.mjs"
 import { validReplyWav } from "./voice-synthesis.mjs"
 import { validNativeUi } from "./native-ui.mjs"
+const nativeClientCancelled = (native, signal) =>
+  Boolean(native && signal?.aborted && signal.reason?.name !== "TimeoutError")
 const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
 const BLOCKED_CALLER_IDS = new Set([
   "anonymous",
@@ -129,8 +131,9 @@ export class SupportRuntime {
     this.store.takeover(channel, actor)
     return result("human", lang, { handoff: true })
   }
-  async currentTurn(channel, actor, binding, deadline, signal) {
+  async currentTurn(channel, actor, binding, deadline, signal, native = false) {
     const fresh = await this.auth(binding.principal, signal)
+    if (nativeClientCancelled(native, signal)) return null
     const after = this.store.binding(channel, actor)
     const session = this.policy.db.prepare("SELECT state,deadline FROM sessions WHERE id=?")
       .get(binding.sessionId)
@@ -390,6 +393,9 @@ export class SupportRuntime {
       return null
     }
 
+    // A closed native drawer is not an instruction to transfer human custody.
+    if (nativeClientCancelled(native, signal)) return null
+
     // Credible outage can be reported even if AI authority unavailable.
     if (!a?.entitlement?.active) {
       const incident = !a
@@ -537,8 +543,11 @@ export class SupportRuntime {
     if (channel !== "voice" && t.reservationId && actualUsageMicroUsd !== null) {
       this.policy.settleUsage({ reservationId: t.reservationId, actualMicroUsd: actualUsageMicroUsd })
     }
-    const fresh = await this.currentTurn(channel, actor, b, t.deadline, signal)
-    if (!fresh) return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
+    const fresh = await this.currentTurn(channel, actor, b, t.deadline, signal, Boolean(native))
+    if (!fresh) {
+      if (nativeClientCancelled(native, signal)) return null
+      return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
+    }
 
     // Repeat failure report after two support turns rather than endless advice.
     const row = this.policy.db

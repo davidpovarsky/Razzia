@@ -127,3 +127,97 @@ test("native end closes only its own session, cancels pending work and preserves
   assert.equal((await f.native.turn({ ...f.body, eventId: "after-human" })).handoff, true)
   assert.equal(f.calls(), 2)
 })
+
+test("native client cancellation during authority preserves AI custody for a later drawer reopen", async (t) => {
+  let call = 0, entered, release
+  const ready = new Promise((resolve) => { entered = resolve })
+  const pending = new Promise((resolve) => { release = resolve })
+  const now = Date.UTC(2026, 11, 11)
+  const f = fixture(t, { authority: async (p) => {
+    if (++call === 2) { entered(); await pending }
+    return { entitlement: { ...p, active: true, expiresAt: now + 3600000 },
+      diagnostic: { available: true, liveRooms: 0, failures: {} } }
+  } })
+  const controller = new AbortController()
+  const turn = f.native.turn(f.body, { signal: controller.signal })
+  await ready
+  controller.abort()
+  release()
+  assert.equal((await turn).ok, false)
+  assert.equal((await f.native.state(f.body)).handoff, false)
+  assert.equal(f.calls(), 0)
+  assert.equal((await f.native.turn({ ...f.body, eventId: "reopened" })).answer.generated, true)
+})
+test("native client cancellation during generation keeps prior bounded context without human takeover", async (t) => {
+  const f = fixture(t)
+  await f.native.turn(f.body)
+  const original = f.runtime.respond
+  let entered, release
+  const ready = new Promise((resolve) => { entered = resolve })
+  const pending = new Promise((resolve) => { release = resolve })
+  f.runtime.respond = async (text, context) => {
+    entered(); await pending
+    return { ...mockSupportAnswer(text, context), openUi: null }
+  }
+  const controller = new AbortController()
+  const turn = f.native.turn({ ...f.body, eventId: "cancelled-response" }, { signal: controller.signal })
+  await ready
+  controller.abort()
+  release()
+  assert.equal((await turn).ok, false)
+  const state = await f.native.state(f.body)
+  assert.equal(state.handoff, false)
+  assert.equal(state.history.length, 2)
+  assert.equal(f.policy.db.prepare("SELECT turns FROM sessions").get().turns, 2)
+  f.runtime.respond = original
+  assert.equal((await f.native.turn({ ...f.body, eventId: "after-cancel" })).answer.generated, true)
+})
+test("native End after client abort cannot be converted into human custody by the finishing old turn", async (t) => {
+  let entered, release
+  const ready = new Promise((resolve) => { entered = resolve })
+  const pending = new Promise((resolve) => { release = resolve })
+  const f = fixture(t, { respond: async (text, context) => {
+    entered(); await pending
+    return { ...mockSupportAnswer(text, context), openUi: null }
+  } })
+  const controller = new AbortController()
+  const turn = f.native.turn(f.body, { signal: controller.signal })
+  await ready
+  controller.abort()
+  assert.deepEqual(await f.native.end(f.body), { ok: true })
+  release()
+  assert.equal((await turn).ok, false)
+  assert.equal((await f.native.state(f.body)).handoff, false)
+  assert.deepEqual((await f.native.state(f.body)).history, [])
+  assert.equal(f.policy.db.prepare("SELECT state FROM sessions").get().state, "closed")
+})
+test("native human handoff before the first message or after binding expiry persists without admitting AI spend", async (t) => {
+  const f = fixture(t)
+  for (const eventId of ["before-first-message", "after-binding-expiry"]) {
+    if (eventId === "after-binding-expiry") f.advance(31 * 60000)
+    assert.deepEqual(await f.native.handoff(f.body), { ok: true, handoff: true })
+    assert.equal((await f.native.state(f.body)).handoff, true)
+    assert.equal((await f.native.end(f.body)).handoff, true)
+    assert.equal((await f.native.turn({ ...f.body, eventId })).handoff, true)
+  }
+  assert.equal(f.calls(), 0)
+  assert.equal(f.policy.db.prepare("SELECT count(*) n FROM sessions").get().n, 0)
+})
+
+test("native actual response deadline still hands over while benign drawer cancellation does not", async (t) => {
+  let entered, release
+  const ready = new Promise((resolve) => { entered = resolve })
+  const pending = new Promise((resolve) => { release = resolve })
+  const f = fixture(t, { respond: async (text, context) => {
+    entered(); await pending
+    return { ...mockSupportAnswer(text, context), openUi: null }
+  } })
+  const controller = new AbortController()
+  const turn = f.native.turn(f.body, { signal: controller.signal })
+  await ready
+  controller.abort(new DOMException("Response deadline elapsed", "TimeoutError"))
+  release()
+  assert.equal((await turn).ok, false)
+  assert.equal((await f.native.state(f.body)).handoff, true)
+  assert.equal(f.policy.db.prepare("SELECT state FROM sessions").get().state, "closed")
+})

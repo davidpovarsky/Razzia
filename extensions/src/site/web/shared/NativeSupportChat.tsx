@@ -159,12 +159,14 @@ export default function NativeSupportChat({ gameId, onHuman }: { gameId: string;
     controller.current = abort
     setBusy(true)
     try {
-      await nativeSupportEnd(gameId, abort.signal, owner)
+      const ended = await nativeSupportEnd(gameId, abort.signal, owner)
       if (current(id, abort.signal)) {
         setMessages([])
         setEvents([])
-        setHandoff(false)
-        setStatus(tr("The conversation ended. You can start a new question.", "השיחה הסתיימה. אפשר להתחיל בשאלה חדשה."))
+        setHandoff(ended.handoff === true)
+        setStatus(ended.handoff
+          ? tr("Human support already owns this conversation.", "השיחה כבר מטופלת בידי התמיכה האנושית.")
+          : tr("The conversation ended. You can start a new question.", "השיחה הסתיימה. אפשר להתחיל בשאלה חדשה."))
       }
     } catch {
       if (current(id, abort.signal)) setStatus(tr("Unable to end the conversation. Please try again.", "לא ניתן לסיים את השיחה. נסו שוב."))

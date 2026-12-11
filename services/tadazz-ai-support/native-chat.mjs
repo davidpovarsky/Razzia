@@ -51,14 +51,21 @@ export function createNativeChat(runtime) {
       if (!runtime.enabled("native") || !safeId(body.accountId) || !safeId(body.gameId) || signal?.aborted) return denied()
       const actor = actorFor(body.accountId, body.gameId)
       inflight.get(actor)?.abort()
-      const binding = runtime.store.binding("web", actor)
-      if (binding && binding.principal.accountId === body.accountId && binding.principal.gameId === body.gameId) {
-        runtime.report("web", actor, { b: binding, topic: "human", why: "requested_human" })
-        runtime.forget("web", actor, binding.sessionId)
-        runtime.store.takeover("web", actor)
-      } else {
-        runtime.store.customerIntake(body.accountId, body.gameId, "customer_technical")
+      let binding = runtime.store.binding("web", actor)
+      if (!binding) {
+        // The signed authenticated site may request human help before any AI
+        // admission. Persist custody without creating a budgeted AI session.
+        if (!runtime.store.bind({
+          channel: "web", actor, principal: principal(body), tier: "verified_web",
+          expiresAt: runtime.clock() + 30 * 60000,
+        })) return denied()
+        binding = runtime.store.binding("web", actor)
       }
+      if (!binding || binding.principal.accountId !== body.accountId ||
+          binding.principal.gameId !== body.gameId) return denied()
+      runtime.report("web", actor, { b: binding, topic: "human", why: "requested_human" })
+      runtime.forget("web", actor, binding.sessionId)
+      runtime.store.takeover("web", actor)
       return { ok: true, handoff: true }
     },
     async turn(body, { signal, onProgress = () => {} } = {}) {

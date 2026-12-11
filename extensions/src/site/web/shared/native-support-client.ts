@@ -50,7 +50,7 @@ export async function nativeSupportHandoff(gameId: string, signal: AbortSignal, 
 }
 export async function nativeSupportEnd(gameId: string, signal: AbortSignal, owner: string) {
   const { response } = await request("native/v1/end", { gameId }, signal, owner)
-  return z.object({ ok: z.literal(true) }).parse(await response.json())
+  return z.object({ ok: z.literal(true), handoff: z.boolean().optional() }).parse(await response.json())
 }
 export async function resolveNativeTarget(targetId: string, gameId: string, locale: "he" | "en",
   signal: AbortSignal, owner: string) {
