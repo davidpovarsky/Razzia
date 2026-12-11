@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest"
+import { showThemeRegistry, showThemeText } from "../../../core"
+import { compileFullShowPreviewTimeline } from "../../../core/show-library/full-show-preview-timeline"
+import { resolveSequenceTheme } from "../../../core/show-themes/sequence"
+import {
+  filterThemeDesigns,
+  isBundledTheme,
+  THEME_PREVIEW_PHASES,
+  themePreviewModel,
+} from "./studio-theme-preview-model"
+
+const definitions = showThemeRegistry.listLatest()
+
+describe("exact theme catalogue previews", () => {
+  it("finds designs by their localized names and exact versions", () => {
+    const definition = showThemeRegistry.get("the-big-12", "1.1.0")
+    if (!definition) throw new Error("The approved Big 12 definition is required")
+    const localizedName = showThemeText(definition, definition.nameKey, "he", (key) => key)
+    expect(filterThemeDesigns([definition], localizedName, "all", () => localizedName)).toEqual([definition])
+    expect(filterThemeDesigns([definition], definition.version, "all", () => localizedName)).toEqual([definition])
+    expect(filterThemeDesigns([definition], "unrelated customer game", "all", () => localizedName)).toEqual([])
+  })
+
+  it("keeps an installed version distinct from the bundled family", () => {
+    const original = showThemeRegistry.classic()
+    const installed = { ...original, version: "19.0.0" }
+    const available = [original, installed]
+    expect(isBundledTheme(original)).toBe(true)
+    expect(isBundledTheme(installed)).toBe(false)
+    expect(filterThemeDesigns(available, "", "included", () => "")).toEqual([original])
+    expect(filterThemeDesigns(available, "", "installed", () => "")).toEqual([installed])
+  })
+
+  it("previews every offered stage with its exact theme binding", () => {
+    for (const definition of definitions) {
+      const model = themePreviewModel(definition, "Theme preview", "How will your question look?")
+      for (const phase of THEME_PREVIEW_PHASES) {
+        const sample = model.forPhase(phase)
+        const chapter = compileFullShowPreviewTimeline(sample.show)[sample.chapterIndex]
+        expect(chapter, `${definition.id}@${definition.version} ${phase}`).toBeDefined()
+        const effective = resolveSequenceTheme(sample.show.defaults, sample.show.cards, chapter.cardIndex)
+        expect(effective).toMatchObject({ id: definition.id, version: definition.version })
+      }
+    }
+  })
+
+  it("does not borrow the public cover/content of a different installed version", () => {
+    const definition = { ...showThemeRegistry.classic(), version: "19.0.0" }
+    const model = themePreviewModel(definition, "My installed design", "My read-only sample")
+    for (const phase of THEME_PREVIEW_PHASES) {
+      const sample = model.forPhase(phase)
+      expect(sample.source).toBe("readonly-theme-sample")
+      expect(sample.show.defaults?.showTheme).toEqual({ id: definition.id, version: "19.0.0", overrides: {} })
+      expect(sample.show.title).toBe("My installed design")
+    }
+  })
+})
