@@ -1,9 +1,9 @@
 {
-  "status": "ROOT_REVIEWED_ONE_SINGLE_THREAD_HOSTED_ATTEMPT",
+  "status": "ROOT_REVIEWED_ONE_HOSTED_8G_RESOURCE_ATTEMPT",
   "source": "84bbd9d81b85a3620879bd1f672814be1153d778",
   "pendingFinalSourceBinding": false,
   "rootAdmission": true,
-  "independentControllerReview": "6a8e679957dedbfce947a8997c67d49a488b3aef2c2b789491e48ab46aba0079",
+  "independentControllerReview": "868ab233402327486bb136810c10ca908c06fc5b7a8d505b4fed626d7e5a3c07",
   "sourceFilesSha256": "12721708c3227c54bae28fea06f262e6fcba262b61a78cd40f4cbeccffa64869",
   "sourceCount": 3215,
   "sourceBytes": 61677343,
@@ -163,7 +163,7 @@
     "note": "Original accepted manifest pins, not an attempted reconstruction or mutation of the missing old vendor root."
   },
   "bounds": {
-    "MemoryMax": 1610612736,
+    "MemoryMax": 8589934592,
     "MemorySwapMax": 0,
     "CPUQuota": "100%",
     "TasksMax": 128,
@@ -173,7 +173,7 @@
     "monitorSeconds": 195,
     "PrivateNetwork": true,
     "RestrictAddressFamilies": "AF_UNIX",
-    "memoryFloorBytes": 3221225472,
+    "memoryFloorBytes": 10737418240,
     "diskFloorBytes": 1124073472,
     "evidenceCeilingBytes": 33554432
   },

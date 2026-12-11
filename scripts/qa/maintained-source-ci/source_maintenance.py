@@ -2,7 +2,7 @@ import argparse, collections, difflib, datetime, hashlib, json, os, pathlib, shu
 
 LAUNCH_ENABLED = True
 SOURCE = "84bbd9d81b85a3620879bd1f672814be1153d778"
-BOUNDS = {"MemoryMax":1610612736,"MemorySwapMax":0,"CPUQuota":"100%","TasksMax":128,"childSeconds":150,"RuntimeMaxSec":180,"TimeoutStopSec":10,"monitorSeconds":195,"PrivateNetwork":True,"RestrictAddressFamilies":"AF_UNIX","memoryFloorBytes":3221225472,"diskFloorBytes":1124073472,"evidenceCeilingBytes":33554432}
+BOUNDS = {"MemoryMax":8589934592,"MemorySwapMax":0,"CPUQuota":"100%","TasksMax":128,"childSeconds":150,"RuntimeMaxSec":180,"TimeoutStopSec":10,"monitorSeconds":195,"PrivateNetwork":True,"RestrictAddressFamilies":"AF_UNIX","memoryFloorBytes":10737418240,"diskFloorBytes":1124073472,"evidenceCeilingBytes":33554432}
 HERE = pathlib.Path(__file__).resolve().parent
 
 def sha(p):
@@ -190,7 +190,7 @@ def main():
     command=["/usr/bin/python3","-B",receiver["childDriver"],"--receiver",args.receiver,
              "--plan",receiver["privatePlan"],"--scope",receiver["privateScope"],"--output",str(run)]
     properties=["PrivateNetwork=yes","PrivateTmp=yes","ProtectSystem=strict","ProtectHome=yes",
-        "NoNewPrivileges=yes","RestrictAddressFamilies=AF_UNIX","MemoryMax=1610612736",
+        "NoNewPrivileges=yes","RestrictAddressFamilies=AF_UNIX","MemoryMax=8589934592",
         "MemorySwapMax=0","CPUQuota=100%","TasksMax=128","KillMode=control-group",
         "RuntimeMaxSec=180","TimeoutStopSec=10","UMask=0077","User="+str(uid),"Group="+str(gid),
         "ReadWritePaths="+" ".join(str(p) for p in writable)]
@@ -228,7 +228,7 @@ def main():
                     assert invocation==record["InvocationID"], "Owned unit identity changed"
                     if values.get("MainPID","0")!="0":
                         record["actualUnitProperties"]=values
-                        assert values.get("MemoryMax")=="1610612736" and values.get("MemorySwapMax")=="0"
+                        assert values.get("MemoryMax")=="8589934592" and values.get("MemorySwapMax")=="0"
                         assert values.get("TasksMax")=="128" and values.get("CPUQuotaPerSecUSec")=="1s"
                         assert values.get("PrivateNetwork")=="yes" and values.get("KillMode")=="control-group"
                         assert values.get("RuntimeMaxUSec")=="3min" and values.get("TimeoutStopUSec")=="10s"
