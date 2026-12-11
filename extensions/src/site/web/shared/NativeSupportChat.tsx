@@ -186,7 +186,7 @@ export default function NativeSupportChat({
     setEvents([])
     nearEnd.current = true
     setMessages((items) =>
-      [...items, { id: eventId, role: "user", text: value }].slice(-12),
+      [...items, { id: eventId, role: "user" as const, text: value }].slice(-12),
     )
     let answered = false
     try {
@@ -227,7 +227,7 @@ export default function NativeSupportChat({
                 ...items,
                 {
                   id: eventId + "-answer",
-                  role: "assistant",
+                  role: "assistant" as const,
                   text: answer.text,
                   answer,
                   navigation: event.data.navigation ?? [],
