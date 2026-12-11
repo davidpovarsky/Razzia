@@ -1,0 +1,73 @@
+{
+  "format": "tadazz-staff-template-pack",
+  "sourceBase": "03b0c39a6bd911ba5201cf5c66de32d0ec7e23cc",
+  "themeCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "originalWorkbookSha256": "e35451b2c2081ac8d590c2e77496f0c7eb3269aeaf36124205c3e081e8ee37f1",
+  "gameSha256": "7861bf34d836a42149ae0b778f4a627a1f99795e569637c1d13852e920050133",
+  "artifact": {
+    "path": "packages/web/public/tadazz-show/templates/staff-party/1.0.0/staff-party-template.tadazz",
+    "bytes": 788450,
+    "sha256": "3301c646eabb703af58e6487513b8c16cf758c93a1e9b3b7ad779dbbc7821395"
+  },
+  "coverSha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+  "themeInputs": [
+    {
+      "path": "shared/art/backdrop.webp",
+      "bytes": 23074,
+      "sha256": "ac2dd00e12d2220a572e7c7d5278f6c19bbbe1209ccb962086fbb827a868ed85"
+    },
+    {
+      "path": "shared/art/poster.webp",
+      "bytes": 400318,
+      "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409"
+    },
+    {
+      "path": "theme/src/entry.tsx",
+      "bytes": 23004,
+      "sha256": "5c4ab8ad32f1e986b1885550c2bfa1e471a9da6fa1b537442f6fede3656c4abd"
+    },
+    {
+      "path": "theme/src/messages.ts",
+      "bytes": 9571,
+      "sha256": "59f8565d8ae292c61be5fcba498e9e7c58b5c3c2d4cd8f2b86cfc77f426cc62d"
+    },
+    {
+      "path": "theme/src/original-artwork.provenance.json",
+      "bytes": 2801,
+      "sha256": "e0a1364d9a1808c61c99d3e34333de0573bbe5c82421836f14714d71538aab2e"
+    },
+    {
+      "path": "theme/src/original-artwork.tsx",
+      "bytes": 80590,
+      "sha256": "2692aa5bca1ee389bd72ac5cbc2e6afa0a4e2e0e11f5877db42f4b0c26657e55"
+    },
+    {
+      "path": "theme/src/scene-model.ts",
+      "bytes": 3501,
+      "sha256": "4486794f00cf0f4ec8dfed5825d14597d31ebce9038627526a4aeea2956b5630"
+    },
+    {
+      "path": "theme/src/style.css",
+      "bytes": 22321,
+      "sha256": "e422293768f2702ca8e2999be14b8064961d39841a2e85283ac328aa15166fea"
+    },
+    {
+      "path": "theme/theme.json",
+      "bytes": 34246,
+      "sha256": "0842e8909f86a3f414ed0beddcc9569db7e7f1ded7d11bd014d6e1c4133e5280"
+    },
+    {
+      "path": "shared/art/tadazz-logo.webp",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672"
+    }
+  ],
+  "questionContentPreserved": true,
+  "questions": 34,
+  "completeQuestions": 16,
+  "personalizationQuestions": 18,
+  "creatorImages": 4,
+  "nativePackAndInspection": "PASS",
+  "nativeCompilation": "NOT_RUN_BY_THIS_COMMAND",
+  "browserAndInstallation": "NOT_RUN_BY_THIS_COMMAND"
+}
