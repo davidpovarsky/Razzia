@@ -33,7 +33,7 @@
 .homepage-show-pause {
   position: absolute;
   top: 2%;
-  right: 2%;
+  inset-inline-end: 2%;
   z-index: 4;
   display: grid;
   place-items: center;
@@ -155,7 +155,7 @@
 }
 .homepage-show-card .homepage-show-fit {
   font-weight: 800;
-  text-align: left;
+  text-align: start;
 }
 .homepage-show-number {
   font-size: clamp(20px, 6.4cqw, 52px);
@@ -224,7 +224,7 @@
   line-height: 1;
 }
 .homepage-show-row .homepage-show-fit {
-  text-align: left;
+  text-align: start;
 }
 .homepage-show-score {
   display: flex;
@@ -266,9 +266,7 @@
 }
 .homepage-show-winner-name {
   color: #ffe078;
-  text-shadow:
-    0 2px 0 #91662e,
-    0 0 25px #eea83366;
+  text-shadow: 0 2px 0 #91662e;
   font-weight: 950;
 }
 .homepage-show-winner-points {
