@@ -456,8 +456,11 @@
   .tzv4-scene-root:has(.q-frame)
   > .vote-status {
   position: relative;
+  --vote-status-anchor-x: 0%;
   top: auto;
-  left: 50%;
+  left: auto;
+  align-self: center;
+  transform: translateX(var(--vote-status-anchor-x));
   order: 1;
   flex: none;
   width: max-content;
