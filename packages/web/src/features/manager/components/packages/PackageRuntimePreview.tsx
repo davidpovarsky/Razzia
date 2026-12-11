@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { packageContentDisplayName } from "@razzia/extensions/core"
 import { getClientId } from "@razzia/web/lib/session"
 import Button from "@razzia/web/components/Button"
 import { InlineGamePreviewBoundary } from "../../../../../../../extensions/src/site/components/game-preview/boundary"
@@ -19,7 +20,7 @@ export function PackageRuntimePreview({
   initialGameId?: string
   compact?: boolean
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const games = receipt.manifest.contents.filter(
     (content) => content.kind === "game",
   )
@@ -105,13 +106,26 @@ export function PackageRuntimePreview({
               type="button"
               size="sm"
               key={game.id}
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+                whiteSpace: "normal",
+                overflowWrap: "anywhere",
+              }}
               aria-pressed={game.id === gameId}
               onClick={() => {
                 setGameId(game.id)
                 setLobby(false)
               }}
             >
-              {game.id}
+              <bdi>
+                {packageContentDisplayName(
+                  receipt.contentLabels?.find(
+                    (label) => label.id === game.id && label.kind === game.kind,
+                  ) ?? game,
+                  i18n.resolvedLanguage ?? i18n.language,
+                )}
+              </bdi>
             </Button>
           ))}
         <Button

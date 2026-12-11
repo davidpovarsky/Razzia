@@ -1,3 +1,9 @@
+import {
+  PACKAGE_CONTENT_LABELS_QUERY,
+  PACKAGE_CONTENT_LABELS_VERSION,
+  parsePackageContentLabels,
+  type PackageContentLabel,
+} from "@razzia/extensions/core"
 import { ensureSession } from "@razzia/web/lib/session"
 
 export interface PackageReceipt {
@@ -20,6 +26,7 @@ export interface PackageReceipt {
       themeRef?: string
     }>
   }
+  contentLabels?: PackageContentLabel[]
   code: boolean
   type: string
   assetCount: number
@@ -74,4 +81,29 @@ export async function packageJson<T>(
   options?: RequestInit,
 ): Promise<T> {
   return (await packageRequest(path, options)).json() as Promise<T>
+}
+
+/** Opt in per request; old servers may still return the exact legacy receipt. */
+export function withPackageContentLabels(path: string): string {
+  const url = new URL(path, "https://package.tadazz.invalid")
+  url.searchParams.set(
+    PACKAGE_CONTENT_LABELS_QUERY,
+    PACKAGE_CONTENT_LABELS_VERSION,
+  )
+  return url.pathname + url.search
+}
+
+export async function packageReceiptJson(
+  path: string,
+  options?: RequestInit,
+): Promise<PackageReceipt> {
+  const receipt = await packageJson<PackageReceipt>(
+    withPackageContentLabels(path),
+    options,
+  )
+  const contentLabels = parsePackageContentLabels(
+    receipt.contentLabels,
+    receipt.manifest.contents,
+  )
+  return contentLabels === undefined ? receipt : { ...receipt, contentLabels }
 }

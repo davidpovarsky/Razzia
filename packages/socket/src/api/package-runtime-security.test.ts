@@ -24,6 +24,7 @@ import {
 } from "@razzia/extensions/core"
 import {
   ExtensionGameSession,
+  PackageTransferStore,
   issueRuntimeAccess,
   packPackage,
   packageSha,
@@ -47,6 +48,7 @@ import {
 } from "../services/package-installation"
 import Registry from "../services/registry"
 import { closeThemeInstallationStore } from "../services/theme-installation"
+import * as packageTransferService from "../services/package-transfers"
 import { createFakeIo } from "../test/fake-io"
 import { createQuestion, createQuizz } from "../test/fixtures"
 const owner = "8495dadc-b7a9-4a1c-a820-685d3b4935c1"
@@ -563,5 +565,153 @@ describe("room and package capability boundaries", () => {
       expect(cookie).toContain("SameSite=Lax")
       expect(cookie).toContain("Path=/media")
     }
+  })
+})
+
+describe("package content-label representation", () => {
+  it("keeps old receipt JSON exact and adds labels only for the negotiated owner read", async () => {
+    const draft = packageStore().upload(
+      author,
+      createPackageFixture("game").bytes,
+      randomUUID(),
+    )
+    const pathname = "/api/packages/uploads/" + draft.uploadId
+    const legacy = await request(pathname, { bearer: ownerToken })
+    expect(legacy.status).toBe(200)
+    const oldBody = await legacy.json()
+    expect(oldBody).not.toHaveProperty("contentLabels")
+    const labelled = await request(pathname + "?contentLabels=1", {
+      bearer: ownerToken,
+    })
+    expect(labelled.status).toBe(200)
+    expect(await labelled.json()).toEqual({
+      ...oldBody,
+      contentLabels: [
+        { id: "demo-game-1", kind: "game", displayName: "Package arcade game 1" },
+      ],
+    })
+    const foreign = await request(pathname + "?contentLabels=1", {
+      bearer: strangerToken,
+    })
+    expect(foreign.status).toBe(404)
+  })
+
+  it("preserves strict consent keys and enriches only the original selected content", async () => {
+    const draft = packageStore().upload(
+      author,
+      createPackageFixture("complete").bytes,
+      randomUUID(),
+    )
+    const transfers = new PackageTransferStore(
+      join(directory, "content-label-consents"),
+      packageRuntimeSecret(),
+    )
+    vi.spyOn(packageTransferService, "packageTransfers").mockReturnValue(
+      transfers,
+    )
+
+    try {
+      const intent = transfers.installIntent(owner, {
+        uploadId: draft.uploadId,
+        revision: draft.revision,
+        sourceDigest: draft.sourceDigest,
+        buildDigest: draft.buildDigest,
+        selectedContentIds: ["demo-game-2"],
+        idempotencyKey: randomUUID(),
+      })
+      const pathname = "/api/packages/save-consents/" + intent.requestId
+      const legacy = await request(pathname, { bearer: ownerToken })
+      expect(legacy.status).toBe(200)
+      const oldBody = await legacy.json()
+      expect(Object.keys(oldBody).sort()).toEqual(
+        [
+          "requestId",
+          "uploadId",
+          "revision",
+          "sourceDigest",
+          "buildDigest",
+          "title",
+          "contents",
+          "reviewed",
+          "canInstall",
+          "expiresAt",
+          "outcome",
+        ].sort(),
+      )
+      expect(oldBody.contents).toEqual([{ id: "demo-game-2", kind: "game" }])
+
+      const labelled = await request(pathname + "?contentLabels=1", {
+        bearer: ownerToken,
+      })
+      expect(labelled.status).toBe(200)
+      expect(await labelled.json()).toEqual({
+        ...oldBody,
+        contents: [
+          { id: "demo-game-2", kind: "game", displayName: "Package arcade game 2" },
+        ],
+      })
+      expect(
+        transfers.readInstallIntent(owner, intent.requestId).outcome,
+      ).toBeNull()
+      const foreign = await request(pathname + "?contentLabels=1", {
+        bearer: strangerToken,
+      })
+      expect(foreign.status).toBe(404)
+    } finally {
+      transfers.close()
+    }
+  })
+
+  it("rejects unsupported or repeated preferences before package mutations", async () => {
+    const store = packageStore()
+    const fixture = createPackageFixture("game")
+    const draft = store.upload(author, fixture.bytes, randomUUID())
+    const upload = vi.spyOn(store, "upload")
+    const install = vi.spyOn(store, "install")
+    for (const query of [
+      "contentLabels=",
+      "contentLabels=0",
+      "contentLabels=2",
+      "contentLabels=1&contentLabels=1",
+    ]) {
+      const response = await request(
+        "/api/packages/uploads/" + draft.uploadId + "?" + query,
+        { bearer: ownerToken },
+      )
+      expect(response.status).toBe(422)
+      expect(await response.json()).toEqual({
+        error: "PACKAGE_CONTENT_LABELS_VERSION",
+      })
+    }
+    const invalidUpload = await app.request(
+      "http://localhost/api/packages/uploads?contentLabels=2",
+      {
+        method: "POST",
+        headers: {
+          Host: "localhost",
+          Origin: "http://localhost",
+          Authorization: "Bearer " + ownerToken,
+          "Content-Type": "application/octet-stream",
+          "Idempotency-Key": randomUUID(),
+        },
+        body: Uint8Array.from(fixture.bytes),
+      },
+    )
+    expect(invalidUpload.status).toBe(422)
+    const invalidInstall = await request(
+      "/api/packages/uploads/" + draft.uploadId + "/install?contentLabels=2",
+      {
+        bearer: ownerToken,
+        body: {
+          expectedRevision: draft.revision,
+          selected: ["demo-game-1"],
+          useClassicWhenThemeSkipped: false,
+        },
+      },
+    )
+    expect(invalidInstall.status).toBe(422)
+    expect(upload).not.toHaveBeenCalled()
+    expect(install).not.toHaveBeenCalled()
+    expect(store.details(author, draft.uploadId)).toEqual(draft)
   })
 })
