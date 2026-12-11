@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_REVIEW_READY_RUNTIME_NOT_RUN",
+  "productCommit": "2916e13b0806be5529a07df7361c99fcfaa65683",
+  "parentCommit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+  "observedBaseRole": "Engineering working HEAD; not a claim about deployed revision",
+  "changedProductFiles": [
+    {
+      "path": "extensions/src/site/locales/he.json",
+      "beforeBytes": 50764,
+      "beforeSha256": "b3dd1a260663818f62319e3dae625d88257274a9d36d15c218cbef666ae19e00",
+      "afterBytes": 51643,
+      "afterSha256": "3b23eb726cd049aeb6041c5cf43b8539e0b560d5d907314176a6c421ee98f4f6",
+      "gitBlob": "e71dc5e86a1283890ebf0bbd50cb95896a29923e"
+    }
+  ],
+  "translations": [
+    {
+      "englishKey": "Childhood memories, favourites and fun for her special day.",
+      "hebrewValue": "זיכרונות ילדות, דברים אהובים וכיף לכבוד היום המיוחד שלה."
+    },
+    {
+      "englishKey": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+      "hebrewValue": "48 שאלות בשישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים."
+    },
+    {
+      "englishKey": "Maths challenges, mental arithmetic and number puzzles.",
+      "hebrewValue": "אתגרי מתמטיקה, חשבון בעל פה וחידות מספרים."
+    },
+    {
+      "englishKey": "Explore history through fascinating people, discoveries and events.",
+      "hebrewValue": "גלו את ההיסטוריה דרך אנשים מרתקים, תגליות ואירועים."
+    },
+    {
+      "englishKey": "Discover countries, cities, landmarks and cultures.",
+      "hebrewValue": "גלו מדינות, ערים, אתרים מפורסמים ותרבויות."
+    }
+  ],
+  "existingMembershipChecks": [
+    {
+      "role": "namedEngineering",
+      "commit": "c6b2ec6ddc3b1f319eceb3aa8c35ee7db311fb83",
+      "heSha256": "93d5de539f0417b52d3f49f3e6543603eb50ae98efadeb8cb5f02adca0c648f9",
+      "allFiveKeysAbsent": true
+    },
+    {
+      "role": "observedEngineeringWorkingHead",
+      "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+      "heSha256": "b3dd1a260663818f62319e3dae625d88257274a9d36d15c218cbef666ae19e00",
+      "allFiveKeysAbsent": true
+    },
+    {
+      "role": "deliveredChooser",
+      "commit": "62cb2480a76817853f0a59dd11db0cc563e020ec",
+      "heGitBlob": "a9dc2256ec51bc2319233856a548839f3c7cd3d5",
+      "allFiveKeysAbsent": true
+    },
+    {
+      "role": "deliveredPackageLabels",
+      "commit": "7d9dc5ab22ad8e02052546a8fdc4799b15d0154f",
+      "heGitBlob": "a9dc2256ec51bc2319233856a548839f3c7cd3d5",
+      "allFiveKeysAbsent": true
+    }
+  ],
+  "resolution": {
+    "namespace": "tadazzSite",
+    "keySeparator": false,
+    "nsSeparator": false,
+    "cardExpression": "t(game.desc)",
+    "searchExpression": "t(game.desc)",
+    "finding": "The existing card and search translation path receives the exact English descriptions; these five Hebrew resource keys were absent. No renderer, catalogue, or fallback-code change is required.",
+    "sourcePins": [
+      {
+        "path": "extensions/src/site/locales/index.ts",
+        "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+        "bytes": 898,
+        "sha256": "0bf8660dced2ae39babf1d7c5728b625f7aaf4cb5fb1ca38ad53c0062e4fa70c",
+        "gitBlob": "da068cb6f30ad6154ce4b4b1dc0579bf870ce680"
+      },
+      {
+        "path": "extensions/src/site/web/marketing/Catalogue.tsx",
+        "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+        "bytes": 5600,
+        "sha256": "c9f7b2e97d4f5e341edce29fca4c96e90997b8ad702843a2f2a1ea8be2d1c478",
+        "gitBlob": "6a394e622d9556c4e681aeebc94a6ff88ea47249"
+      },
+      {
+        "path": "extensions/src/site/web/marketing/ReadyMadeGames.tsx",
+        "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+        "bytes": 8015,
+        "sha256": "1982d75de5ab9dffd4ca720327c5e4c786086b010287608dc71a485cb38e2e5e",
+        "gitBlob": "24a66e879899b34d98b4655af5c8ecacdc3cce26"
+      },
+      {
+        "path": "extensions/src/core/show-library/celebration-game-content.json",
+        "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+        "bytes": 19314,
+        "sha256": "5a96ae3b59637315b497ab3a97e886bd7e45335719145cfe63c7cacba21f81d9",
+        "gitBlob": "c9045a10a28164c073ef6390f192645fdebfa97e"
+      },
+      {
+        "path": "extensions/src/core/show-library/family-mixup.ts",
+        "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+        "bytes": 21726,
+        "sha256": "03c6c7274379b8d4510941e002c17c8804e3397c96eb54f9eaad769863116b57",
+        "gitBlob": "90f97a47d28b2b75af9401c4f192730f1e93e191"
+      },
+      {
+        "path": "extensions/src/core/show-library/occasion-games.ts",
+        "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+        "bytes": 13759,
+        "sha256": "e88730d3311ed9d70ae39c4ae5805496b35f63c50039bcf1767ff32b4afe4907",
+        "gitBlob": "1accfd62236c6b14d46d156a1f245a50bb194a2f"
+      }
+    ]
+  },
+  "sourceValidation": {
+    "jsonParse": "PASS",
+    "addedKeys": 5,
+    "priorKeysUnchanged": 575,
+    "removedKeys": 0,
+    "exactInverse": "Removing exactly the five added JSON rows reproduces the parent bytes.",
+    "gitDiffCheck": "PASS",
+    "productChangedFileCount": 1,
+    "nodeFormatterTypesTestsCompilerBrowser": "NOT_RUN"
+  },
+  "independentSourceReview": {
+    "reviewers": [
+      "Root",
+      "goldy_requirements"
+    ],
+    "finding": "Exact diff, all existing values, byte inverse and Hebrew wording reviewed; no concrete source blocker. This is not rendering acceptance."
+  },
+  "publicBefore": {
+    "route": "https://tadazz.com/?view=store&lng=he",
+    "sourceRevision": "UNBOUND",
+    "englishCaptureUtcRange": [
+      "2026-12-11T17:41:58Z",
+      "2026-12-11T17:42:30Z"
+    ],
+    "hebrewCaptureUtc": "2026-12-11T17:42:56Z",
+    "hebrewFullPageSha256": "f0ea4d925e9e2a866eef75f901bb5ffde6eb41678dd06930b5fd84f21e74be20",
+    "libraryUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-58d3a177facc8191ac762e50153a7c17_d52b211aea588191a4774fdc87e8f421&account_id=personal",
+    "observers": [
+      "Root",
+      "goldy_requirements"
+    ],
+    "sourceAgentClaim": "Source inspection only; original observation attributed to the named reviewers."
+  },
+  "preserved": {
+    "englishKeysAndBrandTitles": true,
+    "existingHebrewValues": true,
+    "catalogueIdsOrderAssets": true,
+    "otherLocales": true,
+    "selectionAndPackageContracts": true
+  },
+  "acceptancePending": [
+    "Integrate the narrow locale hunk on the intended Engineering composition.",
+    "On an actual Hebrew store page, verify these five descriptions render in Hebrew and fit their cards; retain original English brand titles and artwork.",
+    "Use English as the unchanged copy control. No fresh browser run or after screenshot exists in this packet."
+  ],
+  "scopeExclusions": [
+    "Duration-range direction is a separate Root/Goldy investigation.",
+    "Home and Public4 source, harnesses, retained evidence and execution ownership are unchanged."
+  ],
+  "preparationNote": "The isolated shared-object checkout emitted existing alternate-store nesting warnings; exact candidate/source reads, commit and clean-state checks completed. No shared object store was modified."
+}
