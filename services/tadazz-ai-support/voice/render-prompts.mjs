@@ -14,6 +14,11 @@ const entries = JSON.parse(
   readFileSync(new URL("./prompts.json", import.meta.url), "utf8"),
 )
 
+const DEFAULT_TTS_MODEL = "gpt-4o-mini-tts"
+const DEFAULT_TTS_VOICE = "coral"
+const SAFE_MODEL = /^[a-z0-9][a-z0-9._-]{1,63}$/
+const SAFE_VOICE = /^[a-z0-9][a-z0-9._-]{1,31}$/
+
 export function pcmToWav(pcm) {
   if (
     !Buffer.isBuffer(pcm) ||
@@ -49,6 +54,76 @@ export function pcmToWav(pcm) {
   }
 
   return wav
+}
+
+export async function renderTts(
+  text,
+  key,
+  {
+    model = DEFAULT_TTS_MODEL,
+    voice = DEFAULT_TTS_VOICE,
+    lang = "en",
+    fetcher = fetch,
+  } = {},
+) {
+  if (
+    typeof text !== "string" ||
+    text.length === 0 ||
+    text.length > 700 ||
+    !key
+  ) {
+    throw Error("Invalid fixed prompt")
+  }
+
+  if (typeof model !== "string" || !SAFE_MODEL.test(model)) {
+    throw Error("Invalid TTS model")
+  }
+
+  if (typeof voice !== "string" || !SAFE_VOICE.test(voice)) {
+    throw Error("Invalid TTS voice")
+  }
+
+  const instructions =
+    lang === "he"
+      ? "Speak clearly in natural, fluent Israeli Hebrew at a calm, helpful customer support pace. Pronounce 'טאדאז' and 'Tadazz' smoothly as Ta-dazz."
+      : "Speak clearly in natural, warm, friendly English at a calm, helpful customer support pace. Pronounce any Hebrew phrase clearly in natural Israeli Hebrew."
+
+  const payload = {
+    model,
+    voice,
+    input: text,
+    response_format: "pcm",
+  }
+
+  if (model.includes("gpt-4o-mini-tts")) {
+    payload.instructions = instructions
+  }
+
+  const res = await fetcher("https://api.openai.com/v1/audio/speech", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    redirect: "error",
+    signal: AbortSignal.timeout(45000),
+  })
+
+  if (!res.ok) {
+    throw Error(`Voice TTS provider rejected request (${res.status})`)
+  }
+
+  const pcm = Buffer.from(await res.arrayBuffer())
+
+  if (pcm.length < 6 || pcm.length > 60 * 48000) {
+    throw Error("Voice prompt PCM out of bounds")
+  }
+
+  return {
+    wav: pcmToWav(pcm.subarray(0, pcm.length - (pcm.length % 6))),
+    transcript: text,
+  }
 }
 
 export async function render(
@@ -186,6 +261,16 @@ export async function render(
   })
 }
 
+function parseArgValue(argv, flag, fallback) {
+  const idx = argv.indexOf(flag)
+  if (idx !== -1 && idx + 1 < argv.length) {
+    return argv[idx + 1]
+  }
+  const prefix = `${flag}=`
+  const eq = argv.find((a) => a.startsWith(prefix))
+  return eq ? eq.slice(prefix.length) : fallback
+}
+
 async function main() {
   if (!process.argv.includes("--approved-one-time-render")) {
     throw Error("Explicit one-time render approval is required")
@@ -203,6 +288,10 @@ async function main() {
     throw Error("OpenAI credential unavailable")
   }
 
+  const useRealtime = process.argv.includes("--realtime")
+  const ttsModel = parseArgValue(process.argv, "--tts-model", DEFAULT_TTS_MODEL)
+  const ttsVoice = parseArgValue(process.argv, "--voice", DEFAULT_TTS_VOICE)
+
   const temp = `${target}.partial`
 
   if (existsSync(temp)) {
@@ -216,7 +305,13 @@ async function main() {
     await eachSeries(Object.entries(entries), async ([lang, topics]) => {
       mkdirSync(join(temp, lang), { mode: 0o700 })
       await eachSeries(Object.entries(topics), async ([topic, text]) => {
-        const { wav, transcript } = await render(text, key)
+        const { wav, transcript } = useRealtime
+          ? await render(text, key)
+          : await renderTts(text, key, {
+              model: ttsModel,
+              voice: ttsVoice,
+              lang,
+            })
         writeFileSync(join(temp, lang, `${topic}.wav`), wav, {
           mode: 0o600,
           flag: "wx",
@@ -232,12 +327,21 @@ async function main() {
     })
     writeFileSync(
       join(temp, "review-manifest.json"),
-      JSON.stringify({ approved: false, files: manifest }, null, 2),
+      JSON.stringify(
+        {
+          approved: false,
+          engine: useRealtime ? "realtime" : ttsModel,
+          voice: useRealtime ? "marin" : ttsVoice,
+          files: manifest,
+        },
+        null,
+        2,
+      ),
       { mode: 0o600, flag: "wx" },
     )
     renameSync(temp, target)
     console.log(
-      "Fixed prompts rendered; human audio and transcript review required before routing.",
+      `Fixed prompts rendered (${manifest.length} files); human audio and transcript review required before routing.`,
     )
   } catch (e) {
     rmSync(temp, { recursive: true, force: true })
