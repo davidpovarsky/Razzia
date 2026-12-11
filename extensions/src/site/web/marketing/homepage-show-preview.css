@@ -266,9 +266,7 @@
 }
 .homepage-show-winner-name {
   color: #ffe078;
-  text-shadow:
-    0 2px 0 #91662e,
-    0 0 25px #eea83366;
+  text-shadow: 0 2px 0 #91662e;
   font-weight: 950;
 }
 .homepage-show-winner-points {
