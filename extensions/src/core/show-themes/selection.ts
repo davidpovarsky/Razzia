@@ -198,11 +198,11 @@ export function themeElementEffectLabel(
     return (he && custom.label.he) || custom.label.en
   }
 
-  return (
-    (he ? hebrewEffectLabels : themeElementEffectLabelKeys)[
-      id as keyof typeof themeElementEffectLabelKeys
-    ] ?? id
-  )
+  const labels: Readonly<Partial<Record<string, string>>> = he
+    ? hebrewEffectLabels
+    : themeElementEffectLabelKeys
+
+  return labels[id] ?? id
 }
 
 const frame = z.strictObject({
@@ -578,6 +578,7 @@ export const sequenceThemeAssignmentSchema = z.strictObject({
 })
 
 export type SequenceThemeChoice = z.infer<typeof sequenceThemeChoiceSchema>
+
 export type SequenceThemeAssignment = z.infer<
   typeof sequenceThemeAssignmentSchema
 >
