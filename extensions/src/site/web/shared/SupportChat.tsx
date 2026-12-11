@@ -22,7 +22,8 @@ const setting = import.meta.env.VITE_TADAZZ_SUPPORT_CHAT_ENABLED
 const enabled = setting === undefined ? productionSite : setting === "true"
 
 const NativeSupportChat = lazy(() => import("./NativeSupportChat"))
-const nativeEnabled = import.meta.env.VITE_TADAZZ_AI_SUPPORT_ENABLED === "true" &&
+const nativeEnabled =
+  import.meta.env.VITE_TADAZZ_AI_SUPPORT_ENABLED === "true" &&
   import.meta.env.VITE_TADAZZ_NATIVE_SUPPORT_ENABLED === "true"
 
 function SupportPanel({ url }: { url: string | null }) {
@@ -75,17 +76,26 @@ function SupportPanel({ url }: { url: string | null }) {
               <X size={20} aria-hidden="true" />
             </TadazzButton>
           </header>
-          <SupportAccess onNativeGame={nativeEnabled ? setNativeGame : undefined}
+          <SupportAccess
+            onNativeGame={nativeEnabled ? setNativeGame : undefined}
             onGameChange={async () => {
               if (nativeGame) {
-                await nativeSupportEnd(nativeGame, AbortSignal.timeout(10000), nativeSupportOwner())
+                await nativeSupportEnd(
+                  nativeGame,
+                  AbortSignal.timeout(10000),
+                  nativeSupportOwner(),
+                )
               }
               setNativeGame(null)
-            }} />
+            }}
+          />
           {nativeEnabled && nativeGame ? (
             <Suspense fallback={<p role="status">{t("Tadazz Support")}</p>}>
-              <NativeSupportChat key={getClientId() + ":" + nativeGame} gameId={nativeGame}
-                onHuman={() => setNativeGame(null)} />
+              <NativeSupportChat
+                key={getClientId() + ":" + nativeGame}
+                gameId={nativeGame}
+                onHuman={() => setNativeGame(null)}
+              />
             </Suspense>
           ) : url ? (
             <iframe
@@ -96,9 +106,11 @@ function SupportPanel({ url }: { url: string | null }) {
             />
           ) : null}
           <footer className="tadazz-support-footer">
-            {url && <a href={url} target="_blank" rel="noopener noreferrer">
-              {t("Open chat separately")}
-            </a>}
+            {url && (
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {t("Open chat separately")}
+              </a>
+            )}
             <a href="mailto:hello@tadazz.com">{t("Email us")}</a>
           </footer>
         </section>

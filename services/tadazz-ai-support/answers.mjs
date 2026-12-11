@@ -8,28 +8,54 @@ const catalog = JSON.parse(
   readFileSync(new URL("./support-catalog.json", import.meta.url), "utf8"),
 )
 const stop = new Set(
-  "a an and are at be can do for from how i in is it me my of on or please the to use with you your tadazz game games help what why אני את של על איך מה זה עם לי אתכם משחק משחקים no not that this those now still tried work לא הוא היא הזה הזאת כן ניסיתי עכשיו עדיין כבר עבד עובד".split(" "),
+  "a an and are at be can do for from how i in is it me my of on or please the to use with you your tadazz game games help what why אני את של על איך מה זה עם לי אתכם משחק משחקים no not that this those now still tried work לא הוא היא הזה הזאת כן ניסיתי עכשיו עדיין כבר עבד עובד".split(
+    " ",
+  ),
 )
-const normalize = (text) => text.normalize("NFKC").toLowerCase()
-  .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "")
+const normalize = (text) =>
+  text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "")
 const aliases = {
-  saving: "save", saved: "save", saves: "save",
-  editing: "edit", edited: "edit", joining: "join", joined: "join",
-  questions: "question", slides: "slide", phones: "phone",
-  licences: "licence", licenses: "licence", license: "licence",
-  participants: "participant", players: "player",
-  "נשמר": "שמירה", "לשמור": "שמירה", "שמירת": "שמירה",
+  saving: "save",
+  saved: "save",
+  saves: "save",
+  editing: "edit",
+  edited: "edit",
+  joining: "join",
+  joined: "join",
+  questions: "question",
+  slides: "slide",
+  phones: "phone",
+  licences: "licence",
+  licenses: "licence",
+  license: "licence",
+  participants: "participant",
+  players: "player",
+  נשמר: "שמירה",
+  לשמור: "שמירה",
+  שמירת: "שמירה",
 }
-const words = (text) => [...new Set(
-  (normalize(text).match(/[\p{L}\p{N}]+/gu) ?? [])
-    .map((word) => Object.hasOwn(aliases, word) ? aliases[word] : word)
-    .filter((word) => word.length > 1 && !stop.has(word)),
-)]
+const words = (text) => [
+  ...new Set(
+    (normalize(text).match(/[\p{L}\p{N}]+/gu) ?? [])
+      .map((word) => (Object.hasOwn(aliases, word) ? aliases[word] : word))
+      .filter((word) => word.length > 1 && !stop.has(word)),
+  ),
+]
 const catalogIds = new Set(catalog.entries.map((entry) => entry.id))
-if (catalog.schema_version !== 1 || catalog.entries.length !== 77 ||
-    catalogIds.size !== 77 || catalog.entries.some((entry) =>
-      typeof entry.id !== "string" || !Array.isArray(entry.facts) ||
-      !["public", "authenticated", "conditional", "live"].includes(entry.scope))) {
+if (
+  catalog.schema_version !== 1 ||
+  catalog.entries.length !== 77 ||
+  catalogIds.size !== 77 ||
+  catalog.entries.some(
+    (entry) =>
+      typeof entry.id !== "string" ||
+      !Array.isArray(entry.facts) ||
+      !["public", "authenticated", "conditional", "live"].includes(entry.scope),
+  )
+) {
   throw Error("Invalid versioned support knowledge")
 }
 
@@ -37,66 +63,122 @@ function project(entry, lang) {
   return {
     id: entry.id,
     title: entry.title[lang] || entry.title.en,
-    facts: entry.facts.map((fact) => fact[lang] || fact.en || fact.he)
-      .filter((fact) => typeof fact === "string" && fact.length <= 1200).slice(0, 2),
+    facts: entry.facts
+      .map((fact) => fact[lang] || fact.en || fact.he)
+      .filter((fact) => typeof fact === "string" && fact.length <= 1200)
+      .slice(0, 2),
     verificationRequired: entry.require_live_verification === true,
     navigationTargetIds: (entry.navigationTargetIds ?? []).slice(0, 4),
   }
 }
 
 // Local, bounded retrieval. Source paths and executable/route metadata stay local.
-export function retrieveSupportFacts(text, lang = "en", { clarification = false } = {}) {
+export function retrieveSupportFacts(
+  text,
+  lang = "en",
+  { clarification = false } = {},
+) {
   if (typeof text !== "string" || text.length > 4000) return []
   const tokens = words(text)
-  const scored = catalog.entries.map((entry, index) => {
-    const titleWords = new Set(words([entry.id, entry.title.en, entry.title.he,
-      ...entry.aliases].join(" ")))
-    const factWords = new Set(words(entry.facts.map((fact) =>
-      (fact.en || "") + " " + (fact.he || "")).join(" ")))
-    const score = tokens.reduce((sum, token) =>
-      sum + (titleWords.has(token) ? 6 : factWords.has(token) ? 1 : 0), 0)
-    return { entry, score, index }
-  }).filter((item) => item.score >= 6)
+  const scored = catalog.entries
+    .map((entry, index) => {
+      const titleWords = new Set(
+        words(
+          [entry.id, entry.title.en, entry.title.he, ...entry.aliases].join(
+            " ",
+          ),
+        ),
+      )
+      const factWords = new Set(
+        words(
+          entry.facts
+            .map((fact) => (fact.en || "") + " " + (fact.he || ""))
+            .join(" "),
+        ),
+      )
+      const score = tokens.reduce(
+        (sum, token) =>
+          sum + (titleWords.has(token) ? 6 : factWords.has(token) ? 1 : 0),
+        0,
+      )
+      return { entry, score, index }
+    })
+    .filter((item) => item.score >= 6)
     .sort((a, b) => b.score - a.score || a.index - b.index)
   const selected = scored.slice(0, 4).map(({ entry }) => project(entry, lang))
   if (!selected.length && clarification) {
-    return catalog.entries.filter((entry) =>
-      ["product-flow", "support-access"].includes(entry.id)).map((entry) => project(entry, lang))
+    return catalog.entries
+      .filter((entry) => ["product-flow", "support-access"].includes(entry.id))
+      .map((entry) => project(entry, lang))
   }
   return selected
 }
 
 export function supportCitations(ids, lang = "en") {
   const wanted = new Set(Array.isArray(ids) ? ids.slice(0, 4) : [])
-  return catalog.entries.filter((entry) => wanted.has(entry.id)).map((entry) => ({
-    id: entry.id, title: entry.title[lang === "he" ? "he" : "en"],
-  }))
+  return catalog.entries
+    .filter((entry) => wanted.has(entry.id))
+    .map((entry) => ({
+      id: entry.id,
+      title: entry.title[lang === "he" ? "he" : "en"],
+    }))
 }
 
-const keys = ["text", "sourceIds", "uncertain", "verificationRequired", "handoff",
-  "navigationTargetIds"]
-export function validSupportAnswer(value, evidence, { channel = "web", native = false } = {}) {
+const keys = [
+  "text",
+  "sourceIds",
+  "uncertain",
+  "verificationRequired",
+  "handoff",
+  "navigationTargetIds",
+]
+export function validSupportAnswer(
+  value,
+  evidence,
+  { channel = "web", native = false } = {},
+) {
   const expected = native ? [...keys, "openUi"] : keys
-  if (!value || typeof value !== "object" || Array.isArray(value) ||
-      Object.keys(value).length !== expected.length || expected.some((key) => !Object.hasOwn(value, key)) ||
-      (native && value.openUi !== null && (typeof value.openUi !== "string" || value.openUi.length > 6000)) ||
-      typeof value.text !== "string" || !value.text.trim() ||
-      value.text.length > (channel === "voice" ? 500 : 700) ||
-      /https?:|www\.|<\/?[a-z]|\u0000/iu.test(value.text) ||
-      typeof value.uncertain !== "boolean" || typeof value.verificationRequired !== "boolean" ||
-      typeof value.handoff !== "boolean" || !Array.isArray(value.sourceIds) ||
-      !Array.isArray(value.navigationTargetIds) || value.sourceIds.length > 4 ||
-      value.navigationTargetIds.length > 3 ||
-      new Set(value.sourceIds).size !== value.sourceIds.length ||
-      new Set(value.navigationTargetIds).size !== value.navigationTargetIds.length) return false
+  if (
+    !value ||
+    typeof value !== "object" ||
+    Array.isArray(value) ||
+    Object.keys(value).length !== expected.length ||
+    expected.some((key) => !Object.hasOwn(value, key)) ||
+    (native &&
+      value.openUi !== null &&
+      (typeof value.openUi !== "string" || value.openUi.length > 6000)) ||
+    typeof value.text !== "string" ||
+    !value.text.trim() ||
+    value.text.length > (channel === "voice" ? 500 : 700) ||
+    /https?:|www\.|<\/?[a-z]|\u0000/iu.test(value.text) ||
+    typeof value.uncertain !== "boolean" ||
+    typeof value.verificationRequired !== "boolean" ||
+    typeof value.handoff !== "boolean" ||
+    !Array.isArray(value.sourceIds) ||
+    !Array.isArray(value.navigationTargetIds) ||
+    value.sourceIds.length > 4 ||
+    value.navigationTargetIds.length > 3 ||
+    new Set(value.sourceIds).size !== value.sourceIds.length ||
+    new Set(value.navigationTargetIds).size !== value.navigationTargetIds.length
+  )
+    return false
   const byId = new Map(evidence.map((entry) => [entry.id, entry]))
-  if ((!value.handoff && !value.sourceIds.length) ||
-      value.sourceIds.some((id) => typeof id !== "string" || !byId.has(id))) return false
+  if (
+    (!value.handoff && !value.sourceIds.length) ||
+    value.sourceIds.some((id) => typeof id !== "string" || !byId.has(id))
+  )
+    return false
   const cited = value.sourceIds.map((id) => byId.get(id))
-  const allowedNavigation = new Set(cited.flatMap((entry) => entry.navigationTargetIds))
-  if (value.navigationTargetIds.some((id) => !allowedNavigation.has(id))) return false
-  if (cited.some((entry) => entry.verificationRequired) &&
-      (!value.uncertain || !value.verificationRequired)) return false
+  const allowedNavigation = new Set(
+    cited.flatMap((entry) => entry.navigationTargetIds),
+  )
+  if (value.navigationTargetIds.some((id) => !allowedNavigation.has(id)))
+    return false
+  if (
+    cited.some((entry) => entry.verificationRequired) &&
+    (!value.uncertain || !value.verificationRequired)
+  )
+    return false
   return true
 }
 
@@ -128,19 +210,45 @@ const schema = {
 // Same provider endpoint, injectable fetch and usage estimator as model.mjs.
 // Only one language-model request is made per admitted turn.
 export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
-  return async (text, {
-    evidence, lang = "en", channel = "web", tier = "caller_id_general",
-    history = [], onUsage, signal, maxCostMicroUsd = 10000, native = false,
-  } = {}) => {
-    if (enabled !== true || !key || !validOpenAiModel(model) || signal?.aborted ||
-        !Array.isArray(evidence) || !evidence.length ||
-        !Number.isSafeInteger(maxCostMicroUsd) || maxCostMicroUsd <= 0) return null
+  return async (
+    text,
+    {
+      evidence,
+      lang = "en",
+      channel = "web",
+      tier = "caller_id_general",
+      history = [],
+      onUsage,
+      signal,
+      maxCostMicroUsd = 10000,
+      native = false,
+    } = {},
+  ) => {
+    if (
+      enabled !== true ||
+      !key ||
+      !validOpenAiModel(model) ||
+      signal?.aborted ||
+      !Array.isArray(evidence) ||
+      !evidence.length ||
+      !Number.isSafeInteger(maxCostMicroUsd) ||
+      maxCostMicroUsd <= 0
+    )
+      return null
     const selected = evidence.slice(0, 4)
-    const prompt = native ? instructions + " " + nativeUiInstructions : instructions
-    const responseSchema = native ? { ...schema,
-      properties: { ...schema.properties, openUi: { type: ["string", "null"] } },
-      required: [...keys, "openUi"],
-    } : schema
+    const prompt = native
+      ? instructions + " " + nativeUiInstructions
+      : instructions
+    const responseSchema = native
+      ? {
+          ...schema,
+          properties: {
+            ...schema.properties,
+            openUi: { type: ["string", "null"] },
+          },
+          required: [...keys, "openUi"],
+        }
+      : schema
     const previous = history.slice(-4).map((item) => ({
       role: item.role === "assistant" ? "assistant" : "user",
       text: redact(String(item.text)).slice(0, 400),
@@ -148,26 +256,49 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
     const data = {
       lang: lang === "he" ? "he" : "en",
       channel: channel === "voice" ? "voice" : "text",
-      verificationTier: tier === "verified_web" ? "verified_web" : "caller_id_general",
-      question: redact(text), conversation: previous, evidence: selected,
+      verificationTier:
+        tier === "verified_web" ? "verified_web" : "caller_id_general",
+      question: redact(text),
+      conversation: previous,
+      evidence: selected,
     }
     // Bound the existing $1/$4 token estimate by worst-case UTF-8 input bytes,
     // the fixed output limit and framing margin, before spending a reservation.
-    const fits = () => Buffer.byteLength(prompt) + Buffer.byteLength(JSON.stringify(data)) +
-      768 * 4 + 512 <= maxCostMicroUsd
+    const fits = () =>
+      Buffer.byteLength(prompt) +
+        Buffer.byteLength(JSON.stringify(data)) +
+        768 * 4 +
+        512 <=
+      maxCostMicroUsd
     while (!fits() && previous.length) previous.shift()
     while (!fits() && selected.length > 1) selected.pop()
     if (!fits()) return null
     try {
       const res = await fetcher("https://api.openai.com/v1/responses", {
         method: "POST",
-        headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+        headers: {
+          Authorization: "Bearer " + key,
+          "Content-Type": "application/json",
+        },
         redirect: "error",
-        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
+        signal: signal
+          ? AbortSignal.any([signal, AbortSignal.timeout(8000)])
+          : AbortSignal.timeout(8000),
         body: JSON.stringify({
-          model, store: false, tools: [], max_output_tokens: 768,
-          instructions: prompt, input: JSON.stringify(data),
-          text: { format: { type: "json_schema", name: "grounded_support_answer", strict: true, schema: responseSchema } },
+          model,
+          store: false,
+          tools: [],
+          max_output_tokens: 768,
+          instructions: prompt,
+          input: JSON.stringify(data),
+          text: {
+            format: {
+              type: "json_schema",
+              name: "grounded_support_answer",
+              strict: true,
+              schema: responseSchema,
+            },
+          },
         }),
       })
       if (!res.ok) return null
@@ -176,14 +307,30 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
       const output = JSON.parse(Buffer.from(bytes).toString())
       const cost = estimateUsageMicroUsd(output.usage)
       if (cost !== null && typeof onUsage === "function") onUsage(cost)
-      if (output.status !== "completed" || !Array.isArray(output.output) ||
-          output.output.some((item) => !["message", "reasoning"].includes(item.type))) return null
-      const content = output.output.flatMap((item) => item.type === "message" ? item.content ?? [] : [])
-      if (content.some((item) => item.type !== "output_text") || content.length !== 1) return null
+      if (
+        output.status !== "completed" ||
+        !Array.isArray(output.output) ||
+        output.output.some(
+          (item) => !["message", "reasoning"].includes(item.type),
+        )
+      )
+        return null
+      const content = output.output.flatMap((item) =>
+        item.type === "message" ? (item.content ?? []) : [],
+      )
+      if (
+        content.some((item) => item.type !== "output_text") ||
+        content.length !== 1
+      )
+        return null
       const value = JSON.parse(content[0].text)
       if (!validSupportAnswer(value, selected, { channel, native })) return null
-      if (native && value.openUi !== null &&
-          !validNativeUi(value.openUi, value.navigationTargetIds)) value.openUi = null
+      if (
+        native &&
+        value.openUi !== null &&
+        !validNativeUi(value.openUi, value.navigationTargetIds)
+      )
+        value.openUi = null
       return value
     } catch {
       return null

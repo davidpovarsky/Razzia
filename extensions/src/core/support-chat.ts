@@ -6,21 +6,30 @@ export const nativeAnswer = z.strictObject({
   generated: z.boolean(),
   uncertain: z.boolean(),
   verificationRequired: z.boolean(),
-  citations: z.array(z.strictObject({
-    id: targetId, title: z.string().min(1).max(240),
-  })).max(4),
+  citations: z
+    .array(
+      z.strictObject({
+        id: targetId,
+        title: z.string().min(1).max(240),
+      }),
+    )
+    .max(4),
   navigationTargetIds: z.array(targetId).max(3),
   openUi: z.string().max(6000).nullable(),
 })
 export const nativeNavigation = z.strictObject({
-  targetId, title: z.string().min(1).max(240),
+  targetId,
+  title: z.string().min(1).max(240),
   kind: z.enum(["page", "tab", "control", "panel", "dialog"]),
-  mode: z.enum(["route", "bridge"]), href: z.string().max(500).startsWith("/"),
+  mode: z.enum(["route", "bridge"]),
+  href: z.string().max(500).startsWith("/"),
   url: z.string().max(550),
 })
 export const nativeResult = z.strictObject({
   ok: z.boolean(),
-  code: z.enum(["unavailable", "invalid-request", "busy", "no-answer"]).optional(),
+  code: z
+    .enum(["unavailable", "invalid-request", "busy", "no-answer"])
+    .optional(),
   handoff: z.boolean().optional(),
   answer: nativeAnswer.optional(),
   navigation: z.array(nativeNavigation).max(3).optional(),
@@ -29,24 +38,41 @@ export const nativeState = z.strictObject({
   ok: z.boolean(),
   code: z.enum(["unavailable"]).optional(),
   handoff: z.boolean().optional(),
-  history: z.array(z.strictObject({
-    role: z.enum(["user", "assistant"]), text: z.string().max(400),
-  })).max(4).optional(),
+  history: z
+    .array(
+      z.strictObject({
+        role: z.enum(["user", "assistant"]),
+        text: z.string().max(400),
+      }),
+    )
+    .max(4)
+    .optional(),
 })
-const progress = z.strictObject({ kind: z.enum(["diagnostic", "lookup", "compose", "handoff"]) })
+const progress = z.strictObject({
+  kind: z.enum(["diagnostic", "lookup", "compose", "handoff"]),
+})
 export type NativeEvent =
   | { event: "progress"; data: z.infer<typeof progress> }
   | { event: "answer"; data: z.infer<typeof nativeResult> }
 
 // Signed service events are still untrusted at the public boundary. No raw
 // upstream text/headers, provider output, identities or private reasoning leaks.
-export async function* readNativeEvents(response: Response): AsyncGenerator<NativeEvent> {
-  if (!response.ok || !response.headers.get("content-type")?.startsWith("text/event-stream") || !response.body) {
+export async function* readNativeEvents(
+  response: Response,
+): AsyncGenerator<NativeEvent> {
+  if (
+    !response.ok ||
+    !response.headers.get("content-type")?.startsWith("text/event-stream") ||
+    !response.body
+  ) {
     throw Error("Support stream unavailable")
   }
   const reader = response.body.getReader()
   const decoder = new TextDecoder("utf-8", { fatal: true })
-  let pending = "", bytes = 0, count = 0, answered = false
+  let pending = "",
+    bytes = 0,
+    count = 0,
+    answered = false
   try {
     while (true) {
       const { value, done } = await reader.read()

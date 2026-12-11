@@ -95,38 +95,70 @@ export class SupportRuntime {
   }
   pruneContexts() {
     for (const [key, value] of this.contexts) {
-      const current = value.expires > this.clock() && this.policy.db.prepare(
-        "SELECT 1 FROM tas_bindings b JOIN sessions s ON s.id=b.session WHERE b.actor=? AND b.session=? AND b.human=0 AND b.expires>? AND s.state='open' AND s.deadline>?",
-      ).get(value.owner, value.sessionId, this.clock(), this.clock())
+      const current =
+        value.expires > this.clock() &&
+        this.policy.db
+          .prepare(
+            "SELECT 1 FROM tas_bindings b JOIN sessions s ON s.id=b.session WHERE b.actor=? AND b.session=? AND b.human=0 AND b.expires>? AND s.state='open' AND s.deadline>?",
+          )
+          .get(value.owner, value.sessionId, this.clock(), this.clock())
       if (!current) this.contexts.delete(key)
     }
   }
   context(channel, actor, binding) {
     this.pruneContexts()
-    return this.contexts.get(this.store.actor(channel, actor) + ":" + binding.sessionId)?.messages ?? []
+    return (
+      this.contexts.get(
+        this.store.actor(channel, actor) + ":" + binding.sessionId,
+      )?.messages ?? []
+    )
   }
-  remember(channel, actor, binding, deadline, text, answer, topic = "knowledge") {
+  remember(
+    channel,
+    actor,
+    binding,
+    deadline,
+    text,
+    answer,
+    topic = "knowledge",
+  ) {
     const owner = this.store.actor(channel, actor)
     const key = owner + ":" + binding.sessionId
-    const messages = [...this.context(channel, actor, binding),
+    const messages = [
+      ...this.context(channel, actor, binding),
       { role: "user", text: redact(text).slice(0, 400) },
-      { role: "assistant", text: redact(answer).slice(0, 400) }].slice(-4)
-    this.contexts.set(key, { owner, sessionId: binding.sessionId, topic, expires: Math.min(binding.expires, deadline), messages })
+      { role: "assistant", text: redact(answer).slice(0, 400) },
+    ].slice(-4)
+    this.contexts.set(key, {
+      owner,
+      sessionId: binding.sessionId,
+      topic,
+      expires: Math.min(binding.expires, deadline),
+      messages,
+    })
     while (this.contexts.size > this.policy.config.maxSessions) {
       this.contexts.delete(this.contexts.keys().next().value)
     }
   }
   ownedBinding(channel, actor, binding) {
     const current = this.store.binding(channel, actor)
-    return binding && current && !current.human &&
+    return binding &&
+      current &&
+      !current.human &&
       current.sessionId === binding.sessionId &&
       current.principal.accountId === binding.principal.accountId &&
-      current.principal.gameId === binding.principal.gameId ? current : null
+      current.principal.gameId === binding.principal.gameId
+      ? current
+      : null
   }
   timedOutHandoff(channel, actor, binding, topic, lang, signal) {
     const current = this.ownedBinding(channel, actor, binding)
     if (!signal?.aborted || !current) return null
-    this.report(channel, actor, { b: binding, topic, why: "dynamic_response_timeout" })
+    this.report(channel, actor, {
+      b: binding,
+      topic,
+      why: "dynamic_response_timeout",
+    })
     this.forget(channel, actor)
     this.store.takeover(channel, actor)
     return result("human", lang, { handoff: true })
@@ -135,15 +167,22 @@ export class SupportRuntime {
     const fresh = await this.auth(binding.principal, signal)
     if (nativeClientCancelled(native, signal)) return null
     const after = this.store.binding(channel, actor)
-    const session = this.policy.db.prepare("SELECT state,deadline FROM sessions WHERE id=?")
+    const session = this.policy.db
+      .prepare("SELECT state,deadline FROM sessions WHERE id=?")
       .get(binding.sessionId)
-    if (signal?.aborted || !after || after.human ||
-        after.sessionId !== binding.sessionId ||
-        after.principal.accountId !== binding.principal.accountId ||
-        after.principal.gameId !== binding.principal.gameId ||
-        !fresh?.entitlement?.active || !Number.isSafeInteger(fresh.entitlement.expiresAt) ||
-        session?.state !== "open" ||
-        this.clock() >= Math.min(deadline, session.deadline, fresh.entitlement.expiresAt)) {
+    if (
+      signal?.aborted ||
+      !after ||
+      after.human ||
+      after.sessionId !== binding.sessionId ||
+      after.principal.accountId !== binding.principal.accountId ||
+      after.principal.gameId !== binding.principal.gameId ||
+      !fresh?.entitlement?.active ||
+      !Number.isSafeInteger(fresh.entitlement.expiresAt) ||
+      session?.state !== "open" ||
+      this.clock() >=
+        Math.min(deadline, session.deadline, fresh.entitlement.expiresAt)
+    ) {
       this.forget(channel, actor, binding.sessionId)
       return null
     }
@@ -271,7 +310,11 @@ export class SupportRuntime {
         ? preferred
         : language(text ?? "")
 
-    if (native ? channel !== "web" || !this.enabled("native") : !this.enabled(channel)) {
+    if (
+      native
+        ? channel !== "web" || !this.enabled("native")
+        : !this.enabled(channel)
+    ) {
       return null
     }
 
@@ -367,9 +410,14 @@ export class SupportRuntime {
     if (c.intent === "off_topic" && !isSupportRefusal(text)) {
       if (currentEvidence.length) {
         c = { intent: "support", topic: "knowledge" }
-      } else if (b.sessionId && isSupportContinuation(text) &&
-          this.context(channel, actor, b).length) {
-        const previous = this.contexts.get(this.store.actor(channel, actor) + ":" + b.sessionId)
+      } else if (
+        b.sessionId &&
+        isSupportContinuation(text) &&
+        this.context(channel, actor, b).length
+      ) {
+        const previous = this.contexts.get(
+          this.store.actor(channel, actor) + ":" + b.sessionId,
+        )
         c = { intent: "clarification", topic: previous?.topic ?? "clarify" }
       }
     }
@@ -446,7 +494,7 @@ export class SupportRuntime {
     if (!b.sessionId || prev?.state === "expired") {
       if (channel === "voice") {
         this.forget(channel, actor)
-      this.store.takeover(channel, actor)
+        this.store.takeover(channel, actor)
 
         return result("limit", lang, { handoff: true })
       }
@@ -465,7 +513,7 @@ export class SupportRuntime {
           why: s.code,
         })
         this.forget(channel, actor)
-      this.store.takeover(channel, actor)
+        this.store.takeover(channel, actor)
 
         return result("limit", lang, { handoff: true })
       }
@@ -516,23 +564,43 @@ export class SupportRuntime {
 
     const { topic } = c
     const history = this.context(channel, actor, b)
-    const evidence = currentEvidence.length ? currentEvidence : retrieveSupportFacts(
-      text + " " + history.filter((item) => item.role === "user").map((item) => item.text).join(" "),
-      lang, { clarification: c.intent === "clarification" },
-    )
-    const scopedEvidence = native ? evidence.map((entry) => ({
-      ...entry, navigationTargetIds: entry.navigationTargetIds.filter((id) =>
-        native.navigationTargetIds.includes(id)),
-    })) : evidence
+    const evidence = currentEvidence.length
+      ? currentEvidence
+      : retrieveSupportFacts(
+          text +
+            " " +
+            history
+              .filter((item) => item.role === "user")
+              .map((item) => item.text)
+              .join(" "),
+          lang,
+          { clarification: c.intent === "clarification" },
+        )
+    const scopedEvidence = native
+      ? evidence.map((entry) => ({
+          ...entry,
+          navigationTargetIds: entry.navigationTargetIds.filter((id) =>
+            native.navigationTargetIds.includes(id),
+          ),
+        }))
+      : evidence
     let answer = null
     let actualUsageMicroUsd = null
     if (this.respond && scopedEvidence.length && !signal?.aborted) {
       try {
         native?.onProgress?.("compose")
         answer = await this.respond(text, {
-          evidence: scopedEvidence, lang, channel, tier: b.tier, history, signal, native: Boolean(native),
+          evidence: scopedEvidence,
+          lang,
+          channel,
+          tier: b.tier,
+          history,
+          signal,
+          native: Boolean(native),
           maxCostMicroUsd: this.policy.config.textReserveMicroUsdPerTurn,
-          onUsage: (cost) => { actualUsageMicroUsd = cost },
+          onUsage: (cost) => {
+            actualUsageMicroUsd = cost
+          },
         })
       } catch {
         // Keep the conservative reservation; failure becomes human intake below.
@@ -540,10 +608,24 @@ export class SupportRuntime {
     }
     // A voice reservation also covers transcription/synthesis. Never settle it
     // down to the language-model portion alone; the existing call reserve stays.
-    if (channel !== "voice" && t.reservationId && actualUsageMicroUsd !== null) {
-      this.policy.settleUsage({ reservationId: t.reservationId, actualMicroUsd: actualUsageMicroUsd })
+    if (
+      channel !== "voice" &&
+      t.reservationId &&
+      actualUsageMicroUsd !== null
+    ) {
+      this.policy.settleUsage({
+        reservationId: t.reservationId,
+        actualMicroUsd: actualUsageMicroUsd,
+      })
     }
-    const fresh = await this.currentTurn(channel, actor, b, t.deadline, signal, Boolean(native))
+    const fresh = await this.currentTurn(
+      channel,
+      actor,
+      b,
+      t.deadline,
+      signal,
+      Boolean(native),
+    )
     if (!fresh) {
       if (nativeClientCancelled(native, signal)) return null
       return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
@@ -578,8 +660,18 @@ export class SupportRuntime {
       return result("human", lang, { handoff: true, incidentId })
     }
 
-    if (!validSupportAnswer(answer, scopedEvidence, { channel, native: Boolean(native) }) || answer.handoff) {
-      this.report(channel, actor, { b, topic, why: "grounded_answer_unavailable" })
+    if (
+      !validSupportAnswer(answer, scopedEvidence, {
+        channel,
+        native: Boolean(native),
+      }) ||
+      answer.handoff
+    ) {
+      this.report(channel, actor, {
+        b,
+        topic,
+        why: "grounded_answer_unavailable",
+      })
       this.forget(channel, actor)
       this.store.takeover(channel, actor)
       return result("human", lang, { handoff: true })
@@ -592,11 +684,15 @@ export class SupportRuntime {
       } catch {
         audio = null
       }
-      if (!await this.currentTurn(channel, actor, b, t.deadline, signal)) {
+      if (!(await this.currentTurn(channel, actor, b, t.deadline, signal))) {
         return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
       }
       if (!validReplyWav(audio)) {
-        this.report(channel, actor, { b, topic, why: "dynamic_speech_unavailable" })
+        this.report(channel, actor, {
+          b,
+          topic,
+          why: "dynamic_speech_unavailable",
+        })
         this.forget(channel, actor)
         this.store.takeover(channel, actor)
         return result("human", lang, { handoff: true })
@@ -608,13 +704,23 @@ export class SupportRuntime {
     }
     this.remember(channel, actor, b, t.deadline, text, answer.text, topic)
     return {
-      topic, text: answer.text, generated: true,
+      topic,
+      text: answer.text,
+      generated: true,
       sourceIds: answer.sourceIds,
       uncertain: answer.uncertain,
       verificationRequired: answer.verificationRequired,
       navigationTargetIds: answer.navigationTargetIds,
-      ...(native ? { openUi: validNativeUi(answer.openUi, answer.navigationTargetIds) ? answer.openUi : null } : {}),
-      ...(audio ? { audio: { mimeType: "audio/wav", data: audio.toString("base64") } } : {}),
+      ...(native
+        ? {
+            openUi: validNativeUi(answer.openUi, answer.navigationTargetIds)
+              ? answer.openUi
+              : null,
+          }
+        : {}),
+      ...(audio
+        ? { audio: { mimeType: "audio/wav", data: audio.toString("base64") } }
+        : {}),
     }
   }
   async checkVoiceEligible({ caller, lineLanguage } = {}) {
@@ -630,7 +736,9 @@ export class SupportRuntime {
       })
 
       return {
-        eligible: Boolean(res?.eligible === true && res?.entitlement?.active === true),
+        eligible: Boolean(
+          res?.eligible === true && res?.entitlement?.active === true,
+        ),
       }
     } catch {
       return { eligible: false }
@@ -783,7 +891,10 @@ export class SupportRuntime {
 
     const b = this.store.binding("voice", actor)
     // Covers authority, ASR, generated answer, speech and final authority recheck.
-    const remaining = Math.min(13000, (b?.expires ?? this.clock()) - this.clock())
+    const remaining = Math.min(
+      13000,
+      (b?.expires ?? this.clock()) - this.clock(),
+    )
     const signal = AbortSignal.timeout(Math.max(1, remaining))
     const a = b && (await this.auth(b.principal, signal))
 

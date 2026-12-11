@@ -206,7 +206,12 @@ export function createSupportServer({
         } else if (
           path === "/internal/issue" ||
           path === "/internal/customer-intake" ||
-          ["/internal/native/state", "/internal/native/turn", "/internal/native/handoff", "/internal/native/end"].includes(path)
+          [
+            "/internal/native/state",
+            "/internal/native/turn",
+            "/internal/native/handoff",
+            "/internal/native/end",
+          ].includes(path)
         ) {
           role = "site"
         }
@@ -234,27 +239,55 @@ export function createSupportServer({
         }
 
         if (path.startsWith("/internal/native/")) {
-          if (!runtime.enabled("native")) return json(res, 404, { error: "not-found" })
+          if (!runtime.enabled("native"))
+            return json(res, 404, { error: "not-found" })
           const action = path.slice("/internal/native/".length)
-          const fields = action === "turn"
-            ? ["accountId", "gameId", "eventId", "text", "lang", "navigationTargetIds"]
-            : ["accountId", "gameId"]
-          if (!strict(body, fields) || !safeId(body.accountId) || !safeId(body.gameId)) {
+          const fields =
+            action === "turn"
+              ? [
+                  "accountId",
+                  "gameId",
+                  "eventId",
+                  "text",
+                  "lang",
+                  "navigationTargetIds",
+                ]
+              : ["accountId", "gameId"]
+          if (
+            !strict(body, fields) ||
+            !safeId(body.accountId) ||
+            !safeId(body.gameId)
+          ) {
             return json(res, 400, { error: "invalid-request" })
           }
           const disconnected = new AbortController()
           res.once("close", () => disconnected.abort())
-          const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(13000)])
-          if (action !== "turn") return json(res, 200, await nativeChat[action](body, { signal }))
+          const signal = AbortSignal.any([
+            disconnected.signal,
+            AbortSignal.timeout(13000),
+          ])
+          if (action !== "turn")
+            return json(res, 200, await nativeChat[action](body, { signal }))
           res.writeHead(200, {
-            "Content-Type": "text/event-stream", "Cache-Control": "no-store",
-            "X-Content-Type-Options": "nosniff", "X-Accel-Buffering": "no",
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-Accel-Buffering": "no",
           })
           const emit = (event, data) => {
-            if (!signal.aborted && !res.destroyed) res.write("event: " + event + "\n" + "data: " + JSON.stringify(data) + "\n\n")
+            if (!signal.aborted && !res.destroyed)
+              res.write(
+                "event: " +
+                  event +
+                  "\n" +
+                  "data: " +
+                  JSON.stringify(data) +
+                  "\n\n",
+              )
           }
           const answer = await nativeChat.turn(body, {
-            signal, onProgress: (kind) => emit("progress", { kind }),
+            signal,
+            onProgress: (kind) => emit("progress", { kind }),
           })
           emit("answer", answer)
           return res.end()
@@ -349,7 +382,9 @@ export function createSupportServer({
               ? {
                   topic: r.topic,
                   handoff: Boolean(r.handoff),
-                  ...(r.generated && r.audio ? { generated: true, audio: r.audio } : {}),
+                  ...(r.generated && r.audio
+                    ? { generated: true, audio: r.audio }
+                    : {}),
                   ...(r.returnToGame ? { returnToGame: true } : {}),
                 }
               : { topic: "limit", handoff: true },

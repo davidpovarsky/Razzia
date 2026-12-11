@@ -154,8 +154,7 @@ export function resolveSupportConfig(env = process.env) {
     throw Error("Invalid port")
   }
 
-  const crispTier =
-    env.TAS_CRISP_TIER === "website" ? "website" : "plugin"
+  const crispTier = env.TAS_CRISP_TIER === "website" ? "website" : "plugin"
   const policyOverrides = policyConfigFromEnv(env)
   const retention = {
     operationalDays: parseIntEnv(env, "TAS_OPERATIONAL_RETENTION_DAYS", 30, {
@@ -206,7 +205,10 @@ export function resolveSupportConfig(env = process.env) {
         enabled: active && flag("TAS_RUNTIME_TTS_ENABLED"),
         approved: flag("TAS_RUNTIME_TTS_APPROVED"),
         model: env.TAS_RUNTIME_TTS_MODEL,
-        voices: { he: env.TAS_RUNTIME_TTS_VOICE_HE, en: env.TAS_RUNTIME_TTS_VOICE_EN },
+        voices: {
+          he: env.TAS_RUNTIME_TTS_VOICE_HE,
+          en: env.TAS_RUNTIME_TTS_VOICE_EN,
+        },
       },
     },
     crisp: {

@@ -5,7 +5,8 @@ import { groundedResponder, retrieveSupportFacts } from "./answers.mjs"
 import { mockSupportAnswer } from "./test-support.mjs"
 
 test("native UI admits the original declarative components and only supplied target and fact IDs", () => {
-  const source = 'root = SupportCard("Title", [t, s, c, n, f, q, x])\nt = Text("Current help")\ns = Steps("Steps", ["First", "Second"])\nc = Checklist("Check", ["Preview"])\nn = Navigate("editor.title")\nf = LiveFact("room.status")\nq = Choice("How do I preview?")\nx = Comparison("Choices", ["A", "B"], [["one", "two"]])'
+  const source =
+    'root = SupportCard("Title", [t, s, c, n, f, q, x])\nt = Text("Current help")\ns = Steps("Steps", ["First", "Second"])\nc = Checklist("Check", ["Preview"])\nn = Navigate("editor.title")\nf = LiveFact("room.status")\nq = Choice("How do I preview?")\nx = Comparison("Choices", ["A", "B"], [["one", "two"]])'
   assert.equal(validNativeUi(source, ["editor.title"], ["room.status"]), true)
   assert.equal(validNativeUi(source, [], ["room.status"]), false)
   assert.equal(validNativeUi(source, ["editor.title"], []), false)
@@ -20,18 +21,40 @@ test("native UI rejects malformed, cyclic, oversized and nonregistered structure
     'unused = Text("unused")\nroot = SupportCard("T", [])',
     'root = SupportCard("T", [Comparison("T", ["A", "B"], [["one"]])])',
     'root = SupportCard("T", [Text("' + "x".repeat(6100) + '")])',
-  ]) assert.equal(validNativeUi(source, []), false)
+  ])
+    assert.equal(validNativeUi(source, []), false)
 })
 test("native responder generates a grounded JSON answer plus optional actual OpenUI Lang within the original reservation", async () => {
   const requests = []
-  const respond = groundedResponder({ enabled: true, key: "synthetic", model: "gpt-test" }, async (_url, init) => {
-    const request = JSON.parse(init.body), input = JSON.parse(request.input)
-    requests.push(request)
-    const answer = { ...mockSupportAnswer(input.question, { evidence: input.evidence }), openUi: 'root = SupportCard("Game title", [Steps("Edit", ["Change the title"])])' }
-    return new Response(JSON.stringify({ status: "completed", usage: { input_tokens: 100, output_tokens: 50 },
-      output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(answer) }] }] }))
+  const respond = groundedResponder(
+    { enabled: true, key: "synthetic", model: "gpt-test" },
+    async (_url, init) => {
+      const request = JSON.parse(init.body),
+        input = JSON.parse(request.input)
+      requests.push(request)
+      const answer = {
+        ...mockSupportAnswer(input.question, { evidence: input.evidence }),
+        openUi:
+          'root = SupportCard("Game title", [Steps("Edit", ["Change the title"])])',
+      }
+      return new Response(
+        JSON.stringify({
+          status: "completed",
+          usage: { input_tokens: 100, output_tokens: 50 },
+          output: [
+            {
+              type: "message",
+              content: [{ type: "output_text", text: JSON.stringify(answer) }],
+            },
+          ],
+        }),
+      )
+    },
+  )
+  const answer = await respond("game title", {
+    native: true,
+    evidence: retrieveSupportFacts("game title"),
   })
-  const answer = await respond("game title", { native: true, evidence: retrieveSupportFacts("game title") })
   assert.ok(answer)
   assert.equal(validNativeUi(answer.openUi), true)
   assert.equal(requests.length, 1)
@@ -42,14 +65,32 @@ test("native responder generates a grounded JSON answer plus optional actual Ope
 })
 test("invalid optional UI keeps the valid grounded text instead of making a second model call", async () => {
   let calls = 0
-  const respond = groundedResponder({ enabled: true, key: "synthetic", model: "gpt-test" }, async (_url, init) => {
-    calls++
-    const input = JSON.parse(JSON.parse(init.body).input)
-    const answer = { ...mockSupportAnswer(input.question, { evidence: input.evidence }), openUi: 'root = SupportCard("T", [Navigate("unknown.target")])' }
-    return new Response(JSON.stringify({ status: "completed",
-      output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(answer) }] }] }))
+  const respond = groundedResponder(
+    { enabled: true, key: "synthetic", model: "gpt-test" },
+    async (_url, init) => {
+      calls++
+      const input = JSON.parse(JSON.parse(init.body).input)
+      const answer = {
+        ...mockSupportAnswer(input.question, { evidence: input.evidence }),
+        openUi: 'root = SupportCard("T", [Navigate("unknown.target")])',
+      }
+      return new Response(
+        JSON.stringify({
+          status: "completed",
+          output: [
+            {
+              type: "message",
+              content: [{ type: "output_text", text: JSON.stringify(answer) }],
+            },
+          ],
+        }),
+      )
+    },
+  )
+  const answer = await respond("game title", {
+    native: true,
+    evidence: retrieveSupportFacts("game title"),
   })
-  const answer = await respond("game title", { native: true, evidence: retrieveSupportFacts("game title") })
   assert.ok(answer?.text)
   assert.equal(answer.openUi, null)
   assert.equal(calls, 1)
