@@ -861,7 +861,7 @@ class Game {
       ...this.roster.snapshot(
         this.gameId,
         this.phoneInviteOnly,
-        this.round.getAnsweredPlayerIds(),
+        this.round.getHostAnsweredPlayerIds(),
       ),
       allowUnregisteredPlayers: this.allowUnregisteredPlayers,
       ...(this.billingMode === "practice"

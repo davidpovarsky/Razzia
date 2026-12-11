@@ -218,6 +218,17 @@ export class RoundManager {
   getAnsweredPlayerIds(): Set<string> {
     return new Set(this.playersAnswers.map((a) => a.playerId))
   }
+  getHostAnsweredPlayerIds(): Set<string> {
+    // Reveal clears the live vote buffer, but the host still needs the scored
+    // question's answers. Its ledger also follows socket identity on reconnect.
+    // A new question, replay or cancelled vote clears the reveal snapshot.
+    const answers = this.latestRevealDistribution
+      ? (this.questionLedger.get(this.currentQuestion)?.answers ??
+        this.playersAnswers)
+      : this.playersAnswers
+
+    return new Set(answers.map((answer) => answer.playerId))
+  }
   hasPlayerAnswered(playerId: string): boolean {
     return this.playersAnswers.some((a) => a.playerId === playerId)
   }
