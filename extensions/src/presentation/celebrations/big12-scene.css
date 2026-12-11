@@ -1,9 +1,56 @@
-/* Preserve the Big12 typeface while removing the shared stage's compressed
-   letter spacing and heavy glow from its live instructions/finale headings.
-   Authored element styles keep their native !important precedence. */
+/* Keep the original Big12 typeface and pastel artwork. Dark plum copy
+   stays readable on the light stationery; Studio element overrides retain
+   their native important precedence. */
+.tzv4-stage[data-theme-palette="the-big-12"] .interlude-panel {
+  inset: 18% 12%;
+  gap: 30px;
+  padding: 0;
+}
+
 .tzv4-stage[data-theme-palette="the-big-12"] .interlude-panel .interlude-title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--big12-ink, #482a54);
+  font-size: 128px;
   font-weight: 800;
   letter-spacing: normal;
   line-height: 1.12;
   text-shadow: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"] .interlude-sub {
+  max-width: 1280px;
+  margin: 0;
+  color: var(--big12-ink, #482a54);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-shadow: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"] .interlude-mini {
+  color: var(--big12-ink, #482a54);
+  font-size: 32px;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"] .interlude-rule {
+  flex: none;
+  width: 240px;
+  max-width: 50%;
+  height: 4px;
+  margin: 6px 0;
+  background: #6d234f;
+  box-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"] .interlude-ray {
+  display: none;
 }
