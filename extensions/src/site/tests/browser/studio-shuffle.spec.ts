@@ -185,8 +185,9 @@ async function activate(control: Locator, touch: boolean) {
 
 async function openTimeline(page: Page, touch: boolean) {
   const panel = page.getByTestId("editor-panel-timeline")
+  const toggle = page.getByTestId("editor-panel-toggle-timeline")
+  await expect(panel.or(toggle).filter({ visible: true }).first()).toBeVisible()
   if (!(await panel.isVisible())) {
-    const toggle = page.getByTestId("editor-panel-toggle-timeline")
     await activate(toggle, touch)
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
   }
