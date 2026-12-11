@@ -369,3 +369,43 @@
   flex: 0 0 auto;
   overflow: visible;
 }
+
+/* A text answer keeps its number in a reserved cell on the same card.
+   Image cards retain their separate caption/result/index layout. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"] {
+  grid-template-columns: 100px minmax(0, 1fr);
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"]
+  .answer-card {
+  min-height: 120px;
+  padding-inline-start: 112px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"]
+  .answer-index {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  min-width: 68px;
+  margin: 0;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"]
+  .answer-result-badge {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
