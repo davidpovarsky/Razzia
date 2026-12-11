@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "kind": "before-gallery-and-source-fix-handoff",
+  "candidateCommit": "fa9e39d7140f205ec03445aaa6a3dc2a20cd8450",
+  "candidateParent": "8d9b8223425807246995f18b2cf64843ffbd6398",
+  "beforeSourceCommit": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "beforeReport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/REPORT.json",
+    "sha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a"
+  },
+  "nativeScope": {
+    "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+    "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+    "syntheticData": true,
+    "customerData": false,
+    "browser": "Chromium",
+    "actualPublicProvider": false,
+    "installSaveReopen": false,
+    "productionDeployment": false
+  },
+  "sourceChange": "Only padding-bottom: 0 on each unique Closing scene selector; each package manifest changes only the style entry byte count and SHA256. Existing fonts, artwork, content, natural long-content growth, Winner and leaderboard behavior are unchanged.",
+  "cause": "Shared outer scene adds clamp(24px, 5vh, 60px) bottom padding around a Closing flow child with min-height: 100dvh. At a 768px viewport the extra 38.4px matches the recorded 806px document.",
+  "productFiles": [
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/style.css",
+      "bytes": 25883,
+      "sha256": "1d5de6b77cce743a0f684ea4752168422d258916b20c2c2ccc90d76a07050838"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
+      "bytes": 4532,
+      "sha256": "1b8dbb93ca8b0e5792813786ccaf66837b7558dfdbb68b17d459d69b62be2330"
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css",
+      "bytes": 29961,
+      "sha256": "055eded9d2ed3fb70ab40e7756ffdb7d48d818108f9b0f0925cb76daea391879"
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+      "bytes": 5507,
+      "sha256": "eebf39171b46a32bb410bb41042ac6b13bab4b4ab8bfd60d66899325c93f38f6"
+    }
+  ],
+  "cases": [
+    {
+      "theme": "number-quest-original",
+      "scene": "closing",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "documentBefore": {
+        "width": 1365,
+        "height": 806,
+        "scrollY": 0
+      },
+      "stage": {
+        "dir": "ltr",
+        "lang": "en",
+        "phase": "closing",
+        "paused": "true",
+        "reducedMotion": "true"
+      },
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/number-quest-en-desktop-closing.png",
+      "originalSha256": "b7dc4f392542518cc5490d8be06b354e9ec8f6ab0b06e70ca5823d99709babdf",
+      "file": "number-quest-en-desktop-closing-before.png",
+      "bytes": 501823,
+      "width": 1365,
+      "height": 768,
+      "visualReview": "Opened by Design: bottom outer frame/gutter extends below the viewport; visible title, subtitle, artwork and logos remain readable. No missing-text finding.",
+      "snapshot": {
+        "phase": "closing",
+        "cardKind": "closing",
+        "cardTitle": "QA — Thanks for playing",
+        "scene": {
+          "subtitle": "Until our next game together"
+        },
+        "finalLeaderboard": false,
+        "paused": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "closing",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "documentBefore": {
+        "width": 1365,
+        "height": 806,
+        "scrollY": 0
+      },
+      "stage": {
+        "dir": "ltr",
+        "lang": "en",
+        "phase": "closing",
+        "paused": "true",
+        "reducedMotion": "true"
+      },
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/time-travellers-en-desktop-closing.png",
+      "originalSha256": "53d238bab9323ea0758046532f27774229c7d2f3b1d17a92ca49e3076f25a970",
+      "file": "time-travellers-en-desktop-closing-before.png",
+      "bytes": 705935,
+      "width": 1365,
+      "height": 768,
+      "visualReview": "Opened by Design: bottom outer frame/gutter extends below the viewport; visible title, subtitle, artwork and logos remain readable. No missing-text finding.",
+      "snapshot": {
+        "phase": "closing",
+        "cardKind": "closing",
+        "cardTitle": "QA — Thanks for playing",
+        "scene": {
+          "subtitle": "Until our next game together"
+        },
+        "finalLeaderboard": false,
+        "paused": true,
+        "reducedMotion": true
+      }
+    }
+  ],
+  "candidateValidation": {
+    "diffCheck": "PASS",
+    "exactInverseCss": "PASS",
+    "manifestStylePins": "PASS",
+    "exactFourProductFiles": "PASS",
+    "runtime": "NOT_RUN",
+    "afterScreenshots": 0
+  },
+  "boundedPendingAcceptance": {
+    "caseCount": 2,
+    "cases": [
+      "number-quest-en-desktop-closing",
+      "time-travellers-en-desktop-closing"
+    ],
+    "viewport": {
+      "width": 1365,
+      "height": 768
+    },
+    "sourceBinding": "Canonical output must bind to candidate fa9e39d7140f205ec03445aaa6a3dc2a20cd8450 and its manifest hashes. Reuse the two existing report snapshots.",
+    "checks": [
+      "Open both new after images and inspect the complete bottom outer frame.",
+      "For the fixed existing title/subtitle, confirm document height fits the viewport and visible content is not clipped.",
+      "Preserve original fonts/art/logos and natural growth for longer authored content."
+    ],
+    "notClaimed": [
+      "Native Winner acceptance",
+      "Public GameViewer/provider admission",
+      "Authentication or transport",
+      "Install/save/reopen",
+      "Production deployment"
+    ]
+  },
+  "durableHandoff": {
+    "inboxMessageId": "msg-f672572ca6654513a828e1048d80fdfb",
+    "sender": "agent-staff-a98c060f",
+    "recipient": "agent-50340b38039e429c87b5609c1f4c1a58",
+    "githubCommit": "https://github.com/davidpovarsky/Razzia/commit/fa9e39d7140f205ec03445aaa6a3dc2a20cd8450"
+  },
+  "relatedFrozenReview": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/nq-native8940-original-visual-review-v1/VISUAL_REVIEW.json",
+    "sha256": "1d8bbcd1b66c2b6b8152a665017707f5be60e0894a6080d286b1c6237a3d3f00"
+  },
+  "originalFilesModified": false,
+  "copies": "Independent byte copies, nlink=1; no symlinks or hardlinks to originals."
+}
