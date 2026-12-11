@@ -1103,3 +1103,43 @@ button.tz-x-pill:hover {
   height: 100%;
   object-fit: contain;
 }
+
+
+/* A separately declared full-frame PNG keeps the approved left-hand composition.
+   Only the foreground moves; native copy is laid out independently in either language. */
+.tdz-illustrated-interim[data-art-layout="full-frame"] {
+  display: block;
+  padding: 0;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__copy {
+  position: absolute;
+  top: 16%;
+  right: 7%;
+  bottom: 16%;
+  left: 59%;
+  z-index: 1;
+  justify-content: center;
+  gap: 24px;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__title {
+  flex: 0 1 300px;
+  min-height: 220px;
+  font-size: 144px;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__subtitle {
+  flex: 0 1 144px;
+  min-height: 108px;
+  font-size: 64px;
+}

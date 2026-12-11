@@ -105,6 +105,38 @@ describe("Shared authored native interim foreground", () => {
     },
   )
 
+  it.each(nativeThemes)(
+    "preserves the full-frame %s foreground independently of editable copy",
+    (themeId) => {
+      const { theme, html } = renderScene(themeId, {
+        title: "Round 1 | The family stars",
+        elements: {
+          "theme:interim-layer": {
+            imageUrl: foreground,
+            effect: "float",
+            effectDurationMs: 5000,
+          },
+        },
+      })
+      expect(theme.diagnostics).toEqual([])
+      expect(html).toContain('data-art-layout="full-frame"')
+      expect(html).toContain('data-theme-element="theme:interim-layer"')
+      expect(html).not.toMatch(/<[^>]*data-theme-element="theme:interim-art"/u)
+      expect(html).toContain('data-studio-element="title"')
+      expect(html).toContain('data-studio-element="subtitle"')
+      expect(html).toContain("The family stars")
+      expect(html).toContain("tadazz-editable-float 5000ms")
+    },
+  )
+
+  it("retains bounded art when no full-frame image is authored", () => {
+    const { html } = renderScene("family-mixup", {
+      elements: { "theme:interim-layer": { effect: "float" } },
+    })
+    expect(html).not.toContain('data-art-layout="full-frame"')
+    expect(html).toContain('data-theme-element="theme:interim-art"')
+  })
+
   it("keeps English copy live and honors authored text formatting", () => {
     const { html } = renderScene("through-the-years", {
       title: "Round 3 | Family memories",

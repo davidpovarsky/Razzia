@@ -343,7 +343,12 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
-  const artwork = useThemeEditableElement("theme:interim-art")
+  const boundedArtwork = useThemeEditableElement("theme:interim-art")
+  const layeredArtwork = useThemeEditableElement("theme:interim-layer")
+  const hasLayeredArtwork = Boolean(
+    layeredArtwork.style?.imageUrl && !layeredArtwork.declaration?.placement,
+  )
+  const artwork = hasLayeredArtwork ? layeredArtwork : boundedArtwork
   const slot = useThemeVisualSlot() ?? themeSlotForSceneKind(scene.kind)
   const backdrop = theme
     ? resolveThemeBackdrop(theme, "opening", scene.background)
@@ -389,6 +394,7 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
         className="tdz-illustrated-interim"
         data-testid="tadazz-illustrated-interim"
         data-native-theme={theme.definition.id}
+        data-art-layout={hasLayeredArtwork ? "full-frame" : undefined}
         dir="auto"
         style={
           {
