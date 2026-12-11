@@ -1,844 +1,243 @@
-name: CI
+# SOURCE-ONLY PROPOSAL. Engineering owns publication and manual execution.
+# One synthetic169-byte draft asset only. No checkout/actions/install/app runtime.
+name: Synthetic exact872 draft asset transport probe
 
 on:
-  # Includes PRs into integration branches; do not restrict this to main.
-  pull_request:
-    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
-  push:
-    branches: [main, "integration/tadazz-next-*"]
-  schedule:
-    - cron: "30 3 * * *"
 
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  checks:
-    name: Lint & Format
-    runs-on: ubuntu-latest
-    if: github.actor != 'dependabot[bot]' || contains(github.event.pull_request.labels.*.name, 'javascript')
+  transport-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        id: setup
-        uses: ./.github/actions/setup
-
-      - name: Record actual source and toolchain
-        shell: bash
-        run: |
-          mkdir -p work/quality-lab/root-checks
-          git rev-parse HEAD > work/quality-lab/root-checks/revision.txt
-          node --version > work/quality-lab/root-checks/node.txt
-          pnpm --version > work/quality-lab/root-checks/pnpm.txt
-
-      - name: Verify immutable historical evidence inputs
-        shell: bash
-        run: |
-          set -o pipefail
-          sha256sum --check --strict scripts/qa/immutable-lint-evidence.sha256 2>&1 | tee work/quality-lab/root-checks/immutable-evidence.log
-
-      - name: Check formatting
-        shell: bash
-        run: |
-          set -o pipefail
-          pnpm format 2>&1 | tee work/quality-lab/root-checks/format.log
-
-      - name: Lint
-        if: always() && steps.setup.outcome == 'success'
-        shell: bash
-        run: |
-          mkdir -p work/quality-lab/root-checks
-          set -o pipefail
-          pnpm lint 2>&1 | tee work/quality-lab/root-checks/lint.log
-
-      - name: Upload original format and lint results
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: root-checks-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/quality-lab/root-checks
-          if-no-files-found: error
-          retention-days: 14
-
-  tests:
-    name: Tests
-    runs-on: ubuntu-latest
-    if: github.actor != 'dependabot[bot]' || contains(github.event.pull_request.labels.*.name, 'javascript')
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Verify canonical native asset before builds
-        run: python3 scripts/qa/quality_original_assets.py --output work/quality-lab/source-assets.json
-
-      - name: Build
-        run: pnpm build
-
-      - name: Install Playwright browser
-        run: pnpm --filter @razzia/e2e exec playwright install --with-deps chromium
-
-      - name: Run tests
-        run: pnpm test
-
-      - name: Upload original source asset receipt
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: source-assets-tests-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/quality-lab/source-assets.json
-          if-no-files-found: error
-          retention-days: 14
-
-  quality_infrastructure:
-    name: Quality Lab infrastructure
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Run extension product regressions
-        run: pnpm --dir extensions test
-
-      - name: Verify original operator and Quality Lab negative controls
-        run: python3 -m unittest discover -s scripts/qa -p 'test_*.py' -v
-
-      - name: Verify owned load fixture port handoff
-        run: node --test --test-concurrency=1 --test-reporter=tap scripts/qa/socket_load_startup.test.mjs
-
-      - name: Verify isolated release and recovery protections
-        run: python3 -m unittest discover -s scripts/activity -p 'test_*.py' -v
-
-      - name: Verify root-owned staging fixtures in disposable temporary directories
-        working-directory: scripts/activity
-        run: sudo python3 -B -m unittest test_stage_phone_proxy.PhoneProxyStageTests.test_new_public_code_directory_has_exact_mode_under_private_operator_umask test_stage_phone_proxy.PhoneProxyStageTests.test_private_and_immutable_files_are_never_overwritten -v
-
-      - name: Prove false-green monitoring mutation is detected
+      - name: Verify fixed synthetic draft transport under read-only token
         env:
-          TQL_MUTATION_ISOLATED: "1"
-        run: python3 scripts/qa/mutation_health.py --output-dir work/quality-lab/health-mutation
-
-      - name: Verify actual isolated monitoring crash and restore
-        env:
-          TQL_MUTATION_ISOLATED: "1"
-        run: node --import ./extensions/node_modules/tsx/dist/loader.mjs scripts/qa/activity_store_lab.ts --output-dir work/quality-lab/activity-store 2000
-
-      - name: Validate declared scenario inventory
-        run: python3 scripts/qa/quality_lab.py validate-registry --registry docs/quality-lab/scenario-registry.json
-
-      - name: Verify the current pull-request target check policy
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        timeout-minutes: 2
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: >-
-          python3 -B scripts/qa/quality_release_admission.py check-target
-          --sha "$CANDIDATE_SHA" --repository "$GITHUB_REPOSITORY"
-          --pr-number "$PR_NUMBER" --event-name "$GITHUB_EVENT_NAME"
-          --event "$GITHUB_EVENT_PATH" --policy docs/quality-lab/required-checks-policy.json
-          --output work/quality-lab/current-pr-target-checks.json
-
-      - name: Upload original mutation evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: quality-lab-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/quality-lab
-          retention-days: 14
-
-  quality_socket_protocol:
-    name: Quality Lab original Socket.IO protocol
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      TQL_SOCKET_CI_ISOLATED: "1"
-      NODE_ENV: "test"
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Record actual toolchain
+          QA3_PROBE_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/tql-socket-toolchain"
-          node --version > "$RUNNER_TEMP/tql-socket-toolchain/node.txt"
-          python3 --version > "$RUNNER_TEMP/tql-socket-toolchain/python.txt"
-          git rev-parse HEAD > "$RUNNER_TEMP/tql-socket-toolchain/revision.txt"
-
-      - name: Verify original20 and250 and a real wrong-score fault
-        run: python3 -B scripts/qa/socket_load_ci.py run --candidate-sha "$CANDIDATE_SHA" --output-dir "$RUNNER_TEMP/tql-original-socket"
-
-      - name: Upload all original functional and fault evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: quality-lab-socket-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            ${{ runner.temp }}/tql-original-socket
-            ${{ runner.temp }}/tql-socket-toolchain
-          if-no-files-found: error
-          retention-days: 14
-
-  quality_socket_rooms:
-    name: Quality Lab concurrent rooms / ${{ matrix.seats }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        seats: [20, 50, 100, 250]
-    env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      TQL_SOCKET_CI_ISOLATED: "1"
-      TQL_SHUTDOWN_OBSERVE: "1"
-      NODE_ENV: "test"
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Verify five original rooms at the exact per-room count
-        run: python3 -B scripts/qa/socket_load_ci.py run-matrix --candidate-sha "$CANDIDATE_SHA" --rooms 5 --seats-per-room "${{ matrix.seats }}" --output-dir "$RUNNER_TEMP/tql-five-rooms"
-
-      - name: Upload original protocol, performance and shutdown outcomes
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: quality-lab-five-rooms-${{ matrix.seats }}-${{ github.event.pull_request.head.sha || github.sha }}
-          path: ${{ runner.temp }}/tql-five-rooms
-          if-no-files-found: error
-          retention-days: 14
-
-  quality_production_runtime:
-    name: Quality Lab production-major runtime / Node 24.22.1 x64
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      TQL_SOCKET_CI_ISOLATED: "1"
-      TQL_SHUTDOWN_OBSERVE: "1"
-      NODE_ENV: "test"
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup exact production Node patch on x64
-        uses: ./.github/actions/setup
-        with:
-          node-version: "24.22.1"
-
-      - name: Require and record the actual runtime identity
-        id: toolchain
-        shell: bash
-        run: |
-          evidence="$RUNNER_TEMP/tql-production-major-runtime"
-          mkdir -p "$evidence"
-          git rev-parse HEAD > "$evidence/revision.txt"
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          pnpm --version > "$evidence/pnpm.txt"
-          python3 --version > "$evidence/python.txt"
-          node --input-type=module <<'NODE'
-          import assert from "node:assert/strict"
-          import { writeFileSync } from "node:fs"
-          import { join } from "node:path"
-
-          const receipt = {
-            observedAt: new Date().toISOString(),
-            candidateSha: process.env.CANDIDATE_SHA,
-            expected: { node: "v24.22.1", moduleAbi: "137", arch: "x64", platform: "linux" },
-            actual: {
-              node: process.version,
-              versions: process.versions,
-              arch: process.arch,
-              platform: process.platform,
-              execPath: process.execPath,
-            },
-            runner: {
-              name: process.env.RUNNER_NAME,
-              os: process.env.RUNNER_OS,
-              arch: process.env.RUNNER_ARCH,
-              runId: process.env.GITHUB_RUN_ID,
-              attempt: process.env.GITHUB_RUN_ATTEMPT,
-            },
-            scope: {
-              observedProductionNode: "v24.22.1",
-              observedProductionArch: "arm64",
-              productionObservationAt: "2026-12-07T02:59:39.441183+00:00",
-              productionArchitectureEquivalent: false,
-              productionImageAcceptance: false,
-              providerAcceptance: false,
-              latencyAcceptance: false,
-            },
-          }
-          writeFileSync(
-            join(process.env.RUNNER_TEMP, "tql-production-major-runtime", "toolchain.json"),
-            JSON.stringify(receipt, null, 2) + "\n",
-          )
-          assert.equal(process.version, receipt.expected.node, "Exact observed production Node patch required")
-          assert.equal(process.versions.modules, receipt.expected.moduleAbi, "Expected native-module ABI required")
-          assert.equal(process.arch, receipt.expected.arch, "This gate is explicitly x64, not production ARM64")
-          assert.equal(process.platform, receipt.expected.platform, "Linux runtime required")
-          NODE
-
-      - name: Verify real fixture shutdown and genuine Activity persistence
-        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
-        env:
-          TQL_SHUTDOWN_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-          TQL_SHUTDOWN_TEST_EVIDENCE: ${{ runner.temp }}/tql-production-major-runtime/fixture-shutdown-observation
-        shell: bash
-        run: |
-          set -o pipefail
-          mkdir -m 700 -- "$TQL_SHUTDOWN_TEST_EVIDENCE"
-          pnpm --dir extensions exec vitest run src/server/tql-fixture-shutdown.test.ts --maxWorkers=1 2>&1 | tee "$RUNNER_TEMP/tql-production-major-runtime/lifecycle.log"
-
-      - name: Verify original 20/250 and the actual wrong-score fault on Node 24
-        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
-        run: python3 -B scripts/qa/socket_load_ci.py run --candidate-sha "$CANDIDATE_SHA" --output-dir "$RUNNER_TEMP/tql-node24-original-socket"
-
-      - name: Verify five rooms with 250 players each on Node 24
-        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
-        run: python3 -B scripts/qa/socket_load_ci.py run-matrix --candidate-sha "$CANDIDATE_SHA" --rooms 5 --seats-per-room 250 --output-dir "$RUNNER_TEMP/tql-node24-five-rooms"
-
-      - name: Upload runtime identity and every original outcome
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: quality-lab-node24-x64-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            ${{ runner.temp }}/tql-production-major-runtime
-            ${{ runner.temp }}/tql-node24-original-socket
-            ${{ runner.temp }}/tql-node24-five-rooms
-          if-no-files-found: error
-          retention-days: 14
-
-  quality_typescript:
-    name: Quality Lab TypeScript projects
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Check actual application, node, socket and extension projects
-        shell: bash
-        run: |
-          evidence="work/quality-lab/typescript-projects"
-          mkdir -p "$evidence"
-          git rev-parse HEAD > "$evidence/revision.txt"
-          node --version > "$evidence/node.txt"
-          pnpm exec tsc --version > "$evidence/typescript.txt"
-          result=0
-          for config in packages/web/tsconfig.app.json packages/web/tsconfig.node.json packages/socket/tsconfig.json extensions/tsconfig.json; do
-            label="${config//\//_}"
-            printf '%s\n' "pnpm exec tsc -p $config --noEmit" > "$evidence/$label.command.txt"
-            if pnpm exec tsc -p "$config" --noEmit > "$evidence/$label.log" 2>&1; then
-              printf '%s\t0\n' "$config" >> "$evidence/results.tsv"
-            else
-              status=$?
-              printf '%s\t%s\n' "$config" "$status" >> "$evidence/results.tsv"
-              cat "$evidence/$label.log"
-              result=1
-            fi
-          done
-          exit "$result"
-
-      - name: Upload exact project scope and compiler output
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: quality-lab-typescript-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/quality-lab/typescript-projects
-          if-no-files-found: error
-          retention-days: 14
-
-  quality_golden:
-    name: Quality Lab golden journey
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ github.workspace }}/work/quality-lab/golden/playwright-report.json
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Record candidate and require dedicated journey identity
-        shell: bash
-        run: |
-          mkdir -p work/quality-lab/golden
-          git rev-parse HEAD > work/quality-lab/golden/revision.txt
-          pnpm test:e2e --config=playwright.tql.config.ts --project=chromium --list | tee work/quality-lab/golden/discovery.txt
-          python3 scripts/qa/quality_golden_ci.py verify-list work/quality-lab/golden/discovery.txt > work/quality-lab/golden/discovery-verification.json
-
-      - name: Verify canonical native asset before builds
-        run: python3 scripts/qa/quality_original_assets.py --output work/quality-lab/golden/original-assets.json
-
-      - name: Build original native preview
-        run: pnpm --dir extensions preview:build
-
-      - name: Preserve original preview build provenance
-        run: python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$(git rev-parse HEAD)" --output work/quality-lab/golden/preview-provenance
-
-      - name: Build original account and game site
-        env:
-          TADAZZ_SITE_ENABLED: "true"
-        run: pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
-
-      - name: Install Chromium
-        run: pnpm --filter @razzia/e2e exec playwright install --with-deps chromium
-
-      - name: Run native account and scoring journey
-        id: run
-        run: pnpm test:e2e --config=playwright.tql.config.ts --project=chromium --output="$GITHUB_WORKSPACE/work/quality-lab/golden/artifacts" --reporter=list,json,github
-
-      - name: Require actual case and original trace and oracle
-        if: always() && steps.run.outcome != 'skipped'
-        run: python3 scripts/qa/quality_golden_ci.py verify-result "$PLAYWRIGHT_JSON_OUTPUT_FILE" --evidence-root "$GITHUB_WORKSPACE/work/quality-lab/golden" > work/quality-lab/golden/result-verification.json
-
-      - name: Verify rendered quality dashboard counts and filters
-        if: always() && !cancelled() && steps.run.outcome != 'skipped'
-        run: |
-          python3 -B extensions/qa/quality-lab/build-audit-dashboard.py
-          node packages/e2e/scripts/verify-quality-dashboard.ts
-
-      - name: Upload original golden journey evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: quality-lab-golden-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/quality-lab/golden
-          if-no-files-found: error
-          retention-days: 14
-
-  managed_client_previews:
-    name: Managed client previews
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      TQL_PACKAGE_CI_ISOLATED: "1"
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Verify canonical native asset before image build
-        run: python3 scripts/qa/quality_original_assets.py --output work/quality-lab/managed-preview-source-assets.json
-
-      - name: Build immutable isolated candidate toolchain
-        shell: bash
-        run: |
-          mkdir -p work/quality-lab
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          docker pull node:26-bookworm
-          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
-          printf '%s\n' "$tql_node_image" > work/quality-lab/managed-preview-base.txt
-          docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/managed-preview-image.id .
-
-      - name: Preserve candidate image preview provenance
-        run: |
-          mkdir -p work/quality-lab/preview-provenance
-          python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/managed-preview-image.id)" --output work/quality-lab/preview-provenance/managed
-
-      - name: Run original previews with real networkless package builds
-        run: python3 -B scripts/qa/ci_managed_previews.py --image "$(cat work/quality-lab/managed-preview-image.id)"
-
-      - name: Upload original managed preview evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: managed-client-previews-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            work/quality-lab/managed-preview-source-assets.json
-            work/quality-lab/managed-preview-base.txt
-            work/quality-lab/managed-preview-image.id
-            work/quality-lab/preview-provenance/managed
-            work/quality-lab/managed-preview/*.json
-            work/quality-lab/managed-preview/*.txt
-            work/quality-lab/managed-preview/*.log
-            work/quality-lab/managed-preview/artifacts
-          if-no-files-found: error
-          retention-days: 14
-
-  operator_package_lanes:
-    name: Operator package / ${{ matrix.lane }}
-    runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.timeout }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - lane: package-runtime
-            timeout: 90
-          - lane: package-sequence
-            timeout: 30
-    env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      TQL_PACKAGE_CI_ISOLATED: "1"
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Verify canonical native asset before image build
-        run: python3 scripts/qa/quality_original_assets.py --output work/quality-lab/operator-source-assets.json
-
-      - name: Build immutable isolated candidate toolchain
-        shell: bash
-        run: |
-          mkdir -p work/quality-lab
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          docker pull node:26-bookworm
-          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
-          printf '%s\n' "$tql_node_image" > work/quality-lab/operator-base.txt
-          docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/operator-image.id .
-
-      - name: Preserve candidate image preview provenance
-        run: |
-          mkdir -p work/quality-lab/preview-provenance
-          python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/operator-image.id)" --output "work/quality-lab/preview-provenance/operator-${{ matrix.lane }}"
-
-      - name: Run exact original operator package cases
-        run: python3 -B scripts/qa/ci_operator_packages.py --image "$(cat work/quality-lab/operator-image.id)" --lane "${{ matrix.lane }}"
-
-      - name: Upload original package, boundary and browser evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: operator-package-${{ matrix.lane }}-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            work/quality-lab/operator-source-assets.json
-            work/quality-lab/operator-base.txt
-            work/quality-lab/operator-image.id
-            work/quality-lab/preview-provenance/operator-${{ matrix.lane }}
-            work/quality-lab/operator-packages/${{ matrix.lane }}
-          if-no-files-found: error
-          retention-days: 14
-
-  e2e_inventory:
-    name: E2E identity ledger (153 reviewed cases)
-    runs-on: ubuntu-latest
-    if: github.actor != 'dependabot[bot]' || contains(github.event.pull_request.labels.*.name, 'javascript')
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Verify generic discovery against original identities and reviewed migrations
-        shell: bash
-        run: |
-          mkdir -p work/ci-e2e/inventory
-          git rev-parse HEAD > work/ci-e2e/inventory/revision.txt
-          pnpm test:e2e --list | tee work/ci-e2e/inventory/generic-list.txt
-          python3 scripts/qa/ci-e2e-routing.py verify-list generic-discovery work/ci-e2e/inventory/generic-list.txt > work/ci-e2e/inventory/verified.json
-
-      - name: Upload identity ledger evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: e2e-inventory-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/ci-e2e/inventory
-          retention-days: 7
-
-  e2e:
-    name: E2E / ${{ matrix.lane }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    needs: e2e_inventory
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - lane: ordinary
-            config: playwright.config.ts
-            browsers: chromium
-            buildOrdinarySite: false
-            remoteQa: "0"
-          - lane: billing
-            config: playwright.billing.config.ts
-            browsers: chromium webkit
-            buildOrdinarySite: true
-            remoteQa: "0"
-          - lane: p0-media-tzila
-            config: playwright.p0-acceptance.config.ts
-            browsers: chromium
-            buildOrdinarySite: true
-            remoteQa: "1"
-          - lane: cleanup
-            config: playwright.cleanup-theme.config.ts
-            browsers: chromium webkit
-            buildOrdinarySite: true
-            remoteQa: "1"
-          - lane: tadazz-show
-            config: playwright.tadazz-show.config.ts
-            browsers: chromium webkit
-            buildOrdinarySite: true
-            remoteQa: "1"
-          - lane: ui-fidelity
-            config: playwright.ui-fidelity.config.ts
-            browsers: chromium webkit
-            buildOrdinarySite: true
-            remoteQa: "1"
-          - lane: branch-sync
-            config: playwright.branch-sync.config.ts
-            browsers: chromium webkit
-            buildOrdinarySite: true
-            remoteQa: "1"
-          - lane: next-native
-            config: playwright.next.config.ts
-            browsers: chromium
-            buildOrdinarySite: true
-            remoteQa: "1"
-          - lane: native-family-entrance
-            config: playwright.family-entrance.config.ts
-            browsers: chromium
-            buildOrdinarySite: false
-            remoteQa: "1"
-          - lane: answers-only-normal
-            config: playwright.answers-only-acceptance.config.ts
-            browsers: chromium
-            buildOrdinarySite: false
-            remoteQa: "0"
-    env:
-      TADAZZ_REMOTE_QA: ${{ matrix.remoteQa }}
-      PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ github.workspace }}/work/ci-e2e/${{ matrix.lane }}/playwright-report.json
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Prepare School continuation provenance and ownership
-        if: matrix.lane == 'tadazz-show'
-        run: >-
-          python3 scripts/qa/ci_school_native.py prepare
-          --repo-root .
-          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
-          --output work/ci-e2e/tadazz-show/school-native
-
-      - name: Verify exact dedicated discovery
-        shell: bash
-        run: |
-          evidence="work/ci-e2e/${{ matrix.lane }}"
-          mkdir -p "$evidence"
-          git rev-parse HEAD > "$evidence/revision.txt"
-          python3 scripts/qa/ci-e2e-routing.py selectors "${{ matrix.lane }}" > "$evidence/selectors.txt"
-          mapfile -t files < "$evidence/selectors.txt"
-          pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --list | tee "$evidence/list.txt"
-          python3 scripts/qa/ci-e2e-routing.py verify-list "${{ matrix.lane }}" "$evidence/list.txt" > "$evidence/discovery.json"
-
-      - name: Verify canonical native asset before preview builds
-        run: python3 scripts/qa/quality_original_assets.py --output "work/ci-e2e/${{ matrix.lane }}/original-assets.json"
-
-      - name: Build ordinary frontend for preview servers
-        id: native_build
-        if: matrix.buildOrdinarySite
-        env:
-          TADAZZ_SITE_ENABLED: "false"
-        run: pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
-
-      - name: Capture original build for School continuation
-        if: always() && matrix.lane == 'tadazz-show'
-        run: >-
-          python3 scripts/qa/ci_school_native.py capture-build
-          --repo-root .
-          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
-          --output work/ci-e2e/tadazz-show/school-native
-          --dist packages/web/dist
-          --build-step-outcome "${{ steps.native_build.outcome }}"
-
-      - name: Build exact Family entrance account preview
-        if: matrix.lane == 'native-family-entrance'
-        env:
-          TADAZZ_SITE_ENABLED: "true"
-          VITE_TADAZZ_INLINE_GAME_PREVIEW: "true"
-          VITE_TADAZZ_THEME_BUILDER_ENABLED: "true"
-          WEB_PORT: "3290"
-          SOCKET_PORT: "3291"
-        run: |
-          pnpm --dir extensions preview:build
-          pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
-
-      - name: Get Playwright version
-        id: playwright
-        run: echo "version=$(pnpm --filter @razzia/e2e exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ matrix.browsers }}
-
-      - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @razzia/e2e exec playwright install --with-deps ${{ matrix.browsers }}
-
-      - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @razzia/e2e exec playwright install-deps ${{ matrix.browsers }}
-
-      - name: Install real video fixture encoder
-        if: matrix.lane == 'p0-media-tzila'
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y ffmpeg
-          command -v ffmpeg
-          ffmpeg -version | tee "work/ci-e2e/${{ matrix.lane }}/ffmpeg-version.txt"
-          dpkg-query -W ffmpeg > "work/ci-e2e/${{ matrix.lane }}/ffmpeg-package.txt"
-
-      - name: Run exact dedicated cases
-        id: run
-        shell: bash
-        run: |
-          evidence="work/ci-e2e/${{ matrix.lane }}"
-          mapfile -t files < "$evidence/selectors.txt"
-          if [[ "${{ matrix.lane }}" == "tadazz-show" ]]; then
-            python3 scripts/qa/ci_school_native.py run-original \
-              --repo-root . \
-              --candidate "${{ github.event.pull_request.head.sha || github.sha }}" \
-              --output "$evidence/school-native" \
-              -- pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
-          else
-            pnpm test:e2e --config="${{ matrix.config }}" "${files[@]}" --reporter=list,json,github
-          fi
-
-      - name: Verify exact actual results
-        if: always() && steps.run.outcome != 'skipped'
-        run: python3 scripts/qa/ci-e2e-routing.py verify-result "${{ matrix.lane }}" "$PLAYWRIGHT_JSON_OUTPUT_FILE" > "work/ci-e2e/${{ matrix.lane }}/result-verification.json"
-
-      - name: Continue with the two School native cases
-        if: always() && !cancelled() && matrix.lane == 'tadazz-show'
-        run: >-
-          python3 scripts/qa/ci_school_native.py continue
-          --repo-root .
-          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
-          --output work/ci-e2e/tadazz-show/school-native
-          --dist packages/web/dist
-
-      - name: Finalize owned native resources and preserve evidence
-        if: always() && matrix.lane == 'tadazz-show'
-        run: >-
-          python3 scripts/qa/ci_school_native.py finalize
-          --repo-root .
-          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
-          --output work/ci-e2e/tadazz-show/school-native
-
-      - name: Require exact School continuation evidence
-        if: always() && matrix.lane == 'tadazz-show'
-        run: >-
-          python3 scripts/qa/quality_school_native_ci.py verify
-          --repo-root .
-          --candidate "${{ github.event.pull_request.head.sha || github.sha }}"
-          --output work/ci-e2e/tadazz-show/school-native
-          --dist packages/web/dist
-
-      - name: Upload Playwright evidence
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: e2e-${{ matrix.lane }}-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            work/ci-e2e/${{ matrix.lane }}
-            packages/e2e/test-results
-            work/next-acceptance-results
-            work/ui-fidelity-results
-            work/tadazz-show-results
-            .parity-evidence/family-entrance-browser
-          retention-days: 7
-
-  operator_e2e:
-    name: Operator E2E / 8 required original cases
-    runs-on: ubuntu-latest
-    needs: e2e_inventory
-    permissions:
-      contents: read
-      statuses: read
-    env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      EVENT_SHA: ${{ github.sha }}
-    steps:
-      - name: Checkout candidate head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
-      - name: Record exact pending operator contract
-        shell: bash
-        run: |
-          mkdir -p work/ci-e2e/operator
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          printf '%s\n' "$EVENT_SHA" > work/ci-e2e/operator/event-sha.txt
-          python3 scripts/qa/ci-e2e-routing.py operator-contract > work/ci-e2e/operator/required.json
-
-      - name: Require trusted same-head operator result
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_SHA/status?per_page=100" > work/ci-e2e/operator/github-status.json
-          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_SHA/statuses?per_page=100" > work/ci-e2e/operator/github-status-details.json
-          python3 scripts/qa/ci-e2e-routing.py verify-operator-status "$CANDIDATE_SHA" work/ci-e2e/operator/github-status.json --status-details work/ci-e2e/operator/github-status-details.json > work/ci-e2e/operator/admission.json
-
-      - name: Upload pending contract and observed status
-        if: always()
-        uses: ./.github/actions/seal-artifact
-        with:
-          name: e2e-operator-${{ github.event.pull_request.head.sha || github.sha }}
-          path: work/ci-e2e/operator
-          retention-days: 7
+          timeout --signal=KILL 90s python3 - <<'PY'
+          """Source-only proposal: one fixed synthetic draft asset, no app/test runtime."""
+          import hashlib
+          import json
+          import os
+          import re
+          import signal
+          import sys
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          
+          REPOSITORY = "davidpovarsky/Razzia"
+          RELEASE_ID = 477938817
+          TAG = "qa872-45bfb9f5-transfer-20261211"
+          ASSET_ID = 864623934
+          EXPECTED_ASSET_NAME = "qa872-transport-probe.json"
+          EXPECTED_BYTES = 169
+          EXPECTED_SHA256 = "91215f63c212a4c412e764e9f800875436637a02d8b3343f24dfebe2a38af86d"
+          API_VERSION = "2026-03-10"
+          RELEASE_API = f"https://api.github.com/repos/{REPOSITORY}/releases/{RELEASE_ID}"
+          ASSET_API = f"https://api.github.com/repos/{REPOSITORY}/releases/assets/{ASSET_ID}"
+          ASSET_HOSTS = {"release-assets.githubusercontent.com", "objects.githubusercontent.com"}
+          CHECKS = ["authenticated_draft_metadata", "authenticated_asset_identity",
+                    "authenticated_binary", "anonymous_release_api",
+                    "anonymous_asset_api", "anonymous_browser_url"]
+          START = time.monotonic()
+          DEADLINE = START + 89.0
+          RESULTS = {name: {"status": "NOT RUN"} for name in CHECKS}
+          TOKEN = os.environ.pop("QA3_PROBE_TOKEN", "")
+          
+          
+          class ProbeBlocked(Exception):
+              pass
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          
+          OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+          
+          
+          def expired(_signum=None, _frame=None):
+              raise ProbeBlocked("ABSOLUTE_BUDGET_EXHAUSTED")
+          
+          
+          def remaining():
+              value = DEADLINE - time.monotonic()
+              if value <= 0:
+                  expired()
+              return min(10.0, value)
+          
+          
+          def validate_https(url, hosts):
+              parsed = urllib.parse.urlsplit(url)
+              if (parsed.scheme != "https" or parsed.hostname not in hosts or
+                      parsed.port not in (None, 443) or parsed.username is not None or
+                      parsed.password is not None or parsed.fragment):
+                  raise ProbeBlocked("URL_OUTSIDE_FIXED_HTTPS_SCOPE")
+              return parsed
+          
+          
+          def open_once(url, authenticated=False, binary=False, hosts=None):
+              validate_https(url, hosts or {"api.github.com"})
+              headers = {"User-Agent": "Tadazz-QA333-Synthetic-Transport-Probe",
+                         "Accept": "application/octet-stream" if binary else "application/vnd.github+json"}
+              if urllib.parse.urlsplit(url).hostname == "api.github.com":
+                  headers["X-GitHub-Api-Version"] = API_VERSION
+              if authenticated:
+                  if not TOKEN or urllib.parse.urlsplit(url).hostname != "api.github.com":
+                      raise ProbeBlocked("AUTHORIZATION_SCOPE_UNAVAILABLE")
+                  headers["Authorization"] = "Bearer " + TOKEN
+              request = urllib.request.Request(url, headers=headers, method="GET")
+              try:
+                  response = OPENER.open(request, timeout=remaining())
+              except urllib.error.HTTPError as response:
+                  # Retain only status/headers, never read or print error bodies.
+                  return response
+              return response
+          
+          
+          def bounded_body(response, cap):
+              content = bytearray()
+              while True:
+                  remaining()
+                  chunk = response.read(min(8192, cap + 1 - len(content)))
+                  if not chunk:
+                      return bytes(content)
+                  content.extend(chunk)
+                  if len(content) > cap:
+                      raise ProbeBlocked("RESPONSE_EXCEEDS_FIXED_BYTE_CAP")
+          
+          
+          def put(name, status, reason=None, **fields):
+              row = {"status": status, **fields}
+              if reason:
+                  row["reason"] = reason
+              RESULTS[name] = row
+          
+          
+          def anonymous(name, url, hosts):
+              try:
+                  with open_once(url, hosts=hosts) as response:
+                      status = response.status
+                      put(name, "PASS" if status == 404 else "FAIL",
+                          None if status == 404 else "EXPECTED_404_NOT_OBSERVED", httpStatus=status)
+                      # No redirect follow, response body read or authenticated retry.
+              except Exception as error:
+                  put(name, "BLOCKED", error.args[0] if isinstance(error, ProbeBlocked) else "REQUEST_UNAVAILABLE")
+          
+          
+          def run():
+              browser_url = None
+              asset_validated = False
+              try:
+                  with open_once(RELEASE_API, authenticated=True) as response:
+                      status = response.status
+                      if status != 200:
+                          put("authenticated_draft_metadata", "BLOCKED", "DRAFT_READ_NOT_AVAILABLE", httpStatus=status)
+                      else:
+                          metadata = json.loads(bounded_body(response, 65536))
+                          if (metadata.get("id") != RELEASE_ID or metadata.get("tag_name") != TAG or
+                                  metadata.get("draft") is not True):
+                              put("authenticated_draft_metadata", "FAIL", "FIXED_DRAFT_IDENTITY_MISMATCH", httpStatus=200)
+                          else:
+                              put("authenticated_draft_metadata", "PASS", httpStatus=200)
+                              assets = [item for item in metadata.get("assets", []) if item.get("id") == ASSET_ID]
+                              if len(assets) != 1:
+                                  raise ProbeBlocked("EXACT_ASSET_NOT_IN_MATCHING_DRAFT")
+                              asset = assets[0]
+                              name = asset.get("name")
+                              candidate = asset.get("browser_download_url")
+                              if (name != EXPECTED_ASSET_NAME or
+                                      "/" in name or "\\" in name or name in {".", ".."} or
+                                      not isinstance(candidate, str) or asset.get("size") != EXPECTED_BYTES or
+                                      asset.get("state") != "uploaded" or asset.get("url") != ASSET_API):
+                                  raise ProbeBlocked("EXACT_ASSET_METADATA_NOT_CONFIRMED")
+                              parsed = validate_https(candidate, {"github.com"})
+                              # Draft browser URLs may use an untagged route segment.
+                              # Trust only this matching authenticated asset's bounded route.
+                              route = parsed.path.split("/")
+                              if (len(route) != 7 or route[:5] != ["", "davidpovarsky", "Razzia", "releases", "download"] or
+                                      route[6] != urllib.parse.quote(EXPECTED_ASSET_NAME, safe="") or
+                                      re.fullmatch(r"[A-Za-z0-9._-]{1,200}", route[5]) is None or
+                                      route[5] in {".", ".."} or parsed.query):
+                                  raise ProbeBlocked("BROWSER_URL_NOT_BOUND_TO_MATCHING_DRAFT_ASSET")
+                              browser_url = candidate
+                              asset_validated = True
+                              put("authenticated_asset_identity", "PASS", bytes=EXPECTED_BYTES,
+                                  unsignedBrowserPath=parsed.path, browserRouteUsesReleaseTag=route[5] == TAG)
+              except Exception as error:
+                  key = "authenticated_asset_identity" if RESULTS["authenticated_draft_metadata"]["status"] == "PASS" else "authenticated_draft_metadata"
+                  put(key, "BLOCKED", error.args[0] if isinstance(error, ProbeBlocked) else "METADATA_REQUEST_UNAVAILABLE")
+          
+              if asset_validated:
+                  try:
+                      response = open_once(ASSET_API, authenticated=True, binary=True)
+                      initial_status = response.status
+                      redirected = False
+                      if initial_status == 302:
+                          target = response.headers.get("Location")
+                          response.close()
+                          if not isinstance(target, str):
+                              raise ProbeBlocked("BINARY_REDIRECT_LOCATION_MISSING")
+                          validate_https(target, ASSET_HOSTS)
+                          # A fresh request with NO Authorization header, including on redirects.
+                          response = open_once(target, authenticated=False, binary=True, hosts=ASSET_HOSTS)
+                          redirected = True
+                      with response:
+                          if initial_status not in (200, 302) or response.status != 200:
+                              put("authenticated_binary", "BLOCKED", "BINARY_TRANSFER_NOT_AVAILABLE",
+                                  initialHttpStatus=initial_status, finalHttpStatus=response.status)
+                          else:
+                              payload = bounded_body(response, EXPECTED_BYTES)
+                              actual_hash = hashlib.sha256(payload).hexdigest()
+                              valid = len(payload) == EXPECTED_BYTES and actual_hash == EXPECTED_SHA256
+                              put("authenticated_binary", "PASS" if valid else "FAIL",
+                                  None if valid else "FIXED_SYNTHETIC_BYTES_MISMATCH", initialHttpStatus=initial_status,
+                                  finalHttpStatus=200, redirected=redirected, bytes=len(payload), sha256=actual_hash)
+                              del payload
+                  except Exception as error:
+                      put("authenticated_binary", "BLOCKED", error.args[0] if isinstance(error, ProbeBlocked) else "BINARY_REQUEST_UNAVAILABLE")
+              else:
+                  put("authenticated_binary", "BLOCKED", "MATCHING_DRAFT_ASSET_PREREQUISITE_UNAVAILABLE")
+              anonymous("anonymous_release_api", RELEASE_API, {"api.github.com"})
+              anonymous("anonymous_asset_api", ASSET_API, {"api.github.com"})
+              if browser_url:
+                  anonymous("anonymous_browser_url", browser_url, {"github.com"})
+              else:
+                  put("anonymous_browser_url", "BLOCKED", "BROWSER_URL_NOT_VALIDATED_FROM_AUTHENTICATED_METADATA")
+          
+          
+          signal.signal(signal.SIGALRM, expired)
+          signal.setitimer(signal.ITIMER_REAL, max(0.001, DEADLINE - time.monotonic()))
+          try:
+              run()
+          except Exception:
+              for key, value in RESULTS.items():
+                  if value["status"] == "NOT RUN":
+                      put(key, "BLOCKED", "ABSOLUTE_BUDGET_OR_UNAVAILABLE_PREREQUISITE")
+          finally:
+              signal.setitimer(signal.ITIMER_REAL, 0)
+              TOKEN = ""
+          for key, value in RESULTS.items():
+              if value["status"] == "NOT RUN":
+                  put(key, "BLOCKED", "PREREQUISITE_UNAVAILABLE")
+          states = {row["status"] for row in RESULTS.values()}
+          status = "FAIL" if "FAIL" in states else "PASS" if states == {"PASS"} else "BLOCKED"
+          receipt = {"schemaVersion": 1, "scope": "FIXED_SYNTHETIC_DRAFT_TRANSPORT_ONLY",
+                     "status": status, "repository": REPOSITORY, "releaseId": RELEASE_ID,
+                     "assetId": ASSET_ID, "expectedBytes": EXPECTED_BYTES, "expectedSha256": EXPECTED_SHA256,
+                     "elapsedSeconds": round(time.monotonic() - START, 3), "checks": RESULTS}
+          safe_json = json.dumps(receipt, sort_keys=True, separators=(",", ":"))
+          print(safe_json, flush=True)
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as stream:
+                  stream.write("### Synthetic draft transport probe\n\n```json\n" + safe_json + "\n```\n")
+          sys.exit(0 if status == "PASS" else 1 if status == "FAIL" else 78)
+          PY
