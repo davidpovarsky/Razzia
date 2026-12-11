@@ -1,0 +1,9 @@
+/* Preserve the Big12 typeface while removing the shared stage's compressed
+   letter spacing and heavy glow from its live instructions/finale headings.
+   Authored element styles keep their native !important precedence. */
+.tzv4-stage[data-theme-palette="the-big-12"] .interlude-panel .interlude-title {
+  font-weight: 800;
+  letter-spacing: normal;
+  line-height: 1.12;
+  text-shadow: none;
+}
