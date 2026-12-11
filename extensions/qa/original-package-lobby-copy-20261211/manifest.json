@@ -1,10 +1,11 @@
 {
-  "productCommit": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "capturedProductCommit": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "finalProductCommit": "1a25e2585a5a4a2d6315305bb904c9b8e9657683",
   "files": [
     {
       "path": "README.md",
-      "sha256": "a59f6e3c686afe4e664ec9896c552a4160740e5aa11fd281f4be95450105c29e",
-      "bytes": 4132
+      "sha256": "87204322221b8033cb5dc1cd7690a2c4b091bc64a480c25f381c85ae4e9f4977",
+      "bytes": 4902
     },
     {
       "path": "evidence/number-quest-he-phone-lobby-0.png",
@@ -87,6 +88,11 @@
       "bytes": 7659
     },
     {
+      "path": "format-equivalence.json",
+      "sha256": "e8f82b78c857eeaa5ababdc2bb4eab61f5103f1b7bb4a0e25a4dbc661a30fe40",
+      "bytes": 897
+    },
+    {
       "path": "index.html",
       "sha256": "5d1c8c5f12390a247dd5e1c9bce67abac5ff995038edac78744e6c2357d6f087",
       "bytes": 2164
@@ -125,6 +131,36 @@
       "path": "receipts/dependency-preflight.json",
       "sha256": "6ebb6cdc577e24557d56a9136d3abd92a9ccb3c8055d45ca952f96b599f0d25e",
       "bytes": 38433
+    },
+    {
+      "path": "receipts/format-compile_controller.json",
+      "sha256": "b7d7a9ef968ebd383c7f56775803546aa836f5d5186b2bb5f2f5ee3d8b5fce2f",
+      "bytes": 644
+    },
+    {
+      "path": "receipts/format-compile_plan.json",
+      "sha256": "3e73fd20f2845a3d2098ff1529ab8435815e5e1296cead2e8d62d5d512662bbb",
+      "bytes": 2466
+    },
+    {
+      "path": "receipts/format-compile_receipt.json",
+      "sha256": "a7251924e5fca288cc53d44969cfe2fe16b113d3c04ccb634506ed1ce4999e60",
+      "bytes": 3885
+    },
+    {
+      "path": "receipts/format-controller.log",
+      "sha256": "928a53851223d17d732f4034d01bbcbae33f1470d7062750a6d863a30ba20ce6",
+      "bytes": 428
+    },
+    {
+      "path": "receipts/format-format_check.json",
+      "sha256": "c831e4c167399cf7fbb990911b44d39cbe7b23596dcd6368e90156ca2f629ba2",
+      "bytes": 1037
+    },
+    {
+      "path": "receipts/format-time-sandbox-proof.json",
+      "sha256": "0c46ca008fcd4b541c615bc6807381c87e8d6b02b769a66fc7656c097cfe3658",
+      "bytes": 544
     },
     {
       "path": "receipts/host-build-manifest.json",
