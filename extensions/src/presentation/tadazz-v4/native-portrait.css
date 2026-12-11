@@ -83,6 +83,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: none;
   grid-auto-rows: max-content;
+  order: 2;
   align-content: start;
   align-items: start;
   gap: 28px 24px;
@@ -445,4 +446,31 @@
   .answer-title {
   height: auto;
   flex: none;
+}
+
+/* Native open/closed voting status is a separate row. Its existing centered
+   entrance transform still applies without crossing the answer images. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .tzv4-scene-root:has(.q-frame)
+  > .vote-status {
+  position: relative;
+  top: auto;
+  left: 50%;
+  order: 1;
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  padding: 12px 24px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .vote-status
+  :is(strong, span) {
+  font-size: var(--native-body-size);
+  line-height: 1.25;
+  text-shadow: none;
 }
