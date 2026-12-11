@@ -1,0 +1,37 @@
+{
+  "createdUtc": "2026-12-11T04:41:09.964990+00:00",
+  "sourceRoot": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210",
+  "sourceHead": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "candidateSourceRoot": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "candidateCommit": "1a25e2585a5a4a2d6315305bb904c9b8e9657683",
+  "store": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages",
+  "packages": [
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-format-1a25e258/time-travellers-original-1.0.0.tadazz",
+      "sha256": "ece59574dfff024168451bb6eb9f9714070fb70c818c886c66108a5f028909bc",
+      "bytes": 861216,
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/time-travellers-original/1.0.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-format-1a25e258/time-travellers-original-1.0.0.tadazz"
+      ],
+      "output": "{\"output\":\"/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-format-1a25e258/time-travellers-original-1.0.0.tadazz\",\"sourceDigest\":\"ece59574dfff024168451bb6eb9f9714070fb70c818c886c66108a5f028909bc\",\"bytes\":861216}\n",
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/311738e4-c83c-465d-8997-9fb30a45f5f9"
+    }
+  ],
+  "unit": "tadazz-design-original-format-1a25e258-f80ded09.service",
+  "maxSeconds": 140,
+  "maxCombinedOwnedRssBytes": 1073741824,
+  "workerMemoryMaxBytes": 805306368,
+  "workerRuntimeMaxSeconds": 45,
+  "workerTasksMax": 48,
+  "network": "native worker PrivateNetwork=yes and private root; no API or browser",
+  "purpose": "Time Travellers formatting-only runtime equivalence; no semantic change"
+}
