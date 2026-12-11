@@ -1,19 +1,30 @@
 import { useSyncExternalStore } from "react"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 type Ack = (result: { success: boolean; error?: string }) => void
 const listeners = new Map<string, Set<() => void>>()
 const reactListeners = new Set<() => void>()
 
-export const sent: {
+export const sent: Array<{
   event: string
-  command: any
+  command: unknown
   ack?: Ack
   buffered: boolean
-}[] = []
+}> = []
 
 export const socket = {
   connected: true,
-  emit(event: string, command: any, ack?: Ack) {
+  emit(event: string, command: unknown, ack?: Ack) {
     sent.push({ event, command, ack, buffered: !socket.connected })
   },
   on(event: string, handler: () => void) {
@@ -21,7 +32,7 @@ export const socket = {
       listeners.set(event, new Set())
     }
 
-    listeners.get(event)!.add(handler)
+    requireFixtureValue(listeners.get(event), "Missing fixture listener set").add(handler)
   },
   off(event: string, handler: () => void) {
     listeners.get(event)?.delete(handler)
@@ -30,8 +41,12 @@ export const socket = {
 
 export function setConnected(connected: boolean) {
   socket.connected = connected
-  listeners.get(connected ? "connect" : "disconnect")?.forEach((fn) => fn())
-  reactListeners.forEach((fn) => fn())
+  listeners.get(connected ? "connect" : "disconnect")?.forEach((fn) => {
+    fn()
+  })
+  reactListeners.forEach((fn) => {
+    fn()
+  })
 }
 
 export function useSocket() {

@@ -6,6 +6,17 @@ import { PlatformScope } from "@razzia/extensions/platform-ui"
 import billing from "../../../../extensions/src/locales/billing.json"
 import { LicenceUpgradeControl } from "../../src/features/manager/billing/LicenceUpgradeControl"
 import { setToken } from "../../src/lib/session"
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const params = new URLSearchParams(location.search)
 const language = params.get("language") === "he" ? "he" : "en"
 const host = params.get("surface") !== "account"
@@ -14,7 +25,7 @@ const fixtureClaims = {
   role: "manager",
   exp: Math.floor(Date.now() / 1000) + 3600,
 }
-setToken("fixture." + btoa(JSON.stringify(fixtureClaims)) + ".fixture")
+setToken(`fixture.${btoa(JSON.stringify(fixtureClaims))}.fixture`)
 await i18n.init({
   lng: language,
   fallbackLng: "en",
@@ -29,7 +40,7 @@ await i18n.init({
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } },
 })
-createRoot(document.getElementById("root")!).render(
+createRoot(requireFixtureValue(document.getElementById("root"), "Missing licence upgrade fixture root")).render(
   <I18nextProvider i18n={i18n}>
     <QueryClientProvider client={queryClient}>
       <PlatformScope

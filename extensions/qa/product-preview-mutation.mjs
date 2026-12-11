@@ -19,9 +19,11 @@ const result = {
   },
   checks: [],
 }
+
 try {
   await page.route("**/renderer.css", (route) => {
     result.fault.hits.push(route.request().url())
+
     return route.fulfill({
       status: 404,
       body: "Intentional isolated Quality Lab mutation",
@@ -34,6 +36,7 @@ try {
   )
   expect(result.fault.hits.length).toBe(2)
   let detected = false
+
   try {
     await expect(
       page.locator(
@@ -44,6 +47,7 @@ try {
     detected = true
     result.originalAcceptanceFailure = String(error)
   }
+
   expect(detected).toBe(true)
   result.checks.push({
     name: "normal native-ready acceptance fails for missing required CSS",
@@ -69,7 +73,9 @@ try {
   result.buttons = await page.getByRole("button").allTextContents()
   await page
     .screenshot({ path: `${out}/preview-mutation-failure.png` })
-    .catch(() => {})
+    .catch(() => {
+      /* Preserve the primary failure if its screenshot cannot be saved. */
+    })
   process.exitCode = 1
 } finally {
   writeFileSync(

@@ -16,21 +16,30 @@ import { sharedAnswerCards } from "../../src/presentation/answer-entrance-motion
 import AnswerButton from "../../../packages/web/src/features/game/components/AnswerButton"
 import type { AnswerEntrancePreset } from "../../src/core/answer-entrances"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({ lng: "en", resources: { en: { translation: {} } } })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(requireFixtureValue(document.getElementById("root"), "Missing answer entrance fixture root"))
 let ref = createRef<TadazzV4StageHandle>()
 let serial = 0,
   data: TadazzV4Data = {}
 const nextFrame = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
-const svg =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#849ac8"/><circle cx="200" cy="200" r="90" fill="#efce87"/></svg>',
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
+const svg = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#849ac8"/><circle cx="200" cy="200" r="90" fill="#efce87"/></svg>',
+)}`
 function Legacy({
   preset,
   count,
@@ -45,6 +54,7 @@ function Legacy({
     epoch: String(serial),
     reducedMotion: reduced,
   })
+
   return (
     <div
       ref={element}
@@ -77,7 +87,7 @@ function cardTracks() {
     )
 }
 function getCards() {
-  return sharedAnswerCards(document.getElementById("root")!)
+  return sharedAnswerCards(requireFixtureValue(document.getElementById("root"), "Missing answer entrance fixture root"))
 }
 function sample() {
   return getCards().map((card) => ({
@@ -107,7 +117,7 @@ Object.assign(window, {
       images?: boolean
       reduced?: boolean
     }) {
-      serial++
+      serial += 1
       ref = createRef()
       const theme = resolveShowTheme({
         selection: {
@@ -137,7 +147,10 @@ Object.assign(window, {
               {config.id === "razzia-original" ? (
                 <Legacy
                   key={serial}
-                  preset={theme.answerEntrance!}
+                  preset={requireFixtureValue(
+                    theme.answerEntrance,
+                    "Missing legacy answer entrance preset",
+                  )}
                   count={config.count}
                   reduced={Boolean(config.reduced)}
                 />
@@ -163,11 +176,13 @@ Object.assign(window, {
         a.currentTime = 0
       }
       await nextFrame()
+
       return {
         preset: theme.answerEntrance,
         cards: sample(),
         tracks: tracks.map((a) => {
           const effect = a.effect as KeyframeEffect
+
           return {
             card: getCards().includes(effect.target as HTMLElement),
             delay: effect.getTiming().delay,
@@ -183,6 +198,7 @@ Object.assign(window, {
         a.currentTime = ms
       }
       await nextFrame()
+
       return sample()
     },
     async continue() {
@@ -193,6 +209,7 @@ Object.assign(window, {
         })
         await nextFrame()
       }
+
       return cardTracks().length
     },
   },
