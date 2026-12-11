@@ -2,8 +2,40 @@
 import ctypes.util,datetime,hashlib,json,os,pathlib,re,shutil,subprocess,time
 from common import HERE,SOURCE,sha,save,read,verify_source,verify_inputs
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def provision_decoder(evidence):
+    """Reuse the repository's hosted Ubuntu FFmpeg recipe inside the original900s preparation."""
+    evidence=pathlib.Path(evidence)
+    commands=[
+        ("decoder-apt-update.log",["sudo","-n","apt-get","update"]),
+        ("decoder-apt-install.log",["sudo","-n","apt-get","install","--no-install-recommends","-y","ffmpeg"]),
+    ]
+    logs=[]
+    for name,command in commands:
+        log=evidence/name
+        with log.open("xb") as f:
+            # GNU timeout owns this command group; these tighter setup limits remain inside900s.
+            r=subprocess.run(["timeout","--signal=TERM","--kill-after=10s","180s",*command],stdout=f,stderr=subprocess.STDOUT)
+        logs.append({"command":command,"path":str(log),"bytes":log.stat().st_size,"sha256":sha(log),"returncode":r.returncode})
+        assert r.returncode==0,"Hosted decoder provisioning failed: "+name
+    version=subprocess.check_output(["/usr/bin/dpkg-query","-W","-f="+chr(36)+"{Version}","ffmpeg"],text=True,timeout=10).strip()
+    metadata=subprocess.check_output(["/usr/bin/apt-cache","show","ffmpeg="+version],text=True,timeout=10)
+    policy=subprocess.check_output(["/usr/bin/apt-cache","policy","ffmpeg"],text=True,timeout=10)
+    assert version and len(metadata.encode())<=65536 and len(policy.encode())<=65536
+    assert "\nVersion: "+version+"\n" in "\n"+metadata
+    assert "\nArchitecture: amd64\n" in "\n"+metadata
+    assert re.search(r"^SHA256: [a-f0-9]{64}$",metadata,re.M),"APT package metadata has no declared archive digest"
+    record={"at":now(),"scope":"Ephemeral Ubuntu24.04 hosted receiver only; no GCP or production installation",
+            "recipeSource":"9ac01cf4a1c6f04b8eac908407b20c295a839c6d:.github/workflows/ci.yml:735-743",
+            "commands":logs,"package":"ffmpeg","installedVersion":version,"aptPolicy":policy,"aptPackageMetadata":metadata,
+            "packageDigestScope":"APT metadata's declared package archive digest; not a retained .deb readback",
+            "trust":"Existing signed APT configuration; no source/key/authentication overrides",
+            "outerPreparationSeconds":900,"commandSeconds":180,"commandKillGraceSeconds":10,
+            "historicalDecoderBinaryEquivalence":False}
+    target=evidence/"DECODER_PROVISIONING.json";save(target,record)
+    return target
 def decoder_snapshot(target):
     """Observe the actual OS decoder, never infer it from the worker's fixed label."""
+    provisioned=pathlib.Path(target).with_name("DECODER_PROVISIONING.json");provision=read(provisioned)
     binaries=[pathlib.Path("/usr/bin/ffmpeg"),pathlib.Path("/usr/bin/ffprobe"),pathlib.Path("/usr/bin/python3")]
     files={pathlib.Path("/etc/ld.so.cache").resolve()}
     versions={};linker={}
@@ -31,11 +63,12 @@ def decoder_snapshot(target):
         st=p.stat();rows.append({"path":str(p),"bytes":st.st_size,"sha256":sha(p),"mode":st.st_mode & 0o777,"nlink":st.st_nlink})
     query=subprocess.run(["/usr/bin/dpkg-query","-W","-f="+chr(36)+"{Package} "+chr(36)+"{Version} "+chr(36)+"{Architecture}\\n","ffmpeg","libfreetype6"],capture_output=True,text=True,timeout=5)
     assert query.returncode==0
-    result={"at":now(),"platform":"Ubuntu24.04 x86_64 hosted receiver","scope":"Actual newly observed decoder executable/library inputs, not historical FFmpeg5.1.9 equivalence","hardcodedBuilderToolchainStringIsNotAnAttestation":True,"versions":versions,"dpkg":query.stdout,"dynamicLinker":linker,"freetype":freetype,"files":rows,"noDecoderInstallation":True}
+    result={"at":now(),"platform":"Ubuntu24.04 x86_64 hosted receiver","scope":"Actual newly observed decoder executable/library inputs, not historical FFmpeg5.1.9 equivalence","hardcodedBuilderToolchainStringIsNotAnAttestation":True,"versions":versions,"dpkg":query.stdout,"dynamicLinker":linker,"freetype":freetype,"files":rows,"noDecoderInstallation":False,"provisioningReceipt":{"path":str(provisioned),"sha256":sha(provisioned),"installedFfmpegVersion":provision["installedVersion"]}}
     save(target,result);return result
 def verify_decoder(path,expected):
     assert sha(path)==expected,"Actual decoder attestation changed"
     record=read(path)
+    assert sha(record["provisioningReceipt"]["path"])==record["provisioningReceipt"]["sha256"],"Decoder provisioning receipt changed"
     for binary,value in record["versions"].items():assert str(pathlib.Path(binary).resolve())==value["realpath"]
     for row in record["files"]:
         p=pathlib.Path(row["path"]);st=p.stat()

@@ -1,0 +1,186 @@
+--- 8922/prepare.py
++++ ffmpeg-held/prepare.py
+@@ -1,6 +1,6 @@
+ import argparse,base64,datetime,hashlib,json,os,pathlib,platform,re,shutil,subprocess,sys,tarfile,time,urllib.request
+ from common import HERE,SOURCE,sha,save,read,controls,verify_source,inventory
+-from receiver_support import decoder_snapshot
++from receiver_support import decoder_snapshot,provision_decoder
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def download(url,target,digest,algorithm="sha256",ceiling=100*1024**2):
+     h=hashlib.new(algorithm);total=0
+@@ -29,6 +29,8 @@
+     phase="start";started=time.monotonic()
+     save(evidence/"PREPARATION_START.json",{"source":SOURCE,"at":now(),"runId":a.run_id,"attempt":a.attempt,"controllerCommit":os.environ.get("GITHUB_SHA"),"platform":platform.platform(),"uid":os.getuid(),"caseCount":0,"phase":"PREPARATION_ONLY","controlsSha256":controls()})
+     try:
++        phase="standard hosted decoder provisioning"
++        provision_decoder(evidence)
+         phase="bulk public source checkout"
+         assert subprocess.check_output(["git","--version"],text=True,timeout=5).strip()==plan["gitVersion"]
+         assert sha(HERE/"source-files.json")==plan["sourceFilesSha256"]
+--- 8922/receiver_support.py
++++ ffmpeg-held/receiver_support.py
+@@ -2,8 +2,40 @@
+ import ctypes.util,datetime,hashlib,json,os,pathlib,re,shutil,subprocess,time
+ from common import HERE,SOURCE,sha,save,read,verify_source,verify_inputs
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
++def provision_decoder(evidence):
++    """Reuse the repository's hosted Ubuntu FFmpeg recipe inside the original900s preparation."""
++    evidence=pathlib.Path(evidence)
++    commands=[
++        ("decoder-apt-update.log",["sudo","-n","apt-get","update"]),
++        ("decoder-apt-install.log",["sudo","-n","apt-get","install","--no-install-recommends","-y","ffmpeg"]),
++    ]
++    logs=[]
++    for name,command in commands:
++        log=evidence/name
++        with log.open("xb") as f:
++            # GNU timeout owns this command group; these tighter setup limits remain inside900s.
++            r=subprocess.run(["timeout","--signal=TERM","--kill-after=10s","180s",*command],stdout=f,stderr=subprocess.STDOUT)
++        logs.append({"command":command,"path":str(log),"bytes":log.stat().st_size,"sha256":sha(log),"returncode":r.returncode})
++        assert r.returncode==0,"Hosted decoder provisioning failed: "+name
++    version=subprocess.check_output(["/usr/bin/dpkg-query","-W","-f="+chr(36)+"{Version}","ffmpeg"],text=True,timeout=10).strip()
++    metadata=subprocess.check_output(["/usr/bin/apt-cache","show","ffmpeg="+version],text=True,timeout=10)
++    policy=subprocess.check_output(["/usr/bin/apt-cache","policy","ffmpeg"],text=True,timeout=10)
++    assert version and len(metadata.encode())<=65536 and len(policy.encode())<=65536
++    assert "\nVersion: "+version+"\n" in "\n"+metadata
++    assert "\nArchitecture: amd64\n" in "\n"+metadata
++    assert re.search(r"^SHA256: [a-f0-9]{64}$",metadata,re.M),"APT package metadata has no declared archive digest"
++    record={"at":now(),"scope":"Ephemeral Ubuntu24.04 hosted receiver only; no GCP or production installation",
++            "recipeSource":"9ac01cf4a1c6f04b8eac908407b20c295a839c6d:.github/workflows/ci.yml:735-743",
++            "commands":logs,"package":"ffmpeg","installedVersion":version,"aptPolicy":policy,"aptPackageMetadata":metadata,
++            "packageDigestScope":"APT metadata's declared package archive digest; not a retained .deb readback",
++            "trust":"Existing signed APT configuration; no source/key/authentication overrides",
++            "outerPreparationSeconds":900,"commandSeconds":180,"commandKillGraceSeconds":10,
++            "historicalDecoderBinaryEquivalence":False}
++    target=evidence/"DECODER_PROVISIONING.json";save(target,record)
++    return target
+ def decoder_snapshot(target):
+     """Observe the actual OS decoder, never infer it from the worker's fixed label."""
++    provisioned=pathlib.Path(target).with_name("DECODER_PROVISIONING.json");provision=read(provisioned)
+     binaries=[pathlib.Path("/usr/bin/ffmpeg"),pathlib.Path("/usr/bin/ffprobe"),pathlib.Path("/usr/bin/python3")]
+     files={pathlib.Path("/etc/ld.so.cache").resolve()}
+     versions={};linker={}
+@@ -31,11 +63,12 @@
+         st=p.stat();rows.append({"path":str(p),"bytes":st.st_size,"sha256":sha(p),"mode":st.st_mode & 0o777,"nlink":st.st_nlink})
+     query=subprocess.run(["/usr/bin/dpkg-query","-W","-f="+chr(36)+"{Package} "+chr(36)+"{Version} "+chr(36)+"{Architecture}\\n","ffmpeg","libfreetype6"],capture_output=True,text=True,timeout=5)
+     assert query.returncode==0
+-    result={"at":now(),"platform":"Ubuntu24.04 x86_64 hosted receiver","scope":"Actual newly observed decoder executable/library inputs, not historical FFmpeg5.1.9 equivalence","hardcodedBuilderToolchainStringIsNotAnAttestation":True,"versions":versions,"dpkg":query.stdout,"dynamicLinker":linker,"freetype":freetype,"files":rows,"noDecoderInstallation":True}
++    result={"at":now(),"platform":"Ubuntu24.04 x86_64 hosted receiver","scope":"Actual newly observed decoder executable/library inputs, not historical FFmpeg5.1.9 equivalence","hardcodedBuilderToolchainStringIsNotAnAttestation":True,"versions":versions,"dpkg":query.stdout,"dynamicLinker":linker,"freetype":freetype,"files":rows,"noDecoderInstallation":False,"provisioningReceipt":{"path":str(provisioned),"sha256":sha(provisioned),"installedFfmpegVersion":provision["installedVersion"]}}
+     save(target,result);return result
+ def verify_decoder(path,expected):
+     assert sha(path)==expected,"Actual decoder attestation changed"
+     record=read(path)
++    assert sha(record["provisioningReceipt"]["path"])==record["provisioningReceipt"]["sha256"],"Decoder provisioning receipt changed"
+     for binary,value in record["versions"].items():assert str(pathlib.Path(binary).resolve())==value["realpath"]
+     for row in record["files"]:
+         p=pathlib.Path(row["path"]);st=p.stat()
+--- 8922/plan.json
++++ ffmpeg-held/plan.json
+@@ -1,6 +1,6 @@
+ {
+-  "enabled": true,
+-  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_ATTEMPT",
++  "enabled": false,
++  "status": "HELD_DIAGNOSED_MISSING_FFMPEG_STANDARD_HOSTED_PROVISIONING_CORRECTION",
+   "source": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d",
+   "repository": "davidpovarsky/Razzia",
+   "publicSourceBranch": "recovery/tadazz-native-frame-composition-20261211-45bfb9f5",
+@@ -207,7 +207,7 @@
+   "originalWrapperSha256": "a3ca293290bb267af8a68eb75e72ddbc5c20cf810a6aeacb5daf5449f06db310",
+   "peerNarrowDriverReviewSha256": "9553ef4a24ea979209aa03f60e2988793e1cbe4cad4f85663ff13807f03e9c50",
+   "independentControllerReview": {
+-    "status": "ACCEPTED_FULL_DA4A_AND_DELTA8371_ROOT_ADMITTED",
++    "status": "PENDING_HOSTED_DECODER_PROVISIONING_DELTA_REVIEW",
+     "priorNativeLifecycleSha256": "cab3170ea867fe2c8b1dfe6b2428ba95c2daf419a4e22801b6d01d0a7cf606ea",
+     "currentAdditiveOracleSourceReviewSha256": "d7d3adb7582ca1493597905a642f694646aabc8206e8f5256758c5bfd9e66667",
+     "manualRerunAuthorized": false,
+@@ -249,8 +249,8 @@
+     "outputsMustKeepJsAndAssetsHashesAndChangeCss": true
+   },
+   "currentDecoder": {
+-    "scope": "Actual Ubuntu24.04 x86_64 receiver decoder/shared-library bytes pinned before execution and verified after every phase",
+-    "installation": false,
++    "scope": "Standard hosted Ubuntu provisioning before receiver source/tools/dependencies, then actual decoder/shared-library bytes pinned before execution and verified after every phase",
++    "installation": true,
+     "mustAlreadyExist": [
+       "/usr/bin/ffmpeg",
+       "/usr/bin/ffprobe",
+@@ -259,7 +259,49 @@
+     "historical5_1_9BinaryEquivalence": false,
+     "unchangedBuilderHardcodedToolchainString": "esbuild@0.28.2;react@19.3.0;ffmpeg@5.1.9",
+     "hardcodedStringIsNotAnAttestation": true,
+-    "separateActualAttestation": "ACTUAL_DECODER_INPUTS.json"
++    "separateActualAttestation": "ACTUAL_DECODER_INPUTS.json",
++    "provisioning": {
++      "recipeSource": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d:.github/workflows/ci.yml:735-743",
++      "recipeFileSha256": "a2ae92e37e32c0f6fc3452dba9933f8da43b36965a402d70f1800e655e2c9074",
++      "commands": [
++        [
++          "sudo",
++          "-n",
++          "apt-get",
++          "update"
++        ],
++        [
++          "sudo",
++          "-n",
++          "apt-get",
++          "install",
++          "--no-install-recommends",
++          "-y",
++          "ffmpeg"
++        ]
++      ],
++      "commandSeconds": 180,
++      "commandKillGraceSeconds": 10,
++      "insideUnchangedPreparation900Seconds": true,
++      "installationScope": "Ephemeral Github-hosted Ubuntu24.04 job only",
++      "gcpOrProductionInstallation": false,
++      "sourceOrAuthenticationConfigurationChanged": false,
++      "packageProvenance": "Actual installed dpkg version, signed APT policy and selected version metadata recorded; no invented package checksum or historical equality",
++      "binaryProvenance": "Existing actual decoder executable/version/dynamic-library and FreeType snapshot retained, now binding the provisioning receipt",
++      "firstFailure": {
++        "run": 48803064044,
++        "controller": "8922f8331266c71e9d159d8e7575e7dd901daecd",
++        "receiptSha256": "7bec3649f8e9d18ed057bd46b331cb3c6af8c3038330b7661b99b8dd685852f9",
++        "actualNewPackageBuilds": 0,
++        "actualNativeCases": 0,
++        "preserved": true
++      },
++      "primarySources": [
++        "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners",
++        "https://packages.ubuntu.com/noble/ffmpeg",
++        "https://manpages.ubuntu.com/manpages/noble/man8/apt-get.8.html"
++      ]
++    }
+   },
+   "phoneLeaderboardOracle": {
+     "peerSourceReviewSha256": "d7d3adb7582ca1493597905a642f694646aabc8206e8f5256758c5bfd9e66667",
+--- 8922/README.md
++++ ffmpeg-held/README.md
+@@ -1,7 +1,7 @@
+ # Held genuine package compilation and native acceptance on9ac
+ 
+ Source: 9ac01cf4a1c6f04b8eac908407b20c295a839c6d.
+-Status: source/setup prepared; no current compilation, browser, push or run.
++Status: corrective source proposal held. Original attempt48803064044 failed in preparation because /usr/bin/ffmpeg was absent; no package compilation or browser case ran. A new push or attempt is not authorized by this proposal.
+ 
+ ## Actual reason
+ 
+@@ -22,9 +22,13 @@
+    public source copy at /mnt/development/projects/tadazz-external-parity-native-RUN-1
+    satisfies the unchanged worker source-root restriction. No shared GCP
+    dependencies, private403 draft, credential or production data is copied.
+-3. The receiver observes its existing /usr/bin/ffmpeg, ffprobe, Python,
+-   FreeType and actual dynamic-library hashes after preparation, then pins
+-   those exact bytes before/after every phase. No decoder is installed.
++3. Before source/tool/dependency preparation, the existing hosted Ubuntu CI
++   apt-get update and no-install-recommends ffmpeg recipe provisions the decoder.
++   Both bounded commands stay inside the original900s preparation deadline;
++   package policy/version/metadata and command logs are retained. The receiver
++   then observes /usr/bin/ffmpeg, ffprobe, Python, FreeType and actual dynamic-
++   library hashes and pins those exact bytes and the provisioning receipt before/
++   after every phase. No GCP, production or provider configuration is changed.
+    The unchanged builder's fixed ffmpeg5.1.9 label is NOT an attestation.
+    Missing tools fail preparation with zero package/browser cases.
+ 4. Official package-authoring.ts packs NQ1.2.0 and Time1.0.0, each25s.

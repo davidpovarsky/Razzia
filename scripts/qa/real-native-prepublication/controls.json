@@ -6,8 +6,8 @@
   },
   {
     "path": "prepare.py",
-    "bytes": 10409,
-    "sha256": "3e71bc3c2c3e4811ee402fd77caa171ff1686a3da5aaa1e395eea2a270e1cb3f"
+    "bytes": 10516,
+    "sha256": "2b0179b66496268fc794fdb0a6e2dd98b298224523a385a648a9bdd9cd5c0268"
   },
   {
     "path": "run_phase.py",
@@ -21,8 +21,8 @@
   },
   {
     "path": "receiver_support.py",
-    "bytes": 14145,
-    "sha256": "25d76ca3b7a08897c919542e0d9bab1058166f507a7ac2abed5d011551896b1f"
+    "bytes": 16844,
+    "sha256": "cbf34b6867feefe1c332e3da1bcc7ea64b55847e5ac77edd3cc3c0b74dacf88e"
   },
   {
     "path": "pack-then-compile.py",
@@ -66,8 +66,8 @@
   },
   {
     "path": "plan.json",
-    "bytes": 10150,
-    "sha256": "68ecd4574b4ef267d93ce67a89a43a772bb3123cf53406875c9b7e7bdf724e5d"
+    "bytes": 12079,
+    "sha256": "7e26751e3e6b2e4d42c92176691f6be5b2716ee67cb73db59ad358f102939d0a"
   },
   {
     "path": "tadazz-real-native-prepublication.yml",
@@ -76,8 +76,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 4434,
-    "sha256": "7250bb1aa4e412fbcc7cf02bb99ed18369f27f5d591f5450e2898a2a14f649af"
+    "bytes": 4921,
+    "sha256": "2141e4c9d8a099c86b30af8bb509830d012a2c226acb544d4a79f116d362bfbd"
   },
   {
     "path": "ORIGINAL_COMPILER_BINDING_DELTA.patch",
@@ -93,5 +93,10 @@
     "path": "POST_PHASE_COMPILED_INPUTS_DELTA.patch",
     "bytes": 496,
     "sha256": "cee6c2298052b2379984a919ce583d5bacc93cd22d98e69537f5266f0342ca71"
+  },
+  {
+    "path": "FFMPEG_PROVISIONING_DELTA.patch",
+    "bytes": 11695,
+    "sha256": "998f9f0db2afafd0197b310c3cef346faf1f698058300e9095e23d07dc336804"
   }
 ]

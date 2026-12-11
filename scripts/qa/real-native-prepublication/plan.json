@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_ATTEMPT",
+  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_FFMPEG_CORRECTED_ATTEMPT",
   "source": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d",
   "repository": "davidpovarsky/Razzia",
   "publicSourceBranch": "recovery/tadazz-native-frame-composition-20261211-45bfb9f5",
@@ -207,14 +207,15 @@
   "originalWrapperSha256": "a3ca293290bb267af8a68eb75e72ddbc5c20cf810a6aeacb5daf5449f06db310",
   "peerNarrowDriverReviewSha256": "9553ef4a24ea979209aa03f60e2988793e1cbe4cad4f85663ff13807f03e9c50",
   "independentControllerReview": {
-    "status": "ACCEPTED_FULL_DA4A_AND_DELTA8371_ROOT_ADMITTED",
+    "status": "ACCEPTED_ROOT_INDEPENDENT_FFMPEG_DELTA_REVIEW_AND_ONE_HOSTED_ATTEMPT",
     "priorNativeLifecycleSha256": "cab3170ea867fe2c8b1dfe6b2428ba95c2daf419a4e22801b6d01d0a7cf606ea",
     "currentAdditiveOracleSourceReviewSha256": "d7d3adb7582ca1493597905a642f694646aabc8206e8f5256758c5bfd9e66667",
     "manualRerunAuthorized": false,
     "productionActivationAuthorized": false,
     "currentFullControllerReviewSha256": "da4a2ea3652ed76847c5b1c14cf22b3302ed85ab30407c93f0c832259bade2c0",
     "currentControllerDeltaReviewSha256": "8371790056a1849e077cbf1cd714d394165c6496f5fbf8a010b3c52282f11e3a",
-    "rootSourceReviewAndHostedGrantSha256": "7608ff7779a715f959976bd9055fa6e7651bf3313b6eb0d36e6aebbf21ecd08e"
+    "rootSourceReviewAndHostedGrantSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51",
+    "currentDecoderProvisioningReviewSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51"
   },
   "packageInputsSha256": "697e6a2c70e2f3d37c298e6d4623a95b90c9e10c216d6c01a2c2d399cc881b29",
   "baselineOutputHashesSha256": "504a8c498e2481eb4e7acb0570ba00c901cd42f1c4544a18253f04e1066968df",
@@ -249,8 +250,8 @@
     "outputsMustKeepJsAndAssetsHashesAndChangeCss": true
   },
   "currentDecoder": {
-    "scope": "Actual Ubuntu24.04 x86_64 receiver decoder/shared-library bytes pinned before execution and verified after every phase",
-    "installation": false,
+    "scope": "Standard hosted Ubuntu provisioning before receiver source/tools/dependencies, then actual decoder/shared-library bytes pinned before execution and verified after every phase",
+    "installation": true,
     "mustAlreadyExist": [
       "/usr/bin/ffmpeg",
       "/usr/bin/ffprobe",
@@ -259,7 +260,49 @@
     "historical5_1_9BinaryEquivalence": false,
     "unchangedBuilderHardcodedToolchainString": "esbuild@0.28.2;react@19.3.0;ffmpeg@5.1.9",
     "hardcodedStringIsNotAnAttestation": true,
-    "separateActualAttestation": "ACTUAL_DECODER_INPUTS.json"
+    "separateActualAttestation": "ACTUAL_DECODER_INPUTS.json",
+    "provisioning": {
+      "recipeSource": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d:.github/workflows/ci.yml:735-743",
+      "recipeFileSha256": "a2ae92e37e32c0f6fc3452dba9933f8da43b36965a402d70f1800e655e2c9074",
+      "commands": [
+        [
+          "sudo",
+          "-n",
+          "apt-get",
+          "update"
+        ],
+        [
+          "sudo",
+          "-n",
+          "apt-get",
+          "install",
+          "--no-install-recommends",
+          "-y",
+          "ffmpeg"
+        ]
+      ],
+      "commandSeconds": 180,
+      "commandKillGraceSeconds": 10,
+      "insideUnchangedPreparation900Seconds": true,
+      "installationScope": "Ephemeral Github-hosted Ubuntu24.04 job only",
+      "gcpOrProductionInstallation": false,
+      "sourceOrAuthenticationConfigurationChanged": false,
+      "packageProvenance": "Actual installed dpkg version, signed APT policy and selected version metadata recorded; no invented package checksum or historical equality",
+      "binaryProvenance": "Existing actual decoder executable/version/dynamic-library and FreeType snapshot retained, now binding the provisioning receipt",
+      "firstFailure": {
+        "run": 48803064044,
+        "controller": "8922f8331266c71e9d159d8e7575e7dd901daecd",
+        "receiptSha256": "7bec3649f8e9d18ed057bd46b331cb3c6af8c3038330b7661b99b8dd685852f9",
+        "actualNewPackageBuilds": 0,
+        "actualNativeCases": 0,
+        "preserved": true
+      },
+      "primarySources": [
+        "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners",
+        "https://packages.ubuntu.com/noble/ffmpeg",
+        "https://manpages.ubuntu.com/manpages/noble/man8/apt-get.8.html"
+      ]
+    }
   },
   "phoneLeaderboardOracle": {
     "peerSourceReviewSha256": "d7d3adb7582ca1493597905a642f694646aabc8206e8f5256758c5bfd9e66667",

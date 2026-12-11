@@ -1,6 +1,6 @@
 import argparse,base64,datetime,hashlib,json,os,pathlib,platform,re,shutil,subprocess,sys,tarfile,time,urllib.request
 from common import HERE,SOURCE,sha,save,read,controls,verify_source,inventory
-from receiver_support import decoder_snapshot
+from receiver_support import decoder_snapshot,provision_decoder
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def download(url,target,digest,algorithm="sha256",ceiling=100*1024**2):
     h=hashlib.new(algorithm);total=0
@@ -29,6 +29,8 @@ def main():
     phase="start";started=time.monotonic()
     save(evidence/"PREPARATION_START.json",{"source":SOURCE,"at":now(),"runId":a.run_id,"attempt":a.attempt,"controllerCommit":os.environ.get("GITHUB_SHA"),"platform":platform.platform(),"uid":os.getuid(),"caseCount":0,"phase":"PREPARATION_ONLY","controlsSha256":controls()})
     try:
+        phase="standard hosted decoder provisioning"
+        provision_decoder(evidence)
         phase="bulk public source checkout"
         assert subprocess.check_output(["git","--version"],text=True,timeout=5).strip()==plan["gitVersion"]
         assert sha(HERE/"source-files.json")==plan["sourceFilesSha256"]

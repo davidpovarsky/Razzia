@@ -1,7 +1,7 @@
 # Held genuine package compilation and native acceptance on9ac
 
 Source: 9ac01cf4a1c6f04b8eac908407b20c295a839c6d.
-Status: source/setup prepared; no current compilation, browser, push or run.
+Status: corrective source proposal held. Original attempt48803064044 failed in preparation because /usr/bin/ffmpeg was absent; no package compilation or browser case ran. A new push or attempt is not authorized by this proposal.
 
 ## Actual reason
 
@@ -22,9 +22,13 @@ bundles are historical controls only and never current render inputs.
    public source copy at /mnt/development/projects/tadazz-external-parity-native-RUN-1
    satisfies the unchanged worker source-root restriction. No shared GCP
    dependencies, private403 draft, credential or production data is copied.
-3. The receiver observes its existing /usr/bin/ffmpeg, ffprobe, Python,
-   FreeType and actual dynamic-library hashes after preparation, then pins
-   those exact bytes before/after every phase. No decoder is installed.
+3. Before source/tool/dependency preparation, the existing hosted Ubuntu CI
+   apt-get update and no-install-recommends ffmpeg recipe provisions the decoder.
+   Both bounded commands stay inside the original900s preparation deadline;
+   package policy/version/metadata and command logs are retained. The receiver
+   then observes /usr/bin/ffmpeg, ffprobe, Python, FreeType and actual dynamic-
+   library hashes and pins those exact bytes and the provisioning receipt before/
+   after every phase. No GCP, production or provider configuration is changed.
    The unchanged builder's fixed ffmpeg5.1.9 label is NOT an attestation.
    Missing tools fail preparation with zero package/browser cases.
 4. Official package-authoring.ts packs NQ1.2.0 and Time1.0.0, each25s.
