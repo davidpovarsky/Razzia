@@ -76,7 +76,7 @@ function NativeDefinitionPreview({
   const [ready, setReady] = useState(false)
   const committed = useCallback(() => setReady(true), [])
   const unavailable = useCallback(() => setFailed(true), [])
-  const running = playing && !thumbnail && !failed
+  const running = playing && !thumbnail && ready && !failed
   const elapsed = usePreviewElapsed(running)
   const locale = previewLocale(i18n.language)
   const role = definition.capabilities.roles.includes("spectator")
