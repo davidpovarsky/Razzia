@@ -21,6 +21,7 @@ import "./studio-next.css"
 import { StudioNextUiProvider, StudioNextReviewNotice } from "./studio-next-ui"
 import { StudioNextCatalogue } from "./studio-next-catalogue"
 import { StudioHelpProvider } from "./studio-help"
+import { StudioSupportNavigation } from "./studio-support-navigation"
 import { StudioPersistentWorkspace } from "./studio-persistent-workspace"
 
 const StudioContent = () => {
@@ -160,6 +161,7 @@ export const StudioShell = () => {
                   <StudioContent />
                 </div>
                 <StudioNextCatalogue />
+                <StudioSupportNavigation />
               </div>
             </StudioHelpProvider>
           </StudioNextUiProvider>

@@ -120,28 +120,28 @@ describe("Support phone E.164 normalization", () => {
   })
 
   it("supports region-aware Israeli (he) and UK (en) local formats", () => {
-    expect(
-      normalizeSupportPhone("050-123-4567", { defaultRegion: "he" }),
-    ).toBe("+972501234567")
-    expect(
-      normalizeSupportPhone("02-623-4567", { defaultRegion: "he" }),
-    ).toBe("+97226234567")
-    expect(
-      normalizeSupportPhone("972501234567", { defaultRegion: "he" }),
-    ).toBe("+972501234567")
+    expect(normalizeSupportPhone("050-123-4567", { defaultRegion: "he" })).toBe(
+      "+972501234567",
+    )
+    expect(normalizeSupportPhone("02-623-4567", { defaultRegion: "he" })).toBe(
+      "+97226234567",
+    )
+    expect(normalizeSupportPhone("972501234567", { defaultRegion: "he" })).toBe(
+      "+972501234567",
+    )
     expect(
       normalizeSupportPhone("07700 900123", { defaultRegion: "he" }),
     ).toBeNull()
 
-    expect(
-      normalizeSupportPhone("07700 900123", { defaultRegion: "en" }),
-    ).toBe("+447700900123")
+    expect(normalizeSupportPhone("07700 900123", { defaultRegion: "en" })).toBe(
+      "+447700900123",
+    )
     expect(
       normalizeSupportPhone("020 7946 0123", { defaultRegion: "en" }),
     ).toBe("+442079460123")
-    expect(
-      normalizeSupportPhone("447700900123", { defaultRegion: "en" }),
-    ).toBe("+447700900123")
+    expect(normalizeSupportPhone("447700900123", { defaultRegion: "en" })).toBe(
+      "+447700900123",
+    )
     expect(
       normalizeSupportPhone("050-123-4567", { defaultRegion: "en" }),
     ).toBeNull()
@@ -361,7 +361,11 @@ describe("Support native HTTP authorization and existing commercial billing", ()
     for (const hidden of ["anonymous", "withheld", ""]) {
       const res = await app.request(
         phoneLookupRoute,
-        signedPhoneLookup({ phone: hidden, channel: "voice", lineLanguage: "he" }),
+        signedPhoneLookup({
+          phone: hidden,
+          channel: "voice",
+          lineLanguage: "he",
+        }),
       )
       expect(res.status).toBe(200)
       expect(await res.json()).toEqual({
@@ -515,5 +519,73 @@ describe("Support native HTTP authorization and existing commercial billing", ()
       eligible: false,
       reason: "unrecognized",
     })
+  }, 30000)
+})
+
+describe("Support navigation contract", () => {
+  it("lists and resolves admitted targets in the authenticated saved game context", async () => {
+    const own = await fixture(20)
+    vi.stubEnv("TADAZZ_SUPPORT_ENABLED", "true")
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS", "editor.timer")
+    const route = "/support/navigation/v1"
+    expect((await http(route + "/targets", own.token)).status).toBe(404)
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "true")
+    const list = await http(
+      route + "/targets?locale=he&gameId=" + own.quiz,
+      own.token,
+    )
+    expect(list.status).toBe(200)
+    expect(await list.json()).toMatchObject({
+      version: 1,
+      targets: expect.arrayContaining([
+        expect.objectContaining({
+          id: "editor.timer",
+          title: "תזמון",
+          mode: "bridge",
+        }),
+      ]),
+    })
+    const resolved = await http(route + "/resolve", own.token, {
+      targetId: "editor.timer",
+      gameId: own.quiz,
+      locale: "he",
+    })
+    expect(resolved.status).toBe(200)
+    expect(await resolved.json()).toMatchObject({
+      targetId: "editor.timer",
+      href: "/manager/quizz/" + own.quiz + "#tdz=editor.timer",
+    })
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS", "")
+    expect(
+      (
+        await http(route + "/resolve", own.token, {
+          targetId: "editor.timer",
+          gameId: own.quiz,
+        })
+      ).status,
+    ).toBe(404)
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
+  }, 30000)
+  it("preserves game ownership and manager-only access", async () => {
+    const own = await fixture(20),
+      other = await fixture(20)
+    vi.stubEnv("TADAZZ_SUPPORT_ENABLED", "true")
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "true")
+    const route = "/support/navigation/v1"
+    expect(
+      (await http(route + "/targets?gameId=" + other.quiz, own.token)).status,
+    ).toBe(404)
+    expect(
+      (
+        await http(route + "/resolve", own.token, {
+          targetId: "editor.game",
+          gameId: other.quiz,
+        })
+      ).status,
+    ).toBe(404)
+    const player = await mintToken(crypto.randomUUID(), SESSION_ROLES.PLAYER)
+    expect((await http(route + "/targets", player.token)).status).not.toBe(200)
+    vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
   }, 30000)
 })

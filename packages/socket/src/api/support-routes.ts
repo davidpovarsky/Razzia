@@ -15,7 +15,12 @@ import { findAccountIdBySupportPhone } from "../services/account-directory"
 import { normalizeSupportPhone } from "../services/support-phone"
 import { getQuizzMeta } from "../services/config"
 import { getBilling } from "../services/billing"
-import { isEventLicence } from "@razzia/extensions/core"
+import {
+  isEventLicence,
+  listSupportNavigation,
+  resolveSupportNavigation,
+  type SupportNavigationContext,
+} from "@razzia/extensions/core"
 import {
   getActivityStore,
   activityEnvironment,
@@ -359,7 +364,11 @@ export async function supportAuthority(accountId: string, gameId: string) {
             })
           }
 
-          if (corr && !correlationIdSet.has(corr) && correlationIdSet.size < 10) {
+          if (
+            corr &&
+            !correlationIdSet.has(corr) &&
+            correlationIdSet.size < 10
+          ) {
             correlationIdSet.add(corr)
           }
         }
@@ -583,6 +592,38 @@ export const supportAuthorityRoutes = new Hono()
     }
   })
 
+const navigationQuery = z.strictObject({
+  gameId: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{1,128}$/u)
+    .optional(),
+  locale: z.enum(["he", "en"]).optional(),
+})
+const navigationRequest = navigationQuery.extend({
+  targetId: z.string().regex(/^[a-z][a-z0-9.-]{1,100}$/u),
+})
+
+// requireManager already establishes the authenticated tenant's AsyncLocalStorage.
+// Game identity is selected by the host UI and must be checked against that scope.
+function supportNavigationContext(
+  accountId: string,
+  gameId?: string,
+): SupportNavigationContext | null {
+  if (gameId && !getQuizzMeta().some((game) => game.id === gameId)) return null
+  return {
+    enabled: true,
+    authenticated: true,
+    owner: Boolean(operatorRole(accountId)),
+    gameId,
+    bridgeTargets: new Set(
+      (process.env.TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS ?? "")
+        .split(",")
+        .map((id) => id.trim())
+        .filter(Boolean),
+    ),
+  }
+}
+
 export const supportRoutes = new Hono<ApiEnv>()
   .use("*", bodyLimit({ maxSize: 16384 }))
   .use("*", async (c, next) => {
@@ -601,6 +642,52 @@ export const supportRoutes = new Hono<ApiEnv>()
     }
 
     await next()
+  })
+  .get("/navigation/v1/targets", (c) => {
+    if (process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED !== "true") {
+      return c.json({ error: "not-found" }, 404)
+    }
+    const accountId = c.get("claims").sub
+    if (!limitAction(`support-navigation:${accountId}`, 120, 60_000)) {
+      return c.json({ error: "rate-limited" }, 429)
+    }
+    const parsed = navigationQuery.safeParse(c.req.query())
+    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+    try {
+      const context = supportNavigationContext(accountId, parsed.data.gameId)
+      if (!context) return c.json({ error: "not-found" }, 404)
+      return c.json({
+        version: 1,
+        targets: listSupportNavigation(context, parsed.data.locale),
+      })
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
+  })
+  .post("/navigation/v1/resolve", async (c) => {
+    if (process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED !== "true") {
+      return c.json({ error: "not-found" }, 404)
+    }
+    const accountId = c.get("claims").sub
+    if (!limitAction(`support-navigation:${accountId}`, 120, 60_000)) {
+      return c.json({ error: "rate-limited" }, 429)
+    }
+    const parsed = navigationRequest.safeParse(
+      await c.req.json().catch(() => null),
+    )
+    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+    try {
+      const context = supportNavigationContext(accountId, parsed.data.gameId)
+      if (!context) return c.json({ error: "not-found" }, 404)
+      const result = resolveSupportNavigation(
+        parsed.data.targetId,
+        context,
+        parsed.data.locale,
+      )
+      return result ? c.json(result) : c.json({ error: "not-found" }, 404)
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
   })
   .get("/options", (c) => {
     try {

@@ -9,6 +9,7 @@ import {
   openQuizzTab,
   readQuizz,
   saveQuizz,
+  seedQuizz,
   switchSetting,
 } from "@razzia/e2e/utils/editor"
 import { expect, test } from "@razzia/e2e/utils/fixtures"
@@ -181,4 +182,38 @@ test("Studio preserves native question settings, category inheritance and saving
       },
     ],
   })
+})
+
+// Runs only in the isolated Studio browser fixture. The support link is a
+// native view change, never a write request.
+test("Support deep links select native controls without discarding unsaved input", async ({
+  page,
+}) => {
+  const subject = uniqueSubject("Support navigation")
+  seedQuizz(subject)
+  const gameId = subject.toLowerCase().replace(/\W+/gu, "-")
+  await page.goto("/manager/quizz/" + gameId)
+  await expectAdvancedEditor(page)
+  const title = page.getByPlaceholder(t("quizz:titleQuizzPlaceholder"))
+  await title.fill("Unsaved support navigation check")
+  const status = page.getByTestId("studio-support-navigation-status")
+  const open = async (id: string) => {
+    await page.evaluate((target) => {
+      window.location.hash = "tdz=" + target
+    }, id)
+    await expect(status).toHaveAttribute("data-state", "opened")
+  }
+  await open("editor.settings-tab")
+  await expect(page.locator('[data-studio-help="settings-page"]')).toBeVisible()
+  await open("editor.design")
+  await expect(page.locator('[data-studio-help="design-page"]')).toBeVisible()
+  await open("editor.participants")
+  await expect(
+    page.locator('[data-studio-help="participants-page"]'),
+  ).toBeVisible()
+  await open("editor.timeline")
+  await expect(page.getByTestId("editor-timeline")).toBeVisible()
+  await expect(title).toHaveValue("Unsaved support navigation check")
+  await open("editor.question-library")
+  await expect(page.getByTestId("studio-question-library")).toBeVisible()
 })
