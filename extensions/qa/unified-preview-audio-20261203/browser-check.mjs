@@ -50,7 +50,7 @@ wav.writeUInt16LE(2, 32)
 wav.writeUInt16LE(16, 34)
 wav.write("data", 36)
 wav.writeUInt32LE(samples * 2, 40)
-for (let n = 0; n < samples; n++) {
+for (let n = 0; n < samples; n += 1) {
   wav.writeInt16LE(
     Math.round(Math.sin((n * 2 * Math.PI * 440) / sampleRate) * 1200),
     44 + n * 2,
@@ -80,7 +80,9 @@ const server = createServer((req, res) => {
     '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const address = server.address()
 const url = `http://127.0.0.1:${address.port}/`
 const results = []
@@ -90,7 +92,8 @@ try {
     ["chromium", chromium],
     ["webkit", webkit],
   ]) {
-    let browser, page
+    let browser = undefined,
+      page = undefined
     const errors = []
     const checks = []
     const record = (check) => checks.push(check)
@@ -111,19 +114,26 @@ try {
       page.setDefaultTimeout(5000)
       page.on("pageerror", (error) => errors.push(String(error)))
       await page.goto(url)
-      const played = async () => page.evaluate(() => [...window.audioPlays])
-      const active = async (ending) =>
-        page.evaluate(
-          (suffix) =>
-            window.observedAudio.some(
-              (a) =>
-                a.src.endsWith(suffix) &&
-                !a.paused &&
-                a.currentTime > 0.05 &&
-                a.volume > 0,
+      const played = () =>
+        new Promise((resolve) => {
+          resolve(page.evaluate(() => [...window.audioPlays]))
+        })
+      const active = (ending) =>
+        new Promise((resolve) => {
+          resolve(
+            page.evaluate(
+              (suffix) =>
+                window.observedAudio.some(
+                  (a) =>
+                    a.src.endsWith(suffix) &&
+                    !a.paused &&
+                    a.currentTime > 0.05 &&
+                    a.volume > 0,
+                ),
+              ending,
             ),
-          ending,
-        )
+          )
+        })
       await page.click("#shared-reveal")
       await page.waitForFunction(() =>
         window.observedAudio.some(
@@ -260,7 +270,9 @@ try {
     }
   }
 } finally {
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const receipt = {

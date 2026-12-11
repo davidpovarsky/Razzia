@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { readFile, mkdir, writeFile, stat } from "node:fs/promises"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import path from "node:path"
@@ -123,8 +123,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-let browser, failure
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
+let browser = undefined,
+  failure = undefined
 
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
@@ -152,12 +155,15 @@ try {
         at: new Date().toISOString(),
       }),
     )
-    let timeout
+    let timeout = undefined
 
     try {
       return await Promise.race([
         page.evaluate(
-          async ({ method, args }) => window.revealQA[method](...args),
+          ({ method: fixtureMethod, args: fixtureArgs }) =>
+            new Promise((resolve) => {
+              resolve(window.revealQA[fixtureMethod](...fixtureArgs))
+            }),
           { method, args },
         ),
         new Promise((_, reject) => {
@@ -420,7 +426,9 @@ try {
   failure = String(e.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
 }
 
 const receipt = {

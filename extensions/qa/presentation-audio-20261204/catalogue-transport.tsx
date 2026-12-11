@@ -9,7 +9,13 @@ function Fixture() {
     [epoch, setEpoch] = useState(1)
   const audio = useMemo(() => {
     const value = createPlatformAudioExtras()
-    value.soundtrack!.voting = {
+    const { soundtrack } = value
+
+    if (!soundtrack) {
+      throw new Error("Missing soundtrack defaults for catalogue transport fixture")
+    }
+
+    soundtrack.voting = {
       mode: "media",
       url: "/tadazz-show/music/cutie-patootie.mp3",
       volume: 0.4,
@@ -46,7 +52,7 @@ function Fixture() {
     audio,
     sceneAudio: scene,
   })
-  ;(window as any).catalogueTransport = { ready: true }
+  Object.assign(window, { catalogueTransport: { ready: true } })
   const start = (next: string) =>
     flushSync(() => {
       setMode(next)
@@ -76,5 +82,11 @@ function Fixture() {
     </>
   )
 }
-const root = createRoot(document.getElementById("root")!)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing catalogue transport fixture root")
+}
+
+const root = createRoot(rootElement)
 root.render(<Fixture />)

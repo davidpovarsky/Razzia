@@ -113,125 +113,122 @@ const hebrew = [
   "שינויים בתכנית ברגע האחרון",
   "סוף סוף יוצאים מהדלת ביחד בשמחה",
 ]
-function check(condition, message, data) {
-  if (!condition) {
-    throw Object.assign(new Error(message), { detail: data })
-  }
-}
 async function settle() {
   await page.evaluate(async () => {
     await document.fonts.ready
-    await new Promise((r) =>
-      requestAnimationFrame(() => requestAnimationFrame(r)),
-    )
+    await new Promise((r) => {
+      requestAnimationFrame(() => requestAnimationFrame(r))
+    })
   })
 }
-async function measure() {
-  return page.evaluate(() => {
-    const stage = document.querySelector(".tzv4-stage")
-    const rect = (n) => {
-      const r = n.getBoundingClientRect()
+function measure() {
+  return new Promise((resolve) => {
+    resolve(page.evaluate(() => {
+      const stage = document.querySelector(".tzv4-stage")
+      const rect = (n) => {
+        const r = n.getBoundingClientRect()
 
-      return {
-        left: r.left,
-        right: r.right,
-        top: r.top,
-        bottom: r.bottom,
-        width: r.width,
-        height: r.height,
+        return {
+          left: r.left,
+          right: r.right,
+          top: r.top,
+          bottom: r.bottom,
+          width: r.width,
+          height: r.height,
+        }
       }
-    }
-    const tolerance = Math.max(
-      0.1,
-      ((stage?.getBoundingClientRect().width || 1920) / 1920) * 0.5,
-    )
-    const inside = (a, b) =>
-      a.left >= b.left - tolerance &&
-      a.right <= b.right + tolerance &&
-      a.top >= b.top - tolerance &&
-      a.bottom <= b.bottom + tolerance
-    const overlap = (a, b) =>
-      a &&
-      b &&
-      Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1.5 &&
-      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1.5
-    const cards = [
-      ...document.querySelectorAll('[data-testid^="tadazz-card-"]'),
-    ]
-    const rows = cards.map((card) => {
-      const label = card.querySelector(".answer-title,.photo-option-label")
-      const child = label?.querySelector(".stage-fit-text") || label
-      const badge = card.querySelector(".answer-index,.photo-choice-label")
-      const fit = label?.matches("[data-fit-overflow]")
-        ? label
-        : label?.querySelector("[data-fit-overflow]")
-      const range = document.createRange()
-
-      if (child) {
-        range.selectNodeContents(child)
-      }
-
-      const text = child ? rect(range) : null
-      const b = rect(card),
-        n = badge ? rect(badge) : null,
-        l = label ? rect(label) : null
-      const resultBadge = card.querySelector(
-        '.answer-result-badge[aria-hidden="false"]',
+      const tolerance = Math.max(
+        0.1,
+        ((stage?.getBoundingClientRect().width || 1920) / 1920) * 0.5,
       )
-      const badgeRect = resultBadge ? rect(resultBadge) : null
-      const protectedContent = card.querySelectorAll(
-        ".answer-image, .result-track, .result-percentage, .photo-choice-result",
-      )
-      const resultInk = [
-        ...card.querySelectorAll(
-          ".result-percentage,.answer-result-badge,.photo-choice-result",
-        ),
+      const inside = (a, b) =>
+        a.left >= b.left - tolerance &&
+        a.right <= b.right + tolerance &&
+        a.top >= b.top - tolerance &&
+        a.bottom <= b.bottom + tolerance
+      const overlap = (a, b) =>
+        a &&
+        b &&
+        Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1.5 &&
+        Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1.5
+      const cards = [
+        ...document.querySelectorAll('[data-testid^="tadazz-card-"]'),
       ]
-        .filter((node) => {
-          const css = getComputedStyle(node)
+      const rows = cards.map((card) => {
+        const label = card.querySelector(".answer-title,.photo-option-label")
+        const child = label?.querySelector(".stage-fit-text") || label
+        const badge = card.querySelector(".answer-index,.photo-choice-label")
+        const fit = label?.matches("[data-fit-overflow]")
+          ? label
+          : label?.querySelector("[data-fit-overflow]")
+        const range = document.createRange()
 
-          return (
-            node.textContent.trim() &&
-            css.visibility !== "hidden" &&
-            Number(css.opacity) > 0
-          )
-        })
-        .map((node) => {
-          const range = document.createRange()
-          range.selectNodeContents(node)
+        if (child) {
+          range.selectNodeContents(child)
+        }
 
-          return rect(range)
-        })
+        const text = child ? rect(range) : null
+        const b = rect(card),
+          n = badge ? rect(badge) : null,
+          l = label ? rect(label) : null
+        const resultBadge = card.querySelector(
+          '.answer-result-badge[aria-hidden="false"]',
+        )
+        const badgeRect = resultBadge ? rect(resultBadge) : null
+        const protectedContent = card.querySelectorAll(
+          ".answer-image, .result-track, .result-percentage, .photo-choice-result",
+        )
+        const resultInk = [
+          ...card.querySelectorAll(
+            ".result-percentage,.answer-result-badge,.photo-choice-result",
+          ),
+        ]
+          .filter((node) => {
+            const css = getComputedStyle(node)
+
+            return (
+              node.textContent.trim() &&
+              css.visibility !== "hidden" &&
+              Number(css.opacity) > 0
+            )
+          })
+          .map((node) => {
+            const inkRange = document.createRange()
+            inkRange.selectNodeContents(node)
+
+            return rect(inkRange)
+          })
+
+        return {
+          text: child?.textContent,
+          font: child ? parseFloat(getComputedStyle(child).fontSize) : 0,
+          ceilingFont: fit ? parseFloat(getComputedStyle(fit).fontSize) : 0,
+          numberFont: badge ? parseFloat(getComputedStyle(badge).fontSize) : 0,
+          card: b,
+          label: l,
+          ink: text,
+          number: n,
+          fitOverflow: fit?.dataset.fitOverflow,
+          inside: text && inside(text, b),
+          textInsideLabel: text && l && inside(text, l),
+          labelInside: l && inside(l, b),
+          numberOverlap: overlap(text, n),
+          resultOverlap: resultInk.some((r) => overlap(text, r)),
+          badgeOverlap: [text, n, ...Array.from(protectedContent, rect)].some(
+            (content) => overlap(content, badgeRect),
+          ),
+          numberText: badge?.textContent,
+        }
+      })
 
       return {
-        text: child?.textContent,
-        font: child ? parseFloat(getComputedStyle(child).fontSize) : 0,
-        ceilingFont: fit ? parseFloat(getComputedStyle(fit).fontSize) : 0,
-        numberFont: badge ? parseFloat(getComputedStyle(badge).fontSize) : 0,
-        card: b,
-        label: l,
-        ink: text,
-        number: n,
-        fitOverflow: fit?.dataset.fitOverflow,
-        inside: text && inside(text, b),
-        textInsideLabel: text && l && inside(text, l),
-        labelInside: l && inside(l, b),
-        numberOverlap: overlap(text, n),
-        resultOverlap: resultInk.some((r) => overlap(text, r)),
-        badgeOverlap: [text, n, ...Array.from(protectedContent, rect)].some(
-          (content) => overlap(content, badgeRect),
+        stage: stage ? rect(stage) : null,
+        rows,
+        overlap: rows.some((a, i) =>
+          rows.slice(i + 1).some((b) => overlap(a.card, b.card)),
         ),
-        numberText: badge?.textContent,
       }
-    })
-
-    return {
-      stage: stage ? rect(stage) : null,
-      rows,
-      overlap: rows.some((a, i) =>
-        rows.slice(i + 1).some((b) => overlap(a.card, b.card)),
-      ),
-    }
+    }))
   })
 }
 

@@ -1,4 +1,3 @@
-import assert from "node:assert/strict"
 import { chromium, webkit } from "@playwright/test"
 import { readFile, writeFile, mkdir } from "node:fs/promises"
 import { createHash } from "node:crypto"
@@ -66,28 +65,32 @@ const capture = async (page, name) => {
 
   return value
 }
-const read = async (page) =>
-  page.evaluate(() => {
-    const state = window.fullPreviewQA.inspect()
-    const grid = document
-      .getElementById("stage")
-      .shadowRoot.querySelector(".fm-answers")
+const read = (page) =>
+  new Promise((resolve) => {
+    resolve(
+      page.evaluate(() => {
+        const state = window.fullPreviewQA.inspect()
+        const grid = document
+          .getElementById("stage")
+          .shadowRoot.querySelector(".fm-answers")
 
-    return {
-      ...state,
-      grid: grid
-        ? {
-            gap: getComputedStyle(grid).rowGap,
-            images: grid.dataset.images,
-            count: grid.dataset.count,
-            scoped: Boolean(
-              grid.matches(
-                '.fm-world.fm-with-picture .fm-answers[data-images="true"]:not([data-count="5"])',
-              ),
-            ),
-          }
-        : null,
-    }
+        return {
+          ...state,
+          grid: grid
+            ? {
+                gap: getComputedStyle(grid).rowGap,
+                images: grid.dataset.images,
+                count: grid.dataset.count,
+                scoped: Boolean(
+                  grid.matches(
+                    '.fm-world.fm-with-picture .fm-answers[data-images="true"]:not([data-count="5"])',
+                  ),
+                ),
+              }
+            : null,
+        }
+      }),
+    )
   })
 
 try {
@@ -130,7 +133,7 @@ try {
         window.fullPreviewQA.session.chapters
           .map((chapter, index) => {
             const card = window.fullPreviewQA.draft.show.cards.find(
-              (card) => card.key === chapter.authoredKey,
+              (candidateCard) => candidateCard.key === chapter.authoredKey,
             )
             const affected =
               ["quiz", "survey"].includes(card.kind) &&
@@ -175,9 +178,9 @@ try {
         )
         await page.evaluate(
           () =>
-            new Promise((resolve) =>
-              requestAnimationFrame(() => requestAnimationFrame(resolve)),
-            ),
+            new Promise((resolve) => {
+              requestAnimationFrame(() => requestAnimationFrame(resolve))
+            }),
         )
         const before = await read(page)
         const knownFailure = [33, 210].includes(item.index)
@@ -197,9 +200,9 @@ try {
         }, rule)
         await page.evaluate(
           () =>
-            new Promise((resolve) =>
-              requestAnimationFrame(() => requestAnimationFrame(resolve)),
-            ),
+            new Promise((resolve) => {
+              requestAnimationFrame(() => requestAnimationFrame(resolve))
+            }),
         )
         const after = await read(page)
         const errors = []
@@ -215,8 +218,8 @@ try {
         }
 
         if (
-          JSON.stringify(before.numbers.map((item) => item.text)) !==
-          JSON.stringify(after.numbers.map((item) => item.text))
+          JSON.stringify(before.numbers.map((answerNumber) => answerNumber.text)) !==
+          JSON.stringify(after.numbers.map((answerNumber) => answerNumber.text))
         ) {
           errors.push("Answer numbering changed")
         }

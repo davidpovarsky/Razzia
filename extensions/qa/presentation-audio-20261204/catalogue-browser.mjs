@@ -46,7 +46,9 @@ const result = {
     .digest("hex"),
   startedAt: new Date().toISOString(),
 }
-let server, browser, page
+let server = undefined,
+  browser = undefined,
+  page = undefined
 const verify = (name, ok, evidence) => {
   checks.push({ name, ok, evidence })
 
@@ -73,10 +75,12 @@ try {
             const file = roots
               .map((base) => path.resolve(base, `.${pathname}`))
               .find(
-                (file) =>
-                  roots.some((base) => file.startsWith(base + path.sep)) &&
-                  fs.existsSync(file) &&
-                  fs.statSync(file).isFile(),
+                (candidateFile) =>
+                  roots.some((base) =>
+                    candidateFile.startsWith(base + path.sep),
+                  ) &&
+                  fs.existsSync(candidateFile) &&
+                  fs.statSync(candidateFile).isFile(),
               )
 
             if (!file) {
@@ -206,7 +210,7 @@ try {
     }
     window.Audio.prototype = Original.prototype
     const { play } = HTMLMediaElement.prototype
-    HTMLMediaElement.prototype.play = function () {
+    HTMLMediaElement.prototype.play = function observedMediaPlay() {
       if (this instanceof HTMLAudioElement) {
         const attempt = {
           at: performance.now(),

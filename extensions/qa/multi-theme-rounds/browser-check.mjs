@@ -1,8 +1,7 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { readFile, mkdir, writeFile, stat } from "node:fs/promises"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
-import { execFileSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { build } from "esbuild"
@@ -104,14 +103,16 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const url = `http://127.0.0.1:${server.address().port}`
-let browser
+let browser = undefined
 const errors = [],
   checks = [],
   screenshots = []
 const record = (text) => checks.push(text)
-let failure
+let failure = undefined
 
 try {
   browser = await chromium.launch({
@@ -145,12 +146,12 @@ try {
 
     for (const [key, phase, theme] of cases) {
       const result = await page.evaluate(
-        ({ key, phase, role }) =>
+        ({ key: authoredKey, phase: chapterPhase, role: previewRole }) =>
           window.mixedQA.seek(
-            key,
-            phase,
-            role,
-            role === "player" ? "he" : "en",
+            authoredKey,
+            chapterPhase,
+            previewRole,
+            previewRole === "player" ? "he" : "en",
           ),
         { key, phase, role },
       )
@@ -188,7 +189,9 @@ try {
   failure = String(e?.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const receipt = {

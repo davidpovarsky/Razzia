@@ -104,16 +104,16 @@ try {
           null,
           { timeout: 120_000 },
         )
-        for (const item of cases.filter((item) => item.game === game)) {
+        for (const item of cases.filter((candidateCase) => candidateCase.game === game)) {
           await page.evaluate(
             (index) => window.fullPreviewQA.seek(index),
             item.index,
           )
           await page.evaluate(
             () =>
-              new Promise((resolve) =>
-                requestAnimationFrame(() => requestAnimationFrame(resolve)),
-              ),
+              new Promise((resolve) => {
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+              }),
           )
           await page.waitForFunction(
             (index) => {
@@ -136,7 +136,7 @@ try {
           if (state.fitOverflow.length) {
             errors.push(
               `fit overflow: ${state.fitOverflow
-                .map((item) => item.text)
+                .map((overflowEntry) => overflowEntry.text)
                 .join(" | ")}`,
             )
           }

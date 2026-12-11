@@ -86,8 +86,15 @@ const browser = await (engine === "webkit" ? webkit : chromium).launch(
 )
 report.browser = browser.version()
 await mkdir(path.join(here, "screenshots", label), { recursive: true })
-const save = async () =>
-  writeFile(path.join(here, `${label}.json`), JSON.stringify(report, null, 2))
+const save = () =>
+  new Promise((resolve) => {
+    resolve(
+      writeFile(
+        path.join(here, `${label}.json`),
+        JSON.stringify(report, null, 2),
+      ),
+    )
+  })
 const screenshot = async (page, name, evidence) => {
   const file = path.join(here, "screenshots", label, `${name}.jpg`)
   await page.screenshot({ path: file, type: "jpeg", quality: 82 })
@@ -137,19 +144,22 @@ async function open(server, game, viewport) {
   return page
 }
 async function seek(page, index) {
-  await page.evaluate((index) => window.fullPreviewQA.seek(index), index)
+  await page.evaluate(
+    (targetIndex) => window.fullPreviewQA.seek(targetIndex),
+    index,
+  )
   await page.evaluate(
     () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
+      new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      }),
   )
   await page.waitForFunction(
-    (index) => {
+    (targetIndex) => {
       const view = window.fullPreviewQA.inspect()
 
       return (
-        view.index === index &&
+        view.index === targetIndex &&
         view.native?.ready === "true" &&
         view.images.every((image) => image.complete && image.width > 0)
       )
@@ -159,44 +169,48 @@ async function seek(page, index) {
   )
   await page.evaluate(
     () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
+      new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      }),
   )
 }
-async function state(page) {
-  return page.evaluate(() => {
-    const state = window.fullPreviewQA.inspect(),
-      shadow = document.querySelector("#stage").shadowRoot
-    const box = (element) => {
-      const r = element.getBoundingClientRect()
+function state(page) {
+  return new Promise((resolve) => {
+    resolve(
+      page.evaluate(() => {
+        const viewState = window.fullPreviewQA.inspect(),
+          shadow = document.querySelector("#stage").shadowRoot
+        const box = (element) => {
+          const r = element.getBoundingClientRect()
 
-      return {
-        x: r.x,
-        y: r.y,
-        right: r.right,
-        bottom: r.bottom,
-        width: r.width,
-        height: r.height,
-      }
-    }
+          return {
+            x: r.x,
+            y: r.y,
+            right: r.right,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+          }
+        }
 
-    return {
-      ...state,
-      badges: [...shadow.querySelectorAll(".answer-result-badge")]
-        .filter((element) => getComputedStyle(element).visibility !== "hidden")
-        .map((element) => ({ text: element.textContent, rect: box(element) })),
-      numbers: [
-        ...shadow.querySelectorAll(
-          ".og-choice-number,.fm-answer-index,.answer-index",
-        ),
-      ]
-        .filter((element) => element.getBoundingClientRect().height > 0)
-        .map((element) => ({ text: element.textContent, rect: box(element) })),
-      fitOverflow: [
-        ...shadow.querySelectorAll('[data-fit-overflow="true"]'),
-      ].map((element) => element.textContent),
-    }
+        return {
+          ...viewState,
+          badges: [...shadow.querySelectorAll(".answer-result-badge")]
+            .filter((element) => getComputedStyle(element).visibility !== "hidden")
+            .map((element) => ({ text: element.textContent, rect: box(element) })),
+          numbers: [
+            ...shadow.querySelectorAll(
+              ".og-choice-number,.fm-answer-index,.answer-index",
+            ),
+          ]
+            .filter((element) => element.getBoundingClientRect().height > 0)
+            .map((element) => ({ text: element.textContent, rect: box(element) })),
+          fitOverflow: [
+            ...shadow.querySelectorAll('[data-fit-overflow="true"]'),
+          ].map((element) => element.textContent),
+        }
+      }),
+    )
   })
 }
 function issues(value) {
@@ -310,7 +324,7 @@ try {
         const page = await open(baseline, game.id, viewport)
 
         try {
-          const { index } = known[0]
+          const [{ index }] = known
           await seek(page, index)
           const before = await state(page),
             failed = issues(before)

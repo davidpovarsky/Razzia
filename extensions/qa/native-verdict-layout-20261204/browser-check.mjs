@@ -11,12 +11,13 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const colorBaseline = false
 const engine = process.env.QA_BROWSER ?? "chromium",
-  baseline = process.env.QA_BASELINE === "1"
+  baseline = process.env.QA_BASELINE === "1",
+  phasePrefix = baseline ? "before-" : "after-"
 const out = path.join(
   root,
   ".presentation-themes-evidence",
   "native-verdict-layout",
-  (colorBaseline ? "before-color-" : baseline ? "before-" : "after-") + engine,
+  (colorBaseline ? "before-color-" : phasePrefix) + engine,
 )
 await mkdir(out, { recursive: true })
 await build({
@@ -126,8 +127,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-let browser, failure
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
+let browser = undefined,
+  failure = undefined
 
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
@@ -147,10 +151,13 @@ try {
   await page.waitForFunction(() => Boolean(window.badgeQA))
   const sample = () => page.evaluate(() => window.badgeQA.sample())
   const call = (method, ...args) =>
-    page.evaluate(async ({ method, args }) => window.badgeQA[method](...args), {
-      method,
-      args,
-    })
+    page.evaluate(
+      ({ method: fixtureMethod, args: fixtureArgs }) =>
+        new Promise((resolve) => {
+          resolve(window.badgeQA[fixtureMethod](...fixtureArgs))
+        }),
+      { method, args },
+    )
   const overlaps = (a, b) =>
     Math.min(a.right, b.right) - Math.max(a.x, b.x) > 1 &&
     Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 1
@@ -158,7 +165,7 @@ try {
     assert.equal(s.cards.length, 5)
     assert(s.cards.every((c) => c.source === "razzia"))
     assert.equal(s.overflow, false)
-    const c = s.cards[1]
+    const [, c] = s.cards
     assert(c.correct)
     assert.equal(c.badgePosition, "absolute")
     assert(["inline-flex", "flex"].includes(c.badgeDisplay))
@@ -290,7 +297,9 @@ try {
   failure = String(e.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
 }
 
 const sourcePaths = [

@@ -60,8 +60,8 @@ try {
           }</div></div></div>`,
       )
 
-      return page.locator(".fm-choice").evaluateAll((cards) =>
-        cards.map((card) => {
+      return page.locator(".fm-choice").evaluateAll((cardElements) =>
+        cardElements.map((card) => {
           const r = card.getBoundingClientRect()
 
           return {
@@ -79,7 +79,7 @@ try {
     const three = await render(3)
     assert.equal(three.length, 3)
     assert.equal(four.length, 4)
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 3; i += 1) {
       for (const k of ["x", "y", "width", "height"]) {
         assert.ok(
           Math.abs(three[i][k] - four[i][k]) < 0.5,

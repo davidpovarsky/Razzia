@@ -153,8 +153,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-let browser, failure
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+let browser = undefined,
+  failure = undefined
 const checks = [],
   screenshots = [],
   errors = [],
@@ -177,7 +180,7 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.goldyFinale))
   const load = (config) =>
-    page.evaluate((config) => window.goldyFinale.load(config), config)
+    page.evaluate((fixtureConfig) => window.goldyFinale.load(fixtureConfig), config)
   const capture = async (name) => {
     const file = `${name}.png`
     await page.screenshot({ path: path.join(evidence, file) })
@@ -443,7 +446,7 @@ try {
           ].map((badge) => {
             const b = badge.getBoundingClientRect(),
               card = badge.closest("[data-v4-choice]"),
-              label = badge.querySelector(".answer-result-label")
+              badgeLabel = badge.querySelector(".answer-result-label")
             const conflicts = [
               ...card.querySelectorAll(
                 ".answer-title,.answer-image,.answer-index,.result-percentage,.result-track,.photo-choice-label,.photo-option-label,.photo-choice-result",
@@ -460,9 +463,9 @@ try {
               text: badge.textContent,
               conflicts,
               labelFits:
-                label.scrollWidth <= label.clientWidth + 1 &&
-                label.scrollHeight <= label.clientHeight + 1,
-              font: getComputedStyle(label).fontSize,
+                badgeLabel.scrollWidth <= badgeLabel.clientWidth + 1 &&
+                badgeLabel.scrollHeight <= badgeLabel.clientHeight + 1,
+              font: getComputedStyle(badgeLabel).fontSize,
               bg: getComputedStyle(badge).backgroundImage,
               fg: getComputedStyle(badge).color,
               withinViewport: b.left >= -1 && b.right <= innerWidth + 1,
@@ -539,7 +542,9 @@ try {
   failure = String(error?.stack ?? error)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const paths = [

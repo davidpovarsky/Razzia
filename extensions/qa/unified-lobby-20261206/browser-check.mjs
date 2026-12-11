@@ -36,7 +36,7 @@ const server = await createServer({
 })
 const results = [],
   errors = []
-let browser
+let browser = undefined
 
 try {
   await server.listen()
@@ -55,15 +55,19 @@ try {
       errors.push(`Font HTTP ${response.status()}`)
     }
   })
-  await page.route("**/*", async (route) => {
-    const url = new URL(route.request().url())
+  await page.route("**/*", (route) =>
+    new Promise((resolve) => {
+      const url = new URL(route.request().url())
 
-    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
-      return route.abort()
-    }
+      if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
+        resolve(route.abort())
 
-    return route.continue()
-  })
+        return
+      }
+
+      resolve(route.continue())
+    }),
+  )
   await page.goto(
     `http://127.0.0.1:${
       port
@@ -77,7 +81,7 @@ try {
   const themes = await page.evaluate(() => window.pinThemes)
   const inspect = async (config) => {
     const projected = await page.evaluate(
-      (config) => window.renderPinFixture(config),
+      (fixtureConfig) => window.renderPinFixture(fixtureConfig),
       config,
     )
     await page.waitForTimeout(40)
@@ -327,9 +331,9 @@ try {
     locked: true,
   })
   await page.evaluate(
-    (theme) =>
+    (fixtureTheme) =>
       window.renderPinFixture({
-        ...theme,
+        ...fixtureTheme,
         role: "manager",
         mode: "phone-only",
         settings: true,

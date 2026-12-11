@@ -52,7 +52,9 @@ const server = createServer(async (req, res) => {
   res.writeHead(200, { "Content-Type": "image/png" })
   res.end(await readFile(path.join(site, url.pathname.slice(1))))
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
   headless: true,
@@ -139,5 +141,7 @@ try {
   )
 } finally {
   await browser.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }

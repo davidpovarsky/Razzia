@@ -1,4 +1,5 @@
 import { mount } from "/renderer.mjs"
+import type { AuthoredCard } from "../../src/core/show-authoring-schema"
 import { createEditorPreviewSnapshot } from "../../src/presentation/show-library-preview/editor-preview-snapshot"
 import { normalizeApplicationPreviewDraft } from "../../src/core/show-library/application-preview-input"
 import { resolveApplicationPreviewPlan } from "../../src/core/show-library/application-preview-resolve"
@@ -16,20 +17,25 @@ const source = {
     showTheme: { id: "tadazz-classic", version: "1.0.0", overrides: {} },
   },
   cards: [
-    ...Array.from({ length: 5 }, (_, i) => ({
-      key: `Q${i}`,
-      kind: "quiz",
-      question: `Round question ${i + 1}`,
-      questionType: "single",
-      timeSeconds: 20,
-      answers: [{ text: "First answer" }, { text: "Second answer" }],
-      correctAnswers: [1],
-      ...(i === 2
-        ? { themeAssignment: { card: royal } }
-        : i === 4
-          ? { themeAssignment: { round: "default" } }
-          : {}),
-    })),
+    ...Array.from({ length: 5 }, (_, i): AuthoredCard => {
+      const card: AuthoredCard = {
+        key: `Q${i}`,
+        kind: "quiz",
+        question: `Round question ${i + 1}`,
+        questionType: "single",
+        timeSeconds: 20,
+        answers: [{ text: "First answer" }, { text: "Second answer" }],
+        correctAnswers: [1],
+      }
+
+      if (i === 2) {
+        card.themeAssignment = { card: royal }
+      } else if (i === 4) {
+        card.themeAssignment = { round: "default" }
+      }
+
+      return card
+    }),
   ],
 }
 source.cards.splice(1, 0, {
@@ -39,7 +45,7 @@ source.cards.splice(1, 0, {
   durationMs: 2000,
   advance: "manual",
   themeAssignment: { round: family },
-} as any)
+})
 const snapshot = createEditorPreviewSnapshot(source)
 
 if (!snapshot) {
@@ -67,12 +73,22 @@ const chapters = compileFullShowPreviewTimeline(snapshot.show)
 const css = await fetch("/renderer.css").then((r) => r.text())
 let unavailable = 0
 let epoch = 0
-const runtime = mount(document.getElementById("surface")!, css, () => {
-  unavailable++
+const surface = document.getElementById("surface")
+
+if (!surface) {
+  throw new Error("Multi-theme fixture surface is missing")
+}
+
+const runtime = mount(surface, css, () => {
+  unavailable += 1
 })
 Object.assign(window, {
   mixedQA: {
-    async seek(key: string, phase: string, role = "manager", locale = "en") {
+    async seek(
+      key: string,
+      phase: string,
+      ...[role = "manager", locale = "en"]: [role?: string, locale?: string]
+    ) {
       const chapterIndex = chapters.findIndex(
         (c) => c.authoredKey === key && c.phase === phase,
       )
@@ -91,7 +107,7 @@ Object.assign(window, {
         audioContext: "gameplay",
         mediaRevealed: false,
         clock: {
-          epoch: ++epoch,
+          epoch: (epoch += 1),
           sequence: 1,
           elapsedMs: 0,
           deadlineMs: phase === "voting" ? 20000 : null,

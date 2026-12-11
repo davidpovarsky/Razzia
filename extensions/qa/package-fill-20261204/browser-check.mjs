@@ -19,7 +19,8 @@ await mkdir(evidence, { recursive: true })
 const receipts = []
 const errors = []
 const blocked = []
-let server, browser
+let server = undefined,
+  browser = undefined
 const assert = (value, message) => {
   if (!value) {
     throw new Error(message)
@@ -118,7 +119,7 @@ try {
     await writeFile(resolve(evidence, `${name}-css.png`), css)
     await writeFile(resolve(evidence, `${name}-package.png`), projected)
     const result = await page.evaluate(
-      async ({ css, projected }) => {
+      async ({ css: cssSource, projected: projectedSource }) => {
         async function pixels(source) {
           const image = new Image()
           image.src = source
@@ -135,8 +136,8 @@ try {
             data: ctx.getImageData(0, 0, image.width, image.height).data,
           }
         }
-        const a = await pixels(css),
-          b = await pixels(projected)
+        const a = await pixels(cssSource),
+          b = await pixels(projectedSource)
 
         if (a.width !== b.width || a.height !== b.height) {
           throw new Error("Screenshot geometry differs")
@@ -246,12 +247,12 @@ try {
       `landscape native CSS and package PNG agree at ${angle} degrees`,
       async () => {
         await page.evaluate(
-          (angle) =>
+          (gradientAngle) =>
             window.packageFillQa.fill({
               kind: "linear-gradient",
               from: "#112233",
               to: "#abcdef",
-              angle,
+              angle: gradientAngle,
             }),
           angle,
         )
