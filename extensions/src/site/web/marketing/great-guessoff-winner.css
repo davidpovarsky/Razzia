@@ -30,9 +30,7 @@
 .ggo-native[data-ggo-phase="winner"] .tz-win-name {
   font-size: 103px !important;
   color: #ecff4d !important;
-  text-shadow:
-    0 0 35px #deff7fba,
-    0 0 90px #ceff4b74 !important;
+  text-shadow: none !important;
 }
 .ggo-native .ggo-winner-decoration {
   position: absolute;
