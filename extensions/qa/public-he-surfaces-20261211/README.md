@@ -32,3 +32,7 @@ These are **before** captures of the current public site, taken through the clou
 This is four desktop frames, not phone, iPad, authenticated Studio, checkout or whole-platform acceptance. No credentials were entered, account was created or purchase was made. Candidate runtime and after captures remain pending. The exact observed URLs, screenshot times, dimensions and SHA-256 values are in `EVIDENCE.json`.
 
 Initial uploads of the Home and signup day-only filenames returned a conflict. Those pre-existing remote files were preserved. The new captures were uploaded under unique UTC-stamped filenames and their bytes verified before this commit.
+
+## Additional player entry observation
+
+[Actual Hebrew and English player entry frames](JOIN_ENTRY.md) include a bounded check of language switching and numeric input direction. They do not claim a completed join or mobile acceptance.
