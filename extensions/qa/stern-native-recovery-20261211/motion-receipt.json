@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+  "captureReport": "native-pass-03/NATIVE_REPORT.json",
+  "renderer": "Actual NativeClassicScene -> planTransition/runSteps -> TadazzV4StageAdapter",
+  "mode": "live",
+  "fixtureFreezesCss": false,
+  "running": {
+    "first": {
+      "time": 5004.900000095367,
+      "transform": "none",
+      "translate": "0px -7.15736px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 3899.795000099749
+        }
+      ]
+    },
+    "second": {
+      "time": 5208.5,
+      "transform": "none",
+      "translate": "0px -4.86501px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 4099.805000099748
+        }
+      ]
+    },
+    "advancedMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 200.0099999999993
+      }
+    ]
+  },
+  "paused": {
+    "first": {
+      "time": 5374.600000023842,
+      "transform": "none",
+      "translate": "0px -4.5136px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "paused",
+          "currentTime": 4133.179000099749
+        }
+      ]
+    },
+    "second": {
+      "time": 5562.100000023842,
+      "transform": "none",
+      "translate": "0px -4.5136px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "paused",
+          "currentTime": 4133.179000099749
+        }
+      ]
+    },
+    "advancedMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 0
+      }
+    ]
+  },
+  "resumed": {
+    "first": {
+      "time": 6838.100000023842,
+      "transform": "none",
+      "translate": "0px -3.68498px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 4216.51400015086
+        }
+      ]
+    },
+    "second": {
+      "time": 7025.800000071526,
+      "transform": "none",
+      "translate": "0px -2.13928px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 4399.84400015086
+        }
+      ]
+    },
+    "advancedMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 183.32999999999993
+      }
+    ]
+  },
+  "pausedStageAttribute": [
+    {
+      "reduced": "false",
+      "paused": "true",
+      "scene": "idle"
+    }
+  ],
+  "previousProblem": {
+    "source": "e4d545c46b313ecb1f60eaff848b299779a50de1",
+    "captureReport": "native-pass-02/NATIVE_REPORT.json",
+    "pausedAdvancementMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 183.26400000000012
+      }
+    ]
+  },
+  "failures": [],
+  "independentAcceptance": false
+}
