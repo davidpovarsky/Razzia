@@ -5,6 +5,7 @@ import {
   type ResolvedShowTheme,
 } from "../../core/show-themes/resolve"
 import {
+  SHOW_THEME_SLOTS,
   updateScopedTheme,
   type ShowThemeRole,
   type ThemeOverrides,
@@ -249,5 +250,122 @@ describe("native portrait preserves the effective authored composition", () => {
     expect(
       supportsNativeStagePortrait(custom, "question", nativeData(custom)),
     ).toBe(false)
+  })
+})
+
+describe("Big12 admits only implemented native portrait scenes", () => {
+  function big12(
+    slot: "interlude" | "leaderboard",
+    overrides: ThemeOverrides = {},
+    role: ShowThemeRole = "spectator",
+  ) {
+    const theme = resolveShowTheme({
+      selection: { id: "the-big-12", version: "1.1.0", overrides },
+      role,
+    })
+    const background = resolveThemeBackdrop(theme, slot)
+    const data: TadazzV4Data = {
+      ...(slot === "leaderboard"
+        ? {
+            revealFromRank: 5 as const,
+            teams: [{ id: "native-qa", name: "Native team", score: 1234567 }],
+          }
+        : {}),
+      backgroundUrl: background.url,
+      backgroundFit: background.fit,
+      backgroundPosition: background.position,
+      backgroundOverlayOpacity: background.overlayOpacity,
+      backgroundFill: background.fill,
+      backgroundTreatment: background.treatment,
+    }
+    return { theme, data }
+  }
+
+  it.each(["interlude", "leaderboard"] as const)(
+    "admits the exact native %s background in all roles",
+    (slot) => {
+      for (const role of ["manager", "spectator", "player"] as const) {
+        const { theme, data } = big12(slot, {}, role)
+        expect(theme.definition.id).toBe("the-big-12")
+        expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(
+          true,
+        )
+      }
+    },
+  )
+
+  it("keeps all unimplemented Big12 visual slots outside portrait", () => {
+    const { theme } = big12("interlude")
+    for (const slot of SHOW_THEME_SLOTS) {
+      if (slot === "interlude" || slot === "leaderboard") continue
+      expect(supportsNativeStagePortrait(theme, slot, {}, origin)).toBe(false)
+    }
+  })
+
+  it.each(["interlude", "leaderboard"] as const)(
+    "preserves custom media and geometry in the %s scene",
+    (slot) => {
+      for (const overrides of [
+        { elements: { title: { offsetX: 20 } } },
+        { elements: { leaderboard: { width: 80 } } },
+        { elements: { background: { opacity: 0.5 } } },
+        { slots: { [slot]: { inheritance: "independent" } } },
+      ] as ThemeOverrides[]) {
+        const { theme, data } = big12(slot, overrides)
+        expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(
+          false,
+        )
+      }
+      const { theme, data } = big12(slot)
+      for (const patch of [
+        { backgroundUrl: "/customer-art.webp" },
+        { backgroundFit: "contain" as const },
+        { backgroundPosition: "top" as const },
+        { backgroundOverlayOpacity: 0.3 },
+        { backgroundFill: { kind: "solid" as const, color: "#543210" } },
+      ]) {
+        expect(
+          supportsNativeStagePortrait(
+            theme,
+            slot,
+            { ...data, ...patch },
+            origin,
+          ),
+        ).toBe(false)
+      }
+    },
+  )
+
+  it("leaves a final podium and an empty leaderboard on their existing canvas", () => {
+    const { theme, data } = big12("leaderboard")
+    expect(
+      supportsNativeStagePortrait(
+        theme,
+        "leaderboard",
+        { ...data, revealFromRank: 3 },
+        origin,
+      ),
+    ).toBe(false)
+    expect(
+      supportsNativeStagePortrait(
+        theme,
+        "leaderboard",
+        { ...data, teams: [] },
+        origin,
+      ),
+    ).toBe(false)
+  })
+
+  it("retains editable typography and an unchanged embedded landscape surface", () => {
+    const { theme, data } = big12("interlude", {
+      elements: {
+        title: { color: "#632445", fontSize: 52, fontWeight: "700" },
+      },
+    })
+    expect(supportsNativeStagePortrait(theme, "interlude", data, origin)).toBe(
+      true,
+    )
+    expect(resolveNativeStageLayout(376, 211.5, true).portrait).toBe(false)
+    expect(resolveNativeStageLayout(390, 844, true).portrait).toBe(true)
   })
 })

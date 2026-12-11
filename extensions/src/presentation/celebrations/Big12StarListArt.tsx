@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNativeStageCapability } from "../tadazz-v4/native-stage-layout"
 import {
   useOptionalShowTheme,
   useThemeVisualSlot,
@@ -18,16 +19,16 @@ export function Big12StarListArt({ data }: { data: TadazzV4Data }) {
   const [unavailable, setUnavailable] = useState(false)
   const [ribbonUnavailable, setRibbonUnavailable] = useState(false)
 
-  if (
-    unavailable ||
-    !usesBig12StarListArt(theme, data, {
+  const enabled =
+    !unavailable &&
+    usesBig12StarListArt(theme, data, {
       visualSlot,
       assetBaseUrl:
         typeof document === "undefined" ? undefined : document.baseURI,
     })
-  ) {
-    return null
-  }
+  useNativeStageCapability("big12-star-list", enabled)
+
+  if (!enabled) return null
 
   return (
     <>
@@ -53,6 +54,7 @@ export function Big12StarListArt({ data }: { data: TadazzV4Data }) {
       <div
         className="big12-star-list-art"
         data-big12-star-list-art="1.2.0"
+        data-native-capability="big12-star-list"
         aria-hidden="true"
       >
         <img

@@ -54,3 +54,51 @@
 .tzv4-stage[data-theme-palette="the-big-12"] .interlude-ray {
   display: none;
 }
+
+/* Only registered default Big12 scenes reach this layout. Nine-slice the
+   existing resolved floral artwork so corners keep their shape on a phone. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .stage-bg {
+  box-sizing: border-box;
+  background-image: none !important;
+  background-color: #a28abb;
+  border: 160px solid transparent;
+  border-image-source: var(--big12-native-backdrop);
+  border-image-slice: 320 fill;
+  border-image-width: 160px;
+  border-image-repeat: stretch;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .interlude-panel[data-native-capability="big12-interlude"] {
+  inset: 160px 88px;
+  gap: 40px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .interlude-panel
+  .interlude-title {
+  flex: none;
+  font-size: calc(32px / var(--scale));
+  line-height: 1.18;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .interlude-sub {
+  flex: none;
+  max-width: 100%;
+  font-size: calc(20px / var(--scale));
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .interlude-mini {
+  flex: none;
+  font-size: calc(16px / var(--scale));
+}

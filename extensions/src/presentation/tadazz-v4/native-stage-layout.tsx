@@ -82,7 +82,14 @@ export function supportsNativeStagePortrait(
 ): boolean {
   if (
     !theme ||
-    !["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) ||
+    (!["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) &&
+      !(
+        theme.definition.id === "the-big-12" &&
+        (visualSlot === "interlude" ||
+          (visualSlot === "leaderboard" &&
+            data.revealFromRank === 5 &&
+            Boolean(data.teams?.length)))
+      )) ||
     theme.definition.kind !== "declarative" ||
     theme.definition.rendererId !== "tadazz-classic-stage"
   )
@@ -133,7 +140,8 @@ export function supportsNativeStagePortrait(
   )
 }
 
-export type NativeStageCapability = "perfect-pair-instructions"
+export type NativeStageCapability =
+  "perfect-pair-instructions" | "big12-interlude" | "big12-star-list"
 export type RegisterNativeStageCapability = (
   instanceId: string,
   capability: NativeStageCapability,
