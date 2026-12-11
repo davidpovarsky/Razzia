@@ -77,7 +77,9 @@ async function moduleFile(base) {
       await access(candidate)
 
       return candidate
-    } catch {}
+    } catch {
+      // Continue with the next candidate after a failed access.
+    }
   }
   throw new Error(`Missing module ${base}`)
 }
@@ -121,7 +123,9 @@ const plugin = {
         if (args.importer.startsWith("/")) {
           try {
             return { path: createRequire(args.importer).resolve(args.path) }
-          } catch {}
+          } catch {
+            // Continue to the original dependency fallback after resolution fails.
+          }
         }
 
         return { path: dependenciesRequire.resolve(args.path) }
@@ -160,7 +164,8 @@ await build({
 })
 const bundle = await readFile(join(evidence, "fixture.js"))
 const html = `<!doctype html><meta charset="utf-8"><style>html{font:16px system-ui;color:#132033;background:#fff}body{margin:20px}#root{max-width:540px}button{font:inherit;color:inherit;background:#fff;border:1px solid #a2aabb;padding:8px;margin:4px 0;min-width:100px}button:focus-visible,[role=option]:focus-visible{outline:3px solid #3859ba}[role=listbox]{color:#132033;background:#fff;border:2px solid #3859ba;padding:8px}[role=option]{padding:8px;cursor:pointer}[role=option][data-highlighted]{background:#e5eaff}svg{width:16px;height:16px}label{display:block;margin-top:16px}p{line-height:1.5}</style><main id="root"></main><script src="/fixture.js"></script>`
-let server, browser
+let server = undefined,
+  browser = undefined
 const errors = [],
   blocked = [],
   checks = []
@@ -179,7 +184,9 @@ try {
     )
     response.end(request.url === "/fixture.js" ? bundle : html)
   })
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+  await new Promise((resolveListening) => {
+    server.listen(0, "127.0.0.1", resolveListening)
+  })
   const origin = `http://127.0.0.1:${server.address().port}`
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
@@ -253,10 +260,10 @@ try {
     await page.keyboard.press("Enter")
     await list.waitFor({ state: "hidden" })
     await page.waitForFunction(
-      (expected) =>
+      (expectedLabel) =>
         document
           .querySelector('[data-testid="studio-card-inheritance"]')
-          .textContent.trim() === expected,
+          .textContent.trim() === expectedLabel,
       expected.independent,
     )
     await page
@@ -280,10 +287,10 @@ try {
     await page.keyboard.press("Enter")
     await list.waitFor({ state: "hidden" })
     await page.waitForFunction(
-      (expected) =>
+      (expectedLabel) =>
         document
           .querySelector('[data-testid="studio-card-inheritance"]')
-          .textContent.trim() === expected,
+          .textContent.trim() === expectedLabel,
       expected.themeDefault,
     )
     assert(
@@ -320,16 +327,18 @@ try {
   await browser?.close()
 
   if (server) {
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolveClosed) => {
+      server.close(resolveClosed)
+    })
   }
 
   const checkedFiles = await Promise.all(
-    hashes.map(async (entry) => ({
-      ...entry,
+    hashes.map(async (fileRecord) => ({
+      ...fileRecord,
       unchanged:
-        entry.sha256 ===
+        fileRecord.sha256 ===
         createHash("sha256")
-          .update(await readFile(join(source, entry.path)))
+          .update(await readFile(join(source, fileRecord.path)))
           .digest("hex"),
     })),
   )
