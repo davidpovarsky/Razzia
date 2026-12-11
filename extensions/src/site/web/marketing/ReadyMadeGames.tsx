@@ -5,7 +5,6 @@ import {
   defaultExtraFilters,
   formatChoices,
   matchesExtraFilters,
-  restoreExtraFilters,
   type ExtraFilters,
 } from "./catalogue-filters"
 import { useTranslation } from "react-i18next"
@@ -17,20 +16,6 @@ import { SiteButton } from "../shared/SiteButton"
 import { gameOccasions, getOccasion, matchesOccasion } from "./game-occasions"
 
 const key = "tadazz-gallery-filters-v1"
-function readFilters() {
-  try {
-    const value = JSON.parse(sessionStorage.getItem(key) ?? "{}")
-
-    return {
-      ...restoreExtraFilters(value),
-      occasion: getOccasion(value.occasion)?.id ?? "",
-
-      query: typeof value.query === "string" ? value.query : "",
-    }
-  } catch {
-    return { ...defaultExtraFilters, occasion: "", query: "" }
-  }
-}
 
 /** Public and account galleries share the real catalogue, filters and cards. */
 export function ReadyMadeGames({
@@ -57,19 +42,12 @@ export function ReadyMadeGames({
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filterPanelId = useId()
   const filterTrigger = useRef<HTMLButtonElement>(null)
+  // A new visit starts fresh unless its link explicitly selects an occasion.
   const [filters, setFilters] = useState(() => ({
-    ...readFilters(),
-    ...(occasion !== undefined
-      ? { occasion: getOccasion(occasion)?.id ?? "" }
-      : {}),
+    ...defaultExtraFilters,
+    occasion: getOccasion(occasion)?.id ?? "",
+    query: "",
   }))
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(key, JSON.stringify(filters))
-    } catch {
-      /* Storage is optional. */
-    }
-  }, [filters])
   useEffect(() => {
     try {
       const scroll = Number(sessionStorage.getItem(`${key}-scroll`) ?? 0)

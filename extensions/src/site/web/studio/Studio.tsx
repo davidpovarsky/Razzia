@@ -21,7 +21,7 @@ import {
   Wrench,
   X,
 } from "lucide-react"
-import { clearToken, getClientId } from "@razzia/web/lib/session"
+import { ensureSession, getClientId, markExplicitLogout } from "@razzia/web/lib/session"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
@@ -377,19 +377,25 @@ function StudioWorkspace({ account }: { account: Account }) {
     section === "dashboard" ? recentStudioGames(games) : games
   const recentGame = dashboardGames.at(0)
   useEffect(() => {
+    let active = true
     const check = () => {
-      if (!hasManagerSession() || getClientId() !== account.id) {
-        setExpired(true)
-        void queryClient.cancelQueries()
-        queryClient.clear()
-        window.location.replace(
-          `/login?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`,
-        )
-      }
+      void ensureSession().then(() => {
+        if (!active) return
+        if (!hasManagerSession() || getClientId() !== account.id) {
+          setExpired(true)
+          void queryClient.cancelQueries()
+          queryClient.clear()
+          window.location.replace(
+            `/login?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`,
+          )
+        }
+      }).catch(() => {
+        // Temporary connectivity failure must not demote an owner to a guest.
+      })
     }
     const timer = window.setInterval(check, 15000)
     const onStorage = (event: StorageEvent) => {
-      if (event.key === "token") {
+      if (!event.key || event.key === "token" || event.key === "tadazz.explicit-sign-out") {
         setExpired(true)
         void queryClient.cancelQueries()
         queryClient.clear()
@@ -408,6 +414,7 @@ function StudioWorkspace({ account }: { account: Account }) {
     window.addEventListener("pageshow", onPageShow)
 
     return () => {
+      active = false
       clearInterval(timer)
       window.removeEventListener("storage", onStorage)
       window.removeEventListener("focus", check)
@@ -439,7 +446,7 @@ function StudioWorkspace({ account }: { account: Account }) {
       /* Always remove the local credential, including offline sign-out. */
     } finally {
       browserConsentLoginHandoff().clear()
-      clearToken()
+      markExplicitLogout()
       socketClient.disconnect()
       useManagerStore.getState().resetManager()
       await queryClient.cancelQueries()

@@ -256,3 +256,58 @@ describe("session response ownership", () => {
     expect(session.getToken()).toBe(fresh.token)
   })
 })
+
+
+describe("returning account session", () => {
+  it("persists a renewed manager after the original access token expires", async () => {
+    const old = expiredToken()
+    const renewed = validToken()
+    storage.set("token", old)
+    mockSessionResponse({
+      token: renewed,
+      clientId: "client",
+      role: SESSION_ROLES.MANAGER,
+      expiresAt: now() + 3600,
+    })
+    const session = await loadSession()
+    await expect(session.ensureSession()).resolves.toMatchObject({
+      role: SESSION_ROLES.MANAGER,
+    })
+    expect(fetchMock.mock.calls[0][1]?.credentials).toBe("same-origin")
+    expect(session.getRole()).toBe(SESSION_ROLES.MANAGER)
+    expect(storage.get("token")).toBe(renewed)
+  })
+
+  it("prevents silent cookie restoration following offline sign-out", async () => {
+    storage.set("token", validToken())
+    const session = await loadSession()
+    session.markExplicitLogout()
+    expect(session.getToken()).toBeNull()
+    mockSessionResponse(playerSession("after-offline-logout"))
+    await session.ensureSession()
+    expect(fetchMock.mock.calls[0][1]?.credentials).toBe("omit")
+    expect(session.getRole()).toBe(SESSION_ROLES.PLAYER)
+    session.setToken(validToken())
+    expect(session.getRole()).toBe(SESSION_ROLES.MANAGER)
+    expect(storage.has("tadazz.explicit-sign-out")).toBe(false)
+  })
+
+  it("does not let a pending renewal undo explicit logout", async () => {
+    storage.set("token", expiredToken())
+    const first = deferred<Response>()
+    const guest = playerSession("after-sign-out")
+    fetchMock.mockReturnValueOnce(first.promise).mockResolvedValueOnce(Response.json(guest))
+    const session = await loadSession()
+    const pending = session.ensureSession()
+    session.markExplicitLogout()
+    first.resolve(Response.json({
+      token: validToken(),
+      clientId: "client",
+      role: SESSION_ROLES.MANAGER,
+      expiresAt: now() + 3600,
+    }))
+    await expect(pending).resolves.toMatchObject({role: SESSION_ROLES.PLAYER})
+    expect(fetchMock.mock.calls[1][1]?.credentials).toBe("omit")
+    expect(session.getToken()).toBe(guest.token)
+  })
+})

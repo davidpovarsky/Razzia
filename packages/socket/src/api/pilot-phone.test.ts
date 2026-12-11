@@ -1,3 +1,7 @@
+import { once } from "node:events"
+import type { Server } from "node:http"
+import { createRequire } from "node:module"
+import { createAdaptorServer } from "@hono/node-server"
 import {
   QUESTION_LEAD_IN_MS,
   QUIZZ_MODES,
@@ -126,6 +130,142 @@ async function startPersistedGame(game: Game, question: Question) {
   })
 }
 describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
+  it("re-prompts the same Yemot call for a new PIN after its joined room closes", async () => {
+    vi.useRealTimers()
+    vi.stubEnv("TADAZZ_ACTIVITY_HMAC_KEY", "")
+    vi.stubEnv("TADA_PILOT_INTERNAL_SECRET", TEST_PILOT_SECRET)
+    vi.stubEnv("TADA_YEMOT_GLOBAL_JOIN", "1")
+    vi.stubEnv("TADA_ACTIVE_INVITE_CODE", "")
+    vi.stubEnv("TADA_ACTIVE_GAME_ID", "")
+
+    const backend = createAdaptorServer({ fetch: app.fetch })
+    const listen = async (server: Server) => {
+      server.listen(0, "127.0.0.1")
+      await once(server, "listening")
+      const address = server.address()
+      if (!address || typeof address === "string") {
+        throw new Error("Expected a loopback TCP server")
+      }
+
+      return `http://127.0.0.1:${address.port}`
+    }
+    const close = async (server: Server) => {
+      const closed = new Promise<void>((resolve, reject) =>
+        server.close((error) => (error ? reject(error) : resolve())),
+      )
+      server.closeAllConnections()
+      await closed
+    }
+    const origin = await listen(backend)
+    vi.stubEnv("TADA_RAZZIA_API_URL", origin + "/api/games/pilot-phone")
+    const { server: gateway } = createRequire(import.meta.url)(
+      "../../../../extensions/src/telephony/pilot-runtime/tada-pilot-gateway.cjs",
+    ) as { server: Server }
+
+    try {
+      const callbackUrl = `${await listen(gateway)}/yemot/${TEST_PILOT_SECRET}`
+      const callId = "synthetic-switch-room"
+      const dial = async (
+        digits: Record<string, string> = {},
+        id = callId,
+      ) => {
+        const response = await fetch(callbackUrl, {
+          method: "POST",
+          signal: AbortSignal.timeout(8000),
+          body: new URLSearchParams({
+            ApiCallId: id,
+            ApiDID: "443306131984",
+            ApiPhone: "+12025550112",
+            ...digits,
+          }),
+        })
+        expect(response.status).toBe(StatusCodes.OK)
+
+        return response.text()
+      }
+      const question = createQuestion({
+        answers: ["First", "Second"],
+        solutions: [1],
+        time: 20,
+        cooldown: 3,
+      })
+      const { id: quizzId } = saveQuizz(
+        createQuizz([question], QUIZZ_MODES.QUIZ),
+      )
+      const openRoom = async () => {
+        const response = await request("/games", {
+          method: "POST",
+          token: managerToken,
+          body: { quizzId },
+        })
+        expect(response.ok).toBe(true)
+
+        return json<{ gameId: string; inviteCode: string }>(response)
+      }
+
+      const first = await openRoom()
+      expect(await dial()).toMatch(/^read=f-\/9\/910=gameCode1,/)
+      expect(await dial({ gameCode1: first.inviteCode })).toMatch(
+        /^read=f-\/9\/001=td1,/,
+      )
+      expect(
+        Registry.getInstance().getGameById(first.gameId)?.players,
+      ).toHaveLength(1)
+      expect(Registry.getInstance().removeGame(first.gameId)).toBe(true)
+
+      // A digit sent for the old room must produce a new PIN prompt.
+      expect(await dial({ td1: "1" })).toMatch(/^read=f-\/9\/910=gameCode3,/)
+      expect(await dial({ gameCode1: first.inviteCode })).toMatch(
+        /^read=f-\/9\/910=gameCode3,/,
+      )
+      const unknown = await request("/games/pilot-phone", {
+        method: "POST",
+        body: {
+          action: "join_or_poll",
+          gameId: first.gameId,
+          callId: "never-joined",
+        },
+      })
+      expect(unknown.status).toBe(StatusCodes.NOT_FOUND)
+      expect(await json(unknown)).not.toHaveProperty("reason", "room_closed")
+      const fresh = "fresh-synthetic-unknown-pin"
+      expect(await dial({}, fresh)).toMatch(/=gameCode1,/)
+      expect(await dial({ gameCode1: first.inviteCode }, fresh)).toMatch(
+        /^read=f-\/9\/911=gameCode2,/,
+      )
+      await dial({ hangup: "yes" }, fresh)
+
+      const second = await openRoom()
+      const game = Registry.getInstance().getGameById(second.gameId)!
+      expect(second.gameId).not.toBe(first.gameId)
+      expect(await dial({ gameCode3: second.inviteCode, td1: "1" })).toMatch(
+        /^read=f-\/9\/001=td2,/,
+      )
+      expect(game.players).toHaveLength(1)
+      expect(game.players[0].points).toBe(0)
+      const manager = runtimeIo.createSocket("manager")
+      game.reconnect(manager)
+      await game.start(manager)
+      await game.start(manager)
+      await game.start(manager)
+      await vi.waitFor(
+        () => expect(game.roundManager.isCurrentlyAcceptingAnswers).toBe(true),
+        { timeout: FIRST_QUESTION_DELAY_MS + QUESTION_LEAD_IN_MS + 2000 },
+      )
+      const prompted = await dial({ td1: "1" })
+      const answerKey = prompted.match(/=(td\d+),/)?.[1]
+      expect(answerKey).toBeDefined()
+      expect(answerKey).not.toBe("td1")
+      await dial({ [answerKey!]: "2" })
+
+      game.roundManager.endTimer()
+      await vi.waitFor(() => expect(game.players[0].points).toBeGreaterThan(0))
+      await dial({ hangup: "yes" })
+    } finally {
+      await close(gateway)
+      await close(backend)
+    }
+  }, 30000)
   it("A01: accepts answerIndex 4 for 5-answer survey and tallies 5th vote correctly", async () => {
     const q1 = createQuestion({
       answers: ["Card 1", "Card 2", "Card 3", "Card 4", "Card 5"],

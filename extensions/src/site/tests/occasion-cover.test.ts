@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { publicDemoCatalogue } from "../../core/show-library/public-demo-catalogue"
 import { gameOccasions } from "../web/marketing/game-occasions"
+import { gamePreviewCover } from "../web/marketing/game-preview-covers"
 import {
   featuredOccasions,
   occasionCoverGame,
@@ -19,6 +20,18 @@ describe("occasion-first website", () => {
     )
     expect(images).toEqual(["family-mixup", "great-guessoff", "classroom"])
     expect(new Set(images).size).toBe(3)
+  })
+  it("uses the approved Family opening artwork on shared catalogue surfaces", () => {
+    const family = featuredOccasions.find(
+      (occasion) => occasion.id === "family",
+    )!
+    const game = occasionCoverGame(family, publicDemoCatalogue)!
+
+    expect(gamePreviewCover(game.id)).toBe(game.coverUrl)
+    expect(game.coverUrl).toBe(
+      "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+    )
+    expect(gamePreviewCover(game.id)).not.toContain("/catalogue-previews/")
   })
   it("exposes no retired games or empty occasion categories", () => {
     const published = new Set(publicDemoCatalogue.map((game) => game.id))

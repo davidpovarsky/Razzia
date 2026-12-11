@@ -1,7 +1,7 @@
 import { SESSION_ROLES } from "@razzia/common/constants"
 import ManagerAuthBackground from "@razzia/web/features/manager/components/ManagerAuthBackground"
 import Configurations from "@razzia/web/features/manager/components/configurations"
-import { getRole } from "@razzia/web/lib/session"
+import { ensureSession } from "@razzia/web/lib/session"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
 const ManagerConfigPage = () => (
@@ -11,8 +11,8 @@ const ManagerConfigPage = () => (
 )
 
 export const Route = createFileRoute("/manager/config")({
-  beforeLoad: () => {
-    if (getRole() !== SESSION_ROLES.MANAGER) {
+  beforeLoad: async () => {
+    if ((await ensureSession()).role !== SESSION_ROLES.MANAGER) {
       // oxlint-disable-next-line typescript/only-throw-error
       throw redirect({ to: "/manager" })
     }

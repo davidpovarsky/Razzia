@@ -82,7 +82,7 @@ import type {
   ActivityEventName,
 } from "@razzia/common/types/activity"
 import { recordActivity } from "../activity-runtime"
-import { recordPhoneActivity } from "../activity-phone"
+import { markPhoneRoomClosed, recordPhoneActivity } from "../activity-phone"
 import {
   classifyActivityActor,
   parseActivityActorConfig,
@@ -1391,6 +1391,7 @@ class Game {
     this.cancelFinishedPresence()
     this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
+    markPhoneRoomClosed(this.gameId)
     this.presentationLaunch?.dispose()
     this.round.dispose()
     this.cancelManagerGrace()

@@ -11,7 +11,7 @@ import ConfigResults from "@razzia/web/features/manager/components/configuration
 import ConfigSelectQuizz from "@razzia/web/features/manager/components/configurations/ConfigSelectQuizz"
 import ConfigTabButton from "@razzia/web/features/manager/components/configurations/ConfigTabButton"
 import { managerLogout } from "@razzia/web/features/manager/queries"
-import { setToken } from "@razzia/web/lib/session"
+import { markExplicitLogout, setToken } from "@razzia/web/lib/session"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
 import { LogOut, CreditCard } from "lucide-react"
@@ -53,8 +53,9 @@ const Configurations = () => {
 
   const { mutate: logout } = useMutation({
     mutationFn: managerLogout,
-    onSuccess: (session) => setToken(session.token),
-    onSettled: () => {
+    onSettled: (session) => {
+      markExplicitLogout()
+      if (session) setToken(session.token)
       queryClient.clear()
       resetManager()
       navigate({ to: "/manager" })

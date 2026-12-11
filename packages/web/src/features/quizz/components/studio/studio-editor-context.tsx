@@ -46,6 +46,7 @@ import {
   type StudioSnapshot,
 } from "./studio-snapshot"
 import { useStudioDraft, type StudioDraftState } from "./use-studio-draft"
+import { shuffleStudioQuestions } from "./studio-question-shuffle"
 import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
@@ -88,6 +89,7 @@ interface StudioEditorContextType extends StudioDraftState {
   removeTimelineCard: (index: number) => void
   duplicateTimelineCard: (index: number) => void
   reorderTimelineCards: (from: number, to: number) => void
+  shuffleQuestions: () => { undo: () => void } | null
   updateSceneConfig: (sceneId: string, updates: Partial<SceneConfig>) => void
   updateDefaults: (updates: Partial<StudioDefaults>) => void
   bulkApplyQuestionMode: (mode: "quiz" | "survey") => void
@@ -115,6 +117,7 @@ export const useStudioEditor = () => {
 /** Theme for the selected screen, while the Design tab still edits the game default. */
 export function useActiveStudioTheme() {
   const { defaults, timeline, selectedTimelineIndex } = useStudioEditor()
+
   return useMemo(
     () => resolveSequenceTheme(defaults, timeline, selectedTimelineIndex),
     [defaults, timeline, selectedTimelineIndex],
@@ -142,7 +145,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     control,
     getValues,
     setValue,
-    formState: { isDirty },
+    formState: { isDirty, isSubmitting },
   } = useFormContext<QuizzFormValues>()
   const formValues = useWatch({ control })
   const [initialBaseDigest] = useState(() =>
@@ -597,7 +600,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     nextQuestionIds: string[]
     nextTimeline: TimelineItem[]
     nextScenes: Record<string, SceneConfig>
-    nextSelectedId: string
+    nextSelectedId: string | null
     nextCurrentIndex: number
     nextPerQuestion?: QuizExtrasV2["perQuestion"]
     nextDefaults?: StudioDefaults
@@ -803,6 +806,10 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   )
   const undo = useCallback(() => travelHistory("undo"), [travelHistory])
   const redo = useCallback(() => travelHistory("redo"), [travelHistory])
+  const latestUndo = useRef(undo)
+  useEffect(() => {
+    latestUndo.current = undo
+  }, [undo])
 
   /* oxlint-disable react/set-state-in-effect -- Clear local history at accepted server/document boundaries. */
   useEffect(() => {
@@ -1648,6 +1655,50 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       scenes,
     ],
   )
+  const shuffleQuestions = useCallback(() => {
+    if (
+      extrasStatus !== "ready" ||
+      isSubmitting ||
+      draft.pendingDraft ||
+      draft.draftConflict ||
+      pendingConversion
+    ) {
+      return null
+    }
+
+    const next = shuffleStudioQuestions(captureStudioSnapshot())
+
+    if (!next || !isQuizExtrasV2(next.extras)) {
+      return null
+    }
+
+    applyStudioMutation({
+      nextQuestions: next.values.questions,
+      nextQuestionIds: next.questionIds,
+      nextTimeline: next.extras.timeline,
+      nextScenes: next.extras.scenes,
+      nextSelectedId: next.selectedTimelineId,
+      nextCurrentIndex: next.currentIndex,
+    })
+    const entry = historyRef.current.past.at(-1)
+
+    return {
+      undo: () => {
+        // A stale toast must never undo a newer, unrelated structural edit.
+        if (entry && historyRef.current.past.at(-1) === entry) {
+          latestUndo.current()
+        }
+      },
+    }
+  }, [
+    extrasStatus,
+    isSubmitting,
+    draft.pendingDraft,
+    draft.draftConflict,
+    pendingConversion,
+    captureStudioSnapshot,
+    applyStudioMutation,
+  ])
   // Extras is the saved document. Keep these updaters pure: React may replay
   // them during render, so updating the parent from a local state updater is
   // unsafe. The existing extras synchronization mirrors the committed values.
@@ -1748,6 +1799,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       removeTimelineCard,
       duplicateTimelineCard,
       reorderTimelineCards,
+      shuffleQuestions,
       updateSceneConfig,
       updateDefaults,
       bulkApplyQuestionMode,
@@ -1784,6 +1836,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
       removeTimelineCard,
       duplicateTimelineCard,
       reorderTimelineCards,
+      shuffleQuestions,
       updateSceneConfig,
       updateDefaults,
       bulkApplyQuestionMode,

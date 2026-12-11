@@ -6,6 +6,7 @@ import {
   retireManagerClaims,
 } from "@razzia/socket/services/account-session-policy"
 import { deleteCookie } from "hono/cookie"
+import { resumeAccountBrowser, retireAccountBrowser } from "../../services/account-browser-cookie"
 import { zValidator } from "@hono/zod-validator"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import type { SessionClaims, SessionResponse } from "@razzia/common/types/auth"
@@ -118,43 +119,55 @@ const routes = new Hono()
     const token = await readRequestToken(c)
 
     if (!token) {
-      return c.json(await freshPlayerSession())
+      return c.json((await resumeAccountBrowser(c)) ?? await freshPlayerSession())
     }
 
-    try {
-      const claims = await verifyToken(token)
+    let claims: SessionClaims | undefined
+    let expiredClaims: SessionClaims | undefined
 
+    try {
+      claims = await verifyToken(token)
+    } catch (error) {
+      if (error instanceof JwtTokenExpired) {
+        try {
+          expiredClaims = await verifyIgnoringExpiry(token)
+        } catch {
+          /* An invalid token is not an owner credential. */
+        }
+      }
+    }
+
+    if (claims) {
       if (claims.managedClientId) {
         return c.json({ error: "client-session-expired" }, 401)
       }
-
+      if (
+        claims.role === SESSION_ROLES.MANAGER &&
+        claims.exp - Math.floor(Date.now() / 1000) <= 60
+      ) {
+        const renewed = await resumeAccountBrowser(c, claims)
+        if (renewed) return c.json(renewed)
+      }
       return c.json({
         token,
         clientId: claims.sub,
         role: claims.role,
         expiresAt: claims.exp,
       } satisfies SessionResponse)
-    } catch (error) {
-      if (error instanceof JwtTokenExpired) {
-        try {
-          const claims = await verifyIgnoringExpiry(token)
-
-          if (canRefreshAsPlayer(claims)) {
-            return c.json(await mintToken(claims.sub, SESSION_ROLES.PLAYER))
-          }
-
-          // Native manager access has expired, so return a fresh player below.
-          // Keep its retained session row as an external connection's revocation
-          // anchor; ordinary expiry must not act like an explicit logout.
-        } catch {
-          /* Empty */
-        }
-      }
-
-      deleteCookie(c, "tdz_media_auth", { path: "/media" })
-
-      return c.json(await freshPlayerSession())
     }
+
+    if (expiredClaims) {
+      if (canRefreshAsPlayer(expiredClaims)) {
+        return c.json(await mintToken(expiredClaims.sub, SESSION_ROLES.PLAYER))
+      }
+      // Independently authenticate the browser, never the expired JWT.
+      // A transient persistence error propagates instead of becoming logout.
+      const renewed = await resumeAccountBrowser(c, expiredClaims)
+      if (renewed) return c.json(renewed)
+    }
+
+    deleteCookie(c, "tdz_media_auth", { path: "/media" })
+    return c.json(await freshPlayerSession())
   })
   .post(
     "/manager",
@@ -204,8 +217,13 @@ const routes = new Hono()
     }
 
     const claims = await readLogoutClaims(c)
+    const retiredBrowser = retireAccountBrowser(c)
 
     if (!claims) {
+      if (retiredBrowser) {
+        deleteCookie(c, "tdz_media_auth", { path: "/media" })
+        return c.json(await freshPlayerSession())
+      }
       return c.json(
         { error: "errors:auth.unauthorized" },
         StatusCodes.UNAUTHORIZED,

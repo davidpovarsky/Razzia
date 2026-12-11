@@ -1,9 +1,10 @@
 import { SESSION_ROLES } from "@razzia/common/constants"
-import { clearToken, getRole, getToken } from "@razzia/web/lib/session"
+import { clearToken, ensureSession, getToken, setToken } from "@razzia/web/lib/session"
 import { redirect } from "@tanstack/react-router"
 
 export async function managerAuthBeforeLoad() {
-  if (getRole() !== SESSION_ROLES.MANAGER) {
+  const local = await ensureSession().catch(() => null)
+  if (local?.role !== SESSION_ROLES.MANAGER) {
     return
   }
 
@@ -27,11 +28,16 @@ export async function managerAuthBeforeLoad() {
       return
     }
 
-    const session = (await response.json()) as { role?: string }
+    const session = (await response.json()) as { role?: string; token?: string }
     isManager = session.role === SESSION_ROLES.MANAGER
 
+    if (getToken() !== token) {
+      return
+    }
     if (!isManager) {
       clearToken()
+    } else if (session.token) {
+      setToken(session.token)
     }
   } catch {
     return

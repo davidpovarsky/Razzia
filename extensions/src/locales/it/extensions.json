@@ -462,6 +462,16 @@
     "deleteCardConfirm": "Eliminare questa scheda scena dalla sequenza?"
   },
   "studio": {
+    "questionShuffle": {
+      "label": "Mescola le domande",
+      "tooltip": "Mescola le domande all’interno di ogni turno. Le altre schermate rimangono al loro posto.",
+      "success": "Domande mescolate",
+      "undo": "Annulla",
+      "minimum": "Sono necessarie almeno due domande indipendenti nella stessa sezione.",
+      "unavailable": "Completa il caricamento o la revisione delle modifiche in corso prima di mescolare le domande.",
+      "protected": "Le domande collegate a contenuti multimediali, sequenze narrative o confini fissi del tema rimangono al loro posto.",
+      "moreActions": "Altre azioni sulle domande"
+    },
     "questionImport": {
       "library": "Libreria domande",
       "excel": "Importa Excel",

@@ -145,8 +145,8 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
           ],
           timeSeconds: 15,
           cooldownSeconds: 3,
-          maxPoints: 0,
-          penalty: 0,
+          maxPoints: 850,
+          penalty: 25,
         },
         {
           key: "CARD_RESULTS",
@@ -212,6 +212,11 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
     expect(quizz.subject).toBe("שעשועון טריוויה חגיגי בעברית")
     expect(quizz.questions.length).toBe(2)
     expect(quizz.questions[0].solutions).toEqual([0])
+    expect(quizz.questions[1]).toMatchObject({
+      playMode: "survey",
+      maxPoints: 850,
+      penalty: 25,
+    })
     expect(quizz.questions[1].solutions).toBeUndefined()
     expect(extras.timeline.length).toBe(7)
     expect(
@@ -242,6 +247,10 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
     const secondParsed = parseTadaShowWorkbook(secondXlsx)
     expect(secondParsed.title).toBe("שעשועון טריוויה חגיגי בעברית")
     expect(secondParsed.cards.length).toBe(7)
+    expect(secondParsed.cards.find((card) => card.kind === "survey")).toMatchObject({
+      maxPoints: 850,
+      penalty: 25,
+    })
     expect(
       secondParsed.cards.find((card) => card.kind === "answerRecap"),
     ).toMatchObject({

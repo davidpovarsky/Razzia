@@ -21,9 +21,10 @@ import { resolveThemeBackdrop } from "../../core/show-themes/resolve"
 import { resolveOpeningCover } from "../../core/show-themes/opening-cover"
 import { OpeningCover } from "../show-themes/OpeningCover"
 import { hasAuthoredCinematicContent } from "./show-director"
+import { themeSlotForSceneKind } from "../show-themes/scene"
 
-/** Shared native data screens retain their content while the selected theme
- * owns the surrounding frame. Family is the first compiled implementation. */
+// Shared native data screens retain their content while the selected theme
+// owns the surrounding frame. Family is the first compiled implementation.
 function NativeSceneFrame({
   slot,
   children,
@@ -54,7 +55,7 @@ function NativeSceneFrame({
   }
 
   const tone = theme.slots[activeSlot].surfaceTone
-  const tokens = theme.definition.tokens
+  const { tokens } = theme.definition
   const isDark = tone === "dark"
   const ink = isDark ? "#fff5db" : tokens.foreground
   const content = (
@@ -133,12 +134,54 @@ export function TadazzMessageScreen({
   headline,
   sub,
   element,
+  hasAuthoredMedia,
+  visualSlot,
 }: {
   eyebrow?: string
   headline?: string
   sub?: string
   element?: "results" | "leaderboard"
+  hasAuthoredMedia?: boolean
+  visualSlot?: ShowThemeSlotId
 }) {
+  const theme = useOptionalShowTheme()
+  const slot =
+    useThemeVisualSlot() ??
+    visualSlot ??
+    (element === "leaderboard" ? "leaderboard" : "resultsReveal")
+
+  // Match the original School interlude in both native presentation routes.
+  if (
+    slot === "interlude" &&
+    theme?.definition.id === "school-files" &&
+    theme.definition.version === SCHOOL_FILES_THEME_VERSION &&
+    !hasAuthoredMedia
+  ) {
+    return (
+      <SchoolFilesNativeFrame slot={slot} transition>
+        <section
+          className="og-interlude interlude-panel"
+          data-testid="tadazz-screen-message"
+          data-studio-element={element}
+        >
+          <span className="og-scene-symbol" aria-hidden="true">✦</span>
+          {eyebrow && <span className="interlude-mini">{eyebrow}</span>}
+          {headline && (
+            <h2 className="interlude-title" data-studio-element="title" dir="auto">
+              {headline}
+            </h2>
+          )}
+          {headline && sub && <div className="interlude-rule" aria-hidden="true" />}
+          {sub && (
+            <p className="interlude-sub" data-studio-element="subtitle" dir="auto">
+              {sub}
+            </p>
+          )}
+        </section>
+      </SchoolFilesNativeFrame>
+    )
+  }
+
   return (
     <NativeSceneFrame
       slot={element === "leaderboard" ? "leaderboard" : "resultsReveal"}
@@ -295,6 +338,7 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
+  const slot = useThemeVisualSlot() ?? themeSlotForSceneKind(scene.kind)
   const backdrop = theme
     ? resolveThemeBackdrop(theme, "opening", scene.background)
     : undefined
@@ -349,6 +393,8 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
     <TadazzMessageScreen
       headline={scene.title}
       sub={scene.subtitle ?? scene.description}
+      visualSlot={slot}
+      hasAuthoredMedia={hasAuthoredCinematicContent(scene)}
     />
   )
 }

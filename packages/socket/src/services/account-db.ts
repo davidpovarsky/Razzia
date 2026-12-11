@@ -551,6 +551,13 @@ export function getAccountDb(): DatabaseSync {
       user_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
       expires_at INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS account_browser_sessions (
+      digest TEXT PRIMARY KEY,
+      session_id TEXT UNIQUE NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+      expires_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS account_browser_sessions_expiry
+      ON account_browser_sessions(expires_at);
     CREATE TABLE IF NOT EXISTS limits (
       key TEXT PRIMARY KEY,
       period_at INTEGER NOT NULL,

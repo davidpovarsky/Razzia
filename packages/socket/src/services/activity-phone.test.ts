@@ -8,6 +8,7 @@ import type {
   ActivityFilters,
 } from "@razzia/common/types/activity"
 import {
+  markPhoneRoomClosed,
   phoneLineMetadata,
   recordPhoneActivity,
   rememberPhoneLine,
@@ -159,6 +160,59 @@ describe("minimized phone activity", () => {
     expect(JSON.stringify(events())).not.toContain("PRIVATE_RAW_CALL")
     expect(JSON.stringify(events())).not.toContain("97239999999")
   })
+  it("separates a verified joined room closure from genuine unknown-room rejection", async () => {
+    const callId = "fixture-closed-room-call"
+    recordPhoneActivity(context, { name: "phone.joined", callId })
+    markPhoneRoomClosed(context.roomId)
+    const app = new Hono().route("/games", gameExtensionRoutes)
+    const send = (body: unknown) =>
+      app.request("/games/pilot-phone", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-tada-pilot-secret": "synthetic-protected-backend-secret-for-tests",
+        },
+        body: JSON.stringify(body),
+      })
+    const closed = await send({
+      action: "join_or_poll",
+      callId,
+      gameId: context.roomId,
+    })
+    expect(closed.status).toBe(404)
+    expect(await closed.json()).toMatchObject({
+      ok: false,
+      reason: "room_closed",
+    })
+    const hangup = await send({
+      action: "hangup",
+      callId,
+      gameId: context.roomId,
+    })
+    expect(hangup.status).toBe(404)
+    expect(events("phone.disconnected")).toHaveLength(1)
+    expect(events("phone.disconnected")[0]).toMatchObject({
+      roomId: context.roomId,
+      outcome: "observed",
+      metadata: { reasonCode: "room_closed" },
+    })
+    expect(events("phone.failed")).toHaveLength(0)
+    const rejected = await send({
+      action: "join_or_poll",
+      callId: "fixture-never-joined",
+      gameId: context.roomId,
+    })
+    expect(rejected.status).toBe(404)
+    expect(await rejected.json()).not.toHaveProperty("reason", "room_closed")
+    expect(events("phone.failed")[0]).toMatchObject({
+      roomId: null,
+      outcome: "failure",
+      metadata: { reasonCode: "invalid_room" },
+    })
+    expect(events("phone.disconnected")).toHaveLength(1)
+    expect(JSON.stringify(events())).not.toContain(callId)
+  })
+
   it("does not emit pseudonymous call facts when the dedicated HMAC key is absent", () => {
     vi.stubEnv("TADAZZ_ACTIVITY_HMAC_KEY", "")
     expect(

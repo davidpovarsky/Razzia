@@ -1,11 +1,11 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { SESSION_ROLES } from "@razzia/common/constants"
-import { getRole } from "@razzia/web/lib/session"
+import { ensureSession } from "@razzia/web/lib/session"
 import { AccountCheckoutPage } from "@razzia/web/features/manager/billing/checkout-page"
 
 export const Route = createFileRoute("/manager/checkout")({
-  beforeLoad: () => {
-    if (getRole() !== SESSION_ROLES.MANAGER) {
+  beforeLoad: async () => {
+    if ((await ensureSession()).role !== SESSION_ROLES.MANAGER) {
       // oxlint-disable-next-line typescript/only-throw-error -- TanStack redirect is the documented route control signal.
       throw redirect({ to: "/manager" })
     }

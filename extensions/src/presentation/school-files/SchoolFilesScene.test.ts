@@ -2,6 +2,7 @@ import { createElement, type ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { resolveShowTheme } from "../../core/show-themes/resolve"
+import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
 import {
   updateScopedTheme,
   type ShowThemeSlotId,
@@ -73,6 +74,14 @@ const question: TadazzV4Data = {
 const visible = (html: string) => html.replace(/<style[\s\S]*?<\/style>/gu, "")
 
 describe("original School Files composition on native controls", () => {
+  it("does not add the generic memories tagline to the public school closing", () => {
+    const demo = getPublicDemo("classroom")
+    expect(demo).toBeDefined()
+    expect(JSON.stringify(demo?.show)).not.toContain(
+      "Keep the laughter. Take the memories.",
+    )
+  })
+
   it("renders the original folder, stamps and title composition for the real authored opening", () => {
     const html = visible(
       render(
@@ -113,6 +122,8 @@ describe("original School Files composition on native controls", () => {
     expect(html).toContain("q-text")
     expect(html).toContain("What is 8 × 6?")
     expect(html).toContain("bms-question-paper")
+    expect(html).not.toContain("bms-mini-stamp")
+    expect(html).not.toContain("TRUE CLASS HISTORY")
     expect(html).not.toContain('data-testid="tadazz-card-')
     expect(html).not.toContain('data-v4="countdown-floater"')
     expect(html).not.toContain("CORRECT ANSWER")
@@ -200,6 +211,36 @@ describe("original School Files composition on native controls", () => {
     expect(visible(scene("leaderboard", {}))).not.toContain("Team Maple")
   })
 
+  it("renders the school interlude brand in a separate row from editable copy", () => {
+    const html = visible(scene("interlude", {
+      title: "Keep the momentum",
+      subtitle: "There is still time for a surprise.",
+    }))
+    expect(html).toContain("bms-transition-brand")
+    expect(html).toContain("bms-transition-content")
+    expect(html).toContain('data-studio-element="title"')
+    expect(html).toContain("Keep the momentum")
+    expect(html).toContain("There is still time for a surprise.")
+  })
+
+  it("uses the same branded composition for the native transition route", () => {
+    const html = visible(render(
+      createElement(TadazzSceneTitleScreen, {
+        scene: {
+          kind: "transition",
+          title: "Keep the momentum",
+          description: "There is still time for a surprise.",
+        },
+      }),
+      "interlude",
+    ))
+    expect(html).toContain("bms-transition-brand")
+    expect(html).toContain("bms-transition-content")
+    expect(html).toContain("Keep the momentum")
+    expect(html).toContain("There is still time for a surprise.")
+    expect(html).not.toContain("bms-personal-paper")
+  })
+
   it("retains real controlled countdown values inside the archive paper frame", () => {
     const html = visible(
       render(
@@ -229,6 +270,7 @@ describe("original School Files composition on native controls", () => {
     expect(html).toContain("Team Maple")
     expect(html).toContain("1,732")
     expect(html).toContain("bms-rosette")
+    expect(html).toContain('data-school-trophy="true"')
     const closing = visible(
       render(
         createElement(TadazzSceneTitleScreen, {

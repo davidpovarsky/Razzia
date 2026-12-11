@@ -510,7 +510,7 @@ const server = http.createServer((req, res) => {
         s.mode = "game"
         s.supportEligible = false
         s.codeAttempts = 0
-        s.codePromptSeq = 1
+        s.codeSequence = 1
         s.codeKey = "gameCode1"
         live.set(id, s)
         if (GLOBAL_JOIN && YEMOT_SUPPORT_ENABLED && isRecognizableCaller(s.phoneRaw)) {
@@ -554,8 +554,8 @@ const server = http.createServer((req, res) => {
           s.mode = "game"
           s.supportEligible = false
           s.codeAttempts = 0
-          s.codePromptSeq += 1
-          s.codeKey = "gameCode" + s.codePromptSeq
+          s.codeSequence += 1
+          s.codeKey = "gameCode" + s.codeSequence
           reply(res, 200, returnToGamePrompt(s, "supportReturn"))
           return
         }
@@ -618,8 +618,8 @@ const server = http.createServer((req, res) => {
           if (!beginRes.ok || beginRes.data?.ok !== true) {
             s.mode = "game"
             s.supportEligible = false
-            s.codePromptSeq += 1
-            s.codeKey = "gameCode" + s.codePromptSeq
+            s.codeSequence += 1
+            s.codeKey = "gameCode" + s.codeSequence
             const fallbackClip = !beginRes.ok ? "supportHuman" : "supportDenied"
             reply(res, 200, returnToGamePrompt(s, fallbackClip))
             return
@@ -629,8 +629,7 @@ const server = http.createServer((req, res) => {
           return
         }
         s.codeAttempts += 1
-        s.codePromptSeq += 1
-        s.codeKey = "gameCode" + s.codePromptSeq
+        s.codeKey = "gameCode" + ++s.codeSequence
         if (!ROOM_CODE.test(code)) {
           retryCode()
           return
@@ -678,6 +677,25 @@ const server = http.createServer((req, res) => {
           // An explicit rejection did not join anyone. Allow a different code.
           s.inviteCode = undefined
           retryCode()
+          return
+        }
+        if (
+          pollRes.status === 404 &&
+          pollRes.data?.reason === "room_closed" &&
+          s.gameId &&
+          s.joinedConfirmed
+        ) {
+          // A server-confirmed previous room has ended. Require a fresh PIN.
+          // Keep read keys monotonic so old callbacks cannot become new votes.
+          const next = createSession({ phoneRaw: s.phoneRaw })
+          next.language = s.language
+          next.codeAttempts = 0
+          next.codeSequence = s.codeSequence + 1
+          next.codeKey = "gameCode" + next.codeSequence
+          next.seq = s.seq + 1
+          forgetSession(id)
+          live.set(id, next)
+          reply(res, 200, codePrompt(next))
           return
         }
         if (pollRes.status === 404) {
@@ -732,7 +750,7 @@ const server = http.createServer((req, res) => {
         }
         // Deliver the existing /9/001 exactly once via the normal confirmed
         // join path, without replaying the old /9/000 opening.
-        if (joining) s.seq = 1
+        if (joining) s.seq = Math.max(s.seq, 1)
       }
       const targetChanged = Boolean(
         s.gameId && targetGameId && s.gameId !== targetGameId,
