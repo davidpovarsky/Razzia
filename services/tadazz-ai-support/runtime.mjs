@@ -1,7 +1,45 @@
-import { classify, language, urgent, reply } from "./knowledge.mjs"
+import {
+  classify,
+  language,
+  urgent,
+  reply,
+  isSensitiveRequest,
+  isReturnToGame,
+} from "./knowledge.mjs"
 import { safeId } from "./protocol.mjs"
 import { validWav } from "./model.mjs"
 const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
+const BLOCKED_CALLER_IDS = new Set([
+  "anonymous",
+  "withheld",
+  "private",
+  "unavailable",
+  "unknown",
+  "restricted",
+  "blocked",
+  "out of area",
+  "payphone",
+])
+function validPhone(phone) {
+  if (typeof phone !== "string") {
+    return false
+  }
+
+  const trimmed = phone.trim()
+
+  if (
+    !trimmed ||
+    trimmed.length > 32 ||
+    BLOCKED_CALLER_IDS.has(trimmed.toLowerCase()) ||
+    !/^\+?[\d\s()-]{6,32}$/.test(trimmed)
+  ) {
+    return false
+  }
+
+  const digits = trimmed.replace(/\D/g, "")
+
+  return digits.length >= 7 && digits.length <= 15
+}
 const result = (topic, lang, more = {}) => ({
   topic,
   text: reply(topic, lang),
@@ -14,6 +52,7 @@ export class SupportRuntime {
     identity,
     store,
     authority,
+    phoneLookup,
     selector,
     transcribe,
     flags = {},
@@ -24,6 +63,7 @@ export class SupportRuntime {
       identity,
       store,
       authority,
+      phoneLookup,
       selector,
       transcribe,
       flags,
@@ -94,9 +134,12 @@ export class SupportRuntime {
       this.clock() + (channel === "voice" ? 720000 : 30 * 60000),
     )
 
-    return this.store.bind(channel, actor, {
-      p: r.principal,
-      expires,
+    return this.store.bind({
+      channel,
+      actor,
+      principal: r.principal,
+      expiresAt: expires,
+      tier: "verified_web",
     })
   }
   report(channel, actor, { b, topic: _topic, why } = {}) {
@@ -136,7 +179,14 @@ export class SupportRuntime {
       correlationId,
     }).incidentId
   }
-  async handle({ channel, actor, eventId, text, lang: preferred }) {
+  async handle({
+    channel,
+    actor,
+    eventId,
+    text,
+    lang: preferred,
+    preReservedId = null,
+  }) {
     const lang =
       preferred === "he" || preferred === "en"
         ? preferred
@@ -159,6 +209,8 @@ export class SupportRuntime {
 
     if (pairing && channel !== "voice") {
       if (await this.link(channel, actor, pairing[1])) {
+        this.store.setLang?.(channel, actor, lang)
+
         return result("linked", lang)
       }
 
@@ -170,6 +222,48 @@ export class SupportRuntime {
 
     let b = this.store.binding(channel, actor)
 
+    if (!b && channel === "whatsapp" && this.phoneLookup) {
+      const normalizedPhone = actor.startsWith("+") ? actor : `+${actor}`
+
+      if (validPhone(normalizedPhone)) {
+        try {
+          const res = await this.phoneLookup({
+            phone: normalizedPhone,
+            channel: "whatsapp",
+          })
+          const accountId = res?.accountId ?? res?.entitlement?.accountId
+          const gameId = res?.gameId ?? res?.entitlement?.gameId
+
+          if (
+            res?.eligible === true &&
+            res?.entitlement?.active === true &&
+            safeId(accountId) &&
+            safeId(gameId) &&
+            Number.isSafeInteger(res.entitlement.expiresAt)
+          ) {
+            const expiresAt = Math.min(
+              res.entitlement.expiresAt,
+              this.clock() + 30 * 60000,
+            )
+            this.store.bind({
+              channel: "whatsapp",
+              actor,
+              principal: {
+                verified: true,
+                accountId,
+                gameId,
+              },
+              expiresAt,
+              tier: "caller_id_general",
+            })
+            b = this.store.binding(channel, actor)
+          }
+        } catch {
+          // Fail closed to unverified
+        }
+      }
+    }
+
     if (!b) {
       this.store.intake(channel, actor, "unverified")
 
@@ -178,6 +272,12 @@ export class SupportRuntime {
 
     if (b.human) {
       return null
+    }
+
+    this.store.setLang?.(channel, actor, lang)
+
+    if (b.tier === "caller_id_general" && isSensitiveRequest(text)) {
+      return result("extra_verify", lang)
     }
 
     const c = classify(text)
@@ -232,6 +332,8 @@ export class SupportRuntime {
       return result("human", lang, { incidentId: incident, handoff: true })
     }
 
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
+
     const prev = b.sessionId
       ? this.policy.db
           .prepare("SELECT state FROM sessions WHERE id=?")
@@ -249,6 +351,7 @@ export class SupportRuntime {
         principal: b.principal,
         entitlement: a.entitlement,
         channel,
+        emergencyIncidentId,
       })
 
       if (!s.ok) {
@@ -282,6 +385,8 @@ export class SupportRuntime {
       eventId,
       intent: c.intent,
       inputChars: text.length,
+      emergencyIncidentId,
+      preReservedId,
     })
 
     if (t.code === "duplicate") {
@@ -308,7 +413,19 @@ export class SupportRuntime {
     let { topic } = c
 
     if (this.selector) {
-      const selected = await this.selector(text)
+      let actualUsageMicroUsd = null
+      const selected = await this.selector(text, {
+        onUsage: (microUsd) => {
+          actualUsageMicroUsd = microUsd
+        },
+      })
+
+      if (t.reservationId && actualUsageMicroUsd !== null) {
+        this.policy.settleUsage({
+          reservationId: t.reservationId,
+          actualMicroUsd: actualUsageMicroUsd,
+        })
+      }
 
       if (selected === "human") {
         this.report(channel, actor, {
@@ -374,6 +491,115 @@ export class SupportRuntime {
 
     return result(topic, lang)
   }
+  async checkVoiceEligible({ caller, lineLanguage } = {}) {
+    if (!this.enabled("voice") || !this.phoneLookup || !validPhone(caller)) {
+      return { eligible: false }
+    }
+
+    try {
+      const res = await this.phoneLookup({
+        phone: caller.trim(),
+        channel: "voice",
+        lineLanguage,
+      })
+
+      return {
+        eligible: Boolean(res?.eligible === true && res?.entitlement?.active === true),
+      }
+    } catch {
+      return { eligible: false }
+    }
+  }
+  async beginVoiceCaller({ actor, caller, lang } = {}) {
+    if (
+      !this.enabled("voice") ||
+      !safeId(actor) ||
+      !this.phoneLookup ||
+      !validPhone(caller)
+    ) {
+      return { ok: false }
+    }
+
+    let res = null
+
+    try {
+      res = await this.phoneLookup({
+        phone: caller.trim(),
+        channel: "voice",
+        lineLanguage: lang,
+      })
+    } catch {
+      return { ok: false }
+    }
+
+    const accountId = res?.accountId ?? res?.entitlement?.accountId
+    const gameId = res?.gameId ?? res?.entitlement?.gameId
+
+    if (
+      res?.eligible !== true ||
+      res?.entitlement?.active !== true ||
+      res?.entitlement?.verified !== true ||
+      !safeId(accountId) ||
+      !safeId(gameId) ||
+      res.entitlement.accountId !== accountId ||
+      res.entitlement.gameId !== gameId ||
+      !Number.isSafeInteger(res.entitlement.expiresAt)
+    ) {
+      return { ok: false }
+    }
+
+    const principal = { verified: true, accountId, gameId }
+    const expiresAt = Math.min(res.entitlement.expiresAt, this.clock() + 720000)
+
+    if (
+      !this.store.bind({
+        channel: "voice",
+        actor,
+        principal,
+        expiresAt,
+        tier: "caller_id_general",
+      })
+    ) {
+      return { ok: false }
+    }
+
+    if (lang === "he" || lang === "en") {
+      this.store.setLang?.("voice", actor, lang)
+    }
+
+    const b = this.store.binding("voice", actor)
+
+    if (!b) {
+      return { ok: false }
+    }
+
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
+    const s = this.policy.admit({
+      principal: b.principal,
+      entitlement: res.entitlement,
+      channel: "voice",
+      emergencyIncidentId,
+    })
+
+    if (!s.ok) {
+      this.report("voice", actor, {
+        b,
+        topic: "phone",
+        why: s.code,
+      })
+      this.store.takeover("voice", actor)
+
+      return { ok: false, humanIntake: true }
+    }
+
+    if (!this.store.setSession("voice", actor, s.sessionId)) {
+      this.policy.end({ principal: b.principal, sessionId: s.sessionId })
+
+      return { ok: false }
+    }
+
+    return { ok: true, tier: "caller_id_general", deadline: s.deadline }
+  }
   async beginVoice(actor, code) {
     if (
       !this.enabled("voice") ||
@@ -390,10 +616,12 @@ export class SupportRuntime {
       return { ok: false }
     }
 
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
     const s = this.policy.admit({
       principal: b.principal,
       entitlement: a.entitlement,
       channel: "voice",
+      emergencyIncidentId,
     })
 
     if (!s.ok) {
@@ -436,7 +664,11 @@ export class SupportRuntime {
       return result("limit", lang, { handoff: true })
     }
 
-    // Reserve ASR cost before transcription and enforce call/turn bounds.
+    const emergencyIncidentId = this.policy.activeEmergencyIncident(b.principal)
+    let preReservedId = null
+
+    // Reserve turn/ASR cost ONCE before transcription and pass preReservedId
+    // into handle()->policy.turn() to prevent double-charging.
     const ok = this.policy.tx(() => {
       const now = this.clock()
       this.policy.expire(now)
@@ -470,16 +702,19 @@ export class SupportRuntime {
         return false
       }
 
-      if (
-        this.policy.reserve(s.account, now, {
-          voice: 0,
-          turns: 0,
-          cost: this.policy.config.textReserveMicroUsdPerTurn,
-          trustedEmergency: false,
-        }) !== "allowed"
-      ) {
+      const res = this.policy.reserveEntry(s.account, now, {
+        voice: 0,
+        turns: 0,
+        cost: this.policy.config.textReserveMicroUsdPerTurn,
+        trustedEmergency: Boolean(emergencyIncidentId),
+        sessionId: s.id,
+      })
+
+      if (res.code !== "allowed") {
         return false
       }
+
+      preReservedId = res.reservationId
 
       this.policy.db
         .prepare("INSERT INTO tas_voice_turns VALUES(?,?)")
@@ -497,7 +732,7 @@ export class SupportRuntime {
       return result("limit", lang, { handoff: true })
     }
 
-    const text = await this.transcribe?.(wav)
+    const text = await this.transcribe?.(wav, { lang })
 
     if (!text) {
       this.report("voice", actor, {
@@ -510,7 +745,25 @@ export class SupportRuntime {
       return result("human", lang, { handoff: true })
     }
 
-    return this.handle({ channel: "voice", actor, eventId, text, lang })
+    if (isReturnToGame(text)) {
+      return result("return_to_game", lang, {
+        returnToGame: true,
+        handoff: false,
+      })
+    }
+
+    if (b.tier === "caller_id_general" && isSensitiveRequest(text)) {
+      return result("extra_verify", lang, { handoff: false })
+    }
+
+    return this.handle({
+      channel: "voice",
+      actor,
+      eventId,
+      text,
+      lang,
+      preReservedId,
+    })
   }
   endVoice(actor, actualSeconds) {
     // Voice hook is trusted and signed, not a customer API.

@@ -10,6 +10,8 @@ const codeShape = {
   web: /^[A-Za-z0-9_-]{43}$/,
 }
 
+export const IDENTITY_SCHEMA_VERSION = 1
+
 export class SupportIdentity {
   constructor(path, pepper, clock = Date.now) {
     if (!Buffer.isBuffer(pepper) || pepper.length < 32) {
@@ -19,19 +21,31 @@ export class SupportIdentity {
     this.pepper = Buffer.from(pepper)
     this.clock = clock
     this.db = new DatabaseSync(path)
-    this.db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=3000;
-      CREATE TABLE IF NOT EXISTS support_codes(
-        digest TEXT PRIMARY KEY, account TEXT NOT NULL, game TEXT NOT NULL, channel TEXT NOT NULL,
-        expires INTEGER NOT NULL, redeemed INTEGER
-      );
-      CREATE TABLE IF NOT EXISTS support_attempts(
-        actor TEXT NOT NULL, window INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(actor,window)
-      );
-      CREATE TABLE IF NOT EXISTS support_issuance(
-        account TEXT NOT NULL, window INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(account,window)
-      );
-      CREATE INDEX IF NOT EXISTS code_expiry ON support_codes(expires);
-    `)
+    this.db.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=3000;")
+    this.migrate()
+  }
+  migrate() {
+    this.tx(() => {
+      const version = this.db.prepare("PRAGMA user_version").get().user_version
+
+      if (version < 1) {
+        this.db.exec(`
+          CREATE TABLE IF NOT EXISTS support_codes(
+            digest TEXT PRIMARY KEY, account TEXT NOT NULL, game TEXT NOT NULL, channel TEXT NOT NULL,
+            expires INTEGER NOT NULL, redeemed INTEGER
+          );
+          CREATE TABLE IF NOT EXISTS support_attempts(
+            actor TEXT NOT NULL, window INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(actor,window)
+          );
+          CREATE TABLE IF NOT EXISTS support_issuance(
+            account TEXT NOT NULL, window INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(account,window)
+          );
+          CREATE INDEX IF NOT EXISTS code_expiry ON support_codes(expires);
+          CREATE INDEX IF NOT EXISTS code_account ON support_codes(account);
+          PRAGMA user_version = ${IDENTITY_SCHEMA_VERSION};
+        `)
+      }
+    })
   }
   hash(label, value) {
     return createHmac("sha256", this.pepper)
@@ -54,6 +68,62 @@ export class SupportIdentity {
   close() {
     this.db.close()
     this.pepper.fill(0)
+  }
+  maintain({ operationalDays = 30 } = {}) {
+    const now = this.clock()
+    const opCutoff = now - Math.max(1, operationalDays) * 86400000
+    const windowCutoff = Math.floor(opCutoff / 900000)
+
+    return this.tx(() => {
+      const codes = this.db
+        .prepare(
+          "DELETE FROM support_codes WHERE expires<? OR (redeemed IS NOT NULL AND redeemed<?)",
+        )
+        .run(opCutoff, opCutoff).changes
+      const attempts = this.db
+        .prepare("DELETE FROM support_attempts WHERE window<?")
+        .run(windowCutoff).changes
+      const issuance = this.db
+        .prepare("DELETE FROM support_issuance WHERE window<?")
+        .run(windowCutoff).changes
+
+      return { codes, attempts, issuance }
+    })
+  }
+  exportAccount(accountId) {
+    if (!ident(accountId)) {
+      return null
+    }
+
+    // Never export raw code digests.
+    const codes = this.db
+      .prepare(
+        "SELECT game,channel,expires,redeemed FROM support_codes WHERE account=? ORDER BY expires DESC",
+      )
+      .all(accountId)
+    const issuance = this.db
+      .prepare(
+        "SELECT window,count FROM support_issuance WHERE account=? ORDER BY window DESC",
+      )
+      .all(accountId)
+
+    return { codes, issuance }
+  }
+  deleteAccount(accountId) {
+    if (!ident(accountId)) {
+      return null
+    }
+
+    return this.tx(() => {
+      const codes = this.db
+        .prepare("DELETE FROM support_codes WHERE account=?")
+        .run(accountId).changes
+      const issuance = this.db
+        .prepare("DELETE FROM support_issuance WHERE account=?")
+        .run(accountId).changes
+
+      return { codes, issuance }
+    })
   }
   // Only authenticated web account with independently verified game ownership and paid licence.
   issue({ principal, entitlement, channel }) {

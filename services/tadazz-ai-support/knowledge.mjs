@@ -52,6 +52,18 @@ export const topics = Object.freeze({
     en: "Verified. I am Tadazz's AI support. What is happening with your game?",
     he: "האימות הצליח. אני סוכן התמיכה של Tadazz. מה קורה במשחק?",
   },
+  attachment: {
+    en: "Attachments (images, audio, or files) cannot be processed by AI support. A human operator has been notified to review your message.",
+    he: "סוכן ה־AI אינו מעבד קבצים מצורפים (תמונות, שמע או מסמכים). נציג אנושי קיבל התראה לטיפול בפנייתך.",
+  },
+  extra_verify: {
+    en: "For sensitive actions or private account information, extra verification from your Tadazz web account is required. I can still help with general game troubleshooting.",
+    he: "לפעולות רגישות או לחשיפת מידע פרטי מהחשבון נדרש אימות נוסף מתוך החשבון שלכם באתר Tadazz. בינתיים אפשר להמשיך בסיוע טכני כללי למשחק.",
+  },
+  return_to_game: {
+    en: "Returning you to the game join menu now.",
+    he: "מחזיר אתכם עכשיו לתפריט ההצטרפות למשחק.",
+  },
 })
 
 export const language = (text) => (/[\u0590-\u05ff]/u.test(text) ? "he" : "en")
@@ -123,6 +135,64 @@ export const urgent = (text) =>
   /\b(live|right now|event now|happening now|everyone|no one|cannot start|can't start)\b|אירוע חי|באמצע המשחק|כרגע|עכשיו|אף אחד|כולם|לא מצליח להפעיל/iu.test(
     text,
   )
+
+function normalizeText(text) {
+  if (typeof text !== "string") {
+    return ""
+  }
+
+  return text
+    .normalize("NFKC")
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "")
+    .trim()
+}
+
+const sensitivePatterns = [
+  /\b(email(\s+address)?|e-mail|private\s+(account|info|information|data|details)|personal\s+(info|information|data|details)|account\s+(details|info|information|profile|data|history))\b/iu,
+  /\b(invoices?|receipts?|credit\s*card|debit\s*card|card\s+(number|details|info|last)|billing\s+(details|info|information|address|history|statement)|payment\s+(details|method|methods|card|history|info)|bank\s+(account|details))\b/iu,
+  /\b(refunds?|chargeback|reimburse|cancel\s+(my\s+)?(subscription|plan|licen[cs]e|order|payment|membership|account)|change\s+(my\s+)?(plan|subscription|licen[cs]e|billing|email|phone|password|login|security|account)|extend\s+(my\s+)?licen[cs]e|grant\s+(a\s+)?licen[cs]e|transfer\s+(my\s+)?(licen[cs]e|account|game)|issue\s+(a\s+)?(refund|credit|invoice)|update\s+(my\s+)?(card|billing|payment|email|password|account)|reverse\s+(the\s+)?charge)\b/iu,
+  /\b(password|passcode|reset\s+(my\s+)?(password|login|2fa|mfa|security|account|game|licen[cs]e|scores)|two-?factor|2fa|mfa|security\s+(settings|code|key)|api\s+key|access\s+token|secret\s+key)\b/iu,
+  /\b(delete\s+(my\s+)?(account|data|game|games|profile|licen[cs]e)|remove\s+(my\s+)?(account|data|game|games|card)|close\s+(my\s+)?account|erase\s+(my\s+)?(account|data)|export\s+(my\s+)?(data|account|games|info)|download\s+(my\s+)?(data|account|invoice|receipt)|gdpr|modify\s+(my\s+)?(game|licen[cs]e|account)|edit\s+(my\s+)?(account|billing|licen[cs]e))\b/iu,
+  /אימייל|מייל|דוא"?ל|דואר\s+אלקטרוני|פרטים\s+אישיים|מידע\s+פרטי|פרטי\s+(ה)?חשבון|חשבוני(ת|ות)|קבלה|קבלות|כרטיס\s+אשראי|אשראי|פרטי\s+(תשלום|חיוב|אשראי|כרטיס)|אמצעי\s+תשלום|החזר\s+כספי|זיכוי|להחזיר\s+(לי\s+)?כסף|(בטל|לבטל)\s+(את\s+)?(ה)?(מנוי|רישיון|חיוב|תשלום|חשבון|הזמנה)|ביטול\s+(מנוי|רישיון|חיוב|עסקה|חשבון)|(שנה|לשנות)\s+(את\s+)?(ה)?(רישיון|מנוי|תשלום|אימייל|מייל|סיסמה|סיסמא|טלפון|חשבון)|להאריך\s+(את\s+)?(ה)?רישיון|העברת\s+רישיון|סיסמה|סיסמא|איפוס\s+(סיסמה|סיסמא|חשבון)|שחזור\s+(סיסמה|סיסמא|חשבון)|הגדרות\s+אבטחה|אימות\s+דו[\s-]?שלבי|(מחק|למחוק)\s+(את\s+)?(ה)?(חשבון|משחק|נתונים|מידע|רישיון)|מחיקת\s+(חשבון|נתונים|מידע|משחק)|(ייצא|לייצא)\s+(את\s+)?(ה)?(נתונים|מידע|חשבון)|ייצוא\s+(נתונים|מידע|חשבון)|הורדת\s+(נתונים|מידע|חשבונית)|(סגור|לסגור)\s+(את\s+)?(ה)?חשבון/iu,
+]
+
+export function isSensitiveRequest(text) {
+  const t = normalizeText(text)
+
+  if (!t || t.length > 2000) {
+    return false
+  }
+
+  return sensitivePatterns.some((r) => r.test(t))
+}
+
+export function isReturnToGame(text) {
+  const t = normalizeText(text)
+
+  if (!t || t.length > 2000) {
+    return false
+  }
+
+  if (
+    /\b(return\s+to\s+(the\s+)?(game|join\s+menu|menu)|back\s+to\s+(the\s+)?(game|join\s+menu|menu)|go\s+back\s+to\s+(the\s+)?game|enter\s+(a\s+|the\s+)?(room|game)\s+code|game\s+join\s+menu)\b|חזרה\s+למשחק|לחזור\s+למשחק|חזור\s+למשחק|תפריט\s+(ה)?הצטרפות|קוד\s+חדר/iu.test(
+      t,
+    )
+  ) {
+    return true
+  }
+
+  if (
+    /\b(cannot|can't|cant|unable|won't|not\s+able|fail(ed|ing)?|problem|issue|error|how\s+to|why)\b|לא\s+מצליח|אי\s+אפשר|בעיה|תקלה|שגיאה|איך/iu.test(
+      t,
+    )
+  ) {
+    return false
+  }
+
+  return /\b(join\s+(the|a|my)\s+game|put\s+me\s+in\s+(the\s+)?game|take\s+me\s+to\s+(the\s+)?game)\b|להצטרף\s+למשחק|רוצה\s+להצטרף/iu.test(
+    t,
+  )
+}
 
 export function reply(topic, lang = "en") {
   return (topics[topic] ?? topics.clarify)[lang === "he" ? "he" : "en"]
