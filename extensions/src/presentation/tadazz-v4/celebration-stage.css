@@ -844,7 +844,7 @@
     [data-theme-palette="birthday-spotlight"],
     [data-theme-palette="through-the-years"]
   )
-  .answer-card::before {
+  :is(.answer-card, .choice-slot.tz-card)::before {
   display: none;
 }
 
