@@ -475,6 +475,8 @@ input {
   min-height: clamp(88px, 14vh, 120px);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
+  /* Let wrapped answer text absorb row height; keep results aligned below. */
+  grid-template-rows: minmax(min-content, 1fr) auto;
   align-items: center;
   gap: 10px 14px;
   padding: 16px clamp(14px, 1.7vw, 24px);
