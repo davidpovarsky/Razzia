@@ -1,0 +1,4372 @@
+{
+  "sourceCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "hostBridgeCompiledAt": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "reusedHostAcrossSourceCommit": true,
+  "hostBridgeInputHashesReverified": true,
+  "locatorPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/AFTER_RUNTIME_LOCATOR.json",
+  "sourceUnchanged": true,
+  "syntheticData": true,
+  "customerData": false,
+  "newPackageCompilation": false,
+  "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+  "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+  "parentOrigin": "http://127.0.0.1:45430",
+  "childOrigin": "http://127.0.0.1:44493",
+  "buildDirectory": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/sealed-host-build-02",
+  "packageReceipts": [
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/sealed-after-01/time-travellers-original/bundle.json",
+      "sha256": "eefd7edf5752582b67fed371673c90d2220d323a3e0073d1f7429b9a8fd34dcd",
+      "jsSha256": "48a9d7144787b235184575f6a11e73a0c4ec22a282734549fd2893c643c73897",
+      "cssSha256": "d02fbb8ec7ec947d60c47f8284337930f2baa516bcb7119e57f39b3481e0df76",
+      "assetCount": 3
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/sealed-after-01/staff-party-original/bundle.json",
+      "sha256": "c6b284b8d4b06d295a8eb4a5f4c96abec6db0e3fd1918c9e565b703c25c01eb7",
+      "jsSha256": "68e8c28e71cd3031460391f34eb29a48a4c41786f8044d32935ad4f4d402ffd1",
+      "cssSha256": "8dcceb39608f1cd5d7998d904527867dd6a09e29af65b152ca79a41d7a45fe2a",
+      "assetCount": 3
+    }
+  ],
+  "cases": [
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "time-travellers-chromium-en-desktop-question.png",
+        "time-travellers-chromium-en-desktop-question-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "voting",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "question"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 808,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 134.390625,
+            "y": 262.21875,
+            "width": 1096.21875,
+            "height": 68.78125,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "49.14px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "Choose your answer on your phone",
+            "x": 134.390625,
+            "y": 680.59375,
+            "width": 1096.21875,
+            "height": 22.1875,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 134.390625,
+              "y": 362.578125,
+              "width": 535.140625,
+              "height": 137.1875,
+              "bottom": 499.765625,
+              "right": 669.53125
+            },
+            "percent": null,
+            "content": {
+              "x": 228.78125,
+              "y": 385.671875,
+              "width": 415.546875,
+              "height": 36.984375,
+              "bottom": 422.65625,
+              "right": 644.328125
+            },
+            "verdict": null,
+            "percentText": null
+          },
+          {
+            "card": {
+              "x": 695.453125,
+              "y": 362.578125,
+              "width": 535.15625,
+              "height": 137.1875,
+              "bottom": 499.765625,
+              "right": 1230.609375
+            },
+            "percent": null,
+            "content": {
+              "x": 789.84375,
+              "y": 385.671875,
+              "width": 415.5625,
+              "height": 36.984375,
+              "bottom": 422.65625,
+              "right": 1205.40625
+            },
+            "verdict": null,
+            "percentText": null
+          },
+          {
+            "card": {
+              "x": 134.390625,
+              "y": 527.40625,
+              "width": 535.140625,
+              "height": 137.1875,
+              "bottom": 664.59375,
+              "right": 669.53125
+            },
+            "percent": null,
+            "content": {
+              "x": 228.78125,
+              "y": 550.5,
+              "width": 415.546875,
+              "height": 36.984375,
+              "bottom": 587.484375,
+              "right": 644.328125
+            },
+            "verdict": null,
+            "percentText": null
+          },
+          {
+            "card": {
+              "x": 695.453125,
+              "y": 527.40625,
+              "width": 535.15625,
+              "height": 137.1875,
+              "bottom": 664.59375,
+              "right": 1230.609375
+            },
+            "percent": null,
+            "content": {
+              "x": 789.84375,
+              "y": 550.5,
+              "width": 415.5625,
+              "height": 36.984375,
+              "bottom": 587.484375,
+              "right": 1205.40625
+            },
+            "verdict": null,
+            "percentText": null
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "voting",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Time Travellers",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 40,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "voting",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "question"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 808,
+              "scrollY": 40
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 134.390625,
+                "y": 222.21875,
+                "width": 1096.21875,
+                "height": 68.78125,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "49.14px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "Choose your answer on your phone",
+                "x": 134.390625,
+                "y": 640.59375,
+                "width": 1096.21875,
+                "height": 22.1875,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "answerRows": [
+              {
+                "card": {
+                  "x": 134.390625,
+                  "y": 322.578125,
+                  "width": 535.140625,
+                  "height": 137.1875,
+                  "bottom": 459.765625,
+                  "right": 669.53125
+                },
+                "percent": null,
+                "content": {
+                  "x": 228.78125,
+                  "y": 345.671875,
+                  "width": 415.546875,
+                  "height": 36.984375,
+                  "bottom": 382.65625,
+                  "right": 644.328125
+                },
+                "verdict": null,
+                "percentText": null
+              },
+              {
+                "card": {
+                  "x": 695.453125,
+                  "y": 322.578125,
+                  "width": 535.15625,
+                  "height": 137.1875,
+                  "bottom": 459.765625,
+                  "right": 1230.609375
+                },
+                "percent": null,
+                "content": {
+                  "x": 789.84375,
+                  "y": 345.671875,
+                  "width": 415.5625,
+                  "height": 36.984375,
+                  "bottom": 382.65625,
+                  "right": 1205.40625
+                },
+                "verdict": null,
+                "percentText": null
+              },
+              {
+                "card": {
+                  "x": 134.390625,
+                  "y": 487.40625,
+                  "width": 535.140625,
+                  "height": 137.1875,
+                  "bottom": 624.59375,
+                  "right": 669.53125
+                },
+                "percent": null,
+                "content": {
+                  "x": 228.78125,
+                  "y": 510.5,
+                  "width": 415.546875,
+                  "height": 36.984375,
+                  "bottom": 547.484375,
+                  "right": 644.328125
+                },
+                "verdict": null,
+                "percentText": null
+              },
+              {
+                "card": {
+                  "x": 695.453125,
+                  "y": 487.40625,
+                  "width": 535.15625,
+                  "height": 137.1875,
+                  "bottom": 624.59375,
+                  "right": 1230.609375
+                },
+                "percent": null,
+                "content": {
+                  "x": 789.84375,
+                  "y": 510.5,
+                  "width": 415.5625,
+                  "height": 36.984375,
+                  "bottom": 547.484375,
+                  "right": 1205.40625
+                },
+                "verdict": null,
+                "percentText": null
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-chromium-en-desktop-question-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "time-travellers-chromium-en-desktop-results.png",
+        "time-travellers-chromium-en-desktop-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 782,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\nResults\nQA — Which answer matches the clue?\n1\nQA — First answer\n15%\n2\nQA — Second answer\n55%\nCorrect answer\n3\nQA — Third answer\n20%\n4\nQA — Fourth answer\n10%\n\n20 Responses · Voting closed",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 134.390625,
+            "y": 236.296875,
+            "width": 1096.21875,
+            "height": 68.78125,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "49.14px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 Responses · Voting closed",
+            "x": 134.390625,
+            "y": 654.671875,
+            "width": 1096.21875,
+            "height": 22.1875,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 134.390625,
+              "y": 336.65625,
+              "width": 535.140625,
+              "height": 137.1875,
+              "bottom": 473.84375,
+              "right": 669.53125
+            },
+            "percent": {
+              "x": 578.203125,
+              "y": 418.796875,
+              "width": 66.125,
+              "height": 36.09375,
+              "bottom": 454.890625,
+              "right": 644.328125
+            },
+            "content": {
+              "x": 228.78125,
+              "y": 359.75,
+              "width": 415.546875,
+              "height": 36.984375,
+              "bottom": 396.734375,
+              "right": 644.328125
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 695.453125,
+              "y": 336.65625,
+              "width": 535.15625,
+              "height": 137.1875,
+              "bottom": 473.84375,
+              "right": 1230.609375
+            },
+            "percent": {
+              "x": 1139.28125,
+              "y": 418.796875,
+              "width": 66.125,
+              "height": 36.09375,
+              "bottom": 454.890625,
+              "right": 1205.40625
+            },
+            "content": {
+              "x": 789.84375,
+              "y": 359.75,
+              "width": 415.5625,
+              "height": 36.984375,
+              "bottom": 396.734375,
+              "right": 1205.40625
+            },
+            "verdict": {
+              "x": 720.65625,
+              "y": 421.8125,
+              "width": 163.796875,
+              "height": 30.046875,
+              "bottom": 451.859375,
+              "right": 884.453125
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 134.390625,
+              "y": 501.484375,
+              "width": 535.140625,
+              "height": 137.1875,
+              "bottom": 638.671875,
+              "right": 669.53125
+            },
+            "percent": {
+              "x": 578.203125,
+              "y": 583.625,
+              "width": 66.125,
+              "height": 36.09375,
+              "bottom": 619.71875,
+              "right": 644.328125
+            },
+            "content": {
+              "x": 228.78125,
+              "y": 524.578125,
+              "width": 415.546875,
+              "height": 36.984375,
+              "bottom": 561.5625,
+              "right": 644.328125
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 695.453125,
+              "y": 501.484375,
+              "width": 535.15625,
+              "height": 137.1875,
+              "bottom": 638.671875,
+              "right": 1230.609375
+            },
+            "percent": {
+              "x": 1139.28125,
+              "y": 583.625,
+              "width": 66.125,
+              "height": 36.09375,
+              "bottom": 619.71875,
+              "right": 1205.40625
+            },
+            "content": {
+              "x": 789.84375,
+              "y": 524.578125,
+              "width": 415.5625,
+              "height": 36.984375,
+              "bottom": 561.5625,
+              "right": 1205.40625
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": [
+          {
+            "first": 0,
+            "second": 1,
+            "delta": 0
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "delta": 0
+          }
+        ]
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "results",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Time Travellers",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 14,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 782,
+              "scrollY": 14
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\nResults\nQA — Which answer matches the clue?\n1\nQA — First answer\n15%\n2\nQA — Second answer\n55%\nCorrect answer\n3\nQA — Third answer\n20%\n4\nQA — Fourth answer\n10%\n\n20 Responses · Voting closed",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 134.390625,
+                "y": 222.296875,
+                "width": 1096.21875,
+                "height": 68.78125,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "49.14px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 Responses · Voting closed",
+                "x": 134.390625,
+                "y": 640.671875,
+                "width": 1096.21875,
+                "height": 22.1875,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "answerRows": [
+              {
+                "card": {
+                  "x": 134.390625,
+                  "y": 322.65625,
+                  "width": 535.140625,
+                  "height": 137.1875,
+                  "bottom": 459.84375,
+                  "right": 669.53125
+                },
+                "percent": {
+                  "x": 578.203125,
+                  "y": 404.796875,
+                  "width": 66.125,
+                  "height": 36.09375,
+                  "bottom": 440.890625,
+                  "right": 644.328125
+                },
+                "content": {
+                  "x": 228.78125,
+                  "y": 345.75,
+                  "width": 415.546875,
+                  "height": 36.984375,
+                  "bottom": 382.734375,
+                  "right": 644.328125
+                },
+                "verdict": null,
+                "percentText": "15%"
+              },
+              {
+                "card": {
+                  "x": 695.453125,
+                  "y": 322.65625,
+                  "width": 535.15625,
+                  "height": 137.1875,
+                  "bottom": 459.84375,
+                  "right": 1230.609375
+                },
+                "percent": {
+                  "x": 1139.28125,
+                  "y": 404.796875,
+                  "width": 66.125,
+                  "height": 36.09375,
+                  "bottom": 440.890625,
+                  "right": 1205.40625
+                },
+                "content": {
+                  "x": 789.84375,
+                  "y": 345.75,
+                  "width": 415.5625,
+                  "height": 36.984375,
+                  "bottom": 382.734375,
+                  "right": 1205.40625
+                },
+                "verdict": {
+                  "x": 720.65625,
+                  "y": 407.8125,
+                  "width": 163.796875,
+                  "height": 30.046875,
+                  "bottom": 437.859375,
+                  "right": 884.453125
+                },
+                "percentText": "55%"
+              },
+              {
+                "card": {
+                  "x": 134.390625,
+                  "y": 487.484375,
+                  "width": 535.140625,
+                  "height": 137.1875,
+                  "bottom": 624.671875,
+                  "right": 669.53125
+                },
+                "percent": {
+                  "x": 578.203125,
+                  "y": 569.625,
+                  "width": 66.125,
+                  "height": 36.09375,
+                  "bottom": 605.71875,
+                  "right": 644.328125
+                },
+                "content": {
+                  "x": 228.78125,
+                  "y": 510.578125,
+                  "width": 415.546875,
+                  "height": 36.984375,
+                  "bottom": 547.5625,
+                  "right": 644.328125
+                },
+                "verdict": null,
+                "percentText": "20%"
+              },
+              {
+                "card": {
+                  "x": 695.453125,
+                  "y": 487.484375,
+                  "width": 535.15625,
+                  "height": 137.1875,
+                  "bottom": 624.671875,
+                  "right": 1230.609375
+                },
+                "percent": {
+                  "x": 1139.28125,
+                  "y": 569.625,
+                  "width": 66.125,
+                  "height": 36.09375,
+                  "bottom": 605.71875,
+                  "right": 1205.40625
+                },
+                "content": {
+                  "x": 789.84375,
+                  "y": 510.578125,
+                  "width": 415.5625,
+                  "height": 36.984375,
+                  "bottom": 547.5625,
+                  "right": 1205.40625
+                },
+                "verdict": null,
+                "percentText": "10%"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-chromium-en-desktop-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-chromium-he-ipad-results.png",
+        "time-travellers-chromium-he-ipad-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 851,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 101.3125,
+            "y": 223.140625,
+            "width": 821.375,
+            "height": 124.921875,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "36.864px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 101.3125,
+            "y": 738.78125,
+            "width": 821.375,
+            "height": 16.640625,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 521.734375,
+              "y": 373.75,
+              "width": 400.953125,
+              "height": 197,
+              "bottom": 570.75,
+              "right": 922.6875
+            },
+            "percent": {
+              "x": 541.140625,
+              "y": 520.203125,
+              "width": 49.59375,
+              "height": 27.078125,
+              "bottom": 547.28125,
+              "right": 590.734375
+            },
+            "content": {
+              "x": 541.140625,
+              "y": 389.75,
+              "width": 305.75,
+              "height": 111,
+              "bottom": 500.75,
+              "right": 846.890625
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 101.3125,
+              "y": 373.75,
+              "width": 400.96875,
+              "height": 197,
+              "bottom": 570.75,
+              "right": 502.28125
+            },
+            "percent": {
+              "x": 120.71875,
+              "y": 520.203125,
+              "width": 49.59375,
+              "height": 27.078125,
+              "bottom": 547.28125,
+              "right": 170.3125
+            },
+            "content": {
+              "x": 120.71875,
+              "y": 417.5,
+              "width": 305.765625,
+              "height": 55.5,
+              "bottom": 473,
+              "right": 426.484375
+            },
+            "verdict": {
+              "x": 350.59375,
+              "y": 519.703125,
+              "width": 132.28125,
+              "height": 28.09375,
+              "bottom": 547.796875,
+              "right": 482.875
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 521.734375,
+              "y": 598.390625,
+              "width": 400.953125,
+              "height": 124.390625,
+              "bottom": 722.78125,
+              "right": 922.6875
+            },
+            "percent": {
+              "x": 541.140625,
+              "y": 672.234375,
+              "width": 49.59375,
+              "height": 27.078125,
+              "bottom": 699.3125,
+              "right": 590.734375
+            },
+            "content": {
+              "x": 541.140625,
+              "y": 619.703125,
+              "width": 305.75,
+              "height": 27.75,
+              "bottom": 647.453125,
+              "right": 846.890625
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 101.3125,
+              "y": 598.390625,
+              "width": 400.96875,
+              "height": 124.390625,
+              "bottom": 722.78125,
+              "right": 502.28125
+            },
+            "percent": {
+              "x": 120.71875,
+              "y": 672.234375,
+              "width": 49.59375,
+              "height": 27.078125,
+              "bottom": 699.3125,
+              "right": 170.3125
+            },
+            "content": {
+              "x": 120.71875,
+              "y": 619.703125,
+              "width": 305.765625,
+              "height": 27.75,
+              "bottom": 647.453125,
+              "right": 426.484375
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": [
+          {
+            "first": 0,
+            "second": 1,
+            "delta": 0
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "delta": 0
+          }
+        ]
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 83,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 851,
+              "scrollY": 83
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 101.3125,
+                "y": 140.140625,
+                "width": 821.375,
+                "height": 124.921875,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "36.864px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 101.3125,
+                "y": 655.78125,
+                "width": 821.375,
+                "height": 16.640625,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "13.312px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "answerRows": [
+              {
+                "card": {
+                  "x": 521.734375,
+                  "y": 290.75,
+                  "width": 400.953125,
+                  "height": 197,
+                  "bottom": 487.75,
+                  "right": 922.6875
+                },
+                "percent": {
+                  "x": 541.140625,
+                  "y": 437.203125,
+                  "width": 49.59375,
+                  "height": 27.078125,
+                  "bottom": 464.28125,
+                  "right": 590.734375
+                },
+                "content": {
+                  "x": 541.140625,
+                  "y": 306.75,
+                  "width": 305.75,
+                  "height": 111,
+                  "bottom": 417.75,
+                  "right": 846.890625
+                },
+                "verdict": null,
+                "percentText": "15%"
+              },
+              {
+                "card": {
+                  "x": 101.3125,
+                  "y": 290.75,
+                  "width": 400.96875,
+                  "height": 197,
+                  "bottom": 487.75,
+                  "right": 502.28125
+                },
+                "percent": {
+                  "x": 120.71875,
+                  "y": 437.203125,
+                  "width": 49.59375,
+                  "height": 27.078125,
+                  "bottom": 464.28125,
+                  "right": 170.3125
+                },
+                "content": {
+                  "x": 120.71875,
+                  "y": 334.5,
+                  "width": 305.765625,
+                  "height": 55.5,
+                  "bottom": 390,
+                  "right": 426.484375
+                },
+                "verdict": {
+                  "x": 350.59375,
+                  "y": 436.703125,
+                  "width": 132.28125,
+                  "height": 28.09375,
+                  "bottom": 464.796875,
+                  "right": 482.875
+                },
+                "percentText": "55%"
+              },
+              {
+                "card": {
+                  "x": 521.734375,
+                  "y": 515.390625,
+                  "width": 400.953125,
+                  "height": 124.390625,
+                  "bottom": 639.78125,
+                  "right": 922.6875
+                },
+                "percent": {
+                  "x": 541.140625,
+                  "y": 589.234375,
+                  "width": 49.59375,
+                  "height": 27.078125,
+                  "bottom": 616.3125,
+                  "right": 590.734375
+                },
+                "content": {
+                  "x": 541.140625,
+                  "y": 536.703125,
+                  "width": 305.75,
+                  "height": 27.75,
+                  "bottom": 564.453125,
+                  "right": 846.890625
+                },
+                "verdict": null,
+                "percentText": "20%"
+              },
+              {
+                "card": {
+                  "x": 101.3125,
+                  "y": 515.390625,
+                  "width": 400.96875,
+                  "height": 124.390625,
+                  "bottom": 639.78125,
+                  "right": 502.28125
+                },
+                "percent": {
+                  "x": 120.71875,
+                  "y": 589.234375,
+                  "width": 49.59375,
+                  "height": 27.078125,
+                  "bottom": 616.3125,
+                  "right": 170.3125
+                },
+                "content": {
+                  "x": 120.71875,
+                  "y": 536.703125,
+                  "width": 305.765625,
+                  "height": 27.75,
+                  "bottom": 564.453125,
+                  "right": 426.484375
+                },
+                "verdict": null,
+                "percentText": "10%"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-chromium-he-ipad-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-chromium-he-phone-results.png",
+        "time-travellers-chromium-he-phone-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1190,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 48,
+            "y": 226,
+            "width": 294,
+            "height": 189.75,
+            "scrollWidth": 294,
+            "clientWidth": 294,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 48,
+            "y": 1087.53125,
+            "width": 294,
+            "height": 16.25,
+            "scrollWidth": 294,
+            "clientWidth": 294,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 48,
+              "y": 444.75,
+              "width": 294,
+              "height": 173.5625,
+              "bottom": 618.3125,
+              "right": 342
+            },
+            "percent": {
+              "x": 62,
+              "y": 568.65625,
+              "width": 46.6875,
+              "height": 25.296875,
+              "bottom": 593.953125,
+              "right": 108.6875
+            },
+            "content": {
+              "x": 62,
+              "y": 462.75,
+              "width": 222,
+              "height": 89.5625,
+              "bottom": 552.3125,
+              "right": 284
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 48,
+              "y": 640.3125,
+              "width": 294,
+              "height": 128.78125,
+              "bottom": 769.09375,
+              "right": 342
+            },
+            "percent": {
+              "x": 62,
+              "y": 719.4375,
+              "width": 46.6875,
+              "height": 25.296875,
+              "bottom": 744.734375,
+              "right": 108.6875
+            },
+            "content": {
+              "x": 62,
+              "y": 658.3125,
+              "width": 222,
+              "height": 44.78125,
+              "bottom": 703.09375,
+              "right": 284
+            },
+            "verdict": {
+              "x": 199.71875,
+              "y": 718.046875,
+              "width": 128.28125,
+              "height": 28.09375,
+              "bottom": 746.140625,
+              "right": 328
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 48,
+              "y": 791.09375,
+              "width": 294,
+              "height": 128.78125,
+              "bottom": 919.875,
+              "right": 342
+            },
+            "percent": {
+              "x": 62,
+              "y": 870.21875,
+              "width": 46.6875,
+              "height": 25.296875,
+              "bottom": 895.515625,
+              "right": 108.6875
+            },
+            "content": {
+              "x": 62,
+              "y": 809.09375,
+              "width": 222,
+              "height": 44.78125,
+              "bottom": 853.875,
+              "right": 284
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 48,
+              "y": 941.875,
+              "width": 294,
+              "height": 128.78125,
+              "bottom": 1070.65625,
+              "right": 342
+            },
+            "percent": {
+              "x": 62,
+              "y": 1021,
+              "width": 46.6875,
+              "height": 25.296875,
+              "bottom": 1046.296875,
+              "right": 108.6875
+            },
+            "content": {
+              "x": 62,
+              "y": 959.875,
+              "width": 222,
+              "height": 44.78125,
+              "bottom": 1004.65625,
+              "right": 284
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 5,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 346,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 1190,
+              "scrollY": 346
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 48,
+                "y": -120,
+                "width": 294,
+                "height": 189.75,
+                "scrollWidth": 294,
+                "clientWidth": 294,
+                "font": "",
+                "fontSize": "28px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 48,
+                "y": 741.53125,
+                "width": 294,
+                "height": 16.25,
+                "scrollWidth": 294,
+                "clientWidth": 294,
+                "font": "",
+                "fontSize": "13px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "answerRows": [
+              {
+                "card": {
+                  "x": 48,
+                  "y": 98.75,
+                  "width": 294,
+                  "height": 173.5625,
+                  "bottom": 272.3125,
+                  "right": 342
+                },
+                "percent": {
+                  "x": 62,
+                  "y": 222.65625,
+                  "width": 46.6875,
+                  "height": 25.296875,
+                  "bottom": 247.953125,
+                  "right": 108.6875
+                },
+                "content": {
+                  "x": 62,
+                  "y": 116.75,
+                  "width": 222,
+                  "height": 89.5625,
+                  "bottom": 206.3125,
+                  "right": 284
+                },
+                "verdict": null,
+                "percentText": "15%"
+              },
+              {
+                "card": {
+                  "x": 48,
+                  "y": 294.3125,
+                  "width": 294,
+                  "height": 128.78125,
+                  "bottom": 423.09375,
+                  "right": 342
+                },
+                "percent": {
+                  "x": 62,
+                  "y": 373.4375,
+                  "width": 46.6875,
+                  "height": 25.296875,
+                  "bottom": 398.734375,
+                  "right": 108.6875
+                },
+                "content": {
+                  "x": 62,
+                  "y": 312.3125,
+                  "width": 222,
+                  "height": 44.78125,
+                  "bottom": 357.09375,
+                  "right": 284
+                },
+                "verdict": {
+                  "x": 199.71875,
+                  "y": 372.046875,
+                  "width": 128.28125,
+                  "height": 28.09375,
+                  "bottom": 400.140625,
+                  "right": 328
+                },
+                "percentText": "55%"
+              },
+              {
+                "card": {
+                  "x": 48,
+                  "y": 445.09375,
+                  "width": 294,
+                  "height": 128.78125,
+                  "bottom": 573.875,
+                  "right": 342
+                },
+                "percent": {
+                  "x": 62,
+                  "y": 524.21875,
+                  "width": 46.6875,
+                  "height": 25.296875,
+                  "bottom": 549.515625,
+                  "right": 108.6875
+                },
+                "content": {
+                  "x": 62,
+                  "y": 463.09375,
+                  "width": 222,
+                  "height": 44.78125,
+                  "bottom": 507.875,
+                  "right": 284
+                },
+                "verdict": null,
+                "percentText": "20%"
+              },
+              {
+                "card": {
+                  "x": 48,
+                  "y": 595.875,
+                  "width": 294,
+                  "height": 128.78125,
+                  "bottom": 724.65625,
+                  "right": 342
+                },
+                "percent": {
+                  "x": 62,
+                  "y": 675,
+                  "width": 46.6875,
+                  "height": 25.296875,
+                  "bottom": 700.296875,
+                  "right": 108.6875
+                },
+                "content": {
+                  "x": 62,
+                  "y": 613.875,
+                  "width": 222,
+                  "height": 44.78125,
+                  "bottom": 658.65625,
+                  "right": 284
+                },
+                "verdict": null,
+                "percentText": "10%"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-chromium-he-phone-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "staff-party-chromium-en-desktop-question.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "voting",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "question"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "Out of Office\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "sp-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 77.796875,
+            "y": 215.171875,
+            "width": 1209.40625,
+            "height": 57.5625,
+            "scrollWidth": 1209,
+            "clientWidth": 1209,
+            "font": "",
+            "fontSize": "50.505px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-question-foot",
+            "text": "Choose your answer on your phone",
+            "x": 77.796875,
+            "y": 638.46875,
+            "width": 1209.40625,
+            "height": 23.0625,
+            "scrollWidth": 1209,
+            "clientWidth": 1209,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(61, 76, 83)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 77.796875,
+              "y": 310.03125,
+              "width": 593.1875,
+              "height": 141.1875,
+              "bottom": 451.21875,
+              "right": 670.984375
+            },
+            "percent": null,
+            "content": {
+              "x": 168.1875,
+              "y": 341.421875,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 377.828125,
+              "right": 645.78125
+            },
+            "verdict": null,
+            "percentText": null
+          },
+          {
+            "card": {
+              "x": 694.015625,
+              "y": 310.03125,
+              "width": 593.1875,
+              "height": 141.1875,
+              "bottom": 451.21875,
+              "right": 1287.203125
+            },
+            "percent": null,
+            "content": {
+              "x": 784.40625,
+              "y": 341.421875,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 377.828125,
+              "right": 1262
+            },
+            "verdict": null,
+            "percentText": null
+          },
+          {
+            "card": {
+              "x": 77.796875,
+              "y": 474.25,
+              "width": 593.1875,
+              "height": 141.1875,
+              "bottom": 615.4375,
+              "right": 670.984375
+            },
+            "percent": null,
+            "content": {
+              "x": 168.1875,
+              "y": 505.640625,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 542.046875,
+              "right": 645.78125
+            },
+            "verdict": null,
+            "percentText": null
+          },
+          {
+            "card": {
+              "x": 694.015625,
+              "y": 474.25,
+              "width": 593.1875,
+              "height": 141.1875,
+              "bottom": 615.4375,
+              "right": 1287.203125
+            },
+            "percent": null,
+            "content": {
+              "x": 784.40625,
+              "y": 505.640625,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 542.046875,
+              "right": 1262
+            },
+            "verdict": null,
+            "percentText": null
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "voting",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Staff Party",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": null
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "staff-party-chromium-en-desktop-results.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "results"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "Out of Office\nQuestion 12 / 34\nRound 2\nResults\nQA — Which answer matches the clue?\n1\nQA — First answer\n15%\n2\nQA — Second answer\nCorrect answer\n55%\n3\nQA — Third answer\n20%\n4\nQA — Fourth answer\n10%\n\n20 Responses · Voting closed",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "sp-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 77.796875,
+            "y": 189.25,
+            "width": 1209.40625,
+            "height": 57.5625,
+            "scrollWidth": 1209,
+            "clientWidth": 1209,
+            "font": "",
+            "fontSize": "50.505px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-question-foot",
+            "text": "20 Responses · Voting closed",
+            "x": 77.796875,
+            "y": 614.609375,
+            "width": 1209.40625,
+            "height": 23.0625,
+            "scrollWidth": 1209,
+            "clientWidth": 1209,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(61, 76, 83)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 77.796875,
+              "y": 284.109375,
+              "width": 593.1875,
+              "height": 142.21875,
+              "bottom": 426.328125,
+              "right": 670.984375
+            },
+            "percent": {
+              "x": 578.78125,
+              "y": 369.296875,
+              "width": 67,
+              "height": 39.03125,
+              "bottom": 408.328125,
+              "right": 645.78125
+            },
+            "content": {
+              "x": 168.1875,
+              "y": 315.5,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 351.90625,
+              "right": 645.78125
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 694.015625,
+              "y": 284.109375,
+              "width": 593.1875,
+              "height": 142.21875,
+              "bottom": 426.328125,
+              "right": 1287.203125
+            },
+            "percent": {
+              "x": 1195,
+              "y": 369.296875,
+              "width": 67,
+              "height": 39.03125,
+              "bottom": 408.328125,
+              "right": 1262
+            },
+            "content": {
+              "x": 784.40625,
+              "y": 315.5,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 351.90625,
+              "right": 1262
+            },
+            "verdict": {
+              "x": 719.21875,
+              "y": 372.21875,
+              "width": 144,
+              "height": 33.1875,
+              "bottom": 405.40625,
+              "right": 863.21875
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 77.796875,
+              "y": 449.359375,
+              "width": 593.1875,
+              "height": 142.21875,
+              "bottom": 591.578125,
+              "right": 670.984375
+            },
+            "percent": {
+              "x": 578.78125,
+              "y": 534.546875,
+              "width": 67,
+              "height": 39.03125,
+              "bottom": 573.578125,
+              "right": 645.78125
+            },
+            "content": {
+              "x": 168.1875,
+              "y": 480.75,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 517.15625,
+              "right": 645.78125
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 694.015625,
+              "y": 449.359375,
+              "width": 593.1875,
+              "height": 142.21875,
+              "bottom": 591.578125,
+              "right": 1287.203125
+            },
+            "percent": {
+              "x": 1195,
+              "y": 534.546875,
+              "width": 67,
+              "height": 39.03125,
+              "bottom": 573.578125,
+              "right": 1262
+            },
+            "content": {
+              "x": 784.40625,
+              "y": 480.75,
+              "width": 477.59375,
+              "height": 36.40625,
+              "bottom": 517.15625,
+              "right": 1262
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": [
+          {
+            "first": 0,
+            "second": 1,
+            "delta": 0
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "delta": 0
+          }
+        ]
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "results",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Staff Party",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": null
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "staff-party-chromium-he-ipad-results.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "מחוץ למשרד\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\nהתשובה הנכונה\n55%\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "sp-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 58.359375,
+            "y": 186.09375,
+            "width": 907.28125,
+            "height": 86.375,
+            "scrollWidth": 907,
+            "clientWidth": 907,
+            "font": "",
+            "fontSize": "37.888px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 58.359375,
+            "y": 648.578125,
+            "width": 907.28125,
+            "height": 19.5,
+            "scrollWidth": 907,
+            "clientWidth": 907,
+            "font": "",
+            "fontSize": "15px",
+            "color": "rgb(61, 76, 83)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 523.515625,
+              "y": 302.1875,
+              "width": 442.125,
+              "height": 171.9375,
+              "bottom": 474.125,
+              "right": 965.640625
+            },
+            "percent": {
+              "x": 542.921875,
+              "y": 422.484375,
+              "width": 51,
+              "height": 29.28125,
+              "bottom": 451.765625,
+              "right": 593.921875
+            },
+            "content": {
+              "x": 542.921875,
+              "y": 326.1875,
+              "width": 350.921875,
+              "height": 81.9375,
+              "bottom": 408.125,
+              "right": 893.84375
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 58.359375,
+              "y": 302.1875,
+              "width": 442.125,
+              "height": 171.9375,
+              "bottom": 474.125,
+              "right": 500.484375
+            },
+            "percent": {
+              "x": 77.765625,
+              "y": 422.484375,
+              "width": 51,
+              "height": 29.28125,
+              "bottom": 451.765625,
+              "right": 128.765625
+            },
+            "content": {
+              "x": 77.765625,
+              "y": 339.84375,
+              "width": 350.921875,
+              "height": 54.625,
+              "bottom": 394.46875,
+              "right": 428.6875
+            },
+            "verdict": {
+              "x": 362.078125,
+              "y": 421.328125,
+              "width": 119,
+              "height": 31.59375,
+              "bottom": 452.921875,
+              "right": 481.078125
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 523.515625,
+              "y": 497.15625,
+              "width": 442.125,
+              "height": 128.390625,
+              "bottom": 625.546875,
+              "right": 965.640625
+            },
+            "percent": {
+              "x": 542.921875,
+              "y": 573.90625,
+              "width": 51,
+              "height": 29.28125,
+              "bottom": 603.1875,
+              "right": 593.921875
+            },
+            "content": {
+              "x": 542.921875,
+              "y": 526.6875,
+              "width": 350.921875,
+              "height": 27.3125,
+              "bottom": 554,
+              "right": 893.84375
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 58.359375,
+              "y": 497.15625,
+              "width": 442.125,
+              "height": 128.390625,
+              "bottom": 625.546875,
+              "right": 500.484375
+            },
+            "percent": {
+              "x": 77.765625,
+              "y": 573.90625,
+              "width": 51,
+              "height": 29.28125,
+              "bottom": 603.1875,
+              "right": 128.765625
+            },
+            "content": {
+              "x": 77.765625,
+              "y": 526.6875,
+              "width": 350.921875,
+              "height": 27.3125,
+              "bottom": 554,
+              "right": 428.6875
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": [
+          {
+            "first": 0,
+            "second": 1,
+            "delta": 0
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "delta": 0
+          }
+        ]
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": null
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "staff-party-chromium-he-phone-results.png",
+        "staff-party-chromium-he-phone-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "results"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1128,
+          "scrollY": 0
+        },
+        "text": "מחוץ למשרד\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\nהתשובה הנכונה\n55%\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "sp-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 24,
+            "y": 224.203125,
+            "width": 342,
+            "height": 159.53125,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 24,
+            "y": 1075.203125,
+            "width": 342,
+            "height": 19.5,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "15px",
+            "color": "rgb(61, 76, 83)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 24,
+              "y": 411.734375,
+              "width": 342,
+              "height": 187.4375,
+              "bottom": 599.171875,
+              "right": 366
+            },
+            "percent": {
+              "x": 38,
+              "y": 547.21875,
+              "width": 51,
+              "height": 29.890625,
+              "bottom": 577.109375,
+              "right": 89
+            },
+            "content": {
+              "x": 38,
+              "y": 435.734375,
+              "width": 268,
+              "height": 97.4375,
+              "bottom": 533.171875,
+              "right": 306
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 24,
+              "y": 619.171875,
+              "width": 342,
+              "height": 138.71875,
+              "bottom": 757.890625,
+              "right": 366
+            },
+            "percent": {
+              "x": 38,
+              "y": 705.9375,
+              "width": 51,
+              "height": 29.890625,
+              "bottom": 735.828125,
+              "right": 89
+            },
+            "content": {
+              "x": 38,
+              "y": 643.171875,
+              "width": 268,
+              "height": 48.71875,
+              "bottom": 691.890625,
+              "right": 306
+            },
+            "verdict": {
+              "x": 233,
+              "y": 705.09375,
+              "width": 119,
+              "height": 31.59375,
+              "bottom": 736.6875,
+              "right": 352
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 24,
+              "y": 777.890625,
+              "width": 342,
+              "height": 126,
+              "bottom": 903.890625,
+              "right": 366
+            },
+            "percent": {
+              "x": 38,
+              "y": 851.9375,
+              "width": 51,
+              "height": 29.890625,
+              "bottom": 881.828125,
+              "right": 89
+            },
+            "content": {
+              "x": 38,
+              "y": 807.703125,
+              "width": 268,
+              "height": 24.359375,
+              "bottom": 832.0625,
+              "right": 306
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 24,
+              "y": 923.890625,
+              "width": 342,
+              "height": 126,
+              "bottom": 1049.890625,
+              "right": 366
+            },
+            "percent": {
+              "x": 38,
+              "y": 997.9375,
+              "width": 51,
+              "height": 29.890625,
+              "bottom": 1027.828125,
+              "right": 89
+            },
+            "content": {
+              "x": 38,
+              "y": 953.703125,
+              "width": 268,
+              "height": 24.359375,
+              "bottom": 978.0625,
+              "right": 306
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 5,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 284,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-staff-party-scene": "results"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 1128,
+              "scrollY": 284
+            },
+            "text": "מחוץ למשרד\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\nהתשובה הנכונה\n55%\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "sp-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 24,
+                "y": -59.796875,
+                "width": 342,
+                "height": 159.53125,
+                "scrollWidth": 342,
+                "clientWidth": 342,
+                "font": "",
+                "fontSize": "28px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "sp-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 24,
+                "y": 791.203125,
+                "width": 342,
+                "height": 19.5,
+                "scrollWidth": 342,
+                "clientWidth": 342,
+                "font": "",
+                "fontSize": "15px",
+                "color": "rgb(61, 76, 83)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "answerRows": [
+              {
+                "card": {
+                  "x": 24,
+                  "y": 127.734375,
+                  "width": 342,
+                  "height": 187.4375,
+                  "bottom": 315.171875,
+                  "right": 366
+                },
+                "percent": {
+                  "x": 38,
+                  "y": 263.21875,
+                  "width": 51,
+                  "height": 29.890625,
+                  "bottom": 293.109375,
+                  "right": 89
+                },
+                "content": {
+                  "x": 38,
+                  "y": 151.734375,
+                  "width": 268,
+                  "height": 97.4375,
+                  "bottom": 249.171875,
+                  "right": 306
+                },
+                "verdict": null,
+                "percentText": "15%"
+              },
+              {
+                "card": {
+                  "x": 24,
+                  "y": 335.171875,
+                  "width": 342,
+                  "height": 138.71875,
+                  "bottom": 473.890625,
+                  "right": 366
+                },
+                "percent": {
+                  "x": 38,
+                  "y": 421.9375,
+                  "width": 51,
+                  "height": 29.890625,
+                  "bottom": 451.828125,
+                  "right": 89
+                },
+                "content": {
+                  "x": 38,
+                  "y": 359.171875,
+                  "width": 268,
+                  "height": 48.71875,
+                  "bottom": 407.890625,
+                  "right": 306
+                },
+                "verdict": {
+                  "x": 233,
+                  "y": 421.09375,
+                  "width": 119,
+                  "height": 31.59375,
+                  "bottom": 452.6875,
+                  "right": 352
+                },
+                "percentText": "55%"
+              },
+              {
+                "card": {
+                  "x": 24,
+                  "y": 493.890625,
+                  "width": 342,
+                  "height": 126,
+                  "bottom": 619.890625,
+                  "right": 366
+                },
+                "percent": {
+                  "x": 38,
+                  "y": 567.9375,
+                  "width": 51,
+                  "height": 29.890625,
+                  "bottom": 597.828125,
+                  "right": 89
+                },
+                "content": {
+                  "x": 38,
+                  "y": 523.703125,
+                  "width": 268,
+                  "height": 24.359375,
+                  "bottom": 548.0625,
+                  "right": 306
+                },
+                "verdict": null,
+                "percentText": "20%"
+              },
+              {
+                "card": {
+                  "x": 24,
+                  "y": 639.890625,
+                  "width": 342,
+                  "height": 126,
+                  "bottom": 765.890625,
+                  "right": 366
+                },
+                "percent": {
+                  "x": 38,
+                  "y": 713.9375,
+                  "width": 51,
+                  "height": 29.890625,
+                  "bottom": 743.828125,
+                  "right": 89
+                },
+                "content": {
+                  "x": 38,
+                  "y": 669.703125,
+                  "width": 268,
+                  "height": 24.359375,
+                  "bottom": 694.0625,
+                  "right": 306
+                },
+                "verdict": null,
+                "percentText": "10%"
+              }
+            ],
+            "animations": []
+          },
+          "file": "staff-party-chromium-he-phone-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "webkit",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-webkit-he-ipad-results.png",
+        "time-travellers-webkit-he-ipad-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 850,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 101.3125,
+            "y": 223.140625,
+            "width": 821.375,
+            "height": 124.921875,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "36.863998px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 101.3125,
+            "y": 738.71875,
+            "width": 821.375,
+            "height": 16.609375,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 521.734375,
+              "y": 373.75,
+              "width": 400.953125,
+              "height": 196.9375,
+              "bottom": 570.6875,
+              "right": 922.6875
+            },
+            "percent": {
+              "x": 541.140625,
+              "y": 520.140625,
+              "width": 50.109375,
+              "height": 27.078125,
+              "bottom": 547.21875,
+              "right": 591.25
+            },
+            "content": {
+              "x": 541.140625,
+              "y": 389.75,
+              "width": 305.75,
+              "height": 110.9375,
+              "bottom": 500.6875,
+              "right": 846.890625
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 101.3125,
+              "y": 373.75,
+              "width": 400.96875,
+              "height": 196.9375,
+              "bottom": 570.6875,
+              "right": 502.28125
+            },
+            "percent": {
+              "x": 120.71875,
+              "y": 520.140625,
+              "width": 50.109375,
+              "height": 27.078125,
+              "bottom": 547.21875,
+              "right": 170.828125
+            },
+            "content": {
+              "x": 120.71875,
+              "y": 417.484375,
+              "width": 305.765625,
+              "height": 55.46875,
+              "bottom": 472.953125,
+              "right": 426.484375
+            },
+            "verdict": {
+              "x": 351.703125,
+              "y": 519.640625,
+              "width": 131.171875,
+              "height": 28.09375,
+              "bottom": 547.734375,
+              "right": 482.875
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 521.734375,
+              "y": 598.328125,
+              "width": 400.953125,
+              "height": 124.390625,
+              "bottom": 722.71875,
+              "right": 922.6875
+            },
+            "percent": {
+              "x": 541.140625,
+              "y": 672.171875,
+              "width": 50.109375,
+              "height": 27.078125,
+              "bottom": 699.25,
+              "right": 591.25
+            },
+            "content": {
+              "x": 541.140625,
+              "y": 619.65625,
+              "width": 305.75,
+              "height": 27.734375,
+              "bottom": 647.390625,
+              "right": 846.890625
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 101.3125,
+              "y": 598.328125,
+              "width": 400.96875,
+              "height": 124.390625,
+              "bottom": 722.71875,
+              "right": 502.28125
+            },
+            "percent": {
+              "x": 120.71875,
+              "y": 672.171875,
+              "width": 50.109375,
+              "height": 27.078125,
+              "bottom": 699.25,
+              "right": 170.828125
+            },
+            "content": {
+              "x": 120.71875,
+              "y": 619.65625,
+              "width": 305.765625,
+              "height": 27.734375,
+              "bottom": 647.390625,
+              "right": 426.484375
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": [
+          {
+            "first": 0,
+            "second": 1,
+            "delta": 0
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "delta": 0
+          }
+        ]
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 30,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 850,
+              "scrollY": 30
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 101.3125,
+                "y": 193.140625,
+                "width": 821.375,
+                "height": 124.921875,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "36.863998px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 101.3125,
+                "y": 708.71875,
+                "width": 821.375,
+                "height": 16.609375,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "13.312px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "answerRows": [
+              {
+                "card": {
+                  "x": 521.734375,
+                  "y": 343.75,
+                  "width": 400.953125,
+                  "height": 196.9375,
+                  "bottom": 540.6875,
+                  "right": 922.6875
+                },
+                "percent": {
+                  "x": 541.140625,
+                  "y": 490.140625,
+                  "width": 50.109375,
+                  "height": 27.078125,
+                  "bottom": 517.21875,
+                  "right": 591.25
+                },
+                "content": {
+                  "x": 541.140625,
+                  "y": 359.75,
+                  "width": 305.75,
+                  "height": 110.9375,
+                  "bottom": 470.6875,
+                  "right": 846.890625
+                },
+                "verdict": null,
+                "percentText": "15%"
+              },
+              {
+                "card": {
+                  "x": 101.3125,
+                  "y": 343.75,
+                  "width": 400.96875,
+                  "height": 196.9375,
+                  "bottom": 540.6875,
+                  "right": 502.28125
+                },
+                "percent": {
+                  "x": 120.71875,
+                  "y": 490.140625,
+                  "width": 50.109375,
+                  "height": 27.078125,
+                  "bottom": 517.21875,
+                  "right": 170.828125
+                },
+                "content": {
+                  "x": 120.71875,
+                  "y": 387.484375,
+                  "width": 305.765625,
+                  "height": 55.46875,
+                  "bottom": 442.953125,
+                  "right": 426.484375
+                },
+                "verdict": {
+                  "x": 351.703125,
+                  "y": 489.640625,
+                  "width": 131.171875,
+                  "height": 28.09375,
+                  "bottom": 517.734375,
+                  "right": 482.875
+                },
+                "percentText": "55%"
+              },
+              {
+                "card": {
+                  "x": 521.734375,
+                  "y": 568.328125,
+                  "width": 400.953125,
+                  "height": 124.390625,
+                  "bottom": 692.71875,
+                  "right": 922.6875
+                },
+                "percent": {
+                  "x": 541.140625,
+                  "y": 642.171875,
+                  "width": 50.109375,
+                  "height": 27.078125,
+                  "bottom": 669.25,
+                  "right": 591.25
+                },
+                "content": {
+                  "x": 541.140625,
+                  "y": 589.65625,
+                  "width": 305.75,
+                  "height": 27.734375,
+                  "bottom": 617.390625,
+                  "right": 846.890625
+                },
+                "verdict": null,
+                "percentText": "20%"
+              },
+              {
+                "card": {
+                  "x": 101.3125,
+                  "y": 568.328125,
+                  "width": 400.96875,
+                  "height": 124.390625,
+                  "bottom": 692.71875,
+                  "right": 502.28125
+                },
+                "percent": {
+                  "x": 120.71875,
+                  "y": 642.171875,
+                  "width": 50.109375,
+                  "height": 27.078125,
+                  "bottom": 669.25,
+                  "right": 170.828125
+                },
+                "content": {
+                  "x": 120.71875,
+                  "y": 589.65625,
+                  "width": 305.765625,
+                  "height": 27.734375,
+                  "bottom": 617.390625,
+                  "right": 426.484375
+                },
+                "verdict": null,
+                "percentText": "10%"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-webkit-he-ipad-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "webkit",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "staff-party-webkit-he-ipad-results.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "מחוץ למשרד\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\nהתשובה הנכונה\n55%\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "sp-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 58.359375,
+            "y": 186.09375,
+            "width": 907.28125,
+            "height": 86.34375,
+            "scrollWidth": 907,
+            "clientWidth": 907,
+            "font": "",
+            "fontSize": "37.888px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 58.359375,
+            "y": 648.546875,
+            "width": 907.28125,
+            "height": 19.5,
+            "scrollWidth": 907,
+            "clientWidth": 907,
+            "font": "",
+            "fontSize": "15px",
+            "color": "rgb(61, 76, 83)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "answerRows": [
+          {
+            "card": {
+              "x": 523.515625,
+              "y": 302.15625,
+              "width": 442.125,
+              "height": 171.9375,
+              "bottom": 474.09375,
+              "right": 965.640625
+            },
+            "percent": {
+              "x": 542.921875,
+              "y": 422.453125,
+              "width": 50.578125,
+              "height": 29.265625,
+              "bottom": 451.71875,
+              "right": 593.5
+            },
+            "content": {
+              "x": 542.921875,
+              "y": 326.15625,
+              "width": 350.921875,
+              "height": 81.9375,
+              "bottom": 408.09375,
+              "right": 893.84375
+            },
+            "verdict": null,
+            "percentText": "15%"
+          },
+          {
+            "card": {
+              "x": 58.359375,
+              "y": 302.15625,
+              "width": 442.125,
+              "height": 171.9375,
+              "bottom": 474.09375,
+              "right": 500.484375
+            },
+            "percent": {
+              "x": 77.765625,
+              "y": 422.453125,
+              "width": 50.578125,
+              "height": 29.265625,
+              "bottom": 451.71875,
+              "right": 128.34375
+            },
+            "content": {
+              "x": 77.765625,
+              "y": 339.8125,
+              "width": 350.921875,
+              "height": 54.625,
+              "bottom": 394.4375,
+              "right": 428.6875
+            },
+            "verdict": {
+              "x": 362.3125,
+              "y": 421.296875,
+              "width": 118.765625,
+              "height": 31.59375,
+              "bottom": 452.890625,
+              "right": 481.078125
+            },
+            "percentText": "55%"
+          },
+          {
+            "card": {
+              "x": 523.515625,
+              "y": 497.125,
+              "width": 442.125,
+              "height": 128.390625,
+              "bottom": 625.515625,
+              "right": 965.640625
+            },
+            "percent": {
+              "x": 542.921875,
+              "y": 573.875,
+              "width": 50.578125,
+              "height": 29.265625,
+              "bottom": 603.140625,
+              "right": 593.5
+            },
+            "content": {
+              "x": 542.921875,
+              "y": 526.65625,
+              "width": 350.921875,
+              "height": 27.3125,
+              "bottom": 553.96875,
+              "right": 893.84375
+            },
+            "verdict": null,
+            "percentText": "20%"
+          },
+          {
+            "card": {
+              "x": 58.359375,
+              "y": 497.125,
+              "width": 442.125,
+              "height": 128.390625,
+              "bottom": 625.515625,
+              "right": 500.484375
+            },
+            "percent": {
+              "x": 77.765625,
+              "y": 573.875,
+              "width": 50.578125,
+              "height": 29.265625,
+              "bottom": 603.140625,
+              "right": 128.34375
+            },
+            "content": {
+              "x": 77.765625,
+              "y": 526.65625,
+              "width": 350.921875,
+              "height": 27.3125,
+              "bottom": 553.96875,
+              "right": 428.6875
+            },
+            "verdict": null,
+            "percentText": "10%"
+          }
+        ],
+        "animations": [],
+        "percentageRowDeltas": [
+          {
+            "first": 0,
+            "second": 1,
+            "delta": 0
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "delta": 0
+          }
+        ]
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": null
+      }
+    }
+  ],
+  "motions": [],
+  "requests": [
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=time-travellers-original&runtime=http%3A%2F%2F127.0.0.1%3A44493%2Ftime-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/time-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=staff-party-original&runtime=http%3A%2F%2F127.0.0.1%3A44493%2Fstaff-party-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/staff-party-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=time-travellers-original&runtime=http%3A%2F%2F127.0.0.1%3A44493%2Ftime-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/time-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=staff-party-original&runtime=http%3A%2F%2F127.0.0.1%3A44493%2Fstaff-party-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/staff-party-original"
+    }
+  ],
+  "blocked": [],
+  "errors": [
+    {
+      "theme": "time-travellers-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    },
+    {
+      "theme": "time-travellers-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    },
+    {
+      "theme": "staff-party-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    }
+  ],
+  "findings": [],
+  "cspReceipts": [
+    {
+      "theme": "time-travellers-original",
+      "policy": "default-src 'none'; script-src 'sha256-SKnXFEeHsjUYRXX2oR5zoMTsIqKCc0VJ/SiTxkPHOJc='; style-src 'sha256-0C+7jsfslH1gxH+ChDN5MPK6pRa8txGeV/ObNIHg33Y=' 'nonce-Wf7WLyRiskMlP5C9rBblMC6x'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "61995f27015d12a95d3be55f87cb129d85a7c37de0efa423335ec56081bff17b",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "staff-party-original",
+      "policy": "default-src 'none'; script-src 'sha256-aOjCjnHNMDFGA5HzTrKaSKTEF4b4BE0yk1rU9NQC/9E='; style-src 'sha256-jczrOWCPHNXXmY2QRSeGfdagnimvZbFSynmkHXpF/io=' 'nonce-1Ls3ZzNMgwuJOgHNq4UL96eq'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "51ab7ff2acc6e40340d6d02b08ae9e375c29dac017f42f5b32ce29e12f78134d",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "time-travellers-original",
+      "policy": "default-src 'none'; script-src 'sha256-SKnXFEeHsjUYRXX2oR5zoMTsIqKCc0VJ/SiTxkPHOJc='; style-src 'sha256-0C+7jsfslH1gxH+ChDN5MPK6pRa8txGeV/ObNIHg33Y=' 'nonce-Wf7WLyRiskMlP5C9rBblMC6x'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "61995f27015d12a95d3be55f87cb129d85a7c37de0efa423335ec56081bff17b",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "staff-party-original",
+      "policy": "default-src 'none'; script-src 'sha256-aOjCjnHNMDFGA5HzTrKaSKTEF4b4BE0yk1rU9NQC/9E='; style-src 'sha256-jczrOWCPHNXXmY2QRSeGfdagnimvZbFSynmkHXpF/io=' 'nonce-1Ls3ZzNMgwuJOgHNq4UL96eq'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "51ab7ff2acc6e40340d6d02b08ae9e375c29dac017f42f5b32ce29e12f78134d",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    }
+  ],
+  "limits": "Local source runtime acceptance only; no private install/select/save/reopen or production acceptance"
+}

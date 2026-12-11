@@ -1,0 +1,137 @@
+{
+  "startedUtc": "2026-12-11T07:51:38.293178+00:00",
+  "candidateCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "compilerSource": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210",
+  "scope": "official guarded package builder only; no API, install, browser, account, or production acceptance",
+  "packages": [
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "sourceCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+      "archive": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/time-travellers-original-1.0.0.tadazz",
+      "archiveSha256": "79ac52939e50bcaae883c438001a240ab7d971e81db1a9632753e9593284e93d",
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/92baea16-7268-4e2f-ac7d-2ad5644f5863",
+      "passed": true,
+      "workerIdentity": {
+        "pid": 1066219,
+        "starttime": "91498516"
+      },
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/92baea16-7268-4e2f-ac7d-2ad5644f5863/bundle.json",
+      "bundleSha256": "eefd7edf5752582b67fed371673c90d2220d323a3e0073d1f7429b9a8fd34dcd",
+      "bundleBytes": 2903031,
+      "proof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/92baea16-7268-4e2f-ac7d-2ad5644f5863/qa-sandbox-proof.json",
+      "proofSha256": "baaf8fd9403b77fce9595dcea27b844024db1759894c0bc6928487c99e9a150d",
+      "nativeUnit": "tadazz-parity-build-5620cca67b8d4812bb32b1a0e9380813.service",
+      "jsIdenticalToBaseline": true,
+      "assetsIdenticalToBaseline": true,
+      "cssIdenticalToBaseline": false,
+      "cssSha256": "d02fbb8ec7ec947d60c47f8284337930f2baa516bcb7119e57f39b3481e0df76"
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "sourceCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+      "archive": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/staff-party-original-1.0.0.tadazz",
+      "archiveSha256": "63ac3ccdc7c88bb3afca4d8c9f5c3809af189a85ad6615cbff8d539e1b4fbf01",
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/fca2524d-4245-48e0-be78-058ba1b4ffa1",
+      "passed": true,
+      "workerIdentity": {
+        "pid": 1066397,
+        "starttime": "91499334"
+      },
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/fca2524d-4245-48e0-be78-058ba1b4ffa1/bundle.json",
+      "bundleSha256": "c6b284b8d4b06d295a8eb4a5f4c96abec6db0e3fd1918c9e565b703c25c01eb7",
+      "bundleBytes": 2756474,
+      "proof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/fca2524d-4245-48e0-be78-058ba1b4ffa1/qa-sandbox-proof.json",
+      "proofSha256": "8cab303b739c640602c4c6e351b94985aa714861be06fd6390adcc8832c49980",
+      "nativeUnit": "tadazz-parity-build-d98f7bc23fa548aba48a6f9248dba959.service",
+      "jsIdenticalToBaseline": true,
+      "assetsIdenticalToBaseline": true,
+      "cssIdenticalToBaseline": false,
+      "cssSha256": "8dcceb39608f1cd5d7998d904527867dd6a09e29af65b152ca79a41d7a45fe2a"
+    }
+  ],
+  "childUnits": {
+    "tadazz-parity-build-5620cca67b8d4812bb32b1a0e9380813.service": {
+      "observed": {
+        "RuntimeMaxUSec": "45s",
+        "MainPID": "1066221",
+        "ControlGroup": "/system.slice/tadazz-parity-build-5620cca67b8d4812bb32b1a0e9380813.service",
+        "MemoryCurrent": "954368",
+        "MemoryPeak": "954368",
+        "MemoryMax": "805306368",
+        "TasksMax": "48",
+        "RootDirectory": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/compile-tmp/tadazz-parity-builder-wq21a288/root",
+        "User": "nobody",
+        "PrivateNetwork": "yes",
+        "NoNewPrivileges": "yes",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "identity": {
+        "pid": 1066221,
+        "starttime": "91498526"
+      },
+      "spawnedBy": {
+        "pid": 1066219,
+        "starttime": "91498516"
+      },
+      "peakMemoryBytes": 313643008,
+      "closed": true
+    },
+    "tadazz-parity-build-d98f7bc23fa548aba48a6f9248dba959.service": {
+      "observed": {
+        "RuntimeMaxUSec": "45s",
+        "MainPID": "1066399",
+        "ControlGroup": "/system.slice/tadazz-parity-build-d98f7bc23fa548aba48a6f9248dba959.service",
+        "MemoryCurrent": "1028096",
+        "MemoryPeak": "1028096",
+        "MemoryMax": "805306368",
+        "TasksMax": "48",
+        "RootDirectory": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/compile-tmp/tadazz-parity-builder-_k10kvcw/root",
+        "User": "nobody",
+        "PrivateNetwork": "yes",
+        "NoNewPrivileges": "yes",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "identity": {
+        "pid": 1066399,
+        "starttime": "91499345"
+      },
+      "spawnedBy": {
+        "pid": 1066397,
+        "starttime": "91499334"
+      },
+      "peakMemoryBytes": 251613184,
+      "closed": true
+    }
+  },
+  "passed": true,
+  "resourcesBefore": {
+    "availableRamBytes": 7195222016,
+    "freeDiskBytes": 3658465280
+  },
+  "parentUnit": {
+    "RuntimeMaxUSec": "2min 20s",
+    "MainPID": "1066156",
+    "ControlGroup": "/system.slice/tadazz-design-original-rows-af03d01a-188a2eac.service",
+    "MemoryCurrent": "52252672",
+    "MemoryPeak": "139132928",
+    "MemoryMax": "1073741824",
+    "TasksMax": "128",
+    "RootDirectory": "",
+    "User": "",
+    "PrivateNetwork": "yes",
+    "NoNewPrivileges": "no",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "elapsedSeconds": 20.951,
+  "peakCombinedOwnedMemoryBytes": 377327616,
+  "sourceAndDependencyPinsUnchanged": true,
+  "forcedCleanup": false,
+  "workerClosed": true,
+  "allObservedChildrenClosed": true,
+  "endedUtc": "2026-12-11T07:51:59.244510+00:00"
+}

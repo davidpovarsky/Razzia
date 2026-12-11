@@ -1,0 +1,255 @@
+{
+  "createdUtc": "2026-12-11T08:29:17.670581+00:00",
+  "kind": "QA_ONLY_ORIGINAL_EVIDENCE_GALLERY",
+  "productHead": "cb91f2c0c26331c2ee01861e1ef4336f01b4de10",
+  "productBase": "872f97669a15c5b53248226137b67bca46412812",
+  "capturedSource": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "images": {
+    "before": 2,
+    "after": 16
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5164,
+      "sha256": "57a7fdc0ccfac904413d5e9b113470275ec216f78a3a561e7edc345b6d7518f1",
+      "originalPath": "new reproducible gallery README",
+      "unchangedOriginalBytes": false
+    },
+    {
+      "path": "after/staff-party-chromium-en-desktop-question.png",
+      "bytes": 398673,
+      "sha256": "b2ae71b4f030c993762c6cefd55b8ad30d253b8f84488c55f4ac94d2aa609e22",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-chromium-en-desktop-question.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/staff-party-chromium-en-desktop-results.png",
+      "bytes": 408142,
+      "sha256": "993e90dccafd51805b93d5e5f7b36b06c191ba9be854cf37f5905d620dfd9e21",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-chromium-en-desktop-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/staff-party-chromium-he-ipad-results.png",
+      "bytes": 314007,
+      "sha256": "c99df99ede6b788b09915373b707d902cb67b054e7b4be3b49d50e1f70186016",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-chromium-he-ipad-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/staff-party-chromium-he-phone-results-document-scrolled.png",
+      "bytes": 118396,
+      "sha256": "e332c338e1a82da4f8af5628f414799e62a1cfd1b37636e126df1d3765867085",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-chromium-he-phone-results-document-scrolled.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/staff-party-chromium-he-phone-results.png",
+      "bytes": 137745,
+      "sha256": "cd0253bc0f2b96285aa76e6e371cba4fb07efc14f0b2011cd979296d15641bc9",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-chromium-he-phone-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/staff-party-webkit-he-ipad-results.png",
+      "bytes": 134786,
+      "sha256": "c493d812fc63b36bae9373f0ef47d9d1b8b1d19f8ceaf93cfd55fe37ef05f5fd",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-webkit-he-ipad-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-en-desktop-question-document-scrolled.png",
+      "bytes": 552800,
+      "sha256": "548cadac475e439361fc95a2997e455ba0fdfcaba8a99b29171f8259142d4d9b",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-en-desktop-question-document-scrolled.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-en-desktop-question.png",
+      "bytes": 563160,
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-en-desktop-question.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-en-desktop-results-document-scrolled.png",
+      "bytes": 561664,
+      "sha256": "571026fb8b939f794c9cb422fb7297dbe71f8e8cf9b82dcd509f8e2feed8b0ee",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-en-desktop-results-document-scrolled.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-en-desktop-results.png",
+      "bytes": 566297,
+      "sha256": "ce00abf8f2d948ffe077a5ef521efcdef8f1be8f48e738a86d4328d507bab37f",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-en-desktop-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-he-ipad-results-document-scrolled.png",
+      "bytes": 408141,
+      "sha256": "e0c9e397f97d315d4be50f4071d1d37e72e4621679783041027616f2b32add42",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-he-ipad-results-document-scrolled.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-he-ipad-results.png",
+      "bytes": 433360,
+      "sha256": "2d9dcf8d989f9b14e5037276dec56a5547a682f0467aea45ef45ff3f5f55635e",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-he-ipad-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-he-phone-results-document-scrolled.png",
+      "bytes": 150104,
+      "sha256": "230cb6f97dc08dcebfd984463c71191390fac8e49136ccb78152e407855b61da",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-he-phone-results-document-scrolled.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-chromium-he-phone-results.png",
+      "bytes": 216586,
+      "sha256": "905a4a89e8d4e6847bbec5b6c7081e0e1a0a07829c1be4d77a9fc4e4d41f08ba",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-he-phone-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-webkit-he-ipad-results-document-scrolled.png",
+      "bytes": 224076,
+      "sha256": "183012219e1ca405333b1b9554145e8baad7d05e59ffac0480e233fe45b4ef18",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-webkit-he-ipad-results-document-scrolled.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "after/time-travellers-webkit-he-ipad-results.png",
+      "bytes": 224272,
+      "sha256": "da6e7c133cd01b1e487709d40181803ddde359e493725454bc5bbdb87d86f44b",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-webkit-he-ipad-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "before/staff-party-he-ipad-results.png",
+      "bytes": 313932,
+      "sha256": "1b24584af8ae6278f0581dd7710f08ad5f62ca3580832e6cf92be86d3e872463",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-ipad-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "before/time-travellers-he-ipad-results.png",
+      "bytes": 433182,
+      "sha256": "e822d98b84d87b3113988ba235fd860d814dc52dd7b21efda48db014e2f251cf",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-ipad-results.png",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/AFTER_INDEPENDENT_SEAL.json",
+      "bytes": 6202,
+      "sha256": "7d7b05942da147033a00d5909da4525959ae0b5c321e218033054a6cda41f487",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/AFTER_INDEPENDENT_SEAL.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/BASELINE_INDEPENDENT_SEAL.json",
+      "bytes": 6765,
+      "sha256": "bb3d91f08f63c7cc08e4d699d709a019f596a5ee8fa5138bcb19520e04702a3a",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/BASELINE_INDEPENDENT_SEAL.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/CAPTURE_EXTERNAL_CLOSURE.json",
+      "bytes": 2118,
+      "sha256": "4563ed40ce9f6f9b99a6be9c5445f72cdaa9b8476992faad5e38df2655ce5653",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/EXTERNAL_CLOSURE.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/CAPTURE_RESOURCE_REPORT.json",
+      "bytes": 2462,
+      "sha256": "47e16913539022282176894384779a1e674a852b139a624cb40ec9bf75cd364e",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01-RESOURCE_REPORT.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/COMPILE_EXTERNAL_CLOSURE.json",
+      "bytes": 4812,
+      "sha256": "5e62e617aa55ad47e542b152034ea286a2f70839b17df86c6f1f6a8acb3c74df",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/COMPILE_EXTERNAL_CLOSURE.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/COMPILE_PLAN.json",
+      "bytes": 3631,
+      "sha256": "733984e05845b470a178ac48b8f225f13d44aff2a80e75e1c66ad1c6b3413ace",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/COMPILE_PLAN.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/COMPILE_RECEIPT.json",
+      "bytes": 6646,
+      "sha256": "5417e1e625d91ed0ba69ebba771f0b3b32e0991785520b252460e6232797c5af",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/COMPILE_RECEIPT.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/CSP_STATIC_DIAGNOSIS.json",
+      "bytes": 2995,
+      "sha256": "7fa0bd0db7573768a8f28b4c6a8bfdd8de907ae1a985eed627fdc805582d7958",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/CSP_STATIC_DIAGNOSIS.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/GIT_872_COMPOSITION_REVIEW.json",
+      "bytes": 6955,
+      "sha256": "e5d7c86b62b0ae1898d0be335856c92425938dc5c6a1c1f3c2dc3c82631fecc5",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/GIT_872_COMPOSITION_REVIEW.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/NARROW_872_PUBLICATION.json",
+      "bytes": 7765,
+      "sha256": "d16b7fe2a1aad6bb257dc04e876a5efad0cf22f26763b400a7cb1cc0a3222ce4",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/NARROW_872_PUBLICATION.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/NARROW_PR_HANDOFF.json",
+      "bytes": 7487,
+      "sha256": "ae757ce2494f449e9f3e1261f2c7a20ca96bcfe01e4f1993143619b0943dba38",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/NARROW_PR_HANDOFF.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/PERCENTAGE_HANDOFF.json",
+      "bytes": 6329,
+      "sha256": "b0346d48f722c0fb24b141953b33bef984b64b135d4646c0b9ebdb48dc444e29",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/PERCENTAGE_HANDOFF.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/PNG_MANIFEST.json",
+      "bytes": 4205,
+      "sha256": "b82ed74cf1f4c76c61444a12120c1fbb9d989679c6fc1495ec25cbdd12548ba5",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/PNG_MANIFEST.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/RAW_NATIVE_REPORT.json",
+      "bytes": 137965,
+      "sha256": "9a1c87a902814efa32b6a435055346b53905e66dc682e692f22d08680c48bedb",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/REPORT.json",
+      "unchangedOriginalBytes": true
+    },
+    {
+      "path": "receipts/VISUAL_REVIEW.json",
+      "bytes": 14194,
+      "sha256": "0cac11374b6e4aa4334cdfa7ef9cd07ea8048d29631f7ee879bd7b96265c831f",
+      "originalPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/VISUAL_REVIEW.json",
+      "unchangedOriginalBytes": true
+    }
+  ],
+  "visualReview": "All16 after originals and both selected before originals personally opened. Sampled CSS alignment/readability accepted.",
+  "runtimeGate": "RAW FAIL exit1 remains: three CSP stylesheet console errors. Source-attributed to installed WebKit screenshot synchronization; no suppression or rerun.",
+  "noNewRuntime": true,
+  "noCompiledBundlesIncluded": true
+}

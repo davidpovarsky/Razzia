@@ -1,0 +1,66 @@
+{
+  "createdUtc": "2026-12-11T08:15:14.589506+00:00",
+  "repository": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "base": "872f97669a15c5b53248226137b67bca46412812",
+  "historicalCandidate": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "mergeBase": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "oldTripleDotPathCount": 166,
+  "oldDirectWholeTreePathCount": 435,
+  "oldHeadIsNarrowPR": false,
+  "fullPackageTreeDelta": [
+    "extensions/theme-packages/staff-party-original/1.0.0/manifest.json",
+    "extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css",
+    "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+    "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css"
+  ],
+  "exactlyFourExpectedPackagePaths": true,
+  "allFourBeforeBytesEqualVerifiedPreAlignment": true,
+  "rows": [
+    {
+      "path": "extensions/theme-packages/staff-party-original/1.0.0/manifest.json",
+      "before872EqualsCapturedPreAlignment0d70": true,
+      "baseSha256": "16dcb7d7f670a84f05b14e440e0a9892187135a9473515a92e5e271dec21c170",
+      "candidateSha256": "7cb0bd684a9a72a45c236309b5a374c991674babfa7209a21140275bb86dc665",
+      "baseGitBlob": "bba086cc2ddba7bb3eaa4ad0b2bd34762cff7581",
+      "candidateGitBlob": "4464682b0acfb6661312ad3bfc6ab5fb7de351cf",
+      "delta": "diff --git a/extensions/theme-packages/staff-party-original/1.0.0/manifest.json b/extensions/theme-packages/staff-party-original/1.0.0/manifest.json\nindex bba086cc..4464682b 100644\n--- a/extensions/theme-packages/staff-party-original/1.0.0/manifest.json\n+++ b/extensions/theme-packages/staff-party-original/1.0.0/manifest.json\n@@ -84,8 +84,8 @@\n     {\n       \"path\": \"theme/src/style.css\",\n       \"kind\": \"style\",\n-      \"bytes\": 22189,\n-      \"sha256\": \"2e6e24bd8baad785624b221bf4cdba8899b27ae6043750e0aeb550db432a8746\",\n+      \"bytes\": 22321,\n+      \"sha256\": \"e422293768f2702ca8e2999be14b8064961d39841a2e85283ac328aa15166fea\",\n       \"rights\": \"owner-authorized\",\n       \"provenance\": \"Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.\",\n       \"exportable\": true",
+      "manifestTopKeysChanged": [
+        "files"
+      ]
+    },
+    {
+      "path": "extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css",
+      "before872EqualsCapturedPreAlignment0d70": true,
+      "baseSha256": "2e6e24bd8baad785624b221bf4cdba8899b27ae6043750e0aeb550db432a8746",
+      "candidateSha256": "e422293768f2702ca8e2999be14b8064961d39841a2e85283ac328aa15166fea",
+      "baseGitBlob": "ebe6f1b070e482d3cdd1c800f7d0fdfe29466f5b",
+      "candidateGitBlob": "d9afc86c681a976b7b62ccf20b65e321784779b6",
+      "delta": "diff --git a/extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css b/extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css\nindex ebe6f1b0..d9afc86c 100644\n--- a/extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css\n+++ b/extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css\n@@ -475,6 +475,8 @@ input {\n   min-height: clamp(88px, 14vh, 120px);\n   display: grid;\n   grid-template-columns: auto minmax(0, 1fr);\n+  /* Let wrapped answer text absorb row height; keep results aligned below. */\n+  grid-template-rows: minmax(min-content, 1fr) auto;\n   align-items: center;\n   gap: 10px 14px;\n   padding: 16px clamp(14px, 1.7vw, 24px);"
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+      "before872EqualsCapturedPreAlignment0d70": true,
+      "baseSha256": "f117465f94e658bc9ffa1dfa7e96572496703ab4e309b71bd5924980876d594c",
+      "candidateSha256": "8038267e9fc00236a74111ca748d80a1fc6d339949d63212dc20b29093589e51",
+      "baseGitBlob": "36bc754af19976786b6ec838c18a3dad0c144e38",
+      "candidateGitBlob": "c583345236f26db3f215af85a07dc221e0535ce0",
+      "delta": "diff --git a/extensions/theme-packages/time-travellers-original/1.0.0/manifest.json b/extensions/theme-packages/time-travellers-original/1.0.0/manifest.json\nindex 36bc754a..c5833452 100644\n--- a/extensions/theme-packages/time-travellers-original/1.0.0/manifest.json\n+++ b/extensions/theme-packages/time-travellers-original/1.0.0/manifest.json\n@@ -102,8 +102,8 @@\n     {\n       \"path\": \"theme/src/style.css\",\n       \"kind\": \"style\",\n-      \"bytes\": 28964,\n-      \"sha256\": \"fa4cad5720d2ac4b4b7fab21781cb46b1fe5561fb14ada961e99bf0b53d3826d\",\n+      \"bytes\": 29131,\n+      \"sha256\": \"08f0745628d9c39fa777dce4d6cb8968748c478cbb6e6ee2314c10f28d7e07bd\",\n       \"rights\": \"owner-authorized\",\n       \"provenance\": \"Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.\",\n       \"exportable\": true",
+      "manifestTopKeysChanged": [
+        "files"
+      ]
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css",
+      "before872EqualsCapturedPreAlignment0d70": true,
+      "baseSha256": "fa4cad5720d2ac4b4b7fab21781cb46b1fe5561fb14ada961e99bf0b53d3826d",
+      "candidateSha256": "08f0745628d9c39fa777dce4d6cb8968748c478cbb6e6ee2314c10f28d7e07bd",
+      "baseGitBlob": "c2537970115469c45dad53fb82cbb2d5fc5c39f2",
+      "candidateGitBlob": "5c7ab76f06ec1f962945cff3fff803375d47bc96",
+      "delta": "diff --git a/extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css b/extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css\nindex c2537970..5c7ab76f 100644\n--- a/extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css\n+++ b/extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css\n@@ -1245,7 +1245,12 @@ button.tt-answer:disabled {\n \n /* The platform button supplies an inner flex wrapper; preserve native answer grid cells. */\n button.tt-answer > div { display: contents; }\n-.tt-answer { grid-template-columns: auto minmax(0, 1fr); }\n+/* Keep the reserved result row aligned when neighboring answers wrap differently. */\n+.tt-answer {\n+  grid-template-columns: auto minmax(0, 1fr);\n+  grid-template-rows: minmax(min-content, 1fr) auto;\n+  align-content: stretch;\n+}\n .tt-answer-results {\n   grid-column: 1 / -1;\n   display: grid;"
+    }
+  ],
+  "patch": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/percentage-four-files-on-872.patch",
+  "patchSha256": "c8c596f12621be7f9803a5c85837f4bc1b77492a0af6677bcfc96b9578ba160a",
+  "safeComposition": "Create a NEW branch with exact872 parent and apply only this four-file patch; each preimage equals872 and all resulting four blobs must equal af03. Retain current old branch and all other872 bytes.",
+  "gitRefsOrWorktreeChanged": false
+}

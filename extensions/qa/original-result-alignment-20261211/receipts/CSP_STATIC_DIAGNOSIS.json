@@ -1,0 +1,50 @@
+{
+  "createdUtc": "2026-12-11T08:07:59.442570+00:00",
+  "scope": "Static diagnosis only; no new runtime or modified browser/product/CSP",
+  "installedPlaywrightVersion": "1.64.0",
+  "installedCore": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/playwright-core@1.64.0/node_modules/playwright-core/lib/coreBundle.js",
+  "installedCoreSha256": "2325ca4c1c83070e89dc49fb82525508f0a68e0cf12e2a624277968da216b7e0",
+  "engineImplementations": [
+    {
+      "module": "packages/playwright-core/src/server/chromium/crPage.ts",
+      "excerpt": "shouldToggleStyleSheetToSyncAnimations() {\n        return false;\n      }",
+      "line": 38896
+    },
+    {
+      "module": "packages/playwright-core/src/server/bidi/bidiPage.ts",
+      "excerpt": "shouldToggleStyleSheetToSyncAnimations() {\n        return true;\n      }",
+      "line": 43610
+    },
+    {
+      "module": "packages/playwright-core/src/server/firefox/ffPage.ts",
+      "excerpt": "shouldToggleStyleSheetToSyncAnimations() {\n        return false;\n      }",
+      "line": 46921
+    },
+    {
+      "module": "packages/playwright-core/src/server/webkit/wkPage.ts",
+      "excerpt": "shouldToggleStyleSheetToSyncAnimations() {\n        return true;\n      }",
+      "line": 49221
+    },
+    {
+      "module": "packages/playwright-core/src/server/webkit/webview/wvPage.ts",
+      "excerpt": "shouldToggleStyleSheetToSyncAnimations() {\n        return true;\n      }",
+      "line": 51823
+    }
+  ],
+  "screenshotPreparationSource": "function inPagePrepareForScreenshots(screenshotStyle, hideCaret, disableAnimations, syncAnimations) {\n  if (syncAnimations) {\n    const style = document.createElement(\"style\");\n    style.textContent = \"body {}\";\n    document.head.appendChild(style);\n    document.documentElement.getBoundingClientRect();\n    style.remove();\n  }\n",
+  "temporaryStyleText": "body {}",
+  "temporaryStyleSha256": "sha256-YjaKGiklmzC6wjXA513HAMmzus8VE61XCOT+SmwNZWA=",
+  "temporaryStyleAllowedByNativePolicy": false,
+  "webkitScreenshotCountsByTheme": {
+    "time-travellers-original": 2,
+    "staff-party-original": 1
+  },
+  "observedCspErrorCountsByTheme": {
+    "time-travellers-original": 2,
+    "staff-party-original": 1
+  },
+  "exactCountMatch": true,
+  "rawReportSha256": "9a1c87a902814efa32b6a435055346b53905e66dc682e692f22d08680c48bedb",
+  "finding": "Installed WebKit screenshot preparation creates an un-nonced temporary body{} style to sync animations; Chromium/Firefox return false for this hook. The native CSP correctly does not allow that unrelated style. All3 WebKit screenshots correspond exactly to the3 raw errors (Time2,Staff1), while all actual initial package CSS hashes match policy.",
+  "qualification": "Strong source-based attribution, not a freshly observed violation stack: existing console records omit engine/source/line/stage. Raw exit1 remains immutable. Do not relax CSP, add unsafe-inline, patch Playwright, or silently suppress errors."
+}

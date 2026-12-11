@@ -1,0 +1,339 @@
+{
+  "createdUtc": "2026-12-11T08:00:25.277047+00:00",
+  "sourceCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "all16ImagesPersonallyOpened": true,
+  "visualResult": "No observed percentage alignment, text collision, contrast or inaccessible-footer defect in these ten native cases.",
+  "rawAcceptance": "FAIL: three original console CSP stylesheet errors remain unresolved; no reclassification, ignored error, cap change or retry.",
+  "errors": [
+    {
+      "theme": "time-travellers-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    },
+    {
+      "theme": "time-travellers-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    },
+    {
+      "theme": "staff-party-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    }
+  ],
+  "initialStyleHashCheck": [
+    {
+      "theme": "time-travellers-original",
+      "htmlSha256": "61995f27015d12a95d3be55f87cb129d85a7c37de0efa423335ec56081bff17b",
+      "styleCount": 1,
+      "styleHashes": [
+        "sha256-0C+7jsfslH1gxH+ChDN5MPK6pRa8txGeV/ObNIHg33Y="
+      ],
+      "initialNativeStylesMatchDeclaredPolicy": true
+    },
+    {
+      "theme": "staff-party-original",
+      "htmlSha256": "51ab7ff2acc6e40340d6d02b08ae9e375c29dac017f42f5b32ce29e12f78134d",
+      "styleCount": 1,
+      "styleHashes": [
+        "sha256-jczrOWCPHNXXmY2QRSeGfdagnimvZbFSynmkHXpF/io="
+      ],
+      "initialNativeStylesMatchDeclaredPolicy": true
+    }
+  ],
+  "cspLimitation": "Hashes establish that the initial native CSS text matches the declared policy. The raw error payload lacks source/line/engine/violation sample; its exact blocked style origin is not proven. Do not infer a browser artifact or weaken policy.",
+  "cases": [
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "percentageRowDeltas": [],
+      "screenshots": [
+        "time-travellers-chromium-en-desktop-question.png",
+        "time-travellers-chromium-en-desktop-question-document-scrolled.png"
+      ],
+      "documentScroll": 40
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "percentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "screenshots": [
+        "time-travellers-chromium-en-desktop-results.png",
+        "time-travellers-chromium-en-desktop-results-document-scrolled.png"
+      ],
+      "documentScroll": 14
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "percentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "screenshots": [
+        "time-travellers-chromium-he-ipad-results.png",
+        "time-travellers-chromium-he-ipad-results-document-scrolled.png"
+      ],
+      "documentScroll": 83
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "percentageRowDeltas": [],
+      "screenshots": [
+        "time-travellers-chromium-he-phone-results.png",
+        "time-travellers-chromium-he-phone-results-document-scrolled.png"
+      ],
+      "documentScroll": 346
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "percentageRowDeltas": [],
+      "screenshots": [
+        "staff-party-chromium-en-desktop-question.png"
+      ],
+      "documentScroll": null
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "percentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "screenshots": [
+        "staff-party-chromium-en-desktop-results.png"
+      ],
+      "documentScroll": null
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "percentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "screenshots": [
+        "staff-party-chromium-he-ipad-results.png"
+      ],
+      "documentScroll": null
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "chromium",
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "percentageRowDeltas": [],
+      "screenshots": [
+        "staff-party-chromium-he-phone-results.png",
+        "staff-party-chromium-he-phone-results-document-scrolled.png"
+      ],
+      "documentScroll": 284
+    },
+    {
+      "theme": "time-travellers-original",
+      "engine": "webkit",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "percentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "screenshots": [
+        "time-travellers-webkit-he-ipad-results.png",
+        "time-travellers-webkit-he-ipad-results-document-scrolled.png"
+      ],
+      "documentScroll": 30
+    },
+    {
+      "theme": "staff-party-original",
+      "engine": "webkit",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "percentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "screenshots": [
+        "staff-party-webkit-he-ipad-results.png"
+      ],
+      "documentScroll": null
+    }
+  ],
+  "images": [
+    {
+      "file": "staff-party-chromium-en-desktop-question.png",
+      "sha256": "b2ae71b4f030c993762c6cefd55b8ad30d253b8f84488c55f4ac94d2aa609e22",
+      "opened": true,
+      "observation": "Personally opened the actual1365x768 screenshot. Approved typography/art and title/card hierarchy preserved; question controls or percentages and footer readable with no observed collision."
+    },
+    {
+      "file": "staff-party-chromium-en-desktop-results.png",
+      "sha256": "993e90dccafd51805b93d5e5f7b36b06c191ba9be854cf37f5905d620dfd9e21",
+      "opened": true,
+      "observation": "Personally opened the actual1365x768 screenshot. Approved typography/art and title/card hierarchy preserved; question controls or percentages and footer readable with no observed collision."
+    },
+    {
+      "file": "staff-party-chromium-he-ipad-results.png",
+      "sha256": "c99df99ede6b788b09915373b707d902cb67b054e7b4be3b49d50e1f70186016",
+      "opened": true,
+      "observation": "Personally opened the actual1024x768 screenshot. Long Hebrew title and answer copy are readable; four percentages align by answer row, correct-answer badge remains separate. Footer visible. Time additionally has a post-wheel document screenshot; Staff fits in the viewport."
+    },
+    {
+      "file": "staff-party-chromium-he-phone-results-document-scrolled.png",
+      "sha256": "e332c338e1a82da4f8af5628f414799e62a1cfd1b37636e126df1d3765867085",
+      "opened": true,
+      "observation": "Personally opened the recorded post-wheel screenshot. Lower answer cards, percentages and response/voting footer are readable with a bottom inset. Header/title leaving the viewport is ordinary document scrolling; no essential footer remained inaccessible."
+    },
+    {
+      "file": "staff-party-chromium-he-phone-results.png",
+      "sha256": "cd0253bc0f2b96285aa76e6e371cba4fb07efc14f0b2011cd979296d15641bc9",
+      "opened": true,
+      "observation": "Personally opened the initial390px screenshot. Long Hebrew question and first cards wrap clearly without horizontal collision. Remaining cards continue below the fold; paired actual mouse-wheel screenshot proves access to all four cards and footer."
+    },
+    {
+      "file": "staff-party-webkit-he-ipad-results.png",
+      "sha256": "c493d812fc63b36bae9373f0ef47d9d1b8b1d19f8ceaf93cfd55fe37ef05f5fd",
+      "opened": true,
+      "observation": "Personally opened the actual1024x768 screenshot. Long Hebrew title and answer copy are readable; four percentages align by answer row, correct-answer badge remains separate. Footer visible. Time additionally has a post-wheel document screenshot; Staff fits in the viewport."
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-question-document-scrolled.png",
+      "sha256": "548cadac475e439361fc95a2997e455ba0fdfcaba8a99b29171f8259142d4d9b",
+      "opened": true,
+      "observation": "Personally opened the recorded post-wheel screenshot. Lower answer cards, percentages and response/voting footer are readable with a bottom inset. Header/title leaving the viewport is ordinary document scrolling; no essential footer remained inaccessible."
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-question.png",
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5",
+      "opened": true,
+      "observation": "Personally opened the actual1365x768 screenshot. Approved typography/art and title/card hierarchy preserved; question controls or percentages and footer readable with no observed collision."
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-results-document-scrolled.png",
+      "sha256": "571026fb8b939f794c9cb422fb7297dbe71f8e8cf9b82dcd509f8e2feed8b0ee",
+      "opened": true,
+      "observation": "Personally opened the recorded post-wheel screenshot. Lower answer cards, percentages and response/voting footer are readable with a bottom inset. Header/title leaving the viewport is ordinary document scrolling; no essential footer remained inaccessible."
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-results.png",
+      "sha256": "ce00abf8f2d948ffe077a5ef521efcdef8f1be8f48e738a86d4328d507bab37f",
+      "opened": true,
+      "observation": "Personally opened the actual1365x768 screenshot. Approved typography/art and title/card hierarchy preserved; question controls or percentages and footer readable with no observed collision."
+    },
+    {
+      "file": "time-travellers-chromium-he-ipad-results-document-scrolled.png",
+      "sha256": "e0c9e397f97d315d4be50f4071d1d37e72e4621679783041027616f2b32add42",
+      "opened": true,
+      "observation": "Personally opened the recorded post-wheel screenshot. Lower answer cards, percentages and response/voting footer are readable with a bottom inset. Header/title leaving the viewport is ordinary document scrolling; no essential footer remained inaccessible."
+    },
+    {
+      "file": "time-travellers-chromium-he-ipad-results.png",
+      "sha256": "2d9dcf8d989f9b14e5037276dec56a5547a682f0467aea45ef45ff3f5f55635e",
+      "opened": true,
+      "observation": "Personally opened the actual1024x768 screenshot. Long Hebrew title and answer copy are readable; four percentages align by answer row, correct-answer badge remains separate. Footer visible. Time additionally has a post-wheel document screenshot; Staff fits in the viewport."
+    },
+    {
+      "file": "time-travellers-chromium-he-phone-results-document-scrolled.png",
+      "sha256": "230cb6f97dc08dcebfd984463c71191390fac8e49136ccb78152e407855b61da",
+      "opened": true,
+      "observation": "Personally opened the recorded post-wheel screenshot. Lower answer cards, percentages and response/voting footer are readable with a bottom inset. Header/title leaving the viewport is ordinary document scrolling; no essential footer remained inaccessible."
+    },
+    {
+      "file": "time-travellers-chromium-he-phone-results.png",
+      "sha256": "905a4a89e8d4e6847bbec5b6c7081e0e1a0a07829c1be4d77a9fc4e4d41f08ba",
+      "opened": true,
+      "observation": "Personally opened the initial390px screenshot. Long Hebrew question and first cards wrap clearly without horizontal collision. Remaining cards continue below the fold; paired actual mouse-wheel screenshot proves access to all four cards and footer."
+    },
+    {
+      "file": "time-travellers-webkit-he-ipad-results-document-scrolled.png",
+      "sha256": "183012219e1ca405333b1b9554145e8baad7d05e59ffac0480e233fe45b4ef18",
+      "opened": true,
+      "observation": "Personally opened the recorded post-wheel screenshot. Lower answer cards, percentages and response/voting footer are readable with a bottom inset. Header/title leaving the viewport is ordinary document scrolling; no essential footer remained inaccessible."
+    },
+    {
+      "file": "time-travellers-webkit-he-ipad-results.png",
+      "sha256": "da6e7c133cd01b1e487709d40181803ddde359e493725454bc5bbdb87d86f44b",
+      "opened": true,
+      "observation": "Personally opened the actual1024x768 screenshot. Long Hebrew title and answer copy are readable; four percentages align by answer row, correct-answer badge remains separate. Footer visible. Time additionally has a post-wheel document screenshot; Staff fits in the viewport."
+    }
+  ],
+  "reportSha256": "9a1c87a902814efa32b6a435055346b53905e66dc682e692f22d08680c48bedb",
+  "scope": "Original SDK sandbox native package scenes with labelled synthetic snapshots; no real install/save/reopen/public admission/production acceptance."
+}

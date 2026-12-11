@@ -1,0 +1,56 @@
+{
+  "createdUtc": "2026-12-11T05:13:38.361182+00:00",
+  "sourceRoot": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210",
+  "sourceHead": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "candidateSourceRoot": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "candidateCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "store": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages",
+  "packages": [
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/time-travellers-original-1.0.0.tadazz",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/time-travellers-original/1.0.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/time-travellers-original-1.0.0.tadazz"
+      ],
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/92baea16-7268-4e2f-ac7d-2ad5644f5863",
+      "bytes": 861383,
+      "sha256": "79ac52939e50bcaae883c438001a240ab7d971e81db1a9632753e9593284e93d"
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/staff-party-original-1.0.0.tadazz",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/staff-party-original/1.0.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/staff-party-original-1.0.0.tadazz"
+      ],
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/fca2524d-4245-48e0-be78-058ba1b4ffa1",
+      "bytes": 755996,
+      "sha256": "63ac3ccdc7c88bb3afca4d8c9f5c3809af189a85ad6615cbff8d539e1b4fbf01"
+    }
+  ],
+  "unit": "tadazz-design-original-rows-af03d01a-188a2eac.service",
+  "maxSeconds": 140,
+  "maxCombinedOwnedRssBytes": 1073741824,
+  "workerMemoryMaxBytes": 805306368,
+  "workerRuntimeMaxSeconds": 45,
+  "workerTasksMax": 48,
+  "network": "native worker PrivateNetwork=yes and private root; no API or browser",
+  "purpose": "Time and Staff result-row CSS corrections; held until Engineering runtime window closes",
+  "packReceiptSha256": "879ea513bf264cc8184cb80cb2c992e925de3be28f72e63648aba02210f4d7b9",
+  "serialAdmissionSha256": "3a6dd6b9db591dce440865bb5b787a318f5502de3f5aa6e86f0ed2f95379c0b1"
+}

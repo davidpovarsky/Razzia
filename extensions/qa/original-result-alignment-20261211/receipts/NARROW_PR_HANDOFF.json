@@ -1,0 +1,174 @@
+{
+  "createdUtc": "2026-12-11T08:22:21.101076+00:00",
+  "status": "READY_FOR_PARENT_PR_HANDOFF",
+  "base": "872f97669a15c5b53248226137b67bca46412812",
+  "head": "cb91f2c0c26331c2ee01861e1ef4336f01b4de10",
+  "headRef": "refs/heads/design/tadazz-original-result-alignment-20261211-a98c060f",
+  "repository": "https://github.com/davidpovarsky/Razzia.git",
+  "sourceQualification": {
+    "parentAndMergeBaseEqual872": true,
+    "changedPaths": [
+      "extensions/theme-packages/staff-party-original/1.0.0/manifest.json",
+      "extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css",
+      "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+      "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css"
+    ],
+    "allFourFilesByteEqualCapturedAf03": true,
+    "allOther872BytesPreserved": true,
+    "publicationReceipt": {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/NARROW_872_PUBLICATION.json",
+      "bytes": 7765,
+      "sha256": "d16b7fe2a1aad6bb257dc04e876a5efad0cf22f26763b400a7cb1cc0a3222ce4"
+    },
+    "sourceComparison": {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/GIT_872_COMPOSITION_REVIEW.json",
+      "bytes": 6955,
+      "sha256": "e5d7c86b62b0ae1898d0be335856c92425938dc5c6a1c1f3c2dc3c82631fecc5"
+    }
+  },
+  "actualValidation": {
+    "capturedSource": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+    "canonicalOfficialPackages": "PASS; target-only Time and Staff; JavaScript and all assets unchanged versus sealed pre-alignment baseline; only expected CSS changed.",
+    "scenes": 10,
+    "pngs": 16,
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "viewports": [
+      "1365x768 EN",
+      "1024x768 HE long text",
+      "390x844 HE long text"
+    ],
+    "all16AfterImagesPersonallyOpened": true,
+    "visualVerdict": "No observed percentage-row misalignment, unreadable copy, collisions or inaccessible footer in these actual native samples.",
+    "rawRuntimeExit": 1,
+    "rawRuntimeErrors": "Three CSP inline-stylesheet console errors retained. Installed Playwright WebKit screenshot synchronization inserts an un-nonced body{} style; strong source attribution with no violation stack in the retained console records. No suppression, CSP relaxation or retry.",
+    "canonicalPhysicalClosure": true,
+    "capturePhysicalClosure": true,
+    "timing": {
+      "canonicalSeconds": 20.951,
+      "captureSeconds": 27.07
+    },
+    "caps": {
+      "captureDeadlineSeconds": 150,
+      "capturePeakOwnedChildRssBytes": 822198272,
+      "captureForcedCleanup": false
+    },
+    "runtimeHandoff": {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/PERCENTAGE_HANDOFF.json",
+      "bytes": 6329,
+      "sha256": "b0346d48f722c0fb24b141953b33bef984b64b135d4646c0b9ebdb48dc444e29"
+    },
+    "cspDiagnosis": {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/CSP_STATIC_DIAGNOSIS.json",
+      "bytes": 2995,
+      "sha256": "7fa0bd0db7573768a8f28b4c6a8bfdd8de907ae1a985eed627fdc805582d7958"
+    }
+  },
+  "selectedOriginalImagePairs": [
+    {
+      "theme": "staff-party-original",
+      "locale": "he",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "beforeSource": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "afterSource": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+      "before": {
+        "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-ipad-results.png",
+        "bytes": 313932,
+        "sha256": "1b24584af8ae6278f0581dd7710f08ad5f62ca3580832e6cf92be86d3e872463",
+        "width": 1024,
+        "height": 768
+      },
+      "after": {
+        "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/staff-party-chromium-he-ipad-results.png",
+        "bytes": 314007,
+        "sha256": "c99df99ede6b788b09915373b707d902cb67b054e7b4be3b49d50e1f70186016",
+        "width": 1024,
+        "height": 768
+      },
+      "bothPersonallyOpened": true,
+      "sameSnapshotFields": {
+        "locale": true,
+        "title": true,
+        "question": true,
+        "answers": true,
+        "phase": true,
+        "questionNumber": true,
+        "questionCount": true
+      },
+      "wholeSnapshotEqualityNotAsserted": true,
+      "beforeScreenshotCssEqualsIndependentlySealedPreAlignmentCss": true,
+      "beforeCssSha256": "b715b0c8d3961b93fda17ecbd5f2e10935e1f85a98370e2631d5103b99ab66a8",
+      "afterPercentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "visualFinding": "Before: first-row percentages use different baselines when answer lengths differ. After: first-row percentages align; all answers and footer remain readable."
+    },
+    {
+      "theme": "time-travellers-original",
+      "locale": "he",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "beforeSource": "afcacc73de143f04f189e5549a06bf134d3d870d",
+      "afterSource": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+      "before": {
+        "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-ipad-results.png",
+        "bytes": 433182,
+        "sha256": "e822d98b84d87b3113988ba235fd860d814dc52dd7b21efda48db014e2f251cf",
+        "width": 1024,
+        "height": 768
+      },
+      "after": {
+        "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/time-travellers-chromium-he-ipad-results.png",
+        "bytes": 433360,
+        "sha256": "2d9dcf8d989f9b14e5037276dec56a5547a682f0467aea45ef45ff3f5f55635e",
+        "width": 1024,
+        "height": 768
+      },
+      "bothPersonallyOpened": true,
+      "sameSnapshotFields": {
+        "locale": true,
+        "title": true,
+        "question": true,
+        "answers": true,
+        "phase": true,
+        "questionNumber": true,
+        "questionCount": true
+      },
+      "wholeSnapshotEqualityNotAsserted": true,
+      "beforeScreenshotCssEqualsIndependentlySealedPreAlignmentCss": true,
+      "beforeCssSha256": "32c07183efc4f974cabc7652280141b135c34e1dd78e2a92abe6f6a0b8b9fb8b",
+      "afterPercentageRowDeltas": [
+        {
+          "first": 0,
+          "second": 1,
+          "delta": 0
+        },
+        {
+          "first": 2,
+          "second": 3,
+          "delta": 0
+        }
+      ],
+      "visualFinding": "Before: first-row percentages use different baselines when answer lengths differ. After: first-row percentages align; all answers and footer remain readable."
+    }
+  ],
+  "scope": "Package source bytes transfer exactly to this four-file 872-based commit. Actual captures remain attributed to af03 canonical bundles in the actual SDK/sandbox renderer with labelled synthetic paused/reduced-motion RuntimeSnapshots. No new composed872 site render, physical iPad, install/select/save/reopen, public admission, production deployment or full animation acceptance is claimed.",
+  "prOwnership": "Root prepares PR/final handoff; Engineering owns final merge and deployment.",
+  "newRuntimeOrLargeCopy": false
+}

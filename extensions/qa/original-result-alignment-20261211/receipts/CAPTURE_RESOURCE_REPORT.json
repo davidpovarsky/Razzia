@@ -1,0 +1,110 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/harness-v8-original-percent-rows/native-check.mjs",
+    "capture",
+    "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+    "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/sealed-host-build-02",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/AFTER_RUNTIME_LOCATOR.json"
+  ],
+  "initialAvailableBytes": 7165140992,
+  "initialFreeDiskBytes": 3099963392,
+  "finalFreeDiskBytes": 2642636800,
+  "elapsedSeconds": 27.07,
+  "peakOwnedRssBytes": 822198272,
+  "budgetStop": null,
+  "returncode": 1,
+  "ownedPidStartIdentities": [
+    {
+      "pid": 1068142,
+      "start": 91515208
+    },
+    {
+      "pid": 1068192,
+      "start": 91515479
+    },
+    {
+      "pid": 1068194,
+      "start": 91515532
+    },
+    {
+      "pid": 1068195,
+      "start": 91515533
+    },
+    {
+      "pid": 1068211,
+      "start": 91515565
+    },
+    {
+      "pid": 1068215,
+      "start": 91515570
+    },
+    {
+      "pid": 1068244,
+      "start": 91515594
+    },
+    {
+      "pid": 1068338,
+      "start": 91516351
+    },
+    {
+      "pid": 1068506,
+      "start": 91516748
+    },
+    {
+      "pid": 1068513,
+      "start": 91516751
+    },
+    {
+      "pid": 1068551,
+      "start": 91516840
+    },
+    {
+      "pid": 1068554,
+      "start": 91516848
+    },
+    {
+      "pid": 1068727,
+      "start": 91517522
+    },
+    {
+      "pid": 1068729,
+      "start": 91517523
+    }
+  ],
+  "remainingOwnedPids": [],
+  "cleanupSignals": [],
+  "initialPorts": [
+    {
+      "port": 45430,
+      "closed": true
+    }
+  ],
+  "closurePortProbes": [
+    [
+      {
+        "port": 44493,
+        "closed": true
+      },
+      {
+        "port": 45430,
+        "closed": true
+      }
+    ],
+    [
+      {
+        "port": 44493,
+        "closed": true
+      },
+      {
+        "port": 45430,
+        "closed": true
+      }
+    ]
+  ],
+  "normalClosure": true,
+  "log": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01.log",
+  "output": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01"
+}

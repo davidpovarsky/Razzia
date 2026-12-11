@@ -1,0 +1,121 @@
+{
+  "sourceCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "cases": 10,
+  "screenshots": [
+    {
+      "file": "staff-party-chromium-en-desktop-question.png",
+      "bytes": 398673,
+      "sha256": "b2ae71b4f030c993762c6cefd55b8ad30d253b8f84488c55f4ac94d2aa609e22",
+      "nlink": 1
+    },
+    {
+      "file": "staff-party-chromium-en-desktop-results.png",
+      "bytes": 408142,
+      "sha256": "993e90dccafd51805b93d5e5f7b36b06c191ba9be854cf37f5905d620dfd9e21",
+      "nlink": 1
+    },
+    {
+      "file": "staff-party-chromium-he-ipad-results.png",
+      "bytes": 314007,
+      "sha256": "c99df99ede6b788b09915373b707d902cb67b054e7b4be3b49d50e1f70186016",
+      "nlink": 1
+    },
+    {
+      "file": "staff-party-chromium-he-phone-results-document-scrolled.png",
+      "bytes": 118396,
+      "sha256": "e332c338e1a82da4f8af5628f414799e62a1cfd1b37636e126df1d3765867085",
+      "nlink": 1
+    },
+    {
+      "file": "staff-party-chromium-he-phone-results.png",
+      "bytes": 137745,
+      "sha256": "cd0253bc0f2b96285aa76e6e371cba4fb07efc14f0b2011cd979296d15641bc9",
+      "nlink": 1
+    },
+    {
+      "file": "staff-party-webkit-he-ipad-results.png",
+      "bytes": 134786,
+      "sha256": "c493d812fc63b36bae9373f0ef47d9d1b8b1d19f8ceaf93cfd55fe37ef05f5fd",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-question-document-scrolled.png",
+      "bytes": 552800,
+      "sha256": "548cadac475e439361fc95a2997e455ba0fdfcaba8a99b29171f8259142d4d9b",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-question.png",
+      "bytes": 563160,
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-results-document-scrolled.png",
+      "bytes": 561664,
+      "sha256": "571026fb8b939f794c9cb422fb7297dbe71f8e8cf9b82dcd509f8e2feed8b0ee",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-en-desktop-results.png",
+      "bytes": 566297,
+      "sha256": "ce00abf8f2d948ffe077a5ef521efcdef8f1be8f48e738a86d4328d507bab37f",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-he-ipad-results-document-scrolled.png",
+      "bytes": 408141,
+      "sha256": "e0c9e397f97d315d4be50f4071d1d37e72e4621679783041027616f2b32add42",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-he-ipad-results.png",
+      "bytes": 433360,
+      "sha256": "2d9dcf8d989f9b14e5037276dec56a5547a682f0467aea45ef45ff3f5f55635e",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-he-phone-results-document-scrolled.png",
+      "bytes": 150104,
+      "sha256": "230cb6f97dc08dcebfd984463c71191390fac8e49136ccb78152e407855b61da",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-chromium-he-phone-results.png",
+      "bytes": 216586,
+      "sha256": "905a4a89e8d4e6847bbec5b6c7081e0e1a0a07829c1be4d77a9fc4e4d41f08ba",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-webkit-he-ipad-results-document-scrolled.png",
+      "bytes": 224076,
+      "sha256": "183012219e1ca405333b1b9554145e8baad7d05e59ffac0480e233fe45b4ef18",
+      "nlink": 1
+    },
+    {
+      "file": "time-travellers-webkit-he-ipad-results.png",
+      "bytes": 224272,
+      "sha256": "da6e7c133cd01b1e487709d40181803ddde359e493725454bc5bbdb87d86f44b",
+      "nlink": 1
+    }
+  ],
+  "errors": [
+    {
+      "theme": "time-travellers-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    },
+    {
+      "theme": "time-travellers-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    },
+    {
+      "theme": "staff-party-original",
+      "type": "console",
+      "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    }
+  ],
+  "findings": [],
+  "visualInspection": "PENDING"
+}

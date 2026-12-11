@@ -1,0 +1,127 @@
+{
+  "createdUtc": "2026-12-11T08:09:13.117946+00:00",
+  "sourceRoot": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+  "sourceCommit": "af03d01af358eaeb4ad24c9ecd92dc2d40aec168",
+  "sourceDeltaFromBaseline": "0d70a6aff5c289aab196097defe272c95d70d25d",
+  "sourcePaths": [
+    "extensions/theme-packages/staff-party-original/1.0.0/manifest.json",
+    "extensions/theme-packages/staff-party-original/1.0.0/theme/src/style.css",
+    "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
+    "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css"
+  ],
+  "canonical": {
+    "passed": true,
+    "seconds": 20.951,
+    "peakParentPlusChildCgroupBytes": 377327616,
+    "jsUnchanged": true,
+    "assetsUnchanged": true,
+    "expectedCssChanged": true,
+    "independentRawCopies": true,
+    "physicalClosure": true
+  },
+  "capture": {
+    "rawExitCode": 1,
+    "seconds": 27.07,
+    "peakOwnedChildRssBytes": 822198272,
+    "budgetStop": null,
+    "forcedCleanup": false,
+    "physicalClosure": true,
+    "cases": 10,
+    "screenshots": 16,
+    "numericalFindings": [],
+    "errors": [
+      {
+        "theme": "time-travellers-original",
+        "type": "console",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "theme": "time-travellers-original",
+        "type": "console",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      },
+      {
+        "theme": "staff-party-original",
+        "type": "console",
+        "text": "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+      }
+    ],
+    "allImagesPersonallyOpened": true,
+    "visualAssessment": "No observed percentage-row alignment, contrast, overlap or inaccessible-footer defect in these10 actual native scenes.",
+    "runtimeVerdict": "FAIL retained because three console CSP stylesheet errors occurred. Installed WebKit screenshot-sync style provides strong source-based attribution; no observed violation stack, policy relaxation, suppression or rerun."
+  },
+  "scope": "Labelled synthetic RuntimeSnapshots in actual SDK/sandbox renderer. No install/select/save/reopen, public admission or production deployment acceptance; paused/reduced-motion scenes do not qualify full animation behavior.",
+  "lane": "Released directly to Visual after external two-probe closure07:56:16.619/17.626UTC",
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/COMPILE_PLAN.json",
+      "bytes": 3631,
+      "sha256": "733984e05845b470a178ac48b8f225f13d44aff2a80e75e1c66ad1c6b3413ace"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/PACK_RECEIPT.json",
+      "bytes": 2567,
+      "sha256": "879ea513bf264cc8184cb80cb2c992e925de3be28f72e63648aba02210f4d7b9"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/COMPILE_RECEIPT.json",
+      "bytes": 6646,
+      "sha256": "5417e1e625d91ed0ba69ebba771f0b3b32e0991785520b252460e6232797c5af"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/COMPILE_EXTERNAL_CLOSURE.json",
+      "bytes": 4812,
+      "sha256": "5e62e617aa55ad47e542b152034ea286a2f70839b17df86c6f1f6a8acb3c74df"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/AFTER_RUNTIME_LOCATOR.json",
+      "bytes": 5473,
+      "sha256": "b8ddadf7aca1d609aef28de02d6fbf7a3a34790bdd8f4fe2104aaeeded5e65b7"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/AFTER_INDEPENDENT_SEAL.json",
+      "bytes": 6202,
+      "sha256": "7d7b05942da147033a00d5909da4525959ae0b5c321e218033054a6cda41f487"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/BASELINE_INDEPENDENT_SEAL.json",
+      "bytes": 6765,
+      "sha256": "bb3d91f08f63c7cc08e4d699d709a019f596a5ee8fa5138bcb19520e04702a3a"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-percent-af03d01a/PERCENT_CAPTURE_ADMISSION.json",
+      "bytes": 1764,
+      "sha256": "571fed88f437b77bfd337de0aed33a77901d49243e742aad3111a2bc0c69aa21"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01-RESOURCE_REPORT.json",
+      "bytes": 2462,
+      "sha256": "47e16913539022282176894384779a1e674a852b139a624cb40ec9bf75cd364e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/REPORT.json",
+      "bytes": 137965,
+      "sha256": "9a1c87a902814efa32b6a435055346b53905e66dc682e692f22d08680c48bedb"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/EXTERNAL_CLOSURE.json",
+      "bytes": 2118,
+      "sha256": "4563ed40ce9f6f9b99a6be9c5445f72cdaa9b8476992faad5e38df2655ce5653"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/PNG_MANIFEST.json",
+      "bytes": 4205,
+      "sha256": "b82ed74cf1f4c76c61444a12120c1fbb9d989679c6fc1495ec25cbdd12548ba5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/VISUAL_REVIEW.json",
+      "bytes": 14194,
+      "sha256": "0cac11374b6e4aa4334cdfa7ef9cd07ea8048d29631f7ee879bd7b96265c831f"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/percent-rows-after-01/CSP_STATIC_DIAGNOSIS.json",
+      "bytes": 2995,
+      "sha256": "7fa0bd0db7573768a8f28b4c6a8bfdd8de907ae1a985eed627fdc805582d7958"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "probes": [
+    {
+      "atUtc": "2026-12-11T07:56:16.619570+00:00",
+      "allOwnedIdentitiesGone": true,
+      "ownedStillAlive": [],
+      "globalBrowsers": [],
+      "ports": [
+        {
+          "port": 44493,
+          "refused": true
+        },
+        {
+          "port": 45430,
+          "refused": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "atUtc": "2026-12-11T07:56:17.626974+00:00",
+      "allOwnedIdentitiesGone": true,
+      "ownedStillAlive": [],
+      "globalBrowsers": [],
+      "ports": [
+        {
+          "port": 44493,
+          "refused": true
+        },
+        {
+          "port": 45430,
+          "refused": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "identities": [
+    {
+      "pid": 1068142,
+      "starttime": "91515208"
+    },
+    {
+      "pid": 1068192,
+      "starttime": "91515479"
+    },
+    {
+      "pid": 1068194,
+      "starttime": "91515532"
+    },
+    {
+      "pid": 1068195,
+      "starttime": "91515533"
+    },
+    {
+      "pid": 1068211,
+      "starttime": "91515565"
+    },
+    {
+      "pid": 1068215,
+      "starttime": "91515570"
+    },
+    {
+      "pid": 1068244,
+      "starttime": "91515594"
+    },
+    {
+      "pid": 1068338,
+      "starttime": "91516351"
+    },
+    {
+      "pid": 1068506,
+      "starttime": "91516748"
+    },
+    {
+      "pid": 1068513,
+      "starttime": "91516751"
+    },
+    {
+      "pid": 1068551,
+      "starttime": "91516840"
+    },
+    {
+      "pid": 1068554,
+      "starttime": "91516848"
+    },
+    {
+      "pid": 1068727,
+      "starttime": "91517522"
+    },
+    {
+      "pid": 1068729,
+      "starttime": "91517523"
+    },
+    {
+      "pid": 1068141,
+      "starttime": "91515200"
+    },
+    {
+      "pid": 1068140,
+      "starttime": "91515192"
+    }
+  ],
+  "normalDriverClosure": true,
+  "forcedCleanup": false,
+  "resourceReportSha256": "47e16913539022282176894384779a1e674a852b139a624cb40ec9bf75cd364e",
+  "rawRunExitCode": 1,
+  "acceptancePassed": false,
+  "acceptanceReason": "Three preserved console CSP stylesheet errors; numerical findings0 is not full acceptance."
+}
