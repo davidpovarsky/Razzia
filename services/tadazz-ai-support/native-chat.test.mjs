@@ -232,7 +232,12 @@ test("native client cancellation during authority preserves AI custody for a lat
         await pending
       }
       return {
-        entitlement: { ...p, active: true, expiresAt: now + 3600000 },
+        entitlement: {
+          ...p,
+          active: true,
+          checkedAt: now,
+          expiresAt: now + 3600000,
+        },
         diagnostic: { available: true, liveRooms: 0, failures: {} },
       }
     },
