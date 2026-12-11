@@ -1,0 +1,1182 @@
+{
+  "manifestVersion": 1,
+  "id": "number-quest-original",
+  "version": "1.2.0",
+  "nameKey": "number-quest-original.name",
+  "descriptionKey": "number-quest-original.description",
+  "category": "show",
+  "kind": "sandboxed-react",
+  "rendererApiVersion": 1,
+  "rendererId": "tadazz-sandbox-stage",
+  "posterAssetId": "number-quest-original.poster",
+  "provenance": "Owner-authorized Goldy Number Quest eight-scene original source. Source HTML SHA-256 ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c. Portable public SDK package; no current native/production acceptance claim.",
+  "capabilities": {
+    "playModes": [
+      "quiz",
+      "survey"
+    ],
+    "questionTypes": [
+      "single",
+      "multi",
+      "estimation"
+    ],
+    "roles": [
+      "manager",
+      "player",
+      "spectator"
+    ],
+    "minAnswers": 2,
+    "maxAnswers": 5,
+    "reducedMotion": "same-theme-static",
+    "animationPresets": [
+      "company-opening",
+      "grand-opening",
+      "representative-directory",
+      "phone-instructions",
+      "connection-readiness",
+      "round-one",
+      "story-progress",
+      "tie-break",
+      "story-assembly",
+      "story-live",
+      "round-two",
+      "grand-finale",
+      "top-pick",
+      "round-recap",
+      "interlude",
+      "z-wipe"
+    ]
+  },
+  "tokens": {
+    "background": "#111947",
+    "foreground": "#fff9eb",
+    "accent": "#e7ff54",
+    "fontId": "rubik",
+    "stageAspect": "16:9",
+    "imageSizing": "square-cover",
+    "palette": {
+      "night": "#111947",
+      "purple": "#303d8d",
+      "violet": "#303d8d",
+      "pink": "#ff83ad",
+      "blue": "#77e9ed",
+      "royal": "#303d8d",
+      "lime": "#e7ff54",
+      "gold": "#ffe3a7",
+      "cream": "#fff9eb",
+      "ink": "#111947"
+    },
+    "effects": "original-theme-v1",
+    "contrast": "light-on-dark-with-selected-outline"
+  },
+  "slots": {
+    "firstPaint": {
+      "defaultVariantId": "number-quest-original.firstPaint.default",
+      "variants": [
+        {
+          "id": "number-quest-original.firstPaint.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-shell",
+          "animationId": "classic.firstPaint",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "opening": {
+      "defaultVariantId": "number-quest-original.opening.default",
+      "variants": [
+        {
+          "id": "number-quest-original.opening.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-opening",
+          "animationId": "classic.opening",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "lobby": {
+      "defaultVariantId": "number-quest-original.lobby.default",
+      "variants": [
+        {
+          "id": "number-quest-original.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lobby",
+          "animationId": "classic.lobby",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "question": {
+      "defaultVariantId": "number-quest-original.question.default",
+      "variants": [
+        {
+          "id": "number-quest-original.question.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-question",
+          "animationId": "classic.question",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "answerCards": {
+      "defaultVariantId": "number-quest-original.answerCards.default",
+      "variants": [
+        {
+          "id": "number-quest-original.answerCards.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-cards",
+          "animationId": "classic.answerCards",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "voting": {
+      "defaultVariantId": "number-quest-original.voting.default",
+      "variants": [
+        {
+          "id": "number-quest-original.voting.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-voting",
+          "animationId": "classic.voting",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "timer": {
+      "defaultVariantId": "number-quest-original.timer.default",
+      "variants": [
+        {
+          "id": "number-quest-original.timer.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-timer",
+          "animationId": "classic.timer",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "voteLock": {
+      "defaultVariantId": "number-quest-original.voteLock.default",
+      "variants": [
+        {
+          "id": "number-quest-original.voteLock.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lock",
+          "animationId": "classic.voteLock",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "resultsReveal": {
+      "defaultVariantId": "number-quest-original.resultsReveal.default",
+      "variants": [
+        {
+          "id": "number-quest-original.resultsReveal.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-results",
+          "animationId": "classic.resultsReveal",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "leaderboard": {
+      "defaultVariantId": "number-quest-original.leaderboard.default",
+      "variants": [
+        {
+          "id": "number-quest-original.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-leaderboard",
+          "animationId": "classic.leaderboard",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "rankUpdate": {
+      "defaultVariantId": "number-quest-original.rankUpdate.default",
+      "variants": [
+        {
+          "id": "number-quest-original.rankUpdate.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-rank",
+          "animationId": "classic.rankUpdate",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "zzTransition": {
+      "defaultVariantId": "number-quest-original.zzTransition.default",
+      "variants": [
+        {
+          "id": "number-quest-original.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-zz",
+          "animationId": "classic.zzTransition",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "interlude": {
+      "defaultVariantId": "number-quest-original.interlude.default",
+      "variants": [
+        {
+          "id": "number-quest-original.interlude.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-interlude",
+          "animationId": "classic.interlude",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "closing": {
+      "defaultVariantId": "number-quest-original.closing.default",
+      "variants": [
+        {
+          "id": "number-quest-original.closing.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-closing",
+          "animationId": "classic.closing",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "personalResult": {
+      "defaultVariantId": "number-quest-original.personalResult.default",
+      "variants": [
+        {
+          "id": "number-quest-original.personalResult.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-personal-result",
+          "animationId": "classic.personalResult",
+          "backgroundAssetId": "number-quest-original.backdrop",
+          "logoAssetId": "number-quest-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    }
+  },
+  "audioEvents": {
+    "opening": {
+      "defaultVariantId": "number-quest-original.audio.opening.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.opening.default",
+          "labelKey": "extensions:themes.default",
+          "inheritPlatform": true,
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "lobby": {
+      "defaultVariantId": "number-quest-original.audio.lobby.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        },
+        {
+          "id": "number-quest-original.audio.lobby.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "showQuestion": {
+      "defaultVariantId": "number-quest-original.audio.showQuestion.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.showQuestion.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.showQuestion.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "answersMusic": {
+      "defaultVariantId": "number-quest-original.audio.answersMusic.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.answersMusic.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.answersMusic.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "answerSelected": {
+      "defaultVariantId": "number-quest-original.audio.answerSelected.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.answerSelected.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "player"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "answerSubmitted": {
+      "defaultVariantId": "number-quest-original.audio.answerSubmitted.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.answerSubmitted.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "player"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.answerSubmitted.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "player"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "timerWarning": {
+      "defaultVariantId": "number-quest-original.audio.timerWarning.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.timerWarning.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.timerWarning.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        },
+        {
+          "id": "number-quest-original.audio.timerWarning.urgent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.timerWarning.final",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": false
+    },
+    "timerExpired": {
+      "defaultVariantId": "number-quest-original.audio.timerExpired.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.timerExpired.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.timerExpired.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "voteLocked": {
+      "defaultVariantId": "number-quest-original.audio.voteLocked.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.voteLocked.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.voteLocked.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "revealResults": {
+      "defaultVariantId": "number-quest-original.audio.revealResults.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.revealResults.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.revealResults.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        },
+        {
+          "id": "number-quest-original.audio.revealResults.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.revealResults.music",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.revealResults.fallback",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.revealResults.story-mixer",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.revealResults.story-reveal",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "leaderboard": {
+      "defaultVariantId": "number-quest-original.audio.leaderboard.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.leaderboard.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "zzTransition": {
+      "defaultVariantId": "number-quest-original.audio.zzTransition.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.zzTransition.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    },
+    "podium1": {
+      "defaultVariantId": "number-quest-original.audio.podium1.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.podium1.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.podium1.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium2": {
+      "defaultVariantId": "number-quest-original.audio.podium2.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.podium2.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.podium2.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium3": {
+      "defaultVariantId": "number-quest-original.audio.podium3.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.podium3.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.podium3.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": false
+    },
+    "closing": {
+      "defaultVariantId": "number-quest-original.audio.closing.default",
+      "variants": [
+        {
+          "id": "number-quest-original.audio.closing.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ],
+          "inheritPlatform": true
+        },
+        {
+          "id": "number-quest-original.audio.closing.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": [
+            "manager",
+            "spectator"
+          ]
+        }
+      ],
+      "customMedia": true
+    }
+  },
+  "choreographyCues": {
+    "timer-ended": {
+      "event": "timerExpired",
+      "variantId": "number-quest-original.audio.timerExpired.default"
+    },
+    "vote-locked": {
+      "event": "voteLocked",
+      "variantId": "number-quest-original.audio.voteLocked.default"
+    },
+    "countdown-ended": {
+      "event": "voteLocked",
+      "variantId": "number-quest-original.audio.voteLocked.default"
+    },
+    "survey-reveal": {
+      "event": "revealResults",
+      "variantId": "number-quest-original.audio.revealResults.default"
+    },
+    "top-pick-reveal": {
+      "event": "revealResults",
+      "variantId": "number-quest-original.audio.revealResults.accent"
+    },
+    "timer-tick": {
+      "event": "timerWarning",
+      "variantId": "number-quest-original.audio.timerWarning.default"
+    },
+    "timer-urgent": {
+      "event": "timerWarning",
+      "variantId": "number-quest-original.audio.timerWarning.urgent"
+    },
+    "timer-final": {
+      "event": "timerWarning",
+      "variantId": "number-quest-original.audio.timerWarning.final"
+    },
+    "story-begin": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "wipe-covered": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "company-ident": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "tadazz-welcome": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "opening-portal": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "opening-logo": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "directory-loaded": {
+      "event": "lobby",
+      "variantId": "number-quest-original.audio.lobby.accent"
+    },
+    "phone-ready": {
+      "event": "lobby",
+      "variantId": "number-quest-original.audio.lobby.accent"
+    },
+    "readiness-grid": {
+      "event": "lobby",
+      "variantId": "number-quest-original.audio.lobby.accent"
+    },
+    "round-launch": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "story-progress-update": {
+      "event": "lobby",
+      "variantId": "number-quest-original.audio.lobby.accent"
+    },
+    "story-assembled": {
+      "event": "revealResults",
+      "variantId": "number-quest-original.audio.revealResults.default"
+    },
+    "story-live-hold": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "finale-impact": {
+      "event": "closing",
+      "variantId": "number-quest-original.audio.closing.default"
+    },
+    "curtains-closed": {
+      "event": "zzTransition",
+      "variantId": "number-quest-original.audio.zzTransition.default"
+    },
+    "story-mixer-track": {
+      "event": "revealResults",
+      "variantId": "number-quest-original.audio.revealResults.story-mixer"
+    },
+    "story-reveal-track": {
+      "event": "revealResults",
+      "variantId": "number-quest-original.audio.revealResults.story-reveal"
+    }
+  },
+  "assets": [
+    {
+      "id": "number-quest-original.poster",
+      "url": "../shared/art/poster.png",
+      "kind": "image",
+      "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+      "bytes": 662759,
+      "rights": "owner-authorized",
+      "provenance": "Corrected v2 original Number Quest poster; static root visual acceptance only. SHA retained from number-quest@1.1.0.",
+      "preload": "slot"
+    },
+    {
+      "id": "number-quest-original.backdrop",
+      "url": "../shared/art/backdrop.png",
+      "kind": "image",
+      "sha256": "e40c18f9a3078acc3cf31a961e49a1142b21e37efda36e47372deb614bd4d1a2",
+      "bytes": 137677,
+      "rights": "owner-authorized",
+      "provenance": "Existing Number Quest legacy fallback backdrop retained byte-exact. SDK implementation draws original approved inline SVG artwork; this is the trusted classic fallback asset.",
+      "preload": "critical"
+    },
+    {
+      "id": "number-quest-original.brand",
+      "url": "../shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "bytes": 151654,
+      "rights": "owner-authorized",
+      "provenance": "Existing native Tadazz motion/logo.webp, personally viewed unchanged brand art. Reused bytes fit the original package compiler budget; no generated asset.",
+      "preload": "critical"
+    }
+  ],
+  "adapterAssets": {
+    "questionBackdrop": "number-quest-original.backdrop",
+    "showBackdrop": "number-quest-original.backdrop",
+    "brandLogo": "number-quest-original.brand"
+  },
+  "localizations": {
+    "en": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Original Number Quest maths-block show composition.",
+      "extensions:themes.silent": "Silent",
+      "extensions:themes.default": "Theme default"
+    },
+    "fr": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Mise en scène originale de Number Quest et ses blocs mathématiques.",
+      "extensions:themes.silent": "Silence",
+      "extensions:themes.default": "Valeur du thème"
+    },
+    "de": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Originale Number-Quest-Spielshow mit Rechenblöcken.",
+      "extensions:themes.silent": "Stumm",
+      "extensions:themes.default": "Designstandard"
+    },
+    "es": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Diseño original de Number Quest con bloques matemáticos.",
+      "extensions:themes.silent": "Silencio",
+      "extensions:themes.default": "Valor del tema"
+    },
+    "it": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Scenografia originale Number Quest con blocchi matematici.",
+      "extensions:themes.silent": "Silenzio",
+      "extensions:themes.default": "Valore del tema"
+    },
+    "ja": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "数字のブロックが彩るNumber Questのオリジナル演出。",
+      "extensions:themes.silent": "無音",
+      "extensions:themes.default": "テーマの既定値"
+    },
+    "tr": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Matematik bloklarıyla özgün Number Quest sunumu.",
+      "extensions:themes.silent": "Sessiz",
+      "extensions:themes.default": "Tema varsayılanı"
+    },
+    "vi": {
+      "number-quest-original.name": "Number Quest",
+      "number-quest-original.description": "Thiết kế Number Quest nguyên bản với các khối toán học.",
+      "extensions:themes.silent": "Im lặng",
+      "extensions:themes.default": "Mặc định của chủ đề"
+    },
+    "he": {
+      "number-quest-original.name": "מסע המספרים",
+      "number-quest-original.description": "עיצוב מסע המספרים המקורי עם קוביות חשבון תלת־ממדיות.",
+      "extensions:themes.silent": "ללא שמע",
+      "extensions:themes.default": "ברירת המחדל של הערכה"
+    }
+  },
+  "sandbox": {
+    "runtimeApi": 1,
+    "entry": "theme/src/entry.tsx",
+    "slots": {
+      "opening": "implemented",
+      "lobby": "implemented",
+      "question": "implemented",
+      "answerCards": "implemented",
+      "voting": "implemented",
+      "voteLocked": "implemented",
+      "results": "implemented",
+      "leaderboard": "implemented",
+      "interlude": "implemented",
+      "closing": "implemented",
+      "personalResult": "implemented"
+    },
+    "roles": [
+      "manager",
+      "player",
+      "spectator"
+    ],
+    "assetPaths": [
+      "shared/art/poster.png",
+      "shared/art/backdrop.png",
+      "shared/art/tadazz-logo.webp"
+    ]
+  },
+  "defaultAnswerEntrance": "cascade-drop",
+  "editableElements": [
+    {
+      "id": "theme:brand",
+      "label": {
+        "en": "Tadazz brand",
+        "he": "מותג Tadazz"
+      },
+      "properties": [
+        "width",
+        "opacity",
+        "offsetX",
+        "offsetY",
+        "hidden"
+      ]
+    },
+    {
+      "id": "theme:trophy",
+      "label": {
+        "en": "Winner trophy",
+        "he": "גביע הזוכה"
+      },
+      "properties": [
+        "width",
+        "opacity",
+        "offsetX",
+        "offsetY",
+        "rotation",
+        "effect",
+        "effectDurationMs",
+        "hidden"
+      ],
+      "effects": [
+        "none",
+        "fade",
+        "zoom-soft",
+        "spotlight"
+      ],
+      "defaultEffect": "none"
+    }
+  ]
+}
