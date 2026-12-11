@@ -28,6 +28,16 @@ import {
   OriginalThemeAtmosphere,
   OriginalThemeScene,
 } from "../original-themes/OriginalThemeScene"
+import {
+  CANONICAL_STAGE_LAYOUT,
+  NativeStageCapabilityProvider,
+  NativeStageLayoutProvider,
+  resolveNativeStageLayout,
+  supportsNativeStagePortrait,
+  type NativeStageCapability,
+  type RegisterNativeStageCapability,
+} from "./native-stage-layout"
+import nativePortraitCss from "./native-portrait.css?inline"
 import "./full-show.css"
 import "../legacy-effects.css"
 import { TadazzV4Motion } from "./motion"
@@ -120,6 +130,51 @@ export const TadazzV4Stage = forwardRef<
         }
       : null,
   )
+  const scene = view?.scene ?? "interlude"
+  const data = view?.data ?? initialData
+  const visualSlot = themeSlot ?? themeSlotForStageScene(scene)
+  const [nativeLayout, setNativeLayout] = useState(CANONICAL_STAGE_LAYOUT)
+  const [contentCapabilities, setContentCapabilities] = useState(
+    () => new Map<string, NativeStageCapability>(),
+  )
+  const registerNativeCapability = useCallback<RegisterNativeStageCapability>(
+    (instanceId, capability) => {
+      setContentCapabilities((current) => {
+        const next = new Map(current)
+        next.set(instanceId, capability)
+        return next
+      })
+      return () => {
+        setContentCapabilities((current) => {
+          if (!current.has(instanceId)) return current
+          const next = new Map(current)
+          next.delete(instanceId)
+          return next
+        })
+      }
+    },
+    [],
+  )
+  const nativeQuestion =
+    [
+      "question",
+      "picture-answers",
+      "voting-open",
+      "countdown",
+      "vote-locked",
+      "chosen",
+      "survey-results",
+    ].includes(scene) &&
+    !data.photoLayout &&
+    !customScreen
+  const nativePortraitSupported =
+    supportsNativeStagePortrait(
+      paletteTheme,
+      visualSlot,
+      data,
+      typeof document === "undefined" ? undefined : document.baseURI,
+    ) &&
+    (nativeQuestion || contentCapabilities.size > 0)
   const viewRef = useRef(view)
   viewRef.current = view
   const [overridePercentages, setOverridePercentages] = useState<
@@ -161,14 +216,39 @@ export const TadazzV4Stage = forwardRef<
         originalFamily === "school-files" &&
         viewport.clientWidth > 0 &&
         viewport.clientHeight >= viewport.clientWidth
-      const stageHeight = schoolPortrait ? (1920 * vh) / vw : 1080
+      const layout = resolveNativeStageLayout(
+        viewport.clientWidth,
+        viewport.clientHeight,
+        nativePortraitSupported &&
+          !viewport.closest('[data-native-layout-host="fixed"]'),
+      )
+      const stageHeight = schoolPortrait ? (1920 * vh) / vw : layout.height
+      element.style.setProperty("--native-stage-width", `${layout.width}px`)
+      element.style.setProperty("--native-stage-height", `${stageHeight}px`)
+
+      // The original School portrait composition follows its local surface.
       if (originalFamily === "school-files") {
         element.style.setProperty("--school-native-height", `${stageHeight}px`)
       } else {
         element.style.removeProperty("--school-native-height")
       }
-      const scale = Math.min(vw / 1920, vh / stageHeight)
+
+      const scale = Math.min(vw / layout.width, vh / stageHeight)
       element.style.setProperty("--scale", String(scale > 0 ? scale : 0.0001))
+      if (nativePortraitSupported) {
+        setNativeLayout((current) =>
+          current.portrait === layout.portrait &&
+          current.width === layout.width &&
+          current.height === stageHeight &&
+          current.scale === scale
+            ? current
+            : { ...layout, height: stageHeight, scale },
+        )
+      } else {
+        // Legacy scenes retain the existing imperative resize path; they do
+        // not acquire React renders or restart child effects on every resize.
+        setNativeLayout(CANONICAL_STAGE_LAYOUT)
+      }
     }
     let frame = 0
     const scheduleFit = () => {
@@ -197,7 +277,7 @@ export const TadazzV4Stage = forwardRef<
       observer?.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [fitRevision, originalFamily])
+  }, [fitRevision, originalFamily, nativePortraitSupported])
   const start = useCallback(
     (scene: TadazzV4Scene, data: TadazzV4Data): Promise<boolean> => {
       const revision = sequence.current + 1
@@ -604,15 +684,15 @@ export const TadazzV4Stage = forwardRef<
     },
     [],
   )
-  const scene = view?.scene ?? "interlude"
-  const data = view?.data ?? initialData
-  const visualSlot = themeSlot ?? themeSlotForStageScene(scene)
   const inheritance = theme?.slots[visualSlot].inheritance ?? "inherited"
   const isShow = view ? TADAZZ_V4_SHOW_SCENES.has(view.scene) : true
   const stageStyle: CSSProperties = {
     ...(paletteTheme ? showThemeStyle(paletteTheme) : {}),
-    width: 1920,
-    height: originalFamily === "school-files" ? "var(--school-native-height, 1080px)" : 1080,
+    width: "var(--native-stage-width, 1920px)",
+    height:
+      originalFamily === "school-files"
+        ? "var(--school-native-height, 1080px)"
+        : "var(--native-stage-height, 1080px)",
   }
   let sceneContent: ReactNode = null
 
@@ -665,6 +745,7 @@ export const TadazzV4Stage = forwardRef<
       ref={viewportRef}
       className={`tz-viewport tzv4-viewport${className ? ` ${className}` : ""}`}
       data-testid="tadazz-stage-viewport"
+      data-native-responsive={nativePortraitSupported ? "portrait" : undefined}
     >
       <ThemeVisualSlotProvider value={visualSlot}>
         <div
@@ -681,6 +762,7 @@ export const TadazzV4Stage = forwardRef<
           data-original-version={
             originalFamily ? theme?.definition.version : undefined
           }
+          data-native-layout={nativeLayout.portrait ? "portrait" : undefined}
           data-v4-scene={view?.scene ?? "idle"}
           data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
           data-question-key={data.questionKey ?? ""}
@@ -696,6 +778,9 @@ export const TadazzV4Stage = forwardRef<
             "the-big-12",
           ].includes(paletteTheme?.definition.id ?? "") && (
             <style data-celebration-stage-styles>{celebrationStageCss}</style>
+          )}
+          {nativePortraitSupported && (
+            <style data-native-portrait-styles>{nativePortraitCss}</style>
           )}
           {originalFamily ? (
             <style data-original-theme-styles>
@@ -727,12 +812,16 @@ export const TadazzV4Stage = forwardRef<
                 alt={data.photoAlt || ""}
               />
             )}
-          <div className="tzv4-scene-root" key={view?.contentRevision}>
-            {sceneContent}
-          </div>
-          {customScreen ? (
-            <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
-          ) : null}
+          <NativeStageCapabilityProvider value={registerNativeCapability}>
+            <NativeStageLayoutProvider value={nativeLayout}>
+              <div className="tzv4-scene-root" key={view?.contentRevision}>
+                {sceneContent}
+              </div>
+              {customScreen ? (
+                <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
+              ) : null}
+            </NativeStageLayoutProvider>
+          </NativeStageCapabilityProvider>
           <div
             className="tzv4-decorations-root"
             style={{
