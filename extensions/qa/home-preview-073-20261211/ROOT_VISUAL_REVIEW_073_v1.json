@@ -1,0 +1,107 @@
+{
+  "status": "PARTIAL_PHONE_TARGET_ACCEPTED_COMBINED_VISUAL_HOLD",
+  "atUtc": "2026-12-11T17:03:06.249832+00:00",
+  "reviewer": "agent-50340b38039e429c87b5609c1f4c1a58",
+  "source": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "rootPersonallyOpenedNewOriginals": 12,
+  "files": [
+    {
+      "name": "home-en-desktop-question.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question.png",
+      "sha256": "213a5daf45780e92481309638840c5861d1d79d9ebd5b0f1eecc0c380f1eada9",
+      "bytes": 351851,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-en-desktop-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "sha256": "f9153d2a6ee119751dd52aae8bf5f21bde18dc147addf50d48e984712f5af3ed",
+      "bytes": 505480,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-en-desktop-leaderboard.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-leaderboard.png",
+      "sha256": "3bcedee3394fcd633748a1c1780adc734e48f9000cddf6153329a8ca5aa3a3ce",
+      "bytes": 303954,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-en-desktop-winner.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-winner.png",
+      "sha256": "f190f87e54b52f86179ef8174fe901f9c2962a82dc47358dd851f4e348a84e0a",
+      "bytes": 426565,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-desktop-question.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "6174742e364bf6061220a2441124aa64c28354def55868d483b8f8b4a666166a",
+      "bytes": 367213,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-desktop-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "sha256": "2596d5f09e996639d5c80d852cffebc710bb9ae3e782ad518e96d739988e4f8d",
+      "bytes": 621669,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-desktop-leaderboard.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "ab3e749a60b8f5e4d452ea6e2a700216c5e9596ee60bcf34477c65bb3e0e54fb",
+      "bytes": 320443,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-desktop-winner.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "fd028bfca92710006e11d9eb7de92a0d65b2cc7d0d7af539faa2d5cfb6abce5f",
+      "bytes": 407921,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-phone-question.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-question.png",
+      "sha256": "62f3b2ae5fb1f42bea117a9f19b30453bf4347e302bd8d06220070416b6781f0",
+      "bytes": 131811,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-phone-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-question-viewport.png",
+      "sha256": "32f7b7f2251e37a8eb9630b1f81cccfa73a541dbf69d1aff575b3116354d4d9f",
+      "bytes": 188704,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-phone-leaderboard.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-leaderboard.png",
+      "sha256": "21c38efd687d3b998962660a22712ebc32e48dc82f6b6b51259927267c1536ee",
+      "bytes": 123979,
+      "personallyOpened": true
+    },
+    {
+      "name": "home-he-phone-winner.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-winner.png",
+      "sha256": "9750ecedad6eab6cceceddeb43b8bb4d5ef0469f7d6ca5a435d168163122502d",
+      "bytes": 160784,
+      "personallyOpened": true
+    }
+  ],
+  "phoneFinding": "All four Hebrew phone originals opened. Three points-unit labels visibly larger and readable, score/name/rank separation preserved. Question, four answers and full winner glyphs visible. Still image acceptance limited to the targeted phone correction.",
+  "englishDesktopFinding": "All four English desktop originals opened. Question and four answer cards complete; three leaderboard rows separate; full winner name and points visible.",
+  "hebrewDesktopFinding": "All four Hebrew desktop originals opened. Scene content visibly shifted to the right relative to its fixed frame in question, leaderboard and winner. Question heading and right answer column, ranking names and rank column, and part of winner name are clipped. Full viewport confirms real clipping beyond the element screenshot. This is a visual blocker.",
+  "beforeComparison": "Root reopened exact e27 Hebrew desktop question, leaderboard and winner originals; all centered and complete. The difference is real in saved raster evidence. Cause is under source/recorded-layout investigation; not yet attributed to the four-line mobile CSS delta.",
+  "rawReportStatus": "FAIL",
+  "rawFailureStrings": 11,
+  "assertionsOrFailuresChanged": false,
+  "noNewRuntime": true,
+  "notClaimed": [
+    "combined visual PASS",
+    "production acceptance",
+    "physical iPad acceptance",
+    "whole-game or motion acceptance"
+  ]
+}

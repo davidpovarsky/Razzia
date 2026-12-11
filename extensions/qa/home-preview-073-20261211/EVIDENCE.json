@@ -1,0 +1,728 @@
+{
+  "schema": "tadazz-home-original-gallery-v1",
+  "writtenAtUtc": "2026-12-11T17:04:49.687944+00:00",
+  "status": "COMBINED_VISUAL_HOLD_HE_DESKTOP_CLIPPING_PHONE_TARGET_ACCEPTED_RAW_FAIL_PRESERVED",
+  "productSource": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "parentProductSource": "e27e59922bc57a813bb13b615d417385d2345e8c",
+  "qaOnly": true,
+  "productFilesChanged": false,
+  "newCaptureOrCompile": false,
+  "imagesEditedOrResized": false,
+  "independentReviewCoverage": {
+    "desktop8": {
+      "reviewer": "/root/visual_surface_audit",
+      "opened": 8,
+      "total": 8
+    },
+    "phone4": {
+      "reviewer": "/root/goldy_requirements",
+      "opened": 4,
+      "total": 4
+    },
+    "root": {
+      "reviewer": "/root",
+      "opened": 12,
+      "total": 12,
+      "receipt": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/ROOT_VISUAL_REVIEW_073_v1.json",
+        "bytes": 5452,
+        "sha256": "ce3bb2e4143723799ca7ed1ff9feba3d6d4bfe907a5dd7825f2b7821fbba241b"
+      }
+    }
+  },
+  "rawReport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/NATIVE_REPORT.json",
+    "bytes": 2667412,
+    "sha256": "cbb6541176417a748ed2259e963fe2e67888a0f6eee470a1d8cd659f7af745aa"
+  },
+  "rawStatus": "FAIL",
+  "rawFailureCount": 11,
+  "rawFailureStrings": [
+    {
+      "case": "home-en-desktop",
+      "failures": [
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    {
+      "case": "home-he-desktop",
+      "failures": [
+        "question: Fitted text is clipped",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    {
+      "case": "home-he-phone",
+      "failures": [
+        "winner: Fitted text is clipped",
+        "winner: Fitted text is clipped"
+      ]
+    }
+  ],
+  "runtimeErrors": [],
+  "blockedRequestsCount": 0,
+  "captureIntervalUtc": {
+    "start": "2026-12-11T16:52:59.493Z",
+    "end": "2026-12-11T16:54:27.564Z"
+  },
+  "images": [
+    {
+      "file": "home-en-desktop-question.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-question.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question.png",
+      "bytes": 351851,
+      "sha256": "213a5daf45780e92481309638840c5861d1d79d9ebd5b0f1eecc0c380f1eada9",
+      "width": 752,
+      "height": 512,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "BOUNDED_READABILITY_CONFIRMED",
+      "observation": "The complete two-line question and all four answer texts are visible. Four numbered lime badges remain separated from white answer text on purple cards. No visible glyph crop or collision; original stage artwork and Play control remain."
+    },
+    {
+      "file": "home-en-desktop-question-viewport.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-question-viewport.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "bytes": 505480,
+      "sha256": "f9153d2a6ee119751dd52aae8bf5f21bde18dc147addf50d48e984712f5af3ed",
+      "width": 1363,
+      "height": 936,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "BOUNDED_READABILITY_CONFIRMED",
+      "observation": "Actual 1363x936 guest viewport shows the header, hero copy/actions and complete question component. Navigation and hero columns remain separated. No visible regression in the rendered English desktop viewport."
+    },
+    {
+      "file": "home-en-desktop-leaderboard.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-leaderboard.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-leaderboard.png",
+      "bytes": 303954,
+      "sha256": "3bcedee3394fcd633748a1c1780adc734e48f9000cddf6153329a8ca5aa3a3ce",
+      "width": 752,
+      "height": 512,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "BOUNDED_READABILITY_CONFIRMED_RAW_FLAGS_RETAINED",
+      "observation": "All three rows are complete: ranks, Sarah Cohen/David Levy/Rachel Green, scores 1,250/1,180/940 and POINTS labels are visibly separate. No raster text collision confirmed despite the three retained DOM Range overlap flags."
+    },
+    {
+      "file": "home-en-desktop-winner.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-winner.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-winner.png",
+      "bytes": 426565,
+      "sha256": "f190f87e54b52f86179ef8174fe901f9c2962a82dc47358dd851f4e348a84e0a",
+      "width": 752,
+      "height": 512,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "BOUNDED_READABILITY_CONFIRMED_RAW_FLAG_RETAINED",
+      "observation": "Winner introduction, trophy, complete SARAH COHEN! name and 1,250 POINTS are readable. Broad diffuse winner-name glow is absent; original hard relief remains. The raw fitted-text flag is preserved."
+    },
+    {
+      "file": "home-he-desktop-question.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-question.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question.png",
+      "bytes": 367213,
+      "sha256": "6174742e364bf6061220a2441124aa64c28354def55868d483b8f8b4a666166a",
+      "width": 752,
+      "height": 511,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "VISIBLE_CLIPPING_HOLD",
+      "observation": "The scene content is displaced toward the right. The question is clipped at the stage's right edge, and the right answer column (01 and03) is largely outside the visible frame. Cards02/04 remain visible farther right than in e27, with a large unused stage area at left. This is visible raster clipping, not merely a DOM text-range flag."
+    },
+    {
+      "file": "home-he-desktop-question-viewport.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-question-viewport.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "bytes": 621669,
+      "sha256": "2596d5f09e996639d5c80d852cffebc710bb9ae3e782ad518e96d739988e4f8d",
+      "width": 1363,
+      "height": 936,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "VISIBLE_CLIPPING_HOLD",
+      "observation": "The actual 1363x936 full viewport independently shows the same question/right-answer-column clipping inside the hero stage. Hebrew page header/marketing copy/actions remain visible outside it. This confirms the defect is present in the viewport original, not solely an element-crop framing issue."
+    },
+    {
+      "file": "home-he-desktop-leaderboard.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-leaderboard.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "bytes": 320443,
+      "sha256": "ab3e749a60b8f5e4d452ea6e2a700216c5e9596ee60bcf34477c65bb3e0e54fb",
+      "width": 752,
+      "height": 511,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "VISIBLE_CLIPPING_HOLD",
+      "observation": "All three score/unit groups are visible, but the scene and rows extend beyond the right edge. The right-side rank column is offstage and player names are clipped. The matching e27 leaderboard is centered with all ranks and names visible."
+    },
+    {
+      "file": "home-he-desktop-winner.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-winner.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-winner.png",
+      "bytes": 407921,
+      "sha256": "fd028bfca92710006e11d9eb7de92a0d65b2cc7d0d7af539faa2d5cfb6abce5f",
+      "width": 752,
+      "height": 511,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/visual_surface_audit",
+      "personallyOpened": true,
+      "verdict": "VISIBLE_CLIPPING_HOLD",
+      "observation": "The winner scene is displaced right: the trophy, introduction and score move with it, and the Hebrew winner name is clipped at the right stage edge. The broad diffuse text halo remains absent on the visible portion, but full-name readability fails. Matching e27 winner is centered and complete."
+    },
+    {
+      "file": "home-he-phone-question.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-question.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-question.png",
+      "bytes": 131811,
+      "sha256": "62f3b2ae5fb1f42bea117a9f19b30453bf4347e302bd8d06220070416b6781f0",
+      "width": 356,
+      "height": 415,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/goldy_requirements",
+      "personallyOpened": true,
+      "verdict": "ATTRIBUTED_PHONE_REVIEW",
+      "observation": "Hebrew question and all four answer texts are fully readable. RTL order 01/02 and 03/04 is preserved; numerals remain distinct from answer text. No new overlap or visibly missing glyphs."
+    },
+    {
+      "file": "home-he-phone-question-viewport.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-question-viewport.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-question-viewport.png",
+      "bytes": 188704,
+      "sha256": "32f7b7f2251e37a8eb9630b1f81cccfa73a541dbf69d1aff575b3116354d4d9f",
+      "width": 390,
+      "height": 844,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/goldy_requirements",
+      "personallyOpened": true,
+      "verdict": "ATTRIBUTED_PHONE_REVIEW",
+      "observation": "At the actual 390x844 viewport the public guest header, Hebrew marketing copy, actions and hero remain legible. Normal page content continues below the viewport. The hero bottom at y844.40625 slightly extends past viewport844; this is ordinary page-below-fold framing, not independently a component clipping defect."
+    },
+    {
+      "file": "home-he-phone-leaderboard.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-leaderboard.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-leaderboard.png",
+      "bytes": 123979,
+      "sha256": "21c38efd687d3b998962660a22712ebc32e48dc82f6b6b51259927267c1536ee",
+      "width": 356,
+      "height": 415,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/goldy_requirements",
+      "personallyOpened": true,
+      "verdict": "ATTRIBUTED_PHONE_REVIEW",
+      "observation": "All three points units are visibly larger and readable beneath 1,250 / 1,180 / 940 compared with the reopened e27 image. Score/unit groups remain separated from the three names and right-side ranks. Rows remain aligned; no new overlap, crop or contrast defect observed."
+    },
+    {
+      "file": "home-he-phone-winner.png",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-winner.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-winner.png",
+      "bytes": 160784,
+      "sha256": "9750ecedad6eab6cceceddeb43b8bb4d5ef0469f7d6ca5a435d168163122502d",
+      "width": 356,
+      "height": 415,
+      "viewerEqualsOriginal": true,
+      "viewerNlink": 1,
+      "personallyOpenedBy": "/root/goldy_requirements",
+      "personallyOpened": true,
+      "verdict": "ATTRIBUTED_PHONE_REVIEW",
+      "observation": "Winner introduction, trophy, full Sarah Cohen name with exclamation mark and 1,250 points are visible. Hebrew direction and numeric order remain correct. No visibly missing glyphs or new collision is confirmed. The diffuse winner-name gold halo remains absent; hard relief and original stage artwork remain."
+    }
+  ],
+  "desktopReview": {
+    "receipt": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/desktop8-independent-review-07386c78-v1/REVIEW.json",
+      "bytes": 13474,
+      "sha256": "69da02e0c4a17e3a3e83a676a00621816894b71e6c009a331542b07352f93f8d"
+    },
+    "content": {
+      "schema": "tadazz-independent-visual-review-v1",
+      "writtenAtUtc": "2026-12-11T17:04:49.687944+00:00",
+      "reviewer": "agent-staff-a98c060f /root/visual_surface_audit",
+      "status": "HE_DESKTOP_VISIBLE_CLIPPING_HOLD_EN_DESKTOP_READABLE_RAW_FAIL_PRESERVED",
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "scope": {
+        "personallyOpenedCandidateImages": 8,
+        "candidateImagesAssigned": 8,
+        "desktopViewport": {
+          "width": 1363,
+          "height": 936
+        },
+        "locales": [
+          "en",
+          "he"
+        ],
+        "syntheticGuest": true,
+        "liveProduction": false,
+        "authenticatedAccount": false,
+        "physicalDevice": false,
+        "wholeSiteAcceptance": false
+      },
+      "rawReport": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/NATIVE_REPORT.json",
+        "bytes": 2667412,
+        "sha256": "cbb6541176417a748ed2259e963fe2e67888a0f6eee470a1d8cd659f7af745aa"
+      },
+      "images": [
+        {
+          "file": "home-en-desktop-question.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-question.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question.png",
+          "bytes": 351851,
+          "sha256": "213a5daf45780e92481309638840c5861d1d79d9ebd5b0f1eecc0c380f1eada9",
+          "width": 752,
+          "height": 512,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "BOUNDED_READABILITY_CONFIRMED",
+          "observation": "The complete two-line question and all four answer texts are visible. Four numbered lime badges remain separated from white answer text on purple cards. No visible glyph crop or collision; original stage artwork and Play control remain."
+        },
+        {
+          "file": "home-en-desktop-question-viewport.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-question-viewport.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question-viewport.png",
+          "bytes": 505480,
+          "sha256": "f9153d2a6ee119751dd52aae8bf5f21bde18dc147addf50d48e984712f5af3ed",
+          "width": 1363,
+          "height": 936,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "BOUNDED_READABILITY_CONFIRMED",
+          "observation": "Actual 1363x936 guest viewport shows the header, hero copy/actions and complete question component. Navigation and hero columns remain separated. No visible regression in the rendered English desktop viewport."
+        },
+        {
+          "file": "home-en-desktop-leaderboard.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-leaderboard.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-leaderboard.png",
+          "bytes": 303954,
+          "sha256": "3bcedee3394fcd633748a1c1780adc734e48f9000cddf6153329a8ca5aa3a3ce",
+          "width": 752,
+          "height": 512,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "BOUNDED_READABILITY_CONFIRMED_RAW_FLAGS_RETAINED",
+          "observation": "All three rows are complete: ranks, Sarah Cohen/David Levy/Rachel Green, scores 1,250/1,180/940 and POINTS labels are visibly separate. No raster text collision confirmed despite the three retained DOM Range overlap flags."
+        },
+        {
+          "file": "home-en-desktop-winner.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-winner.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-winner.png",
+          "bytes": 426565,
+          "sha256": "f190f87e54b52f86179ef8174fe901f9c2962a82dc47358dd851f4e348a84e0a",
+          "width": 752,
+          "height": 512,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "BOUNDED_READABILITY_CONFIRMED_RAW_FLAG_RETAINED",
+          "observation": "Winner introduction, trophy, complete SARAH COHEN! name and 1,250 POINTS are readable. Broad diffuse winner-name glow is absent; original hard relief remains. The raw fitted-text flag is preserved."
+        },
+        {
+          "file": "home-he-desktop-question.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-question.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question.png",
+          "bytes": 367213,
+          "sha256": "6174742e364bf6061220a2441124aa64c28354def55868d483b8f8b4a666166a",
+          "width": 752,
+          "height": 511,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "VISIBLE_CLIPPING_HOLD",
+          "observation": "The scene content is displaced toward the right. The question is clipped at the stage's right edge, and the right answer column (01 and03) is largely outside the visible frame. Cards02/04 remain visible farther right than in e27, with a large unused stage area at left. This is visible raster clipping, not merely a DOM text-range flag."
+        },
+        {
+          "file": "home-he-desktop-question-viewport.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-question-viewport.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question-viewport.png",
+          "bytes": 621669,
+          "sha256": "2596d5f09e996639d5c80d852cffebc710bb9ae3e782ad518e96d739988e4f8d",
+          "width": 1363,
+          "height": 936,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "VISIBLE_CLIPPING_HOLD",
+          "observation": "The actual 1363x936 full viewport independently shows the same question/right-answer-column clipping inside the hero stage. Hebrew page header/marketing copy/actions remain visible outside it. This confirms the defect is present in the viewport original, not solely an element-crop framing issue."
+        },
+        {
+          "file": "home-he-desktop-leaderboard.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-leaderboard.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-leaderboard.png",
+          "bytes": 320443,
+          "sha256": "ab3e749a60b8f5e4d452ea6e2a700216c5e9596ee60bcf34477c65bb3e0e54fb",
+          "width": 752,
+          "height": 511,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "VISIBLE_CLIPPING_HOLD",
+          "observation": "All three score/unit groups are visible, but the scene and rows extend beyond the right edge. The right-side rank column is offstage and player names are clipped. The matching e27 leaderboard is centered with all ranks and names visible."
+        },
+        {
+          "file": "home-he-desktop-winner.png",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-winner.png",
+          "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-winner.png",
+          "bytes": 407921,
+          "sha256": "fd028bfca92710006e11d9eb7de92a0d65b2cc7d0d7af539faa2d5cfb6abce5f",
+          "width": 752,
+          "height": 511,
+          "viewerEqualsOriginal": true,
+          "viewerNlink": 1,
+          "personallyOpenedBy": "/root/visual_surface_audit",
+          "personallyOpened": true,
+          "verdict": "VISIBLE_CLIPPING_HOLD",
+          "observation": "The winner scene is displaced right: the trophy, introduction and score move with it, and the Hebrew winner name is clipped at the right stage edge. The broad diffuse text halo remains absent on the visible portion, but full-name readability fails. Matching e27 winner is centered and complete."
+        }
+      ],
+      "sourceBoundE27ControlsReopened": [
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-en-desktop-question.png",
+          "bytes": 351865,
+          "sha256": "a89c1278379cf78b0c47c371e4b8e4c31cc5851b06a2ef0855d656e236b2c226",
+          "width": 752,
+          "height": 512,
+          "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "reopenedByReviewerDuringCurrentReview": true
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-en-desktop-leaderboard.png",
+          "bytes": 303867,
+          "sha256": "51f7c14f33bf9300440035055e6246c9cbb5b97b2a9a13717f0f8988266426c5",
+          "width": 752,
+          "height": 512,
+          "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "reopenedByReviewerDuringCurrentReview": true
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-en-desktop-winner.png",
+          "bytes": 425604,
+          "sha256": "d702bb27d1c2cbfe2d689c83421213d2b1bbf7c3338906565f7b6aace2a09c6d",
+          "width": 752,
+          "height": 512,
+          "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "reopenedByReviewerDuringCurrentReview": true
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-question.png",
+          "bytes": 334580,
+          "sha256": "f8cc7d6ecd566638d8ad98de93af623d0c70f6ae544e5e8beff3db557c7b10a7",
+          "width": 752,
+          "height": 511,
+          "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "reopenedByReviewerDuringCurrentReview": true
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-leaderboard.png",
+          "bytes": 289509,
+          "sha256": "86b45332720b6bdd59b81da1e8d056eb19c339cd1a57b5738181189940bce3ec",
+          "width": 752,
+          "height": 511,
+          "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "reopenedByReviewerDuringCurrentReview": true
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-winner.png",
+          "bytes": 414644,
+          "sha256": "453b711caca9f9f6a8b30df2a98a17c1b6a2e3083944729b11790c72c428b4b2",
+          "width": 752,
+          "height": 511,
+          "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "reopenedByReviewerDuringCurrentReview": true
+        }
+      ],
+      "observedRegression": "e27 Hebrew question/ranking/winner are centered and complete;073 corresponding originals and full question viewport visibly clip content at the right stage edge. English corresponding controls remain readable and preserve typography/artwork.",
+      "cause": "NOT_ESTABLISHED_BY_THIS_VISUAL_REVIEW. Source owner is checking exact layout/input state; no attribution to the mobile-only CSS delta.",
+      "metricCaveat": "The existing ink field is DOM Range geometry, not raster glyph-alpha bounds. This may explain the small original automated flags in otherwise legible images, but does not negate the newly visible substantial Hebrew desktop clipping.",
+      "failuresPreserved": [
+        {
+          "case": "home-en-desktop",
+          "failures": [
+            "leaderboard: Ranking fields overlap",
+            "leaderboard: Ranking fields overlap",
+            "leaderboard: Ranking fields overlap",
+            "winner: Fitted text is clipped"
+          ]
+        },
+        {
+          "case": "home-he-desktop",
+          "failures": [
+            "question: Fitted text is clipped",
+            "leaderboard: Ranking fields overlap",
+            "leaderboard: Ranking fields overlap",
+            "leaderboard: Ranking fields overlap",
+            "winner: Fitted text is clipped"
+          ]
+        },
+        {
+          "case": "home-he-phone",
+          "failures": [
+            "winner: Fitted text is clipped",
+            "winner: Fitted text is clipped"
+          ]
+        }
+      ],
+      "runtimeOrAssertionEdits": false,
+      "newRuntime": false,
+      "limits": [
+        "The reviewer personally opened the assigned8 desktop images and6 source-bound e27 comparison controls; phone4 is separately attributed to Goldy.",
+        "No pixel-identical animation-state comparison is claimed. Both desktop runs use1363x936; native crop sizes are retained exactly.",
+        "Historical public before JPEGs referenced by the previous e27 gallery have unbound source/different viewport and were not treated as source-bound equivalence.",
+        "No public deployment, account workflow, physical-device, focus/touch or animation-smoothness acceptance."
+      ]
+    }
+  },
+  "phoneReview": {
+    "receipt": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone4-independent-review-07386c78-v1/REVIEW.json",
+      "bytes": 8824,
+      "sha256": "63354787d363758189eb042b805c59a156d0179b7e69bae64e6b8efc38865e14"
+    },
+    "attributedContent": {
+      "schema": "tadazz-independent-visual-review-v1",
+      "writtenAtUtc": "2026-12-11T17:00:55.916268+00:00",
+      "reviewer": "agent-pp-a98c060f /root/goldy_requirements",
+      "status": "BOUNDED_PHONE4_POINTS_UNIT_VISUAL_ACCEPTANCE_RAW_FAIL_PRESERVED",
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "sourceBindingBasis": "Exact sourceCommit in frozen raw capture report; genuine production MarketingSite/hero fixture capture, not live production. This review did not rerun compilation or the complete dependency pin audit.",
+      "scope": {
+        "personallyOpenedCandidateImages": 4,
+        "candidateImagesInAssignedPlan": 4,
+        "phaseCrops": 3,
+        "viewportImages": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "locale": "he",
+        "direction": "rtl",
+        "syntheticGuest": true,
+        "liveProduction": false,
+        "authenticatedAccount": false,
+        "physicalDevice": false,
+        "wholeSiteAcceptance": false
+      },
+      "captureIntervalUtc": {
+        "start": "2026-12-11T16:52:59.493Z",
+        "end": "2026-12-11T16:54:27.564Z"
+      },
+      "evidence": {
+        "rawReport": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/NATIVE_REPORT.json",
+          "bytes": 2667412,
+          "sha256": "cbb6541176417a748ed2259e963fe2e67888a0f6eee470a1d8cd659f7af745aa"
+        },
+        "phoneCase": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone.json",
+          "bytes": 50676,
+          "sha256": "f4428e53650747848db0e16e418a8101088bcbd71b11c9a3bb417eecfe12e1a8"
+        },
+        "viewerExport": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/VIEWER_EXPORT.json",
+          "bytes": 13783,
+          "sha256": "464e532dc9e7511c9a6b998597f33eeb9e2a80710aa2e08813a7f5254bd5861a"
+        },
+        "recordedDelta": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/MEASURED_DELTA.json",
+          "bytes": 3725,
+          "sha256": "f9d4ceabf388896bf5871476358065764b779d55a2d1be8aa0be56523ebd5db4"
+        },
+        "previousIndependentReview": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone4-independent-review-e27-v1/REVIEW.json",
+          "bytes": 7928,
+          "sha256": "a06251a3834d290eb36994661b353427d91200f18c2e0e62b178d43db76cde98"
+        }
+      },
+      "images": [
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-question.png",
+          "bytes": 131811,
+          "sha256": "62f3b2ae5fb1f42bea117a9f19b30453bf4347e302bd8d06220070416b6781f0",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-question.png",
+          "width": 356,
+          "height": 415,
+          "viewerNlink": 1,
+          "viewerEqualsOriginal": true,
+          "personallyOpened": true,
+          "visualObservation": "Hebrew question and all four answer texts are fully readable. RTL order 01/02 and 03/04 is preserved; numerals remain distinct from answer text. No new overlap or visibly missing glyphs."
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-question-viewport.png",
+          "bytes": 188704,
+          "sha256": "32f7b7f2251e37a8eb9630b1f81cccfa73a541dbf69d1aff575b3116354d4d9f",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-question-viewport.png",
+          "width": 390,
+          "height": 844,
+          "viewerNlink": 1,
+          "viewerEqualsOriginal": true,
+          "personallyOpened": true,
+          "visualObservation": "At the actual 390x844 viewport the public guest header, Hebrew marketing copy, actions and hero remain legible. Normal page content continues below the viewport. The hero bottom at y844.40625 slightly extends past viewport844; this is ordinary page-below-fold framing, not independently a component clipping defect."
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-leaderboard.png",
+          "bytes": 123979,
+          "sha256": "21c38efd687d3b998962660a22712ebc32e48dc82f6b6b51259927267c1536ee",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-leaderboard.png",
+          "width": 356,
+          "height": 415,
+          "viewerNlink": 1,
+          "viewerEqualsOriginal": true,
+          "personallyOpened": true,
+          "visualObservation": "All three points units are visibly larger and readable beneath 1,250 / 1,180 / 940 compared with the reopened e27 image. Score/unit groups remain separated from the three names and right-side ranks. Rows remain aligned; no new overlap, crop or contrast defect observed."
+        },
+        {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-winner.png",
+          "bytes": 160784,
+          "sha256": "9750ecedad6eab6cceceddeb43b8bb4d5ef0469f7d6ca5a435d168163122502d",
+          "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-phone-winner.png",
+          "width": 356,
+          "height": 415,
+          "viewerNlink": 1,
+          "viewerEqualsOriginal": true,
+          "personallyOpened": true,
+          "visualObservation": "Winner introduction, trophy, full Sarah Cohen name with exclamation mark and 1,250 points are visible. Hebrew direction and numeric order remain correct. No visibly missing glyphs or new collision is confirmed. The diffuse winner-name gold halo remains absent; hard relief and original stage artwork remain."
+        }
+      ],
+      "beforeComparison": {
+        "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+        "leaderboardReopenedDuringThisReview": true,
+        "image": {
+          "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-phone-leaderboard.png",
+          "bytes": 123397,
+          "sha256": "06d8fab44e9918f10cb28b6197b0958cb8bd1088bea0185898b9df465f61fe77"
+        },
+        "recordedUnitBefore": {
+          "fontSize": "8px",
+          "lineHeight": "8px"
+        },
+        "recordedUnitAfter": {
+          "fontSize": "12px",
+          "lineHeight": "15px"
+        },
+        "visibleVerdict": "The prior 8px points-unit readability concern is resolved in this exact 390px Hebrew leaderboard still. All three units are legible, and the score/name/rank relationships remain clear. This is acceptance of the narrowly changed visual target only."
+      },
+      "rawFailurePreservation": {
+        "reportStatus": "FAIL",
+        "phoneStatus": "FINDING",
+        "phoneFailures": [
+          "winner: Fitted text is clipped",
+          "winner: Fitted text is clipped"
+        ],
+        "allCaseFailureCount": 11,
+        "sameFailureStringsAsBefore": true,
+        "reportErrors": [],
+        "assertionsChanged": false,
+        "metricInterpretation": "The two phone winner flags remain original driver failures. The field named ink is DOM Range geometry, not raster glyph-alpha bounds. At the original PNG resolution no missing winner glyphs are visually confirmed. The raw FAIL is not rewritten, suppressed or converted to an automatic PASS.",
+        "winnerRecordedRangeMetrics": [
+          {
+            "text": "והזוכה הוא…",
+            "rangeOverhangTopPx": 1.40625,
+            "rangeOverhangBottomPx": 0,
+            "rangeIsRasterGlyphBounds": false
+          },
+          {
+            "text": "שרה כהן!",
+            "rangeOverhangTopPx": 0,
+            "rangeOverhangBottomPx": 0,
+            "rangeIsRasterGlyphBounds": false
+          },
+          {
+            "text": "1,250 נקודות",
+            "rangeOverhangTopPx": 2.484375,
+            "rangeOverhangBottomPx": 0.875,
+            "rangeIsRasterGlyphBounds": false
+          }
+        ]
+      },
+      "regressionVerdict": "No new visible typography, overlap, spacing, RTL, score alignment, control placement or halo regression observed in these four stills.",
+      "limits": [
+        "Only the four assigned Hebrew phone originals were personally opened in this review; desktop EN/HE review belongs to the other lane.",
+        "No new browser, process, source edit, assertion change, retry or image edit was performed.",
+        "No claim for live deployment, composed Engineering source, account flows, physical iPad/touch/focus/zoom, or perceptual animation smoothness.",
+        "The ordinary pause/play control is visible and separate; its captured accessible label is Hebrew. The still review is not independent keyboard/touch interaction acceptance."
+      ]
+    }
+  },
+  "rootReview": {
+    "file": "ROOT_VISUAL_REVIEW_073_v1.json",
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/ROOT_VISUAL_REVIEW_073_v1.json",
+    "bytes": 5452,
+    "sha256": "ce3bb2e4143723799ca7ed1ff9feba3d6d4bfe907a5dd7825f2b7821fbba241b"
+  },
+  "captureReceipts": {
+    "VIEWER_EXPORT.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/VIEWER_EXPORT.json",
+      "bytes": 13783,
+      "sha256": "464e532dc9e7511c9a6b998597f33eeb9e2a80710aa2e08813a7f5254bd5861a"
+    },
+    "RESULT.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/RESULT.json",
+      "bytes": 3082,
+      "sha256": "918487c1b208406add50903ed0b5a1413299378c76dce8dde2b4781905d9c648"
+    },
+    "EXTERNAL_PHYSICAL_CLOSURE.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 5868,
+      "sha256": "221d17d1c249092dafc8541ebc1dfd98f3d1938f068dff245339688e82d88201"
+    },
+    "MEASURED_DELTA.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/MEASURED_DELTA.json",
+      "bytes": 3725,
+      "sha256": "f9d4ceabf388896bf5871476358065764b779d55a2d1be8aa0be56523ebd5db4"
+    },
+    "SOURCE_ASSET_POSTCHECK.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/SOURCE_ASSET_POSTCHECK.json",
+      "bytes": 415,
+      "sha256": "8b48ad505f3ce706a50527d9979817aa3ddf3dd6394e1cf47399ac7aef164f7e"
+    },
+    "INDEPENDENT_RAW_OUTPUT_COPIES.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/INDEPENDENT_RAW_OUTPUT_COPIES.json",
+      "bytes": 25004,
+      "sha256": "8649dc5c580102b0d32e8d5b340d361f69d7c8bac533149e6aea31a7a71b1f92"
+    }
+  },
+  "beforeGallery": {
+    "commit": "20af991bb7bf8a7f210662504a06252efee53599",
+    "url": "https://github.com/davidpovarsky/Razzia/tree/20af991bb7bf8a7f210662504a06252efee53599/extensions/qa/home-preview-e27-20261211"
+  },
+  "interpretation": "The phone unit-size target is visually improved; the new Hebrew desktop clipping prevents overall visual acceptance. Raw FAIL and all original artifacts are preserved.",
+  "limits": [
+    "Actual production MarketingSite/hero fixture with synthetic QA guest; not live deployment or authenticated account.",
+    "Chromium viewport evidence only; no physical phone/iPad or browser-engine matrix claim.",
+    "No inferred cause or corrective product edit in this gallery."
+  ]
+}
