@@ -28,3 +28,8 @@ export const familyMixupEditableElements = themeEditableElementsSchema.parse(
     effects: [...THEME_ELEMENT_EFFECTS],
   })),
 )
+
+/** The shared native transition screen exposes the same bounded foreground layer. */
+export const nativeInterimEditableElements = familyMixupEditableElements.filter(
+  (element) => element.id === "theme:interim-art",
+)
