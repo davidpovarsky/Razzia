@@ -13,8 +13,6 @@ jobs:
   genuine_native_28:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    env:
-      NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Checkout reviewed controls and authentic retained package bytes
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -39,6 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 1
       - name: Prepare owned public source, frozen dependencies and exact browser before admission
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
         timeout-minutes: 16
         run: |
           timeout --signal=TERM --kill-after=10s 900s python3 -B scripts/qa/real-native-prepublication/prepare.py \
@@ -46,9 +46,13 @@ jobs:
             --root "$NATIVE_RECEIVER_ROOT" \
             --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
       - name: Build only current host and sandbox bridge under the original150s bound
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
         timeout-minutes: 4
         run: sudo -n python3 -B scripts/qa/real-native-prepublication/run_phase.py --receiver "$NATIVE_RECEIVER_ROOT/receiver.json" --phase build
       - name: Inspect the genuine retained bundles using original28 scenes and2 motion records
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
         timeout-minutes: 4
         run: sudo -n python3 -B scripts/qa/real-native-prepublication/run_phase.py --receiver "$NATIVE_RECEIVER_ROOT/receiver.json" --phase capture
       - name: Seal every actual preparation and execution result, including failures
