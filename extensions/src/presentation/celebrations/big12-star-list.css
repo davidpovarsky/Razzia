@@ -358,3 +358,122 @@
     gap: 5px;
   }
 }
+
+/* A full phone gets the same art above a readable vertical native ranking.
+   Short hosts scroll the ranking region; embedded landscape keeps the rules above. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art]) {
+  --big12-ribbon-left: 48px;
+  --big12-ribbon-top: 48px;
+  --big12-ribbon-width: 864px;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .big12-star-list-art {
+  left: 320px;
+  top: 254px;
+  width: 320px;
+  height: 360px;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .leader-head
+  h2 {
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .leader-board {
+  top: 640px;
+  right: 48px;
+  bottom: 112px;
+  left: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  height: auto;
+  padding: 0 8px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-row {
+  flex: none;
+  height: auto;
+  min-height: calc(96px / var(--scale));
+  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  row-gap: 12px;
+  padding: 20px 24px 20px 16px;
+  border-radius: 48px 24px 24px 48px;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-rank {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-size: calc(20px / var(--scale));
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-name {
+  grid-column: 2;
+  grid-row: 1;
+  height: calc(48px / var(--scale));
+  font-size: calc(20px / var(--scale));
+  line-height: 1.1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-score {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  font-size: calc(23px / var(--scale));
+  line-height: 1.1;
+  text-align: start;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-score
+  small {
+  display: inline;
+  margin: 0;
+  margin-inline-start: 12px;
+  font-size: calc(12px / var(--scale));
+}
+
+/* Native phone composition keeps only one modest product mark. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .stage-identity {
+  top: auto;
+  bottom: 24px;
+  left: calc(50% - 64px);
+  width: 128px;
+  height: 64px;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
+  .stage-brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

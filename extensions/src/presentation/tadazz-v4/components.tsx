@@ -1,7 +1,11 @@
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
-import { useNativeStageLayout } from "./native-stage-layout"
+import {
+  supportsNativeStagePortrait,
+  useNativeStageCapability,
+  useNativeStageLayout,
+} from "./native-stage-layout"
 import { Big12StarListArt } from "../celebrations/Big12StarListArt"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
@@ -766,6 +770,7 @@ export function QuestionImageV4({
 
 export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
+  const layout = useNativeStageLayout()
   const big12 = useOptionalShowTheme()?.definition.id === "the-big-12"
   const allTeams = data.teams ?? []
   const page = Math.max(0, data.page ?? 0)
@@ -822,7 +827,8 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
                   as="div"
                   className="team-name tz-team-name"
                   text={team.name}
-                  minFontSize={24}
+                  minFontSize={layout.portrait ? 16 / layout.scale : 24}
+                  tabIndex={layout.portrait ? 0 : undefined}
                 />
               ) : (
                 <div className="team-name tz-team-name">{team.name}</div>
@@ -879,17 +885,37 @@ export function RoundRecapV4({ data }: { data: TadazzV4Data }) {
 }
 
 export function InterludeV4({ data }: { data: TadazzV4Data }) {
+  const theme = useOptionalShowTheme()
+  const slot = useThemeVisualSlot() ?? "interlude"
+  const layout = useNativeStageLayout()
+  const big12 =
+    theme?.definition.id === "the-big-12" &&
+    slot === "interlude" &&
+    supportsNativeStagePortrait(
+      theme,
+      slot,
+      data,
+      typeof document === "undefined" ? undefined : document.baseURI,
+    )
+  useNativeStageCapability("big12-interlude", big12)
   const titleLength = data.title?.length ?? 0
   let titleFontSize: number | undefined = undefined
 
-  if (titleLength > 80) {
-    titleFontSize = 100
-  } else if (titleLength > 50) {
-    titleFontSize = 128
+  if (!(big12 && layout.portrait)) {
+    if (titleLength > 80) {
+      titleFontSize = 100
+    } else if (titleLength > 50) {
+      titleFontSize = 128
+    }
   }
 
   return (
-    <div className="interlude-panel" data-testid="tadazz-screen-interlude">
+    <div
+      className="interlude-panel"
+      data-testid="tadazz-screen-interlude"
+      data-native-capability={big12 ? "big12-interlude" : undefined}
+      tabIndex={big12 && layout.portrait ? 0 : undefined}
+    >
       <div className="interlude-ray" />
       <div
         className="interlude-title"
@@ -1098,6 +1124,11 @@ export function StageBackdropV4({
               ]
                 .filter(Boolean)
                 .join(", "),
+        ...(theme?.definition.id === "the-big-12"
+          ? ({
+              "--big12-native-backdrop": `url("${url.replaceAll('"', "%22")}")`,
+            } as CSSProperties)
+          : {}),
         backgroundSize: data.backgroundFit ?? "cover",
         backgroundPosition: data.backgroundPosition ?? "center",
         ...(data.backgroundTreatment || data.backgroundFill
