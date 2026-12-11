@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-pp-a98c060f / delegated Design goldy_requirements",
+  "reviewedAt": "2026-12-11T17:51:55.298465+00:00",
+  "status": "SOURCE_REVIEW_NO_BLOCKER_CANDIDATE_VISUAL_NOT_RUN",
+  "productCommit": "2916e13b0806be5529a07df7361c99fcfaa65683",
+  "parentCommit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+  "repository": "/mnt/development/projects/tadazz-design-catalogue-he-descriptions-20261211-a98c060f",
+  "file": "extensions/src/site/locales/he.json",
+  "afterSha256": "3b23eb726cd049aeb6041c5cf43b8539e0b560d5d907314176a6c421ee98f4f6",
+  "independentChecks": {
+    "exactParentMatches": true,
+    "changedFiles": 1,
+    "insertedLines": 5,
+    "deletedLines": 0,
+    "beforeKeys": 575,
+    "afterKeys": 580,
+    "existingValuesChanged": 0,
+    "inverseBytesExact": true,
+    "onlyOneContiguousFiveLineInsertion": true,
+    "validJson": true
+  },
+  "translations": {
+    "Childhood memories, favourites and fun for her special day.": "זיכרונות ילדות, דברים אהובים וכיף לכבוד היום המיוחד שלה.",
+    "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.": "48 שאלות בשישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+    "Maths challenges, mental arithmetic and number puzzles.": "אתגרי מתמטיקה, חשבון בעל פה וחידות מספרים.",
+    "Explore history through fascinating people, discoveries and events.": "גלו את ההיסטוריה דרך אנשים מרתקים, תגליות ואירועים.",
+    "Discover countries, cities, landmarks and cultures.": "גלו מדינות, ערים, אתרים מפורסמים ותרבויות."
+  },
+  "copyJudgment": "All five preserve the observed English meaning, including48 questions/six rounds and her special day; natural Hebrew, no added product/content claims.",
+  "consumerRead": {
+    "path": "extensions/src/site/web/marketing/Catalogue.tsx",
+    "sha256": "c9f7b2e97d4f5e341edce29fca4c96e90997b8ad702843a2f2a1ea8be2d1c478",
+    "behavior": "GameCard renders t(game.desc) inside existing description paragraph dir=auto.",
+    "siteTextPath": "extensions/src/site/locales/index.ts",
+    "siteTextSha256": "0bf8660dced2ae39babf1d7c5728b625f7aaf4cb5fb1ca38ad53c0062e4fa70c",
+    "namespace": "tadazzSite",
+    "keySeparator": false,
+    "nsSeparator": false
+  },
+  "preservation": "All575 previous translations, branded names, artwork, IDs, card order, CSS, components and package content remain untouched.",
+  "actualBeforeReview": {
+    "openedRequestedSettledImages": 4,
+    "pathsRoot": "/workspace/shared/tadazz-library-desktop-a98c060f",
+    "files": [
+      "library-en-desktop-top-before.jpg",
+      "library-en-desktop-middle-settled-before.jpg",
+      "library-en-desktop-bottom-before.jpg",
+      "library-he-desktop-full-before.jpg"
+    ],
+    "heFullSha256": "f0ea4d925e9e2a866eef75f901bb5ffde6eb41678dd06930b5fd84f21e74be20",
+    "heFullDimensions": [
+      1348,
+      3005
+    ],
+    "domViewport": [
+      1363,
+      936
+    ],
+    "capturedAtUtc": "2026-12-11T17:42:56.755835+00:00",
+    "productionSourceCommit": null,
+    "finding": "Exactly these five English descriptions remain visible in the Hebrew public catalogue; settled cards show no visible internal text/image overlap.",
+    "durableOriginals": "https://chatgpt.com/library?file_id=libfile_fde3_f-58d3a177facc8191ac762e50153a7c17_d52b211aea588191a4774fdc87e8f421&account_id=personal"
+  },
+  "separateScope": "Duration bidi investigation, existing missing cards/cover/order recovery and Public4 runtime are separate; none blocks this five-key source handoff.",
+  "limitations": [
+    "No candidate build/browser/render, no source staging or production activation.",
+    "Actual before screenshots are source-unbound desktop evidence, not mobile/iPad or after acceptance.",
+    "No application source edited by this reviewer; only this independent review receipt is new."
+  ],
+  "findings": []
+}
