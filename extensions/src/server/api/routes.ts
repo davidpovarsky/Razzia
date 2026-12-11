@@ -1,3 +1,4 @@
+import { readConfiguredPublicMedia } from "../packages/public-configuration"
 import {
   createStudioNativeAuthoring,
   studioNativeEditSchema,
@@ -198,6 +199,35 @@ export const createExtensionRoutes = (
       ? c.json(source)
       : c.json({ error: "Preview unavailable" }, 404)
   })
+  app.get("/preview/public-media/:catalogueId/:sourceDigest/:name", (c) => {
+    c.header("Cache-Control", "no-store")
+    c.header("X-Content-Type-Options", "nosniff")
+    c.header("Referrer-Policy", "no-referrer")
+
+    if (
+      process.env.TADAZZ_INLINE_GAME_PREVIEW_ENABLED !== "true" ||
+      !publicGameCatalogueEnabled()
+    ) {
+      return c.body(null, 404)
+    }
+
+    try {
+      const url = [
+        "/api/extensions/preview/public-media",
+        c.req.param("catalogueId"),
+        c.req.param("sourceDigest"),
+        c.req.param("name"),
+      ].join("/")
+      const media = readConfiguredPublicMedia(url)
+
+      return media
+        ? c.body(Uint8Array.from(media.bytes).buffer, 200, { "Content-Type": media.type })
+        : c.body(null, 404)
+    } catch {
+      return c.body(null, 404)
+    }
+  })
+
   app.get("/preview/public-runtime/:digest/:name", (c) => {
     c.header("Cache-Control", "no-store")
     c.header("X-Content-Type-Options", "nosniff")

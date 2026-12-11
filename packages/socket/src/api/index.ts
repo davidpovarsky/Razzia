@@ -1,4 +1,5 @@
 import { installedPackageAssets } from "@razzia/socket/services/package-installation"
+import { installPublishedCataloguePackage } from "@razzia/socket/services/public-package-installation"
 import {
   createExtensionRoutes,
   createNativeCreationPort,
@@ -53,6 +54,7 @@ const extensionRoutes = createExtensionRoutes(
     saveQuizz,
     deleteQuizz,
     listMedia,
+    installPublicPackage: installPublishedCataloguePackage,
     getThemeDefinitions: () => {
       const owner = activeAccount()
 

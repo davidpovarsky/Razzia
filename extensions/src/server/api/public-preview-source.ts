@@ -1,3 +1,7 @@
+import {
+  publicPackageConfigured,
+  readConfiguredPublicPackage,
+} from "../packages/public-configuration"
 import { createHash } from "node:crypto"
 import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
 import { normalizeApplicationPreviewDraft } from "../../core/show-library/application-preview-input"
@@ -26,6 +30,35 @@ export function readPublicPreviewSource(catalogueId: string) {
 
   if (!example) {
     return null
+  }
+
+  if (publicPackageConfigured(catalogueId)) {
+    const publication = readConfiguredPublicPackage(catalogueId)
+
+    if (!publication) {
+      return null
+    }
+
+    const draft = normalizeApplicationPreviewDraft(
+      {
+        source: {
+          kind: "published-demo",
+          catalogueId: example.metadata.id,
+          immutableRevision: publication.context.publicationDigest,
+        },
+        show: publication.show,
+        assets: publication.context.assets,
+        packageContext: publication.context,
+      },
+      { role: "spectator", locale: "en", reducedMotion: false },
+    )
+
+    return {
+      source: draft.source,
+      show: draft.show,
+      assets: draft.assets,
+      packageContext: draft.packageContext,
+    }
   }
 
   const source = {

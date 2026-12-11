@@ -1,3 +1,7 @@
+import {
+  readConfiguredPublicRuntime,
+  readPublicPackageRuntime,
+} from "../src/server/packages/index"
 import { mcpPreviewAncestors } from "../src/server/packages/mcp-preview-access"
 /* oxlint-disable no-await-in-loop -- Startup waits for only this isolated store, with a fixed timeout. */
 /** Dedicated cookie-free origin; no auth/game/private API is mounted here. */
@@ -63,6 +67,40 @@ app.use("*", async (c, next) => {
 })
 app.get("/render", (c) => {
   try {
+    const publicationDigest = c.req.query("publication")
+
+    if (publicationDigest !== undefined) {
+      const url = new URL(c.req.url)
+
+      if (
+        [...url.searchParams.keys()].length !== 2 ||
+        url.searchParams.getAll("publication").length !== 1 ||
+        url.searchParams.getAll("theme").length !== 1
+      ) {
+        return c.body(null, 403)
+      }
+
+      const publication = readConfiguredPublicRuntime(publicationDigest)
+      const theme = publication
+        ? readPublicPackageRuntime(publication, c.req.query("theme") ?? "")
+        : null
+
+      if (!theme) {
+        return c.body(null, 404)
+      }
+
+      const doc = sandboxDocument(
+        theme.js,
+        theme.css,
+        new URL(parentOrigin).origin,
+        undefined,
+        trustedCaptureSource,
+      )
+      c.header("Content-Security-Policy", doc.csp)
+
+      return c.html(doc.html)
+    }
+
     const access = readRuntimeAccess(
       store,
       c.req.query("ticket") ?? "",
