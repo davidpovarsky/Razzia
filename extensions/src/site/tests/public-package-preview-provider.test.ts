@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { ApplicationPreviewFrame } from "../../core/show-library/application-preview-schema"
 import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
+import { tadaShowV1Schema } from "../../core/show-authoring-schema"
 import { publishedPackagePreviewFixture } from "../../core/show-library/published-package-preview.fixture"
 import { createPublicPreviewProvider } from "../components/game-preview/public-provider"
 import { loadApplicationPreviewRuntime } from "../components/game-preview/application-runtime"
@@ -148,7 +149,7 @@ describe("published SDK context through the public provider", () => {
   })
 
   it("retains the original context-free public path and native session", async () => {
-    const show = getPublicDemo("number-quest")!.show
+    const show = tadaShowV1Schema.parse(getPublicDemo("number-quest")!.show)
     respondWith({
       source: {
         kind: "published-demo",

@@ -145,7 +145,7 @@ test("concurrent package displays keep authoritative pause, results and reconnec
     await Promise.all(
       displays.map(async (display) => {
         await expect(
-          display.frameLocator("iframe").locator(".answers strong"),
+          display.frameLocator("iframe").getByRole("meter"),
         ).toHaveText(["0%", "0%", "0%", "0%", "0%"])
         await expect(
           display.getByTestId("package-runtime-fallback"),
