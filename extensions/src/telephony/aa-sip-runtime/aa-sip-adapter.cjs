@@ -36,10 +36,10 @@ function readCallFrame(input, expectedDid) {
     return null
   }
 
-  const { event, callId, eventId, did, caller, digit } = input
+  const { event: callEvent, callId, eventId, did, caller, digit } = input
 
   if (
-    !EVENT_TYPES.has(event) ||
+    !EVENT_TYPES.has(callEvent) ||
     typeof callId !== "string" ||
     callId.length !== 36 ||
     !UUID.test(callId) ||
@@ -51,7 +51,7 @@ function readCallFrame(input, expectedDid) {
       (typeof caller !== "string" ||
         caller.trim() !== caller ||
         !CALLER_NUMBER.test(caller))) ||
-    (event === "digit"
+    (callEvent === "digit"
       ? typeof digit !== "string" ||
         digit.length !== 1 ||
         !/^[0-9*#]$/.test(digit)
@@ -61,7 +61,7 @@ function readCallFrame(input, expectedDid) {
   }
 
   return {
-    event,
+    event: callEvent,
     callId: callId.toLowerCase(),
     eventId: eventId.toLowerCase(),
     caller,
@@ -109,7 +109,7 @@ function createCallAdapter({ backend, now = Date.now }) {
   function serialize(call, operation) {
     const previous = callerQueues.get(call.callerKey) ?? Promise.resolve()
     const next = previous.then(operation)
-    const tail = next.catch(() => {})
+    const tail = next.catch(() => undefined)
     callerQueues.set(call.callerKey, tail)
 
     return next.finally(() => {
@@ -201,6 +201,7 @@ function createCallAdapter({ backend, now = Date.now }) {
     if (res.status === 403 && res.data?.reason === "participant_limit") {
       call.cleanup = null
       cleanupTargets.delete(call.callId)
+
       return playUnavailable(call)
     }
 
@@ -287,7 +288,7 @@ function createCallAdapter({ backend, now = Date.now }) {
     const inviteCode = call.code
     call.code = ""
 
-    return tryInviteCode(call, inviteCode)
+    return await tryInviteCode(call, inviteCode)
   }
 
   async function playGame(call, frame) {
@@ -321,8 +322,8 @@ function createCallAdapter({ backend, now = Date.now }) {
       return closeCall(call)
     }
 
-    const state = poll.data.state
-    const audio = call.audio
+    const { state } = poll.data
+    const { audio } = call
     syncServerState(audio, poll.data)
 
     if (typeof state.answeredCurrentQuestion === "boolean") {
@@ -333,7 +334,7 @@ function createCallAdapter({ backend, now = Date.now }) {
     const digits = new Map()
 
     if (frame.event === "digit") {
-      digits.set("td" + audio.seq, frame.digit)
+      digits.set(`td${audio.seq}`, frame.digit)
       const answerIndex = Number(frame.digit) - 1
 
       if (
@@ -423,7 +424,7 @@ function createCallAdapter({ backend, now = Date.now }) {
       call = {
         callId: frame.callId,
         // The call ID namespace is separate from Yemot's raw-ID hash.
-        backendId: "aa-sip:" + frame.callId,
+        backendId: `aa-sip:${frame.callId}`,
         caller: frame.caller,
         // Formatting aliases share a queue. A suffix collision only orders unrelated calls.
         callerKey: createHash("sha256")
@@ -542,7 +543,7 @@ function createCallAdapter({ backend, now = Date.now }) {
       if (at - target.closedAt >= CLOSED_TTL_MS) {
         cleanupTargets.delete(target.callId)
       } else if (!callerQueues.has(target.callerKey)) {
-        void serialize(target, () => cleanup(target)).catch(() => {})
+        void serialize(target, () => cleanup(target)).catch(() => undefined)
       }
     }
   }
