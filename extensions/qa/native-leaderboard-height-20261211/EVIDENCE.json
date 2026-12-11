@@ -1,0 +1,276 @@
+{
+  "format": "tadazz-native-leaderboard-height-before-gallery-v1",
+  "createdUtc": "2026-12-11T13:23:34.618831+00:00",
+  "ownerConversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "preparedBy": "agent-big12-a98c060f / root/source_recovery",
+  "status": "BEFORE_ONLY_CANDIDATE_VISUAL_ACCEPTANCE_PENDING",
+  "beforeSourceCommit": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "integrationBaselineCommit": "e0e1598b5ff11b32dcd188418475b9aae9abe381",
+  "candidateProductCommit": "5c34d9e68b43f65903a57dad017a18d9072327af",
+  "candidateVisualAcceptance": false,
+  "afterPngs": [],
+  "sourceReport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/REPORT.json",
+    "bytes": 241165,
+    "sha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a"
+  },
+  "independentReviews": {
+    "number-quest-original": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/nq-native8940-original-visual-review-v1/VISUAL_REVIEW.json",
+      "bytes": 41600,
+      "sha256": "1d8bbcd1b66c2b6b8152a665017707f5be60e0894a6080d286b1c6237a3d3f00"
+    },
+    "time-travellers-original": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/time-native8940-independent-review-v1/REVIEW.json",
+      "bytes": 22157,
+      "sha256": "40453d8d9ad6098355957180228503b39758280af7ae6942ded9044e66c9c5c9"
+    }
+  },
+  "entry": {
+    "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+    "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+    "hostedRun": "48781811245",
+    "syntheticData": true,
+    "customerData": false,
+    "newPackageCompilationInOriginalRun": false,
+    "publicGameViewerAcceptance": false,
+    "privateInstallSaveReopenAcceptance": false,
+    "productionAcceptance": false
+  },
+  "sourceCssBinding": [
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/style.css",
+      "beforeSourceCommit": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+      "integrationBaselineCommit": "e0e1598b5ff11b32dcd188418475b9aae9abe381",
+      "bytes": 25065,
+      "sha256": "969bfdd4be4a84d47b7819cfcb6e6653346103dc8c05baebe57e71034b9bf944",
+      "beforeAndIntegrationBaselineByteEqual": true,
+      "historicalSourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "historicalCssSha256": "0da4fc33805eb0a7187b9d1e90a04b0b010a32e488ef2a5e076ca1b2e11405aa",
+      "historical65vh67vhOverflowRulesPresent": true
+    },
+    {
+      "path": "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css",
+      "beforeSourceCommit": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+      "integrationBaselineCommit": "e0e1598b5ff11b32dcd188418475b9aae9abe381",
+      "bytes": 29131,
+      "sha256": "08f0745628d9c39fa777dce4d6cb8968748c478cbb6e6ee2314c10f28d7e07bd",
+      "beforeAndIntegrationBaselineByteEqual": true,
+      "historicalSourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+      "historicalCssSha256": "a822a3c678cc0b83b5573cb5a754c21bf3dcad4c06536c79cd8bebf4b6658967",
+      "historical65vh67vhOverflowRulesPresent": true
+    }
+  ],
+  "cases": [
+    {
+      "file": "number-quest-en-desktop-leaderboard.png",
+      "phase": "before",
+      "themeId": "number-quest-original",
+      "themeVersion": "1.2.0",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "bytes": 307152,
+      "sha256": "215e2792d317b61530db1bb9408928dc688708c35569e8d617e813a3416812f2",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/number-quest-en-desktop-leaderboard.png",
+      "authenticatedReviewCopy": "/var/lib/sentinelx/uploads/tadazz-nq-native8940-review-a98c060f/number-quest-en-desktop-leaderboard.png",
+      "originalReport": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/REPORT.json",
+        "bytes": 241165,
+        "sha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a"
+      },
+      "independentReview": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/nq-native8940-original-visual-review-v1/VISUAL_REVIEW.json",
+        "bytes": 41600,
+        "sha256": "1d8bbcd1b66c2b6b8152a665017707f5be60e0894a6080d286b1c6237a3d3f00"
+      },
+      "caseSettings": {
+        "scene": "leaderboard",
+        "paused": true,
+        "reducedMotion": true,
+        "syntheticData": true,
+        "customerData": false,
+        "stress": false,
+        "documentScrollY": 0,
+        "rankCount": 5
+      },
+      "observation": {
+        "judgment": "FIFTH_CARD_LOWER_AREA_CLIPPED_SCROLL_UNQUALIFIED",
+        "notes": "All five names and scores are visible; the fifth card lower border/padding is cut at the inner list edge.",
+        "listBottomCssPx": 758.796875,
+        "fifthCardBottomCssPx": 767.421875,
+        "sourceListLimit": "65vh",
+        "sourceOverflowY": "auto",
+        "innerScrollingDemonstrated": false
+      },
+      "openedInThisPreparation": true
+    },
+    {
+      "file": "number-quest-he-phone-leaderboard.png",
+      "phase": "before",
+      "themeId": "number-quest-original",
+      "themeVersion": "1.2.0",
+      "locale": "he",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 110262,
+      "sha256": "6e958afb125e4e4c9c1605f582c800f476012fe722f04b681db562438ebca9a5",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/number-quest-he-phone-leaderboard.png",
+      "authenticatedReviewCopy": "/var/lib/sentinelx/uploads/tadazz-nq-native8940-review-a98c060f/number-quest-he-phone-leaderboard.png",
+      "originalReport": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/REPORT.json",
+        "bytes": 241165,
+        "sha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a"
+      },
+      "independentReview": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/nq-native8940-original-visual-review-v1/VISUAL_REVIEW.json",
+        "bytes": 41600,
+        "sha256": "1d8bbcd1b66c2b6b8152a665017707f5be60e0894a6080d286b1c6237a3d3f00"
+      },
+      "caseSettings": {
+        "scene": "leaderboard",
+        "paused": true,
+        "reducedMotion": true,
+        "syntheticData": true,
+        "customerData": false,
+        "stress": true,
+        "documentScrollY": 0,
+        "rankCount": 5
+      },
+      "observation": {
+        "judgment": "INITIAL_SCORE_CLIPPED_SCROLL_UNQUALIFIED",
+        "notes": "The fifth score is partly cut at the inner list edge; ordinary inner-scroll reachability is not shown.",
+        "listBottomCssPx": 775.421875,
+        "fifthCardBottomCssPx": 799.015625,
+        "sourceListLimit": "67vh",
+        "sourceOverflowY": "auto",
+        "innerScrollingDemonstrated": false
+      },
+      "openedInThisPreparation": true
+    },
+    {
+      "file": "time-travellers-en-desktop-leaderboard.png",
+      "phase": "before",
+      "themeId": "time-travellers-original",
+      "themeVersion": "1.0.0",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 768
+      },
+      "bytes": 419202,
+      "sha256": "3a7b966572c91cafbe70935dc681156b810b0fbdc0cef859e93733ff06e2dd72",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/time-travellers-en-desktop-leaderboard.png",
+      "authenticatedReviewCopy": "/var/lib/sentinelx/uploads/tadazz-time-native8940-review-a98c060f/time-travellers-en-desktop-leaderboard.png",
+      "originalReport": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/REPORT.json",
+        "bytes": 241165,
+        "sha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a"
+      },
+      "independentReview": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/time-native8940-independent-review-v1/REVIEW.json",
+        "bytes": 22157,
+        "sha256": "40453d8d9ad6098355957180228503b39758280af7ae6942ded9044e66c9c5c9"
+      },
+      "caseSettings": {
+        "scene": "leaderboard",
+        "paused": true,
+        "reducedMotion": true,
+        "syntheticData": true,
+        "customerData": false,
+        "stress": false,
+        "documentScrollY": 0,
+        "rankCount": 5
+      },
+      "observation": {
+        "judgment": "FIFTH_CARD_LOWER_AREA_CLIPPED_SCROLL_UNQUALIFIED",
+        "notes": "All five names and scores are visible; the fifth card lower border/padding is cut at the inner list edge.",
+        "listBottomCssPx": 758.796875,
+        "fifthCardBottomCssPx": 767.421875,
+        "sourceListLimit": "65vh",
+        "sourceOverflowY": "auto",
+        "innerScrollingDemonstrated": false
+      },
+      "openedInThisPreparation": true
+    },
+    {
+      "file": "time-travellers-he-phone-leaderboard.png",
+      "phase": "before",
+      "themeId": "time-travellers-original",
+      "themeVersion": "1.0.0",
+      "locale": "he",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 137863,
+      "sha256": "f4b7d781b4354c219f5e70c98f903ecdb62d5708c6e50eae628038c5d80e2f37",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/time-travellers-he-phone-leaderboard.png",
+      "authenticatedReviewCopy": "/var/lib/sentinelx/uploads/tadazz-time-native8940-review-a98c060f/time-travellers-he-phone-leaderboard.png",
+      "originalReport": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48781811245/authenticated56-tmpfs01/originals/runner-temp/tadazz-real-native-48781811245-1/evidence/native-inspection-01/REPORT.json",
+        "bytes": 241165,
+        "sha256": "90598c513b417b23c4cff258e6a0751d2a13f54ab34152a32a44e75201ffcb4a"
+      },
+      "independentReview": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/time-native8940-independent-review-v1/REVIEW.json",
+        "bytes": 22157,
+        "sha256": "40453d8d9ad6098355957180228503b39758280af7ae6942ded9044e66c9c5c9"
+      },
+      "caseSettings": {
+        "scene": "leaderboard",
+        "paused": true,
+        "reducedMotion": true,
+        "syntheticData": true,
+        "customerData": false,
+        "stress": true,
+        "documentScrollY": 0,
+        "rankCount": 5
+      },
+      "observation": {
+        "judgment": "INITIAL_SCORE_CLIPPED_SCROLL_UNQUALIFIED",
+        "notes": "The fifth score is partly cut at the inner list edge; ordinary inner-scroll reachability is not shown.",
+        "listBottomCssPx": 775.421875,
+        "fifthCardBottomCssPx": 799.015625,
+        "sourceListLimit": "67vh",
+        "sourceOverflowY": "auto",
+        "innerScrollingDemonstrated": false
+      },
+      "openedInThisPreparation": true
+    }
+  ],
+  "historicalDisposition": {
+    "layoutPredates8940": true,
+    "basis": "Both original source styles at41fd already contain65vh/67vh plus overflow-y:auto; NQ independent review additionally records byte-equal historical leaderboard PNGs.",
+    "laterFixesMustRemain": true,
+    "oldFailureAndOriginalReceiptsPreserved": true
+  },
+  "candidateChecksPending": [
+    "Fresh exact-source compilation of both package candidates under Engineering ownership.",
+    "Same four original locale/viewport/snapshot cases, with actual PNGs opened.",
+    "Ordinary inner-list scrolling reaches final rank, full name and full score.",
+    "Same-case exceptionally long heading control retains reachable list content.",
+    "Original artwork/fonts, RTL/LTR and later answer/footer/percentage fixes remain intact."
+  ],
+  "runtimePolicy": "Use Engineering existing exact authenticated-native harness, cases and resource/closure contract; no new runner or expanded denominator is defined here.",
+  "copyPolicy": {
+    "files": 4,
+    "pngBytes": 974479,
+    "ordinaryIndependentCopies": true,
+    "requiredNlink": 1,
+    "originalBytesUnchanged": true,
+    "reencodedOrEdited": false
+  },
+  "scope": {
+    "gitIndexTouchedByThisTask": false,
+    "gitAddCommitPushExecutedByThisTask": false,
+    "productFilesWrittenByThisTask": false,
+    "newBrowserOrCompilerRun": false
+  },
+  "candidateRuntimeStatus": "NOT_RUN",
+  "candidateSourceOwner": "Root; exact product commit published and read back. Gallery preparation did not alter or commit product source."
+}
