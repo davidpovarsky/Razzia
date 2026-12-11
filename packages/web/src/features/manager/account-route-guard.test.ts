@@ -31,6 +31,7 @@ function deferred<T>() {
   const promise = new Promise<T>((settle) => {
     resolve = settle
   })
+
   return { promise, resolve }
 }
 
@@ -126,9 +127,10 @@ describe("public native login during session restoration", () => {
     session.token = "old-manager"
     session.ensureSession.mockResolvedValue(restored(SESSION_ROLES.MANAGER))
     const validation = deferred<Response>()
-    const requested = deferred<void>()
+    const requested = deferred<undefined>()
     const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(() => {
       requested.resolve(undefined)
+
       return validation.promise
     })
     vi.stubGlobal("fetch", fetch)
