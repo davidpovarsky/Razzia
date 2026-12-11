@@ -1,6 +1,7 @@
 import deExtensions from "./de/extensions.json" with { type: "json" }
 import billing from "./billing.json" with { type: "json" }
 import packages from "./packages.json" with { type: "json" }
+import perfectPairInstructions from "./perfect-pair-instructions.json" with { type: "json" }
 import enExtensions from "./en/extensions.json" with { type: "json" }
 import heExtensions from "./he/extensions.json" with { type: "json" }
 import esExtensions from "./es/extensions.json" with { type: "json" }
@@ -46,30 +47,75 @@ export type SupportedExtensionLanguage =
  */
 export const getExtensionResources = () => ({
   de: {
-    extensions: { ...deExtensions, billing: billing.de, packages: packages.de },
+    extensions: {
+      ...deExtensions,
+      billing: billing.de,
+      packages: packages.de,
+      perfectPairInstructions: perfectPairInstructions.de,
+    },
   },
   en: {
-    extensions: { ...enExtensions, billing: billing.en, packages: packages.en },
+    extensions: {
+      ...enExtensions,
+      billing: billing.en,
+      packages: packages.en,
+      perfectPairInstructions: perfectPairInstructions.en,
+    },
   },
   es: {
-    extensions: { ...esExtensions, billing: billing.es, packages: packages.es },
+    extensions: {
+      ...esExtensions,
+      billing: billing.es,
+      packages: packages.es,
+      perfectPairInstructions: perfectPairInstructions.es,
+    },
   },
   fr: {
-    extensions: { ...frExtensions, billing: billing.fr, packages: packages.fr },
+    extensions: {
+      ...frExtensions,
+      billing: billing.fr,
+      packages: packages.fr,
+      perfectPairInstructions: perfectPairInstructions.fr,
+    },
   },
   he: {
-    extensions: { ...heExtensions, billing: billing.he, packages: packages.he },
+    extensions: {
+      ...heExtensions,
+      billing: billing.he,
+      packages: packages.he,
+      perfectPairInstructions: perfectPairInstructions.he,
+    },
   },
   it: {
-    extensions: { ...itExtensions, billing: billing.it, packages: packages.it },
+    extensions: {
+      ...itExtensions,
+      billing: billing.it,
+      packages: packages.it,
+      perfectPairInstructions: perfectPairInstructions.it,
+    },
   },
   ja: {
-    extensions: { ...jaExtensions, billing: billing.ja, packages: packages.ja },
+    extensions: {
+      ...jaExtensions,
+      billing: billing.ja,
+      packages: packages.ja,
+      perfectPairInstructions: perfectPairInstructions.ja,
+    },
   },
   tr: {
-    extensions: { ...trExtensions, billing: billing.tr, packages: packages.tr },
+    extensions: {
+      ...trExtensions,
+      billing: billing.tr,
+      packages: packages.tr,
+      perfectPairInstructions: perfectPairInstructions.tr,
+    },
   },
   vi: {
-    extensions: { ...viExtensions, billing: billing.vi, packages: packages.vi },
+    extensions: {
+      ...viExtensions,
+      billing: billing.vi,
+      packages: packages.vi,
+      perfectPairInstructions: perfectPairInstructions.vi,
+    },
   },
 })
