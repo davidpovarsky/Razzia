@@ -11,6 +11,12 @@ def save(path, data):
         json.dump(data,stream,indent=2);stream.write("\n")
     pathlib.Path(path).chmod(0o600)
 
+def stage(evidence, name, **details):
+    record={"source":SOURCE,"stage":name,
+            "at":datetime.datetime.now(datetime.timezone.utc).isoformat(),**details}
+    save(evidence/("RECEIVER_STAGE_"+name+".json"),record)
+    print(json.dumps(record),flush=True)
+
 def download(url, target, expected, algorithm="sha256"):
     with urllib.request.urlopen(url,timeout=60) as response:
         assert response.status==200
@@ -53,7 +59,40 @@ def main():
             "noGcpArtifactTransfer":True,"noPrivateQaTransfer":True,"noApplicationBuild":True,
             "lockFrozen":True,"ignoreScripts":True,"runtimeCasesExecuted":0}
     save(evidence/"RECEIVER_PREPARATION_START.json",record)
-    batch=subprocess.Popen(["git","-C",str(git),"cat-file","--batch"],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    git_binary=pathlib.Path(shutil.which("git") or "")
+    assert git_binary.is_file(),"Git executable is unavailable"
+    git_version=subprocess.check_output([str(git_binary),"--version"],text=True,timeout=5).strip()
+    assert git_version=="git version 2.56.1","Receiver Git version differs from the observed hosted source"
+    local_git_environment=dict(os.environ)
+    local_git_environment.update({"GIT_NO_LAZY_FETCH":"1","GIT_TERMINAL_PROMPT":"0"})
+    assert subprocess.check_output([str(git_binary),"--no-lazy-fetch","-C",str(git),"rev-parse","HEAD"],
+                                  env=local_git_environment,text=True,timeout=5).strip()==SOURCE
+    patterns=[]
+    for item in specs["files"]:
+        relative=pathlib.PurePosixPath(item["path"])
+        assert not relative.is_absolute() and ".." not in relative.parts
+        assert "\n" not in str(relative) and "\0" not in str(relative)
+        literal=str(relative)
+        for special in ["\\","*","?","[","]"]:
+            literal=literal.replace(special,"\\"+special)
+        patterns.append("/"+literal)
+    assert len(patterns)==len(set(patterns))==plan["sourceCount"]
+    stage(evidence,"01_GIT_BULK_BEGIN",selectedPaths=len(patterns),gitVersion=git_version,
+          gitBinarySha256=sha(git_binary),source=SOURCE)
+    fetch_environment=dict(os.environ)
+    fetch_environment["GIT_TERMINAL_PROMPT"]="0"
+    fetch_environment.pop("GIT_NO_LAZY_FETCH",None)
+    with (evidence/"receiver-source-materialization.log").open("xb") as log:
+        fetched=subprocess.run([str(git_binary),"-C",str(git),"sparse-checkout","set","--no-cone","--stdin"],
+                               input="\n".join(patterns)+"\n",text=True,env=fetch_environment,
+                               stdout=log,stderr=subprocess.STDOUT,timeout=120)
+    assert fetched.returncode==0,"Exact sparse bulk materialization failed; no per-blob fallback"
+    assert subprocess.check_output([str(git_binary),"--no-lazy-fetch","-C",str(git),"rev-parse","HEAD"],
+                                  env=local_git_environment,text=True,timeout=5).strip()==SOURCE
+    stage(evidence,"02_GIT_BULK_COMPLETE",selectedPaths=len(patterns),
+          materializationLogSha256=sha(evidence/"receiver-source-materialization.log"))
+    batch=subprocess.Popen([str(git_binary),"--no-lazy-fetch","-C",str(git),"cat-file","--batch"],
+                           env=local_git_environment,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     try:
         for item in specs["files"]:
             relative=pathlib.PurePosixPath(item["path"])
@@ -76,13 +115,17 @@ def main():
             except subprocess.TimeoutExpired:batch.kill();batch.wait(timeout=5)
             raise
     assert sha(source/"pnpm-lock.yaml")==plan["lockSha256"]
+    stage(evidence,"03_SOURCE_BYTES_VERIFIED",sourceFiles=len(specs["files"]))
     archive=tools/"node.tar.xz"
+    stage(evidence,"04_NODE_ARCHIVE_BEGIN",expectedSha256=plan["node"]["archiveSha256"])
     download(plan["node"]["archiveUrl"],archive,plan["node"]["archiveSha256"])
     with tarfile.open(archive,"r:xz") as tar:tar.extractall(tools,filter="data")
     node=tools/"node-v24.22.0-linux-x64/bin/node"
     assert sha(node)==plan["node"]["sha256"],"Node bytes differ from the exact original24.22.0 pin"
     assert subprocess.check_output([str(node),"--version"],text=True).strip()==plan["node"]["version"]
+    stage(evidence,"05_NODE_VERIFIED",nodeSha256=sha(node),version=plan["node"]["version"])
     pnpm_archive=tools/"pnpm.tgz"
+    stage(evidence,"06_PNPM_ARCHIVE_BEGIN",version=plan["pnpm"]["version"])
     download(plan["pnpm"]["tarballUrl"],pnpm_archive,plan["pnpm"]["integrity"].split("-",1)[1],"sha512")
     pnpm_root=tools/"pnpm";pnpm_root.mkdir(mode=0o700)
     with tarfile.open(pnpm_archive,"r:gz") as tar:tar.extractall(pnpm_root,filter="data")
@@ -97,20 +140,26 @@ def main():
         "npm_config_update_notifier":"false"}
     command=[str(node),str(pnpm),"install","--frozen-lockfile","--ignore-scripts",
              "--store-dir",str(root/"pnpm-store"),"--package-import-method=copy"]
+    stage(evidence,"07_FROZEN_INSTALL_BEGIN",pnpmVersion=plan["pnpm"]["version"],
+          frozenLockSha256=plan["lockSha256"],originalInstallTimeoutSeconds=480)
     with (evidence/"receiver-install.log").open("xb") as log:
         result=subprocess.run(command,cwd=source,env=environment,stdout=log,stderr=subprocess.STDOUT,timeout=480)
     assert result.returncode==0,"Receiver install failed; no test admission"
+    stage(evidence,"08_FROZEN_INSTALL_COMPLETE",exitCode=result.returncode,
+          installLogSha256=sha(evidence/"receiver-install.log"))
     assert sha(source/"pnpm-lock.yaml")==plan["lockSha256"]
     for item in specs["files"]:
         path=source/item["path"]
         assert path.is_file() and not path.is_symlink() and path.stat().st_nlink==1
         assert sha(path)==item["sha256"],item["path"]
+    stage(evidence,"09_SOURCE_AFTER_INSTALL_VERIFIED",sourceFiles=len(specs["files"]))
     verified=[]
     for pin in plan["toolPins"]:
         path=source/pin["path"];assert sha(path)==pin["sha256"],pin["path"]
         verified.append({"path":pin["path"],"sha256":pin["sha256"],"actualResolved":str(path.resolve())})
     for name in ["node_modules/.vite-temp","extensions/node_modules/.vite-temp"]:
         path=source/name;assert not path.is_symlink();path.mkdir(mode=0o700,parents=True,exist_ok=True)
+    stage(evidence,"10_TOOLS_VERIFIED",toolPins=len(verified))
     entries=[]
     for path in sorted(source.rglob("*")):
         relative=path.relative_to(source)

@@ -1,5 +1,5 @@
 {
-  "status": "ROOT_REVIEWED_ONE_EXACT_HOSTED_ATTEMPT",
+  "status": "ROOT_REVIEWED_ONE_CORRECTED_PREPARATION_ATTEMPT",
   "source": "ae80be17efa8699e7f15a7b13a3d4433c91afb02",
   "sourceFilesSha256": "ab43df4ebc56e125d878f4601ccf01a0f37fd0256683359f4c9d5961d3941693",
   "sourceCount": 2093,
@@ -130,7 +130,7 @@
     "evidenceCeilingBytes": 33554432
   },
   "rootAdmission": true,
-  "independentControllerReview": "881847e7e1998d8c4537c0baf5d335fca00b341c93d671b94ed601263bf0b7d9",
+  "independentControllerReview": "70f2cca9eca98df53e9cb371a94bb9745f0d8d285ee61f76f3f4aa3a9fa7318a",
   "receiverPreparation": "Checkout ae80 and install exact frozen lock with ignore-scripts only before admission; all actual tools, source and installed files sealed before tests. No application build or browser.",
   "localEnvironment": "Held; 114 missing third-party alias targets at original source-root path. No version rebind/restoration is authorized by this proposal.",
   "furtherAcceptance": "Real original package-builder bundles/QA records, approved publication, new canonical ae80 preview runtime, mounted same-theme and no-cookie browser acceptance remain separate."
