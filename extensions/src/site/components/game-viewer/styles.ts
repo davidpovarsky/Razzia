@@ -229,6 +229,16 @@ export const gameViewerCss = `
     padding-inline: 8px;
   }
 }
+/* A renderer explicitly advertises support; legacy and gallery canvases keep
+   their original aspect ratio. Fit around measured localized chrome. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .game-viewer-dialog:not([data-embedded])
+    .game-viewer-stage[data-native-layout-host="responsive"]:has([data-native-responsive="portrait"]) {
+    inline-size: 100%;
+    block-size: max(240px, calc(100dvh - var(--game-viewer-window-gap, 12px) - var(--game-viewer-chrome-height)));
+    aspect-ratio: auto;
+  }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .game-viewer-heading :is(p, small, [role="status"]) {
     display: none;

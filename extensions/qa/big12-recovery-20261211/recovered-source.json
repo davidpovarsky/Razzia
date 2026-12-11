@@ -1,0 +1,59 @@
+{
+  "baseCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "recoveredCommit": "1dd3480852fa3c341fc7d2a1934ae267151cb76d",
+  "parentConversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "files": [
+    {
+      "path": "extensions/src/presentation/celebrations/Big12StarListArt.tsx",
+      "bytes": 1994,
+      "sha256": "744386cecff04113ec440c6131367c9bebb4ff4fb388c0eaa48a42c277a9a37b"
+    },
+    {
+      "path": "extensions/src/presentation/celebrations/big12-star-list.ts",
+      "bytes": 4502,
+      "sha256": "f6c82c571a2901af1424e5c1e2b30af0cfb2fe3ff37f35a839ea5bf6b4bfb1b6"
+    },
+    {
+      "path": "extensions/src/presentation/celebrations/big12-star-list.css",
+      "bytes": 9076,
+      "sha256": "af0c5a828ba8f2344fe5c0188f777ff8e5b8d684e0a7397d2bf1e6980df5b7e2"
+    },
+    {
+      "path": "extensions/src/presentation/celebrations/big12-star-list.test.ts",
+      "bytes": 14806,
+      "sha256": "485904afb9ac4bb2220d5ae293bc592fbd134319414a1239bef9e20f68899af7"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/celebrations/the-big-12/1.2.0/star-list-trophy.png",
+      "bytes": 1441890,
+      "sha256": "eff7814d4dcd4fe7c1de4ca7da2d4d12b6083a5122977bb5f1907a724ee4714b"
+    },
+    {
+      "path": "packages/web/public/tadazz-show/celebrations/the-big-12/1.3.0/star-list-ribbon.png",
+      "bytes": 1161139,
+      "sha256": "cb0d3108fa0ad25e291949d4a4b2987ce71cbb039bfc5188b3043f03cdd21b8b"
+    },
+    {
+      "path": "extensions/qa/big12-star-list/provenance.json",
+      "bytes": 5288,
+      "sha256": "11a90818295087a3eb31a064a2eca67729cd842b70ed9b8aa5c37c6c704ecd1d"
+    },
+    {
+      "path": "extensions/qa/big12-star-list/source/04_How_to_play.png",
+      "bytes": 1997599,
+      "sha256": "49fe5e4ac32251405aebca63eb7b9ef83c75b1779dd91d97142e7bc02d42d026"
+    },
+    {
+      "path": "extensions/qa/big12-star-list-ribbon/provenance.json",
+      "bytes": 8241,
+      "sha256": "f662d381ea2cd87b052e42695063d2370a726215ffe98b86a9af17401ae3284c"
+    },
+    {
+      "path": "extensions/qa/big12-star-list-ribbon/source/17_The_star_list_leaderboard_storyboard_crop.png",
+      "bytes": 157111,
+      "sha256": "a1a47827b5569755dd2c6f0487252da17fe7e8a544d5452aa844ab08456a4eb9"
+    }
+  ],
+  "sharedFilesModified": false,
+  "nativeVisualAcceptance": "PENDING_PARENT_AND_INDEPENDENT_QA"
+}

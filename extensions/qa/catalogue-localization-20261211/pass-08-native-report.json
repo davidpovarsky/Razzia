@@ -1,0 +1,1661 @@
+{
+  "scope": "actual-MarketingSite-catalogue-before-after-public-source",
+  "dependencyFrom": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/package.json",
+  "catalogueData": "Actual publicDemoCatalogue, native filters/cards and exact-source covers; no account-fixture game data used",
+  "sourceVerification": "Sealed build input hashes rechecked against exact source commit Git blobs; dependency and fixture files checked on disk",
+  "checkoutHeadsAtCaptureStart": {
+    "before": "a5ac0119a348c3391950fda355394d1aa4b21afe",
+    "after": "65429602a83724df4361f3ac6fc9334e636c04f1"
+  },
+  "startedAt": "2026-12-11T03:04:06.532Z",
+  "sources": {
+    "before": "054bdf3f35281017ed473fb7888962f91040c704",
+    "after": "65429602a83724df4361f3ac6fc9334e636c04f1"
+  },
+  "sourceRoots": {
+    "before": "/mnt/development/projects/tadazz-design-master-recovery-20261211-a98c060f",
+    "after": "/mnt/development/projects/tadazz-design-home-recents-recovery-20261211-a98c060f"
+  },
+  "fixtureSha256": "69fc42a274833b5dc0f328f6870d71f82cc19f0e425ce60ed068ec165e9c70bc",
+  "baselineMethod": "Sealed exact054 restored catalogue with observed Hebrew direction/translation gaps; exactdc29 candidate with same real fixture. Production2fa11/2 comparison remains in pass06.",
+  "accountScope": "Deterministic read-only local QA identity; no authentication, account-backend or customer-game acceptance",
+  "syntheticData": true,
+  "physicalDevice": false,
+  "independentAcceptance": false,
+  "builds": [
+    {
+      "mode": "before",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "inputs": 3052,
+      "scriptBytes": 7470461,
+      "scriptSha256": "38692c4b74fd216d54c488bc069f9784c862de1f8d90fa196dd9425ca57d3734",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reusedExactBuild": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-06-build",
+      "inputManifestSha256": "c9423566214974558a2743ce9529766ac14bcbaf20ea96767a1633da2bdbb803"
+    },
+    {
+      "mode": "after",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "inputs": 3052,
+      "scriptBytes": 7473159,
+      "scriptSha256": "71c2fa9d4d4d060beb76dc394fe0ae26f2742f9e9bdb06ebc5e5798c9197f65d",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reusedExactBuild": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08-build",
+      "inputManifestSha256": "33e8f9ba81261199770de69af4f279fc1aa6321bc99bc71e8880e2f413a547a4"
+    }
+  ],
+  "cases": [
+    {
+      "label": "after-general-ipad-he",
+      "mode": "after",
+      "state": "general",
+      "device": {
+        "id": "ipad",
+        "width": 1024,
+        "height": 768
+      },
+      "locale": "he",
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-ipad-he-page.png",
+          "bytes": 837976,
+          "sha256": "4d0c13948612555fa1dca975480bbc68326f51de899b56db8982e89dcbfa4557"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "he",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=after&lng=he&case=guest",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "lang": "he",
+        "dir": "rtl",
+        "document": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:ab",
+            "rect": {
+              "x": 44,
+              "y": 235.296875,
+              "width": 936,
+              "height": 1230.5625,
+              "right": 980,
+              "bottom": 1465.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 936,
+            "clientWidth": 936
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "כל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיה",
+            "rect": {
+              "x": 141,
+              "y": 235.296875,
+              "width": 256,
+              "height": 44,
+              "right": 397,
+              "bottom": 279.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 254,
+            "clientWidth": 254,
+            "value": "general",
+            "options": [
+              {
+                "value": "",
+                "text": "כל המשחקים"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "שבע ברכות"
+              },
+              {
+                "value": "family",
+                "text": "אירועים משפחתיים"
+              },
+              {
+                "value": "staff",
+                "text": "מסיבות צוות"
+              },
+              {
+                "value": "school",
+                "text": "בתי ספר וחינוך"
+              },
+              {
+                "value": "birthday",
+                "text": "ימי הולדת"
+              },
+              {
+                "value": "anniversary",
+                "text": "ימי נישואין"
+              },
+              {
+                "value": "family-reunion",
+                "text": "מפגשים משפחתיים"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "בת מצווה"
+              },
+              {
+                "value": "general",
+                "text": "ידע כללי"
+              },
+              {
+                "value": "storytelling",
+                "text": "סיפורים משותפים"
+              },
+              {
+                "value": "maths",
+                "text": "מתמטיקה"
+              },
+              {
+                "value": "history",
+                "text": "היסטוריה"
+              },
+              {
+                "value": "geography",
+                "text": "גאוגרפיה"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 522,
+              "y": 300.296875,
+              "width": 457,
+              "height": 532.28125,
+              "right": 979,
+              "bottom": 832.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "great-guessoff",
+            "description": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "title": "אתגר הניחושים הגדול",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 45,
+              "y": 300.296875,
+              "width": 457,
+              "height": 532.28125,
+              "right": 502,
+              "bottom": 832.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "family-mixup",
+            "description": "48 שאלות, שישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+            "title": "The Great Family Mix-Up!",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 522,
+              "y": 852.578125,
+              "width": 457,
+              "height": 532.28125,
+              "right": 979,
+              "bottom": 1384.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "royal-quiz",
+            "description": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+            "title": "אתגר הכתר",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 45,
+              "y": 852.578125,
+              "width": 457,
+              "height": 532.28125,
+              "right": 502,
+              "bottom": 1384.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "mystery-noir",
+            "description": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+            "title": "תיק חצות",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 522,
+              "y": 300.296875,
+              "width": 457,
+              "height": 257.0625,
+              "right": 979,
+              "bottom": 557.359375
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 45,
+              "y": 300.296875,
+              "width": 457,
+              "height": 257.0625,
+              "right": 502,
+              "bottom": 557.359375
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 522,
+              "y": 852.578125,
+              "width": 457,
+              "height": 257.0625,
+              "right": 979,
+              "bottom": 1109.640625
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 45,
+              "y": 852.578125,
+              "width": 457,
+              "height": 257.0625,
+              "right": 502,
+              "bottom": 1109.640625
+            }
+          }
+        ],
+        "durationRanges": [
+          {
+            "id": "great-guessoff",
+            "text": "⁦5–8⁩ דקות",
+            "first": "5",
+            "second": "8",
+            "firstX": 800,
+            "secondX": 812,
+            "firstWidth": 6,
+            "secondWidth": 6
+          },
+          {
+            "id": "family-mixup",
+            "text": "⁦50–65⁩ דקות",
+            "first": "50",
+            "second": "65",
+            "firstX": 305,
+            "secondX": 323,
+            "firstWidth": 12,
+            "secondWidth": 12
+          },
+          {
+            "id": "royal-quiz",
+            "text": "⁦12–18⁩ דקות",
+            "first": "12",
+            "second": "18",
+            "firstX": 788,
+            "secondX": 804,
+            "firstWidth": 10,
+            "secondWidth": 10
+          },
+          {
+            "id": "mystery-noir",
+            "text": "⁦12–18⁩ דקות",
+            "first": "12",
+            "second": "18",
+            "firstX": 311,
+            "secondX": 327,
+            "firstWidth": 10,
+            "secondWidth": 10
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון",
+            "rect": {
+              "x": 44,
+              "y": 235.296875,
+              "width": 936,
+              "height": 44,
+              "right": 980,
+              "bottom": 279.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 936,
+            "clientWidth": 936
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הניחושים הגדול",
+            "rect": {
+              "x": 736,
+              "y": 575.359375,
+              "width": 225,
+              "height": 44,
+              "right": 961,
+              "bottom": 619.359375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 225,
+            "clientWidth": 225
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "rect": {
+              "x": 540,
+              "y": 631.359375,
+              "width": 421,
+              "height": 43.21875,
+              "right": 961,
+              "bottom": 674.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה5 שאלות⁦5–8⁩ דקות",
+            "rect": {
+              "x": 540,
+              "y": 686.578125,
+              "width": 421,
+              "height": 49,
+              "right": 961,
+              "bottom": 735.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 540,
+              "y": 764.578125,
+              "width": 421,
+              "height": 50,
+              "right": 961,
+              "bottom": 814.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 63,
+              "y": 575.359375,
+              "width": 295,
+              "height": 44,
+              "right": 358,
+              "bottom": 619.359375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 שאלות, שישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+            "rect": {
+              "x": 63,
+              "y": 631.359375,
+              "width": 421,
+              "height": 43.21875,
+              "right": 484,
+              "bottom": 674.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה48 שאלות⁦50–65⁩ דקות",
+            "rect": {
+              "x": 63,
+              "y": 686.578125,
+              "width": 421,
+              "height": 49,
+              "right": 484,
+              "bottom": 735.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 63,
+              "y": 764.578125,
+              "width": 421,
+              "height": 50,
+              "right": 484,
+              "bottom": 814.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הכתר",
+            "rect": {
+              "x": 840,
+              "y": 1127.640625,
+              "width": 121,
+              "height": 44,
+              "right": 961,
+              "bottom": 1171.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+            "rect": {
+              "x": 540,
+              "y": 1183.640625,
+              "width": 421,
+              "height": 43.21875,
+              "right": 961,
+              "bottom": 1226.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות⁦12–18⁩ דקות",
+            "rect": {
+              "x": 540,
+              "y": 1238.859375,
+              "width": 421,
+              "height": 49,
+              "right": 961,
+              "bottom": 1287.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 540,
+              "y": 1316.859375,
+              "width": 421,
+              "height": 50,
+              "right": 961,
+              "bottom": 1366.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "תיק חצות",
+            "rect": {
+              "x": 385,
+              "y": 1127.640625,
+              "width": 99,
+              "height": 44,
+              "right": 484,
+              "bottom": 1171.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 99,
+            "clientWidth": 99
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+            "rect": {
+              "x": 63,
+              "y": 1183.640625,
+              "width": 421,
+              "height": 43.21875,
+              "right": 484,
+              "bottom": 1226.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות⁦12–18⁩ דקות",
+            "rect": {
+              "x": 63,
+              "y": 1238.859375,
+              "width": 421,
+              "height": 49,
+              "right": 484,
+              "bottom": 1287.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 63,
+              "y": 1316.859375,
+              "width": 421,
+              "height": 50,
+              "right": 484,
+              "bottom": 1366.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 4,
+      "status": "CAPTURED"
+    },
+    {
+      "label": "after-general-phone-he",
+      "mode": "after",
+      "state": "general",
+      "device": {
+        "id": "phone",
+        "width": 390,
+        "height": 844
+      },
+      "locale": "he",
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-page.png",
+          "bytes": 584566,
+          "sha256": "394e174460c618426b77dd97ddfe79f74041b277aa33b7e711ca2910f2366cd4"
+        },
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-royal-quiz.png",
+          "bytes": 141529,
+          "sha256": "ce3f79fd1882f75c94f99befdaa8b82e3088c350a7f360ef11b9a7436fcef580"
+        },
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-mystery-noir.png",
+          "bytes": 134569,
+          "sha256": "6379e8fb7e02470806cd7e096ba6e17d0db914b14ca6a090420a4a9de2193dec"
+        },
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-family-mixup.png",
+          "bytes": 116435,
+          "sha256": "a8460c5adf4ec9d34590664358a5c99795a5ae9801504c12ac60964262d0176e"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "he",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=after&lng=he&case=guest",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "lang": "he",
+        "dir": "rtl",
+        "document": {
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:ab",
+            "rect": {
+              "x": 17,
+              "y": 290.390625,
+              "width": 356,
+              "height": 2216.203125,
+              "right": 373,
+              "bottom": 2506.59375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 356,
+            "clientWidth": 356
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "כל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיה",
+            "rect": {
+              "x": 110,
+              "y": 342.390625,
+              "width": 263,
+              "height": 44,
+              "right": 373,
+              "bottom": 386.390625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "16px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 261,
+            "clientWidth": 261,
+            "value": "general",
+            "options": [
+              {
+                "value": "",
+                "text": "כל המשחקים"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "שבע ברכות"
+              },
+              {
+                "value": "family",
+                "text": "אירועים משפחתיים"
+              },
+              {
+                "value": "staff",
+                "text": "מסיבות צוות"
+              },
+              {
+                "value": "school",
+                "text": "בתי ספר וחינוך"
+              },
+              {
+                "value": "birthday",
+                "text": "ימי הולדת"
+              },
+              {
+                "value": "anniversary",
+                "text": "ימי נישואין"
+              },
+              {
+                "value": "family-reunion",
+                "text": "מפגשים משפחתיים"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "בת מצווה"
+              },
+              {
+                "value": "general",
+                "text": "ידע כללי"
+              },
+              {
+                "value": "storytelling",
+                "text": "סיפורים משותפים"
+              },
+              {
+                "value": "maths",
+                "text": "מתמטיקה"
+              },
+              {
+                "value": "history",
+                "text": "היסטוריה"
+              },
+              {
+                "value": "geography",
+                "text": "גאוגרפיה"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 407.390625,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 902.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "great-guessoff",
+            "description": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "title": "אתגר הניחושים הגדול",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 922.34375,
+              "width": 354,
+              "height": 473.34375,
+              "right": 372,
+              "bottom": 1395.6875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "family-mixup",
+            "description": "48 שאלות, שישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+            "title": "The Great Family Mix-Up!",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 1415.6875,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 1910.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "royal-quiz",
+            "description": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+            "title": "אתגר הכתר",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 1930.640625,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 2425.59375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "mystery-noir",
+            "description": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+            "title": "תיק חצות",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 18,
+              "y": 407.390625,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 606.515625
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 18,
+              "y": 922.34375,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 1121.46875
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 18,
+              "y": 1415.6875,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 1614.8125
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 18,
+              "y": 1930.640625,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 2129.765625
+            }
+          }
+        ],
+        "durationRanges": [
+          {
+            "id": "great-guessoff",
+            "text": "⁦5–8⁩ דקות",
+            "first": "5",
+            "second": "8",
+            "firstX": 193,
+            "secondX": 205,
+            "firstWidth": 6,
+            "secondWidth": 6
+          },
+          {
+            "id": "family-mixup",
+            "text": "⁦50–65⁩ דקות",
+            "first": "50",
+            "second": "65",
+            "firstX": 175,
+            "secondX": 193,
+            "firstWidth": 12,
+            "secondWidth": 12
+          },
+          {
+            "id": "royal-quiz",
+            "text": "⁦12–18⁩ דקות",
+            "first": "12",
+            "second": "18",
+            "firstX": 181,
+            "secondX": 197,
+            "firstWidth": 10,
+            "secondWidth": 10
+          },
+          {
+            "id": "mystery-noir",
+            "text": "⁦12–18⁩ דקות",
+            "first": "12",
+            "second": "18",
+            "firstX": 181,
+            "secondX": 197,
+            "firstWidth": 10,
+            "secondWidth": 10
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון",
+            "rect": {
+              "x": 17,
+              "y": 290.390625,
+              "width": 356,
+              "height": 96,
+              "right": 373,
+              "bottom": 386.390625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 356,
+            "clientWidth": 356
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הניחושים הגדול",
+            "rect": {
+              "x": 129,
+              "y": 624.515625,
+              "width": 225,
+              "height": 44,
+              "right": 354,
+              "bottom": 668.515625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 225,
+            "clientWidth": 225
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "rect": {
+              "x": 36,
+              "y": 680.515625,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 745.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה5 שאלות⁦5–8⁩ דקות",
+            "rect": {
+              "x": 36,
+              "y": 757.34375,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 806.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 835.34375,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 884.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 36,
+              "y": 1139.46875,
+              "width": 295,
+              "height": 44,
+              "right": 331,
+              "bottom": 1183.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 שאלות, שישה סבבים, עובדות מפתיעות, סקרים משפחתיים מצחיקים ואתגרים חזותיים מקוריים.",
+            "rect": {
+              "x": 36,
+              "y": 1195.46875,
+              "width": 318,
+              "height": 43.21875,
+              "right": 354,
+              "bottom": 1238.6875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה48 שאלות⁦50–65⁩ דקות",
+            "rect": {
+              "x": 36,
+              "y": 1250.6875,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1299.6875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 1328.6875,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1377.6875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הכתר",
+            "rect": {
+              "x": 233,
+              "y": 1632.8125,
+              "width": 121,
+              "height": 44,
+              "right": 354,
+              "bottom": 1676.8125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+            "rect": {
+              "x": 36,
+              "y": 1688.8125,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 1753.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות⁦12–18⁩ דקות",
+            "rect": {
+              "x": 36,
+              "y": 1765.640625,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1814.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 1843.640625,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1892.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "תיק חצות",
+            "rect": {
+              "x": 255,
+              "y": 2147.765625,
+              "width": 99,
+              "height": 44,
+              "right": 354,
+              "bottom": 2191.765625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 99,
+            "clientWidth": 99
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+            "rect": {
+              "x": 36,
+              "y": 2203.765625,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 2268.59375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות⁦12–18⁩ דקות",
+            "rect": {
+              "x": 36,
+              "y": 2280.59375,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 2329.59375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 2358.59375,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 2407.59375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 4,
+      "status": "CAPTURED"
+    }
+  ],
+  "errors": [],
+  "assetRequests": [
+    {
+      "mode": "after",
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+      "bytes": 120914,
+      "sha256": "f7f0decfab7513e5a341cea4cb3952d17517a98aeef8a7eca0305502cd0305d2"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "bytes": 107834,
+      "sha256": "d77bf800f084bf30b053fa567e36837da94ced99eaf81f2cd4d0f1e1bd8311f6"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/great-guessoff.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/great-guessoff.webp",
+      "bytes": 56608,
+      "sha256": "cd9b648a6dad9d55b19b296e830f19c0e1e3d46f3017cb5c2960f4dcafdbfd76"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+      "bytes": 167122,
+      "sha256": "a7d71e8d52ef7d9095d4fbc59ab5df83c0fffdbe7a3a70b05bf072f33a53ffc2"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "bytes": 139204,
+      "sha256": "22114b7fc3adbc19c24c095123ceef3440a894c6d528e38896145ef906da99c6"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "bytes": 137080,
+      "sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/school-files/poster.png",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/school-files/poster.png",
+      "bytes": 390819,
+      "sha256": "3c2631627a501fb901de89e0ee4c3fce84b5059cba1e1670d8ed37df3f27508d"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/number-quest.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/number-quest.webp",
+      "bytes": 23472,
+      "sha256": "11c60fc624f670e07e9699249a2fd6e54c4c50bbf93a0b8c4237968b02e0524a"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/time-travellers.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/time-travellers.webp",
+      "bytes": 29560,
+      "sha256": "8e4249181a7112cdf37ac7acd09d6dd2661e807c31a94bd6879c67b5ea421fae"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/story.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/story.webp",
+      "bytes": 49378,
+      "sha256": "43ae05be9039b17b774466fbd969b4560b679907794c2314185c12673bc57fd8"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "bytes": 266940,
+      "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/around-the-world.webp",
+      "source": "65429602a83724df4361f3ac6fc9334e636c04f1",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/around-the-world.webp",
+      "bytes": 28630,
+      "sha256": "f97655c53eab7d22547f55b577c46edd3dca7b5cf5c84d65b352f7220a311665"
+    }
+  ],
+  "blockedRequests": [],
+  "screenshots": [
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-ipad-he-page.png",
+      "bytes": 837976,
+      "sha256": "4d0c13948612555fa1dca975480bbc68326f51de899b56db8982e89dcbfa4557"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-page.png",
+      "bytes": 584566,
+      "sha256": "394e174460c618426b77dd97ddfe79f74041b277aa33b7e711ca2910f2366cd4"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-royal-quiz.png",
+      "bytes": 141529,
+      "sha256": "ce3f79fd1882f75c94f99befdaa8b82e3088c350a7f360ef11b9a7436fcef580"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-mystery-noir.png",
+      "bytes": 134569,
+      "sha256": "6379e8fb7e02470806cd7e096ba6e17d0db914b14ca6a090420a4a9de2193dec"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-08/after-general-phone-he-family-mixup.png",
+      "bytes": 116435,
+      "sha256": "a8460c5adf4ec9d34590664358a5c99795a5ae9801504c12ac60964262d0176e"
+    }
+  ],
+  "browser": {
+    "name": "chromium",
+    "version": "156.0.8078.4",
+    "executable": "/mnt/development/tooling/tadazz/ms-playwright/chromium-1248/chrome-linux64/chrome"
+  },
+  "checkoutHeadsAtCaptureEnd": {
+    "before": "a5ac0119a348c3391950fda355394d1aa4b21afe",
+    "after": "65429602a83724df4361f3ac6fc9334e636c04f1"
+  },
+  "finishedAt": "2026-12-11T03:04:20.071Z",
+  "totalPngBytes": 1815075,
+  "status": "CAPTURED_AWAITING_VISUAL_REVIEW"
+}

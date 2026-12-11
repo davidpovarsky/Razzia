@@ -1,6 +1,12 @@
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
+import {
+  supportsNativeStagePortrait,
+  useNativeStageCapability,
+  useNativeStageLayout,
+} from "./native-stage-layout"
+import { Big12StarListArt } from "../celebrations/Big12StarListArt"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { PlatformButton } from "../platform-controls"
 import { FullShowSceneView, isFullShowScene } from "./FullShowScenes"
@@ -96,6 +102,7 @@ export function QuestionFrameV4({
   results?: boolean
 }) {
   const tx = labelsFor(data)
+  const { portrait } = useNativeStageLayout()
   const question = data.question ?? ""
   const note = presentationNote(data.note)
   const hasResultNote = results && Boolean(note)
@@ -128,14 +135,21 @@ export function QuestionFrameV4({
       data-v4="question-frame"
       data-testid="tadazz-question-panel"
       data-studio-element="title"
+      tabIndex={portrait ? 0 : undefined}
     >
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-      <StageFitText
-        className="q-text"
-        text={question}
-        tabIndex={hasResultNote ? 0 : undefined}
-        style={size ? { fontSize: size } : undefined}
-      />
+      {portrait ? (
+        <span className="q-text native-question-text" dir="auto">
+          {question}
+        </span>
+      ) : (
+        <StageFitText
+          className="q-text"
+          text={question}
+          tabIndex={hasResultNote ? 0 : undefined}
+          style={size ? { fontSize: size } : undefined}
+        />
+      )}
       {note && results && (
         <div
           className="q-note"
@@ -194,6 +208,7 @@ export function AnswerSlotV4({
     ...TADAZZ_V4_LABELS,
     ...labels,
   }
+  const { portrait } = useNativeStageLayout()
   const displayTitle =
     answer.title ||
     answer.alt ||
@@ -280,11 +295,17 @@ export function AnswerSlotV4({
               data-has-caption="true"
               dir="auto"
             >
-              <StageFitText
-                className="answer-text-fit"
-                text={displayTitle}
-                minFontSize={12}
-              />
+              {portrait ? (
+                <span className="answer-text-fit native-answer-text">
+                  {displayTitle}
+                </span>
+              ) : (
+                <StageFitText
+                  className="answer-text-fit"
+                  text={displayTitle}
+                  minFontSize={12}
+                />
+              )}
             </figcaption>
           )}
         </figure>
@@ -324,6 +345,7 @@ export function FivePictureAnswersV4({
   results?: boolean
   recap?: boolean
 }) {
+  const { portrait } = useNativeStageLayout()
   const rawAnswers = (recap ? data.winners : data.answers) ?? []
   const page = Math.max(0, data.page ?? 0)
   const pageSize = recap ? (data.recapPageSize ?? 5) : 5
@@ -380,13 +402,17 @@ export function FivePictureAnswersV4({
         .filter(Boolean)
         .join(" ")}
       style={
-        !hasImages || (recap && answers.length === 5) ? undefined : dynamicStyle
+        portrait || !hasImages || (recap && answers.length === 5)
+          ? undefined
+          : dynamicStyle
       }
       data-answer-layout={hasImages ? "image" : "text"}
       data-count={answers.length}
       data-v4="answer-cards"
       data-studio-element={recap ? "results" : "answers"}
-      role={canSelect ? "group" : undefined}
+      role={canSelect || portrait ? "group" : undefined}
+      tabIndex={portrait ? 0 : undefined}
+      aria-label={portrait ? data.question : undefined}
     >
       {answers.map((answer, i) => {
         const isTop = top.includes(i)
@@ -744,6 +770,7 @@ export function QuestionImageV4({
 
 export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
   const tx = labelsFor(data)
+  const layout = useNativeStageLayout()
   const big12 = useOptionalShowTheme()?.definition.id === "the-big-12"
   const allTeams = data.teams ?? []
   const page = Math.max(0, data.page ?? 0)
@@ -763,6 +790,7 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
       data-reveal-from-rank={data.revealFromRank}
       data-big12-podium={big12 && data.revealFromRank === 3 ? "" : undefined}
     >
+      <Big12StarListArt data={data} />
       <header className="leader-head">
         <h2 data-studio-element="title">
           {data.title ||
@@ -799,7 +827,8 @@ export function LeaderboardV4({ data }: { data: TadazzV4Data }) {
                   as="div"
                   className="team-name tz-team-name"
                   text={team.name}
-                  minFontSize={24}
+                  minFontSize={layout.portrait ? 16 / layout.scale : 24}
+                  tabIndex={layout.portrait ? 0 : undefined}
                 />
               ) : (
                 <div className="team-name tz-team-name">{team.name}</div>
@@ -856,17 +885,37 @@ export function RoundRecapV4({ data }: { data: TadazzV4Data }) {
 }
 
 export function InterludeV4({ data }: { data: TadazzV4Data }) {
+  const theme = useOptionalShowTheme()
+  const slot = useThemeVisualSlot() ?? "interlude"
+  const layout = useNativeStageLayout()
+  const big12 =
+    theme?.definition.id === "the-big-12" &&
+    slot === "interlude" &&
+    supportsNativeStagePortrait(
+      theme,
+      slot,
+      data,
+      typeof document === "undefined" ? undefined : document.baseURI,
+    )
+  useNativeStageCapability("big12-interlude", big12)
   const titleLength = data.title?.length ?? 0
   let titleFontSize: number | undefined = undefined
 
-  if (titleLength > 80) {
-    titleFontSize = 100
-  } else if (titleLength > 50) {
-    titleFontSize = 128
+  if (!(big12 && layout.portrait)) {
+    if (titleLength > 80) {
+      titleFontSize = 100
+    } else if (titleLength > 50) {
+      titleFontSize = 128
+    }
   }
 
   return (
-    <div className="interlude-panel" data-testid="tadazz-screen-interlude">
+    <div
+      className="interlude-panel"
+      data-testid="tadazz-screen-interlude"
+      data-native-capability={big12 ? "big12-interlude" : undefined}
+      tabIndex={big12 && layout.portrait ? 0 : undefined}
+    >
       <div className="interlude-ray" />
       <div
         className="interlude-title"
@@ -1075,6 +1124,11 @@ export function StageBackdropV4({
               ]
                 .filter(Boolean)
                 .join(", "),
+        ...(theme?.definition.id === "the-big-12"
+          ? ({
+              "--big12-native-backdrop": `url("${url.replaceAll('"', "%22")}")`,
+            } as CSSProperties)
+          : {}),
         backgroundSize: data.backgroundFit ?? "cover",
         backgroundPosition: data.backgroundPosition ?? "center",
         ...(data.backgroundTreatment || data.backgroundFill
