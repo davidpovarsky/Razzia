@@ -619,22 +619,23 @@ test("deliberate aggregate-opacity bypass is caught by the independent nested-op
   assert.equal(f.ready(), false)
 })
 
-const celebrationQuestions = Object.freeze({
+const classicCoverQuestions = Object.freeze({
   "perfect-pair": "Which of these adorable children is our chosson?",
   "birthday-spotlight":
     "Which of these children grew up to become our birthday star?",
   "through-the-years": "In which year did our family's story begin?",
   "the-big-12":
     "Which of these adorable little girls is our Bas Mitzvah girl?",
+  "number-quest": "What is 7 × 8?",
 })
 
-function celebrationFixture(id, phase = "voting") {
+function classicCoverFixture(id, phase = "voting") {
   const f = fixture({ phase })
   const card = {
     ...f.card,
     key: "question-1",
     kind: "quiz",
-    question: celebrationQuestions[id],
+    question: classicCoverQuestions[id],
   }
   const expected = authoredPaintExpectation(id, card, {
     id,
@@ -650,10 +651,10 @@ function celebrationFixture(id, phase = "voting") {
   return { ...f, card, expected, initial, sample, ready }
 }
 
-for (const id of Object.keys(celebrationQuestions)) {
+for (const id of Object.keys(classicCoverQuestions)) {
   test(`${id} 1.1 retains the exact classic authored reading and voting contract`, () => {
     for (const phase of ["question", "voting"]) {
-      const f = celebrationFixture(id, phase)
+      const f = classicCoverFixture(id, phase)
       const current = f.sample()
       assert.equal(f.expected.engine, "tadazz-classic-stage")
       assert.equal(f.expected.originalFamily, null)
@@ -661,7 +662,7 @@ for (const id of Object.keys(celebrationQuestions)) {
       assert.equal(f.expected.themeVersion, "1.1.0")
       assert.equal(current.nativeFamily, null)
       assert.equal(current.nativeVersion, null)
-      assert.equal(current.heading[0].text, celebrationQuestions[id])
+      assert.equal(current.heading[0].text, classicCoverQuestions[id])
       assert.equal(f.ready(), true)
       assert.equal(current.choices.length, phase === "voting" ? 4 : 0)
       assert.equal(current.timerDigitsOwnedByFrame, phase === "voting")
@@ -669,10 +670,10 @@ for (const id of Object.keys(celebrationQuestions)) {
   })
 }
 
-test("celebration cover revision admission preserves legacy and rejects unreviewed versions", () => {
+test("classic cover revision admission preserves legacy and rejects unreviewed versions", () => {
   const f = fixture()
 
-  for (const id of Object.keys(celebrationQuestions)) {
+  for (const id of Object.keys(classicCoverQuestions)) {
     const legacy = authoredPaintExpectation(id, f.card, {
       id,
       version: "1.0.0",
@@ -691,7 +692,6 @@ test("celebration cover revision admission preserves legacy and rejects unreview
   for (const [id, themeId] of [
     ["great-guessoff", "tadazz-classic"],
     ["story", "story-builder"],
-    ["number-quest", "number-quest"],
     ["time-travellers", "time-travellers"],
     ["around-the-world", "around-the-world"],
   ]) {
@@ -706,7 +706,7 @@ test("celebration cover revision admission preserves legacy and rejects unreview
   }
 })
 
-test("all four celebration covers keep composed paint, identity, answer and timer guards", () => {
+test("all five classic cover revisions keep composed paint, identity, answer and timer guards", () => {
   const faults = [
     (f) => {
       f.heading.textContent = "A different authored question"
@@ -743,9 +743,9 @@ test("all four celebration covers keep composed paint, identity, answer and time
     },
   ]
 
-  for (const id of Object.keys(celebrationQuestions)) {
+  for (const id of Object.keys(classicCoverQuestions)) {
     for (const fault of faults) {
-      const f = celebrationFixture(id)
+      const f = classicCoverFixture(id)
       assert.equal(f.ready(), true)
       fault(f)
       assert.equal(f.ready(), false)
@@ -766,7 +766,7 @@ test("a deliberate cover-version equality bypass is rejected by the unknown-vers
   )
   const f = fixture()
 
-  for (const id of Object.keys(celebrationQuestions)) {
+  for (const id of Object.keys(classicCoverQuestions)) {
     const unknown = { id, version: "9.0.0" }
     assert.throws(() =>
       assert.throws(
