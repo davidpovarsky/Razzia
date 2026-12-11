@@ -55,7 +55,7 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
     server.closeAllConnections()
     await new Promise((resolve) => server.close(resolve))
   })
-  const base = "http://127.0.0.1:" + server.address().port
+  const base = `http://127.0.0.1:${server.address().port}`
   const callId = randomUUID()
   const frame = (event, extra = {}) => ({
     event,
@@ -66,10 +66,10 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
     ...extra,
   })
   const send = async (body, auth = token) => {
-    const response = await fetch(base + "/v1/aa-sip/call", {
+    const response = await fetch(`${base}/v1/aa-sip/call`, {
       method: "POST",
       headers: {
-        authorization: "Bearer " + auth,
+        authorization: `Bearer ${auth}`,
         "content-type": "application/json",
       },
       body: JSON.stringify(body),
@@ -79,11 +79,11 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
   }
   const status = async () =>
     (
-      await fetch(base + "/activity/status", {
+      await fetch(`${base}/activity/status`, {
         headers: { "x-tada-pilot-secret": pilotSecret },
       })
     ).json()
-  assert.equal((await fetch(base + "/activity/status")).status, 404)
+  assert.equal((await fetch(`${base}/activity/status`)).status, 404)
   assert.equal((await send(frame("start"), "invalid")).status, 401)
   assert.equal(events.length, 0)
   const start = frame("start")
@@ -103,13 +103,13 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
   }
   const music = events.find((event) => event.asset === "join_music")
   assert.equal(music.gameId, "fixture-room")
-  assert.equal(music.callId, "aa-sip:" + callId)
+  assert.equal(music.callId, `aa-sip:${callId}`)
   assert.equal(music.verification, "requested")
   assert.equal(music.provider, "sip")
   assert.equal(music.lineId, "sip-uk")
   assert.equal(requests.length, 1)
   assert.equal(requests[0].inviteCode, "012345")
-  assert.equal(requests[0].callId, "aa-sip:" + callId)
+  assert.equal(requests[0].callId, `aa-sip:${callId}`)
   assert.deepEqual((await send(frame("hangup"))).body, { action: "hangup" })
   const empty = await status()
   assert.equal(empty.activeAdapterCalls, 0)
@@ -189,11 +189,11 @@ test("telemetry errors cannot change SIP greeting or admission", async (t) => {
     await new Promise((resolve) => server.close(resolve))
   })
   const result = await fetch(
-    "http://127.0.0.1:" + server.address().port + "/v1/aa-sip/call",
+    `http://127.0.0.1:${server.address().port}/v1/aa-sip/call`,
     {
       method: "POST",
       headers: {
-        authorization: "Bearer " + token,
+        authorization: `Bearer ${token}`,
         "content-type": "application/json",
       },
       body: JSON.stringify({

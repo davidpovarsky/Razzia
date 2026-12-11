@@ -40,7 +40,7 @@ report.browser = browser.version()
 const screenshotDir = path.join(here, "screenshots", label)
 await mkdir(screenshotDir, { recursive: true })
 const persist = () =>
-  writeFile(path.join(here, label + ".json"), JSON.stringify(report, null, 2))
+  writeFile(path.join(here, `${label}.json`), JSON.stringify(report, null, 2))
 const overlaps = (a, b) =>
   Math.min(a.right, b.right) - Math.max(a.x, b.x) > 2 &&
   Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 2
@@ -54,7 +54,7 @@ const same = (a, b, tolerance = 0.2) =>
     (key) => Math.abs(a[key] - b[key]) <= tolerance,
   )
 const capture = async (page, name) => {
-  const file = path.join(screenshotDir, name + ".jpg")
+  const file = path.join(screenshotDir, `${name}.jpg`)
   await page.screenshot({ path: file, type: "jpeg", quality: 84 })
   const bytes = await readFile(file)
   const value = {
@@ -117,7 +117,7 @@ try {
     })
 
     try {
-      await page.goto(server.origin + "/?game=family-mixup", {
+      await page.goto(`${server.origin}/?game=family-mixup`, {
         waitUntil: "domcontentloaded",
         timeout: 120_000,
       })

@@ -577,7 +577,7 @@ try {
     .catch(() => null)
   await writeFile(
     path.join(here, "browser-results.json"),
-    JSON.stringify(
+    `${JSON.stringify(
       {
         at: new Date().toISOString(),
         status: failure ? "failed" : "passed",
@@ -593,7 +593,7 @@ try {
       },
       null,
       2,
-    ) + "\n",
+    )}\n`,
   )
   await browser.close()
   await new Promise((resolve) => server.close(resolve))

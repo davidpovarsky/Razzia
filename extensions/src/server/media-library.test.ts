@@ -1434,7 +1434,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
         },
       ],
     }
-    const baseFile = getPath("quizz/" + showId + ".json")
+    const baseFile = getPath(`quizz/${showId}.json`)
     const app = createExtensionRoutes({
       getPath,
       getQuizzById: () => JSON.parse(fs.readFileSync(baseFile, "utf8")),
@@ -1493,7 +1493,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
 
     for (const expectedRevision of [1, 2, 3]) {
       const current = readSidecar(getPath, showId)
-      const saved = await app.request("/quizzes/" + showId, {
+      const saved = await app.request(`/quizzes/${showId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ expectedRevision, quizz, extras: current }),
@@ -1548,25 +1548,22 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
       ],
     })
     const raw = JSON.parse(
-      fs.readFileSync(
-        getPath("extensions/quizzes/" + showId + ".json"),
-        "utf8",
-      ),
+      fs.readFileSync(getPath(`extensions/quizzes/${showId}.json`), "utf8"),
     )
     expect(raw.mediaCatalog[0]).not.toHaveProperty("format")
     expect(raw.mediaCatalog[0]).not.toHaveProperty("size")
     expect(quizExtrasV2Schema.safeParse(raw).success).toBe(true)
-    const fetched = await app.request("/quizzes/" + showId)
+    const fetched = await app.request(`/quizzes/${showId}`)
     expect((await fetched.json()).extras).toEqual(after)
 
-    const saved = await app.request("/quizzes/" + showId, {
+    const saved = await app.request(`/quizzes/${showId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ expectedRevision: 4, quizz, extras: after }),
     })
     expect(saved.status).toBe(200)
     expect(readSidecar(getPath, showId)?.revision).toBe(5)
-    const stale = await app.request("/quizzes/" + showId, {
+    const stale = await app.request(`/quizzes/${showId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ expectedRevision: 4, quizz, extras: after }),
@@ -1584,7 +1581,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     })
     expect(upload.status).toBe(201)
     const uploaded = (await upload.json()) as Record<string, unknown>
-    const sidecar = getPath("extensions/quizzes/" + showId + ".json")
+    const sidecar = getPath(`extensions/quizzes/${showId}.json`)
     const historic = { ...before, mediaCatalog: [uploaded] }
     const rawBytes = JSON.stringify(historic, null, 2)
     fs.writeFileSync(sidecar, rawBytes)
@@ -1624,7 +1621,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     }
 
     fs.writeFileSync(sidecar, rawBytes)
-    const saved = await app.request("/quizzes/" + showId, {
+    const saved = await app.request(`/quizzes/${showId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ expectedRevision: 4, quizz, extras: recovered }),

@@ -257,7 +257,6 @@ describe("session response ownership", () => {
   })
 })
 
-
 describe("returning account session", () => {
   it("persists a renewed manager after the original access token expires", async () => {
     const old = expiredToken()
@@ -296,17 +295,21 @@ describe("returning account session", () => {
     storage.set("token", expiredToken())
     const first = deferred<Response>()
     const guest = playerSession("after-sign-out")
-    fetchMock.mockReturnValueOnce(first.promise).mockResolvedValueOnce(Response.json(guest))
+    fetchMock
+      .mockReturnValueOnce(first.promise)
+      .mockResolvedValueOnce(Response.json(guest))
     const session = await loadSession()
     const pending = session.ensureSession()
     session.markExplicitLogout()
-    first.resolve(Response.json({
-      token: validToken(),
-      clientId: "client",
-      role: SESSION_ROLES.MANAGER,
-      expiresAt: now() + 3600,
-    }))
-    await expect(pending).resolves.toMatchObject({role: SESSION_ROLES.PLAYER})
+    first.resolve(
+      Response.json({
+        token: validToken(),
+        clientId: "client",
+        role: SESSION_ROLES.MANAGER,
+        expiresAt: now() + 3600,
+      }),
+    )
+    await expect(pending).resolves.toMatchObject({ role: SESSION_ROLES.PLAYER })
     expect(fetchMock.mock.calls[1][1]?.credentials).toBe("omit")
     expect(session.getToken()).toBe(guest.token)
   })

@@ -29,7 +29,7 @@ export function browserExceptionKind(value: unknown): string {
       return "unknown"
     }
 
-    const name = (value as { name?: unknown }).name
+    const { name } = value as { name?: unknown }
 
     return typeof name === "string"
       ? (exceptionKinds.get(name) ?? "unknown")

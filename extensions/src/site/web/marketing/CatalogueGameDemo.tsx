@@ -574,7 +574,7 @@ function CataloguePlayer({
       return
     }
 
-    const card = step.card
+    const { card } = step
     leadIn.cancel()
     authoredPositionRef.current = position
     authoredEpochRef.current += 1

@@ -150,22 +150,26 @@ export function LiveEditorStagePreview({
     [source, timeline, authoredKey],
   )
   const selectedAppearance = useMemo(() => {
-    if (!rawSnapshot)
+    if (!rawSnapshot) {
       return { appearance: baseAppearance, required: false, mixed: false }
-    const show = rawSnapshot.show
+    }
+    const { show } = rawSnapshot
     const mixed = hasThemeSequence(show.cards)
-    if (!mixed)
+
+    if (!mixed) {
       return {
         appearance: baseAppearance,
         required: Boolean(show.defaults?.showComposition),
         mixed,
       }
+    }
     const index = show.cards.findIndex((card) => card.key === authoredKey)
     const pin = resolveSequenceAppearance(
       show.defaults,
       show.cards,
       index,
     ).composition
+
     return {
       appearance: pin ? appearances?.[compositionSelectionKey(pin)] : undefined,
       required: Boolean(pin),
@@ -176,6 +180,7 @@ export function LiveEditorStagePreview({
   const reducedMotion = useReducedMotion()
   const snapshot = useMemo(() => {
     const snapshot = rawSnapshot
+
     if (!snapshot || !appearance || selectedAppearance.mixed) {
       return snapshot
     }
@@ -194,6 +199,7 @@ export function LiveEditorStagePreview({
             snapshot.scopeIds?.[card.key] ?? card.key,
             card.themeOverrides,
           )
+
           return scope ? { ...card, themeOverrides: scope } : card
         }),
       }),

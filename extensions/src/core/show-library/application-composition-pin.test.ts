@@ -80,7 +80,7 @@ describe("private immutable composition pins", () => {
       defaults: { showTheme: { id: "tadazz-classic", version: "1.0.0" } },
     })
     expect(converted.ok).toBe(true)
-    const extras = converted.bundleDraft!.extras
+    const { extras } = converted.bundleDraft!
     extras.timeline[1].themeAssignment = {
       card: { id: "tadazz-classic", version: "1.0.0", composition: pin },
     }
@@ -99,6 +99,7 @@ describe("private immutable composition pins", () => {
       room.onQuestionStart(i)
       const manager = room.getStateSnapshot("manager", []).extras
       const player = room.getStateSnapshot("player", []).extras
+
       if (i === 1) {
         expect(JSON.stringify(manager)).toContain("PRIVATE_MANAGER_SENTINEL")
         expect(JSON.stringify(player)).not.toContain("PRIVATE_MANAGER_SENTINEL")

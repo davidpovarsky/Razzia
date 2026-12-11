@@ -29,6 +29,7 @@ function fixture() {
     join(siteDist, "index.html"),
     "<!doctype html><title>Test</title>",
   )
+
   return {
     root,
     options: {
@@ -43,6 +44,7 @@ function fixture() {
 }
 test("preview rejects production origin, mixed private/public storage, noncanonical paths and bad ports", () => {
   const f = fixture()
+
   try {
     assert.equal(validateReviewOptions(f.options).port, 4390)
     for (const origin of [
@@ -53,8 +55,9 @@ test("preview rejects production origin, mixed private/public storage, noncanoni
       "http://studio.example.invalid",
       "https://u:p@studio.example.invalid",
       "https://studio.example.invalid/path",
-    ])
+    ]) {
       assert.throws(() => validateReviewOptions({ ...f.options, origin }))
+    }
     assert.throws(() =>
       validateReviewOptions({
         ...f.options,
@@ -64,7 +67,7 @@ test("preview rejects production origin, mixed private/public storage, noncanoni
     assert.throws(() =>
       validateReviewOptions({
         ...f.options,
-        stateDir: f.root + "/a/../studio-review-x",
+        stateDir: `${f.root}/a/../studio-review-x`,
       }),
     )
     assert.throws(() => validateReviewOptions({ ...f.options, port: 80 }))
@@ -80,6 +83,7 @@ test("preview rejects production origin, mixed private/public storage, noncanoni
 })
 test("state secrets are random, private, persistent and bound to the chosen origin", () => {
   const f = fixture()
+
   try {
     const a = initializeReviewState(f.options),
       b = initializeReviewState(f.options)
@@ -104,6 +108,7 @@ test("state secrets are random, private, persistent and bound to the chosen orig
 })
 test("initialization refuses unknown existing data and credential-less retained config", () => {
   const f = fixture()
+
   try {
     mkdirSync(f.options.stateDir)
     writeFileSync(join(f.options.stateDir, "retained.sqlite"), "not ours")
@@ -123,6 +128,7 @@ test("initialization refuses unknown existing data and credential-less retained 
 test("review configuration clears inherited integrations and uses only new isolated secrets", () => {
   const f = fixture(),
     before = { ...process.env }
+
   try {
     const secrets = initializeReviewState(f.options)
     process.env.CREEM_API_KEY = "must-not-survive"
@@ -135,8 +141,9 @@ test("review configuration clears inherited integrations and uses only new isola
     assert.equal(process.env.JWT_SECRET, secrets.jwt)
     assert.equal(process.env.TADAZZ_BILLING_ENABLED, "false")
   } finally {
-    for (const key of Object.keys(process.env))
+    for (const key of Object.keys(process.env)) {
       if (!(key in before)) delete process.env[key]
+    }
     Object.assign(process.env, before)
     f.cleanup()
   }
@@ -152,8 +159,9 @@ test("mail/account-enrollment/provider routes are closed while normal login/save
     "/api/billing/checkout",
     "/api/telephony/start",
     "/%",
-  ])
+  ]) {
     assert.equal(blockedReviewRequest(path), true, path)
+  }
   for (const path of [
     "/api/accounts/login",
     "/api/accounts/me",
@@ -161,8 +169,9 @@ test("mail/account-enrollment/provider routes are closed while normal login/save
     "/api/extensions/quizzes",
     "/api/media",
     "/api/billing/config",
-  ])
+  ]) {
     assert.equal(blockedReviewRequest(path), false, path)
+  }
 })
 test("review headers identify the environment without exposing credentials", async () => {
   const r = reviewResponse(Response.json({ ok: true }))
@@ -182,7 +191,7 @@ test("six original-theme sample payloads validate and contain all eleven authore
     const sample = await createReviewSample(
       theme,
       theme,
-      "/tadazz-show/originals/" + theme + "/stage.png",
+      `/tadazz-show/originals/${theme}/stage.png`,
     )
     const kinds = sample.extras.timeline.map((item) =>
       item.kind === "question"
@@ -215,6 +224,7 @@ test("six original-theme sample payloads validate and contain all eleven authore
 })
 test("launcher arguments are explicit and duplicate flags fail closed", () => {
   const f = fixture()
+
   try {
     const args = [
       "--state-dir",

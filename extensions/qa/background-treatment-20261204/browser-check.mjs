@@ -24,7 +24,7 @@ const productCss = [...productHtml.matchAll(/href="([^"]+\.css)"/g)].map(
 )
 assert.ok(productCss.length > 0, "Real built product CSS is required")
 const productLinks = productCss
-  .map((url) => '<link rel="stylesheet" href="/product' + url + '">')
+  .map((url) => `<link rel="stylesheet" href="/product${url}">`)
   .join("")
 
 const pin = JSON.parse(
@@ -125,7 +125,7 @@ const crossServer = createServer((req, res) => {
   res.end(fixturePng("bright"))
 })
 await new Promise((resolve) => crossServer.listen(0, "127.0.0.1", resolve))
-const cross = "http://127.0.0.1:" + crossServer.address().port + "/no-cors.png"
+const cross = `http://127.0.0.1:${crossServer.address().port}/no-cors.png`
 const mime = {
   ".mjs": "text/javascript",
   ".css": "text/css",
@@ -140,9 +140,9 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
-      '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css">' +
-        productLinks +
-        '</head><body style="margin:0;background:#111;color:white"><div id="surface" style="width:100vw;height:100vh;position:relative"></div><div id="panel" style="display:none;box-sizing:border-box;width:min(100%,440px);padding:24px"></div><div id="layers" style="display:none;position:relative;width:100vw;height:100vh"></div><script type="module" src="/fixture.mjs"></script></body></html>',
+      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css">${
+        productLinks
+      }</head><body style="margin:0;background:#111;color:white"><div id="surface" style="width:100vw;height:100vh;position:relative"></div><div id="panel" style="display:none;box-sizing:border-box;width:min(100%,440px);padding:24px"></div><div id="layers" style="display:none;position:relative;width:100vw;height:100vh"></div><script type="module" src="/fixture.mjs"></script></body></html>`,
     )
 
     return
@@ -197,7 +197,7 @@ const server = createServer(async (req, res) => {
   const requestedPath = url.pathname.startsWith("/product/")
     ? url.pathname.slice("/product".length)
     : url.pathname
-  const file = path.resolve(base, "." + decodeURIComponent(requestedPath))
+  const file = path.resolve(base, `.${decodeURIComponent(requestedPath)}`)
 
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403)
@@ -219,7 +219,7 @@ const server = createServer(async (req, res) => {
   }
 })
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const base = "http://127.0.0.1:" + server.address().port
+const base = `http://127.0.0.1:${server.address().port}`
 const checks = [],
   screenshots = [],
   errors = []
@@ -241,7 +241,7 @@ try {
   await page.goto(base)
   await page.waitForFunction(() => Boolean(window.backgroundQA))
   const capture = async (name) => {
-    const file = name + ".png"
+    const file = `${name}.png`
     await page.screenshot({ path: path.join(evidence, file) })
     const bytes = await readFile(path.join(evidence, file))
     screenshots.push({ file, bytes: bytes.length, sha256: sha(bytes) })
@@ -255,13 +255,13 @@ try {
       await page.evaluate((args) => window.backgroundQA.load(args), {
         theme,
         count,
-        image: "/media/" + kind + ".png",
+        image: `/media/${kind}.png`,
         treatment: { brightness: 0.7, blurPx: 6, autoContrast: true },
       })
       await page.evaluate(() => window.backgroundQA.seek("voting"))
       for (let i = 1; i <= count; i++) {
         await page
-          .getByText("Choice " + i, { exact: true })
+          .getByText(`Choice ${i}`, { exact: true })
           .first()
           .waitFor({ state: "visible" })
       }
@@ -296,20 +296,18 @@ try {
         await page.locator("#surface [data-backdrop-fade]").count(),
         0,
       )
-      await capture(theme + "-" + count + "-answers-" + kind)
+      await capture(`${theme}-${count}-answers-${kind}`)
       record(
-        theme +
-          ": " +
-          count +
-          " real answer cards on " +
-          kind +
-          " image; sampled contrast; only background filtered; paused preview has no fade",
+        `${theme}: ${count} real answer cards on ${
+          kind
+        } image; sampled contrast; only background filtered; paused preview has no fade`,
       )
       await page.evaluate(() => window.backgroundQA.seek("results"))
       await image.waitFor({ state: "attached" })
       record(
-        theme +
-          ": same authored background treatment retained in actual results",
+        `${
+          theme
+        }: same authored background treatment retained in actual results`,
       )
     }
   }
@@ -582,7 +580,7 @@ const report = {
 }
 await writeFile(
   path.join(evidence, "browser-results.json"),
-  JSON.stringify(report, null, 2) + "\n",
+  `${JSON.stringify(report, null, 2)}\n`,
 )
 console.log(JSON.stringify(report, null, 2))
 

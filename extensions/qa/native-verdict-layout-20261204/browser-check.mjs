@@ -143,8 +143,8 @@ try {
     viewport: { width: 1280, height: 720 },
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.badgeQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.badgeQA))
   const sample = () => page.evaluate(() => window.badgeQA.sample())
   const call = (method, ...args) =>
     page.evaluate(async ({ method, args }) => window.badgeQA[method](...args), {
@@ -169,7 +169,7 @@ try {
       bar: c.bar,
       number: c.number,
     })) {
-      assert(!overlaps(c.badge, b), "verdict badge overlaps " + name)
+      assert(!overlaps(c.badge, b), `verdict badge overlaps ${name}`)
     }
     assert(c.label.width > 0 && c.label.height > 0)
     assert(
@@ -229,26 +229,20 @@ try {
         s = await call("patch", { elapsedMs })
         assertLayout(s)
         observations.push({
-          test:
-            dir + " " + (reduced ? "reduced" : "normal") + " at " + elapsedMs,
+          test: `${dir} ${reduced ? "reduced" : "normal"} at ${elapsedMs}`,
           state: s,
         })
       }
       await page.screenshot({
         path: path.join(
           out,
-          "five-answer-" +
-            dir +
-            "-" +
-            (reduced ? "reduced" : "normal") +
-            "-end.png",
+          `five-answer-${dir}-${reduced ? "reduced" : "normal"}-end.png`,
         ),
       })
       checks.push(
-        dir +
-          " " +
-          (reduced ? "reduced" : "normal") +
-          " embargo at 2999 and readable non-overlapping badge at 3200/4200/5000",
+        `${dir} ${
+          reduced ? "reduced" : "normal"
+        } embargo at 2999 and readable non-overlapping badge at 3200/4200/5000`,
       )
     }
     await call("load", { elapsedMs: 3000, paused: true })

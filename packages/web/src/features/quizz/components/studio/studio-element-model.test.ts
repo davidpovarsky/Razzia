@@ -141,7 +141,10 @@ describe("authored Studio element transactions", () => {
   })
   it("limits alternate-theme game styling without changing the primary theme", () => {
     const snapshot = fixture()
-    if (snapshot.extras.schemaVersion !== 2) throw Error("fixture")
+
+    if (snapshot.extras.schemaVersion !== 2) {
+      throw Error("fixture")
+    }
     const base = structuredClone(snapshot.extras.defaults.showTheme)
     const family = { id: "family-mixup", version: "1.1.0" }
     snapshot.extras.timeline[1].themeAssignment = { round: family }

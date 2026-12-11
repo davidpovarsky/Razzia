@@ -829,6 +829,7 @@ function reviewEntryLocale(
   value: string | null | undefined,
 ): ReviewEntryLocale | undefined {
   const language = value?.trim().toLowerCase().split("-")[0]
+
   return language === "en" || language === "he" ? language : undefined
 }
 
@@ -844,6 +845,7 @@ export function renderReviewGuestEntry(
     .map((entry) => reviewEntryLocale(entry.split(";")[0]))
     .find((entry) => entry !== undefined)
   const initial = requested ?? preferred ?? "en"
+
   return `<!doctype html>
 <html lang="${initial}" dir="${initial === "he" ? "rtl" : "ltr"}">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -915,6 +917,7 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
   mkdirSync(configRoot, { recursive: true, mode: 0o700 })
   const realFetch = globalThis.fetch
   globalThis.fetch = createReviewFetch(realFetch, options)
+
   try {
     const { assets, inventory } = await installBuiltinAssets(options)
     const [

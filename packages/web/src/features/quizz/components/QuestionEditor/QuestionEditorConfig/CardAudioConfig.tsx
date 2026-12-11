@@ -357,11 +357,14 @@ function CardAudioPanel({
     }
 
     const previous = effectiveFor(picking)
+
     if (picking.kind === "effect" && picking.key === "timer-tick") {
       change(picking, undefined, { mode: "recording", url: item.url })
       setPicking(null)
+
       return
     }
+
     change(picking, {
       mode: "custom",
       url: item.url,
@@ -462,8 +465,10 @@ function CardAudioPanel({
             onClick={() => {
               if (!isTimer) {
                 preview(key, value)
+
                 return
               }
+
               setFailed(null)
               const [first, ...remaining] = timerSoundTracks(
                 resolveTimerStage,
@@ -581,15 +586,17 @@ function CardAudioPanel({
               value={value.volume}
               onChange={(event) => {
                 const volume = Number(event.target.value)
-                if (isTimer)
+
+                if (isTimer) {
                   change(target, undefined, { mode: "volume", volume })
-                else
+                } else {
                   change(target, {
                     mode: "custom",
                     url: value.url,
                     volume,
                     loop: value.loop,
                   })
+                }
               }}
             />
             <span className="text-muted-foreground tabular-nums">
@@ -690,8 +697,11 @@ function CardAudioPanel({
           sceneAudio={{ mode: "custom", ...previewTrack.value }}
           onEnded={() =>
             setPreviewTrack((current) => {
-              if (!current || current !== previewTrack) return current
+              if (!current || current !== previewTrack) {
+                return current
+              }
               const [next, ...remaining] = current.remaining ?? []
+
               return next ? { key: current.key, value: next, remaining } : null
             })
           }

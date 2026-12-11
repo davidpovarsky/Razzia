@@ -176,6 +176,7 @@ async function observedSnapshot(
 
 async function activate(control: Locator, touch: boolean) {
   await expect(control).toBeVisible()
+
   if (touch) {
     await control.tap()
   } else {
@@ -187,15 +188,18 @@ async function openTimeline(page: Page, touch: boolean) {
   const panel = page.getByTestId("editor-panel-timeline")
   const toggle = page.getByTestId("editor-panel-toggle-timeline")
   await expect(panel.or(toggle).filter({ visible: true }).first()).toBeVisible()
+
   if (!(await panel.isVisible())) {
     await activate(toggle, touch)
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
   }
+
   await expect(panel).toBeVisible()
 }
 
 async function closeTimelineDrawer(page: Page, touch: boolean) {
   const panel = page.getByTestId("editor-panel-timeline")
+
   if ((await panel.getAttribute("aria-modal")) === "true") {
     await activate(page.getByTestId("editor-panel-close-timeline"), touch)
     await expect(panel).toBeHidden()
@@ -209,7 +213,11 @@ async function selectQuestion(page: Page, touch: boolean) {
   await expect(card).toHaveAttribute("data-editor-selected", "true")
 }
 
-async function changeHistory(page: Page, action: "undo" | "redo", touch: boolean) {
+async function changeHistory(
+  page: Page,
+  action: "undo" | "redo",
+  touch: boolean,
+) {
   await closeTimelineDrawer(page, touch)
   await activate(page.getByTestId("studio-navigation-menu"), touch)
   await activate(page.getByTestId(`studio-${action}`), touch)
@@ -219,9 +227,10 @@ async function save(page: Page, quizId: string, touch: boolean) {
   await closeTimelineDrawer(page, touch)
   const status = page.getByTestId("editor-save-status")
   await expect(status).toHaveText(/^(?:Saved|נשמר)$/u)
-  const response = page.waitForResponse((candidate) =>
-    candidate.request().method() === "PUT" &&
-    new URL(candidate.url()).pathname === `/api/extensions/quizzes/${quizId}`,
+  const response = page.waitForResponse(
+    (candidate) =>
+      candidate.request().method() === "PUT" &&
+      new URL(candidate.url()).pathname === `/api/extensions/quizzes/${quizId}`,
   )
   await activate(page.getByTestId("editor-save-btn"), touch)
   expect((await response).ok()).toBe(true)
@@ -431,6 +440,7 @@ for (const scenario of [
         scenario.locale === "he" ? "ערבוב שאלות" : "Shuffle questions"
       const button = page.getByTestId("studio-question-shuffle-button")
       await expect(button).toHaveAccessibleName(expectedName)
+
       if (touch) {
         expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(44)
         await activate(button, touch)
@@ -438,6 +448,7 @@ for (const scenario of [
         await button.focus()
         await button.press("Enter")
       }
+
       await expect
         .poll(async () => (await observedSnapshot(page)).questionIds)
         .not.toEqual(initial.questionIds)

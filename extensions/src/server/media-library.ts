@@ -162,7 +162,7 @@ function restoreDurableMediaBinary({
   journal: string
   entry: MediaDeleteJournalEntry
 }) {
-  const temporary = quarantine + "." + uuidv7() + ".restore"
+  const temporary = `${quarantine}.${uuidv7()}.restore`
   fs.copyFileSync(quarantine, temporary, fs.constants.COPYFILE_EXCL)
 
   try {
@@ -788,7 +788,7 @@ export function executeMediaDeleteTransaction(
             )
             const restored = binaryFingerprint(
               getPath,
-              "media/" + cleanMediaName,
+              `media/${cleanMediaName}`,
             )
 
             if (!sameBinary(restored, journalEntry.binary, false)) {
@@ -1527,7 +1527,7 @@ export function recoverMediaDeleteJournals(
               )
               const restored = binaryFingerprint(
                 getPath,
-                "media/" + cleanMediaName,
+                `media/${cleanMediaName}`,
               )
 
               if (!sameBinary(restored, entry.binary, false)) {

@@ -624,8 +624,7 @@ const celebrationQuestions = Object.freeze({
   "birthday-spotlight":
     "Which of these children grew up to become our birthday star?",
   "through-the-years": "In which year did our family's story begin?",
-  "the-big-12":
-    "Which of these adorable little girls is our Bas Mitzvah girl?",
+  "the-big-12": "Which of these adorable little girls is our Bas Mitzvah girl?",
 })
 
 function celebrationFixture(id, phase = "voting") {

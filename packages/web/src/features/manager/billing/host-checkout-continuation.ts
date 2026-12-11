@@ -1,7 +1,7 @@
 /** Same-tab convenience only. Never a payment or entitlement authority. */
 export const hostCheckoutLifetime = 24 * 60 * 60 * 1000
 
-export type HostCheckoutContinuation = {
+export interface HostCheckoutContinuation {
   quizId: string
   transactionId: string
   createdAt: number
@@ -15,7 +15,7 @@ export const validCheckoutTransaction = (id: string) =>
     id,
   )
 
-const key = (accountId: string) => "tadazz-host-checkout:" + accountId
+const key = (accountId: string) => `tadazz-host-checkout:${accountId}`
 
 export function readHostCheckout(
   store: SessionStore | undefined,
@@ -71,7 +71,7 @@ export function rememberHostCheckout(
       JSON.stringify({ quizId, transactionId, createdAt: now }),
     )
   } catch {
-    /* optional browser storage */
+    /* Optional browser storage */
   }
 }
 
@@ -84,14 +84,14 @@ export function clearHostCheckout(
     try {
       store?.removeItem(key(accountId))
     } catch {
-      /* optional browser storage */
+      /* Optional browser storage */
     }
   }
 }
 
 export function hostCheckoutHref(quizId: string) {
   return safeId.test(quizId)
-    ? "/studio/prepare?quiz=" + encodeURIComponent(quizId)
+    ? `/studio/prepare?quiz=${encodeURIComponent(quizId)}`
     : null
 }
 

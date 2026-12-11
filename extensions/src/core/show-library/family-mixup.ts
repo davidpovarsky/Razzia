@@ -484,14 +484,14 @@ export const familyQuestionMedia: Readonly<
 > = {
   "family-q03": {
     view: "mystery",
-    url: MEDIA_BASE + "toothbrush-macro.png",
+    url: `${MEDIA_BASE}toothbrush-macro.png`,
     alt: "An extreme close-up of clusters of coloured fibres.",
-    revealUrl: MEDIA_BASE + "toothbrush-full.png",
+    revealUrl: `${MEDIA_BASE}toothbrush-full.png`,
   },
   "family-q06": {
     view: "illustrated",
     answerImageTreatment: "silhouette",
-    url: MEDIA_BASE + "duck.png",
+    url: `${MEDIA_BASE}duck.png`,
     alt: "A duck wearing a hat and oversized boots, ready to match to its silhouette.",
   },
   "family-q09": {
@@ -504,57 +504,57 @@ export const familyQuestionMedia: Readonly<
   },
   "family-q14": {
     view: "illustrated",
-    url: MEDIA_BASE + "polar-bear.png",
+    url: `${MEDIA_BASE}polar-bear.png`,
     alt: "An adult polar bear with a thick white coat.",
   },
   "family-q19": {
     view: "visual",
-    url: MEDIA_BASE + "hidden-ducks.png",
+    url: `${MEDIA_BASE}hidden-ducks.png`,
     alt: "A living room with small rubber ducks scattered among the furnishings.",
   },
   "family-q21": {
     view: "visual",
-    url: MEDIA_BASE + "suitcases.png",
+    url: `${MEDIA_BASE}suitcases.png`,
     alt: "Four suitcases labelled A, B, C and D. One has a different detail.",
   },
   "family-q23": {
     view: "visual",
-    url: MEDIA_BASE + "rotation.png",
+    url: `${MEDIA_BASE}rotation.png`,
     alt: "An asymmetric original shape and four candidate shapes labelled A to D.",
   },
   "family-q28": {
     view: "visual",
-    url: MEDIA_BASE + "cake-boxes.png",
+    url: `${MEDIA_BASE}cake-boxes.png`,
     alt: "Four closed cake boxes in a straight row, labelled A, B, C and D from left to right.",
   },
   "family-q34": {
     view: "visual",
-    url: MEDIA_BASE + "treasure-routes.png",
+    url: `${MEDIA_BASE}treasure-routes.png`,
     alt: "Four routes labelled A to D lead towards different destinations. Follow them to find the treasure.",
   },
   "family-q36": {
     view: "visual",
-    url: MEDIA_BASE + "shape-pattern.png",
+    url: `${MEDIA_BASE}shape-pattern.png`,
     alt: "Circle, triangle, circle, square, circle, triangle, circle, then a missing shape.",
   },
   "family-q39": {
     view: "visual",
-    url: MEDIA_BASE + "missing-piece.png",
+    url: `${MEDIA_BASE}missing-piece.png`,
     alt: "A puzzle with a missing piece. Match the empty outline to an answer piece.",
   },
   "family-q44": {
     view: "visual",
-    url: MEDIA_BASE + "rebus-man-overboard.png",
+    url: `${MEDIA_BASE}rebus-man-overboard.png`,
     alt: "The word MAN sits above the word BOARD.",
   },
   "family-q46": {
     view: "visual",
-    url: MEDIA_BASE + "square-grid.png",
+    url: `${MEDIA_BASE}square-grid.png`,
     alt: "A large square divided into a three-by-three grid of equal small squares.",
   },
   "family-q48": {
     view: "vault",
-    url: MEDIA_BASE + "vault-closed.png",
+    url: `${MEDIA_BASE}vault-closed.png`,
     alt: "A closed mechanical vault with an empty four-digit code display.",
   },
 }

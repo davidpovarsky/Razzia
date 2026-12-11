@@ -37,6 +37,6 @@ for (const [kind, style, name] of [
 }
 fs.writeFileSync(
   path.join(output, "FIXTURES.json"),
-  JSON.stringify(manifest, null, 2) + "\n",
+  `${JSON.stringify(manifest, null, 2)}\n`,
 )
 console.log(JSON.stringify(manifest))

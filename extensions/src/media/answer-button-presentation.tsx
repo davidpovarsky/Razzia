@@ -116,8 +116,8 @@ export function AnswerVisualContent({
   )
 }
 
-/** The shared response timeline supplies percentage samples. Fill the card,
- * not a separate track, and never lag a pause/seek with a CSS transition. */
+// The shared response timeline supplies percentage samples. Fill the card,
+// not a separate track, and never lag a pause/seek with a CSS transition.
 export function AnswerPercentageBar({
   percentage,
   correct,

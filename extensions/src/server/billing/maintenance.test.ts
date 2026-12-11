@@ -43,8 +43,9 @@ describe("billing maintenance during a release admission hold", () => {
         f.stripe,
         f.nextTenant,
         f.reconcile,
-      ])
+      ]) {
         expect(operation).not.toHaveBeenCalled()
+      }
       held = false
       await vi.advanceTimersByTimeAsync(60_000)
       expect(f.inbox).toHaveBeenCalledTimes(6)

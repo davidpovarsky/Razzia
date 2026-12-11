@@ -231,7 +231,7 @@ function Fixture() {
         role: stateRef.current.role,
       })
     const dataFor = (options: SlotOptions): TadazzV4Data => {
-      const current = stateRef.current
+      const { current } = stateRef
       const seed = firstQuestions[current.family]
       const answerCount = Math.max(2, Math.min(5, options.answerCount ?? 4))
       const choices = seed.answers.slice(0, answerCount)

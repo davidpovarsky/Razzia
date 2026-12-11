@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
 const root = resolve(import.meta.dirname, "../../..")
 const locale = process.env.QA_LOCALE ?? "en"
-const label = process.env.QA_LABEL ?? "loading-neutral-" + locale
+const label = process.env.QA_LABEL ?? `loading-neutral-${locale}`
 const out = resolve(root, ".presentation-themes-evidence/editor-qa", label)
 await mkdir(out, { recursive: true })
 const fixture = JSON.parse(
@@ -23,7 +23,7 @@ const bootstrap = await readFile(
   resolve(root, "scripts/qa/start-package-server.ts"),
   "utf8",
 )
-const password = bootstrap.match(/const password = "([^"]+)"/)?.[1]
+const password = /const password = "([^"]+)"/.exec(bootstrap)?.[1]
 assert(password)
 const liveSource = await readFile(
   resolve(
@@ -88,7 +88,7 @@ try {
     },
     { token: session.token, locale },
   )
-  await page.goto("/manager/quizz/" + fixture.quizId, {
+  await page.goto(`/manager/quizz/${fixture.quizId}`, {
     waitUntil: "domcontentloaded",
   })
   await page

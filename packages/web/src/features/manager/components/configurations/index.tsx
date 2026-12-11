@@ -55,7 +55,10 @@ const Configurations = () => {
     mutationFn: managerLogout,
     onSettled: (session) => {
       markExplicitLogout()
-      if (session) setToken(session.token)
+
+      if (session) {
+        setToken(session.token)
+      }
       queryClient.clear()
       resetManager()
       navigate({ to: "/manager" })

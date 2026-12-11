@@ -6,7 +6,10 @@ import { fileURLToPath } from "node:url"
 import { tadaShowV1Schema, preflightShowImport } from "../../../../src/core"
 
 const evidence = process.env.TADAZZ_RESPONSIVE_EVIDENCE
-if (!evidence) throw new Error("Owned responsive evidence directory required")
+
+if (!evidence) {
+  throw new Error("Owned responsive evidence directory required")
+}
 const mail = fileURLToPath(
   new URL("../../../../.site-test-config/test-mail.json", import.meta.url),
 )
@@ -40,12 +43,9 @@ const cases = [
 ] as const
 
 async function register(page: Page) {
-  const address =
-    "responsive-" +
-    Date.now() +
-    "-" +
-    Math.floor(Math.random() * 10000) +
-    "@example.invalid"
+  const address = `responsive-${Date.now()}-${Math.floor(
+    Math.random() * 10000,
+  )}@example.invalid`
   await page.goto("/signup")
   await page.getByLabel("Email address", { exact: true }).fill(address)
   await page.getByLabel("Password", { exact: true }).fill(password)
@@ -105,14 +105,14 @@ function show(locale: "he" | "en") {
         showControls: false,
       },
       ...[1, 2, 3].map((number) => ({
-        key: "question-" + number,
+        key: `question-${number}`,
         kind: "quiz",
         questionType: "single",
         question: he
-          ? "שאלת קבלה " + number + ": איזו תשובה נשמרת אחרי תצוגה מקדימה?"
-          : "Acceptance question " +
-            number +
-            ": which answer survives a private rehearsal?",
+          ? `שאלת קבלה ${number}: איזו תשובה נשמרת אחרי תצוגה מקדימה?`
+          : `Acceptance question ${
+              number
+            }: which answer survives a private rehearsal?`,
         answers: [
           { text: he ? "התשובה המקורית" : "The original answer" },
           { text: he ? "תשובה שנייה" : "A second answer" },
@@ -131,19 +131,24 @@ function show(locale: "he" | "en") {
     ],
     settings: [],
   })
+
   return { value, title, mediaTitle }
 }
 
 async function persisted(page: Page, quizId: string) {
   const token = await page.evaluate(() => localStorage.getItem("token"))
-  if (!token) throw new Error("Original synthetic account session required")
-  const headers = { Authorization: "Bearer " + token }
-  const base = await page.request.get("/api/quizz/" + quizId, { headers })
-  const sidecar = await page.request.get("/api/extensions/quizzes/" + quizId, {
+
+  if (!token) {
+    throw new Error("Original synthetic account session required")
+  }
+  const headers = { Authorization: `Bearer ${token}` }
+  const base = await page.request.get(`/api/quizz/${quizId}`, { headers })
+  const sidecar = await page.request.get(`/api/extensions/quizzes/${quizId}`, {
     headers,
   })
   expect(base.ok()).toBe(true)
   expect(sidecar.ok()).toBe(true)
+
   return { quizz: await base.json(), extras: await sidecar.json() }
 }
 
@@ -152,6 +157,7 @@ async function geometry(locator: Locator) {
     const box = node.getBoundingClientRect()
     const element = node as HTMLElement
     const parent = element.parentElement!.getBoundingClientRect()
+
     return {
       x: box.x,
       y: box.y,
@@ -169,15 +175,16 @@ async function geometry(locator: Locator) {
   })
 }
 async function screenshot(page: Page, name: string) {
-  const path = join(evidence!, "screenshots", name + ".png")
+  const path = join(evidence!, "screenshots", `${name}.png`)
   await page.screenshot({ path, fullPage: false })
+
   return {
     path,
     sha256: createHash("sha256").update(readFileSync(path)).digest("hex"),
   }
 }
 async function settledGeometry(locator: Locator, label: string) {
-  const samples: Awaited<ReturnType<typeof geometry>>[] = []
+  const samples: Array<Awaited<ReturnType<typeof geometry>>> = []
   let stable = 0
   await expect
     .configure({ soft: true })
@@ -192,6 +199,7 @@ async function settledGeometry(locator: Locator, label: string) {
             (key) => Math.abs(current[key] - previous[key]) < 0.5,
           )
         stable = same ? stable + 1 : 0
+
         return (
           stable >= 2 &&
           current.x >= -1 &&
@@ -201,25 +209,27 @@ async function settledGeometry(locator: Locator, label: string) {
         )
       },
       {
-        message: label + " settles inside viewport",
+        message: `${label} settles inside viewport`,
         timeout: 2500,
         intervals: [100],
       },
     )
     .toBe(true)
+
   return samples
 }
 async function inViewport(locator: Locator, label: string) {
   await expect(locator, label).toBeVisible()
   const box = await geometry(locator)
-  expect.soft(box.x, label + " left").toBeGreaterThanOrEqual(-1)
+  expect.soft(box.x, `${label} left`).toBeGreaterThanOrEqual(-1)
   expect
-    .soft(box.right, label + " right")
+    .soft(box.right, `${label} right`)
     .toBeLessThanOrEqual(box.viewportWidth + 1)
-  expect.soft(box.y, label + " top").toBeGreaterThanOrEqual(-1)
+  expect.soft(box.y, `${label} top`).toBeGreaterThanOrEqual(-1)
   expect
-    .soft(box.bottom, label + " bottom")
+    .soft(box.bottom, `${label} bottom`)
     .toBeLessThanOrEqual(box.viewportHeight + 1)
+
   return box
 }
 test.beforeAll(() =>
@@ -254,10 +264,12 @@ for (const scenario of cases) {
       await expect(page.getByTestId("editor-save-status")).toHaveText(
         /^(?:Saved|נשמר)$/u,
       )
+
       if (scenario.locale === "he") {
         await page.evaluate(() => localStorage.setItem("i18nextLng", "he"))
         await page.reload()
       }
+
       await expect(
         page.locator(
           "[data-editor-preview-renderer=application-native]:not([data-editor-preview-static])",
@@ -268,7 +280,7 @@ for (const scenario of cases) {
       const time = page.getByTestId("studio-preview-time-readout")
       const timeBox = await geometry(time)
       observations.nativeTime = timeBox
-      images.push(await screenshot(page, scenario.name + "-native-editor"))
+      images.push(await screenshot(page, `${scenario.name}-native-editor`))
       expect
         .soft(timeBox.right, "native editor time fits its parent")
         .toBeLessThanOrEqual(timeBox.parentRight + 1)
@@ -280,7 +292,7 @@ for (const scenario of cases) {
         .toBeLessThanOrEqual(timeBox.clientWidth + 1)
       const nativeSeek = page.getByTestId("studio-preview-scrub-bar")
       observations.nativeSeekLabel = await nativeSeek.getAttribute("aria-label")
-      await page.goto("/studio/prepare?quiz=" + encodeURIComponent(quizId))
+      await page.goto(`/studio/prepare?quiz=${encodeURIComponent(quizId)}`)
       const panel = page.locator(".site-prepare-fields")
       await expect(panel).toBeVisible()
       await expect(panel.locator(".ux-preflight h3")).toHaveText(fixture.title)
@@ -294,7 +306,7 @@ for (const scenario of cases) {
       observations.prepareScrollWidth = await page.evaluate(
         () => document.documentElement.scrollWidth,
       )
-      images.push(await screenshot(page, scenario.name + "-prepare"))
+      images.push(await screenshot(page, `${scenario.name}-prepare`))
       expect
         .soft(triggerBox.y, "preview action below cover without overlay")
         .toBeGreaterThanOrEqual(posterBox.bottom - 1)
@@ -311,7 +323,7 @@ for (const scenario of cases) {
         dialog.locator(".game-preview-stage > *").first(),
       ).toBeVisible()
       await expect(dialog.locator(".game-preview-message")).toHaveCount(0)
-      images.push(await screenshot(page, scenario.name + "-owned-preview"))
+      images.push(await screenshot(page, `${scenario.name}-owned-preview`))
       observations.dialog = await inViewport(dialog, "owned preview dialog")
       const stageBox = await inViewport(
         dialog.locator(".game-viewer-stage"),
@@ -328,8 +340,9 @@ for (const scenario of cases) {
         "game-preview-replay",
         "game-preview-sound",
       ]
-      for (const id of controls)
+      for (const id of controls) {
         observations[id] = await inViewport(dialog.getByTestId(id), id)
+      }
       const next = dialog.getByTestId("game-preview-next"),
         previous = dialog.getByTestId("game-preview-previous")
       await expect(next).toBeEnabled()
@@ -367,6 +380,7 @@ for (const scenario of cases) {
       expect
         .soft(await picker.count(), "owned game has explicit slide picker")
         .toBe(1)
+
       if (await picker.count()) {
         await expect(picker).toBeEnabled()
         const option = picker
@@ -374,7 +388,7 @@ for (const scenario of cases) {
           .filter({ hasText: fixture.mediaTitle })
         const value = await option.getAttribute("value")
         expect(value).not.toBeNull()
-        await picker.selectOption(value!)
+        await picker.selectOption(value)
         const seek = dialog.getByRole("slider", {
           name:
             scenario.locale === "he"
@@ -398,8 +412,10 @@ for (const scenario of cases) {
         expect
           .soft(await mediaMeaning.count(), "visible within-video seek label")
           .toBe(1)
-        if (await mediaMeaning.count())
+
+        if (await mediaMeaning.count()) {
           await expect(mediaMeaning).toHaveText(mediaLabel!)
+        }
         observations.mediaSeekSamples = await settledGeometry(
           seek,
           "media seek",
@@ -421,15 +437,16 @@ for (const scenario of cases) {
           seek,
           "media seek after keyboard interaction",
         )
-        images.push(await screenshot(page, scenario.name + "-media-controls"))
+        images.push(await screenshot(page, `${scenario.name}-media-controls`))
       }
+
       await dialog.getByTestId("game-viewer-close").click()
       await expect(dialog).toBeHidden()
       expect(
         await persisted(page, quizId),
         "rehearsal did not mutate authored data",
       ).toEqual(before)
-      await page.goto("/manager/quizz/" + encodeURIComponent(quizId))
+      await page.goto(`/manager/quizz/${encodeURIComponent(quizId)}`)
       await expect(
         page.locator(
           "[data-editor-preview-renderer=application-native]:not([data-editor-preview-static])",
@@ -452,7 +469,7 @@ for (const scenario of cases) {
         assertionFailures: testInfo.errors.length,
       }
       writeFileSync(
-        join(evidence, scenario.name + "-acceptance.json"),
+        join(evidence, `${scenario.name}-acceptance.json`),
         JSON.stringify(result, null, 2),
       )
     })
@@ -491,7 +508,7 @@ test.describe("chromium-public-preview-he", () => {
       await expect(cta).toBeVisible()
       const timelineSamples = await settledGeometry(
         chapters,
-        "public chapter slider " + width,
+        `public chapter slider ${width}`,
       )
       const ctaBox = await geometry(cta),
         timelineBox = await geometry(chapters)
@@ -499,36 +516,36 @@ test.describe("chromium-public-preview-he", () => {
       await expect(chapterOutput).toBeVisible()
       const outputBox = await inViewport(
         chapterOutput,
-        "public chapter label " + width,
+        `public chapter label ${width}`,
       )
       const dialogBox = await geometry(dialog)
       expect
         .soft(
           outputBox.bottom,
-          "chapter label clear of dialog lower edge " + width,
+          `chapter label clear of dialog lower edge ${width}`,
         )
         .toBeLessThanOrEqual(dialogBox.bottom - 6)
       const previous = dialog.getByTestId("game-preview-previous")
       const previousVisible = await previous.isVisible()
       const previousBox = await geometry(previous)
-      images.push(await screenshot(page, "chromium-public-he-" + width))
+      images.push(await screenshot(page, `chromium-public-he-${width}`))
       expect
-        .soft(ctaBox.right, "public CTA right " + width)
+        .soft(ctaBox.right, `public CTA right ${width}`)
         .toBeLessThanOrEqual(width + 1)
       expect
-        .soft(ctaBox.x, "public CTA left " + width)
+        .soft(ctaBox.x, `public CTA left ${width}`)
         .toBeGreaterThanOrEqual(-1)
       expect
-        .soft(ctaBox.bottom, "public CTA bottom " + width)
+        .soft(ctaBox.bottom, `public CTA bottom ${width}`)
         .toBeLessThanOrEqual(845)
       expect
-        .soft(ctaBox.scrollWidth, "public CTA own text clipping " + width)
+        .soft(ctaBox.scrollWidth, `public CTA own text clipping ${width}`)
         .toBeLessThanOrEqual(ctaBox.clientWidth + 1)
       expect
-        .soft(previousVisible, "previous control remains visible at " + width)
+        .soft(previousVisible, `previous control remains visible at ${width}`)
         .toBe(true)
       expect
-        .soft(timelineBox.width, "chapter navigation has usable width " + width)
+        .soft(timelineBox.width, `chapter navigation has usable width ${width}`)
         .toBeGreaterThan(100)
       expect.soft(timelineBox.right).toBeLessThanOrEqual(width + 1)
       expect.soft(timelineBox.x).toBeGreaterThanOrEqual(-1)
@@ -536,10 +553,12 @@ test.describe("chromium-public-preview-he", () => {
       const next = dialog.getByTestId("game-preview-next")
       await expect(next).toBeEnabled()
       await next.click()
+
       if (previousVisible) {
         await expect(previous).toBeEnabled()
         await previous.click()
       }
+
       await cta.click({ trial: true })
       measurements.push({
         width,
@@ -555,7 +574,7 @@ test.describe("chromium-public-preview-he", () => {
     }
     expect.soft(errors).toEqual([])
     writeFileSync(
-      join(evidence!, "public-phone-acceptance.json"),
+      join(evidence, "public-phone-acceptance.json"),
       JSON.stringify(
         {
           mode: process.env.TADAZZ_RESPONSIVE_MODE ?? "after",

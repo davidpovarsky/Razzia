@@ -161,18 +161,18 @@ function recapScene(preset = false): Extract<ShowScene, { kind: "scene" }> {
         totalQuestionsInRange: 7,
         completedQuestionsCount: 7,
         items: Array.from({ length: 7 }, (_, index) => ({
-          questionId: "question-" + (index + 1),
+          questionId: `question-${index + 1}`,
           questionNumber: index + 1,
-          questionText: "Question " + (index + 1),
+          questionText: `Question ${index + 1}`,
           playMode: "survey" as const,
           totalResponders: 10,
           winningOptions: [
             {
               answerIndex: 0,
-              label: "Winner " + (index + 1),
+              label: `Winner ${index + 1}`,
               count: 10,
               percentage: 100,
-              imageUrl: "/winner-" + (index + 1) + ".png",
+              imageUrl: `/winner-${index + 1}.png`,
             },
           ],
         })),

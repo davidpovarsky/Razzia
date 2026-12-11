@@ -15,9 +15,9 @@ const state = JSON.parse(
 const run = process.env.CANDIDATE_RUN || "candidate-v1"
 const out = path.join(
   qa,
-  "gallery-acceptance-" +
-    run +
-    (process.env.ATTEMPT ? "-" + process.env.ATTEMPT : ""),
+  `gallery-acceptance-${
+    run
+  }${process.env.ATTEMPT ? "-" + process.env.ATTEMPT : ""}`,
 )
 await fs.mkdir(out, { recursive: true })
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")
@@ -41,11 +41,11 @@ const record = (name, detail = {}) => {
 }
 async function shot(page, name) {
   await page.screenshot({
-    path: path.join(out, name + ".jpg"),
+    path: path.join(out, `${name}.jpg`),
     type: "jpeg",
     quality: 90,
   })
-  report.screenshots.push(name + ".jpg")
+  report.screenshots.push(`${name}.jpg`)
 }
 async function contextFor(browser, options = {}) {
   const context = await browser.newContext({
@@ -59,7 +59,7 @@ async function contextFor(browser, options = {}) {
       window.__audioQA = []
       window.__audioElements = []
       const original = HTMLMediaElement.prototype.play
-      HTMLMediaElement.prototype.play = function () {
+      HTMLMediaElement.prototype.play = function play() {
         const item = {
           src: this.currentSrc || this.src,
           muted: this.muted,
@@ -85,7 +85,7 @@ async function contextFor(browser, options = {}) {
   return { context, page }
 }
 async function gallery(page, lang = "en") {
-  await page.goto(state.origin + "/studio/explore?lng=" + lang)
+  await page.goto(`${state.origin}/studio/explore?lng=${lang}`)
   await expect(page.locator("[data-catalogue-card]")).toHaveCount(19, {
     timeout: 20000,
   })
@@ -169,8 +169,8 @@ try {
       )
     assert.equal(Math.round(actions[0].y), Math.round(actions[1].y))
     assert(actions.every((a) => a.h >= 43))
-    await shot(page, "gallery-" + width)
-    record("gallery-layout-" + width, { ...bounds, actions })
+    await shot(page, `gallery-${width}`)
+    record(`gallery-layout-${width}`, { ...bounds, actions })
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.getByRole("searchbox").fill("Crown")

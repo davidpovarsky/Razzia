@@ -50,8 +50,8 @@ describe("Family suspense leaderboard", () => {
   })
   it("renders every real player and exact score, with the top page as the static default", () => {
     const teams = Array.from({ length: 16 }, (_, i) => ({
-      id: "p" + i,
-      name: "Player " + (i + 1),
+      id: `p${i}`,
+      name: `Player ${i + 1}`,
       score: 1600 - i * 100,
     })).reverse()
     const html = renderToStaticMarkup(

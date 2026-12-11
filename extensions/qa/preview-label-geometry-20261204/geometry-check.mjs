@@ -65,10 +65,10 @@ const affectedFiles = [
   "extensions/src/presentation/stage-fit-text.tsx",
 ]
 report.inheritedSource = affectedFiles.map((file) => {
-  const old = execFileSync("git", ["show", baseline.revision + ":" + file], {
+  const old = execFileSync("git", ["show", `${baseline.revision}:${file}`], {
     cwd: root,
   })
-  const now = execFileSync("git", ["show", current.revision + ":" + file], {
+  const now = execFileSync("git", ["show", `${current.revision}:${file}`], {
     cwd: root,
   })
   assert.equal(hash(old), hash(now))
@@ -87,9 +87,9 @@ const browser = await (engine === "webkit" ? webkit : chromium).launch(
 report.browser = browser.version()
 await mkdir(path.join(here, "screenshots", label), { recursive: true })
 const save = async () =>
-  writeFile(path.join(here, label + ".json"), JSON.stringify(report, null, 2))
+  writeFile(path.join(here, `${label}.json`), JSON.stringify(report, null, 2))
 const screenshot = async (page, name, evidence) => {
-  const file = path.join(here, "screenshots", label, name + ".jpg")
+  const file = path.join(here, "screenshots", label, `${name}.jpg`)
   await page.screenshot({ path: file, type: "jpeg", quality: 82 })
   const bytes = await readFile(file)
   const item = {
@@ -124,7 +124,7 @@ async function open(server, game, viewport) {
 
     return route.continue()
   })
-  await page.goto(server.origin + "/?game=" + game, {
+  await page.goto(`${server.origin}/?game=${game}`, {
     waitUntil: "domcontentloaded",
     timeout: 120_000,
   })
@@ -216,16 +216,16 @@ function issues(value) {
       (!inside(run.rect, value.stageRect) ||
         (run.container && !inside(run.rect, run.container, 3)))
     ) {
-      result.push("clipped authored text: " + run.text)
+      result.push(`clipped authored text: ${run.text}`)
     }
   }
   for (const choice of value.choices) {
     if (!inside(choice.rect, value.stageRect)) {
-      result.push("card outside stage: " + choice.index)
+      result.push(`card outside stage: ${choice.index}`)
     }
 
     if (value.question && overlap(choice.rect, value.question.rect)) {
-      result.push("card overlaps question: " + choice.index)
+      result.push(`card overlaps question: ${choice.index}`)
     }
   }
   for (const badge of value.badges) {
@@ -273,7 +273,7 @@ function issues(value) {
 
   if (value.fitOverflow.length) {
     result.push(
-      "text fitter reports overflow: " + value.fitOverflow.join(" | "),
+      `text fitter reports overflow: ${value.fitOverflow.join(" | ")}`,
     )
   }
 
@@ -310,7 +310,7 @@ try {
         const page = await open(baseline, game.id, viewport)
 
         try {
-          const index = known[0].index
+          const { index } = known[0]
           await seek(page, index)
           const before = await state(page),
             failed = issues(before)

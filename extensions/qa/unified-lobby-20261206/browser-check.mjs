@@ -40,7 +40,7 @@ let browser
 
 try {
   await server.listen()
-  const port = server.httpServer.address().port
+  const { port } = server.httpServer.address()
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
     headless: true,
@@ -52,7 +52,7 @@ try {
   page.on("pageerror", (error) => errors.push(String(error)))
   page.on("response", (response) => {
     if (response.url().includes(".woff2") && response.status() >= 400) {
-      errors.push("Font HTTP " + response.status())
+      errors.push(`Font HTTP ${response.status()}`)
     }
   })
   await page.route("**/*", async (route) => {
@@ -65,9 +65,9 @@ try {
     return route.continue()
   })
   await page.goto(
-    "http://127.0.0.1:" +
-      port +
-      "/extensions/qa/unified-lobby-20261206/fixture.html",
+    `http://127.0.0.1:${
+      port
+    }/extensions/qa/unified-lobby-20261206/fixture.html`,
     { waitUntil: "domcontentloaded", timeout: 30000 },
   )
   await page.waitForFunction(
@@ -243,7 +243,7 @@ try {
         region,
         singleRegion: true,
       })
-      single.screenshot = theme.id + "--single-" + region + ".jpg"
+      single.screenshot = `${theme.id}--single-${region}.jpg`
       await page.screenshot({
         path: path.join(evidence, single.screenshot),
         type: "jpeg",
@@ -252,7 +252,7 @@ try {
     }
     for (const mode of ["phone-only", "both", "web-only"]) {
       const result = await inspect({ ...theme, role: "spectator", mode })
-      const file = theme.id + "--" + mode + ".jpg"
+      const file = `${theme.id}--${mode}.jpg`
       await page.screenshot({
         path: path.join(evidence, file),
         type: "jpeg",
@@ -273,7 +273,7 @@ try {
     noqr.passed =
       noqr.passed && noqr.actual.background === withqr.actual.background
     await page.screenshot({
-      path: path.join(evidence, theme.id + "--no-qr.jpg"),
+      path: path.join(evidence, `${theme.id}--no-qr.jpg`),
       type: "jpeg",
       quality: 88,
     })
@@ -304,7 +304,7 @@ try {
         })
 
         if (mode === "phone-only") {
-          const file = "pin-" + theme.id + "-" + viewport.width + ".jpg"
+          const file = `pin-${theme.id}-${viewport.width}.jpg`
           await page.screenshot({
             path: path.join(evidence, file),
             type: "jpeg",
@@ -364,7 +364,7 @@ try {
   }
   fs.writeFileSync(
     path.join(evidence, "browser-results.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
   console.log(
     JSON.stringify({
@@ -382,11 +382,11 @@ try {
 } catch (error) {
   fs.writeFileSync(
     path.join(evidence, "browser-error.json"),
-    JSON.stringify(
+    `${JSON.stringify(
       { error: String(error), stack: error.stack, pageErrors: errors, results },
       null,
       2,
-    ) + "\n",
+    )}\n`,
   )
   console.error(error)
   process.exitCode = 1

@@ -20,7 +20,7 @@ const bootstrap = await readFile(
   resolve(root, "scripts/qa/start-package-server.ts"),
   "utf8",
 )
-const password = bootstrap.match(/const password = "([^"]+)"/)?.[1]
+const password = /const password = "([^"]+)"/.exec(bootstrap)?.[1]
 assert(password)
 const browser = await (engine === "webkit" ? webkit : chromium).launch(
   engine === "webkit"
@@ -73,13 +73,13 @@ try {
   assert.equal(login.status(), 200)
   const session = await login.json()
   assert.equal(typeof session.token, "string")
-  const headers = { Authorization: "Bearer " + session.token }
+  const headers = { Authorization: `Bearer ${session.token}` }
   await page.addInitScript((token) => {
     localStorage.setItem("token", token)
     localStorage.setItem("i18nextLng", "en")
   }, session.token)
   const quizz = {
-    subject: "Presentation inheritance " + engine + " QA",
+    subject: `Presentation inheritance ${engine} QA`,
     gameMode: "quiz",
     questions: [
       {
@@ -121,12 +121,12 @@ try {
     headers,
     data: { quizz, extras },
   })
-  assert(created.ok(), "Create isolated quiz " + created.status())
+  assert(created.ok(), `Create isolated quiz ${created.status()}`)
   quizId = (await created.json()).quizId
   assert.equal(typeof quizId, "string")
   checkpoint("authenticated fixture created")
   const readExtras = async () => {
-    const r = await page.request.get("/api/extensions/quizzes/" + quizId, {
+    const r = await page.request.get(`/api/extensions/quizzes/${quizId}`, {
       headers,
     })
     assert(r.ok())
@@ -135,7 +135,7 @@ try {
   }
   const closePanels = async () => {
     for (const id of ["timeline", "edit"]) {
-      const close = page.getByTestId("editor-panel-close-" + id)
+      const close = page.getByTestId(`editor-panel-close-${id}`)
 
       if (await close.isVisible()) {
         await close.click()
@@ -143,16 +143,16 @@ try {
     }
   }
   const ensurePanel = async (id: string) => {
-    const panel = page.getByTestId("editor-panel-" + id)
+    const panel = page.getByTestId(`editor-panel-${id}`)
 
     if (!(await panel.isVisible())) {
       await closePanels()
-      await page.getByTestId("editor-panel-toggle-" + id).click()
+      await page.getByTestId(`editor-panel-toggle-${id}`).click()
       await expect(panel).toBeVisible()
     }
   }
   const open = async () => {
-    await page.goto("/manager/quizz/" + quizId, {
+    await page.goto(`/manager/quizz/${quizId}`, {
       waitUntil: "domcontentloaded",
     })
     await page
@@ -167,7 +167,7 @@ try {
   }
   const preview = (i: number) =>
     page
-      .getByTestId("editor-question-card-" + i)
+      .getByTestId(`editor-question-card-${i}`)
       .locator("[data-preview-theme]")
   const info = async () =>
     page.locator("[data-studio-theme-thumbnail]").evaluateAll((nodes) =>
@@ -183,7 +183,7 @@ try {
           ready: n
             .querySelector("[data-preview-ready]")
             ?.getAttribute("data-preview-ready"),
-          fallback: !!n.querySelector("[data-editor-preview-fallback]"),
+          fallback: Boolean(n.querySelector("[data-editor-preview-fallback]")),
           fills: [...n.querySelectorAll<HTMLElement>("[style]")]
             .map((x) => x.style.backgroundImage)
             .filter(Boolean),
@@ -209,7 +209,7 @@ try {
     await closePanels()
     await page.getByTestId("studio-navigation-menu").click()
     await page.getByTestId("studio-tab-design").click()
-    const item = page.getByTestId("show-theme-" + theme)
+    const item = page.getByTestId(`show-theme-${theme}`)
     await item
       .getByRole("button", { name: "Use this theme", exact: true })
       .click()
@@ -245,7 +245,7 @@ try {
     await page.getByRole("option", { name: label, exact: true }).click()
   }
   const save = async (label: string, predicate: (value: any) => boolean) => {
-    checkpoint("saving " + label)
+    checkpoint(`saving ${label}`)
     await closePanels()
     await page.getByTestId("editor-save-btn").click()
     await expect
@@ -259,7 +259,7 @@ try {
       second: saved.perQuestion[ids[1]]?.themeOverrides,
     })
     await open()
-    checkpoint("reloaded " + label)
+    checkpoint(`reloaded ${label}`)
   }
   await open()
   await expectPreview(0, "tadazz-classic", "inherited")

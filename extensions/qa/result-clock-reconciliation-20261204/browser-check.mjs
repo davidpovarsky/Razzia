@@ -143,8 +143,8 @@ try {
     viewport: { width: 1280, height: 720 },
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.revealQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.revealQA))
   const call = (method, ...args) =>
     page.evaluate(
       async ({ method, args }) => window.revealQA[method](...args),
@@ -312,8 +312,9 @@ try {
       await call("patch", { resultElapsedMs: 1200, elapsedMs: 1200 })
       hidden(await sample())
       checks.push(
-        "authoritative paused correction restores the embargo with reducedMotion=" +
-          reduced,
+        `authoritative paused correction restores the embargo with reducedMotion=${
+          reduced
+        }`,
       )
     }
     await call("unmount")

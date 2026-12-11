@@ -46,6 +46,7 @@ function fixture() {
   extras.timeline[1].themeAssignment = { round: family }
   extras.timeline[2].themeAssignment = { card: royal }
   extras.timeline[4].themeAssignment = { round: "default" }
+
   return { quizz, extras }
 }
 
@@ -83,6 +84,7 @@ describe("universal theme sequences", () => {
       const selection = session.getStateSnapshot(role, []).extras.defaults as {
         showTheme: typeof classic
       }
+
       return resolveShowTheme({ selection: selection.showTheme, role })
         .definition.id
     }
@@ -195,7 +197,7 @@ describe("universal theme sequences", () => {
     const future = JSON.parse(
       JSON.stringify(showThemeRegistry.classic()).replaceAll(
         "tadazz-classic.",
-        id + ".",
+        `${id}.`,
       ),
     )
     future.id = id

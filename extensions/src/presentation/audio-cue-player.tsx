@@ -406,41 +406,43 @@ export const AudioCuePlayer = ({
     volume: number
     attempt: symbol
   } | null>(null)
-  useLayoutEffect(() => {
-    // Native stage motion emits entrance cues from layout effects. Stop the
-    // abandoned screen during layout cleanup, before those new cues can start.
-    // A passive cleanup would instead cancel the new screen's entrance sound.
-    return () => {
-      pendingEffectRef.current = null
-      effectAttemptsRef.current = new WeakMap()
-      lastEffectRef.current = { url: "", at: 0 }
-      for (const element of [
-        sfxRef.current,
-        revealRef.current,
-        timerEndRef.current,
-        spotlightRef.current,
-        tickRef.current,
-      ]) {
-        element?.pause()
-      }
+  useLayoutEffect(
+    () =>
+      // Native stage motion emits entrance cues from layout effects. Stop the
+      // abandoned screen during layout cleanup, before those new cues can start.
+      // A passive cleanup would instead cancel the new screen's entrance sound.
+      () => {
+        pendingEffectRef.current = null
+        effectAttemptsRef.current = new WeakMap()
+        lastEffectRef.current = { url: "", at: 0 }
+        for (const element of [
+          sfxRef.current,
+          revealRef.current,
+          timerEndRef.current,
+          spotlightRef.current,
+          tickRef.current,
+        ]) {
+          element?.pause()
+        }
 
-      if (duckTimerRef.current) {
-        clearTimeout(duckTimerRef.current)
-        duckTimerRef.current = null
-      }
+        if (duckTimerRef.current) {
+          clearTimeout(duckTimerRef.current)
+          duckTimerRef.current = null
+        }
 
-      protectedUntilRef.current = 0
-      setDucked(false)
-      setTimerEnding(false)
-    }
-  }, [
-    gameId,
-    activeCardKey,
-    screenKey,
-    epoch,
-    scenePlayback?.completionScope,
-    audioContext,
-  ])
+        protectedUntilRef.current = 0
+        setDucked(false)
+        setTimerEnding(false)
+      },
+    [
+      gameId,
+      activeCardKey,
+      screenKey,
+      epoch,
+      scenePlayback?.completionScope,
+      audioContext,
+    ],
+  )
   const callbacksRef = useRef({
     onPlaybackStartedProp,
     onDurationProp,

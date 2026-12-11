@@ -53,13 +53,13 @@ function regionalDialParts(number: string, country?: "il" | "uk") {
   }
 
   const compact = number.replace(/[ ()-]/gu, "").replace(/^00/u, "+")
-  const il = compact.match(/^\+972((?:[23489]\d{7}|[57]\d{8}))$/u)
+  const il = /^\+972((?:[23489]\d{7}|[57]\d{8}))$/u.exec(compact)
 
   if (il) {
     return { country: "il" as const, national: il[1] }
   }
 
-  const uk = compact.match(/^\+44([1-9]\d{9})$/u)
+  const uk = /^\+44([1-9]\d{9})$/u.exec(compact)
 
   if (uk) {
     return { country: "uk" as const, national: uk[1] }

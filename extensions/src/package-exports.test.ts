@@ -26,10 +26,10 @@ describe("published extension package boundary", () => {
     let checked = 0
     for (const directory of ["packages/web/src", "packages/socket/src"]) {
       for (const file of sourceFiles(resolve(root, directory))) {
-        const body = parse(readFileSync(file, "utf8"), {
+        const { body } = parse(readFileSync(file, "utf8"), {
           sourceType: "unambiguous",
           plugins: ["typescript", "jsx"],
-        }).program.body
+        }).program
         for (const node of body) {
           if (
             node.type !== "ImportDeclaration" &&

@@ -18,7 +18,7 @@ describe("native answer card result fill", () => {
     for (const value of [0, 17, 65, 100]) {
       const html = render(value)
       expect(html).toContain("absolute inset-y-0 left-0")
-      expect(html).toContain("width:" + value + "%")
+      expect(html).toContain(`width:${value}%`)
       expect(html).toContain("aria-hidden")
       expect(html).not.toContain("transition")
     }

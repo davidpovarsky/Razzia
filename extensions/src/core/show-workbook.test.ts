@@ -247,7 +247,9 @@ describe("Show Multi-Sheet Workbook (.xlsx) Engine", () => {
     const secondParsed = parseTadaShowWorkbook(secondXlsx)
     expect(secondParsed.title).toBe("שעשועון טריוויה חגיגי בעברית")
     expect(secondParsed.cards.length).toBe(7)
-    expect(secondParsed.cards.find((card) => card.kind === "survey")).toMatchObject({
+    expect(
+      secondParsed.cards.find((card) => card.kind === "survey"),
+    ).toMatchObject({
       maxPoints: 850,
       penalty: 25,
     })

@@ -13,7 +13,7 @@ const baseline = process.env.QA_BASELINE === "1",
   out = path.join(
     root,
     ".presentation-themes-evidence",
-    "theme-selection-" + (baseline ? "before" : "after"),
+    `theme-selection-${baseline ? "before" : "after"}`,
   )
 await mkdir(out, { recursive: true })
 await build({
@@ -73,7 +73,7 @@ try {
     b: "22222222-2222-4222-8222-222222222222",
   }
   await page.route("**/api/themes/**", async (route) => {
-    const pathname = new URL(route.request().url()).pathname
+    const { pathname } = new URL(route.request().url())
     requests.push({ method: route.request().method(), pathname })
 
     if (pathname === "/api/themes/workspaces") {
@@ -114,8 +114,8 @@ try {
 
     await route.fulfill({ json: receipt }).catch(() => {})
   })
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.themeSelectionQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.themeSelectionQA))
   const select = page.getByRole("combobox", {
     name: "Published theme",
     exact: true,

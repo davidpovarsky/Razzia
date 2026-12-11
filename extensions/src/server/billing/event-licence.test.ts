@@ -36,7 +36,9 @@ function open(participants = 20, path = ":memory:") {
   return { service, offer }
 }
 afterEach(() => {
-  for (const service of services.splice(0)) service.close()
+  for (const service of services.splice(0)) {
+    service.close()
+  }
   vi.useRealTimers()
   vi.unstubAllEnvs()
 })

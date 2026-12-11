@@ -41,33 +41,23 @@ try {
       const cards = Array.from(
         { length: count },
         (_, i) =>
-          '<button class="fm-choice choice-slot tz-card" data-index="' +
-          i +
-          '">' +
-          '<span class="fm-choice-number answer-index">' +
-          (i + 1) +
-          "</span>" +
-          '<span class="fm-choice-body answer-card"><span class="fm-answer-title">Choice ' +
-          (i + 1) +
-          "</span></span></button>",
+          `<button class="fm-choice choice-slot tz-card" data-index="${i}">` +
+          `<span class="fm-choice-number answer-index">${i + 1}</span>` +
+          `<span class="fm-choice-body answer-card"><span class="fm-answer-title">Choice ${
+            i + 1
+          }</span></span></button>`,
       ).join("")
       await page.setContent(
-        "<style>" +
-          baseCss +
-          "\n" +
-          familyCss +
-          '</style><div class="tzv4-stage" data-original-family="family-mixup" style="position:relative;inset:auto;width:1920px;height:1080px;transform:none">' +
-          '<div class="fm-world ' +
-          world +
-          '"><div class="fm-answers answers" data-count="' +
-          count +
-          '" data-images="' +
-          images +
-          '" data-results="' +
-          (mode === "results") +
-          '">' +
-          cards +
-          "</div></div></div>",
+        `<style>${baseCss}\n${
+          familyCss
+        }</style><div class="tzv4-stage" data-original-family="family-mixup" style="position:relative;inset:auto;width:1920px;height:1080px;transform:none">` +
+          `<div class="fm-world ${
+            world
+          }"><div class="fm-answers answers" data-count="${
+            count
+          }" data-images="${images}" data-results="${mode === "results"}">${
+            cards
+          }</div></div></div>`,
       )
 
       return page.locator(".fm-choice").evaluateAll((cards) =>
@@ -93,19 +83,16 @@ try {
       for (const k of ["x", "y", "width", "height"]) {
         assert.ok(
           Math.abs(three[i][k] - four[i][k]) < 0.5,
-          mode +
-            " card " +
-            (i + 1) +
-            " " +
-            k +
-            ": " +
-            JSON.stringify({ three: three[i], four: four[i] }),
+          `${mode} card ${i + 1} ${k}: ${JSON.stringify({
+            three: three[i],
+            four: four[i],
+          })}`,
         )
       }
     }
     assert.ok(
       four.every((card) => card.shadow === "none"),
-      mode + " badge glow",
+      `${mode} badge glow`,
     )
     console.log("PASS", mode, JSON.stringify(three))
   }

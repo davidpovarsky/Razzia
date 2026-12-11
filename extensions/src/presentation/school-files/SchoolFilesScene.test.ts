@@ -212,10 +212,12 @@ describe("original School Files composition on native controls", () => {
   })
 
   it("renders the school interlude brand in a separate row from editable copy", () => {
-    const html = visible(scene("interlude", {
-      title: "Keep the momentum",
-      subtitle: "There is still time for a surprise.",
-    }))
+    const html = visible(
+      scene("interlude", {
+        title: "Keep the momentum",
+        subtitle: "There is still time for a surprise.",
+      }),
+    )
     expect(html).toContain("bms-transition-brand")
     expect(html).toContain("bms-transition-content")
     expect(html).toContain('data-studio-element="title"')
@@ -224,16 +226,18 @@ describe("original School Files composition on native controls", () => {
   })
 
   it("uses the same branded composition for the native transition route", () => {
-    const html = visible(render(
-      createElement(TadazzSceneTitleScreen, {
-        scene: {
-          kind: "transition",
-          title: "Keep the momentum",
-          description: "There is still time for a surprise.",
-        },
-      }),
-      "interlude",
-    ))
+    const html = visible(
+      render(
+        createElement(TadazzSceneTitleScreen, {
+          scene: {
+            kind: "transition",
+            title: "Keep the momentum",
+            description: "There is still time for a surprise.",
+          },
+        }),
+        "interlude",
+      ),
+    )
     expect(html).toContain("bms-transition-brand")
     expect(html).toContain("bms-transition-content")
     expect(html).toContain("Keep the momentum")

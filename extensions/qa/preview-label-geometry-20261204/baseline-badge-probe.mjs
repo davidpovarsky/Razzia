@@ -12,7 +12,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 })
 const page = await browser.newPage({ viewport: { width: 1280, height: 820 } })
-await page.goto(server.origin + "/?game=retro-tv")
+await page.goto(`${server.origin}/?game=retro-tv`)
 await page.waitForFunction(
   () => document.querySelector("#status")?.dataset.ready === "true",
   null,
@@ -21,17 +21,15 @@ await page.waitForFunction(
 await page.evaluate(() => window.fullPreviewQA.seek(48))
 const root =
   '.tzv4-stage[data-original-version="1.1.0"] .ap-world .og-answers[data-images="true"] .answer-result-badge'
-const compact =
-  root +
-  "{gap:4px;padding-inline:6px}" +
-  root +
-  ">svg{width:16px;height:16px;flex-basis:16px}"
+const compact = `${root}{gap:4px;padding-inline:6px}${
+  root
+}>svg{width:16px;height:16px;flex-basis:16px}`
 const report = { variants: [] }
 for (const [name, css] of [
   ["baseline", ""],
   [
     "above-number",
-    root + "{max-width:calc(100% - 24px);inset-block-start:-30px}",
+    `${root}{max-width:calc(100% - 24px);inset-block-start:-30px}`,
   ],
 ]) {
   await page.evaluate((css) => {
@@ -80,7 +78,7 @@ for (const [name, css] of [
   })
   report.variants.push({ name, css, value })
   await page.screenshot({
-    path: path.join(q, "baseline-badge-" + name + ".jpg"),
+    path: path.join(q, `baseline-badge-${name}.jpg`),
     type: "jpeg",
     quality: 82,
   })

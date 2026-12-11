@@ -12,9 +12,9 @@ const qa = path.join(root, ".approved-qa")
 const run = process.env.CANDIDATE_RUN || "candidate-v1"
 const out = path.join(
   qa,
-  "themes-acceptance-" +
-    run +
-    (process.env.ATTEMPT ? "-" + process.env.ATTEMPT : ""),
+  `themes-acceptance-${
+    run
+  }${process.env.ATTEMPT ? "-" + process.env.ATTEMPT : ""}`,
 )
 const require = createRequire(path.join(root, "extensions/package.json"))
 const { chromium, webkit, expect } = require("@playwright/test")
@@ -102,7 +102,7 @@ async function contextFor(browser, options = {}) {
   return { context, page }
 }
 async function shot(page, name, locator) {
-  const file = path.join(out, name + ".jpg")
+  const file = path.join(out, `${name}.jpg`)
 
   if (locator) {
     await expect(locator).toBeVisible({ timeout: 15000 })
@@ -129,7 +129,7 @@ async function shot(page, name, locator) {
 
   const data = await fs.readFile(file)
   report.screenshots.push({
-    path: name + ".jpg",
+    path: `${name}.jpg`,
     bytes: data.length,
     sha256: hash(data),
   })
@@ -238,7 +238,7 @@ async function layout(stage, label) {
   return observation
 }
 async function openGame(page, id) {
-  await page.goto(state.origin + "/studio/explore?lng=en")
+  await page.goto(`${state.origin}/studio/explore?lng=en`)
   await expect(page.locator("[data-catalogue-card]")).toHaveCount(19, {
     timeout: 20000,
   })
@@ -306,7 +306,7 @@ async function gameFlow(page, game) {
   assert.equal(
     Number(await range.getAttribute("max")),
     stops.length - 1,
-    game.id + " chapter count",
+    `${game.id} chapter count`,
   )
   await pressTimeline(range, "Home")
   const seen = new Set(),
@@ -356,7 +356,7 @@ async function gameFlow(page, game) {
                 ),
             {
               timeout: 5000,
-              message: game.id + ":native result reveal " + q.authoredKey,
+              message: `${game.id}:native result reveal ${q.authoredKey}`,
             },
           )
           .toEqual(q.solutions.map((s) => s.number))
@@ -368,7 +368,7 @@ async function gameFlow(page, game) {
         assert.deepEqual(
           correct,
           q.solutions.map((s) => s.number),
-          game.id + ":authored correct answers for " + q.authoredKey,
+          `${game.id}:authored correct answers for ${q.authoredKey}`,
         )
         flow.push({
           chapter: chapter.index,
@@ -384,17 +384,17 @@ async function gameFlow(page, game) {
         (q.answers.some((a) => a.imageUrl) && chapter.phase === "voting")
       ) {
         await settleEntrances(stage)
-        await layout(stage, game.id + ":" + chapter.id)
+        await layout(stage, `${game.id}:${chapter.id}`)
 
         if (chapter.questionIndex === 0) {
-          await shot(page, game.id + "-gallery-" + chapter.phase, stage)
+          await shot(page, `${game.id}-gallery-${chapter.phase}`, stage)
         }
       }
     } else {
       await settleEntrances(stage)
       await shot(
         page,
-        game.id + "-gallery-" + chapter.index + "-" + chapter.phase,
+        `${game.id}-gallery-${chapter.index}-${chapter.phase}`,
         stage,
       )
       await readyChapter(tile, range, chapter, i)
@@ -427,7 +427,7 @@ async function gameFlow(page, game) {
   await expect(page.locator("dialog:modal")).toHaveCount(0)
   await page.mouse.move(0, 0)
   await expect(page.locator("[data-preview-active]")).toHaveCount(0)
-  record(game.id + "-all18questions-results-acts-finale-replay", { flow })
+  record(`${game.id}-all18questions-results-acts-finale-replay`, { flow })
   report.coverage.themes.push({
     id: game.id,
     version: "1.1.0",
@@ -445,7 +445,7 @@ async function fixtureCall(page, method, ...args) {
       const api = window.__approvedThemeQA
 
       if (!api || typeof api[method] !== "function") {
-        throw Error("Fixture method unavailable: " + method)
+        throw Error(`Fixture method unavailable: ${method}`)
       }
 
       return api[method](...args)
@@ -456,10 +456,9 @@ async function fixtureCall(page, method, ...args) {
 async function rendererCoverage(page, game) {
   const fixture =
     process.env.APPROVED_FIXTURE_URL ||
-    state.origin +
-      "/@fs/" +
-      root +
-      "/extensions/qa/approved-themes/renderer-fixture.html"
+    `${state.origin}/@fs/${
+      root
+    }/extensions/qa/approved-themes/renderer-fixture.html`
   await page.goto(fixture)
   await page.waitForFunction(() => window.__approvedThemeQA?.ready === true)
   await fixtureCall(page, "setTheme", game.id)
@@ -485,8 +484,8 @@ async function rendererCoverage(page, game) {
         cueOffset,
         { timeout: 5000 },
       )
-      await shot(page, game.id + "-slot-" + slot, stage)
-      record(game.id + "-native-wipe-covered-cue", {
+      await shot(page, `${game.id}-slot-${slot}`, stage)
+      record(`${game.id}-native-wipe-covered-cue`, {
         cues: await page.evaluate(
           (offset) => window.__approvedThemeQA.cues.slice(offset),
           cueOffset,
@@ -520,10 +519,10 @@ async function rendererCoverage(page, game) {
     }
 
     await settleEntrances(stage)
-    await layout(stage, game.id + ":" + slot)
+    await layout(stage, `${game.id}:${slot}`)
 
     if (slot !== "zzTransition") {
-      await shot(page, game.id + "-slot-" + slot, stage)
+      await shot(page, `${game.id}-slot-${slot}`, stage)
     }
 
     if (slot === "closing") {
@@ -532,7 +531,7 @@ async function rendererCoverage(page, game) {
 
     coverage.renderedSlots.push(slot)
   }
-  record(game.id + "-all15slots", {
+  record(`${game.id}-all15slots`, {
     renderedSlots: [...coverage.renderedSlots],
   })
   for (const count of [2, 3, 4, 5]) {
@@ -542,11 +541,11 @@ async function rendererCoverage(page, game) {
     })
     await expect(stage.locator("[data-v4-choice]")).toHaveCount(count)
     await settleEntrances(stage)
-    await layout(stage, game.id + ":images" + count)
+    await layout(stage, `${game.id}:images${count}`)
     assert.equal(await stage.locator(".og-choice-image").count(), count)
 
     if (count === 5) {
-      await shot(page, game.id + "-five-image-answers", stage)
+      await shot(page, `${game.id}-five-image-answers`, stage)
     }
   }
   for (const [label, counts] of [
@@ -559,10 +558,10 @@ async function rendererCoverage(page, game) {
       counts,
     })
     await settleEntrances(stage)
-    await layout(stage, game.id + ":" + label)
-    await shot(page, game.id + "-" + label, stage)
+    await layout(stage, `${game.id}:${label}`)
+    await shot(page, `${game.id}-${label}`, stage)
   }
-  record(game.id + "-2to5-image-answers-survey-tie-zero")
+  record(`${game.id}-2to5-image-answers-survey-tie-zero`)
   await fixtureCall(page, "showSlot", "question", {
     question: game.questions[0].title,
     answerCount: 4,
@@ -579,16 +578,16 @@ async function rendererCoverage(page, game) {
       await stage
         .getByTestId("tadazz-question-panel")
         .evaluate((e, p) => e === p, panel),
-      game.id + ":panel continuity " + slot,
+      `${game.id}:panel continuity ${slot}`,
     )
     assert(
       await stage
         .locator(".og-question-text")
         .evaluate((e, p) => e === p, title),
-      game.id + ":text continuity " + slot,
+      `${game.id}:text continuity ${slot}`,
     )
   }
-  record(game.id + "-question-dom-continuity")
+  record(`${game.id}-question-dom-continuity`)
   await fixtureCall(page, "showSlot", "timer", { answerCount: 4, seconds: 12 })
   const clock = stage.locator(".ap-clock-dock .countdown-value")
   await expect(clock).toBeVisible()
@@ -611,7 +610,7 @@ async function rendererCoverage(page, game) {
   await expect
     .poll(async () => Number(await clock.textContent()), { timeout: 3500 })
     .toBeLessThan(Number(paused))
-  record(game.id + "-live-clock-pause-resume")
+  record(`${game.id}-live-clock-pause-resume`)
   await fixtureCall(page, "setReducedMotion", true)
   await fixtureCall(page, "showSlot", "resultsReveal", {
     answerCount: 5,
@@ -627,18 +626,18 @@ async function rendererCoverage(page, game) {
       ),
   )
   await settleEntrances(stage)
-  await layout(stage, game.id + ":narrow-rtl-reduced")
-  await shot(page, game.id + "-phone-rtl-reduced", stage)
+  await layout(stage, `${game.id}:narrow-rtl-reduced`)
+  await shot(page, `${game.id}-phone-rtl-reduced`, stage)
   const body = await page.evaluate(() => ({
     width: innerWidth,
     scrollWidth: document.documentElement.scrollWidth,
   }))
-  assert(body.scrollWidth <= body.width + 1, game.id + ":horizontal overflow")
+  assert(body.scrollWidth <= body.width + 1, `${game.id}:horizontal overflow`)
   await page.setViewportSize({ width: 1920, height: 1200 })
   await fixtureCall(page, "setReducedMotion", false)
   await fixtureCall(page, "unmount")
   await expect(page.locator(".tzv4-stage")).toHaveCount(0)
-  record(game.id + "-narrow-rtl-reduced-motion-and-unmount")
+  record(`${game.id}-narrow-rtl-reduced-motion-and-unmount`)
   coverage.passed = true
   await persist()
 }
@@ -679,12 +678,12 @@ try {
       { timeout: 15000 },
     )
     await settleEntrances(stage)
-    await layout(stage, game.id + ":webkit")
-    await shot(wk.page, game.id + "-webkit", stage)
+    await layout(stage, `${game.id}:webkit`)
+    await shot(wk.page, `${game.id}-webkit`, stage)
     await wk.page.keyboard.press("Escape")
     await wk.page.mouse.move(0, 0)
     await expect(tile.locator("[data-preview-active]")).toHaveCount(0)
-    record(game.id + "-webkit-real-stage")
+    record(`${game.id}-webkit-real-stage`)
   }
   await wk.context.close()
   assert.deepEqual(report.errors, [])

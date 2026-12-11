@@ -100,7 +100,7 @@ Object.assign(window, {
             questionType: "single",
             timeSeconds: 20,
             answers: Array.from({ length: count }, (_, i) => ({
-              text: "Choice " + (i + 1),
+              text: `Choice ${i + 1}`,
             })),
             correctAnswers: [1],
           },
@@ -110,7 +110,7 @@ Object.assign(window, {
 
       if (!converted.bundleDraft) {
         throw Error(
-          "Missing native draft: " + JSON.stringify(converted.diagnostics),
+          `Missing native draft: ${JSON.stringify(converted.diagnostics)}`,
         )
       }
 

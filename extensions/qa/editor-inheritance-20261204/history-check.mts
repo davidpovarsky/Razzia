@@ -21,7 +21,7 @@ const bootstrap = await readFile(
   resolve(root, "scripts/qa/start-package-server.ts"),
   "utf8",
 )
-const password = bootstrap.match(/const password = "([^"]+)"/)?.[1]
+const password = /const password = "([^"]+)"/.exec(bootstrap)?.[1]
 assert(password)
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
@@ -57,10 +57,10 @@ try {
     localStorage.setItem("token", token)
     localStorage.setItem("i18nextLng", "en")
   }, session.token)
-  const headers = { Authorization: "Bearer " + session.token }
+  const headers = { Authorization: `Bearer ${session.token}` }
   const extras = async () => {
     const response = await page.request.get(
-      "/api/extensions/quizzes/" + fixture.quizId,
+      `/api/extensions/quizzes/${fixture.quizId}`,
       { headers },
     )
     assert(response.ok())
@@ -68,7 +68,7 @@ try {
     return (await response.json()).extras
   }
   const open = async () => {
-    await page.goto("/manager/quizz/" + fixture.quizId, {
+    await page.goto(`/manager/quizz/${fixture.quizId}`, {
       waitUntil: "domcontentloaded",
     })
     await page
@@ -88,8 +88,8 @@ try {
     ).toHaveAttribute("data-preview-theme", id, { timeout: 40000 })
   const history = async (action: "undo" | "redo") => {
     await page.getByTestId("studio-navigation-menu").click()
-    await expect(page.getByTestId("studio-" + action)).toBeEnabled()
-    await page.getByTestId("studio-" + action).click()
+    await expect(page.getByTestId(`studio-${action}`)).toBeEnabled()
+    await page.getByTestId(`studio-${action}`).click()
   }
   await open()
   await theme("family-mixup")

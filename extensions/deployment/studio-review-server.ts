@@ -174,7 +174,7 @@ function privateFile(path: string): string {
   return readFileSync(path, "utf8")
 }
 function writePrivate(path: string, value: unknown, first = false) {
-  const text = JSON.stringify(value, null, 2) + "\n"
+  const text = `${JSON.stringify(value, null, 2)}\n`
 
   if (first) {
     writeFileSync(path, text, { flag: "wx", mode: 0o600 })
@@ -186,7 +186,7 @@ function writePrivate(path: string, value: unknown, first = false) {
     privateFile(path)
   }
 
-  const temporary = path + "." + randomBytes(6).toString("hex") + ".tmp"
+  const temporary = `${path}.${randomBytes(6).toString("hex")}.tmp`
   writeFileSync(temporary, text, { flag: "wx", mode: 0o600 })
   renameSync(temporary, path)
 }
@@ -268,7 +268,7 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
     format: REVIEW_FORMAT,
     jwt: randomBytes(48).toString("base64url"),
     managerPassword: randomBytes(32).toString("base64url"),
-    keyId: "studio-review-" + randomBytes(8).toString("hex"),
+    keyId: `studio-review-${randomBytes(8).toString("hex")}`,
     signingPrivateKeyPem: privateKey
       .export({ format: "pem", type: "pkcs8" })
       .toString(),
@@ -376,10 +376,10 @@ function safeFailure(message: string, status = 403) {
   )
 }
 
-/** Completes only the internal redirect returned by the real media auth route.
- * Caddy does not implement nginx X-Accel-Redirect, so the review adapter uses
- * the same safe native media reader after that route has authorized the cookie.
- */
+// Completes only the internal redirect returned by the real media auth route.
+// Caddy does not implement nginx X-Accel-Redirect, so the review adapter uses
+// the same safe native media reader after that route has authorized the cookie.
+//
 async function completeAuthorizedMedia(request: Request, response: Response) {
   const redirect = response.headers.get("X-Accel-Redirect")
 
@@ -436,16 +436,13 @@ async function completeAuthorizedMedia(request: Request, response: Response) {
         start > end ||
         start >= bytes.length
       ) {
-        headers.set("Content-Range", "bytes */" + bytes.length)
+        headers.set("Content-Range", `bytes */${bytes.length}`)
 
         return new Response(null, { status: 416, headers })
       }
 
       status = 206
-      headers.set(
-        "Content-Range",
-        "bytes " + start + "-" + end + "/" + bytes.length,
-      )
+      headers.set("Content-Range", `bytes ${start}-${end}/${bytes.length}`)
     }
   }
 
@@ -474,7 +471,7 @@ async function installBuiltinAssets(options: ReviewOptions) {
   >()
   for (const asset of REVIEWED_BUILTIN_ASSETS) {
     const pin = {
-      path: "packages/web/public" + asset.url,
+      path: `packages/web/public${asset.url}`,
       bytes: asset.bytes,
       sha256: asset.sha256,
     }
@@ -550,7 +547,7 @@ export async function createReviewSample(
   ])
   const quizz = quizzValidator.parse({
     gameMode: "quiz",
-    subject: "בדיקת הסטודיו · " + name,
+    subject: `בדיקת הסטודיו · ${name}`,
     questions: [
       {
         type: "single",
@@ -697,7 +694,7 @@ async function seedReviewGames(
   }
 
   const login = await nativeFetch(
-    new Request(options.origin + "/api/accounts/login", {
+    new Request(`${options.origin}/api/accounts/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(secrets.reviewer),
@@ -719,7 +716,7 @@ async function seedReviewGames(
       new Request(options.origin + path, {
         method: body === undefined ? "GET" : "POST",
         headers: {
-          Authorization: "Bearer " + token,
+          Authorization: `Bearer ${token}`,
           ...(body === undefined ? {} : { "Content-Type": "application/json" }),
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -739,7 +736,7 @@ async function seedReviewGames(
       continue
     }
 
-    const subject = "בדיקת הסטודיו · " + name
+    const subject = `בדיקת הסטודיו · ${name}`
     // A startup interrupted just after storage commit may not yet have written
     // its receipt. Adopt only this account's named sample, never overwrite it.
     const retained = existing.find((game) => game.subject === subject)
@@ -759,7 +756,7 @@ async function seedReviewGames(
       const response = await call("/api/extensions/quizzes", sample)
 
       if (response.status !== 201) {
-        throw Error("Review sample creation failed: HTTP " + response.status)
+        throw Error(`Review sample creation failed: HTTP ${response.status}`)
       }
 
       quizId = ((await response.json()) as { quizId: string }).quizId
@@ -828,20 +825,19 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
           "base64url",
         ),
         config: {
-          issuer: options.origin + "/oauth",
-          resource: options.origin + "/mcp",
-          resourceMetadataUrl:
-            options.origin + "/.well-known/oauth-protected-resource",
+          issuer: `${options.origin}/oauth`,
+          resource: `${options.origin}/mcp`,
+          resourceMetadataUrl: `${options.origin}/.well-known/oauth-protected-resource`,
           firstPartyOrigins: [options.origin],
         },
         clients: [
           {
             clientId: "studio-review-local",
-            redirectUris: [options.origin + "/oauth/callback"],
+            redirectUris: [`${options.origin}/oauth/callback`],
             scopes: ["tadazz.drafts.read", "tadazz.drafts.write"],
           },
         ],
-        consentPageUrl: options.origin + "/studio/oauth-consent",
+        consentPageUrl: `${options.origin}/studio/oauth-consent`,
         allowedOrigins: [options.origin],
         authoring: {
           allowedPublicAssetUrls: new Set<string>(),
@@ -849,7 +845,7 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         },
         rateLimit: createPrincipalRateLimiter(),
         nativeSave: {
-          consentPageUrl: options.origin + "/studio/native-save-consent",
+          consentPageUrl: `${options.origin}/studio/native-save-consent`,
         },
       },
     })
@@ -898,7 +894,7 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         format: REVIEW_FORMAT,
         pid: process.pid,
         origin: options.origin,
-        listen: "127.0.0.1:" + options.port,
+        listen: `127.0.0.1:${options.port}`,
         configRoot,
         siteDist: options.siteDist,
         siteIndexSha256: digest(
@@ -984,7 +980,7 @@ if (
         JSON.stringify({
           ready: true,
           origin: runtime.options.origin,
-          listen: "127.0.0.1:" + runtime.options.port,
+          listen: `127.0.0.1:${runtime.options.port}`,
           environment: "review",
         }),
       )

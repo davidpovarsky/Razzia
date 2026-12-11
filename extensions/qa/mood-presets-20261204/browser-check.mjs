@@ -145,7 +145,7 @@ try {
           replacement: path.join(qa, "fixture-media.tsx"),
         },
         ...["common", "web", "socket"].map((name) => ({
-          find: "@razzia/" + name,
+          find: `@razzia/${name}`,
           replacement: path.join(root, "packages", name, "src"),
         })),
         {

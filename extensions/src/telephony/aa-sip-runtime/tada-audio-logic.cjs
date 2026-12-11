@@ -10,20 +10,12 @@ const CUES = Object.freeze({
 const live = new Map()
 
 const AUDIO_READ = (cue, key, timeout = 30) =>
-  "read=f-/9/" +
-  cue +
-  "=" +
-  key +
-  ",,1,1," +
-  timeout +
-  ",No,no,no,,,,Ok,None,,no"
+  `read=f-/9/${cue}=${key},,1,1,${timeout},No,no,no,,,,Ok,None,,no`
 
 const introRead = (key, joined = true) =>
   joined
-    ? "read=f-/9/000.f-/9/001.f-/9/005=" +
-      key +
-      ",,1,1,30,No,no,no,,,,Ok,None,,no"
-    : "read=f-/9/000.f-/9/005=" + key + ",,1,1,30,No,no,no,,,,Ok,None,,no"
+    ? `read=f-/9/000.f-/9/001.f-/9/005=${key},,1,1,30,No,no,no,,,,Ok,None,,no`
+    : `read=f-/9/000.f-/9/005=${key},,1,1,30,No,no,no,,,,Ok,None,,no`
 
 function createSession(meta = {}) {
   return {
@@ -44,7 +36,7 @@ function createSession(meta = {}) {
 }
 
 function nextKey(s) {
-  return "td" + ++s.seq
+  return `td${++s.seq}`
 }
 
 function isDigit(v) {
@@ -122,12 +114,12 @@ function event(s, keyValue, current, options = {}) {
 
     return {
       cue: CUES.join,
-      body: AUDIO_READ(CUES.join, "td" + s.seq),
+      body: AUDIO_READ(CUES.join, `td${s.seq}`),
       event: "join_confirmed_audio",
     }
   }
 
-  const previous = "td" + s.seq
+  const previous = `td${s.seq}`
   const rawVal =
     current && typeof current.get === "function"
       ? current.get(previous)

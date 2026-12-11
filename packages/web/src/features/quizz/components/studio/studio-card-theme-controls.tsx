@@ -30,7 +30,10 @@ export function StudioCardThemeControls() {
         t(key),
       )
     : selected.id
-  if (!selectedTimelineItem) return null
+
+  if (!selectedTimelineItem) {
+    return null
+  }
 
   const assignment = selectedTimelineItem.themeAssignment
   const definitions = [...registry.listLatest()]
@@ -44,7 +47,10 @@ export function StudioCardThemeControls() {
       )
     ) {
       const saved = registry.get(choice.id, choice.version)
-      if (saved) definitions.push(saved)
+
+      if (saved) {
+        definitions.push(saved)
+      }
     }
   }
   const options = [
@@ -68,11 +74,16 @@ export function StudioCardThemeControls() {
     choice: SequenceThemeChoice | undefined,
   ) => {
     editStudioContent((draft) => {
-      if (draft.extras.schemaVersion !== 2) return
+      if (draft.extras.schemaVersion !== 2) {
+        return
+      }
       const card = draft.extras.timeline.find(
         (entry) => entry.id === selectedTimelineItem.id,
       )
-      if (!card) return
+
+      if (!card) {
+        return
+      }
       const next = { ...card.themeAssignment, [scope]: choice }
       card.themeAssignment =
         next.round === undefined && next.card === undefined ? undefined : next
@@ -97,6 +108,7 @@ export function StudioCardThemeControls() {
     )
   const pinned = (scope: "round" | "card") => {
     const choice = assignment?.[scope]
+
     return choice && choice !== "default" ? choice.composition : undefined
   }
   const update = (scope: "round" | "card", value: string) => {
@@ -109,9 +121,13 @@ export function StudioCardThemeControls() {
           : pin
             ? { id: pin.id, version: pin.version }
             : undefined
-    if (value !== "inherit" && choice === undefined) return
+
+    if (value !== "inherit" && choice === undefined) {
+      return
+    }
     assign(scope, choice)
   }
+
   return (
     <details
       className="studio-card-theme-fields"

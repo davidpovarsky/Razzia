@@ -1,16 +1,19 @@
 /** Public, first-party demonstration media. Never resolve account/customer files. */
-type Media = { choices?: string[]; question?: string; imageOnly?: boolean }
+interface Media {
+  choices?: string[]
+  question?: string
+  imageOnly?: boolean
+}
 const gallery = "/tadazz-show/gallery/"
 const examples = (id: string, slug: string, count = 4) =>
   Array.from(
     { length: count },
-    (_, i) =>
-      gallery + id + "-example-" + (slug ? slug + "-" : "") + (i + 1) + ".webp",
+    (_, i) => `${gallery + id}-example-${slug ? slug + "-" : ""}${i + 1}.webp`,
   )
 const photos = (choices: string[]): Media => ({ choices, imageOnly: true })
 const reference = (question: string): Media => ({ question })
 const illustrated = (id: string, n: number): Media => ({
-  choices: examples(id, "q" + n),
+  choices: examples(id, `q${n}`),
 })
 const childPhotos = examples("the-big-12", "child")
 const byGame: Record<string, Record<number, Media>> = {

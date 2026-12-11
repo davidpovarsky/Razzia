@@ -74,7 +74,7 @@ describe("public authored leaderboard metadata", () => {
       })
       const session = new ExtensionGameSession("synthetic-live-show", extras)
       const realPlayers = Array.from({ length: 16 }, (_, i) => ({
-        displayName: "Player " + (i + 1),
+        displayName: `Player ${i + 1}`,
         points: 1600 - i * 100,
       }))
       session.setDelegate({

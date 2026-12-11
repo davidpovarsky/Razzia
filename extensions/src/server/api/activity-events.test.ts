@@ -31,7 +31,9 @@ const base = new Map<string, Record<string, unknown>>()
 const injections: StorageInjections = {
   getPath: (file = "") => path.join(directory, file),
   getQuizzById: (id) => {
-    if (!base.has(id)) throw new Error("errors:quizz.notFound")
+    if (!base.has(id)) {
+      throw new Error("errors:quizz.notFound")
+    }
 
     return structuredClone(base.get(id)!)
   },
@@ -47,7 +49,9 @@ const injections: StorageInjections = {
     return { id }
   },
   updateQuizz: (id, data) => {
-    if (!base.has(id)) throw new Error("errors:quizz.notFound")
+    if (!base.has(id)) {
+      throw new Error("errors:quizz.notFound")
+    }
 
     const value = { id, ...(data as Record<string, unknown>) }
     base.set(id, value)

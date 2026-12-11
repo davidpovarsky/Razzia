@@ -15,7 +15,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 })
 const page = await browser.newPage({ viewport: { width: 1280, height: 820 } })
-await page.goto(state.origin + "/?game=royal-quiz")
+await page.goto(`${state.origin}/?game=royal-quiz`)
 await page.waitForFunction(
   () => document.querySelector("#status")?.dataset.ready === "true",
   null,
@@ -141,7 +141,7 @@ for (const [name, css] of [
   await page.waitForTimeout(180)
   report.variants.push({ name, css, nodes: await inspect() })
   await page.screenshot({
-    path: path.join(here, "probe-" + name + ".jpg"),
+    path: path.join(here, `probe-${name}.jpg`),
     type: "jpeg",
     quality: 82,
   })

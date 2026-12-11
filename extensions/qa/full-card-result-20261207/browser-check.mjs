@@ -17,7 +17,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const baseline = process.env.QA_BASELINE === "1",
   engine = process.env.QA_BROWSER ?? "chromium",
-  label = process.env.QA_LABEL ?? (baseline ? "before" : "after") + "-" + engine
+  label = process.env.QA_LABEL ?? `${baseline ? "before" : "after"}-${engine}`
 const out = path.join(root, ".full-card-result-evidence", label)
 await mkdir(out, { recursive: true })
 await build({
@@ -78,34 +78,46 @@ const mime = {
 }
 const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? "/", "http://localhost")
+
   if (u.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
       '<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (u.pathname === "/fixture.mjs") {
     res.writeHead(200, { "content-type": "text/javascript" })
     res.end(js)
+
     return
   }
+
   if (u.pathname === "/fixture.css") {
     res.writeHead(200, { "content-type": "text/css" })
     res.end(css)
+
     return
   }
+
   if (u.pathname === "/favicon.ico") {
     res.writeHead(204)
     res.end()
+
     return
   }
+
   const f = path.resolve(publicRoot, decodeURIComponent(u.pathname).slice(1))
+
   if (!f.startsWith(publicRoot + path.sep)) {
     res.writeHead(403)
     res.end()
+
     return
   }
+
   try {
     res.writeHead(200, {
       "content-type": mime[path.extname(f)] ?? "application/octet-stream",
@@ -120,6 +132,7 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r))
 
 let browser
+
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
@@ -133,8 +146,8 @@ try {
   )
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.revealQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.revealQA))
   const call = (method, ...args) =>
     page.evaluate(
       async ({ method, args }) => window.revealQA[method](...args),
@@ -157,6 +170,7 @@ try {
       resultElapsedMs: ms,
       ...opts,
     })
+
     return await call("sample")
   }
   function verify(theme, sample, ms, opts = {}) {
@@ -190,7 +204,7 @@ try {
     // END additive full-card paint admission
     const counts = opts.counts ?? [20, 10, 60, 10]
     const solutions = opts.survey ? [] : (opts.solutions ?? [2])
-    const cards = sample.cards
+    const { cards } = sample
     assert.equal(
       cards.length,
       counts.length,
@@ -214,17 +228,19 @@ try {
           expected: (counts[i] * p) / 100,
         }),
       )
+
       if (opts.showPercentages !== false) {
         assert.equal(c.labelVisible, true)
         assert(
           Math.abs(parseInt(c.percentage, 10) - Math.round(counts[i] * p)) <= 1,
           JSON.stringify({ test: "digits", theme, ms, c }),
         )
-      } else
+      } else {
         assert(
           !c.labelVisible,
           JSON.stringify({ test: "hidden digits", theme, c }),
         )
+      }
       assert.equal(
         c.correct,
         !opts.survey && ms >= 3000 && solutions.includes(i),
@@ -233,16 +249,23 @@ try {
         c.incorrect,
         !opts.survey && ms >= 3000 && !solutions.includes(i),
       )
-      if (c.correct) assert.equal(c.accent, "#168442")
-      else if (c.incorrect) assert.equal(c.accent, "#cb303a")
-      else assert(!["#168442", "#cb303a"].includes(c.accent))
+
+      if (c.correct) {
+        assert.equal(c.accent, "#168442")
+      } else if (c.incorrect) {
+        assert.equal(c.accent, "#cb303a")
+      } else {
+        assert(!["#168442", "#cb303a"].includes(c.accent))
+      }
     })
-    if (ms < 3000)
+
+    if (ms < 3000) {
       assert(
         sample.badges.every(
           (b) => b.hidden === "true" && b.visible === "hidden",
         ),
       )
+    }
   }
   for (const theme of themes) {
     for (const ms of [0, 1500, 2999, 3000, 5000]) {
@@ -305,15 +328,15 @@ try {
     }
     await sampleAt(theme, 5000)
     await page.screenshot({
-      path: path.join(out, theme.id + "-" + theme.version + ".png"),
+      path: path.join(out, `${theme.id}-${theme.version}.png`),
     })
     await sampleAt(theme, 5000, { photo: true })
     await page.screenshot({
-      path: path.join(out, theme.id + "-" + theme.version + "-photo.png"),
+      path: path.join(out, `${theme.id}-${theme.version}-photo.png`),
     })
     await sampleAt(theme, 5000, { imageAnswers: true })
     await page.screenshot({
-      path: path.join(out, theme.id + "-" + theme.version + "-images.png"),
+      path: path.join(out, `${theme.id}-${theme.version}-images.png`),
     })
     console.log("PASS edges", theme.id, theme.version)
   }
@@ -346,6 +369,7 @@ try {
     console.error("Full-card paint evidence could not be retained", error)
     process.exitCode = 1
   }
+
   // END additive full-card paint receipt
   await writeFile(
     path.join(out, "receipt.json"),

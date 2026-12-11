@@ -226,9 +226,9 @@ describe("authored native scene text", () => {
       )
       expect(html).toContain('data-testid="tadazz-screen-message"')
       expect(html).toContain(
-        'data-studio-element="' +
-          (kind === "interimResults" ? "results" : "leaderboard") +
-          '"',
+        `data-studio-element="${
+          kind === "interimResults" ? "results" : "leaderboard"
+        }"`,
       )
       expect(html).toContain('data-studio-element="title"')
       expect(html).toContain(title)

@@ -13,7 +13,7 @@ export const audienceChoices = [
   "Organisations",
 ] as const
 
-export type ExtraFilters = {
+export interface ExtraFilters {
   duration: (typeof durationChoices)[number]
   format: (typeof formatChoices)[number]
   audience: (typeof audienceChoices)[number]

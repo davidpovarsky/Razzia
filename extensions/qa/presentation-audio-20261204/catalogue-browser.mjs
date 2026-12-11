@@ -71,7 +71,7 @@ try {
               new URL(req.url, "http://local").pathname,
             )
             const file = roots
-              .map((base) => path.resolve(base, "." + pathname))
+              .map((base) => path.resolve(base, `.${pathname}`))
               .find(
                 (file) =>
                   roots.some((base) => file.startsWith(base + path.sep)) &&
@@ -83,7 +83,7 @@ try {
               return next()
             }
 
-            const size = fs.statSync(file).size,
+            const { size } = fs.statSync(file),
               ext = path.extname(file),
               types = {
                 ".mp3": "audio/mpeg",
@@ -130,7 +130,7 @@ try {
           replacement: path.join(root, "extensions/node_modules/zod/index.js"),
         },
         ...["common", "web", "socket"].map((name) => ({
-          find: "@razzia/" + name,
+          find: `@razzia/${name}`,
           replacement: path.join(root, "packages", name, "src"),
         })),
         {
@@ -153,7 +153,7 @@ try {
     },
   })
   await server.listen()
-  const port = server.httpServer.address().port
+  const { port } = server.httpServer.address()
   browser = await (engine === "webkit" ? webkit : chromium).launch(
     engine === "webkit"
       ? { headless: true }
@@ -176,7 +176,7 @@ try {
       Original = window.Audio,
       latest = new WeakMap()
     window.__catalogueAudio = { audios, plays }
-    window.Audio = function (src) {
+    window.Audio = function Audio(src) {
       const a = new Original(src)
       audios.push(a)
       for (const event of [
@@ -205,7 +205,7 @@ try {
       return a
     }
     window.Audio.prototype = Original.prototype
-    const play = HTMLMediaElement.prototype.play
+    const { play } = HTMLMediaElement.prototype
     HTMLMediaElement.prototype.play = function () {
       if (this instanceof HTMLAudioElement) {
         const attempt = {

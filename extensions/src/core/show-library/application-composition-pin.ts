@@ -141,7 +141,7 @@ export function projectApplicationComposition(
       return
     }
 
-    const elements = value.elements
+    const { elements } = value
 
     if (!elements || typeof elements !== "object") {
       return

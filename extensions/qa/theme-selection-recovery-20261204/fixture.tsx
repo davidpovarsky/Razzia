@@ -17,8 +17,8 @@ await i18n.init({
 })
 const documentFor = (account: string) => {
   const document = builderDocumentFixture()
-  document.id = "theme-" + account
-  document.name = "Synthetic Theme " + account
+  document.id = `theme-${account}`
+  document.name = `Synthetic Theme ${account}`
 
   return {
     document,
@@ -30,15 +30,13 @@ const documentFor = (account: string) => {
 const publications = { a: documentFor("a"), b: documentFor("b") }
 const account = (id: string) =>
   setToken(
-    "local." +
-      btoa(
-        JSON.stringify({
-          sub: "synthetic-" + id,
-          exp: Math.floor(Date.now() / 1000) + 3600,
-          role: "manager",
-        }),
-      ) +
-      ".synthetic",
+    `local.${btoa(
+      JSON.stringify({
+        sub: "synthetic-" + id,
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        role: "manager",
+      }),
+    )}.synthetic`,
   )
 account("a")
 const selected: any[] = []

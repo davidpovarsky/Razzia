@@ -111,8 +111,8 @@ Object.assign(window, {
       ? {
           playerDisplay: "registered" as const,
           roster: Array.from({ length: 40 }, (_, index) => ({
-            id: "synthetic-" + index,
-            label: "Synthetic Player " + (index + 1),
+            id: `synthetic-${index}`,
+            label: `Synthetic Player ${index + 1}`,
             connected: index < 5,
           })),
         }

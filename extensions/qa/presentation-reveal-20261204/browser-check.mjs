@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const baseline = process.env.QA_BASELINE === "1",
   engine = process.env.QA_BROWSER ?? "chromium",
-  label = process.env.QA_LABEL ?? (baseline ? "before" : "after") + "-" + engine
+  label = process.env.QA_LABEL ?? `${baseline ? "before" : "after"}-${engine}`
 const out = path.join(root, ".presentation-themes-evidence", label)
 await mkdir(out, { recursive: true })
 await build({
@@ -142,8 +142,8 @@ try {
     reducedMotion: "no-preference",
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.revealQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.revealQA))
   const call = async (method, ...args) => {
     console.log(
       JSON.stringify({
@@ -165,10 +165,7 @@ try {
             () =>
               reject(
                 new Error(
-                  "QA operation timed out: " +
-                    method +
-                    " " +
-                    JSON.stringify(args),
+                  `QA operation timed out: ${method} ${JSON.stringify(args)}`,
                 ),
               ),
             20000,
@@ -297,12 +294,9 @@ try {
           correct,
         })
         checks.push(
-          theme.id +
-            "@" +
-            theme.version +
-            " / reduced=" +
-            reduced +
-            ": 1500,2999,3000,5000 ms, correct badge, aria and cue",
+          `${theme.id}@${theme.version} / reduced=${
+            reduced
+          }: 1500,2999,3000,5000 ms, correct badge, aria and cue`,
         )
       }
     }
@@ -321,8 +315,9 @@ try {
       assert(s.badges.filter((b) => b.hidden === "false").length === 1)
       assert(!s.cues.some((c) => c.name === "top-pick-reveal"))
       checks.push(
-        "survey percentages and favourite without correctness, reduced=" +
-          reduced,
+        `survey percentages and favourite without correctness, reduced=${
+          reduced
+        }`,
       )
     }
     await call("load", {

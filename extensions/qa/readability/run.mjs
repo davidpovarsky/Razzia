@@ -253,7 +253,7 @@ try {
       continue
     }
 
-    console.log("THEME " + theme.id + "@" + theme.version)
+    console.log(`THEME ${theme.id}@${theme.version}`)
 
     if (
       limited &&
@@ -312,7 +312,7 @@ try {
       },
     ]
     for (const c of cases) {
-      const name = theme.id + "-" + theme.version + "-" + c.name
+      const name = `${theme.id}-${theme.version}-${c.name}`
       await page.evaluate((config) => window.runReadability(config), {
         ...theme,
         ...c,
@@ -348,11 +348,11 @@ try {
             theme.id,
           ))
       ) {
-        await page.screenshot({ path: path.join(out, name + ".png") })
+        await page.screenshot({ path: path.join(out, `${name}.png`) })
       }
 
       if (!ok) {
-        console.log("FAIL " + name)
+        console.log(`FAIL ${name}`)
       }
     }
   }
@@ -384,14 +384,14 @@ try {
         ) &&
         !g.overlap
       results.push({
-        name: id + "-viewport-" + viewport.width,
+        name: `${id}-viewport-${viewport.width}`,
         ok,
         geometry: g,
       })
 
       if (viewport.width !== 2560) {
         await page.screenshot({
-          path: path.join(out, id + "-" + viewport.width + ".png"),
+          path: path.join(out, `${id}-${viewport.width}.png`),
         })
       }
     }
@@ -479,7 +479,7 @@ try {
         }),
       )
       results.push({
-        name: "native-" + viewport.width + "-" + c.name,
+        name: `native-${viewport.width}-${c.name}`,
         ok: g.length === 4 && g.every((x) => x.inside),
         geometry: g,
       })
@@ -490,10 +490,7 @@ try {
         !g.every((x) => x.inside)
       ) {
         await page.screenshot({
-          path: path.join(
-            out,
-            "native-" + viewport.width + "-" + c.name + ".png",
-          ),
+          path: path.join(out, `native-${viewport.width}-${c.name}.png`),
         })
       }
     }

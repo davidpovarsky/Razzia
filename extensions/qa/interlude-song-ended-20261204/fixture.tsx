@@ -52,7 +52,7 @@ window.Audio = new Proxy(BrowserAudio, {
     return audio
   },
 })
-const play = HTMLMediaElement.prototype.play
+const { play } = HTMLMediaElement.prototype
 HTMLMediaElement.prototype.play = function () {
   return window.blockPlayback
     ? Promise.reject(new DOMException("QA autoplay denial", "NotAllowedError"))

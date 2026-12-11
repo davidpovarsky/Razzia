@@ -68,8 +68,8 @@ const aliases = {
 }
 async function moduleFile(base) {
   for (const candidate of [
-    base + ".ts",
-    base + ".tsx",
+    `${base}.ts`,
+    `${base}.tsx`,
     join(base, "index.ts"),
     join(base, "index.tsx"),
   ]) {
@@ -79,7 +79,7 @@ async function moduleFile(base) {
       return candidate
     } catch {}
   }
-  throw new Error("Missing module " + base)
+  throw new Error(`Missing module ${base}`)
 }
 const plugin = {
   name: "synthetic-editor-context-only",
@@ -189,12 +189,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 720, height: 900 } })
   page.on("pageerror", (error) => errors.push(String(error)))
   await page.route("**/*", (route) => {
-    if (
-      route
-        .request()
-        .url()
-        .startsWith(origin + "/")
-    ) {
+    if (route.request().url().startsWith(`${origin}/`)) {
       return route.continue()
     }
 
@@ -203,7 +198,7 @@ try {
     return route.abort()
   })
   for (const locale of locales) {
-    await page.goto(origin + "/?locale=" + locale, {
+    await page.goto(`${origin}/?locale=${locale}`, {
       waitUntil: "networkidle",
     })
     const expected = dictionaries[locale].themes.designInheritance
@@ -211,24 +206,24 @@ try {
     await trigger.waitFor({ state: "visible" })
     assert(
       (await trigger.getAttribute("aria-label")) === expected.label,
-      locale + " accessible name",
+      `${locale} accessible name`,
     )
     assert(
       (await trigger.innerText()).trim() === expected.themeDefault,
-      locale + " initial label",
+      `${locale} initial label`,
     )
     assert(
       (await page
         .locator("label")
         .filter({ hasText: expected.label })
         .count()) === 1,
-      locale + " visible label",
+      `${locale} visible label`,
     )
 
     if (locale !== "en") {
       assert(
         expected.label !== dictionaries.en.themes.designInheritance.label,
-        locale + " English fallback",
+        `${locale} English fallback`,
       )
     }
 
@@ -245,14 +240,14 @@ try {
           expected.extended,
           expected.independent,
         ]),
-      locale + " options",
+      `${locale} options`,
     )
     const direction = await list.evaluate(
       (element) => getComputedStyle(element).direction,
     )
     assert(
       direction === (locale === "he" ? "rtl" : "ltr"),
-      locale + " direction",
+      `${locale} direction`,
     )
     await page.keyboard.press("End")
     await page.keyboard.press("Enter")
@@ -270,14 +265,14 @@ try {
     const state = await page.evaluate(() => window.__extras)
     assert(
       JSON.stringify(state).includes('"inheritance":"independent"'),
-      locale + " keyboard mutation",
+      `${locale} keyboard mutation`,
     )
     assert(
       await trigger.evaluate((element) => document.activeElement === element),
-      locale + " focus restoration",
+      `${locale} focus restoration`,
     )
     await page.screenshot({
-      path: join(evidence, locale + "-independent.png"),
+      path: join(evidence, `${locale}-independent.png`),
     })
     await trigger.press("Enter")
     await list.waitFor()
@@ -295,13 +290,13 @@ try {
       (await page
         .getByText(expected.independentHelp, { exact: true })
         .count()) === 0,
-      locale + " reset description",
+      `${locale} reset description`,
     )
     assert(
       !(await page.evaluate(() => JSON.stringify(window.__extras))).includes(
         '"inheritance":"independent"',
       ),
-      locale + " reset mutation",
+      `${locale} reset mutation`,
     )
     checks.push({
       locale,
