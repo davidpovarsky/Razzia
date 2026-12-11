@@ -128,3 +128,14 @@
   .answer-index {
   font-size: calc(22px / var(--scale));
 }
+
+/* The compact question header already identifies the game. The legacy small
+   decorative brand sits under the native round pill; omit it only here, as
+   the other native celebration question layouts do, while the timer keeps
+   its reserved corner and all landscape/custom compositions keep the logo. */
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:has(
+    .q-frame
+  )
+  .stage-identity {
+  display: none;
+}
