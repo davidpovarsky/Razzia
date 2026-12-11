@@ -232,7 +232,8 @@ const api = {
     preview?: boolean
   }) {
     await prepare(input.preview)
-    let elapsedMs: number | undefined
+    let elapsedMs: number | undefined = undefined
+
     if (input.authority === "missing") {
       elapsedMs = undefined
     } else if (input.authority === "negative") {

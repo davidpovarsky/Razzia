@@ -94,77 +94,83 @@ interface ParityLoadOptions {
   inputMode?: "input" | "slider"
   target?: number
 }
+function loadParityPreview({
+  theme,
+  kind = "estimation",
+  role = "manager",
+  survey = false,
+  inputMode = "input",
+  target = -12.5,
+}: ParityLoadOptions) {
+  runtime?.dispose()
+  runtime = mount(surface, css, () => {
+    unavailable += 1
+  })
+  const converted = authoredShowToNativeBundleDraft(showSource())
+
+  if (!converted.bundleDraft) {
+    throw new Error("Missing native bundle")
+  }
+
+  const native = converted.bundleDraft
+
+  if (kind === "estimation") {
+    native.quizz.questions[0] = {
+      ...native.quizz.questions[0],
+      type: "estimation",
+      playMode: survey ? "survey" : "quiz",
+      question: survey
+        ? "What is your estimate?"
+        : "Estimate the temperature",
+      answers: [],
+      solutions: survey ? undefined : [target],
+      options: { inputMode, min: -100, max: 100, step: 0.25, margin: 1.5 },
+    }
+  }
+
+  const authored = nativeBundleToAuthoredShow(native)
+  authored.defaults = {
+    ...authored.defaults,
+    showTheme: { id: theme, version: "1.0.0", overrides: {} },
+  }
+  const snapshot = createEditorPreviewSnapshot(
+    authored,
+    native.extras.timeline,
+  )
+
+  if (!snapshot) {
+    throw new Error("Valid native question was rejected by the editor")
+  }
+
+  const draft = normalizeApplicationPreviewDraft(
+    {
+      source: {
+        kind: "account-owned",
+        quizId: "native-parity",
+        immutableRevision: "a".repeat(64),
+      },
+      show: snapshot.show,
+      assets: [],
+    },
+    { role: "manager", locale: "en", reducedMotion: true },
+  )
+  const plan = resolveApplicationPreviewPlan(draft)
+
+  if (plan.resolution.kind !== "exact") {
+    throw new Error("Native question has no exact preview")
+  }
+
+  current = { native, show: snapshot.show, role, plan }
+
+  return { plan, question: native.quizz.questions[0], show: snapshot.show }
+}
+
 Object.assign(window, {
   nativeParity: {
-    async load({
-      theme,
-      kind = "estimation",
-      role = "manager",
-      survey = false,
-      inputMode = "input",
-      target = -12.5,
-    }: ParityLoadOptions) {
-      runtime?.dispose()
-      runtime = mount(surface, css, () => {
-        unavailable += 1
+    load(options: ParityLoadOptions) {
+      return new Promise<ReturnType<typeof loadParityPreview>>((resolve) => {
+        resolve(loadParityPreview(options))
       })
-      const converted = authoredShowToNativeBundleDraft(showSource())
-
-      if (!converted.bundleDraft) {
-        throw new Error("Missing native bundle")
-      }
-
-      const native = converted.bundleDraft
-
-      if (kind === "estimation") {
-        native.quizz.questions[0] = {
-          ...native.quizz.questions[0],
-          type: "estimation",
-          playMode: survey ? "survey" : "quiz",
-          question: survey
-            ? "What is your estimate?"
-            : "Estimate the temperature",
-          answers: [],
-          solutions: survey ? undefined : [target],
-          options: { inputMode, min: -100, max: 100, step: 0.25, margin: 1.5 },
-        }
-      }
-
-      const authored = nativeBundleToAuthoredShow(native)
-      authored.defaults = {
-        ...authored.defaults,
-        showTheme: { id: theme, version: "1.0.0", overrides: {} },
-      }
-      const snapshot = createEditorPreviewSnapshot(
-        authored,
-        native.extras.timeline,
-      )
-
-      if (!snapshot) {
-        throw new Error("Valid native question was rejected by the editor")
-      }
-
-      const draft = normalizeApplicationPreviewDraft(
-        {
-          source: {
-            kind: "account-owned",
-            quizId: "native-parity",
-            immutableRevision: "a".repeat(64),
-          },
-          show: snapshot.show,
-          assets: [],
-        },
-        { role: "manager", locale: "en", reducedMotion: true },
-      )
-      const plan = resolveApplicationPreviewPlan(draft)
-
-      if (plan.resolution.kind !== "exact") {
-        throw new Error("Native question has no exact preview")
-      }
-
-      current = { native, show: snapshot.show, role, plan }
-
-      return { plan, question: native.quizz.questions[0], show: snapshot.show }
     },
     seek,
     async rejectChoices(count: number) {

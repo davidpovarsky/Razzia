@@ -79,7 +79,7 @@ try {
   await page.waitForFunction(() => Boolean(window.surveyQA))
   const call = (method, ...args) =>
     page.evaluate(
-      async ({ method: qaMethod, args: qaArgs }) =>
+      ({ method: qaMethod, args: qaArgs }) =>
         window.surveyQA[qaMethod](...qaArgs),
       { method, args },
     )

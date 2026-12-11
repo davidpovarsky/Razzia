@@ -48,7 +48,7 @@ try {
     viewport: { width: 1440, height: 900 },
   })
   page.on("pageerror", (error) => errors.push(String(error)))
-  await page.route("**/*", async (route) => {
+  await page.route("**/*", (route) => {
     const url = new URL(route.request().url())
 
     if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react"
+import type { ExtensionStateEnvelope } from "../../src/core"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import i18next from "i18next"
@@ -13,6 +14,50 @@ import extensionEnglish from "../../src/locales/en/extensions.json"
 import commonEnglish from "../../../packages/web/src/locales/en/common.json"
 import { sent, setConnected } from "./socket-fixture"
 
+interface SyntheticHostSnapshot {
+  v: 1
+  gameId: string
+  seq: number
+  epoch: number
+  phase: string
+  questionId: string
+  extras: {
+    canPrevious: boolean
+    willReopenQuestion?: boolean
+    viewingHistory?: {
+      index: number
+      data: {
+        questionText: string
+        answers: string[]
+        solutions: number[]
+        playerAnswersCount: number
+      }
+    }
+  }
+  pause: { paused: boolean }
+  qaCurrentQuestion?: number
+}
+
+interface HostFixtureApi {
+  update: (patch: Partial<SyntheticHostSnapshot>) => void
+  updateBeforeEffects: (
+    patch: Partial<SyntheticHostSnapshot>,
+    key: string,
+  ) => void
+  denyFullscreen: () => void
+}
+
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({
   lng: "en",
@@ -20,11 +65,13 @@ await i18n.init({
   resources: { en: { extensions: extensionEnglish, common: commonEnglish } },
   interpolation: { escapeValue: false },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(
+  requireFixtureValue(document.getElementById("root"), "Missing QA root"),
+)
 let generation = 0
-let api: any = undefined
+let api: HostFixtureApi | undefined = undefined
 function Fixture({ phase }: { phase: string }) {
-  const [state, setState] = useState<any>({
+  const [state, setState] = useState<SyntheticHostSnapshot>({
     v: 1,
     gameId: `fault-injected-room-${generation}`,
     seq: 1,
@@ -41,10 +88,13 @@ function Fixture({ phase }: { phase: string }) {
   const status =
     phase === "responses" ? STATUS.SHOW_RESPONSES : STATUS.SELECT_ANSWER
   const currentQuestion = state.qaCurrentQuestion ?? 2
+  // Keep the original partial synthetic snapshot; this does not test envelope parsing.
+  // @ts-expect-error The original QA object deliberately omits required server metadata.
+  const hostState: ExtensionStateEnvelope = state
   useHostPresentationCommands({
     enabled: true,
     statusName: status,
-    extensionState: state,
+    extensionState: hostState,
     currentQuestion,
     onExit: presentation.exit,
   })
@@ -56,21 +106,20 @@ function Fixture({ phase }: { phase: string }) {
     }
 
     layoutKey.current = null
-    target.current!.dispatchEvent(
+    requireFixtureValue(target.current, "Missing QA target").dispatchEvent(
       new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
     )
   }, [state])
   api = {
-    update: (patch: any) =>
-      flushSync(() => setState((old: any) => ({ ...old, ...patch }))),
-    updateBeforeEffects: (patch: any, key: string) => {
+    update: (patch: Partial<SyntheticHostSnapshot>) =>
+      flushSync(() => setState((old) => ({ ...old, ...patch }))),
+    updateBeforeEffects: (patch: Partial<SyntheticHostSnapshot>, key: string) => {
       layoutKey.current = key
-      flushSync(() => setState((old: any) => ({ ...old, ...patch })))
+      flushSync(() => setState((old) => ({ ...old, ...patch })))
     },
     denyFullscreen: () => {
-      target.current!.requestFullscreen = async () => {
-        throw new Error("Deliberate QA fullscreen denial")
-      }
+      requireFixtureValue(target.current, "Missing QA target").requestFullscreen =
+        () => Promise.reject(new Error("Deliberate QA fullscreen denial"))
     },
   }
 
@@ -96,7 +145,7 @@ function Fixture({ phase }: { phase: string }) {
           <input aria-label="QA editable input" />
           <ManagerControlToolbar
             statusName={status}
-            extensionState={state}
+            extensionState={hostState}
             questionStates={{ current: currentQuestion, total: 4 }}
             onExit={() => undefined}
           />
@@ -140,10 +189,11 @@ Object.assign(window, {
         error: success ? undefined : "Deliberate QA rejection",
       }),
     connect: setConnected,
-    update: (patch: any) => api.update(patch),
-    updateBeforeEffects: (patch: any, key: string) =>
-      api.updateBeforeEffects(patch, key),
-    denyFullscreen: () => api.denyFullscreen(),
+    update: (patch: Partial<SyntheticHostSnapshot>) =>
+      requireFixtureValue(api, "Missing QA API").update(patch),
+    updateBeforeEffects: (patch: Partial<SyntheticHostSnapshot>, key: string) =>
+      requireFixtureValue(api, "Missing QA API").updateBeforeEffects(patch, key),
+    denyFullscreen: () => requireFixtureValue(api, "Missing QA API").denyFullscreen(),
   },
 })
 await reset()

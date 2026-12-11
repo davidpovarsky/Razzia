@@ -147,7 +147,10 @@ Object.assign(window, {
               {config.id === "razzia-original" ? (
                 <Legacy
                   key={serial}
-                  preset={theme.answerEntrance!}
+                  preset={requireFixtureValue(
+                    theme.answerEntrance,
+                    "Missing legacy answer entrance preset",
+                  )}
                   count={config.count}
                   reduced={Boolean(config.reduced)}
                 />

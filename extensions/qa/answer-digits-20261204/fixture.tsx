@@ -55,7 +55,10 @@ const nextFrame = () =>
 async function load(mode: string, result = false, count = 4) {
   const answers = names.slice(0, count)
   const select = (indices: number[]) => selections.push({ mode, indices })
-  const key = (generation += 1)
+
+  generation += 1
+
+  const key = generation
   const legacy = createRef<TadazzStageHandle>()
   const data = {
     question: "Choose the matching telephone key",

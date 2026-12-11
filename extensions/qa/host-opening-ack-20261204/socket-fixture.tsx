@@ -15,6 +15,7 @@ const listeners = new Map<string, Set<() => void>>()
 const reactListeners = new Set<() => void>()
 
 type Ack = (value: { success: boolean; error?: string }) => void
+
 export const sent: Array<{
   event: string
   command: unknown

@@ -75,7 +75,7 @@ function readFixtureMailCode(value: unknown, address: string): string {
     requireFixtureRecord(value, "Missing synthetic mail record")[address],
     "Missing synthetic address mail",
   )
-  const code = row.code
+  const { code } = row
 
   if (typeof code !== "string") {
     throw new TypeError("Synthetic email code must be text")

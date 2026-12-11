@@ -69,6 +69,12 @@ const tick = () =>
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
   })
 let generation = 0
+
+function nextGeneration() {
+  generation += 1
+
+  return generation
+}
 Object.assign(window, {
   pinThemes: themes,
   renderPinFixture: async (config: {
@@ -176,7 +182,7 @@ Object.assign(window, {
                   </div>
                 ) : (
                   <TadazzV4StageAdapter
-                    key={(generation += 1)}
+                    key={nextGeneration()}
                     ref={stage}
                     customScreen={custom}
                     reducedMotion

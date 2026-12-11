@@ -146,7 +146,7 @@ try {
   await page.waitForFunction(() => Boolean(window.entranceQA))
   const call = (method, ...args) =>
     page.evaluate(
-      async ({ method: qaMethod, args: qaArgs }) =>
+      ({ method: qaMethod, args: qaArgs }) =>
         window.entranceQA[qaMethod](...qaArgs),
       { method, args },
     )
