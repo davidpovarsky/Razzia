@@ -1,0 +1,9 @@
+{
+  "source": "9dc663096a38adde6a0874a956ad61be2fb665c9",
+  "phase": "Metadata hashing before browser/server startup",
+  "problem": "Native ?inline CSS query needed the retained inline-css resolver and separate physical-file hashing",
+  "screenshots": 0,
+  "productChanged": false,
+  "noBrowserStarted": true,
+  "rawLog": "../pass-03.log"
+}

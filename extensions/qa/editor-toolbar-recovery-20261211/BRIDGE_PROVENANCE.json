@@ -1,0 +1,11 @@
+{
+  "executedReference": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/harness-privacy-v3/native-check.mjs",
+  "executedReferenceSha256": "b284592711513acf84872341d6b4099d7386d76d1b9120364ef41d1e49ec02fd",
+  "reusedInlineResolverLines": [
+    142,
+    152
+  ],
+  "reusedTailwindContract": "Actual web index.css + native shadow CSS; shared source scan and compiled text map",
+  "JSONImportAttributeHandling": "New evidence-only exact known terminal single- or double-quoted json suffix; not claimed as previously executed by reference driver",
+  "metadataPolicy": "Retain every original key, resolved physical path, physical/effective hashes and transformed CSS hash; collect all unresolved keys before any browser startup; unknown virtual namespaces/attributes/queries reject."
+}

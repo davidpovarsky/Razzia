@@ -1,0 +1,9 @@
+{
+  "source": "9dc663096a38adde6a0874a956ad61be2fb665c9",
+  "phase": "Metadata source hashing after before-bundle compile, before browser/server startup",
+  "problem": "esbuild JSON import-attribute suffix was interpreted as part of the filesystem path",
+  "screenshots": 0,
+  "productChanged": false,
+  "noBrowserStarted": true,
+  "rawLog": "../pass-02.log"
+}
