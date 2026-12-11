@@ -47,7 +47,14 @@ await writeFile(
   path.join(outDir, "native-check-source.mjs"),
   await readFile(new URL(import.meta.url)),
 )
-const require = createRequire(path.join(afterRoot, "extensions/package.json"))
+const dependencyFrom =
+  process.env.TADAZZ_QA_REQUIRE_FROM ??
+  path.join(afterRoot, "extensions/package.json")
+const require = createRequire(dependencyFrom)
+const captureModes =
+  process.env.TADAZZ_QA_AFTER_ONLY === "1" ? ["after"] : ["before", "after"]
+const shortScroll = process.env.TADAZZ_QA_FOCUS === "short-scroll"
+const focused = process.env.TADAZZ_QA_FOCUS === "paint" || shortScroll
 const { build } = require("esbuild")
 const { chromium } = require("@playwright/test")
 const {
@@ -57,6 +64,14 @@ const {
   Scanner,
 } = require("/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tailwindcss+oxide@4.3.3/node_modules/@tailwindcss/oxide")
 const report = {
+  captureModes,
+  focused,
+  shortScroll,
+  dependencyFrom,
+  reusedBaseline:
+    process.env.TADAZZ_QA_AFTER_ONLY === "1"
+      ? "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-03"
+      : null,
   scope: "actual-native-component-before-after",
   startedAt: new Date().toISOString(),
   sources: shas,
@@ -140,6 +155,14 @@ async function compile(mode) {
       base: path.dirname(file),
       from: file,
       onDependency: (p) => dependencies.push(p),
+      customCssResolver: async (id) => {
+        if (id === "tailwindcss")
+          return require.resolve("tailwindcss/index.css")
+        if (id.startsWith("tailwindcss/")) return require.resolve(id)
+        if (id === "tailwindcss-animated")
+          return "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/index.css"
+        return undefined
+      },
     })
     tailwindCompilers.push({ file, raw, compiler, dependencies })
   }
@@ -415,10 +438,11 @@ async function observe(page) {
         clientWidth: e.clientWidth,
         scrollHeight: e.scrollHeight,
         clientHeight: e.clientHeight,
+        scrollTop: e.scrollTop,
       }
     }
     const selected = find(
-      ".interlude-title,.interlude-sub,.pp-instructions__title-fit,.pp-instructions__caption,.pp-instructions__poll-note,.leader-head h2,.team-name,.team-score,.team-rank,.answer-card,.answer-figure,.answer-title,.answer-text-fit,.answer-index,.q-frame,.q-text,.q-num,.question-text,.question-title,.reveal-digit,.game-viewer-heading,.game-viewer-controls",
+      ".interlude-title,.interlude-sub,.pp-instructions__title-fit,.pp-instructions__caption,.pp-instructions__poll-note,.leader-head h2,.team-name,.team-score,.team-rank,.leader-board,.answer-card,.answer-figure,.answer-title,.answer-text-fit,.answer-index,.q-frame,.q-text,.q-num,.question-text,.question-title,.reveal-digit,.game-viewer-heading,.game-viewer-controls",
     ).filter(
       (e) =>
         e.getBoundingClientRect().width && e.getBoundingClientRect().height,
@@ -433,7 +457,7 @@ async function observe(page) {
       },
       stage: find(".tzv4-stage").map(take),
       frames: find(
-        ".tzv4-stage-viewport,.tzv4-fit,.game-viewer-stage,.game-viewer-dialog,.game-viewer",
+        ".tzv4-viewport,.tzv4-stage-viewport,.tzv4-fit,.game-viewer-stage,.game-viewer-dialog,.game-viewer",
       ).map(take),
       elements: selected.slice(0, 80).map(take),
       images: find("img").map((e) => ({
@@ -453,7 +477,29 @@ async function observe(page) {
             animationName: a.animationName ?? null,
           })),
       ),
+      paint: find(".choice-slot,.answer-card")
+        .slice(0, 4)
+        .map((e) => {
+          const s = getComputedStyle(e),
+            b = getComputedStyle(e, "::before")
+          return {
+            element: String(e.className),
+            boxShadow: s.boxShadow,
+            before: {
+              display: b.display,
+              content: b.content,
+              backgroundImage: b.backgroundImage,
+              boxShadow: b.boxShadow,
+            },
+          }
+        }),
       fontStatus: document.fonts.status,
+      nativePortrait: find(".tzv4-stage").map((e) =>
+        e.getAttribute("data-native-layout"),
+      ),
+      capabilities: find("[data-native-capability]").map((e) =>
+        e.getAttribute("data-native-capability"),
+      ),
     }
   })
 }
@@ -501,7 +547,7 @@ async function contextPage(mode, viewport, reduced = "reduce") {
 }
 let origin
 try {
-  for (const mode of ["before", "after"]) await compile(mode)
+  for (const mode of captureModes) await compile(mode)
   server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? "/", "http://localhost")
@@ -564,62 +610,113 @@ try {
   }
   const scenes = [
     ["the-big-12", "instructions"],
+    ["the-big-12", "leaderboard"],
     ["perfect-pair", "answers"],
     ["perfect-pair", "image-answers"],
     ["perfect-pair", "results"],
-  ]
-  for (const mode of ["before", "after"]) {
-    activeMode = mode
-    for (const device of [
-      { id: "projector", width: 1920, height: 1080 },
-      { id: "phone", width: 390, height: 844 },
-    ]) {
-      const { page, context } = await contextPage(mode, {
-        width: device.width,
-        height: device.height,
-      })
-      try {
-        for (const locale of device.id === "projector" ? ["en"] : ["he"])
-          for (const [family, scene] of scenes.concat(
-            mode === "after" && device.id === "projector"
-              ? [
-                  ["the-big-12", "leaderboard"],
-                  ["perfect-pair", "instructions"],
-                ]
-              : [],
-          )) {
-            if (!running) throw new Error("Capture deadline reached")
-            const label = [mode, family, scene, device.id, locale].join("-"),
+  ].filter(([family]) => !focused || family === "perfect-pair")
+  if (!shortScroll)
+    for (const mode of captureModes) {
+      activeMode = mode
+      for (const device of [
+        { id: "projector", width: 1920, height: 1080 },
+        { id: "phone", width: 390, height: 844 },
+      ]) {
+        const { page, context } = await contextPage(mode, {
+          width: device.width,
+          height: device.height,
+        })
+        try {
+          for (const locale of device.id === "projector"
+            ? ["en"]
+            : ["en", "he"])
+            for (const [family, scene] of scenes.concat(
+              mode === "after" && device.id === "projector"
+                ? [
+                    ["birthday-spotlight", "answers"],
+                    ["through-the-years", "answers"],
+                    ...(!focused ? [["perfect-pair", "instructions"]] : []),
+                  ]
+                : [],
+            )) {
+              if (!running) throw new Error("Capture deadline reached")
+              const label = [mode, family, scene, device.id, locale].join("-"),
+                entry = {
+                  label,
+                  mode,
+                  family,
+                  scene,
+                  device: device.id,
+                  locale,
+                  failures: [],
+                }
+              try {
+                await page.evaluate(
+                  (config) => window.recoveryQA.load(config),
+                  { family, scene, locale, reduced: true },
+                )
+                await page.waitForSelector(".tzv4-stage", { timeout: 5000 })
+                await page.evaluate(() => window.recoveryQA.finish())
+                await settle(page)
+                entry.observation = await observe(page)
+                if (entry.observation.native.errors.length)
+                  entry.failures.push(...entry.observation.native.errors)
+                if (entry.observation.document.scrollWidth > device.width + 1)
+                  entry.failures.push("Document horizontal overflow")
+                if (
+                  entry.observation.images.some(
+                    (i) => !i.complete || i.naturalWidth === 0,
+                  )
+                )
+                  entry.failures.push("Undecoded native image")
+                entry.screenshot = await shot(page, label)
+              } catch (e) {
+                entry.failures.push(String(e?.stack ?? e))
+                await shot(page, label + "-error").catch(() => {})
+              }
+              entry.status = entry.failures.length ? "FAIL" : "CAPTURED"
+              report.cases.push(entry)
+              console.log(
+                JSON.stringify({
+                  event: "case",
+                  label,
+                  status: entry.status,
+                  failures: entry.failures,
+                }),
+              )
+            }
+        } finally {
+          await context.close()
+        }
+      }
+      if (!focused) {
+        const { page, context } = await contextPage(mode, {
+          width: 1024,
+          height: 768,
+        })
+        try {
+          for (const family of ["perfect-pair"]) {
+            const label = mode + "-" + family + "-public-preview-ipad",
               entry = {
                 label,
                 mode,
                 family,
-                scene,
-                device: device.id,
-                locale,
+                scene: "preview",
+                device: "ipad",
                 failures: [],
               }
             try {
-              await page.evaluate((config) => window.recoveryQA.load(config), {
+              await page.evaluate((c) => window.recoveryQA.load(c), {
                 family,
-                scene,
-                locale,
+                scene: "preview",
+                locale: "he",
                 reduced: true,
               })
-              await page.waitForSelector(".tzv4-stage", { timeout: 5000 })
-              await page.evaluate(() => window.recoveryQA.finish())
+              await page
+                .getByTestId("game-viewer-dialog")
+                .waitFor({ state: "visible", timeout: 6000 })
               await settle(page)
               entry.observation = await observe(page)
-              if (entry.observation.native.errors.length)
-                entry.failures.push(...entry.observation.native.errors)
-              if (entry.observation.document.scrollWidth > device.width + 1)
-                entry.failures.push("Document horizontal overflow")
-              if (
-                entry.observation.images.some(
-                  (i) => !i.complete || i.naturalWidth === 0,
-                )
-              )
-                entry.failures.push("Undecoded native image")
               entry.screenshot = await shot(page, label)
             } catch (e) {
               entry.failures.push(String(e?.stack ?? e))
@@ -636,56 +733,107 @@ try {
               }),
             )
           }
-      } finally {
-        await context.close()
+        } finally {
+          await context.close()
+        }
       }
     }
-    const { page, context } = await contextPage(mode, {
-      width: 1024,
-      height: 768,
-    })
+  activeMode = "after"
+  for (const control of [
+    {
+      id: "short-instructions",
+      scene: "instructions",
+      viewport: { width: 390, height: 600 },
+    },
+    {
+      id: "short-starlist",
+      scene: "leaderboard",
+      viewport: { width: 390, height: 600 },
+    },
+    {
+      id: "embedded-instructions",
+      scene: "instructions",
+      surface: { width: 376, height: 211.5 },
+    },
+    {
+      id: "embedded-starlist",
+      scene: "leaderboard",
+      surface: { width: 376, height: 211.5 },
+    },
+    {
+      id: "authored-instructions",
+      scene: "instructions",
+      authoredGeometry: true,
+    },
+    { id: "authored-starlist", scene: "leaderboard", authoredGeometry: true },
+    { id: "podium-guard", scene: "leaderboard", podium: true },
+    { id: "empty-guard", scene: "leaderboard", empty: true },
+    { id: "missing-art-guard", scene: "leaderboard", missingArt: true },
+  ].filter((c) =>
+    shortScroll
+      ? c.id === "short-starlist"
+      : !focused ||
+        [
+          "embedded-instructions",
+          "embedded-starlist",
+          "short-starlist",
+        ].includes(c.id),
+  )) {
+    const { page, context } = await contextPage(
+      "after",
+      control.viewport ?? { width: 390, height: 844 },
+    )
+    const entry = { label: "after-big12-" + control.id, failures: [] }
     try {
-      for (const family of ["perfect-pair"]) {
-        const label = mode + "-" + family + "-public-preview-ipad",
-          entry = {
-            label,
-            mode,
-            family,
-            scene: "preview",
-            device: "ipad",
-            failures: [],
-          }
-        try {
-          await page.evaluate((c) => window.recoveryQA.load(c), {
-            family,
-            scene: "preview",
-            locale: "he",
-            reduced: true,
-          })
-          await page
-            .getByTestId("game-viewer-dialog")
-            .waitFor({ state: "visible", timeout: 6000 })
-          await settle(page)
-          entry.observation = await observe(page)
-          entry.screenshot = await shot(page, label)
-        } catch (e) {
-          entry.failures.push(String(e?.stack ?? e))
-          await shot(page, label + "-error").catch(() => {})
-        }
-        entry.status = entry.failures.length ? "FAIL" : "CAPTURED"
-        report.cases.push(entry)
-        console.log(
-          JSON.stringify({
-            event: "case",
-            label,
-            status: entry.status,
-            failures: entry.failures,
-          }),
+      if (control.missingArt)
+        await page.route("**/star-list-trophy.png", (route) =>
+          route.abort("failed"),
         )
+      await page.evaluate((c) => window.recoveryQA.load(c), {
+        ...control,
+        family: "the-big-12",
+        locale: "he",
+        reduced: true,
+      })
+      await page.evaluate(() => window.recoveryQA.finish())
+      await settle(page)
+      if (focused && control.id === "short-starlist") {
+        await page.locator(".leader-board").hover({ timeout: 6000 })
+        await page.mouse.wheel(0, 1400)
+        await settle(page)
+        entry.label += "-scrolled"
       }
+      entry.observation = await observe(page)
+      entry.screenshot = await shot(page, entry.label)
+      if (control.id.startsWith("embedded"))
+        assert.equal(
+          entry.observation.nativePortrait[0],
+          null,
+          "Embedded landscape must remain canonical",
+        )
+      if (focused && control.id === "short-starlist")
+        assert(
+          entry.observation.elements.some(
+            (e) => e.className === "leader-board" && e.scrollTop > 0,
+          ),
+          "Short ranking must scroll",
+        )
+      entry.status = "CAPTURED"
+    } catch (e) {
+      entry.failures.push(String(e?.stack ?? e))
+      entry.status = "FAIL"
     } finally {
       await context.close()
     }
+    report.cases.push(entry)
+    console.log(
+      JSON.stringify({
+        event: "case",
+        label: entry.label,
+        status: entry.status,
+        failures: entry.failures,
+      }),
+    )
   }
   for (const mode of ["before", "after"]) {
     assert.equal(

@@ -107,9 +107,11 @@ Object.assign(window, {
       await i18n.changeLanguage(config.locale ?? "en")
       document.documentElement.lang = config.locale ?? "en"
       document.documentElement.dir = i18n.dir()
-      el.style.width = "100vw"
-      el.style.height =
-        config.scene === "preview" || config.scene === "covers"
+      el.style.position = "relative"
+      el.style.width = config.surface ? config.surface.width + "px" : "100vw"
+      el.style.height = config.surface
+        ? config.surface.height + "px"
+        : config.scene === "preview" || config.scene === "covers"
           ? "auto"
           : "100vh"
       const family = config.family ?? "perfect-pair"
@@ -156,7 +158,13 @@ Object.assign(window, {
         return route
       }
       const theme = resolveShowTheme({
-        selection: { id: family, version: "1.1.0", overrides: {} },
+        selection: {
+          id: family,
+          version: "1.1.0",
+          overrides: config.authoredGeometry
+            ? { elements: { title: { offsetX: 15 } } }
+            : {},
+        },
         role: "spectator",
       })
       if (
@@ -193,12 +201,16 @@ Object.assign(window, {
                 ...backdropData(backdrop),
                 title: he ? "רשימת הכוכבים" : "The Star List",
                 teamMode: false,
-                revealFromRank: 5,
-                teams: names.map((name, i) => ({
-                  id: "synthetic-" + i,
-                  name,
-                  score: [1234567, 987654, 234567, 123456, 98765][i],
-                })),
+                revealFromRank: config.podium ? 3 : 5,
+                teams: config.empty
+                  ? []
+                  : names
+                      .slice(0, config.podium ? 3 : 5)
+                      .map((name, i) => ({
+                        id: "synthetic-" + i,
+                        name,
+                        score: [1234567, 987654, 234567, 123456, 98765][i],
+                      })),
                 labels: { points: he ? "נק׳" : "PTS" },
                 showQuestionNumber: false,
               }
