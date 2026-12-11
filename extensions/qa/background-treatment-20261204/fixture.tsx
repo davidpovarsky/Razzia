@@ -1,6 +1,8 @@
-import { mount } from "/renderer.mjs"
+import { mount as compiledMount } from "/renderer.mjs"
+import type { mount as mountApplicationPreview } from "../../src/presentation/show-library-preview/application-runtime-entry"
+import type { ApplicationPreviewFrame } from "../../src/core/show-library/application-preview-schema"
 import { createRoot } from "react-dom/client"
-import { useState } from "react"
+import { useState, type ComponentProps } from "react"
 import i18next from "i18next"
 import { I18nextProvider } from "react-i18next"
 import { BackgroundTreatmentLayers } from "../../src/presentation/background/BackgroundTreatmentLayers"
@@ -24,9 +26,16 @@ import ja from "../../src/locales/ja/extensions.json"
 import tr from "../../src/locales/tr/extensions.json"
 import vi from "../../src/locales/vi/extensions.json"
 
-const surface = document.getElementById("surface")!
-const panel = document.getElementById("panel")!
-const layerSurface = document.getElementById("layers")!
+// The browser driver verifies the compiled renderer bytes before loading this module.
+const mount = compiledMount as typeof mountApplicationPreview
+const surface = document.getElementById("surface")
+const panel = document.getElementById("panel")
+const layerSurface = document.getElementById("layers")
+
+if (!surface || !panel || !layerSurface) {
+  throw Error("Missing background fixture containers")
+}
+
 const css = await fetch("/renderer.css").then((response) => response.text())
 const i18n = i18next.createInstance()
 await i18n.init({
@@ -39,18 +48,19 @@ await i18n.init({
     ),
   ),
 })
-let runtime: ReturnType<typeof mount> | undefined
-let current: any
+let runtime: ReturnType<typeof mount> | undefined = undefined
+let current: Pick<ApplicationPreviewFrame, "show" | "role"> | undefined =
+  undefined
 let epoch = 0
 let unavailable = 0
 let missingImages = 0
-let controlValue: BackgroundTreatment | undefined
+let controlValue: BackgroundTreatment | undefined = undefined
 const controls = createRoot(panel)
 const layers = createRoot(layerSurface)
 const nextPaint = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 function showOnly(name: string) {
   surface.style.display = name === "native" ? "block" : "none"
   panel.style.display = name === "controls" ? "block" : "none"
@@ -80,7 +90,13 @@ Object.assign(window, {
       image = "/media/bright.png",
       treatment,
       role = "manager",
-    }: any) {
+    }: {
+      theme?: string
+      count?: number
+      image?: string
+      treatment?: BackgroundTreatment
+      role?: ApplicationPreviewFrame["role"]
+    }) {
       showOnly("native")
       runtime?.dispose()
       runtime = mount(surface, css, () => {
@@ -115,7 +131,7 @@ Object.assign(window, {
       }
 
       const native = converted.bundleDraft
-      const id = native.extras.questionIds[0]
+      const [id] = native.extras.questionIds
       native.extras.perQuestion[id] = {
         ...native.extras.perQuestion[id],
         background: {
@@ -176,6 +192,10 @@ Object.assign(window, {
       return { plan: plan.resolution.kind }
     },
     async seek(phase = "voting") {
+      if (!current) {
+        throw Error("Missing native snapshot")
+      }
+
       const chapters = compileFullShowPreviewTimeline(current.show)
       const chapterIndex = chapters.findIndex(
         (chapter) => chapter.phase === phase,
@@ -185,6 +205,7 @@ Object.assign(window, {
         throw Error("Missing native phase")
       }
 
+      epoch += 1
       const result = await runtime.update({
         show: current.show,
         chapterIndex,
@@ -195,7 +216,7 @@ Object.assign(window, {
         audioContext: "gameplay",
         mediaRevealed: false,
         clock: {
-          epoch: ++epoch,
+          epoch,
           sequence: 1,
           elapsedMs: 0,
           deadlineMs: phase === "voting" ? 20000 : null,
@@ -205,7 +226,7 @@ Object.assign(window, {
 
       return { result, unavailable }
     },
-    async layer(options: any) {
+    async layer(options: ComponentProps<typeof BackgroundTreatmentLayers>) {
       showOnly("layers")
       layers.render(
         <div
@@ -245,8 +266,9 @@ Object.assign(window, {
       await i18n.changeLanguage(locale)
       panel.dir = locale === "he" ? "rtl" : "ltr"
       controlValue = initial
+      epoch += 1
       controls.render(
-        <Controls key={locale + String(++epoch)} initial={initial} />,
+        <Controls key={`${locale}${epoch}`} initial={initial} />,
       )
       await nextPaint()
     },

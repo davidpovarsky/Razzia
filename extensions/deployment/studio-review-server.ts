@@ -22,7 +22,7 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs"
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path"
+import { dirname, isAbsolute, join, resolve, sep } from "node:path"
 import { pathToFileURL } from "node:url"
 import {
   createReviewFetch,
@@ -69,6 +69,51 @@ interface SeedReceipt {
   completed: boolean
   games: Array<{ themeId: string; quizId: string; subject: string }>
 }
+function isReviewRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+
+function isReviewer(value: unknown): value is Reviewer {
+  return (
+    isReviewRecord(value) &&
+    typeof value.email === "string" &&
+    typeof value.password === "string" &&
+    value.password.length >= 24
+  )
+}
+
+function isReviewSecrets(value: unknown): value is ReviewSecrets {
+  return (
+    isReviewRecord(value) &&
+    value.format === REVIEW_FORMAT &&
+    typeof value.jwt === "string" &&
+    value.jwt.length >= 64 &&
+    typeof value.managerPassword === "string" &&
+    typeof value.keyId === "string" &&
+    typeof value.signingPrivateKeyPem === "string" &&
+    typeof value.ticketEncryptionKey === "string" &&
+    /^[A-Za-z0-9_-]{43}$/u.test(value.ticketEncryptionKey) &&
+    isReviewer(value.reviewer) &&
+    isReviewer(value.boundaryReviewer)
+  )
+}
+
+function isSeedReceipt(value: unknown): value is SeedReceipt {
+  return (
+    isReviewRecord(value) &&
+    value.format === REVIEW_FORMAT &&
+    typeof value.completed === "boolean" &&
+    Array.isArray(value.games) &&
+    value.games.every(
+      (game: unknown) =>
+        isReviewRecord(game) &&
+        typeof game.themeId === "string" &&
+        typeof game.quizId === "string" &&
+        typeof game.subject === "string",
+    )
+  )
+}
+
 const digest = (body: Uint8Array | string) =>
   createHash("sha256").update(body).digest("hex")
 const within = (child: string, parent: string) =>
@@ -226,9 +271,10 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
       true,
     )
   } else {
-    const known = JSON.parse(privateFile(marker))
+    const known: unknown = JSON.parse(privateFile(marker))
 
     if (
+      !isReviewRecord(known) ||
       known.format !== REVIEW_FORMAT ||
       known.stateDir !== options.stateDir ||
       known.origin !== options.origin
@@ -242,15 +288,9 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
   const secretFile = join(options.stateDir, "credentials.json")
 
   if (existsSync(secretFile)) {
-    const value = JSON.parse(privateFile(secretFile)) as ReviewSecrets
+    const value: unknown = JSON.parse(privateFile(secretFile))
 
-    if (
-      value.format !== REVIEW_FORMAT ||
-      value.jwt?.length < 64 ||
-      value.reviewer?.password?.length < 24 ||
-      value.boundaryReviewer?.password?.length < 24 ||
-      !/^[A-Za-z0-9_-]{43}$/u.test(value.ticketEncryptionKey)
-    ) {
+    if (!isReviewSecrets(value)) {
       throw Error("Stored review credentials are invalid")
     }
 
@@ -269,9 +309,7 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
     jwt: randomBytes(48).toString("base64url"),
     managerPassword: randomBytes(32).toString("base64url"),
     keyId: `studio-review-${randomBytes(8).toString("hex")}`,
-    signingPrivateKeyPem: privateKey
-      .export({ format: "pem", type: "pkcs8" })
-      .toString(),
+    signingPrivateKeyPem: privateKey.export({ format: "pem", type: "pkcs8" }),
     ticketEncryptionKey: randomBytes(32).toString("base64url"),
     reviewer: {
       email: "reviewer@studio-review.invalid",
@@ -328,7 +366,7 @@ const blockedAccountPaths = new Set([
 ])
 
 export function blockedReviewRequest(pathname: string): boolean {
-  let path: string
+  let path = ""
 
   try {
     path = decodeURIComponent(pathname).replace(/\/+$/u, "")
@@ -650,12 +688,9 @@ async function provisionReviewers(secrets: ReviewSecrets) {
     import("../../packages/socket/src/services/account-auth.ts"),
     import("../../packages/socket/src/services/account-directory.ts"),
   ])
-  for (const credentials of [secrets.reviewer, secrets.boundaryReviewer]) {
+  const provision = async (credentials: Reviewer) => {
     let user = auth.accountForEmail(credentials.email)
-
-    if (!user) {
-      user = await auth.registerAccount(credentials.email, credentials.password)
-    }
+    user ??= await auth.registerAccount(credentials.email, credentials.password)
 
     if (!user.verified) {
       const code = auth.issueCode(user.id, "verify")
@@ -668,26 +703,37 @@ async function provisionReviewers(secrets: ReviewSecrets) {
 
     directory.ensureAccountStorage(user.id)
   }
+  await [secrets.reviewer, secrets.boundaryReviewer].reduce(
+    (previous, credentials) => previous.then(() => provision(credentials)),
+    Promise.resolve(),
+  )
 }
 
-async function seedReviewGames(
-  options: ReviewOptions,
-  secrets: ReviewSecrets,
-  nativeFetch: (request: Request) => Promise<Response>,
+async function seedReviewGames({
+  options,
+  secrets,
+  nativeFetch,
+  inventory,
+}: {
+  options: ReviewOptions
+  secrets: ReviewSecrets
+  nativeFetch: (request: Request) => Promise<Response>
   inventory: ReadonlyArray<{
     url: string
     purpose: string
     families: readonly string[]
-  }>,
-) {
+  }>
+}) {
   const receiptPath = join(options.stateDir, "sample-games.json")
-  const receipt: SeedReceipt = existsSync(receiptPath)
+  const stored: unknown = existsSync(receiptPath)
     ? JSON.parse(privateFile(receiptPath))
     : { format: REVIEW_FORMAT, completed: false, games: [] }
 
-  if (receipt.format !== REVIEW_FORMAT || !Array.isArray(receipt.games)) {
+  if (!isSeedReceipt(stored)) {
     throw Error("Review seed receipt is invalid")
   }
+
+  const receipt = stored
 
   if (receipt.completed) {
     return receipt
@@ -731,9 +777,9 @@ async function seedReviewGames(
   const existing = (
     (await listed.json()) as { quizz: Array<{ id: string; subject: string }> }
   ).quizz
-  for (const [themeId, name] of REVIEW_THEMES) {
+  const seedTheme = async ([themeId, name]: (typeof REVIEW_THEMES)[number]) => {
     if (receipt.games.some((game) => game.themeId === themeId)) {
-      continue
+      return
     }
 
     const subject = `בדיקת הסטודיו · ${name}`
@@ -759,7 +805,10 @@ async function seedReviewGames(
         throw Error(`Review sample creation failed: HTTP ${response.status}`)
       }
 
-      quizId = ((await response.json()) as { quizId: string }).quizId
+      const { quizId: createdId } = (await response.json()) as {
+        quizId: string
+      }
+      quizId = createdId
     }
 
     if (!quizId) {
@@ -769,6 +818,10 @@ async function seedReviewGames(
     receipt.games.push({ themeId, quizId, subject })
     writePrivate(receiptPath, receipt)
   }
+  await REVIEW_THEMES.reduce(
+    (previous, theme) => previous.then(() => seedTheme(theme)),
+    Promise.resolve(),
+  )
   receipt.completed = true
   writePrivate(receiptPath, receipt)
 
@@ -852,13 +905,14 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
 
     try {
       await provisionReviewers(secrets)
-      const samples = await seedReviewGames(
+      const samples = await seedReviewGames({
         options,
         secrets,
-        host.fetch,
+        nativeFetch: (request) => host.fetch(request),
         inventory,
-      )
-      const nativeListener = host.nodeListener
+      })
+      const nativeListener: typeof host.nodeListener = (req, res) =>
+        host.nodeListener(req, res)
       const listenerHost = {
         ...host,
         nodeListener: ((req, res) => {
@@ -997,7 +1051,7 @@ if (
       process.once("SIGTERM", shutdown)
       process.once("SIGINT", shutdown)
     })
-    .catch((error) => {
+    .catch((error: unknown) => {
       console.error(
         JSON.stringify({
           ready: false,

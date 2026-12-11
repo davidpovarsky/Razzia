@@ -11,31 +11,45 @@ const caller = "+12025550124"
 const pilotSecret = "synthetic-private-pilot-backend-for-sip-test"
 const token = "synthetic-distinct-sip-adapter-auth-for-test"
 
+async function forEachDigit(digits, sendDigit) {
+  const [digit, ...remaining] = digits
+
+  if (digit === undefined) {
+    return
+  }
+
+  await sendDigit(digit)
+
+  return forEachDigit(remaining, sendDigit)
+}
+
 test("SIP status is authenticated, snapshots are numeric, and requested cues preserve actual adapter directives", async (t) => {
   const requests = []
   const events = []
-  const backend = async (body) => {
-    requests.push(body)
-
-    return body.action === "hangup"
-      ? { ok: true, status: 200, data: { ok: true } }
-      : {
-          ok: true,
-          status: 200,
-          data: {
-            ok: true,
-            joined: true,
-            rosterPlayerId: "fixture-player",
-            phoneE164: caller,
-            state: {
-              gameId: "fixture-room",
-              inviteCode: "012345",
-              epoch: 1,
-              acceptingAnswers: false,
+  const backend = (body) =>
+    new Promise((resolve) => {
+      requests.push(body)
+      resolve(
+        body.action === "hangup"
+          ? { ok: true, status: 200, data: { ok: true } }
+          : {
+              ok: true,
+              status: 200,
+              data: {
+                ok: true,
+                joined: true,
+                rosterPlayerId: "fixture-player",
+                phoneE164: caller,
+                state: {
+                  gameId: "fixture-room",
+                  inviteCode: "012345",
+                  epoch: 1,
+                  acceptingAnswers: false,
+                },
+              },
             },
-          },
-        }
-  }
+      )
+    })
   const server = createServer(
     {
       did,
@@ -53,7 +67,9 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
   await once(server, "listening")
   t.after(async () => {
     server.closeAllConnections()
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
   })
   const base = `http://127.0.0.1:${server.address().port}`
   const callId = randomUUID()
@@ -97,10 +113,10 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
   })
   assert.equal((await status()).activeAdapterCalls, 1)
   assert.equal((await status()).runtimeStateEmpty, false)
-  for (const digit of "012345") {
+  await forEachDigit("012345", async (digit) => {
     const result = await send(frame("digit", { digit }))
     assert.equal(result.status, 200)
-  }
+  })
   const music = events.find((event) => event.asset === "join_music")
   assert.equal(music.gameId, "fixture-room")
   assert.equal(music.callId, `aa-sip:${callId}`)
@@ -139,10 +155,14 @@ test("SIP status is authenticated, snapshots are numeric, and requested cues pre
 test("numeric adapter facts distinguish outstanding cleanup from no native state", async () => {
   let cleanupSucceeds = false
   const adapter = createCallAdapter({
-    backend: async (body) =>
-      body.action === "hangup" && cleanupSucceeds
-        ? { status: 200, ok: true, data: { ok: true } }
-        : { status: 0, ok: false, data: null },
+    backend: (body) =>
+      new Promise((resolve) => {
+        resolve(
+          body.action === "hangup" && cleanupSucceeds
+            ? { status: 200, ok: true, data: { ok: true } }
+            : { status: 0, ok: false, data: null },
+        )
+      }),
   })
   const callId = randomUUID()
   const frame = (event, extra = {}) => ({
@@ -153,9 +173,9 @@ test("numeric adapter facts distinguish outstanding cleanup from no native state
     ...extra,
   })
   await adapter.handle(frame("start"))
-  for (const digit of "012345") {
-    await adapter.handle(frame("digit", { digit }))
-  }
+  await forEachDigit("012345", (digit) =>
+    adapter.handle(frame("digit", { digit })),
+  )
   assert.equal(adapter.snapshot().activeAdapterCalls, 0)
   assert.equal(adapter.snapshot().cleanupTargets, 1)
   assert.equal(adapter.snapshot().runtimeStateEmpty, false)
@@ -173,9 +193,10 @@ test("telemetry errors cannot change SIP greeting or admission", async (t) => {
       url: "http://127.0.0.1:1/api/games/pilot-phone",
       activityEnabled: true,
     },
-    async () => {
-      throw Error("backend must not be called for the greeting")
-    },
+    () =>
+      Promise.reject(
+        new Error("backend must not be called for the greeting"),
+      ),
     {
       report: () => {
         throw Error("offline telemetry")
@@ -186,7 +207,9 @@ test("telemetry errors cannot change SIP greeting or admission", async (t) => {
   await once(server, "listening")
   t.after(async () => {
     server.closeAllConnections()
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
   })
   const result = await fetch(
     `http://127.0.0.1:${server.address().port}/v1/aa-sip/call`,
