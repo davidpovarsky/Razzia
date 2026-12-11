@@ -57,8 +57,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 21679,
-      "sha256": "63c9a57930e881aeb0de487375854f58f9c9768657626ff5451a081ee7fbcf88",
+      "bytes": 21740,
+      "sha256": "b23272b68f92ad70a2b9e1308f9ab062bcbdcabb44467b6c25deb90a96068818",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
@@ -66,8 +66,8 @@
     {
       "path": "theme/src/messages.ts",
       "kind": "source",
-      "bytes": 9315,
-      "sha256": "0f7679e1b1a0a8d04ac67f977c1aad853a499034157b71e225972eb923925dab",
+      "bytes": 9537,
+      "sha256": "276dfc7e3a81641f52c2ce01ee14adba0afc340e40343469b328bb474871efc2",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true

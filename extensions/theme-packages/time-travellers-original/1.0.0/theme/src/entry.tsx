@@ -28,7 +28,7 @@ import {
   OriginalConfetti,
   OriginalTrophy,
 } from "./original-artwork"
-import { themeCopy } from "./messages"
+import { connectedPlayerCountLabel, themeCopy } from "./messages"
 import {
   audienceFavorites,
   authoredRound,
@@ -155,7 +155,7 @@ function Lobby({ sdk }: SceneProps) {
           {publicCount !== undefined ? (
             <p className="tt-player-count">
               <strong>{formatNumber(s.locale, publicCount)}</strong>{" "}
-              {copy.connected}
+              {connectedPlayerCountLabel(s.locale, publicCount)}
             </p>
           ) : null}
           {roster ? (

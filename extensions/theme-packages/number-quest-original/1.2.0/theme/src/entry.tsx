@@ -28,7 +28,7 @@ import {
   OriginalConfetti,
   OriginalTrophy,
 } from "./original-artwork"
-import { numberQuestCopy } from "./messages"
+import { connectedPlayerCountLabel, numberQuestCopy } from "./messages"
 import {
   authoredRound,
   audienceFavoriteIds,
@@ -203,7 +203,7 @@ function Lobby({ sdk }: SceneProps) {
           {publicCount !== undefined ? (
             <p className="nq-player-count">
               <strong>{formatNumber(s.locale, publicCount)}</strong>{" "}
-              {copy.connected}
+              {connectedPlayerCountLabel(s.locale, publicCount)}
             </p>
           ) : null}
           {roster ? (

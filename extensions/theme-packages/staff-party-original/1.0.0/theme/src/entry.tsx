@@ -28,7 +28,7 @@ import {
   OriginalConfetti,
   OriginalTrophy,
 } from "./original-artwork"
-import { staffPartyCopy } from "./messages"
+import { connectedPlayerCountLabel, staffPartyCopy } from "./messages"
 import {
   authoredRound,
   audienceFavoriteIds,
@@ -193,7 +193,7 @@ function Lobby({ sdk }: SceneProps) {
           {publicCount !== undefined ? (
             <p className="sp-player-count">
               <strong>{formatNumber(s.locale, publicCount)}</strong>{" "}
-              {copy.connected}
+              {connectedPlayerCountLabel(s.locale, publicCount)}
             </p>
           ) : null}
           {roster ? (
