@@ -673,6 +673,7 @@ test("Studio shows only registered built-in choices, previews locally, and persi
   ).toEqual({
     id: "razzia-original",
     version: "1.0.0",
+    legacyPolicy: "preserve-saved",
     overrides: { audio: { lobby: { muted: true } } },
   })
 })

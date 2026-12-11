@@ -1,0 +1,21 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@razzia/common/*": ["../../packages/common/src/*"],
+      "@razzia/e2e/*": ["../../packages/e2e/*"],
+      "@razzia/extensions": ["../src/index.ts"],
+      "@razzia/extensions/*": ["../src/*"],
+      "@razzia/socket/*": ["../../packages/socket/src/*"],
+      "@razzia/web/*": ["../../packages/web/src/*"],
+      "@tadazz/theme-sdk": ["../src/presentation/package-runtime/sdk.tsx"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.mts",
+    "**/*.cts",
+    "../src/presentation/tadazz-css.d.ts"
+  ]
+}

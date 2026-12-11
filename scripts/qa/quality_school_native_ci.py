@@ -43,9 +43,15 @@ ROUTING = "packages/e2e/ci-case-routing.json"
 ROUTING_SHA = "27447764f4f3f83fa21c7956e92a2b2f20cd0277121745e77dacb309b9abfea2"
 CONFIG_SHA = "0d2d209cf0cd5aeccbab04c586cc42b460ee033e12e79ec8f38e00fc32e08dae"
 ORIGINAL_CONFIG_SHA = "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791"
+# Historical 9eb449928baf77cb1bc2dc8af011b348d3d6fbbb oracle qualification.
+# Keep its pin as provenance; it is not current-source execution acceptance.
+SCHOOL_ORACLE_PREDECESSOR_SHA = "8262ad84d00d93b358f5c1d9090cd64eae25b9062186316bcf0fb7028e166abf"
+# eaafbc8629ff6185467b232c29ff34628b8105b5 follows authored product 2549ece:
+# its sole oracle delta removes the obsolete closing subtitle. The strict
+# authored-object and browser absence assertions remain required.
 QUALIFIED_SCHOOL_QA = {
     "packages/e2e/qa/school-native/global-setup.ts": "811291d16a43bd3112782b45c2f3b30baaf428663a4f748d472fc54062a2cbef",
-    "packages/e2e/qa/school-native/oracles.ts": "8262ad84d00d93b358f5c1d9090cd64eae25b9062186316bcf0fb7028e166abf",
+    "packages/e2e/qa/school-native/oracles.ts": "5d89d6173875ec079f54c888c7b489e74fc3309e084cfab10930c13de158967f",
     "packages/e2e/qa/school-native/oracles.test.ts": "e2f99c79490539db5fdb5e9781fe215cad5025f6fd6ad2c9e800ca953ba5239a",
 }
 BUILD_ARGV = ("pnpm", "--filter", "@razzia/web", "exec", "vite", "build", "--config",
