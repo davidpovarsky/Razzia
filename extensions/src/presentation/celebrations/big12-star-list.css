@@ -1,0 +1,360 @@
+/* The original Star List uses a trophy at physical left and native player
+   plaques at right. :has keeps every rule dormant when an authored backdrop,
+   another theme, a final podium, or an unavailable image uses the old layout. */
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .big12-star-list-art {
+  position: absolute;
+  left: 42px;
+  top: 208px;
+  width: 730px;
+  height: 850px;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.big12-star-list-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.big12-star-list-art::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 38%,
+    #fff8da00 43%,
+    #fff8da99 49%,
+    #fff8da00 55%,
+    transparent 61%
+  );
+  background-size: 340% 100%;
+  mask: url("/tadazz-show/celebrations/the-big-12/1.2.0/star-list-trophy.png")
+    center / contain no-repeat;
+  animation: big12-star-list-glint 6s ease-in-out infinite;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .leader-head {
+  top: 102px;
+  left: 100px;
+  right: 100px;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .leader-head
+  h2 {
+  margin: 0;
+  color: #632445;
+  font-size: 78px;
+  font-weight: 800;
+  letter-spacing: normal;
+  line-height: 1.15;
+  text-wrap: balance;
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .leader-board {
+  top: 276px;
+  left: 726px;
+  right: 168px;
+  width: auto;
+  gap: 16px;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-row {
+  box-sizing: border-box;
+  height: 128px;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) max-content;
+  gap: 22px;
+  align-items: center;
+  direction: ltr;
+  padding: 14px 24px 14px 14px;
+  border: 4px solid #fff5e8;
+  border-radius: 64px 32px 32px 64px;
+  background: linear-gradient(160deg, #fffaf1, #f6e6ef);
+  box-shadow:
+    0 6px 0 #b578a4,
+    0 12px 18px #482a5429;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-row[data-place="1"] {
+  border-color: #fff5cf;
+  background: linear-gradient(150deg, #fff4bd, #f8da79);
+  box-shadow:
+    0 6px 0 #c49c54,
+    0 12px 18px #482a5429;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-rank {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 3px solid #ffe6ef;
+  border-radius: 50%;
+  color: #fff5e8;
+  background: linear-gradient(140deg, #c1326b, #a42659);
+  font-size: 50px;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+  box-shadow: 0 4px 0 #9c3261;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-row[data-place="1"]
+  .team-rank {
+  border: 5px double #fff5e8;
+  color: #482a54;
+  background: linear-gradient(145deg, #fff3be, #f8da79);
+  box-shadow: 0 4px 0 #c49c54;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-icon {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-name {
+  min-width: 0;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  color: #482a54;
+  font-size: 54px;
+  font-weight: 750;
+  letter-spacing: normal;
+  line-height: 1.1;
+  text-shadow: none;
+  text-align: start;
+}
+
+.tzv4-stage[dir="rtl"][data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-name {
+  direction: rtl;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-score {
+  min-width: 7.5ch;
+  color: #482a54;
+  font-size: 60px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: normal;
+  direction: ltr;
+  text-align: right;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+  .team-score
+  small {
+  display: block;
+  margin: 4px 0 0;
+  color: #65436d;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+/* Logical stage coordinates retain the approved left/right composition while
+   reserving more of a narrow viewport for readable live names and scores. */
+@media (max-width: 900px) {
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .big12-star-list-art {
+    left: 32px;
+    top: 320px;
+    width: 365px;
+    height: 640px;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .leader-head {
+    top: 46px;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .leader-board {
+    top: 154px;
+    left: 426px;
+    right: 168px;
+    gap: 8px;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .team-row {
+    height: 150px;
+    padding-block: 0;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .team-name {
+    height: 142px;
+    font-size: 64px;
+    line-height: 1;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .team-rank {
+    font-size: 64px;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .team-score {
+    font-size: 68px;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-art])
+    .team-score
+    small {
+    font-size: 52px;
+  }
+}
+
+@keyframes big12-star-list-glint {
+  0%,
+  72% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  78%,
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    background-position: 0 0;
+    opacity: 0;
+  }
+}
+
+.tzv4-stage[data-scene-paused="true"] .big12-star-list-art::after {
+  animation-play-state: paused;
+}
+
+.tzv4-stage[data-reduced-motion="true"] .big12-star-list-art::after {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big12-star-list-art::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Position the blank original-derived ribbon by its measured alpha rectangle.
+   The existing editable h2 is centered in the broad face. No title is rasterized. */
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon]) {
+  --big12-ribbon-left: 480px;
+  --big12-ribbon-top: 0px;
+  --big12-ribbon-width: 1300px;
+  --big12-ribbon-height: calc(var(--big12-ribbon-width) * 436 / 2079);
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon])
+  .big12-star-list-ribbon {
+  position: absolute;
+  left: var(--big12-ribbon-left);
+  top: var(--big12-ribbon-top);
+  width: var(--big12-ribbon-width);
+  height: var(--big12-ribbon-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.big12-star-list-ribbon img {
+  position: absolute;
+  display: block;
+  width: calc(100% * 2163 / 2079);
+  height: auto;
+  max-width: none;
+  left: calc(-100% * 40 / 2079);
+  top: calc(-100% * 135 / 436);
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon])
+  .leader-head {
+  left: calc(var(--big12-ribbon-left) + var(--big12-ribbon-width) * 290 / 2079);
+  top: calc(var(--big12-ribbon-top) + var(--big12-ribbon-width) * 80 / 2079);
+  width: calc(var(--big12-ribbon-width) * 1500 / 2079);
+  height: calc(var(--big12-ribbon-width) * 215 / 2079);
+  right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]
+  [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon])
+  .leader-head
+  h2 {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon]) {
+    --big12-ribbon-left: 700px;
+    --big12-ribbon-width: 780px;
+  }
+
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon])
+    .leader-head
+    h2 {
+    font-size: 64px;
+    line-height: 1.05;
+  }
+
+  /* Preserve all five existing 150px rows and their 142px native text slots.
+     The visible ribbon ends at 164px; the last plaque still ends at 940px. */
+  .tzv4-stage[data-theme-palette="the-big-12"]
+    [data-reveal-from-rank="5"]:has([data-big12-star-list-ribbon])
+    .leader-board {
+    top: 170px;
+    gap: 5px;
+  }
+}
