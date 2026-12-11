@@ -38,10 +38,11 @@ export function filterThemeDesigns(
 
   return definitions.filter((definition) => {
     const bundled = isBundledTheme(definition)
+    const brandAlias = definition.id === "school-files" ? "Class Files" : ""
     return (
       (source === "all" || (source === "included" ? bundled : !bundled)) &&
       (!query ||
-        `${labels(definition)} ${definition.id} ${definition.version}`
+        `${labels(definition)} ${definition.id} ${definition.version} ${brandAlias}`
           .toLocaleLowerCase()
           .includes(query))
     )

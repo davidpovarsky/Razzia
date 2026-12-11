@@ -21,6 +21,19 @@ describe("exact theme catalogue previews", () => {
     expect(filterThemeDesigns([definition], "unrelated customer game", "all", () => localizedName)).toEqual([])
   })
 
+  it("finds the official Class Files brand without changing its registered design", () => {
+    const school = showThemeRegistry.get("school-files", "1.1.0")
+    if (!school) throw new Error("The approved School Files definition is required")
+    const label = (definition: typeof school) =>
+      showThemeText(definition, definition.nameKey, "en", (key) => key)
+
+    expect(label(school)).toBe("School Files")
+    expect(filterThemeDesigns(definitions, "Class Files", "all", label)).toEqual([school])
+    expect(school.id).toBe("school-files")
+    expect(school.version).toBe("1.1.0")
+    expect(label(school)).toBe("School Files")
+  })
+
   it("keeps an installed version distinct from the bundled family", () => {
     const original = showThemeRegistry.classic()
     const installed = { ...original, version: "19.0.0" }
