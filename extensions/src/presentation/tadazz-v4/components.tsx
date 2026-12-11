@@ -1131,7 +1131,7 @@ export function StageBackdropV4({
               ]
                 .filter(Boolean)
                 .join(", "),
-        ...(theme?.definition.id === "the-big-12"
+        ...(theme?.definition.id === "the-big-12" && url !== undefined
           ? ({
               "--big12-native-backdrop": `url("${url.replaceAll('"', "%22")}")`,
             } as CSSProperties)
