@@ -1,5 +1,4 @@
 import { mount as compiledMount } from "/renderer.mjs"
-import type { mount as mountApplicationPreview } from "../../src/presentation/show-library-preview/application-runtime-entry"
 import type { ApplicationPreviewFrame } from "../../src/core/show-library/application-preview-schema"
 import { createRoot } from "react-dom/client"
 import { useState, type ComponentProps } from "react"
@@ -28,13 +27,17 @@ import vi from "../../src/locales/vi/extensions.json"
 
 // The browser driver verifies the compiled renderer bytes before loading this module.
 const mount = compiledMount
-const surface = document.getElementById("surface")
-const panel = document.getElementById("panel")
-const layerSurface = document.getElementById("layers")
+const surfaceElement = document.getElementById("surface")
+const panelElement = document.getElementById("panel")
+const layersElement = document.getElementById("layers")
 
-if (!surface || !panel || !layerSurface) {
+if (!surfaceElement || !panelElement || !layersElement) {
   throw Error("Missing background fixture containers")
 }
+
+const surface = surfaceElement
+const panel = panelElement
+const layerSurface = layersElement
 
 const css = await fetch("/renderer.css").then((response) => response.text())
 const i18n = i18next.createInstance()

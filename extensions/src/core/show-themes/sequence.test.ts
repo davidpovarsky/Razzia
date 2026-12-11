@@ -194,14 +194,23 @@ describe("universal theme sequences", () => {
   it("preserves portable future pins, checks the supplied account registry, and never changes the global catalogue", () => {
     const { extras } = fixture()
     const id = "future-installed-theme"
-    const future = JSON.parse(
+    const future: unknown = JSON.parse(
       JSON.stringify(showThemeRegistry.classic()).replaceAll(
         "tadazz-classic.",
         `${id}.`,
       ),
     )
-    future.id = id
-    future.kind = "declarative"
+    if (
+      future === null ||
+      typeof future !== "object" ||
+      Array.isArray(future) ||
+      !("version" in future) ||
+      typeof future.version !== "string"
+    ) {
+      throw new Error("Invalid portable future theme fixture")
+    }
+
+    const definition = { ...future, id, kind: "declarative" }
     const selection = { id, version: future.version }
     extras.timeline[1].themeAssignment = { round: selection }
     expect(quizExtrasV2Schema.safeParse(extras).success).toBe(true)
@@ -212,7 +221,7 @@ describe("universal theme sequences", () => {
         showThemeRegistry,
       ),
     ).toHaveLength(1)
-    const registry = createShowThemeRegistry([future])
+    const registry = createShowThemeRegistry([definition])
     expect(
       validateThemeSequence(extras.defaults, extras.timeline, registry),
     ).toEqual([])

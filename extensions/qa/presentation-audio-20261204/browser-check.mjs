@@ -76,16 +76,17 @@ const serve = (req, res) => {
 
   const { size } = fs.statSync(file),
     ext = path.extname(file)
-  res.setHeader(
-    "Content-Type",
-    ext === ".js"
-      ? "text/javascript"
-      : ext === ".mp3"
-        ? "audio/mpeg"
-        : ext === ".wav"
-          ? "audio/wav"
-          : "application/octet-stream",
-  )
+  let contentType = "application/octet-stream"
+
+  if (ext === ".js") {
+    contentType = "text/javascript"
+  } else if (ext === ".mp3") {
+    contentType = "audio/mpeg"
+  } else if (ext === ".wav") {
+    contentType = "audio/wav"
+  }
+
+  res.setHeader("Content-Type", contentType)
   res.setHeader("Accept-Ranges", "bytes")
   const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? "")
 
@@ -125,7 +126,9 @@ const server = http.createServer((req, res) => {
     serve(req, res)
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await (browserName === "webkit" ? webkit : chromium).launch(
   browserName === "webkit"
@@ -180,7 +183,7 @@ await page.addInitScript(() => {
   }
   window.Audio.prototype = Original.prototype
   const { play } = HTMLMediaElement.prototype
-  HTMLMediaElement.prototype.play = function () {
+  HTMLMediaElement.prototype.play = function recordMediaPlay() {
     if (this instanceof HTMLAudioElement) {
       const attempt = {
         at: performance.now(),
@@ -260,14 +263,15 @@ try {
         ),
       ),
     }
-    await page.goto(
-      origin +
-        (mode.includes("pending")
-          ? "?slow=1"
-          : mode.includes("fade")
-            ? "?fade=1"
-            : ""),
-    )
+    let catalogueQuery = ""
+
+    if (mode.includes("pending")) {
+      catalogueQuery = "?slow=1"
+    } else if (mode.includes("fade")) {
+      catalogueQuery = "?fade=1"
+    }
+
+    await page.goto(`${origin}${catalogueQuery}`)
     await page.waitForFunction(() => window.catalogueTransport?.ready)
     verify(
       "Authored gallery transport mounts silently",
@@ -470,12 +474,17 @@ try {
   } else if (mode.startsWith("autoplay-scope")) {
     const boundary = process.env.AUDIO_QA_BOUNDARY ?? "screen"
     result.boundary = boundary
-    const patch = (n) =>
-      boundary === "epoch"
-        ? { epoch: n + 1 }
-        : boundary === "context"
-          ? { audioContext: n === 1 ? "gallery-preview" : "gameplay" }
-          : { screenKey: `scope-${n}` }
+    const patch = (n) => {
+      if (boundary === "epoch") {
+        return { epoch: n + 1 }
+      }
+
+      if (boundary === "context") {
+        return { audioContext: n === 1 ? "gallery-preview" : "gameplay" }
+      }
+
+      return { screenKey: `scope-${n}` }
+    }
     await page.goto(`${origin}?autoplayProbe=1`, { waitUntil: "networkidle" })
     await page.getByTestId("host-enable-audio").waitFor({ state: "visible" })
     const blocked = await page.evaluate(() => window.__audioEvidence.plays)
@@ -711,27 +720,27 @@ try {
       null,
       { timeout: 15000 },
     )
-    const before = await snap()
+    const beforeScreenChange = await snap()
     verify(
       "Effect decodes and advances before screen change",
-      before.some(
+      beforeScreenChange.some(
         (a) =>
           a.src === "/tadazz-show/music/cutie-patootie.mp3" &&
           !a.paused &&
           a.time > 0.1 &&
           a.volume > 0,
       ),
-      before,
+      beforeScreenChange,
     )
     await page.evaluate(() =>
       window.audioQa.configure({ screenKey: "screen-2" }),
     )
     await delay(150)
-    const after = await snap()
+    const afterScreenChange = await snap()
     verify(
       "Changing screen cancels previous one-shots",
-      after.every((a) => a.paused || a.volume === 0),
-      after,
+      afterScreenChange.every((a) => a.paused || a.volume === 0),
+      afterScreenChange,
     )
 
     if (mode.includes("matrix")) {
@@ -739,8 +748,8 @@ try {
         await page.evaluate((p) => window.audioQa.configure(p), patch)
         await delay(60)
       }
-      const waitPlaying = async (url, after) => {
-        const args = { url, after }
+      const waitPlaying = async (playbackUrl, afterPlayIndex) => {
+        const args = { url: playbackUrl, after: afterPlayIndex }
         const observed = ({ url, after }) => {
           if (after !== undefined) {
             return window.__audioEvidence.plays
@@ -800,9 +809,9 @@ try {
           timeout: 12000,
           polling: 20,
         })
-        const current = (await snap()).find((a) => a.src === url)
+        const current = (await snap()).find((a) => a.src === playbackUrl)
         const attempt =
-          after === undefined
+          afterPlayIndex === undefined
             ? undefined
             : await page.evaluate(
                 ({ url, after }) =>
@@ -846,7 +855,7 @@ try {
         for (const { id, setting } of inventory.effects.slice(
           Number(process.env.AUDIO_QA_EFFECT_START ?? 0),
         )) {
-          await configure({ epoch: ++epoch, screenKey: `effect-${id}` })
+          await configure({ epoch: (epoch += 1), screenKey: `effect-${id}` })
           const beforePlays = await page.evaluate(
             () => window.__audioEvidence.plays.length,
           )
@@ -879,7 +888,7 @@ try {
         for (const transition of [
           { screenKey: "next-screen" },
           { activeCardKey: "next-question" },
-          { epoch: ++epoch },
+          { epoch: (epoch += 1) },
           { gameId: "next-game" },
           {
             scenePlayback: {
@@ -902,7 +911,7 @@ try {
 
               return a
             }),
-            epoch: ++epoch,
+            epoch: (epoch += 1),
           })
           await page.evaluate(
             (i) => window.audioQa.emit("round-launch", `scope-${i}`),
@@ -938,7 +947,7 @@ try {
             soundtrackSlot: id,
             continuityKey: `music-${id}`,
             screenKey: `music-${id}`,
-            epoch: ++epoch,
+            epoch: (epoch += 1),
           })
           const url = await page
             .getByTestId("audio-cue-player-state")
@@ -969,7 +978,7 @@ try {
           await configure({
             cueId: id,
             screenKey: `cue-${id}`,
-            epoch: ++epoch,
+            epoch: (epoch += 1),
           })
           const url = await page
             .getByTestId("audio-cue-player-state")
@@ -990,7 +999,7 @@ try {
           soundtrackSlot: "lobby",
           continuityKey: "control-lobby",
           screenKey: "control-lobby",
-          epoch: ++epoch,
+          epoch: (epoch += 1),
         })
         const url = await page
           .getByTestId("audio-cue-player-state")
@@ -1064,7 +1073,7 @@ try {
           picked !== url,
           { before: url, picked },
         )
-        await configure({ screenKey: "after-manual", epoch: ++epoch })
+        await configure({ screenKey: "after-manual", epoch: (epoch += 1) })
         await delay(850)
         verify(
           "Next screen resumes automatic soundtrack",
@@ -1111,7 +1120,7 @@ try {
             },
           )
         }
-        await configure({ audioContext: "gameplay", epoch: ++epoch })
+        await configure({ audioContext: "gameplay", epoch: (epoch += 1) })
         await page.evaluate(() =>
           window.audioQa.emit("timer-ended", "gameplay-positive"),
         )
@@ -1121,7 +1130,7 @@ try {
           true,
           await snap(),
         )
-        await configure({ screenKey: "stop-timer-effect", epoch: ++epoch })
+        await configure({ screenKey: "stop-timer-effect", epoch: (epoch += 1) })
         verify(
           "Skipping cancels timer end and clears ducking",
           (await snap()).every((a) => a.paused || a.volume === 0) &&

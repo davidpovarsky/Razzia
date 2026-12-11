@@ -2,8 +2,8 @@ import { createDefaultQuizExtrasV2 } from "../../src/core/studio-timeline-schema
 import { ExtensionGameSession } from "../../src/server/game/session"
 import { StudioShowCoordinator } from "../../src/server/game/studio-show-coordinator"
 
-let session: ExtensionGameSession
-let coordinator: StudioShowCoordinator | undefined
+let session: ExtensionGameSession | undefined = undefined
+let coordinator: StudioShowCoordinator | undefined = undefined
 let serial = 0
 let role = "manager"
 
@@ -28,13 +28,17 @@ export function reset(
     [question],
     "0".repeat(64),
   )
+  let songUrl = "/media/song.wav"
+
+  if (input.missing) {
+    songUrl = "/media/missing.wav"
+  } else if (input.delayed) {
+    songUrl = "/media/delayed.wav"
+  }
+
   const song = {
     mode: "custom" as const,
-    url: input.missing
-      ? "/media/missing.wav"
-      : input.delayed
-        ? "/media/delayed.wav"
-        : "/media/song.wav",
+    url: songUrl,
     volume: 0.5,
     loop: input.loop ?? false,
     fadeMs: 120,
@@ -68,16 +72,16 @@ export function reset(
   extras.mediaCatalog = [
     { name: "override.wav", type: "audio", url: "/media/override.wav" },
   ]
-  session = new ExtensionGameSession(`audio-browser-${++serial}`, extras)
+  session = new ExtensionGameSession(`audio-browser-${(serial += 1)}`, extras)
   coordinator = new StudioShowCoordinator({
     timeline: extras.timeline,
     scenes: extras.scenes,
     questionIds: [question],
     defaults: extras.defaults,
     callbacks: {
-      onStartQuestion: () => {},
-      onFinish: () => {},
-      onBroadcastState: () => {},
+      onStartQuestion: () => undefined,
+      onFinish: () => undefined,
+      onBroadcastState: () => undefined,
     },
   })
   session.setShowCoordinator(coordinator)
@@ -92,14 +96,25 @@ export function reset(
   return snapshot()
 }
 
+function requireSession(): ExtensionGameSession {
+  if (!session) {
+    throw new Error("Interlude fixture has not been reset")
+  }
+
+  return session
+}
+
 export function snapshot() {
-  return session.getStateSnapshot(role === "manager" ? "manager" : "player", [])
+  return requireSession().getStateSnapshot(
+    role === "manager" ? "manager" : "player",
+    [],
+  )
 }
 
 export function command(value: unknown) {
   try {
     return {
-      result: session.handleCommand(value, role === "manager"),
+      result: requireSession().handleCommand(value, role === "manager"),
       state: snapshot(),
     }
   } catch (error) {

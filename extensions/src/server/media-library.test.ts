@@ -28,6 +28,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { createExtensionRoutes } from "./api/routes"
 import { createStagedJournal, recoverJournals } from "./storage/journal"
 import { readSidecar, writeSidecar } from "./storage/sidecar"
+function requireMediaObservationRecord(value: unknown): Record<string, unknown> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("Invalid media test observation record")
+  }
+
+  return value as Record<string, unknown>
+}
+
+function requireMediaObservationArray(value: unknown): unknown[] {
+  if (!Array.isArray(value)) {
+    throw new Error("Invalid media test observation array")
+  }
+
+  return value
+}
+
 const Q1_ID = "00000000-0000-4000-8000-000000000001"
 const Q2_ID = "00000000-0000-4000-8000-000000000002"
 const T1_ID = "00000000-0000-4000-8000-000000000011"
@@ -1437,7 +1453,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     const baseFile = getPath(`quizz/${showId}.json`)
     const app = createExtensionRoutes({
       getPath,
-      getQuizzById: () => JSON.parse(fs.readFileSync(baseFile, "utf8")),
+      getQuizzById: (): unknown => JSON.parse(fs.readFileSync(baseFile, "utf8")),
       saveQuizz: (data) => {
         fs.writeFileSync(
           baseFile,
@@ -1529,7 +1545,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
       }),
     })
     expect(upload.status).toBe(201)
-    const uploaded = (await upload.json()) as Record<string, unknown>
+    const uploaded = requireMediaObservationRecord(await upload.json())
     expect(uploaded.format).toBe("json")
     expect(uploaded.size).toEqual(expect.any(Number))
 
@@ -1543,18 +1559,21 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
           url: uploaded.url,
           type: "lottie",
           addedAt: uploaded.addedAt,
-          lottieMeta: expect.objectContaining(uploaded.lottieMeta),
+          lottieMeta: expect.objectContaining(uploaded.lottieMeta) as unknown,
         },
       ],
     })
-    const raw = JSON.parse(
-      fs.readFileSync(getPath(`extensions/quizzes/${showId}.json`), "utf8"),
+    const raw = requireMediaObservationRecord(
+      JSON.parse(
+        fs.readFileSync(getPath(`extensions/quizzes/${showId}.json`), "utf8"),
+      ),
     )
-    expect(raw.mediaCatalog[0]).not.toHaveProperty("format")
-    expect(raw.mediaCatalog[0]).not.toHaveProperty("size")
+    const [rawCatalogEntry] = requireMediaObservationArray(raw.mediaCatalog)
+    expect(rawCatalogEntry).not.toHaveProperty("format")
+    expect(rawCatalogEntry).not.toHaveProperty("size")
     expect(quizExtrasV2Schema.safeParse(raw).success).toBe(true)
     const fetched = await app.request(`/quizzes/${showId}`)
-    expect((await fetched.json()).extras).toEqual(after)
+    expect(requireMediaObservationRecord(await fetched.json()).extras).toEqual(after)
 
     const saved = await app.request(`/quizzes/${showId}`, {
       method: "PUT",
@@ -1580,7 +1599,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
       body: JSON.stringify({ name: "historic-proof.json", content: animation }),
     })
     expect(upload.status).toBe(201)
-    const uploaded = (await upload.json()) as Record<string, unknown>
+    const uploaded = requireMediaObservationRecord(await upload.json())
     const sidecar = getPath(`extensions/quizzes/${showId}.json`)
     const historic = { ...before, mediaCatalog: [uploaded] }
     const rawBytes = JSON.stringify(historic, null, 2)
@@ -1597,7 +1616,7 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
           url: uploaded.url,
           type: "lottie",
           addedAt: uploaded.addedAt,
-          lottieMeta: expect.objectContaining(uploaded.lottieMeta),
+          lottieMeta: expect.objectContaining(uploaded.lottieMeta) as unknown,
         },
       ],
     })
@@ -1628,10 +1647,13 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     })
     expect(saved.status).toBe(200)
     expect(readSidecar(getPath, showId)).toEqual({ ...recovered, revision: 5 })
-    const committed = JSON.parse(fs.readFileSync(sidecar, "utf8"))
+    const committed = requireMediaObservationRecord(
+      JSON.parse(fs.readFileSync(sidecar, "utf8")),
+    )
+    const [committedCatalogEntry] = requireMediaObservationArray(committed.mediaCatalog)
     expect(quizExtrasV2Schema.safeParse(committed).success).toBe(true)
-    expect(committed.mediaCatalog[0]).not.toHaveProperty("format")
-    expect(committed.mediaCatalog[0]).not.toHaveProperty("size")
+    expect(committedCatalogEntry).not.toHaveProperty("format")
+    expect(committedCatalogEntry).not.toHaveProperty("size")
   })
   it("Gate 2 & 3: serves self-hosted dotlottie WASM, uploads .lottie/JSON animations, lists lottieAssets in catalog, and enforces reference-safe deletion on overlayAnimations", async () => {
     const showId = "cinematic-lottie-show"

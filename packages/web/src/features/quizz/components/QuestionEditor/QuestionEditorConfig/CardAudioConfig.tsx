@@ -125,7 +125,7 @@ function CardAudioPanel({
     ...(media.data?.media ?? []),
     ...(extras?.mediaCatalog ?? []),
   ]
-  const stopPreview = useCallback(() => setPreviewTrack(null), [])
+  const stopPreview = useCallback(() => setPreviewTrack(null), [setPreviewTrack])
   // A different pack or edited card revokes a pending preview, including async play().
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- Synchronize the external audio element with its new source.
@@ -390,6 +390,13 @@ function CardAudioPanel({
     const defaultLabel = t("extensions:cardAudio.defaultRecording", {
       name: isTimer ? label : name(inherited),
     })
+    const customLabel = (() => {
+      if (mode !== "custom") {
+        return t("extensions:audioPacks.choose")
+      }
+
+      return isTimer ? label : name(value)
+    })()
 
     return (
       <div
@@ -426,12 +433,7 @@ function CardAudioPanel({
               { value: "mute", label: noSound },
               {
                 value: "custom",
-                label:
-                  mode === "custom"
-                    ? isTimer
-                      ? label
-                      : name(value)
-                    : t("extensions:audioPacks.choose"),
+                label: customLabel,
               },
             ]}
           />
@@ -470,9 +472,11 @@ function CardAudioPanel({
               }
 
               setFailed(null)
-              const [first, ...remaining] = timerSoundTracks(
+              const tracks = timerSoundTracks(
                 resolveTimerStage,
               ).filter((track) => track.url && track.volume > 0)
+              const first = tracks.at(0)
+              const remaining = tracks.slice(1)
               setPreviewTrack(
                 playing === key || !first
                   ? null
@@ -701,7 +705,9 @@ function CardAudioPanel({
                 return current
               }
 
-              const [next, ...remaining] = current.remaining ?? []
+              const queue = current.remaining ?? []
+              const next = queue.at(0)
+              const remaining = queue.slice(1)
 
               return next ? { key: current.key, value: next, remaining } : null
             })
