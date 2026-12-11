@@ -1,4 +1,4 @@
-name: Tadazz maintained source repair - HELD exact3d0cd
+name: Tadazz maintained source repair - HELD exactd20846
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
       - name: Fetch exact public source commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 3d0cd62701c33b5123c53ed1e6f9a073876fdeff
+          ref: d20846c8c20e3ec17d68c3d8d3807a9e02764cb2
           path: source-git
           persist-credentials: false
           sparse-checkout: |

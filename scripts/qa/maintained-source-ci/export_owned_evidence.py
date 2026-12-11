@@ -1,6 +1,6 @@
 import argparse, datetime, hashlib, json, os, pathlib, re, signal, stat, sys, time
 
-SOURCE = "3d0cd62701c33b5123c53ed1e6f9a073876fdeff"
+SOURCE = "d20846c8c20e3ec17d68c3d8d3807a9e02764cb2"
 MAX_SOURCE_BYTES = 33554432
 MAX_FILES = 2048
 MAX_DIRECTORIES = 512

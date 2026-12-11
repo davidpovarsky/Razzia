@@ -1,7 +1,7 @@
 import argparse, collections, difflib, datetime, hashlib, json, os, pathlib, shutil, signal, subprocess, sys, time
 
 LAUNCH_ENABLED = True
-SOURCE = "3d0cd62701c33b5123c53ed1e6f9a073876fdeff"
+SOURCE = "d20846c8c20e3ec17d68c3d8d3807a9e02764cb2"
 BOUNDS = {"MemoryMax":8589934592,"MemorySwapMax":0,"CPUQuota":"100%","TasksMax":128,"childSeconds":150,"RuntimeMaxSec":180,"TimeoutStopSec":10,"monitorSeconds":195,"PrivateNetwork":True,"RestrictAddressFamilies":"AF_UNIX","memoryFloorBytes":10737418240,"diskFloorBytes":1124073472,"evidenceCeilingBytes":33554432}
 HERE = pathlib.Path(__file__).resolve().parent
 
@@ -51,6 +51,30 @@ def source_pins(root, expected):
         result[relative] = {"sha256":item["sha256"],"dev":st.st_dev,"ino":st.st_ino,
                             "nlink":st.st_nlink,"mode":st.st_mode,"uid":st.st_uid,"mtimeNs":st.st_mtime_ns}
     return result
+
+def generated_input_pins(receiver, root, plan, output):
+    binding=receiver["generatedInputs"]
+    manifest=pathlib.Path(binding["path"])
+    assert manifest==output/"receiver-generated-inputs.json"
+    assert manifest.is_file() and not manifest.is_symlink() and manifest.stat().st_nlink==1
+    assert sha(manifest)==binding["sha256"]
+    data=json.loads(manifest.read_text());recipe=plan["qaLocalePreparation"]
+    assert data["source"]==SOURCE and data["recipe"]==recipe
+    assert data["command"]==[receiver["node"],receiver["pnpm"],*recipe["command"]]
+    assert data["exitCode"]==0 and data["trackedSourceAndExistingDependenciesUnchanged"] is True
+    assert data["logPath"]==str(output/"receiver-qa-prepare.log")
+    assert sha(data["logPath"])==data["logSha256"]
+    files=data["files"]
+    assert len(files)==3 and [item["path"] for item in files]==recipe["outputs"]
+    assert all(0<item["bytes"]<=recipe["perOutputBytesMax"] for item in files)
+    assert sum(item["bytes"] for item in files)<=recipe["totalOutputBytesMax"]
+    assert len({item["sha256"] for item in files})==1
+    retained=pathlib.Path(data["retainedPayload"])
+    assert retained==output/"generated-fixture-locales.json"
+    assert retained.is_file() and not retained.is_symlink() and retained.stat().st_nlink==1
+    assert retained.stat().st_size==files[0]["bytes"]<=recipe["retainedPayloadBytesMax"]
+    assert sha(retained)==data["retainedPayloadSha256"]==files[0]["sha256"]
+    return source_pins(root,files)
 
 def dependency_pins(receiver, root):
     path = pathlib.Path(receiver["dependencies"]["path"])
@@ -162,6 +186,8 @@ def main():
     assert sha(root/plan["config"]) == plan["configSha256"]
     assert sha(root/"pnpm-lock.yaml") == plan["lockSha256"]
     before=source_pins(root,specification["files"]);dep_before=dependency_pins(receiver,root)
+    assert not set(plan["qaLocalePreparation"]["outputs"])&set(writable_paths)
+    generated_before=generated_input_pins(receiver,root,plan,output)
     for pin in plan["configPins"]:assert sha(root/pin["path"])==pin["sha256"]
     for p,h in scope["immutableManifest"]["rows"].items():assert sha(root/p)==h
     assert sha(receiver["pnpm"])==receiver["pnpmSha256"]
@@ -207,6 +233,7 @@ def main():
     record={"source":SOURCE,"scope":"Original-tool bounded maintained-source edit pass; actual residuals retained, no application cases or whole-CI acceptance",
         "started":now(),"command":launcher,"testCommand":command,"unit":unit,"resourcesBefore":resources,
         "sourcePinCount":len(before),"dependencyDigestBefore":dep_before,"cleanupActions":[],
+        "generatedInputCount":len(generated_before),"generatedInputManifestSha256":receiver["generatedInputs"]["sha256"],
         "controllerPidIdentity":process_identity(os.getpid()),"InvocationID":None,"actualUnitProperties":None,
         "receiverProfileSha256":sha(args.receiver),"controllerSha256":sha(__file__),
         "planSha256":sha(HERE/"plan.json"),"sourceFilesSha256":sha(HERE/"source-files.json")}
@@ -293,6 +320,9 @@ def main():
             record["patchSha256"]=sha(output/"SOURCE_CHANGES.patch")
         except Exception as exc:
             record["sourceWriteScopePreserved"]=False;record["sourceRecheckError"]=type(exc).__name__+": "+str(exc)
+        try:record["generatedInputsUnchanged"]=generated_input_pins(receiver,root,plan,output)==generated_before
+        except Exception as exc:
+            record["generatedInputsUnchanged"]=False;record["generatedInputRecheckError"]=type(exc).__name__+": "+str(exc)
         try:record["dependenciesUnchanged"]=dependency_pins(receiver,root)==dep_before
         except Exception as exc:
             record["dependenciesUnchanged"]=False;record["dependencyRecheckError"]=type(exc).__name__+": "+str(exc)
@@ -308,7 +338,7 @@ def main():
             record["lintAfterPass"]=raw.get("lintAfterPass") is True
             record["formatCheckPass"]=raw.get("formatCheckPass") is True
         record["applicationCasesExecuted"]=0
-        record["candidateReviewable"]=bool(record.get("sourceWriteScopePreserved") and record.get("immutableAndConfigsUnchanged") and record.get("dependenciesUnchanged") and record.get("stepsComplete") and record.get("closurePass") and not record.get("cleanupActions") and not record.get("controllerError"))
+        record["candidateReviewable"]=bool(record.get("sourceWriteScopePreserved") and record.get("immutableAndConfigsUnchanged") and record.get("dependenciesUnchanged") and record.get("generatedInputsUnchanged") and record.get("stepsComplete") and record.get("closurePass") and not record.get("cleanupActions") and not record.get("controllerError"))
         record["finished"]=now();record["resourcesAfter"]=sample(root)
         record["logSha256"]=sha(run/"stdout.log") if (run/"stdout.log").exists() else None
         record["result"]="PASS" if record.get("exitCode")==0 and record.get("lintAfterPass") and record.get("formatCheckPass") and record["candidateReviewable"] and record["InvocationID"] and record["actualUnitProperties"] else "FAIL"

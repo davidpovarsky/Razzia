@@ -1,13 +1,13 @@
 {
-  "status": "ROOT_REVIEWED_ONE_NEW_RUN_AFTER_SOURCE_PUBLICATION_NONSTARTS",
-  "source": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
+  "status": "ROOT_AUTHORIZED_ONE_HOSTED_C6_ORIGINAL_FIVE_TOOL_ATTEMPT",
+  "source": "d20846c8c20e3ec17d68c3d8d3807a9e02764cb2",
   "pendingFinalSourceBinding": false,
   "rootAdmission": true,
-  "independentControllerReview": "d85b27b68f04f4d56efadf552e0399a8724d2f82cd74309dcc9757eb9fb6c660",
-  "sourceFilesSha256": "43a89d072ec1b4b6dc5150c0a291492c4b681f33519b4d97a7bbb8f7713f4eb0",
+  "independentControllerReview": "8cccaf99868c5e72ea0a4ae2aef2fa0ca5e59a42bffb888062fbd9f7768446a9",
+  "sourceFilesSha256": "7e066c4745f8c833be41186e5545d5ce5f2f3a5a507147b6f929486f5cba9aa0",
   "sourceCount": 3217,
-  "sourceBytes": 61699917,
-  "scopeSha256": "d03102c30c3e5e2d90f9e6684895ce3cc464dc333471def1a026343279950d43",
+  "sourceBytes": 61709911,
+  "scopeSha256": "609611eb5e6929d57803235bf137a191b88f38314f1381f36266f984a21ef632",
   "configPins": [
     {
       "path": ".eslintignore",
@@ -268,10 +268,14 @@
   "childDriverSha256": "fb7573c1ac358083b0935ee7010f60c31d031bdd35b3a6a08d3a0e5cbf31ebdd",
   "finalIntegrationPolicy": "All original192 lint/203format targets retained in order; append Studio state.test.mjs for lint/format and deployment tsconfig.json for format. The originally excluded qualified six+SIP2 and frozen Design four remain excluded from unrelated writes. Actual tool outputs remain independently reviewable candidates, never automatic integration.",
   "sourceCompositionProvenance": {
-    "source": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
-    "publicationSha256": "f4d1d43f16d76c1bddf9ae8785aa92964a637dfebde69bbf486afd75c8629efb",
-    "priorActualRun": 48808229278,
-    "priorActualOutcome": "Five stages completed; final784 errors/22 warnings and reviewable139-file patch; independent repairs/manual source now composed."
+    "source": "d20846c8c20e3ec17d68c3d8d3807a9e02764cb2",
+    "tree": "7b597fa26d0a8f210b78661334dd950bdf21c2af",
+    "publicationSha256": "07724ecd56eb28fd0af0736ab71331a76f4b28a6ce32427505a163e07a9347dc",
+    "independentApiReadbackSha256": "4ffe13d2e54aae5432cefa1b60f4bbaae251994e3caf0bf59752dee29aca2a25",
+    "rootFinalCompositionReceiptSha256": "ed2b72656ea02aab0d2767dd76bf57c11c712d4597205a65506b51641b1bd13f",
+    "priorActualRun": 48823599941,
+    "priorActualOutcome": "Five stages completed; actual493 errors/22 warnings, format205PASS and35-file reviewed candidate. FinalC6 includes reviewed manual repairs. No successor result yet.",
+    "uniqueChangedTrackedInputsFromPriorSource": 52
   },
   "sameSourceContinuation": {
     "priorControllerCommit": "995aa14aaa58a95215a50057dfe0d0e217aa821e",
@@ -305,5 +309,235 @@
     "rootPreparationAuthorized": true,
     "rootExecutionGrant": "d85b27b68f04f4d56efadf552e0399a8724d2f82cd74309dcc9757eb9fb6c660",
     "allOriginalApplicationInputsScopesCommandsToolsAndRuntimeGuardsUnchanged": true
-  }
+  },
+  "qaLocalePreparation": {
+    "purpose": "Run the existing real QA fixture preparation before the original typed lint; outputs become immutable inputs, never auto-fix targets.",
+    "command": [
+      "--dir",
+      "extensions",
+      "qa:prepare"
+    ],
+    "script": "node qa/fixture-locales.mjs",
+    "generator": "extensions/qa/fixture-locales.mjs",
+    "inputPins": [
+      {
+        "path": "extensions/src/locales/en/extensions.json",
+        "bytes": 66975,
+        "sha256": "7a835d6ab2ae613fb68a3043fb5ceef369eac290c1f86dc970ecb21aeaad4538"
+      },
+      {
+        "path": "packages/web/src/locales/en/common.json",
+        "bytes": 780,
+        "sha256": "93b77c738e02844b4ca1f821aa682db0dc597bf6547c6e205ef0ef2b8522de27"
+      },
+      {
+        "path": "packages/web/src/locales/en/quizz.json",
+        "bytes": 4075,
+        "sha256": "2ef859485879d6e021071369886eb0ea13308409f20fe8d2e02c56611368cc5b"
+      },
+      {
+        "path": "packages/web/src/locales/en/errors.json",
+        "bytes": 3519,
+        "sha256": "de9cce08a9e691783c821b896ec99f951456dd5a15f4d575ce8410c492dbfef4"
+      },
+      {
+        "path": "extensions/src/locales/he/extensions.json",
+        "bytes": 84734,
+        "sha256": "605b2a842c38662cfabb72edd8f42d446d4e8f4ad6ed63ec2a0b98ef0c2fc9f2"
+      },
+      {
+        "path": "packages/web/src/locales/he/common.json",
+        "bytes": 917,
+        "sha256": "d96d8313313fc9628e40e19ebf4fac24aefba24a577bccd904ad3208838ca812"
+      },
+      {
+        "path": "packages/web/src/locales/he/quizz.json",
+        "bytes": 5051,
+        "sha256": "e0411a6618fc8170f3dcfb3b2725dfc763e2e0e3f95529b1e3ccb58a1ea082e6"
+      },
+      {
+        "path": "packages/web/src/locales/he/errors.json",
+        "bytes": 4485,
+        "sha256": "6db3669cb2943c089507900e1e11a9941962d2942d6e6691f53b2f7fad706cff"
+      },
+      {
+        "path": "extensions/src/locales/fr/extensions.json",
+        "bytes": 74626,
+        "sha256": "a0f0614a497ef0e7692ae58e21a11a8178c0f3e8f6009327707745b9d83b6b07"
+      },
+      {
+        "path": "packages/web/src/locales/fr/common.json",
+        "bytes": 834,
+        "sha256": "b69483ab9968a67db02662ad6f7fcbdc8091df3cc35495cf1d71537e381f1207"
+      },
+      {
+        "path": "packages/web/src/locales/fr/quizz.json",
+        "bytes": 4497,
+        "sha256": "98e3c53921e446bda50631c868ffa7f3e1ccb160a4ca96f110ae856cac4dab07"
+      },
+      {
+        "path": "packages/web/src/locales/fr/errors.json",
+        "bytes": 3921,
+        "sha256": "b2391cf9dc1c76cd8e90121809935a4955d015964ef531c23d923e2a21e282ec"
+      },
+      {
+        "path": "extensions/src/locales/de/extensions.json",
+        "bytes": 72499,
+        "sha256": "0ff87aabbdce352d5a0c46faf6d5c2722c51357cbc96a4e4a1d5565327468ecd"
+      },
+      {
+        "path": "packages/web/src/locales/de/common.json",
+        "bytes": 848,
+        "sha256": "58a1dd893ef5659fb7979558245c5b5675ad7af24a294223e608ebba7b8921e7"
+      },
+      {
+        "path": "packages/web/src/locales/de/quizz.json",
+        "bytes": 4368,
+        "sha256": "0b225476962ae761575f37a69bd2684491ac29e2d7632a663f961a48b1ea15eb"
+      },
+      {
+        "path": "packages/web/src/locales/de/errors.json",
+        "bytes": 3966,
+        "sha256": "4740ee0d4d1c3ae6cf17dfc9f09fd5521beff76dbc079bbcfba107b4eedb1b17"
+      },
+      {
+        "path": "extensions/src/locales/es/extensions.json",
+        "bytes": 73257,
+        "sha256": "14e2bda0b196d8c7d6f05ab8b35e65ff91e492aec022d4dde0416aa38f0cdda3"
+      },
+      {
+        "path": "packages/web/src/locales/es/common.json",
+        "bytes": 837,
+        "sha256": "ff704f428a4f67e4e45b2f37a3400e12e4c8f191174090d8e5692b4cc030d95e"
+      },
+      {
+        "path": "packages/web/src/locales/es/quizz.json",
+        "bytes": 4500,
+        "sha256": "c85c48a0d4092d3e3955414d23e0f8e69308015a0262176a5bd8ee57bb112a4c"
+      },
+      {
+        "path": "packages/web/src/locales/es/errors.json",
+        "bytes": 3973,
+        "sha256": "4c63c07e1b4bf839720c61c543a3f2374980a6c9e7fb4efee943367f6e395aca"
+      },
+      {
+        "path": "extensions/src/locales/it/extensions.json",
+        "bytes": 71941,
+        "sha256": "bf1fb4af97e50daae8d4e897f8f907638d7d95935622a4a1180587253a54a2a6"
+      },
+      {
+        "path": "packages/web/src/locales/it/common.json",
+        "bytes": 818,
+        "sha256": "c5078ac14aa6835bdb5efb85cceca94b89f0cfe9e1470da568a025983ec450a6"
+      },
+      {
+        "path": "packages/web/src/locales/it/quizz.json",
+        "bytes": 4370,
+        "sha256": "041307f6566e732a990ab57ec9e128842882a18714e782079709d46e9a7552bf"
+      },
+      {
+        "path": "packages/web/src/locales/it/errors.json",
+        "bytes": 3799,
+        "sha256": "77d4784e33b129b00b72e8c3760c4d20450a74fc0450996c4c38405cdbe5f5ba"
+      },
+      {
+        "path": "extensions/src/locales/ja/extensions.json",
+        "bytes": 81029,
+        "sha256": "66131717e1c8d7a3facd8f48c4c7374e3a9031332e7972180c400ca9b4e6cbcc"
+      },
+      {
+        "path": "packages/web/src/locales/ja/common.json",
+        "bytes": 877,
+        "sha256": "063e12c847cefa9ff00c8611c57a20bcac06f51b25efbecefe1d6f8e1e51c050"
+      },
+      {
+        "path": "packages/web/src/locales/ja/quizz.json",
+        "bytes": 4681,
+        "sha256": "8f1c5b21fea72e25f70e9a213c79fdadd924d2fbf70016a1e8bca81121759762"
+      },
+      {
+        "path": "packages/web/src/locales/ja/errors.json",
+        "bytes": 4659,
+        "sha256": "50ab2ab9cb89bf336a5d08579db6f0571d700f8b0b4e5917d5ee907abbd104f6"
+      },
+      {
+        "path": "extensions/src/locales/tr/extensions.json",
+        "bytes": 71548,
+        "sha256": "37aeaabe46cb330fc3c01e5597c6469d189e7182c7c44eda3a43505b1b1547d4"
+      },
+      {
+        "path": "packages/web/src/locales/tr/common.json",
+        "bytes": 818,
+        "sha256": "de453e183a0231cc1792376b1b652b09a398cccf48c2363a7759e9a62f2ddded"
+      },
+      {
+        "path": "packages/web/src/locales/tr/quizz.json",
+        "bytes": 4357,
+        "sha256": "4a4548b0222457909b4d5739b74b1b994e29f9397c1cfffdc7d21dca1192d8e8"
+      },
+      {
+        "path": "packages/web/src/locales/tr/errors.json",
+        "bytes": 3644,
+        "sha256": "13d18c2987189d63cb9cc9c2c5829ab4139a87fede7072295f8c497cc4d83f62"
+      },
+      {
+        "path": "extensions/src/locales/vi/extensions.json",
+        "bytes": 80490,
+        "sha256": "fba13ea7364506801fcb55416bc25a6a6b59b01932565a3f146b615d5162551e"
+      },
+      {
+        "path": "packages/web/src/locales/vi/common.json",
+        "bytes": 907,
+        "sha256": "be2a5877d752200d38cef5b40eb4ea640655068786a3575ab6ed6ba9f272b6aa"
+      },
+      {
+        "path": "packages/web/src/locales/vi/quizz.json",
+        "bytes": 4795,
+        "sha256": "f8b875317d8460d630ec89d43a7d06760ea3a2dbc2eba9bded5675866dd7e275"
+      },
+      {
+        "path": "packages/web/src/locales/vi/errors.json",
+        "bytes": 4281,
+        "sha256": "57921508b29087f8b753f3020c1eb2adf581a863a4e16e315b47ee45c8308331"
+      },
+      {
+        "path": "extensions/qa/fixture-locales.mjs",
+        "bytes": 1827,
+        "sha256": "73df650d1fadbcdd095e0365ecf1125be9f3149af3788229deb32645f1998545"
+      },
+      {
+        "path": "extensions/package.json",
+        "bytes": 5219,
+        "sha256": "82826958b3f1a2c8c848a844cae793ba5f733cfc4e0aa7a92686bbe74c0e5a66"
+      }
+    ],
+    "outputs": [
+      "extensions/qa/catalog-inventory-20261204/picker-fixture/fixture-locales.json",
+      "extensions/qa/rich-media-picker-20261203/fixture-locales.json",
+      "extensions/qa/catalog-admission-20261204/fixture-locales.json"
+    ],
+    "perOutputBytesMax": 667465,
+    "totalOutputBytesMax": 2002395,
+    "childSecondsMax": 30,
+    "preparationOuterSecondsUnchanged": 650,
+    "retainedPayloadCount": 1,
+    "retainedPayloadBytesMax": 667465,
+    "staticBoundReceiptSha256": "ac7724c9f5a382bb844d2418abdca578ecfc9b892430f123ce0b03c44683830f",
+    "observedCandidateForTheseInputPins": "d20846c8c20e3ec17d68c3d8d3807a9e02764cb2",
+    "finalSourceBindingPending": false
+  },
+  "nextCompositionPreparation": {
+    "finalRootCandidate": "d20846c8c20e3ec17d68c3d8d3807a9e02764cb2",
+    "tree": "7b597fa26d0a8f210b78661334dd950bdf21c2af",
+    "finalSourceBindingPending": false,
+    "note": "All3217 exact Git blob/SHA256/size rows rebound to frozen C6. Only declared38 existing locale-generator input pins reused after exact current-byte verification. Generated output hashes remain unknown until actual original qa:prepare execution.",
+    "priorActualRun": 48823599941,
+    "priorActualOutcome": "493 errors/22 warnings and format205PASS preserved; no rerun or pass claim.",
+    "sourcePublicationMustUseExplicitGitHubUrl": "https://github.com/davidpovarsky/Razzia",
+    "sourcePublicationReceiptSha256": "07724ecd56eb28fd0af0736ab71331a76f4b28a6ce32427505a163e07a9347dc",
+    "sourceApiReadbackReceiptSha256": "4ffe13d2e54aae5432cefa1b60f4bbaae251994e3caf0bf59752dee29aca2a25",
+    "localOwnedCiRefIsNotPublicationProof": true,
+    "priorSameSourceContinuationField": "Retained historical metadata for actual27a/3d and its two original nonstarts; not current execution authorization."
+  },
+  "currentRootExecutionGrant": "2488ebcb841cf82e0038c59dac50aff9afd8a0df1fb6043325fcef76f86947e3"
 }
