@@ -409,3 +409,40 @@
   grid-column: 1 / -1;
   grid-row: 2;
 }
+
+/* The isolated runtime adopts the base stylesheet after inline scene styles.
+   Explicit result selectors keep the native image geometry authoritative at
+   that boundary; desktop percentage-height rows must not collapse the photos. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-card {
+  height: auto;
+  padding: 16px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-figure {
+  height: auto;
+  flex: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .tz-photo-frame {
+  height: auto;
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-title {
+  height: auto;
+  flex: none;
+}
