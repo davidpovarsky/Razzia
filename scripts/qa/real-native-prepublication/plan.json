@@ -1,0 +1,217 @@
+{
+  "enabled": true,
+  "status": "ROOT_REVIEWED_ONE_PUSH_TRIGGERED_PREPUBLICATION_EXECUTION",
+  "source": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "repository": "davidpovarsky/Razzia",
+  "publicSourceBranch": "recovery/tadazz-sdk-winner-composition-20261211-45bfb9f5",
+  "sourceFilesSha256": "31812fd362f3bd63fc253c62cfca3bb5cf6e644de4c780a815ab30917b6ced38",
+  "sourceCount": 2093,
+  "sourceBytes": 19391124,
+  "genuineInputsSha256": "872105c2d72af4701b277e1c85042911e34bc0d097e301a12ca0debb872c92d0",
+  "lockSha256": "d192ab3fcbb89595483a3fb69fcdae41b65ebe62b673b536c1c0fff9fac36abd",
+  "node": {
+    "version": "v24.22.0",
+    "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+    "archiveUrl": "https://nodejs.org/dist/v24.22.0/node-v24.22.0-linux-x64.tar.xz",
+    "archiveSha256": "cc2f601cee82d9a5a233302fe307abc600727035fd7d2c3a3571755989e95008"
+  },
+  "pnpm": {
+    "version": "11.0.0",
+    "tarballUrl": "https://registry.npmjs.org/pnpm/-/pnpm-11.0.0.tgz",
+    "integrity": "sha512-W9GHUA5JzGw9iR2XO0MsArhEpetyCRcskKUXo+9PV57Vwj1Am2meap3EGP97KxiQ5j9tdPHT/EmEjzd3nInITA==",
+    "scope": "Explicit new receiver preparation pin within the existing pnpm11 recipe; not a claim of old GCP pnpm binary parity."
+  },
+  "gitVersion": "git version 2.56.1",
+  "toolPins": [
+    {
+      "path": "extensions/node_modules/esbuild/package.json",
+      "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490",
+      "bytes": 3980
+    },
+    {
+      "path": "extensions/node_modules/esbuild/lib/main.js",
+      "sha256": "61ec0ba144ff93f4bf0e96ad6fab6f430ede0aa13e27ace8063ed63ba416b3cd",
+      "bytes": 97463
+    }
+  ],
+  "originalBounds": {
+    "processSeconds": 150,
+    "ownedRssBytes": 1073741824,
+    "outputBytes": 83886080,
+    "minimumMemAvailableBytes": 3221225472,
+    "minimumStartFreeDiskBytes": 2147483648,
+    "remainingFreeDiskBytes": 1073741824,
+    "nodeMaxOldSpaceMiB": 512,
+    "readinessMilliseconds": 15000,
+    "sceneWaitMilliseconds": 4000,
+    "graceAfterNaturalExitSeconds": 2,
+    "termGraceSeconds": 4,
+    "killGraceSeconds": 2,
+    "identityBoundCleanup": true,
+    "physicalPortProbes": 2,
+    "network": "Actual loopback parent45430 and allocated child port; browser blocks non-GET/outside origins; no provider network",
+    "runtimePath": "/usr/local/bin/node",
+    "browserCachePath": "/mnt/development/tooling/tadazz/ms-playwright"
+  },
+  "caseMatrixPerPackage": [
+    {
+      "scene": "opening",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "lobby",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "round",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "leaderboard",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "winner",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "closing",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768
+    },
+    {
+      "scene": "lobby",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true
+    },
+    {
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true
+    },
+    {
+      "scene": "opening",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "edited": true
+    },
+    {
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true
+    },
+    {
+      "scene": "leaderboard",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true
+    },
+    {
+      "scene": "winner",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true
+    }
+  ],
+  "expectedCases": 28,
+  "expectedMotionRecords": 2,
+  "fixtureSha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+  "newReceiverPreparation": {
+    "deadlineSeconds": 900,
+    "bulkSourceSeconds": 120,
+    "frozenInstallSeconds": 480,
+    "browserPrerequisitesSeconds": 240,
+    "ubuntu": "24.04",
+    "architecture": "x86_64",
+    "newReceiverGraphSealedBeforeAndAfter": true,
+    "noPerBlobNetworkFetch": true,
+    "downloadedToolPinsAreExistingGenuinePins": true,
+    "newBrowserBinaryHashesCapturedAtAdmission": true,
+    "noGcpDependenciesTransferred": true
+  },
+  "newOuterUnit": {
+    "RuntimeMaxSec": 175,
+    "TimeoutStopSec": 10,
+    "supervisorSeconds": 190,
+    "MemoryMax": 1610612736,
+    "MemorySwapMax": 0,
+    "CPUQuota": "100%",
+    "TasksMax": 128,
+    "PrivateNetwork": true,
+    "originalChild150sRss1GiBAndOutput80MiBRemainAuthoritative": true
+  },
+  "publicBoundary": {
+    "allProductInputs": "Immutable publicGit8940 selected maintained source; exact public original-theme payloads and genuine retained bundle/results as independently copied inputs",
+    "noPrivateQa403Input": true,
+    "noCustomerCredentialsOrProviderConfiguration": true,
+    "noProductionStoreOrMount": true,
+    "stage2PublicationApprovalCreated": false,
+    "receiverControlsProposedPublicPath": "scripts/qa/real-native-prepublication",
+    "workflowProposedPublicPath": ".github/workflows/tadazz-real-native-prepublication.yml",
+    "inputPublicationHeldPendingRootSourceReview": true
+  },
+  "qualificationLimits": [
+    "No execution has occurred",
+    "Same originalChromium cases; notWebKit acceptance",
+    "Natural execution success is not visual/rights/content/accessibility/performance approval",
+    "No public review declaration or publication is synthesized",
+    "Stage2 public/install/save/reopen remains separate after genuine independent review"
+  ],
+  "originalDriverSha256": "874cc1098e3dab97c5304af04ad02a7e30fa5b0698fd0cb555ac3b78cb0d9e4c",
+  "originalWrapperSha256": "a3ca293290bb267af8a68eb75e72ddbc5c20cf810a6aeacb5daf5449f06db310",
+  "peerNarrowDriverReviewSha256": "9553ef4a24ea979209aa03f60e2988793e1cbe4cad4f85663ff13807f03e9c50",
+  "independentControllerReview": {
+    "rootPublicBoundarySha256": "8b2dc8c00789fdd21317a5e60b3649b8b6aec3c6b750c4ed2c1fb917d6696d43",
+    "independentLifecycleSha256": "cab3170ea867fe2c8b1dfe6b2428ba95c2daf419a4e22801b6d01d0a7cf606ea",
+    "publicProducerMapSha256": "e20f0b48d53390edd365f52b06ab0d0057426c405eaf081ad4eceec3bbe3ad4d",
+    "scope": "One exact8940 receiver preparation plus original bounded build and capture phases. Retained compiled tuple association relies on existing original build receipts and source/tool pins; no new compiler execution or independent visual approval is asserted.",
+    "manualRerunAuthorized": false,
+    "productionActivationAuthorized": false
+  }
+}

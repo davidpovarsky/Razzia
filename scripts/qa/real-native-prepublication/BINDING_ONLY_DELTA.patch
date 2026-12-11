@@ -1,0 +1,26 @@
+--- original/native-check.mjs
++++ hosted/native-check.mjs
+@@ -9,8 +9,8 @@
+ const [mode, source, expectedSha, out, buildDirectory, locatorOverride] = process.argv.slice(2)
+ if (!["build", "capture"].includes(mode) || !source || !expectedSha || !out) throw new Error("Explicit mode/source/SHA/output required")
+ const here = path.dirname(fileURLToPath(import.meta.url))
+-const require = createRequire("/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/package.json")
+-const sharedNodes = "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/node_modules"
++const require = createRequire(path.join(source, "extensions/package.json"))
++const sharedNodes = path.join(source, "node_modules/.pnpm/node_modules")
+ const hash = (value) => crypto.createHash("sha256").update(value).digest("hex")
+ const sourceSha = () => execFileSync("git", ["rev-parse", "HEAD"], {cwd: source, encoding: "utf8"}).trim()
+ if (sourceSha() !== expectedSha) throw new Error("Source SHA changed")
+--- original/run-bounded.py
++++ hosted/run-bounded.py
+@@ -19,8 +19,8 @@
+ initial_ports=probe_ports(known_ports)
+ assert all(x["closed"] for x in initial_ports),"Owned port is already in use"
+ log=output.parent/(output.name+".log")
+-env=os.environ.copy();env["PLAYWRIGHT_BROWSERS_PATH"]="/mnt/development/tooling/tadazz/ms-playwright";env["NODE_OPTIONS"]="--max-old-space-size=512"
+-command=["/usr/local/bin/node",runner,mode,source,sha,out,*extra]
++env=os.environ.copy();env["PLAYWRIGHT_BROWSERS_PATH"]=os.environ["TADAZZ_NATIVE_BROWSER_CACHE"];env["NODE_OPTIONS"]="--max-old-space-size=512"
++command=[os.environ["TADAZZ_NATIVE_NODE"],runner,mode,source,sha,out,*extra]
+ start=time.monotonic();peak=0;reason=None;owned={};cleanup_signals=[]
+ def snapshot():
+  table={}

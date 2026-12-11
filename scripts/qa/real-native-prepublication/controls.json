@@ -1,0 +1,87 @@
+[
+  {
+    "path": "BINDING_ONLY_DELTA.patch",
+    "sha256": "e0f210e52be82f85fe452d13e9e685a9d7cfd3b821ed8f57d9200026e5146829",
+    "bytes": 1812
+  },
+  {
+    "path": "README.md",
+    "sha256": "db87c89784519984e809a05c105fe088538274d2058c322a90ecb636d4801e7d",
+    "bytes": 3650
+  },
+  {
+    "path": "common.py",
+    "sha256": "f2d44f733cdecb6654691f811dc6136cb06807cfd51b21414ba883bf9115c797",
+    "bytes": 3159
+  },
+  {
+    "path": "fixture.tsx",
+    "sha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+    "bytes": 7585
+  },
+  {
+    "path": "genuine-inputs.json",
+    "sha256": "872105c2d72af4701b277e1c85042911e34bc0d097e301a12ca0debb872c92d0",
+    "bytes": 2741
+  },
+  {
+    "path": "inputs/number-quest-original/bundle.json",
+    "sha256": "9bcc2b05e0b6d9757a507f13bcf08fed83b4ab39b3c0a649d42ba5b9bed777c6",
+    "bytes": 3773999
+  },
+  {
+    "path": "inputs/number-quest-original/result.json",
+    "sha256": "b6621152ae1acde56663408ce7ef44346c1c451256b43c97b39ca3ea806bcb11",
+    "bytes": 242
+  },
+  {
+    "path": "inputs/number-quest-original/source.tadazz",
+    "sha256": "22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b",
+    "bytes": 1151539
+  },
+  {
+    "path": "inputs/time-travellers-original/bundle.json",
+    "sha256": "eefd7edf5752582b67fed371673c90d2220d323a3e0073d1f7429b9a8fd34dcd",
+    "bytes": 2903031
+  },
+  {
+    "path": "inputs/time-travellers-original/result.json",
+    "sha256": "7b1651d8f864eec4a590830b70ff5971f57ea78355cb6848d554accba3117116",
+    "bytes": 242
+  },
+  {
+    "path": "inputs/time-travellers-original/source.tadazz",
+    "sha256": "79ac52939e50bcaae883c438001a240ab7d971e81db1a9632753e9593284e93d",
+    "bytes": 861383
+  },
+  {
+    "path": "native-check.mjs",
+    "sha256": "916d00f6c7821990d71bb30822f8c880e6d124300d96f7042b7f9a1b9e04dd8e",
+    "bytes": 16798
+  },
+  {
+    "path": "prepare.py",
+    "sha256": "f93938a20ed01c020192522ff011105b7882c0da89ff4fef1f4f4e54dc843440",
+    "bytes": 9832
+  },
+  {
+    "path": "run-bounded.py",
+    "sha256": "d9e5ab56776da8d1b412dda055fafa147f84274fb3ecef0f380176c1e4178272",
+    "bytes": 4898
+  },
+  {
+    "path": "run_phase.py",
+    "sha256": "b099841a805aeb863d22e959374edc3458234e3d12a9745c8d3fa67444544c36",
+    "bytes": 13977
+  },
+  {
+    "path": "source-files.json",
+    "sha256": "31812fd362f3bd63fc253c62cfca3bb5cf6e644de4c780a815ab30917b6ced38",
+    "bytes": 574398
+  },
+  {
+    "path": "tadazz-real-native-prepublication.yml",
+    "sha256": "f6612ce450fcd9987126b816956db404e09ec2fed3d0d332a44edee5234504e4",
+    "bytes": 2899
+  }
+]

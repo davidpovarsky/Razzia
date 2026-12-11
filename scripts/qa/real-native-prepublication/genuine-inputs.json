@@ -1,0 +1,67 @@
+{
+  "source": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "sourceDigest": "22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b",
+      "nativeBundleSha256": "9bcc2b05e0b6d9757a507f13bcf08fed83b4ab39b3c0a649d42ba5b9bed777c6",
+      "files": [
+        {
+          "path": "inputs/number-quest-original/source.tadazz",
+          "sha256": "22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b",
+          "bytes": 1151539,
+          "name": "source.tadazz"
+        },
+        {
+          "path": "inputs/number-quest-original/bundle.json",
+          "sha256": "9bcc2b05e0b6d9757a507f13bcf08fed83b4ab39b3c0a649d42ba5b9bed777c6",
+          "bytes": 3773999,
+          "name": "bundle.json"
+        },
+        {
+          "path": "inputs/number-quest-original/result.json",
+          "sha256": "b6621152ae1acde56663408ce7ef44346c1c451256b43c97b39ca3ea806bcb11",
+          "bytes": 242,
+          "name": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "sourceDigest": "79ac52939e50bcaae883c438001a240ab7d971e81db1a9632753e9593284e93d",
+      "nativeBundleSha256": "eefd7edf5752582b67fed371673c90d2220d323a3e0073d1f7429b9a8fd34dcd",
+      "files": [
+        {
+          "path": "inputs/time-travellers-original/source.tadazz",
+          "sha256": "79ac52939e50bcaae883c438001a240ab7d971e81db1a9632753e9593284e93d",
+          "bytes": 861383,
+          "name": "source.tadazz"
+        },
+        {
+          "path": "inputs/time-travellers-original/bundle.json",
+          "sha256": "eefd7edf5752582b67fed371673c90d2220d323a3e0073d1f7429b9a8fd34dcd",
+          "bytes": 2903031,
+          "name": "bundle.json"
+        },
+        {
+          "path": "inputs/time-travellers-original/result.json",
+          "sha256": "7b1651d8f864eec4a590830b70ff5971f57ea78355cb6848d554accba3117116",
+          "bytes": 242,
+          "name": "result.json"
+        }
+      ]
+    }
+  ],
+  "inputBytes": 8690436,
+  "currentTupleReceiptSha256": "d87014f8d405a45120c980f5dcef8bd646fee5edc1de8c1c3a6d526470f402ae",
+  "originalInputReceiptSha256": "83c8d6f6f03ac8a1f0a0908955254658f59b44ba469f187b02a6059e2bda1fe7",
+  "scope": "Actual retained compiled results. No build repeated; no synthetic bundle and no public approval declaration. Payloads previously qualified against immutable8940 and freshly byte-copied with original before/after hashes. No customer/account/provider data.",
+  "historicalTimeBrowserResult": {
+    "exitCode": 1,
+    "consoleCspErrors": 3,
+    "reportSha256": "9a1c87a902814efa32b6a435055346b53905e66dc682e692f22d08680c48bedb",
+    "notOverridden": true
+  }
+}
