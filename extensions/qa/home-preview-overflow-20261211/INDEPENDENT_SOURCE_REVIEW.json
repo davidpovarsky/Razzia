@@ -1,0 +1,117 @@
+{
+  "schema": "tadazz-independent-source-review-v1",
+  "writtenAtUtc": "2026-12-11T17:11:28.707257+00:00",
+  "reviewer": "agent-pp-a98c060f /root/goldy_requirements",
+  "status": "NO_CONCRETE_SOURCE_BLOCKER_FOUND_ACTUAL_VISUAL_ACCEPTANCE_NOT_RUN",
+  "candidateCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "parentCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "candidateTree": "/mnt/development/projects/tadazz-design-home-preview-overflow-recovery-20261211-a98c060f",
+  "changedPaths": [
+    "extensions/src/site/web/marketing/homepage-show-preview.css"
+  ],
+  "delta": {
+    "onlyDeclaration": "Root .homepage-show-preview overflow:hidden -> overflow:clip",
+    "additionalText": "One intent comment, with no cause-certainty claim.",
+    "inverseByteExact": true,
+    "diffCheckPassed": true,
+    "candidateCssSha256": "e81f63984f4f76fcfb90a5791457d3455c730ab83bdbc800973c3cdddda14113",
+    "parentCssSha256": "3b39405ac82365735325809e1696327d11d3c4731f2fd3154441f0ec6d6b4acd"
+  },
+  "readSourcePins": [
+    {
+      "path": "extensions/src/site/web/marketing/homepage-show-preview.css",
+      "candidateBytes": 10280,
+      "candidateSha256": "e81f63984f4f76fcfb90a5791457d3455c730ab83bdbc800973c3cdddda14113",
+      "parentSha256": "3b39405ac82365735325809e1696327d11d3c4731f2fd3154441f0ec6d6b4acd",
+      "unchanged": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+      "candidateBytes": 9273,
+      "candidateSha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+      "parentSha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "candidateBytes": 24778,
+      "candidateSha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+      "parentSha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/site/web/shared/ReferenceCanvas.tsx",
+      "candidateBytes": 2244,
+      "candidateSha256": "a99f4a7c3f46fe8b041549aeca7c4e115a25db136536809881e78a807ac5ad3c",
+      "parentSha256": "a99f4a7c3f46fe8b041549aeca7c4e115a25db136536809881e78a807ac5ad3c",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/site-assets/marketing.css",
+      "candidateBytes": 72036,
+      "candidateSha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309",
+      "parentSha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "candidateBytes": 10039,
+      "candidateSha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+      "parentSha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/site/themes/corrections.ts",
+      "candidateBytes": 906,
+      "candidateSha256": "98629654e2efe11154f3b0c2afa6200946ca33abea611117542e0f8fc969792b",
+      "parentSha256": "98629654e2efe11154f3b0c2afa6200946ca33abea611117542e0f8fc969792b",
+      "unchanged": true
+    },
+    {
+      "path": "extensions/src/site/themes/platform.ts",
+      "candidateBytes": 7170,
+      "candidateSha256": "040b95ee748425e6fc62ffe2b3b323ea49a70c38561959229ab7e242a7d8dde6",
+      "parentSha256": "040b95ee748425e6fc62ffe2b3b323ea49a70c38561959229ab7e242a7d8dde6",
+      "unchanged": true
+    }
+  ],
+  "boundedReview": {
+    "scrollUsage": "HomepageShowPreview has no scrollTop/scrollLeft writes, scrollTo or scrollIntoView. FitText only reads scrollWidth/scrollHeight for fitting. MarketingSite route transition scrolls the window; ReferenceCanvas sets/restores body touchAction and does not scroll the hero.",
+    "formattingContext": "The root remains position:absolute with inset:0. Absolute positioning already establishes an independent block formatting context, so removing the overflow-hidden scroll container does not require a new flow-root rule. Scene grids and FitText flex containers remain unchanged.",
+    "clippingGeometry": "Root padding and border are unchanged and absent in the inspected rules. Parent cinema-stage retains its existing rounded overflow:hidden, dimensions and artwork; no parent/decorative element or animation rule changes.",
+    "rtl": "Inherited direction and logical pause-control inset remain unchanged; there is no forced LTR or translation/offset compensation. The new root overflow policy applies to both axes/locales.",
+    "preservation": "All component code, fitting algorithm, fonts, approved assets, colors, labels, scene grid dimensions, pause/phase loop, motion/reduced-motion rules and the073 mobile12px/1.25 points unit are byte-preserved. Only the one CSS declaration and comment differ.",
+    "nestedFitRules": "Nested .homepage-show-fit and confetti overflow declarations remain unchanged; no assertion accommodation or expanded content clipping was introduced."
+  },
+  "primarySemanticReferences": [
+    {
+      "url": "https://drafts.csswg.org/css-overflow-3/#valdef-overflow-clip",
+      "section": "CSS Overflow Level3 §3.1",
+      "basis": "Hidden permits programmatic scrolling; clip forbids scrolling and does not itself establish a new formatting context. Source read as an Editors Draft, not a browser runtime result."
+    },
+    {
+      "url": "https://drafts.csswg.org/css2/#block-formatting",
+      "section": "CSS2 §9.4.1",
+      "basis": "Absolutely positioned elements establish block formatting contexts for their contents."
+    }
+  ],
+  "causalityQualification": "Original Home073 capture did not record scrollLeft. The observed HE desktop child shift is real, but internal scrolling remains a source-supported hypothesis. This change removes an unintended scrolling mechanism; the review does not prove it caused or resolves the captured shift.",
+  "requiredExistingAcceptance": {
+    "originalCases": 3,
+    "originalImages": 12,
+    "sourceBoundNewCompileRequired": true,
+    "scope": "Original EN desktop, HE desktop and HEphone20-second phase traversal; inspect all new originals for scene/pause placement, complete question/answer/name/rank/winner glyphs and preservation of the accepted12px phone units.",
+    "unchangedAssertions": true,
+    "noNewCaseSuite": true,
+    "priorRawFailuresRemainImmutable": true,
+    "noAfterPassClaim": true
+  },
+  "notPerformed": [
+    "Product edits by reviewer",
+    "Node/module execution",
+    "Formatter/test/build/browser",
+    "New source hydration or cache/alias changes",
+    "Current Engineering composition acceptance",
+    "Live production or physical iPad acceptance"
+  ]
+}

@@ -1,0 +1,88 @@
+--- c6b2ec6ddc3b1f319eceb3aa8c35ee7db311fb83/extensions/src/site/web/marketing/homepage-show-preview.css
++++ eaa842ab4e660565feef2b9d195eb861681d597f/extensions/src/site/web/marketing/homepage-show-preview.css
+@@ -33,7 +33,7 @@
+ .homepage-show-pause {
+   position: absolute;
+   top: 2%;
+-  inset-inline-end: 2%;
++  right: 2%;
+   z-index: 4;
+   display: grid;
+   place-items: center;
+@@ -155,7 +155,7 @@
+ }
+ .homepage-show-card .homepage-show-fit {
+   font-weight: 800;
+-  text-align: start;
++  text-align: left;
+ }
+ .homepage-show-number {
+   font-size: clamp(20px, 6.4cqw, 52px);
+@@ -224,7 +224,7 @@
+   line-height: 1;
+ }
+ .homepage-show-row .homepage-show-fit {
+-  text-align: start;
++  text-align: left;
+ }
+ .homepage-show-score {
+   display: flex;
+@@ -266,7 +266,9 @@
+ }
+ .homepage-show-winner-name {
+   color: #ffe078;
+-  text-shadow: 0 2px 0 #91662e;
++  text-shadow:
++    0 2px 0 #91662e,
++    0 0 25px #eea83366;
+   font-weight: 950;
+ }
+ .homepage-show-winner-points {
+--- c6b2ec6ddc3b1f319eceb3aa8c35ee7db311fb83/extensions/src/site/web/marketing/HomepageShowPreview.tsx
++++ eaa842ab4e660565feef2b9d195eb861681d597f/extensions/src/site/web/marketing/HomepageShowPreview.tsx
+@@ -149,6 +149,7 @@
+       className="homepage-show-preview"
+       data-phase={phase}
+       data-paused={paused}
++      dir="ltr"
+       aria-label={t("Animated Tadazz gameshow preview")}
+     >
+       <style>{styles}</style>
+@@ -173,7 +174,7 @@
+         >
+           <div className="homepage-show-question-top">
+             <FitText limit={55}>
+-              {t("The whole family is leaving. Who’s holding everyone up?")}
++              The whole family is leaving. Who’s holding everyone up?
+             </FitText>
+             {(phase === "timer" || revealed) && (
+               <div
+@@ -228,7 +229,7 @@
+               >
+                 <strong className="homepage-show-number">0{index + 1}</strong>
+                 <FitText limit={54} scale={0.86}>
+-                  {t(answer)}
++                  {answer}
+                 </FitText>
+               </div>
+             ))}
+@@ -251,8 +252,8 @@
+                   "homepage-show-row" + (index === 0 ? " is-first" : "")
+                 }
+               >
+-                <strong>{t(rank)}</strong>
+-                <FitText limit={42}>{t(name)}</FitText>
++                <strong>{rank}</strong>
++                <FitText limit={42}>{name}</FitText>
+                 <div className="homepage-show-score">
+                   <strong>
+                     {formatScore(Math.round(score * scoreProgress))}
+@@ -286,7 +287,7 @@
+           </FitText>
+           <HomepageGoldTrophy paused={paused} />
+           <FitText className="homepage-show-winner-name" limit={100}>
+-            {t(players[0].name).toUpperCase() + "!"}
++            {players[0].name.toUpperCase() + "!"}
+           </FitText>
+           <FitText className="homepage-show-winner-points" limit={52}>
+             {formatScore(players[0].score) + " " + t("POINTS")}

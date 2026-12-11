@@ -1,0 +1,199 @@
+{
+  "status": "SOURCE_ONLY_PENDING_ORIGINAL_HOME_ACCEPTANCE",
+  "createdAt": "2026-12-11T17:11:56.499762+00:00",
+  "ownerConversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "productCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "parent": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+  "priorHomeSource": "e27e59922bc57a813bb13b615d417385d2345e8c",
+  "productFiles": [
+    {
+      "path": "/mnt/development/projects/tadazz-design-home-preview-overflow-recovery-20261211-a98c060f/extensions/src/site/web/marketing/homepage-show-preview.css",
+      "bytes": 10280,
+      "sha256": "e81f63984f4f76fcfb90a5791457d3455c730ab83bdbc800973c3cdddda14113"
+    }
+  ],
+  "scope": "One overflow declaration and explanatory comment at .homepage-show-preview only. Mobile12px/1.25 rule preserved. No component/font/art/grid/animation/direction change.",
+  "visualFailure": {
+    "before": {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "bytes": 586153,
+      "sha256": "9b5ba4b11c82c6ad72d0d1ca1c705d6cb59575abb3909d769d4f97a877a7268f"
+    },
+    "after": {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "bytes": 621669,
+      "sha256": "2596d5f09e996639d5c80d852cffebc710bb9ae3e782ad518e96d739988e4f8d"
+    },
+    "dimensions": [
+      1363,
+      936
+    ],
+    "rootRectBoth": {
+      "x": 44,
+      "y": 123,
+      "width": 751.15625,
+      "height": 510.984375
+    },
+    "observedUniformChildDeltaX": {
+      "question": 257,
+      "leaderboard": 188,
+      "winner": 188
+    },
+    "includesPlayButton": true,
+    "sameWidthsFontsAndY": true,
+    "ENDesktopAndHEPhoneHorizontalPositionsUnchanged": true,
+    "scrollLeftRecorded": false,
+    "conclusion": "Visible HE desktop clipping is confirmed. Internal RTL scroll is a source-supported inference, not a directly measured scroll offset."
+  },
+  "compiledArtifactComparison": {
+    "oldJsSha256": "75cd34a483e8c17eef4ecffa89e9e7ec765ee7a4cddfdcb50aaccc842a031119",
+    "newJsSha256": "1f7dfc7e555912bd7be4a2c94ceddf2615a457720aa091eb3c8845b7ed5d3060",
+    "sourceRootStringReplacements": 24,
+    "removedOnlyEscapedMobileCssInsertion": true,
+    "normalizedNewEqualsOldByteForByte": true,
+    "normalizedNewBytes": 7658647,
+    "commonCssSha256": "e35fef6cb57a10e3807594f71512159fbcc0db4fa361b50254fec37261a5e6e8",
+    "uniqueInputsBoth": 4484,
+    "differingInputCount": 1,
+    "differingInput": "extensions/src/site/web/marketing/homepage-show-preview.css"
+  },
+  "sourceReasoning": {
+    "previewIntendedToScroll": false,
+    "absoluteInsetZeroViewport": true,
+    "rootHasNoBorderOrPadding": true,
+    "rootAlreadyEstablishesIndependentFormattingContext": true,
+    "sceneLayout": "position:absolute; inset:0; display:grid",
+    "decorativeBeams": "position:absolute; inset:-25%; rotate(-13deg) to rotate(16deg)",
+    "applicationScrollWritesInPreview": false,
+    "nestedFitTextOverflowUnchanged": true,
+    "parentCinemaStageClippingUnchanged": true,
+    "chosenChange": "overflow: hidden -> overflow: clip",
+    "scopeReason": "The root should clip decorative overflow without creating a scroll container. Existing absolute positioning preserves formatting-context behavior; no flow-root is necessary.",
+    "primarySources": [
+      "https://www.w3.org/TR/css-overflow-3/#valdef-overflow-hidden",
+      "https://www.w3.org/TR/css-overflow-3/#valdef-overflow-clip",
+      "https://www.w3.org/TR/CSS2/visuren.html#block-formatting"
+    ]
+  },
+  "engineeringMembership": [
+    {
+      "commit": "c6b2ec6ddc3b1f319eceb3aa8c35ee7db311fb83",
+      "files": [
+        {
+          "path": "extensions/src/site/web/marketing/homepage-show-preview.css",
+          "bytes": 10123,
+          "sha256": "62593d54f849186b8928286029b0a77594aeaba4e727de884e5a33b7ffa3d2bb"
+        },
+        {
+          "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+          "bytes": 9273,
+          "sha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09"
+        }
+      ]
+    },
+    {
+      "commit": "eaa842ab4e660565feef2b9d195eb861681d597f",
+      "files": [
+        {
+          "path": "extensions/src/site/web/marketing/homepage-show-preview.css",
+          "bytes": 10138,
+          "sha256": "4f9182462886d8903bda44dd95f326eee5c60335e039c4f7824911a0dd71c012"
+        },
+        {
+          "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+          "bytes": 9270,
+          "sha256": "cd99260f3ac197934202dd605e246d140bfe762e5181ea75eef2dafd28addeae"
+        }
+      ]
+    }
+  ],
+  "membershipCaveat": "Named c6 composition has e27 Home bytes. Later observed working HEAD eaa has older locale/RTL/glow behavior. This is an exact local source observation, not a deployment or branch-integration verdict; never replace that whole file blindly.",
+  "originalEvidencePreserved": {
+    "rawReport": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 2667412,
+      "sha256": "cbb6541176417a748ed2259e963fe2e67888a0f6eee470a1d8cd659f7af745aa"
+    },
+    "externalClosure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 5868,
+      "sha256": "221d17d1c249092dafc8541ebc1dfd98f3d1938f068dff245339688e82d88201"
+    },
+    "oldGallery": "https://github.com/davidpovarsky/Razzia/tree/20af991bb7bf8a7f210662504a06252efee53599/extensions/qa/home-preview-e27-20261211",
+    "newGallery": "https://github.com/davidpovarsky/Razzia/tree/b9a76e129b937d7a239ded7b606123b959babb9e/extensions/qa/home-preview-073-20261211",
+    "rawStatus": "FAIL",
+    "rawFindingStrings": 11,
+    "horizontalRasterDefectWasNotCaughtByThoseStrings": true
+  },
+  "acceptance": {
+    "executedForCandidate": false,
+    "existingLaunchRecipe": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-staged-r6-held-v1/LAUNCH_PACKET_HELD.json",
+      "bytes": 5685,
+      "sha256": "5e9c936135109ae5bb341e109ee13205ee1017bde0de1ca8f3db37cf997fea05"
+    },
+    "cases": [
+      {
+        "locale": "en",
+        "viewport": [
+          1363,
+          936
+        ]
+      },
+      {
+        "locale": "he",
+        "viewport": [
+          1363,
+          936
+        ]
+      },
+      {
+        "locale": "he",
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    ],
+    "pngCount": 12,
+    "phaseTraversalSeconds": 20,
+    "caseSeconds": 40,
+    "wallSeconds": 150,
+    "activeSeconds": 140,
+    "rssBytes": 1073741824,
+    "outputBytesPerPhase": 83886080,
+    "aggregateRetainedAndCurrentTempBytes": 134217728,
+    "workerCount": 1,
+    "retries": 0,
+    "freshOwnerAdmissionRamBytes": 4635717632,
+    "freshOwnerAdmissionTmpfsFreeBytes": 536870912,
+    "freshSourceBindingAndSeparateRuntimeGrantRequired": true,
+    "oldAssertionsUnchanged": true,
+    "requiredVisualReview": "Open all original12 images; confirm all HE desktop question/card/rank/name/score/winner/Play content stays inside the same preview and phone12px units remain readable."
+  },
+  "staticChecks": {
+    "diffCheck": "PASS",
+    "oneProductFile": "PASS",
+    "inverseReturnsExactParentCss": "PASS",
+    "parentMobileRulePreserved": "PASS",
+    "predecessorSourceUntouched": "PASS",
+    "nodeFormatterTestsCompilerBrowser": "NOT_RUN"
+  },
+  "sourceCheckoutPreparation": {
+    "initialSharedCheckoutFailed": "Nested existing alternate stores exceeded Git depth; initial tool traceback preserved.",
+    "correction": "Only new checkout alternates flattened to identical seven existing stores from reviewed073 staging, no object copying or predecessor metadata edit.",
+    "beforeAlternatesSha256": "995820bdc6336c076cc8325e11174aa69b1a81d391d30ae556f0818cdd9164c8",
+    "afterAlternatesSha256": "2de9c8af546c870c47b2ecf9cb484fb2aa64f13785fcbe10939d108b9a9889b2"
+  },
+  "independentSourceReview": {
+    "path": "INDEPENDENT_SOURCE_REVIEW.json",
+    "bytes": 6764,
+    "sha256": "569add26f098d936665967e334ee8866bd306935d7221bf0aebeb4da4372bd8d",
+    "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-source-independent-review-v1/REVIEW.json",
+    "verdict": "NO_CONCRETE_SOURCE_BLOCKER; runtime not run"
+  },
+  "engineeringMembershipDiff": {
+    "path": "ENGINEERING_HOME_MEMBERSHIP.diff",
+    "sha256": "45059104f5627cdaa69e06b26aeb60f959371bc7d32a8b20a5c09fb0da739e79"
+  }
+}
