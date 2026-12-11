@@ -91,6 +91,11 @@ function ApprovedLeaderboard({ data }: { data: TadazzV4Data }) {
       data-testid="tadazz-leaderboard-screen"
       data-studio-element="leaderboard"
       data-total-entries={entries.length}
+      data-wide-score={
+        rows.some((entry) => String(entry.score).length > 6)
+          ? "true"
+          : undefined
+      }
     >
       <header className="leader-head">
         <h2 data-studio-element="title">
