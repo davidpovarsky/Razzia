@@ -80,20 +80,24 @@ export function supportsNativeStagePortrait(
   data: TadazzV4Data = {},
   assetBaseUrl?: string,
 ): boolean {
-  if (
-    !theme ||
-    (!["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) &&
-      !(
-        theme.definition.id === "the-big-12" &&
+  if (!theme) return false
+  const celebration =
+    theme.definition.kind === "declarative" &&
+    theme.definition.rendererId === "tadazz-classic-stage" &&
+    (["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) ||
+      (theme.definition.id === "the-big-12" &&
         (visualSlot === "interlude" ||
           (visualSlot === "leaderboard" &&
             data.revealFromRank === 5 &&
-            Boolean(data.teams?.length)))
-      )) ||
-    theme.definition.kind !== "declarative" ||
-    theme.definition.rendererId !== "tadazz-classic-stage"
-  )
-    return false
+            Boolean(data.teams?.length)))))
+  const royalFinale =
+    theme.definition.id === "royal-quiz" &&
+    theme.definition.version === "1.1.0" &&
+    theme.definition.kind === "code-backed" &&
+    theme.definition.rendererId === "tadazz-original-stage" &&
+    visualSlot === "closing"
+
+  if (!celebration && !royalFinale) return false
 
   const slot = theme.slots[visualSlot]
   const spec = theme.definition.slots[visualSlot]
@@ -141,7 +145,10 @@ export function supportsNativeStagePortrait(
 }
 
 export type NativeStageCapability =
-  "perfect-pair-instructions" | "big12-interlude" | "big12-star-list"
+  | "perfect-pair-instructions"
+  | "big12-interlude"
+  | "big12-star-list"
+  | "royal-winner"
 export type RegisterNativeStageCapability = (
   instanceId: string,
   capability: NativeStageCapability,

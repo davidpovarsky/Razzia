@@ -2217,3 +2217,89 @@
 .tzv4-stage[data-original-version="1.1.0"] .tz-unified-lobby .tz-lobby-players {
   top: calc(var(--join-top) + var(--join-height) + 58px);
 }
+
+/* Registered Royal 1.1 closing only: keep the original central crown and
+   podium at their source aspect ratio, with live copy at phone reading size. */
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"] {
+  --royal-native-art-height: min(var(--native-stage-height), 1400px);
+  --royal-native-art-top: calc(
+    (var(--native-stage-height) - var(--royal-native-art-height)) / 2
+  );
+  --native-scene-caption-size: calc(20px / var(--scale));
+  --native-finale-caption-top: calc(
+    var(--royal-native-art-top) + var(--royal-native-art-height) * 0.42
+  );
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .stage-bg {
+  background-size: auto var(--royal-native-art-height) !important;
+  background-repeat: no-repeat;
+  background-color: #030d23;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-logo {
+  top: calc(
+    var(--royal-native-art-top) + var(--royal-native-art-height) * 0.245
+  );
+  width: 420px;
+  filter: none;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-headline {
+  max-height: calc(var(--royal-native-art-height) * 0.12);
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  text-wrap: balance;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-name {
+  inset: calc(
+      var(--royal-native-art-top) + var(--royal-native-art-height) * 0.54
+    )
+    54px auto;
+  height: calc(var(--royal-native-art-height) * 0.2);
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .royal-native-winning-name {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  font-size: calc(28px / var(--scale));
+  line-height: 1.16;
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .royal-native-winning-name
+  > span {
+  flex: none;
+  margin-block: auto;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  .royal-native-winning-name:focus-visible {
+  outline: 2px solid var(--ap-highlight);
+  outline-offset: 5px;
+}
+.tzv4-stage[data-original-version="1.1.0"][data-original-family="royal-quiz"][data-native-layout="portrait"]
+  [data-royal-winner]
+  .tz-win-score {
+  inset: calc(
+      var(--royal-native-art-top) + var(--royal-native-art-height) * 0.9
+    )
+    54px auto;
+  height: calc(var(--royal-native-art-height) * 0.08);
+  font-size: calc(20px / var(--scale));
+  line-height: 1.15;
+}

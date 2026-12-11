@@ -22,13 +22,15 @@ export function StageSceneCaption({
   const subtitle = text?.subtitle?.trim() ? text.subtitle : undefined
   const titleStyle: CSSProperties | undefined = title
     ? {
-        fontSize: title.length > 90 ? 40 : title.length > 50 ? 48 : 60,
+        fontSize: `var(--native-scene-caption-size, ${title.length > 90 ? 40 : title.length > 50 ? 48 : 60}px)`,
         lineHeight: 1.15,
         letterSpacing: "normal",
         maxWidth: "82%",
         marginInline: "auto",
         overflowWrap: "anywhere",
-        ...(variant === "finale" ? { top: 590 } : {}),
+        ...(variant === "finale"
+          ? { top: "var(--native-finale-caption-top, 590px)" }
+          : {}),
       }
     : undefined
 
