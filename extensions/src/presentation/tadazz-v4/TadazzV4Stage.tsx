@@ -770,7 +770,9 @@ export const TadazzV4Stage = forwardRef<
           data-stage-mode={view?.scene ?? (customScreen ? "custom" : "idle")}
           data-question-key={data.questionKey ?? ""}
           data-reduced-motion={reducedMotion ? "true" : "false"}
-          data-scene-paused={data.scenePaused ? "true" : "false"}
+          data-scene-paused={
+            (livePlayback?.paused ?? data.scenePaused) ? "true" : "false"
+          }
           style={stageStyle}
           data-testid="tadazz-stage"
         >
