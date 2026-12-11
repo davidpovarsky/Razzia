@@ -1,0 +1,354 @@
+{
+  "schema": "tadazz-chooser-c10-forward-source-v2",
+  "createdUtc": "2026-12-11T20:10:30.944578+00:00",
+  "status": "SOURCE_CANDIDATE_REVIEW_PENDING_NO_RUNTIME",
+  "parentCommit": "c6ad3c61eaec9b6a61ba020898d0bc008a82fa08",
+  "parentTree": "b6d6a82bb873265311a1fc78aee947a13236cc1a",
+  "originalBase": "872f97669a15c5b53248226137b67bca46412812",
+  "originalChooserHead": "62cb2480a76817853f0a59dd11db0cc563e020ec",
+  "paths": [
+    {
+      "path": "extensions/src/site/web/studio/Studio.tsx",
+      "base872Blob": "1d01258f3116a628b4867029a03c179251d4e81f",
+      "currentC9Blob": "2cc10345363b76ebdc7480cd3bec1379b843684d",
+      "originalChooserBlob": "a1dadc9c64c9bcb684b78c98ca4d3657033cd000",
+      "postBlob": "5ec5f29811bd8df18918b5b74f2981d0feea708b",
+      "postSha256": "b218320a4f0f4c14748a892a7b3895ff40faf3526e5a68ed6f9f0a41dabb6f18",
+      "postBytes": 30356,
+      "unchangedOriginalPostimage": false
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeDesigns.tsx",
+      "base872Blob": "047385f1106cc356da8a2963fca09e9a7fe45eea",
+      "currentC9Blob": "047385f1106cc356da8a2963fca09e9a7fe45eea",
+      "originalChooserBlob": "94bc84996de4ffd16d08a9d33add71acad1ad0b7",
+      "postBlob": "94bc84996de4ffd16d08a9d33add71acad1ad0b7",
+      "postSha256": "51da9e1c7e6f7595ba3e0bce38650c841071d319d58c568e5316c3c765f72d3b",
+      "postBytes": 13271,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeNativePreview.tsx",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "fc377ad576ac1c826ea1687e06abfe7f66bea6bf",
+      "postBlob": "fc377ad576ac1c826ea1687e06abfe7f66bea6bf",
+      "postSha256": "66e608bda993809d5c0e6c12ec54765a1ff4128d6098399b4c84aeda0b8b2c6a",
+      "postBytes": 11177,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemes.tsx",
+      "base872Blob": "c393d8e6073ca566590baf03e69b27040ea3683b",
+      "currentC9Blob": "c393d8e6073ca566590baf03e69b27040ea3683b",
+      "originalChooserBlob": "2d659154888dcfc92484a74d2e1c0a1da2004075",
+      "postBlob": "2d659154888dcfc92484a74d2e1c0a1da2004075",
+      "postSha256": "0625147c1b75ab0fe4951cabf597a5dcd59641c8e21f4c2f25106667177edd61",
+      "postBytes": 2271,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-chooser.css",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "c99db54134478d9dbd3bfc0ae313b005c19fa62e",
+      "postBlob": "c99db54134478d9dbd3bfc0ae313b005c19fa62e",
+      "postSha256": "4794d996239360c92743306fe9623b20ba1ab3766d94948d9a88ad8b9959fffe",
+      "postBytes": 5557,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-designs.test.ts",
+      "base872Blob": "3b0392ee4100e8d52d7407d663b3c2daa3ce031c",
+      "currentC9Blob": "3b0392ee4100e8d52d7407d663b3c2daa3ce031c",
+      "originalChooserBlob": "80e473e0dd7bd53f3dc1cbc40ab97b737b4a7da6",
+      "postBlob": "80e473e0dd7bd53f3dc1cbc40ab97b737b4a7da6",
+      "postSha256": "7834d997c1806e125f7401f17446a88112efd93c63545a5479f30543e82c7df4",
+      "postBytes": 5772,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-preview-model.test.ts",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "27bab6fc849a9931063bbb9d56a623fd04c17595",
+      "postBlob": "27bab6fc849a9931063bbb9d56a623fd04c17595",
+      "postSha256": "f98abb069be82d04e688fe6e4d888676eb3e9ba04cb93a455e7ff706626efe3b",
+      "postBytes": 3963,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-preview-model.ts",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "98ef355ef15c467da8c89fce6854c56ce235c8fe",
+      "postBlob": "98ef355ef15c467da8c89fce6854c56ce235c8fe",
+      "postSha256": "89b58eadfb0b7204cd7ae7b9bf469866cc2bdfefc98a80d9988276064a860e1c",
+      "postBytes": 4947,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/theme-catalog-request.test.ts",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "4db0784a4298536063a1e37c46591941ced20126",
+      "postBlob": "4db0784a4298536063a1e37c46591941ced20126",
+      "postSha256": "d05057db476acad1b0e68047f3e00855b540e32dc47c0b2045c06280b4a37336",
+      "postBytes": 3475,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx",
+      "base872Blob": "1a11edb612325de54d5905d22bd4b8da3fc08a85",
+      "currentC9Blob": "1a11edb612325de54d5905d22bd4b8da3fc08a85",
+      "originalChooserBlob": "68c6cacd6f7e67c44d822536cb3ecd29c8d5bc1d",
+      "postBlob": "68c6cacd6f7e67c44d822536cb3ecd29c8d5bc1d",
+      "postSha256": "311d9af4ff8a2ec737c7cbb0830dd71949fb8223d81d27d17893fcd1c67c5a0e",
+      "postBytes": 4618,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+      "base872Blob": "361a1494453c2ea1974d748d02c62c95862ce261",
+      "currentC9Blob": "361a1494453c2ea1974d748d02c62c95862ce261",
+      "originalChooserBlob": "5d4d192802816b7369b3758da98a57d8a000f14e",
+      "postBlob": "5d4d192802816b7369b3758da98a57d8a000f14e",
+      "postSha256": "4a314de39393f09a53da92bc568390eee79abc94111721dd93615a9a5e188eee",
+      "postBytes": 32852,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-catalog-copy.ts",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "5184cca8f9ef2e3147d2aa7c470a5a4dac13bc42",
+      "postBlob": "5184cca8f9ef2e3147d2aa7c470a5a4dac13bc42",
+      "postSha256": "6e601b3652d32e50688cab618cf314bfdbb891dad617c97b68cbd6577fce8a9b",
+      "postBytes": 13379,
+      "unchangedOriginalPostimage": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-catalog-request.ts",
+      "base872Blob": null,
+      "currentC9Blob": null,
+      "originalChooserBlob": "0d754dde15dca46e1e37b1e8ac942817110ca6f1",
+      "postBlob": "0d754dde15dca46e1e37b1e8ac942817110ca6f1",
+      "postSha256": "2881be945a28f2e0257f91984dac07287788a43e5236f1c0fcaec80200f87a4a",
+      "postBytes": 1972,
+      "unchangedOriginalPostimage": true
+    }
+  ],
+  "treeElements": [
+    {
+      "path": "extensions/src/site/web/studio/Studio.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ec5f29811bd8df18918b5b74f2981d0feea708b"
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeDesigns.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94bc84996de4ffd16d08a9d33add71acad1ad0b7"
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeNativePreview.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc377ad576ac1c826ea1687e06abfe7f66bea6bf"
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemes.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d659154888dcfc92484a74d2e1c0a1da2004075"
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-chooser.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c99db54134478d9dbd3bfc0ae313b005c19fa62e"
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-designs.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80e473e0dd7bd53f3dc1cbc40ab97b737b4a7da6"
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-preview-model.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27bab6fc849a9931063bbb9d56a623fd04c17595"
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-preview-model.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98ef355ef15c467da8c89fce6854c56ce235c8fe"
+    },
+    {
+      "path": "extensions/src/site/web/studio/theme-catalog-request.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4db0784a4298536063a1e37c46591941ced20126"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c6cacd6f7e67c44d822536cb3ecd29c8d5bc1d"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d4d192802816b7369b3758da98a57d8a000f14e"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-catalog-copy.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5184cca8f9ef2e3147d2aa7c470a5a4dac13bc42"
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-catalog-request.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d754dde15dca46e1e37b1e8ac942817110ca6f1"
+    }
+  ],
+  "changedProductPathCount": 13,
+  "originalPostimagesReused": 12,
+  "currentStudioNewerSessionFormattingPreserved": true,
+  "inverseRecreatesExactCurrentStudio": true,
+  "otherStudioChange": "Two existing ternary attributes line-wrapped only; conditional expressions unchanged",
+  "candidateStudioPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c9-forward-source-v1/candidate/extensions/src/site/web/studio/Studio.tsx",
+  "diffPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c9-forward-source-v1/STUDIO_FORWARD.diff",
+  "diffSha256": "1690d7fb8033dd8e1a711687229cec6dae611b8f1d571ebeadddcb2232629d57",
+  "unchangedClaims": [
+    "All non-chooser currentC9 tree entries preserved by prospective base-tree composition",
+    "All12 other product files reuse exact original62cb Gitblobs",
+    "No source/runtime changes to activePublic4C8 or Home4d/184/C10 intent",
+    "No original themes/art/fonts/customerdata/authflow changes"
+  ],
+  "acceptance": {
+    "compile": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "nativeCapture": "NOT_RUN",
+    "visualReview": "NOT_RUN",
+    "deployment": "NOT_RUN"
+  },
+  "proofScope": "Explicit currentC10 parent binding only after all13 actualGit preimages matchedC9; same candidateStudio and12 original62cb postimages. Compile/test/browser/deploy remainNOT_RUN.",
+  "originalSourceProposal": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c9-forward-source-v1/PREPARED.json",
+    "sha256": "ff747df7faba354d400d13a13b94ca448983b62b9fa961bdbc4494353c804d51"
+  },
+  "explicitBindingDelta": {
+    "from": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+    "to": "c6ad3c61eaec9b6a61ba020898d0bc008a82fa08",
+    "codeChanges": 0,
+    "all13PreimagesUnchanged": true,
+    "c10AddedChangedPaths": [
+      ".github/workflows/ci.yml",
+      "extensions/package.json",
+      "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+      "extensions/qa/fixture-type-context/legacy-factory-2fa.ts",
+      "extensions/qa/tsconfig.json",
+      "extensions/src/locales/billing.json",
+      "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+      "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+      "extensions/src/site/locales/de.json",
+      "extensions/src/site/locales/en.json",
+      "extensions/src/site/locales/es.json",
+      "extensions/src/site/locales/fr.json",
+      "extensions/src/site/locales/it.json",
+      "extensions/src/site/locales/ja.json",
+      "extensions/src/site/locales/refinements.he.json",
+      "extensions/src/site/locales/tr.json",
+      "extensions/src/site/locales/vi.json",
+      "extensions/src/site/web/marketing/marketing-layout.css",
+      "pnpm-lock.yaml"
+    ],
+    "membership": [
+      {
+        "path": "extensions/src/site/web/studio/Studio.tsx",
+        "currentC9Blob": "2cc10345363b76ebdc7480cd3bec1379b843684d",
+        "currentC10Blob": "2cc10345363b76ebdc7480cd3bec1379b843684d",
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/StudioThemeDesigns.tsx",
+        "currentC9Blob": "047385f1106cc356da8a2963fca09e9a7fe45eea",
+        "currentC10Blob": "047385f1106cc356da8a2963fca09e9a7fe45eea",
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/StudioThemeNativePreview.tsx",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/StudioThemes.tsx",
+        "currentC9Blob": "c393d8e6073ca566590baf03e69b27040ea3683b",
+        "currentC10Blob": "c393d8e6073ca566590baf03e69b27040ea3683b",
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/studio-theme-chooser.css",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/studio-theme-designs.test.ts",
+        "currentC9Blob": "3b0392ee4100e8d52d7407d663b3c2daa3ce031c",
+        "currentC10Blob": "3b0392ee4100e8d52d7407d663b3c2daa3ce031c",
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/studio-theme-preview-model.test.ts",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/studio-theme-preview-model.ts",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      },
+      {
+        "path": "extensions/src/site/web/studio/theme-catalog-request.test.ts",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      },
+      {
+        "path": "packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx",
+        "currentC9Blob": "1a11edb612325de54d5905d22bd4b8da3fc08a85",
+        "currentC10Blob": "1a11edb612325de54d5905d22bd4b8da3fc08a85",
+        "unchanged": true
+      },
+      {
+        "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+        "currentC9Blob": "361a1494453c2ea1974d748d02c62c95862ce261",
+        "currentC10Blob": "361a1494453c2ea1974d748d02c62c95862ce261",
+        "unchanged": true
+      },
+      {
+        "path": "packages/web/src/features/quizz/components/studio/theme-catalog-copy.ts",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      },
+      {
+        "path": "packages/web/src/features/quizz/components/studio/theme-catalog-request.ts",
+        "currentC9Blob": null,
+        "currentC10Blob": null,
+        "unchanged": true
+      }
+    ]
+  }
+}

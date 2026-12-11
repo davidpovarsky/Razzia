@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_RUNTIME_AND_VISUAL_ACCEPTANCE_NOT_RUN",
+  "productCommit": "f4c969714d0df74ae1a0aa48ff9440a27651de46",
+  "productTree": "f16d3ead83bf52adeab5991a62902c193d0ee1fd",
+  "productParent": "c6ad3c61eaec9b6a61ba020898d0bc008a82fa08",
+  "qaParent": "f4c969714d0df74ae1a0aa48ff9440a27651de46",
+  "branch": "design/tadazz-chooser-c10-forward-20261211-a98c060f",
+  "originalChooserCommit": "62cb2480a76817853f0a59dd11db0cc563e020ec",
+  "productScope": {
+    "changedPaths": 13,
+    "exactOriginalPostimages": 12,
+    "forwardComposedStudioFile": 1,
+    "noAuthMutation": true
+  },
+  "copiedReceipts": [
+    {
+      "name": "PREPARED.json",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c10-forward-source-v2/PREPARED.json",
+      "bytes": 14847,
+      "sha256": "59ec2aa072a147af4f8a65000fe78fafff451ed655e51d17233c7e144a0ea53a",
+      "verbatimIndependentCopy": true
+    },
+    {
+      "name": "INDEPENDENT_SOURCE_REVIEW.json",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c10-forward-source-independent-review-v1/REVIEW.json",
+      "bytes": 10663,
+      "sha256": "5bfc29a0cefedecf07347baf9b53853e923772cd2cfba18a4870d5c6149d331f",
+      "verbatimIndependentCopy": true
+    },
+    {
+      "name": "PRODUCT_PUBLICATION.json",
+      "originalPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c10-forward-source-v2/PUBLICATION.json",
+      "bytes": 1525,
+      "sha256": "29c2f0b23ba01181a9e22d1155539a6bd85ddea6f31c812547721eca192de7b2",
+      "verbatimIndependentCopy": true
+    },
+    {
+      "name": "HISTORICAL_ROUTE_QUALIFICATION_README.md",
+      "originalPath": "/mnt/development/projects/tadazz-design-studio-theme-chooser-evidence-a98c060f/harness-chooser-v1/README.md",
+      "bytes": 2301,
+      "sha256": "8fd45cd9faba76c24d9220e63ca1d0f48a89c7e7f383ca3f627e8c083d5dbe29",
+      "verbatimIndependentCopy": true
+    }
+  ],
+  "focusedTestCommand": "pnpm --dir extensions test src/site/web/studio/studio-theme-designs.test.ts src/site/web/studio/studio-theme-preview-model.test.ts src/site/web/studio/theme-catalog-request.test.ts",
+  "qualification": {
+    "independentSourceReview": "NO_CONCRETE_SOURCE_BLOCKER_IN_SCOPED_REVIEW",
+    "tests": "NOT_RUN",
+    "compilation": "NOT_RUN",
+    "realSignupImportAccountNativeEditorJourney": "NOT_RUN",
+    "englishDesktop": "NOT_RUN",
+    "hebrewPhone": "NOT_RUN",
+    "ipad": "NOT_RUN",
+    "loadingErrorRetry": "NOT_RUN",
+    "keyboardCloseFocus": "NOT_RUN",
+    "saveReopenAppliedThemeVisual": "NOT_RUN",
+    "nativeSevenPhaseRendering": "NOT_RUN",
+    "screenshots": 0,
+    "deployment": "NOT_RUN"
+  },
+  "historicalReadmeIsVerbatim": true,
+  "historicalSourceOrSchedulingIsNotCurrentAdmission": true,
+  "noProductRuntimeOrAssertionEdits": true,
+  "noOldAcceptanceTransfer": true,
+  "ownerConversation": "conv-a98c060f78bc45e493ccdc3459195418"
+}

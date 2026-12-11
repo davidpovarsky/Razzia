@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-staff-a98c060f",
+  "atUtc": "2026-12-11T20:16:40.706573+00:00",
+  "status": "SOURCE_COMPOSITION_REVIEW_ACCEPTED_NO_CONCRETE_BLOCKER",
+  "scope": "Exact thirteen prospective chooser paths on named C10 parent; original twelve postimages and current Studio inverse. No new original-feature audit, native graph sweep or runtime.",
+  "prepared": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c10-forward-source-v2/PREPARED.json",
+    "bytes": 14847,
+    "sha256": "59ec2aa072a147af4f8a65000fe78fafff451ed655e51d17233c7e144a0ea53a"
+  },
+  "historicalC9Prepared": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c9-forward-source-v1/PREPARED.json",
+    "bytes": 10432,
+    "sha256": "ff747df7faba354d400d13a13b94ca448983b62b9fa961bdbc4494353c804d51"
+  },
+  "currentParent": "c6ad3c61eaec9b6a61ba020898d0bc008a82fa08",
+  "currentTree": "b6d6a82bb873265311a1fc78aee947a13236cc1a",
+  "historicalCurrentParent": "1d0c46d1fe493ef631ff8a50df619a55f2810519",
+  "originalBase": "872f97669a15c5b53248226137b67bca46412812",
+  "originalChooser": "62cb2480a76817853f0a59dd11db0cc563e020ec",
+  "oracle": "/mnt/development/projects/tadazz-engineering-recovery-20261211-45bfb9f5",
+  "gitReadControls": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "gc.auto": "0",
+    "maintenance.auto": "false"
+  },
+  "paths": [
+    {
+      "path": "extensions/src/site/web/studio/Studio.tsx",
+      "currentC10Blob": "2cc10345363b76ebdc7480cd3bec1379b843684d",
+      "originalPostBlob": "a1dadc9c64c9bcb684b78c98ca4d3657033cd000",
+      "candidateBlob": "5ec5f29811bd8df18918b5b74f2981d0feea708b",
+      "candidateSha256": "b218320a4f0f4c14748a892a7b3895ff40faf3526e5a68ed6f9f0a41dabb6f18",
+      "bytes": 30356,
+      "exactOriginalPostimage": false,
+      "preimageBase872Equal": false
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeDesigns.tsx",
+      "currentC10Blob": "047385f1106cc356da8a2963fca09e9a7fe45eea",
+      "originalPostBlob": "94bc84996de4ffd16d08a9d33add71acad1ad0b7",
+      "candidateBlob": "94bc84996de4ffd16d08a9d33add71acad1ad0b7",
+      "candidateSha256": "51da9e1c7e6f7595ba3e0bce38650c841071d319d58c568e5316c3c765f72d3b",
+      "bytes": 13271,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeNativePreview.tsx",
+      "currentC10Blob": null,
+      "originalPostBlob": "fc377ad576ac1c826ea1687e06abfe7f66bea6bf",
+      "candidateBlob": "fc377ad576ac1c826ea1687e06abfe7f66bea6bf",
+      "candidateSha256": "66e608bda993809d5c0e6c12ec54765a1ff4128d6098399b4c84aeda0b8b2c6a",
+      "bytes": 11177,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemes.tsx",
+      "currentC10Blob": "c393d8e6073ca566590baf03e69b27040ea3683b",
+      "originalPostBlob": "2d659154888dcfc92484a74d2e1c0a1da2004075",
+      "candidateBlob": "2d659154888dcfc92484a74d2e1c0a1da2004075",
+      "candidateSha256": "0625147c1b75ab0fe4951cabf597a5dcd59641c8e21f4c2f25106667177edd61",
+      "bytes": 2271,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-chooser.css",
+      "currentC10Blob": null,
+      "originalPostBlob": "c99db54134478d9dbd3bfc0ae313b005c19fa62e",
+      "candidateBlob": "c99db54134478d9dbd3bfc0ae313b005c19fa62e",
+      "candidateSha256": "4794d996239360c92743306fe9623b20ba1ab3766d94948d9a88ad8b9959fffe",
+      "bytes": 5557,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-designs.test.ts",
+      "currentC10Blob": "3b0392ee4100e8d52d7407d663b3c2daa3ce031c",
+      "originalPostBlob": "80e473e0dd7bd53f3dc1cbc40ab97b737b4a7da6",
+      "candidateBlob": "80e473e0dd7bd53f3dc1cbc40ab97b737b4a7da6",
+      "candidateSha256": "7834d997c1806e125f7401f17446a88112efd93c63545a5479f30543e82c7df4",
+      "bytes": 5772,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-preview-model.test.ts",
+      "currentC10Blob": null,
+      "originalPostBlob": "27bab6fc849a9931063bbb9d56a623fd04c17595",
+      "candidateBlob": "27bab6fc849a9931063bbb9d56a623fd04c17595",
+      "candidateSha256": "f98abb069be82d04e688fe6e4d888676eb3e9ba04cb93a455e7ff706626efe3b",
+      "bytes": 3963,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/studio-theme-preview-model.ts",
+      "currentC10Blob": null,
+      "originalPostBlob": "98ef355ef15c467da8c89fce6854c56ce235c8fe",
+      "candidateBlob": "98ef355ef15c467da8c89fce6854c56ce235c8fe",
+      "candidateSha256": "89b58eadfb0b7204cd7ae7b9bf469866cc2bdfefc98a80d9988276064a860e1c",
+      "bytes": 4947,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "extensions/src/site/web/studio/theme-catalog-request.test.ts",
+      "currentC10Blob": null,
+      "originalPostBlob": "4db0784a4298536063a1e37c46591941ced20126",
+      "candidateBlob": "4db0784a4298536063a1e37c46591941ced20126",
+      "candidateSha256": "d05057db476acad1b0e68047f3e00855b540e32dc47c0b2045c06280b4a37336",
+      "bytes": 3475,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx",
+      "currentC10Blob": "1a11edb612325de54d5905d22bd4b8da3fc08a85",
+      "originalPostBlob": "68c6cacd6f7e67c44d822536cb3ecd29c8d5bc1d",
+      "candidateBlob": "68c6cacd6f7e67c44d822536cb3ecd29c8d5bc1d",
+      "candidateSha256": "311d9af4ff8a2ec737c7cbb0830dd71949fb8223d81d27d17893fcd1c67c5a0e",
+      "bytes": 4618,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/show-theme-settings.tsx",
+      "currentC10Blob": "361a1494453c2ea1974d748d02c62c95862ce261",
+      "originalPostBlob": "5d4d192802816b7369b3758da98a57d8a000f14e",
+      "candidateBlob": "5d4d192802816b7369b3758da98a57d8a000f14e",
+      "candidateSha256": "4a314de39393f09a53da92bc568390eee79abc94111721dd93615a9a5e188eee",
+      "bytes": 32852,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-catalog-copy.ts",
+      "currentC10Blob": null,
+      "originalPostBlob": "5184cca8f9ef2e3147d2aa7c470a5a4dac13bc42",
+      "candidateBlob": "5184cca8f9ef2e3147d2aa7c470a5a4dac13bc42",
+      "candidateSha256": "6e601b3652d32e50688cab618cf314bfdbb891dad617c97b68cbd6577fce8a9b",
+      "bytes": 13379,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/theme-catalog-request.ts",
+      "currentC10Blob": null,
+      "originalPostBlob": "0d754dde15dca46e1e37b1e8ac942817110ca6f1",
+      "candidateBlob": "0d754dde15dca46e1e37b1e8ac942817110ca6f1",
+      "candidateSha256": "2881be945a28f2e0257f91984dac07287788a43e5236f1c0fcaec80200f87a4a",
+      "bytes": 1972,
+      "exactOriginalPostimage": true,
+      "preimageBase872Equal": true
+    }
+  ],
+  "checks": {
+    "all13CurrentC10PreimagesMatchC9": true,
+    "all12OriginalPostimagesByteExact": true,
+    "studioDiffExact": true,
+    "studioInverseRecreatesExactCurrentC10": true,
+    "all19C10ChangesDisjointFrom13ChooserPaths": true,
+    "candidateStudioHash": "b218320a4f0f4c14748a892a7b3895ff40faf3526e5a68ed6f9f0a41dabb6f18",
+    "candidateStudioGitBlob": "5ec5f29811bd8df18918b5b74f2981d0feea708b"
+  },
+  "studioDiff": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/chooser-c9-forward-source-v1/STUDIO_FORWARD.diff",
+    "bytes": 1566,
+    "sha256": "1690d7fb8033dd8e1a711687229cec6dae611b8f1d571ebeadddcb2232629d57"
+  },
+  "studioSourceFindings": [
+    "Only two imports, one unconditional useTranslation hook and themes-only localized search placeholder/aria-label are added to current C10 Studio.",
+    "The two ternary attributes are line-wrapped relative to original62cb; their conditions and values are unchanged.",
+    "Removing exactly those additions reconstructs current C10 Studio byte-for-byte.",
+    "Current ensureSession/account-identity expiry check, query cancellation/clear, login returnTo, transient-connectivity catch and storage-event logout handling remain byte-for-byte outside the chooser additions.",
+    "No other current auth/account/session file is in the thirteen-path proposed tree delta."
+  ],
+  "disjointCurrentC10Paths": [
+    ".github/workflows/ci.yml",
+    "extensions/package.json",
+    "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+    "extensions/qa/fixture-type-context/legacy-factory-2fa.ts",
+    "extensions/qa/tsconfig.json",
+    "extensions/src/locales/billing.json",
+    "extensions/src/presentation/tadazz-show/tadazz-motion-kit.css",
+    "extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css",
+    "extensions/src/site/locales/de.json",
+    "extensions/src/site/locales/en.json",
+    "extensions/src/site/locales/es.json",
+    "extensions/src/site/locales/fr.json",
+    "extensions/src/site/locales/it.json",
+    "extensions/src/site/locales/ja.json",
+    "extensions/src/site/locales/refinements.he.json",
+    "extensions/src/site/locales/tr.json",
+    "extensions/src/site/locales/vi.json",
+    "extensions/src/site/web/marketing/marketing-layout.css",
+    "pnpm-lock.yaml"
+  ],
+  "knownLimits": [
+    "No candidate commit/tree was published by this reviewer; Root owns final thirteen-path composition.",
+    "Historical seven-native-input note has no located receipt in this review. Its count was not independently reconfirmed and no fresh native dependency graph is claimed.",
+    "The eventual compiled/native acceptance must bind the newly published composition; existing runtime evidence is not transferred.",
+    "Exact original source review and test files are retained, but no Node/formatter/typecheck/test/compiler/browser or product mutation occurred."
+  ],
+  "acceptance": {
+    "sourceComposition": "ACCEPTED_BOUNDED",
+    "tests": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "nativeCapture": "NOT_RUN",
+    "visualReview": "NOT_RUN",
+    "deployment": "NOT_RUN"
+  },
+  "findings": []
+}

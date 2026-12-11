@@ -1,0 +1,21 @@
+{
+  "schema": "tadazz-chooser-current-source-publication-v1",
+  "atUtc": "2026-12-11T20:21:00.911993+00:00",
+  "commit": "f4c969714d0df74ae1a0aa48ff9440a27651de46",
+  "tree": "f16d3ead83bf52adeab5991a62902c193d0ee1fd",
+  "soleParent": "c6ad3c61eaec9b6a61ba020898d0bc008a82fa08",
+  "branch": "design/tadazz-chooser-c10-forward-20261211-a98c060f",
+  "sourcePreparationSha256": "59ec2aa072a147af4f8a65000fe78fafff451ed655e51d17233c7e144a0ea53a",
+  "independentReviewSha256": "5bfc29a0cefedecf07347baf9b53853e923772cd2cfba18a4870d5c6149d331f",
+  "actualGitHubCommitReadback": true,
+  "actualThirteenPathScopeMatchesProposal": true,
+  "actualBranchStudioBlob": "5ec5f29811bd8df18918b5b74f2981d0feea708b",
+  "allOtherParentTreeEntriesPreservedByGitBaseTreeComposition": true,
+  "productChanges": 13,
+  "original62cbPostimagesReused": 12,
+  "StudioNewerSessionFormattingPreserved": true,
+  "testsCompileCaptureDeployment": "NOT_RUN",
+  "historicalNativeInputCount": "Not independently reconfirmed; do not infer fresh graph",
+  "validationCommand": "pnpm --dir extensions test src/site/web/studio/studio-theme-designs.test.ts src/site/web/studio/studio-theme-preview-model.test.ts src/site/web/studio/theme-catalog-request.test.ts",
+  "runtimeGate": "Build genuine current artifacts; inspect all offered native preview phases, EN/HE layout, exact installed theme versions, search, loading/failure retry, editor handoff and preservation of existing game content/cover/settings. Existing browser/auth/account gates remain required."
+}
