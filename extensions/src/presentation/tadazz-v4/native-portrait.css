@@ -479,3 +479,34 @@
   line-height: 1.25;
   text-shadow: none;
 }
+
+/* A shared image row reserves the tallest caption for both choices. Keep
+   percentages and number badges aligned without cropping or shrinking copy. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answers:has(> .choice-slot[data-answer-layout="image"]) {
+  align-items: stretch;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .answer-card {
+  align-self: stretch;
+  row-gap: 12px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"]
+  .result-percentage {
+  margin-block-start: auto;
+}
