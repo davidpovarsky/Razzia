@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "../checkout-identity"
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
 import { billingPlanSchema, isEventLicence } from "../../../core/billing"
@@ -126,7 +127,11 @@ export class StripeBilling {
 
     return row
   }
-  async create(tenantId: string, request: CheckoutRequest) {
+  async create(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     const id = StripeBilling.requestId(tenantId, request.requestId)
     const prior = this.db.sql
       .prepare("SELECT * FROM billing_intents WHERE id=?")
@@ -238,10 +243,14 @@ export class StripeBilling {
     const automaticTax = this.config.automaticTax !== false
     this.db.transaction(() => {
       if (
-        this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
+        checkoutRequestProvider(this.db, tenantId, request.requestId) !==
+        undefined
       ) {
         throw new BillingError("checkoutPending")
       }
+
+      // Recheck the saved source under the same write lock as deletion.
+      validateSourceQuiz?.()
 
       this.db.sql
         .prepare(

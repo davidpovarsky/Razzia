@@ -43,6 +43,13 @@ describe("consent sign-in return target", () => {
     },
   )
 
+  it.each(["//[", "//%", "//:443", "//user@:443", "///[", "/\t/["])(
+    "recovers from a malformed return URL %s without crashing",
+    (value) => {
+      expect(safeReturnTo(value)).toBe("/studio")
+    },
+  )
+
   it("preserves the existing games destination", () => {
     expect(safeReturnTo("/studio/games")).toBe("/studio/games")
   })

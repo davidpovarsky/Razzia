@@ -11,7 +11,7 @@ if (!["adapter", "fixture"].includes(role)) {
   throw new Error("Invalid probe role")
 }
 
-const file = role + "-probe.jsonl"
+const file = `${role}-probe.jsonl`
 const delay = monitorEventLoopDelay({ resolution: 20 })
 delay.enable()
 const inbound = new WeakMap()
@@ -52,13 +52,13 @@ subscribe("http.server.response.finish", ({ request, response }) => {
     return
   }
 
-  count("server.status." + response.statusCode)
+  count(`server.status.${response.statusCode}`)
   latency("server.response", inbound.get(request))
   inbound.delete(request)
 })
 subscribe("undici:request:create", ({ request }) => {
   outbound.set(request, performance.now())
-  outstanding++
+  outstanding += 1
   count("client.requests")
 })
 subscribe("undici:request:headers", ({ request, response }) => {
@@ -66,7 +66,7 @@ subscribe("undici:request:headers", ({ request, response }) => {
     return
   }
 
-  count("client.status." + response.statusCode)
+  count(`client.status.${response.statusCode}`)
   latency("client.headers", outbound.get(request))
 })
 subscribe("undici:request:trailers", ({ request }) => {
@@ -75,7 +75,7 @@ subscribe("undici:request:trailers", ({ request }) => {
   }
 
   latency("client.complete", outbound.get(request))
-  outstanding--
+  outstanding -= 1
   outbound.delete(request)
 })
 subscribe("undici:request:error", ({ request, error }) => {
@@ -88,9 +88,9 @@ subscribe("undici:request:error", ({ request, error }) => {
     typeof safeCode === "string" && /^[A-Za-z0-9_]+$/.test(safeCode)
       ? safeCode
       : "other"
-  count("client.error." + code)
+  count(`client.error.${code}`)
   latency("client.error", outbound.get(request))
-  outstanding--
+  outstanding -= 1
   outbound.delete(request)
 })
 
@@ -100,7 +100,7 @@ function sample() {
   peakDelay = Math.max(peakDelay, delay.max / 1e6)
   appendFileSync(
     file,
-    JSON.stringify({
+    `${JSON.stringify({
       unixSeconds: Date.now() / 1000,
       loopP95Ms: Number((delay.percentile(95) / 1e6).toFixed(2)),
       peakEventLoopLagMs: Number(peakDelay.toFixed(2)),
@@ -108,7 +108,7 @@ function sample() {
       outstanding,
       counters,
       latencyBucketsMs: histograms,
-    }) + "\n",
+    })}\n`,
   )
   delay.reset()
 }

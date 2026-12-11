@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/harness-v3-scroll/native-check.mjs",
+    "capture",
+    "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+    "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/build-02"
+  ],
+  "initialAvailableBytes": 6944169984,
+  "initialFreeDiskBytes": 5260292096,
+  "finalFreeDiskBytes": 5250453504,
+  "elapsedSeconds": 22.828,
+  "peakOwnedRssBytes": 851173376,
+  "budgetStop": null,
+  "returncode": 0,
+  "remainingOwnedPids": [],
+  "log": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll.log",
+  "output": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll"
+}

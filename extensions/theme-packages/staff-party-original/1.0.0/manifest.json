@@ -1,0 +1,112 @@
+{
+  "format": "tadazz-package",
+  "formatVersion": 1,
+  "id": "staff-party-original",
+  "version": "1.0.0",
+  "displayName": "Staff Party — Out of Office",
+  "author": "Tadazz / Goldy, owner-authorized",
+  "requires": {
+    "packageApi": 1,
+    "runtimeApi": 1
+  },
+  "contents": [
+    {
+      "kind": "sandboxed-react-theme",
+      "id": "staff-party-original",
+      "path": "theme/theme.json",
+      "demo": false
+    }
+  ],
+  "files": [
+    {
+      "path": "shared/art/backdrop.webp",
+      "kind": "image",
+      "bytes": 23074,
+      "sha256": "ac2dd00e12d2220a572e7c7d5278f6c19bbbe1209ccb962086fbb827a868ed85",
+      "rights": "owner-authorized",
+      "provenance": "Original Staff concept question SVG office-note geometry, approved-cover palette adaptation on cream paper; trusted classic fallback.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/poster.webp",
+      "kind": "image",
+      "bytes": 400318,
+      "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+      "rights": "owner-authorized",
+      "provenance": "Approved original Out of Office cover. Same 1672x941 pixels, WebP quality93; original PNG retained outside installable version, SHA eafeed9ed64ca13686759de22bcfe62ba627bc6089618fa1768dfcfc72927c19.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/entry.tsx",
+      "kind": "source",
+      "bytes": 22943,
+      "sha256": "a26f7398bc992473805087c6b8cee9735d3955a713c22df8b88313dec15c9a9d",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/messages.ts",
+      "kind": "source",
+      "bytes": 9344,
+      "sha256": "3d5951f4cb23e3545b56b16b9168232d2d71cc4034baa6e95ded1de1c1a47389",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/original-artwork.provenance.json",
+      "kind": "descriptor",
+      "bytes": 2801,
+      "sha256": "e0a1364d9a1808c61c99d3e34333de0573bbe5c82421836f14714d71538aab2e",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/original-artwork.tsx",
+      "kind": "source",
+      "bytes": 80590,
+      "sha256": "2692aa5bca1ee389bd72ac5cbc2e6afa0a4e2e0e11f5877db42f4b0c26657e55",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/scene-model.ts",
+      "kind": "source",
+      "bytes": 3501,
+      "sha256": "4486794f00cf0f4ec8dfed5825d14597d31ebce9038627526a4aeea2956b5630",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/style.css",
+      "kind": "style",
+      "bytes": 22189,
+      "sha256": "2e6e24bd8baad785624b221bf4cdba8899b27ae6043750e0aeb550db432a8746",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "theme/theme.json",
+      "kind": "descriptor",
+      "bytes": 34246,
+      "sha256": "0842e8909f86a3f414ed0beddcc9569db7e7f1ded7d11bd014d6e1c4133e5280",
+      "rights": "owner-authorized",
+      "provenance": "Original Out of Office theme implemented on public Tadazz SDK. See theme/src/original-artwork.provenance.json.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "rights": "owner-authorized",
+      "provenance": "Unchanged original native Tadazz motion/logo.webp.",
+      "exportable": true
+    }
+  ]
+}

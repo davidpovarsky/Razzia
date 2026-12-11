@@ -1,0 +1,481 @@
+/* Native portrait composition. The existing theme paints its art and colors.
+   Answer text flows at a physical reading size; lengthy answers can scroll
+   inside this local region instead of shrinking or covering their results. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  ) {
+  --native-body-size: calc(16px / var(--scale));
+  --native-title-size: calc(22px / var(--scale));
+  --native-secondary-size: calc(12px / var(--scale));
+  --native-result-size: calc(18px / var(--scale));
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .tzv4-scene-root:has(.q-frame) {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 224px 40px 36px;
+  min-height: 0;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .tzv4-scene-root:has(.q-frame)::before {
+  inset: 18px;
+  border-radius: 56px 18px 56px 18px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .q-frame {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  flex: 0 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 34%;
+  margin: 0;
+  padding: 16px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .q-text.native-question-text {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  font-size: var(--native-title-size);
+  line-height: 1.22;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-shadow: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  :is(.q-note, .q-frame .eyebrow) {
+  position: static;
+  margin-block: 14px 0;
+  max-height: none;
+  font-size: var(--native-body-size);
+  line-height: 1.3;
+  overflow: visible;
+  text-shadow: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answers {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  order: 2;
+  align-content: start;
+  align-items: start;
+  gap: 28px 24px;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 8px 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 20px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  :is(.answers.text-answers, .answers[data-count="1"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The native text list has one full-width column, including an odd last choice. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answers.text-answers:is([data-count="3"], [data-count="5"])
+  > .choice-slot:last-child {
+  width: 100%;
+  justify-self: stretch;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: start;
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .answer-card {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  overflow: hidden;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .answer-figure {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .tz-photo-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 4 / 3;
+  flex: none;
+  overflow: hidden;
+  border-width: 8px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .answer-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .answer-title {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 16px 6px 8px;
+  overflow: visible;
+  color: var(--answer-caption-ink, var(--cream));
+  font-size: var(--native-body-size);
+  line-height: 1.25;
+  text-shadow: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .native-answer-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .result-percentage {
+  position: static;
+  inset: auto;
+  translate: none;
+  align-self: flex-end;
+  width: max-content;
+  height: auto;
+  min-height: 0;
+  margin: 12px 0 0;
+  padding: 10px 16px;
+  font-size: var(--native-result-size);
+  line-height: 1.1;
+  text-shadow: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-result-visible="false"]
+  .result-percentage {
+  display: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .answer-result-badge {
+  position: relative;
+  inset: auto;
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: var(--native-secondary-size);
+  line-height: 1.2;
+  text-shadow: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answer-result-badge
+  > svg {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answer-result-badge
+  > span {
+  display: block;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  white-space: normal;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .answer-result-badge
+  .stage-fit-text {
+  font-size: var(--native-secondary-size) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot
+  .answer-index {
+  position: static;
+  inset: auto;
+  transform: none;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+  width: auto;
+  min-width: 64px;
+  height: auto;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: var(--native-result-size);
+  line-height: 1.1;
+  text-shadow: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .stage-round-pill {
+  position: absolute;
+  top: 64px;
+  left: 52px;
+  right: 240px;
+  min-width: 0;
+  max-width: none;
+  padding: 12px 18px;
+  transform: none;
+  font-size: var(--native-secondary-size);
+  line-height: 1.25;
+  white-space: normal;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .countdown-floater {
+  top: 28px;
+  right: 36px;
+  left: auto;
+  width: 180px;
+  height: 180px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-label {
+  top: 24px;
+  left: 8px;
+  right: 8px;
+  width: auto;
+  font-size: var(--native-secondary-size);
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: normal;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .countdown-floater
+  .countdown-value {
+  top: 110px;
+  left: 10px;
+  right: 10px;
+  width: auto;
+  height: auto;
+  padding: 0;
+  font-size: var(--native-body-size);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* The question panel is the only scroll owner; native result-note fixed
+   flex bases must not make long copy paint outside its reserved content. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  :is(.native-question-text, .q-note) {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+/* A text answer keeps its number in a reserved cell on the same card.
+   Image cards retain their separate caption/result/index layout. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"] {
+  grid-template-columns: 100px minmax(0, 1fr);
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"]
+  .answer-card {
+  min-height: 120px;
+  padding-inline-start: 112px;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"]
+  .answer-index {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  min-width: 68px;
+  margin: 0;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="text"]
+  .answer-result-badge {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* The isolated runtime adopts the base stylesheet after inline scene styles.
+   Explicit result selectors keep the native image geometry authoritative at
+   that boundary; desktop percentage-height rows must not collapse the photos. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-card {
+  height: auto;
+  padding: 16px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-figure {
+  height: auto;
+  flex: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .tz-photo-frame {
+  height: auto;
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-title {
+  height: auto;
+  flex: none;
+}
+
+/* Native open/closed voting status is a separate row. Its existing centered
+   entrance transform still applies without crossing the answer images. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .tzv4-scene-root:has(.q-frame)
+  > .vote-status {
+  position: relative;
+  --vote-status-anchor-x: 0%;
+  top: auto;
+  left: auto;
+  align-self: center;
+  transform: translateX(var(--vote-status-anchor-x));
+  order: 1;
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  padding: 12px 24px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .vote-status
+  :is(strong, span) {
+  font-size: var(--native-body-size);
+  line-height: 1.25;
+  text-shadow: none;
+}

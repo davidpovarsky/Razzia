@@ -746,11 +746,11 @@ export class TadazzV4Motion {
       [
         {
           opacity: 0,
-          transform: "translate(-50%,65px) scale(.72)",
+          transform: "translate(var(--vote-status-anchor-x, -50%),65px) scale(.72)",
         },
         {
           opacity: 1,
-          transform: "translate(-50%,0) scale(1)",
+          transform: "translate(var(--vote-status-anchor-x, -50%),0) scale(1)",
         },
       ],
       {
@@ -950,11 +950,11 @@ export class TadazzV4Motion {
       [
         {
           opacity: 0,
-          transform: "translate(-50%,70px) scale(.84)",
+          transform: "translate(var(--vote-status-anchor-x, -50%),70px) scale(.84)",
         },
         {
           opacity: 1,
-          transform: "translate(-50%,0) scale(1)",
+          transform: "translate(var(--vote-status-anchor-x, -50%),0) scale(1)",
         },
       ],
       {

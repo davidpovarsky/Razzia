@@ -138,7 +138,8 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     vi.stubEnv("TADA_ACTIVE_INVITE_CODE", "")
     vi.stubEnv("TADA_ACTIVE_GAME_ID", "")
 
-    const backend = createAdaptorServer({ fetch: app.fetch })
+    // Hono returns a broad server union; its default factory here is node:http.
+    const backend = createAdaptorServer({ fetch: app.fetch }) as Server
     const listen = async (server: Server) => {
       server.listen(0, "127.0.0.1")
       await once(server, "listening")
