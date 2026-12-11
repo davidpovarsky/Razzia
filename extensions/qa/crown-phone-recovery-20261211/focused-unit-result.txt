@@ -1,0 +1,8 @@
+RUN  v5.0.3 /mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions
+
+ ✓ src/presentation/tadazz-v4/native-stage-layout.test.ts (35 tests) 51ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  04:17:59
+   Duration  3.14s (transform 67%, import 31%, tests 2%)

@@ -172,7 +172,7 @@ export const TadazzV4Stage = forwardRef<
     !customScreenActive
   const nativePortraitSupported =
     supportsNativeStagePortrait(
-      paletteTheme,
+      theme,
       visualSlot,
       data,
       typeof document === "undefined" ? undefined : document.baseURI,
