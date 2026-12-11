@@ -1,0 +1,35 @@
+{
+  "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+  "rawReportUnchanged": true,
+  "rawReportSha256": "73c8bbec4a8bd26dfdcd78afe98a2b2c07fc8f8922b348be66a0bf8ce8d7b52e",
+  "assertionFinding": "False negative from first700 card.textContent chars, which contain native inline CSS before visible text",
+  "correctionMethod": "Existing visible .catalogue-card-description observations matched to card IDs by native DOM order; personally opened screenshots independently show the correct Hebrew. No repeat browser for this assertion.",
+  "correctedObservations": [
+    {
+      "case": "after-general-ipad-he",
+      "id": "royal-quiz",
+      "visibleDescription": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+      "direction": "rtl"
+    },
+    {
+      "case": "after-general-ipad-he",
+      "id": "mystery-noir",
+      "visibleDescription": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+      "direction": "rtl"
+    },
+    {
+      "case": "after-general-phone-he",
+      "id": "royal-quiz",
+      "visibleDescription": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+      "direction": "rtl"
+    },
+    {
+      "case": "after-general-phone-he",
+      "id": "mystery-noir",
+      "visibleDescription": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+      "direction": "rtl"
+    }
+  ],
+  "independentQualityAcceptance": false,
+  "remainingActualIssue": "RTL numeric duration ranges visually reverse; overall visual acceptance awaits narrow isolation fix."
+}
