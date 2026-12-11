@@ -31,8 +31,8 @@
   },
   {
     "path": "compile-two.py",
-    "bytes": 11525,
-    "sha256": "80ff8829434f8b8860ef76b023dbf4810d8007963dc9224ca15535fbace4af86"
+    "bytes": 13852,
+    "sha256": "b63190c97a2aecd953ea0c6584179162febb5c353a32481313c372770fb6575d"
   },
   {
     "path": "native-check.mjs",
@@ -66,8 +66,8 @@
   },
   {
     "path": "plan.json",
-    "bytes": 17460,
-    "sha256": "7d0c10388343936d4841b7895ff1c787bb37aaa8cf30c6aa20a22f0e9865e9fe"
+    "bytes": 20284,
+    "sha256": "d4e60eb44ebe3cf4759e28b12867f0af6c2a7fd156745663625e478f62cc03d8"
   },
   {
     "path": "tadazz-real-native-prepublication.yml",

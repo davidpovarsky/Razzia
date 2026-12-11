@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_EXACT_ORIGINAL_IGNORE_METADATA_ATTEMPT",
+  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_FAILED_OUTPUT_RETENTION_ATTEMPT",
   "source": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d",
   "repository": "davidpovarsky/Razzia",
   "publicSourceBranch": "recovery/tadazz-native-frame-composition-20261211-45bfb9f5",
@@ -202,29 +202,32 @@
     "Chromium only; historical Time WebKit CSP failures retained.",
     "No independent rights/content/accessibility/performance approval synthesized.",
     "Stage2 full-app public installation/save/reopen remains open; 49 denotes assertions in one BirthdaySpotlight journey, not 49 cases.",
-    "Fourth current9ac attempt retained: owned outer service started and failed the unchanged clean-Git assertion before packer/worker. Exact porcelain paths were not logged; the proven missing original workspace ignore metadata is restored here without changing the guard."
+    "Fourth current9ac attempt retained: owned outer service started and failed the unchanged clean-Git assertion before packer/worker. Exact porcelain paths were not logged; the proven missing original workspace ignore metadata is restored here without changing the guard.",
+    "Current cb633 run48825818081 is retained: both genuine archives packed; NQ guarded worker exited0; controller rejected historical JS hash equality. Time worker and native28 were not reached. Actual failed worker outputs were not included in the26 original files, so underlying JS byte delta is not yet proven."
   ],
   "originalDriverSha256": "874cc1098e3dab97c5304af04ad02a7e30fa5b0698fd0cb555ac3b78cb0d9e4c",
   "originalWrapperSha256": "a3ca293290bb267af8a68eb75e72ddbc5c20cf810a6aeacb5daf5449f06db310",
   "peerNarrowDriverReviewSha256": "9553ef4a24ea979209aa03f60e2988793e1cbe4cad4f85663ff13807f03e9c50",
   "independentControllerReview": {
-    "status": "ACCEPTED_ROOT_INDEPENDENT_ORIGINAL_IGNORE_METADATA_REVIEW_ONE_HOSTED_ATTEMPT",
+    "status": "ACCEPTED_ROOT_INDEPENDENT_FAILED_OUTPUT_RETENTION_V2_REVIEW_ONE_HOSTED_ATTEMPT",
     "priorNativeLifecycleSha256": "cab3170ea867fe2c8b1dfe6b2428ba95c2daf419a4e22801b6d01d0a7cf606ea",
     "currentAdditiveOracleSourceReviewSha256": "d7d3adb7582ca1493597905a642f694646aabc8206e8f5256758c5bfd9e66667",
     "manualRerunAuthorized": false,
     "productionActivationAuthorized": false,
     "currentFullControllerReviewSha256": "da4a2ea3652ed76847c5b1c14cf22b3302ed85ab30407c93f0c832259bade2c0",
     "currentControllerDeltaReviewSha256": "8371790056a1849e077cbf1cd714d394165c6496f5fbf8a010b3c52282f11e3a",
-    "rootSourceReviewAndHostedGrantSha256": "15a332ae59b2bac4b4f1405e8ef5dd4f279da567a10db9494bc16818f265db08",
+    "rootSourceReviewAndHostedGrantSha256": "ef9730ab8f9eede4236a7f7692db34f599effc6b0d99b346c8263323e602353e",
     "currentDecoderProvisioningReviewSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51",
-    "previousRootSourceReviewAndHostedGrantSha256": "81a241bd044d9d31aaf5af872ccebe65d97c6e260796f449646d18844ca74f38",
+    "previousRootSourceReviewAndHostedGrantSha256": "15a332ae59b2bac4b4f1405e8ef5dd4f279da567a10db9494bc16818f265db08",
     "currentSystemdFailureDiagnosticReviewSha256": "7d28c39d63bb9fa1088f63d5330fd83e5989a39cc8b8174d517467d38d558cd8",
     "currentWorkingDirectoryReviewSha256": "81a241bd044d9d31aaf5af872ccebe65d97c6e260796f449646d18844ca74f38",
-    "currentOriginalIgnoreMetadataReviewSha256": "15a332ae59b2bac4b4f1405e8ef5dd4f279da567a10db9494bc16818f265db08"
+    "currentOriginalIgnoreMetadataReviewSha256": "15a332ae59b2bac4b4f1405e8ef5dd4f279da567a10db9494bc16818f265db08",
+    "currentFailedOutputRetentionReviewSha256": "ef9730ab8f9eede4236a7f7692db34f599effc6b0d99b346c8263323e602353e",
+    "currentFailedOutputRetentionPeerReviewSha256": "a8dec071d900f1678a2d815ace7050609e1a8b8abb307d72b5471ea17f5856cd"
   },
   "packageInputsSha256": "697e6a2c70e2f3d37c298e6d4623a95b90c9e10c216d6c01a2c2d399cc881b29",
   "baselineOutputHashesSha256": "504a8c498e2481eb4e7acb0570ba00c901cd42f1c4544a18253f04e1066968df",
-  "compileControllerSha256": "80ff8829434f8b8860ef76b023dbf4810d8007963dc9224ca15535fbace4af86",
+  "compileControllerSha256": "b63190c97a2aecd953ea0c6584179162febb5c353a32481313c372770fb6575d",
   "currentPackageCompile": {
     "originalPackerSha256": "f6096923d1958fd5577e73e1911461525db74610a15c6518eab8ed32c4b290c0",
     "originalTwoPackageControllerSha256": "6a5bcb56452a8804ab64b1f5877137aee593095f76707794e022dc8778d005da",
@@ -411,5 +414,36 @@
     "actualDirtySetUnknown": true,
     "diagnosisSha256": "1d7f024ddfa4a88ad3b7448c7bc1df06d595c1d6dfc3bde19d2c28b0e390822e",
     "executionAuthorized": true
+  },
+  "failedCompileEvidenceRetention": {
+    "status": "HELD_SOURCE_ONLY",
+    "trigger": "Existing actual JS hash differs from the unchanged historical JS baseline",
+    "failureAssertionByteUnchanged": true,
+    "failedOutcomeUnchanged": true,
+    "normalizeOrReplaceOutput": false,
+    "noRerunOfOldResult": true,
+    "retainedOriginalNames": [
+      "result.json",
+      "bundle.json",
+      "qa-sandbox-proof.json"
+    ],
+    "bundleMaximumBytes": 8000000,
+    "resultMaximumBytes": 65536,
+    "proofMaximumBytes": 65536,
+    "maximumNewFileBytes": 8131072,
+    "resourceLimits": "All existing compiler/native/workflow caps remain unchanged; retention is inside the same parent140s/internal130s/combined1GiB and uses the original observe guards.",
+    "ownership": "New exclusive per-package failed-output directory0700 and files0600, with exact already-bound receiver UID/GID for the existing sealer. No original output/source chmod or modification.",
+    "failureCustody": "The initial diagnostic save is inside the existing Exception handler. The final diagnostic save has its own Exception handler recording saveError in memory. Ordinary diagnostic I/O errors cannot turn failure into PASS, skip the unchanged JS assertion, proceed to Time or bypass original finally/physical closure. No BaseException catch is added; partial new evidence is retained.",
+    "preservedActualFailure": {
+      "run": 48825818081,
+      "controller": "cb6331b0693214471fe4f3a1223532a9a770fa57",
+      "diagnosisPath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48825818081/actual-result-handoff-v1/ACTUAL_NATIVE26_COMPILE_FAILURE_DIAGNOSIS_v1.json",
+      "diagnosisSha256": "0f10cfe0369b11f7a0ad9cc6b79c74d58da0ec41f3c34246652626b767b76300",
+      "actualPhysicalClosurePath": "/mnt/development/projects/agent-evidence/tadazz-real-public-package-inputs-45bfb9f5/hosted-run-48825818081/authenticated26-tmpfs01/receipts/08-physical-closure.json",
+      "actualPhysicalClosureSha256": "6e1cab9f97e2fca2b6333a22d22e70c5b7ef7d407eb4ab7be86f6d33181f352c"
+    },
+    "newRuntimeAuthorized": true,
+    "saveErrorsAreBestEffort": true,
+    "supersedesSourcePacketSha256": "c201ccbef36573fe7e1887af7b6af31620570a1919d2afc51c9bfa65ad22389c"
   }
 }

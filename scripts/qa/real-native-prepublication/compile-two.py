@@ -2,6 +2,7 @@ import datetime,hashlib,json,os,re,signal,subprocess,time,sys
 from common import verify_source,verify_inputs
 from receiver_support import verify_decoder
 from pathlib import Path
+import stat
 out=Path(sys.argv[1]).resolve()
 plan=json.loads((out/"COMPILE_PLAN.json").read_text())
 source=Path(plan["sourceRoot"]);candidate=Path(plan["candidateSourceRoot"]);store=Path(plan["store"])
@@ -119,6 +120,38 @@ try:
   assert result["sourceDigest"]==item["sha256"] and result["mediaValidated"] is True and result["outputDigest"]==sha(bundle)
   baseline=next(p for p in plan["baselinePackages"] if p["id"]==item["id"])
   actual=json.loads(bundle)[item["id"]]
+  if sha(actual["js"].encode())!=baseline["jsSha256"]:
+   diagnostic={"kind":"FAILED_HISTORICAL_JS_PARITY_EVIDENCE","complete":False,"observedJsSha256":sha(actual["js"].encode()),"expectedJsSha256":baseline["jsSha256"],"observedBundleSha256":sha(bundle),"observedCssSha256":sha(actual["css"].encode()),"observedAssetsCanonicalSha256":sha(json.dumps(actual.get("assets"),sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()),"files":[],"applicationAcceptance":False}
+   row["failedOutputEvidence"]=diagnostic
+   try:
+    save()
+    observe()
+    retained=out/(item["id"]+"-failed-output")
+    retained.mkdir(mode=0o700)
+    os.chown(retained,plan["receiver"]["uid"],plan["receiver"]["gid"])
+    for name,maximum in [("result.json",65536),("bundle.json",8000000),("qa-sandbox-proof.json",65536)]:
+     original=job/name;before=original.lstat()
+     assert stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size<=maximum,"Unexpected diagnostic source"
+     data=original.read_bytes();after=original.lstat()
+     assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns) and len(data)==before.st_size,"Diagnostic source changed"
+     if name=="bundle.json":assert data==bundle and sha(data)==result["outputDigest"]
+     elif name=="result.json":assert json.loads(data)==result
+     else:assert json.loads(data)==proof
+     target=retained/name
+     fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+     with os.fdopen(fd,"wb") as output:
+      os.fchown(output.fileno(),plan["receiver"]["uid"],plan["receiver"]["gid"])
+      output.write(data);output.flush();os.fsync(output.fileno())
+     copied=target.lstat()
+     assert stat.S_ISREG(copied.st_mode) and copied.st_nlink==1 and target.read_bytes()==data
+     assert copied.st_uid==plan["receiver"]["uid"] and copied.st_gid==plan["receiver"]["gid"] and stat.S_IMODE(copied.st_mode)==0o600
+     diagnostic["files"].append({"name":name,"path":str(target),"bytes":len(data),"sha256":sha(data),"sealerReadable":True})
+    diagnostic["complete"]=True
+    observe()
+   except Exception as error:
+    diagnostic["complete"]=False;diagnostic["retentionError"]=repr(error)
+   try:save()
+   except Exception as error:diagnostic["saveError"]=repr(error)
   assert sha(actual["js"].encode())==baseline["jsSha256"],"CSS-only edit unexpectedly changed compiled JavaScript"
   assert sha(json.dumps(actual.get("assets"),sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())==baseline["assetsCanonicalSha256"],"Unintended original asset output change"
   assert sha(actual["css"].encode())!=baseline["cssSha256"],"Expected corrected CSS output change missing"
