@@ -210,6 +210,7 @@ export function SoundPackSettings({
       if (choice.id === "timer-tick") {
         return timerSoundSummary(resolveTimerStage)
       }
+
       return (
         resolvePlatformSoundEffect(choice.id, source) ?? {
           volume: 0,
@@ -497,6 +498,7 @@ export function SoundPackSettings({
     if (wasPlaying || tracks.length === 0) {
       return
     }
+
     setPreviewing(key)
     const play = (index: number) => {
       const track = tracks[index]
@@ -515,6 +517,7 @@ export function SoundPackSettings({
         if (audioRef.current !== player) {
           return
         }
+
         if (failed) {
           stopPreview()
           setPreviewError(true)

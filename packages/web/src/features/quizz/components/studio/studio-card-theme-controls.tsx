@@ -77,6 +77,7 @@ export function StudioCardThemeControls() {
       if (draft.extras.schemaVersion !== 2) {
         return
       }
+
       const card = draft.extras.timeline.find(
         (entry) => entry.id === selectedTimelineItem.id,
       )
@@ -84,6 +85,7 @@ export function StudioCardThemeControls() {
       if (!card) {
         return
       }
+
       const next = { ...card.themeAssignment, [scope]: choice }
       card.themeAssignment =
         next.round === undefined && next.card === undefined ? undefined : next
@@ -125,6 +127,7 @@ export function StudioCardThemeControls() {
     if (value !== "inherit" && choice === undefined) {
       return
     }
+
     assign(scope, choice)
   }
 

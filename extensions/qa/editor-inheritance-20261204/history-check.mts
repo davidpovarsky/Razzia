@@ -188,7 +188,9 @@ try {
   assert.deepEqual(errors, [])
 } catch (error) {
   failure = String((error as Error).stack ?? error)
-  await page.screenshot({ path: resolve(out, "failure.png") }).catch(() => undefined)
+  await page
+    .screenshot({ path: resolve(out, "failure.png") })
+    .catch(() => undefined)
   observations.push({
     dom: (await page.locator("body").innerText()).slice(0, 12000),
   })

@@ -59,7 +59,7 @@ const serve = (req, res) => {
     pathname === "/fixture.js"
       ? bundle
       : roots
-          .map((p) => path.resolve(p, "." + pathname))
+          .map((p) => path.resolve(p, `.${pathname}`))
           .find(
             (p) =>
               roots.some((r) => p.startsWith(r + path.sep)) &&

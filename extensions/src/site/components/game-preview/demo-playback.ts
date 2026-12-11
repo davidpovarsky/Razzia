@@ -86,9 +86,11 @@ export function foregroundPlaybackPolicy(
   ) {
     return null
   }
+
   if (card.advance === "auto") {
     return null
   }
+
   const simulated = source.kind === "published-demo" || fullPlayback
   const auto = card.advance === "onMediaEnd" || simulated
 

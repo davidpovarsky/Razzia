@@ -28,7 +28,9 @@ export function useSharedAnswerEntrance(
   const elapsed = playback?.elapsedMs
   useLayoutEffect(
     () => () => {
-      for (const animation of active.current) animation.cancel()
+      for (const animation of active.current) {
+        animation.cancel()
+      }
       active.current = []
       seen.current.clear()
     },
@@ -39,6 +41,7 @@ export function useSharedAnswerEntrance(
     if (!root.current || !epoch || !isSharedAnswerEntrance(preset)) {
       return
     }
+
     const stage = root.current
     const cards = sharedAnswerCards(stage).filter((card, index) => {
       const identity =
@@ -50,6 +53,7 @@ export function useSharedAnswerEntrance(
       if (seen.current.has(identity)) {
         return false
       }
+
       seen.current.add(identity)
 
       return true
@@ -61,10 +65,12 @@ export function useSharedAnswerEntrance(
     ) {
       return
     }
+
     // A snapshot already paused without a usable time shows settled cards.
     if (paused && elapsed === undefined) {
       return
     }
+
     for (const card of cards) {
       // Supersede only historical entrance effects on the existing cards.
       for (const a of card.getAnimations({ subtree: true })) {
@@ -81,6 +87,7 @@ export function useSharedAnswerEntrance(
       if (elapsed !== undefined && elapsed >= track.delay + track.duration) {
         continue
       }
+
       const a = track.target.animate(track.frames, {
         duration: track.duration,
         delay: track.delay,
@@ -92,9 +99,11 @@ export function useSharedAnswerEntrance(
       if (elapsed !== undefined && Number.isFinite(elapsed)) {
         a.currentTime = Math.max(0, elapsed)
       }
+
       if (paused) {
         a.pause()
       }
+
       void a.finished.catch(() => undefined)
       active.current.push(a)
     }

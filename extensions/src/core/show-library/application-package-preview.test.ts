@@ -153,6 +153,7 @@ describe("private package application preview receipt", () => {
     if (!("kind" in context)) {
       throw new Error("Expected sequence context")
     }
+
     expect(
       applicationThemeSequenceContextSchema.safeParse({
         ...context,

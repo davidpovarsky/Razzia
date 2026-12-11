@@ -59,6 +59,7 @@ const Configurations = () => {
       if (session) {
         setToken(session.token)
       }
+
       queryClient.clear()
       resetManager()
       navigate({ to: "/manager" })

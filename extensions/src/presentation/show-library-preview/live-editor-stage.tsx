@@ -153,6 +153,7 @@ export function LiveEditorStagePreview({
     if (!rawSnapshot) {
       return { appearance: baseAppearance, required: false, mixed: false }
     }
+
     const { show } = rawSnapshot
     const mixed = hasThemeSequence(show.cards)
 
@@ -163,6 +164,7 @@ export function LiveEditorStagePreview({
         mixed,
       }
     }
+
     const index = show.cards.findIndex((card) => card.key === authoredKey)
     const pin = resolveSequenceAppearance(
       show.defaults,

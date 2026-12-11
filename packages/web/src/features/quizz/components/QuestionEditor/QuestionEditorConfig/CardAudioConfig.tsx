@@ -700,6 +700,7 @@ function CardAudioPanel({
               if (!current || current !== previewTrack) {
                 return current
               }
+
               const [next, ...remaining] = current.remaining ?? []
 
               return next ? { key: current.key, value: next, remaining } : null

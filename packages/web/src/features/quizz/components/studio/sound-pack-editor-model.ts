@@ -42,6 +42,7 @@ export function timerSoundMode(effects?: CardSoundEffects) {
   if (modes.every((mode) => mode === "mute")) {
     return "mute"
   }
+
   return modes.every((mode) => mode === "inherit") ? "inherit" : "custom"
 }
 

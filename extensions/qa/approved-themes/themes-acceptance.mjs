@@ -14,7 +14,7 @@ const out = path.join(
   qa,
   `themes-acceptance-${
     run
-  }${process.env.ATTEMPT ? "-" + process.env.ATTEMPT : ""}`,
+  }${process.env.ATTEMPT ? `-${process.env.ATTEMPT}` : ""}`,
 )
 const require = createRequire(path.join(root, "extensions/package.json"))
 const { chromium, webkit, expect } = require("@playwright/test")

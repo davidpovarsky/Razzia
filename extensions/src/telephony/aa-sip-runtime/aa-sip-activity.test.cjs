@@ -194,9 +194,7 @@ test("telemetry errors cannot change SIP greeting or admission", async (t) => {
       activityEnabled: true,
     },
     () =>
-      Promise.reject(
-        new Error("backend must not be called for the greeting"),
-      ),
+      Promise.reject(new Error("backend must not be called for the greeting")),
     {
       report: () => {
         throw Error("offline telemetry")

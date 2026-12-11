@@ -43,7 +43,7 @@ const context = await browser.newContext({
 })
 const page = await context.newPage(),
   errors: string[] = [],
-  network: { status: number; path: string }[] = [],
+  network: Array<{ status: number; path: string }> = [],
   checks: string[] = [],
   observations: unknown[] = []
 page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
@@ -264,7 +264,10 @@ try {
     await target.click()
     await page.getByRole("option", { name: label, exact: true }).click()
   }
-  const save = async (label: string, predicate: (value: QuizExtrasV2) => boolean) => {
+  const save = async (
+    label: string,
+    predicate: (value: QuizExtrasV2) => boolean,
+  ) => {
     checkpoint(`saving ${label}`)
     await closePanels()
     await page.getByTestId("editor-save-btn").click()
@@ -427,7 +430,9 @@ try {
   checks.push("no caught or uncaught JavaScript errors during editor sequence")
 } catch (e) {
   failure = String((e as Error).stack ?? e)
-  await page.screenshot({ path: resolve(out, "failure.png") }).catch(() => undefined)
+  await page
+    .screenshot({ path: resolve(out, "failure.png") })
+    .catch(() => undefined)
   observations.push({
     failureDom: (
       await page

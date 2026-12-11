@@ -241,6 +241,7 @@ try {
           JSON.stringify({ test: "hidden digits", theme, c }),
         )
       }
+
       assert.equal(
         c.correct,
         !opts.survey && ms >= 3000 && solutions.includes(i),

@@ -32,7 +32,7 @@ const account = (id: string) =>
   setToken(
     `local.${btoa(
       JSON.stringify({
-        sub: "synthetic-" + id,
+        sub: `synthetic-${id}`,
         exp: Math.floor(Date.now() / 1000) + 3600,
         role: "manager",
       }),

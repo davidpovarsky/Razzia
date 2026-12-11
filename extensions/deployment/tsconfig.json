@@ -1,7 +1,4 @@
 {
   "extends": "../tsconfig.json",
-  "include": [
-    "studio-review-server.ts",
-    "studio-review-isolation.ts"
-  ]
+  "include": ["studio-review-server.ts", "studio-review-isolation.ts"]
 }

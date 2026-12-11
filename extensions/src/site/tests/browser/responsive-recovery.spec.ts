@@ -10,6 +10,7 @@ const evidence = process.env.TADAZZ_RESPONSIVE_EVIDENCE
 if (!evidence) {
   throw new Error("Owned responsive evidence directory required")
 }
+
 const mail = fileURLToPath(
   new URL("../../../../.site-test-config/test-mail.json", import.meta.url),
 )
@@ -141,6 +142,7 @@ async function persisted(page: Page, quizId: string) {
   if (!token) {
     throw new Error("Original synthetic account session required")
   }
+
   const headers = { Authorization: `Bearer ${token}` }
   const base = await page.request.get(`/api/quizz/${quizId}`, { headers })
   const sidecar = await page.request.get(`/api/extensions/quizzes/${quizId}`, {
@@ -416,6 +418,7 @@ for (const scenario of cases) {
         if (await mediaMeaning.count()) {
           await expect(mediaMeaning).toHaveText(mediaLabel!)
         }
+
         observations.mediaSeekSamples = await settledGeometry(
           seek,
           "media seek",

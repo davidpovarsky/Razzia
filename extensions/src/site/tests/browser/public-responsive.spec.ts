@@ -78,6 +78,7 @@ for (const language of ["he", "en"]) {
       if (width === 390) {
         expect(900 - bounds.y - bounds.height).toBeGreaterThanOrEqual(75)
       }
+
       await page.screenshot({ path: testInfo.outputPath("consent.png") })
       await card
         .getByRole("button", {

@@ -8,7 +8,7 @@ const gallery = "/tadazz-show/gallery/"
 const examples = (id: string, slug: string, count = 4) =>
   Array.from(
     { length: count },
-    (_, i) => `${gallery + id}-example-${slug ? slug + "-" : ""}${i + 1}.webp`,
+    (_, i) => `${gallery + id}-example-${slug ? `${slug}-` : ""}${i + 1}.webp`,
   )
 const photos = (choices: string[]): Media => ({ choices, imageOnly: true })
 const reference = (question: string): Media => ({ question })

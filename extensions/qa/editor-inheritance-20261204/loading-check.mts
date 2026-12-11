@@ -123,8 +123,9 @@ try {
       previewElement
         .querySelector("[data-editor-preview-fallback]")
         ?.getAttribute("data-editor-preview-fallback-reason") ?? null,
-    legacyNodes: previewElement.querySelectorAll("[data-testid=native-game-surface]")
-      .length,
+    legacyNodes: previewElement.querySelectorAll(
+      "[data-testid=native-game-surface]",
+    ).length,
     nativeNodes: previewElement.querySelectorAll(".tzv4-stage").length,
     text: previewElement.textContent.trim().slice(0, 1000),
   }))
@@ -136,8 +137,10 @@ try {
     { timeout: 60000 },
   )
   after = await preview.evaluate((previewElement) => ({
-    loading: previewElement.querySelectorAll("[data-editor-preview-loading]").length,
-    fallback: previewElement.querySelectorAll("[data-editor-preview-fallback]").length,
+    loading: previewElement.querySelectorAll("[data-editor-preview-loading]")
+      .length,
+    fallback: previewElement.querySelectorAll("[data-editor-preview-fallback]")
+      .length,
     native: previewElement
       .querySelector(".tzv4-stage")
       ?.getAttribute("data-original-family"),
@@ -173,7 +176,9 @@ try {
   assert.deepEqual(errors, [])
 } catch (error) {
   failure = String((error as Error).stack ?? error)
-  await page.screenshot({ path: resolve(out, "failure.png") }).catch(() => undefined)
+  await page
+    .screenshot({ path: resolve(out, "failure.png") })
+    .catch(() => undefined)
 } finally {
   release()
   await browser.close()

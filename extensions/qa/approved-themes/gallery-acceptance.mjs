@@ -17,7 +17,7 @@ const out = path.join(
   qa,
   `gallery-acceptance-${
     run
-  }${process.env.ATTEMPT ? "-" + process.env.ATTEMPT : ""}`,
+  }${process.env.ATTEMPT ? `-${process.env.ATTEMPT}` : ""}`,
 )
 await fs.mkdir(out, { recursive: true })
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex")

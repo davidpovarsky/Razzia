@@ -447,6 +447,7 @@ export function applyStudioElementStyle(
     if (effective.id !== theme.id || effective.version !== theme.version) {
       continue
     }
+
     if (scope === "card" && entry.id !== item?.id) {
       continue
     }

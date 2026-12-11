@@ -45,6 +45,7 @@ const snapshot = createEditorPreviewSnapshot(source)
 if (!snapshot) {
   throw new Error("invalid mixed show")
 }
+
 const draft = normalizeApplicationPreviewDraft(
   {
     source: {
@@ -61,6 +62,7 @@ const draft = normalizeApplicationPreviewDraft(
 if (resolveApplicationPreviewPlan(draft).resolution.kind !== "exact") {
   throw new Error("mixed show not admitted")
 }
+
 const chapters = compileFullShowPreviewTimeline(snapshot.show)
 const css = await fetch("/renderer.css").then((r) => r.text())
 let unavailable = 0
@@ -78,6 +80,7 @@ Object.assign(window, {
       if (chapterIndex < 0) {
         throw new Error("missing chapter")
       }
+
       const outcome = await runtime.update({
         show: snapshot.show,
         chapterIndex,

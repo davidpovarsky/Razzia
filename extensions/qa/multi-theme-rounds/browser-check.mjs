@@ -142,6 +142,7 @@ try {
     if (role === "player") {
       await page.setViewportSize({ width: 390, height: 844 })
     }
+
     for (const [key, phase, theme] of cases) {
       const result = await page.evaluate(
         ({ key, phase, role }) =>
@@ -168,6 +169,7 @@ try {
           .first()
           .waitFor({ state: "visible" })
       }
+
       const file = `${role}-${checks.length}-${theme}.png`
       await page.screenshot({ path: path.join(evidence, file) })
       screenshots.push({

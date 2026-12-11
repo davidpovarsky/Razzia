@@ -231,7 +231,8 @@ const base = `http://127.0.0.1:${server.address().port}`
 const checks = [],
   screenshots = [],
   errors = []
-let browser = undefined, failure = undefined
+let browser = undefined,
+  failure = undefined
 const record = (name) => checks.push(name)
 
 try {
@@ -280,9 +281,11 @@ try {
         /brightness\(0.7\).*blur\(6px\)/,
       )
       await page.waitForFunction(() => {
-        const shadowRoot = document.querySelector("#surface").shadowRoot
+        const { shadowRoot } = document.querySelector("#surface")
 
-        return Boolean(shadowRoot?.querySelector('[data-backdrop-sampled="true"]'))
+        return Boolean(
+          shadowRoot?.querySelector('[data-backdrop-sampled="true"]'),
+        )
       })
       const question = page
         .getByText("Which answer is correct?", { exact: true })

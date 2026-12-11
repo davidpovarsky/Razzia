@@ -18,7 +18,11 @@ function fixture(context) {
   context.after(() => rmSync(root, { recursive: true, force: true }))
   const site = join(root, "site")
   mkdirSync(site)
-  writeFileSync(join(site, "index.html"), "<!doctype html><title>Review</title>")
+  writeFileSync(
+    join(site, "index.html"),
+    "<!doctype html><title>Review</title>",
+  )
+
   return {
     stateDir: join(root, "studio-review-fixture"),
     siteDist: site,

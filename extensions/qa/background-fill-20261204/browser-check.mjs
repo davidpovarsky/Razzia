@@ -232,7 +232,8 @@ const base = `http://127.0.0.1:${server.address().port}`
 const checks = [],
   screenshots = [],
   errors = []
-let browser = undefined, failure = undefined
+let browser = undefined,
+  failure = undefined
 const record = (name) => checks.push(name)
 
 try {

@@ -31,7 +31,7 @@ import tr from "../../src/locales/tr/extensions.json"
 import vi from "../../src/locales/vi/extensions.json"
 
 // The browser driver verifies the compiled renderer bytes before loading this module.
-const mount = compiledMount as typeof mountApplicationPreview
+const mount = compiledMount
 const surface = document.getElementById("surface")
 const panel = document.getElementById("panel")
 const layerSurface = document.getElementById("layers")
@@ -337,9 +337,7 @@ Object.assign(window, {
       panel.dir = locale === "he" ? "rtl" : "ltr"
       controlValue = initial
       epoch += 1
-      controls.render(
-        <Controls key={`${locale}${epoch}`} initial={initial} />,
-      )
+      controls.render(<Controls key={`${locale}${epoch}`} initial={initial} />)
       await nextPaint()
     },
     status: () => ({ unavailable, missingImages, controlValue }),

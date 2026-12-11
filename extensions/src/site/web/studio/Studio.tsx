@@ -388,6 +388,7 @@ function StudioWorkspace({ account }: { account: Account }) {
           if (!active) {
             return
           }
+
           if (!hasManagerSession() || getClientId() !== account.id) {
             setExpired(true)
             void queryClient.cancelQueries()

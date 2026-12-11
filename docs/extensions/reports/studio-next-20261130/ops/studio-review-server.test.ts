@@ -142,7 +142,9 @@ test("review configuration clears inherited integrations and uses only new isola
     assert.equal(process.env.TADAZZ_BILLING_ENABLED, "false")
   } finally {
     for (const key of Object.keys(process.env)) {
-      if (!(key in before)) delete process.env[key]
+      if (!(key in before)) {
+        delete process.env[key]
+      }
     }
     Object.assign(process.env, before)
     f.cleanup()
