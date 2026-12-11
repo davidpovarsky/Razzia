@@ -1,0 +1,23 @@
+{
+  "dependencyOriginal": "5d60faa76d877695cfb606aebda355eec807115b",
+  "dependencyComposition": "7f83c6a937f684ceb8e478372fac1d1a73778ed8",
+  "originalPortalSource": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "extensions/src/site/components/native-modal-layer.ts": {
+    "copiedExactHistoricalSha256": "5e547fe8b051714aef8d1baa182bac35d629280309573bf5798034cb321e02e9"
+  },
+  "extensions/src/site/components/ModalLayerPortal.tsx": {
+    "copiedExactHistoricalSha256": "9bb690b00b3adf6d150c63d1f33064375b08af028240cc3c67be298f44f6813c"
+  },
+  "ActivityPrivacy": {
+    "beforeSHA256": "f427c2fd2327049a059be43f084f3bee251f034866a6a33f5ee928c80874d145",
+    "afterSHA256": "625358dc6b06b4b5ec21ed32badd2a528c7ff4bd299629a1f895d263c1c33474",
+    "inversePortalTransformationRestoresExactFrozenBytes": true,
+    "preservedHooks": [
+      "activityPageIdentity",
+      "pathname+search navigation",
+      "tadazz:activity-route-changed",
+      "controller.choose",
+      "withdrawal and cancellation imports unchanged"
+    ]
+  }
+}
