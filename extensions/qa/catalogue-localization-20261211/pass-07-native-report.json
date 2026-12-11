@@ -1,0 +1,4799 @@
+{
+  "scope": "actual-MarketingSite-catalogue-before-after-public-source",
+  "dependencyFrom": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f/extensions/package.json",
+  "catalogueData": "Actual publicDemoCatalogue, native filters/cards and exact-source covers; no account-fixture game data used",
+  "sourceVerification": "Sealed build input hashes rechecked against exact source commit Git blobs; dependency and fixture files checked on disk",
+  "checkoutHeadsAtCaptureStart": {
+    "before": "cfde9377d84331f81180dba4a56ed88bd56a6d3b",
+    "after": "dc29a71e75a403bcb99428e37c261ed77b3ad20c"
+  },
+  "startedAt": "2026-12-11T02:57:41.663Z",
+  "sources": {
+    "before": "054bdf3f35281017ed473fb7888962f91040c704",
+    "after": "dc29a71e75a403bcb99428e37c261ed77b3ad20c"
+  },
+  "sourceRoots": {
+    "before": "/mnt/development/projects/tadazz-design-master-recovery-20261211-a98c060f",
+    "after": "/mnt/development/projects/tadazz-design-home-recents-recovery-20261211-a98c060f"
+  },
+  "fixtureSha256": "69fc42a274833b5dc0f328f6870d71f82cc19f0e425ce60ed068ec165e9c70bc",
+  "baselineMethod": "Sealed exact054 restored catalogue with observed Hebrew direction/translation gaps; exactdc29 candidate with same real fixture. Production2fa11/2 comparison remains in pass06.",
+  "accountScope": "Deterministic read-only local QA identity; no authentication, account-backend or customer-game acceptance",
+  "syntheticData": true,
+  "physicalDevice": false,
+  "independentAcceptance": false,
+  "builds": [
+    {
+      "mode": "before",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "inputs": 3052,
+      "scriptBytes": 7470461,
+      "scriptSha256": "38692c4b74fd216d54c488bc069f9784c862de1f8d90fa196dd9425ca57d3734",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reusedExactBuild": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-06-build",
+      "inputManifestSha256": "c9423566214974558a2743ce9529766ac14bcbaf20ea96767a1633da2bdbb803"
+    },
+    {
+      "mode": "after",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "inputs": 3052,
+      "scriptBytes": 7472616,
+      "scriptSha256": "d26377a0d13335d5fc3ce2aa0c14185a4c475ecc8dd1fb6fe08f2ea75972c5dd",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reusedExactBuild": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07-build",
+      "inputManifestSha256": "9e177ddfe6065ba0bbf346f1bfb583800d57fb23210e1ebb2663222134ecde2f"
+    }
+  ],
+  "cases": [
+    {
+      "label": "before-general-ipad-he",
+      "mode": "before",
+      "state": "general",
+      "device": {
+        "id": "ipad",
+        "width": 1024,
+        "height": 768
+      },
+      "locale": "he",
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/before-general-ipad-he-page.png",
+          "bytes": 847040,
+          "sha256": "bb669a30d43687b0898796e30f2ce6295fc6002f4396a966843fbea1484f356d"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "he",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=before&lng=he&case=guest",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "lang": "he",
+        "dir": "rtl",
+        "document": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:ab",
+            "rect": {
+              "x": 44,
+              "y": 235.296875,
+              "width": 936,
+              "height": 1252.171875,
+              "right": 980,
+              "bottom": 1487.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 936,
+            "clientWidth": 936
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "כל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיה",
+            "rect": {
+              "x": 627,
+              "y": 235.296875,
+              "width": 256,
+              "height": 44,
+              "right": 883,
+              "bottom": 279.296875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 254,
+            "clientWidth": 254,
+            "value": "general",
+            "options": [
+              {
+                "value": "",
+                "text": "כל המשחקים"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "שבע ברכות"
+              },
+              {
+                "value": "family",
+                "text": "אירועים משפחתיים"
+              },
+              {
+                "value": "staff",
+                "text": "מסיבות צוות"
+              },
+              {
+                "value": "school",
+                "text": "בתי ספר וחינוך"
+              },
+              {
+                "value": "birthday",
+                "text": "ימי הולדת"
+              },
+              {
+                "value": "anniversary",
+                "text": "ימי נישואין"
+              },
+              {
+                "value": "family-reunion",
+                "text": "מפגשים משפחתיים"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "בת מצווה"
+              },
+              {
+                "value": "general",
+                "text": "ידע כללי"
+              },
+              {
+                "value": "storytelling",
+                "text": "סיפורים משותפים"
+              },
+              {
+                "value": "maths",
+                "text": "מתמטיקה"
+              },
+              {
+                "value": "history",
+                "text": "היסטוריה"
+              },
+              {
+                "value": "geography",
+                "text": "גאוגרפיה"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 45,
+              "y": 300.296875,
+              "width": 457,
+              "height": 532.28125,
+              "right": 502,
+              "bottom": 832.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "great-guessoff",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 522,
+              "y": 300.296875,
+              "width": 457,
+              "height": 532.28125,
+              "right": 979,
+              "bottom": 832.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "family-mixup",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 45,
+              "y": 852.578125,
+              "width": 457,
+              "height": 553.890625,
+              "right": 502,
+              "bottom": 1406.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "royal-quiz",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 522,
+              "y": 852.578125,
+              "width": 457,
+              "height": 553.890625,
+              "right": 979,
+              "bottom": 1406.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "mystery-noir",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 45,
+              "y": 300.296875,
+              "width": 457,
+              "height": 257.0625,
+              "right": 502,
+              "bottom": 557.359375
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 522,
+              "y": 300.296875,
+              "width": 457,
+              "height": 257.0625,
+              "right": 979,
+              "bottom": 557.359375
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 45,
+              "y": 852.578125,
+              "width": 457,
+              "height": 257.0625,
+              "right": 502,
+              "bottom": 1109.640625
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 522,
+              "y": 852.578125,
+              "width": 457,
+              "height": 257.0625,
+              "right": 979,
+              "bottom": 1109.640625
+            }
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון",
+            "rect": {
+              "x": 44,
+              "y": 235.296875,
+              "width": 936,
+              "height": 44,
+              "right": 980,
+              "bottom": 279.296875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 936,
+            "clientWidth": 936
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הניחושים הגדול",
+            "rect": {
+              "x": 259,
+              "y": 575.359375,
+              "width": 225,
+              "height": 44,
+              "right": 484,
+              "bottom": 619.359375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 225,
+            "clientWidth": 225
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "rect": {
+              "x": 63,
+              "y": 631.359375,
+              "width": 421,
+              "height": 43.21875,
+              "right": 484,
+              "bottom": 674.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה5 שאלות5–8 דקות",
+            "rect": {
+              "x": 63,
+              "y": 686.578125,
+              "width": 421,
+              "height": 49,
+              "right": 484,
+              "bottom": 735.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 63,
+              "y": 764.578125,
+              "width": 421,
+              "height": 50,
+              "right": 484,
+              "bottom": 814.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 540,
+              "y": 575.359375,
+              "width": 295,
+              "height": 44,
+              "right": 835,
+              "bottom": 619.359375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+            "rect": {
+              "x": 540,
+              "y": 631.359375,
+              "width": 421,
+              "height": 43.21875,
+              "right": 961,
+              "bottom": 674.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה48 שאלות50–65 דקות",
+            "rect": {
+              "x": 540,
+              "y": 686.578125,
+              "width": 421,
+              "height": 49,
+              "right": 961,
+              "bottom": 735.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 540,
+              "y": 764.578125,
+              "width": 421,
+              "height": 50,
+              "right": 961,
+              "bottom": 814.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הכתר",
+            "rect": {
+              "x": 363,
+              "y": 1127.640625,
+              "width": 121,
+              "height": 44,
+              "right": 484,
+              "bottom": 1171.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 questions in three acts: world knowledge, wordplay, picture puzzles and logic, with audience choices and a final crown challenge.",
+            "rect": {
+              "x": 63,
+              "y": 1183.640625,
+              "width": 421,
+              "height": 64.828125,
+              "right": 484,
+              "bottom": 1248.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות12–18 דקות",
+            "rect": {
+              "x": 63,
+              "y": 1260.46875,
+              "width": 421,
+              "height": 49,
+              "right": 484,
+              "bottom": 1309.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 63,
+              "y": 1338.46875,
+              "width": 421,
+              "height": 50,
+              "right": 484,
+              "bottom": 1388.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "תיק חצות",
+            "rect": {
+              "x": 862,
+              "y": 1127.640625,
+              "width": 99,
+              "height": 44,
+              "right": 961,
+              "bottom": 1171.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 99,
+            "clientWidth": 99
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Follow 18 original clues and audience choices through three acts. Examine pictures, solve logic puzzles and crack the final code.",
+            "rect": {
+              "x": 540,
+              "y": 1183.640625,
+              "width": 421,
+              "height": 64.828125,
+              "right": 961,
+              "bottom": 1248.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות12–18 דקות",
+            "rect": {
+              "x": 540,
+              "y": 1260.46875,
+              "width": 421,
+              "height": 49,
+              "right": 961,
+              "bottom": 1309.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 540,
+              "y": 1338.46875,
+              "width": 421,
+              "height": 50,
+              "right": 961,
+              "bottom": 1388.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 4,
+      "knownObservedIssues": [
+        "Gallery inherits LTR despite Hebrew document",
+        "Crown and Mystery descriptions remain English"
+      ],
+      "status": "CAPTURED"
+    },
+    {
+      "label": "after-all-desktop-en",
+      "mode": "after",
+      "state": "all",
+      "device": {
+        "id": "desktop",
+        "width": 1365,
+        "height": 900
+      },
+      "locale": "en",
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-all-desktop-en-page.png",
+          "bytes": 1810275,
+          "sha256": "5bcb2bf265f650413d01a785532229b80383724db2f3bf3f8e10dba6b8b18bc9"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "en",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=after&lng=en&case=guest",
+        "viewport": {
+          "width": 1365,
+          "height": 900
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "document": {
+          "scrollWidth": 1365,
+          "clientWidth": 1365
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "OccasionAll gamesSheva BrachosFamily EventsStaff PartiesSchools & EducationBirthdaysAnniversariesFamily ReunionsBas MitzvahGeneral KnowledgeStorytellingMathsHistoryGeographyFilters\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-ov",
+            "rect": {
+              "x": 72.5,
+              "y": 322.4375,
+              "width": 1220,
+              "height": 2771.28125,
+              "right": 1292.5,
+              "bottom": 3093.71875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 1220,
+            "clientWidth": 1220
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "All gamesSheva BrachosFamily EventsStaff PartiesSchools & EducationBirthdaysAnniversariesFamily ReunionsBas MitzvahGeneral KnowledgeStorytellingMathsHistoryGeography",
+            "rect": {
+              "x": 921.5,
+              "y": 322.4375,
+              "width": 256,
+              "height": 44,
+              "right": 1177.5,
+              "bottom": 366.4375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 254,
+            "clientWidth": 254,
+            "value": "",
+            "options": [
+              {
+                "value": "",
+                "text": "All games"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "Sheva Brachos"
+              },
+              {
+                "value": "family",
+                "text": "Family Events"
+              },
+              {
+                "value": "staff",
+                "text": "Staff Parties"
+              },
+              {
+                "value": "school",
+                "text": "Schools & Education"
+              },
+              {
+                "value": "birthday",
+                "text": "Birthdays"
+              },
+              {
+                "value": "anniversary",
+                "text": "Anniversaries"
+              },
+              {
+                "value": "family-reunion",
+                "text": "Family Reunions"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "Bas Mitzvah"
+              },
+              {
+                "value": "general",
+                "text": "General Knowledge"
+              },
+              {
+                "value": "storytelling",
+                "text": "Storytelling"
+              },
+              {
+                "value": "maths",
+                "text": "Maths"
+              },
+              {
+                "value": "history",
+                "text": "History"
+              },
+              {
+                "value": "geography",
+                "text": "Geography"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 496.09375,
+              "right": 466.15625,
+              "bottom": 883.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "perfect-pair",
+            "preview": "perfect-pair",
+            "use": "perfect-pair"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 486.15625,
+              "y": 387.4375,
+              "width": 392.671875,
+              "height": 496.09375,
+              "right": 878.828125,
+              "bottom": 883.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "birthday-spotlight",
+            "preview": "birthday-spotlight",
+            "use": "birthday-spotlight"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 898.828125,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 496.09375,
+              "right": 1291.484375,
+              "bottom": 883.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "through-the-years",
+            "preview": "through-the-years",
+            "use": "through-the-years"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 903.53125,
+              "width": 392.65625,
+              "height": 517.703125,
+              "right": 466.15625,
+              "bottom": 1421.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "the-big-12",
+            "preview": "the-big-12",
+            "use": "the-big-12"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 486.15625,
+              "y": 903.53125,
+              "width": 392.671875,
+              "height": 517.703125,
+              "right": 878.828125,
+              "bottom": 1421.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "family-mixup",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 898.828125,
+              "y": 903.53125,
+              "width": 392.65625,
+              "height": 517.703125,
+              "right": 1291.484375,
+              "bottom": 1421.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "great-guessoff",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 1441.234375,
+              "width": 392.65625,
+              "height": 496.09375,
+              "right": 466.15625,
+              "bottom": 1937.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "story",
+            "preview": "story",
+            "use": "story"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 486.15625,
+              "y": 1441.234375,
+              "width": 392.671875,
+              "height": 496.09375,
+              "right": 878.828125,
+              "bottom": 1937.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "classroom",
+            "preview": "classroom",
+            "use": "classroom"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 898.828125,
+              "y": 1441.234375,
+              "width": 392.65625,
+              "height": 496.09375,
+              "right": 1291.484375,
+              "bottom": 1937.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "number-quest",
+            "preview": "number-quest",
+            "use": "number-quest"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 1957.328125,
+              "width": 392.65625,
+              "height": 517.703125,
+              "right": 466.15625,
+              "bottom": 2475.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "time-travellers",
+            "preview": "time-travellers",
+            "use": "time-travellers"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 486.15625,
+              "y": 1957.328125,
+              "width": 392.671875,
+              "height": 517.703125,
+              "right": 878.828125,
+              "bottom": 2475.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "around-the-world",
+            "preview": "around-the-world",
+            "use": "around-the-world"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 898.828125,
+              "y": 1957.328125,
+              "width": 392.65625,
+              "height": 517.703125,
+              "right": 1291.484375,
+              "bottom": 2475.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "royal-quiz",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 2495.03125,
+              "width": 392.65625,
+              "height": 517.6875,
+              "right": 466.15625,
+              "bottom": 3012.71875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "mystery-noir",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "perfect-pair",
+            "src": "http://127.0.0.1:45430/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 836,
+            "naturalHeight": 470,
+            "rect": {
+              "x": 73.5,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 608.296875
+            }
+          },
+          {
+            "id": "birthday-spotlight",
+            "src": "http://127.0.0.1:45430/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 836,
+            "naturalHeight": 471,
+            "rect": {
+              "x": 486.15625,
+              "y": 387.4375,
+              "width": 392.671875,
+              "height": 220.875,
+              "right": 878.828125,
+              "bottom": 608.3125
+            }
+          },
+          {
+            "id": "through-the-years",
+            "src": "http://127.0.0.1:45430/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 836,
+            "naturalHeight": 471,
+            "rect": {
+              "x": 898.828125,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 1291.484375,
+              "bottom": 608.296875
+            }
+          },
+          {
+            "id": "the-big-12",
+            "src": "http://127.0.0.1:45430/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1600,
+            "naturalHeight": 900,
+            "rect": {
+              "x": 73.5,
+              "y": 903.53125,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 1124.390625
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 486.15625,
+              "y": 903.53125,
+              "width": 392.671875,
+              "height": 220.875,
+              "right": 878.828125,
+              "bottom": 1124.40625
+            }
+          },
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 898.828125,
+              "y": 903.53125,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 1291.484375,
+              "bottom": 1124.390625
+            }
+          },
+          {
+            "id": "story",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/story.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 73.5,
+              "y": 1441.234375,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 1662.09375
+            }
+          },
+          {
+            "id": "classroom",
+            "src": "http://127.0.0.1:45430/tadazz-show/school-files/poster.png",
+            "complete": true,
+            "naturalWidth": 1280,
+            "naturalHeight": 720,
+            "rect": {
+              "x": 486.15625,
+              "y": 1441.234375,
+              "width": 392.671875,
+              "height": 220.875,
+              "right": 878.828125,
+              "bottom": 1662.109375
+            }
+          },
+          {
+            "id": "number-quest",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/number-quest.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 898.828125,
+              "y": 1441.234375,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 1291.484375,
+              "bottom": 1662.09375
+            }
+          },
+          {
+            "id": "time-travellers",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/time-travellers.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 73.5,
+              "y": 1957.328125,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 2178.1875
+            }
+          },
+          {
+            "id": "around-the-world",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/around-the-world.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 486.15625,
+              "y": 1957.328125,
+              "width": 392.671875,
+              "height": 220.875,
+              "right": 878.828125,
+              "bottom": 2178.203125
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 898.828125,
+              "y": 1957.328125,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 1291.484375,
+              "bottom": 2178.1875
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 73.5,
+              "y": 2495.03125,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 2715.890625
+            }
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "OccasionAll gamesSheva BrachosFamily EventsStaff PartiesSchools & EducationBirthdaysAnniversariesFamily ReunionsBas MitzvahGeneral KnowledgeStorytellingMathsHistoryGeographyFilters",
+            "rect": {
+              "x": 72.5,
+              "y": 322.4375,
+              "width": 1220,
+              "height": 44,
+              "right": 1292.5,
+              "bottom": 366.4375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 1220,
+            "clientWidth": 1220
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Perfect Pair",
+            "rect": {
+              "x": 91.5,
+              "y": 626.3125,
+              "width": 194,
+              "height": 44,
+              "right": 285.5,
+              "bottom": 670.3125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 194,
+            "clientWidth": 194
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Celebrate the chosson and kallah with memories, favourites and fun questions.",
+            "rect": {
+              "x": 91.5,
+              "y": 682.3125,
+              "width": 356.65625,
+              "height": 43.21875,
+              "right": 448.15625,
+              "bottom": 725.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia20 questions25–35 min",
+            "rect": {
+              "x": 91.5,
+              "y": 737.53125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 786.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 815.53125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 865.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "Birthday Spotlight",
+            "rect": {
+              "x": 504.15625,
+              "y": 626.3125,
+              "width": 222,
+              "height": 44,
+              "right": 726.15625,
+              "bottom": 670.3125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 222,
+            "clientWidth": 222
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Celebrate someone special with childhood photos, funny memories and a personalised birthday tribute.",
+            "rect": {
+              "x": 504.15625,
+              "y": 682.3125,
+              "width": 356.671875,
+              "height": 43.21875,
+              "right": 860.828125,
+              "bottom": 725.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia20 questions25–35 min",
+            "rect": {
+              "x": 504.15625,
+              "y": 737.53125,
+              "width": 356.671875,
+              "height": 49,
+              "right": 860.828125,
+              "bottom": 786.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 504.15625,
+              "y": 815.53125,
+              "width": 356.671875,
+              "height": 50,
+              "right": 860.828125,
+              "bottom": 865.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "Through the Years",
+            "rect": {
+              "x": 916.828125,
+              "y": 626.3125,
+              "width": 219,
+              "height": 44,
+              "right": 1135.828125,
+              "bottom": 670.3125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 219,
+            "clientWidth": 219
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Celebrate an anniversary with family history, photographs and treasured memories.",
+            "rect": {
+              "x": 916.828125,
+              "y": 682.3125,
+              "width": 356.65625,
+              "height": 43.21875,
+              "right": 1273.484375,
+              "bottom": 725.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia20 questions25–35 min",
+            "rect": {
+              "x": 916.828125,
+              "y": 737.53125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 1273.484375,
+              "bottom": 786.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 916.828125,
+              "y": 815.53125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 1273.484375,
+              "bottom": 865.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Big 12!",
+            "rect": {
+              "x": 91.5,
+              "y": 1142.40625,
+              "width": 129,
+              "height": 44,
+              "right": 220.5,
+              "bottom": 1186.40625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 129,
+            "clientWidth": 129
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Childhood memories, favourites and fun for her special day.",
+            "rect": {
+              "x": 91.5,
+              "y": 1198.40625,
+              "width": 356.65625,
+              "height": 43.21875,
+              "right": 448.15625,
+              "bottom": 1241.625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia20 questions25–35 min",
+            "rect": {
+              "x": 91.5,
+              "y": 1275.234375,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 1324.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 1353.234375,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 1403.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 504.15625,
+              "y": 1142.40625,
+              "width": 295,
+              "height": 44,
+              "right": 799.15625,
+              "bottom": 1186.40625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+            "rect": {
+              "x": 504.15625,
+              "y": 1198.40625,
+              "width": 356.671875,
+              "height": 43.21875,
+              "right": 860.828125,
+              "bottom": 1241.625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia48 questions50–65 min",
+            "rect": {
+              "x": 504.15625,
+              "y": 1275.234375,
+              "width": 356.671875,
+              "height": 49,
+              "right": 860.828125,
+              "bottom": 1324.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 504.15625,
+              "y": 1353.234375,
+              "width": 356.671875,
+              "height": 50,
+              "right": 860.828125,
+              "bottom": 1403.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Guess-off",
+            "rect": {
+              "x": 916.828125,
+              "y": 1142.40625,
+              "width": 240,
+              "height": 44,
+              "right": 1156.828125,
+              "bottom": 1186.40625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 240,
+            "clientWidth": 240
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Five playful survey and trivia rounds, picture choices, a leaderboard and a grand winner reveal. Free interactive sample.",
+            "rect": {
+              "x": 916.828125,
+              "y": 1198.40625,
+              "width": 356.65625,
+              "height": 64.828125,
+              "right": 1273.484375,
+              "bottom": 1263.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia5 questions5–8 min",
+            "rect": {
+              "x": 916.828125,
+              "y": 1275.234375,
+              "width": 356.65625,
+              "height": 49,
+              "right": 1273.484375,
+              "bottom": 1324.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 916.828125,
+              "y": 1353.234375,
+              "width": 356.65625,
+              "height": 50,
+              "right": 1273.484375,
+              "bottom": 1403.234375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "Story Builder",
+            "rect": {
+              "x": 91.5,
+              "y": 1680.109375,
+              "width": 157,
+              "height": 44,
+              "right": 248.5,
+              "bottom": 1724.109375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 157,
+            "clientWidth": 157
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Choose characters and adventures to create a story together.",
+            "rect": {
+              "x": 91.5,
+              "y": 1736.109375,
+              "width": 356.65625,
+              "height": 43.21875,
+              "right": 448.15625,
+              "bottom": 1779.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Story10 questions10–20 min",
+            "rect": {
+              "x": 91.5,
+              "y": 1791.328125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 1840.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 1869.328125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 1919.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "School Files",
+            "rect": {
+              "x": 504.15625,
+              "y": 1680.109375,
+              "width": 144,
+              "height": 44,
+              "right": 648.15625,
+              "bottom": 1724.109375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 144,
+            "clientWidth": 144
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "An interactive classroom quiz covering maths, English and science.",
+            "rect": {
+              "x": 504.15625,
+              "y": 1736.109375,
+              "width": 356.671875,
+              "height": 43.21875,
+              "right": 860.828125,
+              "bottom": 1779.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia8 questions10–20 min",
+            "rect": {
+              "x": 504.15625,
+              "y": 1791.328125,
+              "width": 356.671875,
+              "height": 49,
+              "right": 860.828125,
+              "bottom": 1840.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 504.15625,
+              "y": 1869.328125,
+              "width": 356.671875,
+              "height": 50,
+              "right": 860.828125,
+              "bottom": 1919.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "Number Quest",
+            "rect": {
+              "x": 916.828125,
+              "y": 1680.109375,
+              "width": 169,
+              "height": 44,
+              "right": 1085.828125,
+              "bottom": 1724.109375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 169,
+            "clientWidth": 169
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Maths challenges, mental arithmetic and number puzzles.",
+            "rect": {
+              "x": 916.828125,
+              "y": 1736.109375,
+              "width": 356.65625,
+              "height": 43.21875,
+              "right": 1273.484375,
+              "bottom": 1779.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia8 questions8–15 min",
+            "rect": {
+              "x": 916.828125,
+              "y": 1791.328125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 1273.484375,
+              "bottom": 1840.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 916.828125,
+              "y": 1869.328125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 1273.484375,
+              "bottom": 1919.328125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "Time Travellers",
+            "rect": {
+              "x": 91.5,
+              "y": 2196.203125,
+              "width": 181,
+              "height": 44,
+              "right": 272.5,
+              "bottom": 2240.203125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 181,
+            "clientWidth": 181
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Explore history through fascinating people, discoveries and events.",
+            "rect": {
+              "x": 91.5,
+              "y": 2252.203125,
+              "width": 356.65625,
+              "height": 43.21875,
+              "right": 448.15625,
+              "bottom": 2295.421875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia8 questions8–15 min",
+            "rect": {
+              "x": 91.5,
+              "y": 2329.03125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 2378.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 2407.03125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 2457.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "Around the World",
+            "rect": {
+              "x": 504.15625,
+              "y": 2196.203125,
+              "width": 208,
+              "height": 44,
+              "right": 712.15625,
+              "bottom": 2240.203125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 208,
+            "clientWidth": 208
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Discover countries, cities, landmarks and cultures.",
+            "rect": {
+              "x": 504.15625,
+              "y": 2252.203125,
+              "width": 356.671875,
+              "height": 37,
+              "right": 860.828125,
+              "bottom": 2289.203125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia8 questions8–15 min",
+            "rect": {
+              "x": 504.15625,
+              "y": 2329.03125,
+              "width": 356.671875,
+              "height": 49,
+              "right": 860.828125,
+              "bottom": 2378.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 504.15625,
+              "y": 2407.03125,
+              "width": 356.671875,
+              "height": 50,
+              "right": 860.828125,
+              "bottom": 2457.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Crown Challenge",
+            "rect": {
+              "x": 916.828125,
+              "y": 2196.203125,
+              "width": 254,
+              "height": 44,
+              "right": 1170.828125,
+              "bottom": 2240.203125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 254,
+            "clientWidth": 254
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 questions in three acts: world knowledge, wordplay, picture puzzles and logic, with audience choices and a final crown challenge.",
+            "rect": {
+              "x": 916.828125,
+              "y": 2252.203125,
+              "width": 356.65625,
+              "height": 64.828125,
+              "right": 1273.484375,
+              "bottom": 2317.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia18 questions12–18 min",
+            "rect": {
+              "x": 916.828125,
+              "y": 2329.03125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 1273.484375,
+              "bottom": 2378.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 916.828125,
+              "y": 2407.03125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 1273.484375,
+              "bottom": 2457.03125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Midnight Case",
+            "rect": {
+              "x": 91.5,
+              "y": 2733.890625,
+              "width": 220,
+              "height": 44,
+              "right": 311.5,
+              "bottom": 2777.890625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 220,
+            "clientWidth": 220
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Follow 18 original clues and audience choices through three acts. Examine pictures, solve logic puzzles and crack the final code.",
+            "rect": {
+              "x": 91.5,
+              "y": 2789.890625,
+              "width": 356.65625,
+              "height": 64.828125,
+              "right": 448.15625,
+              "bottom": 2854.71875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia18 questions12–18 min",
+            "rect": {
+              "x": 91.5,
+              "y": 2866.71875,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 2915.71875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 2944.71875,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 2994.71875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 13,
+      "status": "CAPTURED"
+    },
+    {
+      "label": "after-general-desktop-en",
+      "mode": "after",
+      "state": "general",
+      "device": {
+        "id": "desktop",
+        "width": 1365,
+        "height": 900
+      },
+      "locale": "en",
+      "failures": [],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-desktop-en-page.png",
+          "bytes": 706100,
+          "sha256": "dc7c65640b37ed16d11471bc9a98a914d2947f0964fe174462fd5dfd14d09e38"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "en",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=after&lng=en&case=guest",
+        "viewport": {
+          "width": 1365,
+          "height": 900
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "document": {
+          "scrollWidth": 1365,
+          "clientWidth": 1365
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "OccasionAll gamesSheva BrachosFamily EventsStaff PartiesSchools & EducationBirthdaysAnniversariesFamily ReunionsBas MitzvahGeneral KnowledgeStorytellingMathsHistoryGeographyFilters\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-ov",
+            "rect": {
+              "x": 72.5,
+              "y": 322.4375,
+              "width": 1220,
+              "height": 1201.390625,
+              "right": 1292.5,
+              "bottom": 1523.828125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 1220,
+            "clientWidth": 1220
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "All gamesSheva BrachosFamily EventsStaff PartiesSchools & EducationBirthdaysAnniversariesFamily ReunionsBas MitzvahGeneral KnowledgeStorytellingMathsHistoryGeography",
+            "rect": {
+              "x": 921.5,
+              "y": 322.4375,
+              "width": 256,
+              "height": 44,
+              "right": 1177.5,
+              "bottom": 366.4375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 254,
+            "clientWidth": 254,
+            "value": "general",
+            "options": [
+              {
+                "value": "",
+                "text": "All games"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "Sheva Brachos"
+              },
+              {
+                "value": "family",
+                "text": "Family Events"
+              },
+              {
+                "value": "staff",
+                "text": "Staff Parties"
+              },
+              {
+                "value": "school",
+                "text": "Schools & Education"
+              },
+              {
+                "value": "birthday",
+                "text": "Birthdays"
+              },
+              {
+                "value": "anniversary",
+                "text": "Anniversaries"
+              },
+              {
+                "value": "family-reunion",
+                "text": "Family Reunions"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "Bas Mitzvah"
+              },
+              {
+                "value": "general",
+                "text": "General Knowledge"
+              },
+              {
+                "value": "storytelling",
+                "text": "Storytelling"
+              },
+              {
+                "value": "maths",
+                "text": "Maths"
+              },
+              {
+                "value": "history",
+                "text": "History"
+              },
+              {
+                "value": "geography",
+                "text": "Geography"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 517.703125,
+              "right": 466.15625,
+              "bottom": 905.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "great-guessoff",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 486.15625,
+              "y": 387.4375,
+              "width": 392.671875,
+              "height": 517.703125,
+              "right": 878.828125,
+              "bottom": 905.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "family-mixup",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 898.828125,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 517.703125,
+              "right": 1291.484375,
+              "bottom": 905.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "royal-quiz",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 73.5,
+              "y": 925.140625,
+              "width": 392.65625,
+              "height": 517.6875,
+              "right": 466.15625,
+              "bottom": 1442.828125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 393,
+            "clientWidth": 393,
+            "id": "mystery-noir",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 73.5,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 608.296875
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 486.15625,
+              "y": 387.4375,
+              "width": 392.671875,
+              "height": 220.875,
+              "right": 878.828125,
+              "bottom": 608.3125
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 898.828125,
+              "y": 387.4375,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 1291.484375,
+              "bottom": 608.296875
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 73.5,
+              "y": 925.140625,
+              "width": 392.65625,
+              "height": 220.859375,
+              "right": 466.15625,
+              "bottom": 1146
+            }
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "OccasionAll gamesSheva BrachosFamily EventsStaff PartiesSchools & EducationBirthdaysAnniversariesFamily ReunionsBas MitzvahGeneral KnowledgeStorytellingMathsHistoryGeographyFilters",
+            "rect": {
+              "x": 72.5,
+              "y": 322.4375,
+              "width": 1220,
+              "height": 44,
+              "right": 1292.5,
+              "bottom": 366.4375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 1220,
+            "clientWidth": 1220
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Guess-off",
+            "rect": {
+              "x": 91.5,
+              "y": 626.3125,
+              "width": 240,
+              "height": 44,
+              "right": 331.5,
+              "bottom": 670.3125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 240,
+            "clientWidth": 240
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Five playful survey and trivia rounds, picture choices, a leaderboard and a grand winner reveal. Free interactive sample.",
+            "rect": {
+              "x": 91.5,
+              "y": 682.3125,
+              "width": 356.65625,
+              "height": 64.828125,
+              "right": 448.15625,
+              "bottom": 747.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia5 questions5–8 min",
+            "rect": {
+              "x": 91.5,
+              "y": 759.140625,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 808.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 837.140625,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 887.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 504.15625,
+              "y": 626.3125,
+              "width": 295,
+              "height": 44,
+              "right": 799.15625,
+              "bottom": 670.3125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+            "rect": {
+              "x": 504.15625,
+              "y": 682.3125,
+              "width": 356.671875,
+              "height": 43.21875,
+              "right": 860.828125,
+              "bottom": 725.53125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia48 questions50–65 min",
+            "rect": {
+              "x": 504.15625,
+              "y": 759.140625,
+              "width": 356.671875,
+              "height": 49,
+              "right": 860.828125,
+              "bottom": 808.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 504.15625,
+              "y": 837.140625,
+              "width": 356.671875,
+              "height": 50,
+              "right": 860.828125,
+              "bottom": 887.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Crown Challenge",
+            "rect": {
+              "x": 916.828125,
+              "y": 626.3125,
+              "width": 254,
+              "height": 44,
+              "right": 1170.828125,
+              "bottom": 670.3125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 254,
+            "clientWidth": 254
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 questions in three acts: world knowledge, wordplay, picture puzzles and logic, with audience choices and a final crown challenge.",
+            "rect": {
+              "x": 916.828125,
+              "y": 682.3125,
+              "width": 356.65625,
+              "height": 64.828125,
+              "right": 1273.484375,
+              "bottom": 747.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia18 questions12–18 min",
+            "rect": {
+              "x": 916.828125,
+              "y": 759.140625,
+              "width": 356.65625,
+              "height": 49,
+              "right": 1273.484375,
+              "bottom": 808.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 916.828125,
+              "y": 837.140625,
+              "width": 356.65625,
+              "height": 50,
+              "right": 1273.484375,
+              "bottom": 887.140625
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Midnight Case",
+            "rect": {
+              "x": 91.5,
+              "y": 1164,
+              "width": 220,
+              "height": 44,
+              "right": 311.5,
+              "bottom": 1208
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 220,
+            "clientWidth": 220
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "Follow 18 original clues and audience choices through three acts. Examine pictures, solve logic puzzles and crack the final code.",
+            "rect": {
+              "x": 91.5,
+              "y": 1220,
+              "width": 356.65625,
+              "height": 64.828125,
+              "right": 448.15625,
+              "bottom": 1284.828125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "Trivia18 questions12–18 min",
+            "rect": {
+              "x": 91.5,
+              "y": 1296.828125,
+              "width": 356.65625,
+              "height": 49,
+              "right": 448.15625,
+              "bottom": 1345.828125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "PreviewUse this game",
+            "rect": {
+              "x": 91.5,
+              "y": 1374.828125,
+              "width": 356.65625,
+              "height": 50,
+              "right": 448.15625,
+              "bottom": 1424.828125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 357,
+            "clientWidth": 357
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 4,
+      "status": "CAPTURED"
+    },
+    {
+      "label": "after-general-ipad-he",
+      "mode": "after",
+      "state": "general",
+      "device": {
+        "id": "ipad",
+        "width": 1024,
+        "height": 768
+      },
+      "locale": "he",
+      "failures": [
+        "Restored description is not localized: royal-quiz",
+        "Restored description is not localized: mystery-noir"
+      ],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-ipad-he-page.png",
+          "bytes": 842306,
+          "sha256": "26a8d758ef09502b4ffcbdab2aabe461b4fc5f93ab8e861ccd0fee26994ba73f"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "he",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=after&lng=he&case=guest",
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "lang": "he",
+        "dir": "rtl",
+        "document": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:ab",
+            "rect": {
+              "x": 44,
+              "y": 235.296875,
+              "width": 936,
+              "height": 1230.5625,
+              "right": 980,
+              "bottom": 1465.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 936,
+            "clientWidth": 936
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "כל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיה",
+            "rect": {
+              "x": 141,
+              "y": 235.296875,
+              "width": 256,
+              "height": 44,
+              "right": 397,
+              "bottom": 279.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 254,
+            "clientWidth": 254,
+            "value": "general",
+            "options": [
+              {
+                "value": "",
+                "text": "כל המשחקים"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "שבע ברכות"
+              },
+              {
+                "value": "family",
+                "text": "אירועים משפחתיים"
+              },
+              {
+                "value": "staff",
+                "text": "מסיבות צוות"
+              },
+              {
+                "value": "school",
+                "text": "בתי ספר וחינוך"
+              },
+              {
+                "value": "birthday",
+                "text": "ימי הולדת"
+              },
+              {
+                "value": "anniversary",
+                "text": "ימי נישואין"
+              },
+              {
+                "value": "family-reunion",
+                "text": "מפגשים משפחתיים"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "בת מצווה"
+              },
+              {
+                "value": "general",
+                "text": "ידע כללי"
+              },
+              {
+                "value": "storytelling",
+                "text": "סיפורים משותפים"
+              },
+              {
+                "value": "maths",
+                "text": "מתמטיקה"
+              },
+              {
+                "value": "history",
+                "text": "היסטוריה"
+              },
+              {
+                "value": "geography",
+                "text": "גאוגרפיה"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 522,
+              "y": 300.296875,
+              "width": 457,
+              "height": 532.28125,
+              "right": 979,
+              "bottom": 832.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "great-guessoff",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 45,
+              "y": 300.296875,
+              "width": 457,
+              "height": 532.28125,
+              "right": 502,
+              "bottom": 832.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "family-mixup",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 522,
+              "y": 852.578125,
+              "width": 457,
+              "height": 532.28125,
+              "right": 979,
+              "bottom": 1384.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "royal-quiz",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 45,
+              "y": 852.578125,
+              "width": 457,
+              "height": 532.28125,
+              "right": 502,
+              "bottom": 1384.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 457,
+            "clientWidth": 457,
+            "id": "mystery-noir",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 522,
+              "y": 300.296875,
+              "width": 457,
+              "height": 257.0625,
+              "right": 979,
+              "bottom": 557.359375
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 45,
+              "y": 300.296875,
+              "width": 457,
+              "height": 257.0625,
+              "right": 502,
+              "bottom": 557.359375
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 522,
+              "y": 852.578125,
+              "width": 457,
+              "height": 257.0625,
+              "right": 979,
+              "bottom": 1109.640625
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 45,
+              "y": 852.578125,
+              "width": 457,
+              "height": 257.0625,
+              "right": 502,
+              "bottom": 1109.640625
+            }
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון",
+            "rect": {
+              "x": 44,
+              "y": 235.296875,
+              "width": 936,
+              "height": 44,
+              "right": 980,
+              "bottom": 279.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 936,
+            "clientWidth": 936
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הניחושים הגדול",
+            "rect": {
+              "x": 736,
+              "y": 575.359375,
+              "width": 225,
+              "height": 44,
+              "right": 961,
+              "bottom": 619.359375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 225,
+            "clientWidth": 225
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "rect": {
+              "x": 540,
+              "y": 631.359375,
+              "width": 421,
+              "height": 43.21875,
+              "right": 961,
+              "bottom": 674.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה5 שאלות5–8 דקות",
+            "rect": {
+              "x": 540,
+              "y": 686.578125,
+              "width": 421,
+              "height": 49,
+              "right": 961,
+              "bottom": 735.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 540,
+              "y": 764.578125,
+              "width": 421,
+              "height": 50,
+              "right": 961,
+              "bottom": 814.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 63,
+              "y": 575.359375,
+              "width": 295,
+              "height": 44,
+              "right": 358,
+              "bottom": 619.359375
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+            "rect": {
+              "x": 63,
+              "y": 631.359375,
+              "width": 421,
+              "height": 43.21875,
+              "right": 484,
+              "bottom": 674.578125
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה48 שאלות50–65 דקות",
+            "rect": {
+              "x": 63,
+              "y": 686.578125,
+              "width": 421,
+              "height": 49,
+              "right": 484,
+              "bottom": 735.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 63,
+              "y": 764.578125,
+              "width": 421,
+              "height": 50,
+              "right": 484,
+              "bottom": 814.578125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הכתר",
+            "rect": {
+              "x": 840,
+              "y": 1127.640625,
+              "width": 121,
+              "height": 44,
+              "right": 961,
+              "bottom": 1171.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+            "rect": {
+              "x": 540,
+              "y": 1183.640625,
+              "width": 421,
+              "height": 43.21875,
+              "right": 961,
+              "bottom": 1226.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות12–18 דקות",
+            "rect": {
+              "x": 540,
+              "y": 1238.859375,
+              "width": 421,
+              "height": 49,
+              "right": 961,
+              "bottom": 1287.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 540,
+              "y": 1316.859375,
+              "width": 421,
+              "height": 50,
+              "right": 961,
+              "bottom": 1366.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "תיק חצות",
+            "rect": {
+              "x": 385,
+              "y": 1127.640625,
+              "width": 99,
+              "height": 44,
+              "right": 484,
+              "bottom": 1171.640625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 99,
+            "clientWidth": 99
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+            "rect": {
+              "x": 63,
+              "y": 1183.640625,
+              "width": 421,
+              "height": 43.21875,
+              "right": 484,
+              "bottom": 1226.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות12–18 דקות",
+            "rect": {
+              "x": 63,
+              "y": 1238.859375,
+              "width": 421,
+              "height": 49,
+              "right": 484,
+              "bottom": 1287.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 63,
+              "y": 1316.859375,
+              "width": 421,
+              "height": 50,
+              "right": 484,
+              "bottom": 1366.859375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 421,
+            "clientWidth": 421
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 4,
+      "status": "FINDING"
+    },
+    {
+      "label": "after-general-phone-he",
+      "mode": "after",
+      "state": "general",
+      "device": {
+        "id": "phone",
+        "width": 390,
+        "height": 844
+      },
+      "locale": "he",
+      "failures": [
+        "Restored description is not localized: royal-quiz",
+        "Restored description is not localized: mystery-noir"
+      ],
+      "screenshots": [
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-phone-he-page.png",
+          "bytes": 587201,
+          "sha256": "e9b1d5336ffb961fb61d963065b8ca12067ac70a0418dcd62893522b519e7679"
+        },
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-phone-he-royal-quiz.png",
+          "bytes": 141678,
+          "sha256": "0fd21c3cf09e9662d43eb8ef324b2f055d2c2ee6a6e2276b244b32ca87322046"
+        },
+        {
+          "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-phone-he-mystery-noir.png",
+          "bytes": 134498,
+          "sha256": "e1c90820fc5b84239b1dad8e286be2c3e4cf15f7ceac8ed4a8153f30049db9df"
+        }
+      ],
+      "scope": "actual-public-catalogue-source",
+      "observation": {
+        "fixture": {
+          "scope": "actual-marketing-site-renderer-with-deterministic-qa-reads",
+          "state": "guest",
+          "language": "he",
+          "observations": [],
+          "customerData": false,
+          "accountAuthentication": false
+        },
+        "url": "http://127.0.0.1:45430/?view=store&mode=after&lng=he&case=guest",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "lang": "he",
+        "dir": "rtl",
+        "document": {
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "gallery": [
+          {
+            "tag": "SECTION",
+            "className": "ready-made-gallery",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון\n.game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:ab",
+            "rect": {
+              "x": 17,
+              "y": 290.390625,
+              "width": 356,
+              "height": 2237.8125,
+              "right": 373,
+              "bottom": 2528.203125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 356,
+            "clientWidth": 356
+          }
+        ],
+        "filter": [
+          {
+            "tag": "SELECT",
+            "className": "",
+            "text": "כל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיה",
+            "rect": {
+              "x": 110,
+              "y": 342.390625,
+              "width": 263,
+              "height": 44,
+              "right": 373,
+              "bottom": 386.390625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "16px",
+            "lineHeight": "normal",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgb(32, 19, 51)",
+            "scrollWidth": 261,
+            "clientWidth": 261,
+            "value": "general",
+            "options": [
+              {
+                "value": "",
+                "text": "כל המשחקים"
+              },
+              {
+                "value": "sheva-brachos",
+                "text": "שבע ברכות"
+              },
+              {
+                "value": "family",
+                "text": "אירועים משפחתיים"
+              },
+              {
+                "value": "staff",
+                "text": "מסיבות צוות"
+              },
+              {
+                "value": "school",
+                "text": "בתי ספר וחינוך"
+              },
+              {
+                "value": "birthday",
+                "text": "ימי הולדת"
+              },
+              {
+                "value": "anniversary",
+                "text": "ימי נישואין"
+              },
+              {
+                "value": "family-reunion",
+                "text": "מפגשים משפחתיים"
+              },
+              {
+                "value": "bas-mitzvah",
+                "text": "בת מצווה"
+              },
+              {
+                "value": "general",
+                "text": "ידע כללי"
+              },
+              {
+                "value": "storytelling",
+                "text": "סיפורים משותפים"
+              },
+              {
+                "value": "maths",
+                "text": "מתמטיקה"
+              },
+              {
+                "value": "history",
+                "text": "היסטוריה"
+              },
+              {
+                "value": "geography",
+                "text": "גאוגרפיה"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 407.390625,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 902.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "great-guessoff",
+            "preview": "great-guessoff",
+            "use": "great-guessoff"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 922.34375,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 1417.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "family-mixup",
+            "preview": "family-mixup",
+            "use": "family-mixup"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 1437.296875,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 1932.25
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "royal-quiz",
+            "preview": "royal-quiz",
+            "use": "royal-quiz"
+          },
+          {
+            "tag": "DIV",
+            "className": "catalogue-card-layout",
+            "text": ".game-preview-surface{position:relative;width:100%;min-width:0;isolation:isolate;overflow:hidden;border-radius:inherit;--preview-surface:var(--tds-surface,#fff);--preview-text:var(--tds-text,#202939);--preview-border:var(--tds-border,#cbd2dd);--preview-action:var(--tds-action,#e87700)}\n.game-preview-poster[aria-hidden=true]{visibility:hidden}\n.game-preview-cover-action{display:block!important;width:100%;padding:0!important;border:0!important;text-align:inherit;color:inherit;background:transparent}\n.game-preview-overlay{position:absolute;inset:0;background:var(--preview-surface);color:var(--preview-text);overflow:hidden;z-index:2}\n.game-preview-overlay[hidden]{display:none}\n.game-preview-stag",
+            "rect": {
+              "x": 18,
+              "y": 1952.25,
+              "width": 354,
+              "height": 494.953125,
+              "right": 372,
+              "bottom": 2447.203125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 354,
+            "clientWidth": 354,
+            "id": "mystery-noir",
+            "preview": "mystery-noir",
+            "use": "mystery-noir"
+          }
+        ],
+        "images": [
+          {
+            "id": "great-guessoff",
+            "src": "http://127.0.0.1:45430/tadazz-show/catalogue-previews/great-guessoff.webp",
+            "complete": true,
+            "naturalWidth": 800,
+            "naturalHeight": 450,
+            "rect": {
+              "x": 18,
+              "y": 407.390625,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 606.515625
+            }
+          },
+          {
+            "id": "family-mixup",
+            "src": "http://127.0.0.1:45430/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 18,
+              "y": 922.34375,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 1121.46875
+            }
+          },
+          {
+            "id": "royal-quiz",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 18,
+              "y": 1437.296875,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 1636.421875
+            }
+          },
+          {
+            "id": "mystery-noir",
+            "src": "http://127.0.0.1:45430/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+            "complete": true,
+            "naturalWidth": 1672,
+            "naturalHeight": 941,
+            "rect": {
+              "x": 18,
+              "y": 1952.25,
+              "width": 354,
+              "height": 199.125,
+              "right": 372,
+              "bottom": 2151.375
+            }
+          }
+        ],
+        "titles": [
+          {
+            "tag": "DIV",
+            "className": "store-tools",
+            "text": "סוג אירועכל המשחקיםשבע ברכותאירועים משפחתייםמסיבות צוותבתי ספר וחינוךימי הולדתימי נישואיןמפגשים משפחתייםבת מצווהידע כלליסיפורים משותפיםמתמטיקההיסטוריהגאוגרפיהסינון",
+            "rect": {
+              "x": 17,
+              "y": 290.390625,
+              "width": 356,
+              "height": 96,
+              "right": 373,
+              "bottom": 386.390625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 356,
+            "clientWidth": 356
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הניחושים הגדול",
+            "rect": {
+              "x": 129,
+              "y": 624.515625,
+              "width": 225,
+              "height": 44,
+              "right": 354,
+              "bottom": 668.515625
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 225,
+            "clientWidth": 225
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "חמישה סבבי סקרים וטריוויה משעשעים, תשובות בתמונות, טבלת ניקוד וחשיפה חגיגית של המנצח. דוגמה אינטראקטיבית חינמית.",
+            "rect": {
+              "x": 36,
+              "y": 680.515625,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 745.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה5 שאלות5–8 דקות",
+            "rect": {
+              "x": 36,
+              "y": 757.34375,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 806.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 835.34375,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 884.34375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "The Great Family Mix-Up!",
+            "rect": {
+              "x": 36,
+              "y": 1139.46875,
+              "width": 295,
+              "height": 44,
+              "right": 331,
+              "bottom": 1183.46875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 295,
+            "clientWidth": 295
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "48 questions, six rounds, surprising facts, funny family surveys and original visual challenges.",
+            "rect": {
+              "x": 36,
+              "y": 1195.46875,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 1260.296875
+            },
+            "direction": "ltr",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה48 שאלות50–65 דקות",
+            "rect": {
+              "x": 36,
+              "y": 1272.296875,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1321.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 1350.296875,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1399.296875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "אתגר הכתר",
+            "rect": {
+              "x": 233,
+              "y": 1654.421875,
+              "width": 121,
+              "height": 44,
+              "right": 354,
+              "bottom": 1698.421875
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 121,
+            "clientWidth": 121
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "18 שאלות בשלוש מערכות: ידע על העולם, משחקי מילים, חידות בתמונות וחידות היגיון, עם בחירות של הקהל ואתגר כתר לסיום.",
+            "rect": {
+              "x": 36,
+              "y": 1710.421875,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 1775.25
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות12–18 דקות",
+            "rect": {
+              "x": 36,
+              "y": 1787.25,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1836.25
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 1865.25,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 1914.25
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "BUTTON",
+            "className": "tds-button tadazz-site-button catalogue-title-link",
+            "text": "תיק חצות",
+            "rect": {
+              "x": 255,
+              "y": 2169.375,
+              "width": 99,
+              "height": 44,
+              "right": 354,
+              "bottom": 2213.375
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "24px",
+            "lineHeight": "36px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 99,
+            "clientWidth": 99
+          },
+          {
+            "tag": "P",
+            "className": "catalogue-card-description",
+            "text": "עקבו אחר 18 רמזים מקוריים ובחירות של הקהל לאורך שלוש מערכות. בחנו תמונות, פתרו חידות היגיון ופצחו את הקוד הסופי.",
+            "rect": {
+              "x": 36,
+              "y": 2225.375,
+              "width": 318,
+              "height": 64.828125,
+              "right": 354,
+              "bottom": 2290.203125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "14.4px",
+            "lineHeight": "21.6px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-meta",
+            "text": "טריוויה18 שאלות12–18 דקות",
+            "rect": {
+              "x": 36,
+              "y": 2302.203125,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 2351.203125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "color": "rgb(197, 176, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          },
+          {
+            "tag": "DIV",
+            "className": "game-actions",
+            "text": "תצוגה מקדימהשימוש במשחק הזה",
+            "rect": {
+              "x": 36,
+              "y": 2380.203125,
+              "width": 318,
+              "height": 49,
+              "right": 354,
+              "bottom": 2429.203125
+            },
+            "direction": "rtl",
+            "font": "\"Rubik Variable\", sans-serif",
+            "fontSize": "15px",
+            "lineHeight": "22.5px",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "scrollWidth": 318,
+            "clientWidth": 318
+          }
+        ],
+        "fontStatus": "loaded"
+      },
+      "expectedCount": 4,
+      "status": "FINDING"
+    }
+  ],
+  "errors": [],
+  "assetRequests": [
+    {
+      "mode": "before",
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+      "bytes": 120914,
+      "sha256": "f7f0decfab7513e5a341cea4cb3952d17517a98aeef8a7eca0305502cd0305d2"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/catalogue-previews/story.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/story.webp",
+      "bytes": 49378,
+      "sha256": "43ae05be9039b17b774466fbd969b4560b679907794c2314185c12673bc57fd8"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "bytes": 107834,
+      "sha256": "d77bf800f084bf30b053fa567e36837da94ced99eaf81f2cd4d0f1e1bd8311f6"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/school-files/poster.png",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/school-files/poster.png",
+      "bytes": 390819,
+      "sha256": "3c2631627a501fb901de89e0ee4c3fce84b5059cba1e1670d8ed37df3f27508d"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "bytes": 139204,
+      "sha256": "22114b7fc3adbc19c24c095123ceef3440a894c6d528e38896145ef906da99c6"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/catalogue-previews/time-travellers.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/time-travellers.webp",
+      "bytes": 29560,
+      "sha256": "8e4249181a7112cdf37ac7acd09d6dd2661e807c31a94bd6879c67b5ea421fae"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/catalogue-previews/around-the-world.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/around-the-world.webp",
+      "bytes": 28630,
+      "sha256": "f97655c53eab7d22547f55b577c46edd3dca7b5cf5c84d65b352f7220a311665"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/catalogue-previews/number-quest.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/number-quest.webp",
+      "bytes": 23472,
+      "sha256": "11c60fc624f670e07e9699249a2fd6e54c4c50bbf93a0b8c4237968b02e0524a"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "bytes": 137080,
+      "sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "bytes": 266940,
+      "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+      "bytes": 167122,
+      "sha256": "a7d71e8d52ef7d9095d4fbc59ab5df83c0fffdbe7a3a70b05bf072f33a53ffc2"
+    },
+    {
+      "mode": "before",
+      "url": "/tadazz-show/catalogue-previews/great-guessoff.webp",
+      "source": "054bdf3f35281017ed473fb7888962f91040c704",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/great-guessoff.webp",
+      "bytes": 56608,
+      "sha256": "cd9b648a6dad9d55b19b296e830f19c0e1e3d46f3017cb5c2960f4dcafdbfd76"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/perfect-pair/1.1.0/poster.webp",
+      "bytes": 120914,
+      "sha256": "f7f0decfab7513e5a341cea4cb3952d17517a98aeef8a7eca0305502cd0305d2"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "bytes": 107834,
+      "sha256": "d77bf800f084bf30b053fa567e36837da94ced99eaf81f2cd4d0f1e1bd8311f6"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "bytes": 139204,
+      "sha256": "22114b7fc3adbc19c24c095123ceef3440a894c6d528e38896145ef906da99c6"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "bytes": 137080,
+      "sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/story.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/story.webp",
+      "bytes": 49378,
+      "sha256": "43ae05be9039b17b774466fbd969b4560b679907794c2314185c12673bc57fd8"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/school-files/poster.png",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/school-files/poster.png",
+      "bytes": 390819,
+      "sha256": "3c2631627a501fb901de89e0ee4c3fce84b5059cba1e1670d8ed37df3f27508d"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/number-quest.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/number-quest.webp",
+      "bytes": 23472,
+      "sha256": "11c60fc624f670e07e9699249a2fd6e54c4c50bbf93a0b8c4237968b02e0524a"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/around-the-world.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/around-the-world.webp",
+      "bytes": 28630,
+      "sha256": "f97655c53eab7d22547f55b577c46edd3dca7b5cf5c84d65b352f7220a311665"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/originals/mystery-noir/1.1.0/poster.webp",
+      "bytes": 266940,
+      "sha256": "17ad7ebe291da3c3bbd422363264df529a24f0a068ae5e4ad9848e48d9c77e8a"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/time-travellers.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/time-travellers.webp",
+      "bytes": 29560,
+      "sha256": "8e4249181a7112cdf37ac7acd09d6dd2661e807c31a94bd6879c67b5ea421fae"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/family-mixup/poster-jewish-20261203.webp",
+      "bytes": 167122,
+      "sha256": "a7d71e8d52ef7d9095d4fbc59ab5df83c0fffdbe7a3a70b05bf072f33a53ffc2"
+    },
+    {
+      "mode": "after",
+      "url": "/tadazz-show/catalogue-previews/great-guessoff.webp",
+      "source": "dc29a71e75a403bcb99428e37c261ed77b3ad20c",
+      "sourcePath": "packages/web/public/tadazz-show/catalogue-previews/great-guessoff.webp",
+      "bytes": 56608,
+      "sha256": "cd9b648a6dad9d55b19b296e830f19c0e1e3d46f3017cb5c2960f4dcafdbfd76"
+    }
+  ],
+  "blockedRequests": [],
+  "screenshots": [
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/before-general-ipad-he-page.png",
+      "bytes": 847040,
+      "sha256": "bb669a30d43687b0898796e30f2ce6295fc6002f4396a966843fbea1484f356d"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-all-desktop-en-page.png",
+      "bytes": 1810275,
+      "sha256": "5bcb2bf265f650413d01a785532229b80383724db2f3bf3f8e10dba6b8b18bc9"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-desktop-en-page.png",
+      "bytes": 706100,
+      "sha256": "dc7c65640b37ed16d11471bc9a98a914d2947f0964fe174462fd5dfd14d09e38"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-ipad-he-page.png",
+      "bytes": 842306,
+      "sha256": "26a8d758ef09502b4ffcbdab2aabe461b4fc5f93ab8e861ccd0fee26994ba73f"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-phone-he-page.png",
+      "bytes": 587201,
+      "sha256": "e9b1d5336ffb961fb61d963065b8ca12067ac70a0418dcd62893522b519e7679"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-phone-he-royal-quiz.png",
+      "bytes": 141678,
+      "sha256": "0fd21c3cf09e9662d43eb8ef324b2f055d2c2ee6a6e2276b244b32ca87322046"
+    },
+    {
+      "file": "/mnt/development/projects/tadazz-design-home-recents-browser-a98c060f/pass-07/after-general-phone-he-mystery-noir.png",
+      "bytes": 134498,
+      "sha256": "e1c90820fc5b84239b1dad8e286be2c3e4cf15f7ceac8ed4a8153f30049db9df"
+    }
+  ],
+  "browser": {
+    "name": "chromium",
+    "version": "156.0.8078.4",
+    "executable": "/mnt/development/tooling/tadazz/ms-playwright/chromium-1248/chrome-linux64/chrome"
+  },
+  "checkoutHeadsAtCaptureEnd": {
+    "before": "a5ac0119a348c3391950fda355394d1aa4b21afe",
+    "after": "dc29a71e75a403bcb99428e37c261ed77b3ad20c"
+  },
+  "finishedAt": "2026-12-11T02:58:10.457Z",
+  "totalPngBytes": 5069098,
+  "status": "CAPTURE_WITH_FINDINGS"
+}
