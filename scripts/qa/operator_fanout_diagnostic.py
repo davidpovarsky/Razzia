@@ -1,4 +1,4 @@
-"""Diagnose the original 40/20 display fanout at a separately reviewed PID cap.
+"""Diagnose the original 40/20 display fanout on an explicit runner capacity profile.
 
 This is not an operator acceptance lane. The original CI controller, ledger,
 tests, resource caps and trusted status remain unchanged.
@@ -27,7 +27,12 @@ from operator_container_resources import ResourceSampler
 ROOT = Path(__file__).resolve().parents[2]
 TITLE = "concurrent package displays keep authoritative pause, results and reconnect"
 FILE = "package-runtime-load.spec.ts"
-PIDS_LIMIT = 768
+CAPACITY_PROFILE = "original-fanout-8g-1536"
+PIDS_LIMIT = 1536
+MEMORY_BYTES = 8 * 1024**3
+MIN_HOST_AVAILABLE_BYTES = 10 * 1024**3
+MIN_HOST_TOTAL_BYTES = 14 * 1024**3
+MIN_HOST_FREE_DISK_BYTES = 2 * 1024**3
 BROWSER_WAIT_SECONDS = 1200
 CONTROLLER_WALL_SECONDS = 1800
 WALL_KILL_GRACE_SECONDS = 20
@@ -42,7 +47,7 @@ def selected_lane():
     cases = [case for case in original["cases"]
              if case["file"] == FILE and case["title"] == TITLE]
     require(len(cases) == 1, "One unchanged original fanout case required")
-    return {**original, "name": "diagnostic-package-fanout-768",
+    return {**original, "name": "diagnostic-package-fanout-8g-1536",
             "cases": cases, "files": [FILE]}
 
 
@@ -95,15 +100,80 @@ def verify_boundary(observed, evidence, image_id):
     verify_container(observed, evidence)
     host = observed["HostConfig"]
     require(observed["Image"] == image_id, "Immutable candidate image required")
-    require(host["PidsLimit"] == PIDS_LIMIT and host["Memory"] == 4 * 1024**3 and
+    require(host["PidsLimit"] == PIDS_LIMIT and host["Memory"] == MEMORY_BYTES and
+            host["MemorySwap"] == MEMORY_BYTES and
             host["NanoCpus"] == 2_000_000_000 and host["ShmSize"] == 512 * 1024**2,
-            "Only the separately reviewed PID cap may differ")
+            "Exact diagnostic capacity profile with no container swap required")
     return {"network": host["NetworkMode"], "readonly": host["ReadonlyRootfs"],
             "user": observed["Config"]["User"], "pidsLimit": host["PidsLimit"],
-            "memoryBytes": host["Memory"], "nanoCpus": host["NanoCpus"],
+            "memoryBytes": host["Memory"], "memorySwapBytes": host["MemorySwap"],
+            "nanoCpus": host["NanoCpus"],
             "shmBytes": host["ShmSize"], "tmpfs": host["Tmpfs"],
             "ports": host.get("PortBindings"),
             "mountDestinations": [mount["Destination"] for mount in observed["Mounts"]]}
+
+
+def capacity_failures(observed):
+    checks = {
+        "hostMemoryTotal": observed["memoryTotalBytes"] >= MIN_HOST_TOTAL_BYTES,
+        "hostMemoryAvailable": observed["memoryAvailableBytes"] >= MIN_HOST_AVAILABLE_BYTES,
+        "fourUsableHostCpus": len(observed["cpuAffinity"]) >= 4,
+        "evidenceDiskHeadroom": observed["evidenceFreeDiskBytes"] >= MIN_HOST_FREE_DISK_BYTES,
+        "localLinuxDaemon": observed["daemon"]["osType"] == "linux",
+        "daemonMemoryTotal": observed["daemon"]["memoryTotalBytes"] >= MIN_HOST_TOTAL_BYTES,
+        "daemonCpus": observed["daemon"]["cpus"] >= 4,
+    }
+    return [name for name, passed in checks.items() if not passed]
+
+
+def admit_host_capacity(evidence, phase):
+    # This is an observed admission on the actual disposable VM, not a promise
+    # inferred from the runner label or GitHub's published nominal capacity.
+    daemon_endpoint = os.environ.get("DOCKER_HOST", "")
+    require(not daemon_endpoint or daemon_endpoint.startswith("unix://"),
+            "Capacity observations require a local Docker daemon")
+    context = json.loads(subprocess.check_output(
+        ["docker", "context", "inspect"], text=True, timeout=15))
+    require(len(context) == 1, "Exactly one active Docker context required")
+    context_endpoint = context[0]["Endpoints"]["docker"]["Host"]
+    require(context_endpoint.startswith("unix://"),
+            "Active Docker context must use a local Unix socket")
+    memory = {}
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        key, value = line.split(":", 1)
+        fields = value.split()
+        if fields and fields[0].isdigit() and fields[-1] == "kB":
+            memory[key] = int(fields[0]) * 1024
+    daemon_raw = json.loads(subprocess.check_output(
+        ["docker", "info", "--format", "{{json .}}"], text=True, timeout=15))
+    disk = os.statvfs(evidence)
+    observed = {
+        "at": utc(), "phase": phase, "capacityProfile": CAPACITY_PROFILE,
+        "daemonEndpoint": context_endpoint,
+        "memoryTotalBytes": memory["MemTotal"],
+        "memoryAvailableBytes": memory["MemAvailable"],
+        "hostSwapTotalBytes": memory.get("SwapTotal"),
+        "cpuAffinity": sorted(os.sched_getaffinity(0)),
+        "evidenceFreeDiskBytes": disk.f_bavail * disk.f_frsize,
+        "daemon": {
+            "osType": daemon_raw["OSType"],
+            "architecture": daemon_raw["Architecture"],
+            "memoryTotalBytes": daemon_raw["MemTotal"],
+            "cpus": daemon_raw["NCPU"],
+        },
+        "containerMemoryBytes": MEMORY_BYTES,
+        "containerSwapBytes": 0,
+        "containerPidLimit": PIDS_LIMIT,
+        "containerCpuQuota": 2,
+    }
+    observed["failedChecks"] = capacity_failures(observed)
+    observed["status"] = "PASS" if not observed["failedChecks"] else "BLOCKED_CAPACITY"
+    target = evidence / ("host-capacity-" + phase + ".json")
+    write_json(target, observed)
+    require(not observed["failedChecks"],
+            "Actual runner cannot admit this capacity profile: " +
+            ", ".join(observed["failedChecks"]))
+    return file_ref(target, evidence)
 
 
 def inspect(name):
@@ -119,6 +189,7 @@ def main():
     signal.signal(signal.SIGTERM, wall_deadline)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True)
+    parser.add_argument("--capacity-profile", required=True, choices=[CAPACITY_PROFILE])
     args = parser.parse_args()
     require(os.environ.get("GITHUB_ACTIONS") == "true" and
             os.environ.get("TQL_PACKAGE_CI_ISOLATED") == "1" and
@@ -155,10 +226,18 @@ def main():
         "operatorStatusAccepted": False, "stagedTzilaExecuted": False,
         "status": "DIAGNOSTIC_FAIL", "sourceArtifacts": before,
         "originalPidCap": 512, "diagnosticPidCap": PIDS_LIMIT,
+        "originalMemoryBytes": 4 * 1024**3,
+        "diagnosticMemoryBytes": MEMORY_BYTES,
+        "diagnosticCapacityProfile": args.capacity_profile,
+        "diagnosticSwapBytes": 0,
+        "predecessorDiagnostic": {
+            "run": 48732610390, "status": "DIAGNOSTIC_FAIL",
+            "pids": 768, "memoryBytes": 4 * 1024**3,
+        },
         "unchangedContract": {
             "chromiumDisplays": 40, "webkitDisplays": 20, "pageBatch": 4,
             "testTimeoutMs": 420_000, "expectTimeoutMs": 20_000,
-            "workers": 1, "retries": 0, "memoryBytes": 4 * 1024**3, "cpus": 2,
+            "workers": 1, "retries": 0, "cpus": 2,
         },
         "browserWaitTimeoutSeconds": BROWSER_WAIT_SECONDS,
         "externalControllerWallTimeoutSeconds": CONTROLLER_WALL_SECONDS,
@@ -175,7 +254,8 @@ def main():
         "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
         "--security-opt", "no-new-privileges", "--pids-limit", str(PIDS_LIMIT),
-        "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
+        "--memory", str(MEMORY_BYTES), "--memory-swap", str(MEMORY_BYTES),
+        "--cpus", "2", "--shm-size", "512m",
         "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--mount", f"type=bind,src={evidence},dst=/evidence",
         "--env", "TADAZZ_REMOTE_QA=1",
@@ -213,6 +293,7 @@ def main():
     sampler = None
     container_id = None
     try:
+        receipt["hostAdmission"] = admit_host_capacity(evidence, "before-discovery")
         listing = subprocess.run(
             [*base, "--rm", args.image, *test, "--list"],
             cwd=ROOT, capture_output=True, text=True, timeout=60)
@@ -221,6 +302,7 @@ def main():
         require(listing.returncode == 0, "Original fanout discovery failed")
         write_json(evidence / "discovery-verification.json",
                    routing.verify_list(lane, listing.stdout))
+        receipt["runtimeHostAdmission"] = admit_host_capacity(evidence, "before-runtime")
         launched = subprocess.run(
             [*base, "--detach", args.image, *test, "--output=/evidence/artifacts",
              "--trace=on", "--reporter=list,json"],
