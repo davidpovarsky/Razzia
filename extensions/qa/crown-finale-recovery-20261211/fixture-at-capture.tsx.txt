@@ -1,0 +1,64 @@
+import "@fontsource-variable/rubik/wght.css"
+import "@qa/source/packages/web/src/index.css"
+import { createRoot } from "react-dom/client"
+import { flushSync } from "react-dom"
+import { ApplicationPreviewStage } from "@qa/source/extensions/src/presentation/show-library-preview/application-preview-stage"
+import { getPublicDemo } from "@qa/source/extensions/src/core/show-library/public-demo-catalogue"
+import { compileFullShowPreviewTimeline } from "@qa/source/extensions/src/core/show-library/full-show-preview-timeline"
+import { applicationPreviewFrameSchema } from "@qa/source/extensions/src/core/show-library/application-preview-schema"
+import "@qa/source/extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css"
+
+const element = document.getElementById("root")!
+const root = createRoot(element)
+let serial = 0
+let current: any = {}
+let route: any = {}
+let errors: string[] = []
+let committed = 0
+const frames = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+Object.assign(window, { recoveryQA: {
+  async load(config: any) {
+    flushSync(() => root.render(null))
+    current = config
+    errors = []
+    committed = 0
+    serial++
+    document.documentElement.lang = config.locale
+    document.documentElement.dir = config.locale === "he" ? "rtl" : "ltr"
+    element.style.position = "relative"
+    element.style.width = "100vw"
+    element.style.height = "100vh"
+    const demo = getPublicDemo(config.family ?? "royal-quiz")
+    if (!demo) throw new Error("Public native show is not admitted")
+    const show = demo.show
+    const chapters = compileFullShowPreviewTimeline(show)
+    const index = chapters.length - 1
+    const chapter = chapters[index]
+    const card = show.cards[chapter.cardIndex]
+    if (card.kind !== "closing") throw new Error("Expected actual final closing chapter")
+    const frame = applicationPreviewFrameSchema.parse({
+      show, chapterIndex: index,
+      clock: {epoch:serial,sequence:1,elapsedMs:5000,deadlineMs:null,paused:true},
+      role:"spectator",locale:config.locale,reducedMotion:true,soundEnabled:false,
+      appearanceRevision:0
+    })
+    const activeSceneData = config.longName ? { leaderboard: {
+      isFinal:true,entries:[{rank:1,displayName:config.locale === "he"
+        ? "משפחת ישראלי והחברים הטובים של כל המשפחה"
+        : "Alexandra and the extraordinary neighbourhood champions",
+        points:123456789}]
+    }} : config.empty ? {leaderboard:{isFinal:true,entries:[]}} : undefined
+    route = {kind:"actual-ApplicationPreviewStage",family:config.family ?? "royal-quiz",
+      chapter:index+1,chapters:chapters.length,cardKey:card.key,cardKind:card.kind,
+      authoredTitle:card.title,locale:config.locale,syntheticLongWinner:Boolean(config.longName),
+      sourceFactory:"getPublicDemo",publicDigestLoader:false,publicModal:false}
+    flushSync(() => root.render(<ApplicationPreviewStage key={serial} frame={frame}
+      activeSceneData={activeSceneData as any}
+      onCommitted={() => committed++} onUnavailable={() => errors.push("Native preview unavailable")} />))
+    await frames()
+    return route
+  },
+  finish() {},
+  sample(){return {route,current,errors,committed}},
+  async unmount(){flushSync(() => root.render(null));await frames()}
+}})
