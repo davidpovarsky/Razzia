@@ -1,0 +1,46 @@
+{
+  "source": "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+  "probes": [
+    {
+      "atUtc": "2026-12-11T07:58:29.842167+00:00",
+      "remainingOwned": [],
+      "ports": [
+        {
+          "port": 45430,
+          "closed": true
+        },
+        {
+          "port": 45431,
+          "closed": true
+        }
+      ],
+      "globalBrowsers": []
+    },
+    {
+      "atUtc": "2026-12-11T07:58:30.103742+00:00",
+      "remainingOwned": [],
+      "ports": [
+        {
+          "port": 45430,
+          "closed": true
+        },
+        {
+          "port": 45431,
+          "closed": true
+        }
+      ],
+      "globalBrowsers": []
+    }
+  ],
+  "all20IdentitiesChecked": 20,
+  "physicalClosurePassed": true,
+  "forcedCleanup": false,
+  "resourceReturnCode": 0,
+  "cases": 8,
+  "images": 11,
+  "findings": 0,
+  "errors": 0,
+  "blocked": 0,
+  "seconds": 31.042,
+  "peakOwnedRssBytes": 942125056
+}

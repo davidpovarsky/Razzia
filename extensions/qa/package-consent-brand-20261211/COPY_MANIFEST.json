@@ -1,0 +1,380 @@
+{
+  "atUtc": "2026-12-11T08:12:10.376942+00:00",
+  "sourceProductHead": "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+  "qaOnly": true,
+  "ordinaryIndependentCopies": true,
+  "files": [
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-chromium-en-1365-ready.png",
+      "path": "images/before-chromium-en-1365-ready.png",
+      "bytes": 43877,
+      "sha256": "a7b7d58daac11f57f224c57dfed3c1d103615c6fcf0d1da61a3bed83274ea847"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-en-1365-ready.png",
+      "path": "images/after-chromium-en-1365-ready.png",
+      "bytes": 59959,
+      "sha256": "3e78170c3a6945b7e00c729567d988db4976768b8b65ef32ecb699ff11fda7ff"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-en-1365-ready-scrolled.png",
+      "path": "images/after-chromium-en-1365-ready-scrolled.png",
+      "bytes": 51668,
+      "sha256": "ed4896f709575b995758d58a63d611f4d4817ce59be9637fed9536a95ada2873"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-en-1365-ready-keyboard-focus.png",
+      "path": "images/after-chromium-en-1365-ready-keyboard-focus.png",
+      "bytes": 60057,
+      "sha256": "7b093af5422d8248990084e6b61771434ac276a162ed7fde505e6a01f1dded20"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-chromium-he-390-ready.png",
+      "path": "images/before-chromium-he-390-ready.png",
+      "bytes": 34073,
+      "sha256": "cb1e4e36500daf8ffac5c1e8255b63dfa9426f40ae8ed1907cecd580895be5b5"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-he-390-ready.png",
+      "path": "images/after-chromium-he-390-ready.png",
+      "bytes": 46865,
+      "sha256": "77f71e70394d4f42d78a879ad3a2a096a95b532a5db7659e4abfecd03bd0f228"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-he-390-ready-scrolled.png",
+      "path": "images/after-chromium-he-390-ready-scrolled.png",
+      "bytes": 36596,
+      "sha256": "8fefc8dccc8698e5871af884dfc003345479393924d00e081a8636ce8286ed50"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-chromium-he-390-expired.png",
+      "path": "images/before-chromium-he-390-expired.png",
+      "bytes": 18704,
+      "sha256": "4643bf76edab9b98e45db9eef9fdeffe6e43ad4110dc65ea89c0e1e1585d778f"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-he-390-expired.png",
+      "path": "images/after-chromium-he-390-expired.png",
+      "bytes": 31995,
+      "sha256": "e1123098cb46f0416cfdcc26fcc902b76d00dbbe9436ca378dea63a53084013a"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-webkit-he-820-ready.png",
+      "path": "images/before-webkit-he-820-ready.png",
+      "bytes": 51161,
+      "sha256": "46ccf77a4d07c53b8457712d9d13398decc60a815fee540e3ca806c8a1671f73"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-webkit-he-820-ready.png",
+      "path": "images/after-webkit-he-820-ready.png",
+      "bytes": 67511,
+      "sha256": "5ef626ce9ec755da2619e9c84ff1ccfa9a15d2b42fda6ec71e81fe51a1d5b84f"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/native-check.mjs",
+      "path": "harness/native-check.mjs",
+      "bytes": 21845,
+      "sha256": "d592533462b5584c9a1c5dc542aef5dc6543b8d09b461733dc2968258b7cc201"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/run-bounded.py",
+      "path": "harness/run-bounded.py",
+      "bytes": 4900,
+      "sha256": "1a06da9abd27ad01b5fbf6f54369b488922260ce834251cdb87fad4c85e5d906"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/fixture.tsx",
+      "path": "harness/fixture.tsx",
+      "bytes": 1417,
+      "sha256": "8c9cffe2946d18475c5b8f851bd1c769b90a9caedaf056b92253e25b944ef1b4"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/context.tsx",
+      "path": "harness/context.tsx",
+      "bytes": 937,
+      "sha256": "27bf42d78742db4bfa37bfeccdb4bcdb5ec1245a504fe7587f27ff6a3e9a191c"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-icons.svg",
+      "path": "sealed-site-assets-4eb7/marketing-icons.svg",
+      "bytes": 3571,
+      "sha256": "bca131a95be247ba5789580406e85bc70ee8859e2268fd0d48052083a14d9b9a"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/favicon-z-64-20261110.png",
+      "path": "sealed-site-assets-4eb7/favicon-z-64-20261110.png",
+      "bytes": 6331,
+      "sha256": "368e3b274765d2fdd564065f38d3c2c137964d01cc062569827ebc112657ccf8"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-worlds.webp",
+      "path": "sealed-site-assets-4eb7/marketing-worlds.webp",
+      "bytes": 56520,
+      "sha256": "cff8fe590f8a60c5aac67c859784101879215be7ba77b8d75c3b5d121cb573af"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-blue.webp",
+      "path": "sealed-site-assets-4eb7/studio-blue.webp",
+      "bytes": 53972,
+      "sha256": "d3b8626a274c9f00cc12524e85e17eaea8fa7f7aeaa48248510f267e6ce56322"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-questions.webp",
+      "path": "sealed-site-assets-4eb7/studio-questions.webp",
+      "bytes": 79910,
+      "sha256": "c0661f2e193d37758a315973990c5205c480fdd56b4c64eec4724cad6a867574"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-stage.webp",
+      "path": "sealed-site-assets-4eb7/studio-stage.webp",
+      "bytes": 242306,
+      "sha256": "cc754716cb22677b88e80bf7535e62647096d71275f2c95ec15fd15725fe8116"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-snack-hunter.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-snack-hunter.webp",
+      "bytes": 37924,
+      "sha256": "8a84622c45c2c925b01b601af5e47434c7a5c01100d782e3e9d8e7040333ab68"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-strawberry.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-strawberry.webp",
+      "bytes": 49502,
+      "sha256": "e116de706f74cc29b42ec0c08ddc9634f083171306f539f41faafa515e378b6f"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-questions.webp",
+      "path": "sealed-site-assets-4eb7/marketing-questions.webp",
+      "bytes": 79910,
+      "sha256": "c0661f2e193d37758a315973990c5205c480fdd56b4c64eec4724cad6a867574"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-cherry.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-cherry.webp",
+      "bytes": 32168,
+      "sha256": "fe6f1e7256b5de2af83a0a808a8ba7ef6432cbb1357c2b1e8b28f99b9b1925a0"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-logo.webp",
+      "path": "sealed-site-assets-4eb7/studio-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-raspberry.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-raspberry.webp",
+      "bytes": 51472,
+      "sha256": "c94526300de9f959c608ddb400da04346b7918c2b3ac8d2971971ac5ae64236d"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-zb.webp",
+      "path": "sealed-site-assets-4eb7/marketing-zb.webp",
+      "bytes": 53972,
+      "sha256": "d3b8626a274c9f00cc12524e85e17eaea8fa7f7aeaa48248510f267e6ce56322"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio.css",
+      "path": "sealed-site-assets-4eb7/studio.css",
+      "bytes": 1927702,
+      "sha256": "119e2a3edc6050f778e7db424bb9242bb3e0815f2535f0d3e42c01c32b7acea4"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-exclaim.webp",
+      "path": "sealed-site-assets-4eb7/marketing-exclaim.webp",
+      "bytes": 19460,
+      "sha256": "090b7d7ac46428834537a19286167631b600ea72914b05c4fac7416ee59b6df1"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-worlds.webp",
+      "path": "sealed-site-assets-4eb7/studio-worlds.webp",
+      "bytes": 56520,
+      "sha256": "cff8fe590f8a60c5aac67c859784101879215be7ba77b8d75c3b5d121cb573af"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-stage.webp",
+      "path": "sealed-site-assets-4eb7/marketing-stage.webp",
+      "bytes": 242306,
+      "sha256": "cc754716cb22677b88e80bf7535e62647096d71275f2c95ec15fd15725fe8116"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-icons.svg",
+      "path": "sealed-site-assets-4eb7/studio-icons.svg",
+      "bytes": 3352,
+      "sha256": "f51ebefd4edfc2cd3cf4854b6257e76d9b4ece1ff4a9b75f56c555a51d9e807e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-rays.webp",
+      "path": "sealed-site-assets-4eb7/marketing-rays.webp",
+      "bytes": 35080,
+      "sha256": "d1dbd3dbf6f9219a04fb5d162056e204d68e6c023ffffa1d898b41a87b10d3d4"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-logo.webp",
+      "path": "sealed-site-assets-4eb7/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/studio-lime.webp",
+      "path": "sealed-site-assets-4eb7/studio-lime.webp",
+      "bytes": 48894,
+      "sha256": "e478114cbfec416ca2135e8ab683461484da382e46be1334bcbe8cb4f3264271"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing-zl.webp",
+      "path": "sealed-site-assets-4eb7/marketing-zl.webp",
+      "bytes": 48894,
+      "sha256": "e478114cbfec416ca2135e8ab683461484da382e46be1334bcbe8cb4f3264271"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-organiser.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-organiser.webp",
+      "bytes": 32036,
+      "sha256": "3f6ed8780300337ad3ff2016da46f7c1e6a2f71c16d0578d8f17774e17db9252"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-banana.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-banana.webp",
+      "bytes": 12420,
+      "sha256": "4604c875bc307e336e9ce18a301253e3a1b7c75b19c0133d77a6e1ac614ab4bb"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/marketing.css",
+      "path": "sealed-site-assets-4eb7/marketing.css",
+      "bytes": 72036,
+      "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-entertainer.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-entertainer.webp",
+      "bytes": 32970,
+      "sha256": "93d977d292e42d8296f142697fd259c088abd34c040468e9c5be291d72b0ec2b"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/great-guessoff-photographer.webp",
+      "path": "sealed-site-assets-4eb7/great-guessoff-photographer.webp",
+      "bytes": 29198,
+      "sha256": "929e5dbced727bda7a6a468ee5a44b1d7589626490221b8fda521883758ef111"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/REPORT.json",
+      "path": "proof/REPORT.json",
+      "bytes": 112687,
+      "sha256": "0da5cee3dac30b9d7dc17b48ff5a6cb79d2f8201ff78c93c87cce4b3c5dc53a6"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/EXTERNAL_CLOSURE.json",
+      "path": "proof/EXTERNAL_CLOSURE.json",
+      "bytes": 900,
+      "sha256": "ca4afe377deed3943ec455b0b920236a48e42433137ba3e5a2e5310a7da6657e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/POSTRUN_VERIFICATION.json",
+      "path": "proof/POSTRUN_VERIFICATION.json",
+      "bytes": 47407,
+      "sha256": "ba6effcf720ceafade15b60fb86458c50434b10330f865143154397042b57e5e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-BUILD_INPUTS.json",
+      "path": "proof/before-BUILD_INPUTS.json",
+      "bytes": 2817053,
+      "sha256": "b562848420d89b3b33d4f1c1936d728f6d16e733944c2d87db101185ef4bbb0d"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-BUILD_INPUTS.json",
+      "path": "proof/after-BUILD_INPUTS.json",
+      "bytes": 2817054,
+      "sha256": "a23c2293ffe6e5ce9f9f4acd739f9582585ad03efedc72c82682b8fca66c6733"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-BUILD_METAFILE.json",
+      "path": "proof/before-BUILD_METAFILE.json",
+      "bytes": 4099322,
+      "sha256": "f1f54aa1ba486e21179103ed7d6794bb86e53fe89c163f162220278958494e8e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-BUILD_METAFILE.json",
+      "path": "proof/after-BUILD_METAFILE.json",
+      "bytes": 4099956,
+      "sha256": "9bbd59ceba315f7eab1b3340b2aa09b5cc986c63edf32ff355804ff543b3d937"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-METADATA_ERRORS.json",
+      "path": "proof/before-METADATA_ERRORS.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-METADATA_ERRORS.json",
+      "path": "proof/after-METADATA_ERRORS.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/TAILWIND_INPUTS.json",
+      "path": "proof/TAILWIND_INPUTS.json",
+      "bytes": 5358,
+      "sha256": "972f53f62305fb8758e65acbccec02df18d8729321f6b11822caf44f0da84995"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/EAGER_GLOB_INPUTS.json",
+      "path": "proof/EAGER_GLOB_INPUTS.json",
+      "bytes": 11207,
+      "sha256": "90100dc009dcb6a2716f7879cdd53fc33e94026d93e3ff0c6a5b277ef3951864"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-product-source.tsx",
+      "path": "proof/before-product-source.tsx",
+      "bytes": 4071,
+      "sha256": "76b62225ecf7e7f008527aa20cb6eac9ef45df48d169ade4d43c7ce19059ec7c"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-product-source.tsx",
+      "path": "proof/after-product-source.tsx",
+      "bytes": 4776,
+      "sha256": "fddd2c824c35c6e44c0228e30b8c9d329fdae20835957f5efda0a853e5eaeb4f"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/RUNTIME_ENDPOINTS.json",
+      "path": "proof/RUNTIME_ENDPOINTS.json",
+      "bytes": 78,
+      "sha256": "7f962857342fba63daa0ee715ead0b913678a25561dfba2b4d43c61db2372eb5"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872-RESOURCE_REPORT.json",
+      "path": "proof/pass-01-independent-872-RESOURCE_REPORT.json",
+      "bytes": 2532,
+      "sha256": "c4c0689982e057f0333e04a2c8d86fcd5eaa9e154d9476fb5be625203d9d7429"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/CONSENT_LAUNCH_01.json",
+      "path": "proof/CONSENT_LAUNCH_01.json",
+      "bytes": 1365,
+      "sha256": "debb4be524dbde42a8adfad7cd77bc4f732b627ed70ad8128714eaad8da76390"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/ASSET_COPY_PROOF_4EB7.json",
+      "path": "proof/ASSET_COPY_PROOF_4EB7.json",
+      "bytes": 48844,
+      "sha256": "1817235d24c7678a5acbcb8f92eb35ff28001c9b1737a13ce05416c4c86bfa63"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/INDEPENDENT_SOURCE_4EB7.json",
+      "path": "proof/INDEPENDENT_SOURCE_4EB7.json",
+      "bytes": 692994,
+      "sha256": "8d32c1abfdc1bcd537ef9781c74a7f6272a2447bc17e3d77585240cfbea3eaa4"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/CONSENT_EXECUTION_PREPARATION_V4.json",
+      "path": "proof/CONSENT_EXECUTION_PREPARATION_V4.json",
+      "bytes": 1921,
+      "sha256": "7e406a3db3bcf50600f08e6c0fb6bdc2f5b15367fc92950d80346594c1a4a31d"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v3-to-v4-assets-only.diff",
+      "path": "proof/harness-v3-to-v4-assets-only.diff",
+      "bytes": 1041,
+      "sha256": "2fd41b9842cb89c8df233e4e38ffd0054a7875c7e2a93a2ec5ab035c74ddf22d"
+    }
+  ]
+}

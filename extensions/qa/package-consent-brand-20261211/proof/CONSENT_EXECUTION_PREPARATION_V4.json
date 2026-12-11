@@ -1,0 +1,42 @@
+{
+  "atUtc": "2026-12-11T07:55:17.063323+00:00",
+  "status": "PREPARED_NOT_RUN",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/run-bounded.py",
+    "capture",
+    "/mnt/development/projects/tadazz-design-consent-source-4eb7-a98c060f",
+    "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/native-check.mjs"
+  ],
+  "controllerSha256": "1a06da9abd27ad01b5fbf6f54369b488922260ce834251cdb87fad4c85e5d906",
+  "driverSha256": "d592533462b5584c9a1c5dc542aef5dc6543b8d09b461733dc2968258b7cc201",
+  "sourceProof": {
+    "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/INDEPENDENT_SOURCE_4EB7.json",
+    "sha256": "8d32c1abfdc1bcd537ef9781c74a7f6272a2447bc17e3d77585240cfbea3eaa4"
+  },
+  "assetProof": {
+    "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/ASSET_COPY_PROOF_4EB7.json",
+    "sha256": "1817235d24c7678a5acbcb8f92eb35ff28001c9b1737a13ce05416c4c86bfa63"
+  },
+  "exactCases": 8,
+  "limitsUnchanged": {
+    "ownedRssBytes": 1073741824,
+    "secondsBeforeCleanup": 150,
+    "minimumAvailableBytes": 3221225472,
+    "outputBytes": 83886080
+  },
+  "prelaunch": [
+    "Explicit Goldy percentage physical handback and Engineering serial return",
+    "Fresh source/artifact hashes and nlink1 checks",
+    "Fresh global browser scan, RAM/disk,45430/45431 port probes"
+  ],
+  "postrun": [
+    "All input/output hashes and artifact-link audit",
+    "Actual screenshots personally opened",
+    "Two external PID-start and port probes",
+    "Return lane directly to root for QA15e/16b/17b; do not start School/Noir/Family"
+  ],
+  "runtimeExecuted": false
+}

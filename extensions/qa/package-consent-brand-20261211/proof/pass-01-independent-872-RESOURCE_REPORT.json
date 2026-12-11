@@ -1,0 +1,132 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/native-check.mjs",
+    "capture",
+    "/mnt/development/projects/tadazz-design-consent-source-4eb7-a98c060f",
+    "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872"
+  ],
+  "initialAvailableBytes": 6772637696,
+  "initialFreeDiskBytes": 2350235648,
+  "finalFreeDiskBytes": 2320113664,
+  "elapsedSeconds": 31.042,
+  "peakOwnedRssBytes": 942125056,
+  "budgetStop": null,
+  "returncode": 0,
+  "ownedPidStartIdentities": [
+    {
+      "pid": 1070221,
+      "start": 91532204
+    },
+    {
+      "pid": 1070265,
+      "start": 91532467
+    },
+    {
+      "pid": 1070294,
+      "start": 91533207
+    },
+    {
+      "pid": 1070296,
+      "start": 91533248
+    },
+    {
+      "pid": 1070297,
+      "start": 91533249
+    },
+    {
+      "pid": 1070314,
+      "start": 91533273
+    },
+    {
+      "pid": 1070316,
+      "start": 91533276
+    },
+    {
+      "pid": 1070346,
+      "start": 91533293
+    },
+    {
+      "pid": 1070365,
+      "start": 91533499
+    },
+    {
+      "pid": 1070378,
+      "start": 91533680
+    },
+    {
+      "pid": 1070393,
+      "start": 91533819
+    },
+    {
+      "pid": 1070408,
+      "start": 91533986
+    },
+    {
+      "pid": 1070422,
+      "start": 91534122
+    },
+    {
+      "pid": 1070438,
+      "start": 91534275
+    },
+    {
+      "pid": 1070444,
+      "start": 91534278
+    },
+    {
+      "pid": 1070455,
+      "start": 91534344
+    },
+    {
+      "pid": 1070458,
+      "start": 91534350
+    },
+    {
+      "pid": 1070510,
+      "start": 91534716
+    },
+    {
+      "pid": 1070512,
+      "start": 91534717
+    }
+  ],
+  "remainingOwnedPids": [],
+  "cleanupSignals": [],
+  "initialPorts": [
+    {
+      "port": 45430,
+      "closed": true
+    },
+    {
+      "port": 45431,
+      "closed": true
+    }
+  ],
+  "closurePortProbes": [
+    [
+      {
+        "port": 45430,
+        "closed": true
+      },
+      {
+        "port": 45431,
+        "closed": true
+      }
+    ],
+    [
+      {
+        "port": 45430,
+        "closed": true
+      },
+      {
+        "port": 45431,
+        "closed": true
+      }
+    ]
+  ],
+  "normalClosure": true,
+  "log": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872.log",
+  "output": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872"
+}

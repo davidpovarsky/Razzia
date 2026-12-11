@@ -1,0 +1,1008 @@
+{
+  "atUtc": "2026-12-11T07:59:35.615636+00:00",
+  "sourceHead": "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+  "before": "872f97669a15c5b53248226137b67bca46412812",
+  "sourceInputsRehashed": 3337,
+  "allBuildInputBytesUnchanged": true,
+  "materializedSourceRehashed": 2142,
+  "sealedAssetsRehashed": 69,
+  "outputFiles": [
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/EAGER_GLOB_INPUTS.json",
+      "sha256": "90100dc009dcb6a2716f7879cdd53fc33e94026d93e3ff0c6a5b277ef3951864",
+      "bytes": 11207,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/EXTERNAL_CLOSURE.json",
+      "sha256": "ca4afe377deed3943ec455b0b920236a48e42433137ba3e5a2e5310a7da6657e",
+      "bytes": 900,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/REPORT.json",
+      "sha256": "0da5cee3dac30b9d7dc17b48ff5a6cb79d2f8201ff78c93c87cce4b3c5dc53a6",
+      "bytes": 112687,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/RUNTIME_ENDPOINTS.json",
+      "sha256": "7f962857342fba63daa0ee715ead0b913678a25561dfba2b4d43c61db2372eb5",
+      "bytes": 78,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/TAILWIND_INPUTS.json",
+      "sha256": "972f53f62305fb8758e65acbccec02df18d8729321f6b11822caf44f0da84995",
+      "bytes": 5358,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-BUILD_INPUTS.json",
+      "sha256": "a23c2293ffe6e5ce9f9f4acd739f9582585ad03efedc72c82682b8fca66c6733",
+      "bytes": 2817054,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-BUILD_METAFILE.json",
+      "sha256": "9bbd59ceba315f7eab1b3340b2aa09b5cc986c63edf32ff355804ff543b3d937",
+      "bytes": 4099956,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-METADATA_ERRORS.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-en-1365-ready-keyboard-focus.png",
+      "sha256": "7b093af5422d8248990084e6b61771434ac276a162ed7fde505e6a01f1dded20",
+      "bytes": 60057,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-en-1365-ready-scrolled.png",
+      "sha256": "ed4896f709575b995758d58a63d611f4d4817ce59be9637fed9536a95ada2873",
+      "bytes": 51668,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-en-1365-ready.png",
+      "sha256": "3e78170c3a6945b7e00c729567d988db4976768b8b65ef32ecb699ff11fda7ff",
+      "bytes": 59959,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-he-390-expired.png",
+      "sha256": "e1123098cb46f0416cfdcc26fcc902b76d00dbbe9436ca378dea63a53084013a",
+      "bytes": 31995,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-he-390-ready-scrolled.png",
+      "sha256": "8fefc8dccc8698e5871af884dfc003345479393924d00e081a8636ce8286ed50",
+      "bytes": 36596,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-chromium-he-390-ready.png",
+      "sha256": "77f71e70394d4f42d78a879ad3a2a096a95b532a5db7659e4abfecd03bd0f228",
+      "bytes": 46865,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-product-source.tsx",
+      "sha256": "fddd2c824c35c6e44c0228e30b8c9d329fdae20835957f5efda0a853e5eaeb4f",
+      "bytes": 4776,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after-webkit-he-820-ready.png",
+      "sha256": "5ef626ce9ec755da2619e9c84ff1ccfa9a15d2b42fda6ec71e81fe51a1d5b84f",
+      "bytes": 67511,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after.css",
+      "sha256": "4eec95134f04409c82ac755f4324b721f8382939d1b3c799cd146dbf55b1676a",
+      "bytes": 534506,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/after.mjs",
+      "sha256": "934b904b1482da362dc6da586a5b091e00ed992aefe25d107d0f247fdbc5d89c",
+      "bytes": 7770540,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-BUILD_INPUTS.json",
+      "sha256": "b562848420d89b3b33d4f1c1936d728f6d16e733944c2d87db101185ef4bbb0d",
+      "bytes": 2817053,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-BUILD_METAFILE.json",
+      "sha256": "f1f54aa1ba486e21179103ed7d6794bb86e53fe89c163f162220278958494e8e",
+      "bytes": 4099322,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-METADATA_ERRORS.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-chromium-en-1365-ready.png",
+      "sha256": "a7b7d58daac11f57f224c57dfed3c1d103615c6fcf0d1da61a3bed83274ea847",
+      "bytes": 43877,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-chromium-he-390-expired.png",
+      "sha256": "4643bf76edab9b98e45db9eef9fdeffe6e43ad4110dc65ea89c0e1e1585d778f",
+      "bytes": 18704,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-chromium-he-390-ready.png",
+      "sha256": "cb1e4e36500daf8ffac5c1e8255b63dfa9426f40ae8ed1907cecd580895be5b5",
+      "bytes": 34073,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-product-source.tsx",
+      "sha256": "76b62225ecf7e7f008527aa20cb6eac9ef45df48d169ade4d43c7ce19059ec7c",
+      "bytes": 4071,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before-webkit-he-820-ready.png",
+      "sha256": "46ccf77a4d07c53b8457712d9d13398decc60a815fee540e3ca806c8a1671f73",
+      "bytes": 51161,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before.css",
+      "sha256": "4eec95134f04409c82ac755f4324b721f8382939d1b3c799cd146dbf55b1676a",
+      "bytes": 534506,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872/before.mjs",
+      "sha256": "605252a118b28cc33a53f30d816ed7ab8b0e206508b90d8e95bb21c2ab7fa81a",
+      "bytes": 5691490,
+      "nlink": 1
+    }
+  ],
+  "allOutputsOrdinaryIndependent": true,
+  "nonIndependentInputCount": 103,
+  "nonIndependentInputDetails": [
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.production.js",
+      "sha256": "8a8147c1cebdb19d82fd11bdb76391be9b20d00edf67cc8e8b30f44e850ce693",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 625168
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+router-core@1.171.35/node_modules/@tanstack/router-core/dist/esm/router.js",
+      "sha256": "1db8dc7d231c2abdd6b5298712241e4b2a0f2fcff800563b30e7b6fa3d68284d",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 40430
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+router-core@1.171.35/node_modules/@tanstack/router-core/dist/esm/load-client.js",
+      "sha256": "f15ebfbff8c9507ba16e26e82cbac940a9899e02d9e22ad469b147481bf11390",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 48423
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/seroval@1.6.8/node_modules/seroval/dist/index.js",
+      "sha256": "569cc604e217e4ab8e84ac060b97124442198c5d1bd315d363baeaa562dd644b",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 108273
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.3.0_react@19.3.0/node_modules/use-callback-ref/dist/es2015/assignRef.js",
+      "sha256": "ac1344fd33c84d6761c8b3c51f67987ae272444bcdf7a3e885ffb7a0171f62f2",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 556
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.3.0_react@19.3.0/node_modules/use-callback-ref/dist/es2015/index.js",
+      "sha256": "d0bf1f52aedf7fa9946888aaace6e2f3cc1c1033c06fa2775e8319af5b074007",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 449
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/use-sidecar@1.1.3_@types+react@19.3.0_react@19.3.0/node_modules/use-sidecar/dist/es2015/index.js",
+      "sha256": "5cb16ca170fceea40286cf5866d6dc0615cf6f1a59f4c82aace0fce0898a18ad",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 255
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.3.0_react@19.3.0/node_modules/react-style-singleton/dist/es2015/index.js",
+      "sha256": "cc1621e89304e85e973822c66dd2a081ecf545cfcbc01ea276f796e29b4478b9",
+      "role": "dependency",
+      "nlink": 5,
+      "symlink": false,
+      "bytes": 142
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.3.0_react@19.3.0/node_modules/react-remove-scroll-bar/dist/es2015/index.js",
+      "sha256": "130bc4c810a84aeae180ba8fe1e7fd96f706d5d3a0cf6728419ff2c74708185f",
+      "role": "dependency",
+      "nlink": 5,
+      "symlink": false,
+      "bytes": 332
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.3.0_react@19.3.0/node_modules/react-remove-scroll/dist/es2015/sidecar.js",
+      "sha256": "88f0930aaced0dfc35ac1aa6d3b29eca5f80f4344c27df7d244d0e645b26e8f0",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 197
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.3.0_react@19.3.0/node_modules/react-remove-scroll/dist/es2015/index.js",
+      "sha256": "a53ba117a718d7db256e67b4d89987b060e7b6e8e883d91869a227acb8fc8fb9",
+      "role": "dependency",
+      "nlink": 5,
+      "symlink": false,
+      "bytes": 67
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@floating-ui+utils@0.2.12/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs",
+      "sha256": "f53b3ea1eec15af77ca9def295b8f40f6d65706acfc5aaac4801ca3ca21ef7bd",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 4435
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@floating-ui+core@1.8.0/node_modules/@floating-ui/core/dist/floating-ui.core.mjs",
+      "sha256": "c6c359d91fbc6636f6143aae9ff47105eeacea869b14afe7d54e120444ab8f37",
+      "role": "dependency",
+      "nlink": 12,
+      "symlink": false,
+      "bytes": 36290
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@floating-ui+utils@0.2.12/node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs",
+      "sha256": "b6658b1eac47e2917e6d10ebbeefb9c4ac9a166f0052bed6e08c871ed848b680",
+      "role": "dependency",
+      "nlink": 3,
+      "symlink": false,
+      "bytes": 5818
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@floating-ui+dom@1.8.0/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs",
+      "sha256": "a1c916ed18ed8bb2c586079f7946d35797b45bc79eafae1d99ec6f812672ef54",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 27950
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@floating-ui+react-dom@2.1.9_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs",
+      "sha256": "2f39fd6f12c3989fa13d9ac5104e7739e5f15cc8dee01d63fc06e0f44bba8771",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 11185
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@radix-ui+react-menu@2.1.25_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@1_3ae13a8b8abaffcff00d77dee41e2df0/node_modules/@radix-ui/react-menu/dist/index.mjs",
+      "sha256": "d51a318335d45f06771cf48e8501a5f1fc8ebe6b0dae8264184e5bc7a4db8d56",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 37457
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@radix-ui+react-navigation-menu@1.3.0_@types+react-dom@19.3.0_@types+react@19.3.0__@typ_e934f81cf01863b4206c1ceecb6f8e0b/node_modules/@radix-ui/react-navigation-menu/dist/index.mjs",
+      "sha256": "dc1de0d819c043087a04855b59592aaa02a69a21c2cdb144105b04962acc247b",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 36307
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@radix-ui+react-scroll-area@1.3.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+r_ffeab342eb1a774f65b935ed6b4c4f54/node_modules/@radix-ui/react-scroll-area/dist/index.mjs",
+      "sha256": "8d72b432ac796704c0a3666be0375871409c380251ff8f0eaf49de3257debb8d",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 35732
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@radix-ui+react-select@2.3.8_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_34ec1de1099e5f0bf822b110d5b01f4b/node_modules/@radix-ui/react-select/dist/index.mjs",
+      "sha256": "0c9d7b63e95cdc7548e99e250678f7ad4a70854954b52c65f1dfbada69e5e1f9",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 53929
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/i18next@26.4.3_typescript@7.0.2/node_modules/i18next/dist/esm/i18next.js",
+      "sha256": "4fb2e0c4dfd13dda4f6cb292ae0f9c5260a13b28bab05ee723915351bdaf00a1",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 83433
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2",
+      "sha256": "691cd1d9b4c0cdf31a1dcf04259c86f92c85e69f6622abab7964d81e36890691",
+      "role": "dependency",
+      "nlink": 91,
+      "symlink": false,
+      "bytes": 35348
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@fontsource-variable+rubik@5.3.0/node_modules/@fontsource-variable/rubik/wght.css",
+      "sha256": "5c5ce7a83a10034b877db7b8f1080abbbf84329beb192163dbbf02419c442f8b",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2581
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwind-merge@3.7.0/node_modules/tailwind-merge/dist/bundle-mjs.mjs",
+      "sha256": "4a952fc10c828632c608dd103b7d8bcab097d9c6f32bfc343a2d9e0822c86116",
+      "role": "dependency",
+      "nlink": 7,
+      "symlink": false,
+      "bytes": 106124
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/motion-dom@14.1.0/node_modules/motion-dom/dist/es/view/start.mjs",
+      "sha256": "fb157b99019fa8da4377094125bcfc7d1392cf3e9174a8167f30007b65d0f449",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 35748
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/motion-dom@14.1.0/node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs",
+      "sha256": "67d4a856eb9073b76f3ff9a067d901e41f86ac1f208b9fb97392355013473ed5",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 77406
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/util.js",
+      "sha256": "bb08133b11b478c8e715038fff26ebea204d7fd5443fba31fe138b142d202efb",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 34840
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/schemas.js",
+      "sha256": "0ee56e8afbae28eeb1060a162ad7e56f0675ee6fb83f0ae56bea2e088f6cdbc0",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 107291
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/locales/index.js",
+      "sha256": "7ea85250d1e7bd9459cda61f38c78757a410d561a5421bb3f08019bba79c9849",
+      "role": "dependency",
+      "nlink": 3,
+      "symlink": false,
+      "bytes": 2607
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/compile.js",
+      "sha256": "53fcf24821f50ecf42492ab7101abe8a50ead8286a53567d71648fe5ca346b99",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 92003
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/json-schema-processors.js",
+      "sha256": "b6d2aee72212c076b9cde38da6333591c76a24eb049a4ee4e7bd2b7825d8b817",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 34985
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/json-schema.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "role": "dependency",
+      "nlink": 47,
+      "symlink": false,
+      "bytes": 11
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/index.js",
+      "sha256": "2a0e452323aa5b75b7d7de4879289e2579b9dd2d6af291c0416ba6806ca2199d",
+      "role": "dependency",
+      "nlink": 3,
+      "symlink": false,
+      "bytes": 690
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/schemas.js",
+      "sha256": "2bf4a631a18f734a9a7ab7fc11bcf919214774d2235a312dcec0dd53d0324c32",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 53354
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/from-json-schema.js",
+      "sha256": "31dc999a26cb6928f5e99ea564d648567e85cf9aa47565198fb6186dbd6c070e",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 38171
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zod@4.6.6/node_modules/zod/index.js",
+      "sha256": "32e7efd49a94a765f6d10a1a0a3c02c50c246def17c80c6f0225f85525d98505",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 422
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/max.js",
+      "sha256": "8f81a7b2a5f8704ea1b4e8f83d36659856fdf3d122b2bd16fe1b5c47c97b6ffa",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 55
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/nil.js",
+      "sha256": "a6f8ac293df0b75af2946e5190d8f00336b826bb1340b96d669a09beb8885ff8",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 55
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/regex.js",
+      "sha256": "774bc4bc767a58458dfdd252430d96b71b3d380ac241b50df6cb757aaa1b4783",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 171
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/validate.js",
+      "sha256": "78ba6a91a3c2d219e3a6980d7704c0998e8152cabcaece0f5a04989025d0e60c",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 142
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/parse.js",
+      "sha256": "a383f50a691c05533a40bbb4a87f718daa050abbc96debc9715efdc74d8538b4",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 612
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/stringify.js",
+      "sha256": "bb592b599f2b00be6ca9fb2ac2fb7350abf3a6e6e274201cf6865c8c15e52b6a",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1093
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/rng.js",
+      "sha256": "69d169609cd3f16d85b120b1d88e247216a59c7c5a27b321290c0604627db5c3",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 110
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v1.js",
+      "sha256": "d9b4e9be4baa72c35dcabe41be85dec482db18592278f5acc96b38d277be1e5d",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2776
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v1ToV6.js",
+      "sha256": "f0a2d19ee0d4398607808fcfc3eebeb1ea7af08a0c17d71d42fc612f97241a3f",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 842
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v35.js",
+      "sha256": "ce090c2ea41db958cff64383cdcd09de21b577d33a57fa281cad1dde2c87b02d",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1503
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v3.js",
+      "sha256": "3b65ad31501886af057e13aeec03afedc54f1f85cc8d332b0eb89800b11fbce4",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 259
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v4.js",
+      "sha256": "eb4b917bb2bfcb3e723fedf3c5d0256b83578a9285e85ebf4c60caa953aa3d39",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 926
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v5.js",
+      "sha256": "daaf09616ea3b145ccd6a1dfea190b65d546267a9916c5741e026d4290c61ae9",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 262
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v6.js",
+      "sha256": "32f4c875353e043cb8d790f2d63d46e7b23d592fa3d5d09ace6afcff1dd44e03",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 630
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v6ToV1.js",
+      "sha256": "78475a282beaea6e8c45e5f2586134929be2e21728f159fb8559df06d7288475",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 842
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/v7.js",
+      "sha256": "3076cc79dd38200d1090d80bff1d3590729a66ace6578b510cf775b6b9cd0227",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2144
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/version.js",
+      "sha256": "5a43d6eb8496806fd5e152f92edda603dbb1f77108045edcf034f22c9e320ce8",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 208
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/uuid@14.0.3/node_modules/uuid/dist/index.js",
+      "sha256": "65e9fae8f22278e6c9ac5b016dbe1ead01b8014f66ce08a807741885d4bf01f1",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 636
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/lucide-react@1.55.0_@types+react@19.3.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/index.mjs",
+      "sha256": "0cd53c2b1a9e518676fdfe540919b824530377d008d413bac67dc16910a6ffe5",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 112191
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/lucide-react@1.55.0_@types+react@19.3.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "sha256": "730e9bc9d8666fe52336a99418ae234ff77a399e66ce298a8f25afa0de8ef513",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 251491
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js",
+      "sha256": "6b64d92aa3b65d7735cc8a68f47f6ed5a07ea52ed6fede64338e29e6f5e937d1",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1977
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+query-core@5.104.1/node_modules/@tanstack/query-core/build/modern/environmentManager.js",
+      "sha256": "5fc78f10416652df3703338f2c9bb0a426e93885438bb9a305eafb8a097b374c",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1157
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+query-core@5.104.1/node_modules/@tanstack/query-core/build/modern/subscribable.js",
+      "sha256": "5e985b329a821da7341bf378799ff65dad8158b1854b1d50b6d7ada7c05485da",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1415
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+query-core@5.104.1/node_modules/@tanstack/query-core/build/modern/notifyManager.js",
+      "sha256": "72485225d3f397dcc662b4d234325e7795ea70645ee3a14ce4e654a5a82de776",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 3284
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+query-core@5.104.1/node_modules/@tanstack/query-core/build/modern/streamedQuery.js",
+      "sha256": "7168d25a8ee97eaebaa7b26cac9b9e6614e41caaf8dfac6cd915a82b967154c2",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2025
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+query-core@5.104.1/node_modules/@tanstack/query-core/build/modern/types.js",
+      "sha256": "3e3b015c5e96160b2b202cf8ebe2c9d0d9ce25253e28366e5bdd0df4b9e8bd4a",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 255
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+query-core@5.104.1/node_modules/@tanstack/query-core/build/modern/index.js",
+      "sha256": "352dd072f5121a8078a2b5f14542e8b4bb284f160e1cdbc8afbc711cb9e062e6",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1927
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/HydrationBoundary.js",
+      "sha256": "aae9997159f70c40cae4b3d105fe3589d2c4f91a901e3006af4855ab378d67d8",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2832
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/IsRestoringProvider.js",
+      "sha256": "3a87f64367567b369cd61ad8875fc1d8b7208599389e3bd32360e879d9709d5e",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 890
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/QueryErrorResetBoundary.js",
+      "sha256": "bfebb4d0b43dc63ce4ed7123db06685a36f58ebbe657fa683f555ed2899d9345",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 3145
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useQueries.js",
+      "sha256": "575e825ae3432dab8cde5a11a61b1c0fe18ad4056b03214061db44f14d0ef8f0",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 7971
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useBaseQuery.js",
+      "sha256": "cad6148b1ad981e7fb4d0bed73ce24b730b9eb704624715c07ef06e5c295bb73",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 3061
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useQuery.js",
+      "sha256": "9bae70544a076ea398832ac41de5fc3f25be4ab749aee397049196edbd4beb26",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 318
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useSuspenseQuery.js",
+      "sha256": "730a2fdeb16d38cb7a5218adb8c49683b25162c424ded37379744bf0c41970b6",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 3273
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useSuspenseInfiniteQuery.js",
+      "sha256": "7b485bfd4bffa48df5df33fb10ef9c7a1c0397ec583ef12f2b6c6ec6fdef9fe7",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 4052
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useSuspenseQueries.js",
+      "sha256": "10448570e7a2dfe6d9ba80bb71ca5936296cdf9b491572b179d81ca450e82260",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 740
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/usePrefetchQuery.js",
+      "sha256": "35363606728515ade78d494a9aa744ce24855a6dd1681845343fe1f5048e9484",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1762
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/usePrefetchInfiniteQuery.js",
+      "sha256": "6f091815ca62ffba0596a14c4eb270e6c9943c8cbbed984c4dd271667561b45c",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2443
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/queryOptions.js",
+      "sha256": "de5f2f7c6ce95257ea750c5fcabe65dd6fc150ae448f531685dafc16c4057205",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 161
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/infiniteQueryOptions.js",
+      "sha256": "16ec2b8221c03e605a2bff391c581136127fb1ef30181bf661596e8662ed99fc",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 193
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useIsFetching.js",
+      "sha256": "02ecf00713a45f5686a517227a64df44cd9c4fe18ce2766ab1ac6e6203f5f572",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1830
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useMutationState.js",
+      "sha256": "682cb0bbdef7c5a9713622a359dd4e8252c89aca8f26efa95a8079e0fdb606f7",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 4661
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useMutation.js",
+      "sha256": "e576acd2f3970bdbcaafef50db3b16fa6b2d2e2712b0562ff9e7537e272e2a69",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 6469
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/mutationOptions.js",
+      "sha256": "8553ff6af5b678c17c57d4e637ab1726303a5e29ec07d0b49f8c00538ffc2875",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 173
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/useInfiniteQuery.js",
+      "sha256": "843f8ea85fe1496d341e9976de732a0c695a383548c190daef4bf16d017c5b3b",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 366
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.3.0/node_modules/@tanstack/react-query/build/modern/index.js",
+      "sha256": "a07d21488318f412275a7652cf35d1a5e8cf42d2665a0b4f26af1e8437a75f05",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1731
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/modern-screenshot@4.7.0/node_modules/modern-screenshot/dist/index.mjs",
+      "sha256": "d6ce0ad42851eb3c6a56b89ab15839f5eaee512df6b27845c42e58d3605dd945",
+      "role": "dependency",
+      "nlink": 6,
+      "symlink": false,
+      "bytes": 54773
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/qrcode.react@4.2.0_react@19.3.0/node_modules/qrcode.react/lib/esm/index.js",
+      "sha256": "ac735a8110c097c2b7b0e9da87e577ccf152ef2c5d9b9483e560175d7d7d4b90",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 44840
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@lottiefiles+dotlottie-react@0.17.1_react@19.3.0/node_modules/@lottiefiles/dotlottie-react/dist/browser/index.js",
+      "sha256": "ef7c8a4be90f982d399e1bdade3f7d51dd681e0330176ed8c698c08aae378b86",
+      "role": "dependency",
+      "nlink": 8,
+      "symlink": false,
+      "bytes": 534290
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/motion@14.1.0_react-dom@19.3.0_react@19.3.0__react@19.3.0/node_modules/motion/dist/es/index.mjs",
+      "sha256": "e8b3bd835b26516fab931d12489d84d0267f94f25c64db434237af19527f1355",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 35
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0/node_modules/react-hook-form/dist/index.esm.mjs",
+      "sha256": "51d24e67813891027e1669b212435dc10bb544ab97086b336d2c144609ade5ed",
+      "role": "dependency",
+      "nlink": 7,
+      "symlink": false,
+      "bytes": 147799
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/@hookform+resolvers@5.9.1_react-hook-form@7.90.0_@types+react@19.3.0_react@19.3.0__zod@4.6.6/node_modules/@hookform/resolvers/zod/dist/zod.mjs",
+      "sha256": "e0f5353180bd56654766bc1d652045f93e9101736a9b73a569fd2263af136b03",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2891
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/goober@2.1.19_csstype@3.2.3/node_modules/goober/dist/goober.modern.js",
+      "sha256": "3708e75d7cebc41beaab527374f9e0b21711437e6cf05cd3f7dff2c532086d43",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2349
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/zustand@5.0.15_@types+react@19.3.0_react@19.3.0_use-sync-external-store@1.7.0_react@19.3.0_/node_modules/zustand/esm/index.mjs",
+      "sha256": "0662a451f0584bb3026340c3661c3a89774182976cd373eca502a1d3b5c7b580",
+      "role": "dependency",
+      "nlink": 3,
+      "symlink": false,
+      "bytes": 64
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/howler@2.2.4/node_modules/howler/dist/howler.js",
+      "sha256": "81343a465947066ec1cd91a1ab88fe83591234159f4f55bcdf44073822c0bd9e",
+      "role": "dependency",
+      "nlink": 7,
+      "symlink": false,
+      "bytes": 107970
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/globals.js",
+      "sha256": "7c73f4b25cd9895ed82646e94e4b70088ccd8bfedebd338a93394690609ec39b",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 635
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/util.js",
+      "sha256": "3826460ecd28a4eb7a58fedf01547b85efd7d56797a0ac752b7e00a10ee6f897",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1845
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/contrib/parseqs.js",
+      "sha256": "26587cb8df0141f268b1f176637d2eba63e212701577bcee75c8df531cd63007",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 811
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/contrib/has-cors.js",
+      "sha256": "de7667e2adbb521fe66eb0632bef5cf8b9182c07b8836c87127369bc91b4d14d",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 324
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/transports/index.js",
+      "sha256": "b63862422013be29a22b2759f4bdb7f6421c792f597414a2fb4b040ccf207fea",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 217
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/contrib/parseuri.js",
+      "sha256": "9740f176c8e3831ff867fd8dbddafeac400cb42a1f3082bbd13a920a98dae5af",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2511
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/transports/polling-fetch.js",
+      "sha256": "59e6f1ccba2d1ab9e292a75e8fa177b64f71c3a320dd6eacc04f3666b56349cb",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1875
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/engine.io-client@6.6.7/node_modules/engine.io-client/build/esm/index.js",
+      "sha256": "24eb52fc7b5e469133ab5f6b57c2167a94e065417cf9bf06a30530ada3618e57",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 726
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/esm/is-binary.js",
+      "sha256": "9c17fb7d2b80050e07e5bbd56c516d4c461e777ccbdd2d8e56c390cebfd32265",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1576
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io-parser@4.2.7/node_modules/socket.io-parser/build/esm/binary.js",
+      "sha256": "d6cf976d8453b83c37120f5bea26a57135176ce26c7a28cd9a307cd5d36663e9",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 2905
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client/build/esm/on.js",
+      "sha256": "4c570245f479915135c395c443d85547b9d76bdf183f4c7f37136b93ed1c854b",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 123
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/socket.io-client@4.8.4/node_modules/socket.io-client/build/esm/contrib/backo2.js",
+      "sha256": "cbd1a2b27f742cb6ee39727e43c54fcaf09d5e2ba99f7e7ca873ae5e258adc3c",
+      "role": "dependency",
+      "nlink": 2,
+      "symlink": false,
+      "bytes": 1384
+    }
+  ],
+  "scope": "Compiled inputs, entire isolated source and independent served reference assets rehashed after natural closure; every output is regular nlink1. No product changes."
+}

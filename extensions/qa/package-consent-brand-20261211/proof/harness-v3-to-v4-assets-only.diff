@@ -1,0 +1,13 @@
+--- /mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v3-current-872/native-check.mjs
++++ /mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/native-check.mjs
+@@ -164,8 +164,8 @@
+   }
+   if(url.pathname.startsWith("/tadazz-design-reference/")){
+    const rel=url.pathname.slice("/tadazz-design-reference/".length)
+-   const candidate=path.resolve(source,"extensions/site-assets",rel)
+-   const basePath=path.resolve(source,"extensions/site-assets")+path.sep
++   const candidate=path.resolve(here,"../sealed-site-assets-4eb7",rel)
++   const basePath=path.resolve(here,"../sealed-site-assets-4eb7")+path.sep
+    if(!candidate.startsWith(basePath))return end(404,"text/plain","Not found")
+    try{const bytes=await fs.readFile(candidate);return end(200,candidate.endsWith(".webp")?"image/webp":candidate.endsWith(".png")?"image/png":candidate.endsWith(".woff2")?"font/woff2":"application/octet-stream",bytes)}catch{return end(404,"text/plain","Not found")}
+   }

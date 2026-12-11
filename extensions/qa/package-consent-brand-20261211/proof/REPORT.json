@@ -1,0 +1,3639 @@
+{
+  "scope": "production StudioPackageSaveConsent with the actual ReferenceCanvas/native controls; synthetic isolated session and inspection; visual scope only",
+  "sources": {
+    "before": "872f97669a15c5b53248226137b67bca46412812",
+    "after": "4eb7f4ba1284c2f179cd1985132caf0780bef8a3"
+  },
+  "baselineMethod": "Only product delta is the PackagePage wrapper; before compilation reads exact872 module bytes, all other inputs remain candidate-identical; CSS candidates include both source versions",
+  "sourceRoot": "/mnt/development/projects/tadazz-design-consent-source-4eb7-a98c060f",
+  "fixtureSha256": "8c9cffe2946d18475c5b8f851bd1c769b90a9caedaf056b92253e25b944ef1b4",
+  "contextSha256": "27bf42d78742db4bfa37bfeccdb4bcdb5ec1245a504fe7587f27ff6a3e9a191c",
+  "productSources": {
+    "before": "76b62225ecf7e7f008527aa20cb6eac9ef45df48d169ade4d43c7ce19059ec7c",
+    "after": "fddd2c824c35c6e44c0228e30b8c9d329fdae20835957f5efda0a853e5eaeb4f"
+  },
+  "builds": [
+    {
+      "variant": "before",
+      "inputs": 3346,
+      "jsSha256": "605252a118b28cc33a53f30d816ed7ab8b0e206508b90d8e95bb21c2ab7fa81a",
+      "jsBytes": 5691490,
+      "cssSha256": "4eec95134f04409c82ac755f4324b721f8382939d1b3c799cd146dbf55b1676a",
+      "cssBytes": 534506
+    },
+    {
+      "variant": "after",
+      "inputs": 3346,
+      "jsSha256": "934b904b1482da362dc6da586a5b091e00ed992aefe25d107d0f247fdbc5d89c",
+      "jsBytes": 7770540,
+      "cssSha256": "4eec95134f04409c82ac755f4324b721f8382939d1b3c799cd146dbf55b1676a",
+      "cssBytes": 534506
+    }
+  ],
+  "cases": [
+    {
+      "variant": "before",
+      "engine": "chromium",
+      "locale": "en",
+      "state": "ready",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "before-chromium-en-1365-ready.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 768,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "Tadazz",
+            "testId": null,
+            "rect": {
+              "x": 32,
+              "y": 32,
+              "width": 55,
+              "height": 24,
+              "right": 87,
+              "bottom": 56
+            },
+            "font": "600 16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 55,
+            "clientWidth": 55,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 1297,
+              "y": 32,
+              "width": 36,
+              "height": 24,
+              "right": 1333,
+              "bottom": 56
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 36,
+            "clientWidth": 36,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "Save to your Tadazz account",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 161,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 185
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "Review the selected game and theme, then save them to your account.",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 185,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 209
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H2",
+            "text": "Staff customization package — a long title for layout review",
+            "testId": "package-save-title",
+            "rect": {
+              "x": 347.5,
+              "y": 229,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 253
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "Revision 2",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 253,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 277
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H3",
+            "text": "Selected contents",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 277,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 301
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "Game: staff-question-bank-with-personalization",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 301,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 325
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "Theme: staff-party-original",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 325,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 349
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "Available until 12/11/2026, 8:12:27 AM",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 349,
+              "width": 670,
+              "height": 24,
+              "right": 1017.5,
+              "bottom": 373
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "Ready to save",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 347.5,
+              "y": 393,
+              "width": 670,
+              "height": 28,
+              "right": 1017.5,
+              "bottom": 421
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Save to my account",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 347.5,
+              "y": 441,
+              "width": 167,
+              "height": 44,
+              "right": 514.5,
+              "bottom": 485
+            },
+            "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 165,
+            "clientWidth": 165,
+            "disabled": false,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "Back to preview",
+            "testId": null,
+            "rect": {
+              "x": 526.5,
+              "y": 451,
+              "width": 120,
+              "height": 24,
+              "right": 646.5,
+              "bottom": 475
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "Back to Studio",
+            "testId": null,
+            "rect": {
+              "x": 658.5,
+              "y": 451,
+              "width": 109,
+              "height": 24,
+              "right": 767.5,
+              "bottom": 475
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 109,
+            "clientWidth": 109,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 2,
+        "shadowRoots": 0
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": []
+      },
+      "scrollProof": null
+    },
+    {
+      "variant": "after",
+      "engine": "chromium",
+      "locale": "en",
+      "state": "ready",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "after-chromium-en-1365-ready.png",
+        "after-chromium-en-1365-ready-scrolled.png",
+        "after-chromium-en-1365-ready-keyboard-focus.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 831,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 234.5,
+              "y": 32,
+              "width": 120,
+              "height": 49.953125,
+              "right": 354.5,
+              "bottom": 81.953125
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "IMG",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 234.5,
+              "y": 32,
+              "width": 120,
+              "height": 49.953125,
+              "right": 354.5,
+              "bottom": 81.953125
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": null,
+            "complete": true,
+            "naturalWidth": 1393
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 1062.0625,
+              "y": 34.96875,
+              "width": 68.4375,
+              "height": 44,
+              "right": 1130.5,
+              "bottom": 78.96875
+            },
+            "font": "740 12px / 18px \"Rubik Variable\", sans-serif",
+            "color": "rgb(243, 233, 255)",
+            "background": "rgba(255, 255, 255, 0.035)",
+            "textShadow": "none",
+            "scrollWidth": 66,
+            "clientWidth": 66,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "Save to your Tadazz account",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 207.046875,
+              "width": 670,
+              "height": 45,
+              "right": 1017.5,
+              "bottom": 252.046875
+            },
+            "font": "700 30px / 45px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "Review the selected game and theme, then save them to your account.",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 272.140625,
+              "width": 670,
+              "height": 22.5,
+              "right": 1017.5,
+              "bottom": 294.640625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H2",
+            "text": "Staff customization package — a long title for layout review",
+            "testId": "package-save-title",
+            "rect": {
+              "x": 347.5,
+              "y": 348.3125,
+              "width": 670,
+              "height": 33.75,
+              "right": 1017.5,
+              "bottom": 382.0625
+            },
+            "font": "700 22.5px / 33.75px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "Revision 2",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 400.734375,
+              "width": 670,
+              "height": 22.5,
+              "right": 1017.5,
+              "bottom": 423.234375
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H3",
+            "text": "Selected contents",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 440.78125,
+              "width": 670,
+              "height": 26.3125,
+              "right": 1017.5,
+              "bottom": 467.09375
+            },
+            "font": "700 17.55px / 26.325px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "Game: staff-question-bank-with-personalization",
+            "testId": null,
+            "rect": {
+              "x": 387.5,
+              "y": 484.640625,
+              "width": 630,
+              "height": 22.5,
+              "right": 1017.5,
+              "bottom": 507.140625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 630,
+            "clientWidth": 630,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "Theme: staff-party-original",
+            "testId": null,
+            "rect": {
+              "x": 387.5,
+              "y": 507.140625,
+              "width": 630,
+              "height": 22.5,
+              "right": 1017.5,
+              "bottom": 529.640625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 630,
+            "clientWidth": 630,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "Available until 12/11/2026, 8:12:29 AM",
+            "testId": null,
+            "rect": {
+              "x": 347.5,
+              "y": 544.640625,
+              "width": 670,
+              "height": 22.5,
+              "right": 1017.5,
+              "bottom": 567.140625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "Ready to save",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 347.5,
+              "y": 602.140625,
+              "width": 670,
+              "height": 28,
+              "right": 1017.5,
+              "bottom": 630.140625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 670,
+            "clientWidth": 670,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Save to my account",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 347.5,
+              "y": 650.140625,
+              "width": 167,
+              "height": 44,
+              "right": 514.5,
+              "bottom": 694.140625
+            },
+            "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 165,
+            "clientWidth": 165,
+            "disabled": false,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "Back to preview",
+            "testId": null,
+            "rect": {
+              "x": 526.5,
+              "y": 660.890625,
+              "width": 112,
+              "height": 22.5,
+              "right": 638.5,
+              "bottom": 683.390625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 112,
+            "clientWidth": 112,
+            "disabled": null,
+            "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "Back to Studio",
+            "testId": null,
+            "rect": {
+              "x": 650.5,
+              "y": 660.890625,
+              "width": 103,
+              "height": 22.5,
+              "right": 753.5,
+              "bottom": 683.390625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 103,
+            "clientWidth": 103,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 1,
+        "shadowRoots": 1
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": [
+          {
+            "src": "http://127.0.0.1:45431/tadazz-design-reference/marketing-logo.webp",
+            "complete": true,
+            "naturalWidth": 1393
+          }
+        ]
+      },
+      "scrollProof": {
+        "before": 0,
+        "after": 63,
+        "changed": true,
+        "wheelSettle": {
+          "stable": true,
+          "scrollY": 63
+        },
+        "observation": {
+          "viewport": {
+            "width": 1365,
+            "height": 768
+          },
+          "document": {
+            "width": 1365,
+            "height": 831,
+            "scrollY": 63
+          },
+          "elements": [
+            {
+              "tag": "A",
+              "text": "",
+              "testId": null,
+              "rect": {
+                "x": 234.5,
+                "y": -31,
+                "width": 120,
+                "height": 49.953125,
+                "right": 354.5,
+                "bottom": 18.953125
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 120,
+              "clientWidth": 120,
+              "disabled": null,
+              "href": "/studio/games",
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "IMG",
+              "text": "",
+              "testId": null,
+              "rect": {
+                "x": 234.5,
+                "y": -31,
+                "width": 120,
+                "height": 49.953125,
+                "right": 354.5,
+                "bottom": 18.953125
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 120,
+              "clientWidth": 120,
+              "disabled": null,
+              "href": null,
+              "complete": true,
+              "naturalWidth": 1393
+            },
+            {
+              "tag": "A",
+              "text": "back",
+              "testId": null,
+              "rect": {
+                "x": 1062.0625,
+                "y": -28.03125,
+                "width": 68.4375,
+                "height": 44,
+                "right": 1130.5,
+                "bottom": 15.96875
+              },
+              "font": "740 12px / 18px \"Rubik Variable\", sans-serif",
+              "color": "rgb(243, 233, 255)",
+              "background": "rgba(255, 255, 255, 0.035)",
+              "textShadow": "none",
+              "scrollWidth": 66,
+              "clientWidth": 66,
+              "disabled": null,
+              "href": "/studio/games",
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "H1",
+              "text": "Save to your Tadazz account",
+              "testId": null,
+              "rect": {
+                "x": 347.5,
+                "y": 144.046875,
+                "width": 670,
+                "height": 45,
+                "right": 1017.5,
+                "bottom": 189.046875
+              },
+              "font": "700 30px / 45px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "P",
+              "text": "Review the selected game and theme, then save them to your account.",
+              "testId": null,
+              "rect": {
+                "x": 347.5,
+                "y": 209.140625,
+                "width": 670,
+                "height": 22.5,
+                "right": 1017.5,
+                "bottom": 231.640625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "H2",
+              "text": "Staff customization package — a long title for layout review",
+              "testId": "package-save-title",
+              "rect": {
+                "x": 347.5,
+                "y": 285.3125,
+                "width": 670,
+                "height": 33.75,
+                "right": 1017.5,
+                "bottom": 319.0625
+              },
+              "font": "700 22.5px / 33.75px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "P",
+              "text": "Revision 2",
+              "testId": null,
+              "rect": {
+                "x": 347.5,
+                "y": 337.734375,
+                "width": 670,
+                "height": 22.5,
+                "right": 1017.5,
+                "bottom": 360.234375
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "H3",
+              "text": "Selected contents",
+              "testId": null,
+              "rect": {
+                "x": 347.5,
+                "y": 377.78125,
+                "width": 670,
+                "height": 26.3125,
+                "right": 1017.5,
+                "bottom": 404.09375
+              },
+              "font": "700 17.55px / 26.325px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "LI",
+              "text": "Game: staff-question-bank-with-personalization",
+              "testId": null,
+              "rect": {
+                "x": 387.5,
+                "y": 421.640625,
+                "width": 630,
+                "height": 22.5,
+                "right": 1017.5,
+                "bottom": 444.140625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 630,
+              "clientWidth": 630,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "LI",
+              "text": "Theme: staff-party-original",
+              "testId": null,
+              "rect": {
+                "x": 387.5,
+                "y": 444.140625,
+                "width": 630,
+                "height": 22.5,
+                "right": 1017.5,
+                "bottom": 466.640625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 630,
+              "clientWidth": 630,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "P",
+              "text": "Available until 12/11/2026, 8:12:29 AM",
+              "testId": null,
+              "rect": {
+                "x": 347.5,
+                "y": 481.640625,
+                "width": 670,
+                "height": 22.5,
+                "right": 1017.5,
+                "bottom": 504.140625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "DIV",
+              "text": "Ready to save",
+              "testId": "package-save-status",
+              "rect": {
+                "x": 347.5,
+                "y": 539.140625,
+                "width": 670,
+                "height": 28,
+                "right": 1017.5,
+                "bottom": 567.140625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 670,
+              "clientWidth": 670,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Save to my account",
+              "testId": "package-save-approve",
+              "rect": {
+                "x": 347.5,
+                "y": 587.140625,
+                "width": 167,
+                "height": 44,
+                "right": 514.5,
+                "bottom": 631.140625
+              },
+              "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+              "color": "rgb(23, 16, 41)",
+              "background": "rgb(231, 255, 55)",
+              "textShadow": "none",
+              "scrollWidth": 165,
+              "clientWidth": 165,
+              "disabled": false,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "A",
+              "text": "Back to preview",
+              "testId": null,
+              "rect": {
+                "x": 526.5,
+                "y": 597.890625,
+                "width": 112,
+                "height": 22.5,
+                "right": 638.5,
+                "bottom": 620.390625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 112,
+              "clientWidth": 112,
+              "disabled": null,
+              "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "A",
+              "text": "Back to Studio",
+              "testId": null,
+              "rect": {
+                "x": 650.5,
+                "y": 597.890625,
+                "width": 103,
+                "height": 22.5,
+                "right": 753.5,
+                "bottom": 620.390625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 103,
+              "clientWidth": 103,
+              "disabled": null,
+              "href": "/studio",
+              "complete": null,
+              "naturalWidth": null
+            }
+          ],
+          "mainCount": 1,
+          "shadowRoots": 1
+        }
+      }
+    },
+    {
+      "variant": "before",
+      "engine": "chromium",
+      "locale": "he",
+      "state": "ready",
+      "width": 390,
+      "height": 844,
+      "screenshots": [
+        "before-chromium-he-390-ready.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "Tadazz",
+            "testId": null,
+            "rect": {
+              "x": 319,
+              "y": 16,
+              "width": 55,
+              "height": 24,
+              "right": 374,
+              "bottom": 40
+            },
+            "font": "600 16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 55,
+            "clientWidth": 55,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 16,
+              "y": 16,
+              "width": 36,
+              "height": 24,
+              "right": 52,
+              "bottom": 40
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 36,
+            "clientWidth": 36,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "שמירה בחשבון Tadazz שלך",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 145,
+              "width": 228,
+              "height": 24,
+              "right": 309,
+              "bottom": 169
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 169,
+              "width": 228,
+              "height": 48,
+              "right": 309,
+              "bottom": 217
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H2",
+            "text": "חבילת צוות להתאמה אישית — כותרת ארוכה לבדיקת קריאות וגלישת טקסט במסך קטן",
+            "testId": "package-save-title",
+            "rect": {
+              "x": 81,
+              "y": 237,
+              "width": 228,
+              "height": 72,
+              "right": 309,
+              "bottom": 309
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "גרסה 2",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 309,
+              "width": 228,
+              "height": 24,
+              "right": 309,
+              "bottom": 333
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H3",
+            "text": "התוכן שנבחר",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 333,
+              "width": 228,
+              "height": 24,
+              "right": 309,
+              "bottom": 357
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "משחק: staff-question-bank-with-personalization",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 357,
+              "width": 228,
+              "height": 48,
+              "right": 309,
+              "bottom": 405
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "ערכת נושא: staff-party-original",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 405,
+              "width": 228,
+              "height": 24,
+              "right": 309,
+              "bottom": 429
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "זמין עד 11.12.2026, 8:12:31",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 429,
+              "width": 228,
+              "height": 24,
+              "right": 309,
+              "bottom": 453
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "מוכן לשמירה",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 81,
+              "y": 473,
+              "width": 228,
+              "height": 28,
+              "right": 309,
+              "bottom": 501
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "שמירה בחשבון שלי",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 162,
+              "y": 521,
+              "width": 147,
+              "height": 44,
+              "right": 309,
+              "bottom": 565
+            },
+            "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 145,
+            "clientWidth": 145,
+            "disabled": false,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לתצוגה המקדימה",
+            "testId": null,
+            "rect": {
+              "x": 154,
+              "y": 577,
+              "width": 155,
+              "height": 24,
+              "right": 309,
+              "bottom": 601
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 155,
+            "clientWidth": 155,
+            "disabled": null,
+            "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לסטודיו",
+            "testId": null,
+            "rect": {
+              "x": 221,
+              "y": 613,
+              "width": 88,
+              "height": 24,
+              "right": 309,
+              "bottom": 637
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 88,
+            "clientWidth": 88,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 2,
+        "shadowRoots": 0
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": []
+      },
+      "scrollProof": null
+    },
+    {
+      "variant": "after",
+      "engine": "chromium",
+      "locale": "he",
+      "state": "ready",
+      "width": 390,
+      "height": 844,
+      "screenshots": [
+        "after-chromium-he-390-ready.png",
+        "after-chromium-he-390-ready-scrolled.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1082,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 254,
+              "y": 16,
+              "width": 120,
+              "height": 49.953125,
+              "right": 374,
+              "bottom": 65.953125
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "IMG",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 254,
+              "y": 16,
+              "width": 120,
+              "height": 49.953125,
+              "right": 374,
+              "bottom": 65.953125
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": null,
+            "complete": true,
+            "naturalWidth": 1393
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 16,
+              "y": 18.96875,
+              "width": 68.4375,
+              "height": 44,
+              "right": 84.4375,
+              "bottom": 62.96875
+            },
+            "font": "740 12px / 18px \"Rubik Variable\", sans-serif",
+            "color": "rgb(243, 233, 255)",
+            "background": "rgba(255, 255, 255, 0.035)",
+            "textShadow": "none",
+            "scrollWidth": 66,
+            "clientWidth": 66,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "שמירה בחשבון Tadazz שלך",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 191.046875,
+              "width": 228,
+              "height": 90,
+              "right": 309,
+              "bottom": 281.046875
+            },
+            "font": "700 30px / 45px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 301.140625,
+              "width": 228,
+              "height": 45,
+              "right": 309,
+              "bottom": 346.140625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H2",
+            "text": "חבילת צוות להתאמה אישית — כותרת ארוכה לבדיקת קריאות וגלישת טקסט במסך קטן",
+            "testId": "package-save-title",
+            "rect": {
+              "x": 81,
+              "y": 399.8125,
+              "width": 228,
+              "height": 135,
+              "right": 309,
+              "bottom": 534.8125
+            },
+            "font": "700 22.5px / 33.75px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "גרסה 2",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 553.484375,
+              "width": 228,
+              "height": 22.5,
+              "right": 309,
+              "bottom": 575.984375
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H3",
+            "text": "התוכן שנבחר",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 593.53125,
+              "width": 228,
+              "height": 26.3125,
+              "right": 309,
+              "bottom": 619.84375
+            },
+            "font": "700 17.55px / 26.325px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "משחק: staff-question-bank-with-personalization",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 637.390625,
+              "width": 188,
+              "height": 45,
+              "right": 269,
+              "bottom": 682.390625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 188,
+            "clientWidth": 188,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "ערכת נושא: staff-party-original",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 682.390625,
+              "width": 188,
+              "height": 45,
+              "right": 269,
+              "bottom": 727.390625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 188,
+            "clientWidth": 188,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "זמין עד 11.12.2026, 8:12:32",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 742.390625,
+              "width": 228,
+              "height": 22.5,
+              "right": 309,
+              "bottom": 764.890625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "מוכן לשמירה",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 81,
+              "y": 799.890625,
+              "width": 228,
+              "height": 28,
+              "right": 309,
+              "bottom": 827.890625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "שמירה בחשבון שלי",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 162,
+              "y": 847.890625,
+              "width": 147,
+              "height": 44,
+              "right": 309,
+              "bottom": 891.890625
+            },
+            "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 145,
+            "clientWidth": 145,
+            "disabled": false,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לתצוגה המקדימה",
+            "testId": null,
+            "rect": {
+              "x": 166,
+              "y": 903.890625,
+              "width": 143,
+              "height": 22.5,
+              "right": 309,
+              "bottom": 926.390625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 143,
+            "clientWidth": 143,
+            "disabled": null,
+            "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לסטודיו",
+            "testId": null,
+            "rect": {
+              "x": 226,
+              "y": 938.390625,
+              "width": 83,
+              "height": 22.5,
+              "right": 309,
+              "bottom": 960.890625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 83,
+            "clientWidth": 83,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 1,
+        "shadowRoots": 1
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": [
+          {
+            "src": "http://127.0.0.1:45431/tadazz-design-reference/marketing-logo.webp",
+            "complete": true,
+            "naturalWidth": 1393
+          }
+        ]
+      },
+      "scrollProof": {
+        "before": 0,
+        "after": 238,
+        "changed": true,
+        "wheelSettle": {
+          "stable": true,
+          "scrollY": 238
+        },
+        "observation": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "document": {
+            "width": 390,
+            "height": 1082,
+            "scrollY": 238
+          },
+          "elements": [
+            {
+              "tag": "A",
+              "text": "",
+              "testId": null,
+              "rect": {
+                "x": 254,
+                "y": -222,
+                "width": 120,
+                "height": 49.953125,
+                "right": 374,
+                "bottom": -172.046875
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 120,
+              "clientWidth": 120,
+              "disabled": null,
+              "href": "/studio/games",
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "IMG",
+              "text": "",
+              "testId": null,
+              "rect": {
+                "x": 254,
+                "y": -222,
+                "width": 120,
+                "height": 49.953125,
+                "right": 374,
+                "bottom": -172.046875
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 120,
+              "clientWidth": 120,
+              "disabled": null,
+              "href": null,
+              "complete": true,
+              "naturalWidth": 1393
+            },
+            {
+              "tag": "A",
+              "text": "back",
+              "testId": null,
+              "rect": {
+                "x": 16,
+                "y": -219.03125,
+                "width": 68.4375,
+                "height": 44,
+                "right": 84.4375,
+                "bottom": -175.03125
+              },
+              "font": "740 12px / 18px \"Rubik Variable\", sans-serif",
+              "color": "rgb(243, 233, 255)",
+              "background": "rgba(255, 255, 255, 0.035)",
+              "textShadow": "none",
+              "scrollWidth": 66,
+              "clientWidth": 66,
+              "disabled": null,
+              "href": "/studio/games",
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "H1",
+              "text": "שמירה בחשבון Tadazz שלך",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": -46.953125,
+                "width": 228,
+                "height": 90,
+                "right": 309,
+                "bottom": 43.046875
+              },
+              "font": "700 30px / 45px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "P",
+              "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": 63.140625,
+                "width": 228,
+                "height": 45,
+                "right": 309,
+                "bottom": 108.140625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "H2",
+              "text": "חבילת צוות להתאמה אישית — כותרת ארוכה לבדיקת קריאות וגלישת טקסט במסך קטן",
+              "testId": "package-save-title",
+              "rect": {
+                "x": 81,
+                "y": 161.8125,
+                "width": 228,
+                "height": 135,
+                "right": 309,
+                "bottom": 296.8125
+              },
+              "font": "700 22.5px / 33.75px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "P",
+              "text": "גרסה 2",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": 315.484375,
+                "width": 228,
+                "height": 22.5,
+                "right": 309,
+                "bottom": 337.984375
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "H3",
+              "text": "התוכן שנבחר",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": 355.53125,
+                "width": 228,
+                "height": 26.3125,
+                "right": 309,
+                "bottom": 381.84375
+              },
+              "font": "700 17.55px / 26.325px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "LI",
+              "text": "משחק: staff-question-bank-with-personalization",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": 399.390625,
+                "width": 188,
+                "height": 45,
+                "right": 269,
+                "bottom": 444.390625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 188,
+              "clientWidth": 188,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "LI",
+              "text": "ערכת נושא: staff-party-original",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": 444.390625,
+                "width": 188,
+                "height": 45,
+                "right": 269,
+                "bottom": 489.390625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 188,
+              "clientWidth": 188,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "P",
+              "text": "זמין עד 11.12.2026, 8:12:32",
+              "testId": null,
+              "rect": {
+                "x": 81,
+                "y": 504.390625,
+                "width": 228,
+                "height": 22.5,
+                "right": 309,
+                "bottom": 526.890625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "DIV",
+              "text": "מוכן לשמירה",
+              "testId": "package-save-status",
+              "rect": {
+                "x": 81,
+                "y": 561.890625,
+                "width": 228,
+                "height": 28,
+                "right": 309,
+                "bottom": 589.890625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 228,
+              "clientWidth": 228,
+              "disabled": null,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "BUTTON",
+              "text": "שמירה בחשבון שלי",
+              "testId": "package-save-approve",
+              "rect": {
+                "x": 162,
+                "y": 609.890625,
+                "width": 147,
+                "height": 44,
+                "right": 309,
+                "bottom": 653.890625
+              },
+              "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+              "color": "rgb(23, 16, 41)",
+              "background": "rgb(231, 255, 55)",
+              "textShadow": "none",
+              "scrollWidth": 145,
+              "clientWidth": 145,
+              "disabled": false,
+              "href": null,
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "A",
+              "text": "חזרה לתצוגה המקדימה",
+              "testId": null,
+              "rect": {
+                "x": 166,
+                "y": 665.890625,
+                "width": 143,
+                "height": 22.5,
+                "right": 309,
+                "bottom": 688.390625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 143,
+              "clientWidth": 143,
+              "disabled": null,
+              "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+              "complete": null,
+              "naturalWidth": null
+            },
+            {
+              "tag": "A",
+              "text": "חזרה לסטודיו",
+              "testId": null,
+              "rect": {
+                "x": 226,
+                "y": 700.390625,
+                "width": 83,
+                "height": 22.5,
+                "right": 309,
+                "bottom": 722.890625
+              },
+              "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+              "color": "rgb(251, 247, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "textShadow": "none",
+              "scrollWidth": 83,
+              "clientWidth": 83,
+              "disabled": null,
+              "href": "/studio",
+              "complete": null,
+              "naturalWidth": null
+            }
+          ],
+          "mainCount": 1,
+          "shadowRoots": 1
+        }
+      }
+    },
+    {
+      "variant": "before",
+      "engine": "chromium",
+      "locale": "he",
+      "state": "expired",
+      "width": 390,
+      "height": 844,
+      "screenshots": [
+        "before-chromium-he-390-expired.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "Tadazz",
+            "testId": null,
+            "rect": {
+              "x": 319,
+              "y": 16,
+              "width": 55,
+              "height": 24,
+              "right": 374,
+              "bottom": 40
+            },
+            "font": "600 16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 55,
+            "clientWidth": 55,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 16,
+              "y": 16,
+              "width": 36,
+              "height": 24,
+              "right": 52,
+              "bottom": 40
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 36,
+            "clientWidth": 36,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "שמירה בחשבון Tadazz שלך",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 145,
+              "width": 228,
+              "height": 24,
+              "right": 309,
+              "bottom": 169
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 169,
+              "width": 228,
+              "height": 48,
+              "right": 309,
+              "bottom": 217
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "תוקף הבקשה או החיבור לחשבון פג. התחברו שוב ופתחו את הבקשה מחדש.",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 81,
+              "y": 237,
+              "width": 228,
+              "height": 46,
+              "right": 309,
+              "bottom": 283
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "שמירה בחשבון שלי",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 162,
+              "y": 303,
+              "width": 147,
+              "height": 44,
+              "right": 309,
+              "bottom": 347
+            },
+            "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 145,
+            "clientWidth": 145,
+            "disabled": true,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לסטודיו",
+            "testId": null,
+            "rect": {
+              "x": 221,
+              "y": 359,
+              "width": 88,
+              "height": 24,
+              "right": 309,
+              "bottom": 383
+            },
+            "font": "16px / 24px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 88,
+            "clientWidth": 88,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 2,
+        "shadowRoots": 0
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": []
+      },
+      "scrollProof": null
+    },
+    {
+      "variant": "after",
+      "engine": "chromium",
+      "locale": "he",
+      "state": "expired",
+      "width": 390,
+      "height": 844,
+      "screenshots": [
+        "after-chromium-he-390-expired.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 254,
+              "y": 16,
+              "width": 120,
+              "height": 49.953125,
+              "right": 374,
+              "bottom": 65.953125
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "IMG",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 254,
+              "y": 16,
+              "width": 120,
+              "height": 49.953125,
+              "right": 374,
+              "bottom": 65.953125
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": null,
+            "complete": true,
+            "naturalWidth": 1393
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 16,
+              "y": 18.96875,
+              "width": 68.4375,
+              "height": 44,
+              "right": 84.4375,
+              "bottom": 62.96875
+            },
+            "font": "740 12px / 18px \"Rubik Variable\", sans-serif",
+            "color": "rgb(243, 233, 255)",
+            "background": "rgba(255, 255, 255, 0.035)",
+            "textShadow": "none",
+            "scrollWidth": 66,
+            "clientWidth": 66,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "שמירה בחשבון Tadazz שלך",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 191.046875,
+              "width": 228,
+              "height": 90,
+              "right": 309,
+              "bottom": 281.046875
+            },
+            "font": "700 30px / 45px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+            "testId": null,
+            "rect": {
+              "x": 81,
+              "y": 301.140625,
+              "width": 228,
+              "height": 45,
+              "right": 309,
+              "bottom": 346.140625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "תוקף הבקשה או החיבור לחשבון פג. התחברו שוב ופתחו את הבקשה מחדש.",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 81,
+              "y": 381.140625,
+              "width": 228,
+              "height": 46,
+              "right": 309,
+              "bottom": 427.140625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 228,
+            "clientWidth": 228,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "שמירה בחשבון שלי",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 162,
+              "y": 447.140625,
+              "width": 147,
+              "height": 44,
+              "right": 309,
+              "bottom": 491.140625
+            },
+            "font": "650 14px / 18.2px \"Rubik Variable\", sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 145,
+            "clientWidth": 145,
+            "disabled": true,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לסטודיו",
+            "testId": null,
+            "rect": {
+              "x": 226,
+              "y": 503.140625,
+              "width": 83,
+              "height": 22.5,
+              "right": 309,
+              "bottom": 525.640625
+            },
+            "font": "15px / 22.5px \"Rubik Variable\", sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 83,
+            "clientWidth": 83,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 1,
+        "shadowRoots": 1
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": [
+          {
+            "src": "http://127.0.0.1:45431/tadazz-design-reference/marketing-logo.webp",
+            "complete": true,
+            "naturalWidth": 1393
+          }
+        ]
+      },
+      "scrollProof": null
+    },
+    {
+      "variant": "before",
+      "engine": "webkit",
+      "locale": "he",
+      "state": "ready",
+      "width": 820,
+      "height": 1180,
+      "screenshots": [
+        "before-webkit-he-820-ready.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 820,
+          "height": 1180
+        },
+        "document": {
+          "width": 820,
+          "height": 1180,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "Tadazz",
+            "testId": null,
+            "rect": {
+              "x": 733.71875,
+              "y": 32,
+              "width": 54.28125,
+              "height": 24,
+              "right": 788,
+              "bottom": 56
+            },
+            "font": "600 16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 54,
+            "clientWidth": 54,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 32,
+              "y": 32,
+              "width": 35.453125,
+              "height": 24,
+              "right": 67.453125,
+              "bottom": 56
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 35,
+            "clientWidth": 35,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "שמירה בחשבון Tadazz שלך",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 161,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 185
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 185,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 209
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H2",
+            "text": "חבילת צוות להתאמה אישית — כותרת ארוכה לבדיקת קריאות וגלישת טקסט במסך קטן",
+            "testId": "package-save-title",
+            "rect": {
+              "x": 97,
+              "y": 229,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 253
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "גרסה 2",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 253,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 277
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H3",
+            "text": "התוכן שנבחר",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 277,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 301
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "משחק: staff-question-bank-with-personalization",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 301,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 325
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "ערכת נושא: staff-party-original",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 325,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 349
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "זמין עד 11.12.2026, 8:12:40",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 349,
+              "width": 626,
+              "height": 24,
+              "right": 723,
+              "bottom": 373
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "מוכן לשמירה",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 97,
+              "y": 393,
+              "width": 626,
+              "height": 28,
+              "right": 723,
+              "bottom": 421
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "שמירה בחשבון שלי",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 577.296875,
+              "y": 441,
+              "width": 145.703125,
+              "height": 44,
+              "right": 723,
+              "bottom": 485
+            },
+            "font": "650 14px / 18.199999px Rubik Variable, sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 144,
+            "clientWidth": 144,
+            "disabled": false,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לתצוגה המקדימה",
+            "testId": null,
+            "rect": {
+              "x": 412.765625,
+              "y": 451,
+              "width": 152.53125,
+              "height": 24,
+              "right": 565.296875,
+              "bottom": 475
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 153,
+            "clientWidth": 153,
+            "disabled": null,
+            "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לסטודיו",
+            "testId": null,
+            "rect": {
+              "x": 313.671875,
+              "y": 451,
+              "width": 87.09375,
+              "height": 24,
+              "right": 400.765625,
+              "bottom": 475
+            },
+            "font": "16px / 24px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 87,
+            "clientWidth": 87,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 2,
+        "shadowRoots": 0
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": []
+      },
+      "scrollProof": null
+    },
+    {
+      "variant": "after",
+      "engine": "webkit",
+      "locale": "he",
+      "state": "ready",
+      "width": 820,
+      "height": 1180,
+      "screenshots": [
+        "after-webkit-he-820-ready.png"
+      ],
+      "observation": {
+        "viewport": {
+          "width": 820,
+          "height": 1180
+        },
+        "document": {
+          "width": 820,
+          "height": 1180,
+          "scrollY": 0
+        },
+        "elements": [
+          {
+            "tag": "A",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 668,
+              "y": 32,
+              "width": 120,
+              "height": 49.953125,
+              "right": 788,
+              "bottom": 81.953125
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "IMG",
+            "text": "",
+            "testId": null,
+            "rect": {
+              "x": 668,
+              "y": 32,
+              "width": 120,
+              "height": 49.953125,
+              "right": 788,
+              "bottom": 81.953125
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 120,
+            "clientWidth": 120,
+            "disabled": null,
+            "href": null,
+            "complete": true,
+            "naturalWidth": 1393
+          },
+          {
+            "tag": "A",
+            "text": "back",
+            "testId": null,
+            "rect": {
+              "x": 32,
+              "y": 34.96875,
+              "width": 68.53125,
+              "height": 44,
+              "right": 100.53125,
+              "bottom": 78.96875
+            },
+            "font": "740 12px / 18px Rubik Variable, sans-serif",
+            "color": "rgb(243, 233, 255)",
+            "background": "rgba(255, 255, 255, 0.035)",
+            "textShadow": "none",
+            "scrollWidth": 67,
+            "clientWidth": 67,
+            "disabled": null,
+            "href": "/studio/games",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H1",
+            "text": "שמירה בחשבון Tadazz שלך",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 207.046875,
+              "width": 626,
+              "height": 45,
+              "right": 723,
+              "bottom": 252.046875
+            },
+            "font": "700 30px / 45px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "בדקו את המשחק ואת ערכת הנושא שנבחרו, ואז שמרו אותם בחשבון.",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 272.140625,
+              "width": 626,
+              "height": 22.5,
+              "right": 723,
+              "bottom": 294.640625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H2",
+            "text": "חבילת צוות להתאמה אישית — כותרת ארוכה לבדיקת קריאות וגלישת טקסט במסך קטן",
+            "testId": "package-save-title",
+            "rect": {
+              "x": 97,
+              "y": 348.3125,
+              "width": 626,
+              "height": 67.5,
+              "right": 723,
+              "bottom": 415.8125
+            },
+            "font": "700 22.5px / 33.75px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "גרסה 2",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 434.484375,
+              "width": 626,
+              "height": 22.5,
+              "right": 723,
+              "bottom": 456.984375
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "H3",
+            "text": "התוכן שנבחר",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 474.53125,
+              "width": 626,
+              "height": 26.3125,
+              "right": 723,
+              "bottom": 500.84375
+            },
+            "font": "700 17.549999px / 26.324999px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "משחק: staff-question-bank-with-personalization",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 518.390625,
+              "width": 586,
+              "height": 22.5,
+              "right": 683,
+              "bottom": 540.890625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 586,
+            "clientWidth": 586,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "LI",
+            "text": "ערכת נושא: staff-party-original",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 540.890625,
+              "width": 586,
+              "height": 22.5,
+              "right": 683,
+              "bottom": 563.390625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 586,
+            "clientWidth": 586,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "P",
+            "text": "זמין עד 11.12.2026, 8:12:42",
+            "testId": null,
+            "rect": {
+              "x": 97,
+              "y": 578.390625,
+              "width": 626,
+              "height": 22.5,
+              "right": 723,
+              "bottom": 600.890625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "DIV",
+            "text": "מוכן לשמירה",
+            "testId": "package-save-status",
+            "rect": {
+              "x": 97,
+              "y": 635.890625,
+              "width": 626,
+              "height": 28,
+              "right": 723,
+              "bottom": 663.890625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 626,
+            "clientWidth": 626,
+            "disabled": null,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "שמירה בחשבון שלי",
+            "testId": "package-save-approve",
+            "rect": {
+              "x": 577.296875,
+              "y": 683.890625,
+              "width": 145.703125,
+              "height": 44,
+              "right": 723,
+              "bottom": 727.890625
+            },
+            "font": "650 14px / 18.199999px Rubik Variable, sans-serif",
+            "color": "rgb(23, 16, 41)",
+            "background": "rgb(231, 255, 55)",
+            "textShadow": "none",
+            "scrollWidth": 144,
+            "clientWidth": 144,
+            "disabled": false,
+            "href": null,
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לתצוגה המקדימה",
+            "testId": null,
+            "rect": {
+              "x": 422.296875,
+              "y": 694.640625,
+              "width": 143,
+              "height": 22.5,
+              "right": 565.296875,
+              "bottom": 717.140625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 143,
+            "clientWidth": 143,
+            "disabled": null,
+            "href": "/studio/package-preview/design_consent_visual_upload_01/2/staff-question-bank-with-personalization",
+            "complete": null,
+            "naturalWidth": null
+          },
+          {
+            "tag": "A",
+            "text": "חזרה לסטודיו",
+            "testId": null,
+            "rect": {
+              "x": 328.640625,
+              "y": 694.640625,
+              "width": 81.65625,
+              "height": 22.5,
+              "right": 410.296875,
+              "bottom": 717.140625
+            },
+            "font": "15px / 22.5px Rubik Variable, sans-serif",
+            "color": "rgb(251, 247, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none",
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "disabled": null,
+            "href": "/studio",
+            "complete": null,
+            "naturalWidth": null
+          }
+        ],
+        "mainCount": 1,
+        "shadowRoots": 1
+      },
+      "imageSettle": {
+        "result": "settled",
+        "images": [
+          {
+            "src": "http://127.0.0.1:45431/tadazz-design-reference/marketing-logo.webp",
+            "complete": true,
+            "naturalWidth": 1393
+          }
+        ]
+      },
+      "scrollProof": null
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "before-chromium-en-1365-ready.png",
+      "sha256": "a7b7d58daac11f57f224c57dfed3c1d103615c6fcf0d1da61a3bed83274ea847",
+      "bytes": 43877
+    },
+    {
+      "file": "after-chromium-en-1365-ready.png",
+      "sha256": "3e78170c3a6945b7e00c729567d988db4976768b8b65ef32ecb699ff11fda7ff",
+      "bytes": 59959
+    },
+    {
+      "file": "after-chromium-en-1365-ready-scrolled.png",
+      "sha256": "ed4896f709575b995758d58a63d611f4d4817ce59be9637fed9536a95ada2873",
+      "bytes": 51668
+    },
+    {
+      "file": "after-chromium-en-1365-ready-keyboard-focus.png",
+      "sha256": "7b093af5422d8248990084e6b61771434ac276a162ed7fde505e6a01f1dded20",
+      "bytes": 60057
+    },
+    {
+      "file": "before-chromium-he-390-ready.png",
+      "sha256": "cb1e4e36500daf8ffac5c1e8255b63dfa9426f40ae8ed1907cecd580895be5b5",
+      "bytes": 34073
+    },
+    {
+      "file": "after-chromium-he-390-ready.png",
+      "sha256": "77f71e70394d4f42d78a879ad3a2a096a95b532a5db7659e4abfecd03bd0f228",
+      "bytes": 46865
+    },
+    {
+      "file": "after-chromium-he-390-ready-scrolled.png",
+      "sha256": "8fefc8dccc8698e5871af884dfc003345479393924d00e081a8636ce8286ed50",
+      "bytes": 36596
+    },
+    {
+      "file": "before-chromium-he-390-expired.png",
+      "sha256": "4643bf76edab9b98e45db9eef9fdeffe6e43ad4110dc65ea89c0e1e1585d778f",
+      "bytes": 18704
+    },
+    {
+      "file": "after-chromium-he-390-expired.png",
+      "sha256": "e1123098cb46f0416cfdcc26fcc902b76d00dbbe9436ca378dea63a53084013a",
+      "bytes": 31995
+    },
+    {
+      "file": "before-webkit-he-820-ready.png",
+      "sha256": "46ccf77a4d07c53b8457712d9d13398decc60a815fee540e3ca806c8a1671f73",
+      "bytes": 51161
+    },
+    {
+      "file": "after-webkit-he-820-ready.png",
+      "sha256": "5ef626ce9ec755da2619e9c84ff1ccfa9a15d2b42fda6ec71e81fe51a1d5b84f",
+      "bytes": 67511
+    }
+  ],
+  "errors": [],
+  "blocked": [],
+  "synthetic": true,
+  "customerData": false,
+  "physicalDevice": false,
+  "independentQuality": false,
+  "buildInputProof": {
+    "keys": 3346,
+    "effectiveInputDifferences": [
+      "extensions/src/site/web/studio/StudioPackagePreview.tsx"
+    ],
+    "jsByteIdentical": false,
+    "rawOutputHashesPreserved": true
+  },
+  "noApprovalOrInstallWrites": true,
+  "requests": [
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_en_ready_consent_case01"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/api/packages/save-consents/design_en_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_en_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/tadazz-design-reference/marketing-logo.webp"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/api/packages/save-consents/design_en_ready_consent_case01"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/api/packages/save-consents/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/tadazz-design-reference/marketing-logo.webp"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/api/packages/save-consents/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_he_expired_consent_case01"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_he_expired_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/tadazz-design-reference/marketing-logo.webp"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "before",
+      "method": "GET",
+      "path": "/api/packages/save-consents/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/studio/package-save-consent/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.css"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/fixture.mjs"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/api/packages/save-consents/design_he_ready_consent_case01"
+    },
+    {
+      "variant": "after",
+      "method": "GET",
+      "path": "/tadazz-design-reference/marketing-logo.webp"
+    }
+  ],
+  "findings": [],
+  "sourceUnchanged": true,
+  "limits": "Actual StudioPackageSaveConsent/ReferenceCanvas/native Card and controls; synthetic isolated session and GET inspection only. Null-inspection state is component-only, not expired-route/auth admission; no empty/malformed-ID admission is tested. No auth, approval/save/install, physical-device or production acceptance."
+}

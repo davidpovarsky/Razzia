@@ -1,0 +1,70 @@
+{
+  "atUtc": "2026-12-11T08:12:10.362754+00:00",
+  "status": "PASS_BOUNDED_BRAND_LAYOUT_SCOPE",
+  "sourceBefore": "872f97669a15c5b53248226137b67bca46412812",
+  "sourceAfter": "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+  "productFile": "extensions/src/site/web/studio/StudioPackagePreview.tsx",
+  "independentQualityAcceptance": false,
+  "cases": 8,
+  "originalImages": 11,
+  "personallyOpenedImages": [
+    "before-chromium-en-1365-ready.png",
+    "after-chromium-en-1365-ready.png",
+    "after-chromium-en-1365-ready-scrolled.png",
+    "after-chromium-en-1365-ready-keyboard-focus.png",
+    "before-chromium-he-390-ready.png",
+    "after-chromium-he-390-ready.png",
+    "after-chromium-he-390-ready-scrolled.png",
+    "before-chromium-he-390-expired.png",
+    "after-chromium-he-390-expired.png",
+    "before-webkit-he-820-ready.png",
+    "after-webkit-he-820-ready.png"
+  ],
+  "acceptedObservations": [
+    "Actual native StudioPackageSaveConsent now uses the Tadazz logo and dark Studio page surface.",
+    "Native heading hierarchy is larger; original selected-content, status and action controls remain readable.",
+    "Long Hebrew title and IDs wrap within390px without horizontal clipping; ordinary wheel reaches the save and return controls.",
+    "WebKit820px Hebrew page keeps heading, package title, status and actions separated and readable.",
+    "Synthetic null-inspection status remains readable with disabled save action; this is not expired-route admission.",
+    "The after page has one main landmark; the before page had two.",
+    "The original single keyboard Tab produces a visible yellow focus outline on the logo link."
+  ],
+  "preservedOpenIssue": {
+    "id": "CONSENT_HEADER_BACK_LOCALIZATION",
+    "observedIn": "Both baseline and candidate EN/HE screenshots",
+    "text": "Literal lowercase back is displayed because common:back is absent. This is pre-existing and excluded from completed brand/layout scope.",
+    "correctExistingKey": "tadazzSite:Back",
+    "separateSuccessor": true
+  },
+  "scopeLimits": [
+    "Synthetic isolated session and GET inspection only. No authenticated session, actual expiry, approval/save/install, persistence or customer-data writes.",
+    "No physical iPad/phone or complete keyboard/screen-reader conformance claim.",
+    "No whole-platform or complete localization acceptance.",
+    "Selected contents use existing raw IDs; metadata display-name behavior is outside this visual patch."
+  ],
+  "resource": {
+    "seconds": 31.042,
+    "peakOwnedRssBytes": 942125056,
+    "limitOwnedRssBytes": 1073741824,
+    "exitCode": 0,
+    "forcedCleanup": false,
+    "externalProbes": [
+      "2026-12-11T07:58:29.842167+00:00",
+      "2026-12-11T07:58:30.103742+00:00"
+    ],
+    "all20IdentitiesGone": true,
+    "ownedPortsClosed": [
+      45430,
+      45431
+    ]
+  },
+  "inputIntegrity": {
+    "uniqueCompilerInputs": 3337,
+    "independentMaterializedSourceInputs": 2142,
+    "independentServedReferenceAssets": 69,
+    "originalOutputsOrdinaryNlink1": 28,
+    "dependencyCacheHardlinkedInputs": 103,
+    "dependencyCacheBytesRehashedUnchanged": true,
+    "allProductAndServedAssetBytesUnchanged": true
+  }
+}

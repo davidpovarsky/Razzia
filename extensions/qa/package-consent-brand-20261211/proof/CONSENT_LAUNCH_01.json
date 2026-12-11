@@ -1,0 +1,34 @@
+{
+  "atUtc": "2026-12-11T07:57:15.226279+00:00",
+  "pid": 1070220,
+  "startTicks": 91532198,
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/run-bounded.py",
+    "capture",
+    "/mnt/development/projects/tadazz-design-consent-source-4eb7-a98c060f",
+    "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/pass-01-independent-872",
+    "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/harness-v4-independent-assets/native-check.mjs"
+  ],
+  "freshAvailableBytes": 6780108800,
+  "freshFreeDiskBytes": 2350235648,
+  "inputFilesRehashed": 2211,
+  "globalBrowsersBefore": [],
+  "portsBefore": [
+    {
+      "port": 45430,
+      "closed": true
+    },
+    {
+      "port": 45431,
+      "closed": true
+    }
+  ],
+  "sourceSha": "4eb7f4ba1284c2f179cd1985132caf0780bef8a3",
+  "driverSha256": "d592533462b5584c9a1c5dc542aef5dc6543b8d09b461733dc2968258b7cc201",
+  "controllerSha256": "1a06da9abd27ad01b5fbf6f54369b488922260ce834251cdb87fad4c85e5d906",
+  "log": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/consent-launch-01.log",
+  "status": "RUNNING",
+  "runtimeScope": "Original8 actual-consent component cases, GETonly, no approval/save/install/auth"
+}
