@@ -455,6 +455,10 @@ canvas.homepage-show-trophy {
     width: clamp(23px, 6.6cqw, 35px);
     font-size: clamp(13px, 3.3cqw, 18px);
   }
+  .homepage-show-score small {
+    font-size: 12px;
+    line-height: 1.25;
+  }
   canvas.homepage-show-trophy {
     width: 68%;
   }
