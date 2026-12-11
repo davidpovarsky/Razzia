@@ -1,0 +1,162 @@
+[
+  {
+    "file": "screenshots/before-narrow-sidebar-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-narrow-sidebar-en.png",
+    "sha256": "11e2db6552b2536c807f303ce87f7056f5cef5e92f546e39cfded027ffcfff5c",
+    "bytes": 15308,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-narrow-sidebar-en-more-menu.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-narrow-sidebar-en-more-menu.png",
+    "sha256": "b90c09c9075326bfe975dde96e83c7c252370c804847a7ec05e704b96b7924d5",
+    "bytes": 21326,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-narrow-sidebar-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-narrow-sidebar-he.png",
+    "sha256": "76e71796163d8351b756740b6e7d5ebc0470b82a2dd606791603f141eee3dbc8",
+    "bytes": 15035,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-narrow-sidebar-he-more-menu.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-narrow-sidebar-he-more-menu.png",
+    "sha256": "b86f5bb5430e625cf6fc1ee5cdb608779f8cf344e91d74c1ec0b6cdc27b09459",
+    "bytes": 20071,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-ipad-drawer-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-ipad-drawer-en.png",
+    "sha256": "4995aeca35b1946016baa65f21b3a07c96ddab43607c40cec5bf3a6e3d1e217a",
+    "bytes": 14440,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-ipad-drawer-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-ipad-drawer-he.png",
+    "sha256": "c3b7e9a959a5fb45df6d0b2339020475ca333735b57704876977184170aa45f8",
+    "bytes": 14242,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-wide-drawer-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-wide-drawer-en.png",
+    "sha256": "ffb3978eb29ee86a8d771e2b96099d8cee75d4275429ad7c636333ff55f95722",
+    "bytes": 15832,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-wide-drawer-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-wide-drawer-he.png",
+    "sha256": "9a7364cb4ba43c5a5a6e8df3a8906a054ddd2eec339fa307d1342529ee08d909",
+    "bytes": 15278,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-phone-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-phone-en.png",
+    "sha256": "a2755bd248492bba76b3ff38e0891b4ff6493cf2787e56f203efbec07841b0f1",
+    "bytes": 13502,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/before-phone-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/before-phone-he.png",
+    "sha256": "0bc8eb379a44874d675fa98c9a179e6c8ee10395a8fd80e1bb72ed84237ab41d",
+    "bytes": 13060,
+    "personallyOpened": true,
+    "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7"
+  },
+  {
+    "file": "screenshots/after-narrow-sidebar-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-narrow-sidebar-en.png",
+    "sha256": "756a07d61c4d310c8f0dc4f1a2de023c45461fb751d981feb5d5acd6e260b627",
+    "bytes": 21100,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-narrow-sidebar-en-more-menu.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-narrow-sidebar-en-more-menu.png",
+    "sha256": "9c79103ed6b222a705cafa10412e70286f679474538e280f7f49d7b2f4dbb551",
+    "bytes": 27087,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-narrow-sidebar-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-narrow-sidebar-he.png",
+    "sha256": "ae8f5a17c65d018c8a5533a90036faad9c6ad55637a9298bc6ba01dc298e1581",
+    "bytes": 18684,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-narrow-sidebar-he-more-menu.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-narrow-sidebar-he-more-menu.png",
+    "sha256": "160f243e374a9b357ff4ade32ee898287b5fa8da55ead5e91dc27d27c976b099",
+    "bytes": 23640,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-ipad-drawer-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-ipad-drawer-en.png",
+    "sha256": "0c6da5e45f7a520bb9bafee280f284a2cc32de580f13d3d0bd3b7f3e488e5861",
+    "bytes": 19617,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-ipad-drawer-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-ipad-drawer-he.png",
+    "sha256": "7f8423e8026b11c9e68e59aef07690c3c11b7044ed873c1426201519d7595d14",
+    "bytes": 17631,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-wide-drawer-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-wide-drawer-en.png",
+    "sha256": "318c8106f974fda6500d875cbe412c5f351ad7a0cb2a25596c8d00b8a7b98c58",
+    "bytes": 19382,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-wide-drawer-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-wide-drawer-he.png",
+    "sha256": "2a12e5dbca542906b2e6f9ee81b28b6884383b24f2ceb962b2b918c600cdf83f",
+    "bytes": 17638,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-phone-en.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-phone-en.png",
+    "sha256": "8394b3dd304cee51165ab7e907be4908409e729a34114427d2d623c5753b1c54",
+    "bytes": 17585,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  },
+  {
+    "file": "screenshots/after-phone-he.png",
+    "source": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-05-sealed/after-phone-he.png",
+    "sha256": "38ace1a66acaa9bcacca51c36e2895006914ec97a354af10cfb0f6c3a6a52d6d",
+    "bytes": 15642,
+    "personallyOpened": true,
+    "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9"
+  }
+]

@@ -1,0 +1,15 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/src/locales/de/extensions.json with { type: 'json' }'
+    at async open (node:internal/fs/promises:1345:25)
+    at async Object.readFile (node:internal/fs/promises:2003:14)
+    at async file:///mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/qa/editor-toolbar-recovery-20261211/native-check.mjs:82:139 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/src/locales/de/extensions.json with { type: 'json' }"
+}
+
+Node.js v24.22.0

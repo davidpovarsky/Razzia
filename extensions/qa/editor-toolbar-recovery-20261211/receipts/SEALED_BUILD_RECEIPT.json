@@ -1,0 +1,72 @@
+{
+  "source": "9dc663096a38adde6a0874a956ad61be2fb665c9",
+  "baseline": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "sourceRoot": "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f",
+  "status": "Both native frontend compilations and complete metadata resolution succeeded; no browser launched in pass04",
+  "originalStop": "Fixture-only JS byte-equality assertion. Raw output hashes differ; observed sample differences are minified local identifiers. No semantic identity is inferred from byte normalization.",
+  "inputCounts": {
+    "before": 3222,
+    "after": 3222
+  },
+  "effectiveInputDifferences": [
+    "packages/web/src/features/quizz/components/studio/studio-question-shuffle.css"
+  ],
+  "unknownInputErrors": {
+    "before": [],
+    "after": []
+  },
+  "builds": [
+    {
+      "variant": "before",
+      "script": "before.mjs",
+      "scriptSha256": "0e15ec8fd11ff02f35462769655a3a36dcdb77de0aa0615548039ffa7c039333",
+      "scriptBytes": 5619494,
+      "css": "before.css",
+      "cssSha256": "1b247f315d60fa1a6385885cda0f3059eebb6975402a173d9392d997d9fb94f7",
+      "cssBytes": 575927
+    },
+    {
+      "variant": "after",
+      "script": "after.mjs",
+      "scriptSha256": "8cf2b330fca0122bb76261af5634019f20e56e0ccb7c082bcafc31ccab46f359",
+      "scriptBytes": 5619494,
+      "css": "after.css",
+      "cssSha256": "e12f96f8a61c5fc48d5510b8eed0abda275d858d43031556b5d9b75f099c71b3",
+      "cssBytes": 577295
+    }
+  ],
+  "receiptFiles": [
+    {
+      "file": "EAGER_GLOB_INPUTS.json",
+      "sha256": "f1c358051c9ab2138c75417907f95b620cfba749380f5854d13d1148c9befd79"
+    },
+    {
+      "file": "TAILWIND_INPUTS.json",
+      "sha256": "add3c2f1aa03c047380abede5745388cc0560f90eabbf6e00d758ceb89e42cb7"
+    },
+    {
+      "file": "after-BUILD_INPUTS.json",
+      "sha256": "0de5c378506fe18b5b1da49945dd691ee97ddb37ce10c7b5c0ed06bd87cd9ce5"
+    },
+    {
+      "file": "after-BUILD_METAFILE.json",
+      "sha256": "6b64abf291d06dd19ad2b22527a9c73d09488950c52f70f32064588385853b3a"
+    },
+    {
+      "file": "after-METADATA_ERRORS.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "before-BUILD_INPUTS.json",
+      "sha256": "d03fdf81703a30c097e0466bfa8a4a7a0b2c214affab0dc1c2854324265f8be1"
+    },
+    {
+      "file": "before-BUILD_METAFILE.json",
+      "sha256": "95d2a886f33705700e75e4f1f8c5de6883183f177b83656b74fc363741e2d0c4"
+    },
+    {
+      "file": "before-METADATA_ERRORS.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ]
+}
