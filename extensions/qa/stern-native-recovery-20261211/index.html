@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stern · Native visual acceptance</title>
+<style>
+:root{color-scheme:light;--ink:#201a32;--muted:#5c556b;--paper:#f5f1e9;--line:#dcd4c7;--accent:#5d3d9b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1440px;margin:auto;padding:32px 24px 64px}header{max-width:1000px;padding:12px 0 28px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-.035em;margin:12px 0 16px}h2{font-size:26px;margin:0 0 6px}h3{font-size:20px;line-height:1.3;margin:0}
+p{margin:10px 0}.lead{font-size:19px;max-width:850px}.meta{color:var(--muted);font-size:14px}code{font-size:.88em;overflow-wrap:anywhere}a{color:#493278;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #6545a6;outline-offset:4px}
+.status{display:inline-block;margin:8px 0;padding:6px 11px;border:1px solid #cbb7e6;border-radius:20px;background:#eee5f8;font-size:13px;font-weight:700}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 28px}nav a{padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#fff}
+section{margin-top:32px}.section-note{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden;box-shadow:0 2px 8px #241b3210}figure a{display:block;background:#0b0419}figure img{display:block;width:100%;height:auto}figcaption{padding:18px 20px}figcaption p{font-size:14px;color:var(--muted);margin:7px 0 0}.round{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:5px}.phone-grid{max-width:850px}.phone-grid figure{display:flex;flex-direction:column}.phone-grid figure a{display:flex;justify-content:center}.phone-grid img{width:min(100%,390px)}
+.receipt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.metric{border-left:3px solid #bba0d8;padding-left:14px}.metric strong{display:block;font-size:28px}.metric span{font-size:14px;color:var(--muted)}
+ul{padding-left:22px}.notes{max-width:980px}footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:14px}
+@media(max-width:760px){main{padding:22px 16px 40px}.grid{grid-template-columns:1fr;gap:18px}.phone-grid{max-width:430px}.metrics{grid-template-columns:1fr}header{padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Tadazz · QA evidence · 11 December 2026</div>
+<h1>Stern: original character,<br>live editable type.</h1>
+<p class="lead">Four corrected native round screens and two phone checks, captured from the same frozen source. Every image below is an actual production-renderer screenshot with controlled QA content.</p>
+<div class="status">Ready for independent Quality review · not deployed</div>
+<p class="meta">Source <code>5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4</code><br>Actual NativeClassicScene → director → TadazzV4StageAdapter. No customer game was changed.</p>
+<nav aria-label="Gallery sections"><a href="#rounds">Four rounds</a><a href="#phones">Phone checks</a><a href="#motion">Pause / resume proof</a><a href="gallery-manifest.json">File provenance</a><a href="README.md">Review notes</a></nav>
+</header>
+<section id="rounds" aria-labelledby="rounds-title">
+<h2 id="rounds-title">Corrected projector composition</h2>
+<p class="section-note">1920 × 1080 · Hebrew · complete illustration layers · live native titles. Open any image for its unmodified full-resolution PNG.</p>
+<div class="grid">
+<figure><a href="images/round-01-projector.png"><img src="images/round-01-projector.png" alt="Round 1: gold family star and secondary stars on the original cream theatre, with a separate live Hebrew title." width="1920" height="1080"></a><figcaption><div class="round">Round 01 · Family Mix-Up</div><h3 lang="he" dir="rtl">הכוכבים של שטרן</h3><p>Original cream lighting restored. Live dark-blue copy remains separate from the foreground illustration.</p></figcaption></figure>
+<figure><a href="images/round-02-projector.png"><img src="images/round-02-projector.png" alt="Round 2: gold family tree with four portrait medallions on the cream theatre, with live Hebrew title and subtitle." width="1920" height="1080" loading="lazy"></a><figcaption><div class="round">Round 02 · Family Mix-Up</div><h3 lang="he" dir="rtl">חוזרים לשורשים</h3><p>Final-source follow-up using the exact retained JavaScript and CSS bundle. No rebuild or alternate renderer.</p></figcaption></figure>
+<figure><a href="images/round-03-projector.png"><img src="images/round-03-projector.png" alt="Round 3: burgundy family album and floating sepia photographs on the original theatre, with live cream Hebrew copy." width="1920" height="1080" loading="lazy"></a><figcaption><div class="round">Round 03 · Through the Years</div><h3 lang="he" dir="rtl">רגעים שלא שוכחים</h3><p>The generic purple veil is absent. The original burgundy theatre and album remain visible.</p></figcaption></figure>
+<figure><a href="images/round-04-projector.png"><img src="images/round-04-projector.png" alt="Round 4: gold lightbulb with colored puzzle pieces and question marks on the purple theatre, with live cream Hebrew copy." width="1920" height="1080" loading="lazy"></a><figcaption><div class="round">Round 04 · Tadazz Classic</div><h3 lang="he" dir="rtl">אתגר המוחות</h3><p>Original stage palette and full-frame art retained. The title uses the selected native theme typography.</p></figcaption></figure>
+</div>
+</section>
+<section id="phones" aria-labelledby="phones-title">
+<h2 id="phones-title">Readable phone copy</h2>
+<p class="section-note">390 × 844 viewport · actual wide stage remains intact. Default subtitle text is about 19.5 rendered pixels, previously about 13 pixels. These captures do not claim a new portrait gameplay layout.</p>
+<div class="grid phone-grid">
+<figure><a href="images/round-01-phone.png"><img src="images/round-01-phone.png" alt="Full phone viewport showing Round 1 with larger readable Hebrew copy beside the complete original family star." width="390" height="844" loading="lazy"></a><figcaption><div class="round">Round 01 · 390px phone</div><h3>Clear title and subtitle</h3><p>The full-frame image geometry stays unchanged; live copy has enough vertical room without overlapping the art.</p></figcaption></figure>
+<figure><a href="images/round-04-phone.png"><img src="images/round-04-phone.png" alt="Full phone viewport showing Round 4 with cream Hebrew text on the purple theatre beside the complete lightbulb illustration." width="390" height="844" loading="lazy"></a><figcaption><div class="round">Round 04 · 390px phone</div><h3>High contrast on dark art</h3><p>The narrow responsive defaults preserve native editable text settings. English, 320px and authored edit checks are recorded in the full evidence.</p></figcaption></figure>
+</div>
+</section>
+<section id="motion" aria-labelledby="motion-title" class="receipt">
+<h2 id="motion-title">Actual live pause and resume</h2>
+<p>These are native browser animation-timeline measurements of the foreground layer. Pause uses the real live-playback prop; the fixture does not freeze CSS itself.</p>
+<div class="metrics"><div class="metric"><strong>200.01 ms</strong><span>Timeline advancement while running</span></div><div class="metric"><strong>0 ms</strong><span>Advancement while paused</span></div><div class="metric"><strong>183.33 ms</strong><span>Advancement after resume</span></div></div>
+<p><a href="motion-receipt.json">Open the frozen motion receipt</a> · The paused translate value stayed identical. The Classic no-art screenshot also remained byte-identical to its earlier control.</p>
+</section>
+<section class="notes" aria-labelledby="scope-title"><h2 id="scope-title">What this evidence establishes</h2><ul>
+<li>All six images were opened and visually inspected after capture. All four final-source round compositions are represented.</li>
+<li>The backdrop, foreground and live copy use the supported production theme and card-background contracts. The native director completed the transition.</li>
+<li>The original four flat approvals remain unchanged in the recovery evidence. The eight extracted production layers are derived edits with complete provenance.</li>
+<li>Historical failures are retained and source-labelled in the full evidence; the gallery contains only the corrected source images.</li>
+<li>Independent acceptance, physical-device Safari and complete authenticated Show Preparation remain outside this source fixture. Engineering owns merge and deployment.</li>
+</ul></section>
+<footer>QA-only evidence. No analytics, remote fonts, network dependencies or application writes. Screenshot bytes are unchanged; <a href="gallery-manifest.json">the manifest</a> records their hashes and source capture reports.</footer>
+</main>
+</body>
+</html>

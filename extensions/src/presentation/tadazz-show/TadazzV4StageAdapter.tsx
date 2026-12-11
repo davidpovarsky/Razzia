@@ -65,6 +65,8 @@ export interface TadazzV4StageAdapterProps extends TadazzStageProps {
   v4Labels?: Partial<TadazzV4Labels>
   guessOffLook?: boolean
   fitRevision?: number
+  /** An admitted authored transition owns the post-wipe custom screen. */
+  authoredInterim?: boolean
   onCue?: (cue: TadazzV4Cue) => void
   onQuestionPresented?: (questionKey: string) => void
   onResolveStoryTie?: (contestantIndex: number) => void
@@ -126,6 +128,7 @@ export const TadazzV4StageAdapter = forwardRef<
     reducedMotion = false,
     livePlayback,
     fitRevision = 0,
+    authoredInterim = false,
     className,
     onModeChange,
     onCue,
@@ -163,6 +166,8 @@ export const TadazzV4StageAdapter = forwardRef<
   // The director owns the painted mode. Split socket updates can temporarily
   // remove custom content while it deliberately holds the current scene.
   const heldCustomScreenRef = useRef(customScreen)
+  const authoredInterimRef = useRef(false)
+  authoredInterimRef.current = authoredInterim && Boolean(customScreen)
 
   if (customScreen) {
     heldCustomScreenRef.current = customScreen
@@ -850,6 +855,10 @@ export const TadazzV4StageAdapter = forwardRef<
         recapPagerRef.current?.update(playback)
       },
       async showInterlude({ title, subtitle, eyebrow }) {
+        if (authoredInterimRef.current) {
+          await this.showCustomScreen()
+          return
+        }
         setScreenMode("none")
         setMode("custom")
         cardsOnStageKeyRef.current = null

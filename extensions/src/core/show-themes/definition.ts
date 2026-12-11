@@ -1,7 +1,10 @@
 import { z } from "zod"
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import { answerEntrancePresetSchema } from "../answer-entrances"
-import { familyMixupEditableElements } from "./family-mixup-editable-elements"
+import {
+  familyMixupEditableElements,
+  nativeInterimEditableElements,
+} from "./family-mixup-editable-elements"
 import { isCompiledOriginalThemeVersion } from "./approved-theme-versions"
 import { runtimePinSchema, sandboxDefinitionSchema } from "../packages/protocol"
 import {
@@ -568,9 +571,16 @@ export function defaultEditableElements(
     return definition.editableElements
   }
 
-  return definition.id === "family-mixup" &&
+  if (
+    definition.id === "family-mixup" &&
     definition.rendererId === "tadazz-original-stage"
-    ? familyMixupEditableElements
+  ) {
+    return familyMixupEditableElements
+  }
+
+  return definition.rendererId === "tadazz-original-stage" ||
+    definition.rendererId === "tadazz-classic-stage"
+    ? nativeInterimEditableElements
     : []
 }
 
