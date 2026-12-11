@@ -98,7 +98,7 @@ def main():
           "--property=Type=exec","--property=User=0","--property=Group=0",
           "--property=PrivateNetwork=yes","--property=MemoryMax=1073741824","--property=MemorySwapMax=0",
           "--property=CPUQuota=100%","--property=TasksMax=128","--property=RuntimeMaxSec=140",
-          "--property=KillMode=control-group","--property=WorkingDirectory="+str(source),
+          "--property=KillMode=control-group","--property=WorkingDirectory="+str(root),
           "--setenv=TMPDIR="+str(tmp),"--setenv=PATH="+str(pathlib.Path(rec["node"]).parent)+":/usr/bin:/bin",
           "--setenv=PYTHONDONTWRITEBYTECODE=1","--setenv=GIT_NO_LAZY_FETCH=1",
           "/usr/bin/python3","-B",str(HERE/"pack-then-compile.py"),str(output)]
@@ -108,7 +108,7 @@ def main():
           "--property=PrivateNetwork=yes","--property=MemoryMax=1610612736","--property=MemorySwapMax=0",
           "--property=CPUQuota=100%","--property=TasksMax=128","--property=RuntimeMaxSec=175","--property=TimeoutStopSec=10",
           "--property=KillMode=control-group","--property=NoNewPrivileges=yes","--property=ProtectSystem=strict",
-          "--property=ProtectHome=read-only","--property=WorkingDirectory="+str(source),
+          "--property=ProtectHome=read-only","--property=WorkingDirectory="+str(root),
           "--property=ReadWritePaths="+str(evidence)+" "+str(tmp),
           "--setenv=TADAZZ_NATIVE_NODE="+rec["node"],"--setenv=TADAZZ_NATIVE_BROWSER_CACHE="+rec["browserCache"],
           "--setenv=TMPDIR="+str(tmp),"--setenv=PATH="+str(pathlib.Path(rec["node"]).parent)+":/usr/bin:/bin",

@@ -11,13 +11,13 @@
   },
   {
     "path": "run_phase.py",
-    "bytes": 20566,
-    "sha256": "449b1de8f8d8017711e5816384d7be81bb1fa8321cb2d7ee9c7291595f89b053"
+    "bytes": 20562,
+    "sha256": "3ec04df855b1e8c1cef4ba5294510b1869e0add4a7d0f47b6ec40125bc542169"
   },
   {
     "path": "run-bounded.py",
-    "bytes": 4898,
-    "sha256": "d9e5ab56776da8d1b412dda055fafa147f84274fb3ecef0f380176c1e4178272"
+    "bytes": 4909,
+    "sha256": "13b1fe64363562fcab989aaabd28711c80b24a73a956aa4b3ed34c8029953fd7"
   },
   {
     "path": "receiver_support.py",
@@ -66,8 +66,8 @@
   },
   {
     "path": "plan.json",
-    "bytes": 13549,
-    "sha256": "3dfc0502309b73c228af9a86a6adb37a592c82b227cd2766e910d91bdcaead88"
+    "bytes": 15178,
+    "sha256": "ee923cab1909b7d6e7dedbd09ecc8ff8df7d32896ed592b641c9fb4f45677d72"
   },
   {
     "path": "tadazz-real-native-prepublication.yml",
@@ -76,8 +76,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 5506,
-    "sha256": "25f30585313cbbe7e9a812916a77d16acae3d108e1f8343520fdfc88dff8bfd6"
+    "bytes": 6869,
+    "sha256": "cd2bf622dc88a5f59a1f2454a43aaf5f2ba79b1ad9a6983f308c4de8fdc1200d"
   },
   {
     "path": "ORIGINAL_COMPILER_BINDING_DELTA.patch",
@@ -103,5 +103,10 @@
     "path": "SYSTEMD_FAILURE_DIAGNOSTICS_DELTA.patch",
     "bytes": 5232,
     "sha256": "fb31f3911cb3097ac0afaa857f1a92390e65a106e0eb6ad878cbc934e20241ba"
+  },
+  {
+    "path": "OWNED_RECEIVER_WORKING_DIRECTORY_DELTA.patch",
+    "bytes": 2209,
+    "sha256": "b7be943aa49b271b54240a003c0fa6dfbd738c4936b2e5f8834a49b1d26e0640"
   }
 ]

@@ -58,7 +58,7 @@ def grace(seconds):
   process.poll()
   time.sleep(.1)
 with log.open("w") as handle:
- process=subprocess.Popen(command,stdout=handle,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+ process=subprocess.Popen(command,cwd=source,stdout=handle,stderr=subprocess.STDOUT,env=env,start_new_session=True)
  try:
   while process.poll() is None:
    table=snapshot();remember(table)

@@ -74,8 +74,14 @@ Historical8940 success does not prove9ac. Historical Time WebKit CSP failures
 remain; this matrix is Chromium only. Programmatic native focus/key scrolling
 is not a full Tab-navigation accessibility audit. Actual scenes need a fresh
 independent read. Rights/content/accessibility/performance declarations are
-separate. Stage2 real publication/install/save/reopen49 remains open.
+separate. Stage2 full-app public installation/save/reopen remains open; 49 denotes assertions in one BirthdaySpotlight journey, not 49 cases.
 
 ## Held systemd failure diagnostics
 
 Run 48806922410 authenticated17 proves a systemd dependency startup failure, with no InvocationID or compiler receipt. The failed dependency is unknown because no journal was exported. This successor adds only bounded, read-only diagnostics after original cleanup and two closure probes. WorkingDirectory, compiler/source paths, unit commands, workloads, limits and assertions remain unchanged. The /mnt working-directory mount dependency is a documented hypothesis, not an observed cause. No retry or execution is authorized by this held packet.
+
+## Owned receiver startup directory correction (held)
+
+The authenticated run 48814273703 diagnostic records mnt.mount exiting with status 32 before the compile service could start. The source itself was accessible on the root ext4 filesystem. The underlying mount-program reason is not established. systemd255 adds mount dependencies for WorkingDirectory. This proposal changes the two outer service startup directories to the already owned receiver root under RUNNER_TEMP. All actual source paths, source manifests and the original worker path guard stay unchanged. The existing bounded Node launcher explicitly preserves cwd=source; packing and the original worker already use it. The worker private root remains under the receiver temporary directory, with its original read-only binds and security/resource controls.
+
+This is a three-line execution delta, not a host mount configuration repair. It preserves both failed startup attempts, all original commands/cases/caps/cleanup and the independent post-phase compiled-input verification. No new runtime grant, actual compiler output, screenshot acceptance or Stage2 publication approval is implied. The packet binds complete byte inverses and authentic raw18 diagnostics; a new independently reviewed hosted attempt is still required.
