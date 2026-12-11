@@ -825,3 +825,59 @@
   background: #f8da79;
   box-shadow: 0 6px #c79548;
 }
+
+/* Original celebration stationery uses clean gold edges, not the generic
+   neon card effect. Text and number badges remain crisp in every scene. */
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot
+  .answer-card {
+  border-color: var(--gold);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .answer-card::before {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot
+  :is(.answer-title, .answer-index, .result-percentage) {
+  text-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot
+  .answer-index {
+  color: var(--ink);
+  background: var(--cream);
+  border-color: var(--gold);
+  box-shadow: none;
+}
+
+.tzv4-stage[data-theme-palette]:is(
+    [data-theme-palette="perfect-pair"],
+    [data-theme-palette="birthday-spotlight"],
+    [data-theme-palette="through-the-years"]
+  )
+  .choice-slot:is(.is-selected, .is-favourite)
+  .answer-card {
+  outline: 4px solid var(--gold);
+  outline-offset: 2px;
+}
