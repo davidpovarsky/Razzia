@@ -149,7 +149,6 @@ export function HomepageShowPreview() {
       className="homepage-show-preview"
       data-phase={phase}
       data-paused={paused}
-      dir="ltr"
       aria-label={t("Animated Tadazz gameshow preview")}
     >
       <style>{styles}</style>
@@ -174,7 +173,7 @@ export function HomepageShowPreview() {
         >
           <div className="homepage-show-question-top">
             <FitText limit={55}>
-              The whole family is leaving. Who’s holding everyone up?
+              {t("The whole family is leaving. Who’s holding everyone up?")}
             </FitText>
             {(phase === "timer" || revealed) && (
               <div
@@ -229,7 +228,7 @@ export function HomepageShowPreview() {
               >
                 <strong className="homepage-show-number">0{index + 1}</strong>
                 <FitText limit={54} scale={0.86}>
-                  {answer}
+                  {t(answer)}
                 </FitText>
               </div>
             ))}
@@ -252,8 +251,8 @@ export function HomepageShowPreview() {
                   "homepage-show-row" + (index === 0 ? " is-first" : "")
                 }
               >
-                <strong>{rank}</strong>
-                <FitText limit={42}>{name}</FitText>
+                <strong>{t(rank)}</strong>
+                <FitText limit={42}>{t(name)}</FitText>
                 <div className="homepage-show-score">
                   <strong>
                     {formatScore(Math.round(score * scoreProgress))}
@@ -287,7 +286,7 @@ export function HomepageShowPreview() {
           </FitText>
           <HomepageGoldTrophy paused={paused} />
           <FitText className="homepage-show-winner-name" limit={100}>
-            {players[0].name.toUpperCase() + "!"}
+            {t(players[0].name).toUpperCase() + "!"}
           </FitText>
           <FitText className="homepage-show-winner-points" limit={52}>
             {formatScore(players[0].score) + " " + t("POINTS")}
