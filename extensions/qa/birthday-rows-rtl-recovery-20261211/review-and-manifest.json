@@ -1,0 +1,618 @@
+{
+  "capturedSource": "cf35d5f5880f0b003b022b1a77e2f10513f3f3ec",
+  "narrowProductCommits": [
+    "71a23a6800d7261ede916a018bdee67171821aa5",
+    "bc80445e74be4598d30b1cd3962d872f43c1621c"
+  ],
+  "acceptedScope": "Birthday HE public image results at stop18/75 and closed state17/75, Chromium and WebKit; shared numeric range semantics; preserved landscape/opening boundary only",
+  "acceptedCases": [
+    {
+      "family": "birthday-spotlight",
+      "engine": "chromium",
+      "locale": "he",
+      "stop": 17,
+      "chapter": 27,
+      "range": "05 / 20",
+      "name": "after-birthday-spotlight-chromium-he",
+      "states": [
+        {
+          "label": "phone-results",
+          "file": "after-birthday-spotlight-chromium-he-phone-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.89492797851562,
+                "y": 91.7251205444336,
+                "width": 40.04179382324219,
+                "height": 13.316665649414062,
+                "right": 133.9367218017578,
+                "bottom": 105.04178619384766
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "real-wheel",
+          "file": "after-birthday-spotlight-chromium-he-real-wheel.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.89492797851562,
+                "y": 91.7251205444336,
+                "width": 40.04179382324219,
+                "height": 13.316665649414062,
+                "right": 133.9367218017578,
+                "bottom": 105.04178619384766
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "closed-vote",
+          "file": "after-birthday-spotlight-chromium-he-closed-vote.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.89492797851562,
+                "y": 91.7251205444336,
+                "width": 40.04179382324219,
+                "height": 13.316665649414062,
+                "right": 133.9367218017578,
+                "bottom": 105.04178619384766
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "expanded-results",
+          "file": "after-birthday-spotlight-chromium-he-expanded-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 95.0777359008789,
+                "y": 96.71405029296875,
+                "width": 40.037620544433594,
+                "height": 13.270835876464844,
+                "right": 135.1153564453125,
+                "bottom": 109.9848861694336
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "31.6484px",
+              "lineHeight": "39.5604px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "landscape-control",
+          "file": "after-birthday-spotlight-chromium-he-landscape-control.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 382.9261779785156,
+                "y": 87.15103912353516,
+                "width": 24.3380126953125,
+                "height": 8.231483459472656,
+                "right": 407.2641906738281,
+                "bottom": 95.38252258300781
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "31px",
+              "lineHeight": "normal",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "opening-control",
+          "file": "after-birthday-spotlight-chromium-he-opening-control.png",
+          "native": [
+            {
+              "classes": "tzv4-stage stage-show"
+            }
+          ],
+          "ranges": []
+        }
+      ],
+      "failures": [],
+      "immutableRevision": "a0ab98a6cf65b179e3be9175db9c2a10e46db5dc180b6825924c2e063bf7a680",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "questionPhysicalPx": 21.999995000000002,
+      "rows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "scroll": {
+        "before": 0,
+        "after": 103,
+        "extent": 103
+      },
+      "scrolledRows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "family": "birthday-spotlight",
+      "engine": "webkit",
+      "locale": "he",
+      "stop": 17,
+      "chapter": 27,
+      "range": "05 / 20",
+      "name": "after-birthday-spotlight-webkit-he",
+      "states": [
+        {
+          "label": "phone-results",
+          "file": "after-birthday-spotlight-webkit-he-phone-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.90422058105469,
+                "y": 91.68840789794922,
+                "width": 40.039520263671875,
+                "height": 13.316673278808594,
+                "right": 133.94374084472656,
+                "bottom": 105.00508117675781
+              },
+              "font": "Georgia, Times New Roman, serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "real-wheel",
+          "file": "after-birthday-spotlight-webkit-he-real-wheel.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.90422058105469,
+                "y": 91.68840789794922,
+                "width": 40.039520263671875,
+                "height": 13.316673278808594,
+                "right": 133.94374084472656,
+                "bottom": 105.00508117675781
+              },
+              "font": "Georgia, Times New Roman, serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "closed-vote",
+          "file": "after-birthday-spotlight-webkit-he-closed-vote.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.90422058105469,
+                "y": 91.68840789794922,
+                "width": 40.039520263671875,
+                "height": 13.316673278808594,
+                "right": 133.94374084472656,
+                "bottom": 105.00508117675781
+              },
+              "font": "Georgia, Times New Roman, serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        }
+      ],
+      "failures": [],
+      "immutableRevision": "a0ab98a6cf65b179e3be9175db9c2a10e46db5dc180b6825924c2e063bf7a680",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "questionPhysicalPx": 21.9999997,
+      "rows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "scroll": {
+        "before": 0,
+        "after": 103,
+        "extent": 103
+      },
+      "scrolledRows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    }
+  ],
+  "excludedSiblingCases": [
+    "the-big-12: unreadable badge color in this initial run; retained failure, fixed separately",
+    "through-the-years: only numeric/admission baseline; no readability acceptance"
+  ],
+  "beforeSource": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+  "beforeImageSha256": "40cfe03fc1da1669bea37ebc19c463c1f330cc6950bcbf6c1cb40212e56e8f29",
+  "beforeLowerNumberBottomDeltaPx": 19.993,
+  "afterLowerRowDeltaPx": {
+    "chromium": {
+      "card": 0,
+      "percentage": 0,
+      "number": 0
+    },
+    "webkit": {
+      "card": 0,
+      "percentage": 0,
+      "number": 0
+    }
+  },
+  "images": [
+    {
+      "file": "evidence/before-birthday-he-real-wheel.png",
+      "source": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-04/capture/chromium-he-chapter18-real-wheel.png",
+      "sha256": "40cfe03fc1da1669bea37ebc19c463c1f330cc6950bcbf6c1cb40212e56e8f29",
+      "bytes": 152417,
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-birthday-spotlight-chromium-he-real-wheel.png",
+      "source": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-real-wheel.png",
+      "sha256": "1b1e58db2b86600b82c6a02b89266775c7884f6cde92903e7bdbe74ac00d2d21",
+      "bytes": 150501,
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-birthday-spotlight-webkit-he-real-wheel.png",
+      "source": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-webkit-he-real-wheel.png",
+      "sha256": "3c9e94f0fcd3d18f43acefb2bcfb866f3fb7a811df268f9bead609c6793208c9",
+      "bytes": 125759,
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-birthday-spotlight-chromium-he-closed-vote.png",
+      "source": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-closed-vote.png",
+      "sha256": "311037b3f385708e269c23fe204ab460a4ab13a06ba8a019fafcada919cd0b9d",
+      "bytes": 140781,
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-birthday-spotlight-chromium-he-landscape-control.png",
+      "source": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-landscape-control.png",
+      "sha256": "172ec1fbe21d5fb7757eb7beb7489bea92b319abff586e235b53002f681966ca",
+      "bytes": 111097,
+      "personallyOpened": true
+    }
+  ],
+  "notAccepted": [
+    "all Birthday scenes or animations",
+    "all landscape readability",
+    "Through the Years phone layout",
+    "Big12 first-pass badge contrast",
+    "production deployment"
+  ]
+}
