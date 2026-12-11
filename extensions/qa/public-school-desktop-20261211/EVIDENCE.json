@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "public-school-desktop-followup-20261211",
+  "reviewer": "agent-staff-a98c060f",
+  "capturedBetweenUtc": [
+    "2026-12-11T15:09:23.606Z",
+    "2026-12-11T15:13:10.149Z"
+  ],
+  "scope": "Observed public desktop before evidence; production source revision is unbound. Four distinct public scene states and one return verification still.",
+  "navigation": [
+    {
+      "url": "https://tadazz.com/",
+      "action": "Visible בתי ספר וחינוך occasion link"
+    },
+    {
+      "url": "https://tadazz.com/?view=store&occasion=school",
+      "action": "Visible School Files / תיקי בית הספר card Preview control"
+    },
+    {
+      "url": "https://tadazz.com/?view=preview&game=classroom",
+      "action": "Real public preview playback and stage slider controls"
+    }
+  ],
+  "game": {
+    "id": "classroom",
+    "catalogueTitle": "School Files / תיקי בית הספר",
+    "visibleBrand": "Class Files"
+  },
+  "browser": {
+    "surface": "Cloud Chrome",
+    "tabId": "1119237323",
+    "reportedDomViewport": {
+      "width": 1363,
+      "height": 936,
+      "dpr": 1
+    },
+    "originalScreenshotPixels": {
+      "width": 1348,
+      "height": 926
+    },
+    "viewportResizeRequested": false,
+    "finalState": "Paused Q3 explicit correct-answer result, stage 10 of 28",
+    "markedDeliverable": true
+  },
+  "sourceRevision": null,
+  "sourceBinding": "PUBLIC_SOURCE_UNBOUND",
+  "gitParentPurpose": "Evidence storage only; inherited source must not be interpreted as the version served by tadazz.com.",
+  "screenshots": [
+    {
+      "file": "final-leaderboard.jpg",
+      "bytes": 76636,
+      "sha256": "f01518cbf92d498c6b4493240258216ee43d7ca4872dc0bfef21b86962421d08",
+      "width": 1348,
+      "height": 926,
+      "personallyOpened": true
+    },
+    {
+      "file": "q2-correct.jpg",
+      "bytes": 74945,
+      "sha256": "aaca6ad7f67152025ff45443ac2a9d721c6cdb69919288e186f2d3c65824254e",
+      "width": 1348,
+      "height": 926,
+      "personallyOpened": true
+    },
+    {
+      "file": "q3-correct-result.jpg",
+      "bytes": 83247,
+      "sha256": "e1b2a42f05b53a97512701861653e61f7d2d1d6b22318592bdc766412cff5ca2",
+      "width": 1348,
+      "height": 926,
+      "personallyOpened": true
+    },
+    {
+      "file": "q3-question.jpg",
+      "bytes": 81027,
+      "sha256": "4e2b2eb139c393468ece88bb7ce106ce69da1d433e0e6b94069a064134f49519",
+      "width": 1348,
+      "height": 926,
+      "personallyOpened": true
+    },
+    {
+      "file": "q3-result-return-check.jpg",
+      "bytes": 83228,
+      "sha256": "343cdef250628bf653a4cc6c5e574db448fb0419812b714cbc1b36102bf75800",
+      "width": 1348,
+      "height": 926,
+      "personallyOpened": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "q2-percentages",
+      "stage": 7,
+      "image": "q2-correct.jpg",
+      "question": "Which word is an adjective?",
+      "observed": "Four readable answer cards and four 0% values; no correct-answer badge is visible in this saved frame.",
+      "verdict": "Bounded percentage/result layout readable; not an explicit correct-answer emphasis acceptance."
+    },
+    {
+      "id": "q3-question",
+      "stage": 8,
+      "image": "q3-question.jpg",
+      "question": "What do plants absorb through their roots?",
+      "observed": "Question wraps across three readable lines; four answer cards and a cream timer remain visible with no observed text/number overlap.",
+      "verdict": "Bounded desktop question layout readable."
+    },
+    {
+      "id": "q3-correct-result",
+      "stage": 10,
+      "image": "q3-correct-result.jpg",
+      "observed": "Water is visibly marked as the correct answer. All four cream ordinals, including 02, and 0% values are present; the badge does not overlap the answer label.",
+      "verdict": "Bounded settled correct-answer result readable."
+    },
+    {
+      "id": "final-leaderboard",
+      "stage": 27,
+      "image": "final-leaderboard.jpg",
+      "observed": "All four sample-player rows and scores 1480, 1320, 1150 and 960 are visible. Dark text reads on pastel rows; cream rank numbers sit on solid colored badges.",
+      "verdict": "Four-row desktop board readable; larger lists and long names are outside this observation."
+    },
+    {
+      "id": "q3-return-verification",
+      "stage": 10,
+      "image": "q3-result-return-check.jpg",
+      "observed": "Returned through the ordinary stage slider. The saved image shows the correct-answer badge and numeral 02.",
+      "verdict": "Verification still only, not an additional scene or a reproduced missing-numeral defect."
+    }
+  ],
+  "visualFindings": {
+    "observed": [
+      "Solid cream answer/rank numerals",
+      "Dark text on cream answer cards",
+      "Purple, brick, teal and gold answer badges; lavender and other pastel leaderboard rows",
+      "No observed muddy text halo or text/number overlap in these saved frames",
+      "No True Class History text in these inspected frames",
+      "Four complete sample-player leaderboard rows visible"
+    ],
+    "knownUnresolvedPublicIssue": {
+      "description": "The RTL file-count pill is visually reversed (for example 8 / 3).",
+      "existingSourceWave": "74ed9a5e42e1dcbf9f437fd1119a076643264b1b",
+      "action": "No duplicate source edit; this is public before evidence, not acceptance of that source fix."
+    },
+    "newStableDefects": [],
+    "correctedInitialConcern": "A quick live-image reading raised a possible missing numeral 02. Reopening the original q3-correct-result.jpg confirms 02 is present, as in the return check. No missing-numeral defect or transient application failure is established by these files."
+  },
+  "boundaries": [
+    "No source-version claim",
+    "No phone/tablet/iPad or projector acceptance",
+    "No customer game edits, login, account form, payment, publication or deployment",
+    "No local GCP compiler, browser or application runtime",
+    "No complete animation/motion, long-name, large-list or all-slide acceptance",
+    "Sample players and zero percentages belong to the public preview; they do not demonstrate real live votes"
+  ],
+  "browserActivityClosed": true
+}
