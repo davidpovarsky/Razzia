@@ -623,7 +623,7 @@ button.nq-answer:disabled {
   font-size: clamp(13px, 1.3vw, 18px);
   color: #e5e5ed;
   text-align: center;
-  margin: clamp(20px, 4.2vh, 34px) 0 0;
+  margin: clamp(16px, 2vh, 24px) 0 0;
 }
 .nq-submit,
 .nq-estimation button {
