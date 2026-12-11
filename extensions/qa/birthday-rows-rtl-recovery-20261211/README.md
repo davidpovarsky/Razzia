@@ -29,3 +29,7 @@ The original combined five-case report is preserved without changing its failed 
 The canonical runtime build was6.811s,728,469,504-byte peak owned RSS,4,211 inputs. The combined actual public job was91.53s,1,059,229,696-byte peak, with no page/asset errors and both owned ports closed. Exact source hashes, generated native pins, runtime digests, frontend input hashes, Tailwind dependency evidence, source fixture and bounded wrapper are retained here. The generated pins are evidence only, not a product-file mutation. The frozen combined driver intentionally still reproduces the initial sibling failure; consult the scoped review rather than interpreting its exit status as a Birthday regression.
 
 No all-scene, all-animation, physical-device, Through the Years layout or deployment acceptance is asserted. Engineering owns integration/deployment and Quality owns independent acceptance.
+
+## Narrow delivery branch
+
+This review branch starts at Crown phone PR48 ca9b2c9b24325319748bc60f2a8fb2a113a75b21, which contains immutable Engineering d578. It applies only the two Birthday/numeric source commits and their QA folder. Both complete product files are byte-identical to captured combined source cf35d5f5880f0b003b022b1a77e2f10513f3f3ec. No Big12 admission, color or later identity patch is included. The original combined report preserves the failed sibling Big12 cases. delivery-composition.json records the exact replay. Final combined application/build acceptance remains Engineering and Quality work.
