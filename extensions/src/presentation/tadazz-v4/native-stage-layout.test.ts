@@ -311,13 +311,18 @@ describe("Big12 admits only implemented native portrait scenes", () => {
     const backdrop = resolveThemeBackdrop(theme, "question")
     expect(theme.definition.version).toBe("1.0.0")
     expect(
-      supportsNativeStagePortrait(theme, "question", {
-        backgroundUrl: backdrop.url,
-        backgroundFill: backdrop.fill,
-        backgroundFit: backdrop.fit,
-        backgroundPosition: backdrop.position,
-        backgroundTreatment: backdrop.treatment,
-      }, origin),
+      supportsNativeStagePortrait(
+        theme,
+        "question",
+        {
+          backgroundUrl: backdrop.url,
+          backgroundFill: backdrop.fill,
+          backgroundFit: backdrop.fit,
+          backgroundPosition: backdrop.position,
+          backgroundTreatment: backdrop.treatment,
+        },
+        origin,
+      ),
     ).toBe(false)
   })
 
