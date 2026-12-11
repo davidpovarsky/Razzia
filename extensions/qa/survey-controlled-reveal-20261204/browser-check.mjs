@@ -54,8 +54,11 @@ const server = createServer((req, res) => {
     )
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-let browser, failure
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
+let browser = undefined,
+  failure = undefined
 
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
@@ -76,7 +79,7 @@ try {
   await page.waitForFunction(() => !!window.surveyQA)
   const call = (method, ...args) =>
     page.evaluate(
-      async ({ method, args }) => window.surveyQA[method](...args),
+      async ({ method: qaMethod, args: qaArgs }) => window.surveyQA[qaMethod](...qaArgs),
       { method, args },
     )
   const sample = () => call("sample")
@@ -249,7 +252,9 @@ try {
   failure = String(e.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
 }
 
 const files = [

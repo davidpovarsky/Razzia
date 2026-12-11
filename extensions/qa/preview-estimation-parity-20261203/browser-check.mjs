@@ -104,14 +104,16 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const url = "http://127.0.0.1:" + server.address().port
-let browser
+let browser = undefined
 const errors = [],
   checks = [],
   screenshots = []
 const record = (text) => checks.push(text)
-let failure
+let failure = undefined
 
 try {
   browser = await chromium.launch({
@@ -129,9 +131,9 @@ try {
   await page.goto(url)
   await page.waitForFunction(() => Boolean(window.nativeParity))
   const load = (args) =>
-    page.evaluate((args) => window.nativeParity.load(args), args)
+    page.evaluate((qaLoadArgs) => window.nativeParity.load(qaLoadArgs), args)
   const seek = (phase) =>
-    page.evaluate((phase) => window.nativeParity.seek(phase), phase)
+    page.evaluate((qaPhase) => window.nativeParity.seek(qaPhase), phase)
   const capture = async (name) => {
     const filename = name + ".png"
     await page.screenshot({ path: path.join(evidence, filename) })
@@ -145,7 +147,7 @@ try {
   for (const theme of ["tadazz-classic", "razzia-original"]) {
     await load({ theme, kind: "choice" })
     await seek("voting")
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 5; i += 1) {
       await page
         .getByText("Choice " + i, { exact: true })
         .first()
@@ -276,7 +278,7 @@ try {
   }
   for (const count of [6, 64]) {
     const rejected = await page.evaluate(
-      (count) => window.nativeParity.rejectChoices(count),
+      (qaAnswerCount) => window.nativeParity.rejectChoices(qaAnswerCount),
       count,
     )
     assert.equal(rejected.converted.ok, false)
@@ -304,7 +306,9 @@ try {
   failure = String(e?.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const receipt = {

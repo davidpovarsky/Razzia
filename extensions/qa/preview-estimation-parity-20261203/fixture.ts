@@ -11,8 +11,8 @@ import { createEditorPreviewSnapshot } from "../../src/presentation/show-library
 const surface = document.getElementById("surface")!
 const css = await fetch("/renderer.css").then((r) => r.text())
 let unavailable = 0
-let runtime: ReturnType<typeof mount> | undefined
-let current: any
+let runtime: ReturnType<typeof mount> | undefined = undefined
+let current: any = undefined
 let epoch = 0
 function showSource(count = 5) {
   return {
@@ -54,7 +54,7 @@ async function seek(phase: string) {
     audioContext: "gameplay",
     mediaRevealed: false,
     clock: {
-      epoch: ++epoch,
+      epoch: (epoch += 1),
       sequence: 1,
       elapsedMs: 0,
       deadlineMs: phase === "voting" ? 20000 : null,
@@ -174,7 +174,7 @@ Object.assign(window, {
           reducedMotion: true,
           soundEnabled: false,
           clock: {
-            epoch: ++epoch,
+            epoch: (epoch += 1),
             sequence: 1,
             elapsedMs: 0,
             deadlineMs: null,

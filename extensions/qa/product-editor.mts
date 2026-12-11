@@ -34,15 +34,15 @@ const record = (name: string, details: any = {}) => {
   console.log(name, "PASS")
 }
 async function panel(id: string) {
-  const panel = page.getByTestId(`editor-panel-${id}`)
+  const panelLocator = page.getByTestId(`editor-panel-${id}`)
 
-  if (!(await panel.isVisible())) {
+  if (!(await panelLocator.isVisible())) {
     await page.getByTestId(`editor-panel-toggle-${id}`).click()
   }
 
-  await expect(panel).toBeVisible()
+  await expect(panelLocator).toBeVisible()
 
-  return panel
+  return panelLocator
 }
 
 try {
@@ -137,7 +137,9 @@ try {
   results.status = "FAIL"
   results.error = String(error)
   results.body = (await page.locator("body").textContent())?.slice(-7000)
-  await page.screenshot({ path: `${out}/editor-failure.png` }).catch(() => {})
+  await page.screenshot({ path: `${out}/editor-failure.png` }).catch(() => {
+    /* Preserve the primary failure if its screenshot cannot be saved. */
+  })
   console.log(String(error))
   process.exitCode = 1
 } finally {

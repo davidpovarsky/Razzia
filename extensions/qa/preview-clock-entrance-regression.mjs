@@ -10,21 +10,27 @@ const assets = path.join(root, "packages/web/public")
 const renderer = path.join(root, "extensions/dist/application-preview")
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost")
+
   if (url.pathname === "/") {
     res.setHeader("Content-Type", "text/html")
     res.end(
       '<html><body style="margin:0"><div id="surface" style="width:100vw;height:100vh"></div></body></html>',
     )
+
     return
   }
+
   const base = ["/renderer.mjs", "/renderer.css"].includes(url.pathname)
     ? renderer
     : assets
   const file = path.resolve(base, "." + decodeURIComponent(url.pathname))
+
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403).end()
+
     return
   }
+
   try {
     const mime = {
       ".mjs": "text/javascript",
@@ -42,8 +48,11 @@ const server = createServer(async (req, res) => {
     res.writeHead(404).end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-let browser
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+let browser = undefined
+
 try {
   browser = await chromium.launch({
     executablePath:
@@ -64,6 +73,7 @@ try {
         Object.values(value).forEach(deepFreeze)
         Object.freeze(value)
       }
+
       return value
     }
     const show = deepFreeze({
@@ -112,32 +122,41 @@ try {
           paused: false,
         },
       })
+
     try {
       await update(1, 1, 1, 0)
     } catch (e) {
       throw new Error(JSON.stringify(e.issues ?? e.message))
     }
+
     const shadow = surface.shadowRoot
     const cards = () => [
       ...shadow.querySelectorAll("[data-testid^='tadazz-card-']"),
     ]
     const initial = cards()
-    if (initial.length !== 4)
+
+    if (initial.length !== 4) {
       throw new Error(
         "Expected four actual Family answer cards, received " + initial.length,
       )
+    }
+
     const stage = shadow.querySelector("[data-testid=tadazz-stage]")
     let completions = 0
     stage.addEventListener("tadazz:animation-complete", () => completions++)
     let stable = true
-    for (let tick = 2; tick <= 36; tick++) {
-      await new Promise((resolve) => setTimeout(resolve, 80))
+    for (let tick = 2; tick <= 36; tick += 1) {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 80)
+      })
       await update(1, 1, tick, tick * 80)
       stable &&= cards().every((node, index) => node === initial[index])
     }
     const afterEntrance = completions
-    for (let tick = 37; tick <= 47; tick++) {
-      await new Promise((resolve) => setTimeout(resolve, 80))
+    for (let tick = 37; tick <= 47; tick += 1) {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 80)
+      })
       await update(1, 1, tick, tick * 80)
     }
     const result = {
@@ -150,6 +169,7 @@ try {
       family: !!shadow.querySelector(".fm-answers"),
     }
     runtime.dispose()
+
     return result
   })
   console.log(JSON.stringify(evidence, null, 2))
@@ -162,5 +182,7 @@ try {
   assert.deepEqual(evidence.finalOpacity, ["1", "1", "1", "1"])
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }

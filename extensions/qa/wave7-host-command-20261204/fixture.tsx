@@ -22,7 +22,7 @@ await i18n.init({
 })
 const root = createRoot(document.getElementById("root")!)
 let generation = 0
-let api: any
+let api: any = undefined
 function Fixture({ phase }: { phase: string }) {
   const [state, setState] = useState<any>({
     v: 1,
@@ -120,9 +120,9 @@ async function reset(options: { connected?: boolean; phase?: string } = {}) {
     ),
   )
   setConnected(options.connected ?? true)
-  await new Promise((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(resolve)),
-  )
+  await new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve))
+  })
 }
 Object.assign(window, {
   hostCommandQa: {

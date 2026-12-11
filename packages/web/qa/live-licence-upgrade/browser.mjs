@@ -42,6 +42,7 @@ await server.listen()
 const address = server.httpServer.address()
 const origin = "http://127.0.0.1:" + address.port
 const browser = await chromium.launch({ headless: true })
+
 try {
   for (const [surface, language, width] of [
     ["host", "en", 1280],
@@ -64,6 +65,7 @@ try {
       (route) => {
         interceptedProvider += 1
         console.log("Fixture provider intercepted", route.request().url())
+
         return route.fulfill({
           contentType: "text/html; charset=utf-8",
           body: "<!doctype html><meta charset=utf-8><button data-testid=fixture-provider>Fixture provider — no payment</button>",
@@ -72,16 +74,20 @@ try {
     )
     await context.route("**/api/billing**", async (route) => {
       const path = new URL(route.request().url()).pathname
-      if (path === "/api/billing/config")
+
+      if (path === "/api/billing/config") {
         return route.fulfill({ json: { enabled: true } })
+      }
+
       if (path === "/api/billing/checkout") {
         const body = route.request().postDataJSON()
         assert.equal(body.grantId, "fixture-grant")
         assert.equal(body.planId, "upgrade-20-50")
         assert.equal(body.currency, "GBP")
         assert.equal(body.gameId, undefined)
-        checkoutCalls++
+        checkoutCalls += 1
         pending = true
+
         return route.fulfill({
           json: {
             provider: "stripe",
@@ -93,10 +99,13 @@ try {
           },
         })
       }
-      if (path === "/api/billing/checkout/" + checkoutId)
+
+      if (path === "/api/billing/checkout/" + checkoutId) {
         return route.fulfill({
           json: { completed: paid, status: paid ? "completed" : "pending" },
         })
+      }
+
       return route.fulfill({
         json: {
           enabled: true,

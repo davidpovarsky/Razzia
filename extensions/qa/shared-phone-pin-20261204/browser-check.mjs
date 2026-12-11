@@ -34,7 +34,7 @@ const server = await createServer({
 })
 const results = [],
   errors = []
-let browser
+let browser = undefined
 
 try {
   await server.listen()
@@ -70,7 +70,7 @@ try {
   const themes = await page.evaluate(() => window.pinThemes)
   const inspect = async (config) => {
     const projected = await page.evaluate(
-      (config) => window.renderPinFixture(config),
+      (qaConfig) => window.renderPinFixture(qaConfig),
       config,
     )
     await page.waitForTimeout(40)
@@ -204,9 +204,9 @@ try {
     locked: true,
   })
   await page.evaluate(
-    (theme) =>
+    (qaTheme) =>
       window.renderPinFixture({
-        ...theme,
+        ...qaTheme,
         role: "manager",
         mode: "phone-only",
         settings: true,

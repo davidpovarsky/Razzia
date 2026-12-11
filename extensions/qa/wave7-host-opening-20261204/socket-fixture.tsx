@@ -35,8 +35,12 @@ export function setConnected(connected: boolean, notify = true) {
     return
   }
 
-  listeners.get(connected ? "connect" : "disconnect")?.forEach((fn) => fn())
-  reactListeners.forEach((fn) => fn())
+  listeners.get(connected ? "connect" : "disconnect")?.forEach((fn) => {
+    fn()
+  })
+  reactListeners.forEach((fn) => {
+    fn()
+  })
 }
 
 export function useSocket() {

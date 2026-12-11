@@ -39,7 +39,9 @@ const photo =
 let generation = 0
 const selections: Array<{ mode: string; indices: number[] }> = []
 const nextFrame = () =>
-  new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => resolve())
+  })
 
 async function load(mode: string, result = false, count = 4) {
   const answers = names.slice(0, count)

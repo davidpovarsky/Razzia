@@ -54,9 +54,9 @@ const themes = showThemeRegistry
   .listLatest()
   .map(({ id, version, rendererId }) => ({ id, version, rendererId }))
 const tick = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 let generation = 0
 Object.assign(window, {
   pinThemes: themes,
@@ -131,7 +131,9 @@ Object.assign(window, {
                 <LobbyPresentationSettings
                   value={policy}
                   pinRequired={directory.pinRequired}
-                  onChange={() => {}}
+                  onChange={() => {
+                    /* Policy changes are driven by the fixture controls. */
+                  }}
                 />
               </div>
             ) : (

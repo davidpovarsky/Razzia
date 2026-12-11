@@ -119,29 +119,37 @@ await build({
 const publicRoot = path.join(root, "packages/web/public")
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", "http://127.0.0.1")
+
   if (url.pathname === "/") {
     response.writeHead(200, { "content-type": "text/html" })
     response.end(
       '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0;background:#111"><div id="root" style="width:100vw;height:100vh;position:relative"></div><script type="module" src="/fixture.mjs"></script></body></html>',
     )
+
     return
   }
+
   if (url.pathname === "/favicon.ico") {
     response.writeHead(204)
     response.end()
+
     return
   }
+
   const target = ["/fixture.mjs", "/fixture.css"].includes(url.pathname)
     ? path.join(out, path.basename(url.pathname))
     : path.resolve(publicRoot, decodeURIComponent(url.pathname).slice(1))
+
   if (
     !target.startsWith(out + path.sep) &&
     !target.startsWith(publicRoot + path.sep)
   ) {
     response.writeHead(403)
     response.end()
+
     return
   }
+
   try {
     const body = await readFile(target)
     response.writeHead(200, {
@@ -161,7 +169,9 @@ const server = createServer(async (request, response) => {
     response.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 receipt.port = server.address().port
 const clock = (snapshot) =>
   snapshot.animations.filter(
@@ -173,7 +183,8 @@ const visibleVerdicts = (snapshot) =>
       card.badgeVisible ||
       /\bis-(?:correct|incorrect|favourite)\b/.test(card.classes),
   )
-let currentBrowser
+let currentBrowser = undefined
+
 try {
   for (const engine of engines) {
     currentBrowser = await { chromium, webkit }[engine].launch({
@@ -185,6 +196,7 @@ try {
     })
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url())
+
       return url.hostname === "127.0.0.1" ? route.continue() : route.abort()
     })
     for (const name of selected) {
@@ -207,22 +219,25 @@ try {
         }),
       )
       page.on("response", (response) => {
-        if (response.status() >= 400)
+        if (response.status() >= 400) {
           row.httpFailures.push({
             url: new URL(response.url()).pathname,
             status: response.status(),
           })
+        }
       })
       const call = (method, arg) =>
-        page.evaluate(({ method, arg }) => window.pausedLockQA[method](arg), {
+        page.evaluate(({ method: qaMethod, arg: qaArg }) => window.pausedLockQA[qaMethod](qaArg), {
           method,
           arg,
         })
+
       try {
         await page.goto("http://127.0.0.1:" + receipt.port)
         await page.waitForFunction(() => !!window.pausedLockQA, undefined, {
           timeout: 10000,
         })
+
         if (name === "countdown") {
           const first = await call("countdown")
           row.snapshots.push({ kind: "paused-countdown", value: first })
@@ -275,6 +290,7 @@ try {
             initial.current.plan.includes("lockVoting") &&
               initial.current.plan.includes("revealResults"),
           )
+
           if (boundary) {
             await page.waitForTimeout(400)
             const held = (await call("snapshot")).current
@@ -294,6 +310,7 @@ try {
                 const clocks = current.animations.filter(
                   (animation) => animation.id === "tadazz-result-clock",
                 )
+
                 return (
                   current.nativeScene === "survey-results" &&
                   clocks.length === 1 &&
@@ -375,15 +392,20 @@ try {
             )
           }
         }
+
         assert.deepEqual(row.pageErrors, [])
         assert.deepEqual(row.failedRequests, [])
         row.status = "PASS"
       } catch (error) {
         row.status = "FAIL"
         row.error = String(error.stack ?? error)
+
         try {
           row.snapshots.push({ kind: "failure", value: await call("snapshot") })
-        } catch {}
+        } catch {
+          /* A missing failure snapshot must not replace the primary assertion error. */
+        }
+
         await page
           .screenshot({
             path: path.join(out, engine + "-" + name + "-failure.png"),
@@ -405,7 +427,9 @@ try {
   }
 } finally {
   await currentBrowser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
   receipt.completedAt = new Date().toISOString()
   const after = Object.fromEntries(
     await Promise.all(
@@ -442,4 +466,7 @@ try {
     }),
   )
 }
-if (receipt.counts.failed || !receipt.sourceUnchanged) process.exitCode = 1
+
+if (receipt.counts.failed || !receipt.sourceUnchanged) {
+  process.exitCode = 1
+}

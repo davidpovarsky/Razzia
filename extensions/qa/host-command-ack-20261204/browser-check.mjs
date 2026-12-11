@@ -115,11 +115,13 @@ const server = createServer((req, res) => {
     '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const checks = [],
   errors = [],
   shots = []
-let browser
+let browser = undefined
 
 try {
   browser = await chromium.launch({
@@ -135,7 +137,7 @@ try {
   await page.goto("http://127.0.0.1:" + server.address().port)
   await page.waitForFunction(() => Boolean(window.hostCommandQa))
   const reset = (options) =>
-    page.evaluate((options) => window.hostCommandQa.reset(options), options)
+    page.evaluate((qaResetOptions) => window.hostCommandQa.reset(qaResetOptions), options)
   const records = () => page.evaluate(() => window.hostCommandQa.records())
   const keys = async (key) => {
     await page.getByTestId("public-game").click()
@@ -293,15 +295,15 @@ try {
       await reset({ phase: "responses" })
       const updateHistory = (index, title) =>
         page.evaluate(
-          ({ index, title }) =>
+          ({ index: qaHistoryIndex, title: qaHistoryTitle }) =>
             window.hostCommandQa.update({
               qaCurrentQuestion: 3,
               extras: {
                 canPrevious: true,
                 viewingHistory: {
-                  index,
+                  index: qaHistoryIndex,
                   data: {
-                    questionText: title,
+                    questionText: qaHistoryTitle,
                     answers: ["Yes", "No"],
                     solutions: [0],
                     playerAnswersCount: 1,
@@ -407,7 +409,9 @@ try {
   })
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const files = []

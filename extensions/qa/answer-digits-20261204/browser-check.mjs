@@ -112,8 +112,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-let browser, failure
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+let browser = undefined,
+  failure = undefined
 const checks = [],
   screenshots = [],
   errors = []
@@ -136,7 +139,7 @@ try {
   await page.waitForFunction(() => Boolean(window.answerDigits))
   const load = (mode, result = false, count = 4) =>
     page.evaluate(
-      ([mode, result, count]) => window.answerDigits.load(mode, result, count),
+      ([qaMode, qaResult, qaCount]) => window.answerDigits.load(qaMode, qaResult, qaCount),
       [mode, result, count],
     )
   const capture = async (name) => {
@@ -161,7 +164,7 @@ try {
       ? page.locator("#root button")
       : page.locator("#root [data-index]")
     assert.equal(await cards.count(), 4)
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 4; i += 1) {
       const card = cards.nth(i)
       await card.waitFor({ state: "visible" })
 
@@ -196,12 +199,12 @@ try {
     const resultCards = mode.startsWith("razzia")
       ? page.locator("#root button")
       : page.locator("#root [data-index]")
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 4; i += 1) {
       assert.equal(await resultCards.nth(i).isDisabled(), true)
     }
 
     if (mode === "v4-photo") {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 4; i += 1) {
         assert.equal(
           await resultCards.nth(i).locator(".photo-choice-label").innerText(),
           String(i + 1),
@@ -227,7 +230,7 @@ try {
     colors: expectedColors,
     labels: ["1", "2", "3", "4", "5"],
   })
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 4; i += 1) {
     assert.equal(
       await page
         .locator("#root span")
@@ -251,7 +254,7 @@ try {
     await page.locator(".photo-choice-label").allTextContents(),
     ["1", "2", "3", "4", "5"],
   )
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 5; i += 1) {
     const card = page.locator("#root [data-index]").nth(i)
     const box = await card.boundingBox()
     assert.ok(
@@ -272,7 +275,9 @@ try {
   failure = String(error?.stack ?? error)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const sourcePaths = [

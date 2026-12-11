@@ -123,10 +123,12 @@ const server = createServer((req, res) => {
     '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const checks = [],
   errors = []
-let browser
+let browser = undefined
 
 try {
   browser = await chromium.launch({
@@ -148,7 +150,7 @@ try {
     timeout: 30000,
   })
   const reset = (options) =>
-    page.evaluate((options) => window.openingQa.reset(options), options)
+    page.evaluate((qaResetOptions) => window.openingQa.reset(qaResetOptions), options)
   const records = () => page.evaluate(() => window.openingQa.records())
   const counts = () => page.evaluate(() => window.openingQa.counts())
   const nextKey = async () => {

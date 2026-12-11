@@ -23,9 +23,9 @@ let ref = createRef<TadazzV4StageHandle>()
 let serial = 0,
   data: TadazzV4Data = {}
 const nextFrame = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 const svg =
   "data:image/svg+xml," +
   encodeURIComponent(
@@ -45,6 +45,7 @@ function Legacy({
     epoch: String(serial),
     reducedMotion: reduced,
   })
+
   return (
     <div
       ref={element}
@@ -107,7 +108,7 @@ Object.assign(window, {
       images?: boolean
       reduced?: boolean
     }) {
-      serial++
+      serial += 1
       ref = createRef()
       const theme = resolveShowTheme({
         selection: {
@@ -163,11 +164,13 @@ Object.assign(window, {
         a.currentTime = 0
       }
       await nextFrame()
+
       return {
         preset: theme.answerEntrance,
         cards: sample(),
         tracks: tracks.map((a) => {
           const effect = a.effect as KeyframeEffect
+
           return {
             card: getCards().includes(effect.target as HTMLElement),
             delay: effect.getTiming().delay,
@@ -183,6 +186,7 @@ Object.assign(window, {
         a.currentTime = ms
       }
       await nextFrame()
+
       return sample()
     },
     async continue() {
@@ -193,6 +197,7 @@ Object.assign(window, {
         })
         await nextFrame()
       }
+
       return cardTracks().length
     },
   },
