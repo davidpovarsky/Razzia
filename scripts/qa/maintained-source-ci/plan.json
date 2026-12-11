@@ -1,13 +1,13 @@
 {
-  "status": "ROOT_REVIEWED_ONE_HOSTED_8G_RESOURCE_ATTEMPT",
-  "source": "84bbd9d81b85a3620879bd1f672814be1153d778",
+  "status": "ROOT_REVIEWED_ONE_COMPOSED_3D0CD_ORIGINAL_TOOL_ATTEMPT",
+  "source": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
   "pendingFinalSourceBinding": false,
   "rootAdmission": true,
-  "independentControllerReview": "868ab233402327486bb136810c10ca908c06fc5b7a8d505b4fed626d7e5a3c07",
-  "sourceFilesSha256": "12721708c3227c54bae28fea06f262e6fcba262b61a78cd40f4cbeccffa64869",
-  "sourceCount": 3215,
-  "sourceBytes": 61677343,
-  "scopeSha256": "af2ba3e924c05fc94031128932faefdad44caa14a8f2463e59a56be208228242",
+  "independentControllerReview": "d8578311e4bee65823e8ddd2849d5fa01d9903a9d8aade05ad1a63de4dc3178e",
+  "sourceFilesSha256": "43a89d072ec1b4b6dc5150c0a291492c4b681f33519b4d97a7bbb8f7713f4eb0",
+  "sourceCount": 3217,
+  "sourceBytes": 61699917,
+  "scopeSha256": "d03102c30c3e5e2d90f9e6684895ce3cc464dc333471def1a026343279950d43",
   "configPins": [
     {
       "path": ".eslintignore",
@@ -263,8 +263,14 @@
     "pnpm lint"
   ],
   "candidateAcceptance": "Finite edit/format/residual collection plus exact write scope, immutable/config/dependency preservation and closure; NOT full lint or application/production acceptance. Final raw lint exit code remains explicit.",
-  "templateControlCommit": "fa26268cfcc27fb8fd4057f9967b4a55a3c9ef5a",
-  "proposalBoundOrigin": "Reuses proven SDK receiver resource envelope for this new original-tool editing task; original global Lint & Format job has no separately recorded 1.5GiB or150s cap.",
+  "templateControlCommit": "0ec10e07d17791edcfe0eee3c4a1bdae43c0bbee",
+  "proposalBoundOrigin": "The actually completed original five-stage 0ec10e07 / run48808229278 recipe, rebound to a new reviewed composed public-source commit. No resource, timeout, rule, safe-fix mode or tool change.",
   "childDriverSha256": "fb7573c1ac358083b0935ee7010f60c31d031bdd35b3a6a08d3a0e5cbf31ebdd",
-  "finalIntegrationPolicy": "Six-source API/server cohort and SIP2 are explicitly excluded. This owned source-repair proposal binds exact published84bb; later root composition must mechanically preserve accepted postimages and receive original global gates."
+  "finalIntegrationPolicy": "All original192 lint/203format targets retained in order; append Studio state.test.mjs for lint/format and deployment tsconfig.json for format. The originally excluded qualified six+SIP2 and frozen Design four remain excluded from unrelated writes. Actual tool outputs remain independently reviewable candidates, never automatic integration.",
+  "sourceCompositionProvenance": {
+    "source": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
+    "publicationSha256": "f4ac75277a98a14a6eef6ee912e4278f437e1d3b44274d5047fc812f612af560",
+    "priorActualRun": 48808229278,
+    "priorActualOutcome": "Five stages completed; final784 errors/22 warnings and reviewable139-file patch; independent repairs/manual source now composed."
+  }
 }

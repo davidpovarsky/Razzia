@@ -1,6 +1,6 @@
 {
-  "status": "HELD_EXACT_84BB_SOURCE_PENDING_CONTROLLER_REVIEW",
-  "base": "84bbd9d81b85a3620879bd1f672814be1153d778",
+  "status": "HELD_EXACT_3D0CD_COMPOSED_SOURCE_PENDING_ROOT_ADMISSION",
+  "base": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
   "historicalDiagnosticSource": "eaa842ab4e660565feef2b9d195eb861681d597f",
   "diagnosticReceipt": {
     "path": "/mnt/development/projects/agent-evidence/tadazz-ci-triage-45bfb9f5/CURRENT_LINT_LOCATED_DIAGNOSTICS.json",
@@ -200,7 +200,8 @@
     "packages/web/src/features/quizz/components/studio/studio-shell.tsx",
     "packages/web/src/features/quizz/components/studio/studio-theme-thumbnail-model.ts",
     "packages/web/src/features/quizz/components/studio/timer-sound-group.test.ts",
-    "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts"
+    "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts",
+    "extensions/deployment/studio-review-state.test.mjs"
   ],
   "formatPaths": [
     "docs/extensions/reports/studio-next-20261130/ops/studio-review-server.test.ts",
@@ -405,7 +406,9 @@
     "packages/web/src/features/quizz/components/studio/timer-sound-group.test.ts",
     "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts",
     "packages/web/src/lib/session.test.ts",
-    "services/tadazz-ai-support/README.md"
+    "services/tadazz-ai-support/README.md",
+    "extensions/deployment/studio-review-state.test.mjs",
+    "extensions/deployment/tsconfig.json"
   ],
   "writablePaths": [
     "docs/extensions/reports/studio-next-20261130/ops/studio-review-server.test.ts",
@@ -610,7 +613,9 @@
     "packages/web/src/features/quizz/components/studio/timer-sound-group.test.ts",
     "packages/web/src/features/quizz/components/studio/use-composite-quizz-save.ts",
     "packages/web/src/lib/session.test.ts",
-    "services/tadazz-ai-support/README.md"
+    "services/tadazz-ai-support/README.md",
+    "extensions/deployment/studio-review-state.test.mjs",
+    "extensions/deployment/tsconfig.json"
   ],
   "excludedPendingCohort": [
     "extensions/src/server/api/public-question-library.ts",
@@ -929,7 +934,7 @@
     "reason": "Imports the current maintained deployment module and creates fresh synthetic fixtures; not a raw report or an immutable manifest entry. All case/assertion changes require postimage review."
   },
   "globalGatesChanged": false,
-  "sourceHasBeenEdited": false,
+  "sourceHasBeenEdited": true,
   "excludedFrozenDesignPaths": [
     "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
     "extensions/theme-packages/number-quest-original/1.2.0/theme/src/style.css",
@@ -937,15 +942,25 @@
     "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css"
   ],
   "sourceTransition": {
-    "from": "720dc364a208ae70b184541ea5223f49ceebfb70",
-    "to": "84bbd9d81b85a3620879bd1f672814be1153d778",
-    "changedPaths": [
-      "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
-      "extensions/theme-packages/number-quest-original/1.2.0/theme/src/style.css",
-      "extensions/theme-packages/time-travellers-original/1.0.0/manifest.json",
-      "extensions/theme-packages/time-travellers-original/1.0.0/theme/src/style.css"
+    "from": "84bbd9d81b85a3620879bd1f672814be1153d778",
+    "viaCurrentRoot": "8c4f4cfb5967e269ad2295a9224bf56d90bd639c",
+    "to": "3d0cd62701c33b5123c53ed1e6f9a073876fdeff",
+    "rootCandidateReceiptSha256": "9288fcda6fc487669cafc82039181a8fd29084ce56540ad2827cdcfbad1ca57b",
+    "rootPublicationSha256": "f4ac75277a98a14a6eef6ee912e4278f437e1d3b44274d5047fc812f612af560",
+    "claim": "Actual composed source; historical diagnostic counts/format33 classifications retained as historical provenance, not current lint results."
+  },
+  "additiveScope": {
+    "lint": [
+      "extensions/deployment/studio-review-state.test.mjs"
     ],
-    "all192LintAnd203FormatterPreimagesUnchanged": true,
-    "allOriginalConfigPreimagesUnchanged": true
+    "format": [
+      "extensions/deployment/studio-review-state.test.mjs",
+      "extensions/deployment/tsconfig.json"
+    ],
+    "writable": [
+      "extensions/deployment/studio-review-state.test.mjs",
+      "extensions/deployment/tsconfig.json"
+    ],
+    "reason": "New reviewed maintained Studio state regression source and nearest-project compiler configuration; no original target removed. JSON config is a formatter-only target."
   }
 }
