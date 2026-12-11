@@ -93,8 +93,8 @@
     {
       "path": "theme/src/style.css",
       "kind": "style",
-      "bytes": 25813,
-      "sha256": "f62ab8e4a9ab34a75c2d0beb0085c4c52960142f25050f8cfc94099614b765d0",
+      "bytes": 25883,
+      "sha256": "1d5de6b77cce743a0f684ea4752168422d258916b20c2c2ccc90d76a07050838",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
