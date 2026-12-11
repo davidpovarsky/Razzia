@@ -31,7 +31,7 @@ function PackagePage({ children }: { children: import("react").ReactNode }) {
         {sitePlatformStyle}
         {packageStyle}
       </style>
-      <main
+      <div
         className="site-package-consent-page"
         style={{
           width: "100%",
@@ -62,7 +62,7 @@ function PackagePage({ children }: { children: import("react").ReactNode }) {
           </SiteLink>
         </header>
         {children}
-      </main>
+      </div>
     </ReferenceCanvas>
   )
 }
