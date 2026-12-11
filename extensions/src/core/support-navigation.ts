@@ -663,6 +663,9 @@ export function resolveSupportNavigation(
 export function supportEditorTargetFromHash(hash: string) {
   const value = hash.startsWith("#") ? hash.slice(1) : hash
   if (!value.startsWith("tdz=")) return null
-  const target = byId.get(value.slice(4))
+  const match =
+    /^tdz=([a-z][a-z0-9.-]{1,100})(?:&visit=([a-f0-9-]{36}))?$/u.exec(value)
+  if (!match) return null
+  const target = byId.get(match[1])
   return target?.mode === "bridge" && target.scope === "game" ? target.id : null
 }

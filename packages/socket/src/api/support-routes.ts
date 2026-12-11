@@ -142,7 +142,9 @@ async function callSupport(
       ),
     },
     redirect: "error",
-    signal: AbortSignal.timeout(6000),
+    signal: AbortSignal.timeout(
+      path === "/internal/studio/turn" ? 14000 : 6000,
+    ),
   })
 
   if (!res.ok) {
@@ -378,7 +380,28 @@ export async function supportAuthority(accountId: string, gameId: string) {
       // Never claim absence of problems when telemetry is unavailable.
     }
 
+    // Compact, server-resolved navigation metadata for verified support turns.
+    // No owner-only targets are published across external support channels.
+    const navigationContext =
+      process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true"
+        ? supportNavigationContext(accountId, gameId)
+        : null
+    const navigation =
+      process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true" &&
+      navigationContext
+        ? listSupportNavigation({ ...navigationContext, owner: false }, "en")
+            .map((t) =>
+              resolveSupportNavigation(
+                t.id,
+                { ...navigationContext, owner: false },
+                "en",
+              ),
+            )
+            .filter((t) => t !== null)
+            .map((t) => ({ targetId: t.targetId, url: t.url }))
+        : []
     return {
+      navigation,
       entitlement: {
         verified: true,
         active: true,
@@ -592,6 +615,27 @@ export const supportAuthorityRoutes = new Hono()
     }
   })
 
+const studioTurnRequest = z.strictObject({
+  gameId: z.string().regex(/^[A-Za-z0-9_-]{1,128}$/u),
+  locale: z.enum(["he", "en"]),
+  conversationId: z.string().uuid(),
+  eventId: z.string().uuid(),
+  text: z.string().trim().min(1).max(2000),
+})
+const studioTurnResponse = z.discriminatedUnion("ok", [
+  z.strictObject({ ok: z.literal(false) }),
+  z.strictObject({
+    ok: z.literal(true),
+    text: z.string().max(2000),
+    generated: z.boolean(),
+    handoff: z.boolean(),
+    targetIds: z.array(z.string().max(101)).max(4),
+    steps: z.array(z.string().max(240)).max(6),
+    checklist: z.array(z.string().max(240)).max(6),
+    choices: z.array(z.string().max(240)).max(3),
+  }),
+])
+
 const navigationQuery = z.strictObject({
   gameId: z
     .string()
@@ -685,6 +729,78 @@ export const supportRoutes = new Hono<ApiEnv>()
         parsed.data.locale,
       )
       return result ? c.json(result) : c.json({ error: "not-found" }, 404)
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
+  })
+  .get("/studio/v1/capabilities", async (c) => {
+    if (process.env.TADAZZ_SUPPORT_STUDIO_ENABLED !== "true")
+      return c.json({ error: "not-found" }, 404)
+    const parsed = navigationQuery.safeParse(c.req.query())
+    if (!parsed.success || !parsed.data.gameId)
+      return c.json({ error: "invalid-request" }, 400)
+    const accountId = c.get("claims").sub
+    if (!limitAction(`support-studio-cap:${accountId}`, 60, 60_000))
+      return c.json({ error: "rate-limited" }, 429)
+    const a = await supportAuthority(accountId, parsed.data.gameId)
+    if (!a.entitlement.active) return c.json({ error: "not-found" }, 404)
+    try {
+      const capability = z
+        .strictObject({ enabled: z.literal(true), version: z.literal(1) })
+        .safeParse(
+          await callSupport("site", "/internal/studio/capabilities", {}),
+        )
+      return capability.success
+        ? c.json(capability.data)
+        : c.json({ error: "not-found" }, 404)
+    } catch {
+      return c.json({ error: "support-unavailable" }, 503)
+    }
+  })
+  .post("/studio/v1/turn", async (c) => {
+    if (process.env.TADAZZ_SUPPORT_STUDIO_ENABLED !== "true")
+      return c.json({ error: "not-found" }, 404)
+    const accountId = c.get("claims").sub
+    if (!limitAction(`support-studio:${accountId}`, 12, 60_000))
+      return c.json({ error: "rate-limited" }, 429)
+    const parsed = studioTurnRequest.safeParse(
+      await c.req.json().catch(() => null),
+    )
+    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+    try {
+      const { gameId, locale, conversationId, eventId, text } = parsed.data
+      const a = await supportAuthority(accountId, gameId)
+      if (!a.entitlement.active) return c.json({ error: "not-found" }, 404)
+      const context = supportNavigationContext(accountId, gameId)
+      if (!context) return c.json({ error: "not-found" }, 404)
+      context.enabled = process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true"
+      const allowedTargets = listSupportNavigation(context, locale).map(
+        (t) => t.id,
+      )
+      const output = studioTurnResponse.safeParse(
+        await callSupport("site", "/internal/studio/turn", {
+          accountId,
+          gameId,
+          conversationId,
+          eventId,
+          text,
+          lang: locale,
+          allowedTargets,
+        }),
+      )
+      if (!output.success || !output.data.ok)
+        return c.json({ error: "support-unavailable" }, 503)
+      const fresh = await supportAuthority(accountId, gameId)
+      if (!fresh.entitlement.active) return c.json({ error: "not-found" }, 404)
+      const freshContext = supportNavigationContext(accountId, gameId)
+      if (!freshContext) return c.json({ error: "not-found" }, 404)
+      freshContext.enabled =
+        process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true"
+      const { targetIds, ...answer } = output.data
+      const targets = targetIds
+        .map((id) => resolveSupportNavigation(id, freshContext, locale))
+        .filter((t) => t !== null)
+      return c.json({ ...answer, targets })
     } catch {
       return c.json({ error: "support-unavailable" }, 503)
     }

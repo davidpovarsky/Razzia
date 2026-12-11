@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { useTranslation } from "react-i18next"
 import { getRole, getToken } from "@razzia/web/lib/session"
@@ -13,6 +13,8 @@ type Options = {
 }
 type Credential = { ok: boolean; code?: string; expires?: number }
 const enabled = import.meta.env.VITE_TADAZZ_AI_SUPPORT_ENABLED === "true"
+const studioAiEnabled = import.meta.env.VITE_TADAZZ_STUDIO_AI_ENABLED === "true"
+const StudioAiChat = lazy(() => import("./StudioAiChat"))
 async function supportRequest<T>(path: string, body?: object): Promise<T> {
   const token = getToken()
   if (!token) throw new Error("Sign in required")
@@ -51,7 +53,15 @@ export function SupportAccess() {
       .then((data) => {
         if (cancelled || !Array.isArray(data.games)) return
         setOptions(data)
-        setGame(data.games.find((g) => g.paid)?.id ?? data.games[0]?.id ?? "")
+        const currentGame = /^\/manager\/quizz\/([A-Za-z0-9_-]+)$/u.exec(
+          window.location.pathname,
+        )?.[1]
+        setGame(
+          data.games.find((g) => g.id === currentGame)?.id ??
+            data.games.find((g) => g.paid)?.id ??
+            data.games[0]?.id ??
+            "",
+        )
       })
       .catch(() => {
         /* Existing human chat remains available. */
@@ -180,6 +190,19 @@ export function SupportAccess() {
               ))}
             </select>
           </label>
+          {studioAiEnabled &&
+            selected?.paid &&
+            /^(?:\/studio(?:\/|$)|\/manager\/quizz(?:\/|$))/u.test(
+              window.location.pathname,
+            ) && (
+              <Suspense fallback={null}>
+                <StudioAiChat
+                  key={game}
+                  gameId={game}
+                  locale={he ? "he" : "en"}
+                />
+              </Suspense>
+            )}
           {selected?.paid && (
             <div className="tadazz-support-channel-actions">
               {options.channels.web && (

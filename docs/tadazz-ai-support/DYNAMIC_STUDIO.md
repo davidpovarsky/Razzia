@@ -1,0 +1,23 @@
+# Dynamic support and native OpenUI candidate
+
+Source implementation extends the existing native navigation branch. It adds no second support service, no new provider, no game mutation and no automatic production activation.
+
+## Runtime
+- The pinned 77-entry catalog is bundled at `services/tadazz-ai-support/support-catalog.json`. The full support Skill is retained in the adjacent project documentation. The bounded runtime prompt in `grounded-answer.mjs` implements the core instructions. The catalog must be reviewed against the intended deployed product and approved by its SHA-256; source candidates are not proof of current production features.
+- Dynamic generation uses the existing provider and atomic turn reservation. There is no additional classifier request on the dynamic text path. The provider returns structured newly generated text, evidence IDs, approved navigation IDs, optional ordered steps, checklists and follow-ups. Unsupported IDs, invented URLs in generated prose, malformed responses and insufficient evidence cause handoff, not a canned product answer. Boundary messages for scope, verification and human fallback remain deterministic.
+- A maximum of two recent redacted turns is kept in a bounded in-process cache; no new persistent transcript or recording. Verified diagnostic projection omits customer identifiers and internal logs. Model output is rechecked against current entitlement and takeover state. The model receives no executable action.
+- The signed Studio bridge reuses the same policy/identity/store and native account ownership gate. Native chat shares the existing web budget. The browser's game selection is validated by the server. A native conversation is distinct from the provider's Crisp actor. Existing Crisp remains the human contact surface; a native AI handoff directs the user there, not to an unimplemented human live messaging relay.
+- External text channels receive only current server-resolved first-party links; caller-ID-only sessions cannot receive game-specific links. Studio resolves links again on user click.
+
+## OpenUI
+`StudioAiChat.tsx` is mounted through the existing SupportAccess surface for eligible Studio/editor users. The real `@openuidev/react-lang@1.3.0` renderer consumes validated structured model output serialized by the host to OpenUI Lang. Components include text, steps, checklist, navigation and follow-up choices. No model-generated HTML, arbitrary URLs, actions, Query or Mutation provider. It uses native TDS Card/Button/Dialog, preserving the existing Crisp frame. This is a completed-response transport: real token/UI streaming is not implemented yet. Pending status reflects an in-flight request, not fabricated thinking or tool milestones.
+
+## Activation gates (all remain off)
+The existing global/paid/customer-support gates remain. Candidate requires `TAS_DYNAMIC_ANSWERS_ENABLED`, `TAS_APPROVED_KNOWLEDGE_SHA256`, approved model and conservative provider input/output price ceilings `TAS_DYNAMIC_INPUT_USD_PER_MILLION` / `TAS_DYNAMIC_OUTPUT_USD_PER_MILLION` whose maximum request cost fits the existing reservation. Native chat additionally requires `TAS_STUDIO_ENABLED`, the existing web channel, socket `TADAZZ_SUPPORT_STUDIO_ENABLED`, and site build `VITE_TADAZZ_STUDIO_AI_ENABLED`. Navigation uses its existing separate registry flags. No configuration has been changed. Dynamic mode refuses to start with voice enabled: the rejected prerecorded WAV path must not be admitted to this pilot. Real dynamic speech synthesis, bilingual audio approval, provider acceptance, Meta onboarding and production cutover remain separate gates.
+
+## Qualification
+- 114 support-service tests passed, including real loopback signed HTTP against an in-memory synthetic account and simulated provider output, plus dynamic answer retrieval/history, budget, handoff and first-party links. No paid provider requests.
+- Six pure shared-registry tests passed, including repeated deep-link visit identity.
+- Four isolated SSR tests executed the actual OpenUI renderer against the newly authored source, with fixture Card/Button primitives (not a full Tadazz browser build); three changed TSX files parsed through esbuild.
+- The targeted pnpm lockfile preserved all old package resolutions and passed frozen lockfile/supply-chain validation.
+- New socket-native conversation test prepared, not run: the shared dependency tree used by the prior native navigation suite was removed externally and the host has critically low free disk. Full TypeScript/build, actual browser clicks/responsiveness, real-provider answer quality, real streaming, human live message handoff and production deployment are not verified.

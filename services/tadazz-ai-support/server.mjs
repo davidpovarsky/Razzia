@@ -203,7 +203,9 @@ export function createSupportServer({
           role = "operator"
         } else if (
           path === "/internal/issue" ||
-          path === "/internal/customer-intake"
+          path === "/internal/customer-intake" ||
+          path === "/internal/studio/turn" ||
+          path === "/internal/studio/capabilities"
         ) {
           role = "site"
         }
@@ -228,6 +230,32 @@ export function createSupportServer({
           body = JSON.parse(raw)
         } catch {
           return json(res, 400, { error: "invalid-request" })
+        }
+
+        if (path === "/internal/studio/capabilities" && strict(body, [])) {
+          return json(res, 200, {
+            enabled: Boolean(
+              runtime.studioEnabled &&
+              runtime.answerer &&
+              runtime.enabled("web"),
+            ),
+            version: 1,
+          })
+        }
+
+        if (
+          path === "/internal/studio/turn" &&
+          strict(body, [
+            "accountId",
+            "gameId",
+            "conversationId",
+            "eventId",
+            "text",
+            "lang",
+            "allowedTargets",
+          ])
+        ) {
+          return json(res, 200, await runtime.studioTurn(body))
         }
 
         if (
@@ -409,7 +437,9 @@ export function createSupportServer({
         ) {
           return json(res, 200, {
             ok: true,
-            deleted: store.deleteAccount(body.accountId, runtime.identity),
+            deleted:
+              (runtime.clearHistoryForAccount(body.accountId),
+              store.deleteAccount(body.accountId, runtime.identity)),
           })
         }
 
@@ -497,6 +527,7 @@ export function createSupportServer({
           }
         }),
       )
+      runtime.history.prune()
       runtime.policy.pendingVoiceDisconnects()
       store.maintain({ ...retention, identity: runtime.identity })
     } finally {

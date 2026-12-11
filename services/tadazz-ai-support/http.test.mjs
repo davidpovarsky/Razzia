@@ -180,3 +180,100 @@ test("real loopback HTTP: signed issue, Crisp pairing, verified incident, four d
     1,
   )
 })
+
+test("first-party Studio uses signed loopback turns and verified licence, no paid provider", async (t) => {
+  const key = "synthetic-studio-bridge-key-not-a-real-secret"
+  const policy = new SupportPolicy(":memory:", { enabled: true })
+  const identity = new SupportIdentity(":memory:", randomBytes(32))
+  const store = new ChannelStore(policy, key)
+  let calls = 0
+  const runtime = new SupportRuntime({
+    policy,
+    identity,
+    store,
+    flags: { web: true },
+    studioEnabled: true,
+    authority: async (p) => ({
+      entitlement: {
+        ...p,
+        active: p.accountId === "a" && p.gameId === "g",
+        checkedAt: Date.now(),
+        expiresAt: Date.now() + 600000,
+      },
+      diagnostic: { available: false },
+    }),
+    answerer: async ({ allowedTargets, onUsage }) => {
+      calls++
+      onUsage(500)
+      return {
+        text: "Open the timing control of the selected question.",
+        evidenceIds: ["editor-timer"],
+        targetIds: allowedTargets.includes("editor.timer")
+          ? ["editor.timer"]
+          : [],
+        steps: ["Select a question"],
+        checklist: [],
+        choices: [],
+        handoff: false,
+      }
+    },
+  })
+  const { server } = createSupportServer({
+    runtime,
+    store,
+    keys: { site: key, gateway: key + "g", operator: key + "o" },
+    alerts: {},
+  })
+  await new Promise((r) => server.listen(0, "127.0.0.1", r))
+  t.after(async () => {
+    await new Promise((r) => server.close(r))
+    identity.close()
+    policy.close()
+  })
+  const base = "http://127.0.0.1:" + server.address().port
+  const path = "/internal/studio/turn"
+  const payload = {
+    accountId: "a",
+    gameId: "g",
+    conversationId: "c",
+    eventId: "1",
+    text: "timer",
+    lang: "en",
+    allowedTargets: ["editor.timer"],
+  }
+  const call = async (p, body, signed = true) => {
+    const raw = Buffer.from(JSON.stringify(body))
+    return fetch(base + p, {
+      method: "POST",
+      body: raw,
+      headers: signed
+        ? sign(key, { role: "site", path: p, raw, now: Date.now() })
+        : {},
+    })
+  }
+  assert.equal((await call(path, payload, false)).status, 404)
+  assert.deepEqual(
+    await (await call("/internal/studio/capabilities", {})).json(),
+    { enabled: true, version: 1 },
+  )
+  assert.deepEqual(
+    await (await call(path, { ...payload, gameId: "foreign" })).json(),
+    { ok: false },
+  )
+  assert.equal(calls, 0)
+  const r = await call(path, payload)
+  assert.equal(r.status, 200)
+  assert.deepEqual(await r.json(), {
+    ok: true,
+    text: "Open the timing control of the selected question.",
+    generated: true,
+    handoff: false,
+    targetIds: ["editor.timer"],
+    steps: ["Select a question"],
+    checklist: [],
+    choices: [],
+  })
+  assert.equal(calls, 1)
+  assert.deepEqual(await (await call(path, payload)).json(), { ok: false })
+  assert.equal(calls, 1)
+})

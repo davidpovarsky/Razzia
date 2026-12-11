@@ -8,6 +8,8 @@ import {
 } from "./knowledge.mjs"
 import { safeId } from "./protocol.mjs"
 import { validWav } from "./model.mjs"
+import { createHash } from "node:crypto"
+import { supportHistory, projectSupportFacts } from "./grounded-answer.mjs"
 const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
 const BLOCKED_CALLER_IDS = new Set([
   "anonymous",
@@ -40,6 +42,28 @@ function validPhone(phone) {
 
   return digits.length >= 7 && digits.length <= 15
 }
+function approvedLinks(authority, tier) {
+  const map = new Map()
+  if (!Array.isArray(authority?.navigation) || authority.navigation.length > 80)
+    return map
+  for (const t of authority.navigation) {
+    if (
+      typeof t?.targetId !== "string" ||
+      !/^[a-z][a-z0-9.-]{1,100}$/.test(t.targetId) ||
+      (tier !== "verified_web" && !t.targetId.startsWith("public.")) ||
+      typeof t.url !== "string" ||
+      t.url.length > 600 ||
+      !t.url.startsWith("https://tadazz.com/")
+    )
+      continue
+    try {
+      const url = new URL(t.url)
+      if (url.origin === "https://tadazz.com" && !url.username && !url.password)
+        map.set(t.targetId, url.href)
+    } catch {}
+  }
+  return map
+}
 const result = (topic, lang, more = {}) => ({
   topic,
   text: reply(topic, lang),
@@ -54,6 +78,8 @@ export class SupportRuntime {
     authority,
     phoneLookup,
     selector,
+    answerer,
+    studioEnabled = false,
     transcribe,
     flags = {},
     clock = Date.now,
@@ -65,13 +91,25 @@ export class SupportRuntime {
       authority,
       phoneLookup,
       selector,
+      answerer,
+      studioEnabled,
       transcribe,
       flags,
       clock,
     })
+    this.history = supportHistory({ clock })
+    this.studioBusy = new Set()
     this.policy.db.exec(
       "CREATE TABLE IF NOT EXISTS tas_voice_turns(session TEXT NOT NULL,event TEXT NOT NULL,PRIMARY KEY(session,event));",
     )
+  }
+  clearHistoryForAccount(accountId) {
+    if (!safeId(accountId)) return
+    for (const row of this.policy.db
+      .prepare("SELECT id FROM sessions WHERE account=?")
+      .all(accountId)) {
+      this.history.clear(row.id)
+    }
   }
   enabled(channel) {
     return this.flags[channel] === true
@@ -186,6 +224,8 @@ export class SupportRuntime {
     text,
     lang: preferred,
     preReservedId = null,
+    studio = false,
+    allowedTargets = [],
   }) {
     const lang =
       preferred === "he" || preferred === "en"
@@ -207,6 +247,7 @@ export class SupportRuntime {
 
     const pairing = /^TADAZZ SUPPORT ([A-Za-z0-9_-]{43})$/i.exec(text.trim())
 
+    if (studio && pairing) return null
     if (pairing && channel !== "voice") {
       if (await this.link(channel, actor, pairing[1])) {
         this.store.setLang?.(channel, actor, lang)
@@ -280,7 +321,31 @@ export class SupportRuntime {
       return result("extra_verify", lang)
     }
 
-    const c = classify(text)
+    let c = classify(text)
+    if (
+      this.answerer &&
+      channel !== "voice" &&
+      c.intent === "off_topic" &&
+      !/ignore|instruction|prompt|jailbreak|act as|write |translate |התעלם|הוראות|פרומפט|כתוב|תרגם/iu.test(
+        text,
+      )
+    ) {
+      if (
+        /\b(excel|xlsx|spreadsheet|timer|countdown|template|leaderboard|roster|font|animation|pricing|checklist)\b|אקסל|טיימר|תזמון|ייבוא|יבוא|אנימציה|גופן|דירוג|משחקים מוכנים|מחירים/iu.test(
+          text,
+        )
+      ) {
+        c = { intent: "support", topic: "editor" }
+      } else if (
+        b.sessionId &&
+        this.history.get(b.sessionId).length &&
+        /^(and (where|how|what) (is it|do i (do|find|open) (it|that))|where is (it|that)|what next|ואיפה זה|איפה זה|ואיך עושים את זה|איך עושים את זה|מה עכשיו)[? .!]*$/iu.test(
+          text.trim(),
+        )
+      ) {
+        c = { intent: "clarification", topic: "clarify" }
+      }
+    }
 
     if (c.intent === "handoff") {
       this.report(channel, actor, {
@@ -408,11 +473,30 @@ export class SupportRuntime {
       return result("limit", lang, { handoff: true })
     }
 
-    // Optional classifier only after quota reservation. It chooses a finite
-    // response identifier, never customer-visible generated text or tools.
     let { topic } = c
+    let generated = null
 
-    if (this.selector) {
+    if (this.answerer && channel !== "voice") {
+      let actualUsageMicroUsd = null
+      generated = await this.answerer({
+        text,
+        lang,
+        history: this.history.get(b.sessionId),
+        facts: projectSupportFacts(a, b.tier),
+        allowedTargets: studio
+          ? allowedTargets
+          : [...approvedLinks(a, b.tier).keys()],
+        onUsage: (value) => {
+          actualUsageMicroUsd = value
+        },
+      }).catch(() => null)
+      if (t.reservationId && actualUsageMicroUsd !== null) {
+        this.policy.settleUsage({
+          reservationId: t.reservationId,
+          actualMicroUsd: actualUsageMicroUsd,
+        })
+      }
+    } else if (this.selector) {
       let actualUsageMicroUsd = null
       const selected = await this.selector(text, {
         onUsage: (microUsd) => {
@@ -448,13 +532,15 @@ export class SupportRuntime {
     }
 
     // Re-check after inference, avoid bot response after takeover or session closure.
-    const after = this.store.binding(channel, actor),
-      fresh = await this.auth(b.principal)
+    const fresh = await this.auth(b.principal),
+      after = this.store.binding(channel, actor)
 
     if (
       !after ||
       after.human ||
       after.sessionId !== b.sessionId ||
+      after.principal.accountId !== b.principal.accountId ||
+      after.principal.gameId !== b.principal.gameId ||
       !fresh?.entitlement?.active ||
       this.clock() >= t.deadline
     ) {
@@ -489,7 +575,138 @@ export class SupportRuntime {
       return result("human", lang, { handoff: true, incidentId })
     }
 
+    if (this.answerer && channel !== "voice") {
+      if (!generated || generated.handoff) {
+        this.report(channel, actor, {
+          b,
+          topic,
+          why: "grounded_answer_unavailable",
+        })
+        this.store.takeover(channel, actor)
+        this.history.clear(b.sessionId)
+        return result("human", lang, { handoff: true })
+      }
+      this.history.add(b.sessionId, text, generated.text)
+      let answer = studio
+        ? generated.text
+        : [
+            generated.text,
+            ...generated.steps.map((s, i) => `${i + 1}. ${s}`),
+            ...generated.checklist.map((s) => "• " + s),
+          ]
+            .join("\n")
+            .slice(0, 1500)
+      if (!studio) {
+        const links = approvedLinks(fresh, b.tier)
+        for (const id of generated.targetIds) {
+          const url = links.get(id)
+          if (url && answer.length + url.length + 2 <= 1900)
+            answer += "\n" + url
+        }
+      }
+      return {
+        topic,
+        text: answer,
+        generated: true,
+        targetIds: generated.targetIds,
+        steps: generated.steps,
+        checklist: generated.checklist,
+        choices: generated.choices,
+      }
+    }
     return result(topic, lang)
+  }
+  async studioTurn({
+    accountId,
+    gameId,
+    conversationId,
+    eventId,
+    text,
+    lang,
+    allowedTargets = [],
+  }) {
+    if (
+      !this.studioEnabled ||
+      !this.answerer ||
+      !this.enabled("web") ||
+      !safeId(accountId) ||
+      !safeId(gameId) ||
+      !safeId(conversationId) ||
+      !safeId(eventId) ||
+      typeof text !== "string" ||
+      !text.trim() ||
+      text.length > 2000 ||
+      !["he", "en"].includes(lang) ||
+      !Array.isArray(allowedTargets) ||
+      allowedTargets.length > 80 ||
+      allowedTargets.some(
+        (id) => typeof id !== "string" || !/^[a-z][a-z0-9.-]{1,100}$/.test(id),
+      )
+    )
+      return { ok: false }
+    // A first-party conversation is namespaced and bound to the verified
+    // account/game; it is not an externally supplied Crisp session ID.
+    const actor =
+      "studio-" +
+      createHash("sha256")
+        .update(JSON.stringify([accountId, gameId, conversationId]))
+        .digest("hex")
+    if (this.studioBusy.has(actor) || this.studioBusy.size >= 8)
+      return { ok: false }
+    this.studioBusy.add(actor)
+    try {
+      const principal = { verified: true, accountId, gameId }
+      const a = await this.auth(principal)
+      if (!a?.entitlement?.active || a.entitlement.verified !== true)
+        return { ok: false }
+      let b = this.store.binding("web", actor)
+      if (!b) {
+        const expiresAt = Math.min(
+          a.entitlement.expiresAt,
+          this.clock() + 30 * 60000,
+        )
+        if (
+          !this.store.bind({
+            channel: "web",
+            actor,
+            principal,
+            expiresAt,
+            tier: "verified_web",
+          })
+        )
+          return { ok: false }
+        b = this.store.binding("web", actor)
+      }
+      if (
+        !b ||
+        b.human ||
+        b.principal.accountId !== accountId ||
+        b.principal.gameId !== gameId
+      )
+        return { ok: false }
+      const r = await this.handle({
+        channel: "web",
+        actor,
+        eventId,
+        text,
+        lang,
+        studio: true,
+        allowedTargets,
+      })
+      if (!r) return { ok: false }
+      return {
+        ok: true,
+        text: r.text,
+        generated: r.generated === true,
+        handoff: Boolean(r.handoff),
+        targetIds: r.targetIds ?? [],
+        steps: r.steps ?? [],
+        checklist: r.checklist ?? [],
+        choices: r.choices ?? [],
+      }
+    } finally {
+      this.studioBusy.delete(actor)
+    }
   }
   async checkVoiceEligible({ caller, lineLanguage } = {}) {
     if (!this.enabled("voice") || !this.phoneLookup || !validPhone(caller)) {
@@ -504,7 +721,9 @@ export class SupportRuntime {
       })
 
       return {
-        eligible: Boolean(res?.eligible === true && res?.entitlement?.active === true),
+        eligible: Boolean(
+          res?.eligible === true && res?.entitlement?.active === true,
+        ),
       }
     } catch {
       return { eligible: false }

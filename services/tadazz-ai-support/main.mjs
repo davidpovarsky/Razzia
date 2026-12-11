@@ -12,6 +12,8 @@ import {
   skippedUnconfiguredTransport,
 } from "./transports.mjs"
 import { topicSelector, transcriber } from "./model.mjs"
+import { loadSupportKnowledge, groundedAnswerer } from "./grounded-answer.mjs"
+import { fileURLToPath } from "node:url"
 import { signedPost } from "./protocol.mjs"
 import { crispReply, metaReply } from "./ingress.mjs"
 import { createSupportServer } from "./server.mjs"
@@ -67,6 +69,13 @@ export function resolveSupportConfig(env = process.env) {
     whatsapp: active && flag("TAS_WHATSAPP_ENABLED"),
     voice: active && flag("TAS_VOICE_ENABLED"),
   }
+  const dynamicEnabled = active && flag("TAS_DYNAMIC_ANSWERS_ENABLED")
+  const studioEnabled =
+    dynamicEnabled && flags.web && flag("TAS_STUDIO_ENABLED")
+  // The rejected topic-WAV transport is not used with the dynamic answer pilot.
+  // Native dynamic voice remains a separate acceptance gate.
+  if (dynamicEnabled && flags.voice)
+    throw Error("Dynamic voice is not approved")
   const any = Object.values(flags).some(Boolean)
   const need = (k) => {
     const v = env[k]
@@ -136,11 +145,11 @@ export function resolveSupportConfig(env = process.env) {
       }
     }
 
-    if (flags.voice || flag("TAS_MODEL_ENABLED")) {
+    if (flags.voice || flag("TAS_MODEL_ENABLED") || dynamicEnabled) {
       need("TAS_OPENAI_KEY")
     }
 
-    if (flag("TAS_MODEL_ENABLED")) {
+    if (flag("TAS_MODEL_ENABLED") || dynamicEnabled) {
       need("TAS_OPENAI_MODEL")
     }
   }
@@ -151,8 +160,7 @@ export function resolveSupportConfig(env = process.env) {
     throw Error("Invalid port")
   }
 
-  const crispTier =
-    env.TAS_CRISP_TIER === "website" ? "website" : "plugin"
+  const crispTier = env.TAS_CRISP_TIER === "website" ? "website" : "plugin"
   const policyOverrides = policyConfigFromEnv(env)
   const retention = {
     operationalDays: parseIntEnv(env, "TAS_OPERATIONAL_RETENTION_DAYS", 30, {
@@ -180,6 +188,8 @@ export function resolveSupportConfig(env = process.env) {
     active,
     any,
     flags,
+    dynamicEnabled,
+    studioEnabled,
     emailAlertsActive,
     metaAlertsActive,
     data,
@@ -198,6 +208,9 @@ export function resolveSupportConfig(env = process.env) {
       modelEnabled: active && flag("TAS_MODEL_ENABLED"),
       key: env.TAS_OPENAI_KEY,
       model: env.TAS_OPENAI_MODEL,
+      catalogDigest: env.TAS_APPROVED_KNOWLEDGE_SHA256,
+      inputRate: Number(env.TAS_DYNAMIC_INPUT_USD_PER_MILLION),
+      outputRate: Number(env.TAS_DYNAMIC_OUTPUT_USD_PER_MILLION),
       asrModel: env.TAS_OPENAI_ASR_MODEL || "gpt-transcribe",
     },
     crisp: {
@@ -279,19 +292,35 @@ export function startSupportService(env = process.env) {
         })
     : undefined
 
+  const answerer = cfg.dynamicEnabled
+    ? groundedAnswerer({
+        key: cfg.openai.key,
+        model: cfg.openai.model,
+        knowledge: loadSupportKnowledge(
+          fileURLToPath(new URL("./support-catalog.json", import.meta.url)),
+          cfg.openai.catalogDigest,
+        ),
+        inputRate: cfg.openai.inputRate,
+        outputRate: cfg.openai.outputRate,
+        reserve: policy.config.textReserveMicroUsdPerTurn,
+      })
+    : undefined
   const runtime = new SupportRuntime({
     policy,
     identity,
     store,
     authority,
     phoneLookup,
-    selector: cfg.openai.modelEnabled
-      ? topicSelector({
-          enabled: true,
-          key: cfg.openai.key,
-          model: cfg.openai.model,
-        })
-      : undefined,
+    answerer,
+    studioEnabled: cfg.studioEnabled,
+    selector:
+      !answerer && cfg.openai.modelEnabled
+        ? topicSelector({
+            enabled: true,
+            key: cfg.openai.key,
+            model: cfg.openai.model,
+          })
+        : undefined,
     transcribe: cfg.flags.voice
       ? transcriber({
           enabled: true,

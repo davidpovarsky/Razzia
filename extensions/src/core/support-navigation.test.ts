@@ -71,3 +71,16 @@ test("only compiled editor bridge targets can be parsed", () => {
   assert.equal(supportEditorTargetFromHash("#tdz=public.pricing"), null)
   assert.equal(supportEditorTargetFromHash("#themes"), null)
 })
+
+test("repeat navigation supports a bounded visit identity", () => {
+  assert.equal(
+    supportEditorTargetFromHash(
+      "#tdz=editor.timer&visit=12345678-1234-1234-1234-123456789abc",
+    ),
+    "editor.timer",
+  )
+  assert.equal(
+    supportEditorTargetFromHash("#tdz=editor.timer&visit=arbitrary"),
+    null,
+  )
+})

@@ -1,0 +1,2210 @@
+{
+  "schema_version": 1,
+  "source_revision": "323a4c46385084f7d7c264d836042b63ca46ff9a",
+  "status": "candidate_not_production_verified",
+  "usage": "Retrieved factual evidence only. Generate a new contextual response; do not play or repeat a canned answer. Live data and current release override snapshot.",
+  "entries": [
+    {
+      "id": "editor-title",
+      "domain": "editor",
+      "title": {
+        "en": "Game title",
+        "he": "שם המשחק"
+      },
+      "aliases": [
+        "Game title",
+        "שם המשחק"
+      ],
+      "facts": [
+        {
+          "en": "Give your game a recognisable name. Save records the title together with your questions, screens and settings.",
+          "he": "תנו למשחק שם שקל לזהות. השמירה שומרת את השם יחד עם השאלות, המסכים וההגדרות."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.title"
+      ]
+    },
+    {
+      "id": "editor-timeline",
+      "domain": "editor",
+      "title": {
+        "en": "Your screen sequence",
+        "he": "סדר המסכים"
+      },
+      "aliases": [
+        "Your screen sequence",
+        "סדר המסכים"
+      ],
+      "facts": [
+        {
+          "en": "Select a card to edit it. Drag cards to change their order; with the keyboard, focus a card, press Space, use the arrow keys, then Space again. Each card also has duplicate and delete actions.",
+          "he": "בחרו כרטיס כדי לערוך אותו. גררו כרטיסים לשינוי הסדר. במקלדת: מקדו כרטיס, לחצו רווח, הזיזו בחצים ולחצו שוב רווח. לכל כרטיס יש גם פעולות שכפול ומחיקה."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.timeline"
+      ]
+    },
+    {
+      "id": "editor-add",
+      "domain": "editor",
+      "title": {
+        "en": "Add a screen",
+        "he": "הוספת מסך"
+      },
+      "aliases": [
+        "Add a screen",
+        "הוספת מסך"
+      ],
+      "facts": [
+        {
+          "en": "Choose a screen type, then press + to add it. The type chooser alone does not add a screen. Press + again to add another of the same type.",
+          "he": "בחרו סוג מסך ואז לחצו על + להוספה. בחירת הסוג לבדה אינה מוסיפה מסך. לחיצה נוספת על + מוסיפה עוד מסך מאותו סוג."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add"
+      ]
+    },
+    {
+      "id": "editor-canvas",
+      "domain": "editor",
+      "title": {
+        "en": "Live stage",
+        "he": "הבמה החיה"
+      },
+      "aliases": [
+        "Live stage",
+        "הבמה החיה"
+      ],
+      "facts": [
+        {
+          "en": "This is your selected screen in its theme. Click a title, answer, timer or image to reveal its editing controls. Double-click editable text to change it on the stage.",
+          "he": "כאן מופיע המסך הנבחר בעיצוב של ערכת הנושא. לחצו על כותרת, תשובה, טיימר או תמונה כדי להגיע לשדות העריכה שלו. לחיצה כפולה על טקסט הניתן לעריכה מאפשרת לערוך אותו על הבמה."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.canvas"
+      ]
+    },
+    {
+      "id": "editor-question",
+      "domain": "editor",
+      "title": {
+        "en": "Screen content",
+        "he": "תוכן המסך"
+      },
+      "aliases": [
+        "Screen content",
+        "תוכן המסך"
+      ],
+      "facts": [
+        {
+          "en": "Edit the selected question or scene here. The fields follow its screen type. Changing the type may require confirmation when existing content would be replaced.",
+          "he": "כאן עורכים את השאלה או הסצנה שנבחרה. השדות משתנים לפי סוג המסך. החלפת סוג עשויה לדרוש אישור אם היא מחליפה תוכן קיים."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.question"
+      ]
+    },
+    {
+      "id": "editor-answers",
+      "domain": "editor",
+      "title": {
+        "en": "Answers",
+        "he": "תשובות"
+      },
+      "aliases": [
+        "Answers",
+        "תשובות"
+      ],
+      "facts": [
+        {
+          "en": "Add 2–5 answer options. Mark the correct answer for a quiz; a poll has no correct answer. Each answer can show text, an image or both. The × removes that answer.",
+          "he": "הוסיפו 2–5 תשובות. בחידון מסמנים תשובה נכונה; בסקר אין תשובה נכונה. כל תשובה יכולה להציג טקסט, תמונה או את שניהם. × מוחק את התשובה שלצידו."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.answers"
+      ]
+    },
+    {
+      "id": "editor-timer",
+      "domain": "editor",
+      "title": {
+        "en": "Timing",
+        "he": "תזמון"
+      },
+      "aliases": [
+        "Timing",
+        "תזמון"
+      ],
+      "facts": [
+        {
+          "en": "For a question, set how long players have to answer, or switch off the time limit. Scenes have their own duration and advance settings; these control when the show continues.",
+          "he": "בשאלה קובעים כמה זמן יינתן למענה, או מבטלים את הגבלת הזמן. לסצנות יש משך ומצב מעבר משלהן, הקובעים מתי המופע ממשיך."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.timer"
+      ]
+    },
+    {
+      "id": "editor-media",
+      "domain": "editor",
+      "title": {
+        "en": "Images, video and audio",
+        "he": "תמונות, וידאו ואודיו"
+      },
+      "aliases": [
+        "Images, video and audio",
+        "תמונות, וידאו ואודיו"
+      ],
+      "facts": [
+        {
+          "en": "Open the media section to select or upload media for this screen. Answer images are selected in each answer card. Add descriptive alternative text for image answers.",
+          "he": "פתחו את אזור המדיה כדי לבחור או להעלות מדיה למסך. תמונות לתשובות בוחרים בכרטיס התשובה עצמו. בתשובת תמונה הוסיפו גם תיאור חלופי ברור."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.media"
+      ]
+    },
+    {
+      "id": "editor-appearance",
+      "domain": "editor",
+      "title": {
+        "en": "Element appearance",
+        "he": "עיצוב רכיב"
+      },
+      "aliases": [
+        "Element appearance",
+        "עיצוב רכיב"
+      ],
+      "facts": [
+        {
+          "en": "Select an element on the stage, then adjust its available design properties. Check the scope before applying a style to several screens. Reset restores the theme's values.",
+          "he": "בחרו רכיב על הבמה כדי לשנות את מאפייני העיצוב הזמינים שלו. בדקו את היקף השינוי לפני החלה על כמה מסכים. איפוס מחזיר את ערכי ערכת הנושא."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.appearance"
+      ]
+    },
+    {
+      "id": "editor-layers",
+      "domain": "editor",
+      "title": {
+        "en": "Screen elements",
+        "he": "רכיבי המסך"
+      },
+      "aliases": [
+        "Screen elements",
+        "רכיבי המסך"
+      ],
+      "facts": [
+        {
+          "en": "Use this list to select a title, answer, timer or other available element without finding it on the stage. The matching editor opens for the selected element.",
+          "he": "הרשימה מאפשרת לבחור כותרת, תשובה, טיימר או רכיב זמין אחר גם בלי למצוא אותו על הבמה. אזור העריכה המתאים נפתח עבור הרכיב שנבחר."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.layers"
+      ]
+    },
+    {
+      "id": "editor-design",
+      "domain": "editor",
+      "title": {
+        "en": "Game design",
+        "he": "עיצוב המשחק"
+      },
+      "aliases": [
+        "Game design",
+        "עיצוב המשחק"
+      ],
+      "facts": [
+        {
+          "en": "Choose a theme to change how the game looks. Your authored content stays with the game. Use the theme's available controls for supported visual changes.",
+          "he": "בחרו ערכת נושא לשינוי מראה המשחק. התוכן שיצרתם נשאר במשחק. אפשר להשתמש בפקדים הזמינים של הערכה להתאמות שהיא תומכת בהן."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.design"
+      ]
+    },
+    {
+      "id": "editor-audio",
+      "domain": "editor",
+      "title": {
+        "en": "Sound",
+        "he": "סאונד"
+      },
+      "aliases": [
+        "Sound",
+        "סאונד"
+      ],
+      "facts": [
+        {
+          "en": "Choose a built-in or saved sound pack in Settings. It supplies default music and effects for the whole game. Individual screen settings can override these defaults. Press a sound's play button to listen to a preview.",
+          "he": "בחרו חבילת צלילים מובנית או שמורה בלשונית ההגדרות. היא קובעת מוזיקה ואפקטים כברירת מחדל לכל המשחק. הגדרות של מסך מסוים יכולות להחליף את ברירות המחדל. להאזנה לדוגמה, לחצו על כפתור ההשמעה של הצליל."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.audio"
+      ]
+    },
+    {
+      "id": "editor-settings",
+      "domain": "editor",
+      "title": {
+        "en": "Game settings",
+        "he": "הגדרות המשחק"
+      },
+      "aliases": [
+        "Game settings",
+        "הגדרות המשחק"
+      ],
+      "facts": [
+        {
+          "en": "Set shared defaults, scoring and result behaviour here. Screen-specific settings remain in the selected screen's editor. Save after changing the game settings.",
+          "he": "כאן מגדירים ברירות מחדל משותפות, ניקוד והתנהגות תוצאות. הגדרות למסך מסוים נמצאות בעורך של אותו מסך. שמרו לאחר שינוי ההגדרות."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.settings"
+      ]
+    },
+    {
+      "id": "editor-participants",
+      "domain": "editor",
+      "title": {
+        "en": "Participants",
+        "he": "משתתפים"
+      },
+      "aliases": [
+        "Participants",
+        "משתתפים"
+      ],
+      "facts": [
+        {
+          "en": "Manage registered players, their phone details and teams. Review how participants may join before preparing the live show.",
+          "he": "נהלו את רשימת המשתתפים הרשומים, פרטי הטלפון והקבוצות. בדקו את אופן ההצטרפות לפני הכנת המופע החי."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.participants"
+      ]
+    },
+    {
+      "id": "editor-save",
+      "domain": "editor",
+      "title": {
+        "en": "Save",
+        "he": "שמירה"
+      },
+      "aliases": [
+        "Save",
+        "שמירה"
+      ],
+      "facts": [
+        {
+          "en": "Save stores your current changes. Check the saved status before leaving the editor. If saving reports an error or a conflict, resolve it before closing the game.",
+          "he": "שמירה מעדכנת את המשחק בשינויים שביצעתם. בדקו שמופיע מצב שמור לפני היציאה. אם מופיעים שגיאה או קונפליקט, פתרו אותם לפני סגירת המשחק."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.save"
+      ]
+    },
+    {
+      "id": "editor-preview",
+      "domain": "editor",
+      "title": {
+        "en": "Play a preview",
+        "he": "ניגון תצוגה מקדימה"
+      },
+      "aliases": [
+        "Play a preview",
+        "ניגון תצוגה מקדימה"
+      ],
+      "facts": [
+        {
+          "en": "Play lets you rehearse the game and its screen sequence. Return to editing when finished. Preview does not start a live room for participants.",
+          "he": "כפתור הניגון מאפשר לבדוק את המשחק ואת רצף המסכים. בסיום חוזרים לעריכה. התצוגה המקדימה אינה פותחת חדר חי למשתתפים."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.preview"
+      ]
+    },
+    {
+      "id": "editor-launch",
+      "domain": "editor",
+      "title": {
+        "en": "Prepare a live show",
+        "he": "הכנת מופע חי"
+      },
+      "aliases": [
+        "Prepare a live show",
+        "הכנת מופע חי"
+      ],
+      "facts": [
+        {
+          "en": "Save your game, then open Launch to review readiness and prepare a live show. The tour only explains this control; it does not start a room.",
+          "he": "שמרו את המשחק ואז פתחו את הפעלה כדי לבדוק מוכנות ולהכין מופע חי. ההדרכה רק מסבירה את הכפתור ואינה פותחת חדר."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.launch"
+      ]
+    },
+    {
+      "id": "editor-history",
+      "domain": "editor",
+      "title": {
+        "en": "Undo and redo",
+        "he": "ביטול וביצוע מחדש"
+      },
+      "aliases": [
+        "Undo and redo",
+        "ביטול וביצוע מחדש"
+      ],
+      "facts": [
+        {
+          "en": "Open More to undo or redo recent edits. You can also use Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z while editing. These shortcuts do not change content during help.",
+          "he": "בתפריט עוד אפשר לבטל או לבצע מחדש עריכות אחרונות. בעריכה אפשר גם להשתמש ב־Ctrl/Cmd+Z וב־Ctrl/Cmd+Shift+Z. במהלך ההדרכה קיצורים אלו אינם משנים תוכן."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/web/src/features/quizz/components/studio/studio-help-model.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.history"
+      ]
+    },
+    {
+      "id": "screen-quiz",
+      "domain": "screen-types",
+      "title": {
+        "en": "quiz",
+        "he": "quiz"
+      },
+      "aliases": [
+        "quiz",
+        "quiz"
+      ],
+      "facts": [
+        {
+          "en": "A question with correct answers and scoring.",
+          "he": "שאלה עם תשובות נכונות וניקוד."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-survey",
+      "domain": "screen-types",
+      "title": {
+        "en": "survey",
+        "he": "survey"
+      },
+      "aliases": [
+        "survey",
+        "survey"
+      ],
+      "facts": [
+        {
+          "en": "A poll for opinions or preferences, with no correct answer.",
+          "he": "סקר דעות או העדפות, ללא תשובה נכונה."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-opening",
+      "domain": "screen-types",
+      "title": {
+        "en": "opening",
+        "he": "opening"
+      },
+      "aliases": [
+        "opening",
+        "opening"
+      ],
+      "facts": [
+        {
+          "en": "An authored introduction to your game or a new section.",
+          "he": "פתיחה שערכתם למשחק או לחלק חדש במופע."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-closing",
+      "domain": "screen-types",
+      "title": {
+        "en": "closing",
+        "he": "closing"
+      },
+      "aliases": [
+        "closing",
+        "closing"
+      ],
+      "facts": [
+        {
+          "en": "A final message or closing media for your show.",
+          "he": "הודעת סיום או מדיה לסיום המופע."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-media",
+      "domain": "screen-types",
+      "title": {
+        "en": "media",
+        "he": "media"
+      },
+      "aliases": [
+        "media",
+        "media"
+      ],
+      "facts": [
+        {
+          "en": "A screen focused on an image, video or audio clip.",
+          "he": "מסך שמציג תמונה, סרטון או קטע אודיו."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-animation",
+      "domain": "screen-types",
+      "title": {
+        "en": "animation",
+        "he": "animation"
+      },
+      "aliases": [
+        "animation",
+        "animation"
+      ],
+      "facts": [
+        {
+          "en": "A visual interlude using an animation preset or supported animation asset.",
+          "he": "קטע חזותי עם אפקט אנימציה או קובץ אנימציה נתמך."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-transition",
+      "domain": "screen-types",
+      "title": {
+        "en": "transition",
+        "he": "transition"
+      },
+      "aliases": [
+        "transition",
+        "transition"
+      ],
+      "facts": [
+        {
+          "en": "A short title or message between sections.",
+          "he": "כותרת או הודעה קצרה בין חלקים."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-countdown",
+      "domain": "screen-types",
+      "title": {
+        "en": "countdown",
+        "he": "countdown"
+      },
+      "aliases": [
+        "countdown",
+        "countdown"
+      ],
+      "facts": [
+        {
+          "en": "A countdown before the next part of the show.",
+          "he": "ספירה לאחור לקראת החלק הבא במופע."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-leaderboard",
+      "domain": "screen-types",
+      "title": {
+        "en": "leaderboard",
+        "he": "leaderboard"
+      },
+      "aliases": [
+        "leaderboard",
+        "leaderboard"
+      ],
+      "facts": [
+        {
+          "en": "A ranking of players by their scores.",
+          "he": "דירוג המשתתפים לפי הניקוד שלהם."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-interimResults",
+      "domain": "screen-types",
+      "title": {
+        "en": "interimResults",
+        "he": "interimResults"
+      },
+      "aliases": [
+        "interimResults",
+        "interimResults"
+      ],
+      "facts": [
+        {
+          "en": "An intermediate results screen within the show.",
+          "he": "מסך תוצאות ביניים במהלך המופע."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "screen-answerRecap",
+      "domain": "screen-types",
+      "title": {
+        "en": "answerRecap",
+        "he": "answerRecap"
+      },
+      "aliases": [
+        "answerRecap",
+        "answerRecap"
+      ],
+      "facts": [
+        {
+          "en": "A recap of answers from earlier questions, using the selected recap mode.",
+          "he": "סיכום תשובות משאלות קודמות, לפי מצב הסיכום שנבחר."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.add",
+        "editor.question"
+      ]
+    },
+    {
+      "id": "faq-01",
+      "domain": "public-help",
+      "title": {
+        "en": "Do I need internet access?",
+        "he": ""
+      },
+      "aliases": [
+        "Do I need internet access?"
+      ],
+      "facts": [
+        {
+          "en": "Yes. The host's computer or laptop needs an internet connection throughout the game. Guests playing by telephone do not need internet access."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.how"
+      ]
+    },
+    {
+      "id": "faq-02",
+      "domain": "public-help",
+      "title": {
+        "en": "Can guests use kosher phones?",
+        "he": ""
+      },
+      "aliases": [
+        "Can guests use kosher phones?"
+      ],
+      "facts": [
+        {
+          "en": "Yes! Guests can join and answer questions using an ordinary telephone keypad. No smartphone, app or player account is required for telephone participation."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.how",
+        "public.join"
+      ]
+    },
+    {
+      "id": "faq-03",
+      "domain": "public-help",
+      "title": {
+        "en": "How much does it cost?",
+        "he": ""
+      },
+      "aliases": [
+        "How much does it cost?"
+      ],
+      "facts": [
+        {
+          "en": "Choose a package based on the number of people playing."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.pricing"
+      ]
+    },
+    {
+      "id": "faq-04",
+      "domain": "public-help",
+      "title": {
+        "en": "Who needs an account?",
+        "he": ""
+      },
+      "aliases": [
+        "Who needs an account?"
+      ],
+      "facts": [
+        {
+          "en": "The host needs a Tadazz account to save or host a game. Guests can join without an account, and anyone can preview ready-made games."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.signup",
+        "public.catalogue"
+      ]
+    },
+    {
+      "id": "faq-05",
+      "domain": "public-help",
+      "title": {
+        "en": "Can I personalize a ready-made game?",
+        "he": ""
+      },
+      "aliases": [
+        "Can I personalize a ready-made game?"
+      ],
+      "facts": [
+        {
+          "en": "Yes. Change the questions, answers, names, pictures and design to suit your occasion."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "editor.game"
+      ]
+    },
+    {
+      "id": "faq-06",
+      "domain": "public-help",
+      "title": {
+        "en": "Can I practise before my event?",
+        "he": ""
+      },
+      "aliases": [
+        "Can I practise before my event?"
+      ],
+      "facts": [
+        {
+          "en": "Of course! Preview your game privately before your guests arrive."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.games",
+        "editor.preview-tab"
+      ]
+    },
+    {
+      "id": "faq-07",
+      "domain": "public-help",
+      "title": {
+        "en": "How do I create or import questions?",
+        "he": ""
+      },
+      "aliases": [
+        "How do I create or import questions?"
+      ],
+      "facts": [
+        {
+          "en": "Open Create a game to write a quiz or import an Excel workbook. Download the example first so you can match its columns, then review the questions in the editor."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.create",
+        "studio.import"
+      ]
+    },
+    {
+      "id": "faq-08",
+      "domain": "public-help",
+      "title": {
+        "en": "What equipment do I need?",
+        "he": ""
+      },
+      "aliases": [
+        "What equipment do I need?"
+      ],
+      "facts": [
+        {
+          "en": "Use an internet-connected computer and a projector or large screen. If you are playing music or sound effects, connect and test your speakers before guests arrive."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.how"
+      ]
+    },
+    {
+      "id": "faq-09",
+      "domain": "public-help",
+      "title": {
+        "en": "How do guests join?",
+        "he": ""
+      },
+      "aliases": [
+        "How do guests join?"
+      ],
+      "facts": [
+        {
+          "en": "Open the waiting room. Guests can call the displayed number and enter the room PIN, or join on the web using the QR code or link when web joining is enabled."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.join",
+        "studio.prepare-game"
+      ]
+    },
+    {
+      "id": "faq-10",
+      "domain": "public-help",
+      "title": {
+        "en": "Can guests play as teams?",
+        "he": ""
+      },
+      "aliases": [
+        "Can guests play as teams?"
+      ],
+      "facts": [
+        {
+          "en": "Yes. Teams can discuss each answer together and submit one answer using a shared phone or browser."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.participants"
+      ]
+    },
+    {
+      "id": "faq-11",
+      "domain": "public-help",
+      "title": {
+        "en": "What if a guest cannot join?",
+        "he": ""
+      },
+      "aliases": [
+        "What if a guest cannot join?"
+      ],
+      "facts": [
+        {
+          "en": "Check that the waiting room is open and that they are using the number and PIN shown for this game. If web joining is enabled, they can also try the QR code or link."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.join",
+        "public.support"
+      ]
+    },
+    {
+      "id": "occasion-sheva-brachos",
+      "domain": "occasions",
+      "title": {
+        "en": "Sheva Brachos",
+        "he": ""
+      },
+      "aliases": [
+        "Sheva Brachos",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: perfect-pair. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=sheva-brachos",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-family",
+      "domain": "occasions",
+      "title": {
+        "en": "Family Events",
+        "he": ""
+      },
+      "aliases": [
+        "Family Events",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: family-mixup, great-guessoff, story. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=family",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-staff",
+      "domain": "occasions",
+      "title": {
+        "en": "Staff Parties",
+        "he": ""
+      },
+      "aliases": [
+        "Staff Parties",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: great-guessoff. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=staff",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-school",
+      "domain": "occasions",
+      "title": {
+        "en": "Schools & Education",
+        "he": ""
+      },
+      "aliases": [
+        "Schools & Education",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: classroom, number-quest, time-travellers, around-the-world. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=school",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-birthday",
+      "domain": "occasions",
+      "title": {
+        "en": "Birthdays",
+        "he": ""
+      },
+      "aliases": [
+        "Birthdays",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: birthday-spotlight. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=birthday",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-anniversary",
+      "domain": "occasions",
+      "title": {
+        "en": "Anniversaries",
+        "he": ""
+      },
+      "aliases": [
+        "Anniversaries",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: through-the-years. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=anniversary",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-family-reunion",
+      "domain": "occasions",
+      "title": {
+        "en": "Family Reunions",
+        "he": ""
+      },
+      "aliases": [
+        "Family Reunions",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: family-mixup, through-the-years. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=family-reunion",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-bas-mitzvah",
+      "domain": "occasions",
+      "title": {
+        "en": "Bas Mitzvah",
+        "he": ""
+      },
+      "aliases": [
+        "Bas Mitzvah",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: the-big-12. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=bas-mitzvah",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-general",
+      "domain": "occasions",
+      "title": {
+        "en": "General Knowledge",
+        "he": ""
+      },
+      "aliases": [
+        "General Knowledge",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: great-guessoff, family-mixup. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=general",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-storytelling",
+      "domain": "occasions",
+      "title": {
+        "en": "Storytelling",
+        "he": ""
+      },
+      "aliases": [
+        "Storytelling",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: story. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=storytelling",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-maths",
+      "domain": "occasions",
+      "title": {
+        "en": "Maths",
+        "he": ""
+      },
+      "aliases": [
+        "Maths",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: number-quest. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=maths",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-history",
+      "domain": "occasions",
+      "title": {
+        "en": "History",
+        "he": ""
+      },
+      "aliases": [
+        "History",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: time-travellers. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=history",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "occasion-geography",
+      "domain": "occasions",
+      "title": {
+        "en": "Geography",
+        "he": ""
+      },
+      "aliases": [
+        "Geography",
+        ""
+      ],
+      "facts": [
+        {
+          "en": "Source category maps to these candidate public game identifiers: around-the-world. Check current published gallery for available names, contents and designs."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/game-occasions.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store&occasion=geography",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "product-flow",
+      "domain": "workflow",
+      "title": {
+        "en": "Product workflow",
+        "he": "איך המשחק עובד"
+      },
+      "aliases": [
+        "Product workflow",
+        "איך המשחק עובד"
+      ],
+      "facts": [
+        {
+          "en": "Choose a ready-made game or create a custom game; personalize and save it; connect a laptop to a shared screen; prepare the live waiting room; guests join by displayed phone PIN or web link/QR where enabled; host controls the show."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/HowToPlay.tsx"
+      ],
+      "route": "/?view=how",
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.how",
+        "public.catalogue",
+        "studio.create"
+      ]
+    },
+    {
+      "id": "studio-navigation",
+      "domain": "workflow",
+      "title": {
+        "en": "Studio navigation",
+        "he": "תפריט הסטודיו"
+      },
+      "aliases": [
+        "Studio navigation",
+        "תפריט הסטודיו"
+      ],
+      "facts": [
+        {
+          "en": "Studio sections: Dashboard, My Games, Game themes, Ready-made games, Past events, Client accounts, Account & licences, Activity Intelligence. Visibility depends on permissions; never imply owner-only controls are available to everyone."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/studio/Studio.tsx"
+      ],
+      "route": "/studio",
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.dashboard"
+      ]
+    },
+    {
+      "id": "game-actions",
+      "domain": "workflow",
+      "title": {
+        "en": "Saved game actions",
+        "he": "המשחקים שלי, עריכה, שכפול, מחיקה"
+      },
+      "aliases": [
+        "Saved game actions",
+        "המשחקים שלי, עריכה, שכפול, מחיקה"
+      ],
+      "facts": [
+        {
+          "en": "My Games supports finding/sorting saved games. Game cards expose Edit game, Preview, Host and menu actions such as Duplicate and Delete. Preview is rehearsal only; deleting requires confirmation. Avoid deletion as troubleshooting."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/studio/MyGames.tsx",
+        "extensions/src/site/web/studio/GameCard.tsx"
+      ],
+      "route": "/studio/games",
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.games",
+        "editor.game"
+      ]
+    },
+    {
+      "id": "gallery",
+      "domain": "workflow",
+      "title": {
+        "en": "Ready-made games",
+        "he": "משחקים מוכנים, קטלוג, חיפוש"
+      },
+      "aliases": [
+        "Ready-made games",
+        "משחקים מוכנים, קטלוג, חיפוש"
+      ],
+      "facts": [
+        {
+          "en": "The public catalogue has Preview and Use this game. Filters include duration, format and audience. Formats are Trivia, Survey, Story; audiences include Children, Adults, Families, Schools and Organisations. Confirm current available titles from the published catalogue rather than treating candidate themes or IDs as public availability."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/Catalogue.tsx",
+        "extensions/src/site/web/marketing/catalogue-filters.ts",
+        "extensions/src/core/show-library/public-demo-catalogue.ts"
+      ],
+      "route": "/?view=store",
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "public.catalogue",
+        "studio.explore"
+      ]
+    },
+    {
+      "id": "create-game",
+      "domain": "workflow",
+      "title": {
+        "en": "Create or import a game",
+        "he": "יצירת משחק חדש"
+      },
+      "aliases": [
+        "Create or import a game",
+        "יצירת משחק חדש"
+      ],
+      "facts": [
+        {
+          "en": "Create a game offers an Excel import path. Download the example, preserve column headings, upload a completed workbook and review/edit questions before hosting."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/studio/CreateGame.tsx",
+        "extensions/src/site/web/marketing/customer-faq.ts"
+      ],
+      "route": "/studio/create?import=1",
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.create",
+        "studio.import"
+      ]
+    },
+    {
+      "id": "excel-import",
+      "domain": "workflow",
+      "title": {
+        "en": "Import into existing editor",
+        "he": "ייבוא אקסל לעורך, שאלות קיימות"
+      },
+      "aliases": [
+        "Import into existing editor",
+        "ייבוא אקסל לעורך, שאלות קיימות"
+      ],
+      "facts": [
+        {
+          "en": "The editor accepts a supported .xlsx workbook and offers review with insertion modes: append, after selected, or replacement where allowed. Default is append; an empty placeholder scaffold can be replaced. Replacement is restricted if existing questions have linked references. Review duplicate warnings and preserve existing questions unless the host intentionally chooses replacement."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-question-import-controls.tsx",
+        "packages/web/src/features/quizz/components/studio/studio-question-import.ts"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.import-dialog",
+        "editor.add",
+        "editor.question-library"
+      ]
+    },
+    {
+      "id": "live-preparation",
+      "domain": "workflow",
+      "title": {
+        "en": "Prepare and launch",
+        "he": "הפעלת משחק, חדר המתנה"
+      },
+      "aliases": [
+        "Prepare and launch",
+        "הפעלת משחק, חדר המתנה"
+      ],
+      "facts": [
+        {
+          "en": "Launch requires a saved game, no unsaved changes, playable questions and readiness. Preparation opens the waiting room; participants join there, then the host starts the show. Preview is not a live room."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-launch-page.tsx",
+        "extensions/src/site/web/studio/GameCard.tsx"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.prepare-game",
+        "editor.launch",
+        "editor.launch-tab"
+      ]
+    },
+    {
+      "id": "host-controls",
+      "domain": "workflow",
+      "title": {
+        "en": "Live host controls",
+        "he": "מנחה, הבא, השהיה, המשך"
+      },
+      "aliases": [
+        "Live host controls",
+        "מנחה, הבא, השהיה, המשך"
+      ],
+      "facts": [
+        {
+          "en": "The host toolbar includes state-dependent Start/Next and pause/resume controls. Available actions depend on current room status. Do not advise restart or skipping unless the host understands consequences; never execute on their behalf. Check whether issue is host display, projector, or participant interface."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/game/components/ManagerControlToolbar.tsx"
+      ],
+      "route": null,
+      "scope": "authenticated",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "studio.prepare-game"
+      ]
+    },
+    {
+      "id": "guest-join",
+      "domain": "workflow",
+      "title": {
+        "en": "Guest access and roster",
+        "he": "משתתפים רשומים, אורחים, הגבלות"
+      },
+      "aliases": [
+        "Guest access and roster",
+        "משתתפים רשומים, אורחים, הגבלות"
+      ],
+      "facts": [
+        {
+          "en": "Host guest-join controls can affect whether unregistered players are allowed. Phone invitation restrictions may apply. Confirm actual host/roster settings before concluding a number or guest is blocked."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/game/components/HostGuestJoinToggle.tsx",
+        "packages/web/src/features/quizz/components/studio/studio-participants-page.tsx"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "editor.participants-tab",
+        "editor.participants"
+      ]
+    },
+    {
+      "id": "phone-join",
+      "domain": "workflow",
+      "title": {
+        "en": "Telephone participation",
+        "he": "טלפון כשר, חיוג, קוד, מקשים"
+      },
+      "aliases": [
+        "Telephone participation",
+        "טלפון כשר, חיוג, קוד, מקשים"
+      ],
+      "facts": [
+        {
+          "en": "Ordinary telephone keypad is supported without guest internet, smartphone, app or player account. Host internet is required. Use the current displayed number and room PIN, not a hardcoded support number. Distinguish disconnected call, rejected PIN and answer not recorded; check permitted live room and telephony observations when authorized."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts",
+        "packages/socket/src/api/support-routes.ts"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.how",
+        "studio.prepare-game"
+      ]
+    },
+    {
+      "id": "web-join",
+      "domain": "workflow",
+      "title": {
+        "en": "Web join or QR",
+        "he": "הצטרפות בדפדפן, QR, קישור, קוד"
+      },
+      "aliases": [
+        "Web join or QR",
+        "הצטרפות בדפדפן, QR, קישור, קוד"
+      ],
+      "facts": [
+        {
+          "en": "Waiting room must be open. Use the host's current QR/link or room PIN where web joining is enabled. Check if one guest or all guests are affected; do not start another room as first troubleshooting step."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts",
+        "packages/web/src/features/game/components/join/Room.tsx"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.join",
+        "studio.prepare-game"
+      ]
+    },
+    {
+      "id": "teams",
+      "domain": "workflow",
+      "title": {
+        "en": "Teams and shared devices",
+        "he": "קבוצות ושולחנות"
+      },
+      "aliases": [
+        "Teams and shared devices",
+        "קבוצות ושולחנות"
+      ],
+      "facts": [
+        {
+          "en": "A team can discuss and submit one answer on a shared phone or browser. Distinguish participant devices/teams from the number of people attending; do not infer billing capacity from attendance alone."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/marketing/customer-faq.ts",
+        "packages/web/src/features/quizz/components/studio/studio-participants-page.tsx"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.participants-tab"
+      ]
+    },
+    {
+      "id": "account-support-phone",
+      "domain": "workflow",
+      "title": {
+        "en": "Support phone profile",
+        "he": "מספר טלפון בפרופיל, קידומת בינלאומית"
+      },
+      "aliases": [
+        "Support phone profile",
+        "מספר טלפון בפרופיל, קידומת בינלאומית"
+      ],
+      "facts": [
+        {
+          "en": "Candidate AccountPanel supports international phone entry and save, with duplicate-number and invalid-phone errors. Only describe the feature if present in the deployed release. Use actual account UI; never ask for private credentials or change a phone on the customer's behalf."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/studio/AccountPanel.tsx"
+      ],
+      "route": "/studio/account",
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "studio.account"
+      ]
+    },
+    {
+      "id": "license-status",
+      "domain": "workflow",
+      "title": {
+        "en": "Licence status and assignment",
+        "he": "רישיון, שיוך למשחק, תוקף"
+      },
+      "aliases": [
+        "Licence status and assignment",
+        "רישיון, שיוך למשחק, תוקף"
+      ],
+      "facts": [
+        {
+          "en": "Event licence statuses include active, expired, revoked, unassigned; the account licence UI shows validity date and participant capacity. A licence may be assigned to a saved game through authorized UI. Read live verified account data before claiming a particular licence is active or assignable."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/studio/EventLicences.tsx",
+        "packages/socket/src/api/support-routes.ts"
+      ],
+      "route": "/studio/account",
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "studio.account"
+      ]
+    },
+    {
+      "id": "pricing",
+      "domain": "workflow",
+      "title": {
+        "en": "Price and currency",
+        "he": "מחירים, חבילות, תשלום"
+      },
+      "aliases": [
+        "Price and currency",
+        "מחירים, חבילות, תשלום"
+      ],
+      "facts": [
+        {
+          "en": "Public pricing is plan-based, with participant capacities, currency-specific amounts and validity days from the current public billing catalog. Link to Pricing rather than quoting an unverified amount. A paid single-game licence is time-based; code default is 30 days but runtime configuration is authoritative. Do not infer expiration or capacity from default values."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/server/billing/public-catalog.ts",
+        "extensions/src/server/billing/event-licence.ts",
+        "extensions/src/site/web/marketing/pricing-display.ts"
+      ],
+      "route": "/?view=pricing",
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.pricing",
+        "studio.account"
+      ]
+    },
+    {
+      "id": "payment-issue",
+      "domain": "workflow",
+      "title": {
+        "en": "Payment failed or charged",
+        "he": "תשלום נכשל, חיוב כפול, חשבונית"
+      },
+      "aliases": [
+        "Payment failed or charged",
+        "תשלום נכשל, חיוב כפול, חשבונית"
+      ],
+      "facts": [
+        {
+          "en": "Check current authorized licence/payment facts and whether the purchase already completed; a checkout error does not establish no payment. Do not instruct repeat payment when charge state is unknown. Sensitive billing details, refunds and invoices require appropriate verified account workflow or human support."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/studio/EventLicences.tsx",
+        "packages/socket/src/api/support-routes.ts",
+        "services/tadazz-ai-support/knowledge.mjs"
+      ],
+      "route": "/studio/account",
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "studio.account",
+        "public.support"
+      ]
+    },
+    {
+      "id": "support-access",
+      "domain": "workflow",
+      "title": {
+        "en": "Support eligibility",
+        "he": "תמיכה, אימות, קוד חד פעמי"
+      },
+      "aliases": [
+        "Support eligibility",
+        "תמיכה, אימות, קוד חד פעמי"
+      ],
+      "facts": [
+        {
+          "en": "Candidate support access UI is feature-gated and offers game selection, paid active licence eligibility, one-time support code where enabled, and human support. Caller-ID general support is not strong verification for sensitive information. Never ask customers to reveal a code except within the configured first-party verification flow."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/shared/SupportAccess.tsx",
+        "services/tadazz-ai-support/runtime.mjs"
+      ],
+      "route": null,
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.support",
+        "studio.account"
+      ]
+    },
+    {
+      "id": "live-diagnostics",
+      "domain": "workflow",
+      "title": {
+        "en": "Authorized incident diagnosis",
+        "he": "תקלה בזמן אמת, אבחון משחק חי"
+      },
+      "aliases": [
+        "Authorized incident diagnosis",
+        "תקלה בזמן אמת, אבחון משחק חי"
+      ],
+      "facts": [
+        {
+          "en": "Existing authority provides entitlement and scoped diagnostics: availability, number of live rooms, categorized recent failure counts, telephony indicators, editor last save/preview and save errors, recent errors, room state samples. Observation window is 15 minutes and coverage is incomplete. Zero observed errors is not proof of no fault; do not disclose internal metadata or infer exact causes. A game-specific diagnosis requires authorized live information."
+        }
+      ],
+      "source_paths": [
+        "packages/socket/src/api/support-routes.ts"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.support"
+      ]
+    },
+    {
+      "id": "save-error",
+      "domain": "workflow",
+      "title": {
+        "en": "Save failure or conflict",
+        "he": "לא נשמר, שגיאת שמירה, קונפליקט"
+      },
+      "aliases": [
+        "Save failure or conflict",
+        "לא נשמר, שגיאת שמירה, קונפליקט"
+      ],
+      "facts": [
+        {
+          "en": "Keep the editor open and preserve unsaved work. Inspect visible saved/error status and connection; obtain the exact message and whether changes were already saved. A conflict should be resolved before closing; do not overwrite or reset the game. Authorized editor diagnostics can distinguish last observed save and errors, not guarantee all data was persisted."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "packages/socket/src/api/support-routes.ts"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "editor.save",
+        "editor.game"
+      ]
+    },
+    {
+      "id": "audio-problem",
+      "domain": "workflow",
+      "title": {
+        "en": "Sound troubleshooting",
+        "he": "אין קול, מוזיקה, רמקולים"
+      },
+      "aliases": [
+        "Sound troubleshooting",
+        "אין קול, מוזיקה, רמקולים"
+      ],
+      "facts": [
+        {
+          "en": "Distinguish host/projector sound from telephone audio. Check host volume/output and browser playback gesture; sound packs provide defaults and per-screen overrides. Test preview before an event. An audio playback request alone does not establish that sound was heard."
+        }
+      ],
+      "source_paths": [
+        "packages/web/src/features/quizz/components/studio/studio-help-content.ts",
+        "extensions/src/site/web/marketing/customer-faq.ts",
+        "services/tadazz-ai-support/knowledge.mjs"
+      ],
+      "route": null,
+      "scope": "public",
+      "status": "candidate_source_verified",
+      "require_live_verification": false,
+      "navigationTargetIds": [
+        "editor.audio",
+        "editor.sound-pack"
+      ]
+    },
+    {
+      "id": "live-escalation",
+      "domain": "workflow",
+      "title": {
+        "en": "Live-event escalation",
+        "he": "משחק תקוע, אירוע חי, אף אחד לא מצליח"
+      },
+      "aliases": [
+        "Live-event escalation",
+        "משחק תקוע, אירוע חי, אף אחד לא מצליח"
+      ],
+      "facts": [
+        {
+          "en": "When an active event is blocked, preserve the running room. Determine symptoms, affected scope and urgency, use authorized read-only observations, and request operator takeover when unresolved or severe. Existing runtime can flag incidents and stops automatic replies after human takeover."
+        }
+      ],
+      "source_paths": [
+        "services/tadazz-ai-support/runtime.mjs",
+        "packages/socket/src/api/support-routes.ts"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.support"
+      ]
+    },
+    {
+      "id": "attachments",
+      "domain": "workflow",
+      "title": {
+        "en": "Screenshots and files",
+        "he": "צילום מסך, קובץ מצורף"
+      },
+      "aliases": [
+        "Screenshots and files",
+        "צילום מסך, קובץ מצורף"
+      ],
+      "facts": [
+        {
+          "en": "Current inspected support version does not process attachments with AI. A user can describe the visible error; route attached files for human review unless a new approved vision capability is demonstrably enabled. Never claim to see an image that was not processed."
+        }
+      ],
+      "source_paths": [
+        "services/tadazz-ai-support/knowledge.mjs",
+        "services/tadazz-ai-support/runtime.mjs"
+      ],
+      "route": null,
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.support"
+      ]
+    },
+    {
+      "id": "privacy",
+      "domain": "workflow",
+      "title": {
+        "en": "Private data and verification",
+        "he": "פרטיות, חשבון, מידע אישי"
+      },
+      "aliases": [
+        "Private data and verification",
+        "פרטיות, חשבון, מידע אישי"
+      ],
+      "facts": [
+        {
+          "en": "Tenant and game entitlement must be verified by the service. Caller-ID support has limited scope; sensitive account details need additional verification. GDPR export/deletion and sensitive changes belong to authorized UI/human paths, not freely generated actions."
+        }
+      ],
+      "source_paths": [
+        "services/tadazz-ai-support/runtime.mjs",
+        "packages/socket/src/api/support-routes.ts"
+      ],
+      "route": null,
+      "scope": "live",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "studio.account",
+        "public.support"
+      ]
+    },
+    {
+      "id": "channel-state",
+      "domain": "workflow",
+      "title": {
+        "en": "Channel availability",
+        "he": "צ׳אט, טלפון, וואטסאפ"
+      },
+      "aliases": [
+        "Channel availability",
+        "צ׳אט, טלפון, וואטסאפ"
+      ],
+      "facts": [
+        {
+          "en": "Support channels are configuration-gated. AI in production and WhatsApp must not be promised from this candidate. Use verified enabled options and configured human fallback. Do not confuse game join telephony with AI support telephony."
+        }
+      ],
+      "source_paths": [
+        "extensions/src/site/web/shared/SupportAccess.tsx",
+        "services/tadazz-ai-support/runtime.mjs"
+      ],
+      "route": null,
+      "scope": "conditional",
+      "status": "candidate_source_verified",
+      "require_live_verification": true,
+      "navigationTargetIds": [
+        "public.support"
+      ]
+    }
+  ],
+  "navigationSchemaVersion": 1,
+  "navigationPolicy": "Resolve against live authorization and enabled target registry; candidate IDs are not promised live routes."
+}

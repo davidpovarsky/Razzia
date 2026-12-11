@@ -589,3 +589,93 @@ describe("Support navigation contract", () => {
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
   }, 30000)
 })
+
+describe("Native Studio conversation API", () => {
+  it("forwards only the authenticated paid game and resolves approved links", async () => {
+    const own = await fixture(20)
+    const other = await fixture(20)
+    let calls = 0
+    const { createServer } = await import("node:http")
+    const bridge = createServer(async (req, res) => {
+      const chunks: Buffer[] = []
+      for await (const chunk of req) chunks.push(Buffer.from(chunk))
+      const body = JSON.parse(Buffer.concat(chunks).toString("utf8"))
+      res.setHeader("Content-Type", "application/json")
+      if (req.url === "/internal/studio/capabilities") {
+        res.end(JSON.stringify({ enabled: true, version: 1 }))
+        return
+      }
+      calls++
+      expect(body.accountId).toBe(own.tenant)
+      expect(body.gameId).toBe(own.quiz)
+      expect(body.allowedTargets).toContain("editor.timer")
+      res.end(
+        JSON.stringify({
+          ok: true,
+          text: "Open the timing control.",
+          generated: true,
+          handoff: false,
+          targetIds: ["editor.timer", "studio.activity", "unknown.target"],
+          steps: ["Select a question"],
+          checklist: [],
+          choices: [],
+        }),
+      )
+    })
+    await new Promise<void>((resolve) => {
+      bridge.listen(0, "127.0.0.1", resolve)
+    })
+    try {
+      vi.stubEnv("TADAZZ_SUPPORT_ENABLED", "true")
+      vi.stubEnv("TADAZZ_SUPPORT_STUDIO_ENABLED", "true")
+      vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "true")
+      vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS", "editor.timer")
+      vi.stubEnv("TADAZZ_SUPPORT_SITE_KEY", secret)
+      vi.stubEnv(
+        "TADAZZ_SUPPORT_SERVICE_URL",
+        "http://127.0.0.1:" + (bridge.address() as { port: number }).port,
+      )
+      const path = "/support/studio/v1"
+      const body = {
+        gameId: own.quiz,
+        locale: "en",
+        conversationId: crypto.randomUUID(),
+        eventId: crypto.randomUUID(),
+        text: "How do I change the timer?",
+      }
+      expect(
+        (await http(path + "/capabilities?gameId=" + own.quiz, own.token))
+          .status,
+      ).toBe(200)
+      expect((await http(path + "/turn", other.token, body)).status).toBe(404)
+      expect(calls).toBe(0)
+      const response = await http(path + "/turn", own.token, body)
+      expect(response.status).toBe(200)
+      expect(await response.json()).toMatchObject({
+        generated: true,
+        targets: [
+          {
+            targetId: "editor.timer",
+            href: "/manager/quizz/" + own.quiz + "#tdz=editor.timer",
+          },
+        ],
+      })
+      expect(calls).toBe(1)
+      expect(
+        (
+          await http(path + "/turn", own.token, {
+            ...body,
+            accountId: other.tenant,
+          })
+        ).status,
+      ).toBe(400)
+    } finally {
+      vi.stubEnv("TADAZZ_SUPPORT_STUDIO_ENABLED", "false")
+      vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
+      vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS", "")
+      await new Promise<void>((resolve) => {
+        bridge.close(() => resolve())
+      })
+    }
+  }, 30000)
+})

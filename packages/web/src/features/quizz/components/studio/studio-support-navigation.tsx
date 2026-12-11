@@ -33,7 +33,7 @@ export function StudioSupportNavigation() {
     id: string
     state: "opened" | "unavailable"
   } | null>(null)
-  const requestKey = quizzId && id ? quizzId + ":" + id : null
+  const requestKey = quizzId && id ? quizzId + ":" + id + ":" + hash : null
   const currentResult = result?.id === requestKey ? result.state : null
   const consumed = useRef<{ id: string | null; finished: boolean }>({
     id: null,
