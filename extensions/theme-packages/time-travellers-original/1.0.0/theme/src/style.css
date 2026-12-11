@@ -1245,7 +1245,12 @@ button.tt-answer:disabled {
 
 /* The platform button supplies an inner flex wrapper; preserve native answer grid cells. */
 button.tt-answer > div { display: contents; }
-.tt-answer { grid-template-columns: auto minmax(0, 1fr); }
+/* Keep the reserved result row aligned when neighboring answers wrap differently. */
+.tt-answer {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  align-content: stretch;
+}
 .tt-answer-results {
   grid-column: 1 / -1;
   display: grid;
