@@ -139,3 +139,17 @@
   .stage-identity {
   display: none;
 }
+
+/* Image rows share both tracks. A wrapped result label must not take height
+   from only its own image card or move its number off the neighbouring baseline.
+   The existing gap, type sizes and mixed image/text content remain native. */
+@supports (grid-template-rows: subgrid) {
+  .tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+      [data-original-family]
+    )
+    .answers:has(> .choice-slot[data-answer-layout="image"])
+    > .choice-slot[data-answer-layout] {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}

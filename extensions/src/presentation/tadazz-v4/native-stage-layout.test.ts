@@ -303,6 +303,24 @@ describe("Big12 admits only implemented native portrait scenes", () => {
     },
   )
 
+  it("keeps the registered legacy Big12 question layout outside portrait", () => {
+    const theme = resolveShowTheme({
+      selection: { id: "the-big-12", version: "1.0.0", overrides: {} },
+      role: "spectator",
+    })
+    const backdrop = resolveThemeBackdrop(theme, "question")
+    expect(theme.definition.version).toBe("1.0.0")
+    expect(
+      supportsNativeStagePortrait(theme, "question", {
+        backgroundUrl: backdrop.url,
+        backgroundFill: backdrop.fill,
+        backgroundFit: backdrop.fit,
+        backgroundPosition: backdrop.position,
+        backgroundTreatment: backdrop.treatment,
+      }, origin),
+    ).toBe(false)
+  })
+
   it("keeps all unimplemented Big12 visual slots outside portrait", () => {
     const { theme } = big12("interlude")
     for (const slot of SHOW_THEME_SLOTS) {
