@@ -10,6 +10,12 @@
   line-height: 1.2;
 }
 
+/* Licence duration and participant limits use readable body copy. */
+.tds-scope[data-platform-scope="platform.marketing"] .pricing-page .note {
+  font-size: var(--tds-type-body);
+  line-height: 1.5;
+}
+
 .tds-scope[data-platform-scope="platform.marketing"] {
   --marketing-title-tracking: -0.025em;
   --marketing-heading-tracking: -0.015em;
