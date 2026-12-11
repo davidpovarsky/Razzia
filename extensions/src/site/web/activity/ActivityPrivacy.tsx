@@ -5,6 +5,7 @@ import { FileText, ShieldCheck, X } from "lucide-react"
 import {
   ACTIVITY_PREFERENCE_KEY,
   activityPageKey,
+  activityPageIdentity,
   activityPageMetadata,
   browserActivity,
   observeActivity,
@@ -49,11 +50,14 @@ export function ActivityPrivacy() {
   const noticeLanguage = dir === "rtl" ? "he" : "en"
   const notice = activityPrivacyNotice[noticeLanguage]
   const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+    select: (routerState) => routerState.location.pathname,
+  })
+  const search = useRouterState({
+    select: (routerState) => routerState.location.searchStr,
   })
   const [open, setOpen] = useState(false)
   const lastPage = useRef<string | null>(null)
-  const page = activityPageKey(pathname)
+  const page = activityPageKey(pathname, search)
   const liveStage =
     /^\/(?:manager|party|display|game)(?:\/|$)/u.test(pathname) &&
     page !== "editor"
@@ -88,27 +92,43 @@ export function ActivityPrivacy() {
 
       return
     }
-    // Route changes within an editor do not expose the document identifier.
+    const recordPage = () => {
+      // Only the allowlisted page label crosses the telemetry boundary.
+      const currentPath = window.location.pathname
+      const currentSearch = window.location.search
+      const identity = activityPageIdentity(currentPath, currentSearch)
 
-    if (lastPage.current === pathname) {
-      return
+      if (lastPage.current === identity) {
+        return
+      }
+
+      const currentPage = activityPageKey(currentPath, currentSearch)
+      const metadata = activityPageMetadata(
+        currentPage,
+        document.referrer,
+        currentSearch,
+        controller.campaigns(),
+      )
+
+      if (!observeActivity("page.viewed", metadata)) {
+        return
+      }
+
+      lastPage.current = identity
+
+      if (currentPage === "client_access") {
+        observeActivity("client.link.opened", metadata)
+      }
+
+      void controller.flush()
     }
+    recordPage()
+    // AccountGateway changes its own steps with history.pushState.
+    window.addEventListener("tadazz:activity-route-changed", recordPage)
 
-    lastPage.current = pathname
-    const metadata = activityPageMetadata(
-      page,
-      document.referrer,
-      window.location.search,
-      controller.campaigns(),
-    )
-    observeActivity("page.viewed", metadata)
-
-    if (page === "client_access") {
-      observeActivity("client.link.opened", metadata)
-    }
-
-    void controller.flush()
-  }, [controller, page, pathname, state.consent, state.enabled])
+    return () =>
+      window.removeEventListener("tadazz:activity-route-changed", recordPage)
+  }, [controller, pathname, search, state.consent, state.enabled])
   useEffect(() => {
     if (state.consent !== "granted" || !state.enabled) {
       return

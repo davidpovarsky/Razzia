@@ -11,6 +11,7 @@ import { corrections } from "../../themes/corrections"
 import { sitePlatformStyle } from "../../themes/platform"
 import { ContactForm } from "./ContactForm"
 import { ActivityPrivacyPreference } from "../activity/ActivityPrivacy"
+import { noteCreateGameRequested } from "../activity/browser-telemetry"
 import { Pricing } from "./Pricing"
 import { LegalPolicyLinks, LegalPolicyPage } from "./LegalPolicies"
 import { ConnectedServicesPage, SupportPage } from "./ConnectedServices"
@@ -170,12 +171,14 @@ export function MarketingSite() {
     setSelected(game)
     go("preview", game.id)
   }
-  const createGame = () =>
+  const createGame = () => {
+    noteCreateGameRequested()
     window.location.assign(
       hasManagerSession()
         ? "/studio/create"
         : "/signup?returnTo=%2Fstudio%2Fcreate",
     )
+  }
   const useGame = async (game: Game) => {
     if (installing) {
       return
