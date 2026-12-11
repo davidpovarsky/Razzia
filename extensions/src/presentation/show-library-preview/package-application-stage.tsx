@@ -554,15 +554,22 @@ export function PackageApplicationPreviewStage({
           data-preview-question-number={questionNumber}
           data-preview-question-total={count}
           data-preview-package={
-            "kind" in context
-              ? context.receipts.find(
-                  (receipt) =>
-                    receipt.sourceDigest ===
-                      theme.definition.runtime?.sourceDigest &&
-                    receipt.buildDigest ===
-                      theme.definition.runtime.buildDigest,
-                )?.uploadId
-              : context.uploadId
+            "kind" in context && context.kind === "published-package"
+              ? undefined
+              : "kind" in context
+                ? context.receipts.find(
+                    (receipt) =>
+                      receipt.sourceDigest ===
+                        theme.definition.runtime?.sourceDigest &&
+                      receipt.buildDigest ===
+                        theme.definition.runtime.buildDigest,
+                  )?.uploadId
+                : context.uploadId
+          }
+          data-preview-publication={
+            "kind" in context && context.kind === "published-package"
+              ? context.publicationDigest
+              : undefined
           }
           data-preview-build={theme.definition.runtime?.buildDigest}
           style={{

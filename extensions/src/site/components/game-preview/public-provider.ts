@@ -3,6 +3,7 @@ import { resolveApplicationPreviewPlan } from "../../../core/show-library/applic
 import type { GamePreviewProvider } from "./contracts"
 import { createApplicationPreviewSession } from "./application-session"
 import { loadApplicationPreviewRuntime } from "./application-runtime"
+import { canonicalJson } from "../../../core/show-library/digest"
 
 /** Retry only transient network/HTTP failures. Retired and denied IDs stay denied. */
 export async function readPublicPreviewResponse(
@@ -89,11 +90,29 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
           throw new Error("Public example changed")
         }
 
+        const packageContext = draft.packageContext
+
+        if (
+          packageContext &&
+          "kind" in packageContext &&
+          packageContext.kind === "published-package"
+        ) {
+          const parentOrigin = globalThis.location?.origin
+
+          if (
+            !parentOrigin ||
+            packageContext.publication.runtimeOrigin === parentOrigin
+          ) {
+            throw new Error("Public package runtime must use an isolated origin")
+          }
+        }
+
         return draft
       }
 
       try {
         const draft = await read(signal)
+        const packageBinding = canonicalJson(draft.packageContext ?? null)
         const plan = resolveApplicationPreviewPlan(draft)
 
         if (plan.resolution.kind !== "exact") {
@@ -111,21 +130,31 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
             plan,
             preferences,
             runtime,
-            authorizeMedia: (urls, nextSignal) => {
+            ...(draft.packageContext
+              ? { getPackageContext: () => draft.packageContext }
+              : {}),
+            authorizeMedia: async (urls, nextSignal) => {
               nextSignal.throwIfAborted()
 
-              if (urls.length) {
-                return Promise.reject(new Error("Public account media denied"))
-              }
+              return urls.map((url) => {
+                const asset = draft.packageContext?.assets.find(
+                  (item) => item.url === url,
+                )
 
-              return Promise.resolve([])
+                if (!asset) {
+                  throw new Error("Public account media denied")
+                }
+
+                return asset
+              })
             },
             revalidate: async (nextSignal) => {
               const latest = await read(nextSignal)
 
               if (
                 latest.source.immutableRevision !==
-                draft.source.immutableRevision
+                  draft.source.immutableRevision ||
+                canonicalJson(latest.packageContext ?? null) !== packageBinding
               ) {
                 throw new Error("Public example changed")
               }

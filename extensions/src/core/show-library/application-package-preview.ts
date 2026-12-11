@@ -3,6 +3,7 @@ import { ownedMediaPath } from "../owned-media-reference"
 import { showThemeDefinitionSchema } from "../show-themes/definition"
 import { themeIdSchema, themeVersionSchema } from "../show-themes/selection"
 import { packageDigestSchema } from "../packages/manifest"
+import { publishedPackagePreviewContextSchema } from "./public-package-publication"
 
 export const packagePreviewAssetSchema = z.strictObject({
   url: z
@@ -251,6 +252,7 @@ export const applicationThemeSequenceContextSchema = z
 export const applicationThemePreviewContextSchema = z.union([
   applicationPackagePreviewSchema,
   applicationThemeSequenceContextSchema,
+  publishedPackagePreviewContextSchema,
 ])
 
 export type ApplicationThemePreviewContext = z.infer<
@@ -265,6 +267,13 @@ export function previewRuntimeUrl(
     return undefined
   }
 
+  if ("kind" in context && context.kind === "published-package") {
+    return definition.id === context.publication.themeId &&
+      definition.version === context.publication.themeVersion
+      ? context.runtimeUrls[definition.id]
+      : undefined
+  }
+
   return "kind" in context
     ? context.runtimeUrls[`${definition.id}@${definition.version}`]
     : context.runtimeUrls[definition.id]
@@ -277,7 +286,10 @@ export function mergeApplicationThemeContexts(
     z.infer<typeof showThemeDefinitionSchema>
   > = [],
   extraAssets: ReadonlyArray<z.infer<typeof packagePreviewAssetSchema>> = [],
-): ApplicationThemePreviewContext | undefined {
+):
+  | ApplicationPackagePreview
+  | z.infer<typeof applicationThemeSequenceContextSchema>
+  | undefined {
   if (!contexts.length && !extraDefinitions.length) {
     return undefined
   }
