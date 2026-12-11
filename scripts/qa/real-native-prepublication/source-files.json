@@ -1,6 +1,6 @@
 {
   "source": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d",
-  "sourceCount": 2120,
+  "sourceCount": 2124,
   "scope": "Original maintained receiver readset updated to9ac plus official compiler/packer/worker and all23 genuine package files. Current core/packages/index.ts/content-labels.ts/transitives included; old42 full parity not asserted. Native metafile must be a subset; no private403 draft inputs.",
   "files": [
     {
@@ -26,6 +26,12 @@
       "bytes": 2631,
       "sha256": "a7b9e2f5bf2c66aadff08c731de8319559d3c0c14decf9b5843cf1343f1bfe27",
       "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7"
+    },
+    {
+      "path": "extensions/.gitignore",
+      "bytes": 20,
+      "sha256": "790e3169bc19b046fe55ba1da6d13b976c28363c8c00462a2195fe5faf260910",
+      "gitBlob": "b9470778764f72c5257a3361590d2994547f90e1"
     },
     {
       "path": "extensions/deployment/build-native-host.mjs",
@@ -98,6 +104,12 @@
       "bytes": 3712,
       "sha256": "f4b31077a85d40b1e96a3d6cce4656fdf1c8879a0a05cba204a6d52df876e36c",
       "gitBlob": "63c2ffb191b777767507d01459a7359d11be343c"
+    },
+    {
+      "path": "extensions/qa/phase3-native-consent/.gitignore",
+      "bytes": 65,
+      "sha256": "fefafdfaf2bcc4e059cef89f6bd96a73fe43d4870b577ae2ffcb8ca36c6b5207",
+      "gitBlob": "7852af3f9b472aad57b4c909eff906d7fe1abe6d"
     },
     {
       "path": "extensions/qa/phase3-native-consent/crypto-helpers.ts",
@@ -8872,6 +8884,12 @@
       "gitBlob": "74a77b206c2a2c1992e971a20f5db0f0e6fc7889"
     },
     {
+      "path": "packages/e2e/.gitignore",
+      "bytes": 61,
+      "sha256": "9e95f75f8e9d245e3df07ae784b4d8dd41565eeda35250d737dc2e26615616a0",
+      "gitBlob": "484fefa586ce9f1f65eca4bc68471e23bdcc21f0"
+    },
+    {
       "path": "packages/e2e/ci-case-routing.json",
       "bytes": 39786,
       "sha256": "27447764f4f3f83fa21c7956e92a2b2f20cd0277121745e77dacb309b9abfea2",
@@ -10130,6 +10148,12 @@
       "bytes": 336,
       "sha256": "8867f33b1e04a1364c1ba762ea404980b0c657c140f6ba979beb25a963196271",
       "gitBlob": "2434298f80fe94f7b10722c3d73e4a3d5325e460"
+    },
+    {
+      "path": "packages/web/.gitignore",
+      "bytes": 263,
+      "sha256": "bf9fb7de133fcb5719bb7d631268353a84ee5cc231aaeecc7f4670ca9e64e466",
+      "gitBlob": "66495b53350953b3ea00a858deea6906f0f67dc9"
     },
     {
       "path": "packages/web/index.html",

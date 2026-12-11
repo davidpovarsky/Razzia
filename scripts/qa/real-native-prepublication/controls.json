@@ -46,8 +46,8 @@
   },
   {
     "path": "source-files.json",
-    "bytes": 531475,
-    "sha256": "520f6be30db7d703619e87772e2f6b726bc5aa999c754d2f127a0ddf4605460a"
+    "bytes": 532365,
+    "sha256": "c4c1e9215c57739ee9de1340704057b479ac535ce019b9aeb33351ecee549e79"
   },
   {
     "path": "package-inputs.json",
@@ -66,8 +66,8 @@
   },
   {
     "path": "plan.json",
-    "bytes": 15178,
-    "sha256": "ee923cab1909b7d6e7dedbd09ecc8ff8df7d32896ed592b641c9fb4f45677d72"
+    "bytes": 17460,
+    "sha256": "7d0c10388343936d4841b7895ff1c787bb37aaa8cf30c6aa20a22f0e9865e9fe"
   },
   {
     "path": "tadazz-real-native-prepublication.yml",
