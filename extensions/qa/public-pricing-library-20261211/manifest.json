@@ -1,0 +1,55 @@
+{
+  "observedDate": "2026-12-11",
+  "reportedViewport": {
+    "width": 1363,
+    "height": 936
+  },
+  "browser": "Cloud Chrome",
+  "sourceRevision": "not_bound_to_served_public_site",
+  "actions": [
+    "Read public Pricing",
+    "Read public game library",
+    "Ordinary scrolling"
+  ],
+  "customerAccountActions": false,
+  "checkoutActions": false,
+  "productionMutation": false,
+  "observations": [
+    "Four public pricing cards had clear headings and prices; no overlap observed in inspected desktop view.",
+    "Eleven game cards were present. Perfect Pair, Birthday, Years, Big12, Family and School had artwork covers; Guess, Story, Number Quest, Time and World displayed question thumbnails.",
+    "No overlap observed in inspected game-card content and actions. Source/provenance comparison is separate from this rendered baseline."
+  ],
+  "limits": [
+    "Desktop visual observation only",
+    "No phone, physical-iPad or RTL runtime in this capture",
+    "No checkout/authentication/installation/save or card-action acceptance",
+    "No before-after claim for an unbuilt source patch"
+  ],
+  "files": [
+    {
+      "filename": "tadazz-public-pricing-20261211.jpg",
+      "bytes": 102788,
+      "sha256": "50c7bcb7272b6bdffe07e194092eb3cda89973258660f76e06db4d2c6326b885"
+    },
+    {
+      "filename": "tadazz-public-library-20261211.jpg",
+      "bytes": 447208,
+      "sha256": "e9d1f8235368deeda9e4ab4f826df8852312806f8e8f17f8a3354b2fb7c36cd3"
+    },
+    {
+      "filename": "tadazz-public-library-viewport-20261211.jpg",
+      "bytes": 175909,
+      "sha256": "567febb2fe58b4b3cf919f14709f885a76d687d1c1dda738d87967a1333c609e"
+    },
+    {
+      "filename": "tadazz-public-library-middle-20261211.jpg",
+      "bytes": 163567,
+      "sha256": "322d1f41041938ba30cb5fdfe349f069947d56612d4b9cc297ae06a72b4883c2"
+    },
+    {
+      "filename": "tadazz-public-library-bottom-20261211.jpg",
+      "bytes": 88126,
+      "sha256": "0535f896e3bd767be1c4c2f8873fac2a68b9a411aea2628772878bb7c3f6b5a9"
+    }
+  ]
+}
