@@ -174,8 +174,12 @@ def main():
     run.mkdir(mode=0o700);temporary.mkdir(mode=0o700)
     uid,gid=int(receiver["uid"]),int(receiver["gid"])
     os.chown(run,uid,gid);os.chown(temporary,uid,gid)
-    for name in ["cache","data"]:
+    for name in ["cache","data","config"]:
         d=run/name;d.mkdir(mode=0o700);os.chown(d,uid,gid)
+    for name in ["user.npmrc","global.npmrc"]:
+        target=run/"config"/name
+        with target.open("x") as stream:stream.write("")
+        target.chmod(0o600);os.chown(target,uid,gid)
     preimages=output/"preimages";preimages.mkdir(mode=0o700)
     for relative,data in original_bytes.items():
         target=preimages/relative;target.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -193,6 +197,9 @@ def main():
     environment=["PATH="+str(node.parent)+":/usr/bin:/bin","CI=true",
         "TMPDIR="+str(temporary),"TMP="+str(temporary),"TEMP="+str(temporary),
         "XDG_CACHE_HOME="+str(run/"cache"),"XDG_DATA_HOME="+str(run/"data"),
+        "XDG_CONFIG_HOME="+str(run/"config"),
+        "NPM_CONFIG_USERCONFIG="+str(run/"config"/"user.npmrc"),
+        "NPM_CONFIG_GLOBALCONFIG="+str(run/"config"/"global.npmrc"),
         "NODE_OPTIONS=--max-old-space-size=1024"]
     launcher=["systemd-run","--wait","--pipe","--collect","--unit="+unit,
         "--working-directory="+str(root),*["--property="+p for p in properties],

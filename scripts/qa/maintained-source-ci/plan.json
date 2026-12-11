@@ -1,9 +1,9 @@
 {
-  "status": "ROOT_REVIEWED_ONE_HOSTED_SOURCE_EDIT_ATTEMPT",
+  "status": "ROOT_REVIEWED_ONE_CORRECTED_CONFIG_HOSTED_ATTEMPT",
   "source": "84bbd9d81b85a3620879bd1f672814be1153d778",
   "pendingFinalSourceBinding": false,
   "rootAdmission": true,
-  "independentControllerReview": "613149e19b205a667a1996912cfc25d9113bccb118bc78ac97831f93304382bf",
+  "independentControllerReview": "3bb82c1452d6f69763c54d4b687432b0eab4a51fcbad727c099234584647d916",
   "sourceFilesSha256": "12721708c3227c54bae28fea06f262e6fcba262b61a78cd40f4cbeccffa64869",
   "sourceCount": 3215,
   "sourceBytes": 61677343,
