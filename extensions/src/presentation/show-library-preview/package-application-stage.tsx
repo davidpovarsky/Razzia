@@ -86,6 +86,9 @@ export function PackageApplicationPreviewStage({
   renderNative: (nativeFrame: ApplicationPreviewFrame) => ReactNode
 }) {
   const context = frame.packageContext
+  const publicPackage = Boolean(
+    context && "kind" in context && context.kind === "published-package",
+  )
   const editor = useStudioElementSelection()
   const container = useRef<HTMLDivElement>(null)
   const effectiveLocale =
@@ -261,7 +264,7 @@ export function PackageApplicationPreviewStage({
         }
 
         const response = await fetch(url, {
-          credentials: "same-origin",
+          credentials: publicPackage ? "omit" : "same-origin",
           cache: "no-store",
           redirect: "error",
           signal: abort.signal,
@@ -316,7 +319,7 @@ export function PackageApplicationPreviewStage({
       })
 
     return () => abort.abort()
-  }, [context?.assets, imagesKey, sandbox, platformSlot])
+  }, [context?.assets, imagesKey, sandbox, platformSlot, publicPackage])
   useLayoutEffect(() => {
     if (
       !context ||
