@@ -42,6 +42,7 @@
   padding: 16px 20px;
   overflow-x: hidden;
   overflow-y: auto;
+  pointer-events: auto;
 }
 .tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
     [data-original-family]
@@ -83,6 +84,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: none;
   grid-auto-rows: max-content;
+  order: 2;
   align-content: start;
   align-items: start;
   gap: 28px 24px;
@@ -92,6 +94,7 @@
   padding: 10px 8px 24px;
   overflow-x: hidden;
   overflow-y: auto;
+  pointer-events: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scroll-padding-block: 20px;
@@ -408,4 +411,71 @@
   .answer-result-badge {
   grid-column: 1 / -1;
   grid-row: 2;
+}
+
+/* The isolated runtime adopts the base stylesheet after inline scene styles.
+   Explicit result selectors keep the native image geometry authoritative at
+   that boundary; desktop percentage-height rows must not collapse the photos. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-card {
+  height: auto;
+  padding: 16px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-figure {
+  height: auto;
+  flex: none;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .tz-photo-frame {
+  height: auto;
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .answer-title {
+  height: auto;
+  flex: none;
+}
+
+/* Native open/closed voting status is a separate row. Its existing centered
+   entrance transform still applies without crossing the answer images. */
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .tzv4-scene-root:has(.q-frame)
+  > .vote-status {
+  position: relative;
+  --vote-status-anchor-x: 0%;
+  top: auto;
+  left: auto;
+  align-self: center;
+  transform: translateX(var(--vote-status-anchor-x));
+  order: 1;
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  padding: 12px 24px;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
+    [data-original-family]
+  )
+  .vote-status
+  :is(strong, span) {
+  font-size: var(--native-body-size);
+  line-height: 1.25;
+  text-shadow: none;
 }

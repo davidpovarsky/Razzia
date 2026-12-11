@@ -1134,6 +1134,7 @@ export const TadazzV4StageAdapter = forwardRef<
       className={className}
       underlay={underlay}
       overlay={overlay}
+      customScreenActive={screenMode !== "none"}
       customScreen={
         schoolFiles ? (
           <SchoolFilesPlaybackProvider
