@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "receiptRows": [
+    {
+      "galleryPath": "receipts/SOURCE_VISUAL_REVIEW.json",
+      "bytes": 11457,
+      "sha256": "91626d39c6e99ae61a022d69cf54d474b5ec5170ce7f4904dcfd07689790d7f5",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-source-visual-review-v1/REVIEW.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498693,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498869,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/MEASURED_DELTA.json",
+      "bytes": 17320,
+      "sha256": "d1236d52cd5b6e8b03f4f97a76706026db9dd7a6a9562ad19e6e2e19d80f0c3b",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-source-visual-review-v1/MEASURED_DELTA.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498691,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498870,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/SOURCE_READSET.json",
+      "bytes": 7373,
+      "sha256": "49346c6aa1cd4e75178f58c7795b92db22bc0caeccf7ca31708f6ebd2bfe9875",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-source-visual-review-v1/SOURCE_READSET.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498692,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498871,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/ROOT_VISUAL_REVIEW.json",
+      "bytes": 6677,
+      "sha256": "96869344132828332d74d14397a575e2f41a9c6b0fefde82086163921a6dca29",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/ROOT_VISUAL_REVIEW_4D79_v1.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498708,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498872,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/DESKTOP8_INDEPENDENT_REVIEW.json",
+      "bytes": 15020,
+      "sha256": "25610d54cc0f9047a00845c27fb7418361eafa5c590194646400295a7223d4db",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/desktop8-independent-review-4d79cf42-v1/REVIEW.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498687,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498873,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/PHONE4_INDEPENDENT_REVIEW.json",
+      "bytes": 7086,
+      "sha256": "4119f469e86ce96d7d55ea3af28b777f1305e07d9c8f4630e98456ba550dc46e",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone4-independent-review-4d79cf42-v1/REVIEW.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498710,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498874,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/CAPTURE_RESULT.json",
+      "bytes": 9461,
+      "sha256": "3bba9e66fda0004e4eb9e0d8d44275b2a16ca93dfef27e8c64e409cc62d3e9ad",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/RESULT.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498519,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498875,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 6176,
+      "sha256": "9fba003587cf6a3041c9072a243cd0615da5fa63301247b5bb8291e32e26a91a",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498488,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498876,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/RESOURCE_RECEIPT.json",
+      "bytes": 34496,
+      "sha256": "a25e733893b5e817888cb1a18d45f2b0e6fc921a783c3d78d9b0581e16500225",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/RESOURCE_RECEIPT.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498501,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498877,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/SOURCE_ASSET_POSTCHECK.json",
+      "bytes": 442,
+      "sha256": "ce60b9e992710022f04f852a9791d56c0ab58e30fe475e0da873a2d530e8db13",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/SOURCE_ASSET_POSTCHECK.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498492,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498878,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "galleryPath": "receipts/SOURCE_IMPLICATIONS.json",
+      "bytes": 4896,
+      "sha256": "399de11c14e10c9d94003261706db084da30ac476fe8edfa2f5902c621960348",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-outer-clip-source-c8-v1/SOURCE_IMPLICATIONS.json",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498844,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498879,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    }
+  ]
+}

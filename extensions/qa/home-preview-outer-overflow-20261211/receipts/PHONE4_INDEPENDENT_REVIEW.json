@@ -1,0 +1,128 @@
+{
+  "status": "BOUNDED_PHONE_READABLE_STILLS_RAW_DRIVER_FAIL_RETAINED",
+  "reviewer": "/root/goldy_requirements",
+  "writtenAtUtc": "2026-12-11T19:35:03.508015+00:00",
+  "observationTimestampExact": null,
+  "observationTiming": "Four individual native media opens immediately preceded this receipt; an earlier truncated batch did not count as visual inspection.",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "scope": "Exact 4d79 production MarketingSite/Home renderer with labelled QA guest; one HE phone journey, four original PNGs. This is not live-production/account/iPad acceptance.",
+  "actualViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "currentImagesOpened": 4,
+  "assignedImageDenominator": 4,
+  "planBoundary": {
+    "totalJourneys": 3,
+    "totalPNGs": 12,
+    "thisReviewerCurrentPNGs": 4,
+    "desktopReviewOwnedBy": "/root/visual_surface_audit"
+  },
+  "viewerManifest": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/VIEWER_EXPORT.json",
+    "sha256": "4762d8dc51d9530174de40658aa8389d476ee35f755d5e79846649a1dd8db575",
+    "bytes": 14329
+  },
+  "nativeReport": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/NATIVE_REPORT.json",
+    "bytes": 2683181,
+    "sha256": "fae3f22f2838e4fb9a543ac6acb0e2faa10102781843bb1092a71da4cfe771c4"
+  },
+  "rawDriverOutcome": "FAIL",
+  "reportedUnchangedFailureStrings": 11,
+  "reportedPhoneWinnerRangeFlags": 2,
+  "geometryVersusRaster": "The original DOM Range checks remain failed. Actual phone pixels show complete text; this visual distinction does not alter, waive or rerun the original assertions.",
+  "images": [
+    {
+      "file": "home-he-phone-question.png",
+      "originalPath": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/home-he-phone-question.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-question.png",
+      "sha256": "8bc25e4fee396a38e113aecc9eccdac1867b9310ab727bcbcf3b1305fb07d8d6",
+      "bytes": 131732,
+      "width": 356,
+      "height": 415,
+      "actuallyOpened": true,
+      "openMechanism": "Sentinel native image content, each current PNG opened individually",
+      "observations": [
+        "The complete two-line Hebrew question and all four answer texts are readable inside their cards.",
+        "RTL answer ordering and the distinct 01/02/03/04 number badges are visually coherent; numbers and text do not overlap.",
+        "All card edges and the Play/Pause control are visibly within the component crop. No new phone stage shift or cut-off glyph is visible."
+      ]
+    },
+    {
+      "file": "home-he-phone-question-viewport.png",
+      "originalPath": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/home-he-phone-question-viewport.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-question-viewport.png",
+      "sha256": "9c2d69f6d9f6fdbbff15f62af64ffa5b3b54f76fd1723e7e92a64ed1295c3516",
+      "bytes": 188547,
+      "width": 390,
+      "height": 844,
+      "actuallyOpened": true,
+      "openMechanism": "Sentinel native image content, each current PNG opened individually",
+      "observations": [
+        "The actual 390 by 844 viewport shows the header, Hebrew hero copy, two actions, feature lines and question stage.",
+        "Header logo, join action and hamburger are separated. Hero copy and action labels are readable.",
+        "All four answer texts are visible. The page continues at the viewport bottom; ordinary below-fold continuation is not classified as a component clipping defect."
+      ]
+    },
+    {
+      "file": "home-he-phone-leaderboard.png",
+      "originalPath": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/home-he-phone-leaderboard.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-leaderboard.png",
+      "sha256": "28662c992023a0be533db68ce6d6a34dfa41c529c2a747211cdce0de01b007c3",
+      "bytes": 123533,
+      "width": 356,
+      "height": 415,
+      "actuallyOpened": true,
+      "openMechanism": "Sentinel native image content, each current PNG opened individually",
+      "observations": [
+        "All three rank numbers, Hebrew names, scores and points-unit labels are visible and separate.",
+        "The enlarged points-unit text remains readable below each score and does not collide with names or rank numbers.",
+        "The selected first row retains dark text on bright lime; the other rows retain readable light text on purple.",
+        "Direct comparison with the retained 073 leaderboard shows the same readable row arrangement and points-label sizing; these are distinct original images, not a byte-equality claim."
+      ]
+    },
+    {
+      "file": "home-he-phone-winner.png",
+      "originalPath": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/home-he-phone-winner.png",
+      "viewerPath": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-winner.png",
+      "sha256": "37a9421ec1253dd6191f42821484085f1dfd013684b16f0f71f283b18b9e71e0",
+      "bytes": 160626,
+      "width": 356,
+      "height": 415,
+      "actuallyOpened": true,
+      "openMechanism": "Sentinel native image content, each current PNG opened individually",
+      "observations": [
+        "The Hebrew winner heading, trophy, full winner name with punctuation and complete score/points line are visible.",
+        "The winner name retains the hard relief; no diffuse gold winner-name halo is visible.",
+        "The two reported fitted-text DOM Range flags are not corroborated as missing raster glyphs in this still. The raw assertion failures remain unchanged."
+      ]
+    }
+  ],
+  "directPriorComparison": {
+    "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+    "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-phone-leaderboard.png",
+    "sha256": "21c38efd687d3b998962660a22712ebc32e48dc82f6b6b51259927267c1536ee",
+    "width": 356,
+    "height": 415,
+    "actuallyReopened": true,
+    "result": "The enlarged points label and rank/name/score separation remain visually preserved."
+  },
+  "typographyContext": {
+    "expectedPointsUnitFontPx": 12,
+    "expectedLineHeightPx": 15,
+    "basis": "Retained 073 source/measurement and unchanged phone typography in 4d79; no new browser metric collection in this review."
+  },
+  "confirmedNewPhoneRasterDefects": [],
+  "notClaimed": [
+    "overall site PASS",
+    "desktop outcome",
+    "physical iPad/touch acceptance",
+    "animation smoothness",
+    "full authentication or customer data flow",
+    "new runtime or asserted-test PASS"
+  ],
+  "runtimeExecutedByReviewer": false,
+  "sourceEditedByReviewer": false,
+  "signed": "Delegated Design original-requirements/visual review lane"
+}

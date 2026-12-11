@@ -1,0 +1,724 @@
+{
+  "schema": 1,
+  "source": "Recorded immutable NATIVE_REPORT observations; no runtime measurements added",
+  "reportPins": [
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/owned-receiver-capture-e27-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 2580905,
+      "sha256": "235b7dffb1172cd27220b2cba009dd7b18047a35e71c49ccbf61082cba61d9c2"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 2667412,
+      "sha256": "cbb6541176417a748ed2259e963fe2e67888a0f6eee470a1d8cd659f7af745aa"
+    },
+    {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 2683181,
+      "sha256": "fae3f22f2838e4fb9a543ac6acb0e2faa10102781843bb1092a71da4cfe771c4"
+    }
+  ],
+  "rows": [
+    {
+      "source": "e27",
+      "case": "home-en-desktop",
+      "phase": "question",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": {
+        "x": 639.1875,
+        "y": 190.984375,
+        "right": 1247.65625,
+        "bottom": 283.859375,
+        "width": 608.46875,
+        "height": 92.875
+      },
+      "firstRowRect": null,
+      "winnerNameRect": null
+    },
+    {
+      "source": "e27",
+      "case": "home-en-desktop",
+      "phase": "leaderboard",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": {
+        "x": 605.390625,
+        "y": 304.15625,
+        "right": 1281.453125,
+        "bottom": 400.75,
+        "width": 676.0625,
+        "height": 96.59375
+      },
+      "winnerNameRect": null
+    },
+    {
+      "source": "e27",
+      "case": "home-en-desktop",
+      "phase": "winner",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": null,
+      "winnerNameRect": {
+        "x": 605.390625,
+        "y": 439.890625,
+        "right": 1281.453125,
+        "bottom": 532.765625,
+        "width": 676.0625,
+        "height": 92.875
+      }
+    },
+    {
+      "source": "e27",
+      "case": "home-he-desktop",
+      "phase": "question",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": {
+        "x": 115.34375,
+        "y": 169.78125,
+        "right": 723.8125,
+        "bottom": 269.125,
+        "width": 608.46875,
+        "height": 99.34375
+      },
+      "firstRowRect": null,
+      "winnerNameRect": null
+    },
+    {
+      "source": "e27",
+      "case": "home-he-desktop",
+      "phase": "leaderboard",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": {
+        "x": 81.546875,
+        "y": 286.1875,
+        "right": 757.609375,
+        "bottom": 382.78125,
+        "width": 676.0625,
+        "height": 96.59375
+      },
+      "winnerNameRect": null
+    },
+    {
+      "source": "e27",
+      "case": "home-he-desktop",
+      "phase": "winner",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": null,
+      "winnerNameRect": {
+        "x": 81.546875,
+        "y": 414.90625,
+        "right": 757.609375,
+        "bottom": 521.8125,
+        "width": 676.0625,
+        "height": 106.90625
+      }
+    },
+    {
+      "source": "073",
+      "case": "home-en-desktop",
+      "phase": "question",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": {
+        "x": 639.1875,
+        "y": 190.984375,
+        "right": 1247.65625,
+        "bottom": 283.859375,
+        "width": 608.46875,
+        "height": 92.875
+      },
+      "firstRowRect": null,
+      "winnerNameRect": null
+    },
+    {
+      "source": "073",
+      "case": "home-en-desktop",
+      "phase": "leaderboard",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": {
+        "x": 605.390625,
+        "y": 304.15625,
+        "right": 1281.453125,
+        "bottom": 400.75,
+        "width": 676.0625,
+        "height": 96.59375
+      },
+      "winnerNameRect": null
+    },
+    {
+      "source": "073",
+      "case": "home-en-desktop",
+      "phase": "winner",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 567.84375,
+        "y": 140.96875,
+        "right": 1319,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": null,
+      "winnerNameRect": {
+        "x": 605.390625,
+        "y": 439.890625,
+        "right": 1281.453125,
+        "bottom": 532.765625,
+        "width": 676.0625,
+        "height": 92.875
+      }
+    },
+    {
+      "source": "073",
+      "case": "home-he-desktop",
+      "phase": "question",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": {
+        "x": 372.34375,
+        "y": 169.78125,
+        "right": 980.8125,
+        "bottom": 269.125,
+        "width": 608.46875,
+        "height": 99.34375
+      },
+      "firstRowRect": null,
+      "winnerNameRect": null
+    },
+    {
+      "source": "073",
+      "case": "home-he-desktop",
+      "phase": "leaderboard",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": {
+        "x": 269.546875,
+        "y": 286.1875,
+        "right": 945.609375,
+        "bottom": 382.78125,
+        "width": 676.0625,
+        "height": 96.59375
+      },
+      "winnerNameRect": null
+    },
+    {
+      "source": "073",
+      "case": "home-he-desktop",
+      "phase": "winner",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": null,
+      "winnerNameRect": {
+        "x": 269.546875,
+        "y": 414.90625,
+        "right": 945.609375,
+        "bottom": 521.8125,
+        "width": 676.0625,
+        "height": 106.90625
+      }
+    },
+    {
+      "source": "4d79",
+      "case": "home-en-desktop",
+      "phase": "question",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 240.84375,
+        "y": 140.96875,
+        "right": 992,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 240.84375,
+        "y": 140.96875,
+        "right": 992,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": {
+        "x": 312.1875,
+        "y": 190.984375,
+        "right": 920.65625,
+        "bottom": 283.859375,
+        "width": 608.46875,
+        "height": 92.875
+      },
+      "firstRowRect": null,
+      "winnerNameRect": null
+    },
+    {
+      "source": "4d79",
+      "case": "home-en-desktop",
+      "phase": "leaderboard",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 240.84375,
+        "y": 140.96875,
+        "right": 992,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 240.84375,
+        "y": 140.96875,
+        "right": 992,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": {
+        "x": 278.390625,
+        "y": 304.15625,
+        "right": 954.453125,
+        "bottom": 400.75,
+        "width": 676.0625,
+        "height": 96.59375
+      },
+      "winnerNameRect": null
+    },
+    {
+      "source": "4d79",
+      "case": "home-en-desktop",
+      "phase": "winner",
+      "document": {
+        "dir": "ltr",
+        "lang": "en",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 240.84375,
+        "y": 140.96875,
+        "right": 992,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 240.84375,
+        "y": 140.96875,
+        "right": 992,
+        "bottom": 651.953125,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": null,
+      "winnerNameRect": {
+        "x": 278.390625,
+        "y": 439.890625,
+        "right": 954.453125,
+        "bottom": 532.765625,
+        "width": 676.0625,
+        "height": 92.875
+      }
+    },
+    {
+      "source": "4d79",
+      "case": "home-he-desktop",
+      "phase": "question",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": {
+        "x": 115.34375,
+        "y": 169.78125,
+        "right": 723.8125,
+        "bottom": 269.125,
+        "width": 608.46875,
+        "height": 99.34375
+      },
+      "firstRowRect": null,
+      "winnerNameRect": null
+    },
+    {
+      "source": "4d79",
+      "case": "home-he-desktop",
+      "phase": "leaderboard",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": {
+        "x": 81.546875,
+        "y": 286.1875,
+        "right": 757.609375,
+        "bottom": 382.78125,
+        "width": 676.0625,
+        "height": 96.59375
+      },
+      "winnerNameRect": null
+    },
+    {
+      "source": "4d79",
+      "case": "home-he-desktop",
+      "phase": "winner",
+      "document": {
+        "dir": "rtl",
+        "lang": "he",
+        "scrollWidth": 1363,
+        "clientWidth": 1363
+      },
+      "stageRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "previewRect": {
+        "x": 44,
+        "y": 123,
+        "right": 795.15625,
+        "bottom": 633.984375,
+        "width": 751.15625,
+        "height": 510.984375
+      },
+      "questionRect": null,
+      "firstRowRect": null,
+      "winnerNameRect": {
+        "x": 81.546875,
+        "y": 414.90625,
+        "right": 757.609375,
+        "bottom": 521.8125,
+        "width": 676.0625,
+        "height": 106.90625
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "home-en-desktop",
+      "phase": "question",
+      "stageX073": 567.84375,
+      "stageX4d79": 240.84375,
+      "deltaX": -327,
+      "sameStageYWidthHeight": true
+    },
+    {
+      "case": "home-en-desktop",
+      "phase": "leaderboard",
+      "stageX073": 567.84375,
+      "stageX4d79": 240.84375,
+      "deltaX": -327,
+      "sameStageYWidthHeight": true
+    },
+    {
+      "case": "home-en-desktop",
+      "phase": "winner",
+      "stageX073": 567.84375,
+      "stageX4d79": 240.84375,
+      "deltaX": -327,
+      "sameStageYWidthHeight": true
+    },
+    {
+      "case": "home-he-desktop",
+      "threePhaseSelectedCoordinatesExactlyMatchE27": true
+    }
+  ],
+  "limits": [
+    "The existing observation does not include cinema-home, cinema-hero, or cinema-copy rectangles/computed overflow/scrollLeft.",
+    "Document width is1363 in every desktop observation; this does not prove the hidden-overflow ancestors stayed unscrolled.",
+    "Existing raw driver thresholds and all11 findings are unchanged."
+  ]
+}

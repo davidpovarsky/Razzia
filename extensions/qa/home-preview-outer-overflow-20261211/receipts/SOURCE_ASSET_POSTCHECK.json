@@ -1,0 +1,15 @@
+{
+  "status": "PASS_RECORDED_SOURCE_FRONTEND_AND_SERVED_ASSET_HASHES",
+  "atUtc": "2026-12-11T19:23:27.021735+00:00",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "inputRows": 4854,
+  "uniqueInputPaths": 4484,
+  "sealedFiles": 8,
+  "sourcePins": 12,
+  "sourceHeadClean": true,
+  "servedAssetRequests": 18,
+  "uniqueGitAssets": 6,
+  "screenshotsVerified": 12,
+  "allHashesMatched": true,
+  "wholeDonorGraphResweep": false
+}

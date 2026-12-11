@@ -1,0 +1,234 @@
+{
+  "status": "CAPTURE_FINISHED_RAW_FAIL_PHYSICALLY_CLOSED",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "captureAttempt": 1,
+  "atUtc": "2026-12-11T19:23:27.219577+00:00",
+  "elapsedSeconds": 80.863,
+  "peakOwnedRssBytes": 951246848,
+  "naturalExitCode": 1,
+  "forcedTermination": false,
+  "resourceReceipt": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/RESOURCE_RECEIPT.json",
+    "bytes": 34496,
+    "sha256": "a25e733893b5e817888cb1a18d45f2b0e6fc921a783c3d78d9b0581e16500225"
+  },
+  "internalClosure": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/CLOSURE.json",
+    "bytes": 6069,
+    "sha256": "83bf06e54f06aab2c43126610cced4c9bdd859ceeec6a410a9b2bc954f60f67d"
+  },
+  "externalPhysicalClosure": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+    "bytes": 6176,
+    "sha256": "9fba003587cf6a3041c9072a243cd0615da5fa63301247b5bb8291e32e26a91a"
+  },
+  "nativeReport": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/NATIVE_REPORT.json",
+    "bytes": 2683181,
+    "sha256": "fae3f22f2838e4fb9a543ac6acb0e2faa10102781843bb1092a71da4cfe771c4"
+  },
+  "rawDriverStatus": "FAIL",
+  "caseCount": 3,
+  "pngCount": 12,
+  "totalPngBytes": 3833498,
+  "errors": [],
+  "cases": [
+    {
+      "id": "home-en-desktop",
+      "status": "FINDING",
+      "failures": [
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ],
+      "screenshots": 4
+    },
+    {
+      "id": "home-he-desktop",
+      "status": "FINDING",
+      "failures": [
+        "question: Fitted text is clipped",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ],
+      "screenshots": 4
+    },
+    {
+      "id": "home-he-phone",
+      "status": "FINDING",
+      "failures": [
+        "winner: Fitted text is clipped",
+        "winner: Fitted text is clipped"
+      ],
+      "screenshots": 4
+    }
+  ],
+  "postcheck": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/SOURCE_ASSET_POSTCHECK.json",
+    "bytes": 442,
+    "sha256": "ce60b9e992710022f04f852a9791d56c0ab58e30fe475e0da873a2d530e8db13"
+  },
+  "independentOutputCopies": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/INDEPENDENT_RAW_OUTPUT_COPIES.json",
+    "bytes": 25124,
+    "sha256": "22d2cb2a13b64cbe7c134b2673cbd1b14db74aace502e3a0668028cf9d2906d7"
+  },
+  "viewerExport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/VIEWER_EXPORT.json",
+    "bytes": 14329,
+    "sha256": "4762d8dc51d9530174de40658aa8389d476ee35f755d5e79846649a1dd8db575"
+  },
+  "originalAssertionsAndCapsUnchanged": true,
+  "visualAcceptance": "PENDING_INDEPENDENT_IMAGE_REVIEW",
+  "sourceScope": "Exact4d79 original Home3 only; not C8/current-composition or production acceptance",
+  "temporaryCleanupPerformed": false,
+  "storageLast": {
+    "atUtc": "2026-12-11T19:19:05.541925+00:00",
+    "temporary": {
+      "logicalBytes": 6432,
+      "allocatedBytes": 20480,
+      "chargedBytes": 24560,
+      "files": 5,
+      "directories": 68,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "currentTemporary": {
+      "logicalBytes": 1370,
+      "allocatedBytes": 4096,
+      "chargedBytes": 4996,
+      "files": 1,
+      "directories": 15,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "retainedTemporary": {
+      "roots": [
+        {
+          "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+          "inventory": {
+            "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "bytes": 27262,
+            "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+          },
+          "usage": {
+            "logicalBytes": 949,
+            "allocatedBytes": 4096,
+            "chargedBytes": 4576,
+            "files": 1,
+            "directories": 8,
+            "symlinks": 0,
+            "specialEntries": 0
+          }
+        },
+        {
+          "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+          "inventory": {
+            "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "bytes": 27262,
+            "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+          },
+          "usage": {
+            "logicalBytes": 1369,
+            "allocatedBytes": 4096,
+            "chargedBytes": 4996,
+            "files": 1,
+            "directories": 15,
+            "symlinks": 0,
+            "specialEntries": 0
+          }
+        },
+        {
+          "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+          "inventory": {
+            "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "bytes": 27262,
+            "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+          },
+          "usage": {
+            "logicalBytes": 1369,
+            "allocatedBytes": 4096,
+            "chargedBytes": 4996,
+            "files": 1,
+            "directories": 15,
+            "symlinks": 0,
+            "specialEntries": 0
+          }
+        },
+        {
+          "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01",
+          "inventory": {
+            "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "bytes": 27262,
+            "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+          },
+          "usage": {
+            "logicalBytes": 1375,
+            "allocatedBytes": 4096,
+            "chargedBytes": 4996,
+            "files": 1,
+            "directories": 15,
+            "symlinks": 0,
+            "specialEntries": 0
+          }
+        }
+      ],
+      "inventory": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+        "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+        "bytes": 27262,
+        "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+      },
+      "usage": {
+        "logicalBytes": 5062,
+        "allocatedBytes": 16384,
+        "chargedBytes": 19564,
+        "files": 4,
+        "directories": 53,
+        "symlinks": 0,
+        "specialEntries": 0
+      }
+    },
+    "output": {
+      "logicalBytes": 9146146,
+      "allocatedBytes": 9199616,
+      "chargedBytes": 9200116,
+      "files": 23,
+      "directories": 1,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "openUnlinked": {
+      "totals": {
+        "temporary": {
+          "logicalBytes": 0,
+          "allocatedBytes": 0,
+          "chargedBytes": 0,
+          "files": 0
+        },
+        "output": {
+          "logicalBytes": 0,
+          "allocatedBytes": 0,
+          "chargedBytes": 0,
+          "files": 0
+        }
+      },
+      "files": [],
+      "boundary": "Only same-filesystem regular nlink=0 files held by exact owned PID/start identities; deleted mappings included; unknown same-device deleted file charged to temp conservatively."
+    },
+    "remainingFreeBytes": 2675671040
+  },
+  "preservationElapsedSeconds": 2.897,
+  "sentinelJobId": "job_32bd7118bcd6",
+  "noRetryAuthorized": true
+}

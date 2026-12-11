@@ -1,0 +1,895 @@
+{
+  "startedUtc": "2026-12-11T19:17:44.644352+00:00",
+  "status": "FAIL",
+  "bindingPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-staged-r6-held-v1/CAPTURE_BINDING_ADMITTED_01.json",
+  "bindingSha256": "7c411ce3afcfbd41a13f0a8e219da37aa7bf063058551c00601724a4a5811460",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "caseIds": [
+    "home-en-desktop",
+    "home-he-desktop",
+    "home-he-phone"
+  ],
+  "caps": {
+    "wallSeconds": 150,
+    "activeSeconds": 140,
+    "caseSeconds": 40,
+    "aggregateOwnedRssBytes": 1073741824,
+    "minAvailableRamBytes": 3221225472,
+    "maxOutputBytes": 83886080,
+    "workers": 1,
+    "retries": 0,
+    "minDiskFreeBytes": 536870912,
+    "minRemainingDiskFreeBytes": 134217728,
+    "maxOwnedTemporaryBytes": 134217728
+  },
+  "childSubreaper": true,
+  "measurement": "Summed owned /proc RSS including this outer controller; no PSS or cgroup claim",
+  "admission": {
+    "atUtc": "2026-12-11T19:17:44.683505+00:00",
+    "memAvailableBytes": 5571960832,
+    "diskFreeBytes": 2684870656,
+    "ports": {
+      "45430": {
+        "connectErrno": 111,
+        "refused": true
+      },
+      "45431": {
+        "connectErrno": 111,
+        "refused": true
+      }
+    },
+    "browsers": [],
+    "heavyUnits": []
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/confine-child.py",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-staged-r6-held-v1/CAPTURE_BINDING_ADMITTED_01.json",
+    "capture",
+    "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01",
+    "--",
+    "/usr/local/bin/node",
+    "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture.mjs",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-staged-r6-held-v1/CAPTURE_BINDING_ADMITTED_01.json",
+    "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01"
+  ],
+  "exitCode": 1,
+  "failure": "Native capture exit 1",
+  "endedUtc": "2026-12-11T19:19:05.506939+00:00",
+  "elapsedSeconds": 80.863,
+  "peakOwnedRssBytes": 951246848,
+  "peakSample": {
+    "seconds": 59.037,
+    "rssBytes": 951246848,
+    "roles": {
+      "controller": 21532672,
+      "home-hero-native-capture": 929714176
+    }
+  },
+  "closure": {
+    "controller": {
+      "pid": 1406720,
+      "startTicks": 95615124
+    },
+    "observedIdentities": [
+      {
+        "pid": 1406724,
+        "ppid": 1406720,
+        "group": 1406724,
+        "session": 1406724,
+        "startTicks": 95615209,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1408953,
+        "ppid": 1406724,
+        "group": 1408953,
+        "session": 1408953,
+        "startTicks": 95617199,
+        "state": "R",
+        "rssBytes": 95772672,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1408955,
+        "ppid": 1406720,
+        "group": 1408953,
+        "session": 1408953,
+        "startTicks": 95617243,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1408956,
+        "ppid": 1406720,
+        "group": 1408953,
+        "session": 1408953,
+        "startTicks": 95617244,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1408971,
+        "ppid": 1408955,
+        "group": 1408953,
+        "session": 1408953,
+        "startTicks": 95617271,
+        "state": "S",
+        "rssBytes": 97955840,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1408973,
+        "ppid": 1408953,
+        "group": 1408953,
+        "session": 1408953,
+        "startTicks": 95617274,
+        "state": "S",
+        "rssBytes": 68476928,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409003,
+        "ppid": 1406720,
+        "group": 1408953,
+        "session": 1408953,
+        "startTicks": 95617291,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409048,
+        "ppid": 1406724,
+        "group": 1409048,
+        "session": 1409048,
+        "startTicks": 95619303,
+        "state": "R",
+        "rssBytes": 102563840,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409050,
+        "ppid": 1406720,
+        "group": 1409048,
+        "session": 1409048,
+        "startTicks": 95619305,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409051,
+        "ppid": 1406720,
+        "group": 1409048,
+        "session": 1409048,
+        "startTicks": 95619305,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409079,
+        "ppid": 1409050,
+        "group": 1409048,
+        "session": 1409048,
+        "startTicks": 95619309,
+        "state": "S",
+        "rssBytes": 112832512,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409080,
+        "ppid": 1409048,
+        "group": 1409048,
+        "session": 1409048,
+        "startTicks": 95619309,
+        "state": "S",
+        "rssBytes": 71729152,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409088,
+        "ppid": 1406720,
+        "group": 1409048,
+        "session": 1409048,
+        "startTicks": 95619312,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409136,
+        "ppid": 1406724,
+        "group": 1409136,
+        "session": 1409136,
+        "startTicks": 95621223,
+        "state": "S",
+        "rssBytes": 99274752,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409138,
+        "ppid": 1406720,
+        "group": 1409136,
+        "session": 1409136,
+        "startTicks": 95621225,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409139,
+        "ppid": 1406720,
+        "group": 1409136,
+        "session": 1409136,
+        "startTicks": 95621225,
+        "state": "Z",
+        "rssBytes": 0,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409157,
+        "ppid": 1409138,
+        "group": 1409136,
+        "session": 1409136,
+        "startTicks": 95621228,
+        "state": "S",
+        "rssBytes": 78520320,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409159,
+        "ppid": 1409136,
+        "group": 1409136,
+        "session": 1409136,
+        "startTicks": 95621229,
+        "state": "S",
+        "rssBytes": 72335360,
+        "label": "home-hero-native-capture"
+      },
+      {
+        "pid": 1409170,
+        "ppid": 1409139,
+        "group": 1409136,
+        "session": 1409136,
+        "startTicks": 95621232,
+        "state": "R",
+        "rssBytes": 293494784,
+        "label": "home-hero-native-capture"
+      }
+    ],
+    "reapedOrphans": [
+      {
+        "pid": 1408955,
+        "startTicks": 95617243,
+        "status": 0
+      },
+      {
+        "pid": 1408956,
+        "startTicks": 95617244,
+        "status": 0
+      },
+      {
+        "pid": 1409003,
+        "startTicks": 95617291,
+        "status": 0
+      },
+      {
+        "pid": 1409050,
+        "startTicks": 95619305,
+        "status": 0
+      },
+      {
+        "pid": 1409051,
+        "startTicks": 95619305,
+        "status": 0
+      },
+      {
+        "pid": 1409088,
+        "startTicks": 95619312,
+        "status": 0
+      },
+      {
+        "pid": 1409138,
+        "startTicks": 95621225,
+        "status": 0
+      },
+      {
+        "pid": 1409139,
+        "startTicks": 95621225,
+        "status": 0
+      }
+    ],
+    "forcedSignals": [],
+    "forcedTermination": false,
+    "cleanupErrors": [],
+    "probes": [
+      {
+        "atUtc": "2026-12-11T19:19:04.783349+00:00",
+        "remainingIdentities": [],
+        "remainingOwnedSessions": [],
+        "ports": {
+          "45430": {
+            "connectErrno": 111,
+            "refused": true
+          },
+          "45431": {
+            "connectErrno": 111,
+            "refused": true
+          }
+        },
+        "globalBrowsers": []
+      },
+      {
+        "atUtc": "2026-12-11T19:19:05.107288+00:00",
+        "remainingIdentities": [],
+        "remainingOwnedSessions": [],
+        "ports": {
+          "45430": {
+            "connectErrno": 111,
+            "refused": true
+          },
+          "45431": {
+            "connectErrno": 111,
+            "refused": true
+          }
+        },
+        "globalBrowsers": []
+      }
+    ],
+    "physicallyClosed": true,
+    "accepted": true,
+    "externalParentProbeRequired": "The still-running outer controller identity is recorded; parent must prove it gone after this process exits."
+  },
+  "storage": {
+    "prepared": true,
+    "resourceContract": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-staged-r6-held-v1/RESOURCE_CONTRACT_HELD.json",
+      "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-staged-r6-held-v1/RESOURCE_CONTRACT_HELD.json",
+      "bytes": 14654,
+      "sha256": "15d75ea874f5f9e969ad66518b402be8ea817832d773925f57843907a3713310"
+    },
+    "temporaryRoot": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-4d79cf42-owned-temporary-04",
+    "temporaryStage": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-4d79cf42-owned-temporary-04/capture",
+    "owner": {
+      "path": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-4d79cf42-owned-temporary-04/OWNER.json",
+      "bytes": 470,
+      "sha256": "378b286e18a2936a10e95883e0762bfa5ec7b217352a18c439a010adc786de2b",
+      "dev": 26,
+      "inode": 374528,
+      "nlink": 1
+    },
+    "temporaryRootIdentity": [
+      26,
+      374527
+    ],
+    "retainedTemporaryLatestValidation": {
+      "origin": "observe",
+      "startedUtc": "2026-12-11T19:19:05.537115+00:00",
+      "status": "PASS",
+      "endedUtc": "2026-12-11T19:19:05.541884+00:00",
+      "observation": {
+        "roots": [
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 949,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4576,
+              "files": 1,
+              "directories": 8,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1375,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          }
+        ],
+        "inventory": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+          "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+          "bytes": 27262,
+          "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+        },
+        "usage": {
+          "logicalBytes": 5062,
+          "allocatedBytes": 16384,
+          "chargedBytes": 19564,
+          "files": 4,
+          "directories": 53,
+          "symlinks": 0,
+          "specialEntries": 0
+        }
+      }
+    },
+    "retainedTemporaryLastSuccess": {
+      "origin": "observe",
+      "startedUtc": "2026-12-11T19:19:05.537115+00:00",
+      "status": "PASS",
+      "endedUtc": "2026-12-11T19:19:05.541884+00:00",
+      "observation": {
+        "roots": [
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 949,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4576,
+              "files": 1,
+              "directories": 8,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1375,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          }
+        ],
+        "inventory": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+          "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+          "bytes": 27262,
+          "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+        },
+        "usage": {
+          "logicalBytes": 5062,
+          "allocatedBytes": 16384,
+          "chargedBytes": 19564,
+          "files": 4,
+          "directories": 53,
+          "symlinks": 0,
+          "specialEntries": 0
+        }
+      }
+    },
+    "retainedTemporaryLastFailure": null,
+    "retainedTemporaryMostRecentProbe": {
+      "startedUtc": "2026-12-11T19:19:05.535773+00:00",
+      "prepared": true,
+      "retainedValidationAttempted": true,
+      "status": "RETAINED_VALIDATION_REACHED",
+      "validation": {
+        "origin": "observe",
+        "startedUtc": "2026-12-11T19:19:05.537115+00:00",
+        "status": "PASS",
+        "endedUtc": "2026-12-11T19:19:05.541884+00:00",
+        "observation": {
+          "roots": [
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 27262,
+                "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+              },
+              "usage": {
+                "logicalBytes": 949,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4576,
+                "files": 1,
+                "directories": 8,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            },
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 27262,
+                "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+              },
+              "usage": {
+                "logicalBytes": 1369,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4996,
+                "files": 1,
+                "directories": 15,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            },
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 27262,
+                "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+              },
+              "usage": {
+                "logicalBytes": 1369,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4996,
+                "files": 1,
+                "directories": 15,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            },
+            {
+              "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01",
+              "inventory": {
+                "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+                "bytes": 27262,
+                "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+              },
+              "usage": {
+                "logicalBytes": 1375,
+                "allocatedBytes": 4096,
+                "chargedBytes": 4996,
+                "files": 1,
+                "directories": 15,
+                "symlinks": 0,
+                "specialEntries": 0
+              }
+            }
+          ],
+          "inventory": {
+            "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+            "bytes": 27262,
+            "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+          },
+          "usage": {
+            "logicalBytes": 5062,
+            "allocatedBytes": 16384,
+            "chargedBytes": 19564,
+            "files": 4,
+            "directories": 53,
+            "symlinks": 0,
+            "specialEntries": 0
+          }
+        }
+      }
+    },
+    "retainedTemporaryRevalidatedDuringSerialization": false,
+    "aggregateIncludesPreservedFailedTemporary": true,
+    "hydrationAllocation": {
+      "workingTree": {
+        "logicalBytes": 21494670,
+        "allocatedBytes": 26177536,
+        "chargedBytes": 26230236,
+        "files": 2074,
+        "directories": 187,
+        "symlinks": 0,
+        "specialEntries": 0
+      },
+      "mutableGit": {
+        "logicalBytes": 2811323,
+        "allocatedBytes": 2830336,
+        "chargedBytes": 2830716,
+        "files": 5,
+        "directories": 2,
+        "symlinks": 0,
+        "specialEntries": 0
+      },
+      "mutableGitBaseline": {
+        "logicalBytes": 2811323,
+        "allocatedBytes": 2830336,
+        "chargedBytes": 2830716,
+        "files": 5,
+        "directories": 2,
+        "symlinks": 0,
+        "specialEntries": 0
+      },
+      "positiveGitGrowthBytes": 0,
+      "chargedHydrationBytes": 26230236,
+      "ceilingBytes": 34566144,
+      "readOnlyGitExcludedPaths": [
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/COMMIT_EDITMSG",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/HEAD",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/branches",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/description",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/hooks",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/logs",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/objects",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/packed-refs",
+        "/dev/shm/tadazz-home-e27-a98c060f/source-preview-overflow-4d79cf42/.git/refs"
+      ],
+      "boundary": "Full working-tree allocation plus positive mutable-Git metadata growth; existing readonly Git store excluded by child mount boundary."
+    },
+    "shared128MiBTempIncludesRetainedBothStages": true,
+    "temporaryCleanupPerformed": false,
+    "sampling": "No-follow lstat; charge max(logical, allocated) per entry plus unique owned same-filesystem open-unlinked files/deleted mappings; normal guard interval 200ms. Sampled watchdog, not a kernel disk quota.",
+    "samples": 303,
+    "peakTemporary": {
+      "logicalBytes": 87898,
+      "allocatedBytes": 167936,
+      "chargedBytes": 173816,
+      "files": 32,
+      "directories": 89,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "peakOutput": {
+      "logicalBytes": 9146146,
+      "allocatedBytes": 9199616,
+      "chargedBytes": 9200116,
+      "files": 23,
+      "directories": 1,
+      "symlinks": 0,
+      "specialEntries": 0,
+      "unlinkedFiles": 0
+    },
+    "minimumRemainingFreeBytes": 2675671040,
+    "last": {
+      "atUtc": "2026-12-11T19:19:05.541925+00:00",
+      "temporary": {
+        "logicalBytes": 6432,
+        "allocatedBytes": 20480,
+        "chargedBytes": 24560,
+        "files": 5,
+        "directories": 68,
+        "symlinks": 0,
+        "specialEntries": 0,
+        "unlinkedFiles": 0
+      },
+      "currentTemporary": {
+        "logicalBytes": 1370,
+        "allocatedBytes": 4096,
+        "chargedBytes": 4996,
+        "files": 1,
+        "directories": 15,
+        "symlinks": 0,
+        "specialEntries": 0,
+        "unlinkedFiles": 0
+      },
+      "retainedTemporary": {
+        "roots": [
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 949,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4576,
+              "files": 1,
+              "directories": 8,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-e27e5992-owned-temporary-02",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-v2-07386c78-owned-temporary-03",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1369,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          },
+          {
+            "root": "/dev/shm/tadazz-home-e27-a98c060f/runtime-public4-07386c78-owned-temporary-01",
+            "inventory": {
+              "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+              "bytes": 27262,
+              "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+            },
+            "usage": {
+              "logicalBytes": 1375,
+              "allocatedBytes": 4096,
+              "chargedBytes": 4996,
+              "files": 1,
+              "directories": 15,
+              "symlinks": 0,
+              "specialEntries": 0
+            }
+          }
+        ],
+        "inventory": {
+          "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+          "realpath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-post-public4-held-v2/RETAINED_TEMPORARY_ROOTS.json",
+          "bytes": 27262,
+          "sha256": "b60c63ef9909692525185cedc180868cdb3b4d230c514f3e0961b2fd8b15fb77"
+        },
+        "usage": {
+          "logicalBytes": 5062,
+          "allocatedBytes": 16384,
+          "chargedBytes": 19564,
+          "files": 4,
+          "directories": 53,
+          "symlinks": 0,
+          "specialEntries": 0
+        }
+      },
+      "output": {
+        "logicalBytes": 9146146,
+        "allocatedBytes": 9199616,
+        "chargedBytes": 9200116,
+        "files": 23,
+        "directories": 1,
+        "symlinks": 0,
+        "specialEntries": 0,
+        "unlinkedFiles": 0
+      },
+      "openUnlinked": {
+        "totals": {
+          "temporary": {
+            "logicalBytes": 0,
+            "allocatedBytes": 0,
+            "chargedBytes": 0,
+            "files": 0
+          },
+          "output": {
+            "logicalBytes": 0,
+            "allocatedBytes": 0,
+            "chargedBytes": 0,
+            "files": 0
+          }
+        },
+        "files": [],
+        "boundary": "Only same-filesystem regular nlink=0 files held by exact owned PID/start identities; deleted mappings included; unknown same-device deleted file charged to temp conservatively."
+      },
+      "remainingFreeBytes": 2675671040
+    },
+    "childWriteBoundary": "Private mount namespace; root mounts recursively read-only, only current output/temp stage and hydration-only declared source writable; /tmp and /var/tmp bind to owned temp.",
+    "environmentKeys": [
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "XDG_CACHE_HOME",
+      "XDG_CONFIG_HOME",
+      "XDG_RUNTIME_DIR"
+    ],
+    "homeEnvironmentChanged": false
+  }
+}

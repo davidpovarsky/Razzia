@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_VISUAL_TARGET_CONFIRMED_EN_VIEWPORT_DEFECT_OPEN_RAW_FAIL_PRESERVED",
+  "atUtc": "2026-12-11T19:33:34.853701+00:00",
+  "reviewer": "/root/source_recovery",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "scope": "Independent opens of four new HE desktop originals, one new EN full viewport, and eight exact e27/073 control originals; bounded immutable-source and recorded-geometry diagnosis only.",
+  "personallyOpenedCount": 13,
+  "images": [
+    {
+      "source": "e27",
+      "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+      "name": "home-en-desktop-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "sha256": "4bd1b49b2e90f3569ca2a35d8bf38e71dc75015d9372130cb0efb1f54e5b80c3",
+      "bytes": 505591,
+      "width": 1363,
+      "height": 936,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "e27",
+      "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+      "name": "home-he-desktop-question.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "f8cc7d6ecd566638d8ad98de93af623d0c70f6ae544e5e8beff3db557c7b10a7",
+      "bytes": 334580,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "e27",
+      "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+      "name": "home-he-desktop-leaderboard.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "86b45332720b6bdd59b81da1e8d056eb19c339cd1a57b5738181189940bce3ec",
+      "bytes": 289509,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "e27",
+      "sourceCommit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+      "name": "home-he-desktop-winner.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-e27-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "453b711caca9f9f6a8b30df2a98a17c1b6a2e3083944729b11790c72c428b4b2",
+      "bytes": 414644,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "073",
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "name": "home-en-desktop-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "sha256": "f9153d2a6ee119751dd52aae8bf5f21bde18dc147addf50d48e984712f5af3ed",
+      "bytes": 505480,
+      "width": 1363,
+      "height": 936,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "073",
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "name": "home-he-desktop-question.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "6174742e364bf6061220a2441124aa64c28354def55868d483b8f8b4a666166a",
+      "bytes": 367213,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "073",
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "name": "home-he-desktop-leaderboard.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "ab3e749a60b8f5e4d452ea6e2a700216c5e9596ee60bcf34477c65bb3e0e54fb",
+      "bytes": 320443,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "073",
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "name": "home-he-desktop-winner.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "fd028bfca92710006e11d9eb7de92a0d65b2cc7d0d7af539faa2d5cfb6abce5f",
+      "bytes": 407921,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "4d79",
+      "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+      "name": "home-en-desktop-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "sha256": "d023e62c294fcc13bedc4f1df846846ffacb59609c13dff128bf69df4b0d8905",
+      "bytes": 524886,
+      "width": 1363,
+      "height": 936,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "4d79",
+      "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+      "name": "home-he-desktop-question.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "273001f9bfa880802d5b47e6e2b90f369db8f766d55043f9e7b4861fd09a716b",
+      "bytes": 333997,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "4d79",
+      "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+      "name": "home-he-desktop-question-viewport.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "sha256": "85e16f04755c1f05be7c28ea5bc2551a7b321dcccc0bf72bbd1e49972f8c3cbb",
+      "bytes": 585615,
+      "width": 1363,
+      "height": 936,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "4d79",
+      "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+      "name": "home-he-desktop-leaderboard.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "4f2a2166ba6eeedb3e3a8258af5281722e2422c03ed09934813c0e2c2b753b4c",
+      "bytes": 289382,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    },
+    {
+      "source": "4d79",
+      "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+      "name": "home-he-desktop-winner.png",
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "18c302a9aa916af3d973a17fd1d2304dcdf0268ac13ac92c22d897ef44cbf394",
+      "bytes": 414955,
+      "width": 752,
+      "height": 511,
+      "personallyOpened": true,
+      "originalsUnchanged": true
+    }
+  ],
+  "actualResult": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/RESULT.json",
+    "bytes": 9461,
+    "sha256": "3bba9e66fda0004e4eb9e0d8d44275b2a16ca93dfef27e8c64e409cc62d3e9ad"
+  },
+  "physicalClosure": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+    "bytes": 6176,
+    "sha256": "9fba003587cf6a3041c9072a243cd0615da5fa63301247b5bb8291e32e26a91a"
+  },
+  "rawNativeReport": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/NATIVE_REPORT.json",
+    "bytes": 2683181,
+    "sha256": "fae3f22f2838e4fb9a543ac6acb0e2faa10102781843bb1092a71da4cfe771c4"
+  },
+  "rawDriverStatus": "FAIL",
+  "rawFindings": {
+    "home-en-desktop": [
+      "leaderboard: Ranking fields overlap",
+      "leaderboard: Ranking fields overlap",
+      "leaderboard: Ranking fields overlap",
+      "winner: Fitted text is clipped"
+    ],
+    "home-he-desktop": [
+      "question: Fitted text is clipped",
+      "leaderboard: Ranking fields overlap",
+      "leaderboard: Ranking fields overlap",
+      "leaderboard: Ranking fields overlap",
+      "winner: Fitted text is clipped"
+    ],
+    "home-he-phone": [
+      "winner: Fitted text is clipped",
+      "winner: Fitted text is clipped"
+    ]
+  },
+  "findings": [
+    {
+      "id": "HE_DESKTOP_STAGE",
+      "status": "VISIBLE_TARGET_CORRECTION_CONFIRMED_IN_FOUR_IMAGES",
+      "observed": "Question heading and all four answers, three full rank/name/score rows, winner name and points are centered and visibly complete. The full HE viewport also contains its marketing heading/body/actions. The three phase coordinates match e27; the rightward clipping personally reopened in073 is absent. No new raster glyph loss is visible in these four originals.",
+      "limit": "A four-image visual finding; raw DOM Range flags remain FAIL and this is not full-site or composed-source acceptance."
+    },
+    {
+      "id": "EN_DESKTOP_WHOLE_VIEWPORT",
+      "status": "VISIBLE_DEFECT_OPEN",
+      "observed": "In the new EN full viewport most of the marketing headline/body/CTA is off the left edge. The native stage itself remains internally complete. Header and next section stay in their expected visible positions. Both personally opened e27 and073 EN full viewport controls contain the full marketing copy/actions.",
+      "recordedEvidence": "The stage and all selected internal fields translate left327px in all three EN phases, with y, width and height unchanged.",
+      "limit": "Observed regression between these retained captures; source causation and exact scroll trigger were not directly measured."
+    }
+  ],
+  "diagnosis": {
+    "confidence": "Strong source-and-coordinate hypothesis, not direct ancestor scroll observation",
+    "hypothesis": "The outer .cinema-home remains a hidden-overflow scroll container. Its decorative :after extends24% beyond the right edge, nominal327.12px at1363px. An ancestor horizontal scroll is consistent with the exact327px whole-hero translation while header/next section remain fixed.",
+    "notEstablished": [
+      "No retained cinema-home scrollLeft or ancestor computed/rect snapshot exists.",
+      "Do not attribute a specific browser operation as the proven trigger.",
+      "Do not claim raw driver PASS or whole EN viewport PASS."
+    ],
+    "nextSourceConsideration": "The fixed outer hero should not become horizontally scrollable for decorative lighting. A scoped non-scrolling clip at that outer container, preserving its current block-formatting behavior, is a candidate for peer review; no product fix is made in this receipt."
+  },
+  "actionsPerformed": {
+    "newBrowser": false,
+    "newCompiler": false,
+    "sourceChanged": false,
+    "driverChanged": false,
+    "thresholdChanged": false,
+    "originalEvidenceChanged": false,
+    "newReviewMetadataOnly": true
+  },
+  "measuredDelta": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-source-visual-review-v1/MEASURED_DELTA.json",
+    "bytes": 17320,
+    "sha256": "d1236d52cd5b6e8b03f4f97a76706026db9dd7a6a9562ad19e6e2e19d80f0c3b"
+  },
+  "sourceReadset": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-source-visual-review-v1/SOURCE_READSET.json",
+    "bytes": 7373,
+    "sha256": "49346c6aa1cd4e75178f58c7795b92db22bc0caeccf7ca31708f6ebd2bfe9875"
+  }
+}

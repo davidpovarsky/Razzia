@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "status": "BOUNDED_DESKTOP_REVIEW_COMPLETE_WITH_VISUAL_HOLD",
+  "reviewer": {
+    "agent": "agent-staff-a98c060f",
+    "task": "/root/visual_surface_audit",
+    "parentConversation": "conv-a98c060f78bc45e493ccdc3459195418"
+  },
+  "createdAtUtc": "2026-12-11T19:32:53.942884+00:00",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "captureBindingSha256": "7c411ce3afcfbd41a13f0a8e219da37aa7bf063058551c00601724a4a5811460",
+  "scope": "Eight original desktop PNGs from actual MarketingSite hero, deterministic guest fixture; two locales, three phases plus full question viewport each.",
+  "personalOpenCount": 8,
+  "scopeImageCount": 8,
+  "phoneReviewDelegatedTo": "/root/goldy_requirements",
+  "targetedHebrewShiftJudgment": "The visible right displacement and missing Hebrew question/rank/name/winner content in073 are corrected in all four current HE desktop originals.",
+  "wholeHomeAcceptance": "HOLD: EN full viewport visibly clips its left marketing copy/actions; raw driverFAIL remains unchanged.",
+  "images": [
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-question.png",
+      "sha256": "fa037da7e800e1d18b789bd052757e81d765fb5a4dca38fee3864d066d3155ea",
+      "bytes": 351734,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-question.png",
+        "sha256": "fa037da7e800e1d18b789bd052757e81d765fb5a4dca38fee3864d066d3155ea",
+        "bytes": 351734
+      },
+      "dimensions": {
+        "width": 752,
+        "height": 512
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "SCOPED_READABLE",
+      "observations": "Complete English question and all four answer texts remain visible. Numeric badges 01/02 then03/04 follow LTR order; white text has clear contrast on purple cards. No visible glyph clipping or answer overlap."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "sha256": "d023e62c294fcc13bedc4f1df846846ffacb59609c13dff128bf69df4b0d8905",
+      "bytes": 524886,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-question-viewport.png",
+        "sha256": "d023e62c294fcc13bedc4f1df846846ffacb59609c13dff128bf69df4b0d8905",
+        "bytes": 524886
+      },
+      "dimensions": {
+        "width": 1363,
+        "height": 936
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "VISUAL_HOLD",
+      "observations": "The left marketing headline, description and CTA column extends beyond the left viewport edge and is visibly cut off. The entire question preview itself, top navigation and lower occasion heading remain readable. This is an actual full-page defect outside the cropped hero scene; causal attribution to4d is not established by the still."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-leaderboard.png",
+      "sha256": "5b362bfdb31df8fb59423f233f76b620a1dd4aa0177c96375f0e51fd8ca2dbea",
+      "bytes": 303308,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-leaderboard.png",
+        "sha256": "5b362bfdb31df8fb59423f233f76b620a1dd4aa0177c96375f0e51fd8ca2dbea",
+        "bytes": 303308
+      },
+      "dimensions": {
+        "width": 752,
+        "height": 512
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "SCOPED_READABLE",
+      "observations": "All three complete rows show ranks1st/2nd/3rd, Sarah Cohen/David Levy/Rachel Green and scores1,250/1,180/940 with POINTS. No visible rank/name/score glyph overlap in this raster despite retained Range flags."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-winner.png",
+      "sha256": "48bfe318bcead680a013f82d98de0ef05987213731a56a1bca5fb1cbe8a940d8",
+      "bytes": 425183,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-winner.png",
+        "sha256": "48bfe318bcead680a013f82d98de0ef05987213731a56a1bca5fb1cbe8a940d8",
+        "bytes": 425183
+      },
+      "dimensions": {
+        "width": 752,
+        "height": 512
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "SCOPED_READABLE",
+      "observations": "Complete winner intro, SARAH COHEN!, trophy and1,250 POINTS fit the captured frame. Broad diffuse winner-name text halo is absent; original hard text relief and decorative stage light remain. Retained fitted-text Range flag does not correspond to a visibly absent glyph here."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "273001f9bfa880802d5b47e6e2b90f369db8f766d55043f9e7b4861fd09a716b",
+      "bytes": 333997,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-question.png",
+        "sha256": "273001f9bfa880802d5b47e6e2b90f369db8f766d55043f9e7b4861fd09a716b",
+        "bytes": 333997
+      },
+      "dimensions": {
+        "width": 752,
+        "height": 511
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "TARGETED_REPAIR_VISIBLE",
+      "observations": "The full Hebrew heading and all four answer cards are centered and visible. RTL badge order01 top-right,02 top-left,03 bottom-right,04 bottom-left is preserved. The right-clipped heading/answer column in073 is absent."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "sha256": "85e16f04755c1f05be7c28ea5bc2551a7b321dcccc0bf72bbd1e49972f8c3cbb",
+      "bytes": 585615,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-question-viewport.png",
+        "sha256": "85e16f04755c1f05be7c28ea5bc2551a7b321dcccc0bf72bbd1e49972f8c3cbb",
+        "bytes": 585615
+      },
+      "dimensions": {
+        "width": 1363,
+        "height": 936
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "TARGETED_REPAIR_VISIBLE",
+      "observations": "The question preview is fully visible at the left and the Hebrew marketing headline/body/actions at the right are readable. Both columns fit the captured1363x936 viewport. No prior073 inner-scene right displacement appears."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "4f2a2166ba6eeedb3e3a8258af5281722e2422c03ed09934813c0e2c2b753b4c",
+      "bytes": 289382,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-leaderboard.png",
+        "sha256": "4f2a2166ba6eeedb3e3a8258af5281722e2422c03ed09934813c0e2c2b753b4c",
+        "bytes": 289382
+      },
+      "dimensions": {
+        "width": 752,
+        "height": 511
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "TARGETED_REPAIR_VISIBLE",
+      "observations": "All three complete Hebrew rows show right-side ranks1/2/3, full names and left-side1,250/1,180/940 scores with localized points labels. The missing right rank/name portions from073 are restored. No visible field overlap in this raster."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "18c302a9aa916af3d973a17fd1d2304dcdf0268ac13ac92c22d897ef44cbf394",
+      "bytes": 414955,
+      "original": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-winner.png",
+        "sha256": "18c302a9aa916af3d973a17fd1d2304dcdf0268ac13ac92c22d897ef44cbf394",
+        "bytes": 414955
+      },
+      "dimensions": {
+        "width": 752,
+        "height": 511
+      },
+      "viewerNlink": 1,
+      "personallyOpened": true,
+      "openingMethod": "Sentinel native image content, individually; earlier truncated batch was not counted",
+      "visualJudgment": "TARGETED_REPAIR_VISIBLE",
+      "observations": "Complete Hebrew intro, trophy, שרה כהן! and1,250 נקודות are centered and visible. The prior073 right clipping of the winner name is absent. Broad diffuse text glow remains absent, with original hard relief retained."
+    }
+  ],
+  "reopenedBeforeControls": [
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "6174742e364bf6061220a2441124aa64c28354def55868d483b8f8b4a666166a",
+      "bytes": 367213,
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "dimensions": {
+        "width": 752,
+        "height": 511
+      },
+      "personallyReopenedInThisReview": true,
+      "observation": "Actual inner scene shifted right, cutting off corresponding question/answer, rank/name, or winner-name content; distinct from full-page EN marketing clipping."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "ab3e749a60b8f5e4d452ea6e2a700216c5e9596ee60bcf34477c65bb3e0e54fb",
+      "bytes": 320443,
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "dimensions": {
+        "width": 752,
+        "height": 511
+      },
+      "personallyReopenedInThisReview": true,
+      "observation": "Actual inner scene shifted right, cutting off corresponding question/answer, rank/name, or winner-name content; distinct from full-page EN marketing clipping."
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-07386c78-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "fd028bfca92710006e11d9eb7de92a0d65b2cc7d0d7af539faa2d5cfb6abce5f",
+      "bytes": 407921,
+      "sourceCommit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+      "dimensions": {
+        "width": 752,
+        "height": 511
+      },
+      "personallyReopenedInThisReview": true,
+      "observation": "Actual inner scene shifted right, cutting off corresponding question/answer, rank/name, or winner-name content; distinct from full-page EN marketing clipping."
+    }
+  ],
+  "evidence": {
+    "VIEWER_EXPORT.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/VIEWER_EXPORT.json",
+      "sha256": "4762d8dc51d9530174de40658aa8389d476ee35f755d5e79846649a1dd8db575",
+      "bytes": 14329
+    },
+    "RESULT.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/RESULT.json",
+      "sha256": "3bba9e66fda0004e4eb9e0d8d44275b2a16ca93dfef27e8c64e409cc62d3e9ad",
+      "bytes": 9461
+    },
+    "EXTERNAL_PHYSICAL_CLOSURE.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "sha256": "9fba003587cf6a3041c9072a243cd0615da5fa63301247b5bb8291e32e26a91a",
+      "bytes": 6176
+    },
+    "raw-output/NATIVE_REPORT.json": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "sha256": "fae3f22f2838e4fb9a543ac6acb0e2faa10102781843bb1092a71da4cfe771c4",
+      "bytes": 2683181
+    }
+  },
+  "rawDriverStatus": "FAIL",
+  "rawFailures": [
+    {
+      "id": "home-en-desktop",
+      "status": "FINDING",
+      "failures": [
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    {
+      "id": "home-he-desktop",
+      "status": "FINDING",
+      "failures": [
+        "question: Fitted text is clipped",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    {
+      "id": "home-he-phone",
+      "status": "FINDING",
+      "failures": [
+        "winner: Fitted text is clipped",
+        "winner: Fitted text is clipped"
+      ]
+    }
+  ],
+  "rawFailuresPreserved": true,
+  "automatedVsRaster": "Existing assertions use DOM Range/layout boxes, not measured raster glyph bounds. Current readable raster glyphs do not rewrite the original metrics or FAIL; actual full-viewport EN clipping is separately retained.",
+  "limits": [
+    "No source, CSS, product, image or assertion modification; no resizing/cropping/export created by this review.",
+    "No browser/compiler/test/retry launched.",
+    "Still-image evidence does not establish animation behavior, scroll cause, live production, authenticated account, customer data, public route or integratedC8 acceptance.",
+    "Phone4 images are not claimed personally reviewed by this reviewer.",
+    "No overall PASS; targeted HE repair and visible EN full-page defect remain separate."
+  ],
+  "handoff": {
+    "sourceOwner": "/root/source_recovery",
+    "root": "/root",
+    "newProductEditsAuthorizedByThisReceipt": false
+  }
+}

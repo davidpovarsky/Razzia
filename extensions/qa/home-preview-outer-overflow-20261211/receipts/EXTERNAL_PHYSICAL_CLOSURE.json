@@ -1,0 +1,264 @@
+{
+  "status": "PHYSICALLY_CLOSED",
+  "accepted": true,
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "resourceReceipt": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture-preview-overflow-4d79cf42-01/RESOURCE_RECEIPT.json",
+    "bytes": 34496,
+    "sha256": "a25e733893b5e817888cb1a18d45f2b0e6fc921a783c3d78d9b0581e16500225"
+  },
+  "controllerAndChildren": [
+    {
+      "pid": 1406720,
+      "startTicks": 95615124
+    },
+    {
+      "pid": 1406724,
+      "ppid": 1406720,
+      "group": 1406724,
+      "session": 1406724,
+      "startTicks": 95615209,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1408953,
+      "ppid": 1406724,
+      "group": 1408953,
+      "session": 1408953,
+      "startTicks": 95617199,
+      "state": "R",
+      "rssBytes": 95772672,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1408955,
+      "ppid": 1406720,
+      "group": 1408953,
+      "session": 1408953,
+      "startTicks": 95617243,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1408956,
+      "ppid": 1406720,
+      "group": 1408953,
+      "session": 1408953,
+      "startTicks": 95617244,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1408971,
+      "ppid": 1408955,
+      "group": 1408953,
+      "session": 1408953,
+      "startTicks": 95617271,
+      "state": "S",
+      "rssBytes": 97955840,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1408973,
+      "ppid": 1408953,
+      "group": 1408953,
+      "session": 1408953,
+      "startTicks": 95617274,
+      "state": "S",
+      "rssBytes": 68476928,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409003,
+      "ppid": 1406720,
+      "group": 1408953,
+      "session": 1408953,
+      "startTicks": 95617291,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409048,
+      "ppid": 1406724,
+      "group": 1409048,
+      "session": 1409048,
+      "startTicks": 95619303,
+      "state": "R",
+      "rssBytes": 102563840,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409050,
+      "ppid": 1406720,
+      "group": 1409048,
+      "session": 1409048,
+      "startTicks": 95619305,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409051,
+      "ppid": 1406720,
+      "group": 1409048,
+      "session": 1409048,
+      "startTicks": 95619305,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409079,
+      "ppid": 1409050,
+      "group": 1409048,
+      "session": 1409048,
+      "startTicks": 95619309,
+      "state": "S",
+      "rssBytes": 112832512,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409080,
+      "ppid": 1409048,
+      "group": 1409048,
+      "session": 1409048,
+      "startTicks": 95619309,
+      "state": "S",
+      "rssBytes": 71729152,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409088,
+      "ppid": 1406720,
+      "group": 1409048,
+      "session": 1409048,
+      "startTicks": 95619312,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409136,
+      "ppid": 1406724,
+      "group": 1409136,
+      "session": 1409136,
+      "startTicks": 95621223,
+      "state": "S",
+      "rssBytes": 99274752,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409138,
+      "ppid": 1406720,
+      "group": 1409136,
+      "session": 1409136,
+      "startTicks": 95621225,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409139,
+      "ppid": 1406720,
+      "group": 1409136,
+      "session": 1409136,
+      "startTicks": 95621225,
+      "state": "Z",
+      "rssBytes": 0,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409157,
+      "ppid": 1409138,
+      "group": 1409136,
+      "session": 1409136,
+      "startTicks": 95621228,
+      "state": "S",
+      "rssBytes": 78520320,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409159,
+      "ppid": 1409136,
+      "group": 1409136,
+      "session": 1409136,
+      "startTicks": 95621229,
+      "state": "S",
+      "rssBytes": 72335360,
+      "label": "home-hero-native-capture"
+    },
+    {
+      "pid": 1409170,
+      "ppid": 1409139,
+      "group": 1409136,
+      "session": 1409136,
+      "startTicks": 95621232,
+      "state": "R",
+      "rssBytes": 293494784,
+      "label": "home-hero-native-capture"
+    }
+  ],
+  "ownedPrivateNamespaces": [
+    "mnt:[4026532321]"
+  ],
+  "forcedSignals": [],
+  "forcedTermination": false,
+  "probes": [
+    {
+      "atUtc": "2026-12-11T19:20:51.297160+00:00",
+      "remainingIdentities": [],
+      "remainingOwnedSessions": [],
+      "remainingOwnedNamespaces": [],
+      "ports": {
+        "45430": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45431": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45434": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45435": {
+          "connectErrno": 111,
+          "refused": true
+        }
+      },
+      "globalBrowsers": []
+    },
+    {
+      "atUtc": "2026-12-11T19:20:51.621648+00:00",
+      "remainingIdentities": [],
+      "remainingOwnedSessions": [],
+      "remainingOwnedNamespaces": [],
+      "ports": {
+        "45430": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45431": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45434": {
+          "connectErrno": 111,
+          "refused": true
+        },
+        "45435": {
+          "connectErrno": 111,
+          "refused": true
+        }
+      },
+      "globalBrowsers": []
+    }
+  ],
+  "scope": "Exact PID/start identities, child sessions, owned private mount namespace disappearance, refused ports and zero browsers; no dedicated cgroup claim."
+}

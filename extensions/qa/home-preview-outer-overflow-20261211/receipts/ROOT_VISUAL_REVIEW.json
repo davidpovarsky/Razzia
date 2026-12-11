@@ -1,0 +1,153 @@
+{
+  "status": "TARGETED_HE_CORRECTION_VISIBLE_WHOLE_HOME_HELD_FOR_NEW_EN_VIEWPORT_DEFECT",
+  "atUtc": "2026-12-11T19:35:02.243189+00:00",
+  "reviewer": "agent-50340b38039e429c87b5609c1f4c1a58",
+  "sourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "personallyOpenedCount": 12,
+  "images": [
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-question.png",
+      "sha256": "fa037da7e800e1d18b789bd052757e81d765fb5a4dca38fee3864d066d3155ea",
+      "width": 752,
+      "height": 512,
+      "case": "home-en-desktop",
+      "phase": "question"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-question-viewport.png",
+      "sha256": "d023e62c294fcc13bedc4f1df846846ffacb59609c13dff128bf69df4b0d8905",
+      "width": 1363,
+      "height": 936,
+      "case": "home-en-desktop",
+      "phase": "question"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-leaderboard.png",
+      "sha256": "5b362bfdb31df8fb59423f233f76b620a1dd4aa0177c96375f0e51fd8ca2dbea",
+      "width": 752,
+      "height": 512,
+      "case": "home-en-desktop",
+      "phase": "leaderboard"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-en-desktop-winner.png",
+      "sha256": "48bfe318bcead680a013f82d98de0ef05987213731a56a1bca5fb1cbe8a940d8",
+      "width": 752,
+      "height": 512,
+      "case": "home-en-desktop",
+      "phase": "winner"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-question.png",
+      "sha256": "273001f9bfa880802d5b47e6e2b90f369db8f766d55043f9e7b4861fd09a716b",
+      "width": 752,
+      "height": 511,
+      "case": "home-he-desktop",
+      "phase": "question"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-question-viewport.png",
+      "sha256": "85e16f04755c1f05be7c28ea5bc2551a7b321dcccc0bf72bbd1e49972f8c3cbb",
+      "width": 1363,
+      "height": 936,
+      "case": "home-he-desktop",
+      "phase": "question"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-leaderboard.png",
+      "sha256": "4f2a2166ba6eeedb3e3a8258af5281722e2422c03ed09934813c0e2c2b753b4c",
+      "width": 752,
+      "height": 511,
+      "case": "home-he-desktop",
+      "phase": "leaderboard"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-desktop-winner.png",
+      "sha256": "18c302a9aa916af3d973a17fd1d2304dcdf0268ac13ac92c22d897ef44cbf394",
+      "width": 752,
+      "height": 511,
+      "case": "home-he-desktop",
+      "phase": "winner"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-question.png",
+      "sha256": "8bc25e4fee396a38e113aecc9eccdac1867b9310ab727bcbcf3b1305fb07d8d6",
+      "width": 356,
+      "height": 415,
+      "case": "home-he-phone",
+      "phase": "question"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-question-viewport.png",
+      "sha256": "9c2d69f6d9f6fdbbff15f62af64ffa5b3b54f76fd1723e7e92a64ed1295c3516",
+      "width": 390,
+      "height": 844,
+      "case": "home-he-phone",
+      "phase": "question"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-leaderboard.png",
+      "sha256": "28662c992023a0be533db68ce6d6a34dfa41c529c2a747211cdce0de01b007c3",
+      "width": 356,
+      "height": 415,
+      "case": "home-he-phone",
+      "phase": "leaderboard"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/tadazz-home-4d79cf42-capture01-a98c060f/home-he-phone-winner.png",
+      "sha256": "37a9421ec1253dd6191f42821484085f1dfd013684b16f0f71f283b18b9e71e0",
+      "width": 356,
+      "height": 415,
+      "case": "home-he-phone",
+      "phase": "winner"
+    }
+  ],
+  "observations": {
+    "heDesktop": "Question and all four answers, all three ranking rows with rank/name/score, winner name/points and marketing copy are centered and visibly complete. The previously seen rightward native-stage clipping is absent.",
+    "enDesktop": "The three native-stage component crops are complete and readable. In the full viewport d023e62c, most left marketing heading/body/CTA are visibly cut off by the left edge while nav and next section stay normally positioned. This is an actual whole-page hold.",
+    "hePhone": "All four answer cards/RTL numbers, three ranking rows and winner name/points are visible. Points unit text is separated/readable. The viewport capture follows ordinary vertical scrolling; no top-of-page completeness claim is made.",
+    "originalIdentity": "Original artwork, fonts and live content remain in the captured native product. No replacement HTML/image/DOM or screenshot crop edits were used."
+  },
+  "rawDriverStatus": "FAIL",
+  "unchangedRawCases": [
+    {
+      "id": "home-en-desktop",
+      "status": "FINDING",
+      "failures": [
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ],
+      "screenshots": 4
+    },
+    {
+      "id": "home-he-desktop",
+      "status": "FINDING",
+      "failures": [
+        "question: Fitted text is clipped",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ],
+      "screenshots": 4
+    },
+    {
+      "id": "home-he-phone",
+      "status": "FINDING",
+      "failures": [
+        "winner: Fitted text is clipped",
+        "winner: Fitted text is clipped"
+      ],
+      "screenshots": 4
+    }
+  ],
+  "rawFindingsPreserved": 11,
+  "rawErrors": [],
+  "geometryInterpretation": "Some native-stage geometry flags are not corroborated as missing raster glyphs by this image inspection. No raw flag is deleted, relabeled PASS or automatically waived; source/metric diagnosis remains separate.",
+  "sourceDiagnosisStatus": "Source agent opened exact e27/073 EN controls and reports they are complete. New4d79 EN stage x shift is327px with other dimensions unchanged; outer cinema-home hidden overflow/decorative extent is being investigated. Root has read that actual C8 CSS; causal scroll trigger remains an inference because ancestor scrollLeft was not collected.",
+  "overallVisualPass": false,
+  "externalQaAcceptance": false,
+  "productionAcceptance": false
+}

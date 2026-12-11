@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "repo": "/mnt/development/projects/tadazz-design-home-preview-overflow-recovery-20261211-a98c060f",
+  "commits": {
+    "e27": "e27e59922bc57a813bb13b615d417385d2345e8c",
+    "073": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+    "4d79": "4d79cf42d31ca98761aa9f3de29fb5503e487891"
+  },
+  "sourceRows": [
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "versions": [
+        {
+          "source": "e27",
+          "commit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "bytes": 24778,
+          "sha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+          "gitBlob": "dd22fcb0a4cbf5f03a2a882df9152403df1a16d7"
+        },
+        {
+          "source": "073",
+          "commit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+          "bytes": 24778,
+          "sha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+          "gitBlob": "dd22fcb0a4cbf5f03a2a882df9152403df1a16d7"
+        },
+        {
+          "source": "4d79",
+          "commit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+          "bytes": 24778,
+          "sha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c",
+          "gitBlob": "dd22fcb0a4cbf5f03a2a882df9152403df1a16d7"
+        }
+      ],
+      "identicalAcrossThree": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+      "versions": [
+        {
+          "source": "e27",
+          "commit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "bytes": 9273,
+          "sha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+          "gitBlob": "0ca11490b94c7446ed98d058beb6fa9907d85189"
+        },
+        {
+          "source": "073",
+          "commit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+          "bytes": 9273,
+          "sha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+          "gitBlob": "0ca11490b94c7446ed98d058beb6fa9907d85189"
+        },
+        {
+          "source": "4d79",
+          "commit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+          "bytes": 9273,
+          "sha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09",
+          "gitBlob": "0ca11490b94c7446ed98d058beb6fa9907d85189"
+        }
+      ],
+      "identicalAcrossThree": true
+    },
+    {
+      "path": "extensions/site-assets/marketing.css",
+      "versions": [
+        {
+          "source": "e27",
+          "commit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "bytes": 72036,
+          "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309",
+          "gitBlob": "93e18ac5637deda9e0a70aad629bb873f1c0dc7b"
+        },
+        {
+          "source": "073",
+          "commit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+          "bytes": 72036,
+          "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309",
+          "gitBlob": "93e18ac5637deda9e0a70aad629bb873f1c0dc7b"
+        },
+        {
+          "source": "4d79",
+          "commit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+          "bytes": 72036,
+          "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309",
+          "gitBlob": "93e18ac5637deda9e0a70aad629bb873f1c0dc7b"
+        }
+      ],
+      "identicalAcrossThree": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "versions": [
+        {
+          "source": "e27",
+          "commit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "bytes": 10039,
+          "sha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+          "gitBlob": "50f858aaf9f6d75c9207a2d393d46c456b6d215a"
+        },
+        {
+          "source": "073",
+          "commit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+          "bytes": 10039,
+          "sha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+          "gitBlob": "50f858aaf9f6d75c9207a2d393d46c456b6d215a"
+        },
+        {
+          "source": "4d79",
+          "commit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+          "bytes": 10039,
+          "sha256": "0f27b6b600febc7ff1839362601c027137865aaad46d907881821346b9c78f0a",
+          "gitBlob": "50f858aaf9f6d75c9207a2d393d46c456b6d215a"
+        }
+      ],
+      "identicalAcrossThree": true
+    },
+    {
+      "path": "extensions/src/site/web/marketing/homepage-show-preview.css",
+      "versions": [
+        {
+          "source": "e27",
+          "commit": "e27e59922bc57a813bb13b615d417385d2345e8c",
+          "bytes": 10123,
+          "sha256": "62593d54f849186b8928286029b0a77594aeaba4e727de884e5a33b7ffa3d2bb",
+          "gitBlob": "dd37af6d38f02981ea7e37c7e0b00521d92c8f0f"
+        },
+        {
+          "source": "073",
+          "commit": "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+          "bytes": 10202,
+          "sha256": "3b39405ac82365735325809e1696327d11d3c4731f2fd3154441f0ec6d6b4acd",
+          "gitBlob": "2235d1e119414823a401a098bd5fc173fe0839b0"
+        },
+        {
+          "source": "4d79",
+          "commit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+          "bytes": 10280,
+          "sha256": "e81f63984f4f76fcfb90a5791457d3455c730ab83bdbc800973c3cdddda14113",
+          "gitBlob": "b29b8252127b9e94a23bb2f51b6488885d8221f5"
+        }
+      ],
+      "identicalAcrossThree": false
+    }
+  ],
+  "only073To4dProductDelta": "diff --git a/extensions/src/site/web/marketing/homepage-show-preview.css b/extensions/src/site/web/marketing/homepage-show-preview.css\nindex 2235d1e1..b29b8252 100644\n--- a/extensions/src/site/web/marketing/homepage-show-preview.css\n+++ b/extensions/src/site/web/marketing/homepage-show-preview.css\n@@ -11,7 +11,8 @@\n   color: #fff;\n   font-family: inherit;\n   text-align: center;\n-  overflow: hidden;\n+  /* Clip the decorative beams without making this fixed preview scrollable. */\n+  overflow: clip;\n   background:\n     radial-gradient(ellipse at 50% 0%, #5523ae55, transparent 68%),\n     linear-gradient(165deg, #0c062c75, #120525cc 78%);\n",
+  "executedCapture": {
+    "path": "/dev/shm/tadazz-home-e27-a98c060f/native-capture-v2/capture.mjs",
+    "bytes": 27383,
+    "sha256": "5bffaf10858d99bdeaad67a1e829a7cdda27656514955847ae70da46f50254de"
+  },
+  "actualMarkupChain": [
+    ".cinema-home",
+    ".wide.cinema-hero",
+    ".cinema-copy and .cinema-stage",
+    ".homepage-show-preview inside .cinema-stage"
+  ],
+  "sourceRules": {
+    "cinemaHome": "padding:42px 0 0;overflow:hidden;isolation:isolate;position:relative",
+    "cinemaHomeAfter": "position:absolute;top:18%;right:-24%;width:65vw;height:70vw;z-index:-1;pointer-events:none",
+    "cinemaHero": "position:relative;display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(22px,3.2vw,55px);align-items:center;min-height:540px;padding-bottom:51px",
+    "cinemaStage": "position:relative;min-width:0;aspect-ratio:1.47;max-height:565px;border-radius:27px;overflow:hidden;isolation:isolate",
+    "newPreviewOverflow": "overflow:clip; absolute inset:0; remaining layout unchanged"
+  },
+  "captureActions": [
+    "Actual native Play/Pause clicks.",
+    "preview.scrollIntoViewIfNeeded before observations.",
+    "Locator hero screenshot, then full viewport screenshot."
+  ],
+  "noAncestorScrollPositionCaptured": true,
+  "nominalAfterRightExtentPxAt1363": 327.12
+}

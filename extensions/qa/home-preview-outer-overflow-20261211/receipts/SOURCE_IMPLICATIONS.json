@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_NO_NEW_RENDERING_CLAIM",
+  "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+  "candidateDraft": {
+    "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/src/site/web/marketing/marketing-layout.css",
+    "bytes": 10438,
+    "sha256": "cc25493d38fbecbd94b7cd22098786a09883238d0584dbf95d2ac069cd3274a8"
+  },
+  "productDiff": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-outer-clip-source-c8-v1/PRODUCT.diff",
+    "bytes": 724,
+    "sha256": "b81a17f8d49a524b2c4b00ffc063682431df924e12fc8a765bc209e8e58f8531"
+  },
+  "sourcePins": [
+    {
+      "path": "extensions/site-assets/marketing.css",
+      "gitBlob": "93e18ac5637deda9e0a70aad629bb873f1c0dc7b",
+      "bytes": 72036,
+      "sha256": "d0068b44e5e680a3e3a681783634e36ad30dd74d36233536b786ca9f3cd3d309"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/MarketingSite.tsx",
+      "gitBlob": "dd22fcb0a4cbf5f03a2a882df9152403df1a16d7",
+      "bytes": 24778,
+      "sha256": "e0093c2204059273b18bfdf35505d0ed03ac6ae6597566adf31d1c4598b63d8c"
+    },
+    {
+      "path": "extensions/src/site/web/shared/ReferenceCanvas.tsx",
+      "gitBlob": "57f75dfe6bc55d987302d2f7725429fab07d0647",
+      "bytes": 2244,
+      "sha256": "a99f4a7c3f46fe8b041549aeca7c4e115a25db136536809881e78a807ac5ad3c"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/HomepageShowPreview.tsx",
+      "gitBlob": "0ca11490b94c7446ed98d058beb6fa9907d85189",
+      "bytes": 9273,
+      "sha256": "4e1db1179154c7204c4b35f07027c64f32a4cd0444326ed75880251d6f620a09"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/homepage-show-preview.css",
+      "gitBlob": "b29b8252127b9e94a23bb2f51b6488885d8221f5",
+      "bytes": 10280,
+      "sha256": "e81f63984f4f76fcfb90a5791457d3455c730ab83bdbc800973c3cdddda14113"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/marketing-layout.css",
+      "gitBlob": "9360c8f8de7beb2318100e4c59890f1bc5c05c7b",
+      "bytes": 10242,
+      "sha256": "1b1dc55bfa83f2987fd7dd4b180716657454b904fc1a3480c10aecdb862e048d"
+    }
+  ],
+  "importOrder": [
+    "ReferenceCanvas: native style",
+    "ReferenceCanvas: original archived marketing.css",
+    "ReferenceCanvas: PlatformScope wraps MarketingSite children",
+    "MarketingSite: corrections",
+    "MarketingSite: sitePlatformStyle",
+    "MarketingSite: guessOffStyles",
+    "MarketingSite: catalogueStyles",
+    "MarketingSite: marketingLayoutStyles (candidate)",
+    "MarketingSite: homepageRecentGamesStyles",
+    "HomepageShowPreview: unchanged inner preview stylesheet"
+  ],
+  "selector": ".tds-scope[data-platform-scope=\"platform.marketing\"] .cinema-home",
+  "applicability": "The actual Home markup has one cinema-home wrapper inside the marketing PlatformScope. No other cinema-home producer or outer overflow override was found in the bounded exact C8 site source search.",
+  "formattingContextDecision": "The outer Home wrapper is a normal block with position:relative. Its existing overflow:hidden establishes an independent block formatting context. overflow:clip forbids scrolling but does not establish that context, so display:flow-root explicitly preserves the prior layout behavior. This is different from the already absolutely positioned inner preview.",
+  "dimensionsAndArt": "No sizing, padding, margin, grid, position, pseudo-element, font, color, text, animation, asset, or breakpoint is changed. The same outer padding-box clipping edge applies because no new border or clip margin is introduced.",
+  "preserved": [
+    "C8 pricing-page note body-token rule",
+    "C8 locale/account/route fixes",
+    "all original canonical marketing.css bytes",
+    "inner4d79 overflow:clip",
+    "073 phone points-unit12px/1.25",
+    "e27 language/RTL/winner glow fixes",
+    "original3-case/12-PNG driver and assertions"
+  ],
+  "primaryReferences": [
+    {
+      "url": "https://drafts.csswg.org/css-overflow-3/#valdef-overflow-clip",
+      "usedFor": "clip prohibits scrolling; unlike hidden it does not independently establish a formatting context; the specification describes pairing it with flow-root."
+    },
+    {
+      "url": "https://drafts.csswg.org/css-display-3/#valdef-display-flow-root",
+      "usedFor": "flow-root keeps block flow layout and establishes a block formatting context."
+    }
+  ],
+  "causeLimit": "The327px displacement and outer24% decorative overflow support an ancestor-scroll inference; no original ancestor scrollLeft/rect observation establishes the precise trigger.",
+  "acceptance": "Fresh exact candidate build plus unchanged original Home3/12 captures is still required. Explicit visual review must check complete EN marketing heading/body/actions in the full viewport along with HE stage and phone preservation.",
+  "runtime": "NOT_RUN"
+}

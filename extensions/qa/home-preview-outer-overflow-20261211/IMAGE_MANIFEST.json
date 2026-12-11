@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "capturedSource": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "currentCount": 12,
+  "beforeControlCount": 5,
+  "imageRows": [
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-en-desktop-question.png",
+      "name": "home-en-desktop-question.png",
+      "width": 752,
+      "height": 512,
+      "bytes": 351734,
+      "sha256": "fa037da7e800e1d18b789bd052757e81d765fb5a4dca38fee3864d066d3155ea",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-question.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498505,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498849,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-en-desktop-question-viewport.png",
+      "name": "home-en-desktop-question-viewport.png",
+      "width": 1363,
+      "height": 936,
+      "bytes": 524886,
+      "sha256": "d023e62c294fcc13bedc4f1df846846ffacb59609c13dff128bf69df4b0d8905",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-question-viewport.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498504,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498850,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-en-desktop-leaderboard.png",
+      "name": "home-en-desktop-leaderboard.png",
+      "width": 752,
+      "height": 512,
+      "bytes": 303308,
+      "sha256": "5b362bfdb31df8fb59423f233f76b620a1dd4aa0177c96375f0e51fd8ca2dbea",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-leaderboard.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498503,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498851,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-en-desktop-winner.png",
+      "name": "home-en-desktop-winner.png",
+      "width": 752,
+      "height": 512,
+      "bytes": 425183,
+      "sha256": "48bfe318bcead680a013f82d98de0ef05987213731a56a1bca5fb1cbe8a940d8",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-en-desktop-winner.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498506,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498852,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-desktop-question.png",
+      "name": "home-he-desktop-question.png",
+      "width": 752,
+      "height": 511,
+      "bytes": 333997,
+      "sha256": "273001f9bfa880802d5b47e6e2b90f369db8f766d55043f9e7b4861fd09a716b",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-question.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498510,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498853,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-desktop-question-viewport.png",
+      "name": "home-he-desktop-question-viewport.png",
+      "width": 1363,
+      "height": 936,
+      "bytes": 585615,
+      "sha256": "85e16f04755c1f05be7c28ea5bc2551a7b321dcccc0bf72bbd1e49972f8c3cbb",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-question-viewport.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498509,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498854,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-desktop-leaderboard.png",
+      "name": "home-he-desktop-leaderboard.png",
+      "width": 752,
+      "height": 511,
+      "bytes": 289382,
+      "sha256": "4f2a2166ba6eeedb3e3a8258af5281722e2422c03ed09934813c0e2c2b753b4c",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-leaderboard.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498508,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498855,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-desktop-winner.png",
+      "name": "home-he-desktop-winner.png",
+      "width": 752,
+      "height": 511,
+      "bytes": 414955,
+      "sha256": "18c302a9aa916af3d973a17fd1d2304dcdf0268ac13ac92c22d897ef44cbf394",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-desktop-winner.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498511,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498856,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-phone-question.png",
+      "name": "home-he-phone-question.png",
+      "width": 356,
+      "height": 415,
+      "bytes": 131732,
+      "sha256": "8bc25e4fee396a38e113aecc9eccdac1867b9310ab727bcbcf3b1305fb07d8d6",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-phone-question.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498515,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498857,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-phone-question-viewport.png",
+      "name": "home-he-phone-question-viewport.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 188547,
+      "sha256": "9c2d69f6d9f6fdbbff15f62af64ffa5b3b54f76fd1723e7e92a64ed1295c3516",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-phone-question-viewport.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498514,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498858,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-phone-leaderboard.png",
+      "name": "home-he-phone-leaderboard.png",
+      "width": 356,
+      "height": 415,
+      "bytes": 123533,
+      "sha256": "28662c992023a0be533db68ce6d6a34dfa41c529c2a747211cdce0de01b007c3",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-phone-leaderboard.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498513,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498859,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "4d79",
+      "galleryPath": "images/current-4d79/home-he-phone-winner.png",
+      "name": "home-he-phone-winner.png",
+      "width": 356,
+      "height": 415,
+      "bytes": 160626,
+      "sha256": "37a9421ec1253dd6191f42821484085f1dfd013684b16f0f71f283b18b9e71e0",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/home-he-phone-winner.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8498516,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498860,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "073",
+      "galleryPath": "images/control-073/home-en-desktop-question-viewport.png",
+      "name": "home-en-desktop-question-viewport.png",
+      "width": 1363,
+      "height": 936,
+      "bytes": 505480,
+      "sha256": "f9153d2a6ee119751dd52aae8bf5f21bde18dc147addf50d48e984712f5af3ed",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-en-desktop-question-viewport.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8495708,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498862,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "073",
+      "galleryPath": "images/control-073/home-he-desktop-question.png",
+      "name": "home-he-desktop-question.png",
+      "width": 752,
+      "height": 511,
+      "bytes": 367213,
+      "sha256": "6174742e364bf6061220a2441124aa64c28354def55868d483b8f8b4a666166a",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-question.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8495714,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498863,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "073",
+      "galleryPath": "images/control-073/home-he-desktop-leaderboard.png",
+      "name": "home-he-desktop-leaderboard.png",
+      "width": 752,
+      "height": 511,
+      "bytes": 320443,
+      "sha256": "ab3e749a60b8f5e4d452ea6e2a700216c5e9596ee60bcf34477c65bb3e0e54fb",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-leaderboard.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8495712,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498864,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "073",
+      "galleryPath": "images/control-073/home-he-desktop-winner.png",
+      "name": "home-he-desktop-winner.png",
+      "width": 752,
+      "height": 511,
+      "bytes": 407921,
+      "sha256": "fd028bfca92710006e11d9eb7de92a0d65b2cc7d0d7af539faa2d5cfb6abce5f",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/phone-points-07386c78-capture-attempt01/raw-output/home-he-desktop-winner.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8495715,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498865,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    },
+    {
+      "source": "e27",
+      "galleryPath": "images/control-e27/home-en-desktop-question-viewport.png",
+      "name": "home-en-desktop-question-viewport.png",
+      "width": 1363,
+      "height": 936,
+      "bytes": 505591,
+      "sha256": "4bd1b49b2e90f3569ca2a35d8bf38e71dc75015d9372130cb0efb1f54e5b80c3",
+      "sourcePath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/owned-receiver-capture-e27-attempt01/raw-output/home-en-desktop-question-viewport.png",
+      "sourceIdentity": {
+        "dev": 2049,
+        "ino": 8493098,
+        "nlink": 1
+      },
+      "copiedIdentity": {
+        "dev": 2049,
+        "ino": 8498867,
+        "nlink": 1
+      },
+      "ordinaryIndependentCopy": true
+    }
+  ]
+}

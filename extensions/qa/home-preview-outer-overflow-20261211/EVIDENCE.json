@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "status": "HOLD_EN_WHOLE_VIEWPORT_DEFECT_RAW_FAIL_PRESERVED",
+  "capturedSourceCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "qaParentCommit": "4d79cf42d31ca98761aa9f3de29fb5503e487891",
+  "observedProductHistory": [
+    "e27e59922bc57a813bb13b615d417385d2345e8c",
+    "07386c78a91f8e6ba8f515de7fe7dba276dd7219",
+    "4d79cf42d31ca98761aa9f3de29fb5503e487891"
+  ],
+  "candidateOuterFix": {
+    "baseCommit": "0c51f4d707ea5f49e6c7bb698ac4bcaffa94d311",
+    "productCommit": null,
+    "status": "SEPARATE_SOURCE_DRAFT_UNDER_REVIEW_NO_AFTER_CAPTURE",
+    "file": "extensions/src/site/web/marketing/marketing-layout.css",
+    "draftSha256": "cc25493d38fbecbd94b7cd22098786a09883238d0584dbf95d2ac069cd3274a8",
+    "noAcceptanceTransferFrom4d79": true
+  },
+  "actualCapture": {
+    "startedUtc": "2026-12-11T19:17:45.500Z",
+    "endedUtc": "2026-12-11T19:19:04.244Z",
+    "naturalExitCode": 1,
+    "rawStatus": "FAIL",
+    "elapsedSeconds": 80.863,
+    "peakOwnedRssBytes": 951246848,
+    "cases": 3,
+    "pngCount": 12,
+    "errors": [],
+    "failures": {
+      "home-en-desktop": [
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ],
+      "home-he-desktop": [
+        "question: Fitted text is clipped",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ],
+      "home-he-phone": [
+        "winner: Fitted text is clipped",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    "originalLimits": {
+      "wallSeconds": 150,
+      "activeSeconds": 140,
+      "perCaseSeconds": 40,
+      "rssBytes": 1073741824,
+      "outputBytes": 83886080,
+      "aggregateRetainedAndCurrentTemporaryBytes": 134217728,
+      "workers": 1,
+      "retries": 0
+    },
+    "sourceAndInputPostcheck": {
+      "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/qa/home-preview-outer-overflow-20261211/receipts/SOURCE_ASSET_POSTCHECK.json",
+      "bytes": 442,
+      "sha256": "ce60b9e992710022f04f852a9791d56c0ab58e30fe475e0da873a2d530e8db13"
+    },
+    "rawReport": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/home-preview-he/home-preview-overflow-4d79cf42-capture-attempt01/raw-output/NATIVE_REPORT.json",
+      "bytes": 2683181,
+      "sha256": "fae3f22f2838e4fb9a543ac6acb0e2faa10102781843bb1092a71da4cfe771c4"
+    },
+    "result": {
+      "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/qa/home-preview-outer-overflow-20261211/receipts/CAPTURE_RESULT.json",
+      "bytes": 9461,
+      "sha256": "3bba9e66fda0004e4eb9e0d8d44275b2a16ca93dfef27e8c64e409cc62d3e9ad"
+    },
+    "resource": {
+      "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/qa/home-preview-outer-overflow-20261211/receipts/RESOURCE_RECEIPT.json",
+      "bytes": 34496,
+      "sha256": "a25e733893b5e817888cb1a18d45f2b0e6fc921a783c3d78d9b0581e16500225"
+    },
+    "physicalClosure": {
+      "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/qa/home-preview-outer-overflow-20261211/receipts/EXTERNAL_PHYSICAL_CLOSURE.json",
+      "bytes": 6176,
+      "sha256": "9fba003587cf6a3041c9072a243cd0615da5fa63301247b5bb8291e32e26a91a"
+    }
+  },
+  "caseMatrix": [
+    {
+      "id": "home-en-desktop",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "locale": "en",
+      "direction": "ltr",
+      "phases": [
+        "question",
+        "leaderboard",
+        "winner"
+      ],
+      "screenshots": [
+        "home-en-desktop-question.png",
+        "home-en-desktop-question-viewport.png",
+        "home-en-desktop-leaderboard.png",
+        "home-en-desktop-winner.png"
+      ],
+      "findings": [
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    {
+      "id": "home-he-desktop",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "locale": "he",
+      "direction": "rtl",
+      "phases": [
+        "question",
+        "leaderboard",
+        "winner"
+      ],
+      "screenshots": [
+        "home-he-desktop-question.png",
+        "home-he-desktop-question-viewport.png",
+        "home-he-desktop-leaderboard.png",
+        "home-he-desktop-winner.png"
+      ],
+      "findings": [
+        "question: Fitted text is clipped",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "leaderboard: Ranking fields overlap",
+        "winner: Fitted text is clipped"
+      ]
+    },
+    {
+      "id": "home-he-phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "he",
+      "direction": "rtl",
+      "phases": [
+        "question",
+        "leaderboard",
+        "winner"
+      ],
+      "screenshots": [
+        "home-he-phone-question.png",
+        "home-he-phone-question-viewport.png",
+        "home-he-phone-leaderboard.png",
+        "home-he-phone-winner.png"
+      ],
+      "findings": [
+        "winner: Fitted text is clipped",
+        "winner: Fitted text is clipped"
+      ]
+    }
+  ],
+  "visualDisposition": {
+    "heDesktopTarget": "All four originals show complete centered question/answers, ranking fields and winner; prior073 rightward clipping absent.",
+    "hePhone": "All four originals remain readable;12px/15px points units preserved.",
+    "enNativeStage": "Three native hero phase crops remain readable.",
+    "enWholeViewport": "OPEN: most left marketing heading/body/CTA is clipped; nav and next section remain normal. Earlier e27/073 full viewport controls are complete.",
+    "wholeHome": "HOLD",
+    "rawGeometryFindings": "All11 original strings retained. No thresholds, assertions, raw result or screenshots changed.",
+    "sourceCause": "Ancestor-scroll inference supported by327px recorded translation and outer decorative right:-24%; no original ancestor scrollLeft observation."
+  },
+  "independentVisualReview": {
+    "root": "receipts/ROOT_VISUAL_REVIEW.json (12/12 current images)",
+    "visual": "receipts/DESKTOP8_INDEPENDENT_REVIEW.json (8/8 current desktop images)",
+    "goldy": "receipts/PHONE4_INDEPENDENT_REVIEW.json (4/4 current phone images)",
+    "source": "receipts/SOURCE_VISUAL_REVIEW.json (5 current +8 before/control individual opens)"
+  },
+  "imageManifest": {
+    "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/qa/home-preview-outer-overflow-20261211/IMAGE_MANIFEST.json",
+    "bytes": 12818,
+    "sha256": "0f0cf57241ef4dbc0ed802c651d02ed24b522e4d8c334526791d13b53f1edb0e"
+  },
+  "receiptManifest": {
+    "path": "/mnt/development/projects/tadazz-design-home-outer-clip-recovery-20261211-a98c060f/extensions/qa/home-preview-outer-overflow-20261211/RECEIPT_MANIFEST.json",
+    "bytes": 6567,
+    "sha256": "f759f31080d176dac08699dfb6085676434feb49f870c7582cc9c97a9433e8db"
+  },
+  "imageCopies": {
+    "currentOriginals": 12,
+    "beforeControls": 5,
+    "ordinaryIndependentNlink1": true,
+    "reencoded": false,
+    "originalsPreserved": true
+  },
+  "futureAcceptance": "Use the existing original3-case/12-PNG Home workflow on an explicitly bound candidate source. Preserve native Play/Pause20-second traversal and every original cap/assertion. The full EN viewport must show all marketing copy/actions, HE desktop stage must stay complete, and HE phone unit typography must remain readable. Runtime needs a separate serialized Engineering grant.",
+  "newRuntimeForGallery": false,
+  "productionDeployed": false
+}
