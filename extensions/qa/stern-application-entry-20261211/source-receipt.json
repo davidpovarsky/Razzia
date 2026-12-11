@@ -1,0 +1,186 @@
+{
+  "capturedSource": "19714c98b413c41858447f8d2077eec4293b6abd",
+  "frozenPR40Head": "19714c98b413c41858447f8d2077eec4293b6abd",
+  "productSource": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+  "sourceRoot": "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f",
+  "sourceCleanBeforeAndAfter": true,
+  "compiledInputRecords": 3284,
+  "verifiedProjectInputRecords": 619,
+  "mandatoryEntryInputs": [
+    {
+      "metadataKey": "extensions/src/presentation/tadazz-show/show-director.ts",
+      "path": "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f/extensions/src/presentation/tadazz-show/show-director.ts",
+      "bytes": 30695,
+      "sha256": "d65d740eaf5ea794861a5f3477164e192b51891728d817da2ff0e245aea22458",
+      "gitBlob": "2be540133ec624c49b3418fd3de78e81c5e68905"
+    },
+    {
+      "metadataKey": "extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+      "path": "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f/extensions/src/presentation/tadazz-show/native-scene-screens.tsx",
+      "bytes": 14792,
+      "sha256": "982adddf91843ed2e0ec334321aeb8e20372fa3b554c3090a5f35214ee0e920c",
+      "gitBlob": "8516c4caa8a94753dc7ed65a63db501e66e3f89c"
+    },
+    {
+      "metadataKey": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "path": "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f/extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "bytes": 37130,
+      "sha256": "8f7498f4b9e2342294133d88ab769b057d6f00e76bcf7c20e53ff6154f404fc0",
+      "gitBlob": "6ba571ea5bd77933e67922a67765b22d6560c477"
+    },
+    {
+      "metadataKey": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "path": "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f/extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "bytes": 36831,
+      "sha256": "19c2378233b8df623097ac453e400561daf666b5ea5c8f77c25439fc045670d6",
+      "gitBlob": "3c9f0cda2619b26bcab9fe29e41decf89b4b5319"
+    },
+    {
+      "metadataKey": "packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "path": "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f/packages/web/src/features/game/components/tadazz-show/TadazzShowView.tsx",
+      "bytes": 70828,
+      "sha256": "6b4b73d0d45ab82b26e8bfb86452ad5cf2b95e76de8146662f659617abee5a3a",
+      "gitBlob": "af804bd8b5605311cd333e72af4b0e055dfa1991"
+    }
+  ],
+  "sourceTreeEqualityToFrozen19714": {
+    "extensions/src": {
+      "capturedTree": "ab650997a258ad8971f04e0031ba84f78ca35480",
+      "followupBaseTree": "ab650997a258ad8971f04e0031ba84f78ca35480",
+      "equal": true
+    },
+    "packages/web/src": {
+      "capturedTree": "324ea5ea5c29e448365e79dcc00331657309b35e",
+      "followupBaseTree": "324ea5ea5c29e448365e79dcc00331657309b35e",
+      "equal": true
+    },
+    "packages/common/src": {
+      "capturedTree": "36c801ea44bd306f00480f63c47296c93d9f66b0",
+      "followupBaseTree": "36c801ea44bd306f00480f63c47296c93d9f66b0",
+      "equal": true
+    },
+    "packages/web/public/tadazz-show/stern-interims": {
+      "capturedTree": "8c57cf6c446928cb73a15337117262397cee8203",
+      "followupBaseTree": "8c57cf6c446928cb73a15337117262397cee8203",
+      "equal": true
+    },
+    "scripts": {
+      "capturedTree": "50342c8b911e327aabbccf25294bc390227ba02e",
+      "followupBaseTree": "50342c8b911e327aabbccf25294bc390227ba02e",
+      "equal": true
+    },
+    "docker": {
+      "capturedTree": "77a3d55045449621d35ae3bccb760fc775062776",
+      "followupBaseTree": "77a3d55045449621d35ae3bccb760fc775062776",
+      "equal": true
+    }
+  },
+  "builds": [
+    {
+      "mode": "after",
+      "source": "19714c98b413c41858447f8d2077eec4293b6abd",
+      "inputs": 3284,
+      "scriptBytes": 9547021,
+      "scriptSha256": "5686159ab6e175c3a56f1a6a53317a66a78b4d5465cbfaa70515d13d23cd7a5c",
+      "cssBytes": 626634,
+      "cssSha256": "4fc988f2a252b4c936b6235f1420bcd6bbcfb11e4b375849964e8fb68b24d461",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45
+    }
+  ],
+  "art": [
+    {
+      "url": "/tadazz-show/stern-interims/round-01-backplate.png",
+      "sha256": "a8f49b9cb9d8d3365403d5d70b34a7f95ded394bbda886a1f4d0b2121ad03ee4"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-01-foreground.png",
+      "sha256": "3fc4fad2218d542779199c6af8df95df5109287163a6058f1d9a8e2252a28070"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-02-backplate.png",
+      "sha256": "d0aaf4d0a1cfa1854edcde057ca05a63f1b2a7c4be5b0b7371b6fddb4c8abe5e"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-02-foreground.png",
+      "sha256": "6eb5a09d209e7ff69dd263ec80faa5d32de36eeadcfc3823484e78245dead267"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-03-backplate.png",
+      "sha256": "be7e89f4b903f9d6700a10653fbd288940ebc6a73f56aa549e554699c7315820"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-03-foreground.png",
+      "sha256": "38180d201c53964f42178f55f5f09a018c6f0efb98c3e2fb080a9fe23845e25f"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-04-backplate.png",
+      "sha256": "325f5f904cde2cfb9272f8d592890f404712e8ea3d43b8df7c4b00f5e33416c4"
+    },
+    {
+      "url": "/tadazz-show/stern-interims/round-04-foreground.png",
+      "sha256": "a2ba76774f96eb9dc10c6a0b11a2a96e10c932add213cdd5580244c1c45b4602"
+    }
+  ],
+  "originalReferences": [
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-art-layers-v1/originals/round-01-family-stars.png",
+      "sha256": "d2cb610670d64b70092f8190897a12dd7085d3056c12502ac75f03037afb5cc8",
+      "bytes": 479803,
+      "unchanged": true
+    },
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-art-layers-v1/originals/round-02-family-roots.png",
+      "sha256": "802804a9ddacd1e803dbefc5c47a79064c9154b2903d8bdbb29cfefa51b94b8c",
+      "bytes": 528221,
+      "unchanged": true
+    },
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-art-layers-v1/originals/round-03-memories.png",
+      "sha256": "fe25a47b2efaa47b027eb7782b0805557538a4460e8c42bf5ca721efd58fca0d",
+      "bytes": 525840,
+      "unchanged": true
+    },
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-art-layers-v1/originals/round-04-brain-challenge.png",
+      "sha256": "ff7087959d0be12001da001fb2c03bf669268793a1c50aae0bce0868464c6bd0",
+      "bytes": 490603,
+      "unchanged": true
+    }
+  ],
+  "archives": [
+    {
+      "file": "build-inputs.json.gz",
+      "rawBytes": 1617864,
+      "rawSha256": "18774e66205f3bdd5099299dc7e2780e303bc0213da82b1a2a7277df81da843c",
+      "compressedBytes": 206902,
+      "compressedSha256": "7338ae9947473dce19203f4055e496496549d954e7873ea108754d306ba03fee",
+      "lossless": true
+    },
+    {
+      "file": "build-metafile.json.gz",
+      "rawBytes": 4013273,
+      "rawSha256": "1d097a6d4cafdf927d6f9b02162050c53ca858ac528aadd350c2875efd607e04",
+      "compressedBytes": 256939,
+      "compressedSha256": "bc3f8979b658abd68ac52eb12c82b8840553dccf84e64900812c4347449a881a",
+      "lossless": true
+    }
+  ],
+  "metadataPolicy": {
+    "rawSavedBeforeNormalization": true,
+    "inlineCss": "retained executed native bridge",
+    "jsonImportAttribute": "new exact terminal JSON-type decoration only; raw key retained",
+    "unknownVirtualKeys": "rejected"
+  },
+  "noProductEdits": true,
+  "noArtEdits": true,
+  "scopeExclusions": [
+    "authenticated room transport",
+    "public digest loader",
+    "Show Preparation",
+    "editor persistence",
+    "physical devices",
+    "Safari/WebKit",
+    "deployment"
+  ]
+}
