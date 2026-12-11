@@ -1,0 +1,383 @@
+{
+  "sourceRoot": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f",
+  "sourceSha": "021a81619b2b1d5f03ffae480e05dd60d1691a77",
+  "fixtureSha256": "fe56e78ecddf84eef068cb071222c2149277a251a94bd9d229c1cf77fddf68b4",
+  "scope": "Actual public MarketingSite and digest-verified native runtime; real isolated source API; no consent injection",
+  "builds": [
+    {
+      "mode": "after",
+      "source": "021a81619b2b1d5f03ffae480e05dd60d1691a77",
+      "inputs": 3054,
+      "scriptBytes": 7499805,
+      "scriptSha256": "f25992820720fa926598f4adaea21851ef8c30864e80585d0dbc7dd568df31c0",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45
+    }
+  ],
+  "cases": [
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "before-crown-public-en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual click",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-close",
+        "label": "Close",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "binding": {
+        "publicStops": 62,
+        "publicFinal": 62,
+        "nativeChapters": 98,
+        "nativeFinalIndex": 97,
+        "cardKey": "thank-you",
+        "authoredTitle": "Thanks for playing together!",
+        "immutableRevision": "5204cd4a1749d017e282672db65430cdaa46f6f7a02eed1d88e887e030345d51",
+        "theme": {
+          "id": "royal-quiz",
+          "version": "1.1.0",
+          "overrides": {}
+        }
+      },
+      "images": [
+        "before-crown-public-en-phone.png",
+        "before-crown-public-en-phone-expanded.png",
+        "before-crown-public-en-landscape.png",
+        "before-crown-public-en-projector.png"
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "name": "before-crown-public-he",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual click",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-close",
+        "label": "סגירה",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "binding": {
+        "publicStops": 62,
+        "publicFinal": 62,
+        "nativeChapters": 98,
+        "nativeFinalIndex": 97,
+        "cardKey": "thank-you",
+        "authoredTitle": "Thanks for playing together!",
+        "immutableRevision": "5204cd4a1749d017e282672db65430cdaa46f6f7a02eed1d88e887e030345d51",
+        "theme": {
+          "id": "royal-quiz",
+          "version": "1.1.0",
+          "overrides": {}
+        }
+      },
+      "images": [
+        "before-crown-public-he-phone.png",
+        "before-crown-public-he-phone-expanded.png",
+        "before-crown-public-he-landscape.png"
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3647168,
+      "sha256": "86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f/renderer.mjs",
+      "status": 200,
+      "bytes": 3647168,
+      "sha256": "86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f",
+      "valid": true
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3647168,
+      "sha256": "86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f/renderer.mjs",
+      "status": 200,
+      "bytes": 3647168,
+      "sha256": "86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    }
+  ],
+  "blocked": [],
+  "screenshots": [
+    {
+      "label": "before-crown-public-en-phone",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-en-phone.png",
+      "bytes": 169234,
+      "sha256": "6e074b93770ffcf2b491d9f60321f6ee161554e91aa33c2a1f59415a7e4391a5"
+    },
+    {
+      "label": "before-crown-public-en-phone-expanded",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-en-phone-expanded.png",
+      "bytes": 160899,
+      "sha256": "ed8dd294f016772836abc07b5af760aa3d87c5c49f1097a03a53a4f83cf89f04"
+    },
+    {
+      "label": "before-crown-public-en-landscape",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-en-landscape.png",
+      "bytes": 204606,
+      "sha256": "d07ad44bdb71c4731ff20d9205ab96ff26a0b7897161e444a41d1ade0710c2bc"
+    },
+    {
+      "label": "before-crown-public-en-projector",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-en-projector.png",
+      "bytes": 1744186,
+      "sha256": "3beb36a0cd574ec7bfeb31eda8b15921f2ce2b3264487c128da3ff26080d71d9"
+    },
+    {
+      "label": "before-crown-public-he-phone",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-he-phone.png",
+      "bytes": 165920,
+      "sha256": "23ea2a7709ebce9c65168eba66b2399e56e1128b0877a543422540a48733b680"
+    },
+    {
+      "label": "before-crown-public-he-phone-expanded",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-he-phone-expanded.png",
+      "bytes": 157834,
+      "sha256": "73725a287dcf4e8f5cdab44347e91cd54334ceb147be2a20a18ccccd9dc8e219"
+    },
+    {
+      "label": "before-crown-public-he-landscape",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-he-landscape.png",
+      "bytes": 202292,
+      "sha256": "03c145e9022beafbe3cd5b0cd45f64c11f2a9ada02090923db267482d8a92b97"
+    }
+  ],
+  "assetRequests": [
+    {
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+      "bytes": 211350,
+      "sha256": "eec406248c253adbbaf5cd44b91abf4883daa7417cf7bd90835bb3b9712016cd"
+    },
+    {
+      "url": "/tadazz-show/v4/tadazz-brand-logo.png",
+      "sourcePath": "packages/web/public/tadazz-show/v4/tadazz-brand-logo.png",
+      "bytes": 1976726,
+      "sha256": "e50aaf5f62f60a83b5a84ea1d55a8068c2e754df5c917681da553771756ebabd"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/reveal.wav",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/reveal.wav",
+      "bytes": 291104,
+      "sha256": "00d81a0031aace27927bb6ce166a494def7961a38aa0dfc5a496366165d3d17f"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/timer-end.wav",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/timer-end.wav",
+      "bytes": 149984,
+      "sha256": "1bd840e813495ae4b0117e409b42c4483903ec30e9bc878a458a82537b209131"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "bytes": 2116310,
+      "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "bytes": 2156220,
+      "sha256": "b0ae9562d2c9c8e3a5d445789ed9e1f6f0b201bdc2b57f07897eac9a03a66c36"
+    }
+  ],
+  "nativeManifestSha256": "2e838db82ec576f24dc63a992355aa7172c282ba76b20ab348f7165dd0c6c6f7",
+  "nativeFiles": {
+    "renderer.mjs": {
+      "name": "renderer.mjs",
+      "bytes": 3647168,
+      "sha256": "86f15196607e3b5ddee446444d548dbd2f6c07fc2fe62b44503c81d94e39c95f"
+    },
+    "renderer.css": {
+      "name": "renderer.css",
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938"
+    }
+  },
+  "nativeArtifactSha256": "88ed5a7498f3fb5f6a2683e5954b22717d0db76ca08faedc43a9d931345707cf",
+  "nativeSourceInputsVerified": 4210,
+  "frontendProductInputsVerified": true,
+  "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+}

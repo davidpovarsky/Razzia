@@ -1,0 +1,77 @@
+{
+  "productSource": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+  "images": [
+    {
+      "file": "evidence/before-crown-public-en-phone.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-en-phone.png",
+      "sourceCommit": "021a81619b2b1d5f03ffae480e05dd60d1691a77",
+      "sha256": "6e074b93770ffcf2b491d9f60321f6ee161554e91aa33c2a1f59415a7e4391a5",
+      "bytes": 169234,
+      "scope": "actual public EN phone, before",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/before-crown-public-he-landscape.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-before/capture/before-crown-public-he-landscape.png",
+      "sourceCommit": "021a81619b2b1d5f03ffae480e05dd60d1691a77",
+      "sha256": "03c145e9022beafbe3cd5b0cd45f64c11f2a9ada02090923db267482d8a92b97",
+      "bytes": 202292,
+      "scope": "actual public HE landscape, before",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-crown-public-en-phone.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-en-phone.png",
+      "sourceCommit": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "sha256": "0f84271bb700fdeefb07bd632dd2d6dec9b490f032ad41327e8cc5cdd4ec73f7",
+      "bytes": 286258,
+      "scope": "actual public EN phone",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-crown-public-he-phone-expanded.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-he-phone-expanded.png",
+      "sourceCommit": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "sha256": "4335e01c81c1bdea378091a2c70bac21c10b078423375961f37e8a3b2f84294e",
+      "bytes": 276704,
+      "scope": "actual public HE phone after ordinary Expand",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-crown-public-he-landscape.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-he-landscape.png",
+      "sourceCommit": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "sha256": "c91ffd8f1c757174a7f5e80a62c54a0d2fdb2ddcae9931e61742d826bee2d777",
+      "bytes": 203693,
+      "scope": "actual public HE after rotation",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-crown-public-en-projector.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-en-projector.png",
+      "sourceCommit": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "sha256": "3beb36a0cd574ec7bfeb31eda8b15921f2ce2b3264487c128da3ff26080d71d9",
+      "bytes": 1744186,
+      "scope": "actual public EN 1920 x 1080",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-crown-native-phone-long-en.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-phone-long-en.png",
+      "sourceCommit": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "sha256": "8268e557fe7fc7a5f9b39c8de7670a766fd2821df449bba0d85cdcb9e877037f",
+      "bytes": 259845,
+      "scope": "actual ApplicationPreviewStage, synthetic long English winner",
+      "personallyOpened": true
+    },
+    {
+      "file": "evidence/after-crown-native-phone-long-he.png",
+      "source": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-phone-long-he.png",
+      "sourceCommit": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "sha256": "cc89b706ad02b1fd692531cf9a9790870c427756dfd497bce764dd5675aaaf6a",
+      "bytes": 256944,
+      "scope": "actual ApplicationPreviewStage, synthetic long Hebrew winner",
+      "personallyOpened": true
+    }
+  ]
+}
