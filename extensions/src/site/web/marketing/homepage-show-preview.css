@@ -11,7 +11,8 @@
   color: #fff;
   font-family: inherit;
   text-align: center;
-  overflow: hidden;
+  /* Clip the decorative beams without making this fixed preview scrollable. */
+  overflow: clip;
   background:
     radial-gradient(ellipse at 50% 0%, #5523ae55, transparent 68%),
     linear-gradient(165deg, #0c062c75, #120525cc 78%);
@@ -454,6 +455,10 @@ canvas.homepage-show-trophy {
   .homepage-show-number {
     width: clamp(23px, 6.6cqw, 35px);
     font-size: clamp(13px, 3.3cqw, 18px);
+  }
+  .homepage-show-score small {
+    font-size: 12px;
+    line-height: 1.25;
   }
   canvas.homepage-show-trophy {
     width: 68%;
