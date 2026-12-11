@@ -1,0 +1,56 @@
+{
+  "base": "021a81619b2b1d5f03ffae480e05dd60d1691a77",
+  "applied": true,
+  "files": [
+    {
+      "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx",
+      "beforeSha256": "f2e16571e3eacb4a88c8322f69a37dc4bda26ca474849c235ddd7d5a63ac7819",
+      "candidateSha256": "a5123fdf4248489143778afaa89f08e13b4374ab5f72e4585874b5eb5ada9ef1",
+      "formattedSha256": "528d9e78f8a63d567dba02f23f71f1605fab0e37ea4663a75d825e0989db18e8",
+      "committedSha256": "528d9e78f8a63d567dba02f23f71f1605fab0e37ea4663a75d825e0989db18e8"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+      "beforeSha256": "22a8191d28a69fe8b5555bc057270325c394c954aace5fee7b87c89afbf8dd42",
+      "candidateSha256": "1af0f2bb08ea501246bae1d9156a37c002792b2393664796c5a91995482c48c5",
+      "formattedSha256": "775e72c5fdd11117f937e59cbaa6dd73bba25ec9fba05cc1cbe6a946cac4e5d1",
+      "committedSha256": "1af0f2bb08ea501246bae1d9156a37c002792b2393664796c5a91995482c48c5"
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/RoyalWinnerName.tsx",
+      "beforeSha256": null,
+      "candidateSha256": "9812bc086ce2b96d8afec3958a142681a9394cd3d029372a1a541d3308999547",
+      "formattedSha256": "9812bc086ce2b96d8afec3958a142681a9394cd3d029372a1a541d3308999547",
+      "committedSha256": "9812bc086ce2b96d8afec3958a142681a9394cd3d029372a1a541d3308999547"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+      "beforeSha256": "8b6bd8aa3f9c9b89323c3d17530b1df274e1137087ff756725dc5806c33bfdf5",
+      "candidateSha256": "65f6921f6afd0c8794d64ea9eaa407f7e98aaaac3a69812e3c1c330df9d5cec2",
+      "formattedSha256": "65f6921f6afd0c8794d64ea9eaa407f7e98aaaac3a69812e3c1c330df9d5cec2",
+      "committedSha256": "65f6921f6afd0c8794d64ea9eaa407f7e98aaaac3a69812e3c1c330df9d5cec2"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/stage-scene-caption.tsx",
+      "beforeSha256": "0db013fcb944aabcf906b106f9809f14190a197af47075970f1bc4f79c0254d4",
+      "candidateSha256": "86f94429956d3c26bd9bdd10f92f2b6f418d2c438c0bbd75a85efaa1cab42cda",
+      "formattedSha256": "86f94429956d3c26bd9bdd10f92f2b6f418d2c438c0bbd75a85efaa1cab42cda",
+      "committedSha256": "86f94429956d3c26bd9bdd10f92f2b6f418d2c438c0bbd75a85efaa1cab42cda"
+    },
+    {
+      "path": "extensions/src/presentation/original-themes/approved-theme.css",
+      "beforeSha256": "35ecaea0e4f2df6ebc2a0e03ff8c218c690df54d8c1ef77b8989ea87c3effdf5",
+      "candidateSha256": "a228def16a7daba758f60de2f0a13ffb58c0e0676d5f0884d4fae3ca9210efb5",
+      "formattedSha256": "c3708cda3b603fceb2cccfc1815bdcc5a9d1a932a50771e72b6d822da0af1808",
+      "committedSha256": "c3708cda3b603fceb2cccfc1815bdcc5a9d1a932a50771e72b6d822da0af1808"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts",
+      "beforeSha256": "c31b8df155951e652b4f773aa9f5a97dc86a8f918587a654c6ac5d85b65badec",
+      "candidateSha256": "917f62b9224745554b2fa1f40ac5dfc87f784e91d071b797a70238a0962eb688",
+      "formattedSha256": "9987625f4f422d5db9f1fdb8c09e2b49e47e6524f37c6c24822ccb3bbd854a77",
+      "committedSha256": "9987625f4f422d5db9f1fdb8c09e2b49e47e6524f37c6c24822ccb3bbd854a77"
+    }
+  ],
+  "sourceSha": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3"
+}

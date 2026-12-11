@@ -1,0 +1,70 @@
+{
+  "productSource": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+  "baselineSource": "021a81619b2b1d5f03ffae480e05dd60d1691a77",
+  "scope": "Crown 1.1 default final winner only; Chromium source qualification, not deployment acceptance",
+  "publicBinding": {
+    "showDigest": "5204cd4a1749d017e282672db65430cdaa46f6f7a02eed1d88e887e030345d51",
+    "publicNavigationStops": 62,
+    "publicFinalOneBased": 62,
+    "nativeTimelineChapters": 98,
+    "nativeFinalZeroBased": 97,
+    "cardKey": "thank-you",
+    "cardKind": "closing",
+    "authoredTitle": "Thanks for playing together!",
+    "filteredPhases": [
+      "question",
+      "answerCards"
+    ],
+    "quizAndSurveyCards": 18,
+    "removedNavigationStops": 36
+  },
+  "acceptedCases": [
+    "after-crown-public-en",
+    "after-crown-public-he",
+    "after-crown-native-phone-long-en",
+    "after-crown-native-phone-long-he",
+    "after-crown-native-projector-long-en",
+    "after-crown-native-fixed-embedded-en",
+    "after-crown-native-authored-geometry-en"
+  ],
+  "reviewedImages": [
+    "evidence/before-crown-public-en-phone.png",
+    "evidence/before-crown-public-he-landscape.png",
+    "evidence/after-crown-public-en-phone.png",
+    "evidence/after-crown-public-he-phone-expanded.png",
+    "evidence/after-crown-public-he-landscape.png",
+    "evidence/after-crown-public-en-projector.png",
+    "evidence/after-crown-native-phone-long-en.png",
+    "evidence/after-crown-native-phone-long-he.png"
+  ],
+  "additionalOpenedControls": [
+    "after-crown-native-projector-long-en.png",
+    "after-crown-native-fixed-embedded-en.png",
+    "after-crown-native-authored-geometry-en.png"
+  ],
+  "originalRunStatus": "FAILED_OR_BLOCKED",
+  "failureDisposition": {
+    "case": "after-crown-native-empty-winner-en",
+    "kind": "invalid fixture expectation; preserved unchanged report",
+    "observedWinner": "Sample player 1",
+    "observedPoints": 1480,
+    "reason": "Existing readonly previewSampleSceneData fills an empty closing leaderboard with sample entries. The fixture did not reach a true no-winner live stage. Product unchanged.",
+    "sourceFile": "extensions/src/presentation/show-library-preview/preview-sample-scene-data.ts",
+    "sourceSha256": "b73ce86ff0ba04c121753e34e13a1ff74410fca21ea256da6f0382c428254274",
+    "sourceUnitContract": "preview-sample-scene-data.test.ts, empty leaderboard/final-winner sample contract",
+    "trueNoWinnerRuntimeAccepted": false
+  },
+  "limits": [
+    "No whole-game or all-family visual acceptance",
+    "No WebKit or physical-device Crown capture in this wave",
+    "Reduced-motion static captures; no new animation claim",
+    "Custom geometry/fixed embedded controls retain their original landscape canvas; not a new readability claim for authored custom geometry",
+    "No production requests, merge or deployment",
+    "Canonical generate-manifest build is not production manifest verification"
+  ],
+  "tests": {
+    "file": "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts",
+    "passed": 35,
+    "seconds": 3.14
+  }
+}
