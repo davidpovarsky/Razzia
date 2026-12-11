@@ -678,6 +678,32 @@ button.nq-answer:disabled {
   font-size: clamp(44px, 6vw, 84px);
   color: var(--nq-accent);
 }
+/* Let standings use the space left by their live heading, with scroll for longer lists. */
+.nq-scene[data-number-quest-scene="leaderboard"] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  padding-bottom: clamp(16px, 2.5vh, 28px);
+}
+.nq-scene[data-number-quest-scene="leaderboard"] .nq-leader-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: clamp(16px, 2.4vh, 24px);
+}
+.nq-leader-wrap > :not(.nq-leaderboard) {
+  flex-shrink: 0;
+}
+.nq-leader-wrap > .nq-section-title {
+  margin: 0.15em 0 0.3em;
+}
+.nq-scene[data-number-quest-scene="leaderboard"] .nq-leaderboard {
+  flex: 1 1 auto;
+  min-height: min(160px, 40dvh);
+  max-height: none;
+  align-content: start;
+}
 .nq-leader-wrap {
   width: min(76%, 1040px);
   margin: clamp(24px, 4.4vh, 40px) auto 0;
