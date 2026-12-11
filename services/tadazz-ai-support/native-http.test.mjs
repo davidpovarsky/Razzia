@@ -20,7 +20,12 @@ test("signed native local HTTP streams real milestones and a grounded answer, re
     clock,
     flags: { native: true, web: false },
     authority: async (p) => ({
-      entitlement: { ...p, active: true, expiresAt: now + 3600000 },
+      entitlement: {
+        ...p,
+        active: true,
+        checkedAt: now,
+        expiresAt: now + 3600000,
+      },
       diagnostic: { available: true, liveRooms: 0, failures: {} },
     }),
     respond: async (text, context) => {
