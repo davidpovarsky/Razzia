@@ -81,6 +81,7 @@
   display: grid;
   flex: 1 1 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: none;
   grid-auto-rows: max-content;
   align-content: start;
   align-items: start;
@@ -192,7 +193,7 @@
   max-height: none;
   padding: 16px 6px 8px;
   overflow: visible;
-  color: var(--answer-caption-ink, var(--ink));
+  color: var(--answer-caption-ink, var(--cream));
   font-size: var(--native-body-size);
   line-height: 1.25;
   text-shadow: none;
