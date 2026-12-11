@@ -1,0 +1,68 @@
+name: Operator fanout capacity diagnostic
+
+on:
+  push:
+    branches: [recovery/tadazz-operator-fanout-diagnostic-20261211-45bfb9f5]
+    paths:
+      - scripts/qa/operator_fanout_diagnostic.py
+      - .github/workflows/operator-fanout-diagnostic.yml
+  pull_request:
+    paths:
+      - scripts/qa/operator_fanout_diagnostic.py
+      - .github/workflows/operator-fanout-diagnostic.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: operator-fanout-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fanout:
+    name: Diagnostic only / original fanout / 768 PIDs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      TQL_PACKAGE_CI_ISOLATED: "1"
+      TQL_OPERATOR_FANOUT_DIAGNOSTIC: "1"
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify canonical native asset
+        run: python3 scripts/qa/quality_original_assets.py --output work/quality-lab/fanout-source-assets.json
+
+      - name: Build the existing isolated candidate toolchain
+        shell: bash
+        run: |
+          mkdir -p work/quality-lab
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          docker pull node:26-bookworm
+          tql_fanout_base="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
+          printf '%s\n' "$tql_fanout_base" > work/quality-lab/fanout-base.txt
+          docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_fanout_base" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/fanout-image.id .
+
+      - name: Retain actual generated preview provenance
+        run: python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/fanout-image.id)" --output work/quality-lab/fanout-preview-provenance
+
+      - name: Diagnose only the two original fanout executions
+        run: timeout --signal=TERM --kill-after=20s 1800s python3 -B scripts/qa/operator_fanout_diagnostic.py --image "$(cat work/quality-lab/fanout-image.id)"
+
+      - name: Retain sealed diagnostic originals
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: operator-fanout-diagnostic-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            work/quality-lab/fanout-source-assets.json
+            work/quality-lab/fanout-base.txt
+            work/quality-lab/fanout-image.id
+            work/quality-lab/fanout-preview-provenance
+            work/quality-lab/operator-fanout-diagnostic
+          if-no-files-found: error
+          retention-days: 14
