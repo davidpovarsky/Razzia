@@ -71,9 +71,24 @@ function fixture(catalogueId: PublicPackageCatalogueId = "number-quest") {
       : file),
   })
   const source = packPackage(manifest, fixture.files)
-  const build = Buffer.from(JSON.stringify({
-    [target.themeId]: { js: "void 0;", css: ":root { color: red }" },
-  }))
+  // Match the real worker's complete entry, including embedded source media.
+  const assets: Record<string, string> = {}
+  const mime: Record<string, string> = { png: "image/png", json: "application/json" }
+
+  for (const file of manifest.files.filter((entry) =>
+    ["image", "font", "lottie"].includes(entry.kind))) {
+    const bytes = fixture.files.get(file.path)
+    const type = mime[file.path.split(".").at(-1) ?? ""]
+
+    if (!bytes || !type) {
+      throw new Error("Missing synthetic embedded media")
+    }
+
+    assets[file.path] = "data:" + type + ";base64," + bytes.toString("base64")
+  }
+
+  const compiledEntry = { js: "void 0;", css: ":root { color: red }", assets }
+  const build = Buffer.from(JSON.stringify({ [target.themeId]: compiledEntry }))
   const input = {
     catalogueId,
     runtimeOrigin,
@@ -100,7 +115,7 @@ function fixture(catalogueId: PublicPackageCatalogueId = "number-quest") {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "public-sdk-"))
   roots.push(root)
 
-  return { ...input, review, record, root: path.join(root, "published"), parent: root }
+  return { ...input, compiledEntry, review, record, root: path.join(root, "published"), parent: root }
 }
 
 function published(catalogueId: PublicPackageCatalogueId = "number-quest") {
@@ -191,6 +206,10 @@ describe("explicit reviewed public SDK publication", () => {
       expect(readPublicPackageRuntime(value, pin.themeId)).toEqual(
         JSON.parse(input.build.toString())[pin.themeId],
       )
+      expect(Object.keys(readPublicPackageRuntime(value, pin.themeId).assets).sort()).toEqual([
+        "shared/backdrop.png",
+        "shared/intro.json",
+      ])
       const asset = value.context.assets[0]
       const media = readPublicPackageMedia(value, asset.url)
       expect(media).not.toBeNull()
@@ -215,6 +234,17 @@ describe("explicit reviewed public SDK publication", () => {
       ...input,
       build: Buffer.from("{}"),
     })).toThrow()
+    const mismatched = Buffer.from(JSON.stringify({
+      [input.record.publication.themeId]: {
+        ...input.compiledEntry,
+        assets: { ...input.compiledEntry.assets, "shared/backdrop.png": "data:image/png;base64,AAAA" },
+      },
+    }))
+    expect(() => preparePublicPackagePublication({
+      ...input,
+      build: mismatched,
+      buildReceipt: { ...input.buildReceipt, outputDigest: packageSha(mismatched) },
+    })).toThrow("PUBLIC_PACKAGE_EMBEDDED_ASSET_PIN")
     expect(fs.existsSync(input.root)).toBe(false)
   })
 
@@ -248,7 +278,7 @@ describe("explicit reviewed public SDK publication", () => {
       review: { ...other.review, publication: changedRecord.publication },
     })).toThrow("PUBLIC_PACKAGE_VERSION_COLLISION")
     const otherBuild = Buffer.from(JSON.stringify({
-      [other.record.publication.themeId]: { js: "void 1;", css: "" },
+      [other.record.publication.themeId]: { ...other.compiledEntry, js: "void 1;", css: "" },
     }))
     const changed = {
       ...other,
@@ -348,7 +378,7 @@ describe("explicit reviewed public SDK publication", () => {
     store.requestBuild(owner.principal, first.uploadId)
     const job = path.join(store.tenantRoot("owner"), "jobs", first.uploadId)
     const otherBuild = Buffer.from(JSON.stringify({
-      [value.context.publication.themeId]: { js: "void 2;", css: "" },
+      [value.context.publication.themeId]: { ...input.compiledEntry, js: "void 2;", css: "" },
     }))
     fs.writeFileSync(path.join(job, "bundle.json"), otherBuild)
     fs.writeFileSync(path.join(job, "result.json"), JSON.stringify({

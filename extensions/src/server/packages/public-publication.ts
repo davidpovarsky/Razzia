@@ -29,8 +29,18 @@ const digestJson = (value: unknown) => packageSha(canonicalJson(value))
 const buildSchema = z.record(
   z.string(),
   z.strictObject({
-    js: z.string().min(1).max(8_000_000),
-    css: z.string().max(8_000_000),
+    js: z.string().min(1).max(3_000_000),
+    css: z.string().max(3_000_000),
+    assets: z.record(z.string().max(512), z.string().max(8_000_000))
+      .refine((assets) => Object.keys(assets).length <= PACKAGE_LIMITS.files),
+  }).superRefine((entry, ctx) => {
+    if (
+      entry.js.length + entry.css.length > 3_000_000 ||
+      /<\/script/iu.test(entry.js) ||
+      /<\/style/iu.test(entry.css)
+    ) {
+      ctx.addIssue({ code: "custom", message: "PUBLIC_PACKAGE_WORKER_OUTPUT" })
+    }
   }),
 )
 const buildReceiptSchema = z.object({
@@ -155,6 +165,64 @@ export function bindPublicPackageShow(
   }
 }
 
+// These MIME types and selection rules are the unchanged trusted package-builder contract.
+const embeddedMediaTypes: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
+  woff2: "font/woff2",
+  json: "application/json",
+  lottie: "application/zip",
+}
+
+function assertEmbeddedAssets(input: {
+  pkg: PortablePackage
+  definition: z.infer<typeof showThemeDefinitionSchema>
+  assets: Record<string, string>
+  publicUrl: (assetPath: string) => string
+}) {
+  const kinds = new Set(["image", "font", "lottie"])
+  const requested = new Set(input.definition.sandbox?.assetPaths ?? [])
+
+  for (const reference of requested) {
+    if (!input.pkg.manifest.files.some(
+      (file) => file.path === reference && kinds.has(file.kind),
+    )) {
+      throw new PackageError("PUBLIC_PACKAGE_EMBEDDED_ASSET_PIN", 409)
+    }
+  }
+
+  const expected = new Map<string, string>()
+
+  for (const file of input.pkg.manifest.files) {
+    if (
+      !kinds.has(file.kind) ||
+      (!requested.has(file.path) &&
+        !input.definition.assets.some((asset) => asset.url === input.publicUrl(file.path)))
+    ) {
+      continue
+    }
+
+    const type = embeddedMediaTypes[file.path.split(".").at(-1) ?? ""]
+    const bytes = input.pkg.files.get(file.path)
+
+    if (!type || !bytes) {
+      throw new PackageError("PUBLIC_PACKAGE_EMBEDDED_ASSET_PIN", 409)
+    }
+
+    expected.set(file.path, "data:" + type + ";base64," + bytes.toString("base64"))
+  }
+
+  if (
+    Object.keys(input.assets).length !== expected.size ||
+    [...expected].some(([name, value]) => input.assets[name] !== value)
+  ) {
+    throw new PackageError("PUBLIC_PACKAGE_EMBEDDED_ASSET_PIN", 409)
+  }
+}
+
 function materialize(input: {
   catalogueId: PublicPackageCatalogueId
   pkg: PortablePackage
@@ -227,6 +295,12 @@ function materialize(input: {
       sourceDigest: pkg.sourceDigest,
       buildDigest: receipt.outputDigest,
     },
+  })
+  assertEmbeddedAssets({
+    pkg,
+    definition,
+    assets: bundle[target.themeId].assets,
+    publicUrl,
   })
   const assets = [...new Map(
     definition.assets.map((asset) => [
