@@ -1,0 +1,267 @@
+{
+  "status": "ROOT_REVIEWED_ONE_HOSTED_SOURCE_EDIT_ATTEMPT",
+  "source": "84bbd9d81b85a3620879bd1f672814be1153d778",
+  "pendingFinalSourceBinding": false,
+  "rootAdmission": true,
+  "independentControllerReview": "613149e19b205a667a1996912cfc25d9113bccb118bc78ac97831f93304382bf",
+  "sourceFilesSha256": "12721708c3227c54bae28fea06f262e6fcba262b61a78cd40f4cbeccffa64869",
+  "sourceCount": 3215,
+  "sourceBytes": 61677343,
+  "scopeSha256": "af2ba3e924c05fc94031128932faefdad44caa14a8f2463e59a56be208228242",
+  "configPins": [
+    {
+      "path": ".eslintignore",
+      "gitBlob": "1437e319875a36be71d68d38b865937048368106",
+      "bytes": 42,
+      "sha256": "b87692e0cafdca86f59782818d799a21ed3fee2add720cc3c67acc9af22d3cbd"
+    },
+    {
+      "path": ".gitignore",
+      "gitBlob": "0a002267583df1dfa748c8bf516821ec91d7164a",
+      "bytes": 767,
+      "sha256": "c64aad437345c2c3174f5cd7f55024c111ff603fafe7e68776b6f4199cbb4faf"
+    },
+    {
+      "path": ".prettierignore",
+      "gitBlob": "25df52565186e63fa61d7e613ce50c1124db7075",
+      "bytes": 8181,
+      "sha256": "936a3bb8376331059219bf7c02ee9b1c0ae00e289ba809719dea43bfd4023406"
+    },
+    {
+      "path": ".prettierrc.json",
+      "gitBlob": "8152947c792c5efdcacabf83db1ab8728fba76a1",
+      "bytes": 209,
+      "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97"
+    },
+    {
+      "path": "oxlint.config.ts",
+      "gitBlob": "3f086b4ba8833240a24ae00ca410ea5f993215da",
+      "bytes": 21153,
+      "sha256": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef",
+      "bytes": 1284,
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "bf0f14f801b915e59ddf4a0bbf19f37c1e2ef5c2",
+      "bytes": 239204,
+      "sha256": "d192ab3fcbb89595483a3fb69fcdae41b65ebe62b673b536c1c0fff9fac36abd"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "gitBlob": "83767511b81966538c73f4721d45d6a080e35f0c",
+      "bytes": 407,
+      "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "gitBlob": "9794f09c9c8e96c0da1d2d1a6ba337a6692e8ba4",
+      "bytes": 2210,
+      "sha256": "c367f4c684496f644289d645afc16ae2d5f527623f80b2a9dd45729fd7f4ce59"
+    },
+    {
+      "path": "tsconfig.json",
+      "gitBlob": "a75970d4b605bf6975cae3a5f9ac0bde86b533a9",
+      "bytes": 498,
+      "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474"
+    }
+  ],
+  "config": "oxlint.config.ts",
+  "configSha256": "d20f6526e763ae1ec04a751e35e7b7f8293300010dc691baf33b97f467d4bf92",
+  "lockSha256": "d192ab3fcbb89595483a3fb69fcdae41b65ebe62b673b536c1c0fff9fac36abd",
+  "node": {
+    "version": "v24.22.0",
+    "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+    "archiveUrl": "https://nodejs.org/dist/v24.22.0/node-v24.22.0-linux-x64.tar.xz",
+    "archiveSha256": "cc2f601cee82d9a5a233302fe307abc600727035fd7d2c3a3571755989e95008"
+  },
+  "pnpm": {
+    "version": "11.0.0",
+    "tarballUrl": "https://registry.npmjs.org/pnpm/-/pnpm-11.0.0.tgz",
+    "integrity": "sha512-W9GHUA5JzGw9iR2XO0MsArhEpetyCRcskKUXo+9PV57Vwj1Am2meap3EGP97KxiQ5j9tdPHT/EmEjzd3nInITA==",
+    "scope": "Explicit new receiver preparation pin within the existing pnpm11 recipe; not a claim of old GCP pnpm binary parity."
+  },
+  "toolPins": [
+    {
+      "path": "node_modules/.pnpm/@oxlint+binding-linux-x64-gnu@1.90.0/node_modules/@oxlint/binding-linux-x64-gnu/oxlint.linux-x64-gnu.node",
+      "bytes": 15289968,
+      "sha256": "23cc4e732b74e5d0c171b437b17a9c27b22e1f4c9b6dff189a45d34593bf37e2"
+    },
+    {
+      "path": "node_modules/.pnpm/@oxlint-tsgolint+linux-x64@7.0.2004/node_modules/@oxlint-tsgolint/linux-x64/tsgolint",
+      "bytes": 22569122,
+      "sha256": "99ee9267df9ea81db27130a8ecdfb67eeaf88a1e0b20d90e02d2ae6574bdc516"
+    },
+    {
+      "path": "node_modules/.pnpm/@stylistic+eslint-plugin@5.10.0_eslint@10.3.0_jiti@2.7.0_/node_modules/@stylistic/eslint-plugin/package.json",
+      "bytes": 8281,
+      "sha256": "58612c607540c32de1e3bdfe99e9baab59755a1bff89146335d8065c5ea6884b"
+    },
+    {
+      "path": "node_modules/.pnpm/@stylistic+eslint-plugin@5.10.0_eslint@10.3.0_jiti@2.7.0_/node_modules/@stylistic/eslint-plugin/dist/index.js",
+      "bytes": 4072,
+      "sha256": "31ca4bf5d290e152adab2b82e2c514dd1e953fe9d7c9aa4280982143ec7af59d"
+    },
+    {
+      "path": "node_modules/.pnpm/oxlint-tsgolint@7.0.2004/node_modules/oxlint-tsgolint/package.json",
+      "bytes": 855,
+      "sha256": "e179b536403c4b6aac24da9530aa78caf90b8b883cd0bc78e3d6256a782b306d"
+    },
+    {
+      "path": "node_modules/.pnpm/oxlint-tsgolint@7.0.2004/node_modules/oxlint-tsgolint/bin/tsgolint.js",
+      "bytes": 457,
+      "sha256": "8b4728def7a1d63bedfdcfa3f1ccee90d46e6655d073e9fe3bedc2ec6ea8f991"
+    },
+    {
+      "path": "node_modules/.pnpm/oxlint@1.90.0_oxlint-tsgolint@7.0.2004/node_modules/oxlint/package.json",
+      "bytes": 3096,
+      "sha256": "731b6491d8c1d6b85b1df289e779f2b1c8cb4453a72850553760279182754da2"
+    },
+    {
+      "path": "node_modules/.pnpm/oxlint@1.90.0_oxlint-tsgolint@7.0.2004/node_modules/oxlint/bin/oxlint",
+      "bytes": 46,
+      "sha256": "ecab4e2f1bebaab1a3306620bee562ec16e8cb83dd5fb739b94a5aae3c9e34bd"
+    },
+    {
+      "path": "node_modules/.pnpm/prettier-plugin-tailwindcss@0.8.1_prettier@3.9.10/node_modules/prettier-plugin-tailwindcss/package.json",
+      "bytes": 4817,
+      "sha256": "de487be9e9491d9c8b4e40e470c0c5d3a545eb362b56139275ac1b906e5cf811"
+    },
+    {
+      "path": "node_modules/.pnpm/prettier-plugin-tailwindcss@0.8.1_prettier@3.9.10/node_modules/prettier-plugin-tailwindcss/dist/index.mjs",
+      "bytes": 41091,
+      "sha256": "856e8fb0767aa2fd6e2d731c56b6f58f0c71c4bf3f565fe9c5d2908764f8e0dd"
+    },
+    {
+      "path": "node_modules/.pnpm/prettier@3.9.10/node_modules/prettier/index.mjs",
+      "bytes": 644275,
+      "sha256": "b12454ed7e201b8abe8d2333dd46b6b58af1b3eaaa9aeda2c1e6947828574268"
+    },
+    {
+      "path": "node_modules/.pnpm/prettier@3.9.10/node_modules/prettier/package.json",
+      "bytes": 6425,
+      "sha256": "8cb38508278b3e618eb0fc3df5425c48db1f66202b58cfd430f84bb9dc6a9903"
+    },
+    {
+      "path": "node_modules/.pnpm/prettier@3.9.10/node_modules/prettier/bin/prettier.cjs",
+      "bytes": 2628,
+      "sha256": "6e922134a3c76fd4de202959bb6aef50bde0c994148075003a15569b7197906e"
+    },
+    {
+      "path": "node_modules/.pnpm/prettier@3.9.10/node_modules/prettier/internal/legacy-cli.mjs",
+      "bytes": 215621,
+      "sha256": "454163280cdd67728b8beddfa2d67471939b8169a63d945f1a91e6d96ab25b8a"
+    }
+  ],
+  "toolPinProvenance": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-wave4-original-controls-45bfb9f5/binding-872f01/DEPENDENCIES.json",
+    "sha256": "0708cf26197c1088b08379c3dfcc4fa9ddecbb420c0808bb656a8c18ec43ae12",
+    "note": "Original accepted manifest pins, not an attempted reconstruction or mutation of the missing old vendor root."
+  },
+  "bounds": {
+    "MemoryMax": 1610612736,
+    "MemorySwapMax": 0,
+    "CPUQuota": "100%",
+    "TasksMax": 128,
+    "childSeconds": 150,
+    "RuntimeMaxSec": 180,
+    "TimeoutStopSec": 10,
+    "monitorSeconds": 195,
+    "PrivateNetwork": true,
+    "RestrictAddressFamilies": "AF_UNIX",
+    "memoryFloorBytes": 3221225472,
+    "diskFloorBytes": 1124073472,
+    "evidenceCeilingBytes": 33554432
+  },
+  "commands": [
+    {
+      "name": "lint-before",
+      "pnpmArgs": [
+        "run",
+        "lint"
+      ],
+      "scope": "lintPaths",
+      "allowedExitCodes": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "lint-fix",
+      "pnpmArgs": [
+        "run",
+        "lint:fix"
+      ],
+      "scope": "lintPaths",
+      "allowedExitCodes": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "format-write",
+      "pnpmArgs": [
+        "exec",
+        "prettier",
+        "--write",
+        "--log-level",
+        "warn"
+      ],
+      "scope": "formatPaths",
+      "allowedExitCodes": [
+        0
+      ]
+    },
+    {
+      "name": "format-check",
+      "pnpmArgs": [
+        "exec",
+        "prettier",
+        "--check",
+        "--log-level",
+        "warn"
+      ],
+      "scope": "formatPaths",
+      "allowedExitCodes": [
+        0
+      ]
+    },
+    {
+      "name": "lint-after",
+      "pnpmArgs": [
+        "run",
+        "lint"
+      ],
+      "scope": "lintPaths",
+      "allowedExitCodes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "formatIgnoreBehavior": {
+    "unchangedDefaults": [
+      ".gitignore",
+      ".prettierignore"
+    ],
+    "primarySourceSha256": "454163280cdd67728b8beddfa2d67471939b8169a63d945f1a91e6d96ab25b8a",
+    "avoidFormatFixDotExpansion": true
+  },
+  "installOnlyBeforeAdmission": true,
+  "defaultSafeFixOnly": true,
+  "dangerousOrSuggestionFixes": false,
+  "noApplicationCases": true,
+  "finalGlobalCommandsUnchanged": [
+    "pnpm format",
+    "pnpm lint"
+  ],
+  "candidateAcceptance": "Finite edit/format/residual collection plus exact write scope, immutable/config/dependency preservation and closure; NOT full lint or application/production acceptance. Final raw lint exit code remains explicit.",
+  "templateControlCommit": "fa26268cfcc27fb8fd4057f9967b4a55a3c9ef5a",
+  "proposalBoundOrigin": "Reuses proven SDK receiver resource envelope for this new original-tool editing task; original global Lint & Format job has no separately recorded 1.5GiB or150s cap.",
+  "childDriverSha256": "fb7573c1ac358083b0935ee7010f60c31d031bdd35b3a6a08d3a0e5cbf31ebdd",
+  "finalIntegrationPolicy": "Six-source API/server cohort and SIP2 are explicitly excluded. This owned source-repair proposal binds exact published84bb; later root composition must mechanically preserve accepted postimages and receive original global gates."
+}

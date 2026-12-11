@@ -1,0 +1,95 @@
+name: Tadazz maintained source repair - HELD exact84bb
+
+on:
+  push:
+    branches:
+      - recovery/tadazz-maintained-autofix-20261211-45bfb9f5
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tadazz-maintained-autofix-source
+  cancel-in-progress: false
+
+jobs:
+  maintained_original_tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MAINTENANCE_RECEIVER_ROOT: /opt/tadazz-maintained-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout reviewed qualification controls only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/seal-artifact/
+            /scripts/qa/seal_artifact.py
+            /scripts/qa/maintained-source-ci/
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Require explicitly enabled reviewed controller
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          tree=ast.parse(Path("scripts/qa/maintained-source-ci/source_maintenance.py").read_text())
+          enabled=[node.value.value for node in tree.body if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=="LAUNCH_ENABLED" for target in node.targets)]
+          assert enabled==[True], "Proposal remains held; root must review and enable an explicit successor"
+          PY
+
+      - name: Fetch exact public source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 84bbd9d81b85a3620879bd1f672814be1153d778
+          path: source-git
+          persist-credentials: false
+          sparse-checkout: |
+            /package.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Prepare one frozen-lock receiver before admission
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          sudo -n install -d -m 0700 -o "$(id -u)" -g "$(id -g)" "$MAINTENANCE_RECEIVER_ROOT"
+          timeout --signal=TERM --kill-after=10s 650s python3 scripts/qa/maintained-source-ci/prepare_receiver.py \
+            --git-root "$GITHUB_WORKSPACE/source-git" \
+            --root "$MAINTENANCE_RECEIVER_ROOT" \
+            --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT"
+
+      - name: Run one default-safe original-tool edit pass in the finite private unit
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          sudo -n python3 scripts/qa/maintained-source-ci/launch_source_maintenance.py \
+            --receiver "$MAINTENANCE_RECEIVER_ROOT/receiver.json"
+
+      - name: Export exact owned evidence to the original sealer allowed root
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          sudo -n timeout --signal=TERM --kill-after=5s 60s python3 scripts/qa/maintained-source-ci/export_owned_evidence.py \
+            --runner-temp "$RUNNER_TEMP" \
+            --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT" \
+            --uid "$(id -u)" \
+            --gid "$(id -g)" \
+            --repository "$GITHUB_REPOSITORY" \
+            --controller-commit "$GITHUB_SHA" \
+            --job-key "$GITHUB_JOB"
+
+      - name: Seal actual preparation, source patches and actual tool evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: tadazz-maintained-autofix-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-maintained-autofix-${{ github.run_id }}-${{ github.run_attempt }}-sealed-input
+          if-no-files-found: warn
+          retention-days: 14
