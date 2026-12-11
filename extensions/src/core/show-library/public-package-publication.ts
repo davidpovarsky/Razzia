@@ -8,6 +8,26 @@ import { showThemeDefinitionSchema } from "../show-themes/definition"
 import { canonicalJson, sha256 } from "./digest"
 import type { TadaShowV1 } from "../show-authoring-schema"
 
+/** Exact dedicated sandbox authority, including an explicit loopback-only QA origin. */
+export function readPublicPackageRuntimeOrigin(value: string): string | null {
+  try {
+    const url = new URL(value)
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+
+    return (
+      (url.protocol === "https:" || (local && url.protocol === "http:")) &&
+      !url.username &&
+      !url.password &&
+      !url.hash &&
+      !url.search &&
+      url.pathname === "/" &&
+      value === url.origin
+    ) ? url.origin : null
+  } catch {
+    return null
+  }
+}
+
 export const publicPackagePublicationSchema = z
   .strictObject({
     formatVersion: z.literal(1),
@@ -18,6 +38,7 @@ export const publicPackagePublicationSchema = z
     themeVersion: z.string().min(1).max(80),
     sourceDigest: packageDigestSchema,
     buildDigest: packageDigestSchema,
+    runtimeOrigin: z.string().max(2048).refine((value) => Boolean(readPublicPackageRuntimeOrigin(value))),
     catalogueShowDigest: packageDigestSchema,
     showDigest: packageDigestSchema,
     definitionsDigest: packageDigestSchema,
@@ -72,7 +93,7 @@ export function readPublicPackageRuntimeUrl(value: string) {
 
     return /^[a-f0-9]{64}$/u.test(publicationDigest) &&
       /^[a-z][a-z0-9-]{1,79}$/u.test(themeId)
-      ? { publicationDigest, themeId }
+      ? { publicationDigest, themeId, runtimeOrigin: url.origin }
       : null
   } catch {
     return null
@@ -127,7 +148,8 @@ export const publishedPackagePreviewContextSchema = z
       entries[0]?.[0] !== pin.themeId ||
       !runtime ||
       runtime.themeId !== pin.themeId ||
-      runtime.publicationDigest !== context.publicationDigest
+      runtime.publicationDigest !== context.publicationDigest ||
+      runtime.runtimeOrigin !== pin.runtimeOrigin
     ) {
       fail("PUBLIC_PACKAGE_RUNTIME_PIN")
     }
