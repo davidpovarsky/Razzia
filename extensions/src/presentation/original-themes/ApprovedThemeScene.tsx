@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 import { labelsFor } from "../tadazz-v4/components"
+import { StageFitText } from "../stage-fit-text"
 import type { TadazzV4Data, TadazzV4Scene } from "../tadazz-v4/types"
 import {
   APPROVED_THEME_NAMES,
@@ -77,6 +78,70 @@ function RoundBadge({ data }: { data: TadazzV4Data }) {
   )
 }
 
+/** The approved release owns bounded ranking slots; legacy families keep theirs. */
+function ApprovedLeaderboard({ data }: { data: TadazzV4Data }) {
+  const labels = labelsFor(data)
+  const entries = data.teams ?? []
+  const offset = entries.length > 4 ? Math.max(0, data.page ?? 0) * 4 : 0
+  const rows = entries.slice(offset, offset + 4)
+
+  return (
+    <section
+      className="og-leaderboard"
+      data-testid="tadazz-leaderboard-screen"
+      data-studio-element="leaderboard"
+      data-total-entries={entries.length}
+      data-wide-score={
+        rows.some((entry) => String(entry.score).length > 6)
+          ? "true"
+          : undefined
+      }
+    >
+      <header className="leader-head">
+        <h2 data-studio-element="title">
+          {data.title ||
+            (data.teamMode === false
+              ? labels.leaderboard
+              : labels.teamLeaderboard)}
+        </h2>
+      </header>
+      <div className="og-board leader-board">
+        {rows.map((entry, index) => (
+          <div
+            key={entry.id ?? offset + index}
+            className="og-leader team-row tz-leader-row"
+            data-id={entry.id ?? String(offset + index + 1)}
+          >
+            <span className="og-rank team-rank tz-rank">
+              {String(offset + index + 1).padStart(2, "0")}
+            </span>
+            <strong
+              className="team-name tz-team-name ap-leader-name"
+              dir="auto"
+            >
+              <StageFitText
+                as="span"
+                className="ap-leader-name-text"
+                text={entry.name}
+                minFontSize={28}
+              />
+            </strong>
+            <span className="team-score tz-team-score ap-leader-score">
+              <StageFitText
+                as="span"
+                className="ap-leader-score-value"
+                text={String(entry.score)}
+                minFontSize={28}
+              />
+              <small>{labels.points}</small>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 /** A scoreboard is rendered only when the authoritative view supplies entries. */
 function ScoreStrip({
   family,
@@ -87,6 +152,11 @@ function ScoreStrip({
 }) {
   const rows = (data.teams ?? []).slice(0, family === "sports-arena" ? 2 : 4)
 
+  // Reserve two rows before long labels can compete with the score or emblem.
+  const stacked = rows.some(
+    (entry) => entry.name.length > 12 || String(entry.score).length > 6,
+  )
+
   if (rows.length === 0) {
     return null
   }
@@ -95,6 +165,7 @@ function ScoreStrip({
     <div
       className="ap-score-strip"
       data-score-count={rows.length}
+      data-score-layout={stacked ? "stacked" : "inline"}
       data-testid="approved-live-scores"
       aria-label={labelsFor(data).liveStandings}
     >
@@ -105,10 +176,24 @@ function ScoreStrip({
           data-score-rank={index + 1}
         >
           <ApprovedThemeEmblem family={family} />
-          <span className="ap-score-name" dir="auto">
-            {entry.name}
-          </span>
-          <strong className="ap-score-value">{entry.score}</strong>
+          <StageFitText
+            as="span"
+            className="ap-score-name"
+            text={entry.name}
+            minFontSize={family === "sports-arena" ? 20 : 18}
+          />
+          <strong className="ap-score-value">
+            {stacked ? (
+              <StageFitText
+                as="span"
+                className="ap-score-value-text"
+                text={String(entry.score)}
+                minFontSize={family === "sports-arena" ? 32 : 24}
+              />
+            ) : (
+              entry.score
+            )}
+          </strong>
         </div>
       ))}
     </div>
@@ -247,7 +332,13 @@ export function ApprovedThemeScene(parts: ApprovedThemeParts) {
           <div className="ap-event-emblem" aria-hidden="true">
             <ApprovedThemeEmblem family={family} />
           </div>
-          <div className="ap-event-content">{event}</div>
+          <div className="ap-event-content">
+            {scene === "leaderboard" ? (
+              <ApprovedLeaderboard data={data} />
+            ) : (
+              event
+            )}
+          </div>
         </>
       )}
     </div>
