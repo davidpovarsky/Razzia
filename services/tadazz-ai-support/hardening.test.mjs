@@ -1454,7 +1454,10 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
       lang: "en",
     })
   ).json()
-  assert.deepEqual(turn1, { topic: "phone", handoff: false })
+  assert.deepEqual(turn1, {
+    topic: "phone", handoff: false, generated: true,
+    audio: { mimeType: "audio/wav", data: sampleWav().toString("base64") },
+  })
 
   // Turn 2: Sensitive request blocked with extra_verify (handoff: false)
   nextTranscript = "what is my email and delete my account"
