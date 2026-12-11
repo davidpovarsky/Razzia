@@ -11,8 +11,8 @@
   },
   {
     "path": "run_phase.py",
-    "bytes": 17212,
-    "sha256": "4c0fc505271e7d4741bc041f2cc6aadcfd5b1f0d06f927ff380c9162dcc766db"
+    "bytes": 20566,
+    "sha256": "449b1de8f8d8017711e5816384d7be81bb1fa8321cb2d7ee9c7291595f89b053"
   },
   {
     "path": "run-bounded.py",
@@ -66,8 +66,8 @@
   },
   {
     "path": "plan.json",
-    "bytes": 12079,
-    "sha256": "7e26751e3e6b2e4d42c92176691f6be5b2716ee67cb73db59ad358f102939d0a"
+    "bytes": 13549,
+    "sha256": "3dfc0502309b73c228af9a86a6adb37a592c82b227cd2766e910d91bdcaead88"
   },
   {
     "path": "tadazz-real-native-prepublication.yml",
@@ -76,8 +76,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 4921,
-    "sha256": "2141e4c9d8a099c86b30af8bb509830d012a2c226acb544d4a79f116d362bfbd"
+    "bytes": 5506,
+    "sha256": "25f30585313cbbe7e9a812916a77d16acae3d108e1f8343520fdfc88dff8bfd6"
   },
   {
     "path": "ORIGINAL_COMPILER_BINDING_DELTA.patch",
@@ -98,5 +98,10 @@
     "path": "FFMPEG_PROVISIONING_DELTA.patch",
     "bytes": 11695,
     "sha256": "998f9f0db2afafd0197b310c3cef346faf1f698058300e9095e23d07dc336804"
+  },
+  {
+    "path": "SYSTEMD_FAILURE_DIAGNOSTICS_DELTA.patch",
+    "bytes": 5232,
+    "sha256": "fb31f3911cb3097ac0afaa857f1a92390e65a106e0eb6ad878cbc934e20241ba"
   }
 ]

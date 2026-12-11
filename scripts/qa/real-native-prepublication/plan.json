@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_FFMPEG_CORRECTED_ATTEMPT",
+  "status": "ROOT_GRANTED_ONE_CURRENT9AC_HOSTED_SYSTEMD_DIAGNOSTIC_ATTEMPT",
   "source": "9ac01cf4a1c6f04b8eac908407b20c295a839c6d",
   "repository": "davidpovarsky/Razzia",
   "publicSourceBranch": "recovery/tadazz-native-frame-composition-20261211-45bfb9f5",
@@ -196,7 +196,7 @@
     "inputPublicationHeldPendingRootSourceReview": true
   },
   "qualificationLimits": [
-    "Source/setup only, no current9ac pack/build/native execution yet.",
+    "Two actual current9ac attempts retained: missing FFmpeg preparation failure, then systemd dependency startup failure. No current9ac package/native acceptance yet.",
     "Original8940 raw success and visual fifth-score failure retained.",
     "Current FFmpeg executable/library provenance observed, not inferred from fixed5.1.9 label.",
     "Chromium only; historical Time WebKit CSP failures retained.",
@@ -207,15 +207,17 @@
   "originalWrapperSha256": "a3ca293290bb267af8a68eb75e72ddbc5c20cf810a6aeacb5daf5449f06db310",
   "peerNarrowDriverReviewSha256": "9553ef4a24ea979209aa03f60e2988793e1cbe4cad4f85663ff13807f03e9c50",
   "independentControllerReview": {
-    "status": "ACCEPTED_ROOT_INDEPENDENT_FFMPEG_DELTA_REVIEW_AND_ONE_HOSTED_ATTEMPT",
+    "status": "ACCEPTED_ROOT_INDEPENDENT_SYSTEMD_DIAGNOSTIC_REVIEW_ONE_HOSTED_ATTEMPT",
     "priorNativeLifecycleSha256": "cab3170ea867fe2c8b1dfe6b2428ba95c2daf419a4e22801b6d01d0a7cf606ea",
     "currentAdditiveOracleSourceReviewSha256": "d7d3adb7582ca1493597905a642f694646aabc8206e8f5256758c5bfd9e66667",
     "manualRerunAuthorized": false,
     "productionActivationAuthorized": false,
     "currentFullControllerReviewSha256": "da4a2ea3652ed76847c5b1c14cf22b3302ed85ab30407c93f0c832259bade2c0",
     "currentControllerDeltaReviewSha256": "8371790056a1849e077cbf1cd714d394165c6496f5fbf8a010b3c52282f11e3a",
-    "rootSourceReviewAndHostedGrantSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51",
-    "currentDecoderProvisioningReviewSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51"
+    "rootSourceReviewAndHostedGrantSha256": "7d28c39d63bb9fa1088f63d5330fd83e5989a39cc8b8174d517467d38d558cd8",
+    "currentDecoderProvisioningReviewSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51",
+    "previousRootSourceReviewAndHostedGrantSha256": "051af3e9991aa63ef038da653abca502f0c2fdc0921efcb2dc0b0475ab452a51",
+    "currentSystemdFailureDiagnosticReviewSha256": "7d28c39d63bb9fa1088f63d5330fd83e5989a39cc8b8174d517467d38d558cd8"
   },
   "packageInputsSha256": "697e6a2c70e2f3d37c298e6d4623a95b90c9e10c216d6c01a2c2d399cc881b29",
   "baselineOutputHashesSha256": "504a8c498e2481eb4e7acb0570ba00c901cd42f1c4544a18253f04e1066968df",
@@ -318,5 +320,30 @@
     "keyboardScope": "Native list programmatic focus plus End/Home keys and actual wheel; not a full Tab-navigation audit"
   },
   "proven66WrapperSha256": "d9e5ab56776da8d1b412dda055fafa147f84274fb3ecef0f380176c1e4178272",
-  "wrapperLineage": "Historical originalv8 a3ca has the previously reviewed hosted node/browser path bindings in proven66 d9e. Current wrapper is byte-exact proven66 d9e; original guards are unchanged."
+  "wrapperLineage": "Historical originalv8 a3ca has the previously reviewed hosted node/browser path bindings in proven66 d9e. Current wrapper is byte-exact proven66 d9e; original guards are unchanged.",
+  "systemdFailureDiagnostics": {
+    "scope": "Read-only post-closure evidence only; no guessed path, mount, package, or security change",
+    "maximumSeconds": 12,
+    "maximumReceiptBytes": 262144,
+    "commands": 4,
+    "stdoutLimitBytesEach": 16384,
+    "stderrLimitBytesEach": 2048,
+    "unchangedCompilerNativeCasesCommandsAndGuards": true,
+    "diagnosticsCannotBypassOriginalCleanupOrClosure": true,
+    "currentFailure": {
+      "run": 48806922410,
+      "controller": "f68326015be7749a68b57716a9fbfe0a124a54ce",
+      "actualLogSha256": "5a25bc29c9853ea51e82c67aeb12044a0255fab9d97ab9352145889ba373d46f",
+      "finalSha256": "b23e1df8ff3d2fed9558d074ee33acb5a4da18ab9929e52ffbc9cb184d115897",
+      "authenticatedOriginals": 17,
+      "unknownFailedDependency": true,
+      "noPackerOrCompilerExecutionProven": true,
+      "preserved": true
+    },
+    "primarySources": [
+      "https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html",
+      "https://www.freedesktop.org/software/systemd/man/255/journalctl.html",
+      "https://www.freedesktop.org/software/systemd/man/255/systemd-run.html"
+    ]
+  }
 }

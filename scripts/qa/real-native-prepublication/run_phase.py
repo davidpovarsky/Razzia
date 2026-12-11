@@ -28,6 +28,37 @@ def validate_build(out,source,specs):
     for r in b["outputs"]:assert sha(out/r["name"])==r["sha256"]
     assert b["fixtureSha256"]==sha(HERE/"fixture.tsx")
     return {"actualInputs":len(input_names),"outputs":b["outputs"],"manifestSha256":sha(out/"BUILD_MANIFEST.json")}
+def failure_diagnostics(unit,source,evidence,phase,rec,since):
+    # Read-only evidence, after original physical finalization; never a cleanup gate.
+    started=time.monotonic();deadline=started+12;until=time.time()
+    fields="MESSAGE,UNIT,JOB_TYPE,JOB_RESULT,MESSAGE_ID,_SYSTEMD_UNIT,_PID,__REALTIME_TIMESTAMP"
+    journal=["journalctl","--quiet","--no-pager","--boot","--since=@"+str(int(since)),"--until=@"+str(int(until)+1),"--output=json","--output-fields="+fields]
+    properties="Id,LoadState,ActiveState,SubState,Result,LoadError,MainPID,ExecMainCode,ExecMainStatus,InvocationID,Requires,Requisite,BindsTo,After,RequiresMountsFor,WorkingDirectory,FragmentPath,Job"
+    commands=[
+      ("owned-unit",["systemctl","show",unit,"--property="+properties]),
+      ("source-mount",["findmnt","--json","--target",str(source),"--output=TARGET,SOURCE,FSTYPE"]),
+      ("owned-unit-journal",journal+["--lines=40","--unit="+unit]),
+      ("manager-journal",journal+["--lines=80","_PID=1"]),
+    ]
+    record={"source":SOURCE,"phase":phase,"unit":unit,"at":now(),"status":"READ_ONLY_POST_CLOSURE_DIAGNOSTICS","sinceEpoch":since,"untilEpoch":until,"maximumSeconds":12,"maximumReceiptBytes":262144,"stdoutLimitBytesEach":16384,"stderrLimitBytesEach":2048,"commands":[],"noServiceOrMountMutation":True,"applicationAcceptanceClaim":False}
+    for name,command in commands:
+        remaining=deadline-time.monotonic()
+        if remaining<=0:
+            record["commands"].append({"name":name,"command":command,"status":"NOT_RUN_DIAGNOSTIC_DEADLINE"});continue
+        row={"name":name,"command":command};stdout=b"";stderr=b""
+        try:
+            result=subprocess.run(command,capture_output=True,timeout=min(3,remaining),env={**os.environ,"SYSTEMD_PAGER":"cat","SYSTEMD_COLORS":"0"})
+            row.update(status="OBSERVED",returncode=result.returncode);stdout=result.stdout;stderr=result.stderr
+        except subprocess.TimeoutExpired as exc:
+            row.update(status="DIAGNOSTIC_TIMEOUT",error=type(exc).__name__);stdout=exc.stdout or b"";stderr=exc.stderr or b""
+        except BaseException as exc:row.update(status="DIAGNOSTIC_ERROR",error=type(exc).__name__+": "+str(exc)[:512])
+        row.update(stdout=stdout[:16384].decode("utf-8","replace"),stderr=stderr[:2048].decode("utf-8","replace"),stdoutBytes=len(stdout),stderrBytes=len(stderr),truncated=len(stdout)>16384 or len(stderr)>2048)
+        record["commands"].append(row)
+    record["seconds"]=time.monotonic()-started
+    record["complete"]=len(record["commands"])==4 and all(r["status"]=="OBSERVED" and r["returncode"]==0 and not r["truncated"] for r in record["commands"])
+    assert len((json.dumps(record,indent=2)+"\n").encode())<=262144,"Diagnostic receipt ceiling exceeded"
+    target=evidence/(phase+"-systemd-diagnostics.json");save(target,record);os.chown(target,rec["uid"],rec["gid"])
+    return {"path":str(target),"sha256":sha(target),"bytes":target.stat().st_size,"complete":record["complete"],"seconds":record["seconds"],"readOnly":True}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--receiver",required=True);ap.add_argument("--phase",choices=["compile","build","capture"],required=True);a=ap.parse_args()
     plan=read(HERE/"plan.json")
@@ -84,7 +115,7 @@ def main():
           "--setenv=GIT_NO_LAZY_FETCH=1","/usr/bin/python3","-B",str(HERE/"run-bounded.py"),
           a.phase,str(source),SOURCE,str(output),str(HERE/"native-check.mjs"),str(build),rec["locator"]]
     signal.signal(signal.SIGTERM,signal_received);signal.signal(signal.SIGINT,signal_received)
-    process=None;client_identity=None;invocation=None;seen={};cleanup=[];lifecycle_errors=[];error=None;rc=None;started=time.monotonic();child_claims={}
+    process=None;client_identity=None;invocation=None;seen={};cleanup=[];lifecycle_errors=[];error=None;rc=None;started=time.monotonic();child_claims={};diagnostic_since=time.time()
     try:
         with (evidence/(a.phase+"-unit.log")).open("xb") as f:
             os.fchmod(f.fileno(),0o600);os.fchown(f.fileno(),rec["uid"],rec["gid"])
@@ -213,6 +244,9 @@ def main():
         try:make_outputs_readable(output,rec["uid"],rec["gid"])
         except BaseException as exc:
             passed=False;final["executionPass"]=False;final["outputCustodyError"]=type(exc).__name__+": "+str(exc)
+    if not passed:
+        try:final["failureDiagnostics"]=failure_diagnostics(unit,source,evidence,a.phase,rec,diagnostic_since)
+        except BaseException as exc:final["failureDiagnostics"]={"status":"DIAGNOSTIC_UNAVAILABLE","error":type(exc).__name__+": "+str(exc)[:512],"closureUnaffected":True}
     target=evidence/(a.phase+"-FINAL.json");save(target,final);os.chown(target,rec["uid"],rec["gid"])
     print(json.dumps({"source":SOURCE,"phase":a.phase,"executionPass":passed,"closurePass":closure,"receipt":str(target),"sha256":sha(target)}))
     return 0 if passed else 1

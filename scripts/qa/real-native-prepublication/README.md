@@ -75,3 +75,7 @@ remain; this matrix is Chromium only. Programmatic native focus/key scrolling
 is not a full Tab-navigation accessibility audit. Actual scenes need a fresh
 independent read. Rights/content/accessibility/performance declarations are
 separate. Stage2 real publication/install/save/reopen49 remains open.
+
+## Held systemd failure diagnostics
+
+Run 48806922410 authenticated17 proves a systemd dependency startup failure, with no InvocationID or compiler receipt. The failed dependency is unknown because no journal was exported. This successor adds only bounded, read-only diagnostics after original cleanup and two closure probes. WorkingDirectory, compiler/source paths, unit commands, workloads, limits and assertions remain unchanged. The /mnt working-directory mount dependency is a documented hypothesis, not an observed cause. No retry or execution is authorized by this held packet.
