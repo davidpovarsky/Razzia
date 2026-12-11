@@ -694,10 +694,8 @@ export class SupportRuntime {
       return { ok: false }
     }
 
-    const b = this.store.binding("voice", actor)
-    // Covers authority, ASR, generated answer, speech and final authority recheck.
-    const signal = AbortSignal.timeout(Math.max(1, Math.min(13000, (b?.expires ?? this.clock()) - this.clock())))
-    const a = b && (await this.auth(b.principal, signal))
+    const b = this.store.binding("voice", actor),
+      a = b && (await this.auth(b.principal))
 
     if (!b || !a?.entitlement?.active) {
       return { ok: false }
@@ -741,8 +739,11 @@ export class SupportRuntime {
       return null
     }
 
-    const b = this.store.binding("voice", actor),
-      a = b && (await this.auth(b.principal))
+    const b = this.store.binding("voice", actor)
+    // Covers authority, ASR, generated answer, speech and final authority recheck.
+    const remaining = Math.min(13000, (b?.expires ?? this.clock()) - this.clock())
+    const signal = AbortSignal.timeout(Math.max(1, remaining))
+    const a = b && (await this.auth(b.principal, signal))
 
     if (!b || b.human || !a?.entitlement?.active || !b.sessionId) {
       if (b) {
