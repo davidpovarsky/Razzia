@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/qa/editor-toolbar-recovery-20261211/native-check.mjs",
+    "capture",
+    "/mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f",
+    "9dc663096a38adde6a0874a956ad61be2fb665c9",
+    "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-04"
+  ],
+  "initialAvailableBytes": 6982422528,
+  "initialFreeDiskBytes": 5551337472,
+  "finalFreeDiskBytes": 5874126848,
+  "elapsedSeconds": 14.401,
+  "peakOwnedRssBytes": 674500608,
+  "budgetStop": null,
+  "returncode": 1,
+  "remainingOwnedPids": [],
+  "log": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-04.log",
+  "output": "/mnt/development/projects/tadazz-editor-toolbar-native-evidence-a98c060f/pass-04"
+}

@@ -1,0 +1,22 @@
+{"event":"compiled","variant":"before","inputs":3222,"jsSha256":"0e15ec8fd11ff02f35462769655a3a36dcdb77de0aa0615548039ffa7c039333","jsBytes":5619494,"cssSha256":"1b247f315d60fa1a6385885cda0f3059eebb6975402a173d9392d997d9fb94f7","cssBytes":575927}
+{"event":"compiled","variant":"after","inputs":3222,"jsSha256":"8cf2b330fca0122bb76261af5634019f20e56e0ccb7c082bcafc31ccab46f359","jsBytes":5619494,"cssSha256":"e12f96f8a61c5fc48d5510b8eed0abda275d858d43031556b5d9b75f099c71b3","cssBytes":577295}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Baseline/candidate production JS must be identical
++ actual - expected
+
++ '0e15ec8fd11ff02f35462769655a3a36dcdb77de0aa0615548039ffa7c039333'
+- '8cf2b330fca0122bb76261af5634019f20e56e0ccb7c082bcafc31ccab46f359'
+
+    at file:///mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/qa/editor-toolbar-recovery-20261211/native-check.mjs:133:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '0e15ec8fd11ff02f35462769655a3a36dcdb77de0aa0615548039ffa7c039333',
+  expected: '8cf2b330fca0122bb76261af5634019f20e56e0ccb7c082bcafc31ccab46f359',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.0
