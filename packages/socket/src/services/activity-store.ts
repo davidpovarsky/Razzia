@@ -156,11 +156,11 @@ export class ActivityStore {
     return statement
   }
   private metric(key: string, delta = 1) {
-    this.db
-      .prepare(
-        "INSERT INTO activity_metrics(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=value+excluded.value",
-      )
-      .run(key, delta)
+    // Every durable enqueue updates a metric in the same transaction. Reuse
+    // its statement without caching values or changing the commit boundary.
+    this.prepareEnqueue(
+      "INSERT INTO activity_metrics(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=value+excluded.value",
+    ).run(key, delta)
   }
   reject() {
     try {
