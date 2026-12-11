@@ -730,7 +730,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 76px 56px;
-  gap: 0;
+  gap: 8px 0;
+  height: 164px;
   padding-block: 8px;
 }
 
@@ -1761,6 +1762,7 @@
 }
 .tzv4-stage[data-original-version="1.1.0"] .ap-world .og-leader {
   height: 112px;
+  padding-inline: 24px;
   border: 3px solid transparent;
   border-radius: 18px;
   background:
@@ -1788,6 +1790,13 @@
 .tzv4-stage[data-original-version="1.1.0"] .ap-world .og-leader .team-score {
   color: var(--ap-highlight);
   font-size: 53px;
+}
+
+.tzv4-stage[data-original-version="1.1.0"]
+  .ap-world
+  .og-leaderboard[data-wide-score="true"]
+  .og-leader {
+  grid-template-columns: 104px minmax(0, 1fr) 300px;
 }
 
 /* Only the approved 1.1 ranking uses these fitted slots. Score labels have
