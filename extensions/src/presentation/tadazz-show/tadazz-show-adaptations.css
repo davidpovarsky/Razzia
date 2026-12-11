@@ -1117,7 +1117,6 @@ button.tz-x-pill:hover {
   object-fit: contain;
 }
 
-
 /* A separately declared full-frame PNG keeps the approved left-hand composition.
    Only the foreground moves; native copy is laid out independently in either language. */
 .tdz-illustrated-interim[data-art-layout="full-frame"] {
@@ -1157,19 +1156,19 @@ button.tz-x-pill:hover {
   font-size: 64px;
 }
 
-
 /* Authored full-frame scenes carry their own stage lighting. */
 .tzv4-stage:has(.tdz-illustrated-interim[data-art-layout="full-frame"])
   .stage-bg {
   opacity: 1;
   filter: none;
 }
-.tzv4-stage:has(.tdz-illustrated-interim[data-art-layout="full-frame"])
-  .veil {
+.tzv4-stage:has(.tdz-illustrated-interim[data-art-layout="full-frame"]) .veil {
   display: none;
 }
 .tzv4-stage
-  .tz-custom-screen:has(.tdz-illustrated-interim[data-art-layout="full-frame"])::before {
+  .tz-custom-screen:has(
+    .tdz-illustrated-interim[data-art-layout="full-frame"]
+  )::before {
   background: none;
   backdrop-filter: none;
 }

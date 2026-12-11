@@ -172,16 +172,28 @@ export function TadazzMessageScreen({
           data-testid="tadazz-screen-message"
           data-studio-element={element}
         >
-          <span className="og-scene-symbol" aria-hidden="true">✦</span>
+          <span className="og-scene-symbol" aria-hidden="true">
+            ✦
+          </span>
           {eyebrow && <span className="interlude-mini">{eyebrow}</span>}
           {headline && (
-            <h2 className="interlude-title" data-studio-element="title" dir="auto">
+            <h2
+              className="interlude-title"
+              data-studio-element="title"
+              dir="auto"
+            >
               {headline}
             </h2>
           )}
-          {headline && sub && <div className="interlude-rule" aria-hidden="true" />}
+          {headline && sub && (
+            <div className="interlude-rule" aria-hidden="true" />
+          )}
           {sub && (
-            <p className="interlude-sub" data-studio-element="subtitle" dir="auto">
+            <p
+              className="interlude-sub"
+              data-studio-element="subtitle"
+              dir="auto"
+            >
               {sub}
             </p>
           )}

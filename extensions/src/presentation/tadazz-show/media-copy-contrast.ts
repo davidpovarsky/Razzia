@@ -15,20 +15,25 @@ function luminance(hex: string) {
 function contrastingSurface(ink: string) {
   const inkLight = luminance(ink)
   const candidates = [darkSurface, lightSurface, "#000000", "#ffffff"]
-  return candidates.find((candidate) => {
-    const surfaceLight = luminance(candidate)
-    return (
-      (Math.max(inkLight, surfaceLight) + 0.05) /
-        (Math.min(inkLight, surfaceLight) + 0.05) >=
-      4.5
-    )
-  }) ?? lightSurface
+  return (
+    candidates.find((candidate) => {
+      const surfaceLight = luminance(candidate)
+      return (
+        (Math.max(inkLight, surfaceLight) + 0.05) /
+          (Math.min(inkLight, surfaceLight) + 0.05) >=
+        4.5
+      )
+    }) ?? lightSurface
+  )
 }
 
 /** Resolved authoring colors stay authoritative; only missing colors get defaults. */
-export function mediaCopyContrastStyle(authored?: ThemeElementStyle): CSSProperties {
+export function mediaCopyContrastStyle(
+  authored?: ThemeElementStyle,
+): CSSProperties {
   const background =
-    authored?.backgroundColor ?? contrastingSurface(authored?.color ?? lightSurface)
+    authored?.backgroundColor ??
+    contrastingSurface(authored?.color ?? lightSurface)
   const color = authored?.color ?? contrastingSurface(background)
   return {
     "--media-copy-background": background,

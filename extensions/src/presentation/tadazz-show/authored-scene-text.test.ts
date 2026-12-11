@@ -256,7 +256,6 @@ describe("authored native scene text", () => {
   })
 })
 
-
 describe("native media title contrast", () => {
   it.each(["Seek within media acceptance", "בדיקת ניווט בתוך וידאו"])(
     "keeps editable live media copy readable: %s",
@@ -377,7 +376,9 @@ describe("native media title contrast", () => {
 
   it("leaves a non-cinematic media message on its existing theme", () => {
     const html = render(
-      createElement(TadazzSceneTitleScreen, { scene: { kind: "media", title } }),
+      createElement(TadazzSceneTitleScreen, {
+        scene: { kind: "media", title },
+      }),
     )
     expect(html).not.toContain("data-media-title-contrast")
     expect(html).toContain(title)
