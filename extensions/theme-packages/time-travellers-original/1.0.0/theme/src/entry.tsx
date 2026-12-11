@@ -256,18 +256,26 @@ function AnswerResultRow({ sdk, answerId }: SceneProps & { answerId: string }) {
   const copy = themeCopy(s.locale)
   const answer = s.answers.find((candidate) => candidate.id === answerId)
   const results = s.phase === "results"
-  const correct = results && answer?.correct === true &&
-    s.revealStage !== "pending" && s.revealStage !== "audience"
+  const correct =
+    results &&
+    answer?.correct === true &&
+    s.revealStage !== "pending" &&
+    s.revealStage !== "audience"
   const favorite = audienceFavorites(s).includes(answerId)
   return (
     <div className="tt-answer-results" aria-hidden={results ? undefined : true}>
       {results && answer ? (
         <ResultMeter className="tt-answer-percent" answerId={answerId}>
-          {answer.percent === undefined ? null : formatPercent(s.locale, answer.percent)}
+          {answer.percent === undefined
+            ? null
+            : formatPercent(s.locale, answer.percent)}
         </ResultMeter>
       ) : null}
       {correct || favorite ? (
-        <span className="tt-verdict" data-verdict={correct ? "correct" : "favorite"}>
+        <span
+          className="tt-verdict"
+          data-verdict={correct ? "correct" : "favorite"}
+        >
           {correct ? copy.correct : copy.favorite}
         </span>
       ) : null}
@@ -509,7 +517,10 @@ function Closing({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = themeCopy(s.locale)
   return (
-    <section className="tt-scene tt-closing" data-time-travellers-scene="closing">
+    <section
+      className="tt-scene tt-closing"
+      data-time-travellers-scene="closing"
+    >
       <Brand sdk={sdk} />
       <ThemeMotion
         className="tt-closing-copy"

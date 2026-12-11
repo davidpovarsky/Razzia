@@ -57,8 +57,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 21740,
-      "sha256": "b23272b68f92ad70a2b9e1308f9ab062bcbdcabb44467b6c25deb90a96068818",
+      "bytes": 21822,
+      "sha256": "405df3910144cf5f8a22c7d82bf19655c8bf7c00ae6768ffdaab1d93d75c7dc9",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
