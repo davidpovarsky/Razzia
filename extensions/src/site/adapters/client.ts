@@ -45,9 +45,15 @@ export async function siteRequest<T>(
 
   // Account requests must not send an expired access token while a
   // persistent browser session can still renew it. Logout is never renewed.
-  if (!isManagedClientMode() && path !== "/api/auth/logout" && getToken() && isExpired()) {
+  if (
+    !isManagedClientMode() &&
+    path !== "/api/auth/logout" &&
+    getToken() &&
+    isExpired()
+  ) {
     await ensureSession()
   }
+
   const managed = isManagedClientMode()
   const headers = managed
     ? managedClientHeaders(options.headers)

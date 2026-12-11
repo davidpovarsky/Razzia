@@ -15,6 +15,7 @@ import { CountdownValue } from "./countdown-value"
 import { AnswerResultBadge } from "./AnswerResultBadge"
 import { ResultCardFill } from "./ResultCardFill"
 import { presentationNote } from "./presentation-note"
+import { stageQuestionIdentity } from "./stage-question-identity"
 import {
   themeAdapterAsset,
   useOptionalShowTheme,
@@ -67,19 +68,7 @@ export function StageIdentityV4({
     return null
   }
 
-  const number = Math.max(1, data.number ?? 1)
-  const round = Math.max(1, data.round ?? 1)
-  const detail =
-    data.showQuestionNumber === false ? null : (
-      <>
-        {" · "}
-        {tx.questionLabel}{" "}
-        <bdi dir="ltr">
-          {id2(number)}
-          {data.totalQuestions ? ` / ${data.totalQuestions}` : ""}
-        </bdi>
-      </>
-    )
+  const identity = stageQuestionIdentity(data, scene)
 
   return (
     <>
@@ -93,10 +82,25 @@ export function StageIdentityV4({
           alt="TADAZZ!"
         />
       </div>
-      <div className="stage-round-pill">
-        {tx.storyRound} {id2(round)}
-        {detail}
-      </div>
+      {identity && (
+        <div className="stage-round-pill">
+          {identity.round !== null && (
+            <>
+              {tx.storyRound} {id2(identity.round)}
+            </>
+          )}
+          {identity.number !== null && (
+            <>
+              {identity.round !== null && " · "}
+              {tx.questionLabel}{" "}
+              <bdi dir="ltr">
+                {id2(identity.number)}
+                {identity.totalQuestions ? ` / ${identity.totalQuestions}` : ""}
+              </bdi>
+            </>
+          )}
+        </div>
+      )}
     </>
   )
 }

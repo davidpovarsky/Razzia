@@ -221,9 +221,9 @@ describe("portable package trust boundary", () => {
     const changes = store.db.prepare("SELECT total_changes() AS count").get()
     const read = vi.spyOn(store, "readPackage")
     const legacy = store.details(author, draft.uploadId)
-    expect(store.details(author, draft.uploadId, { contentLabels: false })).toEqual(
-      legacy,
-    )
+    expect(
+      store.details(author, draft.uploadId, { contentLabels: false }),
+    ).toEqual(legacy)
     expect(read).not.toHaveBeenCalled()
     expect(legacy).not.toHaveProperty("contentLabels")
     expect(legacy.manifest).toEqual(manifest)
@@ -235,15 +235,16 @@ describe("portable package trust boundary", () => {
     )
     expect(read).toHaveBeenCalledOnce()
     expect(projected).toEqual(legacy)
+    const displayNames: unknown = expect.objectContaining({
+      en: "Approved English theme",
+      he: "ערכת משחק מאושרת",
+    })
     expect(contentLabels).toEqual([
       expect.objectContaining({
         id: "fixture-arcade",
         kind: "sandboxed-react-theme",
         displayName: "Approved English theme",
-        displayNames: expect.objectContaining({
-          en: "Approved English theme",
-          he: "ערכת משחק מאושרת",
-        }),
+        displayNames,
       }),
       { id: "demo-game-1", kind: "game", displayName: "Package arcade game 1" },
       { id: "demo-game-2", kind: "game", displayName: "Package arcade game 2" },
@@ -257,7 +258,14 @@ describe("portable package trust boundary", () => {
   it("keeps long authored titles intact and checks owner and archive digest for content labels", () => {
     const { store } = setup()
     const fixture = createPackageFixture("game")
-    const game = JSON.parse(fixture.files.get("games/game-1.json")!.toString())
+    const game: unknown = JSON.parse(
+      fixture.files.get("games/game-1.json")!.toString(),
+    )
+
+    if (typeof game !== "object" || game === null || !("title" in game)) {
+      throw new Error("Expected the synthetic authored game title")
+    }
+
     game.title = "א".repeat(1001)
     fixture.files.set("games/game-1.json", Buffer.from(JSON.stringify(game)))
     const manifest = {
@@ -273,19 +281,21 @@ describe("portable package trust boundary", () => {
       packPackage(manifest, fixture.files),
       randomUUID(),
     )
-    expect(draft.games[0]!.summary?.title).toBe(game.title)
+    expect(draft.games[0].summary?.title).toBe(game.title)
     expect(
-      store.details(author, draft.uploadId, { contentLabels: true }).contentLabels,
+      store.details(author, draft.uploadId, { contentLabels: true })
+        .contentLabels,
     ).toEqual([{ id: "demo-game-1", kind: "game" }])
     expect(() =>
-      store.details(
-        { ...author, tenantId: "another-tenant" },
-        draft.uploadId,
-        { contentLabels: true },
-      ),
+      store.details({ ...author, tenantId: "another-tenant" }, draft.uploadId, {
+        contentLabels: true,
+      }),
     ).toThrow("PACKAGE_NOT_FOUND")
     fs.writeFileSync(
-      path.join(store.tenantRoot(author.tenantId), draft.sourceDigest + ".tadazz"),
+      path.join(
+        store.tenantRoot(author.tenantId),
+        `${draft.sourceDigest}.tadazz`,
+      ),
       Buffer.from("changed archive"),
     )
     expect(() =>

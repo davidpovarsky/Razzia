@@ -14,15 +14,15 @@ export function readPublicPackageRuntimeOrigin(value: string): string | null {
     const url = new URL(value)
     const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
 
-    return (
-      (url.protocol === "https:" || (local && url.protocol === "http:")) &&
+    return (url.protocol === "https:" || (local && url.protocol === "http:")) &&
       !url.username &&
       !url.password &&
       !url.hash &&
       !url.search &&
       url.pathname === "/" &&
       value === url.origin
-    ) ? url.origin : null
+      ? url.origin
+      : null
   } catch {
     return null
   }
@@ -38,7 +38,10 @@ export const publicPackagePublicationSchema = z
     themeVersion: z.string().min(1).max(80),
     sourceDigest: packageDigestSchema,
     buildDigest: packageDigestSchema,
-    runtimeOrigin: z.string().max(2048).refine((value) => Boolean(readPublicPackageRuntimeOrigin(value))),
+    runtimeOrigin: z
+      .string()
+      .max(2048)
+      .refine((value) => Boolean(readPublicPackageRuntimeOrigin(value))),
     catalogueShowDigest: packageDigestSchema,
     showDigest: packageDigestSchema,
     definitionsDigest: packageDigestSchema,
@@ -55,7 +58,10 @@ export const publicPackagePublicationSchema = z
       value.themeId !== target.themeId ||
       value.themeVersion !== target.version
     ) {
-      ctx.addIssue({ code: "custom", message: "PUBLIC_PACKAGE_NOT_ALLOWLISTED" })
+      ctx.addIssue({
+        code: "custom",
+        message: "PUBLIC_PACKAGE_NOT_ALLOWLISTED",
+      })
     }
   })
 
@@ -64,7 +70,10 @@ export type PublicPackagePublication = z.infer<
 >
 
 export const publishedPackageAssetSchema = z.strictObject({
-  url: z.string().max(512).refine((url) => Boolean(readPublicPackageMediaPath(url))),
+  url: z
+    .string()
+    .max(512)
+    .refine((url) => Boolean(readPublicPackageMediaPath(url))),
   sha256: packageDigestSchema,
   bytes: z.number().int().positive().max(100_000_000),
 })
@@ -123,7 +132,7 @@ export const publishedPackagePreviewContextSchema = z
       fail("PUBLIC_PACKAGE_RECEIPT_DIGEST")
     }
 
-    const definition = context.definitions[0]
+    const definition = context.definitions.at(0)
 
     if (
       !definition ||
@@ -140,9 +149,8 @@ export const publishedPackagePreviewContextSchema = z
     }
 
     const entries = Object.entries(context.runtimeUrls)
-    const runtime = entries.length === 1
-      ? readPublicPackageRuntimeUrl(entries[0][1])
-      : null
+    const runtime =
+      entries.length === 1 ? readPublicPackageRuntimeUrl(entries[0][1]) : null
 
     if (
       entries[0]?.[0] !== pin.themeId ||
@@ -181,7 +189,11 @@ export const publishedPackagePreviewContextSchema = z
     for (const asset of definition?.assets ?? []) {
       const entry = inventory.get(asset.url)
 
-      if (!entry || entry.sha256 !== asset.sha256 || entry.bytes !== asset.bytes) {
+      if (
+        !entry ||
+        entry.sha256 !== asset.sha256 ||
+        entry.bytes !== asset.bytes
+      ) {
         fail("PUBLIC_PACKAGE_ASSET_PIN")
       }
 
@@ -203,7 +215,9 @@ export function assertPublishedPackagePreview(input: {
   source: { kind: string; catalogueId?: string; immutableRevision: string }
   show: TadaShowV1
 }) {
-  const context = publishedPackagePreviewContextSchema.parse(input.packageContext)
+  const context = publishedPackagePreviewContextSchema.parse(
+    input.packageContext,
+  )
   const theme = input.show.defaults?.showTheme
 
   if (

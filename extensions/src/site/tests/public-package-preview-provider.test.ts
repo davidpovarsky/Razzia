@@ -47,10 +47,15 @@ function nativeContractFixture() {
 }
 
 function respondWith(value: unknown) {
-  const request = vi.fn<typeof fetch>().mockImplementation(async () =>
-    new Response(JSON.stringify(value), {
-      headers: { "Content-Type": "application/json" },
-    }),
+  const request = vi.fn<typeof fetch>().mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        resolve(
+          new Response(JSON.stringify(value), {
+            headers: { "Content-Type": "application/json" },
+          }),
+        )
+      }),
   )
   vi.stubGlobal("fetch", request)
 
@@ -64,7 +69,7 @@ describe("published SDK context through the public provider", () => {
       const input = publishedPackagePreviewFixture(catalogueId)
       const request = respondWith(input)
       const { mount, frames } = nativeContractFixture()
-      const signal = new AbortController().signal
+      const { signal } = new AbortController()
       const result = await createPublicPreviewProvider().open(
         { kind: "published-demo", catalogueId },
         signal,
@@ -96,9 +101,9 @@ describe("published SDK context through the public provider", () => {
         audioContext: "gallery-preview",
       })
       expect(result.session.source).toEqual(input.source)
-      await expect(
-        result.session.setRole!("manager", signal),
-      ).rejects.toThrow("Preview role unavailable")
+      await expect(result.session.setRole!("manager", signal)).rejects.toThrow(
+        "Preview role unavailable",
+      )
     },
   )
 
@@ -204,7 +209,9 @@ describe("published SDK context through the public provider", () => {
         }),
       ),
     )
-    await expect(result.session.play()).rejects.toThrow("Public example changed")
+    await expect(result.session.play()).rejects.toThrow(
+      "Public example changed",
+    )
     expect(frames).toHaveLength(count)
     expect(result.session.snapshot().clock.paused).toBe(true)
     expect(

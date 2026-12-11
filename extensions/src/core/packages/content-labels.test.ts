@@ -24,9 +24,9 @@ describe("optional package content labels", () => {
 
   it("accepts a legacy response without labels and preserves its content identities", () => {
     expect(parsePackageContentLabels(undefined, contents)).toBeUndefined()
-    expect(contents.map((item) => packageContentDisplayName(item, "he"))).toEqual(
-      ["sample-game", "sample-theme"],
-    )
+    expect(
+      contents.map((item) => packageContentDisplayName(item, "he")),
+    ).toEqual(["sample-game", "sample-theme"])
     expect(contents.map((item) => item.id)).toEqual([
       "sample-game",
       "sample-theme",
@@ -53,6 +53,7 @@ describe("optional package content labels", () => {
     )
     const game = labels?.find((item) => item.id === "sample-game")
     const theme = labels?.find((item) => item.id === "sample-theme")
+
     if (!labels || !game || !theme) {
       throw new Error("Missing parsed content")
     }
@@ -63,13 +64,21 @@ describe("optional package content labels", () => {
     expect(packageContentDisplayName(theme, "unsupported")).toBe(
       "Family celebration",
     )
-    expect(labels.map((item) => item.id)).toEqual(contents.map((item) => item.id))
+    expect(labels.map((item) => item.id)).toEqual(
+      contents.map((item) => item.id),
+    )
   })
 
   it("rejects metadata that changes a manifest identity, kind or uniqueness", () => {
     for (const labels of [
       [{ id: "another-game", kind: "game", displayName: "Another game" }],
-      [{ ...contents[0], kind: "declarative-theme", displayName: "Wrong kind" }],
+      [
+        {
+          ...contents[0],
+          kind: "declarative-theme",
+          displayName: "Wrong kind",
+        },
+      ],
       [
         { ...contents[0], displayName: "First" },
         { ...contents[0], displayName: "Second" },
@@ -100,12 +109,12 @@ describe("optional package content labels", () => {
   it("keeps complete bounded labels and falls back without clipping longer authored titles", () => {
     const title = "א".repeat(1000)
     expect(boundedPackageDisplayName(title)).toBe(title)
-    const longerTitle = title + "ב"
+    const longerTitle = `${title}ב`
     const displayName = boundedPackageDisplayName(longerTitle)
     expect(displayName).toBeUndefined()
     expect(
       packageContentDisplayName({ id: "sample-game", displayName }, "he"),
     ).toBe("sample-game")
-    expect(longerTitle).toBe(title + "ב")
+    expect(longerTitle).toBe(`${title}ב`)
   })
 })

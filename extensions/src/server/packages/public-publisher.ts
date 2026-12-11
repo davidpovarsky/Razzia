@@ -65,11 +65,16 @@ export function publishReviewedPublicPackage(input: {
   requireOwnedDirectory(input.root)
   const lock = path.join(input.root, ".publication.lock")
   const descriptor = fs.openSync(lock, "wx", 0o600)
-  const temporary = path.join(input.root, "." + publicationDigest + "." + randomUUID())
-  const indexTemporary = path.join(input.root, ".index." + randomUUID())
+  const temporary = path.join(
+    input.root,
+    `.${publicationDigest}.${randomUUID()}`,
+  )
+  const indexTemporary = path.join(input.root, `.index.${randomUUID()}`)
 
   try {
-    const index: PublicPackageIndex = fs.existsSync(path.join(input.root, "index.json"))
+    const index: PublicPackageIndex = fs.existsSync(
+      path.join(input.root, "index.json"),
+    )
       ? readPublicationIndex(input.root)
       : { formatVersion: 1, entries: [] }
 
@@ -111,7 +116,10 @@ export function publishReviewedPublicPackage(input: {
       requireOwnedDirectory(destination)
 
       for (const [name, bytes] of files) {
-        const existing = readPublicationFile(path.join(destination, name), bytes.length)
+        const existing = readPublicationFile(
+          path.join(destination, name),
+          bytes.length,
+        )
 
         if (!existing.equals(bytes)) {
           throw new PackageError("PUBLIC_PACKAGE_IMMUTABLE_COLLISION", 409)
@@ -121,7 +129,10 @@ export function publishReviewedPublicPackage(input: {
       fs.mkdirSync(temporary, { mode: 0o700 })
 
       for (const [name, bytes] of files) {
-        fs.writeFileSync(path.join(temporary, name), bytes, { flag: "wx", mode: 0o600 })
+        fs.writeFileSync(path.join(temporary, name), bytes, {
+          flag: "wx",
+          mode: 0o600,
+        })
       }
 
       fs.renameSync(temporary, destination)
@@ -131,14 +142,19 @@ export function publishReviewedPublicPackage(input: {
       .filter((entry) => entry.publicationDigest !== publicationDigest)
       .map((entry) => ({
         ...entry,
-        enabled: entry.catalogueId === input.catalogueId ? false : entry.enabled,
+        enabled:
+          entry.catalogueId === input.catalogueId ? false : entry.enabled,
       }))
 
     if (entries.length >= 32) {
       throw new PackageError("PUBLIC_PACKAGE_HISTORY_BUDGET", 409)
     }
 
-    entries.push({ catalogueId: input.catalogueId, publicationDigest, enabled: true })
+    entries.push({
+      catalogueId: input.catalogueId,
+      publicationDigest,
+      enabled: true,
+    })
     fs.writeFileSync(
       indexTemporary,
       canonicalJson({ formatVersion: 1, entries }),

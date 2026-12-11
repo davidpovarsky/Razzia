@@ -414,8 +414,13 @@ input {
   margin: 0;
   color: var(--nq-secondary);
 }
+/* Leave room for the outer frame while long content can still grow naturally. */
+.nq-scene[data-number-quest-scene="question"],
+.nq-scene[data-number-quest-scene="results"] {
+  padding-bottom: clamp(18px, 2.5vh, 28px);
+}
 .nq-question-body {
-  margin: clamp(22px, 4.2vh, 40px) var(--nq-body-inset) 0;
+  margin: clamp(18px, 2.4vh, 24px) var(--nq-body-inset) 0;
 }
 .nq-question-meta {
   display: flex;

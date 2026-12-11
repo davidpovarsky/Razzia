@@ -20,13 +20,14 @@ export function publishedPackagePreviewFixture(
   runtimeOrigin = "https://published-sdk.example",
 ) {
   const target = PUBLIC_PACKAGE_TARGETS[catalogueId]
-  const original = getPublicDemo(catalogueId)!
+  const original = getPublicDemo(catalogueId)
+
+  if (!original) {
+    throw new Error("Missing synthetic public catalogue game")
+  }
 
   const independent = JSON.parse(
-    JSON.stringify(classic).replaceAll(
-      `${classic.id}.`,
-      `${target.themeId}.`,
-    ),
+    JSON.stringify(classic).replaceAll(`${classic.id}.`, `${target.themeId}.`),
   ) as typeof classic
   const sourceDigest = "a".repeat(64)
   const buildDigest = "b".repeat(64)
@@ -59,7 +60,7 @@ export function publishedPackagePreviewFixture(
           catalogueId,
           sourceDigest,
           sha256: digest,
-          extension: asset.url.split(".").at(-1)!,
+          extension: asset.url.slice(asset.url.lastIndexOf(".") + 1),
         }),
         bytes: 64,
         sha256: digest,
@@ -74,11 +75,13 @@ export function publishedPackagePreviewFixture(
     },
   })
   const definitions = [definition]
-  const assets = definition.assets.map(({ url, sha256, bytes }) => ({
-    url,
-    sha256,
-    bytes,
-  }))
+  const assets = definition.assets.map(
+    ({ url, sha256: assetSha256, bytes }) => ({
+      url,
+      sha256: assetSha256,
+      bytes,
+    }),
+  )
   const publication = publicPackagePublicationSchema.parse({
     formatVersion: 1,
     catalogueId,
@@ -102,8 +105,7 @@ export function publishedPackagePreviewFixture(
     publication,
     definitions,
     runtimeUrls: {
-      [target.themeId]:
-        `${runtimeOrigin}/render?publication=${publicationDigest}&theme=${target.themeId}`,
+      [target.themeId]: `${runtimeOrigin}/render?publication=${publicationDigest}&theme=${target.themeId}`,
     },
     assets,
   })

@@ -63,7 +63,10 @@ export function readConfiguredPublicRuntime(publicationDigest: string) {
   )
 
   return entry
-    ? readPublicPackagePublication({ ...config, catalogueId: entry.catalogueId })
+    ? readPublicPackagePublication({
+        ...config,
+        catalogueId: entry.catalogueId,
+      })
     : null
 }
 

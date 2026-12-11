@@ -410,7 +410,9 @@ export class PackageStore {
     }
 
     const previous = this.db
-      .prepare("SELECT * FROM packages WHERE tenant=? AND package_id=? AND version=?")
+      .prepare(
+        "SELECT * FROM packages WHERE tenant=? AND package_id=? AND version=?",
+      )
       .get(p.tenantId, pin.packageId, pin.packageVersion) as Row | undefined
 
     if (
@@ -421,25 +423,32 @@ export class PackageStore {
       throw new PackageError("PUBLIC_PACKAGE_VERSION_COLLISION", 409)
     }
 
-    const upload = previous?.upload ??
+    const upload =
+      previous?.upload ??
       this.upload(
         p,
         bytes.source,
-        "public_" + publication.context.publicationDigest,
+        `public_${publication.context.publicationDigest}`,
       ).uploadId
     const row = this.own(p, upload)
 
-    if (!["validated", "failed", "preview-ready", "installed"].includes(row.phase)) {
+    if (
+      !["validated", "failed", "preview-ready", "installed"].includes(row.phase)
+    ) {
       throw new PackageError("PACKAGE_INSTALL_STATE", 409)
     }
 
     const pkg = this.readPackage(row)
-    const buildPath = path.join(this.tenantRoot(p.tenantId), pin.buildDigest + ".build.json")
+    const buildPath = path.join(
+      this.tenantRoot(p.tenantId),
+      `${pin.buildDigest}.build.json`,
+    )
 
     if (["preview-ready", "installed"].includes(row.phase)) {
       if (
         row.build !== pin.buildDigest ||
-        packageSha(readPublicationFile(buildPath, 8_000_000)) !== pin.buildDigest
+        packageSha(readPublicationFile(buildPath, 8_000_000)) !==
+          pin.buildDigest
       ) {
         throw new PackageError("PUBLIC_PACKAGE_BUILD_COLLISION", 409)
       }
@@ -449,11 +458,15 @@ export class PackageStore {
 
     enforcePackageStorageBudget(
       this.tenantRoot(p.tenantId),
-      bytes.build.length + pkg.manifest.files.reduce((sum, file) => sum + file.bytes, 0),
+      bytes.build.length +
+        pkg.manifest.files.reduce((sum, file) => sum + file.bytes, 0),
     )
 
     if (fs.existsSync(buildPath)) {
-      if (packageSha(readPublicationFile(buildPath, 8_000_000)) !== pin.buildDigest) {
+      if (
+        packageSha(readPublicationFile(buildPath, 8_000_000)) !==
+        pin.buildDigest
+      ) {
         throw new PackageError("PUBLIC_PACKAGE_BUILD_COLLISION", 409)
       }
     } else {
@@ -468,7 +481,13 @@ export class PackageStore {
         .prepare(
           "UPDATE packages SET build=?,phase='preview-ready',revision=revision+1 WHERE tenant=? AND upload=? AND source=? AND revision=? AND phase IN ('validated','failed')",
         )
-        .run(pin.buildDigest, p.tenantId, upload, pin.sourceDigest, row.revision)
+        .run(
+          pin.buildDigest,
+          p.tenantId,
+          upload,
+          pin.sourceDigest,
+          row.revision,
+        )
 
       if (Number(result.changes) !== 1) {
         throw new PackageError("PACKAGE_INSTALL_STATE", 409)

@@ -81,10 +81,20 @@ export function supportsNativeStagePortrait(
   assetBaseUrl?: string,
 ): boolean {
   if (!theme) return false
+  const nativeQuestionSlot = [
+    "question",
+    "answerCards",
+    "voting",
+    "voteLock",
+    "resultsReveal",
+  ].includes(visualSlot)
   const celebration =
     theme.definition.kind === "declarative" &&
     theme.definition.rendererId === "tadazz-classic-stage" &&
     (["perfect-pair", "birthday-spotlight"].includes(theme.definition.id) ||
+      (theme.definition.id === "through-the-years" &&
+        theme.definition.version === "1.1.0" &&
+        nativeQuestionSlot) ||
       (theme.definition.id === "the-big-12" &&
         (visualSlot === "interlude" ||
           (visualSlot === "leaderboard" &&

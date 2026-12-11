@@ -221,7 +221,9 @@ export const createExtensionRoutes = (
       const media = readConfiguredPublicMedia(url)
 
       return media
-        ? c.body(Uint8Array.from(media.bytes).buffer, 200, { "Content-Type": media.type })
+        ? c.body(Uint8Array.from(media.bytes).buffer, 200, {
+            "Content-Type": media.type,
+          })
         : c.body(null, 404)
     } catch {
       return c.body(null, 404)

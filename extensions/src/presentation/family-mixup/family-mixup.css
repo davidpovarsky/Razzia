@@ -1624,6 +1624,17 @@
     0 10px #102778,
     0 17px 18px #412d752b;
 }
+/* Dark Family finale titles keep the approved cream without a blue glow. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-dark.fm-feature-board
+  .fm-board-heading
+  h2,
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-dark.fm-feature-winner
+  .fm-winner-heading {
+  color: var(--fm-blue);
+  text-shadow: none;
+}
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board {
   top: 325px;
   left: 120px;

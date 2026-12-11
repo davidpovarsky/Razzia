@@ -414,6 +414,11 @@ input {
   margin: 0;
   color: var(--tt-secondary);
 }
+/* Leave room for the outer frame while long content can still grow naturally. */
+.tt-scene[data-time-travellers-scene="question"],
+.tt-scene[data-time-travellers-scene="results"] {
+  padding-bottom: clamp(18px, 2.5vh, 28px);
+}
 .tt-question-body {
   margin: clamp(22px, 4.2vh, 40px) var(--tt-body-inset) 0;
 }
@@ -1262,7 +1267,7 @@ button.tt-answer:disabled {
   background: linear-gradient(145deg, #197c8026, #302a2766);
   padding: clamp(18px, 3vw, 42px);
   margin-top: clamp(18px, 2vh, 30px);
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 @media (max-width: 640px) {
   .tt-original-opening { justify-content: flex-start; padding-top: 110px; }

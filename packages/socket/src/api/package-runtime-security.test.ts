@@ -575,22 +575,35 @@ describe("package content-label representation", () => {
       createPackageFixture("game").bytes,
       randomUUID(),
     )
-    const pathname = "/api/packages/uploads/" + draft.uploadId
+    const pathname = `/api/packages/uploads/${draft.uploadId}`
     const legacy = await request(pathname, { bearer: ownerToken })
     expect(legacy.status).toBe(200)
-    const oldBody = await legacy.json()
+    const oldBody: unknown = await legacy.json()
+
+    if (
+      typeof oldBody !== "object" ||
+      oldBody === null ||
+      Array.isArray(oldBody)
+    ) {
+      throw new Error("Expected the raw package receipt object")
+    }
+
     expect(oldBody).not.toHaveProperty("contentLabels")
-    const labelled = await request(pathname + "?contentLabels=1", {
+    const labelled = await request(`${pathname}?contentLabels=1`, {
       bearer: ownerToken,
     })
     expect(labelled.status).toBe(200)
     expect(await labelled.json()).toEqual({
       ...oldBody,
       contentLabels: [
-        { id: "demo-game-1", kind: "game", displayName: "Package arcade game 1" },
+        {
+          id: "demo-game-1",
+          kind: "game",
+          displayName: "Package arcade game 1",
+        },
       ],
     })
-    const foreign = await request(pathname + "?contentLabels=1", {
+    const foreign = await request(`${pathname}?contentLabels=1`, {
       bearer: strangerToken,
     })
     expect(foreign.status).toBe(404)
@@ -619,10 +632,20 @@ describe("package content-label representation", () => {
         selectedContentIds: ["demo-game-2"],
         idempotencyKey: randomUUID(),
       })
-      const pathname = "/api/packages/save-consents/" + intent.requestId
+      const pathname = `/api/packages/save-consents/${intent.requestId}`
       const legacy = await request(pathname, { bearer: ownerToken })
       expect(legacy.status).toBe(200)
-      const oldBody = await legacy.json()
+      const oldBody: unknown = await legacy.json()
+
+      if (
+        typeof oldBody !== "object" ||
+        oldBody === null ||
+        Array.isArray(oldBody) ||
+        !("contents" in oldBody)
+      ) {
+        throw new Error("Expected the raw consent object and contents")
+      }
+
       expect(Object.keys(oldBody).sort()).toEqual(
         [
           "requestId",
@@ -640,20 +663,24 @@ describe("package content-label representation", () => {
       )
       expect(oldBody.contents).toEqual([{ id: "demo-game-2", kind: "game" }])
 
-      const labelled = await request(pathname + "?contentLabels=1", {
+      const labelled = await request(`${pathname}?contentLabels=1`, {
         bearer: ownerToken,
       })
       expect(labelled.status).toBe(200)
       expect(await labelled.json()).toEqual({
         ...oldBody,
         contents: [
-          { id: "demo-game-2", kind: "game", displayName: "Package arcade game 2" },
+          {
+            id: "demo-game-2",
+            kind: "game",
+            displayName: "Package arcade game 2",
+          },
         ],
       })
       expect(
         transfers.readInstallIntent(owner, intent.requestId).outcome,
       ).toBeNull()
-      const foreign = await request(pathname + "?contentLabels=1", {
+      const foreign = await request(`${pathname}?contentLabels=1`, {
         bearer: strangerToken,
       })
       expect(foreign.status).toBe(404)
@@ -675,7 +702,7 @@ describe("package content-label representation", () => {
       "contentLabels=1&contentLabels=1",
     ]) {
       const response = await request(
-        "/api/packages/uploads/" + draft.uploadId + "?" + query,
+        `/api/packages/uploads/${draft.uploadId}?${query}`,
         { bearer: ownerToken },
       )
       expect(response.status).toBe(422)
@@ -690,7 +717,7 @@ describe("package content-label representation", () => {
         headers: {
           Host: "localhost",
           Origin: "http://localhost",
-          Authorization: "Bearer " + ownerToken,
+          Authorization: `Bearer ${ownerToken}`,
           "Content-Type": "application/octet-stream",
           "Idempotency-Key": randomUUID(),
         },
@@ -699,7 +726,7 @@ describe("package content-label representation", () => {
     )
     expect(invalidUpload.status).toBe(422)
     const invalidInstall = await request(
-      "/api/packages/uploads/" + draft.uploadId + "/install?contentLabels=2",
+      `/api/packages/uploads/${draft.uploadId}/install?contentLabels=2`,
       {
         bearer: ownerToken,
         body: {

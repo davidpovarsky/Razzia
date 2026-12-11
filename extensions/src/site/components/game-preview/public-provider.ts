@@ -12,44 +12,58 @@ export async function readPublicPreviewResponse(
   request: typeof fetch = fetch,
 ): Promise<Response> {
   const url = `/api/extensions/preview/public/${encodeURIComponent(id)}`
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  signal.throwIfAborted()
+
+  try {
+    const response = await request(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+    })
+
+    if (
+      response.status === 408 ||
+      response.status === 429 ||
+      response.status >= 500
+    ) {
+      await response.body?.cancel()
+    } else {
+      return response
+    }
+  } catch (error) {
     signal.throwIfAborted()
 
-    try {
-      const response = await request(url, {
-        signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-        credentials: "omit",
-        cache: "no-store",
-        redirect: "error",
-      })
-
-      if (
-        attempt === 0 &&
-        (response.status === 408 ||
-          response.status === 429 ||
-          response.status >= 500)
-      ) {
-        await response.body?.cancel()
-
-        continue
-      }
-
-      return response
-    } catch (error) {
-      signal.throwIfAborted()
-
-      if (
-        attempt ||
-        !(
-          error instanceof TypeError ||
-          (error instanceof DOMException && error.name === "TimeoutError")
-        )
-      ) {
-        throw error
-      }
+    if (!(
+      error instanceof TypeError ||
+      (error instanceof DOMException && error.name === "TimeoutError")
+    )) {
+      throw error
     }
   }
-  throw new Error("Public example unavailable")
+
+  signal.throwIfAborted()
+
+  try {
+    const response = await request(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+    })
+
+    return response
+  } catch (error) {
+    signal.throwIfAborted()
+
+    throw error
+  }
+}
+
+function publicPreviewParentOrigin(
+  parentLocation: Pick<Location, "origin"> | null | undefined,
+) {
+  return parentLocation?.origin
 }
 
 /** Fixed public projection only. Never falls back to an account or accepts a tenant ID. */
@@ -90,20 +104,22 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
           throw new Error("Public example changed")
         }
 
-        const packageContext = draft.packageContext
+        const { packageContext } = draft
 
         if (
           packageContext &&
           "kind" in packageContext &&
           packageContext.kind === "published-package"
         ) {
-          const parentOrigin = globalThis.location?.origin
+          const parentOrigin = publicPreviewParentOrigin(globalThis.location)
 
           if (
             !parentOrigin ||
             packageContext.publication.runtimeOrigin === parentOrigin
           ) {
-            throw new Error("Public package runtime must use an isolated origin")
+            throw new Error(
+              "Public package runtime must use an isolated origin",
+            )
           }
         }
 
@@ -133,21 +149,24 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
             ...(draft.packageContext
               ? { getPackageContext: () => draft.packageContext }
               : {}),
-            authorizeMedia: async (urls, nextSignal) => {
-              nextSignal.throwIfAborted()
+            authorizeMedia: (urls, nextSignal) =>
+              new Promise((resolve) => {
+                nextSignal.throwIfAborted()
 
-              return urls.map((url) => {
-                const asset = draft.packageContext?.assets.find(
-                  (item) => item.url === url,
+                resolve(
+                  urls.map((url) => {
+                    const asset = draft.packageContext?.assets.find(
+                      (item) => item.url === url,
+                    )
+
+                    if (!asset) {
+                      throw new Error("Public account media denied")
+                    }
+
+                    return asset
+                  }),
                 )
-
-                if (!asset) {
-                  throw new Error("Public account media denied")
-                }
-
-                return asset
-              })
-            },
+              }),
             revalidate: async (nextSignal) => {
               const latest = await read(nextSignal)
 

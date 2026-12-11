@@ -881,3 +881,24 @@
   outline: 4px solid var(--gold);
   outline-offset: 2px;
 }
+
+/* The original Years ink is for the cream mat. A text-choice number sits
+   on a dark chip, so keep its cream ink local to that choice in every state. */
+.tzv4-stage[data-theme-palette="through-the-years"]:not([data-original-family])
+  .choice-slot[data-answer-layout="text"] {
+  --image-answer-badge-ink: #fff7e9;
+}
+.tzv4-stage[data-theme-palette="through-the-years"]:not([data-original-family])
+  .choice-slot[data-answer-layout="text"]
+  .answer-index {
+  background: #39212a;
+  border-color: #b27836;
+  box-shadow: none;
+  text-shadow: none;
+  letter-spacing: normal;
+}
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette="through-the-years"]:not([data-original-family])
+  .choice-slot[data-answer-layout]
+  .answer-index {
+  font-size: calc(22px / var(--scale));
+}

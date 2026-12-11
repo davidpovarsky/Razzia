@@ -205,7 +205,10 @@ export function derivePackageContentLabels(
     const normalized = normalizePackageDocument(pkg, content.path)
 
     if (content.kind === "game") {
-      const check = preflightShowImport(JSON.stringify(normalized), content.path)
+      const check = preflightShowImport(
+        JSON.stringify(normalized),
+        content.path,
+      )
 
       if (!check.ok) {
         throw new Error("PACKAGE_GAME_INVALID")
@@ -254,7 +257,9 @@ export function derivePackageContentLabels(
 
     return {
       ...identity,
-      ...(displayNames.en === undefined ? {} : { displayName: displayNames.en }),
+      ...(displayNames.en === undefined
+        ? {}
+        : { displayName: displayNames.en }),
       ...(Object.keys(displayNames).length ? { displayNames } : {}),
     }
   })

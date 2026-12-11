@@ -52,15 +52,23 @@ export function installPublicCatalogueGame(
   // Identity is taken from the approved, editable authored template, not
   // from the customer's subsequently edited copy.
   const packageConfigured = publicPackageConfigured(catalogueId)
-  const publication = packageConfigured ? readConfiguredPublicPackage(catalogueId) : null
+  const publication = packageConfigured
+    ? readConfiguredPublicPackage(catalogueId)
+    : null
 
   if (packageConfigured && !publication) {
-    throw new CompositeStorageError("Public package unavailable", StatusCodes.NOT_FOUND)
+    throw new CompositeStorageError(
+      "Public package unavailable",
+      StatusCodes.NOT_FOUND,
+    )
   }
 
   if (publication) {
     if (!injections.installPublicPackage) {
-      throw new CompositeStorageError("Package installation unavailable", StatusCodes.SERVICE_UNAVAILABLE)
+      throw new CompositeStorageError(
+        "Package installation unavailable",
+        StatusCodes.SERVICE_UNAVAILABLE,
+      )
     }
 
     try {
@@ -75,16 +83,14 @@ export function installPublicCatalogueGame(
   }
 
   const celebration = celebrationGame(catalogueId)
-  const show = publication?.show ?? (
-    celebration
+  const show =
+    publication?.show ??
+    (celebration
       ? celebrationShow(celebration, { editable: true })
-      : example.show
-  )
+      : example.show)
   const templateRevision = publication
     ? publication.context.publicationDigest
-    : createHash("sha256")
-        .update(JSON.stringify(show))
-        .digest("hex")
+    : createHash("sha256").update(JSON.stringify(show)).digest("hex")
   const service = new CompositeStorageService(injections)
   const receiptPath = injections.getPath(
     `extensions/gallery-installs/${example.metadata.id}.json`,

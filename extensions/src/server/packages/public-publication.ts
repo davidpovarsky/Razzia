@@ -1,7 +1,10 @@
 import fs from "node:fs"
 import path from "node:path"
 import { z } from "zod"
-import { PACKAGE_LIMITS, packageDigestSchema } from "../../core/packages/manifest"
+import {
+  PACKAGE_LIMITS,
+  packageDigestSchema,
+} from "../../core/packages/manifest"
 import {
   PUBLIC_PACKAGE_TARGETS,
   publicPackageMediaPath,
@@ -28,20 +31,26 @@ import { PackageError } from "./error"
 const digestJson = (value: unknown) => packageSha(canonicalJson(value))
 const buildSchema = z.record(
   z.string(),
-  z.strictObject({
-    js: z.string().min(1).max(3_000_000),
-    css: z.string().max(3_000_000),
-    assets: z.record(z.string().max(512), z.string().max(8_000_000))
-      .refine((assets) => Object.keys(assets).length <= PACKAGE_LIMITS.files),
-  }).superRefine((entry, ctx) => {
-    if (
-      entry.js.length + entry.css.length > 3_000_000 ||
-      /<\/script/iu.test(entry.js) ||
-      /<\/style/iu.test(entry.css)
-    ) {
-      ctx.addIssue({ code: "custom", message: "PUBLIC_PACKAGE_WORKER_OUTPUT" })
-    }
-  }),
+  z
+    .strictObject({
+      js: z.string().min(1).max(3_000_000),
+      css: z.string().max(3_000_000),
+      assets: z
+        .record(z.string().max(512), z.string().max(8_000_000))
+        .refine((assets) => Object.keys(assets).length <= PACKAGE_LIMITS.files),
+    })
+    .superRefine((entry, ctx) => {
+      if (
+        entry.js.length + entry.css.length > 3_000_000 ||
+        /<\/script/iu.test(entry.js) ||
+        /<\/style/iu.test(entry.css)
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          message: "PUBLIC_PACKAGE_WORKER_OUTPUT",
+        })
+      }
+    }),
 )
 const buildReceiptSchema = z.object({
   sourceDigest: packageDigestSchema,
@@ -49,6 +58,7 @@ const buildReceiptSchema = z.object({
   mediaValidated: z.literal(true),
   error: z.never().optional(),
 })
+
 export const publicPackageReviewSchema = z.strictObject({
   formatVersion: z.literal(1),
   publication: publicPackagePublicationSchema,
@@ -59,22 +69,26 @@ export const publicPackageReviewSchema = z.strictObject({
   accessibilityReviewed: z.literal(true),
   performanceReviewed: z.literal(true),
 })
+
 const publicationIndexSchema = z
   .strictObject({
     formatVersion: z.literal(1),
-    entries: z.array(
-      z.strictObject({
-        catalogueId: z.enum(["number-quest", "time-travellers"]),
-        publicationDigest: packageDigestSchema,
-        enabled: z.boolean(),
-      }),
-    ).max(32),
+    entries: z
+      .array(
+        z.strictObject({
+          catalogueId: z.enum(["number-quest", "time-travellers"]),
+          publicationDigest: packageDigestSchema,
+          enabled: z.boolean(),
+        }),
+      )
+      .max(32),
   })
   .superRefine((value, ctx) => {
     const active = value.entries.filter((entry) => entry.enabled)
 
     if (
-      new Set(active.map((entry) => entry.catalogueId)).size !== active.length ||
+      new Set(active.map((entry) => entry.catalogueId)).size !==
+        active.length ||
       new Set(value.entries.map((entry) => entry.publicationDigest)).size !==
         value.entries.length
     ) {
@@ -83,10 +97,12 @@ const publicationIndexSchema = z
   })
 
 export type PublicPackageIndex = z.infer<typeof publicationIndexSchema>
+
 export interface VerifiedPublicPackage {
   readonly context: PublishedPackagePreviewContext
   readonly show: z.infer<typeof tadaShowV1Schema>
 }
+
 const verified = new WeakMap<
   VerifiedPublicPackage,
   { source: Buffer; build: Buffer; pkg: PortablePackage }
@@ -130,18 +146,22 @@ export function readPublicationFile(file: string, maximum: number): Buffer {
 export function readPublicationIndex(root: string): PublicPackageIndex {
   const stat = fs.lstatSync(root)
 
-  if (!stat.isDirectory() || stat.isSymbolicLink() || (stat.mode & 0o022) !== 0) {
+  if (
+    !stat.isDirectory() ||
+    stat.isSymbolicLink() ||
+    (stat.mode & 0o022) !== 0
+  ) {
     throw new PackageError("PUBLIC_PACKAGE_ROOT", 409)
   }
 
   return publicationIndexSchema.parse(
-    JSON.parse(readPublicationFile(path.join(root, "index.json"), 16_384).toString()),
+    JSON.parse(
+      readPublicationFile(path.join(root, "index.json"), 16_384).toString(),
+    ),
   )
 }
 
-export function bindPublicPackageShow(
-  catalogueId: PublicPackageCatalogueId,
-) {
+export function bindPublicPackageShow(catalogueId: PublicPackageCatalogueId) {
   const example = getPublicDemo(catalogueId)
   const target = PUBLIC_PACKAGE_TARGETS[catalogueId]
 
@@ -187,9 +207,11 @@ function assertEmbeddedAssets(input: {
   const requested = new Set(input.definition.sandbox?.assetPaths ?? [])
 
   for (const reference of requested) {
-    if (!input.pkg.manifest.files.some(
-      (file) => file.path === reference && kinds.has(file.kind),
-    )) {
+    if (
+      !input.pkg.manifest.files.some(
+        (file) => file.path === reference && kinds.has(file.kind),
+      )
+    ) {
       throw new PackageError("PUBLIC_PACKAGE_EMBEDDED_ASSET_PIN", 409)
     }
   }
@@ -200,7 +222,9 @@ function assertEmbeddedAssets(input: {
     if (
       !kinds.has(file.kind) ||
       (!requested.has(file.path) &&
-        !input.definition.assets.some((asset) => asset.url === input.publicUrl(file.path)))
+        !input.definition.assets.some(
+          (asset) => asset.url === input.publicUrl(file.path),
+        ))
     ) {
       continue
     }
@@ -212,7 +236,7 @@ function assertEmbeddedAssets(input: {
       throw new PackageError("PUBLIC_PACKAGE_EMBEDDED_ASSET_PIN", 409)
     }
 
-    expected.set(file.path, "data:" + type + ";base64," + bytes.toString("base64"))
+    expected.set(file.path, `data:${type};base64,${bytes.toString("base64")}`)
   }
 
   if (
@@ -235,7 +259,7 @@ function materialize(input: {
   const { pkg } = input
   const runtimeOrigin = readPublicPackageRuntimeOrigin(input.runtimeOrigin)
   const receipt = buildReceiptSchema.parse(input.buildReceipt)
-  const content = pkg.manifest.contents[0]
+  const content = pkg.manifest.contents.at(0)
 
   if (
     !runtimeOrigin ||
@@ -302,12 +326,14 @@ function materialize(input: {
     assets: bundle[target.themeId].assets,
     publicUrl,
   })
-  const assets = [...new Map(
-    definition.assets.map((asset) => [
-      asset.url,
-      { url: asset.url, sha256: asset.sha256, bytes: asset.bytes },
-    ]),
-  ).values()].sort((a, b) => a.url.localeCompare(b.url))
+  const assets = [
+    ...new Map(
+      definition.assets.map((asset) => [
+        asset.url,
+        { url: asset.url, sha256: asset.sha256, bytes: asset.bytes },
+      ]),
+    ).values(),
+  ].sort((a, b) => a.url.localeCompare(b.url))
   const { catalogueShowDigest, show } = bindPublicPackageShow(input.catalogueId)
   const definitions = [definition]
   const publication = publicPackagePublicationSchema.parse({
@@ -377,14 +403,23 @@ export function readPublicPackagePublication(input: {
   const root = path.join(input.root, entry.publicationDigest)
   const stat = fs.lstatSync(root)
 
-  if (!stat.isDirectory() || stat.isSymbolicLink() || (stat.mode & 0o022) !== 0) {
+  if (
+    !stat.isDirectory() ||
+    stat.isSymbolicLink() ||
+    (stat.mode & 0o022) !== 0
+  ) {
     throw new PackageError("PUBLIC_PACKAGE_DIRECTORY", 409)
   }
 
-  const source = readPublicationFile(path.join(root, "source.tadazz"), PACKAGE_LIMITS.archiveBytes)
+  const source = readPublicationFile(
+    path.join(root, "source.tadazz"),
+    PACKAGE_LIMITS.archiveBytes,
+  )
   const build = readPublicationFile(path.join(root, "bundle.json"), 8_000_000)
   const review = publicPackageReviewSchema.parse(
-    JSON.parse(readPublicationFile(path.join(root, "review.json"), 32_768).toString()),
+    JSON.parse(
+      readPublicationFile(path.join(root, "review.json"), 32_768).toString(),
+    ),
   )
   const record = materialize({
     catalogueId: entry.catalogueId,
@@ -392,12 +427,18 @@ export function readPublicPackagePublication(input: {
     pkg: unpackPackage(source),
     build,
     buildReceipt: JSON.parse(
-      readPublicationFile(path.join(root, "build-result.json"), 65_536).toString(),
+      readPublicationFile(
+        path.join(root, "build-result.json"),
+        65_536,
+      ).toString(),
     ),
     qaEvidence: readPublicationFile(path.join(root, "qa-evidence"), 2_000_000),
   })
   const declaration = JSON.parse(
-    readPublicationFile(path.join(root, "publication.json"), 2_000_000).toString(),
+    readPublicationFile(
+      path.join(root, "publication.json"),
+      2_000_000,
+    ).toString(),
   ) as unknown
 
   if (
@@ -448,7 +489,10 @@ export function publicPackageInstallBytes(value: VerifiedPublicPackage) {
   return { source: Buffer.from(bytes.source), build: Buffer.from(bytes.build) }
 }
 
-export function readPublicPackageMedia(value: VerifiedPublicPackage, url: string) {
+export function readPublicPackageMedia(
+  value: VerifiedPublicPackage,
+  url: string,
+) {
   const parsed = readPublicPackageMediaPath(url)
   const bytes = verified.get(value)
   const asset = value.context.assets.find((entry) => entry.url === url)
@@ -481,7 +525,10 @@ export function readPublicPackageMedia(value: VerifiedPublicPackage, url: string
   }
 }
 
-export function readPublicPackageRuntime(value: VerifiedPublicPackage, themeId: string) {
+export function readPublicPackageRuntime(
+  value: VerifiedPublicPackage,
+  themeId: string,
+) {
   const bytes = verified.get(value)
 
   if (!bytes || themeId !== value.context.publication.themeId) {
