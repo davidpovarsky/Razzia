@@ -923,6 +923,11 @@ export const TadazzV4StageAdapter = forwardRef<
     theme?.definition.id === "the-big-12" &&
     screenMode === "win" &&
     Boolean(winner)
+  const royalWinner =
+    theme?.definition.id === "royal-quiz" &&
+    theme.definition.version === "1.1.0" &&
+    screenMode === "win" &&
+    Boolean(winner)
   const schoolFinale = schoolFiles ? (
     <SchoolFilesWinner
       key={confettiKey}
@@ -1010,6 +1015,7 @@ export const TadazzV4StageAdapter = forwardRef<
           .join(" ")}
         data-testid="tadazz-finale-screen"
         data-big12-winner={big12Winner ? "" : undefined}
+        data-royal-winner={royalWinner ? "" : undefined}
       >
         <div className="tz-screen-inner">
           {schoolFinale}
@@ -1094,12 +1100,30 @@ export const TadazzV4StageAdapter = forwardRef<
                     text={winner.name}
                     minFontSize={40}
                   />
+                ) : royalWinner && winner ? (
+                  <StageFitText
+                    as="span"
+                    className="royal-winning-name"
+                    text={winner.name}
+                    minFontSize={40}
+                  />
                 ) : (
                   (winner?.name ?? "")
                 )}
               </div>
               <div ref={winScoreRef} className="tz-win-score">
-                {winner ? stageLabels.points(winner.score) : ""}
+                {royalWinner && winner ? (
+                  <StageFitText
+                    as="span"
+                    className="royal-winning-score"
+                    text={stageLabels.points(winner.score)}
+                    minFontSize={32}
+                  />
+                ) : winner ? (
+                  stageLabels.points(winner.score)
+                ) : (
+                  ""
+                )}
               </div>
             </>
           )}
