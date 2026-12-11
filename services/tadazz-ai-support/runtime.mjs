@@ -6,6 +6,7 @@ import {
   isSensitiveRequest,
   isReturnToGame,
   isSupportRefusal,
+  isSupportContinuation,
 } from "./knowledge.mjs"
 import { safeId } from "./protocol.mjs"
 import { validWav, redact } from "./model.mjs"
@@ -79,8 +80,12 @@ export class SupportRuntime {
       "CREATE TABLE IF NOT EXISTS tas_voice_turns(session TEXT NOT NULL,event TEXT NOT NULL,PRIMARY KEY(session,event));",
     )
   }
-  forget(channel, actor) {
+  forget(channel, actor, sessionId) {
     const owner = this.store.actor(channel, actor)
+    if (sessionId !== undefined) {
+      this.contexts.delete(owner + ":" + sessionId)
+      return
+    }
     for (const [key, value] of this.contexts) {
       if (value.owner === owner) this.contexts.delete(key)
     }
@@ -97,23 +102,27 @@ export class SupportRuntime {
     this.pruneContexts()
     return this.contexts.get(this.store.actor(channel, actor) + ":" + binding.sessionId)?.messages ?? []
   }
-  remember(channel, actor, binding, deadline, text, answer) {
+  remember(channel, actor, binding, deadline, text, answer, topic = "knowledge") {
     const owner = this.store.actor(channel, actor)
     const key = owner + ":" + binding.sessionId
     const messages = [...this.context(channel, actor, binding),
       { role: "user", text: redact(text).slice(0, 400) },
       { role: "assistant", text: redact(answer).slice(0, 400) }].slice(-4)
-    this.contexts.set(key, { owner, sessionId: binding.sessionId, expires: Math.min(binding.expires, deadline), messages })
+    this.contexts.set(key, { owner, sessionId: binding.sessionId, topic, expires: Math.min(binding.expires, deadline), messages })
     while (this.contexts.size > this.policy.config.maxSessions) {
       this.contexts.delete(this.contexts.keys().next().value)
     }
   }
-  timedOutHandoff(channel, actor, binding, topic, lang, signal) {
+  ownedBinding(channel, actor, binding) {
     const current = this.store.binding(channel, actor)
-    if (!signal?.aborted || !current || current.human ||
-        current.sessionId !== binding.sessionId ||
-        current.principal.accountId !== binding.principal.accountId ||
-        current.principal.gameId !== binding.principal.gameId) return null
+    return binding && current && !current.human &&
+      current.sessionId === binding.sessionId &&
+      current.principal.accountId === binding.principal.accountId &&
+      current.principal.gameId === binding.principal.gameId ? current : null
+  }
+  timedOutHandoff(channel, actor, binding, topic, lang, signal) {
+    const current = this.ownedBinding(channel, actor, binding)
+    if (!signal?.aborted || !current) return null
     this.report(channel, actor, { b: binding, topic, why: "dynamic_response_timeout" })
     this.forget(channel, actor)
     this.store.takeover(channel, actor)
@@ -131,7 +140,7 @@ export class SupportRuntime {
         !fresh?.entitlement?.active || !Number.isSafeInteger(fresh.entitlement.expiresAt) ||
         session?.state !== "open" ||
         this.clock() >= Math.min(deadline, session.deadline, fresh.entitlement.expiresAt)) {
-      this.forget(channel, actor)
+      this.forget(channel, actor, binding.sessionId)
       return null
     }
     return fresh
@@ -349,8 +358,14 @@ export class SupportRuntime {
     const currentEvidence = retrieveSupportFacts(text, lang)
     // A known factual article can cover product areas outside the legacy seven
     // topics; the existing deterministic refusal predicate always wins.
-    if (c.intent === "off_topic" && !isSupportRefusal(text) && currentEvidence.length) {
-      c = { intent: "support", topic: "knowledge" }
+    if (c.intent === "off_topic" && !isSupportRefusal(text)) {
+      if (currentEvidence.length) {
+        c = { intent: "support", topic: "knowledge" }
+      } else if (b.sessionId && isSupportContinuation(text) &&
+          this.context(channel, actor, b).length) {
+        const previous = this.contexts.get(this.store.actor(channel, actor) + ":" + b.sessionId)
+        c = { intent: "clarification", topic: previous?.topic ?? "clarify" }
+      }
     }
 
     if (c.intent === "handoff") {
@@ -366,6 +381,11 @@ export class SupportRuntime {
     }
 
     const a = await this.auth(b.principal, signal)
+
+    if (!this.ownedBinding(channel, actor, b)) {
+      this.forget(channel, actor, b.sessionId)
+      return null
+    }
 
     // Credible outage can be reported even if AI authority unavailable.
     if (!a?.entitlement?.active) {
@@ -565,7 +585,11 @@ export class SupportRuntime {
         return result("human", lang, { handoff: true })
       }
     }
-    this.remember(channel, actor, b, t.deadline, text, answer.text)
+    if (!this.ownedBinding(channel, actor, b)) {
+      this.forget(channel, actor, b.sessionId)
+      return null
+    }
+    this.remember(channel, actor, b, t.deadline, text, answer.text, topic)
     return {
       topic, text: answer.text, generated: true,
       sourceIds: answer.sourceIds,
@@ -745,6 +769,11 @@ export class SupportRuntime {
     const signal = AbortSignal.timeout(Math.max(1, remaining))
     const a = b && (await this.auth(b.principal, signal))
 
+    if (b && !this.ownedBinding("voice", actor, b)) {
+      this.forget("voice", actor, b.sessionId)
+      return null
+    }
+
     if (!b || b.human || !a?.entitlement?.active || !b.sessionId) {
       if (b) {
         this.forget("voice", actor)
@@ -770,6 +799,8 @@ export class SupportRuntime {
 
       if (
         !s ||
+        s.account !== b.principal.accountId ||
+        s.game !== b.principal.gameId ||
         s.deadline <= now ||
         s.turns >= this.policy.config.maxTextPerSession
       ) {
@@ -824,6 +855,11 @@ export class SupportRuntime {
     }
 
     const text = await this.transcribe?.(wav, { lang, signal })
+
+    if (!this.ownedBinding("voice", actor, b)) {
+      this.forget("voice", actor, b.sessionId)
+      return null
+    }
 
     if (!text || signal.aborted) {
       this.report("voice", actor, {

@@ -2,7 +2,7 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { createHash, randomBytes } from "node:crypto"
 import { createServer } from "node:http"
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, statSync, existsSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -14,6 +14,8 @@ import { ChannelStore } from "../channel-store.mjs"
 import { SupportRuntime } from "../runtime.mjs"
 import { AlertWorker } from "../outbox.mjs"
 import { createSupportServer } from "../server.mjs"
+import { pcmToWav } from "./render-prompts.mjs"
+import { mockSupportAnswer } from "../test-support.mjs"
 
 const FASTAGI_SCRIPT = fileURLToPath(
   new URL("./support-fastagi.py", import.meta.url),
@@ -316,4 +318,98 @@ srv.serve_forever()
   assert.ok(seen.some((e) => e.path === "/internal/voice/end"))
   assert.ok(cmds.some((c) => c.includes("/he/return_to_game")))
   assert.ok(cmds.includes("SET VARIABLE TAS_RETURN_TO_GAME 1"))
+})
+
+
+test("support-fastagi.py: generated signed voice audio plays privately and star returns to game after cleanup", async (t) => {
+  const work = mkdtempSync(join(tmpdir(), "tas-fastagi-generated-"))
+  const key = "synthetic-dynamic-fastagi-key-01234567890123456789"
+  const principal = { verified: true, accountId: "dynamic-voice-account", gameId: "dynamic-voice-game" }
+  const clock = () => Date.now()
+  const entitlement = () => ({ ...principal, active: true, checkedAt: clock(), expiresAt: clock() + 3600000 })
+  const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
+  const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
+  const store = new ChannelStore(policy, key, clock)
+  const generatedWav = pcmToWav(Buffer.alloc(6 * 48000))
+  assert.ok(generatedWav.toString("base64").length > 65536)
+  let generated = 0
+  let synthesized = 0
+  const runtime = new SupportRuntime({
+    policy, identity, store, clock, flags: { voice: true },
+    authority: async () => ({ entitlement: entitlement(), diagnostic: { available: true, liveRooms: 0, failures: {} } }),
+    phoneLookup: async () => ({ eligible: true, accountId: principal.accountId, gameId: principal.gameId, entitlement: entitlement() }),
+    transcribe: async () => "How do I save the game title?",
+    respond: async (text, context) => { generated += 1; return mockSupportAnswer(text, context) },
+    synthesize: async () => { synthesized += 1; return generatedWav },
+  })
+  const { server } = createSupportServer({
+    runtime, store, alerts: new AlertWorker(policy, {}),
+    keys: { site: key, gateway: key, operator: key + "-operator" },
+  })
+  let proc
+  t.after(async () => {
+    if (proc && proc.exitCode === null && proc.signalCode === null) {
+      await new Promise((resolveExit) => {
+        proc.once("exit", resolveExit)
+        proc.kill("SIGTERM")
+      })
+    }
+    if (server.listening) await new Promise((resolveClose) => server.close(resolveClose))
+    identity.close()
+    policy.close()
+    rmSync(work, { recursive: true, force: true })
+  })
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready))
+  const python = [
+    "import importlib.util,sys",
+    "from pathlib import Path",
+    "spec=importlib.util.spec_from_file_location('fastagi',sys.argv[1])",
+    "mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)",
+    "conf={'base_url':sys.argv[2],'gateway_key':sys.argv[3]}",
+    "srv=mod.SupportFastAGIServer(('127.0.0.1',0),conf=conf,prompts_dir=Path(sys.argv[4]),tmp_dir=sys.argv[4],skip_manifest_check=True)",
+    "print(srv.server_address[1],flush=True)",
+    "srv.serve_forever()",
+  ].join("\n")
+  proc = spawn("python3", ["-B", "-c", python, FASTAGI_SCRIPT,
+    "http://127.0.0.1:" + server.address().port, key, work],
+  { stdio: ["ignore", "pipe", "pipe"] })
+  const port = await new Promise((ready, reject) => {
+    let output = ""
+    proc.stdout.on("data", (data) => {
+      output += data.toString()
+      const first = output.trim().split("\n")[0]
+      if (/^\d+$/.test(first)) ready(Number(first))
+    })
+    proc.on("exit", (code) => reject(new Error("FastAGI exited before readiness: " + code)))
+  })
+  const played = []
+  const commands = await runFastAgiSession(port, [
+    "agi_network_script: caller", "agi_uniqueid: dynamic.call.1",
+    "agi_callerid: +442079460003", "agi_callingpres: 0",
+  ], (command) => {
+    if (command.startsWith("GET DATA ") && command.includes("/lang_select")) return "200 result=2"
+    if (command.startsWith("RECORD FILE ")) {
+      writeFileSync(command.split(" ")[2] + ".wav", sampleWav())
+      return "200 result=0"
+    }
+    if (command.startsWith("STREAM FILE ") && command.includes("/answer-")) {
+      const filename = command.split(" ")[2] + ".wav"
+      assert.deepEqual(readFileSync(filename), generatedWav)
+      assert.equal(statSync(filename).mode & 0o777, 0o600)
+      played.push(filename)
+      return "200 result=42"
+    }
+    return "200 result=0"
+  })
+  assert.equal(generated, 1)
+  assert.equal(synthesized, 1)
+  assert.equal(played.length, 1)
+  assert.equal(existsSync(played[0]), false)
+  assert.ok(commands.some((command) => command.includes("/he/return_to_game")))
+  assert.ok(commands.includes("SET VARIABLE TAS_RETURN_TO_GAME 1"))
+  assert.ok(!commands.some((command) => /\/he\/(?:save|phone|editor)(?: |$)/.test(command)))
+  assert.equal(policy.db.prepare("SELECT state FROM sessions WHERE account=?").get(principal.accountId).state, "closed")
+  const row = policy.db.prepare("SELECT micro_usd,settled FROM usage_reservations WHERE text_turns=1").get()
+  assert.equal(row.micro_usd, 10000)
+  assert.equal(row.settled, 0)
 })

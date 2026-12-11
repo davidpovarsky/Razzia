@@ -7,12 +7,21 @@ const catalog = JSON.parse(
   readFileSync(new URL("./support-catalog.json", import.meta.url), "utf8"),
 )
 const stop = new Set(
-  "a an and are at be can do for from how i in is it me my of on or please the to use with you your tadazz game games help what why אני את של על איך מה זה עם לי אתכם משחק משחקים".split(" "),
+  "a an and are at be can do for from how i in is it me my of on or please the to use with you your tadazz game games help what why אני את של על איך מה זה עם לי אתכם משחק משחקים no not that this those now still tried work לא הוא היא הזה הזאת כן ניסיתי עכשיו עדיין כבר עבד עובד".split(" "),
 )
 const normalize = (text) => text.normalize("NFKC").toLowerCase()
   .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "")
+const aliases = {
+  saving: "save", saved: "save", saves: "save",
+  editing: "edit", edited: "edit", joining: "join", joined: "join",
+  questions: "question", slides: "slide", phones: "phone",
+  licences: "licence", licenses: "licence", license: "licence",
+  participants: "participant", players: "player",
+  "נשמר": "שמירה", "לשמור": "שמירה", "שמירת": "שמירה",
+}
 const words = (text) => [...new Set(
   (normalize(text).match(/[\p{L}\p{N}]+/gu) ?? [])
+    .map((word) => Object.hasOwn(aliases, word) ? aliases[word] : word)
     .filter((word) => word.length > 1 && !stop.has(word)),
 )]
 const catalogIds = new Set(catalog.entries.map((entry) => entry.id))

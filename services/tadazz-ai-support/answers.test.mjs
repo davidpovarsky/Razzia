@@ -33,6 +33,9 @@ test("knowledge retrieval uses original bilingual facts and excludes internal pa
     assert.ok(facts.every((fact) => !Object.hasOwn(fact, "route")))
   }
   assert.deepEqual(retrieveSupportFacts("weather in Antarctica"), [])
+  assert.deepEqual(retrieveSupportFacts("I tried that"), [])
+  assert.deepEqual(retrieveSupportFacts("זה לא עבד"), [])
+  assert.ok(retrieveSupportFacts("saving").some((entry) => entry.id === "editor-save"))
 })
 
 test("generated answer uses current question and bounded evidence without a topic selector", async () => {

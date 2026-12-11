@@ -10,8 +10,8 @@ customer channel flags are unchanged.
 Knowledge answers now use the original 77-entry bilingual candidate package,
 copied verbatim into support-catalog.json, with its existing navigation IDs.
 The local retriever passes bounded facts, cited IDs and redacted conversation to
-one provider response request. Source paths, account IDs, game IDs and executable
-navigation actions are never passed to that provider. The model can suggest only
+one provider response request. Internal source-path metadata, service account/game
+identity fields and executable navigation actions are not supplied to that provider. The model can suggest only
 navigation IDs belonging to its cited facts; the native resolver still owns all
 role, selected-game, feature-flag and route checks. This change does not mount a
 native chat panel or assert that a navigation target is available in production.

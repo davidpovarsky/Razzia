@@ -98,6 +98,16 @@ export function isSupportRefusal(text) {
     )
 }
 
+// These bounded continuations are usable only with an existing admitted
+// conversation. They do not grant standalone scope or override security refusal.
+export function isSupportContinuation(text) {
+  const t = normalizeText(text)
+  if (!t || t.length > 200) return false
+  return /^(?:(?:i(?:['’]ve| have)? )?(?:tried (?:that|it|those steps)|already (?:tried|did) (?:that|it))|(?:it|that|this)(?: still)? (?:does(?: not|n['’]t)|did(?: not|n['’]t)) work|what (?:should i (?:do|try)|do i do) next|what next|(?:what|and) now|ניסיתי(?: כבר)? את זה|זה (?:עדיין )?לא (?:עבד|עובד)|מה (?:לעשות|לנסות) עכשיו|מה עכשיו)[.!? ]*$/iu.test(t) ||
+    /^(?:(?:on|using|i['’]m using|i am using) (?:an? )?)?(?:iphone|ipad|android|windows|mac(?:os)?|chrome|safari|firefox)[.!? ]*$/iu.test(t) ||
+    /^(?:אני (?:משתמש|משתמשת) ב|ב)?(?:אייפד|אייפון|אנדרואיד|כרום|ספארי|מחשב)[.!? ]*$/u.test(t)
+}
+
 export function classify(text) {
   if (typeof text !== "string" || text.length > 2000) {
     return { intent: "off_topic", topic: "scope" }
