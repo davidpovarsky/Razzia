@@ -174,11 +174,17 @@ const registeredVersionAdmission = []
 const skipVersionSdk = process.env.TADAZZ_FULL_SHOW_SKIP_VERSION_SDK === "1"
 const revealTimingMode = process.env.TADAZZ_FULL_SHOW_REVEAL_TIMING === "1"
 const revealAudioMode = process.env.TADAZZ_FULL_SHOW_REVEAL_AUDIO === "1"
-const versionCheckLabel = revealAudioMode
-  ? "native result cue ownership and timing"
-  : revealTimingMode
-    ? "native Try-a-Round reveal timing"
-    : "version admission, localized phases and native audio"
+const versionCheckLabel = (() => {
+  if (revealAudioMode) {
+    return "native result cue ownership and timing"
+  }
+
+  if (revealTimingMode) {
+    return "native Try-a-Round reveal timing"
+  }
+
+  return "version admission, localized phases and native audio"
+})()
 const dist = path.join(root, "extensions/src/mcp-app/widget/dist")
 const manifestBytes = fs.readFileSync(
   path.join(dist, "full-show-artifact.json"),
@@ -728,6 +734,7 @@ try {
     server.listen(0, "127.0.0.1", resolve)
   })
   base = `http://127.0.0.1:${server.address().port}`
+
   if (versionAdmissionMode && !skipVersionSdk) {
     await run(
       "sdk / all registered version refs / five phases",
@@ -780,17 +787,27 @@ try {
       300000,
     )
   }
+
   for (const engine of requestedBrowsers) {
     browser = await (engine === "webkit" ? webkit : chromium).launch(
-      engine === "chromium" && process.env.TADAZZ_FULL_SHOW_CHROMIUM_EXECUTABLE
-        ? {
+      (() => {
+        if (
+          engine === "chromium" &&
+          process.env.TADAZZ_FULL_SHOW_CHROMIUM_EXECUTABLE
+        ) {
+          return {
             executablePath: process.env.TADAZZ_FULL_SHOW_CHROMIUM_EXECUTABLE,
             headless: true,
             args: ["--autoplay-policy=user-gesture-required"],
           }
-        : engine === "chromium" && process.platform === "win32"
-          ? { channel: "msedge", headless: true }
-          : { headless: engine !== "webkit" || !gtkWebkit },
+        }
+
+        if (engine === "chromium" && process.platform === "win32") {
+          return { channel: "msedge", headless: true }
+        }
+
+        return { headless: engine !== "webkit" || !gtkWebkit }
+      })(),
     )
     const browserVersion = browser.version()
     engines.push({
@@ -836,6 +853,7 @@ try {
               call.rejected = error.name
             },
           )
+
           return result
         }
         window.__cspViolations = []
@@ -1013,6 +1031,7 @@ try {
           chapter.id,
           { timeout: versionAdmissionMode ? 45000 : 10000 },
         )
+
         if (versionAdmissionMode) {
           await child.waitForFunction(
             () => document.fonts.status === "loaded",
@@ -1039,13 +1058,17 @@ try {
           `${engine} / ${theme} ${versionCheckLabel}`,
           async () => {
             observations.push(
-              await (
-                revealAudioMode
-                  ? verifyMcpRevealAudio
-                  : revealTimingMode
-                    ? verifyRevealTiming
-                    : verifyVersionAdmission
-              )({
+              await (() => {
+                if (revealAudioMode) {
+                  return verifyMcpRevealAudio
+                }
+
+                if (revealTimingMode) {
+                  return verifyRevealTiming
+                }
+
+                return verifyVersionAdmission
+              })()({
                 page,
                 scenario,
                 engine,
@@ -1084,6 +1107,7 @@ try {
         )
         await prepareHostNavigation(page, "close version-admission context")
         await context.close()
+
         continue
       }
 
@@ -3228,11 +3252,17 @@ try {
         registeredVersionAdmissionSkipped:
           versionAdmissionMode && skipVersionSdk,
         requestedRefs: versionAdmissionMode ? requestedThemes : undefined,
-        requestedLocales: versionAdmissionMode
-          ? revealTimingMode || revealAudioMode
-            ? ["en"]
-            : ["he", "en"]
-          : undefined,
+        requestedLocales: (() => {
+          if (!versionAdmissionMode) {
+            return undefined
+          }
+
+          if (revealTimingMode || revealAudioMode) {
+            return ["en"]
+          }
+
+          return ["he", "en"]
+        })(),
         requiredChecks: versionAdmissionMode
           ? [
               ...(skipVersionSdk
