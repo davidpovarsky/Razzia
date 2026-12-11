@@ -1,0 +1,922 @@
+{
+  "sourceRoot": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f",
+  "sourceSha": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+  "fixtureSha256": "83de3eb30ee4359da7b2004e5822ee38082f9e8e392d82c8b1ce03eb6c66fe63",
+  "scope": "Actual public MarketingSite and digest-verified native runtime; real isolated source API; no consent injection",
+  "builds": [
+    {
+      "mode": "after",
+      "source": "bfa62cdff0b226f8e1931746e9f07c68f340f1f3",
+      "inputs": 3375,
+      "scriptBytes": 10340967,
+      "scriptSha256": "49fc0bd88933300af870d30ea55a0307ed61a952fc36aa7d194cd1472cc39dc9",
+      "cssBytes": 625912,
+      "cssSha256": "da052750c550324e554d8e27f7aa1ce3e98635698a9caac36ec786f0365c8d1d",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45
+    }
+  ],
+  "cases": [
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "after-crown-public-en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual click",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-close",
+        "label": "Close",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "binding": {
+        "publicStops": 62,
+        "publicFinal": 62,
+        "nativeChapters": 98,
+        "nativeFinalIndex": 97,
+        "cardKey": "thank-you",
+        "authoredTitle": "Thanks for playing together!",
+        "immutableRevision": "5204cd4a1749d017e282672db65430cdaa46f6f7a02eed1d88e887e030345d51",
+        "theme": {
+          "id": "royal-quiz",
+          "version": "1.1.0",
+          "overrides": {}
+        }
+      },
+      "images": [
+        "after-crown-public-en-phone.png",
+        "after-crown-public-en-phone-expanded.png",
+        "after-crown-public-en-landscape.png",
+        "after-crown-public-en-projector.png"
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "name": "after-crown-public-he",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "consentChoiceStarted": true,
+      "choice": {
+        "method": "actual click",
+        "status": 200
+      },
+      "focusAfterChoice": {
+        "inside": true,
+        "tag": "BUTTON",
+        "testId": "game-viewer-close",
+        "label": "סגירה",
+        "enabled": true,
+        "width": 44,
+        "height": 44
+      },
+      "binding": {
+        "publicStops": 62,
+        "publicFinal": 62,
+        "nativeChapters": 98,
+        "nativeFinalIndex": 97,
+        "cardKey": "thank-you",
+        "authoredTitle": "Thanks for playing together!",
+        "immutableRevision": "5204cd4a1749d017e282672db65430cdaa46f6f7a02eed1d88e887e030345d51",
+        "theme": {
+          "id": "royal-quiz",
+          "version": "1.1.0",
+          "overrides": {}
+        }
+      },
+      "images": [
+        "after-crown-public-he-phone.png",
+        "after-crown-public-he-phone-expanded.png",
+        "after-crown-public-he-landscape.png"
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "after-crown-native-phone-long-en",
+      "config": {
+        "id": "phone-long-en",
+        "locale": "en",
+        "width": 390,
+        "height": 844,
+        "portrait": true
+      },
+      "binding": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": true,
+        "fixedEmbedded": false,
+        "authoredGeometry": false,
+        "emptyWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "native": {
+        "route": {
+          "kind": "actual-ApplicationPreviewStage",
+          "family": "royal-quiz",
+          "chapter": 98,
+          "chapters": 98,
+          "cardKey": "thank-you",
+          "cardKind": "closing",
+          "authoredTitle": "Thanks for playing together!",
+          "locale": "en",
+          "syntheticLongWinner": true,
+          "fixedEmbedded": false,
+          "authoredGeometry": false,
+          "emptyWinner": false,
+          "sourceFactory": "getPublicDemo",
+          "publicDigestLoader": false,
+          "publicModal": false
+        },
+        "errors": [],
+        "committed": 1
+      },
+      "image": "after-crown-native-phone-long-en.png",
+      "geometry": {
+        "stage": {
+          "tag": "DIV",
+          "classes": "tzv4-stage stage-show",
+          "text": "/* Keep the original Big12 typeface and pastel artwork. Dark plum copy\n   stays readable on the light stationery; Studio element overrides retain\n   their native important precedence. */\n.tzv4-stage[data-theme-palette=\"the-big-12\"] .interlude-panel {\n  inset: 18% 12%;\n  gap: 30px;\n  padding: 0;\n}\n\n.",
+          "rect": {
+            "x": 0,
+            "y": 0.00146484375,
+            "width": 390,
+            "height": 843.9970703125,
+            "right": 390,
+            "bottom": 843.99853515625
+          },
+          "font": "Rubik, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(255, 245, 220)",
+          "background": "rgb(10, 18, 33)",
+          "transform": "matrix(0.40625, 0, 0, 0.40625, -480, -1038.77)",
+          "scrollWidth": 960,
+          "clientWidth": 960,
+          "scrollHeight": 2078,
+          "clientHeight": 2078,
+          "scrollTop": 0,
+          "pointerEvents": "none",
+          "aspectRatio": "auto",
+          "flexBasis": "auto",
+          "layout": "portrait"
+        },
+        "namePhysicalPx": 28.000009375
+      },
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "name": "after-crown-native-phone-long-he",
+      "config": {
+        "id": "phone-long-he",
+        "locale": "he",
+        "width": 390,
+        "height": 844,
+        "portrait": true
+      },
+      "binding": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": true,
+        "fixedEmbedded": false,
+        "authoredGeometry": false,
+        "emptyWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "native": {
+        "route": {
+          "kind": "actual-ApplicationPreviewStage",
+          "family": "royal-quiz",
+          "chapter": 98,
+          "chapters": 98,
+          "cardKey": "thank-you",
+          "cardKind": "closing",
+          "authoredTitle": "Thanks for playing together!",
+          "locale": "he",
+          "syntheticLongWinner": true,
+          "fixedEmbedded": false,
+          "authoredGeometry": false,
+          "emptyWinner": false,
+          "sourceFactory": "getPublicDemo",
+          "publicDigestLoader": false,
+          "publicModal": false
+        },
+        "errors": [],
+        "committed": 1
+      },
+      "image": "after-crown-native-phone-long-he.png",
+      "geometry": {
+        "stage": {
+          "tag": "DIV",
+          "classes": "tzv4-stage stage-show",
+          "text": "/* Keep the original Big12 typeface and pastel artwork. Dark plum copy\n   stays readable on the light stationery; Studio element overrides retain\n   their native important precedence. */\n.tzv4-stage[data-theme-palette=\"the-big-12\"] .interlude-panel {\n  inset: 18% 12%;\n  gap: 30px;\n  padding: 0;\n}\n\n.",
+          "rect": {
+            "x": 0,
+            "y": 0.00146484375,
+            "width": 390,
+            "height": 843.9970703125,
+            "right": 390,
+            "bottom": 843.99853515625
+          },
+          "font": "Rubik, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(255, 245, 220)",
+          "background": "rgb(10, 18, 33)",
+          "transform": "matrix(0.40625, 0, 0, 0.40625, -480, -1038.77)",
+          "scrollWidth": 960,
+          "clientWidth": 960,
+          "scrollHeight": 2078,
+          "clientHeight": 2078,
+          "scrollTop": 0,
+          "pointerEvents": "none",
+          "aspectRatio": "auto",
+          "flexBasis": "auto",
+          "layout": "portrait"
+        },
+        "namePhysicalPx": 28.000009375
+      },
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "after-crown-native-projector-long-en",
+      "config": {
+        "id": "projector-long-en",
+        "locale": "en",
+        "width": 1920,
+        "height": 1080,
+        "portrait": false
+      },
+      "binding": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": true,
+        "fixedEmbedded": false,
+        "authoredGeometry": false,
+        "emptyWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "native": {
+        "route": {
+          "kind": "actual-ApplicationPreviewStage",
+          "family": "royal-quiz",
+          "chapter": 98,
+          "chapters": 98,
+          "cardKey": "thank-you",
+          "cardKind": "closing",
+          "authoredTitle": "Thanks for playing together!",
+          "locale": "en",
+          "syntheticLongWinner": true,
+          "fixedEmbedded": false,
+          "authoredGeometry": false,
+          "emptyWinner": false,
+          "sourceFactory": "getPublicDemo",
+          "publicDigestLoader": false,
+          "publicModal": false
+        },
+        "errors": [],
+        "committed": 1
+      },
+      "image": "after-crown-native-projector-long-en.png",
+      "geometry": {
+        "stage": {
+          "tag": "DIV",
+          "classes": "tzv4-stage stage-show",
+          "text": "/* Keep the original Big12 typeface and pastel artwork. Dark plum copy\n   stays readable on the light stationery; Studio element overrides retain\n   their native important precedence. */\n.tzv4-stage[data-theme-palette=\"the-big-12\"] .interlude-panel {\n  inset: 18% 12%;\n  gap: 30px;\n  padding: 0;\n}\n\n.",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1920,
+            "height": 1080,
+            "right": 1920,
+            "bottom": 1080
+          },
+          "font": "Rubik, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(255, 245, 220)",
+          "background": "rgb(10, 18, 33)",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "scrollHeight": 1080,
+          "clientHeight": 1080,
+          "scrollTop": 0,
+          "pointerEvents": "none",
+          "aspectRatio": "auto",
+          "flexBasis": "auto"
+        }
+      },
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "after-crown-native-fixed-embedded-en",
+      "config": {
+        "id": "fixed-embedded-en",
+        "locale": "en",
+        "width": 390,
+        "height": 844,
+        "fixed": true,
+        "portrait": false
+      },
+      "binding": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": true,
+        "fixedEmbedded": true,
+        "authoredGeometry": false,
+        "emptyWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "native": {
+        "route": {
+          "kind": "actual-ApplicationPreviewStage",
+          "family": "royal-quiz",
+          "chapter": 98,
+          "chapters": 98,
+          "cardKey": "thank-you",
+          "cardKind": "closing",
+          "authoredTitle": "Thanks for playing together!",
+          "locale": "en",
+          "syntheticLongWinner": true,
+          "fixedEmbedded": true,
+          "authoredGeometry": false,
+          "emptyWinner": false,
+          "sourceFactory": "getPublicDemo",
+          "publicDigestLoader": false,
+          "publicModal": false
+        },
+        "errors": [],
+        "committed": 1
+      },
+      "image": "after-crown-native-fixed-embedded-en.png",
+      "geometry": {
+        "stage": {
+          "tag": "DIV",
+          "classes": "tzv4-stage stage-show",
+          "text": "/* Keep the original Big12 typeface and pastel artwork. Dark plum copy\n   stays readable on the light stationery; Studio element overrides retain\n   their native important precedence. */\n.tzv4-stage[data-theme-palette=\"the-big-12\"] .interlude-panel {\n  inset: 18% 12%;\n  gap: 30px;\n  padding: 0;\n}\n\n.",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 376,
+            "height": 211.5,
+            "right": 376,
+            "bottom": 211.5
+          },
+          "font": "Rubik, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(255, 245, 220)",
+          "background": "rgb(10, 18, 33)",
+          "transform": "matrix(0.195833, 0, 0, 0.195833, -960, -540)",
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "scrollHeight": 1080,
+          "clientHeight": 1080,
+          "scrollTop": 0,
+          "pointerEvents": "none",
+          "aspectRatio": "auto",
+          "flexBasis": "auto"
+        }
+      },
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "after-crown-native-authored-geometry-en",
+      "config": {
+        "id": "authored-geometry-en",
+        "locale": "en",
+        "width": 390,
+        "height": 844,
+        "geometry": true,
+        "portrait": false
+      },
+      "binding": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": true,
+        "fixedEmbedded": false,
+        "authoredGeometry": true,
+        "emptyWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "native": {
+        "route": {
+          "kind": "actual-ApplicationPreviewStage",
+          "family": "royal-quiz",
+          "chapter": 98,
+          "chapters": 98,
+          "cardKey": "thank-you",
+          "cardKind": "closing",
+          "authoredTitle": "Thanks for playing together!",
+          "locale": "en",
+          "syntheticLongWinner": true,
+          "fixedEmbedded": false,
+          "authoredGeometry": true,
+          "emptyWinner": false,
+          "sourceFactory": "getPublicDemo",
+          "publicDigestLoader": false,
+          "publicModal": false
+        },
+        "errors": [],
+        "committed": 1
+      },
+      "image": "after-crown-native-authored-geometry-en.png",
+      "geometry": {
+        "stage": {
+          "tag": "DIV",
+          "classes": "tzv4-stage stage-show",
+          "text": "/* Keep the original Big12 typeface and pastel artwork. Dark plum copy\n   stays readable on the light stationery; Studio element overrides retain\n   their native important precedence. */\n.tzv4-stage[data-theme-palette=\"the-big-12\"] .interlude-panel {\n  inset: 18% 12%;\n  gap: 30px;\n  padding: 0;\n}\n\n.",
+          "rect": {
+            "x": 0,
+            "y": 312.3125,
+            "width": 390,
+            "height": 219.375,
+            "right": 390,
+            "bottom": 531.6875
+          },
+          "font": "Rubik, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(255, 245, 220)",
+          "background": "rgb(10, 18, 33)",
+          "transform": "matrix(0.203125, 0, 0, 0.203125, -960, -540)",
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "scrollHeight": 1080,
+          "clientHeight": 1080,
+          "scrollTop": 0,
+          "pointerEvents": "none",
+          "aspectRatio": "auto",
+          "flexBasis": "auto"
+        }
+      },
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "name": "after-crown-native-empty-winner-en",
+      "config": {
+        "id": "empty-winner-en",
+        "locale": "en",
+        "width": 390,
+        "height": 844,
+        "empty": true,
+        "portrait": false
+      },
+      "binding": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": false,
+        "fixedEmbedded": false,
+        "authoredGeometry": false,
+        "emptyWinner": true,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "native": {
+        "route": {
+          "kind": "actual-ApplicationPreviewStage",
+          "family": "royal-quiz",
+          "chapter": 98,
+          "chapters": 98,
+          "cardKey": "thank-you",
+          "cardKind": "closing",
+          "authoredTitle": "Thanks for playing together!",
+          "locale": "en",
+          "syntheticLongWinner": false,
+          "fixedEmbedded": false,
+          "authoredGeometry": false,
+          "emptyWinner": true,
+          "sourceFactory": "getPublicDemo",
+          "publicDigestLoader": false,
+          "publicModal": false
+        },
+        "errors": [],
+        "committed": 1
+      },
+      "image": "after-crown-native-empty-winner-en.png",
+      "geometry": {
+        "stage": {
+          "tag": "DIV",
+          "classes": "tzv4-stage stage-show",
+          "text": "/* Keep the original Big12 typeface and pastel artwork. Dark plum copy\n   stays readable on the light stationery; Studio element overrides retain\n   their native important precedence. */\n.tzv4-stage[data-theme-palette=\"the-big-12\"] .interlude-panel {\n  inset: 18% 12%;\n  gap: 30px;\n  padding: 0;\n}\n\n.",
+          "rect": {
+            "x": 0,
+            "y": 0.00146484375,
+            "width": 390,
+            "height": 843.9970703125,
+            "right": 390,
+            "bottom": 843.99853515625
+          },
+          "font": "Rubik, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(255, 245, 220)",
+          "background": "rgb(10, 18, 33)",
+          "transform": "matrix(0.40625, 0, 0, 0.40625, -480, -1038.77)",
+          "scrollWidth": 960,
+          "clientWidth": 960,
+          "scrollHeight": 2078,
+          "clientHeight": 2078,
+          "scrollTop": 0,
+          "pointerEvents": "none",
+          "aspectRatio": "auto",
+          "flexBasis": "auto",
+          "layout": "portrait"
+        }
+      },
+      "status": "FAIL",
+      "failures": [
+        "AssertionError [ERR_ASSERTION]: Portrait capability remains scoped\n\ntrue !== false\n\n    at runNativeCrown (file:///mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/harness-public-v2/native-check.mjs:571:11)\n    at async file:///mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/harness-public-v2/native-check.mjs:621:84"
+      ]
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3650735,
+      "sha256": "3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "engine": "chromium",
+      "locale": "en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221/renderer.mjs",
+      "status": 200,
+      "bytes": 3650735,
+      "sha256": "3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3650735,
+      "sha256": "3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "engine": "chromium",
+      "locale": "he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221/renderer.mjs",
+      "status": 200,
+      "bytes": 3650735,
+      "sha256": "3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/royal-quiz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 9012,
+      "sha256": "fc83d5e01c9578fe232ec1c3d0030c2fe26742c6680e660a67b4d57dc6aee288",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    }
+  ],
+  "blocked": [],
+  "screenshots": [
+    {
+      "label": "after-crown-public-en-phone",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-en-phone.png",
+      "bytes": 286258,
+      "sha256": "0f84271bb700fdeefb07bd632dd2d6dec9b490f032ad41327e8cc5cdd4ec73f7"
+    },
+    {
+      "label": "after-crown-public-en-phone-expanded",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-en-phone-expanded.png",
+      "bytes": 278938,
+      "sha256": "66c53572a7e0a49ffa94aeda90afc70d2e32f3b892458ed0a58e6d5c8f8247a5"
+    },
+    {
+      "label": "after-crown-public-en-landscape",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-en-landscape.png",
+      "bytes": 204405,
+      "sha256": "541afe81a49406a4ba52ef6f60c27deab0ca35649adeff9d21fa298cc152467f"
+    },
+    {
+      "label": "after-crown-public-en-projector",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-en-projector.png",
+      "bytes": 1744186,
+      "sha256": "3beb36a0cd574ec7bfeb31eda8b15921f2ce2b3264487c128da3ff26080d71d9"
+    },
+    {
+      "label": "after-crown-public-he-phone",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-he-phone.png",
+      "bytes": 284341,
+      "sha256": "8ea253f70ead3b6d73d2a912006072703a2612ccd93a8b2bf754931b162a8e77"
+    },
+    {
+      "label": "after-crown-public-he-phone-expanded",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-he-phone-expanded.png",
+      "bytes": 276704,
+      "sha256": "4335e01c81c1bdea378091a2c70bac21c10b078423375961f37e8a3b2f84294e"
+    },
+    {
+      "label": "after-crown-public-he-landscape",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-public-he-landscape.png",
+      "bytes": 203693,
+      "sha256": "c91ffd8f1c757174a7f5e80a62c54a0d2fdb2ddcae9931e61742d826bee2d777"
+    },
+    {
+      "label": "after-crown-native-phone-long-en",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-phone-long-en.png",
+      "bytes": 259845,
+      "sha256": "8268e557fe7fc7a5f9b39c8de7670a766fd2821df449bba0d85cdcb9e877037f"
+    },
+    {
+      "label": "after-crown-native-phone-long-he",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-phone-long-he.png",
+      "bytes": 256944,
+      "sha256": "cc89b706ad02b1fd692531cf9a9790870c427756dfd497bce764dd5675aaaf6a"
+    },
+    {
+      "label": "after-crown-native-projector-long-en",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-projector-long-en.png",
+      "bytes": 1902987,
+      "sha256": "daf356f83d7806e9cdfeb48fced9c05c0ab2f61b250a86d4be43062589891126"
+    },
+    {
+      "label": "after-crown-native-fixed-embedded-en",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-fixed-embedded-en.png",
+      "bytes": 140755,
+      "sha256": "318fcbd6f1813945d58f851c068aac68734f9c2c6ad2417e4aa607a29f7366ff"
+    },
+    {
+      "label": "after-crown-native-authored-geometry-en",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-authored-geometry-en.png",
+      "bytes": 144357,
+      "sha256": "4482bca33aff404fe6594a8b1a6fb8f013994864a7a7c9eb247b383638aa8108"
+    },
+    {
+      "label": "after-crown-native-empty-winner-en",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-empty-winner-en.png",
+      "bytes": 251029,
+      "sha256": "f39907866ab553e5d618fdfcd91eef5e8117af6e71ebbf10abd5f85a15183c94"
+    },
+    {
+      "label": "after-crown-native-empty-winner-en-failure",
+      "file": "/mnt/development/projects/tadazz-design-crown-public-evidence-a98c060f/public-pass-after-01/capture/after-crown-native-empty-winner-en-failure.png",
+      "bytes": 251029,
+      "sha256": "f39907866ab553e5d618fdfcd91eef5e8117af6e71ebbf10abd5f85a15183c94"
+    }
+  ],
+  "assetRequests": [
+    {
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/poster.webp",
+      "bytes": 260396,
+      "sha256": "91b57c341bdff8fef5315e532e65101cfdf18da4fbe8701e980d9e67b4cd699d"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/1.1.0/backdrop.webp",
+      "bytes": 211350,
+      "sha256": "eec406248c253adbbaf5cd44b91abf4883daa7417cf7bd90835bb3b9712016cd"
+    },
+    {
+      "url": "/tadazz-show/v4/tadazz-brand-logo.png",
+      "sourcePath": "packages/web/public/tadazz-show/v4/tadazz-brand-logo.png",
+      "bytes": 1976726,
+      "sha256": "e50aaf5f62f60a83b5a84ea1d55a8068c2e754df5c917681da553771756ebabd"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/reveal.wav",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/reveal.wav",
+      "bytes": 291104,
+      "sha256": "00d81a0031aace27927bb6ce166a494def7961a38aa0dfc5a496366165d3d17f"
+    },
+    {
+      "url": "/tadazz-show/originals/royal-quiz/timer-end.wav",
+      "sourcePath": "packages/web/public/tadazz-show/originals/royal-quiz/timer-end.wav",
+      "bytes": 149984,
+      "sha256": "1bd840e813495ae4b0117e409b42c4483903ec30e9bc878a458a82537b209131"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "bytes": 2116310,
+      "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-epic-endgame-20261106.mp3",
+      "bytes": 2156220,
+      "sha256": "b0ae9562d2c9c8e3a5d445789ed9e1f6f0b201bdc2b57f07897eac9a03a66c36"
+    }
+  ],
+  "nativeManifestSha256": "304aa1e978983d64647889ea773984c41d5686d2b2389670e83daeb713736509",
+  "nativeFiles": {
+    "renderer.mjs": {
+      "name": "renderer.mjs",
+      "bytes": 3650735,
+      "sha256": "3e54f84f844c9808bafbc4c930f084f514b8610922f602c229cf5f043b81e221"
+    },
+    "renderer.css": {
+      "name": "renderer.css",
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938"
+    }
+  },
+  "nativeArtifactSha256": "2d395c4bdc6b86632710c8b08580c184b8c8e572bdbb3d81e4c6c75fb88f7ef6",
+  "nativeSourceInputsVerified": 4211,
+  "frontendProductInputsVerified": true,
+  "status": "FAILED_OR_BLOCKED"
+}
