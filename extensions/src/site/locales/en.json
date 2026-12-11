@@ -573,5 +573,17 @@
   "Unique participants used": "Unique participants used",
   "Practice participants used": "Practice participants used",
   "Manage licence or upgrade": "Manage licence or upgrade",
-  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place."
+  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.",
+  "Support phone number": "Support phone number",
+  "Country code": "Country code",
+  "Custom (+...)": "Custom (+...)",
+  "Phone number": "Phone number",
+  "Save": "Save",
+  "Remove": "Remove",
+  "Saved number": "Saved number",
+  "Support phone number saved.": "Support phone number saved.",
+  "Support phone number removed.": "Support phone number removed.",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "Enter a valid international phone number (for example +972501234567 or +447700900123).",
+  "This phone number is already linked to another account.": "This phone number is already linked to another account.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification."
 }

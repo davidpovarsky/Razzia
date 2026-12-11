@@ -151,7 +151,7 @@ export function ActivityIntelligence({ accountId }: { accountId: string }) {
 
   return (
     <>
-      {access.data.scope === "platform" && <SupportOperations />}
+      {access.data.scope === "platform" && <SupportOperations accountId={accountId} />}
       <ActivityWorkspace accountId={accountId} capabilities={access.data} />
     </>
   )
