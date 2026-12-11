@@ -216,7 +216,6 @@ export function assertAuthoredSchool(value: unknown) {
     key: "thank-you",
     kind: "closing",
     title: "Thanks for playing together!",
-    subtitle: "Keep the laughter. Take the memories.",
     durationMs: 5000,
     advance: "manual",
   })
