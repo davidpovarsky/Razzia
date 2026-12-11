@@ -1,0 +1,3584 @@
+{
+  "sourceCommit": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "hostBridgeCompiledAt": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "reusedHostAcrossSourceCommit": false,
+  "hostBridgeInputHashesReverified": true,
+  "locatorPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/AFTER_RUNTIME_LOCATOR.json",
+  "sourceUnchanged": true,
+  "syntheticData": true,
+  "customerData": false,
+  "newPackageCompilation": false,
+  "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+  "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+  "parentOrigin": "http://127.0.0.1:45430",
+  "childOrigin": "http://127.0.0.1:33509",
+  "buildDirectory": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/lobby-copy-build-01",
+  "packageReceipts": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/0fc7070c-0d91-4a41-9539-f3de90d8473e/bundle.json",
+      "sha256": "9bcc2b05e0b6d9757a507f13bcf08fed83b4ab39b3c0a649d42ba5b9bed777c6",
+      "jsSha256": "238f1bdbd3f9f19c3ebc4b6f72c5eeb22b7f592f1e398d446a15917827d2ad14",
+      "cssSha256": "06e59cbccb4eeffa61ba3784dcda7cf1e373ec73bd442ad36619c0e4b0e3e6a0",
+      "assetCount": 3
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/d3366eb3-1802-4783-b459-0bf1956e0ed1/bundle.json",
+      "sha256": "39a8b9287cd835912d801194b0cf161cf31be6de3e26c6dd9ea629031e58d42d",
+      "jsSha256": "48a9d7144787b235184575f6a11e73a0c4ec22a282734549fd2893c643c73897",
+      "cssSha256": "32c07183efc4f974cabc7652280141b135c34e1dd78e2a92abe6f6a0b8b9fb8b",
+      "assetCount": 3
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/aa76c2dd-4d49-43ee-8a4d-9e43c6fda3a3/bundle.json",
+      "sha256": "62077dc7452b09dd5731057fe1a7577b7a5b8e40fac2c5bfd23d9f84df5264ac",
+      "jsSha256": "68e8c28e71cd3031460391f34eb29a48a4c41786f8044d32935ad4f4d402ffd1",
+      "cssSha256": "b715b0c8d3961b93fda17ecbd5f2e10935e1f85a98370e2631d5103b99ab66a8",
+      "assetCount": 3
+    }
+  ],
+  "cases": [
+    {
+      "theme": "number-quest-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 0,
+      "screenshots": [
+        "number-quest-he-phone-lobby-0.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nהצטרפות\n\nאתם מוזמנים\n\nמסע המספרים\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n0 מחוברים\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 28,
+            "y": 166,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "nq-section-title",
+            "text": "מסע המספרים",
+            "x": 28,
+            "y": 188,
+            "width": 334,
+            "height": 30.234375,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-join-label",
+            "text": "קוד המשחק",
+            "x": 28,
+            "y": 235.03125,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(119, 233, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 47,
+            "y": 552.015625,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-player-count",
+            "text": "0 מחוברים",
+            "x": 47,
+            "y": 575.109375,
+            "width": 296,
+            "height": 37.125,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "18px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-waiting",
+            "text": "ממתינים למנחה",
+            "x": 47,
+            "y": 639.921875,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "0 מחוברים",
+          "expected": "0 מחוברים"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 4,
+            "clientHeight": 4,
+            "overflow": "auto"
+          },
+          "needed": false
+        }
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 1,
+      "screenshots": [
+        "number-quest-he-phone-lobby-1.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nהצטרפות\n\nאתם מוזמנים\n\nמסע המספרים\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n1 מחובר\n\nצ\nצוות בדיקה תכלת\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 28,
+            "y": 166,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "nq-section-title",
+            "text": "מסע המספרים",
+            "x": 28,
+            "y": 188,
+            "width": 334,
+            "height": 30.234375,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-join-label",
+            "text": "קוד המשחק",
+            "x": 28,
+            "y": 235.03125,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(119, 233, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 47,
+            "y": 552.015625,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-player-count",
+            "text": "1 מחובר",
+            "x": 47,
+            "y": 575.109375,
+            "width": 296,
+            "height": 37.125,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "18px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה תכלת✓",
+            "x": 47,
+            "y": 623.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-waiting",
+            "text": "ממתינים למנחה",
+            "x": 47,
+            "y": 696.921875,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "1 מחובר",
+          "expected": "1 מחובר"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "צוות בדיקה תכלת",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 61,
+            "clientHeight": 61,
+            "overflow": "auto"
+          },
+          "needed": false
+        }
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 5,
+      "screenshots": [
+        "number-quest-he-phone-lobby-5.png",
+        "number-quest-he-phone-lobby-5-inner-list-scrolled.png",
+        "number-quest-he-phone-lobby-5-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1016,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nהצטרפות\n\nאתם מוזמנים\n\nמסע המספרים\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחוברים\n\nצ\nצוות בדיקה תכלת\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 28,
+            "y": 166,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "nq-section-title",
+            "text": "מסע המספרים",
+            "x": 28,
+            "y": 188,
+            "width": 334,
+            "height": 30.234375,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-join-label",
+            "text": "קוד המשחק",
+            "x": 28,
+            "y": 235.03125,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(119, 233, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 47,
+            "y": 552.015625,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(231, 255, 84)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-player-count",
+            "text": "5 מחוברים",
+            "x": 47,
+            "y": 575.109375,
+            "width": 296,
+            "height": 37.125,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "18px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה תכלת✓",
+            "x": 47,
+            "y": 623.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה אלמוג✓",
+            "x": 47,
+            "y": 689.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה צהוב✓",
+            "x": 47,
+            "y": 755.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה סגול✓",
+            "x": 47,
+            "y": 821.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה ירוק✓",
+            "x": 47,
+            "y": 887.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-waiting",
+            "text": "ממתינים למנחה",
+            "x": 47,
+            "y": 939.75,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "5 מחוברים",
+          "expected": "5 מחוברים"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "צוות בדיקה תכלת",
+              "connected": true
+            },
+            {
+              "id": "qa-player-1",
+              "label": "צוות בדיקה אלמוג",
+              "connected": true
+            },
+            {
+              "id": "qa-player-2",
+              "label": "צוות בדיקה צהוב",
+              "connected": true
+            },
+            {
+              "id": "qa-player-3",
+              "label": "צוות בדיקה סגול",
+              "connected": true
+            },
+            {
+              "id": "qa-player-4",
+              "label": "צוות בדיקה ירוק",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 172,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "lobby",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "lobby"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 1016,
+              "scrollY": 172
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nהצטרפות\n\nאתם מוזמנים\n\nמסע המספרים\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחוברים\n\nצ\nצוות בדיקה תכלת\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "P",
+                "classes": "nq-eyebrow",
+                "text": "אתם מוזמנים",
+                "x": 28,
+                "y": -6,
+                "width": 334,
+                "height": 15,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(231, 255, 84)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "H1",
+                "classes": "nq-section-title",
+                "text": "מסע המספרים",
+                "x": 28,
+                "y": 16,
+                "width": 334,
+                "height": 30.234375,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "28px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-join-label",
+                "text": "קוד המשחק",
+                "x": 28,
+                "y": 63.03125,
+                "width": 334,
+                "height": 15,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(119, 233, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-eyebrow",
+                "text": "השחקנים מצטרפים",
+                "x": 47,
+                "y": 380.015625,
+                "width": 296,
+                "height": 15,
+                "scrollWidth": 296,
+                "clientWidth": 296,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(231, 255, 84)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-player-count",
+                "text": "5 מחוברים",
+                "x": 47,
+                "y": 403.109375,
+                "width": 296,
+                "height": 37.125,
+                "scrollWidth": 296,
+                "clientWidth": 296,
+                "font": "",
+                "fontSize": "18px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה תכלת✓",
+                "x": 47,
+                "y": 430.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה אלמוג✓",
+                "x": 47,
+                "y": 496.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה צהוב✓",
+                "x": 47,
+                "y": 562.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה סגול✓",
+                "x": 47,
+                "y": 628.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה ירוק✓",
+                "x": 47,
+                "y": 694.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-waiting",
+                "text": "ממתינים למנחה",
+                "x": 47,
+                "y": 767.75,
+                "width": 296,
+                "height": 15,
+                "scrollWidth": 296,
+                "clientWidth": 296,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(201, 204, 221)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-he-phone-lobby-5-document-scrolled.png"
+        },
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 325,
+            "clientHeight": 304,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 21,
+            "scrollHeight": 325,
+            "clientHeight": 304,
+            "list": {
+              "top": 623.921875,
+              "bottom": 927.75
+            },
+            "last": {
+              "text": "צצוות בדיקה ירוק✓",
+              "top": 866.921875,
+              "bottom": 923.921875
+            }
+          },
+          "file": "number-quest-he-phone-lobby-5-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 0,
+      "screenshots": [
+        "time-travellers-he-phone-lobby-0.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nהצטרפות\n\nאתם מוזמנים\n\nנוסעים בזמן\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n0 מחוברים\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 28,
+            "y": 166,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "tt-section-title",
+            "text": "נוסעים בזמן",
+            "x": 28,
+            "y": 188,
+            "width": 334,
+            "height": 30.234375,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-join-label",
+            "text": "קוד המשחק",
+            "x": 28,
+            "y": 235.03125,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(245, 232, 208)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 47,
+            "y": 552.015625,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-player-count",
+            "text": "0 מחוברים",
+            "x": 47,
+            "y": 575.109375,
+            "width": 296,
+            "height": 37.125,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "18px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-waiting",
+            "text": "ממתינים למנחה",
+            "x": 47,
+            "y": 639.921875,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "0 מחוברים",
+          "expected": "0 מחוברים"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 4,
+            "clientHeight": 4,
+            "overflow": "auto"
+          },
+          "needed": false
+        }
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 1,
+      "screenshots": [
+        "time-travellers-he-phone-lobby-1.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nהצטרפות\n\nאתם מוזמנים\n\nנוסעים בזמן\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n1 מחובר\n\nצ\nצוות בדיקה תכלת\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 28,
+            "y": 166,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "tt-section-title",
+            "text": "נוסעים בזמן",
+            "x": 28,
+            "y": 188,
+            "width": 334,
+            "height": 30.234375,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-join-label",
+            "text": "קוד המשחק",
+            "x": 28,
+            "y": 235.03125,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(245, 232, 208)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 47,
+            "y": 552.015625,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-player-count",
+            "text": "1 מחובר",
+            "x": 47,
+            "y": 575.109375,
+            "width": 296,
+            "height": 37.125,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "18px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה תכלת✓",
+            "x": 47,
+            "y": 623.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-waiting",
+            "text": "ממתינים למנחה",
+            "x": 47,
+            "y": 696.921875,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "1 מחובר",
+          "expected": "1 מחובר"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "צוות בדיקה תכלת",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 61,
+            "clientHeight": 61,
+            "overflow": "auto"
+          },
+          "needed": false
+        }
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 5,
+      "screenshots": [
+        "time-travellers-he-phone-lobby-5.png",
+        "time-travellers-he-phone-lobby-5-inner-list-scrolled.png",
+        "time-travellers-he-phone-lobby-5-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1016,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nהצטרפות\n\nאתם מוזמנים\n\nנוסעים בזמן\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחוברים\n\nצ\nצוות בדיקה תכלת\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 28,
+            "y": 166,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "tt-section-title",
+            "text": "נוסעים בזמן",
+            "x": 28,
+            "y": 188,
+            "width": 334,
+            "height": 30.234375,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-join-label",
+            "text": "קוד המשחק",
+            "x": 28,
+            "y": 235.03125,
+            "width": 334,
+            "height": 15,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(245, 232, 208)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 47,
+            "y": 552.015625,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(240, 195, 79)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-player-count",
+            "text": "5 מחוברים",
+            "x": 47,
+            "y": 575.109375,
+            "width": 296,
+            "height": 37.125,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "18px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה תכלת✓",
+            "x": 47,
+            "y": 623.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה אלמוג✓",
+            "x": 47,
+            "y": 689.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה צהוב✓",
+            "x": 47,
+            "y": 755.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה סגול✓",
+            "x": 47,
+            "y": 821.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה ירוק✓",
+            "x": 47,
+            "y": 887.921875,
+            "width": 291,
+            "height": 57,
+            "scrollWidth": 289,
+            "clientWidth": 289,
+            "font": "",
+            "fontSize": "16px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(255, 255, 255, 0.063)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-waiting",
+            "text": "ממתינים למנחה",
+            "x": 47,
+            "y": 939.75,
+            "width": 296,
+            "height": 15,
+            "scrollWidth": 296,
+            "clientWidth": 296,
+            "font": "",
+            "fontSize": "12px",
+            "color": "rgb(201, 204, 221)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "5 מחוברים",
+          "expected": "5 מחוברים"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "צוות בדיקה תכלת",
+              "connected": true
+            },
+            {
+              "id": "qa-player-1",
+              "label": "צוות בדיקה אלמוג",
+              "connected": true
+            },
+            {
+              "id": "qa-player-2",
+              "label": "צוות בדיקה צהוב",
+              "connected": true
+            },
+            {
+              "id": "qa-player-3",
+              "label": "צוות בדיקה סגול",
+              "connected": true
+            },
+            {
+              "id": "qa-player-4",
+              "label": "צוות בדיקה ירוק",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 172,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "lobby",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "lobby"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 1016,
+              "scrollY": 172
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nהצטרפות\n\nאתם מוזמנים\n\nנוסעים בזמן\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחוברים\n\nצ\nצוות בדיקה תכלת\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "P",
+                "classes": "tt-eyebrow",
+                "text": "אתם מוזמנים",
+                "x": 28,
+                "y": -6,
+                "width": 334,
+                "height": 15,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(240, 195, 79)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "H1",
+                "classes": "tt-section-title",
+                "text": "נוסעים בזמן",
+                "x": 28,
+                "y": 16,
+                "width": 334,
+                "height": 30.234375,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "28px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-join-label",
+                "text": "קוד המשחק",
+                "x": 28,
+                "y": 63.03125,
+                "width": 334,
+                "height": 15,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(245, 232, 208)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-eyebrow",
+                "text": "השחקנים מצטרפים",
+                "x": 47,
+                "y": 380.015625,
+                "width": 296,
+                "height": 15,
+                "scrollWidth": 296,
+                "clientWidth": 296,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(240, 195, 79)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-player-count",
+                "text": "5 מחוברים",
+                "x": 47,
+                "y": 403.109375,
+                "width": 296,
+                "height": 37.125,
+                "scrollWidth": 296,
+                "clientWidth": 296,
+                "font": "",
+                "fontSize": "18px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה תכלת✓",
+                "x": 47,
+                "y": 430.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה אלמוג✓",
+                "x": 47,
+                "y": 496.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה צהוב✓",
+                "x": 47,
+                "y": 562.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה סגול✓",
+                "x": 47,
+                "y": 628.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה ירוק✓",
+                "x": 47,
+                "y": 694.921875,
+                "width": 291,
+                "height": 57,
+                "scrollWidth": 289,
+                "clientWidth": 289,
+                "font": "",
+                "fontSize": "16px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(255, 255, 255, 0.063)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-waiting",
+                "text": "ממתינים למנחה",
+                "x": 47,
+                "y": 767.75,
+                "width": 296,
+                "height": 15,
+                "scrollWidth": 296,
+                "clientWidth": 296,
+                "font": "",
+                "fontSize": "12px",
+                "color": "rgb(201, 204, 221)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-he-phone-lobby-5-document-scrolled.png"
+        },
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 325,
+            "clientHeight": 304,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 21,
+            "scrollHeight": 325,
+            "clientHeight": 304,
+            "list": {
+              "top": 623.921875,
+              "bottom": 927.75
+            },
+            "last": {
+              "text": "צצוות בדיקה ירוק✓",
+              "top": 866.921875,
+              "bottom": 923.921875
+            }
+          },
+          "file": "time-travellers-he-phone-lobby-5-inner-list-scrolled.png"
+        }
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 0,
+      "screenshots": [
+        "staff-party-he-phone-lobby-0.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "מסיבת צוות\nהצטרפות\n\nאתם מוזמנים\n\nמסיבת צוות\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n0 מחוברים\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 24,
+            "y": 165.375,
+            "width": 342,
+            "height": 16.890625,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "sp-section-title",
+            "text": "מסיבת צוות",
+            "x": 24,
+            "y": 189.515625,
+            "width": 342,
+            "height": 31.3125,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "29px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-join-label",
+            "text": "קוד המשחק",
+            "x": 24,
+            "y": 236.421875,
+            "width": 342,
+            "height": 16.890625,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 44,
+            "y": 580.265625,
+            "width": 302,
+            "height": 16.890625,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-player-count",
+            "text": "0 מחוברים",
+            "x": 44,
+            "y": 605.703125,
+            "width": 302,
+            "height": 40.734375,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "19px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-waiting",
+            "text": "ממתינים למנחה",
+            "x": 44,
+            "y": 676.78125,
+            "width": 302,
+            "height": 18.1875,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "14px",
+            "color": "rgb(75, 88, 93)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "0 מחוברים",
+          "expected": "0 מחוברים"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 4,
+            "clientHeight": 4,
+            "overflow": "auto"
+          },
+          "needed": false
+        }
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 1,
+      "screenshots": [
+        "staff-party-he-phone-lobby-1.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 844,
+          "scrollY": 0
+        },
+        "text": "מסיבת צוות\nהצטרפות\n\nאתם מוזמנים\n\nמסיבת צוות\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n1 מחובר\n\nצ\nצוות בדיקה תכלת\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 24,
+            "y": 165.375,
+            "width": 342,
+            "height": 16.890625,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "sp-section-title",
+            "text": "מסיבת צוות",
+            "x": 24,
+            "y": 189.515625,
+            "width": 342,
+            "height": 31.3125,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "29px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-join-label",
+            "text": "קוד המשחק",
+            "x": 24,
+            "y": 236.421875,
+            "width": 342,
+            "height": 16.890625,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 44,
+            "y": 580.265625,
+            "width": 302,
+            "height": 16.890625,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-player-count",
+            "text": "1 מחובר",
+            "x": 44,
+            "y": 605.703125,
+            "width": 302,
+            "height": 40.734375,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "19px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה תכלת✓",
+            "x": 44,
+            "y": 658.78125,
+            "width": 297,
+            "height": 59,
+            "scrollWidth": 297,
+            "clientWidth": 297,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-waiting",
+            "text": "ממתינים למנחה",
+            "x": 44,
+            "y": 735.78125,
+            "width": 302,
+            "height": 18.1875,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "14px",
+            "color": "rgb(75, 88, 93)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "1 מחובר",
+          "expected": "1 מחובר"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "צוות בדיקה תכלת",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": {
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 63,
+            "clientHeight": 63,
+            "overflow": "auto"
+          },
+          "needed": false
+        }
+      }
+    },
+    {
+      "theme": "staff-party-original",
+      "scene": "lobby",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "connectedCount": 5,
+      "screenshots": [
+        "staff-party-he-phone-lobby-5.png",
+        "staff-party-he-phone-lobby-5-inner-list-scrolled.png",
+        "staff-party-he-phone-lobby-5-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "lobby",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-staff-party-scene": "lobby"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1049,
+          "scrollY": 0
+        },
+        "text": "מסיבת צוות\nהצטרפות\n\nאתם מוזמנים\n\nמסיבת צוות\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחוברים\n\nצ\nצוות בדיקה תכלת\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "אתם מוזמנים",
+            "x": 24,
+            "y": 165.375,
+            "width": 342,
+            "height": 16.890625,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "H1",
+            "classes": "sp-section-title",
+            "text": "מסיבת צוות",
+            "x": 24,
+            "y": 189.515625,
+            "width": 342,
+            "height": 31.3125,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "29px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-join-label",
+            "text": "קוד המשחק",
+            "x": 24,
+            "y": 236.421875,
+            "width": 342,
+            "height": 16.890625,
+            "scrollWidth": 342,
+            "clientWidth": 342,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-eyebrow",
+            "text": "השחקנים מצטרפים",
+            "x": 44,
+            "y": 580.265625,
+            "width": 302,
+            "height": 16.890625,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(204, 48, 31)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-player-count",
+            "text": "5 מחוברים",
+            "x": 44,
+            "y": 605.703125,
+            "width": 302,
+            "height": 40.734375,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "19px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה תכלת✓",
+            "x": 44,
+            "y": 658.78125,
+            "width": 297,
+            "height": 59,
+            "scrollWidth": 297,
+            "clientWidth": 297,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה אלמוג✓",
+            "x": 44,
+            "y": 726.78125,
+            "width": 297,
+            "height": 59,
+            "scrollWidth": 297,
+            "clientWidth": 297,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה צהוב✓",
+            "x": 44,
+            "y": 794.78125,
+            "width": 297,
+            "height": 59,
+            "scrollWidth": 297,
+            "clientWidth": 297,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה סגול✓",
+            "x": 44,
+            "y": 862.78125,
+            "width": 297,
+            "height": 59,
+            "scrollWidth": 297,
+            "clientWidth": 297,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "LI",
+            "classes": "",
+            "text": "צצוות בדיקה ירוק✓",
+            "x": 44,
+            "y": 930.78125,
+            "width": 297,
+            "height": 59,
+            "scrollWidth": 297,
+            "clientWidth": 297,
+            "font": "",
+            "fontSize": "17px",
+            "color": "rgb(19, 41, 56)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "sp-waiting",
+            "text": "ממתינים למנחה",
+            "x": 44,
+            "y": 976.609375,
+            "width": 302,
+            "height": 18.1875,
+            "scrollWidth": 302,
+            "clientWidth": 302,
+            "font": "",
+            "fontSize": "14px",
+            "color": "rgb(75, 88, 93)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": [],
+        "counter": {
+          "actual": "5 מחוברים",
+          "expected": "5 מחוברים"
+        }
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-lobby",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "lobby",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסיבת צוות",
+          "question": "בדיקה — איזו תשובה מתאימה לרמז?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "lobby": {
+            "joinMode": "both",
+            "joinPrimary": "web",
+            "showPin": true,
+            "showQr": true,
+            "playerDisplay": "connected",
+            "animateConnections": false
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "joinCode": "123456",
+          "joinUrl": "https://tadazz.com/game",
+          "joinPhoneNumber": "+972-3-555-0100",
+          "roster": [
+            {
+              "id": "qa-player-0",
+              "label": "צוות בדיקה תכלת",
+              "connected": true
+            },
+            {
+              "id": "qa-player-1",
+              "label": "צוות בדיקה אלמוג",
+              "connected": true
+            },
+            {
+              "id": "qa-player-2",
+              "label": "צוות בדיקה צהוב",
+              "connected": true
+            },
+            {
+              "id": "qa-player-3",
+              "label": "צוות בדיקה סגול",
+              "connected": true
+            },
+            {
+              "id": "qa-player-4",
+              "label": "צוות בדיקה ירוק",
+              "connected": true
+            }
+          ],
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — התשובה הראשונה"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — התשובה השנייה"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — התשובה השלישית"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה הרביעית"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "צוות בדיקה תכלת",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 205,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "lobby",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-staff-party-scene": "lobby"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 1049,
+              "scrollY": 205
+            },
+            "text": "מסיבת צוות\nהצטרפות\n\nאתם מוזמנים\n\nמסיבת צוות\n\nקוד המשחק\n\nhttps://tadazz.com/game\n123456\n+972-3-555-0100\n\nהשחקנים מצטרפים\n\n5 מחוברים\n\nצ\nצוות בדיקה תכלת\n✓\nצ\nצוות בדיקה אלמוג\n✓\nצ\nצוות בדיקה צהוב\n✓\nצ\nצוות בדיקה סגול\n✓\nצ\nצוות בדיקה ירוק\n✓\n\nממתינים למנחה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "P",
+                "classes": "sp-eyebrow",
+                "text": "אתם מוזמנים",
+                "x": 24,
+                "y": -39.625,
+                "width": 342,
+                "height": 16.890625,
+                "scrollWidth": 342,
+                "clientWidth": 342,
+                "font": "",
+                "fontSize": "13px",
+                "color": "rgb(204, 48, 31)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "H1",
+                "classes": "sp-section-title",
+                "text": "מסיבת צוות",
+                "x": 24,
+                "y": -15.484375,
+                "width": 342,
+                "height": 31.3125,
+                "scrollWidth": 342,
+                "clientWidth": 342,
+                "font": "",
+                "fontSize": "29px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "sp-join-label",
+                "text": "קוד המשחק",
+                "x": 24,
+                "y": 31.421875,
+                "width": 342,
+                "height": 16.890625,
+                "scrollWidth": 342,
+                "clientWidth": 342,
+                "font": "",
+                "fontSize": "13px",
+                "color": "rgb(204, 48, 31)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "sp-eyebrow",
+                "text": "השחקנים מצטרפים",
+                "x": 44,
+                "y": 375.265625,
+                "width": 302,
+                "height": 16.890625,
+                "scrollWidth": 302,
+                "clientWidth": 302,
+                "font": "",
+                "fontSize": "13px",
+                "color": "rgb(204, 48, 31)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "sp-player-count",
+                "text": "5 מחוברים",
+                "x": 44,
+                "y": 400.703125,
+                "width": 302,
+                "height": 40.734375,
+                "scrollWidth": 302,
+                "clientWidth": 302,
+                "font": "",
+                "fontSize": "19px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה תכלת✓",
+                "x": 44,
+                "y": 422.78125,
+                "width": 297,
+                "height": 59,
+                "scrollWidth": 297,
+                "clientWidth": 297,
+                "font": "",
+                "fontSize": "17px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה אלמוג✓",
+                "x": 44,
+                "y": 490.78125,
+                "width": 297,
+                "height": 59,
+                "scrollWidth": 297,
+                "clientWidth": 297,
+                "font": "",
+                "fontSize": "17px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה צהוב✓",
+                "x": 44,
+                "y": 558.78125,
+                "width": 297,
+                "height": 59,
+                "scrollWidth": 297,
+                "clientWidth": 297,
+                "font": "",
+                "fontSize": "17px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה סגול✓",
+                "x": 44,
+                "y": 626.78125,
+                "width": 297,
+                "height": 59,
+                "scrollWidth": 297,
+                "clientWidth": 297,
+                "font": "",
+                "fontSize": "17px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "LI",
+                "classes": "",
+                "text": "צצוות בדיקה ירוק✓",
+                "x": 44,
+                "y": 694.78125,
+                "width": 297,
+                "height": 59,
+                "scrollWidth": 297,
+                "clientWidth": 297,
+                "font": "",
+                "fontSize": "17px",
+                "color": "rgb(19, 41, 56)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "sp-waiting",
+                "text": "ממתינים למנחה",
+                "x": 44,
+                "y": 771.609375,
+                "width": 302,
+                "height": 18.1875,
+                "scrollWidth": 302,
+                "clientWidth": 302,
+                "font": "",
+                "fontSize": "14px",
+                "color": "rgb(75, 88, 93)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "staff-party-he-phone-lobby-5-document-scrolled.png"
+        },
+        "internal": {
+          "input": "actual Playwright mouse wheel over native list",
+          "before": {
+            "scrollTop": 0,
+            "scrollHeight": 335,
+            "clientHeight": 304,
+            "overflow": "auto"
+          },
+          "after": {
+            "scrollTop": 31,
+            "scrollHeight": 335,
+            "clientHeight": 304,
+            "list": {
+              "top": 658.78125,
+              "bottom": 962.609375
+            },
+            "last": {
+              "text": "צצוות בדיקה ירוק✓",
+              "top": 899.78125,
+              "bottom": 958.78125
+            }
+          },
+          "file": "staff-party-he-phone-lobby-5-inner-list-scrolled.png"
+        }
+      }
+    }
+  ],
+  "motions": [],
+  "requests": [
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=number-quest-original&runtime=http%3A%2F%2F127.0.0.1%3A33509%2Fnumber-quest-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/number-quest-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=time-travellers-original&runtime=http%3A%2F%2F127.0.0.1%3A33509%2Ftime-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/time-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=staff-party-original&runtime=http%3A%2F%2F127.0.0.1%3A33509%2Fstaff-party-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/staff-party-original"
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "findings": [],
+  "cspReceipts": [
+    {
+      "theme": "number-quest-original",
+      "policy": "default-src 'none'; script-src 'sha256-I48b29P58Zw+vEtvcsXusit/WS8eOY1EahWReCfSrRQ='; style-src 'sha256-BuWcvMtO7/phujeE3Np88eNz7HO9RCrTZhnA5LDj5qA=' 'nonce-Fa5aXFYYFXxQkAUyFxGaX7ND'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "9d3b1dcd4826607d931f60d9ac5c30ab729666b4f3cc7b0788efec31b113ae64",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "time-travellers-original",
+      "policy": "default-src 'none'; script-src 'sha256-SKnXFEeHsjUYRXX2oR5zoMTsIqKCc0VJ/SiTxkPHOJc='; style-src 'sha256-MsBxg+/E+XTKvHZSKAFBsTXDTh3XjiqSq+b2oLi5+4s=' 'nonce-_Eqyya0cLvauT-W4Au4evfY3'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "a1cbffc6905bb1e4e00c9a2583b8915c6187173245b40240b8025871c3fe8f35",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "staff-party-original",
+      "policy": "default-src 'none'; script-src 'sha256-aOjCjnHNMDFGA5HzTrKaSKTEF4b4BE0yk1rU9NQC/9E='; style-src 'sha256-txWwyNOWG5P9oX7L1fLhCTXh+FqYNw4mMdUQO5mrZqg=' 'nonce-PKM_7sdz3X-QiejPt6GP-YrH'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "45d7be7558e554ade67c795c1e8d99c5c820796796b46ee52974b0cf9083515e",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    }
+  ],
+  "limits": "Local source runtime acceptance only; no private install/select/save/reopen or production acceptance"
+}

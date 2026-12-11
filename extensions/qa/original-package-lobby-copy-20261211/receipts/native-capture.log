@@ -1,0 +1,10 @@
+{"case":"number-quest-he-phone-lobby-0","screenshots":["number-quest-he-phone-lobby-0.png"],"scene":{"data-number-quest-scene":"lobby"},"document":{"width":390,"height":844,"scrollY":0}}
+{"case":"number-quest-he-phone-lobby-1","screenshots":["number-quest-he-phone-lobby-1.png"],"scene":{"data-number-quest-scene":"lobby"},"document":{"width":390,"height":844,"scrollY":0}}
+{"case":"number-quest-he-phone-lobby-5","screenshots":["number-quest-he-phone-lobby-5.png","number-quest-he-phone-lobby-5-inner-list-scrolled.png","number-quest-he-phone-lobby-5-document-scrolled.png"],"scene":{"data-number-quest-scene":"lobby"},"document":{"width":390,"height":1016,"scrollY":0}}
+{"case":"time-travellers-he-phone-lobby-0","screenshots":["time-travellers-he-phone-lobby-0.png"],"scene":{"data-time-travellers-scene":"lobby"},"document":{"width":390,"height":844,"scrollY":0}}
+{"case":"time-travellers-he-phone-lobby-1","screenshots":["time-travellers-he-phone-lobby-1.png"],"scene":{"data-time-travellers-scene":"lobby"},"document":{"width":390,"height":844,"scrollY":0}}
+{"case":"time-travellers-he-phone-lobby-5","screenshots":["time-travellers-he-phone-lobby-5.png","time-travellers-he-phone-lobby-5-inner-list-scrolled.png","time-travellers-he-phone-lobby-5-document-scrolled.png"],"scene":{"data-time-travellers-scene":"lobby"},"document":{"width":390,"height":1016,"scrollY":0}}
+{"case":"staff-party-he-phone-lobby-0","screenshots":["staff-party-he-phone-lobby-0.png"],"scene":{"data-staff-party-scene":"lobby"},"document":{"width":390,"height":844,"scrollY":0}}
+{"case":"staff-party-he-phone-lobby-1","screenshots":["staff-party-he-phone-lobby-1.png"],"scene":{"data-staff-party-scene":"lobby"},"document":{"width":390,"height":844,"scrollY":0}}
+{"case":"staff-party-he-phone-lobby-5","screenshots":["staff-party-he-phone-lobby-5.png","staff-party-he-phone-lobby-5-inner-list-scrolled.png","staff-party-he-phone-lobby-5-document-scrolled.png"],"scene":{"data-staff-party-scene":"lobby"},"document":{"width":390,"height":1049,"scrollY":0}}
+{"cases":9,"screenshots":15,"findings":0,"errors":0,"blocked":0}
