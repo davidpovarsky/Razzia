@@ -1,6 +1,6 @@
 # SOURCE-ONLY PROPOSAL. Engineering owns publication and manual execution.
 # One synthetic169-byte draft asset only. No checkout/actions/install/app runtime.
-name: Synthetic exact872 draft asset transport probe
+name: Synthetic exact872 draft transport with admission stop
 
 on:
   workflow_dispatch:
@@ -21,6 +21,7 @@ jobs:
           timeout --signal=KILL 90s python3 - <<'PY'
           """Source-only proposal: one fixed synthetic draft asset, no app/test runtime."""
           import hashlib
+          import email.utils
           import json
           import os
           import re
@@ -83,7 +84,142 @@ jobs:
               return parsed
           
           
-          def open_once(url, authenticated=False, binary=False, hosts=None):
+          ERROR_JSON_CAP = 8192
+          DIAGNOSTICS = {"requests": [], "publicRepositoryMetadata": {"status": "NOT RUN"}}
+          
+          
+          NETWORK_ADMISSION = {"status": "OPEN", "reasonCodes": []}
+          
+          
+          def enforce_response_admission(observation):
+              """Observed restrictions stop the entire fixed probe; they never grant acceptance."""
+              headers = observation.get("safeHeaders", {})
+              classification = observation.get("boundedErrorJson", {}).get("classification")
+              reasons = []
+              if observation.get("httpStatus") == 429:
+                  reasons.append("HTTP_429")
+              if classification in {"RATE_LIMIT_INDICATED", "SECONDARY_RATE_LIMIT_INDICATED"}:
+                  reasons.append(classification)
+              if headers.get("rateLimitRemaining") == 0:
+                  reasons.append("RATE_LIMIT_REMAINING_ZERO")
+              if any(name in headers for name in ("retryAfterSeconds", "retryAfterDate", "retryAfter")):
+                  reasons.append("RETRY_AFTER_PRESENT")
+              if classification == "NETWORK_POLICY_RESTRICTION_INDICATED":
+                  reasons.append(classification)
+              if (observation.get("request") == "public_repository_metadata" and
+                      observation.get("httpStatus") == 403):
+                  reasons.append("PUBLIC_REPOSITORY_METADATA_403")
+              if reasons and NETWORK_ADMISSION["status"] != "STOPPED":
+                  NETWORK_ADMISSION.update({"status": "STOPPED", "reasonCodes": reasons,
+                      "observedAtRequest": observation.get("request"),
+                      "elapsedSeconds": round(time.monotonic() - START, 3),
+                      "policy": "No further request, sleep, retry, token change or endpoint change"})
+          
+          
+          def stopped():
+              return NETWORK_ADMISSION["status"] == "STOPPED"
+          
+          
+          def safe_response_headers(response):
+              """Emit typed, bounded values for this fixed allowlist; no arbitrary strings."""
+              result = {}
+              for header, key in [("X-RateLimit-Remaining", "rateLimitRemaining"),
+                                  ("X-RateLimit-Reset", "rateLimitReset")]:
+                  raw = response.headers.get(header)
+                  if raw is not None:
+                      result[key] = int(raw) if re.fullmatch(r"[0-9]{1,12}", raw) else "UNRECOGNIZED_FORMAT"
+              raw = response.headers.get("Retry-After")
+              if raw is not None:
+                  if re.fullmatch(r"[0-9]{1,9}", raw):
+                      result["retryAfterSeconds"] = int(raw)
+                  else:
+                      try:
+                          if len(raw) > 96:
+                              raise ValueError()
+                          parsed = email.utils.parsedate_to_datetime(raw)
+                          result["retryAfterDate"] = parsed.isoformat()
+                      except Exception:
+                          result["retryAfter"] = "UNRECOGNIZED_FORMAT"
+              raw = response.headers.get("X-GitHub-Request-Id")
+              if raw is not None:
+                  result["requestId"] = raw if re.fullmatch(r"[A-Fa-f0-9:]{1,128}", raw) else "UNRECOGNIZED_FORMAT"
+              raw = response.headers.get("X-Accepted-GitHub-Permissions")
+              if raw is not None:
+                  parts = re.split(r"[,;]\s*", raw.strip().lower()) if len(raw) <= 1024 else []
+                  valid = parts and len(parts) <= 32 and all(
+                      re.fullmatch(r"[a-z][a-z0-9_-]{0,50}=(?:read|write|admin)", part) for part in parts)
+                  result["acceptedPermissions"] = parts if valid else "UNRECOGNIZED_FORMAT"
+              raw = response.headers.get("X-GitHub-Api-Version-Selected")
+              if raw is not None:
+                  result["apiVersionSelected"] = raw if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", raw) else "UNRECOGNIZED_FORMAT"
+              return result
+          
+          
+          def safe_error_classification(response):
+              """Bounded JSON observation only. Never return message, body, digest or URL."""
+              try:
+                  remaining()
+                  body = response.read(ERROR_JSON_CAP + 1)
+                  if len(body) > ERROR_JSON_CAP:
+                      return {"classification": "ERROR_BODY_EXCEEDS_OBSERVATION_CAP", "capBytes": ERROR_JSON_CAP}
+                  try:
+                      value = json.loads(body)
+                  except (ValueError, UnicodeError):
+                      return {"classification": "NON_JSON_ERROR_RESPONSE", "observedBytes": len(body)}
+                  if not isinstance(value, dict):
+                      return {"classification": "NON_OBJECT_JSON_ERROR", "observedBytes": len(body)}
+                  message = value.get("message")
+                  message = message.lower() if isinstance(message, str) and len(message) <= 4096 else ""
+                  patterns = [
+                      (("blocked by network policy", "network access policy", "network policy restriction",
+                        "ip allow list", "ip allowlist", "ip address is not allowed", "ip address is not permitted"),
+                       "NETWORK_POLICY_RESTRICTION_INDICATED"),
+                      (("secondary rate limit", "abuse detection"), "SECONDARY_RATE_LIMIT_INDICATED"),
+                      (("api rate limit exceeded", "rate limit exceeded"), "RATE_LIMIT_INDICATED"),
+                      (("resource not accessible by integration",), "INTEGRATION_ACCESS_RESTRICTION_INDICATED"),
+                      (("resource not accessible by personal access token",), "TOKEN_SCOPE_RESTRICTION_INDICATED"),
+                      (("bad credentials",), "BAD_CREDENTIALS_INDICATED"),
+                      (("requires authentication", "must authenticate"), "AUTHENTICATION_REQUIRED_INDICATED"),
+                      (("not found",), "NOT_FOUND_INDICATED"),
+                  ]
+                  classification = next((label for needles, label in patterns
+                                         if any(needle in message for needle in needles)), "OTHER_JSON_ERROR")
+                  if classification == "OTHER_JSON_ERROR" and "version" in message and any(
+                          term in message for term in ("unsupported", "not supported", "invalid api")):
+                      classification = "API_VERSION_REJECTION_INDICATED"
+                  output = {"classification": classification, "observedBytes": len(body)}
+                  status = value.get("status")
+                  if type(status) is int and 100 <= status <= 599:
+                      output["jsonStatus"] = status
+                  elif isinstance(status, str) and re.fullmatch(r"[1-5][0-9]{2}", status):
+                      output["jsonStatus"] = int(status)
+                  return output
+              except Exception:
+                  # Do not turn an already observed HTTP403 into an inferred success or retry.
+                  return {"classification": "ERROR_BODY_OBSERVATION_UNAVAILABLE"}
+          
+          
+          def observe_public_repository():
+              """Exactly one anonymous same-repository control; never a retry of an asset request."""
+              try:
+                  with open_once(f"https://api.github.com/repos/{REPOSITORY}",
+                                 diagnostic_key="public_repository_metadata") as response:
+                      row = {"status": "OBSERVED", "httpStatus": response.status}
+                      if response.status == 200:
+                          value = json.loads(bounded_body(response, 65536))
+                          if isinstance(value, dict):
+                              row["exactRepository"] = value.get("full_name") == REPOSITORY
+                              row["publicRepository"] = value.get("private") is False
+                          else:
+                              row["metadataShape"] = "UNEXPECTED"
+                      DIAGNOSTICS["publicRepositoryMetadata"] = row
+              except Exception:
+                  DIAGNOSTICS["publicRepositoryMetadata"] = {"status": "BLOCKED", "reason": "PUBLIC_CONTROL_UNAVAILABLE"}
+          
+          
+          def open_once(url, authenticated=False, binary=False, hosts=None, diagnostic_key=None):
+              if stopped():
+                  raise ProbeBlocked("NETWORK_ADMISSION_STOPPED")
               validate_https(url, hosts or {"api.github.com"})
               headers = {"User-Agent": "Tadazz-QA333-Synthetic-Transport-Probe",
                          "Accept": "application/octet-stream" if binary else "application/vnd.github+json"}
@@ -96,9 +232,17 @@ jobs:
               request = urllib.request.Request(url, headers=headers, method="GET")
               try:
                   response = OPENER.open(request, timeout=remaining())
-              except urllib.error.HTTPError as response:
-                  # Retain only status/headers, never read or print error bodies.
-                  return response
+              except urllib.error.HTTPError as error:
+                  response = error
+              except Exception:
+                  DIAGNOSTICS["requests"].append({"request": diagnostic_key, "status": "REQUEST_UNAVAILABLE"})
+                  raise
+              observation = {"request": diagnostic_key, "httpStatus": response.status,
+                             "safeHeaders": safe_response_headers(response)}
+              DIAGNOSTICS["requests"].append(observation)
+              if 400 <= response.status <= 599:
+                  observation["boundedErrorJson"] = safe_error_classification(response)
+              enforce_response_admission(observation)
               return response
           
           
@@ -123,20 +267,23 @@ jobs:
           
           def anonymous(name, url, hosts):
               try:
-                  with open_once(url, hosts=hosts) as response:
+                  with open_once(url, hosts=hosts, diagnostic_key=name) as response:
                       status = response.status
                       put(name, "PASS" if status == 404 else "FAIL",
                           None if status == 404 else "EXPECTED_404_NOT_OBSERVED", httpStatus=status)
-                      # No redirect follow, response body read or authenticated retry.
+                      # No redirect follow or authenticated retry; bounded error JSON is diagnostics only.
               except Exception as error:
                   put(name, "BLOCKED", error.args[0] if isinstance(error, ProbeBlocked) else "REQUEST_UNAVAILABLE")
           
           
           def run():
+              observe_public_repository()
+              if stopped():
+                  return
               browser_url = None
               asset_validated = False
               try:
-                  with open_once(RELEASE_API, authenticated=True) as response:
+                  with open_once(RELEASE_API, authenticated=True, diagnostic_key="authenticated_draft_metadata") as response:
                       status = response.status
                       if status != 200:
                           put("authenticated_draft_metadata", "BLOCKED", "DRAFT_READ_NOT_AVAILABLE", httpStatus=status)
@@ -175,10 +322,15 @@ jobs:
                   key = "authenticated_asset_identity" if RESULTS["authenticated_draft_metadata"]["status"] == "PASS" else "authenticated_draft_metadata"
                   put(key, "BLOCKED", error.args[0] if isinstance(error, ProbeBlocked) else "METADATA_REQUEST_UNAVAILABLE")
           
+              if stopped():
+                  return
               if asset_validated:
                   try:
-                      response = open_once(ASSET_API, authenticated=True, binary=True)
+                      response = open_once(ASSET_API, authenticated=True, binary=True, diagnostic_key="authenticated_binary_api")
                       initial_status = response.status
+                      if stopped():
+                          response.close()
+                          return
                       redirected = False
                       if initial_status == 302:
                           target = response.headers.get("Location")
@@ -187,7 +339,7 @@ jobs:
                               raise ProbeBlocked("BINARY_REDIRECT_LOCATION_MISSING")
                           validate_https(target, ASSET_HOSTS)
                           # A fresh request with NO Authorization header, including on redirects.
-                          response = open_once(target, authenticated=False, binary=True, hosts=ASSET_HOSTS)
+                          response = open_once(target, authenticated=False, binary=True, hosts=ASSET_HOSTS, diagnostic_key="authenticated_binary_redirect")
                           redirected = True
                       with response:
                           if initial_status not in (200, 302) or response.status != 200:
@@ -205,8 +357,14 @@ jobs:
                       put("authenticated_binary", "BLOCKED", error.args[0] if isinstance(error, ProbeBlocked) else "BINARY_REQUEST_UNAVAILABLE")
               else:
                   put("authenticated_binary", "BLOCKED", "MATCHING_DRAFT_ASSET_PREREQUISITE_UNAVAILABLE")
+              if stopped():
+                  return
               anonymous("anonymous_release_api", RELEASE_API, {"api.github.com"})
+              if stopped():
+                  return
               anonymous("anonymous_asset_api", ASSET_API, {"api.github.com"})
+              if stopped():
+                  return
               if browser_url:
                   anonymous("anonymous_browser_url", browser_url, {"github.com"})
               else:
@@ -220,24 +378,26 @@ jobs:
           except Exception:
               for key, value in RESULTS.items():
                   if value["status"] == "NOT RUN":
-                      put(key, "BLOCKED", "ABSOLUTE_BUDGET_OR_UNAVAILABLE_PREREQUISITE")
+                      put(key, "BLOCKED", "NETWORK_ADMISSION_STOPPED" if stopped() else "ABSOLUTE_BUDGET_OR_UNAVAILABLE_PREREQUISITE")
           finally:
               signal.setitimer(signal.ITIMER_REAL, 0)
               TOKEN = ""
           for key, value in RESULTS.items():
               if value["status"] == "NOT RUN":
-                  put(key, "BLOCKED", "PREREQUISITE_UNAVAILABLE")
+                  put(key, "BLOCKED", "NETWORK_ADMISSION_STOPPED" if stopped() else "PREREQUISITE_UNAVAILABLE")
           states = {row["status"] for row in RESULTS.values()}
           status = "FAIL" if "FAIL" in states else "PASS" if states == {"PASS"} else "BLOCKED"
           receipt = {"schemaVersion": 1, "scope": "FIXED_SYNTHETIC_DRAFT_TRANSPORT_ONLY",
                      "status": status, "repository": REPOSITORY, "releaseId": RELEASE_ID,
                      "assetId": ASSET_ID, "expectedBytes": EXPECTED_BYTES, "expectedSha256": EXPECTED_SHA256,
-                     "elapsedSeconds": round(time.monotonic() - START, 3), "checks": RESULTS}
+                     "elapsedSeconds": round(time.monotonic() - START, 3), "checks": RESULTS,
+                     "diagnostics": DIAGNOSTICS, "networkAdmission": NETWORK_ADMISSION,
+                     "diagnosticsCannotGrantAcceptance": True, "admissionMayBlockUnattemptedChecks": True}
           safe_json = json.dumps(receipt, sort_keys=True, separators=(",", ":"))
           print(safe_json, flush=True)
           summary = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary:
               with open(summary, "a", encoding="utf-8") as stream:
-                  stream.write("### Synthetic draft transport probe\n\n```json\n" + safe_json + "\n```\n")
+                  stream.write("### Synthetic draft transport probe with bounded diagnostics\n\n```json\n" + safe_json + "\n```\n")
           sys.exit(0 if status == "PASS" else 1 if status == "FAIL" else 78)
           PY
