@@ -1,0 +1,27 @@
+{
+  "source": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "originalControlCommit": "66cab1c5e0936a03786910941e867c633feceac4",
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "historicalSourceDigest": "22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b",
+      "historicalBundleSha256": "9bcc2b05e0b6d9757a507f13bcf08fed83b4ab39b3c0a649d42ba5b9bed777c6",
+      "jsSha256": "238f1bdbd3f9f19c3ebc4b6f72c5eeb22b7f592f1e398d446a15917827d2ad14",
+      "cssSha256": "06e59cbccb4eeffa61ba3784dcda7cf1e373ec73bd442ad36619c0e4b0e3e6a0",
+      "assetsCanonicalSha256": "3265d1acee40abfd1f2389a02b6a160d0edd56e0db6301d62b79d3bd06edf359",
+      "assetCount": 3
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "historicalSourceDigest": "79ac52939e50bcaae883c438001a240ab7d971e81db1a9632753e9593284e93d",
+      "historicalBundleSha256": "eefd7edf5752582b67fed371673c90d2220d323a3e0073d1f7429b9a8fd34dcd",
+      "jsSha256": "48a9d7144787b235184575f6a11e73a0c4ec22a282734549fd2893c643c73897",
+      "cssSha256": "d02fbb8ec7ec947d60c47f8284337930f2baa516bcb7119e57f39b3481e0df76",
+      "assetsCanonicalSha256": "cf959d40d4c6f827df7b242d983a13cc58b2d1dee1605b1f39a27df44621f875",
+      "assetCount": 3
+    }
+  ],
+  "scope": "Historical authentic baseline hashes only. Old9bcc/eefd are not current package/render inputs."
+}

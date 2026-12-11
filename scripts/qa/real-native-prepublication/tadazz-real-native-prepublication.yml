@@ -1,0 +1,70 @@
+name: Tadazz original current9ac genuine compile and native package prepublication
+on:
+  push:
+    branches:
+      - recovery/tadazz-original-native-leaderboard-ci-20261211-45bfb9f5
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tadazz-original-native-9ac
+  cancel-in-progress: false
+jobs:
+  genuine_native_28:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout reviewed controls and historical baseline hashes
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/seal-artifact/
+            /scripts/qa/seal_artifact.py
+            /scripts/qa/real-native-prepublication/
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Reject held proposal before preparation
+        run: python3 -c 'import json; assert json.load(open("scripts/qa/real-native-prepublication/plan.json"))["enabled"] is True, "HELD proposal"'
+      - name: Fetch the exact public product revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9ac01cf4a1c6f04b8eac908407b20c295a839c6d
+          path: source-git
+          persist-credentials: false
+          sparse-checkout: |
+            /package.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - name: Prepare owned public source, frozen dependencies and exact browser before admission
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 16
+        run: |
+          timeout --signal=TERM --kill-after=10s 900s python3 -B scripts/qa/real-native-prepublication/prepare.py \
+            --source "$GITHUB_WORKSPACE/source-git" \
+            --root "$NATIVE_RECEIVER_ROOT" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - name: Officially pack and compile the two genuine current packages under original bounds
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 3
+        run: sudo -n python3 -B scripts/qa/real-native-prepublication/run_phase.py --receiver "$NATIVE_RECEIVER_ROOT/receiver.json" --phase compile
+      - name: Build only current host and sandbox bridge under the original150s bound
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 4
+        run: sudo -n python3 -B scripts/qa/real-native-prepublication/run_phase.py --receiver "$NATIVE_RECEIVER_ROOT/receiver.json" --phase build
+      - name: Inspect current genuine bundles using original28 scenes plus additive phone controls
+        env:
+          NATIVE_RECEIVER_ROOT: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}
+        timeout-minutes: 4
+        run: sudo -n python3 -B scripts/qa/real-native-prepublication/run_phase.py --receiver "$NATIVE_RECEIVER_ROOT/receiver.json" --phase capture
+      - name: Seal every actual preparation and execution result, including failures
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: tadazz-original-native-9ac-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-real-native-${{ github.run_id }}-${{ github.run_attempt }}/evidence
+          if-no-files-found: warn
+          retention-days: 14

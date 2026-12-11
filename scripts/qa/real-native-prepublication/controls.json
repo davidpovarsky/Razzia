@@ -1,0 +1,97 @@
+[
+  {
+    "path": "common.py",
+    "bytes": 3159,
+    "sha256": "19ec2bae61e678c9ad715d0e0724a004cb97b57f051d3344e4fd6f65011c5c19"
+  },
+  {
+    "path": "prepare.py",
+    "bytes": 10409,
+    "sha256": "3e71bc3c2c3e4811ee402fd77caa171ff1686a3da5aaa1e395eea2a270e1cb3f"
+  },
+  {
+    "path": "run_phase.py",
+    "bytes": 17212,
+    "sha256": "4c0fc505271e7d4741bc041f2cc6aadcfd5b1f0d06f927ff380c9162dcc766db"
+  },
+  {
+    "path": "run-bounded.py",
+    "bytes": 4898,
+    "sha256": "d9e5ab56776da8d1b412dda055fafa147f84274fb3ecef0f380176c1e4178272"
+  },
+  {
+    "path": "receiver_support.py",
+    "bytes": 14145,
+    "sha256": "25d76ca3b7a08897c919542e0d9bab1058166f507a7ac2abed5d011551896b1f"
+  },
+  {
+    "path": "pack-then-compile.py",
+    "bytes": 3971,
+    "sha256": "484f7ee2976521f07df8e54284b01c2a6520436e1583325425ea9772f99bcf9e"
+  },
+  {
+    "path": "compile-two.py",
+    "bytes": 11525,
+    "sha256": "80ff8829434f8b8860ef76b023dbf4810d8007963dc9224ca15535fbace4af86"
+  },
+  {
+    "path": "native-check.mjs",
+    "bytes": 22893,
+    "sha256": "be0d54eb3d4a920ea063115b8d0e64b7f74402774b00074e43a54898567f6b9d"
+  },
+  {
+    "path": "fixture.tsx",
+    "bytes": 8186,
+    "sha256": "4d80c0d37d60e413e37e828107d41813c6eb681e44057ac1bfcff0c9f2120159"
+  },
+  {
+    "path": "source-files.json",
+    "bytes": 531475,
+    "sha256": "520f6be30db7d703619e87772e2f6b726bc5aa999c754d2f127a0ddf4605460a"
+  },
+  {
+    "path": "package-inputs.json",
+    "bytes": 5121,
+    "sha256": "697e6a2c70e2f3d37c298e6d4623a95b90c9e10c216d6c01a2c2d399cc881b29"
+  },
+  {
+    "path": "baseline-output-hashes.json",
+    "bytes": 1402,
+    "sha256": "504a8c498e2481eb4e7acb0570ba00c901cd42f1c4544a18253f04e1066968df"
+  },
+  {
+    "path": "original-screenshot-names.json",
+    "bytes": 1456,
+    "sha256": "00964245de8ae71181775d013e28e488f316a189ba909a56742035c347be84b8"
+  },
+  {
+    "path": "plan.json",
+    "bytes": 10150,
+    "sha256": "68ecd4574b4ef267d93ce67a89a43a772bb3123cf53406875c9b7e7bdf724e5d"
+  },
+  {
+    "path": "tadazz-real-native-prepublication.yml",
+    "bytes": 3593,
+    "sha256": "03d1454095d0289afa4b509e4b6d2bb6a1886cb7b2608fec7f792e097154d063"
+  },
+  {
+    "path": "README.md",
+    "bytes": 4434,
+    "sha256": "7250bb1aa4e412fbcc7cf02bb99ed18369f27f5d591f5450e2898a2a14f649af"
+  },
+  {
+    "path": "ORIGINAL_COMPILER_BINDING_DELTA.patch",
+    "bytes": 15176,
+    "sha256": "e7561d5726d38434b8cac68b9d740fb5daf75fb679fda0cc05fac1db85b39538"
+  },
+  {
+    "path": "PROVEN_66CAB_DELTA.patch",
+    "bytes": 27505,
+    "sha256": "aea6c901da062e97f448b5988e229801b4fcbf2faaf2f06910f0f397ee250075"
+  },
+  {
+    "path": "POST_PHASE_COMPILED_INPUTS_DELTA.patch",
+    "bytes": 496,
+    "sha256": "cee6c2298052b2379984a919ce583d5bacc93cd22d98e69537f5266f0342ca71"
+  }
+]

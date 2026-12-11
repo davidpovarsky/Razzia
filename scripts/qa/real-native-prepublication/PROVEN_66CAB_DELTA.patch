@@ -1,0 +1,323 @@
+--- 66cab/common.py
++++ current9ac/common.py
+@@ -1,6 +1,6 @@
+ import hashlib,json,os,pathlib,subprocess,stat
+ HERE=pathlib.Path(__file__).resolve().parent
+-SOURCE="8940ee97283bfc0b1c91a162f3f46b2d47a54b0e"
++SOURCE="9ac01cf4a1c6f04b8eac908407b20c295a839c6d"
+ def sha(p):
+     h=hashlib.sha256()
+     with pathlib.Path(p).open("rb") as f:
+--- 66cab/prepare.py
++++ current9ac/prepare.py
+@@ -1,5 +1,6 @@
+ import argparse,base64,datetime,hashlib,json,os,pathlib,platform,re,shutil,subprocess,sys,tarfile,time,urllib.request
+ from common import HERE,SOURCE,sha,save,read,controls,verify_source,inventory
++from receiver_support import decoder_snapshot
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def download(url,target,digest,algorithm="sha256",ceiling=100*1024**2):
+     h=hashlib.new(algorithm);total=0
+@@ -46,6 +47,15 @@
+         assert result.returncode==0,"Bulk source checkout failed; no lazy per-blob fallback"
+         verify_source(source)
+         save(evidence/"01_SOURCE_READY.json",{"source":SOURCE,"paths":len(patterns),"logSha256":sha(evidence/"bulk-source.log"),"at":now()})
++        phase="owned original-worker source projection"
++        projected=pathlib.Path("/mnt/development/projects")/("tadazz-external-parity-native-"+a.run_id+"-"+a.attempt)
++        assert not projected.exists() and re.fullmatch(r"/mnt/development/projects/tadazz-external-parity-native-[0-9]+-1",str(projected))
++        creator='import os,pathlib,sys; p=pathlib.Path(sys.argv[1]); assert not p.exists(); p.parent.mkdir(parents=True,exist_ok=True); p.mkdir(mode=0o755); os.chown(p,int(sys.argv[2]),int(sys.argv[3]))'
++        subprocess.run(["sudo","-n","/usr/bin/python3","-c",creator,str(projected),str(os.getuid()),str(os.getgid())],check=True,timeout=10)
++        assert projected.stat().st_uid==os.getuid() and not projected.is_symlink()
++        shutil.copytree(source,projected,symlinks=True,dirs_exist_ok=True)
++        source=projected;verify_source(source)
++        save(evidence/"01B_WORKER_SOURCE_PROJECTION.json",{"source":SOURCE,"path":str(source),"nlinkPolicy":1,"samePublicCheckout":True,"noOriginalWorkerPathGuardChanged":True,"at":now()})
+         phase="pinned tools"
+         node_archive=root/"tools/node.tar.xz";download(plan["node"]["archiveUrl"],node_archive,plan["node"]["archiveSha256"])
+         with tarfile.open(node_archive,"r:xz") as t:t.extractall(root/"tools",filter="data")
+@@ -79,25 +89,21 @@
+         with (evidence/"browser-preparation.log").open("xb") as f:r=subprocess.run([str(node),str(cli),"install","--with-deps","chromium"],env=env,stdout=f,stderr=subprocess.STDOUT,timeout=240)
+         assert r.returncode==0,"Browser preparation failed"
+         assert (root/"browsers/chromium_headless_shell-1248").is_dir()
+-        phase="genuine retained inputs"
+-        originals=read(HERE/"genuine-inputs.json")
+-        locator={"sourceRoot":str(source),"sourceCommit":SOURCE,"scope":"Genuine prepublication inspection only; no approval, publication or account action","packages":[]}
+-        for item in originals["packages"]:
+-            target=root/"inputs"/item["id"];target.mkdir(mode=0o700)
++        phase="actual receiver decoder provenance"
++        decoder=evidence/"ACTUAL_DECODER_INPUTS.json";decoder_snapshot(decoder)
++        phase="exact genuine package-source admission"
++        package_inputs=read(HERE/"package-inputs.json")
++        assert package_inputs["source"]==SOURCE and len(package_inputs["packages"])==2
++        for item in package_inputs["packages"]:
++            package=source/item["sourcePath"];assert sha(package/"manifest.json")==item["manifestSha256"]
+             for f in item["files"]:
+-                p=HERE/f["path"];assert p.is_file() and not p.is_symlink() and sha(p)==f["sha256"]
+-                q=target/f["name"]
+-                with p.open("rb") as src,q.open("xb") as dst:shutil.copyfileobj(src,dst,1024*1024)
+-                assert sha(q)==f["sha256"] and q.stat().st_nlink==1
+-            result=read(target/"result.json")
+-            assert result["sourceDigest"]==item["sourceDigest"] and result["outputDigest"]==item["nativeBundleSha256"] and result["mediaValidated"] is True
+-            locator["packages"].append({"id":item["id"],"version":item["version"],"sourceArchive":str(target/"source.tadazz"),"sourceDigest":item["sourceDigest"],"retainedNativeBundle":str(target/"bundle.json"),"nativeBundleSha256":item["nativeBundleSha256"]})
+-        save(root/"locator.json",locator)
++                p=package/f["path"];assert p.is_file() and not p.is_symlink() and p.stat().st_nlink==1
++                assert p.stat().st_size==f["bytes"] and sha(p)==f["sha256"]
+         phase="complete owned input seal"
+         verify_source(source);controlsha=controls()
+         rows=inventory([source,root/"tools",root/"inputs",root/"browsers"],[source,root])
+         save(root/"input-manifest.json",rows)
+-        record={"source":SOURCE,"status":"PREPARED_NOT_EXECUTED","root":str(root),"sourceRoot":str(source),"evidenceRoot":str(evidence),"node":str(node),"nodeSha256":sha(node),"browserCache":str(root/"browsers"),"inputManifest":str(root/"input-manifest.json"),"inputManifestSha256":sha(root/"input-manifest.json"),"locator":str(root/"locator.json"),"locatorSha256":sha(root/"locator.json"),"controlsSha256":controlsha,"uid":os.getuid(),"gid":os.getgid(),"runId":a.run_id,"attempt":a.attempt,"controllerCommit":os.environ.get("GITHUB_SHA"),"toolResolution":resolved,"at":now(),"elapsedSeconds":time.monotonic()-started,"casesExecuted":0}
++        record={"source":SOURCE,"status":"PREPARED_NOT_EXECUTED","root":str(root),"sourceRoot":str(source),"evidenceRoot":str(evidence),"node":str(node),"nodeSha256":sha(node),"browserCache":str(root/"browsers"),"inputManifest":str(root/"input-manifest.json"),"inputManifestSha256":sha(root/"input-manifest.json"),"decoderAttestation":str(decoder),"decoderAttestationSha256":sha(decoder),"controlsSha256":controlsha,"uid":os.getuid(),"gid":os.getgid(),"runId":a.run_id,"attempt":a.attempt,"controllerCommit":os.environ.get("GITHUB_SHA"),"toolResolution":resolved,"at":now(),"elapsedSeconds":time.monotonic()-started,"casesExecuted":0}
+         save(root/"receiver.json",record);save(evidence/"PREPARATION_COMPLETE.json",record)
+         return 0
+     except BaseException as e:
+--- 66cab/run_phase.py
++++ current9ac/run_phase.py
+@@ -1,5 +1,6 @@
+ import argparse,datetime,json,os,pathlib,re,shutil,signal,subprocess,sys,time
+ from common import HERE,SOURCE,sha,save,read,controls,verify_source,verify_inputs
++from receiver_support import prepare_compile,collect_children,finish_children,probe_children,publish_compiled_binding,verify_compiled_binding,verify_decoder,make_outputs_readable
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def identity(pid):
+     try:return {"pid":int(pid),"start":int((pathlib.Path("/proc")/str(pid)/"stat").read_text().rsplit(")",1)[1].split()[19])}
+@@ -28,7 +29,7 @@
+     assert b["fixtureSha256"]==sha(HERE/"fixture.tsx")
+     return {"actualInputs":len(input_names),"outputs":b["outputs"],"manifestSha256":sha(out/"BUILD_MANIFEST.json")}
+ def main():
+-    ap=argparse.ArgumentParser();ap.add_argument("--receiver",required=True);ap.add_argument("--phase",choices=["build","capture"],required=True);a=ap.parse_args()
++    ap=argparse.ArgumentParser();ap.add_argument("--receiver",required=True);ap.add_argument("--phase",choices=["compile","build","capture"],required=True);a=ap.parse_args()
+     plan=read(HERE/"plan.json")
+     if plan["enabled"] is not True:print("HELD_NOT_STARTED");return 78
+     assert os.geteuid()==0 and plan["source"]==SOURCE
+@@ -39,9 +40,12 @@
+     assert rec["controlsSha256"]==controls()
+     verify_source(source);verify_inputs(rec["inputManifest"],rec["inputManifestSha256"])
+     assert sha(rec["node"])==rec["nodeSha256"]==plan["node"]["sha256"]
+-    assert sha(rec["locator"])==rec["locatorSha256"]
++    verify_decoder(rec["decoderAttestation"],rec["decoderAttestationSha256"])
++    if a.phase!="compile":
++        rec=verify_compiled_binding(rec)
++        assert sha(rec["locator"])==rec["locatorSha256"]
+     specs=read(HERE/"source-files.json")
+-    build=evidence/"native-build-01";output=evidence/("native-build-01" if a.phase=="build" else "native-inspection-01")
++    build=evidence/"native-build-01";output=evidence/("package-compile-01" if a.phase=="compile" else "native-build-01" if a.phase=="build" else "native-inspection-01")
+     if a.phase=="capture":
+         previous=read(evidence/"build-FINAL.json")
+         assert previous["executionPass"] is True and previous["closurePass"] is True and previous["afterInputPins"] is True
+@@ -57,19 +61,30 @@
+     save(marker,{"source":SOURCE,"at":now(),"unit":unit,"freshMemAvailable":mem,"freshDiskFree":disk,"originalGuardUnchanged":True})
+     os.chown(marker,rec["uid"],rec["gid"])
+     tmp=root/"tmp"/a.phase;tmp.mkdir(mode=0o700);os.chown(tmp,rec["uid"],rec["gid"])
+-    command=["systemd-run","--unit="+unit,"--wait","--collect",
+-      "--property=Type=exec","--property=User="+str(rec["uid"]),"--property=Group="+str(rec["gid"]),
+-      "--property=PrivateNetwork=yes","--property=MemoryMax=1610612736","--property=MemorySwapMax=0",
+-      "--property=CPUQuota=100%","--property=TasksMax=128","--property=RuntimeMaxSec=175","--property=TimeoutStopSec=10",
+-      "--property=KillMode=control-group","--property=NoNewPrivileges=yes","--property=ProtectSystem=strict",
+-      "--property=ProtectHome=read-only","--property=WorkingDirectory="+str(source),
+-      "--property=ReadWritePaths="+str(evidence)+" "+str(tmp),
+-      "--setenv=TADAZZ_NATIVE_NODE="+rec["node"],"--setenv=TADAZZ_NATIVE_BROWSER_CACHE="+rec["browserCache"],
+-      "--setenv=TMPDIR="+str(tmp),"--setenv=PATH="+str(pathlib.Path(rec["node"]).parent)+":/usr/bin:/bin",
+-      "--setenv=GIT_NO_LAZY_FETCH=1","/usr/bin/python3","-B",str(HERE/"run-bounded.py"),
+-      a.phase,str(source),SOURCE,str(output),str(HERE/"native-check.mjs"),str(build),rec["locator"]]
++    if a.phase=="compile":
++        prepare_compile(output,rec,unit)
++        command=["systemd-run","--unit="+unit,"--wait","--collect",
++          "--property=Type=exec","--property=User=0","--property=Group=0",
++          "--property=PrivateNetwork=yes","--property=MemoryMax=1073741824","--property=MemorySwapMax=0",
++          "--property=CPUQuota=100%","--property=TasksMax=128","--property=RuntimeMaxSec=140",
++          "--property=KillMode=control-group","--property=WorkingDirectory="+str(source),
++          "--setenv=TMPDIR="+str(tmp),"--setenv=PATH="+str(pathlib.Path(rec["node"]).parent)+":/usr/bin:/bin",
++          "--setenv=PYTHONDONTWRITEBYTECODE=1","--setenv=GIT_NO_LAZY_FETCH=1",
++          "/usr/bin/python3","-B",str(HERE/"pack-then-compile.py"),str(output)]
++    else:
++        command=["systemd-run","--unit="+unit,"--wait","--collect",
++          "--property=Type=exec","--property=User="+str(rec["uid"]),"--property=Group="+str(rec["gid"]),
++          "--property=PrivateNetwork=yes","--property=MemoryMax=1610612736","--property=MemorySwapMax=0",
++          "--property=CPUQuota=100%","--property=TasksMax=128","--property=RuntimeMaxSec=175","--property=TimeoutStopSec=10",
++          "--property=KillMode=control-group","--property=NoNewPrivileges=yes","--property=ProtectSystem=strict",
++          "--property=ProtectHome=read-only","--property=WorkingDirectory="+str(source),
++          "--property=ReadWritePaths="+str(evidence)+" "+str(tmp),
++          "--setenv=TADAZZ_NATIVE_NODE="+rec["node"],"--setenv=TADAZZ_NATIVE_BROWSER_CACHE="+rec["browserCache"],
++          "--setenv=TMPDIR="+str(tmp),"--setenv=PATH="+str(pathlib.Path(rec["node"]).parent)+":/usr/bin:/bin",
++          "--setenv=GIT_NO_LAZY_FETCH=1","/usr/bin/python3","-B",str(HERE/"run-bounded.py"),
++          a.phase,str(source),SOURCE,str(output),str(HERE/"native-check.mjs"),str(build),rec["locator"]]
+     signal.signal(signal.SIGTERM,signal_received);signal.signal(signal.SIGINT,signal_received)
+-    process=None;client_identity=None;invocation=None;seen={};cleanup=[];lifecycle_errors=[];error=None;rc=None;started=time.monotonic()
++    process=None;client_identity=None;invocation=None;seen={};cleanup=[];lifecycle_errors=[];error=None;rc=None;started=time.monotonic();child_claims={}
+     try:
+         with (evidence/(a.phase+"-unit.log")).open("xb") as f:
+             os.fchmod(f.fileno(),0o600);os.fchown(f.fileno(),rec["uid"],rec["gid"])
+@@ -85,7 +100,8 @@
+                     for pid in tasks.read_text().split():
+                         obj=identity(pid)
+                         if obj:seen[obj["pid"]]=obj
+-                if time.monotonic()-started>190:raise TimeoutError("New receiver supervisor190s exceeded; original child150s unchanged")
++                if a.phase=="compile":collect_children(output,child_claims)
++                if time.monotonic()-started>(155 if a.phase=="compile" else 190):raise TimeoutError("Finite receiver supervisor bound exceeded; original child limits unchanged")
+                 time.sleep(.5)
+             rc=process.returncode
+     except BaseException as exc:
+@@ -135,6 +151,7 @@
+                     else:rc=process.returncode
+                 except BaseException as exc:
+                     lifecycle_errors.append({"stage":"cleanup-client","error":type(exc).__name__+": "+str(exc)})
++    if a.phase=="compile":finish_children(output,child_claims,cleanup,lifecycle_errors)
+     report_path=evidence/(output.name+"-RESOURCE_REPORT.json")
+     raw=None
+     try:
+@@ -151,7 +168,9 @@
+             client_gone=process is None or process.poll() is not None
+             if client_identity:client_gone=client_gone and identity(client_identity["pid"])!=client_identity
+             closed=not group.exists() and not live and client_gone and observed["MainPID"]=="0" and observed["ControlPID"]=="0" and observed["ActiveState"] in ["inactive","failed"]
+-            probes.append({"at":now(),"observed":True,"state":observed,"cgroupExists":group.exists(),"matchingProcesses":live,"clientGone":client_gone,"closed":closed})
++            children=probe_children(child_claims) if a.phase=="compile" else []
++            closed=closed and all(p["closed"] for p in children)
++            probes.append({"at":now(),"observed":True,"state":observed,"cgroupExists":group.exists(),"matchingProcesses":live,"clientGone":client_gone,"compilerChildren":children,"closed":closed})
+         except BaseException as exc:
+             lifecycle_errors.append({"stage":"closure-probe","probe":probe_index+1,"error":type(exc).__name__+": "+str(exc)})
+             probes.append({"at":now(),"observed":False,"closed":False,"error":type(exc).__name__+": "+str(exc)})
+@@ -161,22 +180,38 @@
+     pins=False;validation=None
+     try:
+         verify_source(source);verify_inputs(rec["inputManifest"],rec["inputManifestSha256"]);assert controls()==rec["controlsSha256"]
++        verify_decoder(rec["decoderAttestation"],rec["decoderAttestationSha256"])
+         pins=True
+-        if a.phase=="build":validation=validate_build(output,source,specs)
++        if a.phase=="compile":
++            assert rc==0 and closure and not cleanup and not lifecycle_errors
++            binding=publish_compiled_binding(output,rec)
++            validation={"bindingSha256":sha(output/"COMPILED_BINDING.json"),"packages":2,"actualNewCompilation":True,"originalCompileReceiptSha256":binding["compileReceiptSha256"],"actualDecoderAttestationSha256":rec["decoderAttestationSha256"]}
++        elif a.phase=="build":validation=validate_build(output,source,specs)
+         else:
+             validate_build(build,source,specs);r=read(output/"REPORT.json")
+             assert r["sourceCommit"]==SOURCE and r["sourceUnchanged"] is True
+             assert len(r["cases"])==28 and len(r["motions"])==2
+             assert not r["errors"] and not r["blocked"] and not r["findings"],"Original raw errors/blocked/findings require review"
+-            validation={"reportSha256":sha(output/"REPORT.json"),"cases":len(r["cases"]),"motions":len(r["motions"]),"errors":len(r["errors"]),"blocked":len(r["blocked"]),"findings":len(r["findings"])}
++            phone=[c for c in r["cases"] if c["scene"]=="leaderboard" and c["locale"]=="he" and c["size"]=="phone"]
++            assert len(phone)==2 and all(c.get("leaderboardControls",{}).get("passed") is True for c in phone),"Two genuine phone leaderboard controls must pass"
++            actual_pngs=sorted(p.name for p in output.glob("*.png"))
++            assert len(actual_pngs)==38 and len(set(actual_pngs))==38,"Original34 plus4 additive PNGs required"
++            originals=read(HERE/"original-screenshot-names.json")
++            assert len(originals)==34 and set(originals).issubset(actual_pngs),"An original screenshot was lost"
++            validation={"reportSha256":sha(output/"REPORT.json"),"cases":len(r["cases"]),"motions":len(r["motions"]),"errors":len(r["errors"]),"blocked":len(r["blocked"]),"findings":len(r["findings"]),"phoneLeaderboardControls":2,"screenshots":38}
+     except BaseException as exc:error=(error+"; " if error else "")+type(exc).__name__+": "+str(exc)
+     passed=rc==0 and raw is not None and raw["returncode"]==0 and raw["normalClosure"] is True and raw["budgetStop"] is None and not raw["cleanupSignals"] and closure and pins and error is None and not cleanup
++    if a.phase=="compile":passed=rc==0 and validation is not None and closure and pins and error is None and not cleanup and not lifecycle_errors
+     final={"source":SOURCE,"phase":a.phase,"at":now(),"unit":unit,"InvocationID":invocation,"command":command,"unitClientReturncode":rc,"executionPass":passed,"closurePass":closure,"afterInputPins":pins,"error":error,"cleanup":cleanup,"lifecycleErrors":lifecycle_errors,"clientIdentity":client_identity,"probes":probes,"resourceReportSha256":sha(report_path) if raw else None,"originalResourceReport":raw,"validation":validation,"seconds":time.monotonic()-started,"scope":"Prepublication author execution only; no independent visual/rights/content/accessibility/performance approval and no public publication"}
+     unit_log=evidence/(a.phase+"-unit.log")
+     if unit_log.is_file():
+         log_stat=unit_log.stat()
+         final["unitLogSealerAccess"]={"uid":log_stat.st_uid,"gid":log_stat.st_gid,"mode":oct(log_stat.st_mode & 0o777),"nlink":log_stat.st_nlink,"sha256":sha(unit_log),"matchesReceiverOwner":log_stat.st_uid==rec["uid"] and log_stat.st_gid==rec["gid"] and log_stat.st_mode & 0o777==0o600}
+         assert final["unitLogSealerAccess"]["matchesReceiverOwner"]
++    if a.phase=="compile":
++        try:make_outputs_readable(output,rec["uid"],rec["gid"])
++        except BaseException as exc:
++            passed=False;final["executionPass"]=False;final["outputCustodyError"]=type(exc).__name__+": "+str(exc)
+     target=evidence/(a.phase+"-FINAL.json");save(target,final);os.chown(target,rec["uid"],rec["gid"])
+     print(json.dumps({"source":SOURCE,"phase":a.phase,"executionPass":passed,"closurePass":closure,"receipt":str(target),"sha256":sha(target)}))
+     return 0 if passed else 1
+--- 66cab/native-check.mjs
++++ current9ac/native-check.mjs
+@@ -134,6 +134,32 @@
+     animations: document.getAnimations().slice(0,60).map(a=>({name:a.animationName||a.id||a.constructor.name,playState:a.playState,currentTime:a.currentTime,playbackRate:a.playbackRate,target:a.effect?.target?.className?.baseVal??a.effect?.target?.className??null})),
+   }
+   return result
++})
++
++
++const leaderboardObservation = (frame) => frame.evaluate(() => {
++  const list = document.querySelector("ol[data-studio-element='leaderboard']")
++  const last = list?.lastElementChild
++  const score = last?.querySelector(".nq-score,.tt-score")
++  const title = document.querySelector(".nq-leader-wrap > .nq-section-title,.tt-leader-wrap > .tt-section-title")
++  const visibleText = (element) => {
++    if (!element) return {fullyVisible:false,rects:[],clip:null}
++    const clip = {left:0,top:0,right:innerWidth,bottom:innerHeight}
++    for (let ancestor=element.parentElement;ancestor;ancestor=ancestor.parentElement) {
++      const css=getComputedStyle(ancestor),r=ancestor.getBoundingClientRect()
++      if (/^(auto|scroll|hidden|clip)$/.test(css.overflowX)) {clip.left=Math.max(clip.left,r.left);clip.right=Math.min(clip.right,r.right)}
++      if (/^(auto|scroll|hidden|clip)$/.test(css.overflowY)) {clip.top=Math.max(clip.top,r.top);clip.bottom=Math.min(clip.bottom,r.bottom)}
++    }
++    const range=document.createRange();range.selectNodeContents(element)
++    const rects=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom}))
++    const css=getComputedStyle(element)
++    return {rects,clip,fullyVisible:rects.length>0&&css.visibility!=="hidden"&&css.display!=="none"&&css.opacity!=="0"&&rects.every(r=>r.left>=clip.left-1&&r.right<=clip.right+1&&r.top>=clip.top-1&&r.bottom<=clip.bottom+1)}
++  }
++  return {count:list?.children.length??0,tabIndex:list?.tabIndex,focused:document.activeElement===list,
++    scrollTop:list?.scrollTop??0,scrollHeight:list?.scrollHeight??0,clientHeight:list?.clientHeight??0,
++    overflow:list?getComputedStyle(list).overflowY:null,lastText:last?.textContent??"",
++    scoreText:score?.textContent??"",score:visibleText(score),titleText:title?.textContent??"",
++    title:visibleText(title),documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth}
+ })
+ 
+ try {
+@@ -196,6 +222,49 @@
+       const stats = await page.evaluate(()=>({snapshot:window.originalPackagesQA.snapshot(),events:window.originalPackagesQA.events(),metadata:document.querySelector("iframe")?.getAttribute("data-runtime-metadata"),sandbox:document.querySelector("iframe")?.getAttribute("sandbox")}))
+       cases.push({theme:p.id,...scenario,screenshots,observation:data,host:stats})
+       console.log(JSON.stringify({case:prefix,screenshots,scene:data.scene,document:data.document}))
++
++      if (scenario.scene==="leaderboard" && scenario.locale==="he" && scenario.size==="phone") {
++        const list = frame.locator("ol[data-studio-element='leaderboard']")
++        const expectedLast = stats.snapshot.leaders.at(-1)
++        const proof = {case:prefix,normal:await leaderboardObservation(frame),expectedLast,longHeading:null,checks:{}}
++        proof.checks.normalFinalScoreVisible = proof.normal.score.fullyVisible
++        proof.checks.exactFiveRows = proof.normal.count===stats.snapshot.leaders.length && proof.normal.count===5
++        proof.checks.expectedLastNameAndScore = proof.normal.lastText.includes(expectedLast.label) && proof.normal.scoreText.replace(/\D/g,"")===String(expectedLast.score)
++        await page.evaluate(c=>window.originalPackagesQA.render({...c,leaderboardLongHeading:true}),scenario)
++        await frame.waitForFunction(()=>document.querySelector(".nq-leader-wrap > .nq-section-title,.tt-leader-wrap > .tt-section-title")?.textContent?.startsWith("בדיקה — טבלת המובילים הסופית"),{},{timeout:4000})
++        await frame.evaluate(()=>document.fonts.ready)
++        await page.waitForTimeout(80)
++        proof.longHeading = {initial:await leaderboardObservation(frame)}
++        const headingPng = prefix+"-long-heading.png"
++        await page.screenshot({path:path.join(out,headingPng)});screenshots.push(headingPng)
++        proof.checks.longHeadingVisible = proof.longHeading.initial.title.fullyVisible
++        proof.checks.longHeadingNoHorizontalOverflow = proof.longHeading.initial.documentWidth<=scenario.width+2
++        proof.checks.focusableNativeList = proof.longHeading.initial.tabIndex===0
++        await list.focus({timeout:4000})
++        const focused = await leaderboardObservation(frame)
++        proof.checks.focusRetained = focused.focused
++        await page.keyboard.press("End");await page.waitForTimeout(120)
++        proof.longHeading.keyboardEnd = await leaderboardObservation(frame)
++        proof.checks.keyboardFinalScoreVisible = proof.longHeading.keyboardEnd.score.fullyVisible && proof.longHeading.keyboardEnd.focused
++        await page.keyboard.press("Home");await page.waitForTimeout(120)
++        proof.longHeading.keyboardHome = await leaderboardObservation(frame)
++        const box=await list.boundingBox()
++        if (!box) throw new Error("Native focused leaderboard has no box")
++        await page.mouse.move(Math.max(1,Math.min(scenario.width-2,box.x+box.width/2)),Math.max(1,Math.min(scenario.height-30,box.y+box.height/2)))
++        await page.mouse.wheel(0,2000);await page.waitForTimeout(120)
++        proof.longHeading.wheelEnd = await leaderboardObservation(frame)
++        proof.checks.wheelFinalScoreVisible = proof.longHeading.wheelEnd.score.fullyVisible
++        const needsScroll=proof.longHeading.keyboardHome.scrollHeight>proof.longHeading.keyboardHome.clientHeight+1
++        proof.checks.nativeOverflowRemainsScrollable = !needsScroll || (["auto","scroll"].includes(proof.longHeading.keyboardHome.overflow) && proof.longHeading.wheelEnd.scrollTop>proof.longHeading.keyboardHome.scrollTop)
++        proof.checks.expectedLongHeadingLastScore = proof.longHeading.wheelEnd.count===5 && proof.longHeading.wheelEnd.lastText.includes(expectedLast.label) && proof.longHeading.wheelEnd.scoreText.replace(/\D/g,"")===String(expectedLast.score)
++        const scrolledPng=prefix+"-long-heading-inner-list-scrolled.png"
++        await page.screenshot({path:path.join(out,scrolledPng)});screenshots.push(scrolledPng)
++        proof.passed=Object.values(proof.checks).every(Boolean)
++        cases.at(-1).leaderboardControls=proof
++        if (!proof.passed) findings.push({theme:p.id,case:prefix,type:"leaderboard-visible-fifth-score-or-focus-scroll",checks:proof.checks})
++        await page.evaluate(c=>window.originalPackagesQA.render(c),scenario)
++        await frame.waitForFunction(({attribute,locale})=>document.querySelector("["+attribute+"]")?.getAttribute(attribute)==="leaderboard"&&document.querySelector("[data-tadazz-stage]")?.getAttribute("lang")===locale,{attribute:nativeSceneAttribute,locale:scenario.locale},{timeout:4000})
++      }
+     }
+     await page.setViewportSize({width:1365,height:768})
+     await page.emulateMedia({reducedMotion:"no-preference"})
+--- 66cab/fixture.tsx
++++ current9ac/fixture.tsx
+@@ -20,6 +20,7 @@
+   paused?: boolean
+   elapsed?: number
+   identity?: string
++  leaderboardLongHeading?: boolean
+ }
+ const names: Record<string, [string, string]> = {
+   "number-quest-original": ["Number Quest", "מסע המספרים"],
+@@ -96,6 +97,10 @@
+     s.cardTitle = localized("QA — The next round", "בדיקה — הסיבוב הבא")
+     s.scene = {roundNumber: 2, subtitle: localized("A new challenge begins", "אתגר חדש מתחיל")}
+   }
++  if (c.scene === "leaderboard" && c.leaderboardLongHeading) {
++    s.cardTitle = localized("QA — Final standings for every participant with a deliberately long readable heading", "בדיקה — טבלת המובילים הסופית של כל המשתתפים עם כותרת ארוכה במיוחד שצריכה להישאר קריאה")
++    s.scene = {...s.scene, subtitle: localized("Every full team name and final score must remain reachable", "כל שמות הקבוצות המלאים והניקוד הסופי צריכים להישאר נגישים")}
++  }
+   if (c.scene === "results") s.revealStage = "correct"
+   if (c.scene === "winner") {
+     s.cardKind = "finale"

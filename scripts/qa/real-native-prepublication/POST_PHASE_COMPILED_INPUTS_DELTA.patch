@@ -1,0 +1,10 @@
+--- immutable15aa/run_phase.py
++++ successor/run_phase.py
+@@ -181,6 +181,7 @@
+     try:
+         verify_source(source);verify_inputs(rec["inputManifest"],rec["inputManifestSha256"]);assert controls()==rec["controlsSha256"]
+         verify_decoder(rec["decoderAttestation"],rec["decoderAttestationSha256"])
++        if a.phase!="compile":verify_compiled_binding(rec)
+         pins=True
+         if a.phase=="compile":
+             assert rc==0 and closure and not cleanup and not lifecycle_errors
