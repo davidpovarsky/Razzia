@@ -1,20 +1,25 @@
 # Native design recovery fixture
 
-This is a finite adaptation of the retained Big12, Perfect Pair and home-cover native fixtures from 2026-12-10. It imports the actual TadazzV4Stage, StageAdapter, authoring factory/converter/director, FullShowScenes through the native stage, CatalogueGameDemo, Catalogue and ReferenceCanvas. It does not replace product renderers.
+This finite fixture adapts retained Big12, Perfect Pair and home-cover native QA fixtures. It imports the actual production components, factories, authoring converter, show director, CatalogueGameDemo and ReferenceCanvas; it does not replace the product renderer.
 
-## Source and style fidelity
+See the [curated visual review](evidence/README.md) and [source-hashed manifest](evidence/manifest.json) for the exact screenshots and their limits.
 
-The before build compiles the entire clean exact 2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7 tree. The candidate is a separate clean tree with an exact full SHA supplied on the command line. Source HEAD and tracked cleanliness are checked before compilation and after capture. Build input hashes, esbuild metafiles, source fixture and runner copies, PNG hashes and observations are retained.
+## Source fidelity
 
-The fixture loads the production Rubik font import and packages/web/src/index.css. The global CSS and the ReferenceCanvas ShadowRoot native.css are compiled with the installed Tailwind 4.3.3 node compiler and Oxide scanner; dependencies and compiled CSS hashes are recorded. Vite's single eager locale glob is expanded using the exact local JSON resources. Other CSS is imported unchanged. Public media, fonts and sounds are read only from the corresponding source commit's public git blobs. External requests are blocked.
+The entire before tree is clean exact `2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7`. The candidate is a separate clean tree with an exact full SHA supplied on the command line. HEAD and tracked cleanliness are checked before and after capture.
 
-Legacy saved PP content uses the exact 2fa celebration-games.ts bytes with the candidate's native converter, director and renderer. New PP instructions use the current factory. Text answers and leaderboard teams are deterministic synthetic inputs. Image answers and image results use the actual authored image+caption question from the factory, with synthetic vote counts. Hebrew long text is an explicit synthetic authored edit; existing English artwork/content is retained.
+The fixture imports production Rubik and web index.css. The web CSS and ReferenceCanvas ShadowRoot native.css are compiled with the retained Tailwind 4.3.3 node compiler and Oxide scanner. Vite's eager locale glob is expanded from the exact source JSON resources. Other CSS is imported unchanged. Public media, fonts and sounds come only from the appropriate source commit's git blobs; remote requests are blocked. Build inputs, bundle/PNG hashes, frozen fixture/driver sources and DOM observations are recorded.
 
-## Bounded runtime
+Legacy PP content uses exact 2fa celebration-games.ts bytes with the candidate converter/director/renderer. New PP instructions use the current factory. Text answers and rankings are deterministic synthetic inputs. Image answers/results use an actual authored image-caption question with synthetic votes. Hebrew copy is explicitly synthetic edited content.
 
-Use the existing dependencies and browser cache. No install, network build or deployment is performed.
+## Run
+
+Use the retained compatible dependencies and browser cache. No install, deployment or customer account is involved.
 
 ```text
+TADAZZ_QA_REQUIRE_FROM=/ABS/COMPATIBLE/extensions/package.json \
+TADAZZ_QA_AFTER_ONLY=1 \
+TADAZZ_QA_FOCUS=paint \
 python3 /ABS/HARNESS/run-native.py \
   /ABS/CLEAN-2FA-TREE \
   /ABS/CLEAN-CANDIDATE-TREE \
@@ -24,26 +29,14 @@ python3 /ABS/HARNESS/run-native.py \
   /ABS/HARNESS/native-check.mjs
 ```
 
-The wrapper enforces a 240-second process deadline, 2 GiB RSS for its own process group and 150 MiB of output. The runner uses one compiler phase followed by one Chromium browser with sequential contexts on loopback port 45420. It closes its browser and server. No all-host reservation is used.
+Omit AFTER_ONLY to compile/capture both sources. Omit FOCUS for the full retained recovery matrix. `paint` selects PP text/image/results, Birthday/Through Years palette controls and the relevant Big12 guards. `short-scroll` compiles the exact candidate and performs only the actual short-host ranking wheel check.
 
-The current focused matrix captures PP text answers, actual image+caption answers and image results, and Big12 instructions in EN 1920×1080 and HE 390×844. It adds a before/after native PP public Preview at 1024×768, and candidate-only StarList/new-PP-instructions controls to check the production CSS bridge.
+The fixture root is a positioned host. An explicit 376×211.5 surface therefore constrains the real absolute native viewport, while the full-phone surface uses the viewport dimensions. Custom authored geometry and excluded native slots are tested without overriding their production admission logic.
 
-## Recovery run evidence
+The wrapper limits its owned process group to 240 seconds, 2 GiB RSS and 150 MiB output. One compiler phase is followed by one Chromium browser with sequential contexts on loopback port 45420. The browser/server are closed at completion. Other agents' processes are not measured or terminated.
 
-Evidence root: /mnt/development/projects/tadazz-design-native-evidence-a98c060f
+## Evidence boundaries
 
-| Run            | Candidate                                | Result                                                                                                                                                                                                  |
-| -------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| native-pass-01 | 3c7f2a6bf810d210b52b8cbfad1305a100338d39 | 29 PNGs; retained initial failures. The old fixture omitted production global CSS and did not compile native Tailwind imports. Its source was recovered byte-exactly against the recorded fixture hash. |
-| native-pass-02 | 2b1a1272a9a3f2ebd1a24f8377b133658a3a06b1 | Stopped before compilation: absolute Tailwind package directory had no CommonJS main. Corrected to the installed dist/index.js export.                                                                  |
-| native-pass-03 | 2b1a1272a9a3f2ebd1a24f8377b133658a3a06b1 | Correct production CSS bridge; 20 PNGs, 53.806 s, peak 772071424 bytes RSS, 15251736 PNG bytes. Zero page/asset/request errors and no source drift.                                                     |
+The current source paths for retained dependencies are environment-specific and documented in the driver. The original output root was `/mnt/development/projects/tadazz-design-native-evidence-a98c060f`; selected exact PNGs and frozen source snapshots are now git-backed under evidence.
 
-Each run's NATIVE_REPORT.json is evidence, not independent acceptance. The resource report and raw log are siblings of its directory.
-
-## Visual observations on pass-03
-
-The worker opened the actual PP HE phone text/image/result PNGs, Big12 EN projector instructions and PP iPad Preview. PP text is readable after the ink correction, and rows are compact after removing the leaked desktop row template. Image captions and percentages remain readable. Big12 instructions show plum text and a flat burgundy rule; the native iPad Preview fits its heading, cover, controls and details.
-
-Generic magenta/cyan card-edge glints and broad shadows remain visible in PP answer captures. Number badges are below the card bodies; there was no overlap in these captured states. Root owns the remaining product decisions and corrections. These observations do not mark the whole theme accepted.
-
-CAPTURED means a screenshot and its measurements were successfully recorded. Actual PNG inspection, independent Quality, physical iPad/Safari and authenticated Studio flows are separate and are not claimed by this fixture.
+CAPTURED means evidence was recorded, not that the whole theme passed. The gallery documents actual opened images, retained failures and subsequent source fixes. Physical iPad/Safari, independent Quality, deployed tests, later public catalogue chapters and authenticated Show Preparation remain separate acceptance work.
