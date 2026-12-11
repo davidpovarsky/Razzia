@@ -38,6 +38,7 @@ import {
   type RegisterNativeStageCapability,
 } from "./native-stage-layout"
 import nativePortraitCss from "./native-portrait.css?inline"
+import big12SceneCss from "../celebrations/big12-scene.css?inline"
 import "./full-show.css"
 import "../legacy-effects.css"
 import { TadazzV4Motion } from "./motion"
@@ -779,6 +780,7 @@ export const TadazzV4Stage = forwardRef<
           ].includes(paletteTheme?.definition.id ?? "") && (
             <style data-celebration-stage-styles>{celebrationStageCss}</style>
           )}
+          <style data-big12-scene-styles>{big12SceneCss}</style>
           {nativePortraitSupported && (
             <style data-native-portrait-styles>{nativePortraitCss}</style>
           )}
