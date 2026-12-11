@@ -229,6 +229,18 @@ export const gameViewerCss = `
     padding-inline: 8px;
   }
 }
+/* Open privacy details share this native modal layer. On narrow screens,
+   reserve a clear header strip while keeping the same card and dialog nodes. */
+@media (max-width: 640px) {
+  .game-viewer-dialog[open]:modal:has([data-native-modal-portal-host] .activity-privacy-card details[open]) {
+    margin-block-start: calc(6px + env(safe-area-inset-top));
+    margin-block-end: auto;
+  }
+  .game-viewer-dialog[open]:modal [data-native-modal-portal-host] .activity-privacy-card:has(details[open]) {
+    /* Existing 76px launcher clearance plus a 64px viewer-header strip. */
+    max-block-size: calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .game-viewer-heading :is(p, small, [role="status"]) {
     display: none;
