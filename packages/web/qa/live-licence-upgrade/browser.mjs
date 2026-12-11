@@ -144,8 +144,7 @@ async function verifyUpgradeSurface(surface, language, width) {
                 amountMinor: 2000,
                 ...(pending
                   ? {
-                      pendingRequestId:
-                        "11111111-1111-4111-8111-111111111111",
+                      pendingRequestId: "11111111-1111-4111-8111-111111111111",
                     }
                   : {}),
               },
@@ -154,9 +153,7 @@ async function verifyUpgradeSurface(surface, language, width) {
     })
   })
   await page.goto(`${origin}/?surface=${surface}&language=${language}`)
-  await page
-    .getByTestId(`${surface}-upgrade-licence`)
-    .click({ timeout: 15000 })
+  await page.getByTestId(`${surface}-upgrade-licence`).click({ timeout: 15000 })
   await page.getByRole("dialog").waitFor()
   await page.screenshot({
     path: resolve(out, `${surface}-${language}-offer.png`),

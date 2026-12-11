@@ -68,12 +68,10 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
   })
   const portraitCapable =
     useOriginalBackdrop &&
-    supportsNativeStagePortrait(
-      theme,
-      visualSlot ?? "interlude",
+    supportsNativeStagePortrait(theme, visualSlot ?? "interlude", {
       data,
       assetBaseUrl,
-    )
+    })
   useNativeStageCapability("perfect-pair-instructions", portraitCapable)
   const titleMinimum = layout.portrait ? Math.max(44, 14 / layout.scale) : 64
   const bodyFont = 'var(--show-theme-font, "Rubik Variable", Rubik, sans-serif)'

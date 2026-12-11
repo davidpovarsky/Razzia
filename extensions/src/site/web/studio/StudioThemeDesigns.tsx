@@ -10,7 +10,10 @@ import {
 } from "react"
 import { useTranslation } from "react-i18next"
 import { Play, Pause, Plus, ArrowUpRight } from "lucide-react"
-import { showThemeText, type ShowThemeDefinition } from "@razzia/extensions/core"
+import {
+  showThemeText,
+  type ShowThemeDefinition,
+} from "@razzia/extensions/core"
 import {
   InstalledThemeCatalogProvider,
   useThemeCatalogStatus,
@@ -110,11 +113,12 @@ function ThemeThumbnail(props: StudioThemeNativePreviewProps) {
 
     if (!("IntersectionObserver" in window)) {
       setVisible(true)
+
       return
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(Boolean(entry?.isIntersecting)),
+      (entries) => setVisible(Boolean(entries.at(0)?.isIntersecting)),
       { rootMargin: "160px" },
     )
     observer.observe(element)
@@ -132,7 +136,9 @@ function ThemeThumbnail(props: StudioThemeNativePreviewProps) {
       {visible ? (
         <NativePreview {...props} thumbnail />
       ) : (
-        <p className="studio-theme-preview-status">{t("extensions:themes.preview")}</p>
+        <p className="studio-theme-preview-status">
+          {t("extensions:themes.preview")}
+        </p>
       )}
     </div>
   )
@@ -161,15 +167,16 @@ function ThemeDesignCards({
     showThemeText(definition, definition.descriptionKey, i18n.language, t)
   const filtered = filterThemeDesigns(
     available,
-    search,
-    source,
+    { search, source },
     (definition) => `${name(definition)} ${description(definition)}`,
   )
   const close = () => {
     setPreview(null)
     setSelection(null)
     setPlaying(false)
-    requestAnimationFrame(() => returnFocus.current?.focus({ preventScroll: true }))
+    requestAnimationFrame(() =>
+      returnFocus.current?.focus({ preventScroll: true }),
+    )
   }
   const choose = (definition: ShowThemeDefinition) => {
     setPlaying(false)
@@ -180,7 +187,10 @@ function ThemeDesignCards({
 
   return (
     <>
-      <div className="studio-theme-filters" aria-label={themeCatalogText(i18n.language, "all")}>
+      <div
+        className="studio-theme-filters"
+        aria-label={themeCatalogText(i18n.language, "all")}
+      >
         {(["all", "included", "installed"] as const).map((value) => (
           <SiteButton
             key={value}
@@ -213,7 +223,9 @@ function ThemeDesignCards({
               key={`${definition.id}@${definition.version}`}
               data-theme-preview={definition.id}
               data-theme-version={definition.version}
-              data-theme-source={isBundledTheme(definition) ? "bundled" : "installed"}
+              data-theme-source={
+                isBundledTheme(definition) ? "bundled" : "installed"
+              }
             >
               <ThemeThumbnail
                 definition={definition}
@@ -225,13 +237,16 @@ function ThemeDesignCards({
                 <h3>{name(definition)}</h3>
                 <p>{description(definition)}</p>
                 <small>
-                  {t("extensions:themes.version")}: <bdi>{definition.version}</bdi>
+                  {t("extensions:themes.version")}:{" "}
+                  <bdi>{definition.version}</bdi>
                 </small>
               </div>
               <div className="studio-theme-card-actions">
                 <SiteButton
                   className="btn ghost"
-                  aria-label={siteT("Preview of {{name}}", { name: name(definition) })}
+                  aria-label={siteT("Preview of {{name}}", {
+                    name: name(definition),
+                  })}
                   onClick={(event) => {
                     returnFocus.current = event.currentTarget
                     setPhase("question")
@@ -244,7 +259,9 @@ function ThemeDesignCards({
                 </SiteButton>
                 <SiteButton
                   className="btn primary"
-                  aria-label={themeCatalogText(i18n.language, "useTitle", { name: name(definition) })}
+                  aria-label={themeCatalogText(i18n.language, "useTitle", {
+                    name: name(definition),
+                  })}
                   onClick={(event) => {
                     returnFocus.current = event.currentTarget
                     choose(definition)
@@ -266,11 +283,16 @@ function ThemeDesignCards({
           controls={
             <div className="studio-theme-preview-controls">
               <label>
-                <span className="studio-theme-sr-only">{t("extensions:themes.preview")}</span>
+                <span className="studio-theme-sr-only">
+                  {t("extensions:themes.preview")}
+                </span>
                 <select
                   value={phase}
                   onChange={(event) => {
-                    const next = THEME_PREVIEW_PHASES.find((value) => value === event.target.value)
+                    const next = THEME_PREVIEW_PHASES.find(
+                      (value) => value === event.target.value,
+                    )
+
                     if (next) {
                       setPhase(next)
                       setPlaying(false)
@@ -289,10 +311,17 @@ function ThemeDesignCards({
                 aria-pressed={playing}
                 onClick={() => setPlaying((value) => !value)}
               >
-                {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+                {playing ? (
+                  <Pause size={17} aria-hidden="true" />
+                ) : (
+                  <Play size={17} aria-hidden="true" />
+                )}
                 {themeCatalogText(i18n.language, playing ? "pause" : "play")}
               </SiteButton>
-              <SiteButton className="btn primary" onClick={() => choose(preview)}>
+              <SiteButton
+                className="btn primary"
+                onClick={() => choose(preview)}
+              >
                 {themeCatalogText(i18n.language, "useTheme")}
               </SiteButton>
             </div>
@@ -310,7 +339,9 @@ function ThemeDesignCards({
       )}
       {selection && (
         <SiteDialog
-          title={themeCatalogText(i18n.language, "useTitle", { name: name(selection) })}
+          title={themeCatalogText(i18n.language, "useTitle", {
+            name: name(selection),
+          })}
           onClose={close}
         >
           <div className="studio-theme-game-picker">
@@ -324,7 +355,9 @@ function ThemeDesignCards({
             </SiteLink>
             <h3>{themeCatalogText(i18n.language, "chooseGame")}</h3>
             <label className="studio-theme-game-search">
-              <span className="studio-theme-sr-only">{siteT("Search games")}</span>
+              <span className="studio-theme-sr-only">
+                {siteT("Search games")}
+              </span>
               <input
                 type="search"
                 value={gameSearch}
@@ -332,19 +365,26 @@ function ThemeDesignCards({
                 onChange={(event) => setGameSearch(event.target.value)}
               />
             </label>
-            {gamesPending ? (
-              <p role="status">{t("common:loading")}</p>
-            ) : gamesFailed ? (
+            {gamesPending && <p role="status">{t("common:loading")}</p>}
+            {!gamesPending && gamesFailed && (
               <div className="studio-theme-notice" role="alert">
                 <p>{t("extensions:errors.loadQuizFailed")}</p>
-                <SiteButton className="btn ghost" onClick={() => void retryGames?.()}>
+                <SiteButton
+                  className="btn ghost"
+                  onClick={() => void retryGames?.()}
+                >
                   {t("extensions:conflict.reload")}
                 </SiteButton>
               </div>
-            ) : (
+            )}
+            {!gamesPending && !gamesFailed && (
               <div className="studio-theme-game-options">
                 {games
-                  .filter((game) => game.subject.toLocaleLowerCase().includes(gameSearch.trim().toLocaleLowerCase()))
+                  .filter((game) =>
+                    game.subject
+                      .toLocaleLowerCase()
+                      .includes(gameSearch.trim().toLocaleLowerCase()),
+                  )
                   .map((game) => (
                     <SiteLink
                       key={game.id}
@@ -355,9 +395,11 @@ function ThemeDesignCards({
                       <ArrowUpRight size={18} aria-hidden="true" />
                     </SiteLink>
                   ))}
-                {!games.some((game) => game.subject.toLocaleLowerCase().includes(gameSearch.trim().toLocaleLowerCase())) && (
-                  <p role="status">{siteT("No games found")}</p>
-                )}
+                {!games.some((game) =>
+                  game.subject
+                    .toLocaleLowerCase()
+                    .includes(gameSearch.trim().toLocaleLowerCase()),
+                ) && <p role="status">{siteT("No games found")}</p>}
               </div>
             )}
           </div>

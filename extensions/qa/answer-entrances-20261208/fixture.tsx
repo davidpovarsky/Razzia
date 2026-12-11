@@ -29,7 +29,12 @@ function requireFixtureValue<T>(
 
 const i18n = i18next.createInstance()
 await i18n.init({ lng: "en", resources: { en: { translation: {} } } })
-const root = createRoot(requireFixtureValue(document.getElementById("root"), "Missing answer entrance fixture root"))
+const root = createRoot(
+  requireFixtureValue(
+    document.getElementById("root"),
+    "Missing answer entrance fixture root",
+  ),
+)
 let ref = createRef<TadazzV4StageHandle>()
 let serial = 0,
   data: TadazzV4Data = {}
@@ -87,7 +92,12 @@ function cardTracks() {
     )
 }
 function getCards() {
-  return sharedAnswerCards(requireFixtureValue(document.getElementById("root"), "Missing answer entrance fixture root"))
+  return sharedAnswerCards(
+    requireFixtureValue(
+      document.getElementById("root"),
+      "Missing answer entrance fixture root",
+    ),
+  )
 }
 function sample() {
   return getCards().map((card) => ({

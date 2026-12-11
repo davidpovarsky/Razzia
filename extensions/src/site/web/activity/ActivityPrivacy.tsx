@@ -122,12 +122,11 @@ export function ActivityPrivacy() {
       }
 
       const currentPage = activityPageKey(currentPath, currentSearch)
-      const metadata = activityPageMetadata(
-        currentPage,
-        document.referrer,
-        currentSearch,
-        controller.campaigns(),
-      )
+      const metadata = activityPageMetadata(currentPage, {
+        referrer: document.referrer,
+        search: currentSearch,
+        allowedCampaigns: controller.campaigns(),
+      })
 
       if (!observeActivity("page.viewed", metadata)) {
         return

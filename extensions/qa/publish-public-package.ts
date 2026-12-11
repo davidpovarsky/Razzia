@@ -36,7 +36,7 @@ function required(name: string): string {
   const value = options.get(name)
 
   if (!value) {
-    throw new Error("Missing publication argument: " + name)
+    throw new Error(`Missing publication argument: ${name}`)
   }
 
   return value
@@ -44,12 +44,21 @@ function required(name: string): string {
 
 const result = publishReviewedPublicPackage({
   root: required("--root"),
-  catalogueId: z.enum(["number-quest", "time-travellers"]).parse(required("--catalogue")),
+  catalogueId: z
+    .enum(["number-quest", "time-travellers"])
+    .parse(required("--catalogue")),
   runtimeOrigin: required("--runtime-origin"),
-  source: readPublicationFile(required("--source"), PACKAGE_LIMITS.archiveBytes),
+  source: readPublicationFile(
+    required("--source"),
+    PACKAGE_LIMITS.archiveBytes,
+  ),
   build: readPublicationFile(required("--bundle"), 8_000_000),
-  buildReceipt: JSON.parse(readPublicationFile(required("--build-receipt"), 65_536).toString()),
-  review: JSON.parse(readPublicationFile(required("--review"), 32_768).toString()),
+  buildReceipt: JSON.parse(
+    readPublicationFile(required("--build-receipt"), 65_536).toString(),
+  ),
+  review: JSON.parse(
+    readPublicationFile(required("--review"), 32_768).toString(),
+  ),
   qaEvidence: readPublicationFile(required("--qa-evidence"), 2_000_000),
 })
-process.stdout.write(JSON.stringify(result) + "\n")
+process.stdout.write(`${JSON.stringify(result)}\n`)

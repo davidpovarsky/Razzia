@@ -35,6 +35,7 @@ function nativeData(
   authored?: Parameters<typeof resolveThemeBackdrop>[2],
 ): TadazzV4Data {
   const background = resolveThemeBackdrop(theme, "question", authored)
+
   return {
     backgroundUrl: background.url,
     backgroundFit: background.fit,
@@ -98,7 +99,9 @@ describe("native portrait preserves the effective authored composition", () => {
         expect(theme.definition.id).toBe(id)
         expect(theme.diagnostics).toEqual([])
         expect(
-          supportsNativeStagePortrait(theme, "question", nativeData(theme)),
+          supportsNativeStagePortrait(theme, "question", {
+            data: nativeData(theme),
+          }),
         ).toBe(true)
       }
     },
@@ -112,7 +115,9 @@ describe("native portrait preserves the effective authored composition", () => {
         role: "spectator",
       })
       expect(
-        supportsNativeStagePortrait(theme, "question", nativeData(theme)),
+        supportsNativeStagePortrait(theme, "question", {
+          data: nativeData(theme),
+        }),
       ).toBe(false)
     },
   )
@@ -128,7 +133,9 @@ describe("native portrait preserves the effective authored composition", () => {
       },
     })
     expect(
-      supportsNativeStagePortrait(theme, "question", nativeData(theme)),
+      supportsNativeStagePortrait(theme, "question", {
+        data: nativeData(theme),
+      }),
     ).toBe(true)
   })
 
@@ -151,7 +158,9 @@ describe("native portrait preserves the effective authored composition", () => {
       )
       expect(theme.elements?.title).toEqual(overrides.elements?.title)
       expect(
-        supportsNativeStagePortrait(theme, "question", nativeData(theme)),
+        supportsNativeStagePortrait(theme, "question", {
+          data: nativeData(theme),
+        }),
       ).toBe(true)
       expect(
         elementStyleCss("native-portrait-contract", theme.elements),
@@ -164,14 +173,18 @@ describe("native portrait preserves the effective authored composition", () => {
       const theme = resolved({ elements: { title: style } })
       expect(theme.elements?.title).toEqual(style)
       expect(
-        supportsNativeStagePortrait(theme, "question", nativeData(theme)),
+        supportsNativeStagePortrait(theme, "question", {
+          data: nativeData(theme),
+        }),
       ).toBe(false)
     }
     const neutral = resolved({
       elements: { title: { width: 100, offsetX: 0, offsetY: 0 } },
     })
     expect(
-      supportsNativeStagePortrait(neutral, "question", nativeData(neutral)),
+      supportsNativeStagePortrait(neutral, "question", {
+        data: nativeData(neutral),
+      }),
     ).toBe(true)
   })
 
@@ -183,7 +196,9 @@ describe("native portrait preserves the effective authored composition", () => {
       theme.diagnostics.some((item) => item.code === "invalid-variant"),
     ).toBe(true)
     expect(
-      supportsNativeStagePortrait(theme, "question", nativeData(theme)),
+      supportsNativeStagePortrait(theme, "question", {
+        data: nativeData(theme),
+      }),
     ).toBe(true)
   })
 
@@ -193,25 +208,21 @@ describe("native portrait preserves the effective authored composition", () => {
     expect(data.backgroundUrl).toBeTruthy()
     const original = new URL(data.backgroundUrl!, origin).href
     expect(
-      supportsNativeStagePortrait(
-        theme,
-        "question",
-        { ...data, backgroundUrl: original },
-        origin,
-      ),
+      supportsNativeStagePortrait(theme, "question", {
+        data: { ...data, backgroundUrl: original },
+        assetBaseUrl: origin,
+      }),
     ).toBe(true)
     for (const url of [
       new URL(data.backgroundUrl!, "https://customer.example").href,
-      original + "?customer=1",
-      original + "#customer",
+      `${original}?customer=1`,
+      `${original}#customer`,
     ]) {
       expect(
-        supportsNativeStagePortrait(
-          theme,
-          "question",
-          { ...data, backgroundUrl: url },
-          origin,
-        ),
+        supportsNativeStagePortrait(theme, "question", {
+          data: { ...data, backgroundUrl: url },
+          assetBaseUrl: origin,
+        }),
       ).toBe(false)
     }
   })
@@ -227,9 +238,12 @@ describe("native portrait preserves the effective authored composition", () => {
       { url: baseline.backgroundUrl, overlayOpacity: 0.3 },
     ] satisfies Array<Parameters<typeof resolveThemeBackdrop>[2]>) {
       const data = nativeData(theme, authored)
-      expect(supportsNativeStagePortrait(theme, "question", data, origin)).toBe(
-        false,
-      )
+      expect(
+        supportsNativeStagePortrait(theme, "question", {
+          data,
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     }
   })
 
@@ -238,17 +252,17 @@ describe("native portrait preserves the effective authored composition", () => {
       slots: { question: { inheritance: "independent" } },
     })
     expect(
-      supportsNativeStagePortrait(
-        independent,
-        "question",
-        nativeData(independent),
-      ),
+      supportsNativeStagePortrait(independent, "question", {
+        data: nativeData(independent),
+      }),
     ).toBe(false)
     const custom = resolved({
       elements: { background: { width: 80, offsetX: 5 } },
     })
     expect(
-      supportsNativeStagePortrait(custom, "question", nativeData(custom)),
+      supportsNativeStagePortrait(custom, "question", {
+        data: nativeData(custom),
+      }),
     ).toBe(false)
   })
 })
@@ -278,6 +292,7 @@ describe("Big12 admits only implemented native portrait scenes", () => {
       backgroundFill: background.fill,
       backgroundTreatment: background.treatment,
     }
+
     return { theme, data }
   }
 
@@ -287,9 +302,12 @@ describe("Big12 admits only implemented native portrait scenes", () => {
       for (const role of ["manager", "spectator", "player"] as const) {
         const { theme, data } = big12(slot, {}, role)
         expect(theme.definition.id).toBe("the-big-12")
-        expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(
-          true,
-        )
+        expect(
+          supportsNativeStagePortrait(theme, slot, {
+            data,
+            assetBaseUrl: origin,
+          }),
+        ).toBe(true)
       }
     },
   )
@@ -297,8 +315,16 @@ describe("Big12 admits only implemented native portrait scenes", () => {
   it("keeps all unimplemented Big12 visual slots outside portrait", () => {
     const { theme } = big12("interlude")
     for (const slot of SHOW_THEME_SLOTS) {
-      if (slot === "interlude" || slot === "leaderboard") continue
-      expect(supportsNativeStagePortrait(theme, slot, {}, origin)).toBe(false)
+      if (slot === "interlude" || slot === "leaderboard") {
+        continue
+      }
+
+      expect(
+        supportsNativeStagePortrait(theme, slot, {
+          data: {},
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     }
   })
 
@@ -312,9 +338,12 @@ describe("Big12 admits only implemented native portrait scenes", () => {
         { slots: { [slot]: { inheritance: "independent" } } },
       ] as ThemeOverrides[]) {
         const { theme, data } = big12(slot, overrides)
-        expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(
-          false,
-        )
+        expect(
+          supportsNativeStagePortrait(theme, slot, {
+            data,
+            assetBaseUrl: origin,
+          }),
+        ).toBe(false)
       }
       const { theme, data } = big12(slot)
       for (const patch of [
@@ -325,12 +354,10 @@ describe("Big12 admits only implemented native portrait scenes", () => {
         { backgroundFill: { kind: "solid" as const, color: "#543210" } },
       ]) {
         expect(
-          supportsNativeStagePortrait(
-            theme,
-            slot,
-            { ...data, ...patch },
-            origin,
-          ),
+          supportsNativeStagePortrait(theme, slot, {
+            data: { ...data, ...patch },
+            assetBaseUrl: origin,
+          }),
         ).toBe(false)
       }
     },
@@ -339,20 +366,16 @@ describe("Big12 admits only implemented native portrait scenes", () => {
   it("leaves a final podium and an empty leaderboard on their existing canvas", () => {
     const { theme, data } = big12("leaderboard")
     expect(
-      supportsNativeStagePortrait(
-        theme,
-        "leaderboard",
-        { ...data, revealFromRank: 3 },
-        origin,
-      ),
+      supportsNativeStagePortrait(theme, "leaderboard", {
+        data: { ...data, revealFromRank: 3 },
+        assetBaseUrl: origin,
+      }),
     ).toBe(false)
     expect(
-      supportsNativeStagePortrait(
-        theme,
-        "leaderboard",
-        { ...data, teams: [] },
-        origin,
-      ),
+      supportsNativeStagePortrait(theme, "leaderboard", {
+        data: { ...data, teams: [] },
+        assetBaseUrl: origin,
+      }),
     ).toBe(false)
   })
 
@@ -362,9 +385,12 @@ describe("Big12 admits only implemented native portrait scenes", () => {
         title: { color: "#632445", fontSize: 52, fontWeight: "700" },
       },
     })
-    expect(supportsNativeStagePortrait(theme, "interlude", data, origin)).toBe(
-      true,
-    )
+    expect(
+      supportsNativeStagePortrait(theme, "interlude", {
+        data,
+        assetBaseUrl: origin,
+      }),
+    ).toBe(true)
     expect(resolveNativeStageLayout(376, 211.5, true).portrait).toBe(false)
     expect(resolveNativeStageLayout(390, 844, true).portrait).toBe(true)
   })
@@ -385,26 +411,36 @@ describe("approved Royal closing portrait admission", () => {
       backgroundFill: background.fill,
       backgroundTreatment: background.treatment,
     }
+
     return { theme, data }
   }
 
   it("admits only the original approved closing slot", () => {
     const { theme, data } = royal()
-    expect(supportsNativeStagePortrait(theme, "closing", data, origin)).toBe(
-      true,
-    )
+    expect(
+      supportsNativeStagePortrait(theme, "closing", {
+        data,
+        assetBaseUrl: origin,
+      }),
+    ).toBe(true)
     for (const slot of SHOW_THEME_SLOTS) {
-      if (slot === "closing") continue
-      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(false)
+      if (slot === "closing") {
+        continue
+      }
+
+      expect(
+        supportsNativeStagePortrait(theme, slot, {
+          data,
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     }
     const historical = royal({}, "1.0.0")
     expect(
-      supportsNativeStagePortrait(
-        historical.theme,
-        "closing",
-        historical.data,
-        origin,
-      ),
+      supportsNativeStagePortrait(historical.theme, "closing", {
+        data: historical.data,
+        assetBaseUrl: origin,
+      }),
     ).toBe(false)
   })
 
@@ -415,9 +451,12 @@ describe("approved Royal closing portrait admission", () => {
       { slots: { closing: { inheritance: "independent" } } },
     ] as ThemeOverrides[]) {
       const { theme, data } = royal(overrides)
-      expect(supportsNativeStagePortrait(theme, "closing", data, origin)).toBe(
-        false,
-      )
+      expect(
+        supportsNativeStagePortrait(theme, "closing", {
+          data,
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     }
     const { theme, data } = royal()
     for (const patch of [
@@ -427,12 +466,10 @@ describe("approved Royal closing portrait admission", () => {
       { backgroundTreatment: { brightness: 0.8 } },
     ]) {
       expect(
-        supportsNativeStagePortrait(
-          theme,
-          "closing",
-          { ...data, ...patch },
-          origin,
-        ),
+        supportsNativeStagePortrait(theme, "closing", {
+          data: { ...data, ...patch },
+          assetBaseUrl: origin,
+        }),
       ).toBe(false)
     }
   })
@@ -441,9 +478,12 @@ describe("approved Royal closing portrait admission", () => {
     const { theme, data } = royal({
       elements: { title: { fontSize: 52, color: "#fff0cf" } },
     })
-    expect(supportsNativeStagePortrait(theme, "closing", data, origin)).toBe(
-      true,
-    )
+    expect(
+      supportsNativeStagePortrait(theme, "closing", {
+        data,
+        assetBaseUrl: origin,
+      }),
+    ).toBe(true)
     expect(elementStyleCss("royal-native-contract", theme.elements)).toContain(
       "font-size:52px!important",
     )
@@ -463,8 +503,10 @@ describe("Through the Years original native question admission", () => {
   function years(
     slot: (typeof slots)[number],
     overrides: ThemeOverrides = {},
-    role: ShowThemeRole = "spectator",
-    version = "1.1.0",
+    {
+      role = "spectator",
+      version = "1.1.0",
+    }: { role?: ShowThemeRole; version?: string } = {},
   ) {
     const theme = resolveShowTheme({
       selection: { id: "through-the-years", version, overrides },
@@ -479,21 +521,31 @@ describe("Through the Years original native question admission", () => {
       backgroundFill: background.fill,
       backgroundTreatment: background.treatment,
     }
+
     return { theme, data }
   }
 
   it.each(slots)("admits the original %s surface for each role", (slot) => {
     for (const role of ["manager", "spectator", "player"] as const) {
-      const { theme, data } = years(slot, {}, role)
+      const { theme, data } = years(slot, {}, { role })
       expect(theme.definition.id).toBe("through-the-years")
-      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(true)
+      expect(
+        supportsNativeStagePortrait(theme, slot, {
+          data,
+          assetBaseUrl: origin,
+        }),
+      ).toBe(true)
     }
   })
 
   it.each(slots)(
     "keeps the registered classic 1.0.0 %s on its original canvas",
     (slot) => {
-      const { theme, data } = years(slot, {}, "spectator", "1.0.0")
+      const { theme, data } = years(
+        slot,
+        {},
+        { role: "spectator", version: "1.0.0" },
+      )
       expect(theme.definition).toMatchObject({
         id: "through-the-years",
         version: "1.0.0",
@@ -501,7 +553,12 @@ describe("Through the Years original native question admission", () => {
         rendererId: "tadazz-classic-stage",
       })
       expect(theme.diagnostics).toEqual([])
-      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(false)
+      expect(
+        supportsNativeStagePortrait(theme, slot, {
+          data,
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     },
   )
 
@@ -512,32 +569,41 @@ describe("Through the Years original native question admission", () => {
       { slots: { [slot]: { inheritance: "independent" } } },
     ] as ThemeOverrides[]) {
       const { theme, data } = years(slot, overrides)
-      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(false)
+      expect(
+        supportsNativeStagePortrait(theme, slot, {
+          data,
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     }
     const { theme, data } = years(slot)
     expect(
-      supportsNativeStagePortrait(
-        theme,
-        slot,
-        { ...data, backgroundUrl: "/authored-years-photo.webp" },
-        origin,
-      ),
+      supportsNativeStagePortrait(theme, slot, {
+        data: { ...data, backgroundUrl: "/authored-years-photo.webp" },
+        assetBaseUrl: origin,
+      }),
     ).toBe(false)
     expect(
-      supportsNativeStagePortrait(
-        theme,
-        slot,
-        { ...data, backgroundOverlayOpacity: 0.4 },
-        origin,
-      ),
+      supportsNativeStagePortrait(theme, slot, {
+        data: { ...data, backgroundOverlayOpacity: 0.4 },
+        assetBaseUrl: origin,
+      }),
     ).toBe(false)
   })
 
   it("keeps opening, transitions, podium and other unimplemented slots on their original canvas", () => {
     const { theme } = years("question")
     for (const slot of SHOW_THEME_SLOTS) {
-      if (slots.some((implemented) => implemented === slot)) continue
-      expect(supportsNativeStagePortrait(theme, slot, {}, origin)).toBe(false)
+      if (slots.some((implemented) => implemented === slot)) {
+        continue
+      }
+
+      expect(
+        supportsNativeStagePortrait(theme, slot, {
+          data: {},
+          assetBaseUrl: origin,
+        }),
+      ).toBe(false)
     }
     expect(resolveNativeStageLayout(376, 211.5, true).portrait).toBe(false)
     expect(resolveNativeStageLayout(844, 390, true).portrait).toBe(false)

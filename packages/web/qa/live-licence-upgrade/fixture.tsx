@@ -40,7 +40,12 @@ await i18n.init({
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } },
 })
-createRoot(requireFixtureValue(document.getElementById("root"), "Missing licence upgrade fixture root")).render(
+createRoot(
+  requireFixtureValue(
+    document.getElementById("root"),
+    "Missing licence upgrade fixture root",
+  ),
+).render(
   <I18nextProvider i18n={i18n}>
     <QueryClientProvider client={queryClient}>
       <PlatformScope

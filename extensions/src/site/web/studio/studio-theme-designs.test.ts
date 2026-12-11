@@ -113,7 +113,7 @@ describe("Studio account theme gallery", () => {
     expect(html).toContain("<bdi>2.3.0</bdi>")
     expect(html).toContain("Use this theme")
     expect(html).toContain('class="studio-theme-thumbnail"')
-    expect(html).not.toContain('<img')
+    expect(html).not.toContain("<img")
     for (const definition of bundled) {
       expect(html).toContain(
         renderToStaticMarkup(
@@ -143,7 +143,9 @@ describe("Studio account theme gallery", () => {
 
     expect(visibleRefs(html)).toContain(ref(source))
     expect(visibleRefs(html)).toContain(ref(updated))
-    expect(html).toContain('data-theme-version="19.0.0" data-theme-source="installed"')
+    expect(html).toContain(
+      'data-theme-version="19.0.0" data-theme-source="installed"',
+    )
     expect(html).toContain("<h3>My classic edition</h3>")
   })
 

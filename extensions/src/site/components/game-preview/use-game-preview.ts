@@ -66,13 +66,13 @@ export function useGamePreview(
       onFailure(stage, error, reason) {
         observeActivity(
           "error.client",
-          previewFailureMetadata(
-            activityPageKey(window.location.pathname),
-            selected.kind === "published-demo" ? "demo" : "owned",
-            stage,
-            error,
-            reason,
-          ),
+          previewFailureMetadata({
+            pageKey: activityPageKey(window.location.pathname),
+            previewKind: selected.kind === "published-demo" ? "demo" : "owned",
+            previewStage: stage,
+            value: error,
+            previewReason: reason,
+          }),
         )
       },
       onState(next) {

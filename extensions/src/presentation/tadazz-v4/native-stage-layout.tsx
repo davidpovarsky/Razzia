@@ -58,8 +58,14 @@ function sameAsset(
   second: string | undefined,
   assetBaseUrl?: string,
 ): boolean {
-  if (first === second || (!first && !second)) return true
-  if (!first || !second) return false
+  if (first === second || (!first && !second)) {
+    return true
+  }
+
+  if (!first || !second) {
+    return false
+  }
+
   try {
     return (
       new URL(first, assetBaseUrl).href === new URL(second, assetBaseUrl).href
@@ -77,10 +83,15 @@ function sameAsset(
 export function supportsNativeStagePortrait(
   theme: ResolvedShowTheme | null | undefined,
   visualSlot: ShowThemeSlotId,
-  data: TadazzV4Data = {},
-  assetBaseUrl?: string,
+  {
+    data = {},
+    assetBaseUrl,
+  }: { data?: TadazzV4Data; assetBaseUrl?: string } = {},
 ): boolean {
-  if (!theme) return false
+  if (!theme) {
+    return false
+  }
+
   const nativeQuestionSlot = [
     "question",
     "answerCards",
@@ -107,14 +118,20 @@ export function supportsNativeStagePortrait(
     theme.definition.rendererId === "tadazz-original-stage" &&
     visualSlot === "closing"
 
-  if (!celebration && !royalFinale) return false
+  if (!celebration && !royalFinale) {
+    return false
+  }
 
   const slot = theme.slots[visualSlot]
   const spec = theme.definition.slots[visualSlot]
   const original = spec.variants.find(
     (variant) => variant.id === spec.defaultVariantId,
   )
-  if (!original) return false
+
+  if (!original) {
+    return false
+  }
+
   const assetUrl = (id: string | undefined) =>
     theme.definition.assets.find(
       (asset) => asset.id === id && asset.kind === "image",
@@ -159,6 +176,7 @@ export type NativeStageCapability =
   | "big12-interlude"
   | "big12-star-list"
   | "royal-winner"
+
 export type RegisterNativeStageCapability = (
   instanceId: string,
   capability: NativeStageCapability,
@@ -166,9 +184,10 @@ export type RegisterNativeStageCapability = (
 
 const NativeStageLayoutContext = createContext(CANONICAL_STAGE_LAYOUT)
 const NativeStageCapabilityContext =
-  createContext<RegisterNativeStageCapability>(() => () => {})
+  createContext<RegisterNativeStageCapability>(() => () => undefined)
 
 export const NativeStageLayoutProvider = NativeStageLayoutContext.Provider
+
 export const NativeStageCapabilityProvider =
   NativeStageCapabilityContext.Provider
 

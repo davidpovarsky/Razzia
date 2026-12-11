@@ -113,13 +113,19 @@ function Fixture({ phase }: { phase: string }) {
   api = {
     update: (patch: Partial<SyntheticHostSnapshot>) =>
       flushSync(() => setState((old) => ({ ...old, ...patch }))),
-    updateBeforeEffects: (patch: Partial<SyntheticHostSnapshot>, key: string) => {
+    updateBeforeEffects: (
+      patch: Partial<SyntheticHostSnapshot>,
+      key: string,
+    ) => {
       layoutKey.current = key
       flushSync(() => setState((old) => ({ ...old, ...patch })))
     },
     denyFullscreen: () => {
-      requireFixtureValue(target.current, "Missing QA target").requestFullscreen =
-        () => Promise.reject(new Error("Deliberate QA fullscreen denial"))
+      requireFixtureValue(
+        target.current,
+        "Missing QA target",
+      ).requestFullscreen = () =>
+        Promise.reject(new Error("Deliberate QA fullscreen denial"))
     },
   }
 
@@ -192,8 +198,12 @@ Object.assign(window, {
     update: (patch: Partial<SyntheticHostSnapshot>) =>
       requireFixtureValue(api, "Missing QA API").update(patch),
     updateBeforeEffects: (patch: Partial<SyntheticHostSnapshot>, key: string) =>
-      requireFixtureValue(api, "Missing QA API").updateBeforeEffects(patch, key),
-    denyFullscreen: () => requireFixtureValue(api, "Missing QA API").denyFullscreen(),
+      requireFixtureValue(api, "Missing QA API").updateBeforeEffects(
+        patch,
+        key,
+      ),
+    denyFullscreen: () =>
+      requireFixtureValue(api, "Missing QA API").denyFullscreen(),
   },
 })
 await reset()

@@ -15,7 +15,10 @@ import { showThemeStyle } from "../../../presentation/show-themes/context"
 import { packageJson } from "@razzia/web/features/manager/components/packages/package-api"
 import { themeCatalogText } from "@razzia/web/features/quizz/components/studio/theme-catalog-copy"
 import { SiteButton } from "../shared/SiteButton"
-import { themePreviewModel, type ThemePreviewPhase } from "./studio-theme-preview-model"
+import {
+  themePreviewModel,
+  type ThemePreviewPhase,
+} from "./studio-theme-preview-model"
 
 export interface StudioThemeNativePreviewProps {
   definition: ShowThemeDefinition
@@ -30,7 +33,10 @@ function usePreviewElapsed(playing: boolean) {
   const [elapsed, setElapsed] = useState(0)
 
   useEffect(() => {
-    if (!playing) return
+    if (!playing) {
+      return
+    }
+
     let previous = performance.now()
     const interval = window.setInterval(() => {
       const now = performance.now()
@@ -46,10 +52,13 @@ function usePreviewElapsed(playing: boolean) {
 }
 
 function previewLocale(language: string): ApplicationPreviewFrame["locale"] {
-  const locale = language.split("-")[0]
-  return (["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"].includes(locale)
-    ? locale
-    : "en") as ApplicationPreviewFrame["locale"]
+  const [locale] = language.split("-")
+
+  return (
+    ["en", "fr", "de", "es", "it", "ja", "tr", "vi", "he"].includes(locale)
+      ? locale
+      : "en"
+  ) as ApplicationPreviewFrame["locale"]
 }
 
 /** The existing first-party renderer and package sandbox, with no game write or room transport. */
@@ -83,19 +92,26 @@ function NativeDefinitionPreview({
     ? "spectator"
     : (definition.capabilities.roles[0] ?? "spectator")
   const model = useMemo(
-    () => themePreviewModel(definition, name, themeCatalogText(locale, "sampleQuestion")),
+    () =>
+      themePreviewModel(
+        definition,
+        name,
+        themeCatalogText(locale, "sampleQuestion"),
+      ),
     [definition, name, locale],
   )
   const sample = useMemo(() => model.forPhase(phase), [model, phase])
-  const sceneData = useMemo(
-    () =>
-      phase === "winner"
-        ? previewSampleSceneData("closing", undefined, locale, "winner")
-        : phase === "leaderboard"
-          ? previewSampleSceneData("leaderboard", undefined, locale)
-          : undefined,
-    [phase, locale],
-  )
+  const sceneData = useMemo(() => {
+    if (phase === "winner") {
+      return previewSampleSceneData("closing", undefined, locale, "winner")
+    }
+
+    if (phase === "leaderboard") {
+      return previewSampleSceneData("leaderboard", undefined, locale)
+    }
+
+    return undefined
+  }, [phase, locale])
   const frame = useMemo<ApplicationPreviewFrame>(
     () => ({
       show: sample.show,
@@ -118,8 +134,12 @@ function NativeDefinitionPreview({
   )
 
   useEffect(() => {
-    if (ready || failed) return
+    if (ready || failed) {
+      return
+    }
+
     const timeout = window.setTimeout(() => setFailed(true), 15_000)
+
     return () => window.clearTimeout(timeout)
   }, [ready, failed, revision])
 
@@ -132,7 +152,9 @@ function NativeDefinitionPreview({
       data-native-layout-host={thumbnail ? "fixed" : undefined}
       aria-busy={!ready && !failed}
       onErrorCapture={(event) => {
-        if (event.target instanceof HTMLImageElement) setFailed(true)
+        if (event.target instanceof HTMLImageElement) {
+          setFailed(true)
+        }
       }}
     >
       {failed ? (
@@ -156,7 +178,11 @@ function NativeDefinitionPreview({
               {t("common:loading")}
             </p>
           )}
-          <div className="studio-theme-native-stage" inert={thumbnail || undefined} aria-hidden={thumbnail || undefined}>
+          <div
+            className="studio-theme-native-stage"
+            inert={thumbnail || undefined}
+            aria-hidden={thumbnail || undefined}
+          >
             <ApplicationPreviewStage
               key={`${phase}:${revision}`}
               frame={frame}
@@ -184,7 +210,11 @@ function InstalledRuntimePreview({
   const preference = useReducedMotion()
   const [revision, setRevision] = useState(0)
   const key = `${definition.id}@${definition.version}:${definition.runtime?.sourceDigest}:${revision}`
-  const [result, setResult] = useState<{ key: string; url?: string; failed?: boolean } | null>(null)
+  const [result, setResult] = useState<{
+    key: string
+    url?: string
+    failed?: boolean
+  } | null>(null)
   const [startedAt] = useState(() => Date.now())
   const [readyKey, setReadyKey] = useState("")
   const active = result?.key === key ? result : null
@@ -197,7 +227,11 @@ function InstalledRuntimePreview({
   const theme = useMemo(
     () =>
       resolveShowTheme({
-        selection: { id: definition.id, version: definition.version, overrides: {} },
+        selection: {
+          id: definition.id,
+          version: definition.version,
+          overrides: {},
+        },
         registry,
         role,
       }),
@@ -215,11 +249,21 @@ function InstalledRuntimePreview({
     [phase, locale],
   )
   const leaders = useMemo(
-    () => (sceneData?.leaderboard?.entries ?? []).map((entry, index) => ({
-      label: entry.displayName,
-      score: entry.points,
-      rank: entry.rank ?? index + 1,
-    })),
+    () =>
+      (sceneData?.leaderboard?.entries ?? []).map(
+        (
+          entry: {
+            displayName: string
+            points: number
+            rank?: number | null
+          },
+          index,
+        ) => ({
+          label: entry.displayName,
+          score: entry.points,
+          rank: entry.rank ?? index + 1,
+        }),
+      ),
     [sceneData],
   )
 
@@ -229,6 +273,7 @@ function InstalledRuntimePreview({
 
     if (!source) {
       setResult({ key, failed: true })
+
       return () => controller.abort()
     }
 
@@ -237,17 +282,22 @@ function InstalledRuntimePreview({
       { signal: controller.signal },
     )
       .then(({ url }) => {
-        if (!controller.signal.aborted) setResult({ key, url })
+        if (!controller.signal.aborted) {
+          setResult({ key, url })
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) setResult({ key, failed: true })
+        if (!controller.signal.aborted) {
+          setResult({ key, failed: true })
+        }
       })
 
     return () => controller.abort()
   }, [key, definition.id, definition.runtime?.sourceDigest])
 
+  const questionPhase = phase === "question" ? "answerCards" : phase
   const runtimePhase: RuntimeSnapshot["phase"] =
-    phase === "question" ? "answerCards" : phase === "winner" ? "closing" : phase
+    questionPhase === "winner" ? "closing" : questionPhase
   const snapshot: RuntimeSnapshot = {
     roomId: "studio-theme-preview",
     questionId: "theme-preview-question",
@@ -258,22 +308,23 @@ function InstalledRuntimePreview({
     locale,
     reducedMotion: thumbnail || Boolean(preference),
     title: name,
-    ...(phase === "winner"
-      ? { cardKind: "finale" }
-      : phase === "closing"
-        ? {
-            cardKind: "closing",
-            cardTitle: name,
-            scene: { subtitle: t("extensions:tadazzShow.finaleNoWinner") },
-          }
-        : {}),
+    ...(phase === "winner" ? { cardKind: "finale" } : {}),
+    ...(phase === "closing"
+      ? {
+          cardKind: "closing",
+          cardTitle: name,
+          scene: { subtitle: t("extensions:tadazzShow.finaleNoWinner") },
+        }
+      : {}),
     question: themeCatalogText(locale, "sampleQuestion"),
     questionNumber: 1,
     questionCount: 1,
     answers: ["A", "B", "C", "D"].map((label, index) => ({
       id: String(index),
       label,
-      ...(phase === "results" ? { percent: [45, 30, 15, 10][index], correct: index === 1 } : {}),
+      ...(phase === "results"
+        ? { percent: [45, 30, 15, 10][index], correct: index === 1 }
+        : {}),
     })),
     leaders,
     finalLeaderboard: phase === "winner",
@@ -293,7 +344,10 @@ function InstalledRuntimePreview({
   const failure = (
     <div className="studio-theme-preview-status" role="alert">
       <p>{t("extensions:themes.previewUnavailable")}</p>
-      <SiteButton className="btn ghost" onClick={() => setRevision((value) => value + 1)}>
+      <SiteButton
+        className="btn ghost"
+        onClick={() => setRevision((value) => value + 1)}
+      >
         {t("extensions:conflict.reload")}
       </SiteButton>
     </div>
@@ -308,12 +362,18 @@ function InstalledRuntimePreview({
       data-theme-preview-source="installed-runtime"
       aria-busy={!active || (readyKey !== key && !active.failed)}
     >
-      {!active ? (
-        <p className="studio-theme-preview-status" role="status">{t("common:loading")}</p>
-      ) : active.failed || !active.url ? (
-        failure
-      ) : (
-        <div className="studio-theme-native-stage" inert={thumbnail || undefined} aria-hidden={thumbnail || undefined}>
+      {!active && (
+        <p className="studio-theme-preview-status" role="status">
+          {t("common:loading")}
+        </p>
+      )}
+      {active && (active.failed || !active.url) && failure}
+      {active && !active.failed && active.url ? (
+        <div
+          className="studio-theme-native-stage"
+          inert={thumbnail || undefined}
+          aria-hidden={thumbnail || undefined}
+        >
           <ThemeSandboxHost
             key={key}
             url={active.url}
@@ -325,7 +385,7 @@ function InstalledRuntimePreview({
             title={name}
           />
         </div>
-      )}
+      ) : null}
     </div>
   )
 }

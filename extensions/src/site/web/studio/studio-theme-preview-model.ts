@@ -20,7 +20,9 @@ export const THEME_PREVIEW_PHASES = [
   "winner",
   "closing",
 ] as const
+
 export type ThemePreviewPhase = (typeof THEME_PREVIEW_PHASES)[number]
+
 export type ThemeSourceFilter = "all" | "included" | "installed"
 
 export function isBundledTheme(definition: ShowThemeDefinition): boolean {
@@ -30,8 +32,7 @@ export function isBundledTheme(definition: ShowThemeDefinition): boolean {
 /** Search the exact offered designs, without reading customer games. */
 export function filterThemeDesigns(
   definitions: readonly ShowThemeDefinition[],
-  search: string,
-  source: ThemeSourceFilter,
+  { search, source }: { search: string; source: ThemeSourceFilter },
   labels: (definition: ShowThemeDefinition) => string,
 ): readonly ShowThemeDefinition[] {
   const query = search.trim().toLocaleLowerCase()
@@ -39,6 +40,7 @@ export function filterThemeDesigns(
   return definitions.filter((definition) => {
     const bundled = isBundledTheme(definition)
     const brandAlias = definition.id === "school-files" ? "Class Files" : ""
+
     return (
       (source === "all" || (source === "included" ? bundled : !bundled)) &&
       (!query ||
@@ -69,7 +71,13 @@ export function themePreviewModel(
     settings: [],
     defaults: { showTheme: selection },
     cards: [
-      { key: "theme-opening", kind: "opening", title: sampleTitle, durationMs: 5000, advance: "manual" },
+      {
+        key: "theme-opening",
+        kind: "opening",
+        title: sampleTitle,
+        durationMs: 5000,
+        advance: "manual",
+      },
       {
         key: "theme-question",
         kind: "quiz",
@@ -78,9 +86,27 @@ export function themePreviewModel(
         correctAnswers: [1],
         timeSeconds: 20,
       },
-      { key: "theme-interlude", kind: "transition", title: sampleTitle, durationMs: 5000, advance: "manual" },
-      { key: "theme-leaderboard", kind: "leaderboard", title: sampleTitle, durationMs: 5000, advance: "manual" },
-      { key: "theme-closing", kind: "closing", title: sampleTitle, durationMs: 5000, advance: "manual" },
+      {
+        key: "theme-interlude",
+        kind: "transition",
+        title: sampleTitle,
+        durationMs: 5000,
+        advance: "manual",
+      },
+      {
+        key: "theme-leaderboard",
+        kind: "leaderboard",
+        title: sampleTitle,
+        durationMs: 5000,
+        advance: "manual",
+      },
+      {
+        key: "theme-closing",
+        kind: "closing",
+        title: sampleTitle,
+        durationMs: 5000,
+        advance: "manual",
+      },
     ],
   }
   const metadata = isBundledTheme(definition)
@@ -94,9 +120,16 @@ export function themePreviewModel(
   const fallback = tadaShowV1Schema.parse(neutral)
   const chapters = compileFullShowPreviewTimeline(show)
   const samples = compileFullShowPreviewTimeline(fallback)
+  const cardAtIndex = (
+    index: number,
+  ): TadaShowV1["cards"][number] | undefined => show.cards[index]
   const exactCardTheme = (cardIndex: number) => {
     const effective = resolveSequenceTheme(show.defaults, show.cards, cardIndex)
-    return effective?.id === definition.id && effective.version === definition.version
+
+    return (
+      effective?.id === definition.id &&
+      effective.version === definition.version
+    )
   }
   const preferred: Record<ThemePreviewPhase, string[]> = {
     opening: ["opening"],
@@ -115,14 +148,25 @@ export function themePreviewModel(
 
       if (phase === "winner") {
         index = chapters.findLastIndex((chapter) => {
-          const card = show.cards[chapter.cardIndex]
-          return card?.kind === "animation" && card.preset === "grand-finale" && exactCardTheme(chapter.cardIndex)
+          const card = cardAtIndex(chapter.cardIndex)
+
+          return (
+            card?.kind === "animation" &&
+            card.preset === "grand-finale" &&
+            exactCardTheme(chapter.cardIndex)
+          )
         })
       }
 
       for (const candidate of preferred[phase]) {
-        if (index >= 0) break
-        index = chapters.findIndex((chapter) => chapter.phase === candidate && exactCardTheme(chapter.cardIndex))
+        if (index >= 0) {
+          break
+        }
+
+        index = chapters.findIndex(
+          (chapter) =>
+            chapter.phase === candidate && exactCardTheme(chapter.cardIndex),
+        )
       }
 
       if (index >= 0) {
@@ -136,6 +180,7 @@ export function themePreviewModel(
       const sampleIndex = samples.findIndex((chapter) =>
         preferred[phase].includes(chapter.phase),
       )
+
       return {
         show: fallback,
         chapterIndex: Math.max(0, sampleIndex),

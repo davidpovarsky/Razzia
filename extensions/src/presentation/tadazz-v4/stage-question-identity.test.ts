@@ -10,7 +10,11 @@ const render = (data: TadazzV4Data, scene: TadazzV4Scene = "leaderboard") =>
       scene,
       data: normalizeData({
         ...data,
-        labels: { storyRound: "Round", questionLabel: "Question", ...data.labels },
+        labels: {
+          storyRound: "Round",
+          questionLabel: "Question",
+          ...data.labels,
+        },
       }),
       assetBase: "/native/",
     }),

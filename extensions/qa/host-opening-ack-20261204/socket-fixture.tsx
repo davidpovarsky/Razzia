@@ -47,7 +47,10 @@ export const socket = {
       listeners.set(event, new Set())
     }
 
-    requireFixtureValue(listeners.get(event), "Missing fixture listener set").add(handler)
+    requireFixtureValue(
+      listeners.get(event),
+      "Missing fixture listener set",
+    ).add(handler)
   },
   off(event: string, handler: () => void) {
     listeners.get(event)?.delete(handler)

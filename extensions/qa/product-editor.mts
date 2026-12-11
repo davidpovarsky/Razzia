@@ -123,7 +123,9 @@ try {
   const mail: unknown = JSON.parse(
     readFileSync(".site-test-config/test-mail.json", "utf8"),
   )
-  await page.getByLabel("Six-digit code").fill(readFixtureMailCode(mail, address))
+  await page
+    .getByLabel("Six-digit code")
+    .fill(readFixtureMailCode(mail, address))
   await page.getByRole("button", { name: "Verify email", exact: true }).click()
   await expect(
     page.getByText("Email verified. You can now log in.", { exact: true }),
@@ -172,9 +174,7 @@ try {
   expect(response.status()).toBe(200)
   await expect(page.getByTestId("editor-save-btn")).toBeEnabled()
   const stored = readStoredQuiz(
-    await (
-      await page.request.get(`/api/quizz/${game.id}`, { headers })
-    ).json(),
+    await (await page.request.get(`/api/quizz/${game.id}`, { headers })).json(),
   )
   expect(stored.questions.map((q) => q.question)).toEqual([
     "First fixture?",
@@ -182,7 +182,10 @@ try {
   ])
   expect(
     requireFixtureArray(
-      requireFixtureRecord(stored.questions[1], "Missing stored second question").answers,
+      requireFixtureRecord(
+        stored.questions[1],
+        "Missing stored second question",
+      ).answers,
       "Stored second answers must be an array",
     )[0],
   ).toBe("Correct second answer")

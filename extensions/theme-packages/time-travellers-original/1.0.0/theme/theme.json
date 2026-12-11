@@ -1058,7 +1058,7 @@
   "localizations": {
     "en": {
       "time-travellers-original.name": "Time Travellers",
-      "time-travellers-original.description": "Original retro3Dopening with a live year counter, and eight native game scenes. Independent visual acceptance pending.",
+      "time-travellers-original.description": "Original retro 3D opening with a live year counter and eight game scenes.",
       "extensions:themes.silent": "Silent",
       "extensions:themes.default": "Theme default"
     },
@@ -1106,7 +1106,7 @@
     },
     "he": {
       "time-travellers-original.name": "נוסעים בזמן",
-      "time-travellers-original.description": "מסך פתיחה תלת־ממדי מקורי עם מונה שנה חי ושמונה מסכי משחק. ממתין לקבלה חזותית עצמאית.",
+      "time-travellers-original.description": "מסך פתיחה תלת־ממדי מקורי עם מונה שנה חי ושמונה מסכי משחק.",
       "extensions:themes.silent": "ללא שמע",
       "extensions:themes.default": "ברירת המחדל של הערכה"
     }

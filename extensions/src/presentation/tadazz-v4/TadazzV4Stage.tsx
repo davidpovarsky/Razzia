@@ -171,12 +171,11 @@ export const TadazzV4Stage = forwardRef<
     !data.photoLayout &&
     !customScreenActive
   const nativePortraitSupported =
-    supportsNativeStagePortrait(
-      theme,
-      visualSlot,
+    supportsNativeStagePortrait(theme, visualSlot, {
       data,
-      typeof document === "undefined" ? undefined : document.baseURI,
-    ) &&
+      assetBaseUrl:
+        typeof document === "undefined" ? undefined : document.baseURI,
+    }) &&
     (nativeQuestion || contentCapabilities.size > 0)
   const viewRef = useRef(view)
   viewRef.current = view
@@ -824,7 +823,9 @@ export const TadazzV4Stage = forwardRef<
                 {sceneContent}
               </div>
               {customScreen ? (
-                <div className="tzv4-custom-root">{customScreen as ReactNode}</div>
+                <div className="tzv4-custom-root">
+                  {customScreen as ReactNode}
+                </div>
               ) : null}
             </NativeStageLayoutProvider>
           </NativeStageCapabilityProvider>

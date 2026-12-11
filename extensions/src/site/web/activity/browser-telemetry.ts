@@ -65,13 +65,18 @@ export function activityPageKey(
     switch (new URLSearchParams(search).get("view")) {
       case "pricing":
         return "pricing"
+
       case "product":
         return "game_details"
+
       case "preview":
+
       case "demo":
         return "design_preview"
+
       case "store":
         return "gallery"
+
       default:
         return "landing"
     }
@@ -147,9 +152,15 @@ export function activityPageIdentity(pathname: string, search = ""): string {
 
 export function activityPageMetadata(
   pageKey: ActivityPageKey,
-  referrer: string,
-  search: string,
-  allowedCampaigns: readonly string[],
+  {
+    referrer,
+    search,
+    allowedCampaigns,
+  }: {
+    referrer: string
+    search: string
+    allowedCampaigns: readonly string[]
+  },
 ): ActivityMetadata {
   const metadata: ActivityMetadata = { pageKey }
 
@@ -213,15 +224,15 @@ export function createBrowserActivity(deps: Dependencies) {
     consentRequired: true,
     allowedCampaigns: [],
   }
-  let initialization: Promise<void> | undefined
+  let initialization: Promise<void> | undefined = undefined
   let queue: Array<{ event: BrowserActivityInput; attempts: number }> = []
-  let timer: ReturnType<typeof setTimeout> | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined = undefined
   const pending = new Map<
     Promise<void>,
     { controller: AbortController; bodyBytes: number }
   >()
   let generation = 0
-  let queueCredential: string | null | undefined
+  let queueCredential: string | null | undefined = undefined
   let queueManaged = false
   const listeners = new Set<() => void>()
   const publish = (changes: Partial<Snapshot>) => {
@@ -329,7 +340,7 @@ export function createBrowserActivity(deps: Dependencies) {
   // Start only already queued keepalive batches; never delay a real navigation.
   // The browser may still reject delivery. No consent or identity guard changes.
   const flushBeforeNavigation = (): Promise<void> => {
-    const requests: Promise<void>[] = []
+    const requests: Array<Promise<void>> = []
     let remaining = Math.min(queue.length, MAX_QUEUE_EVENTS)
 
     while (remaining > 0 && permitted()) {
@@ -347,7 +358,7 @@ export function createBrowserActivity(deps: Dependencies) {
     return Promise.all(requests).then(() => undefined)
   }
   const discard = () => {
-    generation++
+    generation += 1
     queue = []
     queueCredential = undefined
 
@@ -381,14 +392,16 @@ export function createBrowserActivity(deps: Dependencies) {
             throw new Error("configuration-unavailable")
           }
 
-          const result = (await response.json()) as CollectorConfig
+          const result = (await response.json()) as Partial<
+            Record<keyof CollectorConfig, unknown>
+          >
           config = {
             enabled: result.enabled === true && result.consentRequired === true,
             consentRequired: true,
             allowedCampaigns: Array.isArray(result.allowedCampaigns)
               ? result.allowedCampaigns
                   .filter(
-                    (value) =>
+                    (value: unknown): value is string =>
                       typeof value === "string" &&
                       /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/u.test(value),
                   )
@@ -480,7 +493,7 @@ export function createBrowserActivity(deps: Dependencies) {
   }
 }
 
-let browser: ReturnType<typeof createBrowserActivity> | undefined
+let browser: ReturnType<typeof createBrowserActivity> | undefined = undefined
 
 export function browserActivity() {
   browser ??= createBrowserActivity({

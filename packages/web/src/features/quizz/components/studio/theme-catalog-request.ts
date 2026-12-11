@@ -6,7 +6,9 @@ import {
 export type ThemeCatalogPin = Pick<ShowThemeSelection, "id" | "version">
 
 /** A gallery handoff contains an exact pin, never overrides or a write command. */
-export function readThemeCatalogRequest(search: string): ThemeCatalogPin | null {
+export function readThemeCatalogRequest(
+  search: string,
+): ThemeCatalogPin | null {
   const params = new URLSearchParams(search)
   const id = params.get("themeId")
   const version = params.get("themeVersion")
@@ -20,7 +22,11 @@ export function readThemeCatalogRequest(search: string): ThemeCatalogPin | null 
     return null
   }
 
-  const parsed = showThemeSelectionSchema.safeParse({ id, version, overrides: {} })
+  const parsed = showThemeSelectionSchema.safeParse({
+    id,
+    version,
+    overrides: {},
+  })
 
   return parsed.success
     ? { id: parsed.data.id, version: parsed.data.version }
@@ -45,7 +51,10 @@ export function offeredThemeCatalogRequest(
   return { ...request, overrides: {} }
 }
 
-export function themeCatalogEditorHref(pin: ThemeCatalogPin, quizId?: string): string {
+export function themeCatalogEditorHref(
+  pin: ThemeCatalogPin,
+  quizId?: string,
+): string {
   const parsed = showThemeSelectionSchema.parse({
     id: pin.id,
     version: pin.version,

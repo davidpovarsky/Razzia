@@ -33,7 +33,10 @@ await i18n.use(initReactI18next).init({
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const node = requireFixtureValue(document.getElementById("root"), "Missing answer digit fixture root")
+const node = requireFixtureValue(
+  document.getElementById("root"),
+  "Missing answer digit fixture root",
+)
 const root = createRoot(node)
 const names = [
   "First choice",
@@ -84,9 +87,7 @@ async function load(mode: string, result = false, count = 4) {
         <TadazzV4Stage
           key={key}
           reducedMotion
-          initialScene={
-            mode === "v4-photo" ? "question-image" : resultScene
-          }
+          initialScene={mode === "v4-photo" ? "question-image" : resultScene}
           initialData={{
             ...data,
             ...(mode === "v4-photo" ? { questionImage: photo } : {}),
@@ -136,12 +137,24 @@ async function load(mode: string, result = false, count = 4) {
       totalQuestions: 1,
       options: answers.map((label) => ({ label })),
     }
-    await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").showQuestion(question)
-    await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").openVoting(30, undefined, question)
+    await requireFixtureValue(
+      legacy.current,
+      "Legacy answer stage has not committed",
+    ).showQuestion(question)
+    await requireFixtureValue(
+      legacy.current,
+      "Legacy answer stage has not committed",
+    ).openVoting(30, undefined, question)
 
     if (result) {
-      await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").lockVoting()
-      await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").revealResults({
+      await requireFixtureValue(
+        legacy.current,
+        "Legacy answer stage has not committed",
+      ).lockVoting()
+      await requireFixtureValue(
+        legacy.current,
+        "Legacy answer stage has not committed",
+      ).revealResults({
         mode: "quiz",
         solutions: [count - 1],
         counts: answers.map((_, i) => (i === count - 1 ? 3 : 0)),

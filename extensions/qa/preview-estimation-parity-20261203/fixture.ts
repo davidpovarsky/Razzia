@@ -19,12 +19,17 @@ function requireFixtureValue<T>(
   return value
 }
 
-const surface = requireFixtureValue(document.getElementById("surface"), "Missing native preview surface")
+const surface = requireFixtureValue(
+  document.getElementById("surface"),
+  "Missing native preview surface",
+)
 const css = await fetch("/renderer.css").then((r) => r.text())
 let unavailable = 0
 let runtime: ReturnType<typeof mount> | undefined = undefined
 interface ParityCurrent {
-  native: NonNullable<ReturnType<typeof authoredShowToNativeBundleDraft>["bundleDraft"]>
+  native: NonNullable<
+    ReturnType<typeof authoredShowToNativeBundleDraft>["bundleDraft"]
+  >
   show: NonNullable<ReturnType<typeof createEditorPreviewSnapshot>>["show"]
   role: NonNullable<ParityLoadOptions["role"]>
   plan: ReturnType<typeof resolveApplicationPreviewPlan>
@@ -54,7 +59,9 @@ function showSource(count = 5) {
   }
 }
 async function seek(phase: string) {
-  const chapters = compileFullShowPreviewTimeline(requireFixtureValue(current, "Native preview has not loaded").show)
+  const chapters = compileFullShowPreviewTimeline(
+    requireFixtureValue(current, "Native preview has not loaded").show,
+  )
   const chapterIndex = chapters.findIndex((c) => c.phase === phase)
 
   if (chapterIndex < 0 || !runtime) {
@@ -83,7 +90,8 @@ async function seek(phase: string) {
     outcome,
     unavailable,
     phase,
-    question: requireFixtureValue(current, "Native preview has not loaded").native.quizz.questions[0],
+    question: requireFixtureValue(current, "Native preview has not loaded")
+      .native.quizz.questions[0],
   }
 }
 interface ParityLoadOptions {
@@ -119,9 +127,7 @@ function loadParityPreview({
       ...native.quizz.questions[0],
       type: "estimation",
       playMode: survey ? "survey" : "quiz",
-      question: survey
-        ? "What is your estimate?"
-        : "Estimate the temperature",
+      question: survey ? "What is your estimate?" : "Estimate the temperature",
       answers: [],
       solutions: survey ? undefined : [target],
       options: { inputMode, min: -100, max: 100, step: 0.25, margin: 1.5 },
@@ -133,10 +139,7 @@ function loadParityPreview({
     ...authored.defaults,
     showTheme: { id: theme, version: "1.0.0", overrides: {} },
   }
-  const snapshot = createEditorPreviewSnapshot(
-    authored,
-    native.extras.timeline,
-  )
+  const snapshot = createEditorPreviewSnapshot(authored, native.extras.timeline)
 
   if (!snapshot) {
     throw new Error("Valid native question was rejected by the editor")

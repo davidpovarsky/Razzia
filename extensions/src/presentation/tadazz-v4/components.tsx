@@ -902,12 +902,11 @@ export function InterludeV4({ data }: { data: TadazzV4Data }) {
   const big12 =
     theme?.definition.id === "the-big-12" &&
     slot === "interlude" &&
-    supportsNativeStagePortrait(
-      theme,
-      slot,
+    supportsNativeStagePortrait(theme, slot, {
       data,
-      typeof document === "undefined" ? undefined : document.baseURI,
-    )
+      assetBaseUrl:
+        typeof document === "undefined" ? undefined : document.baseURI,
+    })
   useNativeStageCapability("big12-interlude", big12)
   const titleLength = data.title?.length ?? 0
   let titleFontSize: number | undefined = undefined

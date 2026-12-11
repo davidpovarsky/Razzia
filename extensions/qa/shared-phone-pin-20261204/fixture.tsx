@@ -60,7 +60,12 @@ await i18n.init({
     },
   },
 })
-const root = createRoot(requireFixtureValue(document.getElementById("root"), "Missing phone PIN fixture root"))
+const root = createRoot(
+  requireFixtureValue(
+    document.getElementById("root"),
+    "Missing phone PIN fixture root",
+  ),
+)
 const themes = showThemeRegistry
   .listLatest()
   .map(({ id, version, rendererId }) => ({ id, version, rendererId }))

@@ -20,12 +20,14 @@ export function stageQuestionIdentity(
     scene === "leaderboard"
       ? knownNumber(data.round)
       : Math.max(1, data.round ?? 1)
-  const number =
-    data.showQuestionNumber === false
-      ? null
-      : scene === "leaderboard"
+  let number: number | null = null
+
+  if (data.showQuestionNumber !== false) {
+    number =
+      scene === "leaderboard"
         ? knownNumber(data.number)
         : Math.max(1, data.number ?? 1)
+  }
 
   if (round === null && number === null) {
     return null

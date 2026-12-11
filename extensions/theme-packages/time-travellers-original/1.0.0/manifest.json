@@ -102,8 +102,8 @@
     {
       "path": "theme/src/style.css",
       "kind": "style",
-      "bytes": 30186,
-      "sha256": "9aa93a68e4c02a78633bf60b9ccd85e915968ac20f85473fb733815751fdf40c",
+      "bytes": 30359,
+      "sha256": "25d16e00964ce68d26b9acb1015db6ef1d9aeb36a9b1cba0516db46f971cf6d1",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
@@ -111,8 +111,8 @@
     {
       "path": "theme/theme.json",
       "kind": "descriptor",
-      "bytes": 36605,
-      "sha256": "33fb44dada02b142e0e75c8aff159cd6fa7fab01dce4676df30f18a703a9febc",
+      "bytes": 36511,
+      "sha256": "89c52afb9a8a5c2a6b9f1af405c3d545c1056c1972173fabbd26f737cec44462",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true

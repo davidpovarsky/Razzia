@@ -241,8 +241,16 @@
   border: 0;
 }
 @media (max-width: 480px) {
-  .studio-theme-library .theme-design-list { gap: 18px; }
-  .studio-theme-card-copy { padding: 18px 18px 14px; }
-  .studio-theme-card-actions { padding: 4px 18px 18px; }
-  .studio-theme-preview-controls > .btn { flex: 1 1 130px; }
+  .studio-theme-library .theme-design-list {
+    gap: 18px;
+  }
+  .studio-theme-card-copy {
+    padding: 18px 18px 14px;
+  }
+  .studio-theme-card-actions {
+    padding: 4px 18px 18px;
+  }
+  .studio-theme-preview-controls > .btn {
+    flex: 1 1 130px;
+  }
 }

@@ -859,8 +859,10 @@ export const TadazzV4StageAdapter = forwardRef<
       async showInterlude({ title, subtitle, eyebrow }) {
         if (authoredInterimRef.current) {
           await this.showCustomScreen()
+
           return
         }
+
         setScreenMode("none")
         setMode("custom")
         cardsOnStageKeyRef.current = null
@@ -1000,6 +1002,39 @@ export const TadazzV4StageAdapter = forwardRef<
     )
   }
 
+  const renderWinnerName = (): ReactNode => {
+    if (big12Winner && winner) {
+      return (
+        <StageFitText
+          as="span"
+          className="big12-winning-name"
+          text={winner.name}
+          minFontSize={40}
+        />
+      )
+    }
+
+    if (royalWinner && winner) {
+      return <RoyalWinnerName name={winner.name} />
+    }
+
+    return winner?.name ?? ""
+  }
+  const renderWinnerScore = (): ReactNode => {
+    if (royalWinner && winner) {
+      return (
+        <StageFitText
+          as="span"
+          className="royal-winning-score"
+          text={stageLabels.points(winner.score)}
+          minFontSize={32}
+        />
+      )
+    }
+
+    return winner ? stageLabels.points(winner.score) : ""
+  }
+
   const customSlot: ReactNode = (
     <>
       <div
@@ -1095,32 +1130,10 @@ export const TadazzV4StageAdapter = forwardRef<
                 className="tz-win-name"
                 data-testid="tadazz-winner-name"
               >
-                {big12Winner && winner ? (
-                  <StageFitText
-                    as="span"
-                    className="big12-winning-name"
-                    text={winner.name}
-                    minFontSize={40}
-                  />
-                ) : royalWinner && winner ? (
-                  <RoyalWinnerName name={winner.name} />
-                ) : (
-                  (winner?.name ?? "")
-                )}
+                {renderWinnerName()}
               </div>
               <div ref={winScoreRef} className="tz-win-score">
-                {royalWinner && winner ? (
-                  <StageFitText
-                    as="span"
-                    className="royal-winning-score"
-                    text={stageLabels.points(winner.score)}
-                    minFontSize={32}
-                  />
-                ) : winner ? (
-                  stageLabels.points(winner.score)
-                ) : (
-                  ""
-                )}
+                {renderWinnerScore()}
               </div>
             </>
           )}

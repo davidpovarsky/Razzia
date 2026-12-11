@@ -86,13 +86,20 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
       : readThemeCatalogRequest(window.location.search),
   )
   const [confirmCatalog, setConfirmCatalog] = useState(false)
-  const [catalogResult, setCatalogResult] = useState<"applied" | "failed" | null>(null)
+  const [catalogResult, setCatalogResult] = useState<
+    "applied" | "failed" | null
+  >(null)
   const offeredRequest = offeredThemeCatalogRequest(catalogRequest, available)
   const requestedDefinition = offeredRequest
     ? registry.get(offeredRequest.id, offeredRequest.version)
     : undefined
   const requestedName = requestedDefinition
-    ? showThemeText(requestedDefinition, requestedDefinition.nameKey, i18n.language, t)
+    ? showThemeText(
+        requestedDefinition,
+        requestedDefinition.nameKey,
+        i18n.language,
+        t,
+      )
     : ""
   const clearCatalogRequest = () => {
     if (catalogRequest) {
@@ -103,6 +110,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
       )
       setCatalogRequest(null)
     }
+
     setConfirmCatalog(false)
   }
   const [importing, setImporting] = useState(false)
@@ -174,7 +182,10 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     setPending(null)
     setVersionChoices(null)
     clearCatalogRequest()
-    if (!stayOnThemes) setActiveTab("questions")
+
+    if (!stayOnThemes) {
+      setActiveTab("questions")
+    }
 
     return true
   }
@@ -208,13 +219,18 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
             {requestedDefinition ? (
               <>
                 <h3 className="text-foreground font-semibold">
-                  {themeCatalogText(i18n.language, "useTitle", { name: requestedName })}
+                  {themeCatalogText(i18n.language, "useTitle", {
+                    name: requestedName,
+                  })}
                 </h3>
                 <p className="text-muted-foreground text-sm">
-                  {themeCatalogText(i18n.language, "pendingDescription", { name: requestedName })}
+                  {themeCatalogText(i18n.language, "pendingDescription", {
+                    name: requestedName,
+                  })}
                 </p>
                 <p className="text-muted-foreground text-xs">
-                  {t("extensions:themes.version")}: <bdi>{requestedDefinition.version}</bdi>
+                  {t("extensions:themes.version")}:{" "}
+                  <bdi>{requestedDefinition.version}</bdi>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Button
@@ -823,12 +839,17 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
           onConfirm={() => {
             // Re-admit the exact offer at the confirmation boundary.
             const next = offeredThemeCatalogRequest(catalogRequest, available)
+
             if (!next) {
               setCatalogResult("failed")
+
               return
             }
+
             try {
-              setCatalogResult(choose(next, undefined, true) ? "applied" : "failed")
+              setCatalogResult(
+                choose(next, undefined, true) ? "applied" : "failed",
+              )
             } catch {
               setCatalogResult("failed")
             }

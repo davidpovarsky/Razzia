@@ -8,7 +8,6 @@ export const OpeningArtwork = memo(function OpeningArtwork() {
       className="art"
       viewBox="0 0 1280 720"
       aria-hidden="true"
-      aria-hidden="true"
       focusable="false"
     >
       <defs>
@@ -255,7 +254,6 @@ export const LobbyArtwork = memo(function LobbyArtwork() {
     <svg
       className="art"
       viewBox="0 0 1280 720"
-      aria-hidden="true"
       aria-hidden="true"
       focusable="false"
     >
@@ -504,7 +502,6 @@ export const RoundArtwork = memo(function RoundArtwork() {
       className="art"
       viewBox="0 0 1280 720"
       aria-hidden="true"
-      aria-hidden="true"
       focusable="false"
     >
       <defs>
@@ -751,7 +748,6 @@ export const QuestionArtwork = memo(function QuestionArtwork() {
     <svg
       className="art"
       viewBox="0 0 1280 720"
-      aria-hidden="true"
       aria-hidden="true"
       focusable="false"
     >
@@ -1000,7 +996,6 @@ export const RevealArtwork = memo(function RevealArtwork() {
       className="art"
       viewBox="0 0 1280 720"
       aria-hidden="true"
-      aria-hidden="true"
       focusable="false"
     >
       <defs>
@@ -1248,7 +1243,6 @@ export const LeaderboardArtwork = memo(function LeaderboardArtwork() {
       className="art"
       viewBox="0 0 1280 720"
       aria-hidden="true"
-      aria-hidden="true"
       focusable="false"
     >
       <defs>
@@ -1495,7 +1489,6 @@ export const WinnerArtwork = memo(function WinnerArtwork() {
     <svg
       className="art"
       viewBox="0 0 1280 720"
-      aria-hidden="true"
       aria-hidden="true"
       focusable="false"
     >
@@ -2506,7 +2499,6 @@ export const OriginalTrophy = memo(function OriginalTrophy() {
       viewBox="0 0 360 350"
       className="trophy"
       aria-hidden="true"
-      aria-hidden="true"
       focusable="false"
     >
       <defs>
@@ -2568,7 +2560,6 @@ export const ClosingArtwork = memo(function ClosingArtwork() {
     <svg
       className="art"
       viewBox="0 0 1280 720"
-      aria-hidden="true"
       aria-hidden="true"
       focusable="false"
     >

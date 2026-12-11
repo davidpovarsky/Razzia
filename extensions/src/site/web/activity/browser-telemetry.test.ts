@@ -228,12 +228,11 @@ describe("consent boundary", () => {
       }),
     )
     await f.client.initialize()
-    const metadata = activityPageMetadata(
-      "pricing",
-      `https://${"a".repeat(63)}.${"b".repeat(63)}.${"c".repeat(40)}.invalid`,
-      `?utm_source=${campaign}&utm_medium=${campaign}&utm_campaign=${campaign}`,
-      f.client.campaigns(),
-    )
+    const metadata = activityPageMetadata("pricing", {
+      referrer: `https://${"a".repeat(63)}.${"b".repeat(63)}.${"c".repeat(40)}.invalid`,
+      search: `?utm_source=${campaign}&utm_medium=${campaign}&utm_campaign=${campaign}`,
+      allowedCampaigns: f.client.campaigns(),
+    })
     expect(
       activityMetadataSchemas["page.viewed"].safeParse(metadata).success,
     ).toBe(true)
@@ -328,12 +327,11 @@ describe("data minimization", () => {
       activityPageIdentity("/", "?view=product&game=one&token=private"),
     ).toBe(activityPageIdentity("/", "?view=product&game=one"))
     expect(
-      activityPageMetadata(
-        "game_details",
-        "",
-        "?view=product&game=private-game&returnTo=private",
-        [],
-      ),
+      activityPageMetadata("game_details", {
+        referrer: "",
+        search: "?view=product&game=private-game&returnTo=private",
+        allowedCampaigns: [],
+      }),
     ).toEqual({ pageKey: "game_details" })
   })
   it("captures explicit create/registration-exit only after consent", async () => {
@@ -362,24 +360,23 @@ describe("data minimization", () => {
   })
   it("strips referrer path/query and allows only vetted campaign tokens", () => {
     expect(
-      activityPageMetadata(
-        "landing",
-        "https://example.test/private?token=secret",
-        "?utm_source=public_launch&utm_campaign=person@example.test&utm_medium=unapproved",
-        ["public_launch"],
-      ),
+      activityPageMetadata("landing", {
+        referrer: "https://example.test/private?token=secret",
+        search:
+          "?utm_source=public_launch&utm_campaign=person@example.test&utm_medium=unapproved",
+        allowedCampaigns: ["public_launch"],
+      }),
     ).toEqual({
       pageKey: "landing",
       referrerOrigin: "https://example.test",
       utmSource: "public_launch",
     })
     expect(
-      activityPageMetadata(
-        "landing",
-        "https://user:password@example.test/secret",
-        "",
-        [],
-      ),
+      activityPageMetadata("landing", {
+        referrer: "https://user:password@example.test/secret",
+        search: "",
+        allowedCampaigns: [],
+      }),
     ).toEqual({ pageKey: "landing" })
   })
 })

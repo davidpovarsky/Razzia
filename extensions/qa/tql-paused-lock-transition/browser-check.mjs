@@ -238,9 +238,13 @@ try {
 
       try {
         await page.goto(`http://127.0.0.1:${receipt.port}`)
-        await page.waitForFunction(() => Boolean(window.pausedLockQA), undefined, {
-          timeout: 10000,
-        })
+        await page.waitForFunction(
+          () => Boolean(window.pausedLockQA),
+          undefined,
+          {
+            timeout: 10000,
+          },
+        )
 
         if (name === "countdown") {
           const first = await call("countdown")

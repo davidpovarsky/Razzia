@@ -117,6 +117,11 @@ const navigation = [
 const studioPath = (section: string) =>
   section === "dashboard" ? "/studio" : `/studio/${section}`
 
+// Capabilities arrive as JSON; retain the runtime role check at this boundary.
+function isActivityAdministrator(role: unknown): boolean {
+  return role === "activity_admin"
+}
+
 export function Studio() {
   const t = useSiteText()
   const router = useRouter()
@@ -262,7 +267,7 @@ function StudioWorkspace({ account }: { account: Account }) {
       id !== "activity" ||
       (activityAccess.isSuccess &&
         activityAccess.data.enabled &&
-        activityAccess.data.role === "activity_admin"),
+        isActivityAdministrator(activityAccess.data.role)),
   )
   const queryClient = useQueryClient()
   const path = useRouterState({ select: (state) => state.location.pathname })
@@ -324,7 +329,7 @@ function StudioWorkspace({ account }: { account: Account }) {
         setMenu(false)
       } else if (event.key === "Tab") {
         const controls = focusable()
-        const first = controls[0]
+        const first = controls.at(0)
         const last = controls.at(-1)
         const active = (panel.getRootNode() as ShadowRoot).activeElement
 
@@ -478,6 +483,17 @@ function StudioWorkspace({ account }: { account: Account }) {
   const title =
     navigation.find(([id]) => id === section)?.[1] ??
     (section === "create" ? "Create a game" : "Prepare show")
+  const navigationLabel = (id: string, label: string): string => {
+    if (id === "activity") {
+      return activityText("title")
+    }
+
+    if (id === "clients") {
+      return clientText("ownerTitle")
+    }
+
+    return t(label)
+  }
 
   return (
     <InlineGamePreviewBoundary
@@ -531,11 +547,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                     aria-current={section === id ? "page" : undefined}
                   >
                     <Icon size={18} />
-                    {id === "activity"
-                      ? activityText("title")
-                      : id === "clients"
-                        ? clientText("ownerTitle")
-                        : t(label)}
+                    {navigationLabel(id, label)}
                   </SiteLink>
                 ))}
             </nav>
@@ -603,13 +615,7 @@ function StudioWorkspace({ account }: { account: Account }) {
                   <Menu />
                 </SiteButton>
                 {compactNavigation && (
-                  <strong>
-                    {section === "activity"
-                      ? activityText("title")
-                      : section === "clients"
-                        ? clientText("ownerTitle")
-                        : t(title)}
-                  </strong>
+                  <strong>{navigationLabel(section, title)}</strong>
                 )}
               </div>
               <div className="top-actions">

@@ -897,7 +897,9 @@
   text-shadow: none;
   letter-spacing: normal;
 }
-.tzv4-stage[data-native-layout="portrait"][data-theme-palette="through-the-years"]:not([data-original-family])
+.tzv4-stage[data-native-layout="portrait"][data-theme-palette="through-the-years"]:not(
+    [data-original-family]
+  )
   .choice-slot[data-answer-layout]
   .answer-index {
   font-size: calc(22px / var(--scale));
