@@ -110,7 +110,7 @@ function snapshot() {
         label: card.getAttribute("aria-label"),
         percentage: card.querySelector(".result-percentage")?.textContent ?? "",
         badgeVisible:
-          !!badge &&
+          badge !== null &&
           getComputedStyle(badge).visibility === "visible" &&
           Number(getComputedStyle(badge).opacity) > 0,
         badgeAriaHidden: badge?.getAttribute("aria-hidden"),
@@ -232,16 +232,18 @@ const api = {
     preview?: boolean
   }) {
     await prepare(input.preview)
-    const elapsedMs =
-      input.authority === "missing"
-        ? undefined
-        : input.authority === "negative"
-          ? -1
-          : input.authority === "nan"
-            ? Number.NaN
-            : input.authority === "infinite"
-              ? Number.POSITIVE_INFINITY
-              : (input.elapsedMs ?? 1125)
+    let elapsedMs: number | undefined
+    if (input.authority === "missing") {
+      elapsedMs = undefined
+    } else if (input.authority === "negative") {
+      elapsedMs = -1
+    } else if (input.authority === "nan") {
+      elapsedMs = Number.NaN
+    } else if (input.authority === "infinite") {
+      elapsedMs = Number.POSITIVE_INFINITY
+    } else {
+      elapsedMs = input.elapsedMs ?? 1125
+    }
 
     if (!input.preview) {
       playback = {

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { readFile, mkdir, writeFile, stat } from "node:fs/promises"
-import { createHash } from "node:crypto"
-import { execFileSync } from "node:child_process"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
+import "node:crypto"
+import "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { build } from "esbuild"
@@ -60,7 +60,6 @@ const js = await readFile(path.join(out, "fixture.mjs")),
   css = await readFile(path.join(out, "fixture.css")),
   missing = [],
   errors = [],
-  observations = [],
   checks = []
 const publicRoot = path.join(root, "packages/web/public")
 const mime = {
@@ -144,7 +143,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
   await page.goto(`http://127.0.0.1:${server.address().port}`)
-  await page.waitForFunction(() => !!window.entranceQA)
+  await page.waitForFunction(() => Boolean(window.entranceQA))
   const call = (method, ...args) =>
     page.evaluate(
       async ({ method: qaMethod, args: qaArgs }) =>

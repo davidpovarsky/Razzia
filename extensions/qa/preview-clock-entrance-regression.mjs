@@ -67,7 +67,12 @@ try {
     const css = await fetch("/renderer.css").then((r) => r.text())
     const surface = document.getElementById("surface")
     let unavailable = 0
-    const runtime = mount(surface, css, () => unavailable++)
+    const runtime = mount(surface, css, () => {
+      const previous = unavailable
+      unavailable += 1
+
+      return previous
+    })
     const deepFreeze = (value) => {
       if (value && typeof value === "object") {
         Object.values(value).forEach(deepFreeze)
@@ -103,7 +108,7 @@ try {
         },
       ],
     })
-    const update = (chapterIndex, epoch, sequence, elapsedMs) =>
+    const update = (chapterIndex, epoch, { sequence, elapsedMs }) =>
       runtime.update({
         show,
         chapterIndex,
@@ -124,7 +129,7 @@ try {
       })
 
     try {
-      await update(1, 1, 1, 0)
+      await update(1, 1, { sequence: 1, elapsedMs: 0 })
     } catch (e) {
       throw new Error(JSON.stringify(e.issues ?? e.message))
     }
@@ -143,13 +148,18 @@ try {
 
     const stage = shadow.querySelector("[data-testid=tadazz-stage]")
     let completions = 0
-    stage.addEventListener("tadazz:animation-complete", () => completions++)
+    stage.addEventListener("tadazz:animation-complete", () => {
+      const previous = completions
+      completions += 1
+
+      return previous
+    })
     let stable = true
     for (let tick = 2; tick <= 36; tick += 1) {
       await new Promise((resolve) => {
         setTimeout(resolve, 80)
       })
-      await update(1, 1, tick, tick * 80)
+      await update(1, 1, { sequence: tick, elapsedMs: tick * 80 })
       stable &&= cards().every((node, index) => node === initial[index])
     }
     const afterEntrance = completions
@@ -157,7 +167,7 @@ try {
       await new Promise((resolve) => {
         setTimeout(resolve, 80)
       })
-      await update(1, 1, tick, tick * 80)
+      await update(1, 1, { sequence: tick, elapsedMs: tick * 80 })
     }
     const result = {
       cards: initial.length,
@@ -166,7 +176,7 @@ try {
       afterEntrance,
       unavailable,
       finalOpacity: initial.map((node) => getComputedStyle(node).opacity),
-      family: !!shadow.querySelector(".fm-answers"),
+      family: Boolean(shadow.querySelector(".fm-answers")),
     }
     runtime.dispose()
 

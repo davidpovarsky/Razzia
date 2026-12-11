@@ -160,7 +160,7 @@ try {
     "razzia",
     "razzia-photo",
   ]) {
-    const { answers } = await load(mode)
+    void (await load(mode)).answers
     const cards = mode.startsWith("razzia")
       ? page.locator("#root button")
       : page.locator("#root [data-index]")

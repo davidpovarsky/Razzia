@@ -8,11 +8,28 @@ import { resolveApplicationPreviewPlan } from "../../src/core/show-library/appli
 import { compileFullShowPreviewTimeline } from "../../src/core/show-library/full-show-preview-timeline"
 import { createEditorPreviewSnapshot } from "../../src/presentation/show-library-preview/editor-preview-snapshot"
 
-const surface = document.getElementById("surface")!
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
+const surface = requireFixtureValue(document.getElementById("surface"), "Missing native preview surface")
 const css = await fetch("/renderer.css").then((r) => r.text())
 let unavailable = 0
 let runtime: ReturnType<typeof mount> | undefined = undefined
-let current: any = undefined
+interface ParityCurrent {
+  native: NonNullable<ReturnType<typeof authoredShowToNativeBundleDraft>["bundleDraft"]>
+  show: NonNullable<ReturnType<typeof createEditorPreviewSnapshot>>["show"]
+  role: NonNullable<ParityLoadOptions["role"]>
+  plan: ReturnType<typeof resolveApplicationPreviewPlan>
+}
+let current: ParityCurrent | undefined = undefined
 let epoch = 0
 function showSource(count = 5) {
   return {
@@ -37,7 +54,7 @@ function showSource(count = 5) {
   }
 }
 async function seek(phase: string) {
-  const chapters = compileFullShowPreviewTimeline(current.show)
+  const chapters = compileFullShowPreviewTimeline(requireFixtureValue(current, "Native preview has not loaded").show)
   const chapterIndex = chapters.findIndex((c) => c.phase === phase)
 
   if (chapterIndex < 0 || !runtime) {
@@ -45,9 +62,9 @@ async function seek(phase: string) {
   }
 
   const outcome = await runtime.update({
-    show: current.show,
+    show: requireFixtureValue(current, "Native preview has not loaded").show,
     chapterIndex,
-    role: current.role,
+    role: requireFixtureValue(current, "Native preview has not loaded").role,
     locale: "en",
     reducedMotion: true,
     soundEnabled: false,
@@ -66,7 +83,7 @@ async function seek(phase: string) {
     outcome,
     unavailable,
     phase,
-    question: current.native.quizz.questions[0],
+    question: requireFixtureValue(current, "Native preview has not loaded").native.quizz.questions[0],
   }
 }
 interface ParityLoadOptions {

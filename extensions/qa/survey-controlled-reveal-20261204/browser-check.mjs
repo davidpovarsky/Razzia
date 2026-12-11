@@ -76,7 +76,7 @@ try {
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
   await page.goto(`http://127.0.0.1:${server.address().port}`)
-  await page.waitForFunction(() => !!window.surveyQA)
+  await page.waitForFunction(() => Boolean(window.surveyQA))
   const call = (method, ...args) =>
     page.evaluate(
       async ({ method: qaMethod, args: qaArgs }) =>
@@ -89,7 +89,7 @@ try {
     assert.equal(s.correct, 0)
     assert(s.controls.every((c) => c === "razzia"))
   }
-  let first = await call("load", { elapsedMs: 1500, paused: true })
+  const first = await call("load", { elapsedMs: 1500, paused: true })
   hidden(first)
   assert.deepEqual(first.percentages, ["70%", "18%"])
   assert.deepEqual(first.bars, ["70%", "18%"])

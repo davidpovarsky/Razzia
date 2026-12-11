@@ -238,7 +238,7 @@ try {
 
       try {
         await page.goto(`http://127.0.0.1:${receipt.port}`)
-        await page.waitForFunction(() => !!window.pausedLockQA, undefined, {
+        await page.waitForFunction(() => Boolean(window.pausedLockQA), undefined, {
           timeout: 10000,
         })
 
@@ -310,7 +310,7 @@ try {
           } else {
             await page.waitForFunction(
               () => {
-                const current = window.pausedLockQA.snapshot().current
+                const { current } = window.pausedLockQA.snapshot()
                 const clocks = current.animations.filter(
                   (animation) => animation.id === "tadazz-result-clock",
                 )

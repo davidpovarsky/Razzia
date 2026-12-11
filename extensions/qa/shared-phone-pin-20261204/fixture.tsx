@@ -21,6 +21,17 @@ import LobbyPresentationSettings from "../../../packages/web/src/features/game/c
 import en from "../../src/locales/en/extensions.json"
 import he from "../../src/locales/he/extensions.json"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const i18n = createInstance()
 await i18n.init({
   lng: "en",
@@ -49,7 +60,7 @@ await i18n.init({
     },
   },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(requireFixtureValue(document.getElementById("root"), "Missing phone PIN fixture root"))
 const themes = showThemeRegistry
   .listLatest()
   .map(({ id, version, rendererId }) => ({ id, version, rendererId }))
@@ -165,7 +176,7 @@ Object.assign(window, {
                   </div>
                 ) : (
                   <TadazzV4StageAdapter
-                    key={++generation}
+                    key={(generation += 1)}
                     ref={stage}
                     customScreen={custom}
                     reducedMotion

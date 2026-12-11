@@ -16,13 +16,24 @@ import {
   ANSWERS_LABELS,
 } from "../../../packages/web/src/features/game/utils/answer-style"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 await i18n.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const node = document.getElementById("root")!
+const node = requireFixtureValue(document.getElementById("root"), "Missing answer digit fixture root")
 const root = createRoot(node)
 const names = [
   "First choice",
@@ -44,7 +55,7 @@ const nextFrame = () =>
 async function load(mode: string, result = false, count = 4) {
   const answers = names.slice(0, count)
   const select = (indices: number[]) => selections.push({ mode, indices })
-  const key = ++generation
+  const key = (generation += 1)
   const legacy = createRef<TadazzStageHandle>()
   const data = {
     question: "Choose the matching telephone key",
@@ -65,16 +76,13 @@ async function load(mode: string, result = false, count = 4) {
   }
   flushSync(() => {
     if (mode.startsWith("v4")) {
+      const resultScene = result ? "survey-results" : "voting-open"
       root.render(
         <TadazzV4Stage
           key={key}
           reducedMotion
           initialScene={
-            mode === "v4-photo"
-              ? "question-image"
-              : result
-                ? "survey-results"
-                : "voting-open"
+            mode === "v4-photo" ? "question-image" : resultScene
           }
           initialData={{
             ...data,
@@ -125,12 +133,12 @@ async function load(mode: string, result = false, count = 4) {
       totalQuestions: 1,
       options: answers.map((label) => ({ label })),
     }
-    await legacy.current!.showQuestion(question)
-    await legacy.current!.openVoting(30, undefined, question)
+    await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").showQuestion(question)
+    await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").openVoting(30, undefined, question)
 
     if (result) {
-      await legacy.current!.lockVoting()
-      await legacy.current!.revealResults({
+      await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").lockVoting()
+      await requireFixtureValue(legacy.current, "Legacy answer stage has not committed").revealResults({
         mode: "quiz",
         solutions: [count - 1],
         counts: answers.map((_, i) => (i === count - 1 ? 3 : 0)),

@@ -38,7 +38,7 @@ let browser = undefined
 
 try {
   await server.listen()
-  const port = server.httpServer.address().port
+  const { port } = server.httpServer.address()
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
     headless: true,

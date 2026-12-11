@@ -16,9 +16,20 @@ import { sharedAnswerCards } from "../../src/presentation/answer-entrance-motion
 import AnswerButton from "../../../packages/web/src/features/game/components/AnswerButton"
 import type { AnswerEntrancePreset } from "../../src/core/answer-entrances"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const i18n = i18next.createInstance()
 await i18n.init({ lng: "en", resources: { en: { translation: {} } } })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(requireFixtureValue(document.getElementById("root"), "Missing answer entrance fixture root"))
 let ref = createRef<TadazzV4StageHandle>()
 let serial = 0,
   data: TadazzV4Data = {}
@@ -76,7 +87,7 @@ function cardTracks() {
     )
 }
 function getCards() {
-  return sharedAnswerCards(document.getElementById("root")!)
+  return sharedAnswerCards(requireFixtureValue(document.getElementById("root"), "Missing answer entrance fixture root"))
 }
 function sample() {
   return getCards().map((card) => ({

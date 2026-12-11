@@ -1,14 +1,39 @@
 import { useSyncExternalStore } from "react"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const listeners = new Map<string, Set<() => void>>()
 const reactListeners = new Set<() => void>()
 
-export const sent: any[] = []
+type Ack = (value: { success: boolean; error?: string }) => void
+export const sent: Array<{
+  event: string
+  command: unknown
+  ack?: Ack
+  buffered: boolean
+}> = []
+
+function isClockCallback(value: unknown): value is (now: number) => void {
+  return typeof value === "function"
+}
 
 export const socket = {
   connected: true,
-  emit(event: string, command: any, ack?: (value: any) => void) {
+  emit(event: string, command: unknown, ack?: Ack) {
     if (event === "extensions:clock") {
+      if (!isClockCallback(command)) {
+        throw new TypeError("Clock fixture callback must be callable")
+      }
+
       command(Date.now())
 
       return
@@ -21,7 +46,7 @@ export const socket = {
       listeners.set(event, new Set())
     }
 
-    listeners.get(event)!.add(handler)
+    requireFixtureValue(listeners.get(event), "Missing fixture listener set").add(handler)
   },
   off(event: string, handler: () => void) {
     listeners.get(event)?.delete(handler)
