@@ -423,7 +423,7 @@ describe("approved Royal closing portrait admission", () => {
     for (const patch of [
       { backgroundUrl: "/customer-finale.webp" },
       { backgroundFit: "contain" as const },
-      { backgroundPosition: "top" },
+      { backgroundPosition: "top" as const },
       { backgroundTreatment: { brightness: 0.8 } },
     ]) {
       expect(
