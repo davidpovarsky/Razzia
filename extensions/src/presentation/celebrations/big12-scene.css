@@ -55,7 +55,7 @@
   display: none;
 }
 
-/* Only registered default Big12 scenes reach this layout. Nine-slice the
+/* Only implemented default Big12 scenes reach this layout. Nine-slice the
    existing resolved floral artwork so corners keep their shape on a phone. */
 .tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]
   .stage-bg {
@@ -102,4 +102,20 @@
   .interlude-mini {
   flex: none;
   font-size: calc(16px / var(--scale));
+}
+
+/* Original plum and cream keep every numeric choice distinct, including
+   selected/favourite states. These colors do not replace authored overrides. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family]) {
+  --image-answer-badge-ink: var(--cream);
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot
+  .answer-index {
+  background: var(--big12-ink, #482a54);
+  border-color: var(--big12-ink, #482a54);
+  box-shadow: none;
+  filter: none;
+  letter-spacing: normal;
+  text-shadow: none;
 }
