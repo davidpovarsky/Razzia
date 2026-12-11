@@ -1,0 +1,9 @@
+{
+  "productSource": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+  "failure": "same-origin-required 403",
+  "firstCause": "Proxy changed Host to upstream45421 while forwarding Origin45420",
+  "secondProbe": "Node24 global fetch discarded explicit Host; actual echo received upstream dynamic host",
+  "correction": "Use node:http request to preserve genuine browser Host/Origin through local proxy",
+  "productSecurityGuardChanged": false,
+  "rerunReusesSealedFrontend": true
+}
