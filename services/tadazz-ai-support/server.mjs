@@ -319,6 +319,7 @@ export function createSupportServer({
               ? {
                   topic: r.topic,
                   handoff: Boolean(r.handoff),
+                  ...(r.generated && r.audio ? { generated: true, audio: r.audio } : {}),
                   ...(r.returnToGame ? { returnToGame: true } : {}),
                 }
               : { topic: "limit", handoff: true },
@@ -499,6 +500,7 @@ export function createSupportServer({
       )
       runtime.policy.pendingVoiceDisconnects()
       store.maintain({ ...retention, identity: runtime.identity })
+      runtime.pruneContexts?.()
     } finally {
       ticking = false
     }

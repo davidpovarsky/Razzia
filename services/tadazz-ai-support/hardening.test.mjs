@@ -15,6 +15,7 @@ import { SupportIdentity, IDENTITY_SCHEMA_VERSION } from "./identity.mjs"
 import { ChannelStore, CHANNEL_STORE_SCHEMA_VERSION } from "./channel-store.mjs"
 import { isSensitiveRequest, isReturnToGame, reply } from "./knowledge.mjs"
 import { SupportRuntime } from "./runtime.mjs"
+import { mockSupportAnswer } from "./test-support.mjs"
 import { AlertWorker } from "./outbox.mjs"
 import {
   resendTransport,
@@ -212,6 +213,8 @@ test("2b. P0 emergencyIncidentId is wired in runtime so P0 reserve is reachable 
     diagnostic: { available: true, liveRooms: 0, failures: {} },
   })
   const rt = new SupportRuntime({
+    respond: mockSupportAnswer,
+    synthesize: async () => sampleWav(),
     policy,
     identity,
     store,
@@ -257,6 +260,8 @@ test("2c. Voice single-charge fix: voiceTurn reserves cost ONCE and settleUsage 
 
   let capturedLang = null
   const rt = new SupportRuntime({
+    respond: mockSupportAnswer,
+    synthesize: async () => sampleWav(),
     policy,
     identity,
     store,
@@ -476,6 +481,8 @@ test("3c. Crisp bot-echo prevention (fingerprint & content) + non-text attachmen
   })
 
   const rt = new SupportRuntime({
+    respond: mockSupportAnswer,
+    synthesize: async () => sampleWav(),
     policy,
     identity,
     store,
@@ -797,6 +804,8 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
   )
 
   const rt = new SupportRuntime({
+    respond: mockSupportAnswer,
+    synthesize: async () => sampleWav(),
     policy,
     identity,
     store,
@@ -1124,6 +1133,7 @@ test("7c. WhatsApp auto-recognition, sensitive guard, pairing upgrade, and unrec
 
   let selectorCalls = 0
   const rt = new SupportRuntime({
+    synthesize: async () => sampleWav(),
     policy,
     identity,
     store,
@@ -1143,10 +1153,10 @@ test("7c. WhatsApp auto-recognition, sensitive guard, pairing upgrade, and unrec
 
       return directory[args.phone] ?? { eligible: false }
     },
-    selector: async () => {
+    respond: async (text, context) => {
       selectorCalls += 1
 
-      return null
+      return mockSupportAnswer(text, context)
     },
   })
 
@@ -1276,6 +1286,8 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
 
   let lookupCount = 0
   const rt = new SupportRuntime({
+    respond: mockSupportAnswer,
+    synthesize: async () => sampleWav(),
     policy,
     identity,
     store,

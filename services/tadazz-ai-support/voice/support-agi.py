@@ -2,6 +2,11 @@
 """Dedicated support extension; never routed to existing game IVR."""
 import base64, hashlib, hmac, json, os, secrets, sys, tempfile, time, urllib.request
 from pathlib import Path
+from importlib.util import module_from_spec, spec_from_file_location
+
+_audio_spec = spec_from_file_location("tadazz_support_audio", Path(__file__).with_name("support-audio.py"))
+_audio = module_from_spec(_audio_spec)
+_audio_spec.loader.exec_module(_audio)
 
 CONFIG = Path('/etc/tadazz-ai-support/voice.json')
 PROMPTS = Path('/opt/tadazz-ai-support/prompts')
@@ -19,9 +24,10 @@ class AGI:
         r=sys.stdin.readline()
         if not r or r.startswith('511'): raise EOFError('hangup')
         return r
-    def prompt(self,lang,topic):
+    def prompt(self,lang,topic,escape_digits=""):
+        topic=topic if topic in TOPICS else "human"
         path=PROMPTS/lang/topic
-        return self.cmd('STREAM FILE '+str(path)+' ""')
+        return self.cmd('STREAM FILE '+str(path)+' "'+escape_digits+'"')
     def digits(self,lang,topic,count):
         r=self.cmd('GET DATA '+str(PROMPTS/lang/topic)+' 12000 '+str(count))
         return r.partition('result=')[2].split(' ',1)[0].strip()
@@ -36,7 +42,10 @@ def post(conf,path,body):
         def redirect_request(self,*args,**kwargs): return None
     if not (conf['base_url'].startswith('https://') or conf['base_url'].startswith('http://127.0.0.1:')):raise ValueError('Unsafe gateway URL')
     with urllib.request.build_opener(NoRedirect()).open(req,timeout=15) as r:
-        return json.load(r)
+        limit=_audio.MAX_RESPONSE_BYTES if path=='/internal/voice/turn' else 65536
+        data=r.read(limit+1)
+        if len(data)>limit:raise ValueError('Support response exceeds bound')
+        return json.loads(data)
 def run():
     agi=AGI()
     conf=json.loads(CONFIG.read_text())
@@ -75,9 +84,11 @@ def run():
                 data=wav.read_bytes()
                 wav.unlink()
                 answer=post(conf,'/internal/voice/turn',{'actor':actor,'eventId':str(i),'audio':base64.b64encode(data).decode(),'lang':lang})
-                topic=answer.get('topic','human')
-                agi.prompt(lang,topic if topic in TOPICS else 'human')
-                if answer.get('handoff'):break
+                try:
+                    _,stop=_audio.play_response(agi,lang,answer,d)
+                except ValueError:
+                    agi.prompt(lang,'human');break
+                if stop:break
     except (EOFError, OSError, ValueError):
         pass
 if __name__=='__main__':run()

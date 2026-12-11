@@ -7,6 +7,7 @@ import { ChannelStore } from "./channel-store.mjs"
 import { SupportRuntime } from "./runtime.mjs"
 import { sign, verify } from "./protocol.mjs"
 import { topicSelector } from "./model.mjs"
+import { mockSupportAnswer } from "./test-support.mjs"
 import { crispEvents, metaEvents, crispReply, metaReply } from "./ingress.mjs"
 import "./outbox.mjs"
 const NOW = 1796601600000
@@ -63,12 +64,13 @@ function fixture(t, options = {}) {
     authority,
     clock,
     flags: { web: true, voice: true, whatsapp: true },
-    selector: () =>
+    respond: (text, context) =>
       Promise.try(() => {
         calls += 1
 
-        return null
+        return mockSupportAnswer(text, context)
       }),
+    synthesize: async () => wav(),
     transcribe: () =>
       Promise.try(() => {
         calls += 1

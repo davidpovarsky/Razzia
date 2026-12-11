@@ -1,5 +1,6 @@
-// Offline operator tool only. Never accepts customer text. Requires explicit
-// one-time charge approval and an empty, operator-controlled output directory.
+// Offline prompt CLI requires explicit one-time charge approval and an empty,
+// operator-controlled directory. The exported TTS transport is also reused by
+// the separately gated dynamic voice adapter with explicit voice and deadline.
 import {
   readFileSync,
   mkdirSync,
@@ -64,6 +65,7 @@ export async function renderTts(
     voice = DEFAULT_TTS_VOICE,
     lang = "en",
     fetcher = fetch,
+    signal,
   } = {},
 ) {
   if (
@@ -107,7 +109,7 @@ export async function renderTts(
     },
     body: JSON.stringify(payload),
     redirect: "error",
-    signal: AbortSignal.timeout(45000),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(45000)]) : AbortSignal.timeout(45000),
   })
 
   if (!res.ok) {

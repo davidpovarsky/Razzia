@@ -3,7 +3,8 @@ import assert from "node:assert/strict"
 import { SupportPolicy } from "./policy.mjs"
 import { ChannelStore } from "./channel-store.mjs"
 import { SupportRuntime } from "./runtime.mjs"
-import { topicSelector } from "./model.mjs"
+import { groundedResponder } from "./answers.mjs"
+import { mockSupportAnswer } from "./test-support.mjs"
 
 const NOW = Date.UTC(2026, 11, 10)
 const principal = {
@@ -26,10 +27,12 @@ function fixture(t, usage, config = {}) {
     clock,
   )
   let calls = 0
-  const selector = topicSelector(
+  const respond = groundedResponder(
     { enabled: true, key: "synthetic-provider-key", model: "gpt-test" },
-    async () => {
+    async (_url, options) => {
       calls += 1
+      const input = JSON.parse(JSON.parse(options.body).input)
+      const answer = mockSupportAnswer(input.question, { evidence: input.evidence, lang: input.lang })
 
       return new Response(
         JSON.stringify({
@@ -38,7 +41,7 @@ function fixture(t, usage, config = {}) {
           output: [
             {
               type: "message",
-              content: [{ type: "output_text", text: '{"topic":"join"}' }],
+              content: [{ type: "output_text", text: JSON.stringify(answer) }],
             },
           ],
         }),
@@ -60,7 +63,7 @@ function fixture(t, usage, config = {}) {
       },
       diagnostic: { available: true, liveRooms: 0, failures: {} },
     }),
-    selector,
+    respond,
   })
   assert.equal(
     store.bind({

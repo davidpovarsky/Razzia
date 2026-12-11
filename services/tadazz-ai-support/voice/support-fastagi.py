@@ -22,6 +22,11 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from importlib.util import module_from_spec, spec_from_file_location
+
+_audio_spec = spec_from_file_location("tadazz_support_audio", Path(__file__).with_name("support-audio.py"))
+_audio = module_from_spec(_audio_spec)
+_audio_spec.loader.exec_module(_audio)
 
 DEFAULT_CONFIG = Path("/etc/tadazz-ai-support/voice.json")
 DEFAULT_PROMPTS = Path("/opt/tadazz-ai-support/prompts")
@@ -133,7 +138,10 @@ def post_signed(conf: dict, path: str, body: dict, timeout: float = 15.0) -> dic
     with urllib.request.build_opener(NoRedirect()).open(
         req, timeout=timeout
     ) as resp:
-        payload = resp.read(65536)
+        limit = _audio.MAX_RESPONSE_BYTES if path == "/internal/voice/turn" else 65536
+        payload = resp.read(limit + 1)
+        if len(payload) > limit:
+            raise ValueError("Support response exceeds bound")
         return json.loads(payload.decode("utf-8"))
 
 
@@ -386,16 +394,18 @@ class SupportFastAGIHandler(socketserver.StreamRequestHandler):
                             returned_to_game = True
                             break
 
-                        topic = answer.get("topic", "human")
-                        play_res = agi.prompt(
-                            lang,
-                            topic if topic in TOPICS else "human",
-                            escape_digits="*" if caller_mode else "",
-                        )
+                        try:
+                            play_res, stop = _audio.play_response(
+                                agi, lang, answer, tmpdir,
+                                escape_digits="*" if caller_mode else "",
+                            )
+                        except ValueError:
+                            agi.prompt(lang, "human")
+                            break
                         if caller_mode and _agi_result_int(play_res) == ord("*"):
                             returned_to_game = True
                             break
-                        if answer.get("handoff"):
+                        if stop:
                             break
 
             if returned_to_game:

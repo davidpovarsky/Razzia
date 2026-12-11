@@ -11,7 +11,9 @@ import {
   metaTemplateTransport,
   skippedUnconfiguredTransport,
 } from "./transports.mjs"
-import { topicSelector, transcriber } from "./model.mjs"
+import { transcriber } from "./model.mjs"
+import { groundedResponder } from "./answers.mjs"
+import { voiceSynthesizer } from "./voice-synthesis.mjs"
 import { signedPost } from "./protocol.mjs"
 import { crispReply, metaReply } from "./ingress.mjs"
 import { createSupportServer } from "./server.mjs"
@@ -199,6 +201,12 @@ export function resolveSupportConfig(env = process.env) {
       key: env.TAS_OPENAI_KEY,
       model: env.TAS_OPENAI_MODEL,
       asrModel: env.TAS_OPENAI_ASR_MODEL || "gpt-transcribe",
+      tts: {
+        enabled: active && flag("TAS_RUNTIME_TTS_ENABLED"),
+        approved: flag("TAS_RUNTIME_TTS_APPROVED"),
+        model: env.TAS_RUNTIME_TTS_MODEL,
+        voices: { he: env.TAS_RUNTIME_TTS_VOICE_HE, en: env.TAS_RUNTIME_TTS_VOICE_EN },
+      },
     },
     crisp: {
       enabled: flags.web,
@@ -261,12 +269,13 @@ export function startSupportService(env = process.env) {
     chmodSync(join(cfg.data, f), 0o600)
   }
 
-  const authority = (p) =>
+  const authority = (p, { signal } = {}) =>
     signedPost({
       url: cfg.authorityUrl,
       role: "authority",
       key: cfg.secrets.bridge,
       body: { accountId: p.accountId, gameId: p.gameId },
+      signal,
     })
 
   const phoneLookup = cfg.phoneLookupUrl
@@ -285,13 +294,14 @@ export function startSupportService(env = process.env) {
     store,
     authority,
     phoneLookup,
-    selector: cfg.openai.modelEnabled
-      ? topicSelector({
+    respond: cfg.openai.modelEnabled
+      ? groundedResponder({
           enabled: true,
           key: cfg.openai.key,
           model: cfg.openai.model,
         })
       : undefined,
+    synthesize: voiceSynthesizer({ ...cfg.openai.tts, key: cfg.openai.key }),
     transcribe: cfg.flags.voice
       ? transcriber({
           enabled: true,
@@ -381,6 +391,7 @@ export function startSupportService(env = process.env) {
   function close() {
     clearInterval(timer)
     clearInterval(alertTimer)
+    runtime.contexts.clear()
     server.close(() => {
       identity.close()
       policy.close()

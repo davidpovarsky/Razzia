@@ -5,9 +5,12 @@ import {
   reply,
   isSensitiveRequest,
   isReturnToGame,
+  isSupportRefusal,
 } from "./knowledge.mjs"
 import { safeId } from "./protocol.mjs"
-import { validWav } from "./model.mjs"
+import { validWav, redact } from "./model.mjs"
+import { retrieveSupportFacts, validSupportAnswer } from "./answers.mjs"
+import { validReplyWav } from "./voice-synthesis.mjs"
 const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
 const BLOCKED_CALLER_IDS = new Set([
   "anonymous",
@@ -53,7 +56,8 @@ export class SupportRuntime {
     store,
     authority,
     phoneLookup,
-    selector,
+    respond,
+    synthesize,
     transcribe,
     flags = {},
     clock = Date.now,
@@ -64,21 +68,81 @@ export class SupportRuntime {
       store,
       authority,
       phoneLookup,
-      selector,
+      respond,
+      synthesize,
       transcribe,
       flags,
       clock,
     })
+    this.contexts = new Map()
     this.policy.db.exec(
       "CREATE TABLE IF NOT EXISTS tas_voice_turns(session TEXT NOT NULL,event TEXT NOT NULL,PRIMARY KEY(session,event));",
     )
   }
+  forget(channel, actor) {
+    const owner = this.store.actor(channel, actor)
+    for (const [key, value] of this.contexts) {
+      if (value.owner === owner) this.contexts.delete(key)
+    }
+  }
+  pruneContexts() {
+    for (const [key, value] of this.contexts) {
+      const current = value.expires > this.clock() && this.policy.db.prepare(
+        "SELECT 1 FROM tas_bindings b JOIN sessions s ON s.id=b.session WHERE b.actor=? AND b.session=? AND b.human=0 AND b.expires>? AND s.state='open' AND s.deadline>?",
+      ).get(value.owner, value.sessionId, this.clock(), this.clock())
+      if (!current) this.contexts.delete(key)
+    }
+  }
+  context(channel, actor, binding) {
+    this.pruneContexts()
+    return this.contexts.get(this.store.actor(channel, actor) + ":" + binding.sessionId)?.messages ?? []
+  }
+  remember(channel, actor, binding, deadline, text, answer) {
+    const owner = this.store.actor(channel, actor)
+    const key = owner + ":" + binding.sessionId
+    const messages = [...this.context(channel, actor, binding),
+      { role: "user", text: redact(text).slice(0, 400) },
+      { role: "assistant", text: redact(answer).slice(0, 400) }].slice(-4)
+    this.contexts.set(key, { owner, sessionId: binding.sessionId, expires: Math.min(binding.expires, deadline), messages })
+    while (this.contexts.size > this.policy.config.maxSessions) {
+      this.contexts.delete(this.contexts.keys().next().value)
+    }
+  }
+  timedOutHandoff(channel, actor, binding, topic, lang, signal) {
+    const current = this.store.binding(channel, actor)
+    if (!signal?.aborted || !current || current.human ||
+        current.sessionId !== binding.sessionId ||
+        current.principal.accountId !== binding.principal.accountId ||
+        current.principal.gameId !== binding.principal.gameId) return null
+    this.report(channel, actor, { b: binding, topic, why: "dynamic_response_timeout" })
+    this.forget(channel, actor)
+    this.store.takeover(channel, actor)
+    return result("human", lang, { handoff: true })
+  }
+  async currentTurn(channel, actor, binding, deadline, signal) {
+    const fresh = await this.auth(binding.principal, signal)
+    const after = this.store.binding(channel, actor)
+    const session = this.policy.db.prepare("SELECT state,deadline FROM sessions WHERE id=?")
+      .get(binding.sessionId)
+    if (signal?.aborted || !after || after.human ||
+        after.sessionId !== binding.sessionId ||
+        after.principal.accountId !== binding.principal.accountId ||
+        after.principal.gameId !== binding.principal.gameId ||
+        !fresh?.entitlement?.active || !Number.isSafeInteger(fresh.entitlement.expiresAt) ||
+        session?.state !== "open" ||
+        this.clock() >= Math.min(deadline, session.deadline, fresh.entitlement.expiresAt)) {
+      this.forget(channel, actor)
+      return null
+    }
+    return fresh
+  }
   enabled(channel) {
     return this.flags[channel] === true
   }
-  async auth(principal) {
+  async auth(principal, signal) {
     try {
-      const x = await this.authority(principal)
+      signal?.throwIfAborted()
+      const x = await this.authority(principal, { signal })
 
       if (
         x?.entitlement?.accountId !== principal.accountId ||
@@ -186,6 +250,7 @@ export class SupportRuntime {
     text,
     lang: preferred,
     preReservedId = null,
+    signal,
   }) {
     const lang =
       preferred === "he" || preferred === "en"
@@ -280,7 +345,13 @@ export class SupportRuntime {
       return result("extra_verify", lang)
     }
 
-    const c = classify(text)
+    let c = classify(text)
+    const currentEvidence = retrieveSupportFacts(text, lang)
+    // A known factual article can cover product areas outside the legacy seven
+    // topics; the existing deterministic refusal predicate always wins.
+    if (c.intent === "off_topic" && !isSupportRefusal(text) && currentEvidence.length) {
+      c = { intent: "support", topic: "knowledge" }
+    }
 
     if (c.intent === "handoff") {
       this.report(channel, actor, {
@@ -288,12 +359,13 @@ export class SupportRuntime {
         topic: "human",
         why: "requested_human",
       })
+      this.forget(channel, actor)
       this.store.takeover(channel, actor)
 
       return result("human", lang, { handoff: true })
     }
 
-    const a = await this.auth(b.principal)
+    const a = await this.auth(b.principal, signal)
 
     // Credible outage can be reported even if AI authority unavailable.
     if (!a?.entitlement?.active) {
@@ -308,6 +380,7 @@ export class SupportRuntime {
         topic: c.topic,
         why: "authority_or_licence",
       })
+      this.forget(channel, actor)
       this.store.takeover(channel, actor)
 
       return result(incident ? "human" : "denied", lang, {
@@ -327,6 +400,7 @@ export class SupportRuntime {
         topic: c.topic,
         why: "incident",
       })
+      this.forget(channel, actor)
       this.store.takeover(channel, actor)
 
       return result("human", lang, { incidentId: incident, handoff: true })
@@ -342,7 +416,8 @@ export class SupportRuntime {
 
     if (!b.sessionId || prev?.state === "expired") {
       if (channel === "voice") {
-        this.store.takeover(channel, actor)
+        this.forget(channel, actor)
+      this.store.takeover(channel, actor)
 
         return result("limit", lang, { handoff: true })
       }
@@ -360,7 +435,8 @@ export class SupportRuntime {
           topic: c.topic,
           why: s.code,
         })
-        this.store.takeover(channel, actor)
+        this.forget(channel, actor)
+      this.store.takeover(channel, actor)
 
         return result("limit", lang, { handoff: true })
       }
@@ -403,63 +479,38 @@ export class SupportRuntime {
         topic: c.topic,
         why: t.code,
       })
+      this.forget(channel, actor)
       this.store.takeover(channel, actor)
 
       return result("limit", lang, { handoff: true })
     }
 
-    // Optional classifier only after quota reservation. It chooses a finite
-    // response identifier, never customer-visible generated text or tools.
-    let { topic } = c
-
-    if (this.selector) {
-      let actualUsageMicroUsd = null
-      const selected = await this.selector(text, {
-        onUsage: (microUsd) => {
-          actualUsageMicroUsd = microUsd
-        },
-      })
-
-      if (t.reservationId && actualUsageMicroUsd !== null) {
-        this.policy.settleUsage({
-          reservationId: t.reservationId,
-          actualMicroUsd: actualUsageMicroUsd,
+    const { topic } = c
+    const history = this.context(channel, actor, b)
+    const evidence = currentEvidence.length ? currentEvidence : retrieveSupportFacts(
+      text + " " + history.filter((item) => item.role === "user").map((item) => item.text).join(" "),
+      lang, { clarification: c.intent === "clarification" },
+    )
+    let answer = null
+    let actualUsageMicroUsd = null
+    if (this.respond && evidence.length && !signal?.aborted) {
+      try {
+        answer = await this.respond(text, {
+          evidence, lang, channel, tier: b.tier, history, signal,
+          maxCostMicroUsd: this.policy.config.textReserveMicroUsdPerTurn,
+          onUsage: (cost) => { actualUsageMicroUsd = cost },
         })
-      }
-
-      if (selected === "human") {
-        this.report(channel, actor, {
-          b,
-          topic: c.topic,
-          why: "requested_human",
-        })
-        this.store.takeover(channel, actor)
-
-        return result("human", lang, { handoff: true })
-      }
-
-      if (selected === "scope") {
-        topic = "scope"
-      } else if (selected === "clarify") {
-        topic = "clarify"
-      } else if (selected && (blocks.has(selected) || selected === "editor")) {
-        topic = selected
+      } catch {
+        // Keep the conservative reservation; failure becomes human intake below.
       }
     }
-
-    // Re-check after inference, avoid bot response after takeover or session closure.
-    const after = this.store.binding(channel, actor),
-      fresh = await this.auth(b.principal)
-
-    if (
-      !after ||
-      after.human ||
-      after.sessionId !== b.sessionId ||
-      !fresh?.entitlement?.active ||
-      this.clock() >= t.deadline
-    ) {
-      return null
+    // A voice reservation also covers transcription/synthesis. Never settle it
+    // down to the language-model portion alone; the existing call reserve stays.
+    if (channel !== "voice" && t.reservationId && actualUsageMicroUsd !== null) {
+      this.policy.settleUsage({ reservationId: t.reservationId, actualMicroUsd: actualUsageMicroUsd })
     }
+    const fresh = await this.currentTurn(channel, actor, b, t.deadline, signal)
+    if (!fresh) return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
 
     // Repeat failure report after two support turns rather than endless advice.
     const row = this.policy.db
@@ -484,12 +535,45 @@ export class SupportRuntime {
         topic,
         why: "unresolved",
       })
+      this.forget(channel, actor)
       this.store.takeover(channel, actor)
 
       return result("human", lang, { handoff: true, incidentId })
     }
 
-    return result(topic, lang)
+    if (!validSupportAnswer(answer, evidence, { channel }) || answer.handoff) {
+      this.report(channel, actor, { b, topic, why: "grounded_answer_unavailable" })
+      this.forget(channel, actor)
+      this.store.takeover(channel, actor)
+      return result("human", lang, { handoff: true })
+    }
+
+    let audio
+    if (channel === "voice") {
+      try {
+        audio = await this.synthesize?.(answer.text, { lang, signal })
+      } catch {
+        audio = null
+      }
+      if (!await this.currentTurn(channel, actor, b, t.deadline, signal)) {
+        return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
+      }
+      if (!validReplyWav(audio)) {
+        this.report(channel, actor, { b, topic, why: "dynamic_speech_unavailable" })
+        this.forget(channel, actor)
+        this.store.takeover(channel, actor)
+        return result("human", lang, { handoff: true })
+      }
+    }
+    this.remember(channel, actor, b, t.deadline, text, answer.text)
+    return {
+      topic, text: answer.text, generated: true,
+      sourceIds: answer.sourceIds,
+      uncertain: answer.uncertain,
+      verificationRequired: answer.verificationRequired,
+      navigationTargetIds: answer.navigationTargetIds,
+      ...(audio ? { audio: { mimeType: "audio/wav", data: audio.toString("base64") } } : {}),
+    }
   }
   async checkVoiceEligible({ caller, lineLanguage } = {}) {
     if (!this.enabled("voice") || !this.phoneLookup || !validPhone(caller)) {
@@ -587,6 +671,7 @@ export class SupportRuntime {
         topic: "phone",
         why: s.code,
       })
+      this.forget("voice", actor)
       this.store.takeover("voice", actor)
 
       return { ok: false, humanIntake: true }
@@ -609,8 +694,10 @@ export class SupportRuntime {
       return { ok: false }
     }
 
-    const b = this.store.binding("voice", actor),
-      a = b && (await this.auth(b.principal))
+    const b = this.store.binding("voice", actor)
+    // Covers authority, ASR, generated answer, speech and final authority recheck.
+    const signal = AbortSignal.timeout(Math.max(1, Math.min(13000, (b?.expires ?? this.clock()) - this.clock())))
+    const a = b && (await this.auth(b.principal, signal))
 
     if (!b || !a?.entitlement?.active) {
       return { ok: false }
@@ -630,6 +717,7 @@ export class SupportRuntime {
         topic: "phone",
         why: s.code,
       })
+      this.forget("voice", actor)
       this.store.takeover("voice", actor)
 
       return { ok: false, humanIntake: true }
@@ -658,6 +746,7 @@ export class SupportRuntime {
 
     if (!b || b.human || !a?.entitlement?.active || !b.sessionId) {
       if (b) {
+        this.forget("voice", actor)
         this.store.takeover("voice", actor)
       }
 
@@ -727,19 +816,21 @@ export class SupportRuntime {
     })
 
     if (!ok) {
+      this.forget("voice", actor)
       this.store.takeover("voice", actor)
 
       return result("limit", lang, { handoff: true })
     }
 
-    const text = await this.transcribe?.(wav, { lang })
+    const text = await this.transcribe?.(wav, { lang, signal })
 
-    if (!text) {
+    if (!text || signal.aborted) {
       this.report("voice", actor, {
         b,
         topic: "phone",
         why: "transcription_unavailable",
       })
+      this.forget("voice", actor)
       this.store.takeover("voice", actor)
 
       return result("human", lang, { handoff: true })
@@ -763,9 +854,11 @@ export class SupportRuntime {
       text,
       lang,
       preReservedId,
+      signal,
     })
   }
   endVoice(actor, actualSeconds) {
+    this.forget("voice", actor)
     // Voice hook is trusted and signed, not a customer API.
     const hash = this.store.actor("voice", actor)
     const b = this.policy.db

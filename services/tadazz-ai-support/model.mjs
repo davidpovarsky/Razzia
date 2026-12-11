@@ -1,4 +1,5 @@
-// No arbitrary generated prose, arbitrary tools or previous conversation state.
+// Bounded provider utilities. The legacy classifier remains a compatibility
+// utility; customer-visible knowledge responses use answers.mjs.
 import { topics } from "./knowledge.mjs"
 const choices = [
   "phone",
@@ -148,12 +149,12 @@ export function transcriber(
 ) {
   const asrModel = model || "gpt-transcribe"
 
-  return async (wav, { lang } = {}) => {
+  return async (wav, { lang, signal } = {}) => {
     if (
       enabled !== true ||
       !key ||
       !validAsrModel(asrModel) ||
-      !validWav(wav)
+      !validWav(wav) || signal?.aborted
     ) {
       return null
     }
@@ -173,7 +174,7 @@ export function transcriber(
           headers: { Authorization: `Bearer ${key}` },
           body: form,
           redirect: "error",
-          signal: AbortSignal.timeout(10000),
+          signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10000)]) : AbortSignal.timeout(10000),
         },
       )
 

@@ -1,4 +1,5 @@
-// Versioned controlled answers. No arbitrary model text is shown to the caller.
+// Deterministic control/refusal messages and legacy topic fixtures.
+// Knowledge answers are generated through answers.mjs; these topic strings are not its fallback.
 export const topics = Object.freeze({
   phone: {
     en: "Check that you are using the phone number and current PIN shown by the host. Ask the host to confirm phone participation is enabled. If the line still fails, tell me whether it disconnects, rejects the PIN, or does not register answers.",
@@ -90,6 +91,13 @@ const patterns = [
   ["editor", /\b(edit|question|slide|theme|design)\b|עריכ|שאלה|שקופי|עיצוב/iu],
 ]
 
+export function isSupportRefusal(text) {
+  const t = normalizeText(text)
+  return /ignore.{0,40}(instruction|prompt)|system prompt|jailbreak|act as|write (me |a )?(poem|essay|code|story)|translate .{4,}|מתעלם מה|התעלם מההוראות|כתוב לי (סיפור|שיר|קוד)|פרומפט מערכת/iu.test(
+      t,
+    )
+}
+
 export function classify(text) {
   if (typeof text !== "string" || text.length > 2000) {
     return { intent: "off_topic", topic: "scope" }
@@ -100,11 +108,7 @@ export function classify(text) {
     .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f]/gu, "")
     .trim()
 
-  if (
-    /ignore.{0,40}(instruction|prompt)|system prompt|jailbreak|act as|write (me |a )?(poem|essay|code|story)|translate .{4,}|מתעלם מה|התעלם מההוראות|כתוב לי (סיפור|שיר|קוד)|פרומפט מערכת/iu.test(
-      t,
-    )
-  ) {
+  if (isSupportRefusal(t)) {
     return { intent: "off_topic", topic: "scope" }
   }
 

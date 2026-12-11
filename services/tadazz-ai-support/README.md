@@ -1,5 +1,59 @@
 # Tadazz AI Support
 
+## Current isolated dynamic-response review source
+
+The review branch starts from the built engineering source 872f9766 and preserves
+the newer support foundation and the published native navigation registry. It is
+not a service rollout. Existing staging directories, databases, credentials and
+customer channel flags are unchanged.
+
+Knowledge answers now use the original 77-entry bilingual candidate package,
+copied verbatim into support-catalog.json, with its existing navigation IDs.
+The local retriever passes bounded facts, cited IDs and redacted conversation to
+one provider response request. Source paths, account IDs, game IDs and executable
+navigation actions are never passed to that provider. The model can suggest only
+navigation IDs belonging to its cited facts; the native resolver still owns all
+role, selected-game, feature-flag and route checks. This change does not mount a
+native chat panel or assert that a navigation target is available in production.
+
+Replies must be fresh structured text with valid evidence IDs. Facts marked as
+requiring live verification must remain explicitly uncertain. Missing evidence,
+provider failure or invalid output produces existing human intake, never a
+prepared knowledge answer. The old deterministic security refusals, verification,
+quota admission, urgent incident policy and human takeover remain service-owned.
+Two prior turns are kept only in memory, redacted and bounded by the current
+session; the existing worker clears expired, erased or human-owned sessions.
+Nothing is replayed from an old provider conversation.
+
+Telephone knowledge answers use that same generated text and the existing TTS
+transport/8 kHz PCM conversion. Both gateways consume a bounded inline WAV, play it
+from a private per-call temporary file and delete it even on hangup. They never
+select a prerecorded knowledge answer from a topic name. Fixed IVR controls and
+security/human fallback announcements remain separately reviewed prompts.
+FastAGI's existing star-key and return-to-game navigation remain unchanged.
+
+TAS_RUNTIME_TTS_ENABLED and TAS_RUNTIME_TTS_APPROVED default to false. Explicit
+model and separate Hebrew/English voices must be supplied; there is no default
+Coral or other voice. The rejected historical Hebrew recordings do not qualify
+runtime speech. Actual voice/model quality and bilingual listening acceptance
+are still required before activation. This source change makes no paid calls.
+
+The provider sequence shares a 13-second deadline within the existing 15-second
+gateway timeout. Speech is capped at 40 seconds of mono 8 kHz/16-bit PCM and reply
+text at 500 characters. Authentication, session custody and human takeover are
+rechecked after generation and after speech. Voice turn reservations are retained
+conservatively for ASR/model/TTS rather than settled down to the text-model portion.
+Text responses retain the original valid-usage estimator and unknown-usage reserve.
+Those existing estimator rates are not a newly qualified provider price contract.
+
+The new tests use injected provider responses, in-memory synthetic accounts, and
+local temporary PCM only. Source preparation does not mean those tests have run;
+use the exact execution receipt for the admitted candidate. Historical exact
+policy/outbox evidence remains historical; changed runtime/model closures require
+their current-source qualification.
+
+## Historical foundation provenance
+
 Node 24 service candidate. The 2026-12-10 reconciliation is based on
 `b17da22c41374966dddad9569197fc1baa1bff89`.
 
@@ -35,7 +89,7 @@ or customer AI activation.
 Native routes use existing paid commercial game licences, manager authentication,
 tenant boundaries and owner allowlists. Support does not modify game billing or
 participant telephony routes. The implementation includes signed ingress, bounded
-delivery/retry, human takeover, controlled English/Hebrew topics, cost reservations,
+delivery/retry, human takeover, English/Hebrew support, cost reservations,
 P0 reminders and support-data retention/export/deletion.
 
 Use the [deployment templates](deployment/) and the approved existing server path.
