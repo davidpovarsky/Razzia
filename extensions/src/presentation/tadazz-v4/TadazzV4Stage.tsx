@@ -98,6 +98,7 @@ export const TadazzV4Stage = forwardRef<
     underlay,
     overlay,
     customScreen,
+    customScreenActive = Boolean(customScreen),
     onCue,
     onComplete,
     onQuestionPresented,
@@ -168,7 +169,7 @@ export const TadazzV4Stage = forwardRef<
       "survey-results",
     ].includes(scene) &&
     !data.photoLayout &&
-    !customScreen
+    !customScreenActive
   const nativePortraitSupported =
     supportsNativeStagePortrait(
       paletteTheme,
