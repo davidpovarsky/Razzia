@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { Button, Card, PlatformScope } from "@razzia/extensions/platform-ui"
 import { FileText, ShieldCheck, X } from "lucide-react"
@@ -15,6 +21,10 @@ import { browserErrorMetadata } from "./browser-error-metadata"
 import { activityPrivacyNotice } from "../marketing/legal-policies.public"
 import { SiteLink } from "../shared/SiteLink"
 import styles from "./activity-privacy.css?inline"
+import {
+  ModalLayerPortal,
+  type ModalLayerPortalHandle,
+} from "../../components/ModalLayerPortal"
 
 const EDITOR_IDLE_MS = 15 * 60_000
 
@@ -22,7 +32,11 @@ export function ActivityPrivacyPreference({
   className = "side-account",
 }: { className?: string } = {}) {
   const controller = browserActivity()
-  const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
+  const subscribe = useCallback(
+    (listener: () => void) => controller.subscribe(listener),
+    [controller],
+  )
+  const state = useSyncExternalStore(subscribe, controller.snapshot)
   const { t } = useActivityText()
 
   if (!state.enabled && state.consent !== "granted") {
@@ -45,7 +59,11 @@ export function ActivityPrivacyPreference({
 /** First-party optional observations, without interference in a live show. */
 export function ActivityPrivacy() {
   const controller = browserActivity()
-  const state = useSyncExternalStore(controller.subscribe, controller.snapshot)
+  const subscribe = useCallback(
+    (listener: () => void) => controller.subscribe(listener),
+    [controller],
+  )
+  const state = useSyncExternalStore(subscribe, controller.snapshot)
   const { t, dir } = useActivityText()
   const noticeLanguage = dir === "rtl" ? "he" : "en"
   const notice = activityPrivacyNotice[noticeLanguage]
@@ -56,6 +74,7 @@ export function ActivityPrivacy() {
     select: (routerState) => routerState.location.searchStr,
   })
   const [open, setOpen] = useState(false)
+  const privacyPortal = useRef<ModalLayerPortalHandle>(null)
   const lastPage = useRef<string | null>(null)
   const page = activityPageKey(pathname, search)
   const liveStage =
@@ -244,12 +263,17 @@ export function ActivityPrivacy() {
     return null
   }
 
-  const choose = (value: "granted" | "denied") => {
-    void controller.choose(value)
+  const hide = () => {
+    // Some routes retain the collapsed trigger, so the portal does not unmount.
+    privacyPortal.current?.restoreFocus()
     setOpen(false)
   }
+  const choose = (value: "granted" | "denied") => {
+    hide()
+    void controller.choose(value)
+  }
 
-  return (
+  const content = (
     <PlatformScope
       context="platform.studio"
       dir={dir}
@@ -267,11 +291,7 @@ export function ActivityPrivacy() {
             <ShieldCheck size={21} />
             <h2>{t("consentTitle")}</h2>
             {state.consent !== null && (
-              <Button
-                variant="ghost"
-                aria-label={t("hide")}
-                onClick={() => setOpen(false)}
-              >
+              <Button variant="ghost" aria-label={t("hide")} onClick={hide}>
                 <X size={17} />
               </Button>
             )}
@@ -322,4 +342,6 @@ export function ActivityPrivacy() {
       )}
     </PlatformScope>
   )
+
+  return <ModalLayerPortal ref={privacyPortal}>{content}</ModalLayerPortal>
 }
