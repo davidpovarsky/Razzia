@@ -375,6 +375,261 @@
       "path": "proof/harness-v3-to-v4-assets-only.diff",
       "bytes": 1041,
       "sha256": "2fd41b9842cb89c8df233e4e38ffd0054a7875c7e2a93a2ec5ab035c74ddf22d"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/classroom-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/classroom-backdrop.svg",
+      "bytes": 3170,
+      "sha256": "c3f05fc4b2e605845dc2ba05769fa42dba2573ad7309b8f1c5610c9065e41c90"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/crowd-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/crowd-backdrop.svg",
+      "bytes": 2311,
+      "sha256": "d124b32437faf59fef1ff8dd6cc6c0a8f9946d90f6b673919d974bf922e83cd0"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/family-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/family-backdrop.svg",
+      "bytes": 4548,
+      "sha256": "e7fd4710e60733eddf2bab7ca7ef28ef6a96f06599f72d9398fb83a256b8778e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/finale-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/finale-backdrop.svg",
+      "bytes": 7919,
+      "sha256": "e82dbcc54efe5f8f6c4d1ae1deec2fae36b9c47108050ff2a23a1f80ef351172"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/generate-art.mjs",
+      "path": "sealed-site-assets-4eb7/gallery/generate-art.mjs",
+      "bytes": 17369,
+      "sha256": "69541b0a1093e3c5e0c67112439c7d046854779bd83e54f1fe90cc28c6a3f2d0"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-backdrop.svg",
+      "bytes": 1967,
+      "sha256": "a9f1a0cc5e4d7fcef3a36788d312b9886fb37725dd51dbd71446f70c7c09a5a6"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-balloon.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-balloon.svg",
+      "bytes": 583,
+      "sha256": "bff541b51115f731aaa855aef54b7bc286f77ed4eb971f3074dcfcb68ff40566"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-bicycle.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-bicycle.svg",
+      "bytes": 809,
+      "sha256": "b9a2275e3f77b13d37b7e41b8ff694b50ea95169cc206da79ea4bc7072bd78a3"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-boat.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-boat.svg",
+      "bytes": 730,
+      "sha256": "32f14f4619cd1946a4066a56b6042143d477f0cc1daea2b5049b022a5c0025c3"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-circle.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-circle.svg",
+      "bytes": 368,
+      "sha256": "e13601e87f5f2e2ecd6c03252c076127d5924e264afc1932a79b1ab73dd51241"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-cloud.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-cloud.svg",
+      "bytes": 496,
+      "sha256": "f6f1eb7db32143e3750cb3eb312a8613a14d28cbedbf81bc844e6ac97d4afd30"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-leaf.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-leaf.svg",
+      "bytes": 489,
+      "sha256": "feaf2458dfe0a5703e1a2bfbfc470824e361b164811fa44d6fc7ef91a25f033c"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-rocket.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-rocket.svg",
+      "bytes": 774,
+      "sha256": "d3ec6dd7de4260dfab461308dbb4bc6d472c151d57a8b7cf03de3ed86b8a0d01"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-square.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-square.svg",
+      "bytes": 318,
+      "sha256": "0bf66106e3b06a393155fe733e5a7e22faa9f0dbb53a18d2ef6d31a8593de408"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-star.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-star.svg",
+      "bytes": 726,
+      "sha256": "b319e68ce4b2644a5669563d8afbc6d1ca7ebe7f69a68909828330247e2a8d72"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-sun.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-sun.svg",
+      "bytes": 1892,
+      "sha256": "a65bfc756a3fdaacb6da67baf9df3bfe461ab1b2b8884902730e037d85318ba9"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-train.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-train.svg",
+      "bytes": 761,
+      "sha256": "f2da95ddf936653587a354f1c401cb1e532864df7b2a794ec9be1be4c7d2e23c"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-triangle.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-triangle.svg",
+      "bytes": 318,
+      "sha256": "8f95700039371efdd11c53d12694260f83b5c68a8a3b05dce7c690f3ee39da1c"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/picture-umbrella.svg",
+      "path": "sealed-site-assets-4eb7/gallery/picture-umbrella.svg",
+      "bytes": 559,
+      "sha256": "d34045388ee2a6c470d16f6d1301ebc968cc5bc057e4d8c3b7a77c9ab6863262"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/quiz-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/quiz-backdrop.svg",
+      "bytes": 2079,
+      "sha256": "cdd233da9a51ab0cefe116ab5102a04876dd5c5473fb462286d879ef3d6cd427"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/story-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/story-backdrop.svg",
+      "bytes": 8737,
+      "sha256": "81600fcd2e03025875e1bd14d013bb8399afc4aa3646ece4457ce4c2463a43de"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/team-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/team-backdrop.svg",
+      "bytes": 1822,
+      "sha256": "271bd9068fd9e8bcd79081b270af243c739c25bed090459131c1fffe57f634e5"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/the-big-12-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/the-big-12-backdrop.svg",
+      "bytes": 6744,
+      "sha256": "66779f6747aa49754ba858efd2dd6851dbab311e6a556ab02727215f14b2f444"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/gallery/truth-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/gallery/truth-backdrop.svg",
+      "bytes": 1904,
+      "sha256": "e6efca4ebf4fca1fd25f58a92f6b0bdd2ebac47874639e9948db9b7027b63b20"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/number-quest/original-package/audience-favorites.test.mts",
+      "path": "sealed-site-assets-4eb7/number-quest/original-package/audience-favorites.test.mts",
+      "bytes": 2460,
+      "sha256": "f65823cbf856320b4788926c9ffbca5f6dcaf5c6e64d49ec0ab5102e219b27a6"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/number-quest/original-package/scene-model.test.mts",
+      "path": "sealed-site-assets-4eb7/number-quest/original-package/scene-model.test.mts",
+      "bytes": 5395,
+      "sha256": "7430187aa29d5c8f20bc001eae1c041397e9d758e0c55787ae4e7a49fca9d716"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/carnival-pop-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/carnival-pop-backdrop.svg",
+      "bytes": 6876,
+      "sha256": "b98e1b2eb6d9e889caf568e01e1c16a0dfbc19691486324767a40d2b51ab872a"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/carnival-pop-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/carnival-pop-poster.svg",
+      "bytes": 7896,
+      "sha256": "5ee55320da6aa3791d0ac67e58fc2f81bf7f80d8ccbb86cddd25298ad51c3712"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/crystal-future-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/crystal-future-backdrop.svg",
+      "bytes": 7082,
+      "sha256": "b8d3f51357176be0a6285728d4481c80a3dc883f7c82a76cc39316d40a0dc31e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/crystal-future-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/crystal-future-poster.svg",
+      "bytes": 8103,
+      "sha256": "562bc88c889092527cfffba937ba8b1ace1ad2b84fa8403d2d8d9cfa1366dc69"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/magic-storybook-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/magic-storybook-backdrop.svg",
+      "bytes": 9442,
+      "sha256": "c3d7c170ded471a7aad7d392517dc515c57cb8e07b27897a6c03582ec3d7ce02"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/magic-storybook-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/magic-storybook-poster.svg",
+      "bytes": 10468,
+      "sha256": "6586a4e080e2a756989e5083446e9c568b0f52a3f16f4f41cf185ccf6f1648a2"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/mystery-noir-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/mystery-noir-backdrop.svg",
+      "bytes": 5227,
+      "sha256": "b5eb683888fdf42ae5b775db8d3ea5e5661d7fd4163dd12761cabdf83bedb9d4"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/mystery-noir-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/mystery-noir-poster.svg",
+      "bytes": 6247,
+      "sha256": "86ef56e8e834bbf0bbac674f9324d7098e4b600e5ad7852f6ec62cddc4a4f747"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/neon-arcade-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/neon-arcade-backdrop.svg",
+      "bytes": 7390,
+      "sha256": "29b0f2d19ebf8b552ce27c56ed31ebddcd7995652ee1d8d376e4bc4fe43ec861"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/neon-arcade-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/neon-arcade-poster.svg",
+      "bytes": 8404,
+      "sha256": "c07a9a298f7816b65106a65c765e5c8165c38166224f55ab51dad20b8943a5c3"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/retro-tv-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/retro-tv-backdrop.svg",
+      "bytes": 2427,
+      "sha256": "fcae6b471845d8f694b931d441d0e4a001dbb3c2b93cd30bef2b3a139a6b9a24"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/retro-tv-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/retro-tv-poster.svg",
+      "bytes": 3439,
+      "sha256": "b9731256d35251c74145c7d33bb97a41d9315c206e03899b09e20fefa268cf8e"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/royal-quiz-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/royal-quiz-backdrop.svg",
+      "bytes": 5006,
+      "sha256": "fc5568f6a045b94a2f9a403c423745cebcec29c35fe6b26715459d930e8eb6e1"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/royal-quiz-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/royal-quiz-poster.svg",
+      "bytes": 6022,
+      "sha256": "837b97043a67b4f0e6cdfe9012e7d807fdd2e033afe727bbbc70f757f7141a10"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/sports-arena-backdrop.svg",
+      "path": "sealed-site-assets-4eb7/originals/sports-arena-backdrop.svg",
+      "bytes": 3278,
+      "sha256": "1f9cc91ce90d8c6d05444399e657c92521b512514d94f7397f9c8e4716ab738f"
+    },
+    {
+      "source": "/mnt/development/projects/tadazz-design-consent-native-evidence-a98c060f/sealed-site-assets-4eb7/originals/sports-arena-poster.svg",
+      "path": "sealed-site-assets-4eb7/originals/sports-arena-poster.svg",
+      "bytes": 4295,
+      "sha256": "563e22fc285beba6ba53a7b25016c0d058285ac1c709043d192bb448c39ac64a"
     }
-  ]
+  ],
+  "assetTreeComplete": true,
+  "assetFileCount": 69,
+  "completionAtUtc": "2026-12-11T08:13:04.887794+00:00"
 }
