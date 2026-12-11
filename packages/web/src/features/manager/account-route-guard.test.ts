@@ -24,6 +24,16 @@ vi.mock("@razzia/web/lib/session", () => ({
   setToken: session.setToken,
 }))
 
+function deferred<T>() {
+  let resolve: (value: T | PromiseLike<T>) => void = () => {
+    throw new Error("Deferred promise is not initialized")
+  }
+  const promise = new Promise<T>((settle) => {
+    resolve = settle
+  })
+  return { promise, resolve }
+}
+
 const restored = (role: RestoredSession["role"]): RestoredSession => ({
   token: "restored-session",
   clientId: "isolated-client",
@@ -48,7 +58,7 @@ afterEach(() => {
 
 describe("public native login during session restoration", () => {
   it("keeps restoration pending until the original response settles without accepting a manager", async () => {
-    const pending = Promise.withResolvers<RestoredSession>()
+    const pending = deferred<RestoredSession>()
     session.ensureSession.mockReturnValue(pending.promise)
     const fetch = vi.fn<typeof globalThis.fetch>()
     vi.stubGlobal("fetch", fetch)
@@ -67,18 +77,16 @@ describe("public native login during session restoration", () => {
   })
 
   it("keeps cookie-based manager restoration and server validation before redirecting", async () => {
-    const pending = Promise.withResolvers<RestoredSession>()
+    const pending = deferred<RestoredSession>()
     session.ensureSession.mockReturnValue(pending.promise)
-    const fetch = vi
-      .fn<typeof globalThis.fetch>()
-      .mockResolvedValue(
-        new Response(
-          JSON.stringify({
-            role: SESSION_ROLES.MANAGER,
-            token: "validated-manager",
-          }),
-        ),
-      )
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          role: SESSION_ROLES.MANAGER,
+          token: "validated-manager",
+        }),
+      ),
+    )
     vi.stubGlobal("fetch", fetch)
     const loading = managerAuthBeforeLoad()
     expect(fetch).not.toHaveBeenCalled()
@@ -117,10 +125,10 @@ describe("public native login during session restoration", () => {
   it("cannot restore or redirect a manager after explicit logout during validation", async () => {
     session.token = "old-manager"
     session.ensureSession.mockResolvedValue(restored(SESSION_ROLES.MANAGER))
-    const validation = Promise.withResolvers<Response>()
-    const requested = Promise.withResolvers<void>()
+    const validation = deferred<Response>()
+    const requested = deferred<void>()
     const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(() => {
-      requested.resolve()
+      requested.resolve(undefined)
       return validation.promise
     })
     vi.stubGlobal("fetch", fetch)
