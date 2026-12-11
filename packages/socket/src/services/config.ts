@@ -23,6 +23,7 @@ import {
 } from "@razzia/extensions/core"
 import { installedThemeForSelection } from "./theme-installation"
 import { accountsEnabled, activeAccount } from "./account-scope"
+import { withPendingCheckoutDeletionGuard } from "./billing"
 import { createHash } from "node:crypto"
 import fs from "fs"
 import { nanoid } from "nanoid"
@@ -300,9 +301,21 @@ export const updateQuizz = (id: string, data: unknown): { id: string } => {
 }
 
 export const deleteQuizz = (id: string): void => {
-  const file = requireFileById("quizz", id, "errors:quizz.notFound")
+  // Preserve the existing absent/foreign-ID response before inspecting billing.
+  requireFileById("quizz", id, "errors:quizz.notFound")
+  const remove = () => {
+    const file = requireFileById("quizz", id, "errors:quizz.notFound")
+    fs.unlinkSync(join(getPath("quizz"), file))
+  }
+  const owner = activeAccount()
 
-  fs.unlinkSync(join(getPath("quizz"), file))
+  if (accountsEnabled() && owner) {
+    withPendingCheckoutDeletionGuard(owner, id, remove)
+
+    return
+  }
+
+  remove()
 }
 
 /** Upsert a run by its internal ID; never expose a half-written JSON file. */
