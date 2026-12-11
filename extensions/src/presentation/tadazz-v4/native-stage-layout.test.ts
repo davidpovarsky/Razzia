@@ -104,7 +104,7 @@ describe("native portrait preserves the effective authored composition", () => {
     },
   )
 
-  it.each(["school-files", "through-the-years", "unknown-theme"])(
+  it.each(["school-files", "unknown-theme"])(
     "does not opt %s into a composition it has not implemented",
     (id) => {
       const theme = resolveShowTheme({
@@ -456,6 +456,82 @@ describe("approved Royal closing portrait admission", () => {
     expect(elementStyleCss("royal-native-contract", theme.elements)).toContain(
       "font-size:52px!important",
     )
+    expect(resolveNativeStageLayout(376, 211.5, true).portrait).toBe(false)
+    expect(resolveNativeStageLayout(844, 390, true).portrait).toBe(false)
+  })
+})
+
+describe("Through the Years original native question admission", () => {
+  const slots = [
+    "question",
+    "answerCards",
+    "voting",
+    "voteLock",
+    "resultsReveal",
+  ] as const
+  function years(
+    slot: (typeof slots)[number],
+    overrides: ThemeOverrides = {},
+    role: ShowThemeRole = "spectator",
+  ) {
+    const theme = resolveShowTheme({
+      selection: { id: "through-the-years", version: "1.1.0", overrides },
+      role,
+    })
+    const background = resolveThemeBackdrop(theme, slot)
+    const data: TadazzV4Data = {
+      backgroundUrl: background.url,
+      backgroundFit: background.fit,
+      backgroundPosition: background.position,
+      backgroundOverlayOpacity: background.overlayOpacity,
+      backgroundFill: background.fill,
+      backgroundTreatment: background.treatment,
+    }
+    return { theme, data }
+  }
+
+  it.each(slots)("admits the original %s surface for each role", (slot) => {
+    for (const role of ["manager", "spectator", "player"] as const) {
+      const { theme, data } = years(slot, {}, role)
+      expect(theme.definition.id).toBe("through-the-years")
+      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(true)
+    }
+  })
+
+  it.each(slots)("retains authored media and geometry for %s", (slot) => {
+    for (const overrides of [
+      { elements: { title: { offsetX: 20 } } },
+      { elements: { background: { width: 80 } } },
+      { slots: { [slot]: { inheritance: "independent" } } },
+    ] as ThemeOverrides[]) {
+      const { theme, data } = years(slot, overrides)
+      expect(supportsNativeStagePortrait(theme, slot, data, origin)).toBe(false)
+    }
+    const { theme, data } = years(slot)
+    expect(
+      supportsNativeStagePortrait(
+        theme,
+        slot,
+        { ...data, backgroundUrl: "/authored-years-photo.webp" },
+        origin,
+      ),
+    ).toBe(false)
+    expect(
+      supportsNativeStagePortrait(
+        theme,
+        slot,
+        { ...data, backgroundOverlayOpacity: 0.4 },
+        origin,
+      ),
+    ).toBe(false)
+  })
+
+  it("keeps opening, transitions, podium and other unimplemented slots on their original canvas", () => {
+    const { theme } = years("question")
+    for (const slot of SHOW_THEME_SLOTS) {
+      if (slots.some((implemented) => implemented === slot)) continue
+      expect(supportsNativeStagePortrait(theme, slot, {}, origin)).toBe(false)
+    }
     expect(resolveNativeStageLayout(376, 211.5, true).portrait).toBe(false)
     expect(resolveNativeStageLayout(844, 390, true).portrait).toBe(false)
   })
