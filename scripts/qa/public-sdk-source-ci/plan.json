@@ -1,12 +1,12 @@
 {
-  "status": "ROOT_REVIEWED_ONE_CORRECTED_PREPARATION_ATTEMPT",
-  "source": "ae80be17efa8699e7f15a7b13a3d4433c91afb02",
-  "sourceFilesSha256": "ab43df4ebc56e125d878f4601ccf01a0f37fd0256683359f4c9d5961d3941693",
+  "status": "ROOT_REVIEWED_ONE_CORRECTED_FIXTURE_SOURCE_ATTEMPT",
+  "source": "ce6ddfb924e30b39b8bd87b0fb6af99096f31df7",
+  "sourceFilesSha256": "e5ff612317eb099ce7d2d2f63eb52a59b1a7e9b09f2387b3da500d59b5eb3672",
   "sourceCount": 2093,
   "testGroups": [
     {
       "path": "extensions/src/server/packages/public-publication.test.ts",
-      "sha256": "c66a131ef2b122c6d5c8a7d92c9331eeb5e7cdd8019e9c19c0857800142b1f7b",
+      "sha256": "ea1022eb641b7839e3903018f92002bba99b8da888582c16e96b2252e5703752",
       "suite": "explicit reviewed public SDK publication",
       "caseNames": [
         "rejects unreviewed or unbuilt input before creating any publication directory",
@@ -43,7 +43,7 @@
     },
     {
       "path": "extensions/src/site/tests/public-package-preview-provider.test.ts",
-      "sha256": "db925c67ed58b4b2b20c9fd202cf319f8c31f7b451c83fec5517ae76d6b3f7c7",
+      "sha256": "1384351a0abd250c0319aaf3aaca4f1cfe36334922a3e7b080bc1205816a1d8c",
       "suite": "published SDK context through the public provider",
       "caseNames": [
         "rejects a valid receipt returned for a different catalogue selection",
@@ -130,8 +130,8 @@
     "evidenceCeilingBytes": 33554432
   },
   "rootAdmission": true,
-  "independentControllerReview": "70f2cca9eca98df53e9cb371a94bb9745f0d8d285ee61f76f3f4aa3a9fa7318a",
-  "receiverPreparation": "Checkout ae80 and install exact frozen lock with ignore-scripts only before admission; all actual tools, source and installed files sealed before tests. No application build or browser.",
+  "independentControllerReview": "de30c4f62710a9b6d1a5fee5361541084db46b087f3c95c2f567a8a2bf6a6509",
+  "receiverPreparation": "Checkout exact ce6ddfb9 and install exact frozen lock with ignore-scripts only before admission; all actual tools, source and installed files sealed before tests. No application build or browser.",
   "localEnvironment": "Held; 114 missing third-party alias targets at original source-root path. No version rebind/restoration is authorized by this proposal.",
-  "furtherAcceptance": "Real original package-builder bundles/QA records, approved publication, new canonical ae80 preview runtime, mounted same-theme and no-cookie browser acceptance remain separate."
+  "furtherAcceptance": "Real original package-builder bundles/QA records, approved publication, new canonical corrected source preview runtime, mounted same-theme and no-cookie browser acceptance remain separate."
 }

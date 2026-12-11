@@ -1,7 +1,7 @@
 import argparse, ast, datetime, hashlib, json, os, pathlib, signal, subprocess, sys, time
 
 HERE=pathlib.Path(__file__).resolve().parent
-SOURCE="ae80be17efa8699e7f15a7b13a3d4433c91afb02"
+SOURCE="ce6ddfb924e30b39b8bd87b0fb6af99096f31df7"
 
 def sha(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()

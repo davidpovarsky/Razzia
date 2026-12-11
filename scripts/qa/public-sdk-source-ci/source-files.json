@@ -1,5 +1,5 @@
 {
-  "source": "ae80be17efa8699e7f15a7b13a3d4433c91afb02",
+  "source": "ce6ddfb924e30b39b8bd87b0fb6af99096f31df7",
   "files": [
     {
       "path": ".gitignore",
@@ -6111,9 +6111,9 @@
     },
     {
       "path": "extensions/src/server/packages/public-publication.test.ts",
-      "bytes": 20054,
-      "sha256": "c66a131ef2b122c6d5c8a7d92c9331eeb5e7cdd8019e9c19c0857800142b1f7b",
-      "gitBlob": "f24d30547887932d0f19f5d88a0076f12eb87491"
+      "bytes": 20133,
+      "sha256": "ea1022eb641b7839e3903018f92002bba99b8da888582c16e96b2252e5703752",
+      "gitBlob": "b39a81cc731564b63cb2a9a273ed894beb12cbf0"
     },
     {
       "path": "extensions/src/server/packages/public-publication.ts",
@@ -7299,9 +7299,9 @@
     },
     {
       "path": "extensions/src/site/tests/public-package-preview-provider.test.ts",
-      "bytes": 7015,
-      "sha256": "db925c67ed58b4b2b20c9fd202cf319f8c31f7b451c83fec5517ae76d6b3f7c7",
-      "gitBlob": "690b83dac87548beb96fb91150e554db46ae456e"
+      "bytes": 7107,
+      "sha256": "1384351a0abd250c0319aaf3aaca4f1cfe36334922a3e7b080bc1205816a1d8c",
+      "gitBlob": "45b0661ab65c82978289e819eca2f83f8a691d85"
     },
     {
       "path": "extensions/src/site/tests/public-preview-retry.test.ts",

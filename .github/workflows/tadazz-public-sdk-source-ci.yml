@@ -1,4 +1,4 @@
-name: Tadazz exact ae80 public SDK source qualification
+name: Tadazz exact ce6ddfb9 public SDK source qualification
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
       - name: Fetch exact public source commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ae80be17efa8699e7f15a7b13a3d4433c91afb02
+          ref: ce6ddfb924e30b39b8bd87b0fb6af99096f31df7
           path: source-git
           persist-credentials: false
           sparse-checkout: |
@@ -90,7 +90,7 @@ jobs:
         if: always()
         uses: ./.github/actions/seal-artifact
         with:
-          name: tadazz-public-sdk-ae80-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/tadazz-public-sdk-ae80-${{ github.run_id }}-${{ github.run_attempt }}-sealed-input
+          name: tadazz-public-sdk-ce6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-public-sdk-ce6-${{ github.run_id }}-${{ github.run_attempt }}-sealed-input
           if-no-files-found: warn
           retention-days: 14

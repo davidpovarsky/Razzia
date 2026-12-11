@@ -1,6 +1,6 @@
 import argparse, datetime, hashlib, json, os, pathlib, re, signal, stat, sys, time
 
-SOURCE = "ae80be17efa8699e7f15a7b13a3d4433c91afb02"
+SOURCE = "ce6ddfb924e30b39b8bd87b0fb6af99096f31df7"
 MAX_SOURCE_BYTES = 33554432
 MAX_FILES = 2048
 MAX_DIRECTORIES = 512
@@ -140,7 +140,7 @@ def main():
     parent=pathlib.Path(args.runner_temp)
     parent_fd=checked_directory(parent)
     assert os.fstat(parent_fd).st_uid==args.uid,"Runner temporary root owner differs"
-    name="tadazz-public-sdk-ae80-"+args.run_id+"-"+args.attempt+"-sealed-input"
+    name="tadazz-public-sdk-ce6-"+args.run_id+"-"+args.attempt+"-sealed-input"
     destination=parent/name
     destination_fd=create_directory(parent_fd,name,args.uid,args.gid)
     os.close(parent_fd)
