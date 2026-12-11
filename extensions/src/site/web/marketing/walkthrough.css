@@ -169,6 +169,7 @@
 .illustrated-step-number {
   display: block;
   margin-block-end: 0.5rem;
+  padding: 4px 6px 0;
   color: #e7ff37;
   font-weight: 800;
   font-size: 0.85rem;
