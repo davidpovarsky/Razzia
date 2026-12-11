@@ -370,6 +370,7 @@ function ThemeDesignCards({
 /** The account provider retains exact offered pins; no global/private catalogue cache. */
 export function StudioThemeDesigns({ accountId, ...props }: ThemeDesignsProps) {
   const siteT = useSiteText()
+  const { t } = useTranslation()
 
   return (
     <section
@@ -377,7 +378,14 @@ export function StudioThemeDesigns({ accountId, ...props }: ThemeDesignsProps) {
       data-testid="studio-theme-designs"
       aria-label={siteT("Available designs")}
     >
-      <InstalledThemeCatalogProvider key={accountId}>
+      <InstalledThemeCatalogProvider
+        key={accountId}
+        loadingFallback={
+          <p className="studio-theme-notice" role="status">
+            {t("common:loading")}
+          </p>
+        }
+      >
         <ThemeDesignCards {...props} />
       </InstalledThemeCatalogProvider>
     </section>
