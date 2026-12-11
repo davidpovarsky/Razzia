@@ -55,8 +55,8 @@
       },
       {
         "path": "theme/src/original-artwork.tsx",
-        "bytes": 80590,
-        "sha256": "2692aa5bca1ee389bd72ac5cbc2e6afa0a4e2e0e11f5877db42f4b0c26657e55"
+        "bytes": 80365,
+        "sha256": "dae164f721a6b4db63ef2a822d8d08f8986a7617fe7ae51a436b01a5d91823b6"
       },
       {
         "path": "theme/src/scene-model.ts",
