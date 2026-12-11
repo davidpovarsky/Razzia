@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "packer": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+  "nodeVersion": "v24.22.0",
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/number-quest-original-1.2.0.tadazz",
+      "sha256": "5a8a41778c2dc2eb090bd0ee1e77ad9664811a250641cfdbcacdea9d3f0e795b",
+      "bytes": 1151249,
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/number-quest-original/1.2.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/number-quest-original-1.2.0.tadazz"
+      ],
+      "output": "{\"output\":\"/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/number-quest-original-1.2.0.tadazz\",\"sourceDigest\":\"5a8a41778c2dc2eb090bd0ee1e77ad9664811a250641cfdbcacdea9d3f0e795b\",\"bytes\":1151249}\n"
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/time-travellers-original-1.0.0.tadazz",
+      "sha256": "16c23fa7ffc211dac6518f34cd3862ad4160f10c99413e3d5c2aa24b66eb9227",
+      "bytes": 860851,
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/time-travellers-original/1.0.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/time-travellers-original-1.0.0.tadazz"
+      ],
+      "output": "{\"output\":\"/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/time-travellers-original-1.0.0.tadazz\",\"sourceDigest\":\"16c23fa7ffc211dac6518f34cd3862ad4160f10c99413e3d5c2aa24b66eb9227\",\"bytes\":860851}\n"
+    }
+  ]
+}
