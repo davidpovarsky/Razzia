@@ -1,0 +1,64 @@
+{
+  "sourceHtmlSha256": "ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c",
+  "sourceSection": "staff-party",
+  "adaptation": "Original office-note geometry from the visual concept; palette follows the approved Out of Office 3D cover. The cover itself is preserved separately unchanged.",
+  "palette": {
+    "#170e2d": "#132938",
+    "#392350": "#72b9d4",
+    "#d7ff38": "#ffd940",
+    "#f2b7ff": "#72b9d4",
+    "#ffda6b": "#de3426"
+  },
+  "svg": [
+    {
+      "component": "OpeningArtwork",
+      "sourceSha256": "0640fe75bebd072110a75622611f7008d832517dd0695c03cb3f794f11d7ba41",
+      "adaptedSvgSha256": "4e07f722f2e343579716cfd0ae806972bd00a76da2f64d977f559618c9c85cdc"
+    },
+    {
+      "component": "LobbyArtwork",
+      "sourceSha256": "caabbe2508023c496c50f6e6b2a5237f622c728760bb5765a2e8ed3800adbe39",
+      "adaptedSvgSha256": "f99bb24f7a52d31b6b7e4ed701ce4db0c12d0f175be3fc8331f21599e3905e47"
+    },
+    {
+      "component": "RoundArtwork",
+      "sourceSha256": "6426cee227ad908a0ef9b980321477b8d0086ca13301d5bec2d844775365c0e1",
+      "adaptedSvgSha256": "e176c1c4fdee99340a56bd4d2566b5caf78f8465ebe726472261a5896e0e6fc4"
+    },
+    {
+      "component": "QuestionArtwork",
+      "sourceSha256": "4544d5c34c6a09ddb4bfa19258e26fe69fd6af93cf5afd0cd1c5928245b41eb1",
+      "adaptedSvgSha256": "44253c2bbcbc72f6157f39c5402508dea633c5f32e1cfeacdb1ab72c1c0a81e6"
+    },
+    {
+      "component": "RevealArtwork",
+      "sourceSha256": "c413ca4daa76c8beebd3f515ef66d50258574927da496ed93a76acbabf199192",
+      "adaptedSvgSha256": "b3199a0d16120301b826f8c8586be689997d2ee1f7f504a19e30bf613e1ae4e6"
+    },
+    {
+      "component": "LeaderboardArtwork",
+      "sourceSha256": "d5ad7ec811c70efa86aba443fb4666e42aa76284411c043f72e2a163ef88544d",
+      "adaptedSvgSha256": "e28b26f3b57ff3a3a835a050b74928c4cc3c36e39b35dc7e3384620394b368ac"
+    },
+    {
+      "component": "WinnerArtwork",
+      "sourceSha256": "21976562a05c7cfd4681be3dc4c6706267817a9b5be48307a4e87b47901b4e55",
+      "adaptedSvgSha256": "4a8d084507fb7499514bf9a6fcea6f698aa6624c6d6419c0aa0f41f5a4eb45b2"
+    },
+    {
+      "component": "OriginalConfetti",
+      "sourceSha256": "e695839e006136023d5580f52b6b85d711650b415c4bc92c3b87ca9e9e0a4596",
+      "adaptedSvgSha256": "d12c68a5f51aeaf937a775a26cea9e66a1f067deada5cbe830b491fc30222dc9"
+    },
+    {
+      "component": "OriginalTrophy",
+      "sourceSha256": "f6dff5aa33a13dcac1577d8bbcde1d121be0ffd546fb59f24e1ed2bd13b9fe89",
+      "adaptedSvgSha256": "f6dff5aa33a13dcac1577d8bbcde1d121be0ffd546fb59f24e1ed2bd13b9fe89"
+    },
+    {
+      "component": "ClosingArtwork",
+      "sourceSha256": "25d07df7e150fb05804fab76287632ddd6a13ffd7209be6f171e0eae90f33393",
+      "adaptedSvgSha256": "9e02c0be09e4e5abc00392fef35be4a760cbaf836f7d0c6522c662d9ec022b9c"
+    }
+  ]
+}
