@@ -15,6 +15,8 @@ import type { ShowScene } from "./presentation-scene"
 import type { TadazzStageHandle } from "./TadazzStage"
 import { planTransition, runSteps } from "./show-director"
 import { StageSceneCaption, type StageSceneText } from "./stage-scene-caption"
+import { TadazzSceneTitleScreen } from "./native-scene-screens"
+import { mediaCopyContrastStyle } from "./media-copy-contrast"
 
 const i18n = createInstance()
 beforeAll(async () => {
@@ -251,5 +253,133 @@ describe("authored native scene text", () => {
     expect(html).toContain("A real score row")
     expect(html).toContain("42")
     expect(html).not.toContain('data-studio-element="answer:')
+  })
+})
+
+
+describe("native media title contrast", () => {
+  it.each(["Seek within media acceptance", "בדיקת ניווט בתוך וידאו"])(
+    "keeps editable live media copy readable: %s",
+    (headline) => {
+      const html = render(
+        createElement(TadazzSceneTitleScreen, {
+          scene: {
+            kind: "media",
+            title: headline,
+            subtitle,
+            mediaUrl: "/media/bright-video.mp4",
+            mediaType: "video",
+          },
+        }),
+      )
+      expect(html).toContain('data-media-title-contrast="true"')
+      expect(html).toContain('data-studio-element="title" dir="auto"')
+      expect(html).toContain('data-studio-element="subtitle" dir="auto"')
+      expect(html).toContain(headline)
+      expect(html).toContain(subtitle)
+      expect(html).toContain("--media-copy-background:#21122f")
+      expect(html).toContain("--media-copy-color:#fff8ec")
+    },
+  )
+
+  it("protects explicitly dark ink without replacing the saved color", () => {
+    const style = mediaCopyContrastStyle({ color: "#142750" })
+    expect(style).toEqual({
+      "--media-copy-background": "#fff8ec",
+      "--media-copy-color": "#142750",
+    })
+  })
+
+  it("uses dark default ink on an authored pale text background", () => {
+    expect(mediaCopyContrastStyle({ backgroundColor: "#fff4c9" })).toEqual({
+      "--media-copy-background": "#fff4c9",
+      "--media-copy-color": "#21122f",
+    })
+  })
+
+  it("retains both authoring colors and their original editable targets", () => {
+    const elements = {
+      title: { color: "#142750", backgroundColor: "#fff4c9" },
+      subtitle: { color: "#ffffff", backgroundColor: "#142750" },
+    }
+    const theme = { ...resolveShowTheme({ role: "manager" }), elements }
+    const html = render(
+      createElement(
+        ShowThemeScope,
+        { theme },
+        createElement(TadazzSceneTitleScreen, {
+          scene: {
+            kind: "media",
+            title,
+            subtitle,
+            mediaUrl: "/media/pale-image.png",
+            mediaType: "image",
+          },
+        }),
+      ),
+    )
+    expect(html).toContain("--media-copy-background:#fff4c9")
+    expect(html).toContain("--media-copy-color:#142750")
+    expect(html).toContain("--media-copy-background:#142750")
+    expect(html).toContain("--media-copy-color:#ffffff")
+    expect(html).toContain("background-color:#fff4c9!important")
+    expect(html).toContain("color:#142750!important")
+  })
+
+  it.each(["opening", "closing", "transition"] as const)(
+    "does not add a media text plate to an approved %s design",
+    (kind) => {
+      const html = render(
+        createElement(TadazzSceneTitleScreen, {
+          scene: {
+            kind,
+            title,
+            mediaUrl: "/media/approved-art.png",
+            mediaType: "image",
+          },
+        }),
+      )
+      expect(html).not.toContain("data-media-title-contrast")
+      expect(html).not.toContain("--media-copy-background")
+    },
+  )
+
+  it("keeps the real cinematic title hidden when the author disables text", () => {
+    const scene = sceneConfigSchema.parse({
+      id: "11111111-1111-4111-8111-111111111111",
+      kind: "media",
+      title,
+      mediaUrl: "/media/bright-video.mp4",
+      mediaType: "video",
+      textOverlay: false,
+      advance: "manual",
+      durationMs: 5000,
+    })
+    const html = render(
+      createElement(NativeClassicScene, {
+        scene,
+        elapsedMs: 0,
+        paused: true,
+        epoch: 0,
+      }),
+    )
+    expect(html).toContain("/media/bright-video.mp4")
+    expect(html).not.toContain("data-media-title-contrast")
+    expect(html).not.toContain(title)
+  })
+
+  it("keeps mid-tone authored ink readable when neither brand surface suffices", () => {
+    expect(mediaCopyContrastStyle({ color: "#777777" })).toEqual({
+      "--media-copy-background": "#000000",
+      "--media-copy-color": "#777777",
+    })
+  })
+
+  it("leaves a non-cinematic media message on its existing theme", () => {
+    const html = render(
+      createElement(TadazzSceneTitleScreen, { scene: { kind: "media", title } }),
+    )
+    expect(html).not.toContain("data-media-title-contrast")
+    expect(html).toContain(title)
   })
 })

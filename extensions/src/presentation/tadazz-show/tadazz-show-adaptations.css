@@ -157,6 +157,19 @@
   color: #d7b7ff;
   text-transform: uppercase;
 }
+/* Authored media stays clear: protect only the live text, never veil the artwork. */
+.tz-x-center[data-media-title-contrast="true"]
+  > :is(.tz-x-headline, .tz-x-sub) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.24em 0.45em;
+  border-radius: 0.18em;
+  color: var(--media-copy-color, #fff8ec);
+  background: var(--media-copy-background, #21122f);
+  text-shadow: none;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
 .tz-x-panel {
   border: 2px solid rgba(225, 151, 255, 0.72);
   border-radius: 44px;

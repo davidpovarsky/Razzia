@@ -27,6 +27,7 @@ import { resolveOpeningCover } from "../../core/show-themes/opening-cover"
 import { OpeningCover } from "../show-themes/OpeningCover"
 import { hasAuthoredCinematicContent } from "./show-director"
 import { themeSlotForSceneKind } from "../show-themes/scene"
+import { mediaCopyContrastStyle } from "./media-copy-contrast"
 
 // Shared native data screens retain their content while the selected theme
 // owns the surrounding frame. Family is the first compiled implementation.
@@ -140,6 +141,7 @@ export function TadazzMessageScreen({
   sub,
   element,
   hasAuthoredMedia,
+  mediaTitleOverlay = false,
   visualSlot,
 }: {
   eyebrow?: string
@@ -147,6 +149,7 @@ export function TadazzMessageScreen({
   sub?: string
   element?: "results" | "leaderboard"
   hasAuthoredMedia?: boolean
+  mediaTitleOverlay?: boolean
   visualSlot?: ShowThemeSlotId
 }) {
   const theme = useOptionalShowTheme()
@@ -195,10 +198,20 @@ export function TadazzMessageScreen({
         className="tz-x-center"
         data-testid="tadazz-screen-message"
         data-studio-element={element}
+        data-media-title-contrast={mediaTitleOverlay ? "true" : undefined}
       >
         {eyebrow && <div className="tz-x-sub">{eyebrow}</div>}
         {headline && (
-          <div className="tz-x-headline" data-studio-element="title">
+          <div
+            className="tz-x-headline"
+            data-studio-element="title"
+            dir={mediaTitleOverlay ? "auto" : undefined}
+            style={
+              mediaTitleOverlay
+                ? mediaCopyContrastStyle(theme?.elements?.title)
+                : undefined
+            }
+          >
             {headline}
           </div>
         )}
@@ -206,7 +219,14 @@ export function TadazzMessageScreen({
           <div
             className="tz-x-sub"
             data-studio-element="subtitle"
-            style={{ letterSpacing: ".14em", fontSize: 28 }}
+            dir={mediaTitleOverlay ? "auto" : undefined}
+            style={{
+              letterSpacing: ".14em",
+              fontSize: 28,
+              ...(mediaTitleOverlay
+                ? mediaCopyContrastStyle(theme?.elements?.subtitle)
+                : undefined),
+            }}
           >
             {sub}
           </div>
@@ -491,6 +511,9 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
       sub={scene.subtitle ?? scene.description}
       visualSlot={slot}
       hasAuthoredMedia={hasAuthoredCinematicContent(scene)}
+      mediaTitleOverlay={
+        scene.kind === "media" && hasAuthoredCinematicContent(scene)
+      }
     />
   )
 }
