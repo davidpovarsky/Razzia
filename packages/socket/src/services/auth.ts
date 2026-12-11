@@ -74,9 +74,16 @@ export async function refreshAccountBrowserToken(
   credential: string,
   expected?: { sub: string; sid?: string },
 ): Promise<SessionResponse | null> {
-  if (!accountsEnabled()) return null
+  if (!accountsEnabled()) {
+    return null
+  }
+
   const owner = renewAccountBrowserSession(credential, MANAGER_TTL, expected)
-  if (!owner) return null
+
+  if (!owner) {
+    return null
+  }
+
   const iat = Math.floor(Date.now() / 1000)
   const token = await sign(
     {
@@ -89,6 +96,7 @@ export async function refreshAccountBrowserToken(
     jwtSecret,
     ALGORITHM,
   )
+
   return {
     token,
     clientId: owner.sub,
