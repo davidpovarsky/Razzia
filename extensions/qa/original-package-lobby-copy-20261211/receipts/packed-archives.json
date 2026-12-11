@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/number-quest-original-1.2.0.tadazz",
+      "sha256": "22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b",
+      "bytes": 1151539,
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/number-quest-original/1.2.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/number-quest-original-1.2.0.tadazz"
+      ],
+      "output": "{\"output\":\"/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/number-quest-original-1.2.0.tadazz\",\"sourceDigest\":\"22a092655d54a8506f9fe04647e3e6722ebad5c58a8adbdd7dfa1794f3db561b\",\"bytes\":1151539}\n",
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/0fc7070c-0d91-4a41-9539-f3de90d8473e"
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/time-travellers-original-1.0.0.tadazz",
+      "sha256": "08917d65c489913fd24b678afc6384f375d5f37def3c232d8b591f939bc48f9d",
+      "bytes": 861134,
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/time-travellers-original/1.0.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/time-travellers-original-1.0.0.tadazz"
+      ],
+      "output": "{\"output\":\"/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/time-travellers-original-1.0.0.tadazz\",\"sourceDigest\":\"08917d65c489913fd24b678afc6384f375d5f37def3c232d8b591f939bc48f9d\",\"bytes\":861134}\n",
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/d3366eb3-1802-4783-b459-0bf1956e0ed1"
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/staff-party-original-1.0.0.tadazz",
+      "sha256": "419243e27924b114ef0f7300d5d33e713dd853398d9accf9d29c041a3516dd46",
+      "bytes": 755864,
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--max-old-space-size=512",
+        "--import",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/node_modules/tsx/dist/loader.mjs",
+        "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/extensions/qa/package-authoring.ts",
+        "pack",
+        "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/staff-party-original/1.0.0",
+        "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/staff-party-original-1.0.0.tadazz"
+      ],
+      "output": "{\"output\":\"/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/staff-party-original-1.0.0.tadazz\",\"sourceDigest\":\"419243e27924b114ef0f7300d5d33e713dd853398d9accf9d29c041a3516dd46\",\"bytes\":755864}\n",
+      "job": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/aa76c2dd-4d49-43ee-8a4d-9e43c6fda3a3"
+    }
+  ],
+  "nodeVersion": "v24.22.0",
+  "scope": "official packer, no installation or runtime"
+}

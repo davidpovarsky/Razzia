@@ -1,0 +1,349 @@
+{
+  "head": "7702986e75bfe17f1de941a9aa704be7758e319d",
+  "moduleSmokePassed": true,
+  "actualRows": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "labels": [
+        {
+          "locale": "he",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "he-IL",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "he_IL",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "HE",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "en",
+          "counts": [
+            {
+              "count": 0,
+              "label": "Connected"
+            },
+            {
+              "count": 1,
+              "label": "Connected"
+            },
+            {
+              "count": 5,
+              "label": "Connected"
+            }
+          ],
+          "individual": "Connected"
+        },
+        {
+          "locale": "fr",
+          "counts": [
+            {
+              "count": 0,
+              "label": "Connecté"
+            },
+            {
+              "count": 1,
+              "label": "Connecté"
+            },
+            {
+              "count": 5,
+              "label": "Connecté"
+            }
+          ],
+          "individual": "Connecté"
+        }
+      ]
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "labels": [
+        {
+          "locale": "he",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "he-IL",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "he_IL",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "HE",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "en",
+          "counts": [
+            {
+              "count": 0,
+              "label": "Connected"
+            },
+            {
+              "count": 1,
+              "label": "Connected"
+            },
+            {
+              "count": 5,
+              "label": "Connected"
+            }
+          ],
+          "individual": "Connected"
+        },
+        {
+          "locale": "fr",
+          "counts": [
+            {
+              "count": 0,
+              "label": "Connecté"
+            },
+            {
+              "count": 1,
+              "label": "Connecté"
+            },
+            {
+              "count": 5,
+              "label": "Connecté"
+            }
+          ],
+          "individual": "Connecté"
+        }
+      ]
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "labels": [
+        {
+          "locale": "he",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "he-IL",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "he_IL",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "HE",
+          "counts": [
+            {
+              "count": 0,
+              "label": "מחוברים"
+            },
+            {
+              "count": 1,
+              "label": "מחובר"
+            },
+            {
+              "count": 5,
+              "label": "מחוברים"
+            }
+          ],
+          "individual": "מחובר"
+        },
+        {
+          "locale": "en",
+          "counts": [
+            {
+              "count": 0,
+              "label": "Connected"
+            },
+            {
+              "count": 1,
+              "label": "Connected"
+            },
+            {
+              "count": 5,
+              "label": "Connected"
+            }
+          ],
+          "individual": "Connected"
+        },
+        {
+          "locale": "fr",
+          "counts": [
+            {
+              "count": 0,
+              "label": "Connecté"
+            },
+            {
+              "count": 1,
+              "label": "Connecté"
+            },
+            {
+              "count": 5,
+              "label": "Connecté"
+            }
+          ],
+          "individual": "Connecté"
+        }
+      ]
+    }
+  ],
+  "stderr": ""
+}
