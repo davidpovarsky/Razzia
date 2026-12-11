@@ -80,9 +80,11 @@ export function installPublicCatalogueGame(
       ? celebrationShow(celebration, { editable: true })
       : example.show
   )
-  const templateRevision = createHash("sha256")
-    .update(JSON.stringify(show))
-    .digest("hex")
+  const templateRevision = publication
+    ? publication.context.publicationDigest
+    : createHash("sha256")
+        .update(JSON.stringify(show))
+        .digest("hex")
   const service = new CompositeStorageService(injections)
   const receiptPath = injections.getPath(
     `extensions/gallery-installs/${example.metadata.id}.json`,

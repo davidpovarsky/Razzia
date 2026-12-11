@@ -400,6 +400,29 @@ describe("explicit reviewed public SDK publication", () => {
       "utf8",
     )) as { templateRevision: string }
     expect(receipt.templateRevision).toBe(value.context.publicationDigest)
+
+    // A separately reviewed publication can change while its authored show is identical.
+    const successor = {
+      ...input,
+      qaEvidence: Buffer.from("Second independent synthetic review of the same SDK bytes"),
+    }
+    const nextRecord = preparePublicPackagePublication(successor)
+    expect(nextRecord.show).toEqual(input.record.show)
+    const nextPublication = publishReviewedPublicPackage({
+      ...successor,
+      review: { ...input.review, publication: nextRecord.publication },
+    })
+    expect(nextPublication.publicationDigest).not.toBe(value.context.publicationDigest)
+    const fresh = installPublicCatalogueGame(alice.injections, "number-quest")
+    expect(fresh.created).toBe(true)
+    expect(fresh.quizzId).not.toBe(first.quizzId)
+    expect(service.getCompositeQuiz(first.quizzId)).toEqual(before)
+    expect(installPublicCatalogueGame(alice.injections, "number-quest")).toMatchObject({
+      quizzId: fresh.quizzId,
+      created: false,
+    })
+    expect(alice.quizzes.size).toBe(2)
+    expect(bob.quizzes.size).toBe(1)
   })
 
   it("allows anonymous published bytes while the install route still requires a manager", async () => {
