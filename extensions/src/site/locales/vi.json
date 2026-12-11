@@ -573,5 +573,17 @@
   "Unique participants used": "Số người tham gia duy nhất đã dùng",
   "Practice participants used": "Số người tham gia thử đã dùng",
   "Manage licence or upgrade": "Quản lý hoặc nâng cấp giấy phép",
-  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "Mỗi giấy phép tính người tham gia duy nhất trong mọi phiên và thêm 5 người thử. Người quay lại không chiếm thêm chỗ."
+  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "Mỗi giấy phép tính người tham gia duy nhất trong mọi phiên và thêm 5 người thử. Người quay lại không chiếm thêm chỗ.",
+  "Support phone number": "Số điện thoại hỗ trợ",
+  "Country code": "Mã quốc gia",
+  "Custom (+...)": "Tùy chỉnh (+...)",
+  "Phone number": "Số điện thoại",
+  "Save": "Save",
+  "Remove": "Remove",
+  "Saved number": "Saved number",
+  "Support phone number saved.": "Đã lưu số điện thoại hỗ trợ.",
+  "Support phone number removed.": "Đã xóa số điện thoại hỗ trợ.",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "Enter a valid international phone number (for example +972501234567 or +447700900123).",
+  "This phone number is already linked to another account.": "This phone number is already linked to another account.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification."
 }

@@ -573,5 +573,17 @@
   "Unique participants used": "利用済みのユニーク参加者数",
   "Practice participants used": "利用済みのテスト参加者数",
   "Manage licence or upgrade": "ライセンスの管理・アップグレード",
-  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "各ライセンスは全セッションのユニーク参加者と、追加のテスト参加者5名を対象とします。再参加者は追加枠を消費しません。"
+  "Each licence covers unique participants across all sessions, plus 5 practice participants. Returning participants do not use another place.": "各ライセンスは全セッションのユニーク参加者と、追加のテスト参加者5名を対象とします。再参加者は追加枠を消費しません。",
+  "Support phone number": "サポート用電話番号",
+  "Country code": "国番号",
+  "Custom (+...)": "その他 (+...)",
+  "Phone number": "電話番号",
+  "Save": "Save",
+  "Remove": "Remove",
+  "Saved number": "Saved number",
+  "Support phone number saved.": "サポート用電話番号を保存しました。",
+  "Support phone number removed.": "サポート用電話番号を削除しました。",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "Enter a valid international phone number (for example +972501234567 or +447700900123).",
+  "This phone number is already linked to another account.": "This phone number is already linked to another account.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification."
 }
