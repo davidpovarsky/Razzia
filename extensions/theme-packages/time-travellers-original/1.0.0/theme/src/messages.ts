@@ -262,4 +262,13 @@ export function themeCopy(locale: string): Copy {
   return messages[locale.toLowerCase().split(/[-_]/u)[0]] ?? en
 }
 
+export function connectedPlayerCountLabel(
+  locale: string,
+  count: number,
+): string {
+  return locale.toLowerCase().split(/[-_]/u)[0] === "he" && count !== 1
+    ? "מחוברים"
+    : themeCopy(locale).connected
+}
+
 export const themeLocales = Object.keys(messages)

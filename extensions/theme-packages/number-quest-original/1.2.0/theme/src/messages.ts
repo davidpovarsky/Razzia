@@ -271,4 +271,13 @@ export function numberQuestCopy(locale: string): Copy {
   return messages[locale.toLowerCase().split(/[-_]/u)[0]] ?? en
 }
 
+export function connectedPlayerCountLabel(
+  locale: string,
+  count: number,
+): string {
+  return locale.toLowerCase().split(/[-_]/u)[0] === "he" && count !== 1
+    ? "מחוברים"
+    : numberQuestCopy(locale).connected
+}
+
 export const numberQuestLocales = Object.keys(messages)

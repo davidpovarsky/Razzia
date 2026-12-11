@@ -57,8 +57,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 23254,
-      "sha256": "7ed93b7fc5f2d01bd54be3d47e7d2248e4384c8f10b94683f2e64ab73a668326",
+      "bytes": 23315,
+      "sha256": "39404fd0413e60b396a56aeb2593894e469be7a7c6b7d8623bbd13fcbac90bcd",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -66,8 +66,8 @@
     {
       "path": "theme/src/messages.ts",
       "kind": "source",
-      "bytes": 9863,
-      "sha256": "e92f4e7a8247f365b8c18c113a0ea9497d2b69735269441b54c936ac57a394c4",
+      "bytes": 10091,
+      "sha256": "99656ca66b380190ca5cd84c7869d21a2922655ffb3520b2bd540b99f80a8775",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
