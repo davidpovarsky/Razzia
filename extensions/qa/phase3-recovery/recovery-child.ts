@@ -151,8 +151,8 @@ async function runStartupReplay(
   try {
     readStartupOwnerSnapshot()
     c1Report = recoverCreationReservations(resolveConfigRoot())
-    checkAccountConfiguration()
     ownerReports = recoverStartupOwnerJournals(readStartupOwnerSnapshot())
+    checkAccountConfiguration()
   } catch (error) {
     errorMessage = error instanceof Error ? error.message : String(error)
     process.exitCode = 2
