@@ -254,7 +254,7 @@ export class StripeBilling {
 
       this.db.sql
         .prepare(
-          "INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,created_at,source_quiz_id) VALUES (?,?,?,?,?,?,?)",
+          "INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,created_at,source_quiz_id,unique_participants) VALUES (?,?,?,?,?,?,?,?)",
         )
         .run(
           id,
@@ -264,6 +264,7 @@ export class StripeBilling {
           "GBP",
           Date.now(),
           request.quizId ?? null,
+          isEventLicence(plan.id) ? 1 : 0,
         )
       reserveLicenceUpgrade(
         this.db,
@@ -428,6 +429,10 @@ export class StripeBilling {
           startsAt: paidAt,
           expiresAt: null,
           sourceQuizId: intent.source_quiz_id,
+          uniqueParticipants:
+            intent.unique_participants === 0 || intent.unique_participants === 1
+              ? intent.unique_participants === 1
+              : undefined,
           ...settledLicenceUpgrade(this.db, intent, plan),
         })
         recordBillingFinancialFact(this.db, {

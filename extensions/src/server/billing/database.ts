@@ -92,6 +92,17 @@ export class BillingDatabase {
           if (!columns.some((column) => column.name === "source_quiz_id")) {
             this.sql.exec(`ALTER TABLE ${table} ADD COLUMN source_quiz_id TEXT`)
           }
+
+          // NULL means the existing intent has no proven terms snapshot.
+          // Never infer an old or new cohort from this migration's wall clock.
+          if (
+            table === "billing_intents" &&
+            !columns.some((column) => column.name === "unique_participants")
+          ) {
+            this.sql.exec(
+              "ALTER TABLE billing_intents ADD COLUMN unique_participants INTEGER CHECK(unique_participants IN (0,1))",
+            )
+          }
         }
         const columns = this.sql
           .prepare("PRAGMA table_info(billing_grants)")
