@@ -48,17 +48,17 @@ describe("privacy-safe browser error observations", () => {
         },
       }),
     ).toBe("unknown")
-    const metadata = previewFailureMetadata(
-      "studio",
-      "owned",
-      "mount",
-      {
+    const metadata = previewFailureMetadata({
+      pageKey: "studio",
+      previewKind: "owned",
+      previewStage: "mount",
+      value: {
         name: "AbortError",
         stack: "private-stack",
         message: "private-message",
       },
-      "playback-unavailable",
-    )
+      previewReason: "playback-unavailable",
+    })
     expect(metadata).toEqual({
       pageKey: "studio",
       component: "preview",

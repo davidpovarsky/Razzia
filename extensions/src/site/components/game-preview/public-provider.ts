@@ -3,6 +3,7 @@ import { resolveApplicationPreviewPlan } from "../../../core/show-library/applic
 import type { GamePreviewProvider } from "./contracts"
 import { createApplicationPreviewSession } from "./application-session"
 import { loadApplicationPreviewRuntime } from "./application-runtime"
+import { canonicalJson } from "../../../core/show-library/digest"
 
 /** Retry only transient network/HTTP failures. Retired and denied IDs stay denied. */
 export async function readPublicPreviewResponse(
@@ -11,44 +12,58 @@ export async function readPublicPreviewResponse(
   request: typeof fetch = fetch,
 ): Promise<Response> {
   const url = `/api/extensions/preview/public/${encodeURIComponent(id)}`
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  signal.throwIfAborted()
+
+  try {
+    const response = await request(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+    })
+
+    if (
+      response.status === 408 ||
+      response.status === 429 ||
+      response.status >= 500
+    ) {
+      await response.body?.cancel()
+    } else {
+      return response
+    }
+  } catch (error) {
     signal.throwIfAborted()
 
-    try {
-      const response = await request(url, {
-        signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
-        credentials: "omit",
-        cache: "no-store",
-        redirect: "error",
-      })
-
-      if (
-        attempt === 0 &&
-        (response.status === 408 ||
-          response.status === 429 ||
-          response.status >= 500)
-      ) {
-        await response.body?.cancel()
-
-        continue
-      }
-
-      return response
-    } catch (error) {
-      signal.throwIfAborted()
-
-      if (
-        attempt ||
-        !(
-          error instanceof TypeError ||
-          (error instanceof DOMException && error.name === "TimeoutError")
-        )
-      ) {
-        throw error
-      }
+    if (!(
+      error instanceof TypeError ||
+      (error instanceof DOMException && error.name === "TimeoutError")
+    )) {
+      throw error
     }
   }
-  throw new Error("Public example unavailable")
+
+  signal.throwIfAborted()
+
+  try {
+    const response = await request(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+    })
+
+    return response
+  } catch (error) {
+    signal.throwIfAborted()
+
+    throw error
+  }
+}
+
+function publicPreviewParentOrigin(
+  parentLocation: Pick<Location, "origin"> | null | undefined,
+) {
+  return parentLocation?.origin
 }
 
 /** Fixed public projection only. Never falls back to an account or accepts a tenant ID. */
@@ -89,11 +104,31 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
           throw new Error("Public example changed")
         }
 
+        const { packageContext } = draft
+
+        if (
+          packageContext &&
+          "kind" in packageContext &&
+          packageContext.kind === "published-package"
+        ) {
+          const parentOrigin = publicPreviewParentOrigin(globalThis.location)
+
+          if (
+            !parentOrigin ||
+            packageContext.publication.runtimeOrigin === parentOrigin
+          ) {
+            throw new Error(
+              "Public package runtime must use an isolated origin",
+            )
+          }
+        }
+
         return draft
       }
 
       try {
         const draft = await read(signal)
+        const packageBinding = canonicalJson(draft.packageContext ?? null)
         const plan = resolveApplicationPreviewPlan(draft)
 
         if (plan.resolution.kind !== "exact") {
@@ -111,21 +146,34 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
             plan,
             preferences,
             runtime,
-            authorizeMedia: (urls, nextSignal) => {
-              nextSignal.throwIfAborted()
+            ...(draft.packageContext
+              ? { getPackageContext: () => draft.packageContext }
+              : {}),
+            authorizeMedia: (urls, nextSignal) =>
+              new Promise((resolve) => {
+                nextSignal.throwIfAborted()
 
-              if (urls.length) {
-                return Promise.reject(new Error("Public account media denied"))
-              }
+                resolve(
+                  urls.map((url) => {
+                    const asset = draft.packageContext?.assets.find(
+                      (item) => item.url === url,
+                    )
 
-              return Promise.resolve([])
-            },
+                    if (!asset) {
+                      throw new Error("Public account media denied")
+                    }
+
+                    return asset
+                  }),
+                )
+              }),
             revalidate: async (nextSignal) => {
               const latest = await read(nextSignal)
 
               if (
                 latest.source.immutableRevision !==
-                draft.source.immutableRevision
+                  draft.source.immutableRevision ||
+                canonicalJson(latest.packageContext ?? null) !== packageBinding
               ) {
                 throw new Error("Public example changed")
               }

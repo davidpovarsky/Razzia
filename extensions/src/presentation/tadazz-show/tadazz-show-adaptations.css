@@ -7,6 +7,11 @@
  *   eyebrow         26px / .38em / 900 / #d1b1ff
  */
 
+/* Keep winner names clear without changing the canonical motion stylesheet. */
+.tz-win-name {
+  text-shadow: none;
+}
+
 /* Host container: plays the role of the reference #viewport. */
 .tz-viewport {
   position: absolute;
@@ -1005,4 +1010,187 @@ button.tz-x-pill:hover {
   width: 200px;
   height: 200px;
   flex-shrink: 0;
+}
+
+/* Explicit native interim art stays separate from editable copy and the backdrop. */
+.tdz-illustrated-interim {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+  padding: 90px;
+  color: var(--interim-ink, var(--show-theme-foreground));
+}
+.tdz-illustrated-interim__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 28px;
+  text-align: center;
+}
+.tdz-illustrated-interim__round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 410px;
+  max-width: 100%;
+  margin: 0;
+  padding: 14px 42px;
+  border: 4px solid var(--interim-accent, #ffd563);
+  border-radius: 90px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--interim-pill, #153a92) 83%, white),
+    var(--interim-pill, #153a92) 65%,
+    color-mix(in srgb, var(--interim-pill, #153a92) 80%, black)
+  );
+  box-shadow: inset 0 3px 4px #fff7d855;
+  color: #fff5db;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+}
+.tdz-illustrated-interim__title {
+  width: 100%;
+  height: 330px;
+  margin: 0;
+  color: inherit;
+  font-size: 144px;
+  font-weight: 800;
+  line-height: 1.08;
+  text-align: center;
+  text-shadow: none;
+}
+.tdz-illustrated-interim__text-fit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+.tdz-illustrated-interim__rule {
+  width: 82%;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 100%;
+  background: var(--interim-accent, #ffd563);
+}
+.tdz-illustrated-interim__subtitle {
+  width: 100%;
+  height: 160px;
+  margin: 0;
+  color: inherit;
+  font-size: 60px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: none;
+}
+.tdz-illustrated-interim__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 900px;
+  min-width: 0;
+}
+.tdz-illustrated-interim__art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* A separately declared full-frame PNG keeps the approved left-hand composition.
+   Only the foreground moves; native copy is laid out independently in either language. */
+.tdz-illustrated-interim[data-art-layout="full-frame"] {
+  display: block;
+  padding: 0;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__copy {
+  position: absolute;
+  top: 16%;
+  right: 7%;
+  bottom: 16%;
+  left: 59%;
+  z-index: 1;
+  justify-content: center;
+  gap: 24px;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__title {
+  flex: 0 1 300px;
+  min-height: 220px;
+  font-size: 144px;
+}
+.tdz-illustrated-interim[data-art-layout="full-frame"]
+  .tdz-illustrated-interim__subtitle {
+  flex: 0 1 144px;
+  min-height: 108px;
+  font-size: 64px;
+}
+
+
+/* Authored full-frame scenes carry their own stage lighting. */
+.tzv4-stage:has(.tdz-illustrated-interim[data-art-layout="full-frame"])
+  .stage-bg {
+  opacity: 1;
+  filter: none;
+}
+.tzv4-stage:has(.tdz-illustrated-interim[data-art-layout="full-frame"])
+  .veil {
+  display: none;
+}
+.tzv4-stage
+  .tz-custom-screen:has(.tdz-illustrated-interim[data-art-layout="full-frame"])::before {
+  background: none;
+  backdrop-filter: none;
+}
+
+/* Narrow surfaces retain the complete illustration and enlarge the live copy. */
+.tzv4-viewport:has(.tdz-illustrated-interim[data-art-layout="full-frame"]) {
+  container-type: inline-size;
+  container-name: tadazz-illustrated-stage;
+}
+@container tadazz-illustrated-stage (max-width: 480px) {
+  .tdz-illustrated-interim[data-art-layout="full-frame"]
+    .tdz-illustrated-interim__copy {
+    top: 8%;
+    bottom: 8%;
+    gap: 16px;
+  }
+  .tdz-illustrated-interim[data-art-layout="full-frame"]
+    .tdz-illustrated-interim__round {
+    font-size: 96px;
+  }
+  .tdz-illustrated-interim[data-art-layout="full-frame"]
+    .tdz-illustrated-interim__title {
+    flex-basis: 320px;
+    min-height: 260px;
+  }
+  .tdz-illustrated-interim[data-art-layout="full-frame"]
+    .tdz-illustrated-interim__subtitle {
+    flex-basis: 360px;
+    min-height: 320px;
+    font-size: 96px;
+  }
 }

@@ -18,6 +18,7 @@ const BADGE_SELECTOR =
 /** Only outer semantic answer cards participate, even if a skin nests markers. */
 export function sharedAnswerCards(root: Element): HTMLElement[] {
   const nodes = Array.from(root.querySelectorAll<HTMLElement>(CARD_SELECTOR))
+
   return nodes.filter(
     (node) => !nodes.some((other) => other !== node && other.contains(node)),
   )
@@ -39,7 +40,7 @@ export function answerEntranceFrames(
   ] as const
   const [x, y, rotation, tilt] = directions[index % directions.length]
   const side = index % 2 === 0 ? -1 : 1
-  const px = (v: number) => Math.round(v) + "px"
+  const px = (v: number) => `${Math.round(v)}px`
 
   if (preset === "cascade-drop") {
     return [
@@ -75,8 +76,10 @@ export function answerEntranceFrames(
       { offset: 1, opacity: 1, transform: "none" },
     ]
   }
+
   if (preset === "magnetic-flip") {
     const pivot = side === -1 ? "left center" : "right center"
+
     return [
       {
         offset: 0,
@@ -114,11 +117,13 @@ export function answerEntranceFrames(
       },
     ]
   }
+
   const anchor = Math.min(1, Math.max(0, badgeAnchor))
   // A clip opens around the existing number rather than resizing or recreating
   // any theme's background, outline or text. Negative margins retain shadows.
   const narrow = `inset(-32px ${(1 - anchor - 0.13) * 100}% -32px ${(anchor - 0.13) * 100}%)`
   const full = "inset(-32px -32px -32px -32px)"
+
   return [
     { offset: 0, opacity: 0, clipPath: narrow },
     { offset: 0.12, opacity: 1, clipPath: narrow },
@@ -138,6 +143,7 @@ function preserveSurface(target: Element, frames: Keyframe[]): Keyframe[] {
   const baseTransform = style.transform !== "none" ? style.transform : ""
   const baseFilter = style.filter !== "none" ? style.filter : ""
   const opacity = Number(style.opacity)
+
   return frames.map((frame) => ({
     ...frame,
     ...(typeof frame.opacity === "number" && Number.isFinite(opacity)
@@ -163,8 +169,8 @@ function preserveSurface(target: Element, frames: Keyframe[]): Keyframe[] {
   }))
 }
 
-/** A finite animation plan consumed by the existing WAAPI owners. No timers,
- * theme-specific DOM replacements or independent scene lifecycle. */
+// A finite animation plan consumed by the existing WAAPI owners. No timers,
+// theme-specific DOM replacements or independent scene lifecycle.
 export function planAnswerEntrance(
   preset: SharedAnswerEntrancePreset,
   cards: readonly HTMLElement[],
@@ -172,6 +178,7 @@ export function planAnswerEntrance(
   baseDelay = 0,
 ): AnswerEntranceTrack[] {
   const spec = ANSWER_ENTRANCE_LIBRARY[preset]
+
   return cards.flatMap((card, index) => {
     const delay = baseDelay + index * spec.staggerMs
     const badge = card.querySelector<HTMLElement>(BADGE_SELECTOR)
@@ -206,6 +213,7 @@ export function planAnswerEntrance(
         spec.durationMs,
       ),
     ]
+
     if (preset === "snap-build") {
       if (badge) {
         tracks.push(
@@ -228,6 +236,7 @@ export function planAnswerEntrance(
           ),
         )
       }
+
       // Prefer the outer content group on Classic, otherwise the actual
       // existing title/image markers. Never animate the result labels.
       const figure = card.querySelector(".answer-figure")
@@ -256,6 +265,7 @@ export function planAnswerEntrance(
         )
       }
     }
+
     return tracks
   })
 }

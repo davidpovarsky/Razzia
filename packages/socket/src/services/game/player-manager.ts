@@ -25,6 +25,8 @@ export class PlayerManager {
   private readonly getManagerId: () => string
   private readonly isStarted: () => boolean
   private players: Player[] = []
+  private countTask: ReturnType<typeof setImmediate> | null = null
+  private canPublishQueuedCount: (() => boolean) | null = null
 
   constructor({
     io,
@@ -192,7 +194,42 @@ export class PlayerManager {
     return this.players.filter((p) => p.connected).length
   }
 
+  queueCount(canPublish: () => boolean): void {
+    this.canPublishQueuedCount = canPublish
+
+    if (this.countTask) {
+      return
+    }
+
+    this.countTask = setImmediate(() => this.flushQueuedCount())
+    this.countTask.unref()
+  }
+
+  cancelQueuedCount(): void {
+    if (this.countTask) {
+      clearImmediate(this.countTask)
+    }
+
+    this.countTask = null
+    this.canPublishQueuedCount = null
+  }
+
+  flushQueuedCount(): void {
+    if (!this.countTask) {
+      return
+    }
+
+    const canPublish = this.canPublishQueuedCount
+    this.cancelQueuedCount()
+
+    if (canPublish?.()) {
+      this.broadcastCount()
+    }
+  }
+
   broadcastCount(): void {
+    // Every immediate membership update supersedes a queued terminal snapshot.
+    this.cancelQueuedCount()
     this.io.to(this.gameId).emit(EVENTS.GAME.TOTAL_PLAYERS, this.joinedCount())
   }
 }

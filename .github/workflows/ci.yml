@@ -3,6 +3,7 @@ name: CI
 on:
   # Includes PRs into integration branches; do not restrict this to main.
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
   push:
     branches: [main, "integration/tadazz-next-*"]
@@ -44,6 +45,9 @@ jobs:
         run: |
           set -o pipefail
           sha256sum --check --strict scripts/qa/immutable-lint-evidence.sha256 2>&1 | tee work/quality-lab/root-checks/immutable-evidence.log
+
+      - name: Prepare original QA fixture locales
+        run: pnpm --dir extensions qa:prepare
 
       - name: Check formatting
         shell: bash
@@ -106,6 +110,9 @@ jobs:
     name: Quality Lab infrastructure
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: Checkout candidate head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -143,6 +150,20 @@ jobs:
 
       - name: Validate declared scenario inventory
         run: python3 scripts/qa/quality_lab.py validate-registry --registry docs/quality-lab/scenario-registry.json
+
+      - name: Verify the current pull-request target check policy
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: >-
+          python3 -B scripts/qa/quality_release_admission.py check-target
+          --sha "$CANDIDATE_SHA" --repository "$GITHUB_REPOSITORY"
+          --pr-number "$PR_NUMBER" --event-name "$GITHUB_EVENT_NAME"
+          --event "$GITHUB_EVENT_PATH" --policy docs/quality-lab/required-checks-policy.json
+          --output work/quality-lab/current-pr-target-checks.json
 
       - name: Upload original mutation evidence
         if: always()

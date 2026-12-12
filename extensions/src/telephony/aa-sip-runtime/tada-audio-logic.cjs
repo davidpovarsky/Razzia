@@ -10,20 +10,14 @@ const CUES = Object.freeze({
 const live = new Map()
 
 const AUDIO_READ = (cue, key, timeout = 30) =>
-  "read=f-/9/" +
-  cue +
-  "=" +
-  key +
-  ",,1,1," +
-  timeout +
-  ",No,no,no,,,,Ok,None,,no"
+  `read=f-/9/${cue}=${key},,1,1,${timeout},No,no,no,,,,Ok,None,,no`
+
+const audioRead = AUDIO_READ
 
 const introRead = (key, joined = true) =>
   joined
-    ? "read=f-/9/000.f-/9/001.f-/9/005=" +
-      key +
-      ",,1,1,30,No,no,no,,,,Ok,None,,no"
-    : "read=f-/9/000.f-/9/005=" + key + ",,1,1,30,No,no,no,,,,Ok,None,,no"
+    ? `read=f-/9/000.f-/9/001.f-/9/005=${key},,1,1,30,No,no,no,,,,Ok,None,,no`
+    : `read=f-/9/000.f-/9/005=${key},,1,1,30,No,no,no,,,,Ok,None,,no`
 
 function createSession(meta = {}) {
   return {
@@ -44,7 +38,10 @@ function createSession(meta = {}) {
 }
 
 function nextKey(s) {
-  return "td" + ++s.seq
+  const sequence = s.seq + 1
+  s.seq = sequence
+
+  return `td${sequence}`
 }
 
 function isDigit(v) {
@@ -93,7 +90,8 @@ function syncServerState(s, serverState) {
   }
 }
 
-function event(s, keyValue, current, options = {}) {
+// Keep the existing four positional arguments and the undefined-only options default.
+function event(s, keyValue, ...[current, options = {}]) {
   s.lastSeen = Date.now()
   const preKeyAnswered = s.answered
 
@@ -122,12 +120,12 @@ function event(s, keyValue, current, options = {}) {
 
     return {
       cue: CUES.join,
-      body: AUDIO_READ(CUES.join, "td" + s.seq),
+      body: audioRead(CUES.join, `td${s.seq}`),
       event: "join_confirmed_audio",
     }
   }
 
-  const previous = "td" + s.seq
+  const previous = `td${s.seq}`
   const rawVal =
     current && typeof current.get === "function"
       ? current.get(previous)
@@ -146,7 +144,7 @@ function event(s, keyValue, current, options = {}) {
 
       return {
         cue: vCue,
-        body: AUDIO_READ(vCue, previous),
+        body: audioRead(vCue, previous),
         event:
           vCue === CUES.correct
             ? "delayed_verdict_correct"
@@ -156,7 +154,7 @@ function event(s, keyValue, current, options = {}) {
 
     return {
       cue: CUES.silence,
-      body: AUDIO_READ(CUES.silence, previous),
+      body: audioRead(CUES.silence, previous),
       event: "await_input",
     }
   }
@@ -166,7 +164,7 @@ function event(s, keyValue, current, options = {}) {
   if (s.handled.has(previous)) {
     return {
       cue: CUES.silence,
-      body: AUDIO_READ(CUES.silence, nextKey(s)),
+      body: audioRead(CUES.silence, nextKey(s)),
       event: "replayed_key_ignored",
     }
   }
@@ -182,7 +180,7 @@ function event(s, keyValue, current, options = {}) {
   if (!valid) {
     return {
       cue: CUES.neutral,
-      body: AUDIO_READ(CUES.neutral, nextKey(s)),
+      body: audioRead(CUES.neutral, nextKey(s)),
       event: "invalid_key",
     }
   }
@@ -190,7 +188,7 @@ function event(s, keyValue, current, options = {}) {
   if (preKeyAnswered || !s.questionEpoch) {
     return {
       cue: CUES.neutral,
-      body: AUDIO_READ(CUES.neutral, nextKey(s)),
+      body: audioRead(CUES.neutral, nextKey(s)),
       event: "inactive_or_duplicate",
     }
   }
@@ -207,7 +205,7 @@ function event(s, keyValue, current, options = {}) {
 
       return {
         cue: CUES.neutral,
-        body: AUDIO_READ(CUES.neutral, nextKey(s)),
+        body: audioRead(CUES.neutral, nextKey(s)),
         event: "survey_answer",
       }
     }
@@ -217,7 +215,7 @@ function event(s, keyValue, current, options = {}) {
     if (outcome.verdictPending || typeof outcome.correct !== "boolean") {
       return {
         cue: CUES.neutral,
-        body: AUDIO_READ(CUES.neutral, nextKey(s)),
+        body: audioRead(CUES.neutral, nextKey(s)),
         event: "accepted_pending_verdict",
       }
     }
@@ -228,7 +226,7 @@ function event(s, keyValue, current, options = {}) {
 
     return {
       cue,
-      body: AUDIO_READ(cue, nextKey(s)),
+      body: audioRead(cue, nextKey(s)),
       event: outcome.correct ? "correct" : "wrong",
     }
   }
@@ -236,7 +234,7 @@ function event(s, keyValue, current, options = {}) {
   if (!s.acceptingAnswers) {
     return {
       cue: CUES.neutral,
-      body: AUDIO_READ(CUES.neutral, nextKey(s)),
+      body: audioRead(CUES.neutral, nextKey(s)),
       event: "inactive_or_duplicate",
     }
   }
@@ -244,14 +242,14 @@ function event(s, keyValue, current, options = {}) {
   if (!judge) {
     return {
       cue: CUES.neutral,
-      body: AUDIO_READ(CUES.neutral, nextKey(s)),
+      body: audioRead(CUES.neutral, nextKey(s)),
       event: "no_authoritative_judge",
     }
   }
 
   return {
     cue: CUES.neutral,
-    body: AUDIO_READ(CUES.neutral, nextKey(s)),
+    body: audioRead(CUES.neutral, nextKey(s)),
     event: "server_rejected",
   }
 }

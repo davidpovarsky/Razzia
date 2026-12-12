@@ -123,7 +123,7 @@ const server = createServer(async (req, res) => {
       try {
         bytes = await readFile(filename)
       } catch {
-        const ref = "HEAD:packages/web/public/" + relative
+        const ref = `HEAD:packages/web/public/${relative}`
         const size = Number(
           execFileSync("git", ["cat-file", "-s", ref], {
             cwd: root,
@@ -153,8 +153,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-let browser, failure
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+let browser = undefined,
+  failure = undefined
 const checks = [],
   screenshots = [],
   errors = [],
@@ -174,12 +177,12 @@ try {
   })
   page.setDefaultTimeout(12000)
   page.on("pageerror", (e) => errors.push(String(e?.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.goldyFinale))
   const load = (config) =>
-    page.evaluate((config) => window.goldyFinale.load(config), config)
+    page.evaluate((fixtureConfig) => window.goldyFinale.load(fixtureConfig), config)
   const capture = async (name) => {
-    const file = name + ".png"
+    const file = `${name}.png`
     await page.screenshot({ path: path.join(evidence, file) })
     const bytes = await readFile(path.join(evidence, file))
     screenshots.push({ name: file, bytes: bytes.length, sha256: sha(bytes) })
@@ -443,7 +446,7 @@ try {
           ].map((badge) => {
             const b = badge.getBoundingClientRect(),
               card = badge.closest("[data-v4-choice]"),
-              label = badge.querySelector(".answer-result-label")
+              badgeLabel = badge.querySelector(".answer-result-label")
             const conflicts = [
               ...card.querySelectorAll(
                 ".answer-title,.answer-image,.answer-index,.result-percentage,.result-track,.photo-choice-label,.photo-option-label,.photo-choice-result",
@@ -460,9 +463,9 @@ try {
               text: badge.textContent,
               conflicts,
               labelFits:
-                label.scrollWidth <= label.clientWidth + 1 &&
-                label.scrollHeight <= label.clientHeight + 1,
-              font: getComputedStyle(label).fontSize,
+                badgeLabel.scrollWidth <= badgeLabel.clientWidth + 1 &&
+                badgeLabel.scrollHeight <= badgeLabel.clientHeight + 1,
+              font: getComputedStyle(badgeLabel).fontSize,
               bg: getComputedStyle(badge).backgroundImage,
               fg: getComputedStyle(badge).color,
               withinViewport: b.left >= -1 && b.right <= innerWidth + 1,
@@ -489,10 +492,10 @@ try {
           return { badges, percentages }
         })
         observations.push({ theme, width, scenario, geometry })
-        assert.ok(geometry.badges.length > 0, theme + ": result badge absent")
+        assert.ok(geometry.badges.length > 0, `${theme}: result badge absent`)
         for (const badge of geometry.badges) {
-          assert.deepEqual(badge.conflicts, [], theme + " badge overlap")
-          assert.equal(badge.labelFits, true, theme + " label clips")
+          assert.deepEqual(badge.conflicts, [], `${theme} badge overlap`)
+          assert.equal(badge.labelFits, true, `${theme} label clips`)
           assert.equal(badge.withinViewport, true)
           assert.match(
             badge.text,
@@ -504,7 +507,7 @@ try {
           assert.equal(
             percentage.fits,
             true,
-            theme + " percentage clipping " + percentage.text,
+            `${theme} percentage clipping ${percentage.text}`,
           )
           assert.equal(percentage.whiteSpace, "nowrap")
         }
@@ -515,12 +518,9 @@ try {
         }
 
         record(
-          theme +
-            " / " +
-            width +
-            "px / " +
-            JSON.stringify(scenario) +
-            ": badge and every percentage fit without content overlap",
+          `${theme} / ${width}px / ${JSON.stringify(
+            scenario,
+          )}: badge and every percentage fit without content overlap`,
         )
 
         if (
@@ -530,7 +530,7 @@ try {
             width === 390 &&
             scenario.images)
         ) {
-          await capture(theme + "-" + width + "-" + scenario.count + "-results")
+          await capture(`${theme}-${width}-${scenario.count}-results`)
         }
       }
     }
@@ -542,7 +542,9 @@ try {
   failure = String(error?.stack ?? error)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const paths = [
@@ -579,8 +581,8 @@ const receipt = {
   ...(failure ? { failure } : {}),
 }
 await writeFile(
-  path.join(here, label + "-browser-results.json"),
-  JSON.stringify(receipt, null, 2) + "\n",
+  path.join(here, `${label}-browser-results.json`),
+  `${JSON.stringify(receipt, null, 2)}\n`,
 )
 console.log(
   JSON.stringify(

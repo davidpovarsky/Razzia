@@ -207,8 +207,10 @@ export function SoundPackSettings({
     }
 
     if (choice.kind === "effect") {
-      if (choice.id === "timer-tick")
+      if (choice.id === "timer-tick") {
         return timerSoundSummary(resolveTimerStage)
+      }
+
       return (
         resolvePlatformSoundEffect(choice.id, source) ?? {
           volume: 0,
@@ -247,8 +249,9 @@ export function SoundPackSettings({
       return cue.source === "media" ? "custom" : "inherit"
     }
 
-    if (choice.kind === "effect" && choice.id === "timer-tick")
+    if (choice.kind === "effect" && choice.id === "timer-tick") {
       return timerSoundMode(source.effects)
+    }
 
     const value =
       choice.kind === "effect"
@@ -312,6 +315,7 @@ export function SoundPackSettings({
             }),
           }
         }
+
         return {
           ...audio,
           effects:
@@ -393,6 +397,7 @@ export function SoundPackSettings({
             }),
           }
         }
+
         return {
           ...audio,
           effects: {
@@ -449,6 +454,7 @@ export function SoundPackSettings({
             }),
           }
         }
+
         return {
           ...audio,
           effects: {
@@ -488,20 +494,30 @@ export function SoundPackSettings({
     stopPreview()
     setPreviewError(false)
     const tracks = stages.filter((track) => track.url && track.volume > 0)
-    if (wasPlaying || tracks.length === 0) return
+
+    if (wasPlaying || tracks.length === 0) {
+      return
+    }
+
     setPreviewing(key)
     const play = (index: number) => {
-      const track = tracks[index]
+      const track = tracks.at(index)
+
       if (!track?.url) {
         stopPreview()
+
         return
       }
+
       const player = new Audio(track.url)
       audioRef.current = player
       player.volume = track.volume
       player.loop = track.loop
       const finish = (failed = false) => {
-        if (audioRef.current !== player) return
+        if (audioRef.current !== player) {
+          return
+        }
+
         if (failed) {
           stopPreview()
           setPreviewError(true)
@@ -515,7 +531,9 @@ export function SoundPackSettings({
       void player
         .play()
         .then(() => {
-          if (audioRef.current !== player) player.pause()
+          if (audioRef.current !== player) {
+            player.pause()
+          }
         })
         .catch(() => finish(true))
     }

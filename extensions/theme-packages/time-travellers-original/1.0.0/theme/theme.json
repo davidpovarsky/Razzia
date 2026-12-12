@@ -1,0 +1,1056 @@
+{
+  "manifestVersion": 1,
+  "id": "time-travellers-original",
+  "version": "1.0.0",
+  "nameKey": "time-travellers-original.name",
+  "descriptionKey": "time-travellers-original.description",
+  "category": "show",
+  "kind": "sandboxed-react",
+  "rendererApiVersion": 1,
+  "rendererId": "tadazz-sandbox-stage",
+  "posterAssetId": "time-travellers-original.poster",
+  "provenance": "Owner-supplied Dec6 Time Travellers original 3D opening with native current-year plate; remaining live scene composition from supplied Dec8 HTML. Isolated native implementation candidate. NOT_ACCEPTED; no catalogue/customer binding or deployment.",
+  "capabilities": {
+    "playModes": ["quiz", "survey"],
+    "questionTypes": ["single", "multi", "estimation"],
+    "roles": ["manager", "player", "spectator"],
+    "minAnswers": 2,
+    "maxAnswers": 5,
+    "reducedMotion": "same-theme-static",
+    "animationPresets": [
+      "company-opening",
+      "grand-opening",
+      "representative-directory",
+      "phone-instructions",
+      "connection-readiness",
+      "round-one",
+      "story-progress",
+      "tie-break",
+      "story-assembly",
+      "story-live",
+      "round-two",
+      "grand-finale",
+      "top-pick",
+      "round-recap",
+      "interlude",
+      "z-wipe"
+    ]
+  },
+  "tokens": {
+    "background": "#302a27",
+    "foreground": "#f5e8d0",
+    "accent": "#f0c34f",
+    "fontId": "rubik",
+    "stageAspect": "16:9",
+    "imageSizing": "square-contain",
+    "palette": {
+      "night": "#302a27",
+      "purple": "#197c80",
+      "violet": "#197c80",
+      "pink": "#c94d27",
+      "blue": "#f5e8d0",
+      "royal": "#197c80",
+      "lime": "#f0c34f",
+      "gold": "#f0c34f",
+      "cream": "#f5e8d0",
+      "ink": "#302a27"
+    },
+    "effects": "original-theme-v1",
+    "contrast": "light-on-dark-with-selected-outline"
+  },
+  "slots": {
+    "firstPaint": {
+      "defaultVariantId": "time-travellers-original.firstPaint.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.firstPaint.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-shell",
+          "animationId": "classic.firstPaint",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "opening": {
+      "defaultVariantId": "time-travellers-original.opening.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.opening.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-opening",
+          "animationId": "classic.opening",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "lobby": {
+      "defaultVariantId": "time-travellers-original.lobby.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lobby",
+          "animationId": "classic.lobby",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "question": {
+      "defaultVariantId": "time-travellers-original.question.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.question.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-question",
+          "animationId": "classic.question",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "answerCards": {
+      "defaultVariantId": "time-travellers-original.answerCards.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.answerCards.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-cards",
+          "animationId": "classic.answerCards",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "voting": {
+      "defaultVariantId": "time-travellers-original.voting.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.voting.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-voting",
+          "animationId": "classic.voting",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "timer": {
+      "defaultVariantId": "time-travellers-original.timer.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.timer.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-timer",
+          "animationId": "classic.timer",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "voteLock": {
+      "defaultVariantId": "time-travellers-original.voteLock.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.voteLock.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-lock",
+          "animationId": "classic.voteLock",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "resultsReveal": {
+      "defaultVariantId": "time-travellers-original.resultsReveal.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.resultsReveal.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-results",
+          "animationId": "classic.resultsReveal",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "leaderboard": {
+      "defaultVariantId": "time-travellers-original.leaderboard.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-leaderboard",
+          "animationId": "classic.leaderboard",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "rankUpdate": {
+      "defaultVariantId": "time-travellers-original.rankUpdate.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.rankUpdate.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-rank",
+          "animationId": "classic.rankUpdate",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "zzTransition": {
+      "defaultVariantId": "time-travellers-original.zzTransition.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-zz",
+          "animationId": "classic.zzTransition",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "interlude": {
+      "defaultVariantId": "time-travellers-original.interlude.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.interlude.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-interlude",
+          "animationId": "classic.interlude",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "background"
+    },
+    "closing": {
+      "defaultVariantId": "time-travellers-original.closing.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.closing.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-closing",
+          "animationId": "classic.closing",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    },
+    "personalResult": {
+      "defaultVariantId": "time-travellers-original.personalResult.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.personalResult.default",
+          "labelKey": "extensions:themes.default",
+          "rendererId": "classic-personal-result",
+          "animationId": "classic.personalResult",
+          "backgroundAssetId": "time-travellers-original.backdrop",
+          "logoAssetId": "time-travellers-original.brand"
+        }
+      ],
+      "customMedia": "none"
+    }
+  },
+  "audioEvents": {
+    "opening": {
+      "defaultVariantId": "time-travellers-original.audio.opening.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.opening.default",
+          "labelKey": "extensions:themes.default",
+          "inheritPlatform": true,
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "lobby": {
+      "defaultVariantId": "time-travellers-original.audio.lobby.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.lobby.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        },
+        {
+          "id": "time-travellers-original.audio.lobby.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "showQuestion": {
+      "defaultVariantId": "time-travellers-original.audio.showQuestion.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.showQuestion.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.showQuestion.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "answersMusic": {
+      "defaultVariantId": "time-travellers-original.audio.answersMusic.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.answersMusic.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.answersMusic.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.35,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "epoch",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "answerSelected": {
+      "defaultVariantId": "time-travellers-original.audio.answerSelected.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.answerSelected.default",
+          "labelKey": "extensions:themes.default",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["player"]
+        }
+      ],
+      "customMedia": false
+    },
+    "answerSubmitted": {
+      "defaultVariantId": "time-travellers-original.audio.answerSubmitted.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.answerSubmitted.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["player"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.answerSubmitted.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["player"]
+        }
+      ],
+      "customMedia": false
+    },
+    "timerWarning": {
+      "defaultVariantId": "time-travellers-original.audio.timerWarning.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.timerWarning.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.timerWarning.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        },
+        {
+          "id": "time-travellers-original.audio.timerWarning.urgent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.timerWarning.final",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": false
+    },
+    "timerExpired": {
+      "defaultVariantId": "time-travellers-original.audio.timerExpired.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.timerExpired.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.timerExpired.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 90,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "voteLocked": {
+      "defaultVariantId": "time-travellers-original.audio.voteLocked.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.voteLocked.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.voteLocked.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "revealResults": {
+      "defaultVariantId": "time-travellers-original.audio.revealResults.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.revealResults.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.revealResults.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        },
+        {
+          "id": "time-travellers-original.audio.revealResults.accent",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.revealResults.music",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.revealResults.fallback",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": true,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.revealResults.story-mixer",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.revealResults.story-reveal",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.62,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        }
+      ],
+      "customMedia": true
+    },
+    "leaderboard": {
+      "defaultVariantId": "time-travellers-original.audio.leaderboard.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.leaderboard.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.leaderboard.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "zzTransition": {
+      "defaultVariantId": "time-travellers-original.audio.zzTransition.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.zzTransition.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.zzTransition.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    },
+    "podium1": {
+      "defaultVariantId": "time-travellers-original.audio.podium1.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.podium1.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.podium1.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium2": {
+      "defaultVariantId": "time-travellers-original.audio.podium2.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.podium2.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.podium2.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "podium3": {
+      "defaultVariantId": "time-travellers-original.audio.podium3.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.podium3.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.podium3.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": false
+    },
+    "closing": {
+      "defaultVariantId": "time-travellers-original.audio.closing.default",
+      "variants": [
+        {
+          "id": "time-travellers-original.audio.closing.default",
+          "labelKey": "extensions:themes.default",
+          "silent": false,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"],
+          "inheritPlatform": true
+        },
+        {
+          "id": "time-travellers-original.audio.closing.silent",
+          "labelKey": "extensions:themes.silent",
+          "silent": true,
+          "volume": 0.7,
+          "loop": false,
+          "priority": 60,
+          "fadeMs": 0,
+          "restart": "event",
+          "roles": ["manager", "spectator"]
+        }
+      ],
+      "customMedia": true
+    }
+  },
+  "choreographyCues": {
+    "timer-ended": {
+      "event": "timerExpired",
+      "variantId": "time-travellers-original.audio.timerExpired.default"
+    },
+    "vote-locked": {
+      "event": "voteLocked",
+      "variantId": "time-travellers-original.audio.voteLocked.default"
+    },
+    "countdown-ended": {
+      "event": "voteLocked",
+      "variantId": "time-travellers-original.audio.voteLocked.default"
+    },
+    "survey-reveal": {
+      "event": "revealResults",
+      "variantId": "time-travellers-original.audio.revealResults.default"
+    },
+    "top-pick-reveal": {
+      "event": "revealResults",
+      "variantId": "time-travellers-original.audio.revealResults.accent"
+    },
+    "timer-tick": {
+      "event": "timerWarning",
+      "variantId": "time-travellers-original.audio.timerWarning.default"
+    },
+    "timer-urgent": {
+      "event": "timerWarning",
+      "variantId": "time-travellers-original.audio.timerWarning.urgent"
+    },
+    "timer-final": {
+      "event": "timerWarning",
+      "variantId": "time-travellers-original.audio.timerWarning.final"
+    },
+    "story-begin": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "wipe-covered": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "company-ident": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "tadazz-welcome": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "opening-portal": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "opening-logo": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "directory-loaded": {
+      "event": "lobby",
+      "variantId": "time-travellers-original.audio.lobby.accent"
+    },
+    "phone-ready": {
+      "event": "lobby",
+      "variantId": "time-travellers-original.audio.lobby.accent"
+    },
+    "readiness-grid": {
+      "event": "lobby",
+      "variantId": "time-travellers-original.audio.lobby.accent"
+    },
+    "round-launch": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "story-progress-update": {
+      "event": "lobby",
+      "variantId": "time-travellers-original.audio.lobby.accent"
+    },
+    "story-assembled": {
+      "event": "revealResults",
+      "variantId": "time-travellers-original.audio.revealResults.default"
+    },
+    "story-live-hold": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "finale-impact": {
+      "event": "closing",
+      "variantId": "time-travellers-original.audio.closing.default"
+    },
+    "curtains-closed": {
+      "event": "zzTransition",
+      "variantId": "time-travellers-original.audio.zzTransition.default"
+    },
+    "story-mixer-track": {
+      "event": "revealResults",
+      "variantId": "time-travellers-original.audio.revealResults.story-mixer"
+    },
+    "story-reveal-track": {
+      "event": "revealResults",
+      "variantId": "time-travellers-original.audio.revealResults.story-reveal"
+    }
+  },
+  "assets": [
+    {
+      "id": "time-travellers-original.poster",
+      "url": "../shared/art/poster.webp",
+      "kind": "image",
+      "bytes": 262718,
+      "sha256": "61451f9324e87d9640612c9aa833b52ed21cdae53ed3a754645c84a4ee9609fd",
+      "rights": "owner-authorized",
+      "provenance": "Exact native-resolution1448x580 crop of owner-supplied Dec6 original3Dopening; lossless source master preserved outside installable version. Runtime native text covers illustrative counter only. Visual alignment acceptance pending.",
+      "preload": "slot"
+    },
+    {
+      "id": "time-travellers-original.backdrop",
+      "url": "../shared/art/backdrop.png",
+      "kind": "image",
+      "bytes": 165761,
+      "sha256": "c954f440dc33a396b12ab9d11689855cef77a112b63e0f437917fa931809f675",
+      "rights": "owner-authorized",
+      "provenance": "Exact rasterization of supplied Dec8 question-scene SVG geometry. Original source SVG preserved with hash; live scene uses native DOM and original inline SVG, never the reference fake question/roster/results.",
+      "preload": "critical"
+    },
+    {
+      "id": "time-travellers-original.brand",
+      "url": "../shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "rights": "owner-authorized",
+      "provenance": "Unchanged native Tadazz motion logo, source Number Quest1.2.0 SHA4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672.",
+      "preload": "critical"
+    }
+  ],
+  "adapterAssets": {
+    "questionBackdrop": "time-travellers-original.backdrop",
+    "showBackdrop": "time-travellers-original.backdrop",
+    "brandLogo": "time-travellers-original.brand"
+  },
+  "localizations": {
+    "en": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "Original retro 3D opening with a live year counter and eight game scenes.",
+      "extensions:themes.silent": "Silent",
+      "extensions:themes.default": "Theme default"
+    },
+    "fr": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "La création horlogère originale de Goldy, bordeaux et cuivre vieilli, avec huit scènes de jeu dynamiques.",
+      "extensions:themes.silent": "Silence",
+      "extensions:themes.default": "Valeur du thème"
+    },
+    "de": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "Goldys Originaldesign mit Uhrwerk, Bordeaux und gealtertem Kupfer für acht dynamische Spielszenen.",
+      "extensions:themes.silent": "Stumm",
+      "extensions:themes.default": "Designstandard"
+    },
+    "es": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "El diseño original de Goldy con relojes, burdeos y cobre envejecido para ocho escenas de juego dinámicas.",
+      "extensions:themes.silent": "Silencio",
+      "extensions:themes.default": "Valor del tema"
+    },
+    "it": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "Il design originale di Goldy con orologi, bordeaux e rame invecchiato per otto scene di gioco dinamiche.",
+      "extensions:themes.silent": "Silenzio",
+      "extensions:themes.default": "Valore del tema"
+    },
+    "ja": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "時計仕掛け、深い赤、古銅が彩るGoldyのオリジナルデザイン。8つのゲームシーンに対応。",
+      "extensions:themes.silent": "無音",
+      "extensions:themes.default": "テーマの既定値"
+    },
+    "tr": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "Goldy’nin bordo ve eskitilmiş bakır saat mekanizmalı özgün tasarımı; sekiz dinamik oyun sahnesi.",
+      "extensions:themes.silent": "Sessiz",
+      "extensions:themes.default": "Tema varsayılanı"
+    },
+    "vi": {
+      "time-travellers-original.name": "Time Travellers",
+      "time-travellers-original.description": "Thiết kế đồng hồ nguyên bản của Goldy với sắc đỏ sẫm và đồng cổ cho tám cảnh chơi động.",
+      "extensions:themes.silent": "Im lặng",
+      "extensions:themes.default": "Mặc định của chủ đề"
+    },
+    "he": {
+      "time-travellers-original.name": "נוסעים בזמן",
+      "time-travellers-original.description": "מסך פתיחה תלת־ממדי מקורי עם מונה שנה חי ושמונה מסכי משחק.",
+      "extensions:themes.silent": "ללא שמע",
+      "extensions:themes.default": "ברירת המחדל של הערכה"
+    }
+  },
+  "sandbox": {
+    "runtimeApi": 1,
+    "entry": "theme/src/entry.tsx",
+    "slots": {
+      "opening": "implemented",
+      "lobby": "implemented",
+      "question": "implemented",
+      "answerCards": "implemented",
+      "voting": "implemented",
+      "voteLocked": "implemented",
+      "results": "implemented",
+      "leaderboard": "implemented",
+      "interlude": "implemented",
+      "closing": "implemented",
+      "personalResult": "implemented"
+    },
+    "roles": ["manager", "player", "spectator"],
+    "assetPaths": [
+      "shared/art/poster.webp",
+      "shared/art/backdrop.png",
+      "shared/art/tadazz-logo.webp"
+    ]
+  },
+  "defaultAnswerEntrance": "snap-build",
+  "editableElements": [
+    {
+      "id": "theme:brand",
+      "label": {
+        "en": "Tadazz brand",
+        "he": "מותג Tadazz"
+      },
+      "properties": ["width", "opacity", "offsetX", "offsetY", "hidden"]
+    },
+    {
+      "id": "theme:trophy",
+      "label": {
+        "en": "Winner trophy",
+        "he": "גביע הזוכה"
+      },
+      "properties": [
+        "width",
+        "opacity",
+        "offsetX",
+        "offsetY",
+        "rotation",
+        "effect",
+        "effectDurationMs",
+        "hidden"
+      ],
+      "effects": ["none", "fade", "zoom-soft", "spotlight"],
+      "defaultEffect": "none"
+    },
+    {
+      "id": "theme:year",
+      "label": {
+        "en": "Current-year counter position",
+        "he": "מיקום מונה השנה הנוכחית"
+      },
+      "properties": ["offsetX", "offsetY"]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export const audienceChoices = [
   "Organisations",
 ] as const
 
-export type ExtraFilters = {
+export interface ExtraFilters {
   duration: (typeof durationChoices)[number]
   format: (typeof formatChoices)[number]
   audience: (typeof audienceChoices)[number]
@@ -52,10 +52,16 @@ export function matchesExtraFilters(
     (!filters.audience || game.audience.includes(filters.audience)) &&
     (!filters.duration ||
       (Number.isFinite(duration) &&
-        (filters.duration === "short"
-          ? duration <= 15
-          : filters.duration === "medium"
-            ? duration > 15 && duration <= 30
-            : duration > 30)))
+        (() => {
+          if (filters.duration === "short") {
+            return duration <= 15
+          }
+
+          if (filters.duration === "medium") {
+            return duration > 15 && duration <= 30
+          }
+
+          return duration > 30
+        })()))
   )
 }

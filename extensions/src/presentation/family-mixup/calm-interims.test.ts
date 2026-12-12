@@ -16,22 +16,22 @@ describe("calm Family interim artwork", () => {
     ["Secrets & Surprises", "secrets"],
     ["The Family Verdict", "verdict"],
   ]) {
-    it("keeps the " + title + " heading separate from its foreground", () => {
+    it(`keeps the ${title} heading separate from its foreground`, () => {
       expect(familyInterimArt(title)).toBe(art)
       const html = renderToString(
         createElement(FamilyMixupEvent, {
           scene: { kind: "transition", title },
         }),
       )
-      expect(html).toContain('data-family-art="' + art + '"')
+      expect(html).toContain(`data-family-art="${art}"`)
       expect(html).toContain(
-        "/interims/refined/" +
-          (art === "legends"
+        `/interims/refined/${
+          art === "legends"
             ? "legends-jewish-men-20261203"
             : art === "verdict"
               ? "verdict-jewish-man-20261203"
-              : art) +
-          ".webp",
+              : art
+        }.webp`,
       )
       expect(html).toContain("fm-refined-interim")
       expect(html).toContain('data-studio-element="title"')

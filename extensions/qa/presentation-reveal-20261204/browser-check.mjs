@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { createServer } from "node:http"
-import { readFile, mkdir, writeFile, stat } from "node:fs/promises"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import path from "node:path"
@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(here, "../../..")
 const baseline = process.env.QA_BASELINE === "1",
   engine = process.env.QA_BROWSER ?? "chromium",
-  label = process.env.QA_LABEL ?? (baseline ? "before" : "after") + "-" + engine
+  label = process.env.QA_LABEL ?? `${baseline ? "before" : "after"}-${engine}`
 const out = path.join(root, ".presentation-themes-evidence", label)
 await mkdir(out, { recursive: true })
 await build({
@@ -123,8 +123,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-let browser, failure
+await new Promise((r) => {
+  server.listen(0, "127.0.0.1", r)
+})
+let browser = undefined,
+  failure = undefined
 
 try {
   browser = await (engine === "webkit" ? webkit : chromium).launch(
@@ -142,8 +145,8 @@ try {
     reducedMotion: "no-preference",
   })
   page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
-  await page.waitForFunction(() => !!window.revealQA)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
+  await page.waitForFunction(() => Boolean(window.revealQA))
   const call = async (method, ...args) => {
     console.log(
       JSON.stringify({
@@ -152,12 +155,15 @@ try {
         at: new Date().toISOString(),
       }),
     )
-    let timeout
+    let timeout = undefined
 
     try {
       return await Promise.race([
         page.evaluate(
-          async ({ method, args }) => window.revealQA[method](...args),
+          ({ method: fixtureMethod, args: fixtureArgs }) =>
+            new Promise((resolve) => {
+              resolve(window.revealQA[fixtureMethod](...fixtureArgs))
+            }),
           { method, args },
         ),
         new Promise((_, reject) => {
@@ -165,10 +171,7 @@ try {
             () =>
               reject(
                 new Error(
-                  "QA operation timed out: " +
-                    method +
-                    " " +
-                    JSON.stringify(args),
+                  `QA operation timed out: ${method} ${JSON.stringify(args)}`,
                 ),
               ),
             20000,
@@ -297,12 +300,9 @@ try {
           correct,
         })
         checks.push(
-          theme.id +
-            "@" +
-            theme.version +
-            " / reduced=" +
-            reduced +
-            ": 1500,2999,3000,5000 ms, correct badge, aria and cue",
+          `${theme.id}@${theme.version} / reduced=${
+            reduced
+          }: 1500,2999,3000,5000 ms, correct badge, aria and cue`,
         )
       }
     }
@@ -321,8 +321,9 @@ try {
       assert(s.badges.filter((b) => b.hidden === "false").length === 1)
       assert(!s.cues.some((c) => c.name === "top-pick-reveal"))
       checks.push(
-        "survey percentages and favourite without correctness, reduced=" +
-          reduced,
+        `survey percentages and favourite without correctness, reduced=${
+          reduced
+        }`,
       )
     }
     await call("load", {
@@ -425,7 +426,9 @@ try {
   failure = String(e.stack ?? e)
 } finally {
   await browser?.close()
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
 }
 
 const receipt = {

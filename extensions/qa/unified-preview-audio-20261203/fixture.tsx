@@ -169,4 +169,10 @@ function Harness() {
     </>
   )
 }
-createRoot(document.getElementById("root")!).render(<Harness />)
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Missing unified audio fixture root")
+}
+
+createRoot(root).render(<Harness />)

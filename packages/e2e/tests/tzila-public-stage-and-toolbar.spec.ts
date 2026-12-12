@@ -107,7 +107,7 @@ async function assertToolbarControlsReachable(
       )
     }
 
-    expect(Math.abs(wheelPositions[1]! - wheelPositions[0]!)).toBeGreaterThan(2)
+    expect(Math.abs(wheelPositions[1] - wheelPositions[0])).toBeGreaterThan(2)
   }
 
   const buttons = toolbar.locator("button")

@@ -1,0 +1,87 @@
+{
+  "status": "SOURCE_ONLY_NOT_QUALIFIED",
+  "base": "872f97669a15c5b53248226137b67bca46412812",
+  "revision_binding": "The Git commit containing this file",
+  "created_utc": "2026-12-11T09:25:11.598505+00:00",
+  "runtime_executed": false,
+  "files": [
+    {
+      "path": "extensions/src/core/packages/content-labels.test.ts",
+      "bytes": 3943,
+      "sha256": "228067bbbc8d6cb1c41f5ada4946e2ba3d331f73143792ecd8e7b796655ab672",
+      "git_blob": "50ebb6c3047ccc7d02fd6e555a4b506e4f8f5b32"
+    },
+    {
+      "path": "extensions/src/core/packages/content-labels.ts",
+      "bytes": 2930,
+      "sha256": "1c9f6d00bcd174806d75b73d727720ee1b3c84679c5f9177b18a7e95d953d268",
+      "git_blob": "d80eab3aae29dfff55042a89f5e2e03c2f81d80d"
+    },
+    {
+      "path": "extensions/src/core/packages/index.ts",
+      "bytes": 114,
+      "sha256": "b62fe4421554ffadb040dcfedc4147a5b5d53cfe1400c9b95401e315c4340783",
+      "git_blob": "2cc298e584873d64e916b14f41fb28214fb83fac"
+    },
+    {
+      "path": "extensions/src/server/packages/package-runtime.test.ts",
+      "bytes": 35891,
+      "sha256": "b8a9efebea13cbf45ed429afda97c8946bbec3d34ff2960ca40f563620c67744",
+      "git_blob": "b76a1711858907e626433d58d219c37aac9e5799"
+    },
+    {
+      "path": "extensions/src/server/packages/preflight.ts",
+      "bytes": 7841,
+      "sha256": "420f1318cafe69c1c4c4bc1472fa7f2531702788a8f1ae42dca61b3b45bb2e38",
+      "git_blob": "6d39cd8ebb2e80d246d7a7e911d84877f5299070"
+    },
+    {
+      "path": "extensions/src/server/packages/store.ts",
+      "bytes": 28440,
+      "sha256": "bf2c87c03ab74109c9714f631a90c3320d7b7a0a1dcbb796a9e0937fb4c91c91",
+      "git_blob": "65008db94b2955492fb206b90fa71f64e0599efb"
+    },
+    {
+      "path": "packages/socket/src/api/extensions/package-routes.ts",
+      "bytes": 22252,
+      "sha256": "d8c23631849f61a116bc371cc009155646c793875e791091013b5aaffa7bc432",
+      "git_blob": "c47260cbe5ea1d3ad631659494514773e547258c"
+    },
+    {
+      "path": "packages/socket/src/api/package-runtime-security.test.ts",
+      "bytes": 24135,
+      "sha256": "f89b2a82089af8b0dac388588587093cb77a62130f8faec6c635490355eb91a4",
+      "git_blob": "a548a15917d08d9007d35743ed226f39bed42008"
+    },
+    {
+      "path": "packages/web/src/features/manager/components/packages/PackageManager.tsx",
+      "bytes": 19973,
+      "sha256": "16935e226fb1a1597b994ca8aab70b346b56613f04a4159950f2a98759cfbd3e",
+      "git_blob": "a4f2dac7bf752365f7ffb40031769bdfac62b64e"
+    },
+    {
+      "path": "packages/web/src/features/manager/components/packages/PackageRuntimePreview.tsx",
+      "bytes": 6125,
+      "sha256": "218c1af9b92eeacf0835ce38a4edffbbb99a4fcd83d46ab8094ddc4f0cd42505",
+      "git_blob": "d5c153d21d2a74851f1fa3448eb75e8c50fd5f4e"
+    },
+    {
+      "path": "packages/web/src/features/manager/components/packages/PackageSaveConsent.tsx",
+      "bytes": 18740,
+      "sha256": "6e6752a2f42482a55ea829e0516d3735bbfa2ebe38f1037ca5d7a9f69a549a66",
+      "git_blob": "c3b1265d784bc51515c420babd9ce8dda6ce3776"
+    },
+    {
+      "path": "packages/web/src/features/manager/components/packages/PackageThemeProbe.tsx",
+      "bytes": 4941,
+      "sha256": "9e100b510118404dde9ecdcb47b5ec85d05f1355b298de6876f08ebd1f2442b1",
+      "git_blob": "7d2cd6c9f937e53450c1122c34ba2c0056f338f3"
+    },
+    {
+      "path": "packages/web/src/features/manager/components/packages/package-api.ts",
+      "bytes": 2747,
+      "sha256": "839ae97e2be3e7ab133dbc2581e5a43cc22b1906f3a64d04e6ea679950e39dce",
+      "git_blob": "4fb028025dafe1434dc960a23569fe5fdf68ec3a"
+    }
+  ]
+}

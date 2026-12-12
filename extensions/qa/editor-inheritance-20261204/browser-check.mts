@@ -6,6 +6,8 @@ import assert from "node:assert/strict"
 import {
   createDefaultQuizExtrasV2,
   computeCanonicalBaseDigest,
+  quizExtrasV2Schema,
+  type QuizExtrasV2,
 } from "../../src/core/index.ts"
 const root = resolve(import.meta.dirname, "../../.."),
   engine = process.env.QA_BROWSER ?? "chromium"
@@ -20,7 +22,7 @@ const bootstrap = await readFile(
   resolve(root, "scripts/qa/start-package-server.ts"),
   "utf8",
 )
-const password = bootstrap.match(/const password = "([^"]+)"/)?.[1]
+const password = /const password = "([^"]+)"/.exec(bootstrap)?.[1]
 assert(password)
 const browser = await (engine === "webkit" ? webkit : chromium).launch(
   engine === "webkit"
@@ -41,9 +43,9 @@ const context = await browser.newContext({
 })
 const page = await context.newPage(),
   errors: string[] = [],
-  network: any[] = [],
+  network: Array<{ status: number; path: string }> = [],
   checks: string[] = [],
-  observations: any[] = []
+  observations: unknown[] = []
 page.on("pageerror", (e) => errors.push(String(e.stack ?? e)))
 page.on("console", (m) => {
   if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) {
@@ -60,9 +62,9 @@ page.on("response", (response) => {
     })
   }
 })
-let quizId: string | undefined,
+let quizId: string | undefined = undefined,
   ids: string[] = [],
-  failure: string | undefined
+  failure: string | undefined = undefined
 const checkpoint = (step: string) =>
   console.log(JSON.stringify({ step, at: new Date().toISOString() }))
 
@@ -71,15 +73,21 @@ try {
     data: { email: "package-author@example.invalid", password },
   })
   assert.equal(login.status(), 200)
-  const session = await login.json()
+  const session: unknown = await login.json()
+  assert(
+    typeof session === "object" &&
+      session !== null &&
+      "token" in session &&
+      typeof session.token === "string",
+  )
   assert.equal(typeof session.token, "string")
-  const headers = { Authorization: "Bearer " + session.token }
+  const headers = { Authorization: `Bearer ${session.token}` }
   await page.addInitScript((token) => {
     localStorage.setItem("token", token)
     localStorage.setItem("i18nextLng", "en")
   }, session.token)
   const quizz = {
-    subject: "Presentation inheritance " + engine + " QA",
+    subject: `Presentation inheritance ${engine} QA`,
     gameMode: "quiz",
     questions: [
       {
@@ -121,21 +129,33 @@ try {
     headers,
     data: { quizz, extras },
   })
-  assert(created.ok(), "Create isolated quiz " + created.status())
-  quizId = (await created.json()).quizId
+  assert(created.ok(), `Create isolated quiz ${created.status()}`)
+  const createdData: unknown = await created.json()
+  assert(
+    typeof createdData === "object" &&
+      createdData !== null &&
+      "quizId" in createdData &&
+      typeof createdData.quizId === "string",
+  )
+  ;({ quizId } = createdData)
   assert.equal(typeof quizId, "string")
   checkpoint("authenticated fixture created")
   const readExtras = async () => {
-    const r = await page.request.get("/api/extensions/quizzes/" + quizId, {
+    const r = await page.request.get(`/api/extensions/quizzes/${quizId}`, {
       headers,
     })
     assert(r.ok())
 
-    return (await r.json()).extras
+    const body: unknown = await r.json()
+    assert(typeof body === "object" && body !== null && "extras" in body)
+    const parsedExtras = quizExtrasV2Schema.parse(body.extras)
+    assert.deepEqual(parsedExtras, body.extras)
+
+    return parsedExtras
   }
   const closePanels = async () => {
     for (const id of ["timeline", "edit"]) {
-      const close = page.getByTestId("editor-panel-close-" + id)
+      const close = page.getByTestId(`editor-panel-close-${id}`)
 
       if (await close.isVisible()) {
         await close.click()
@@ -143,16 +163,16 @@ try {
     }
   }
   const ensurePanel = async (id: string) => {
-    const panel = page.getByTestId("editor-panel-" + id)
+    const panel = page.getByTestId(`editor-panel-${id}`)
 
     if (!(await panel.isVisible())) {
       await closePanels()
-      await page.getByTestId("editor-panel-toggle-" + id).click()
+      await page.getByTestId(`editor-panel-toggle-${id}`).click()
       await expect(panel).toBeVisible()
     }
   }
   const open = async () => {
-    await page.goto("/manager/quizz/" + quizId, {
+    await page.goto(`/manager/quizz/${quizId}`, {
       waitUntil: "domcontentloaded",
     })
     await page
@@ -167,7 +187,7 @@ try {
   }
   const preview = (i: number) =>
     page
-      .getByTestId("editor-question-card-" + i)
+      .getByTestId(`editor-question-card-${i}`)
       .locator("[data-preview-theme]")
   const info = async () =>
     page.locator("[data-studio-theme-thumbnail]").evaluateAll((nodes) =>
@@ -183,7 +203,7 @@ try {
           ready: n
             .querySelector("[data-preview-ready]")
             ?.getAttribute("data-preview-ready"),
-          fallback: !!n.querySelector("[data-editor-preview-fallback]"),
+          fallback: Boolean(n.querySelector("[data-editor-preview-fallback]")),
           fills: [...n.querySelectorAll<HTMLElement>("[style]")]
             .map((x) => x.style.backgroundImage)
             .filter(Boolean),
@@ -209,7 +229,7 @@ try {
     await closePanels()
     await page.getByTestId("studio-navigation-menu").click()
     await page.getByTestId("studio-tab-design").click()
-    const item = page.getByTestId("show-theme-" + theme)
+    const item = page.getByTestId(`show-theme-${theme}`)
     await item
       .getByRole("button", { name: "Use this theme", exact: true })
       .click()
@@ -244,8 +264,11 @@ try {
     await target.click()
     await page.getByRole("option", { name: label, exact: true }).click()
   }
-  const save = async (label: string, predicate: (value: any) => boolean) => {
-    checkpoint("saving " + label)
+  const save = async (
+    label: string,
+    predicate: (value: QuizExtrasV2) => boolean,
+  ) => {
+    checkpoint(`saving ${label}`)
     await closePanels()
     await page.getByTestId("editor-save-btn").click()
     await expect
@@ -259,7 +282,7 @@ try {
       second: saved.perQuestion[ids[1]]?.themeOverrides,
     })
     await open()
-    checkpoint("reloaded " + label)
+    checkpoint(`reloaded ${label}`)
   }
   await open()
   await expectPreview(0, "tadazz-classic", "inherited")
@@ -282,14 +305,18 @@ try {
   const firstFill = await page.getByTestId("background-fill-first").inputValue()
   await page.getByTestId("background-auto-contrast").check()
   await save("extended", (x) =>
-    ["question", "answerCards", "voting", "resultsReveal"].every(
-      (slot) =>
-        x.perQuestion[ids[0]]?.themeOverrides?.overrides.slots?.[slot]
-          ?.inheritance === "extended" &&
-        x.perQuestion[ids[0]]?.themeOverrides?.overrides.slots?.[slot]?.fill
-          ?.color === firstFill &&
-        x.perQuestion[ids[0]]?.themeOverrides?.overrides.slots?.[slot]
-          ?.treatment?.autoContrast === true,
+    (["question", "answerCards", "voting", "resultsReveal"] as const).every(
+      (slot) => {
+        const slotOverride =
+          x.perQuestion[ids[0]]?.themeOverrides?.overrides.slots?.[slot]
+
+        return (
+          slotOverride?.inheritance === "extended" &&
+          slotOverride.fill?.kind === "solid" &&
+          slotOverride.fill.color === firstFill &&
+          slotOverride.treatment?.autoContrast === true
+        )
+      },
     ),
   )
   await expectPreview(0, "family-mixup", "extended")
@@ -308,7 +335,7 @@ try {
   await selectInheritance("Independent")
   await expectPreview(0, "family-mixup", "independent")
   await save("independent", (x) =>
-    ["question", "answerCards", "voting", "resultsReveal"].every(
+    (["question", "answerCards", "voting", "resultsReveal"] as const).every(
       (slot) =>
         x.perQuestion[ids[0]]?.themeOverrides?.overrides.slots?.[slot]
           ?.inheritance === "independent",
@@ -354,7 +381,7 @@ try {
   await selectInheritance("Inherited")
   await expectPreview(0, "family-mixup", "inherited")
   await save("inherited restored", (x) =>
-    ["question", "answerCards", "voting", "resultsReveal"].every(
+    (["question", "answerCards", "voting", "resultsReveal"] as const).every(
       (slot) =>
         x.perQuestion[ids[0]]?.themeOverrides?.overrides.slots?.[slot]
           ?.inheritance === "inherited",
@@ -383,14 +410,14 @@ try {
   await expect(duration).toHaveValue("7")
   await save("transition edits", (x) =>
     Object.values(x.scenes).some(
-      (scene: any) =>
+      (scene) =>
         scene.kind === "transition" &&
         scene.title === "Inherited transition title" &&
         scene.durationMs === 7000,
     ),
   )
   const savedScene = Object.values((await readExtras()).scenes).find(
-    (scene: any) => scene.kind === "transition",
+    (scene) => scene.kind === "transition",
   )
   observations.push({
     stage: "native transition persisted",
@@ -403,7 +430,9 @@ try {
   checks.push("no caught or uncaught JavaScript errors during editor sequence")
 } catch (e) {
   failure = String((e as Error).stack ?? e)
-  await page.screenshot({ path: resolve(out, "failure.png") }).catch(() => {})
+  await page
+    .screenshot({ path: resolve(out, "failure.png") })
+    .catch(() => undefined)
   observations.push({
     failureDom: (
       await page

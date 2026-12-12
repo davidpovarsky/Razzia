@@ -1,5 +1,4 @@
-import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
-import { Input } from "@razzia/extensions/platform-ui"
+import { Button as TadazzButton, Input } from "@razzia/extensions/platform-ui"
 import { SiteLink } from "../shared/SiteLink"
 import { useManagerStore } from "@razzia/web/features/game/stores/manager"
 import { SiteButton } from "../shared/SiteButton"
@@ -29,6 +28,7 @@ import {
   type SocialProvider,
 } from "./social-login"
 import "./social-provider-fonts.css"
+import { browserActivity, observeActivity } from "../activity/browser-telemetry"
 
 type Step = "login" | "register" | "verify" | "forgot" | "reset"
 const routeStep = (): Step => {
@@ -109,19 +109,51 @@ export function AccountGateway() {
   const creating = returnTo === "/studio/create"
   const contextual = creating || Boolean(selectedGame)
   const submitting = useRef(false)
-  const title =
-    step === "register"
-      ? selectedGame
-        ? "Make this game yours."
-        : creating
-          ? "Let's create your first game."
-          : titles[step]
-      : titles[step]
+  const registrationJourney = useRef(step === "register")
+  const trackSignupExit = () => {
+    if (
+      registrationJourney.current &&
+      (step === "register" || step === "verify") &&
+      !submitting.current &&
+      !busy
+    ) {
+      registrationJourney.current = false
+
+      if (
+        observeActivity("auth.signup.abandoned", {
+          definition: "explicit_exit_before_verification",
+          step,
+        })
+      ) {
+        void browserActivity().flushBeforeNavigation()
+      }
+    }
+  }
+  const title = (() => {
+    if (step === "register") {
+      if (selectedGame) {
+        return "Make this game yours."
+      }
+
+      if (creating) {
+        return "Let's create your first game."
+      }
+    }
+
+    return titles[step]
+  })()
   const description = descriptions[step]
   const action =
     step === "login" && contextual ? "Log in and continue" : actions[step]
+  const submitLabel = (() => {
+    if (busy) {
+      return "Please wait…"
+    }
+
+    return linkProvider ? "Connect account" : action
+  })()
   const backTo = selectedGame
-    ? "/?view=product&game=" + encodeURIComponent(selectedGame.id)
+    ? `/?view=product&game=${encodeURIComponent(selectedGame.id)}`
     : "/"
 
   useEffect(() => {
@@ -152,7 +184,7 @@ export function AccountGateway() {
         }
 
         const mode = (await response.json()) as {
-          accountsEnabled: boolean
+          accountsEnabled: unknown
           socialProviders?: unknown
         }
 
@@ -240,6 +272,12 @@ export function AccountGateway() {
   }, [])
 
   const switchTo = (next: Step, message = "") => {
+    if (next === "register") {
+      registrationJourney.current = true
+    } else if (next === "login" && !message) {
+      trackSignupExit()
+    }
+
     if (linkProvider) {
       void socialLoginRequest("social/cancel").catch(() => undefined)
       setLinkProvider(null)
@@ -255,6 +293,7 @@ export function AccountGateway() {
       "",
       `/${next === "register" ? "signup" : next}?returnTo=${encodeURIComponent(returnTo)}`,
     )
+    window.dispatchEvent(new Event("tadazz:activity-route-changed"))
   }
   const finishLogin = async (token: string, destination = returnTo) => {
     await queryClient.cancelQueries()
@@ -321,10 +360,10 @@ export function AccountGateway() {
     }
   }
   const request = async (
-    action: Step | "resend",
+    requestAction: Step | "resend",
     fields: Record<string, string>,
   ) => {
-    const response = await fetch(`/api/accounts/${action}`, {
+    const response = await fetch(`/api/accounts/${requestAction}`, {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
@@ -393,6 +432,8 @@ export function AccountGateway() {
       } else if (step === "register") {
         switchTo("verify", "Check your email for a six-digit code.")
       } else if (step === "verify") {
+        registrationJourney.current = false
+
         if (contextual) {
           // Use the normal login endpoint only after successful verification.
           try {
@@ -459,13 +500,39 @@ export function AccountGateway() {
       <style>{accountStyle}</style>
       <div className="account-page">
         <header className="account-header">
-          <SiteLink href="/" aria-label={t("Home")}>
+          <SiteLink
+            href="/"
+            aria-label={t("Home")}
+            onClick={(event) => {
+              if (
+                !event.ctrlKey &&
+                !event.metaKey &&
+                !event.shiftKey &&
+                !event.altKey
+              ) {
+                trackSignupExit()
+              }
+            }}
+          >
             <img
               src="/tadazz-design-reference/marketing-logo.webp"
               alt="Tadazz"
             />
           </SiteLink>
-          <SiteLink className="account-back" href={backTo}>
+          <SiteLink
+            className="account-back"
+            href={backTo}
+            onClick={(event) => {
+              if (
+                !event.ctrlKey &&
+                !event.metaKey &&
+                !event.shiftKey &&
+                !event.altKey
+              ) {
+                trackSignupExit()
+              }
+            }}
+          >
             <ArrowLeft
               size={18}
               className="site-directional-icon"
@@ -594,13 +661,7 @@ export function AccountGateway() {
                 className="account-submit"
                 disabled={busy || available !== true}
               >
-                {t(
-                  busy
-                    ? "Please wait…"
-                    : linkProvider
-                      ? "Connect account"
-                      : action,
-                )}
+                {t(submitLabel)}
                 <ArrowRight
                   size={16}
                   className="site-directional-icon"
@@ -609,83 +670,93 @@ export function AccountGateway() {
               </SiteButton>
             </form>
             <div className="account-links">
-              {linkProvider ? (
-                <SiteButton
-                  disabled={busy}
-                  variant="ghost"
-                  className="account-link"
-                  onClick={() => switchTo("login")}
-                >
-                  {t("Cancel and use email")}
-                </SiteButton>
-              ) : step === "login" ? (
-                <>
-                  <div className="account-switch">
-                    <span>{t("New to Tadazz?")}</span>
-                    <SiteButton
-                      disabled={busy}
-                      variant="ghost"
-                      className="account-link"
-                      onClick={() => switchTo("register")}
-                    >
-                      {t("Sign up free")}
-                    </SiteButton>
-                  </div>
-                  <SiteButton
-                    disabled={busy}
-                    variant="ghost"
-                    className="account-link"
-                    onClick={() => switchTo("forgot")}
-                  >
-                    {t("Forgot password?")}
-                  </SiteButton>
-                  {error === errorCopy["invalid-credentials"] && (
-                    <SiteButton
-                      disabled={busy}
-                      variant="ghost"
-                      className="account-link"
-                      onClick={() => switchTo("verify")}
-                    >
-                      {t("Verify email")}
-                    </SiteButton>
-                  )}
-                </>
-              ) : (
-                <>
-                  {step === "register" ? (
-                    <div className="account-switch">
-                      <span>{t("Already have an account?")}</span>
-                      <SiteButton
-                        disabled={busy}
-                        variant="ghost"
-                        className="account-link"
-                        onClick={() => switchTo("login")}
-                      >
-                        {t("Log in")}
-                      </SiteButton>
-                    </div>
-                  ) : (
+              {(() => {
+                if (linkProvider) {
+                  return (
                     <SiteButton
                       disabled={busy}
                       variant="ghost"
                       className="account-link"
                       onClick={() => switchTo("login")}
                     >
-                      {t("Back to login")}
+                      {t("Cancel and use email")}
                     </SiteButton>
-                  )}
-                  {step === "verify" && (
-                    <SiteButton
-                      disabled={busy || !email.trim()}
-                      variant="ghost"
-                      className="account-link"
-                      onClick={() => void resend()}
-                    >
-                      {t("Resend code")}
-                    </SiteButton>
-                  )}
-                </>
-              )}
+                  )
+                }
+
+                if (step === "login") {
+                  return (
+                    <>
+                      <div className="account-switch">
+                        <span>{t("New to Tadazz?")}</span>
+                        <SiteButton
+                          disabled={busy}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => switchTo("register")}
+                        >
+                          {t("Sign up free")}
+                        </SiteButton>
+                      </div>
+                      <SiteButton
+                        disabled={busy}
+                        variant="ghost"
+                        className="account-link"
+                        onClick={() => switchTo("forgot")}
+                      >
+                        {t("Forgot password?")}
+                      </SiteButton>
+                      {error === errorCopy["invalid-credentials"] && (
+                        <SiteButton
+                          disabled={busy}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => switchTo("verify")}
+                        >
+                          {t("Verify email")}
+                        </SiteButton>
+                      )}
+                    </>
+                  )
+                }
+
+                return (
+                  <>
+                    {step === "register" ? (
+                      <div className="account-switch">
+                        <span>{t("Already have an account?")}</span>
+                        <SiteButton
+                          disabled={busy}
+                          variant="ghost"
+                          className="account-link"
+                          onClick={() => switchTo("login")}
+                        >
+                          {t("Log in")}
+                        </SiteButton>
+                      </div>
+                    ) : (
+                      <SiteButton
+                        disabled={busy}
+                        variant="ghost"
+                        className="account-link"
+                        onClick={() => switchTo("login")}
+                      >
+                        {t("Back to login")}
+                      </SiteButton>
+                    )}
+                    {step === "verify" && (
+                      <SiteButton
+                        disabled={busy || !email.trim()}
+                        variant="ghost"
+                        className="account-link"
+                        onClick={() => void resend()}
+                      >
+                        {t("Resend code")}
+                      </SiteButton>
+                    )}
+                  </>
+                )
+              })()}
             </div>
           </section>
         </main>

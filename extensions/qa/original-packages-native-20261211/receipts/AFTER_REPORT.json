@@ -1,0 +1,2094 @@
+{
+  "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "hostBridgeCompiledAt": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "reusedHostAcrossSourceCommit": true,
+  "hostBridgeInputHashesReverified": true,
+  "locatorPath": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/AFTER_RUNTIME_LOCATOR.json",
+  "sourceUnchanged": true,
+  "syntheticData": true,
+  "customerData": false,
+  "newPackageCompilation": false,
+  "nativeHost": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+  "nativeFactory": "extensions/src/server/packages/runtime-access.ts",
+  "parentOrigin": "http://127.0.0.1:45430",
+  "childOrigin": "http://127.0.0.1:35665",
+  "buildDirectory": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/build-02",
+  "packageReceipts": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/4b324fcf-43df-485b-8621-561140328302/bundle.json",
+      "sha256": "dc3e13ad729c5bc3fdd129afc99c6e6187df155684ba641bdcae929d5a902fc7",
+      "jsSha256": "c04c9af5e6bb44dff2767264e13204560597315733479bd46557ea04b1fc96f3",
+      "cssSha256": "06e59cbccb4eeffa61ba3784dcda7cf1e373ec73bd442ad36619c0e4b0e3e6a0",
+      "assetCount": 3
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "bundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/e5cc4e00-ad22-4873-861d-83cbed5babfb/bundle.json",
+      "sha256": "0306415a26d17d1b8e1e48c50d68b01e44b73dc23f9b765198d14493e9a5eb9d",
+      "jsSha256": "a9ce7b85315867aa4bdd7978978fdb5130675815661b1433b059c579fea4367e",
+      "cssSha256": "32c07183efc4f974cabc7652280141b135c34e1dd78e2a92abe6f6a0b8b9fb8b",
+      "assetCount": 3
+    }
+  ],
+  "cases": [
+    {
+      "theme": "number-quest-original",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "number-quest-en-desktop-question.png",
+        "number-quest-en-desktop-question-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "voting",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "question"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 789,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "nq-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 91.453125,
+            "y": 239.4375,
+            "width": 1182.09375,
+            "height": 166.5625,
+            "scrollWidth": 1182,
+            "clientWidth": 1182,
+            "font": "",
+            "fontSize": "73.71px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-question-foot",
+            "text": "Choose your answer on your phone",
+            "x": 91.453125,
+            "y": 728.015625,
+            "width": 1182.09375,
+            "height": 22.1875,
+            "scrollWidth": 1182,
+            "clientWidth": 1182,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "voting",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Number Quest",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 21,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "voting",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "question"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 789,
+              "scrollY": 21
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "nq-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 91.453125,
+                "y": 218.4375,
+                "width": 1182.09375,
+                "height": 166.5625,
+                "scrollWidth": 1182,
+                "clientWidth": 1182,
+                "font": "",
+                "fontSize": "73.71px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-question-foot",
+                "text": "Choose your answer on your phone",
+                "x": 91.453125,
+                "y": 707.015625,
+                "width": 1182.09375,
+                "height": 22.1875,
+                "scrollWidth": 1182,
+                "clientWidth": 1182,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-en-desktop-question-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "number-quest-en-desktop-results.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "results"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 768,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nNumber Quest\nQuestion 12 / 34\nRound 2\nResults\nQA — Which answer matches the clue?\n1\nQA — First answer\n15%\n2\nQA — Second answer\n55%\nCorrect answer\n3\nQA — Third answer\n20%\n4\nQA — Fourth answer\n10%\n\n20 Responses · Voting closed",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "nq-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 91.453125,
+            "y": 213.515625,
+            "width": 1182.09375,
+            "height": 166.5625,
+            "scrollWidth": 1182,
+            "clientWidth": 1182,
+            "font": "",
+            "fontSize": "73.71px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-question-foot",
+            "text": "20 Responses · Voting closed",
+            "x": 91.453125,
+            "y": 702.09375,
+            "width": 1182.09375,
+            "height": 22.1875,
+            "scrollWidth": 1182,
+            "clientWidth": 1182,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "results",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Number Quest",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": null,
+        "internal": null
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "number-quest-he-ipad-results.png",
+        "number-quest-he-ipad-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 790,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "nq-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 68.59375,
+            "y": 209.09375,
+            "width": 886.8125,
+            "height": 187.453125,
+            "scrollWidth": 887,
+            "clientWidth": 887,
+            "font": "",
+            "fontSize": "55.296px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 68.59375,
+            "y": 735.21875,
+            "width": 886.8125,
+            "height": 16.640625,
+            "scrollWidth": 887,
+            "clientWidth": 887,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 22,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "results"
+            },
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 790,
+              "scrollY": 22
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "nq-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 68.59375,
+                "y": 187.09375,
+                "width": 886.8125,
+                "height": 187.453125,
+                "scrollWidth": 887,
+                "clientWidth": 887,
+                "font": "",
+                "fontSize": "55.296px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 68.59375,
+                "y": 713.21875,
+                "width": 886.8125,
+                "height": 16.640625,
+                "scrollWidth": 887,
+                "clientWidth": 887,
+                "font": "",
+                "fontSize": "13.312px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-he-ipad-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "number-quest-he-phone-results.png",
+        "number-quest-he-phone-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-number-quest-scene": "results"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 955,
+          "scrollY": 0
+        },
+        "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "nq-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 28,
+            "y": 223.4375,
+            "width": 334,
+            "height": 158.125,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "nq-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 28,
+            "y": 896.109375,
+            "width": 334,
+            "height": 16.25,
+            "scrollWidth": 334,
+            "clientWidth": 334,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 5,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "מסע המספרים",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 111,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-number-quest-scene": "results"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 955,
+              "scrollY": 111
+            },
+            "text": "×\n7\n+\n3\n÷\n?\nמסע המספרים\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "nq-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 28,
+                "y": 112.4375,
+                "width": 334,
+                "height": 158.125,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "28px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "nq-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 28,
+                "y": 785.109375,
+                "width": 334,
+                "height": 16.25,
+                "scrollWidth": 334,
+                "clientWidth": 334,
+                "font": "",
+                "fontSize": "13px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "number-quest-he-phone-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "question",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "time-travellers-en-desktop-question.png",
+        "time-travellers-en-desktop-question-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "voting",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "question"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 808,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 134.390625,
+            "y": 262.21875,
+            "width": 1096.21875,
+            "height": 68.78125,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "49.14px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "Choose your answer on your phone",
+            "x": 134.390625,
+            "y": 680.59375,
+            "width": 1096.21875,
+            "height": 22.1875,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 2,
+          "role": "manager",
+          "phase": "voting",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Time Travellers",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer"
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer"
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer"
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer"
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 40,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "voting",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "question"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 808,
+              "scrollY": 40
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\n25\nTime\nQA — Which answer matches the clue?\n1\nQA — First answer\n2\nQA — Second answer\n3\nQA — Third answer\n4\nQA — Fourth answer\n\nChoose your answer on your phone",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 134.390625,
+                "y": 222.21875,
+                "width": 1096.21875,
+                "height": 68.78125,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "49.14px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "Choose your answer on your phone",
+                "x": 134.390625,
+                "y": 640.59375,
+                "width": 1096.21875,
+                "height": 22.1875,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-en-desktop-question-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "locale": "en",
+      "size": "desktop",
+      "width": 1365,
+      "height": 768,
+      "screenshots": [
+        "time-travellers-en-desktop-results.png",
+        "time-travellers-en-desktop-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "ltr",
+          "lang": "en",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 1365,
+          "height": 768
+        },
+        "document": {
+          "width": 1365,
+          "height": 782,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\nResults\nQA — Which answer matches the clue?\n1\nQA — First answer\n15%\n2\nQA — Second answer\n55%\nCorrect answer\n3\nQA — Third answer\n20%\n4\nQA — Fourth answer\n10%\n\n20 Responses · Voting closed",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "QA — Which answer matches the clue?",
+            "x": 134.390625,
+            "y": 236.296875,
+            "width": 1096.21875,
+            "height": 68.78125,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "49.14px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 Responses · Voting closed",
+            "x": 134.390625,
+            "y": 654.671875,
+            "width": 1096.21875,
+            "height": 22.1875,
+            "scrollWidth": 1096,
+            "clientWidth": 1096,
+            "font": "",
+            "fontSize": "17.745px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 3,
+          "role": "manager",
+          "phase": "results",
+          "locale": "en",
+          "reducedMotion": true,
+          "title": "Time Travellers",
+          "question": "QA — Which answer matches the clue?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "QA — First answer",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "QA — Second answer",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "QA — Third answer",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "QA — Fourth answer",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "QA Team Aqua",
+              "score": 18200,
+              "rank": 1
+            },
+            {
+              "label": "QA Team Coral",
+              "score": 16700,
+              "rank": 2
+            },
+            {
+              "label": "QA Team Yellow",
+              "score": 14900,
+              "rank": 3
+            },
+            {
+              "label": "QA Team Lavender",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "QA Team Emerald",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "Submit",
+            "waiting": "Waiting for the host",
+            "results": "Results"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 14,
+          "after": {
+            "stage": {
+              "dir": "ltr",
+              "lang": "en",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 1365,
+              "height": 768
+            },
+            "document": {
+              "width": 1365,
+              "height": 782,
+              "scrollY": 14
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nTime Travellers\nQuestion 12 / 34\nRound 2\nResults\nQA — Which answer matches the clue?\n1\nQA — First answer\n15%\n2\nQA — Second answer\n55%\nCorrect answer\n3\nQA — Third answer\n20%\n4\nQA — Fourth answer\n10%\n\n20 Responses · Voting closed",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "QA — Which answer matches the clue?",
+                "x": 134.390625,
+                "y": 222.296875,
+                "width": 1096.21875,
+                "height": 68.78125,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "49.14px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 Responses · Voting closed",
+                "x": 134.390625,
+                "y": 640.671875,
+                "width": 1096.21875,
+                "height": 22.1875,
+                "scrollWidth": 1096,
+                "clientWidth": 1096,
+                "font": "",
+                "fontSize": "17.745px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-en-desktop-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "locale": "he",
+      "size": "ipad",
+      "width": 1024,
+      "height": 768,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-he-ipad-results.png",
+        "time-travellers-he-ipad-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "document": {
+          "width": 1024,
+          "height": 851,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 101.3125,
+            "y": 223.140625,
+            "width": 821.375,
+            "height": 124.921875,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "36.864px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 101.3125,
+            "y": 738.78125,
+            "width": 821.375,
+            "height": 16.640625,
+            "scrollWidth": 821,
+            "clientWidth": 821,
+            "font": "",
+            "fontSize": "13.312px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 4,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 83,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "document": {
+              "width": 1024,
+              "height": 851,
+              "scrollY": 83
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 101.3125,
+                "y": 140.140625,
+                "width": 821.375,
+                "height": 124.921875,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "36.864px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 101.3125,
+                "y": 655.78125,
+                "width": 821.375,
+                "height": 16.640625,
+                "scrollWidth": 821,
+                "clientWidth": 821,
+                "font": "",
+                "fontSize": "13.312px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-he-ipad-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "locale": "he",
+      "size": "phone",
+      "width": 390,
+      "height": 844,
+      "stress": true,
+      "screenshots": [
+        "time-travellers-he-phone-results.png",
+        "time-travellers-he-phone-results-document-scrolled.png"
+      ],
+      "observation": {
+        "stage": {
+          "dir": "rtl",
+          "lang": "he",
+          "phase": "results",
+          "paused": "true",
+          "reducedMotion": "true"
+        },
+        "scene": {
+          "data-time-travellers-scene": "results"
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 1190,
+          "scrollY": 0
+        },
+        "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+        "images": [
+          {
+            "alt": "Tadazz",
+            "complete": true,
+            "naturalWidth": 1430,
+            "naturalHeight": 572
+          }
+        ],
+        "textBounds": [
+          {
+            "tag": "H1",
+            "classes": "tt-question-title",
+            "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+            "x": 48,
+            "y": 226,
+            "width": 294,
+            "height": 189.75,
+            "scrollWidth": 294,
+            "clientWidth": 294,
+            "font": "",
+            "fontSize": "28px",
+            "color": "rgb(255, 249, 235)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          },
+          {
+            "tag": "P",
+            "classes": "tt-question-foot",
+            "text": "20 משיבים · ההצבעה נסגרה",
+            "x": 48,
+            "y": 1087.53125,
+            "width": 294,
+            "height": 16.25,
+            "scrollWidth": 294,
+            "clientWidth": 294,
+            "font": "",
+            "fontSize": "13px",
+            "color": "rgb(229, 229, 237)",
+            "background": "rgba(0, 0, 0, 0)",
+            "textShadow": "none"
+          }
+        ],
+        "animations": []
+      },
+      "host": {
+        "snapshot": {
+          "roomId": "qa-original-package-synthetic-only",
+          "questionId": "qa-question",
+          "epoch": 1,
+          "sequence": 5,
+          "role": "manager",
+          "phase": "results",
+          "locale": "he",
+          "reducedMotion": true,
+          "title": "נוסעים בזמן",
+          "question": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+          "questionType": "single",
+          "scene": {
+            "roundNumber": 2
+          },
+          "fullShow": {
+            "voteCount": 20
+          },
+          "questionNumber": 12,
+          "questionCount": 34,
+          "phaseElapsedMs": 3000,
+          "revealStage": "correct",
+          "answers": [
+            {
+              "id": "qa-answer-0",
+              "label": "בדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר",
+              "percent": 15,
+              "correct": false,
+              "votes": 3
+            },
+            {
+              "id": "qa-answer-1",
+              "label": "בדיקה — תשובה שנייה מלאה וברורה",
+              "percent": 55,
+              "correct": true,
+              "votes": 11
+            },
+            {
+              "id": "qa-answer-2",
+              "label": "בדיקה — אפשרות שלישית",
+              "percent": 20,
+              "correct": false,
+              "votes": 4
+            },
+            {
+              "id": "qa-answer-3",
+              "label": "בדיקה — התשובה האחרונה",
+              "percent": 10,
+              "correct": false,
+              "votes": 2
+            }
+          ],
+          "leaders": [
+            {
+              "label": "בדיקה — אלכסנדרה וצוות המשתתפים בעלי השמות הארוכים",
+              "score": 9876543,
+              "rank": 1
+            },
+            {
+              "label": "צוות בדיקה אלמוג",
+              "score": 9876542,
+              "rank": 2
+            },
+            {
+              "label": "צוות בדיקה צהוב",
+              "score": 8765432,
+              "rank": 3
+            },
+            {
+              "label": "צוות בדיקה סגול",
+              "score": 12600,
+              "rank": 4
+            },
+            {
+              "label": "צוות בדיקה ירוק",
+              "score": 9800,
+              "rank": 5
+            }
+          ],
+          "personalResult": null,
+          "serverTime": 1796990400000,
+          "deadline": null,
+          "remainingMs": 25000,
+          "paused": true,
+          "canAnswer": false,
+          "labels": {
+            "submit": "שליחה",
+            "waiting": "ממתינים למנחה",
+            "results": "תוצאות"
+          }
+        },
+        "events": [
+          {
+            "kind": "authenticated-ready"
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 2
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 3
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 4
+          },
+          {
+            "kind": "snapshot",
+            "sequence": 5
+          }
+        ],
+        "metadata": "3",
+        "sandbox": "allow-scripts"
+      },
+      "scrollProof": {
+        "fullContent": null,
+        "document": {
+          "input": "actual Playwright mouse wheel over native document",
+          "before": 0,
+          "afterScrollY": 346,
+          "after": {
+            "stage": {
+              "dir": "rtl",
+              "lang": "he",
+              "phase": "results",
+              "paused": "true",
+              "reducedMotion": "true"
+            },
+            "scene": {
+              "data-time-travellers-scene": "results"
+            },
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "document": {
+              "width": 390,
+              "height": 1190,
+              "scrollY": 346
+            },
+            "text": "XII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nXII\nI\nII\nIII\nIV\nV\nVI\nVII\nVIII\nIX\nX\nXI\nנוסעים בזמן\nשאלה 12 / 34\nסיבוב 2\nתוצאות\nבדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?\n1\nבדיקה — תשובה ארוכה במיוחד שנועדה לבדוק קריאות ושבירת שורות במסך צר\n15%\n2\nבדיקה — תשובה שנייה מלאה וברורה\n55%\nהתשובה הנכונה\n3\nבדיקה — אפשרות שלישית\n20%\n4\nבדיקה — התשובה האחרונה\n10%\n\n20 משיבים · ההצבעה נסגרה",
+            "images": [
+              {
+                "alt": "Tadazz",
+                "complete": true,
+                "naturalWidth": 1430,
+                "naturalHeight": 572
+              }
+            ],
+            "textBounds": [
+              {
+                "tag": "H1",
+                "classes": "tt-question-title",
+                "text": "בדיקה — איזו תשובה מתאימה לשאלה הארוכה הזאת, כאשר כל האפשרויות צריכות להישאר ברורות וקריאות?",
+                "x": 48,
+                "y": -120,
+                "width": 294,
+                "height": 189.75,
+                "scrollWidth": 294,
+                "clientWidth": 294,
+                "font": "",
+                "fontSize": "28px",
+                "color": "rgb(255, 249, 235)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              },
+              {
+                "tag": "P",
+                "classes": "tt-question-foot",
+                "text": "20 משיבים · ההצבעה נסגרה",
+                "x": 48,
+                "y": 741.53125,
+                "width": 294,
+                "height": 16.25,
+                "scrollWidth": 294,
+                "clientWidth": 294,
+                "font": "",
+                "fontSize": "13px",
+                "color": "rgb(229, 229, 237)",
+                "background": "rgba(0, 0, 0, 0)",
+                "textShadow": "none"
+              }
+            ],
+            "animations": []
+          },
+          "file": "time-travellers-he-phone-results-document-scrolled.png"
+        },
+        "internal": null
+      }
+    }
+  ],
+  "motions": [],
+  "requests": [
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=number-quest-original&runtime=http%3A%2F%2F127.0.0.1%3A35665%2Fnumber-quest-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/number-quest-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/?theme=time-travellers-original&runtime=http%3A%2F%2F127.0.0.1%3A35665%2Ftime-travellers-original"
+    },
+    {
+      "origin": "parent",
+      "method": "GET",
+      "path": "/host.js"
+    },
+    {
+      "origin": "native-runtime",
+      "method": "GET",
+      "path": "/time-travellers-original"
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "findings": [],
+  "cspReceipts": [
+    {
+      "theme": "number-quest-original",
+      "policy": "default-src 'none'; script-src 'sha256-wEya9ea7RN/ydnJk4TIEVgWXMVczR5vUZVfqBLH8lvM='; style-src 'sha256-BuWcvMtO7/phujeE3Np88eNz7HO9RCrTZhnA5LDj5qA=' 'nonce-4VdnZpYDUgkhmQBzflFc6b0m'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "da02135c8f5002655ebaacd6141fe66cad052343a75fcb1d2b4f8284b8425ac8",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    },
+    {
+      "theme": "time-travellers-original",
+      "policy": "default-src 'none'; script-src 'sha256-qc57hTFYZ6pL3Xl4l4/bUTBnWBVmGxQzsFnFef6kNn4='; style-src 'sha256-MsBxg+/E+XTKvHZSKAFBsTXDTh3XjiqSq+b2oLi5+4s=' 'nonce-XriStwJkJNymPtaIw_BAHCCl'; style-src-attr 'unsafe-inline'; img-src data:; font-src data:; media-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors http://127.0.0.1:45430; sandbox allow-scripts",
+      "htmlSha256": "d22282929bccaa555c82208e6fe1cf07d706d33782049e984d97225595dd6815",
+      "exactRetainedJs": true,
+      "exactRetainedCss": true
+    }
+  ],
+  "limits": "Local source runtime acceptance only; no private install/select/save/reopen or production acceptance"
+}

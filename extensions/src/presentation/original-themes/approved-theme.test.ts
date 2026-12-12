@@ -84,8 +84,8 @@ function render(
 }
 
 function questionFrom(markup: string) {
-  return markup.match(
-    /<section[^>]*data-testid="tadazz-question-panel"[\s\S]*?<\/section>/,
+  return /<section[^>]*data-testid="tadazz-question-panel"[\s\S]*?<\/section>/.exec(
+    markup,
   )?.[0]
 }
 
@@ -158,7 +158,9 @@ describe("approved theme version boundary and live content", () => {
           html.match(/class="og-choice-image answer-image"/g),
         ).toHaveLength(count)
         expect(html).toContain('data-ap-picture-answers="true"')
-        for (const answer of answers) expect(html).toContain(answer.alt)
+        for (const answer of answers) {
+          expect(html).toContain(answer.alt)
+        }
       }
     },
   )
@@ -289,7 +291,7 @@ describe("approved theme version boundary and live content", () => {
         expect(html).toContain('data-clock-format="mm:ss"')
         expect(html).toContain('role="timer"')
         expect(
-          html.match(/class="countdown-value"[^>]*>([^<]*)<\/span>/)?.[1],
+          /class="countdown-value"[^>]*>([^<]*)<\/span>/.exec(html)?.[1],
         ).toBe(expected)
       }
       expect(

@@ -23,11 +23,13 @@ const UiContext = createContext<StudioNextUi | null>(null)
 const kinds = new Set(
   getTimelineKindOptions((key) => key).map((item) => item.value),
 )
-let reviewRequest: Promise<string | null> | undefined
+let reviewRequest: Promise<string | null> | undefined = undefined
 
 function readReviewEnvironment() {
   reviewRequest ??= fetch("/api/review-environment", { cache: "no-store" })
-    .then(async (response) => (response.ok ? response.json() : null))
+    .then(async (response): Promise<unknown> =>
+      response.ok ? response.json() : null,
+    )
     .then((value: unknown) => {
       if (
         value &&

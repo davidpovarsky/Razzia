@@ -4,13 +4,24 @@ import {
   PLATFORM_AUDIO_ASSETS,
   CLASSIC_SOUND_PACK,
 } from "@razzia/extensions/core"
-const items = new Map<string, any>()
-function add(url: string, value: any, role?: string) {
+interface InventoryEntry {
+  url: string
+  declarations: unknown[]
+  roles: string[]
+  events?: string[]
+}
+
+const items = new Map<string, InventoryEntry>()
+function add(url: string, value: unknown, role?: string) {
   if (!url.startsWith("/")) {
     return
   }
 
-  const existing = items.get(url) ?? { url, declarations: [], roles: [] }
+  const existing: InventoryEntry = items.get(url) ?? {
+    url,
+    declarations: [],
+    roles: [],
+  }
   existing.declarations.push(value)
 
   if (role && !existing.roles.includes(role)) {
@@ -42,13 +53,15 @@ for (const theme of showThemeRegistry.listLatest()) {
         const row = items.get(asset.url)
         const role = event === "answersMusic" ? "music" : "sfx"
 
+        if (!row) {
+          throw new Error("Audio asset is missing from the local inventory")
+        }
+
         if (!row.roles.includes(role)) {
           row.roles.push(role)
         }
 
-        if (!row.events) {
-          row.events = []
-        }
+        row.events ??= []
 
         if (!row.events.includes(event)) {
           row.events.push(event)

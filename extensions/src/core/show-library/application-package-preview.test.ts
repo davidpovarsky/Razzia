@@ -149,7 +149,11 @@ describe("private package application preview receipt", () => {
     expect(
       showThemeRegistry.get("private-package-theme", "2.0.0"),
     ).toBeUndefined()
-    if (!("kind" in context)) throw new Error("Expected sequence context")
+
+    if (!("kind" in context)) {
+      throw new Error("Expected sequence context")
+    }
+
     expect(
       applicationThemeSequenceContextSchema.safeParse({
         ...context,

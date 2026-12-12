@@ -44,9 +44,9 @@ for (const item of preserved) {
 }
 const receipts = []
 const errors = []
-let browser
-let server
-let deadline
+let browser = undefined
+let server = undefined
+let deadline = undefined
 const check = async (name, run) => {
   const started = Date.now()
   await run()
@@ -65,7 +65,7 @@ try {
         name: "mood-loopback-fixture",
         configureServer(app) {
           app.middlewares.use((req, res, next) => {
-            const url = (req.url || "").split("?")[0]
+            const [url] = (req.url || "").split("?")
 
             if (url === "/api/sound-packs") {
               res.setHeader("Content-Type", "application/json")
@@ -145,7 +145,7 @@ try {
           replacement: path.join(qa, "fixture-media.tsx"),
         },
         ...["common", "web", "socket"].map((name) => ({
-          find: "@razzia/" + name,
+          find: `@razzia/${name}`,
           replacement: path.join(root, "packages", name, "src"),
         })),
         {

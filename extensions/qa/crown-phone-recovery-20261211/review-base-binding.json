@@ -1,0 +1,20 @@
+{
+  "previousReviewHead": "44f98e62475d8b005667206f1ba6b8d91b05727b",
+  "immutableBase": "d57877f625ac97c0fef4b952b238c32cf9698b76",
+  "immutableBaseBranch": "recovery/tadazz-wave4-design-base-20261211-45bfb9f5",
+  "ordinaryMergeCommit": "5bf9e099c7058a4cb761ee473dc5e29b27b2f77d",
+  "forcePush": false,
+  "productFiles": [
+    "extensions/src/presentation/original-themes/RoyalWinnerName.tsx",
+    "extensions/src/presentation/original-themes/approved-theme.css",
+    "extensions/src/presentation/tadazz-show/TadazzV4StageAdapter.tsx",
+    "extensions/src/presentation/tadazz-show/stage-scene-caption.tsx",
+    "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+    "extensions/src/presentation/tadazz-v4/native-stage-layout.test.ts",
+    "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx"
+  ],
+  "productBytesUnchangedFromPreviousReview": true,
+  "exactOriginalSourceEditsPreserved": true,
+  "newBrowserRun": false,
+  "scope": "Review base update only; current engineering privacy/session/metrics changes retained. Original captured data and partial acceptance boundaries stay unchanged."
+}

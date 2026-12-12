@@ -27,6 +27,7 @@ export function BillingPlanList(props: BillingPanelProps) {
               {t(plan.phoneUnlimited ? "eventPlanDetails" : "planDetails", {
                 participants: plan.participants,
                 games: plan.games,
+                count: plan.games,
               })}
             </p>
             {plan.phoneUnlimited && plan.validityDays && (

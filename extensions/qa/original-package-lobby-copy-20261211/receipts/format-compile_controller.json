@@ -1,0 +1,20 @@
+{
+  "startedUtc": "2026-12-11T04:41:26.666570+00:00",
+  "command": [
+    "systemd-run",
+    "--unit=tadazz-design-original-format-1a25e258-f80ded09.service",
+    "--collect",
+    "--wait",
+    "--pipe",
+    "--property=RuntimeMaxSec=140",
+    "--property=MemoryMax=1073741824",
+    "--property=MemorySwapMax=0",
+    "--property=CPUQuota=100%",
+    "--property=TasksMax=128",
+    "--property=PrivateNetwork=yes",
+    "/usr/bin/python3",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-format-1a25e258/run-target-compile.py"
+  ],
+  "returnCode": 0,
+  "finishedUtc": "2026-12-11T04:41:32.955709+00:00"
+}

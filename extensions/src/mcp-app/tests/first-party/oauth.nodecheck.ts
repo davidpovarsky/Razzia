@@ -409,7 +409,7 @@ test("exact client/redirect/resource/PKCE/scope admission rejects unsafe authori
 
 test("confidential client configuration rejects missing, malformed and public-client secrets", () => {
   const base = requireInitializedOptions()
-  const original = base.clients[0]
+  const [original] = base.clients
   for (const client of [
     { ...original, tokenEndpointAuthMethod: "client_secret_post" as const },
     {
@@ -518,16 +518,18 @@ for (const method of ["client_secret_post", "client_secret_basic"] as const) {
         authHeaders(value),
         instance,
       )
-    const metadata = await (
-      await request(
-        "/.well-known/oauth-authorization-server/oauth",
-        "GET",
-        undefined,
-        undefined,
-        {},
-        instance,
-      )
-    ).json()
+    const metadata = requireOAuthObservationRecord(
+      await (
+        await request(
+          "/.well-known/oauth-authorization-server/oauth",
+          "GET",
+          undefined,
+          undefined,
+          {},
+          instance,
+        )
+      ).json(),
+    )
     assert.deepEqual(metadata.token_endpoint_auth_methods_supported, [method])
     const grant = await approve(requireInitializedF().sessions[0], instance)
     const code = {
@@ -546,10 +548,10 @@ for (const method of ["client_secret_post", "client_secret_basic"] as const) {
       {},
       instance,
     )
-    assert.equal((await missing.json()).error, "invalid_client")
+    assert.equal(requireOAuthObservationRecord(await missing.json()).error, "invalid_client")
     const wrong = await post("/oauth/token", code, "wrong-secret")
     assert.equal(wrong.status, method === "client_secret_basic" ? 401 : 400)
-    assert.equal((await wrong.json()).error, "invalid_client")
+    assert.equal(requireOAuthObservationRecord(await wrong.json()).error, "invalid_client")
 
     if (method === "client_secret_basic") {
       assert.equal(
@@ -562,7 +564,7 @@ for (const method of ["client_secret_post", "client_secret_basic"] as const) {
       ...code,
       code_verifier: "X".repeat(43),
     })
-    assert.equal((await badPkce.json()).error, "invalid_grant")
+    assert.equal(requireOAuthObservationRecord(await badPkce.json()).error, "invalid_grant")
     const response = await post("/oauth/token", code)
     assert.equal(response.status, 200, await response.clone().text())
     const tokens = tokenResponseSchema.parse(await response.json())
@@ -574,7 +576,7 @@ for (const method of ["client_secret_post", "client_secret_basic"] as const) {
       resource: config.resource,
     }
     const invalidRefresh = await post("/oauth/token", refresh, "wrong-secret")
-    assert.equal((await invalidRefresh.json()).error, "invalid_client")
+    assert.equal(requireOAuthObservationRecord(await invalidRefresh.json()).error, "invalid_client")
     const rotatedResponse = await post("/oauth/token", refresh)
     assert.equal(rotatedResponse.status, 200)
     const rotated = tokenResponseSchema.parse(await rotatedResponse.json())
@@ -583,7 +585,7 @@ for (const method of ["client_secret_post", "client_secret_basic"] as const) {
       { client_id: clientId, token: rotated.refresh_token },
       "wrong-secret",
     )
-    assert.equal((await invalidRevoke.json()).error, "invalid_client")
+    assert.equal(requireOAuthObservationRecord(await invalidRevoke.json()).error, "invalid_client")
     await instance.verifyAccessToken(rotated.access_token)
     assert.equal(
       (

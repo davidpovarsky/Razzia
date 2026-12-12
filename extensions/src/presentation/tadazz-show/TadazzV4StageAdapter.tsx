@@ -1,3 +1,4 @@
+import { RoyalWinnerName } from "../original-themes/RoyalWinnerName"
 import type { ShowThemeSlotId } from "../../core/show-themes/selection"
 import { useOptionalShowTheme } from "../show-themes/context"
 import {
@@ -65,6 +66,8 @@ export interface TadazzV4StageAdapterProps extends TadazzStageProps {
   v4Labels?: Partial<TadazzV4Labels>
   guessOffLook?: boolean
   fitRevision?: number
+  /** An admitted authored transition owns the post-wipe custom screen. */
+  authoredInterim?: boolean
   onCue?: (cue: TadazzV4Cue) => void
   onQuestionPresented?: (questionKey: string) => void
   onResolveStoryTie?: (contestantIndex: number) => void
@@ -126,6 +129,7 @@ export const TadazzV4StageAdapter = forwardRef<
     reducedMotion = false,
     livePlayback,
     fitRevision = 0,
+    authoredInterim = false,
     className,
     onModeChange,
     onCue,
@@ -163,6 +167,8 @@ export const TadazzV4StageAdapter = forwardRef<
   // The director owns the painted mode. Split socket updates can temporarily
   // remove custom content while it deliberately holds the current scene.
   const heldCustomScreenRef = useRef(customScreen)
+  const authoredInterimRef = useRef(false)
+  authoredInterimRef.current = authoredInterim && Boolean(customScreen)
 
   if (customScreen) {
     heldCustomScreenRef.current = customScreen
@@ -631,8 +637,9 @@ export const TadazzV4StageAdapter = forwardRef<
             icon: e.name[0]?.toUpperCase() || "T",
             streak: e.streak,
           })),
-          round: questionRef.current?.round ?? 1,
-          number: questionRef.current?.number ?? 1,
+          // A seek or reconnect may have no preceding question context.
+          round: questionRef.current?.round ?? undefined,
+          number: questionRef.current?.number,
           totalQuestions: questionRef.current?.totalQuestions ?? null,
           backgroundUrl: p.backdropUrl,
           backgroundFit: p.backdropFit,
@@ -850,6 +857,12 @@ export const TadazzV4StageAdapter = forwardRef<
         recapPagerRef.current?.update(playback)
       },
       async showInterlude({ title, subtitle, eyebrow }) {
+        if (authoredInterimRef.current) {
+          await this.showCustomScreen()
+
+          return
+        }
+
         setScreenMode("none")
         setMode("custom")
         cardsOnStageKeyRef.current = null
@@ -912,6 +925,11 @@ export const TadazzV4StageAdapter = forwardRef<
   useImperativeHandle(ref, () => api, [api])
   const big12Winner =
     theme?.definition.id === "the-big-12" &&
+    screenMode === "win" &&
+    Boolean(winner)
+  const royalWinner =
+    theme?.definition.id === "royal-quiz" &&
+    theme.definition.version === "1.1.0" &&
     screenMode === "win" &&
     Boolean(winner)
   const schoolFinale = schoolFiles ? (
@@ -984,6 +1002,39 @@ export const TadazzV4StageAdapter = forwardRef<
     )
   }
 
+  const renderWinnerName = (): ReactNode => {
+    if (big12Winner && winner) {
+      return (
+        <StageFitText
+          as="span"
+          className="big12-winning-name"
+          text={winner.name}
+          minFontSize={40}
+        />
+      )
+    }
+
+    if (royalWinner && winner) {
+      return <RoyalWinnerName name={winner.name} />
+    }
+
+    return winner?.name ?? ""
+  }
+  const renderWinnerScore = (): ReactNode => {
+    if (royalWinner && winner) {
+      return (
+        <StageFitText
+          as="span"
+          className="royal-winning-score"
+          text={stageLabels.points(winner.score)}
+          minFontSize={32}
+        />
+      )
+    }
+
+    return winner ? stageLabels.points(winner.score) : ""
+  }
+
   const customSlot: ReactNode = (
     <>
       <div
@@ -1001,6 +1052,7 @@ export const TadazzV4StageAdapter = forwardRef<
           .join(" ")}
         data-testid="tadazz-finale-screen"
         data-big12-winner={big12Winner ? "" : undefined}
+        data-royal-winner={royalWinner ? "" : undefined}
       >
         <div className="tz-screen-inner">
           {schoolFinale}
@@ -1078,19 +1130,10 @@ export const TadazzV4StageAdapter = forwardRef<
                 className="tz-win-name"
                 data-testid="tadazz-winner-name"
               >
-                {big12Winner && winner ? (
-                  <StageFitText
-                    as="span"
-                    className="big12-winning-name"
-                    text={winner.name}
-                    minFontSize={40}
-                  />
-                ) : (
-                  (winner?.name ?? "")
-                )}
+                {renderWinnerName()}
               </div>
               <div ref={winScoreRef} className="tz-win-score">
-                {winner ? stageLabels.points(winner.score) : ""}
+                {renderWinnerScore()}
               </div>
             </>
           )}
@@ -1134,6 +1177,7 @@ export const TadazzV4StageAdapter = forwardRef<
       className={className}
       underlay={underlay}
       overlay={overlay}
+      customScreenActive={screenMode !== "none"}
       customScreen={
         schoolFiles ? (
           <SchoolFilesPlaybackProvider

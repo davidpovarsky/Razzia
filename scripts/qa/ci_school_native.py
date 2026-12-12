@@ -548,7 +548,7 @@ def continue_school(repository, candidate, output, dist):
     ):
         result = units.run(phase, argv, seconds, env={"TADAZZ_SCHOOL_NATIVE_RUN_ROOT": str(root),
                                                      "TADAZZ_SCHOOL_NATIVE_DIST": str(dist)}, unset=unset)
-        check.require(result["exit"] == 0, "School phase failed")
+        check.require(result["exit"] == 0, f"School phase failed ({phase})")
         unchanged(repository, candidate, output, dist)
     check.require(check.file_record(repository / check.ORIGINAL_REPORT, repository) == check.load_json(output / "original-report.json", output),
                   "School changed original six-case report")

@@ -22,4 +22,10 @@ function Fixture() {
     </>
   )
 }
-createRoot(document.getElementById("root")!).render(<Fixture />)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing catalogue audio fixture root")
+}
+
+createRoot(rootElement).render(<Fixture />)

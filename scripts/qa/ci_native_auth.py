@@ -1,6 +1,6 @@
 """Run a separate native authentication CI lane on one original checkout.
 
-One original SITE=false build, 23 focused unit cases and the unchanged two
+One original SITE=false build, 26 focused unit cases and the unchanged two
 Playwright pairs. Only the local fixture sends test mail, to an in-process
 capture. Original reports, traces and synthetic config snapshots stay private
 and must be uploaded solely through the repository's sealing action.
@@ -419,7 +419,7 @@ def main():
                "state": "STARTING", "original153Changed": False,
                "sourceUnchanged": False, "headUnchanged": False,
                "productionAcceptance": False, "brandedAccountAcceptance": False,
-               "browserCasesPlanned": 4, "unitCasesPlanned": 23,
+               "browserCasesPlanned": 4, "unitCasesPlanned": 26,
                "maxEvidenceBytes": MAX_EVIDENCE_BYTES}
     save(evidence / "run.json", summary)
     exit_code = 1

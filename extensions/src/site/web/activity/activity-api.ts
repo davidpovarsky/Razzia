@@ -37,7 +37,11 @@ export function activityQuery(
   extra: Record<string, string | undefined> = {},
 ) {
   const query = new URLSearchParams()
-  for (const [key, value] of Object.entries({ ...filters, ...extra })) {
+  const values: Record<string, string | number | undefined> = {
+    ...filters,
+    ...extra,
+  }
+  for (const [key, value] of Object.entries(values)) {
     if (value !== undefined && value !== "") {
       query.set(key, String(value))
     }
@@ -96,6 +100,31 @@ export function mergeActivityEvents(
   return [...records.values()]
     .sort((a, b) => b.sequence - a.sequence)
     .slice(0, limit)
+}
+
+export function activityChunks(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  signal: AbortSignal,
+): AsyncIterable<Uint8Array, undefined, undefined> {
+  return {
+    [Symbol.asyncIterator]() {
+      return {
+        async next(): Promise<IteratorResult<Uint8Array, undefined>> {
+          if (signal.aborted) {
+            return { done: true, value: undefined }
+          }
+
+          const chunk = await reader.read()
+
+          if (chunk.done) {
+            return { done: true, value: undefined }
+          }
+
+          return { done: false, value: chunk.value }
+        },
+      }
+    },
+  }
 }
 
 /** Parse standard SSE frames. A caller preserves the unfinished remainder. */
@@ -177,7 +206,7 @@ export function calendarDateUtc(
     second: "2-digit",
     hourCycle: "h23",
   })
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 4; i += 1) {
     const parts = formatter.formatToParts(new Date(candidate))
     const read = (key: string) =>
       Number(parts.find((part) => part.type === key)?.value)

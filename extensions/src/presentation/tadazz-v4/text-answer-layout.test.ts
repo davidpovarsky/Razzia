@@ -10,7 +10,7 @@ const answers = [
 ].map((title) => ({ title }))
 const images = answers.map((a, i) => ({
   ...a,
-  imageUrl: "/image-" + i + ".png",
+  imageUrl: `/image-${i}.png`,
 }))
 describe("answer layout uses real content, never numeral artwork", () => {
   it("uses text cards without image placeholders", () => {
@@ -20,7 +20,9 @@ describe("answer layout uses real content, never numeral artwork", () => {
     expect(html).toContain('data-answer-layout="text"')
     expect(html).not.toContain("answer-monogram")
     expect(html).not.toContain("tz-photo-frame")
-    for (const answer of answers) expect(html).toContain(answer.title)
+    for (const answer of answers) {
+      expect(html).toContain(answer.title)
+    }
   })
   it("uses image cards for a complete image set", () => {
     const html = renderToString(
@@ -53,7 +55,9 @@ describe("answer layout uses real content, never numeral artwork", () => {
       }),
     )
     expect(html).not.toContain("tz-photo-frame")
-    for (const answer of answers) expect(html).toContain(answer.title)
+    for (const answer of answers) {
+      expect(html).toContain(answer.title)
+    }
   })
   it("retains result semantics on text cards", () => {
     const html = renderToString(

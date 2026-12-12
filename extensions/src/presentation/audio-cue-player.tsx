@@ -406,41 +406,43 @@ export const AudioCuePlayer = ({
     volume: number
     attempt: symbol
   } | null>(null)
-  useLayoutEffect(() => {
-    // Native stage motion emits entrance cues from layout effects. Stop the
-    // abandoned screen during layout cleanup, before those new cues can start.
-    // A passive cleanup would instead cancel the new screen's entrance sound.
-    return () => {
-      pendingEffectRef.current = null
-      effectAttemptsRef.current = new WeakMap()
-      lastEffectRef.current = { url: "", at: 0 }
-      for (const element of [
-        sfxRef.current,
-        revealRef.current,
-        timerEndRef.current,
-        spotlightRef.current,
-        tickRef.current,
-      ]) {
-        element?.pause()
-      }
+  useLayoutEffect(
+    () =>
+      // Native stage motion emits entrance cues from layout effects. Stop the
+      // abandoned screen during layout cleanup, before those new cues can start.
+      // A passive cleanup would instead cancel the new screen's entrance sound.
+      () => {
+        pendingEffectRef.current = null
+        effectAttemptsRef.current = new WeakMap()
+        lastEffectRef.current = { url: "", at: 0 }
+        for (const element of [
+          sfxRef.current,
+          revealRef.current,
+          timerEndRef.current,
+          spotlightRef.current,
+          tickRef.current,
+        ]) {
+          element?.pause()
+        }
 
-      if (duckTimerRef.current) {
-        clearTimeout(duckTimerRef.current)
-        duckTimerRef.current = null
-      }
+        if (duckTimerRef.current) {
+          clearTimeout(duckTimerRef.current)
+          duckTimerRef.current = null
+        }
 
-      protectedUntilRef.current = 0
-      setDucked(false)
-      setTimerEnding(false)
-    }
-  }, [
-    gameId,
-    activeCardKey,
-    screenKey,
-    epoch,
-    scenePlayback?.completionScope,
-    audioContext,
-  ])
+        protectedUntilRef.current = 0
+        setDucked(false)
+        setTimerEnding(false)
+      },
+    [
+      gameId,
+      activeCardKey,
+      screenKey,
+      epoch,
+      scenePlayback?.completionScope,
+      audioContext,
+    ],
+  )
   const callbacksRef = useRef({
     onPlaybackStartedProp,
     onDurationProp,
@@ -1640,22 +1642,22 @@ export const AudioCuePlayer = ({
   useEffect(() => {
     const handleCue = (event: Event) => {
       const {
-        paused,
-        userPaused,
-        muted,
-        masterVolume,
-        eventOnly,
-        audioBlocked,
-        theme,
-        interactionTheme,
-        suppliedAudioExtras,
-        cardAudioCues,
-        sceneAudio,
-        phase,
-        audioContext,
+        paused: cuePaused,
+        userPaused: cueUserPaused,
+        muted: cueMuted,
+        masterVolume: cueMasterVolume,
+        eventOnly: cueEventOnly,
+        audioBlocked: cueAudioBlocked,
+        theme: cueTheme,
+        interactionTheme: cueInteractionTheme,
+        suppliedAudioExtras: cueAudioExtras,
+        cardAudioCues: cueCardAudioCues,
+        sceneAudio: cueSceneAudio,
+        phase: cuePhase,
+        audioContext: cueAudioContext,
       } = cueContextRef.current
 
-      if (paused || userPaused || muted) {
+      if (cuePaused || cueUserPaused || cueMuted) {
         return
       }
 
@@ -1674,7 +1676,7 @@ export const AudioCuePlayer = ({
       }
 
       if (
-        eventOnly &&
+        cueEventOnly &&
         detail.name !== "answer-selected" &&
         detail.name !== "answer-submitted" &&
         !detail.name?.startsWith("personal-")
@@ -1684,17 +1686,17 @@ export const AudioCuePlayer = ({
 
       const effect = resolveGameAudioEffect({
         name: detail.name ?? "",
-        audioContext,
-        audio: suppliedAudioExtras,
-        cardAudioCues: phase === "scene" ? undefined : cardAudioCues,
-        sceneEffects: sceneAudio?.effects,
+        audioContext: cueAudioContext,
+        audio: cueAudioExtras,
+        cardAudioCues: cuePhase === "scene" ? undefined : cueCardAudioCues,
+        sceneEffects: cueSceneAudio?.effects,
         theme:
-          interactionTheme &&
+          cueInteractionTheme &&
           (detail.name === "answer-selected" ||
             detail.name === "answer-submitted" ||
             detail.name?.startsWith("personal-"))
-            ? interactionTheme
-            : theme,
+            ? cueInteractionTheme
+            : cueTheme,
         fallbackUrl: detail.url,
         fallbackVolume: detail.volume,
       })
@@ -1832,12 +1834,12 @@ export const AudioCuePlayer = ({
         sfxLevelRef.current = level
       }
 
-      sfx.volume = level * masterVolume
+      sfx.volume = level * cueMasterVolume
 
-      if (audioBlocked) {
+      if (cueAudioBlocked) {
         pendingEffectRef.current = {
           element: sfx,
-          volume: level * masterVolume,
+          volume: level * cueMasterVolume,
           attempt,
         }
 
@@ -1861,7 +1863,7 @@ export const AudioCuePlayer = ({
         if (disposition === "blocked") {
           pendingEffectRef.current = {
             element: sfx,
-            volume: level * masterVolume,
+            volume: level * cueMasterVolume,
             attempt,
           }
           setAudioBlocked(true)

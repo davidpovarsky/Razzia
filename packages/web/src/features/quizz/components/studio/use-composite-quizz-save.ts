@@ -24,10 +24,59 @@ import {
 import { ApiError, api, unwrap } from "@razzia/web/lib/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
-import { useEffect, useRef, useState, type BaseSyntheticEvent } from "react"
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type BaseSyntheticEvent,
+} from "react"
 import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
+
+// Compare the own data returned by the configured URL/JSON search parser.
+function hasSameParsedSearch(current: unknown, next: unknown): boolean {
+  if (current === next) {
+    return true
+  }
+
+  if (
+    current === null ||
+    next === null ||
+    typeof current !== "object" ||
+    typeof next !== "object" ||
+    Array.isArray(current) !== Array.isArray(next)
+  ) {
+    return false
+  }
+
+  if (
+    Array.isArray(current) &&
+    Array.isArray(next) &&
+    current.length !== next.length
+  ) {
+    return false
+  }
+
+  const currentEntries = new Map<string, unknown>(Object.entries(current))
+  const nextEntries = new Map<string, unknown>(Object.entries(next))
+
+  if (currentEntries.size !== nextEntries.size) {
+    return false
+  }
+
+  for (const [key, value] of currentEntries) {
+    if (
+      !nextEntries.has(key) ||
+      !hasSameParsedSearch(value, nextEntries.get(key))
+    ) {
+      return false
+    }
+  }
+
+  return true
+}
 
 /** Composite persistence and conflict handling belong to the downstream editor. */
 export function useCompositeQuizzSave() {
@@ -83,7 +132,13 @@ export function useCompositeQuizzSave() {
       ? extras.quizId
       : null)
   const navigationBlocker = useBlocker({
-    shouldBlockFn: () => hasUnsavedChanges && !allowNavigation.current,
+    // In-place navigation keeps this editor and its unsaved input mounted.
+    shouldBlockFn: ({ current, next }) =>
+      hasUnsavedChanges &&
+      !allowNavigation.current &&
+      (current.routeId !== next.routeId ||
+        current.pathname !== next.pathname ||
+        !hasSameParsedSearch(current.search, next.search)),
     enableBeforeUnload: () => hasUnsavedChanges && !allowNavigation.current,
     withResolver: true,
   })
@@ -325,8 +380,7 @@ export function useCompositeQuizzSave() {
 
   // Autosave only an existing identity, through the same revision/conflict path.
   // Recovery decisions and conflicts always require the user's existing dialog.
-  const saveRef = useRef(handleSave)
-  saveRef.current = handleSave
+  const saveFromAutoEffect = useEffectEvent(() => handleSave())
   const content = JSON.stringify([watchedValues, extras])
   useEffect(() => {
     if (
@@ -349,7 +403,7 @@ export function useCompositeQuizzSave() {
 
       lastAutoAttempt.current = content
       autoSaving.current = true
-      void saveRef.current().finally(() => {
+      void saveFromAutoEffect().finally(() => {
         autoSaving.current = false
       })
     }, 1400)

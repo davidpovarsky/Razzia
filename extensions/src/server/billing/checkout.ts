@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "./checkout-identity"
 import { createHash } from "node:crypto"
 import { isEventLicence, type BillingCurrency } from "../../core/billing"
 import type { BillingConfig } from "./config"
@@ -33,7 +34,11 @@ export class BillingCheckout {
     this.provider = provider
     this.entitlements = entitlements
   }
-  async create(tenantId: string, request: CheckoutRequest) {
+  async create(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     if (request.grantId) {
       throw new BillingError("invalidRequest", 400)
     }
@@ -132,15 +137,19 @@ export class BillingCheckout {
     // Persist before the network call. An uncertain response is never retried as a new charge.
     this.db.transaction(() => {
       if (
-        this.db.sql.prepare("SELECT 1 FROM billing_intents WHERE id=?").get(id)
+        checkoutRequestProvider(this.db, tenantId, request.requestId) !==
+        undefined
       ) {
         throw new BillingError("checkoutPending")
       }
 
+      // Recheck the saved source under the same write lock as deletion.
+      validateSourceQuiz?.()
+
       this.db.sql
         .prepare(
-          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,game_id,created_at,source_quiz_id)
-        VALUES (?,?,?,?,?,?,?,?)`,
+          `INSERT INTO billing_intents (id,tenant_id,plan_json,price_id,currency,game_id,created_at,source_quiz_id,unique_participants)
+        VALUES (?,?,?,?,?,?,?,?,?)`,
         )
         .run(
           id,
@@ -151,6 +160,7 @@ export class BillingCheckout {
           request.gameId ?? null,
           now,
           request.quizId ?? null,
+          isEventLicence(plan.id) ? 1 : 0,
         )
     })
     const customer = this.db.sql

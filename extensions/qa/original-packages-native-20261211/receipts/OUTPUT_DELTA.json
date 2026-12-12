@@ -1,0 +1,22 @@
+[
+  {
+    "id": "number-quest-original",
+    "jsIdentical": true,
+    "assetsIdentical": true,
+    "onlyCssDelta": {
+      "before": ".nq-question-foot{font-size:clamp(13px,1.3vw,18px);color:#e5e5ed;text-align:center;margin:clamp(20px,4.2vh,34px) 0 0}",
+      "after": ".nq-question-foot{font-size:clamp(13px,1.3vw,18px);color:#e5e5ed;text-align:center;margin:clamp(16px,2vh,24px) 0 0}"
+    },
+    "allOtherCssIdentical": true
+  },
+  {
+    "id": "time-travellers-original",
+    "jsIdentical": true,
+    "assetsIdentical": true,
+    "onlyCssDelta": {
+      "before": ".tt-question-foot{font-size:clamp(13px,1.3vw,18px);color:#e5e5ed;text-align:center;margin:clamp(20px,4.2vh,34px) 0 0}",
+      "after": ".tt-question-foot{font-size:clamp(13px,1.3vw,18px);color:#e5e5ed;text-align:center;margin:clamp(16px,2vh,24px) 0 0}"
+    },
+    "allOtherCssIdentical": true
+  }
+]

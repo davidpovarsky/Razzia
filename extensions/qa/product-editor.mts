@@ -11,7 +11,24 @@ const page = await browser.newPage({
 })
 page.setDefaultTimeout(15000)
 page.setDefaultNavigationTimeout(25000)
-const results: any = {
+interface EditorCheck {
+  name: string
+  status: "PASS"
+  [detail: string]: unknown
+}
+interface EditorResults {
+  at: string
+  browser: string
+  evidenceType: string
+  checks: EditorCheck[]
+  errors: string[]
+  httpErrors: Array<{ status: number; path: string }>
+  quizId?: string
+  status?: "PASS" | "FAIL"
+  error?: string
+  body?: string
+}
+const results: EditorResults = {
   at: new Date().toISOString(),
   browser: browser.version(),
   evidenceType: "original UI and API, isolated synthetic account",
@@ -28,21 +45,69 @@ page.on("response", (r) => {
     })
   }
 })
-const record = (name: string, details: any = {}) => {
+const record = (name: string, details: Record<string, unknown> = {}) => {
   results.checks.push({ name, status: "PASS", ...details })
   writeFileSync(`${out}/editor-results.json`, JSON.stringify(results, null, 2))
   console.log(name, "PASS")
 }
-async function panel(id: string) {
-  const panel = page.getByTestId(`editor-panel-${id}`)
+function isFixtureRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+function requireFixtureRecord(
+  value: unknown,
+  message: string,
+): Record<string, unknown> {
+  if (!isFixtureRecord(value)) {
+    throw new TypeError(message)
+  }
 
-  if (!(await panel.isVisible())) {
+  return value
+}
+function requireFixtureArray(value: unknown, message: string): unknown[] {
+  if (!Array.isArray(value)) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+function readFixtureMailCode(value: unknown, address: string): string {
+  const row = requireFixtureRecord(
+    requireFixtureRecord(value, "Missing synthetic mail record")[address],
+    "Missing synthetic address mail",
+  )
+  const { code } = row
+
+  if (typeof code !== "string") {
+    throw new TypeError("Synthetic email code must be text")
+  }
+
+  return code
+}
+function readStoredQuiz(value: unknown): {
+  questions: Array<Record<string, unknown>>
+} {
+  const questions = requireFixtureArray(
+    requireFixtureRecord(value, "Stored quiz must be an object").questions,
+    "Stored quiz questions must be an array",
+  )
+
+  if (!questions.every(isFixtureRecord)) {
+    throw new TypeError("Stored questions must be objects")
+  }
+
+  return { questions }
+}
+
+async function panel(id: string) {
+  const panelLocator = page.getByTestId(`editor-panel-${id}`)
+
+  if (!(await panelLocator.isVisible())) {
     await page.getByTestId(`editor-panel-toggle-${id}`).click()
   }
 
-  await expect(panel).toBeVisible()
+  await expect(panelLocator).toBeVisible()
 
-  return panel
+  return panelLocator
 }
 
 try {
@@ -55,10 +120,12 @@ try {
     .getByRole("button", { name: "Create free account", exact: true })
     .click()
   await expect(page.getByLabel("Six-digit code")).toBeVisible()
-  const mail = JSON.parse(
+  const mail: unknown = JSON.parse(
     readFileSync(".site-test-config/test-mail.json", "utf8"),
   )
-  await page.getByLabel("Six-digit code").fill(mail[address].code)
+  await page
+    .getByLabel("Six-digit code")
+    .fill(readFixtureMailCode(mail, address))
   await page.getByRole("button", { name: "Verify email", exact: true }).click()
   await expect(
     page.getByText("Email verified. You can now log in.", { exact: true }),
@@ -73,7 +140,7 @@ try {
   const game = await seedSynthetic(
     page,
     headers,
-    "TQL isolated slide selection " + Date.now(),
+    `TQL isolated slide selection ${Date.now()}`,
   )
   results.quizId = game.id
   await page.goto(`/manager/quizz/${game.id}?lng=en`)
@@ -106,14 +173,22 @@ try {
   const response = await saved
   expect(response.status()).toBe(200)
   await expect(page.getByTestId("editor-save-btn")).toBeEnabled()
-  const stored = await (
-    await page.request.get(`/api/quizz/${game.id}`, { headers })
-  ).json()
-  expect(stored.questions.map((q: any) => q.question)).toEqual([
+  const stored = readStoredQuiz(
+    await (await page.request.get(`/api/quizz/${game.id}`, { headers })).json(),
+  )
+  expect(stored.questions.map((q) => q.question)).toEqual([
     "First fixture?",
     "Second question independently edited?",
   ])
-  expect(stored.questions[1].answers[0]).toBe("Correct second answer")
+  expect(
+    requireFixtureArray(
+      requireFixtureRecord(
+        stored.questions[1],
+        "Missing stored second question",
+      ).answers,
+      "Stored second answers must be an array",
+    )[0],
+  ).toBe("Correct second answer")
   record("save-second-slide-200-persisted-with-first-unchanged")
   await page.goto(`/manager/quizz/${game.id}?lng=en`)
   await expect(page.getByTestId("editor-save-btn")).toBeEnabled()
@@ -137,7 +212,9 @@ try {
   results.status = "FAIL"
   results.error = String(error)
   results.body = (await page.locator("body").textContent())?.slice(-7000)
-  await page.screenshot({ path: `${out}/editor-failure.png` }).catch(() => {})
+  await page.screenshot({ path: `${out}/editor-failure.png` }).catch(() => {
+    /* Preserve the primary failure if its screenshot cannot be saved. */
+  })
   console.log(String(error))
   process.exitCode = 1
 } finally {

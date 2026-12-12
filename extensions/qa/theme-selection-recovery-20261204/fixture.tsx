@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ComponentProps } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import i18next from "i18next"
@@ -17,8 +17,8 @@ await i18n.init({
 })
 const documentFor = (account: string) => {
   const document = builderDocumentFixture()
-  document.id = "theme-" + account
-  document.name = "Synthetic Theme " + account
+  document.id = `theme-${account}`
+  document.name = `Synthetic Theme ${account}`
 
   return {
     document,
@@ -30,19 +30,23 @@ const documentFor = (account: string) => {
 const publications = { a: documentFor("a"), b: documentFor("b") }
 const account = (id: string) =>
   setToken(
-    "local." +
-      btoa(
-        JSON.stringify({
-          sub: "synthetic-" + id,
-          exp: Math.floor(Date.now() / 1000) + 3600,
-          role: "manager",
-        }),
-      ) +
-      ".synthetic",
+    `local.${btoa(
+      JSON.stringify({
+        sub: `synthetic-${id}`,
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        role: "manager",
+      }),
+    )}.synthetic`,
   )
 account("a")
-const selected: any[] = []
-let redraw = () => {}
+interface SelectionRecord {
+  account: ReturnType<typeof getClientId>
+  value: Parameters<
+    ComponentProps<typeof PublishedCompositionSelect>["onSelect"]
+  >[0]
+}
+const selected: SelectionRecord[] = []
+let redraw: () => void = () => undefined
 function App() {
   const [revision, setRevision] = useState(0)
   redraw = () => setRevision((n) => n + 1)
@@ -57,7 +61,13 @@ function App() {
     </I18nextProvider>
   )
 }
-createRoot(document.getElementById("root")!).render(<App />)
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Theme-selection fixture root is missing")
+}
+
+createRoot(root).render(<App />)
 Object.assign(window, {
   themeSelectionQA: {
     publications,

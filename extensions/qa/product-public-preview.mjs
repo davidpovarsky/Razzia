@@ -34,6 +34,7 @@ const results = {
   evidenceType: "real-browser-original-application-original-api",
   scenarios: [],
 }
+
 try {
   for (const id of ids) {
     const page = await browser.newPage({
@@ -46,10 +47,13 @@ try {
     const errors = []
     page.on("pageerror", (e) => errors.push(e.message))
     page.on("response", (r) => {
-      if (r.status() >= 400) failures.push({ url: r.url(), status: r.status() })
+      if (r.status() >= 400) {
+        failures.push({ url: r.url(), status: r.status() })
+      }
     })
     const item = { id, status: "NOT_RUN", errors, failures }
     const started = Date.now()
+
     try {
       const response = await page.request.get(
         `${origin}/api/extensions/preview/public/${id}`,
@@ -59,7 +63,11 @@ try {
         status: response.status(),
         sha256: createHash("sha256").update(bytes).digest("hex"),
       }
-      if (response.status() !== 200) throw Error("public source unavailable")
+
+      if (response.status() !== 200) {
+        throw Error("public source unavailable")
+      }
+
       const source = JSON.parse(bytes)
       item.revision = source.source.immutableRevision
       item.questionCount = source.show.cards.filter((c) =>
@@ -75,18 +83,24 @@ try {
       item.openedNative = true
       item.initialPhase = await stage.getAttribute("data-preview-phase")
       const pause = page.getByRole("button", { name: "Pause", exact: true })
-      if (await pause.isVisible()) await pause.click()
+
+      if (await pause.isVisible()) {
+        await pause.click()
+      }
+
       const next = page.getByRole("button", { name: "Next", exact: true })
       const firstQuestion = source.show.cards.find((c) =>
         ["quiz", "survey"].includes(c.kind),
       )
-      for (let n = 0; n < 10; n++) {
+      for (let n = 0; n < 10; n += 1) {
         if (
           await stage.getByText(firstQuestion.question, { exact: true }).count()
         ) {
           item.firstQuestion = firstQuestion.question
+
           break
         }
+
         const before = await stage.getAttribute("data-preview-chapter-index")
         await next.click()
         await expect(stage).not.toHaveAttribute(
@@ -95,8 +109,10 @@ try {
         )
         await stage.waitFor()
       }
-      if (!item.firstQuestion)
+
+      if (!item.firstQuestion) {
         throw Error("could not reach first authored question using Next")
+      }
 
       // BEGIN first-authored-question paint checkpoint
       item.firstQuestionPaint = await beginFirstQuestionPaint(stage, {
@@ -133,9 +149,15 @@ try {
       await requireFirstQuestionPaint(stage, item.firstQuestionPaint, expect)
       // END first-authored-question paint admission
       await page.screenshot({ path: `${out}/preview-${id}.png` })
-      if (errors.length) throw Error("page error")
-      if (failures.some((f) => !f.url.endsWith("/branding/theme.json")))
+
+      if (errors.length) {
+        throw Error("page error")
+      }
+
+      if (failures.some((f) => !f.url.endsWith("/branding/theme.json"))) {
         throw Error("failed runtime resource")
+      }
+
       await page.getByRole("button", { name: "Close", exact: true }).click()
       await page.locator(".game-viewer-dialog").waitFor({ state: "hidden" })
       item.closed = true
@@ -145,8 +167,11 @@ try {
       item.error = String(error)
       await page
         .screenshot({ path: `${out}/preview-${id}-failure.png` })
-        .catch(() => {})
+        .catch(() => {
+          /* Preserve the primary failure if its screenshot cannot be saved. */
+        })
     }
+
     item.elapsedMs = Date.now() - started
     results.scenarios.push(item)
     writeFileSync(
@@ -159,4 +184,7 @@ try {
 } finally {
   await browser.close()
 }
-if (results.scenarios.some((s) => s.status !== "PASS")) process.exitCode = 1
+
+if (results.scenarios.some((s) => s.status !== "PASS")) {
+  process.exitCode = 1
+}

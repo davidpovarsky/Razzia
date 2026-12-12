@@ -22,6 +22,7 @@ vi.mock(
       children,
     useThemeCatalogStatus: () => ({
       available: catalog.available.get(catalog.owner) ?? [],
+      registry: showThemeRegistry,
       failed: catalog.failed,
       retry: catalog.retry,
     }),
@@ -102,7 +103,7 @@ beforeEach(() => {
 })
 
 describe("Studio account theme gallery", () => {
-  it("shows the account catalogue in order with exact installed names, versions and private posters", () => {
+  it("shows exact account designs with preview/use actions and no borrowed game covers", () => {
     const html = render()
 
     expect(html).toContain('data-testid="studio-theme-designs"')
@@ -110,7 +111,9 @@ describe("Studio account theme gallery", () => {
     expect(html).toContain('data-theme-source="installed"')
     expect(html).toContain("<h3>My account design</h3>")
     expect(html).toContain("<bdi>2.3.0</bdi>")
-    expect(html).toContain('src="/media/account_gallery_2_3_0.png"')
+    expect(html).toContain("Use this theme")
+    expect(html).toContain('class="studio-theme-thumbnail"')
+    expect(html).not.toContain("<img")
     for (const definition of bundled) {
       expect(html).toContain(
         renderToStaticMarkup(
@@ -140,10 +143,22 @@ describe("Studio account theme gallery", () => {
 
     expect(visibleRefs(html)).toContain(ref(source))
     expect(visibleRefs(html)).toContain(ref(updated))
-    expect(html).toMatch(
-      /data-theme-version="19.0.0" data-theme-source="installed"><img src="\/media\/tadazz_classic_19_0_0.png"/u,
+    expect(html).toContain(
+      'data-theme-version="19.0.0" data-theme-source="installed"',
     )
     expect(html).toContain("<h3>My classic edition</h3>")
+  })
+
+  it("searches the design name while customer game titles remain only selection inputs", () => {
+    const html = renderToStaticMarkup(
+      createElement(StudioThemeDesigns, {
+        accountId: catalog.owner,
+        search: "My account design",
+        games: [{ id: "customer-game", subject: "Unrelated game name" }],
+      }),
+    )
+    expect(visibleRefs(html)).toEqual([ref(external)])
+    expect(html).not.toContain("Unrelated game name")
   })
 
   it("keeps the current account designs visible when a refresh fails and offers retry", () => {

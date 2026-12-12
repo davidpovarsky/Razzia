@@ -8,11 +8,15 @@ import { useTranslation } from "react-i18next"
 import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../../components/game-viewer/GameViewer"
 import { getPublicDemo } from "../../../core/show-library/public-demo-catalogue"
-import { tadaShowV1Schema } from "../../../core/show-authoring-schema"
+import {
+  tadaShowV1Schema,
+  type AuthoredCard,
+} from "../../../core/show-authoring-schema"
 import { authoredShowToNativeBundleDraft } from "../../../core/show-authoring-convert"
 import {
   resolveShowTheme,
   resolveThemeBackdrop,
+  type ShowThemeSlotId,
 } from "../../../core/show-themes"
 import { themeSlotForSceneKind } from "../../../presentation/show-themes/scene"
 import { isOriginalThemeId } from "../../../core/show-themes/original-theme-families"
@@ -78,6 +82,13 @@ const soundtrackByPhase: Record<Phase, SoundtrackSlotId> = {
   interlude: "roundStart",
   media: "question",
   finish: "finale",
+}
+
+function authoredDurationMs(
+  card: Extract<AuthoredCard, { kind: "transition" | "media" }>,
+  fallbackMs: number,
+): number {
+  return card.durationMs ?? fallbackMs
 }
 
 // Public solo play consumes the same authored questions and global theme as
@@ -199,13 +210,21 @@ function CataloguePlayer({
   const authoredCard = authoredDemo
     ? authoredSequence.at(authoredPosition)?.card
     : undefined
-  const currentAuthoredScene = authoredDemo
-    ? authoredCard?.kind !== "quiz" && authoredCard?.kind !== "survey"
-      ? authoredCard
-      : undefined
-    : sceneOffset >= 0
-      ? followupScenes.at(sceneOffset)
-      : undefined
+  const currentAuthoredScene = (() => {
+    if (authoredDemo) {
+      if (authoredCard?.kind !== "quiz" && authoredCard?.kind !== "survey") {
+        return authoredCard
+      }
+
+      return undefined
+    }
+
+    if (sceneOffset >= 0) {
+      return followupScenes.at(sceneOffset)
+    }
+
+    return undefined
+  })()
   const familyMedia =
     familyDemo && phase === "media" && currentAuthoredScene?.kind === "media"
       ? currentAuthoredScene
@@ -223,16 +242,29 @@ function CataloguePlayer({
       }),
     [show.defaults?.showTheme, activeCard?.themeOverrides],
   )
-  const visualSlot =
-    activeCard && activeCard.kind !== "quiz" && activeCard.kind !== "survey"
-      ? themeSlotForSceneKind(activeCard.kind)
-      : phase === "results"
-        ? "resultsReveal"
-        : phase === "voting"
-          ? "voting"
-          : phase === "intro"
-            ? "opening"
-            : "question"
+  const visualSlot = ((): ShowThemeSlotId => {
+    if (
+      activeCard &&
+      activeCard.kind !== "quiz" &&
+      activeCard.kind !== "survey"
+    ) {
+      return themeSlotForSceneKind(activeCard.kind)
+    }
+
+    if (phase === "results") {
+      return "resultsReveal"
+    }
+
+    if (phase === "voting") {
+      return "voting"
+    }
+
+    if (phase === "intro") {
+      return "opening"
+    }
+
+    return "question"
+  })()
   const visualBackdrop = resolveThemeBackdrop(
     theme,
     visualSlot,
@@ -404,7 +436,22 @@ function CataloguePlayer({
       totalQuestions: questions.length,
       round:
         Math.floor(
-          position / (familyDemo ? 8 : originalDemo ? 2 : celebration ? 5 : 4),
+          position /
+            (() => {
+              if (familyDemo) {
+                return 8
+              }
+
+              if (originalDemo) {
+                return 2
+              }
+
+              if (celebration) {
+                return 5
+              }
+
+              return 4
+            })(),
         ) + 1,
       note: card.note,
       ...(card.media?.type === "image"
@@ -574,7 +621,7 @@ function CataloguePlayer({
       return
     }
 
-    const card = step.card
+    const { card } = step
     leadIn.cancel()
     authoredPositionRef.current = position
     authoredEpochRef.current += 1
@@ -597,7 +644,13 @@ function CataloguePlayer({
       await stage.current?.showLeaderboard(
         [{ id: "solo-player", name: t("You"), score }],
         t(card.title ?? "Your score"),
-        celebration ? (card.key === "final-podium" ? 3 : 5) : undefined,
+        ((): 3 | 5 | undefined => {
+          if (!celebration) {
+            return undefined
+          }
+
+          return card.key === "final-podium" ? 3 : 5
+        })(),
       )
 
       return
@@ -615,13 +668,21 @@ function CataloguePlayer({
     }
 
     transition(
-      card.kind === "opening"
-        ? "intro"
-        : card.kind === "closing"
-          ? "finish"
-          : card.kind === "media"
-            ? "media"
-            : "interlude",
+      ((): Phase => {
+        if (card.kind === "opening") {
+          return "intro"
+        }
+
+        if (card.kind === "closing") {
+          return "finish"
+        }
+
+        if (card.kind === "media") {
+          return "media"
+        }
+
+        return "interlude"
+      })(),
     )
     await stage.current?.showCustomScreen()
   }
@@ -811,7 +872,7 @@ function CataloguePlayer({
     ) {
       const timer = window.setTimeout(
         () => completeAuthoredScene(card.key, epoch),
-        Math.max(0, card.durationMs ?? 2500),
+        Math.max(0, authoredDurationMs(card, 2500)),
       )
 
       return () => window.clearTimeout(timer)
@@ -827,7 +888,7 @@ function CataloguePlayer({
       timers.push(
         window.setTimeout(
           () => completeAuthoredScene(card.key, epoch),
-          Math.max(0, card.durationMs ?? 3000),
+          Math.max(0, authoredDurationMs(card, 3000)),
         ),
       )
     }
@@ -839,7 +900,7 @@ function CataloguePlayer({
         () => failAuthoredMedia(card.key, epoch),
         Math.max(
           card.mediaEndFallbackMs ?? 0,
-          (card.durationMs ?? 8000) + 1500,
+          authoredDurationMs(card, 8000) + 1500,
         ),
       ),
     )
@@ -1082,38 +1143,50 @@ function CataloguePlayer({
               ref={stage}
               customScreen={
                 openingScreen ??
-                (familyDemo &&
-                currentAuthoredScene &&
-                ["opening", "transition", "closing"].includes(
-                  currentAuthoredScene.kind,
-                ) ? (
-                  <FamilyMixupEvent
-                    scene={{
-                      ...currentAuthoredScene,
-                      id: currentAuthoredScene.key,
-                    }}
-                  />
-                ) : celebration &&
-                  currentAuthoredScene &&
-                  (currentAuthoredScene.kind === "opening" ||
-                    currentAuthoredScene.kind === "transition" ||
-                    currentAuthoredScene.kind === "closing") ? (
-                  <section
-                    className="celebration-stage-title"
-                    aria-label={currentAuthoredScene.title}
-                  >
-                    <h2 data-studio-element="title">
-                      {currentAuthoredScene.title}
-                    </h2>
-                    <p data-studio-element="subtitle">
-                      {currentAuthoredScene.kind === "transition"
-                        ? currentAuthoredScene.description
-                        : currentAuthoredScene.subtitle}
-                    </p>
-                  </section>
-                ) : familyMedia ? (
-                  <div />
-                ) : undefined)
+                (() => {
+                  if (
+                    familyDemo &&
+                    currentAuthoredScene &&
+                    ["opening", "transition", "closing"].includes(
+                      currentAuthoredScene.kind,
+                    )
+                  ) {
+                    return (
+                      <FamilyMixupEvent
+                        scene={{
+                          ...currentAuthoredScene,
+                          id: currentAuthoredScene.key,
+                        }}
+                      />
+                    )
+                  }
+
+                  if (
+                    celebration &&
+                    currentAuthoredScene &&
+                    (currentAuthoredScene.kind === "opening" ||
+                      currentAuthoredScene.kind === "transition" ||
+                      currentAuthoredScene.kind === "closing")
+                  ) {
+                    return (
+                      <section
+                        className="celebration-stage-title"
+                        aria-label={currentAuthoredScene.title}
+                      >
+                        <h2 data-studio-element="title">
+                          {currentAuthoredScene.title}
+                        </h2>
+                        <p data-studio-element="subtitle">
+                          {currentAuthoredScene.kind === "transition"
+                            ? currentAuthoredScene.description
+                            : currentAuthoredScene.subtitle}
+                        </p>
+                      </section>
+                    )
+                  }
+
+                  return familyMedia ? <div /> : undefined
+                })()
               }
               overlay={
                 familyMedia ? (

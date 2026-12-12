@@ -53,7 +53,7 @@ await build({
             ({ path: filename }) => ({
               contents: execFileSync(
                 "git",
-                ["show", base + ":" + path.relative(root, filename)],
+                ["show", `${base}:${path.relative(root, filename)}`],
                 { cwd: root, encoding: "utf8" },
               ),
               loader: "tsx",
@@ -115,11 +115,13 @@ const server = createServer((req, res) => {
     '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const checks = [],
   errors = [],
   shots = []
-let browser
+let browser = undefined
 
 try {
   browser = await chromium.launch({
@@ -132,10 +134,13 @@ try {
   })
   page.setDefaultTimeout(5000)
   page.on("pageerror", (error) => errors.push(String(error.stack ?? error)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.hostCommandQa))
   const reset = (options) =>
-    page.evaluate((options) => window.hostCommandQa.reset(options), options)
+    page.evaluate(
+      (qaResetOptions) => window.hostCommandQa.reset(qaResetOptions),
+      options,
+    )
   const records = () => page.evaluate(() => window.hostCommandQa.records())
   const keys = async (key) => {
     await page.getByTestId("public-game").click()
@@ -293,15 +298,15 @@ try {
       await reset({ phase: "responses" })
       const updateHistory = (index, title) =>
         page.evaluate(
-          ({ index, title }) =>
+          ({ index: qaHistoryIndex, title: qaHistoryTitle }) =>
             window.hostCommandQa.update({
               qaCurrentQuestion: 3,
               extras: {
                 canPrevious: true,
                 viewingHistory: {
-                  index,
+                  index: qaHistoryIndex,
                   data: {
-                    questionText: title,
+                    questionText: qaHistoryTitle,
                     answers: ["Yes", "No"],
                     solutions: [0],
                     playerAnswersCount: 1,
@@ -407,13 +412,15 @@ try {
   })
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const files = []
 for (const filename of originalFiles) {
   const bytes = baseline
-    ? execFileSync("git", ["show", base + ":" + filename], { cwd: root })
+    ? execFileSync("git", ["show", `${base}:${filename}`], { cwd: root })
     : await readFile(path.join(root, filename))
   files.push({ path: filename, sha256: hash(bytes) })
 }
@@ -423,7 +430,7 @@ if (!baseline) {
     "host-command-channel.ts",
     "use-host-game-command.ts",
   ]) {
-    const relative = "packages/web/src/features/game/components/" + filename
+    const relative = `packages/web/src/features/game/components/${filename}`
     files.push({
       path: relative,
       sha256: hash(await readFile(path.join(root, relative))),
@@ -448,8 +455,8 @@ const receipt = {
   bundles: { js: hash(js), css: hash(css) },
 }
 await writeFile(
-  path.join(here, label + "-browser-results.json"),
-  JSON.stringify(receipt, null, 2) + "\n",
+  path.join(here, `${label}-browser-results.json`),
+  `${JSON.stringify(receipt, null, 2)}\n`,
 )
 console.log(
   JSON.stringify(

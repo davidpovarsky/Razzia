@@ -5,7 +5,7 @@ import { I18nextProvider } from "react-i18next"
 import { PlatformThemeProvider } from "@razzia/extensions/platform-ui"
 import { createPlatformAudioExtras } from "@razzia/extensions/core"
 import { SoundPackSettings } from "@razzia/web/features/quizz/components/studio/sound-pack-settings"
-import { FixtureEditor } from "./fixture-context"
+import { FixtureEditor, type FixtureExtras } from "./fixture-context"
 import "./fixture.css"
 import de from "../../src/locales/de/extensions.json"
 import en from "../../src/locales/en/extensions.json"
@@ -45,7 +45,7 @@ function Fixture() {
   const [quizzId, setGame] = useState("mood-synthetic-show-a")
   const [locale, setLocale] = useState("en")
   const [fills, setFills] = useState<unknown[]>([])
-  const [extras, setExtras] = useState(() => {
+  const [extras, setExtras] = useState<FixtureExtras>(() => {
     const audio = createPlatformAudioExtras()
     audio.cues.start = { ...audio.cues.start, enabled: false }
     audio.effects = { "timer-ended": { mode: "mute", volume: 0, loop: false } }
@@ -72,11 +72,11 @@ function Fixture() {
           volume: player.volume,
         })),
       setGame,
-      language: async (locale: string) => {
-        document.documentElement.lang = locale
-        document.documentElement.dir = locale === "he" ? "rtl" : "ltr"
-        setLocale(locale)
-        await i18next.changeLanguage(locale)
+      language: async (nextLocale: string) => {
+        document.documentElement.lang = nextLocale
+        document.documentElement.dir = nextLocale === "he" ? "rtl" : "ltr"
+        setLocale(nextLocale)
+        await i18next.changeLanguage(nextLocale)
       },
     },
   })
@@ -109,4 +109,10 @@ function Fixture() {
     </I18nextProvider>
   )
 }
-createRoot(document.getElementById("root")!).render(<Fixture />)
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Missing mood fixture root")
+}
+
+createRoot(root).render(<Fixture />)

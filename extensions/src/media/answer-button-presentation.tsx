@@ -83,7 +83,7 @@ export function AnswerVisualContent({
   children: ReactNode
 }) {
   return (
-    <div className="col-span-3 row-start-2 flex min-w-0 flex-col items-start gap-1.5 wrap-break-word drop-shadow-md sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-2">
+    <div className="col-span-3 row-start-2 flex min-w-0 flex-col items-start gap-1.5 wrap-break-word sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-2">
       {image && (
         <div className="relative max-h-20 w-auto overflow-hidden rounded-lg bg-black/10 sm:max-h-28 md:max-h-32">
           <img
@@ -116,8 +116,8 @@ export function AnswerVisualContent({
   )
 }
 
-/** The shared response timeline supplies percentage samples. Fill the card,
- * not a separate track, and never lag a pause/seek with a CSS transition. */
+// The shared response timeline supplies percentage samples. Fill the card,
+// not a separate track, and never lag a pause/seek with a CSS transition.
 export function AnswerPercentageBar({
   percentage,
   correct,
@@ -138,14 +138,21 @@ export function AnswerPercentageBar({
       className="pointer-events-none absolute inset-y-0 left-0"
       style={{
         width: `${Math.min(100, Math.max(0, percentage))}%`,
-        backgroundColor:
-          correct === true
-            ? "#4ade8073"
-            : correct === false
-              ? "#f8717173"
-              : leader
-                ? "#fbbf2459"
-                : "#ffffff40",
+        backgroundColor: (() => {
+          if (correct === true) {
+            return "#4ade8073"
+          }
+
+          if (correct === false) {
+            return "#f8717173"
+          }
+
+          if (leader) {
+            return "#fbbf2459"
+          }
+
+          return "#ffffff40"
+        })(),
       }}
       aria-hidden="true"
       data-testid={testId}
@@ -170,7 +177,7 @@ export function AnswerPercentageLabel({
           className="flex flex-col items-end text-right leading-tight"
         >
           <span
-            className="text-base font-extrabold whitespace-nowrap tabular-nums drop-shadow-md md:text-xl"
+            className="text-base font-extrabold whitespace-nowrap tabular-nums md:text-xl"
             dir="ltr"
           >
             {percentage}%

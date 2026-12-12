@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/harness-v5-lobby-copy/native-check.mjs",
+    "build",
+    "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+    "7702986e75bfe17f1de941a9aa704be7758e319d",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/lobby-copy-build-01",
+    "unused",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/AFTER_RUNTIME_LOCATOR.json"
+  ],
+  "initialAvailableBytes": 7131983872,
+  "initialFreeDiskBytes": 6487805952,
+  "finalFreeDiskBytes": 6485983232,
+  "elapsedSeconds": 1.055,
+  "peakOwnedRssBytes": 154193920,
+  "budgetStop": null,
+  "returncode": 0,
+  "remainingOwnedPids": [],
+  "log": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/lobby-copy-build-01.log",
+  "output": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/lobby-copy-build-01"
+}

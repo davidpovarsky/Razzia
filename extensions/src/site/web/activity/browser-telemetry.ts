@@ -13,6 +13,12 @@ export type ActivityConsent = "granted" | "denied" | null
 
 export type ActivityPageKey =
   | "landing"
+  | "pricing"
+  | "game_details"
+  | "design_preview"
+  | "signup"
+  | "signup_verify"
+  | "login"
   | "studio"
   | "editor"
   | "gallery"
@@ -24,6 +30,10 @@ export type ActivityPageKey =
   | "unknown"
 
 export const ACTIVITY_PREFERENCE_KEY = "tadazz.activity.preference.v1"
+
+const MAX_QUEUE_EVENTS = 100
+const MAX_BATCH_EVENTS = 25
+const MAX_KEEPALIVE_BYTES = 64 * 1024
 
 export interface CollectorConfig {
   enabled: boolean
@@ -47,9 +57,49 @@ interface Dependencies {
 }
 
 /** A coarse route label only. Never return a path, code, game ID or search string. */
-export function activityPageKey(pathname: string): ActivityPageKey {
-  if (pathname === "/") {
-    return "landing"
+export function activityPageKey(
+  pathname: string,
+  search = "",
+): ActivityPageKey {
+  if (pathname === "/" || /^\/site\/?$/u.test(pathname)) {
+    switch (new URLSearchParams(search).get("view")) {
+      case "pricing":
+        return "pricing"
+
+      case "product":
+        return "game_details"
+
+      case "preview":
+
+      case "demo":
+        return "design_preview"
+
+      case "store":
+        return "gallery"
+
+      default:
+        return "landing"
+    }
+  }
+
+  if (/^\/(?:site\/)?signup\/?$/u.test(pathname)) {
+    return "signup"
+  }
+
+  if (/^\/verify\/?$/u.test(pathname)) {
+    return "signup_verify"
+  }
+
+  if (/^\/(?:site\/)?login\/?$/u.test(pathname)) {
+    return "login"
+  }
+
+  if (pathname === "/manager/checkout") {
+    return "checkout"
+  }
+
+  if (pathname.startsWith("/studio/package-preview/")) {
+    return "design_preview"
   }
 
   if (/^\/client(?:\/access)?\/?$/u.test(pathname)) {
@@ -87,11 +137,30 @@ export function activityPageKey(pathname: string): ActivityPageKey {
   return "unknown"
 }
 
+/** Used only in memory to distinguish catalogue navigation. Never send this key. */
+export function activityPageIdentity(pathname: string, search = ""): string {
+  const pageKey = activityPageKey(pathname, search)
+  const params = new URLSearchParams(search)
+  const game =
+    pageKey === "game_details" || pageKey === "design_preview"
+      ? params.get("game")
+      : null
+  const catalogueSlug = game && /^[a-z0-9-]{1,64}$/u.test(game) ? game : ""
+
+  return `${pathname}:${pageKey}:${catalogueSlug}`
+}
+
 export function activityPageMetadata(
   pageKey: ActivityPageKey,
-  referrer: string,
-  search: string,
-  allowedCampaigns: readonly string[],
+  {
+    referrer,
+    search,
+    allowedCampaigns,
+  }: {
+    referrer: string
+    search: string
+    allowedCampaigns: readonly string[]
+  },
 ): ActivityMetadata {
   const metadata: ActivityMetadata = { pageKey }
 
@@ -155,13 +224,15 @@ export function createBrowserActivity(deps: Dependencies) {
     consentRequired: true,
     allowedCampaigns: [],
   }
-  let initialization: Promise<void> | undefined
+  let initialization: Promise<void> | undefined = undefined
   let queue: Array<{ event: BrowserActivityInput; attempts: number }> = []
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let pending: Promise<void> | undefined
-  let controller: AbortController | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined = undefined
+  const pending = new Map<
+    Promise<void>,
+    { controller: AbortController; bodyBytes: number }
+  >()
   let generation = 0
-  let queueCredential: string | null | undefined
+  let queueCredential: string | null | undefined = undefined
   let queueManaged = false
   const listeners = new Set<() => void>()
   const publish = (changes: Partial<Snapshot>) => {
@@ -181,9 +252,9 @@ export function createBrowserActivity(deps: Dependencies) {
       void flush()
     }, 1000)
   }
-  const flush = (): Promise<void> => {
-    if (pending) {
-      return pending
+  const flush = (beforeNavigation = false): Promise<void> => {
+    if (!beforeNavigation && pending.size) {
+      return Promise.all(pending.keys()).then(() => undefined)
     }
 
     if (!permitted() || !queue.length) {
@@ -199,9 +270,25 @@ export function createBrowserActivity(deps: Dependencies) {
       return Promise.resolve()
     }
 
-    const batch = queue.splice(0, 25),
+    const batch = queue.slice(0, MAX_BATCH_EVENTS),
       version = generation
-    controller = new AbortController()
+    const body = JSON.stringify({
+      schemaVersion: 1,
+      consent: "granted",
+      events: batch.map((item) => item.event),
+    })
+    const bodyBytes = new TextEncoder().encode(body).byteLength
+    const inFlightBytes = [...pending.values()].reduce(
+      (total, { bodyBytes: requestBytes }) => total + requestBytes,
+      0,
+    )
+
+    if (beforeNavigation && inFlightBytes + bodyBytes > MAX_KEEPALIVE_BYTES) {
+      return Promise.resolve()
+    }
+
+    queue.splice(0, batch.length)
+    const controller = new AbortController()
     const headers = managed
       ? managedClientHeaders({ "Content-Type": "application/json" })
       : new Headers({ "Content-Type": "application/json" })
@@ -210,7 +297,7 @@ export function createBrowserActivity(deps: Dependencies) {
       headers.set("Authorization", `Bearer ${token}`)
     }
 
-    pending = deps
+    const request: Promise<void> = deps
       .fetch("/api/activity/collect", {
         method: "POST",
         headers,
@@ -218,11 +305,7 @@ export function createBrowserActivity(deps: Dependencies) {
         cache: "no-store",
         signal: controller.signal,
         keepalive: true,
-        body: JSON.stringify({
-          schemaVersion: 1,
-          consent: "granted",
-          events: batch.map((item) => item.event),
-        }),
+        body,
       })
       .then((response) => {
         if (response.status >= 500 || response.status === 429) {
@@ -244,18 +327,38 @@ export function createBrowserActivity(deps: Dependencies) {
             .filter((item) => item.attempts < 2)
             .map((item) => ({ ...item, attempts: item.attempts + 1 })),
           ...queue,
-        ].slice(0, 100)
+        ].slice(0, MAX_QUEUE_EVENTS)
       })
       .finally(() => {
-        pending = undefined
-        controller = undefined
+        pending.delete(request)
         schedule()
       })
+    pending.set(request, { controller, bodyBytes })
 
-    return pending
+    return request
+  }
+  // Start only already queued keepalive batches; never delay a real navigation.
+  // The browser may still reject delivery. No consent or identity guard changes.
+  const flushBeforeNavigation = (): Promise<void> => {
+    const requests: Array<Promise<void>> = []
+    let remaining = Math.min(queue.length, MAX_QUEUE_EVENTS)
+
+    while (remaining > 0 && permitted()) {
+      const queued = queue.length
+      requests.push(flush(true))
+      const dispatched = queued - queue.length
+
+      if (dispatched === 0) {
+        break
+      }
+
+      remaining -= dispatched
+    }
+
+    return Promise.all(requests).then(() => undefined)
   }
   const discard = () => {
-    generation++
+    generation += 1
     queue = []
     queueCredential = undefined
 
@@ -264,7 +367,9 @@ export function createBrowserActivity(deps: Dependencies) {
     }
 
     timer = undefined
-    controller?.abort()
+    for (const { controller } of pending.values()) {
+      controller.abort()
+    }
   }
 
   return {
@@ -287,14 +392,16 @@ export function createBrowserActivity(deps: Dependencies) {
             throw new Error("configuration-unavailable")
           }
 
-          const result = (await response.json()) as CollectorConfig
+          const result = (await response.json()) as Partial<
+            Record<keyof CollectorConfig, unknown>
+          >
           config = {
             enabled: result.enabled === true && result.consentRequired === true,
             consentRequired: true,
             allowedCampaigns: Array.isArray(result.allowedCampaigns)
               ? result.allowedCampaigns
                   .filter(
-                    (value) =>
+                    (value: unknown): value is string =>
                       typeof value === "string" &&
                       /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/u.test(value),
                   )
@@ -325,9 +432,9 @@ export function createBrowserActivity(deps: Dependencies) {
         return
       }
 
-      const inFlight = pending
+      const inFlight = [...pending.keys()]
       discard()
-      await inFlight
+      await Promise.all(inFlight)
 
       try {
         const response = await deps.fetch("/api/activity/collect", {
@@ -362,7 +469,7 @@ export function createBrowserActivity(deps: Dependencies) {
       queueCredential = credential
       queueManaged = managed
 
-      if (queue.length >= 100) {
+      if (queue.length >= MAX_QUEUE_EVENTS) {
         return false
       }
       // UUIDs and timestamps are created only after explicit consent.
@@ -380,12 +487,13 @@ export function createBrowserActivity(deps: Dependencies) {
 
       return true
     },
-    flush,
+    flush: () => flush(),
+    flushBeforeNavigation,
     discard,
   }
 }
 
-let browser: ReturnType<typeof createBrowserActivity> | undefined
+let browser: ReturnType<typeof createBrowserActivity> | undefined = undefined
 
 export function browserActivity() {
   browser ??= createBrowserActivity({
@@ -411,6 +519,20 @@ export function observeActivity(
     return browserActivity().observe(name, metadata)
   } catch {
     return false
+  }
+}
+
+/** Capture the explicit action, not a successful game creation. */
+export function noteCreateGameRequested() {
+  if (
+    observeActivity("editor.create.requested", {
+      pageKey: activityPageKey(
+        window.location.pathname,
+        window.location.search,
+      ),
+    })
+  ) {
+    void browserActivity().flushBeforeNavigation()
   }
 }
 

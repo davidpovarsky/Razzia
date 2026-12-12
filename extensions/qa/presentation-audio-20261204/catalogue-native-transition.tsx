@@ -7,7 +7,13 @@ import type { TadazzV4StageHandle } from "../../src/presentation/tadazz-v4/types
 import type { AudioCuePlayerProps } from "../../src/presentation/audio-cue-player"
 import { createPlatformAudioExtras } from "../../src/core/platform-audio-defaults"
 const audio = createPlatformAudioExtras()
-audio.soundtrack!.question = {
+const { soundtrack } = audio
+
+if (!soundtrack) {
+  throw new Error("Missing soundtrack defaults for catalogue transition fixture")
+}
+
+soundtrack.question = {
   mode: "mute",
   volume: 0,
   loop: false,
@@ -45,7 +51,7 @@ function Fixture() {
   })
   const emit = (name: string) =>
     playEffect(name, `native-qa:${props.epoch}:${name}`)
-  ;(window as any).nativeQa = { ready: true, emit }
+  Object.assign(window, { nativeQa: { ready: true, emit } })
 
   return (
     <>
@@ -99,5 +105,11 @@ function Fixture() {
     </>
   )
 }
-const root = createRoot(document.getElementById("root")!)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing catalogue transition fixture root")
+}
+
+const root = createRoot(rootElement)
 root.render(<Fixture />)

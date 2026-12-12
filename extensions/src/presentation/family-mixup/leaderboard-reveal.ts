@@ -1,3 +1,7 @@
+function pageAtIndex<T>(pages: readonly T[], index: number): T | undefined {
+  return pages[index]
+}
+
 /** Presentation-only choreography. Never changes a player's authoritative score. */
 export function familyLeaderboardPages<T>(
   entries: readonly T[],
@@ -15,7 +19,10 @@ export function familyLeaderboardPages<T>(
     return all
   }
 
-  const selected = all[Math.max(0, Math.min(all.length - 1, Math.trunc(page)))]
+  const selected = pageAtIndex(
+    all,
+    Math.max(0, Math.min(all.length - 1, Math.trunc(page))),
+  )
 
   return selected ? [selected] : []
 }

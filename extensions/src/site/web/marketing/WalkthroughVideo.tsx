@@ -3,9 +3,9 @@ import { useState } from "react"
 import { Play } from "lucide-react"
 
 const media = "/tadazz-show/walkthrough"
-const video = media + "/tadazz-walkthrough-78dc39fe.mp4"
-const poster = media + "/tadazz-walkthrough-78dc39fe-poster.webp"
-const captions = media + "/tadazz-walkthrough-78dc39fe-en.vtt"
+const video = `${media}/tadazz-walkthrough-78dc39fe.mp4`
+const poster = `${media}/tadazz-walkthrough-78dc39fe-poster.webp`
+const captions = `${media}/tadazz-walkthrough-78dc39fe-en.vtt`
 
 type Translate = (text: string) => string
 
@@ -34,7 +34,7 @@ export function WalkthroughVideo({ t }: { t: Translate }) {
           aria-label={t("Tadazz product walkthrough")}
         >
           <source
-            src={media + "/tadazz-walkthrough-78dc39fe.webm"}
+            src={`${media}/tadazz-walkthrough-78dc39fe.webm`}
             type="video/webm"
           />
           <source src={video} type="video/mp4" />

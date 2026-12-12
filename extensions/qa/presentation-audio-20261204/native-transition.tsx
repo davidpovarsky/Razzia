@@ -36,7 +36,7 @@ function Fixture() {
         detail: { name, identity: `native-qa:${props.epoch}:${name}` },
       }),
     )
-  ;(window as any).nativeQa = { ready: true }
+  Object.assign(window, { nativeQa: { ready: true } })
 
   return (
     <>
@@ -66,4 +66,10 @@ function Fixture() {
     </>
   )
 }
-createRoot(document.getElementById("root")!).render(<Fixture />)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing native transition fixture root")
+}
+
+createRoot(rootElement).render(<Fixture />)

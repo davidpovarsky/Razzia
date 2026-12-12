@@ -1,0 +1,566 @@
+{
+  "schema": "tadazz-native-visual-evidence-v1",
+  "conversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "createdAt": "2026-12-11T02:55:56.411500+00:00",
+  "baselineSource": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "finalComposedSource": "072bf5894e9ec335ee0e254a948ddc40771c4a3d",
+  "physicalDevice": false,
+  "independentQualityAcceptance": false,
+  "syntheticData": true,
+  "imageEditing": false,
+  "images": [
+    {
+      "file": "before-pp-answers-phone-he.png",
+      "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "run": "native-pass-03",
+      "case": "before-perfect-pair-answers-phone-he",
+      "mode": "before",
+      "width": 390,
+      "height": 844,
+      "bytes": 82157,
+      "sha256": "f26c2f8857b36df93b21061a678af90a4be2944144195e11ed0244586fafe619",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": null,
+      "nativeRoute": "actual-TadazzV4Stage",
+      "bundle": {
+        "scriptSha256": "60ec910a6e946143ca89d690f85c0e7e7ca5aa340cb096a7f42fae6ead1fbb6c",
+        "cssSha256": "6d182cdb06e1592c28aef3bcb5cb566d055c8675600ca026289130c0e232c613",
+        "inputs": 2863
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-eedf2e65024081b2.tsx.txt",
+          "sha256": "eedf2e65024081b20caa5a2c960dd2cb6bd6863831d359cce88898a59b0ded55"
+        },
+        "driver": {
+          "file": "capture-sources/driver-a63cea152bc285b4.mjs.txt",
+          "sha256": "a63cea152bc285b4f6d6ca800a2ae67d1a9ab712ecce1cd036a8173f0c75bcb5"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-03/before-perfect-pair-answers-phone-he.png"
+    },
+    {
+      "file": "after-pp-answers-phone-he.png",
+      "sourceCommit": "71dee44db19512d9defd23226f12a0db22b41e8e",
+      "run": "native-pass-05",
+      "case": "after-perfect-pair-answers-phone-he",
+      "mode": "after",
+      "width": 390,
+      "height": 844,
+      "bytes": 140445,
+      "sha256": "b0658e0c42c4b490726e8568d11ecc69505131b473399546386d436f06694b53",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": ["portrait"],
+      "nativeRoute": "actual-TadazzV4Stage",
+      "bundle": {
+        "scriptSha256": "e0dfbd550248180f0d8b5543473113306ad6c2a4fb509f33a157cffc9487e566",
+        "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+        "inputs": 2874
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-02bd35140413dcd0.tsx.txt",
+          "sha256": "02bd35140413dcd0ad191767a9de28ea0165e94acb64ac1097e33fd84e160f53"
+        },
+        "driver": {
+          "file": "capture-sources/driver-b99b36787a75b52b.mjs.txt",
+          "sha256": "b99b36787a75b52ba3f5ea444f9bf6121f9cae81e50412e0fd0cc5639c9f0dec"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-05/after-perfect-pair-answers-phone-he.png"
+    },
+    {
+      "file": "before-big12-instructions-phone-he.png",
+      "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "run": "native-pass-03",
+      "case": "before-the-big-12-instructions-phone-he",
+      "mode": "before",
+      "width": 390,
+      "height": 844,
+      "bytes": 91094,
+      "sha256": "b83d70702aa98531a5c5e66984cedfe263426cbe5205d489497688bd1e2a80b3",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": null,
+      "nativeRoute": "actual-factory-converter-director-adapter",
+      "bundle": {
+        "scriptSha256": "60ec910a6e946143ca89d690f85c0e7e7ca5aa340cb096a7f42fae6ead1fbb6c",
+        "cssSha256": "6d182cdb06e1592c28aef3bcb5cb566d055c8675600ca026289130c0e232c613",
+        "inputs": 2863
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-eedf2e65024081b2.tsx.txt",
+          "sha256": "eedf2e65024081b20caa5a2c960dd2cb6bd6863831d359cce88898a59b0ded55"
+        },
+        "driver": {
+          "file": "capture-sources/driver-a63cea152bc285b4.mjs.txt",
+          "sha256": "a63cea152bc285b4f6d6ca800a2ae67d1a9ab712ecce1cd036a8173f0c75bcb5"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-03/before-the-big-12-instructions-phone-he.png"
+    },
+    {
+      "file": "after-big12-instructions-phone-he.png",
+      "sourceCommit": "da444adaefca70b08872db26e391fbfd9b1d0fe1",
+      "run": "native-pass-04",
+      "case": "after-the-big-12-instructions-phone-he",
+      "mode": "after",
+      "width": 390,
+      "height": 844,
+      "bytes": 223754,
+      "sha256": "64b49b76e0e007474ef7c246a362807a25985af152774247966f737d9a286871",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": ["portrait"],
+      "nativeRoute": "actual-factory-converter-director-adapter",
+      "bundle": {
+        "scriptSha256": "951ff45fdd574dc4561330acce641aee5e8334bb408157af2bd940c8ed399cd7",
+        "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+        "inputs": 2874
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-71c2bfe60a22a68f.tsx.txt",
+          "sha256": "71c2bfe60a22a68fb6b003746dac00c87ffcee6fef84046034a70b45942d80a3"
+        },
+        "driver": {
+          "file": "capture-sources/driver-6103b321758d8090.mjs.txt",
+          "sha256": "6103b321758d8090100d3cd20616f05736551f27758a900432d4402b4e59fdf7"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-04/after-the-big-12-instructions-phone-he.png"
+    },
+    {
+      "file": "after-big12-star-list-phone-he.png",
+      "sourceCommit": "da444adaefca70b08872db26e391fbfd9b1d0fe1",
+      "run": "native-pass-04",
+      "case": "after-the-big-12-leaderboard-phone-he",
+      "mode": "after",
+      "width": 390,
+      "height": 844,
+      "bytes": 237286,
+      "sha256": "edd788dc8cb81863bca56758e85b16e7a307ce090e87a4e57becf3f73e65730b",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": ["portrait"],
+      "nativeRoute": "actual-TadazzV4Stage",
+      "bundle": {
+        "scriptSha256": "951ff45fdd574dc4561330acce641aee5e8334bb408157af2bd940c8ed399cd7",
+        "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+        "inputs": 2874
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-71c2bfe60a22a68f.tsx.txt",
+          "sha256": "71c2bfe60a22a68fb6b003746dac00c87ffcee6fef84046034a70b45942d80a3"
+        },
+        "driver": {
+          "file": "capture-sources/driver-6103b321758d8090.mjs.txt",
+          "sha256": "6103b321758d8090100d3cd20616f05736551f27758a900432d4402b4e59fdf7"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-04/after-the-big-12-leaderboard-phone-he.png"
+    },
+    {
+      "file": "after-big12-star-list-short-scrolled.png",
+      "sourceCommit": "072bf5894e9ec335ee0e254a948ddc40771c4a3d",
+      "run": "native-pass-07",
+      "case": "after-big12-short-starlist-scrolled",
+      "mode": "after",
+      "width": 390,
+      "height": 600,
+      "bytes": 184730,
+      "sha256": "5bdf54f507d3df34f51c4d104c93921552ab58a36228f5b18fbd91f74932a021",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": ["portrait"],
+      "nativeRoute": "actual-TadazzV4Stage",
+      "bundle": {
+        "scriptSha256": "423fcad609f85668e8086f00f111541518832344ccec6cc2c6283df955f65d23",
+        "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+        "inputs": 2874
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-02bd35140413dcd0.tsx.txt",
+          "sha256": "02bd35140413dcd0ad191767a9de28ea0165e94acb64ac1097e33fd84e160f53"
+        },
+        "driver": {
+          "file": "capture-sources/driver-d9c070d1d79db926.mjs.txt",
+          "sha256": "d9c070d1d79db926dbc9535da1a1ec0db9d9a9814719f7914b3485f453950631"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-07/after-big12-short-starlist-scrolled.png"
+    },
+    {
+      "file": "before-pp-public-preview-ipad.png",
+      "sourceCommit": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+      "run": "native-pass-03",
+      "case": "before-perfect-pair-public-preview-ipad",
+      "mode": "before",
+      "width": 1024,
+      "height": 768,
+      "bytes": 900154,
+      "sha256": "ddec7c527014a2b8c268ac65b79c891d636cd5370566ac6950eb9da4f8e94701",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": null,
+      "nativeRoute": "native-public-preview",
+      "bundle": {
+        "scriptSha256": "60ec910a6e946143ca89d690f85c0e7e7ca5aa340cb096a7f42fae6ead1fbb6c",
+        "cssSha256": "6d182cdb06e1592c28aef3bcb5cb566d055c8675600ca026289130c0e232c613",
+        "inputs": 2863
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-eedf2e65024081b2.tsx.txt",
+          "sha256": "eedf2e65024081b20caa5a2c960dd2cb6bd6863831d359cce88898a59b0ded55"
+        },
+        "driver": {
+          "file": "capture-sources/driver-a63cea152bc285b4.mjs.txt",
+          "sha256": "a63cea152bc285b4f6d6ca800a2ae67d1a9ab712ecce1cd036a8173f0c75bcb5"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-03/before-perfect-pair-public-preview-ipad.png"
+    },
+    {
+      "file": "after-pp-public-preview-ipad.png",
+      "sourceCommit": "da444adaefca70b08872db26e391fbfd9b1d0fe1",
+      "run": "native-pass-04",
+      "case": "after-perfect-pair-public-preview-ipad",
+      "mode": "after",
+      "width": 1024,
+      "height": 768,
+      "bytes": 900154,
+      "sha256": "ddec7c527014a2b8c268ac65b79c891d636cd5370566ac6950eb9da4f8e94701",
+      "captureStatus": "CAPTURED",
+      "visualReview": "opened by design worker; see README for bounded observations",
+      "nativeLayout": [null],
+      "nativeRoute": "native-public-preview",
+      "bundle": {
+        "scriptSha256": "951ff45fdd574dc4561330acce641aee5e8334bb408157af2bd940c8ed399cd7",
+        "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+        "inputs": 2874
+      },
+      "snapshots": {
+        "fixture": {
+          "file": "capture-sources/fixture-71c2bfe60a22a68f.tsx.txt",
+          "sha256": "71c2bfe60a22a68fb6b003746dac00c87ffcee6fef84046034a70b45942d80a3"
+        },
+        "driver": {
+          "file": "capture-sources/driver-6103b321758d8090.mjs.txt",
+          "sha256": "6103b321758d8090100d3cd20616f05736551f27758a900432d4402b4e59fdf7"
+        }
+      },
+      "originalFile": "/mnt/development/projects/tadazz-design-native-evidence-a98c060f/native-pass-04/after-perfect-pair-public-preview-ipad.png"
+    }
+  ],
+  "runs": {
+    "native-pass-03": {
+      "sourceCommits": {
+        "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+        "after": "2b1a1272a9a3f2ebd1a24f8377b133658a3a06b1"
+      },
+      "status": "CAPTURED_AWAITING_VISUAL_REVIEW",
+      "cases": 20,
+      "capturedPNGs": 20,
+      "caseFailures": [],
+      "errors": [],
+      "blockedRequests": 0,
+      "nativeReportSha256": "b6510e5ed0d1da9ebf21c2e8c698640ca9071820f17bb41ffd20b9b69818786a",
+      "elapsedSeconds": 53.806,
+      "peakOwnedRssBytes": 772071424,
+      "budgetStop": null,
+      "returncode": 0
+    },
+    "native-pass-05": {
+      "sourceCommits": {
+        "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+        "after": "71dee44db19512d9defd23226f12a0db22b41e8e"
+      },
+      "status": "CAPTURE_WITH_FINDINGS",
+      "cases": 14,
+      "capturedPNGs": 13,
+      "caseFailures": [
+        {
+          "case": "after-big12-short-starlist",
+          "failures": [
+            "locator.hover: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.leader-board')\n    - locator resolved to <div class=\"leader-board\">…</div>\n  - attempting hover action\n    2 × waiting for element to be visible and stable\n      - element is visible and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"tz-viewport tzv4-viewport\" data-native-responsive=\"portrait\" data-testid=\"tadazz-stage-viewport\">…</div> intercepts pointer events\n    - retrying hover action\n    - waiting 20ms\n    2 × waiting for element to be visible and stable\n      - element is visible and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"tz-viewport tzv4-viewport\" data-native-responsive=\"portrait\" data-testid=\"tadazz-stage-viewport\">…</div> intercepts pointer events\n    - retrying hover action\n      - waiting 100ms\n    58 × waiting for element to be visible and stable\n       - element is visible and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"tz-viewport tzv4-viewport\" data-native-responsive=\"portrait\" data-testid=\"tadazz-stage-viewport\">…</div> intercepts pointer events\n     - retrying hover action\n       - waiting 500ms\n\n    at /mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/qa/native-recovery-20261211/native-check.mjs:214:83"
+          ]
+        }
+      ],
+      "errors": [],
+      "blockedRequests": 0,
+      "nativeReportSha256": "2952906ddc707ccf2d9f5560dcd97aa5048ef7bf2c6e0a7adfdb98a6eae06a11",
+      "elapsedSeconds": 56.649,
+      "peakOwnedRssBytes": 629600256,
+      "budgetStop": null,
+      "returncode": 0
+    },
+    "native-pass-04": {
+      "sourceCommits": {
+        "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+        "after": "da444adaefca70b08872db26e391fbfd9b1d0fe1"
+      },
+      "status": "CAPTURED_AWAITING_VISUAL_REVIEW",
+      "cases": 28,
+      "capturedPNGs": 28,
+      "caseFailures": [],
+      "errors": [],
+      "blockedRequests": 0,
+      "nativeReportSha256": "3f876360d4cb7d14f46e641569cd374c8460aadec985b4c381664b89953b20a6",
+      "elapsedSeconds": 44.617,
+      "peakOwnedRssBytes": 629325824,
+      "budgetStop": null,
+      "returncode": 0
+    },
+    "native-pass-07": {
+      "sourceCommits": {
+        "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+        "after": "072bf5894e9ec335ee0e254a948ddc40771c4a3d"
+      },
+      "status": "CAPTURED_AWAITING_VISUAL_REVIEW",
+      "cases": 1,
+      "capturedPNGs": 1,
+      "caseFailures": [],
+      "errors": [],
+      "blockedRequests": 0,
+      "nativeReportSha256": "46e30e852111c9f06db352f3678d5923c5d7d334f8250a852415981453c7d357",
+      "elapsedSeconds": 13.558,
+      "peakOwnedRssBytes": 611979264,
+      "budgetStop": null,
+      "returncode": 0
+    },
+    "native-pass-06": {
+      "sourceCommits": {
+        "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+        "after": "054bdf3f35281017ed473fb7888962f91040c704"
+      },
+      "status": "CAPTURE_WITH_FINDINGS",
+      "cases": 1,
+      "capturedPNGs": 1,
+      "caseFailures": [
+        {
+          "case": "after-big12-short-starlist-scrolled",
+          "failures": [
+            "AssertionError [ERR_ASSERTION]: Short ranking must scroll\n    at file:///mnt/development/projects/tadazz-design-big12-recovery-20261211-a98c060f/extensions/qa/native-recovery-20261211/native-check.mjs:218:46"
+          ]
+        }
+      ],
+      "errors": [],
+      "nativeReportSha256": "0d78aeed33ad7cff2585f79a8e7342718a713e148f41397589739b41bd6cd369",
+      "elapsedSeconds": 21.53,
+      "peakOwnedRssBytes": 616206336,
+      "budgetStop": null
+    }
+  },
+  "sourceFiles": {
+    "072bf5894e9ec335ee0e254a948ddc40771c4a3d": [
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx",
+        "sha256": "f2e16571e3eacb4a88c8322f69a37dc4bda26ca474849c235ddd7d5a63ac7819",
+        "bytes": 5526
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+        "sha256": "cf0263c605b4517edf8fa36292e5fba02bf8f3c324b068443bffdb83e4aaedda",
+        "bytes": 33576
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "sha256": "60d07f5021b3a1e11c34942682feb4ce89acc65f0e9a5cc447b3ad7458ea1cbe",
+        "bytes": 26197
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-portrait.css",
+        "sha256": "acc99cb3a03cf882c0eafcc1efe448adf73e0a6c84916224d4f25c2a332249e5",
+        "bytes": 9754
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+        "sha256": "f02a08db1e89e7620cbeb50cd270139ae34c70862118b1a43df21fd18e00fb0e",
+        "bytes": 22631
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+        "sha256": "ec89516537a6c13c74c2ac21a23d3ca9f3e03c2def81f67ce942d5fcbc973ecb",
+        "bytes": 66352
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/Big12StarListArt.tsx",
+        "sha256": "0ac7fd4c079a9587e87aeb4b1a4b21b7721156a516821da337cba4e3a37ef159",
+        "bytes": 2188
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-scene.css",
+        "sha256": "d7f6b4bf7d3677819a6b14da3b221433baa2b431fbdbcff8c762971d8e79f521",
+        "bytes": 2751
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-star-list.css",
+        "sha256": "e9953c0cb8056b725fd370ab1647931b012736211c1c48d9745fcd4061a2e958",
+        "bytes": 12323
+      }
+    ],
+    "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7": [
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx",
+        "absentAtCommit": true
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+        "sha256": "9b3fd651ca812ba961bafcc42dbebaf40cd3c62c659450ad1b5f01cfa1762d89",
+        "bytes": 31719
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "sha256": "67e205411ef4643961a414c84e754188f2f827193f87ebec3ba1687714335cd0",
+        "bytes": 22808
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-portrait.css",
+        "absentAtCommit": true
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+        "sha256": "7240791caa09e34150f65e7ef8891c43074629e536c3933cb5f0df310d51ad04",
+        "bytes": 21053
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+        "sha256": "0dbfbbe7b2772176d9e06891690386966aca9e8bd3390e2d3d0a7ec18fef1280",
+        "bytes": 66408
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/Big12StarListArt.tsx",
+        "absentAtCommit": true
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-scene.css",
+        "absentAtCommit": true
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-star-list.css",
+        "absentAtCommit": true
+      }
+    ],
+    "71dee44db19512d9defd23226f12a0db22b41e8e": [
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx",
+        "sha256": "f2e16571e3eacb4a88c8322f69a37dc4bda26ca474849c235ddd7d5a63ac7819",
+        "bytes": 5526
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+        "sha256": "cf0263c605b4517edf8fa36292e5fba02bf8f3c324b068443bffdb83e4aaedda",
+        "bytes": 33576
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "sha256": "60d07f5021b3a1e11c34942682feb4ce89acc65f0e9a5cc447b3ad7458ea1cbe",
+        "bytes": 26197
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-portrait.css",
+        "sha256": "acc99cb3a03cf882c0eafcc1efe448adf73e0a6c84916224d4f25c2a332249e5",
+        "bytes": 9754
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+        "sha256": "f02a08db1e89e7620cbeb50cd270139ae34c70862118b1a43df21fd18e00fb0e",
+        "bytes": 22631
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+        "sha256": "ec89516537a6c13c74c2ac21a23d3ca9f3e03c2def81f67ce942d5fcbc973ecb",
+        "bytes": 66352
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/Big12StarListArt.tsx",
+        "sha256": "0ac7fd4c079a9587e87aeb4b1a4b21b7721156a516821da337cba4e3a37ef159",
+        "bytes": 2188
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-scene.css",
+        "sha256": "4e43c7855fdaa889534ee512b3facc2c3cbbc3b5d72a178de99387a96dd8bf17",
+        "bytes": 2727
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-star-list.css",
+        "sha256": "7220ee48a589ecd3ed5dce92427e69debef9889fce08d312407ae822ea263dff",
+        "bytes": 12331
+      }
+    ],
+    "da444adaefca70b08872db26e391fbfd9b1d0fe1": [
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-stage-layout.tsx",
+        "sha256": "f2e16571e3eacb4a88c8322f69a37dc4bda26ca474849c235ddd7d5a63ac7819",
+        "bytes": 5526
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/components.tsx",
+        "sha256": "cf0263c605b4517edf8fa36292e5fba02bf8f3c324b068443bffdb83e4aaedda",
+        "bytes": 33576
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/TadazzV4Stage.tsx",
+        "sha256": "60d07f5021b3a1e11c34942682feb4ce89acc65f0e9a5cc447b3ad7458ea1cbe",
+        "bytes": 26197
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/native-portrait.css",
+        "sha256": "acc99cb3a03cf882c0eafcc1efe448adf73e0a6c84916224d4f25c2a332249e5",
+        "bytes": 9754
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+        "sha256": "b15264726db94769d8b06c4d001dc517c914c14286f393076ffbd2e1659bb00a",
+        "bytes": 22604
+      },
+      {
+        "path": "extensions/src/presentation/tadazz-v4/tadazz-v4.css",
+        "sha256": "ec89516537a6c13c74c2ac21a23d3ca9f3e03c2def81f67ce942d5fcbc973ecb",
+        "bytes": 66352
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/Big12StarListArt.tsx",
+        "sha256": "0ac7fd4c079a9587e87aeb4b1a4b21b7721156a516821da337cba4e3a37ef159",
+        "bytes": 2188
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-scene.css",
+        "sha256": "4e43c7855fdaa889534ee512b3facc2c3cbbc3b5d72a178de99387a96dd8bf17",
+        "bytes": 2727
+      },
+      {
+        "path": "extensions/src/presentation/celebrations/big12-star-list.css",
+        "sha256": "7220ee48a589ecd3ed5dce92427e69debef9889fce08d312407ae822ea263dff",
+        "bytes": 12331
+      }
+    ]
+  },
+  "shortHostWheel": {
+    "run": "native-pass-07",
+    "source": "072bf5894e9ec335ee0e254a948ddc40771c4a3d",
+    "input": "actual hover center + mouse.wheel(0,1400)",
+    "beforeScrollTop": 0,
+    "afterScrollTop": 591,
+    "scrollHeight": 1316,
+    "clientHeight": 725,
+    "forceClick": false,
+    "directScrollTopAssignment": false,
+    "injectedProductStyles": false
+  },
+  "knownLimits": [
+    "No independent Quality sign-off",
+    "No physical iPad/Safari",
+    "No authenticated Studio/Show Preparation",
+    "Public preview cover control does not certify later chapter states",
+    "Big12 portrait limited to admitted default interludes and five-rank Star List",
+    "Pass-04 embedded fixtures superseded by positioned-host pass-05",
+    "Pass-05/06 short-host failures resolved only in pass-07"
+  ]
+}

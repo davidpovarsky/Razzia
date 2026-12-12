@@ -55,11 +55,11 @@ const serve = (req, res) => {
     return
   }
 
-  let file =
+  const file =
     pathname === "/fixture.js"
       ? bundle
       : roots
-          .map((p) => path.resolve(p, "." + pathname))
+          .map((p) => path.resolve(p, `.${pathname}`))
           .find(
             (p) =>
               roots.some((r) => p.startsWith(r + path.sep)) &&
@@ -74,18 +74,19 @@ const serve = (req, res) => {
     return
   }
 
-  const size = fs.statSync(file).size,
+  const { size } = fs.statSync(file),
     ext = path.extname(file)
-  res.setHeader(
-    "Content-Type",
-    ext === ".js"
-      ? "text/javascript"
-      : ext === ".mp3"
-        ? "audio/mpeg"
-        : ext === ".wav"
-          ? "audio/wav"
-          : "application/octet-stream",
-  )
+  let contentType = "application/octet-stream"
+
+  if (ext === ".js") {
+    contentType = "text/javascript"
+  } else if (ext === ".mp3") {
+    contentType = "audio/mpeg"
+  } else if (ext === ".wav") {
+    contentType = "audio/wav"
+  }
+
+  res.setHeader("Content-Type", contentType)
   res.setHeader("Accept-Ranges", "bytes")
   const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? "")
 
@@ -125,8 +126,10 @@ const server = http.createServer((req, res) => {
     serve(req, res)
   }
 })
-await new Promise((r) => server.listen(0, "127.0.0.1", r))
-const origin = "http://127.0.0.1:" + server.address().port
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await (browserName === "webkit" ? webkit : chromium).launch(
   browserName === "webkit"
     ? { headless: true }
@@ -155,7 +158,7 @@ await page.addInitScript(() => {
     Original = window.Audio,
     latest = new WeakMap()
   window.__audioEvidence = { audios, plays }
-  window.Audio = function (src) {
+  window.Audio = function Audio(src) {
     const a = new Original(src)
     audios.push(a)
     for (const event of ["playing", "timeupdate", "ended", "pause", "error"]) {
@@ -179,8 +182,8 @@ await page.addInitScript(() => {
     return a
   }
   window.Audio.prototype = Original.prototype
-  const play = HTMLMediaElement.prototype.play
-  HTMLMediaElement.prototype.play = function () {
+  const { play } = HTMLMediaElement.prototype
+  HTMLMediaElement.prototype.play = function recordMediaPlay() {
     if (this instanceof HTMLAudioElement) {
       const attempt = {
         at: performance.now(),
@@ -233,7 +236,7 @@ const verify = (name, ok, evidence) => {
     throw new Error(name)
   }
 }
-let result = {
+const result = {
   mode,
   browserName,
   sections: [...sections],
@@ -260,14 +263,15 @@ try {
         ),
       ),
     }
-    await page.goto(
-      origin +
-        (mode.includes("pending")
-          ? "?slow=1"
-          : mode.includes("fade")
-            ? "?fade=1"
-            : ""),
-    )
+    let catalogueQuery = ""
+
+    if (mode.includes("pending")) {
+      catalogueQuery = "?slow=1"
+    } else if (mode.includes("fade")) {
+      catalogueQuery = "?fade=1"
+    }
+
+    await page.goto(`${origin}${catalogueQuery}`)
     await page.waitForFunction(() => window.catalogueTransport?.ready)
     verify(
       "Authored gallery transport mounts silently",
@@ -470,13 +474,18 @@ try {
   } else if (mode.startsWith("autoplay-scope")) {
     const boundary = process.env.AUDIO_QA_BOUNDARY ?? "screen"
     result.boundary = boundary
-    const patch = (n) =>
-      boundary === "epoch"
-        ? { epoch: n + 1 }
-        : boundary === "context"
-          ? { audioContext: n === 1 ? "gallery-preview" : "gameplay" }
-          : { screenKey: "scope-" + n }
-    await page.goto(origin + "?autoplayProbe=1", { waitUntil: "networkidle" })
+    const patch = (n) => {
+      if (boundary === "epoch") {
+        return { epoch: n + 1 }
+      }
+
+      if (boundary === "context") {
+        return { audioContext: n === 1 ? "gallery-preview" : "gameplay" }
+      }
+
+      return { screenKey: `scope-${n}` }
+    }
+    await page.goto(`${origin}?autoplayProbe=1`, { waitUntil: "networkidle" })
     await page.getByTestId("host-enable-audio").waitFor({ state: "visible" })
     const blocked = await page.evaluate(() => window.__audioEvidence.plays)
     verify(
@@ -490,7 +499,7 @@ try {
     await page.getByTestId("host-enable-audio").click()
     await delay(180)
     verify(
-      "Unlock never resurrects the abandoned " + boundary + " effect",
+      `Unlock never resurrects the abandoned ${boundary} effect`,
       (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
         count && (await snap()).every((a) => a.paused),
       await snap(),
@@ -711,27 +720,27 @@ try {
       null,
       { timeout: 15000 },
     )
-    let before = await snap()
+    const beforeScreenChange = await snap()
     verify(
       "Effect decodes and advances before screen change",
-      before.some(
+      beforeScreenChange.some(
         (a) =>
           a.src === "/tadazz-show/music/cutie-patootie.mp3" &&
           !a.paused &&
           a.time > 0.1 &&
           a.volume > 0,
       ),
-      before,
+      beforeScreenChange,
     )
     await page.evaluate(() =>
       window.audioQa.configure({ screenKey: "screen-2" }),
     )
     await delay(150)
-    let after = await snap()
+    const afterScreenChange = await snap()
     verify(
       "Changing screen cancels previous one-shots",
-      after.every((a) => a.paused || a.volume === 0),
-      after,
+      afterScreenChange.every((a) => a.paused || a.volume === 0),
+      afterScreenChange,
     )
 
     if (mode.includes("matrix")) {
@@ -739,8 +748,8 @@ try {
         await page.evaluate((p) => window.audioQa.configure(p), patch)
         await delay(60)
       }
-      const waitPlaying = async (url, after) => {
-        const args = { url, after }
+      const waitPlaying = async (playbackUrl, afterPlayIndex) => {
+        const args = { url: playbackUrl, after: afterPlayIndex }
         const observed = ({ url, after }) => {
           if (after !== undefined) {
             return window.__audioEvidence.plays
@@ -800,9 +809,9 @@ try {
           timeout: 12000,
           polling: 20,
         })
-        const current = (await snap()).find((a) => a.src === url)
+        const current = (await snap()).find((a) => a.src === playbackUrl)
         const attempt =
-          after === undefined
+          afterPlayIndex === undefined
             ? undefined
             : await page.evaluate(
                 ({ url, after }) =>
@@ -846,19 +855,19 @@ try {
         for (const { id, setting } of inventory.effects.slice(
           Number(process.env.AUDIO_QA_EFFECT_START ?? 0),
         )) {
-          await configure({ epoch: ++epoch, screenKey: "effect-" + id })
+          await configure({ epoch: (epoch += 1), screenKey: `effect-${id}` })
           const beforePlays = await page.evaluate(
             () => window.__audioEvidence.plays.length,
           )
           await page.evaluate(
-            (n) => window.audioQa.emit(n, "matrix-effect-" + n),
+            (n) => window.audioQa.emit(n, `matrix-effect-${n}`),
             id,
           )
 
           if (!setting?.url || setting.volume === 0) {
             await delay(100)
             verify(
-              "Explicit silence for effect " + id,
+              `Explicit silence for effect ${id}`,
               (await page.evaluate(
                 () => window.__audioEvidence.plays.length,
               )) === beforePlays,
@@ -867,8 +876,8 @@ try {
           } else {
             const active = await waitPlaying(setting.url, beforePlays)
             verify(
-              "Decoded semantic effect " + id,
-              !!active && active.volume > 0,
+              `Decoded semantic effect ${id}`,
+              Boolean(active) && active.volume > 0,
               { ...active, expected: setting.url },
             )
           }
@@ -879,7 +888,7 @@ try {
         for (const transition of [
           { screenKey: "next-screen" },
           { activeCardKey: "next-question" },
-          { epoch: ++epoch },
+          { epoch: (epoch += 1) },
           { gameId: "next-game" },
           {
             scenePlayback: {
@@ -902,16 +911,16 @@ try {
 
               return a
             }),
-            epoch: ++epoch,
+            epoch: (epoch += 1),
           })
           await page.evaluate(
-            (i) => window.audioQa.emit("round-launch", "scope-" + i),
+            (i) => window.audioQa.emit("round-launch", `scope-${i}`),
             epoch,
           )
           await waitPlaying("/tadazz-show/music/cutie-patootie.mp3")
           await configure(transition)
           verify(
-            "Cancel stale effect on " + Object.keys(transition)[0],
+            `Cancel stale effect on ${Object.keys(transition)[0]}`,
             (await snap()).every((a) => a.paused || a.volume === 0),
             await snap(),
           )
@@ -936,9 +945,9 @@ try {
         for (const { id } of inventory.music) {
           await configure({
             soundtrackSlot: id,
-            continuityKey: "music-" + id,
-            screenKey: "music-" + id,
-            epoch: ++epoch,
+            continuityKey: `music-${id}`,
+            screenKey: `music-${id}`,
+            epoch: (epoch += 1),
           })
           const url = await page
             .getByTestId("audio-cue-player-state")
@@ -948,7 +957,7 @@ try {
           const state = await snap(),
             playing = state.filter((a) => !a.paused && a.volume > 0)
           verify(
-            "Music " + id + " decodes with one settled background owner",
+            `Music ${id} decodes with one settled background owner`,
             playing.length === 1 && playing[0].src === url,
             { url, active, settled: playing },
           )
@@ -968,15 +977,15 @@ try {
           )
           await configure({
             cueId: id,
-            screenKey: "cue-" + id,
-            epoch: ++epoch,
+            screenKey: `cue-${id}`,
+            epoch: (epoch += 1),
           })
           const url = await page
             .getByTestId("audio-cue-player-state")
             .getAttribute("data-audio-url")
           const active = await waitPlaying(url, beforePlays)
           verify(
-            "Decoded legacy cue " + id,
+            `Decoded legacy cue ${id}`,
             active.volume > 0 && url === setting.url,
             { active, url, expected: setting.url },
           )
@@ -990,25 +999,25 @@ try {
           soundtrackSlot: "lobby",
           continuityKey: "control-lobby",
           screenKey: "control-lobby",
-          epoch: ++epoch,
+          epoch: (epoch += 1),
         })
-        let url = await page
+        const url = await page
           .getByTestId("audio-cue-player-state")
           .getAttribute("data-audio-url")
         await waitPlaying(url)
         await delay(800)
-        let normal = (await snap()).find((a) => a.src === url && !a.paused)
+        const normal = (await snap()).find((a) => a.src === url && !a.paused)
         await configure({ hasCompetingMedia: true })
-        let ducked = (await snap()).find((a) => a.src === url && !a.paused)
+        const ducked = (await snap()).find((a) => a.src === url && !a.paused)
         verify(
           "Foreground media ducks continuing background",
-          !!normal &&
-            !!ducked &&
+          Boolean(normal) &&
+            Boolean(ducked) &&
             Math.abs(ducked.volume / normal.volume - 0.22) < 0.02,
           { normal, ducked },
         )
         await configure({ hasCompetingMedia: false })
-        let restored = (await snap()).find((a) => a.src === url && !a.paused)
+        const restored = (await snap()).find((a) => a.src === url && !a.paused)
         verify(
           "Background restores after foreground media",
           Math.abs(restored.volume - normal.volume) < 0.01 &&
@@ -1017,9 +1026,9 @@ try {
         )
         await page.getByTestId("host-toggle-audio-pause").click()
         await delay(100)
-        let paused = (await snap()).find((a) => a.src === url)
+        const paused = (await snap()).find((a) => a.src === url)
         await delay(300)
-        let held = (await snap()).find((a) => a.src === url)
+        const held = (await snap()).find((a) => a.src === url)
         verify(
           "Host pause retains actual media position",
           paused.paused &&
@@ -1030,7 +1039,7 @@ try {
         await page.getByTestId("host-toggle-audio-pause").click()
         await waitPlaying(url)
         await delay(200)
-        let resumed = (await snap()).find((a) => a.src === url && !a.paused)
+        const resumed = (await snap()).find((a) => a.src === url && !a.paused)
         verify(
           "Host resume advances existing position",
           resumed.time > held.time + 0.04,
@@ -1047,7 +1056,7 @@ try {
         await delay(100)
         await page.getByTestId("host-audio-volume").fill("0.4")
         await delay(80)
-        let volume = (await snap()).find((a) => a.src === url && !a.paused)
+        const volume = (await snap()).find((a) => a.src === url && !a.paused)
         verify(
           "Master volume affects actual background gain",
           Math.abs(volume.volume - normal.volume * 0.4) < 0.015,
@@ -1055,7 +1064,7 @@ try {
         )
         await page.getByTestId("host-audio-track-select").selectOption("finale")
         await delay(850)
-        let picked = await page
+        const picked = await page
           .getByTestId("audio-cue-player-state")
           .getAttribute("data-audio-url")
         await waitPlaying(picked)
@@ -1064,7 +1073,7 @@ try {
           picked !== url,
           { before: url, picked },
         )
-        await configure({ screenKey: "after-manual", epoch: ++epoch })
+        await configure({ screenKey: "after-manual", epoch: (epoch += 1) })
         await delay(850)
         verify(
           "Next screen resumes automatic soundtrack",
@@ -1094,12 +1103,12 @@ try {
             () => window.__audioEvidence.plays.length,
           )
           await page.evaluate(
-            (n) => window.audioQa.emit(n, "gallery-suppressed-" + n),
+            (n) => window.audioQa.emit(n, `gallery-suppressed-${n}`),
             event,
           )
           await delay(100)
           verify(
-            "Gallery suppresses " + event + " before defaults/overrides",
+            `Gallery suppresses ${event} before defaults/overrides`,
             (await page.evaluate(() => window.__audioEvidence.plays.length)) ===
               before,
             {
@@ -1111,7 +1120,7 @@ try {
             },
           )
         }
-        await configure({ audioContext: "gameplay", epoch: ++epoch })
+        await configure({ audioContext: "gameplay", epoch: (epoch += 1) })
         await page.evaluate(() =>
           window.audioQa.emit("timer-ended", "gameplay-positive"),
         )
@@ -1121,7 +1130,7 @@ try {
           true,
           await snap(),
         )
-        await configure({ screenKey: "stop-timer-effect", epoch: ++epoch })
+        await configure({ screenKey: "stop-timer-effect", epoch: (epoch += 1) })
         verify(
           "Skipping cancels timer end and clears ducking",
           (await snap()).every((a) => a.paused || a.volume === 0) &&

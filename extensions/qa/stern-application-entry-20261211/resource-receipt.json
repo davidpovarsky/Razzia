@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/harness/native-check.mjs",
+    "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+    "/mnt/development/projects/tadazz-design-stern-interim-recovery-20261211-a98c060f",
+    "19714c98b413c41858447f8d2077eec4293b6abd",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01",
+    "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/harness/fixture.tsx"
+  ],
+  "elapsedSeconds": 48.357,
+  "peakOwnedRssBytes": 689328128,
+  "budgetStop": null,
+  "returncode": 0,
+  "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01.log",
+  "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-application-entry-v1/native-entry-pass-01"
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_LOCAL_QA_TYPE_SUCCESSOR_NOT_EXECUTED",
+  "sourceBase": "618ded0f09df76a749ca3c422489819a5d718602",
+  "immediateParent": {
+    "preparedPath": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c16-maintained-native-fixture-production-types-source-v2/PREPARED.json",
+    "preparedSha256": "9e7010bd87c42a918b6c555ab6344f0792ab969e8ee5963e3ba4ef589bbe05e9",
+    "postimage": {
+      "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+      "bytes": 17172,
+      "sha256": "ef260a26b8dfa0ff20cc866a71c432f262c248864ac2dd7786712d9e4e85ff7d",
+      "gitBlob": "d8e27703a0f15da242f39f9ded359ea6cc80a579",
+      "mode": "100644"
+    },
+    "independentReview": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/c16-native-fixture-production-types-independent-review-v1/REVIEW.json",
+      "sha256": "740a5d0fe5efba3c401fec6e8193729676db884fe9a2baf9b298700331245a41"
+    }
+  },
+  "candidate": {
+    "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+    "bytes": 17603,
+    "sha256": "eb5b394a8170fe345bd62b1fa133912b16c1df433ba90b1e311f5007e48ba8e1",
+    "gitBlob": "a811b0a0d21411f32fca2dc94af0919e3a62d703",
+    "mode": "100644"
+  },
+  "originalDiagnosticDisposition": {
+    "originalTotal": 235,
+    "mechanicalV1Proposed": 43,
+    "productionTypesV2Proposed": 43,
+    "localLoadV3Proposed": 62,
+    "v3UnsafeAnyTargets": 59,
+    "v3OperandTargets": 3,
+    "remainingOriginal": 87,
+    "remainingByCategory": {
+      "missing-value-runtime-contract": 2,
+      "unsafe-or-any-contract": 77,
+      "concatenation-style": 3,
+      "schema-or-component-api": 4,
+      "guard-versus-type-model": 1
+    },
+    "countsAre": "Original emitted finding dispositions; no executed lint or type result."
+  },
+  "localInputDomain": {
+    "allNamedFieldsOptional": true,
+    "namedFields": {
+      "family": "string | null | undefined",
+      "scene": "string | null | undefined",
+      "locale": "string | null | undefined",
+      "surface": "{ width: number; height: number } | null | undefined",
+      "reduced": "boolean | null | undefined",
+      "authoredGeometry": "unknown"
+    },
+    "extraMetadata": "[key: string]: unknown; no filtering, copying or coercion",
+    "currentInitialValue": "exact original empty object {}",
+    "currentAssignment": "exact original current = config, retaining identity",
+    "sceneReceiver": "Original four literal strings, widened only to ReadonlyArray<NativeRecoveryLoadConfig[\"scene\"]>; effective domain string|null|undefined",
+    "translatedCardParameters": "Same optional locale/scene field types; actual arguments and equality-only body unchanged"
+  },
+  "boundary": "This documents the intended LOCAL QA harness shape. It does not change shared production APIs/schemas or install runtime validation; malformed/manual values retain their original JavaScript operations/failures.",
+  "preserved": "All nullish defaults, arbitrary string fallback branches, array literal elements, includes call/argument/evaluation, truthy extra flags, numeric/string coercion statements, current object identity and sample shape remain unchanged.",
+  "excluded": "No survey correctAnswers/default, raw-background normalization, nullable adapter guard, root/family error policy, route model, data/case/coverage change.",
+  "historicalPreservation": {
+    "recordPath": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+    "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+    "modified": false,
+    "exact2faFactoryAndSelectedRootDependencySemanticsUnchanged": true,
+    "capturedScriptsResultsAndOldSuccessorsUnchanged": true
+  },
+  "composition": {
+    "ownerMustBindActualFinalFormattedDriverAndFixture": true,
+    "actualFinalFormattedDriver": null,
+    "actualFinalFormattedFixture": null,
+    "driverV1UnchangedFixtureMeaning": "Historical C9/C16 baseline at its review; not a composite-current assertion.",
+    "instruction": "Compose this delta on the actual formatted owner source using exact lineage; do not overwrite it blindly with the full unformatted candidate or rewrite historical records."
+  },
+  "qualification": "No formatter/lint/types/application module/Node/browser/server/runtime/publication executed."
+}

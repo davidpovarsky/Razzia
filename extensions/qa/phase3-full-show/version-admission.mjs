@@ -44,12 +44,9 @@ export async function verifyVersionAdmission({
     phases: [],
     audio: [],
   }
-  const file = path.join(
-    evidence,
-    engine + "-" + theme + "-version-admission.json",
-  )
+  const file = path.join(evidence, `${engine}-${theme}-version-admission.json`)
   const publish = () =>
-    fs.writeFileSync(file, JSON.stringify(witness, null, 2) + "\n")
+    fs.writeFileSync(file, `${JSON.stringify(witness, null, 2)}\n`)
   const check = (name, value) => {
     assert(value, name)
     witness.checks.push({ name, passed: true })
@@ -83,6 +80,7 @@ export async function verifyVersionAdmission({
     assert.equal(frame.inventory.selectedChapterId, chapter.id)
     assert.equal(frame.inventory.context.locale, locale)
     assert.equal(hashJson(frame), result.structuredContent.data.frameDigest)
+
     return {
       theme: frame.theme,
       selectedChapterId: frame.inventory.selectedChapterId,
@@ -90,6 +88,7 @@ export async function verifyVersionAdmission({
     }
   }
   publish()
+
   try {
     for (const locale of ["he", "en"]) {
       scenario.selection.context.locale = locale
@@ -97,9 +96,7 @@ export async function verifyVersionAdmission({
         await loadNativeChapter(chapter)
         const iframe = page.frameLocator("iframe")
         const widget = iframe.getByTestId("full-show-widget")
-        const stage = iframe.locator(
-          '[data-full-show-chapter="' + chapter.id + '"]',
-        )
+        const stage = iframe.locator(`[data-full-show-chapter="${chapter.id}"]`)
         const frame = validateFrame(chapter, locale)
         const lang = await widget.getAttribute("lang")
         const dir = await widget.getAttribute("dir")
@@ -131,17 +128,17 @@ export async function verifyVersionAdmission({
           ...frame,
         })
         check(
-          locale +
-            ": " +
-            chapter.kind +
-            " exact theme/version/digest and visible native stage",
+          `${locale}: ${
+            chapter.kind
+          } exact theme/version/digest and visible native stage`,
           true,
         )
+
         if (["voting", "results"].includes(chapter.kind)) {
           await iframe.locator(".widget-native-stage").screenshot({
             path: path.join(
               evidence,
-              engine + "-" + theme + "-" + locale + "-" + chapter.kind + ".png",
+              `${engine}-${theme}-${locale}-${chapter.kind}.png`,
             ),
           })
         }
@@ -164,17 +161,17 @@ export async function verifyVersionAdmission({
         window.__nativePlayCalls.slice(),
       )
       check(
-        locale + ": no native playback before explicit user gesture",
+        `${locale}: no native playback before explicit user gesture`,
         beforeGesture.every((element) => element.paused),
       )
       await openWorkspacePanel(page, "display")
       await iframe.getByTestId("full-show-enable-audio").click()
-      const stage = iframe.locator(
-        '[data-full-show-chapter="' + voting.id + '"]',
-      )
+      const stage = iframe.locator(`[data-full-show-chapter="${voting.id}"]`)
+
       if ((await stage.getAttribute("data-playback-paused")) === "true") {
         await iframe.getByTestId("full-show-pause").click()
       }
+
       await child.waitForFunction(
         () =>
           window.__nativeAudio.some(
@@ -210,7 +207,7 @@ export async function verifyVersionAdmission({
       const second = await media(child)
       const calls = await child.evaluate(() => window.__nativePlayCalls.slice())
       check(
-        locale + ": native play promise resolves after the user action",
+        `${locale}: native play promise resolves after the user action`,
         calls
           .slice(preGestureCalls.length)
           .some((call) => typeof call.resolved === "number"),
@@ -228,17 +225,17 @@ export async function verifyVersionAdmission({
               0.1,
       )
       check(
-        locale + ": decoded native media advances at nonzero volume",
+        `${locale}: decoded native media advances at nonzero volume`,
         advanced.length > 0,
       )
       check(
-        locale + ": at most one looped background owner",
+        `${locale}: at most one looped background owner`,
         second.filter(
           (element) => element.loop && !element.paused && element.volume > 0,
         ).length <= 1,
       )
       check(
-        locale + ": decoded soundtrack matches the admitted current-phase URL",
+        `${locale}: decoded soundtrack matches the admitted current-phase URL`,
         advanced.some((element) => element.src === expectedMusicUrl),
       )
       const audioReceipt = {
@@ -259,7 +256,7 @@ export async function verifyVersionAdmission({
         ),
       )
       audioReceipt.muted = await media(child)
-      check(locale + ": explicit mute silences native media", true)
+      check(`${locale}: explicit mute silences native media`, true)
       await iframe.getByTestId("full-show-enable-audio").click()
       await child.waitForFunction(() =>
         window.__nativeAudio.some(
@@ -272,7 +269,7 @@ export async function verifyVersionAdmission({
         ),
       )
       audioReceipt.unmuted = await media(child)
-      check(locale + ": explicit unmute restores native playback", true)
+      check(`${locale}: explicit unmute restores native playback`, true)
       await page.evaluate(() => window.__host.toolChange())
       await iframe
         .locator("[data-full-show-chapter]")
@@ -283,7 +280,7 @@ export async function verifyVersionAdmission({
         ),
       )
       audioReceipt.closed = await media(child)
-      check(locale + ": changing the host tool releases native playback", true)
+      check(`${locale}: changing the host tool releases native playback`, true)
     }
     const after = await readRecord()
     check(
@@ -293,16 +290,21 @@ export async function verifyVersionAdmission({
     )
     witness.status = "PASS"
     publish()
+
     return witness
   } catch (error) {
     witness.status = "FAIL"
     witness.error = String(error)
     witness.stack = error.stack?.slice(0, 3500)
+
     try {
       await page.screenshot({
-        path: path.join(evidence, engine + "-" + theme + "-failure.png"),
+        path: path.join(evidence, `${engine}-${theme}-failure.png`),
       })
-    } catch {}
+    } catch {
+      // Preserve the original failure if diagnostic capture also fails.
+    }
+
     publish()
     throw error
   }

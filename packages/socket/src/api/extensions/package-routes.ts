@@ -20,7 +20,12 @@ import {
   packageThemeDefinitions,
   ThemeInstallationError,
 } from "@razzia/extensions/server"
-import { PACKAGE_LIMITS, tadaShowV1Schema } from "@razzia/extensions/core"
+import {
+  PACKAGE_CONTENT_LABELS_QUERY,
+  PACKAGE_LIMITS,
+  packageContentLabelsRequested,
+  tadaShowV1Schema,
+} from "@razzia/extensions/core"
 import { requireManager, readClaims } from "@razzia/socket/api/middleware"
 import type { ApiEnv } from "@razzia/socket/api/factory"
 import {
@@ -380,12 +385,15 @@ const principal = (c: import("hono").Context<ApiEnv>) =>
   )
 app.get("/", (c) => c.json({ packages: packageStore().list(principal(c)) }))
 app.get("/save-consents/:requestId", (c) => {
+  const contentLabels = packageContentLabelsRequested(
+    c.req.queries(PACKAGE_CONTENT_LABELS_QUERY),
+  )
   const p = themeWorkspacePrincipal(c.get("claims").sub, c.get("claims").sub)
   const intent = packageTransfers().readInstallIntent(
     p.tenantId,
     c.req.param("requestId"),
   )
-  const receipt = packageStore().details(p, intent.uploadId)
+  const receipt = packageStore().details(p, intent.uploadId, { contentLabels })
 
   if (
     receipt.revision !== intent.revision ||
@@ -410,7 +418,12 @@ app.get("/save-consents/:requestId", (c) => {
     sourceDigest: intent.sourceDigest,
     buildDigest: intent.buildDigest,
     title: receipt.manifest.displayName,
-    contents: contents.map(({ id, kind }) => ({ id, kind })),
+    contents: contents.map(
+      ({ id, kind }) =>
+        receipt.contentLabels?.find(
+          (label) => label.id === id && label.kind === kind,
+        ) ?? { id, kind },
+    ),
     reviewed: receipt.reviewed,
     canInstall:
       receipt.phase === "installed" || receipt.phase === "preview-ready",
@@ -613,28 +626,40 @@ app.post(
   "/uploads",
   bodyLimit({ maxSize: PACKAGE_LIMITS.archiveBytes }),
   async (c) => {
+    const contentLabels = packageContentLabelsRequested(
+      c.req.queries(PACKAGE_CONTENT_LABELS_QUERY),
+    )
     const bytes = Buffer.from(await c.req.arrayBuffer())
 
     if (inspectPackage(bytes).report.code && !packageRuntimeEnabled()) {
       return c.json({ error: "PACKAGE_RUNTIME_DISABLED" }, 409)
     }
 
+    const store = packageStore()
+    const p = principal(c)
+    const receipt = store.upload(
+      p,
+      bytes,
+      c.req.header("Idempotency-Key") ?? "",
+    )
+
     return c.json(
-      packageStore().upload(
-        principal(c),
-        bytes,
-        c.req.header("Idempotency-Key") ?? "",
-      ),
+      contentLabels
+        ? store.details(p, receipt.uploadId, { contentLabels })
+        : receipt,
       201,
     )
   },
 )
 app.get("/uploads/:upload", (c) => {
+  const contentLabels = packageContentLabelsRequested(
+    c.req.queries(PACKAGE_CONTENT_LABELS_QUERY),
+  )
   const p = principal(c),
     id = c.req.param("upload")
   packageStore().acceptBuild(p, id)
 
-  return c.json(packageStore().details(p, id))
+  return c.json(packageStore().details(p, id, { contentLabels }))
 })
 app.get("/uploads/:upload/preview/:themeId", (c) => {
   const store = packageStore(),
@@ -693,16 +718,24 @@ app.post(
   bodyLimit({ maxSize: 8000 }),
   zValidator("json", revisionSchema),
   (c) => {
+    const contentLabels = packageContentLabelsRequested(
+      c.req.queries(PACKAGE_CONTENT_LABELS_QUERY),
+    )
     const input = c.req.valid("json")
+    const store = packageStore()
+    const p = principal(c)
+    const receipt = store.install(
+      p,
+      c.req.param("upload"),
+      input.expectedRevision,
+      input.selected,
+      input.useClassicWhenThemeSkipped,
+    )
 
     return c.json(
-      packageStore().install(
-        principal(c),
-        c.req.param("upload"),
-        input.expectedRevision,
-        input.selected,
-        input.useClassicWhenThemeSkipped,
-      ),
+      contentLabels
+        ? store.details(p, receipt.uploadId, { contentLabels })
+        : receipt,
       201,
     )
   },

@@ -125,7 +125,7 @@ function CardAudioPanel({
     ...(media.data?.media ?? []),
     ...(extras?.mediaCatalog ?? []),
   ]
-  const stopPreview = useCallback(() => setPreviewTrack(null), [])
+  const stopPreview = useCallback(() => setPreviewTrack(null), [setPreviewTrack])
   // A different pack or edited card revokes a pending preview, including async play().
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- Synchronize the external audio element with its new source.
@@ -357,11 +357,14 @@ function CardAudioPanel({
     }
 
     const previous = effectiveFor(picking)
+
     if (picking.kind === "effect" && picking.key === "timer-tick") {
       change(picking, undefined, { mode: "recording", url: item.url })
       setPicking(null)
+
       return
     }
+
     change(picking, {
       mode: "custom",
       url: item.url,
@@ -387,6 +390,13 @@ function CardAudioPanel({
     const defaultLabel = t("extensions:cardAudio.defaultRecording", {
       name: isTimer ? label : name(inherited),
     })
+    const customLabel = (() => {
+      if (mode !== "custom") {
+        return t("extensions:audioPacks.choose")
+      }
+
+      return isTimer ? label : name(value)
+    })()
 
     return (
       <div
@@ -423,12 +433,7 @@ function CardAudioPanel({
               { value: "mute", label: noSound },
               {
                 value: "custom",
-                label:
-                  mode === "custom"
-                    ? isTimer
-                      ? label
-                      : name(value)
-                    : t("extensions:audioPacks.choose"),
+                label: customLabel,
               },
             ]}
           />
@@ -462,12 +467,16 @@ function CardAudioPanel({
             onClick={() => {
               if (!isTimer) {
                 preview(key, value)
+
                 return
               }
+
               setFailed(null)
-              const [first, ...remaining] = timerSoundTracks(
+              const tracks = timerSoundTracks(
                 resolveTimerStage,
               ).filter((track) => track.url && track.volume > 0)
+              const first = tracks.at(0)
+              const remaining = tracks.slice(1)
               setPreviewTrack(
                 playing === key || !first
                   ? null
@@ -581,15 +590,17 @@ function CardAudioPanel({
               value={value.volume}
               onChange={(event) => {
                 const volume = Number(event.target.value)
-                if (isTimer)
+
+                if (isTimer) {
                   change(target, undefined, { mode: "volume", volume })
-                else
+                } else {
                   change(target, {
                     mode: "custom",
                     url: value.url,
                     volume,
                     loop: value.loop,
                   })
+                }
               }}
             />
             <span className="text-muted-foreground tabular-nums">
@@ -690,8 +701,14 @@ function CardAudioPanel({
           sceneAudio={{ mode: "custom", ...previewTrack.value }}
           onEnded={() =>
             setPreviewTrack((current) => {
-              if (!current || current !== previewTrack) return current
-              const [next, ...remaining] = current.remaining ?? []
+              if (!current || current !== previewTrack) {
+                return current
+              }
+
+              const queue = current.remaining ?? []
+              const next = queue.at(0)
+              const remaining = queue.slice(1)
+
               return next ? { key: current.key, value: next, remaining } : null
             })
           }

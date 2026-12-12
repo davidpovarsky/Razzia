@@ -29,7 +29,7 @@ export function browserExceptionKind(value: unknown): string {
       return "unknown"
     }
 
-    const name = (value as { name?: unknown }).name
+    const { name } = value as { name?: unknown }
 
     return typeof name === "string"
       ? (exceptionKinds.get(name) ?? "unknown")
@@ -62,7 +62,7 @@ function reasonFor(kind: string): string {
 }
 
 // The current ready preview is context, not proof that it caused a global error.
-let activePreview: { kind: PreviewKind } | undefined
+let activePreview: { kind: PreviewKind } | undefined = undefined
 
 export function bindActivePreviewErrorContext(kind: PreviewKind): () => void {
   const scope = { kind }
@@ -80,7 +80,7 @@ export function browserErrorMetadata(
   event: Event,
 ): ActivityMetadata {
   const rejection = event.type === "unhandledrejection"
-  let value: unknown
+  let value: unknown = undefined
 
   try {
     value = rejection
@@ -95,8 +95,7 @@ export function browserErrorMetadata(
   return {
     reasonCode: reasonFor(exceptionKind),
     pageKey,
-    component:
-      pageKey === "editor" ? "editor" : pageKey === "game" ? "game" : "unknown",
+    component: pageKey === "editor" || pageKey === "game" ? pageKey : "unknown",
     errorKind: rejection ? "promise_rejection" : "javascript_error",
     exceptionKind,
     ...(activePreview
@@ -105,13 +104,19 @@ export function browserErrorMetadata(
   }
 }
 
-export function previewFailureMetadata(
-  pageKey: ActivityPageKey,
-  previewKind: PreviewKind,
-  previewStage: PreviewFailureStage,
-  value?: unknown,
-  previewReason?: PreviewUnavailableReason,
-): ActivityMetadata {
+export function previewFailureMetadata({
+  pageKey,
+  previewKind,
+  previewStage,
+  value,
+  previewReason,
+}: {
+  pageKey: ActivityPageKey
+  previewKind: PreviewKind
+  previewStage: PreviewFailureStage
+  value?: unknown
+  previewReason?: PreviewUnavailableReason
+}): ActivityMetadata {
   const exceptionKind = browserExceptionKind(value)
 
   return {

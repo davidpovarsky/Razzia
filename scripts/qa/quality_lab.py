@@ -199,6 +199,11 @@ def evaluate(registry, run, evidence_root, expected_commit=None, now=None):
                 artifact = verify_artifact(result.get("artifact"), evidence_root)
             except EvidenceError as error:
                 errors.append(str(error))
+        elif status == "FAIL" and result.get("artifact") is not None:
+            try:
+                artifact = verify_artifact(result["artifact"], evidence_root)
+            except EvidenceError as error:
+                errors.append(str(error))
         elif status == "NOT_APPLICABLE":
             exception = result.get("exception")
             if scenario["mandatory"] or scenario["severity"] in {"P0", "P1"}:

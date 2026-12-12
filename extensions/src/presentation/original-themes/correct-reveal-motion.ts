@@ -1,7 +1,7 @@
 import type { OriginalThemeId } from "../../core/show-themes/original-theme-families"
 
-/** Only the winning card receives this accent. The shared owner sets duration,
- * phase, stacking, pause and cleanup. Every profile returns to baseline. */
+// Only the winning card receives this accent. The shared owner sets duration,
+// phase, stacking, pause and cleanup. Every profile returns to baseline.
 const profiles: Record<OriginalThemeId | "classic", Keyframe[]> = {
   // The original archive marks the correct paper by its mint border and stamp.
   // It does not lift the whole row; the native reveal owner still times this cue.

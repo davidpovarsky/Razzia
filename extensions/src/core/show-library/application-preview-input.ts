@@ -8,6 +8,8 @@ import { deriveAuthoredShowPreviewIdentityMap } from "./identity"
 import { assertBoundedJson, freeze } from "./primitives"
 import { canonicalJson } from "./digest"
 import { ownedMediaPath } from "../owned-media-reference"
+import { readPublicPackageMediaPath } from "../packages/publication-paths"
+import { assertPublishedPackagePreview } from "./public-package-publication"
 import {
   assertReviewedPreviewBindings,
   isReviewedPreviewAssetUrl,
@@ -37,7 +39,8 @@ const sourceSchema = z.strictObject({
           .refine(
             (value) =>
               ownedMediaPath(value) !== null ||
-              isReviewedPreviewAssetUrl(value),
+              isReviewedPreviewAssetUrl(value) ||
+              readPublicPackageMediaPath(value) !== null,
           ),
         bytes: z.number().int().positive().max(100_000_000),
         sha256: z.string().regex(/^[a-f0-9]{64}$/u),
@@ -72,21 +75,43 @@ export function normalizeApplicationPreviewDraft(
   assertBoundedJson(contextInput)
   const source = sourceSchema.parse(sourceInput),
     context = preferencesSchema.parse(contextInput)
+  const packageContext = source.packageContext
+  const publishedPackage =
+    packageContext &&
+    "kind" in packageContext &&
+    packageContext.kind === "published-package"
+      ? packageContext
+      : undefined
 
   if (
     source.source.kind === "published-demo" &&
     (context.role !== "spectator" ||
-      source.assets.length ||
+      (!publishedPackage && (source.assets.length || source.packageContext)) ||
       source.show.note ||
       source.show.settings.length ||
       sequenceAppearanceReferences(
         source.show.defaults,
         source.show.cards,
       ).some((entry) => entry.composition) ||
-      source.packageContext ||
       source.show.cards.some((card) => "note" in card && card.note))
   ) {
     throw new Error("Private fields in public demonstration")
+  }
+
+  if (publishedPackage) {
+    assertPublishedPackagePreview({
+      source: source.source,
+      show: source.show,
+      packageContext: publishedPackage,
+    })
+
+    if (source.assets.length !== publishedPackage.assets.length) {
+      throw new Error("Package preview media receipt changed")
+    }
+  } else if (
+    source.assets.some((asset) => readPublicPackageMediaPath(asset.url))
+  ) {
+    throw new Error("Public package assets require a publication")
   }
 
   if (source.show.settings.some((setting) => setting.scope === "roster")) {
@@ -107,7 +132,12 @@ export function normalizeApplicationPreviewDraft(
     throw new Error("Invalid account preview assets")
   }
 
-  assertReviewedPreviewBindings(source.show, source.assets)
+  assertReviewedPreviewBindings(
+    source.show,
+    publishedPackage
+      ? source.assets.filter((asset) => !readPublicPackageMediaPath(asset.url))
+      : source.assets,
+  )
 
   if (
     source.packageContext &&

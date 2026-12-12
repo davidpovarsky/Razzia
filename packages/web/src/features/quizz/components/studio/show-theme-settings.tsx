@@ -27,6 +27,12 @@ import ConfigField from "@razzia/web/features/quizz/components/QuestionEditor/Qu
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
 import { showThemeFamilyChoices } from "./show-theme-choices"
+import { themeCatalogText } from "./theme-catalog-copy"
+import {
+  readThemeCatalogRequest,
+  offeredThemeCatalogRequest,
+  withoutThemeCatalogRequest,
+} from "./theme-catalog-request"
 import { BackgroundFillControls } from "./background-fill-controls"
 import { BackgroundTreatmentControls } from "./background-treatment-controls"
 import { ThemeAudioOptions } from "./theme-audio-options"
@@ -74,6 +80,39 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
   const registry = useInstalledThemeCatalog()
   const available = useAvailableShowThemes()
   const catalog = useThemeCatalogStatus()
+  const [catalogRequest, setCatalogRequest] = useState(() =>
+    typeof window === "undefined"
+      ? null
+      : readThemeCatalogRequest(window.location.search),
+  )
+  const [confirmCatalog, setConfirmCatalog] = useState(false)
+  const [catalogResult, setCatalogResult] = useState<
+    "applied" | "failed" | null
+  >(null)
+  const offeredRequest = offeredThemeCatalogRequest(catalogRequest, available)
+  const requestedDefinition = offeredRequest
+    ? registry.get(offeredRequest.id, offeredRequest.version)
+    : undefined
+  const requestedName = requestedDefinition
+    ? showThemeText(
+        requestedDefinition,
+        requestedDefinition.nameKey,
+        i18n.language,
+        t,
+      )
+    : ""
+  const clearCatalogRequest = () => {
+    if (catalogRequest) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        withoutThemeCatalogRequest(window.location.href),
+      )
+      setCatalogRequest(null)
+    }
+
+    setConfirmCatalog(false)
+  }
   const [importing, setImporting] = useState(false)
   const [importStarted, setImportStarted] = useState(false)
   const [imported, setImported] = useState(false)
@@ -105,6 +144,7 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
   const choose = (
     next: ShowThemeSelection,
     composition?: ApplicationCompositionPin,
+    stayOnThemes = false,
   ) => {
     const snapshot = captureStudioSnapshot()
 
@@ -141,7 +181,11 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
     setArchiveFull(false)
     setPending(null)
     setVersionChoices(null)
-    setActiveTab("questions")
+    clearCatalogRequest()
+
+    if (!stayOnThemes) {
+      setActiveTab("questions")
+    }
 
     return true
   }
@@ -166,6 +210,72 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
             "Change this game's appearance without changing its questions or players. Save the game to keep your selection.",
           )}
         </p>
+        {catalogRequest && (
+          <section
+            className="border-accent bg-accent/30 flex flex-col gap-3 rounded-xl border p-4"
+            data-testid="theme-catalog-request"
+            aria-label={themeCatalogText(i18n.language, "useTheme")}
+          >
+            {requestedDefinition ? (
+              <>
+                <h3 className="text-foreground font-semibold">
+                  {themeCatalogText(i18n.language, "useTitle", {
+                    name: requestedName,
+                  })}
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  {themeCatalogText(i18n.language, "pendingDescription", {
+                    name: requestedName,
+                  })}
+                </p>
+                <p className="text-muted-foreground text-xs">
+                  {t("extensions:themes.version")}:{" "}
+                  <bdi>{requestedDefinition.version}</bdi>
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    className="ux-editor-primary min-h-11"
+                    onClick={() => {
+                      setCatalogResult(null)
+                      setConfirmCatalog(true)
+                    }}
+                  >
+                    {themeCatalogText(i18n.language, "useTheme")}
+                  </Button>
+                  <Button
+                    type="button"
+                    className="ux-editor-secondary min-h-11"
+                    onClick={clearCatalogRequest}
+                  >
+                    {t("common:cancel")}
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p role="alert">
+                  {themeCatalogText(i18n.language, "selectionUnavailable")}
+                </p>
+                <Button type="button" size="sm" onClick={clearCatalogRequest}>
+                  {t("common:cancel")}
+                </Button>
+              </>
+            )}
+          </section>
+        )}
+        {catalogResult && (
+          <p
+            role={catalogResult === "applied" ? "status" : "alert"}
+            className="text-foreground text-sm"
+            data-testid="theme-catalog-result"
+          >
+            {themeCatalogText(
+              i18n.language,
+              catalogResult === "applied" ? "applied" : "applyFailed",
+            )}
+          </p>
+        )}
         {catalog.failed && (
           <div role="alert" className="flex flex-col gap-2 text-sm">
             <p>
@@ -717,6 +827,32 @@ export function ShowThemeSettings({ compact = false }: { compact?: boolean }) {
             }
 
             setPickingSlot(null)
+          }}
+        />
+        <AlertDialog
+          open={confirmCatalog}
+          onOpenChange={setConfirmCatalog}
+          title={t("extensions:themes.switchTitle")}
+          description={t("extensions:themes.switchDescription")}
+          confirmLabel={themeCatalogText(i18n.language, "useTheme")}
+          confirmTestId="theme-catalog-confirm"
+          onConfirm={() => {
+            // Re-admit the exact offer at the confirmation boundary.
+            const next = offeredThemeCatalogRequest(catalogRequest, available)
+
+            if (!next) {
+              setCatalogResult("failed")
+
+              return
+            }
+
+            try {
+              setCatalogResult(
+                choose(next, undefined, true) ? "applied" : "failed",
+              )
+            } catch {
+              setCatalogResult("failed")
+            }
           }}
         />
         <AlertDialog

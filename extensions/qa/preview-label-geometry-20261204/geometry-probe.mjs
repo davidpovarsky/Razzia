@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test"
-import { readFile, writeFile, mkdir } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -15,7 +15,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 })
 const page = await browser.newPage({ viewport: { width: 1280, height: 820 } })
-await page.goto(state.origin + "/?game=royal-quiz")
+await page.goto(`${state.origin}/?game=royal-quiz`)
 await page.waitForFunction(
   () => document.querySelector("#status")?.dataset.ready === "true",
   null,
@@ -102,18 +102,18 @@ for (const [name, css] of [
     '.tzv4-stage[data-original-version="1.1.0"] .ap-world .og-choice-body{height:100%;grid-template-rows:minmax(0,1fr)}',
   ],
 ]) {
-  await page.evaluate((css) => {
+  await page.evaluate((injectedCss) => {
     const root = document.querySelector("#stage").shadowRoot
     root.querySelector("#probe-css")?.remove()
     const s = document.createElement("style")
     s.id = "probe-css"
-    s.textContent = css
+    s.textContent = injectedCss
     root.append(s)
   }, css)
   await page.waitForTimeout(180)
   report.variants.push({ name, css, nodes: await inspect() })
   await page.screenshot({
-    path: path.join(here, "probe-" + name + ".jpg"),
+    path: path.join(here, `probe-${name}.jpg`),
     type: "jpeg",
     quality: 82,
   })

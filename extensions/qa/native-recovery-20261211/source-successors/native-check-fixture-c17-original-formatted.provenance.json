@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_FORMATTER_QUALIFIED_SOURCE_PAIR_NOT_BROWSER_ACCEPTED",
+  "sourceBase": "75db968e4511c0de32a023b091384d30fa7e9f1a",
+  "currentCompositionParent": "756f4b185737dd4f0aab361a00bdef6943a260db",
+  "driver": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-maintained8-original-formatter-45bfb9f5/actual-result-v1/postimages/extensions/qa/native-recovery-20261211/native-check.mjs",
+    "bytes": 30234,
+    "sha256": "12af3e14e935794a73501a7cfc09fc542d57a47d2be8260cbecf2693cd776a56"
+  },
+  "fixture": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-maintained8-original-formatter-45bfb9f5/actual-result-v1/postimages/extensions/qa/native-recovery-20261211/fixture.tsx",
+    "bytes": 17586,
+    "sha256": "00e2d13c0f9caabc38e6462c47f68c4472bea0e605238f8c2878c6a9d2dd6238"
+  },
+  "originalFormatterResult": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-maintained8-original-formatter-45bfb9f5/actual-result-v1/target-receipts/RESULT.json",
+    "bytes": 11891,
+    "sha256": "460e0ddfd9601eb8654334bbac5af0ca669e7925751b5222323d00052d97a083"
+  },
+  "originalPhysicalClosure": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-maintained8-original-formatter-45bfb9f5/actual-result-v1/target-receipts/CLOSURE.json",
+    "bytes": 9699,
+    "sha256": "d4d840af8867d4ec2ca0b32cd019cfb57f1b07eda545b76b7300c3d3a22ac39a"
+  },
+  "frozenInputMap": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-maintained8-original-formatter-45bfb9f5/source-preparation-v1/MAINTAINED8_FROZEN_INPUT_AND_CURRENT_C17_CONTEXT_MAP_v1.json",
+    "bytes": 29177,
+    "sha256": "f8c4064aae3bfb14ac39dbe8b50957555866a768e6f6a4ac2edbb21583896457"
+  },
+  "historicalLineages": [
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-c16-maintained.provenance.json",
+      "sha256": "9faa292b74226e7ccca7bfe64948a03e3dce2a7170acccbdf756ad9f29f51152",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-mechanical.provenance.json",
+      "sha256": "8c81aa61abafc9ec89c923d6a64b49bb44a0be761c94bb9c587a8b75c18b2452",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-production-types.provenance.json",
+      "sha256": "e47244b4b44a00964e5d6f7437ac367f154ac8c1c528ceaa4531af6b914113ab",
+      "modified": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-local-load-types.provenance.json",
+      "sha256": "a63784223db8d7acb56645f1d379205dbd3cf4c74a468342f9849bef43e82ae0",
+      "modified": false
+    }
+  ],
+  "historicalCapture": {
+    "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+    "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+    "modified": false
+  },
+  "interpretation": "Earlier unchangedFixture assertions describe their original review baselines; this record binds the actual formatted driver and fixture now selected. Four proposed historical lineage JSON files retain their original bytes and ignore treatment.",
+  "formatterScopeFiles": 4,
+  "sourceTestsExecuted": 0,
+  "browserCasesExecuted": 0,
+  "visualAcceptance": false,
+  "postFormatterLintTypePass": false,
+  "separateFutureFixtureV4NotIncluded": true
+}

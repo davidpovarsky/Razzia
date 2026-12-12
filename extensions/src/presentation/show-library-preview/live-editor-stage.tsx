@@ -150,22 +150,28 @@ export function LiveEditorStagePreview({
     [source, timeline, authoredKey],
   )
   const selectedAppearance = useMemo(() => {
-    if (!rawSnapshot)
+    if (!rawSnapshot) {
       return { appearance: baseAppearance, required: false, mixed: false }
-    const show = rawSnapshot.show
+    }
+
+    const { show } = rawSnapshot
     const mixed = hasThemeSequence(show.cards)
-    if (!mixed)
+
+    if (!mixed) {
       return {
         appearance: baseAppearance,
         required: Boolean(show.defaults?.showComposition),
         mixed,
       }
+    }
+
     const index = show.cards.findIndex((card) => card.key === authoredKey)
     const pin = resolveSequenceAppearance(
       show.defaults,
       show.cards,
       index,
     ).composition
+
     return {
       appearance: pin ? appearances?.[compositionSelectionKey(pin)] : undefined,
       required: Boolean(pin),
@@ -175,25 +181,27 @@ export function LiveEditorStagePreview({
   const { appearance } = selectedAppearance
   const reducedMotion = useReducedMotion()
   const snapshot = useMemo(() => {
-    const snapshot = rawSnapshot
-    if (!snapshot || !appearance || selectedAppearance.mixed) {
-      return snapshot
+    const currentSnapshot = rawSnapshot
+
+    if (!currentSnapshot || !appearance || selectedAppearance.mixed) {
+      return currentSnapshot
     }
 
     return {
-      ...snapshot,
+      ...currentSnapshot,
       show: tadaShowV1Schema.parse({
-        ...snapshot.show,
+        ...currentSnapshot.show,
         defaults: {
-          ...snapshot.show.defaults,
+          ...currentSnapshot.show.defaults,
           showTheme: appearance.document.selection,
         },
-        cards: snapshot.show.cards.map((card) => {
+        cards: currentSnapshot.show.cards.map((card) => {
           const scope = applicationCardThemeScope(
             appearance,
-            snapshot.scopeIds?.[card.key] ?? card.key,
+            currentSnapshot.scopeIds?.[card.key] ?? card.key,
             card.themeOverrides,
           )
+
           return scope ? { ...card, themeOverrides: scope } : card
         }),
       }),
@@ -250,16 +258,18 @@ export function LiveEditorStagePreview({
       committedCallback.current?.(replay)
     }
   }, [usesApplicationStage, phase, replay, revision])
+  let fallbackReason = "renderer-unavailable"
+
+  if (!snapshot) {
+    fallbackReason = "incomplete-draft"
+  } else if (selectedAppearance.required && !appearance) {
+    fallbackReason = "composition-not-admitted"
+  }
+
   const fallback = (
     <div
       data-editor-preview-fallback
-      data-editor-preview-fallback-reason={
-        !snapshot
-          ? "incomplete-draft"
-          : selectedAppearance.required && !appearance
-            ? "composition-not-admitted"
-            : "renderer-unavailable"
-      }
+      data-editor-preview-fallback-reason={fallbackReason}
       className="relative flex h-full min-h-0 w-full flex-1 flex-col"
     >
       {children}

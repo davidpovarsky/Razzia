@@ -165,7 +165,7 @@ export function broadcastSessionSnapshot({
   players: Player[]
   spectatorIds: Iterable<string>
   publishPublic?: (
-    snapshot: ExtensionStateEnvelope,
+    projectSnapshot: () => ExtensionStateEnvelope,
     recipients: string[],
   ) => void
 }) {
@@ -173,20 +173,29 @@ export function broadcastSessionSnapshot({
     return
   }
 
-  const playerScores: PlayerScoreInfo[] = players.map((p) => ({
-    clientId: p.clientId,
-    score: p.points,
-    isConnected: p.connected,
-  }))
+  let playerScores: PlayerScoreInfo[] | null = null
+  const getPlayerScores = () => {
+    playerScores ??= players.map((p) => ({
+      clientId: p.clientId,
+      score: p.points,
+      isConnected: p.connected,
+    }))
+
+    return playerScores
+  }
 
   if (managerId && io.sockets.sockets.get(managerId)?.connected) {
     io.to(managerId).emit(
       EVENTS.EXTENSIONS.STATE,
-      session.getStateSnapshot("manager", playerScores),
+      session.getStateSnapshot("manager", getPlayerScores()),
     )
   }
 
-  const playerSnapshot = session.getStateSnapshot("player", playerScores)
+  // Finished native presence may discard earlier public envelopes in this turn.
+  // Keep private delivery immediate, but project only the surviving public frame.
+  const projectSnapshot = () =>
+    session.getStateSnapshot("player", getPlayerScores())
+  const playerSnapshot = publishPublic ? null : projectSnapshot()
 
   // Socket.IO serializes a union broadcast once. Sending this identical
   // public envelope separately to every socket re-encodes it per recipient
@@ -199,8 +208,8 @@ export function broadcastSessionSnapshot({
   // the exact explicit audience, including the legitimate empty-room case.
   if (recipients.length > 0) {
     if (publishPublic) {
-      publishPublic(playerSnapshot, recipients)
-    } else {
+      publishPublic(projectSnapshot, recipients)
+    } else if (playerSnapshot) {
       io.to(recipients).emit(EVENTS.EXTENSIONS.STATE, playerSnapshot)
     }
   }

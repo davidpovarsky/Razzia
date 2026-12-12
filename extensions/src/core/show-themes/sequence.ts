@@ -48,7 +48,10 @@ function choose(
   base: SequenceAppearance,
   choice: SequenceThemeChoice,
 ): SequenceAppearance {
-  if (choice === "default") return base
+  if (choice === "default") {
+    return base
+  }
+
   const game = base.selection ?? createDefaultShowTheme()
   const selection =
     themeSelectionKey(choice) === themeSelectionKey(game)
@@ -59,13 +62,14 @@ function choose(
           overrides: {},
           legacyPolicy: "theme-defaults" as const,
         }
+
   return { selection, composition: choice.composition }
 }
 
-/** Portable identity resolution does not consult a bundled catalogue or grant
- * execution. The authorized caller binds the returned identities to its own
- * immutable registry and published composition receipts.
- */
+// Portable identity resolution does not consult a bundled catalogue or grant
+// execution. The authorized caller binds the returned identities to its own
+// immutable registry and published composition receipts.
+//
 export function resolveSequenceAppearance(
   defaults: ThemeSequenceDefaults | undefined,
   items: readonly ThemeSequenceItem[],
@@ -77,14 +81,21 @@ export function resolveSequenceAppearance(
       : undefined,
     composition: defaults?.showComposition,
   }
-  if (index < 0 || index >= items.length || !hasThemeSequence(items))
+
+  if (index < 0 || index >= items.length || !hasThemeSequence(items)) {
     return base
+  }
+
   let round = base
-  for (let i = 0; i <= index; i++) {
+  for (let i = 0; i <= index; i += 1) {
     const choice = items[i]?.themeAssignment?.round
-    if (choice !== undefined) round = choose(base, choice)
+
+    if (choice !== undefined) {
+      round = choose(base, choice)
+    }
   }
   const card = items[index]?.themeAssignment?.card
+
   return card === undefined ? round : choose(base, card)
 }
 
@@ -96,9 +107,9 @@ export function resolveSequenceTheme(
   return resolveSequenceAppearance(defaults, items, index).selection
 }
 
-/** Every explicit reference, even a dormant override, must be authorized by
- * the account/room owner. A portable file parser cannot know that registry.
- */
+// Every explicit reference, even a dormant override, must be authorized by
+// the account/room owner. A portable file parser cannot know that registry.
+//
 export function sequenceAppearanceReferences(
   defaults: ThemeSequenceDefaults | undefined,
   items: readonly ThemeSequenceItem[],
@@ -110,9 +121,12 @@ export function sequenceAppearanceReferences(
       item.themeAssignment?.round,
       item.themeAssignment?.card,
     ]) {
-      if (choice !== undefined) choices.push(choose(base, choice))
+      if (choice !== undefined) {
+        choices.push(choose(base, choice))
+      }
     }
   }
+
   return [
     ...new Map(
       choices.map((entry) => [
@@ -139,13 +153,20 @@ export function validateThemeSequence(
   for (const [index, item] of items.entries()) {
     for (const scope of ["round", "card"] as const) {
       const choice = item.themeAssignment?.[scope]
-      if (choice === undefined) continue
+
+      if (choice === undefined) {
+        continue
+      }
+
       const selection =
         choose(resolveSequenceAppearance(defaults, items, -1), choice)
           .selection ?? createDefaultShowTheme()
-      if (!registry.get(selection.id, selection.version))
+
+      if (!registry.get(selection.id, selection.version)) {
         errors.push({ index, scope, reason: "mixed-theme-pin-unavailable" })
+      }
     }
   }
+
   return errors
 }

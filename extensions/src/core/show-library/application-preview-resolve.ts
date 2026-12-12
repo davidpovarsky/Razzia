@@ -75,16 +75,21 @@ export function resolveApplicationPreviewPlan(
   const supported =
     sequenceAppearanceReferences(draft.show.defaults, draft.show.cards).every(
       ({ selection }) => {
-        if (!selection) return true
+        if (!selection) {
+          return true
+        }
+
         const definition = registry.get(selection.id, selection.version)
-        return (
-          !!definition &&
-          (definition.kind === "sandboxed-react"
-            ? Boolean(previewRuntimeUrl(draft.packageContext, definition))
-            : manifest.pins.some(
-                (pin) => pin.renderer.id === definition.rendererId,
-              ))
-        )
+
+        if (!definition) {
+          return false
+        }
+
+        return definition.kind === "sandboxed-react"
+          ? Boolean(previewRuntimeUrl(draft.packageContext, definition))
+          : manifest.pins.some(
+              (candidate) => candidate.renderer.id === definition.rendererId,
+            )
       },
     ) &&
     validateThemeSequence(draft.show.defaults, draft.show.cards, registry)

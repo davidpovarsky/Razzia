@@ -22,7 +22,7 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs"
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path"
+import { dirname, isAbsolute, join, resolve, sep } from "node:path"
 import { pathToFileURL } from "node:url"
 import {
   createReviewFetch,
@@ -69,6 +69,51 @@ interface SeedReceipt {
   completed: boolean
   games: Array<{ themeId: string; quizId: string; subject: string }>
 }
+function isReviewRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+
+function isReviewer(value: unknown): value is Reviewer {
+  return (
+    isReviewRecord(value) &&
+    typeof value.email === "string" &&
+    typeof value.password === "string" &&
+    value.password.length >= 24
+  )
+}
+
+function isReviewSecrets(value: unknown): value is ReviewSecrets {
+  return (
+    isReviewRecord(value) &&
+    value.format === REVIEW_FORMAT &&
+    typeof value.jwt === "string" &&
+    value.jwt.length >= 64 &&
+    typeof value.managerPassword === "string" &&
+    typeof value.keyId === "string" &&
+    typeof value.signingPrivateKeyPem === "string" &&
+    typeof value.ticketEncryptionKey === "string" &&
+    /^[A-Za-z0-9_-]{43}$/u.test(value.ticketEncryptionKey) &&
+    isReviewer(value.reviewer) &&
+    isReviewer(value.boundaryReviewer)
+  )
+}
+
+function isSeedReceipt(value: unknown): value is SeedReceipt {
+  return (
+    isReviewRecord(value) &&
+    value.format === REVIEW_FORMAT &&
+    typeof value.completed === "boolean" &&
+    Array.isArray(value.games) &&
+    value.games.every(
+      (game: unknown) =>
+        isReviewRecord(game) &&
+        typeof game.themeId === "string" &&
+        typeof game.quizId === "string" &&
+        typeof game.subject === "string",
+    )
+  )
+}
+
 const digest = (body: Uint8Array | string) =>
   createHash("sha256").update(body).digest("hex")
 const within = (child: string, parent: string) =>
@@ -174,7 +219,7 @@ function privateFile(path: string): string {
   return readFileSync(path, "utf8")
 }
 function writePrivate(path: string, value: unknown, first = false) {
-  const text = JSON.stringify(value, null, 2) + "\n"
+  const text = `${JSON.stringify(value, null, 2)}\n`
 
   if (first) {
     writeFileSync(path, text, { flag: "wx", mode: 0o600 })
@@ -186,7 +231,7 @@ function writePrivate(path: string, value: unknown, first = false) {
     privateFile(path)
   }
 
-  const temporary = path + "." + randomBytes(6).toString("hex") + ".tmp"
+  const temporary = `${path}.${randomBytes(6).toString("hex")}.tmp`
   writeFileSync(temporary, text, { flag: "wx", mode: 0o600 })
   renameSync(temporary, path)
 }
@@ -226,9 +271,10 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
       true,
     )
   } else {
-    const known = JSON.parse(privateFile(marker))
+    const known: unknown = JSON.parse(privateFile(marker))
 
     if (
+      !isReviewRecord(known) ||
       known.format !== REVIEW_FORMAT ||
       known.stateDir !== options.stateDir ||
       known.origin !== options.origin
@@ -242,15 +288,9 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
   const secretFile = join(options.stateDir, "credentials.json")
 
   if (existsSync(secretFile)) {
-    const value = JSON.parse(privateFile(secretFile)) as ReviewSecrets
+    const value: unknown = JSON.parse(privateFile(secretFile))
 
-    if (
-      value.format !== REVIEW_FORMAT ||
-      value.jwt?.length < 64 ||
-      value.reviewer?.password?.length < 24 ||
-      value.boundaryReviewer?.password?.length < 24 ||
-      !/^[A-Za-z0-9_-]{43}$/u.test(value.ticketEncryptionKey)
-    ) {
+    if (!isReviewSecrets(value)) {
       throw Error("Stored review credentials are invalid")
     }
 
@@ -268,10 +308,8 @@ export function initializeReviewState(options: ReviewOptions): ReviewSecrets {
     format: REVIEW_FORMAT,
     jwt: randomBytes(48).toString("base64url"),
     managerPassword: randomBytes(32).toString("base64url"),
-    keyId: "studio-review-" + randomBytes(8).toString("hex"),
-    signingPrivateKeyPem: privateKey
-      .export({ format: "pem", type: "pkcs8" })
-      .toString(),
+    keyId: `studio-review-${randomBytes(8).toString("hex")}`,
+    signingPrivateKeyPem: privateKey.export({ format: "pem", type: "pkcs8" }),
     ticketEncryptionKey: randomBytes(32).toString("base64url"),
     reviewer: {
       email: "reviewer@studio-review.invalid",
@@ -328,7 +366,7 @@ const blockedAccountPaths = new Set([
 ])
 
 export function blockedReviewRequest(pathname: string): boolean {
-  let path: string
+  let path = ""
 
   try {
     path = decodeURIComponent(pathname).replace(/\/+$/u, "")
@@ -376,10 +414,10 @@ function safeFailure(message: string, status = 403) {
   )
 }
 
-/** Completes only the internal redirect returned by the real media auth route.
- * Caddy does not implement nginx X-Accel-Redirect, so the review adapter uses
- * the same safe native media reader after that route has authorized the cookie.
- */
+// Completes only the internal redirect returned by the real media auth route.
+// Caddy does not implement nginx X-Accel-Redirect, so the review adapter uses
+// the same safe native media reader after that route has authorized the cookie.
+//
 async function completeAuthorizedMedia(request: Request, response: Response) {
   const redirect = response.headers.get("X-Accel-Redirect")
 
@@ -436,16 +474,13 @@ async function completeAuthorizedMedia(request: Request, response: Response) {
         start > end ||
         start >= bytes.length
       ) {
-        headers.set("Content-Range", "bytes */" + bytes.length)
+        headers.set("Content-Range", `bytes */${bytes.length}`)
 
         return new Response(null, { status: 416, headers })
       }
 
       status = 206
-      headers.set(
-        "Content-Range",
-        "bytes " + start + "-" + end + "/" + bytes.length,
-      )
+      headers.set("Content-Range", `bytes ${start}-${end}/${bytes.length}`)
     }
   }
 
@@ -474,7 +509,7 @@ async function installBuiltinAssets(options: ReviewOptions) {
   >()
   for (const asset of REVIEWED_BUILTIN_ASSETS) {
     const pin = {
-      path: "packages/web/public" + asset.url,
+      path: `packages/web/public${asset.url}`,
       bytes: asset.bytes,
       sha256: asset.sha256,
     }
@@ -550,7 +585,7 @@ export async function createReviewSample(
   ])
   const quizz = quizzValidator.parse({
     gameMode: "quiz",
-    subject: "בדיקת הסטודיו · " + name,
+    subject: `בדיקת הסטודיו · ${name}`,
     questions: [
       {
         type: "single",
@@ -653,12 +688,9 @@ async function provisionReviewers(secrets: ReviewSecrets) {
     import("../../packages/socket/src/services/account-auth.ts"),
     import("../../packages/socket/src/services/account-directory.ts"),
   ])
-  for (const credentials of [secrets.reviewer, secrets.boundaryReviewer]) {
+  const provision = async (credentials: Reviewer) => {
     let user = auth.accountForEmail(credentials.email)
-
-    if (!user) {
-      user = await auth.registerAccount(credentials.email, credentials.password)
-    }
+    user ??= await auth.registerAccount(credentials.email, credentials.password)
 
     if (!user.verified) {
       const code = auth.issueCode(user.id, "verify")
@@ -671,33 +703,44 @@ async function provisionReviewers(secrets: ReviewSecrets) {
 
     directory.ensureAccountStorage(user.id)
   }
+  await [secrets.reviewer, secrets.boundaryReviewer].reduce(
+    (previous, credentials) => previous.then(() => provision(credentials)),
+    Promise.resolve(),
+  )
 }
 
-async function seedReviewGames(
-  options: ReviewOptions,
-  secrets: ReviewSecrets,
-  nativeFetch: (request: Request) => Promise<Response>,
+async function seedReviewGames({
+  options,
+  secrets,
+  nativeFetch,
+  inventory,
+}: {
+  options: ReviewOptions
+  secrets: ReviewSecrets
+  nativeFetch: (request: Request) => Promise<Response>
   inventory: ReadonlyArray<{
     url: string
     purpose: string
     families: readonly string[]
-  }>,
-) {
+  }>
+}) {
   const receiptPath = join(options.stateDir, "sample-games.json")
-  const receipt: SeedReceipt = existsSync(receiptPath)
+  const stored: unknown = existsSync(receiptPath)
     ? JSON.parse(privateFile(receiptPath))
     : { format: REVIEW_FORMAT, completed: false, games: [] }
 
-  if (receipt.format !== REVIEW_FORMAT || !Array.isArray(receipt.games)) {
+  if (!isSeedReceipt(stored)) {
     throw Error("Review seed receipt is invalid")
   }
+
+  const receipt = stored
 
   if (receipt.completed) {
     return receipt
   }
 
   const login = await nativeFetch(
-    new Request(options.origin + "/api/accounts/login", {
+    new Request(`${options.origin}/api/accounts/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(secrets.reviewer),
@@ -719,7 +762,7 @@ async function seedReviewGames(
       new Request(options.origin + path, {
         method: body === undefined ? "GET" : "POST",
         headers: {
-          Authorization: "Bearer " + token,
+          Authorization: `Bearer ${token}`,
           ...(body === undefined ? {} : { "Content-Type": "application/json" }),
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -734,12 +777,12 @@ async function seedReviewGames(
   const existing = (
     (await listed.json()) as { quizz: Array<{ id: string; subject: string }> }
   ).quizz
-  for (const [themeId, name] of REVIEW_THEMES) {
+  const seedTheme = async ([themeId, name]: (typeof REVIEW_THEMES)[number]) => {
     if (receipt.games.some((game) => game.themeId === themeId)) {
-      continue
+      return
     }
 
-    const subject = "בדיקת הסטודיו · " + name
+    const subject = `בדיקת הסטודיו · ${name}`
     // A startup interrupted just after storage commit may not yet have written
     // its receipt. Adopt only this account's named sample, never overwrite it.
     const retained = existing.find((game) => game.subject === subject)
@@ -759,10 +802,13 @@ async function seedReviewGames(
       const response = await call("/api/extensions/quizzes", sample)
 
       if (response.status !== 201) {
-        throw Error("Review sample creation failed: HTTP " + response.status)
+        throw Error(`Review sample creation failed: HTTP ${response.status}`)
       }
 
-      quizId = ((await response.json()) as { quizId: string }).quizId
+      const { quizId: createdId } = (await response.json()) as {
+        quizId: string
+      }
+      quizId = createdId
     }
 
     if (!quizId) {
@@ -772,6 +818,10 @@ async function seedReviewGames(
     receipt.games.push({ themeId, quizId, subject })
     writePrivate(receiptPath, receipt)
   }
+  await REVIEW_THEMES.reduce(
+    (previous, theme) => previous.then(() => seedTheme(theme)),
+    Promise.resolve(),
+  )
   receipt.completed = true
   writePrivate(receiptPath, receipt)
 
@@ -828,20 +878,19 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
           "base64url",
         ),
         config: {
-          issuer: options.origin + "/oauth",
-          resource: options.origin + "/mcp",
-          resourceMetadataUrl:
-            options.origin + "/.well-known/oauth-protected-resource",
+          issuer: `${options.origin}/oauth`,
+          resource: `${options.origin}/mcp`,
+          resourceMetadataUrl: `${options.origin}/.well-known/oauth-protected-resource`,
           firstPartyOrigins: [options.origin],
         },
         clients: [
           {
             clientId: "studio-review-local",
-            redirectUris: [options.origin + "/oauth/callback"],
+            redirectUris: [`${options.origin}/oauth/callback`],
             scopes: ["tadazz.drafts.read", "tadazz.drafts.write"],
           },
         ],
-        consentPageUrl: options.origin + "/studio/oauth-consent",
+        consentPageUrl: `${options.origin}/studio/oauth-consent`,
         allowedOrigins: [options.origin],
         authoring: {
           allowedPublicAssetUrls: new Set<string>(),
@@ -849,20 +898,21 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         },
         rateLimit: createPrincipalRateLimiter(),
         nativeSave: {
-          consentPageUrl: options.origin + "/studio/native-save-consent",
+          consentPageUrl: `${options.origin}/studio/native-save-consent`,
         },
       },
     })
 
     try {
       await provisionReviewers(secrets)
-      const samples = await seedReviewGames(
+      const samples = await seedReviewGames({
         options,
         secrets,
-        host.fetch,
+        nativeFetch: (request) => host.fetch(request),
         inventory,
-      )
-      const nativeListener = host.nodeListener
+      })
+      const nativeListener: typeof host.nodeListener = (req, res) =>
+        host.nodeListener(req, res)
       const listenerHost = {
         ...host,
         nodeListener: ((req, res) => {
@@ -898,7 +948,7 @@ export async function startStudioReview(rawOptions: ReviewOptions) {
         format: REVIEW_FORMAT,
         pid: process.pid,
         origin: options.origin,
-        listen: "127.0.0.1:" + options.port,
+        listen: `127.0.0.1:${options.port}`,
         configRoot,
         siteDist: options.siteDist,
         siteIndexSha256: digest(
@@ -984,7 +1034,7 @@ if (
         JSON.stringify({
           ready: true,
           origin: runtime.options.origin,
-          listen: "127.0.0.1:" + runtime.options.port,
+          listen: `127.0.0.1:${runtime.options.port}`,
           environment: "review",
         }),
       )
@@ -1001,7 +1051,7 @@ if (
       process.once("SIGTERM", shutdown)
       process.once("SIGINT", shutdown)
     })
-    .catch((error) => {
+    .catch((error: unknown) => {
       console.error(
         JSON.stringify({
           ready: false,

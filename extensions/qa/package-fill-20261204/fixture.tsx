@@ -114,4 +114,10 @@ function App() {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<App />)
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Missing package-fill fixture root")
+}
+
+createRoot(root).render(<App />)

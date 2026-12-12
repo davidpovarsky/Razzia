@@ -97,8 +97,9 @@ test("direct installed game links reuse the Studio catalog without admin actions
   const directPath = `/studio/package-preview/${upload}/${installedReceipt.revision}/${encodeURIComponent(gameId)}`
   const catalogRequests: string[] = []
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname === "/api/packages")
+    if (new URL(request.url()).pathname === "/api/packages") {
       catalogRequests.push(request.url())
+    }
   })
   await page.goto(directPath)
   const direct = page.getByTestId("package-direct-game")

@@ -94,7 +94,11 @@ export function ReadyMadeGames({
   ].filter(Boolean).length
 
   return (
-    <section className="ready-made-gallery" aria-label={t("Ready-made games")}>
+    <section
+      className="ready-made-gallery"
+      aria-label={t("Ready-made games")}
+      dir={i18n.dir()}
+    >
       <div
         className="store-tools"
         onKeyDown={(event) => {
@@ -131,9 +135,9 @@ export function ReadyMadeGames({
           >
             <option value="">{t("All games")}</option>
             {gameOccasions
-              .filter((occasion) =>
+              .filter((entryOccasion) =>
                 galleryCatalogue.some((entry) =>
-                  matchesOccasion(entry.id, occasion.id),
+                  matchesOccasion(entry.id, entryOccasion.id),
                 ),
               )
               .map(({ id, title }) => (
@@ -150,7 +154,7 @@ export function ReadyMadeGames({
           variant="secondary"
           aria-expanded={filtersOpen}
           aria-controls={filtersOpen ? filterPanelId : undefined}
-          onClick={() => setFiltersOpen((open) => !open)}
+          onClick={() => setFiltersOpen((isOpen) => !isOpen)}
         >
           <SlidersHorizontal size={16} aria-hidden="true" />
           {t("Filters")}
@@ -238,7 +242,7 @@ export function ReadyMadeGames({
             open={() => leave(open, game)}
             preview={() => leave(preview, game)}
             useGame={() => leave(useGame, game)}
-            busy={installing != null}
+            busy={installing !== null && installing !== undefined}
           />
         ))}
       </div>

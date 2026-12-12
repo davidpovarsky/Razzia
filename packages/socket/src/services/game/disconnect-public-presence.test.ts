@@ -443,7 +443,7 @@ afterAll(async () => {
 })
 
 describe("FINISHED native public presence over real Socket.IO", () => {
-  it("publishes one final public frame while every count, private update, projection and durable fact remains", async () => {
+  it("projects one final public frame while every count, private update and durable fact remains", async () => {
     const value = await finished()
     const unrelated = await room()
     await settle()
@@ -504,8 +504,15 @@ describe("FINISHED native public presence over real Socket.IO", () => {
       projections
         .filter((projection) => projection.gameId === value.game.gameId)
         .map((projection) => projection.role),
-    ).toEqual(["manager", "player", "manager", "player"])
+    ).toEqual(["manager", "manager"])
     await settle()
+    // Public projection now follows the existing coalesced publication boundary.
+    // Every original wire, private-update and durable-fact assertion stays intact.
+    expect(
+      projections
+        .filter((projection) => projection.gameId === value.game.gameId)
+        .map((projection) => projection.role),
+    ).toEqual(["manager", "manager", "player"])
     // Original source produces two distinct frames here; this is the preimage oracle.
     console.info(
       "TQL_FINISHED_PRESENCE_OBSERVATION",
@@ -591,6 +598,100 @@ describe("FINISHED native public presence over real Socket.IO", () => {
     expect(publicFrames(survey.game)).toHaveLength(2)
     await settle()
     expect(publicFrames(survey.game)).toHaveLength(2)
+  }, 40_000)
+
+  it("projects only the final same-turn public presence when no manager is connected", async () => {
+    const value = await finished()
+    native(value.manager).disconnect(true)
+    await settle()
+    clearObservations()
+    native(value.players[0]).disconnect(true)
+    native(value.players[1]).disconnect(true)
+    const factsBeforeFlush = disconnectFacts(value.game)
+    expect(factsBeforeFlush).toHaveLength(2)
+    expect(
+      factsBeforeFlush
+        .map((fact) => fact.metadata.participantCount)
+        .sort((left, right) => right - left),
+    ).toEqual([2, 1])
+    expect(
+      emitted
+        .filter((packet) => packet.event === EVENTS.GAME.TOTAL_PLAYERS)
+        .map((packet) => packet.value),
+    ).toEqual([2, 1])
+    expect(projections).toHaveLength(0)
+    expect(publicFrames(value.game)).toHaveLength(0)
+    await settle()
+    expect(projections.map((projection) => projection.role)).toEqual(["player"])
+    expect(publicFrames(value.game)).toHaveLength(1)
+    expect(value.display.states).toHaveLength(1)
+    expect(value.display.states[0]?.extras.participation).toMatchObject({
+      connected: 1,
+    })
+    expect(value.players[2].states).toEqual(value.display.states)
+    expect(value.display.states[0]?.extras).not.toHaveProperty(
+      "hostLobbyPresentation",
+    )
+    expect(value.display.states[0]?.extras).not.toHaveProperty(
+      "hostAudioLibrary",
+    )
+    expect(disconnectFacts(value.game)).toEqual(factsBeforeFlush)
+  }, 40_000)
+
+  it("retains the real paused closing clock when a resume command flushes pending presence", async () => {
+    const value = await finished()
+    expect(
+      value.game.handleExtensionCommand({
+        v: 1,
+        gameId: value.game.gameId,
+        requestId: randomUUID(),
+        action: "PAUSE_GAME",
+      }),
+    ).toMatchObject({ success: true })
+    await settle()
+    const paused = value.display.states.at(-1)
+    expect(paused?.phase).toBe("finished")
+    expect(paused?.extras.presentationLaunch).toMatchObject({
+      stage: "closing",
+    })
+    expect(paused?.pause).toMatchObject({ paused: true, deadline: null })
+    expect(paused?.pause?.remainingMs).toBeGreaterThan(0)
+    clearObservations()
+    native(value.players[0]).disconnect(true)
+    native(value.players[1]).disconnect(true)
+    expect(publicFrames(value.game)).toHaveLength(0)
+    expect(projections.map((projection) => projection.role)).toEqual([
+      "manager",
+      "manager",
+    ])
+    expect(
+      value.game.handleExtensionCommand({
+        v: 1,
+        gameId: value.game.gameId,
+        requestId: randomUUID(),
+        action: "RESUME_GAME",
+      }),
+    ).toMatchObject({ success: true })
+    await settle()
+    const [flushed] = value.display.states
+    expect(flushed.pause).toEqual(paused?.pause)
+    expect(flushed.extras.presentationLaunch).toEqual(
+      paused?.extras.presentationLaunch,
+    )
+    expect(flushed.extras.participation).toMatchObject({ connected: 1 })
+    const firstResumed = value.display.states.findIndex(
+      (state) => state.pause?.paused === false,
+    )
+    expect(firstResumed).toBeGreaterThan(0)
+    expect(
+      value.display.states
+        .slice(firstResumed)
+        .every((state) => state.pause?.paused === false),
+    ).toBe(true)
+    const delivered = value.display.states.length
+    await settle()
+    expect(value.display.states).toHaveLength(delivered)
+    expect(disconnectFacts(value.game)).toHaveLength(2)
   }, 40_000)
 
   it("delivers separate-turn latest presence with no manager, retaining every genuine disconnect", async () => {
@@ -713,11 +814,13 @@ describe("FINISHED native public presence over real Socket.IO", () => {
 
     native(value.players[0]).disconnect(true)
     const originalEpoch = session.currentEpoch
+    const projected = projections.length
     // A guard control through the real session API, not an injected wire packet.
     session.onQuestionStart(0)
     session.setPhase("finished")
     expect(session.currentEpoch).toBeGreaterThan(originalEpoch)
     await settle()
+    expect(projections).toHaveLength(projected)
     console.info(
       "TQL_FINISHED_PRESENCE_OBSERVATION",
       JSON.stringify({
@@ -751,6 +854,7 @@ describe("FINISHED native public presence over real Socket.IO", () => {
     expect(session.currentSeq).toBe(queuedSeq + 1)
     expect(projections).toHaveLength(projected)
     await settle()
+    expect(projections).toHaveLength(projected)
     console.info(
       "TQL_FINISHED_PRESENCE_OBSERVATION",
       JSON.stringify({
@@ -772,6 +876,7 @@ describe("FINISHED native public presence over real Socket.IO", () => {
       const value = await finished()
       native(value.players[0]).disconnect(true)
       const before = disconnectFacts(value.game)
+      const projected = projections.length
       expect(before).toHaveLength(1)
 
       if (boundary === "dispose") {
@@ -791,6 +896,7 @@ describe("FINISHED native public presence over real Socket.IO", () => {
         }),
       )
       expect(publicFrames(value.game)).toHaveLength(0)
+      expect(projections).toHaveLength(projected)
       expect(disconnectFacts(value.game)).toEqual(before)
 
       if (boundary === "registry-cleanup") {
@@ -799,6 +905,342 @@ describe("FINISHED native public presence over real Socket.IO", () => {
         await settle()
         expect(disconnectFacts(value.game)).toEqual(before)
       }
+    },
+    40_000,
+  )
+})
+
+describe("FINISHED participant-only COUNT snapshots", () => {
+  function counts(game: Game) {
+    return emitted
+      .filter(
+        (packet) =>
+          packet.event === EVENTS.GAME.TOTAL_PLAYERS &&
+          packet.recipients.includes(game.gameId),
+      )
+      .map((packet) => packet.value)
+  }
+
+  async function leaveObservers(value: Room) {
+    native(value.display).disconnect(true)
+    native(value.manager).disconnect(true)
+    await settle()
+    expect(value.game.getSpectatorCount()).toBe(0)
+    expect(value.game.manager.connected).toBe(false)
+    clearObservations()
+  }
+
+  it("delivers the latest terminal count while retaining every immediate durable disconnect", async () => {
+    const value = await finished()
+    await leaveObservers(value)
+    const received: number[] = []
+    const publicationOrder: string[] = []
+    value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
+      received.push(count)
+      publicationOrder.push("count")
+    })
+    value.players[2].socket.on(EVENTS.EXTENSIONS.STATE, () => {
+      publicationOrder.push("state")
+    })
+    native(value.players[0]).disconnect(true)
+    const first = disconnectFacts(value.game)
+    expect(first).toHaveLength(1)
+    expect(first[0]?.metadata.participantCount).toBe(2)
+    native(value.players[1]).disconnect(true)
+    const facts = disconnectFacts(value.game)
+    expect(facts).toHaveLength(2)
+    expect(facts.find((fact) => fact.eventId === first[0]?.eventId)).toEqual(
+      first[0],
+    )
+    expect(
+      facts
+        .map((fact) => fact.metadata.participantCount)
+        .sort((left, right) => right - left),
+    ).toEqual([2, 1])
+    expect(
+      value.game.players.filter((player) => player.connected),
+    ).toHaveLength(1)
+    expect(counts(value.game)).toEqual([])
+    expect(publicFrames(value.game)).toHaveLength(0)
+    await settle()
+    expect(counts(value.game)).toEqual([1])
+    expect(received).toEqual([1])
+    expect(publicationOrder).toEqual(["count", "state"])
+    expect(value.players[2].states).toHaveLength(1)
+    expect(value.players[2].states[0]?.extras.participation).toMatchObject({
+      connected: 1,
+    })
+    expect(disconnectFacts(value.game)).toEqual(facts)
+  }, 40_000)
+
+  it("supersedes a queued count at the unchanged real PLAYER.LEAVE handler", async () => {
+    const value = await finished()
+    await leaveObservers(value)
+    const first = native(value.players[0])
+    const leaving = native(value.players[1])
+    const leavingId = leaving.id
+    const received: number[] = []
+    value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
+      received.push(count)
+    })
+    const existingHandlers = leaving.listeners(EVENTS.PLAYER.LEAVE)
+    expect(existingHandlers.length).toBeGreaterThan(0)
+    let queuedInsideLeave = false
+    // Arrange a genuine disconnect immediately before the unchanged production
+    // handler processes the real client's authorized LEAVE packet.
+    leaving.prependOnceListener(EVENTS.PLAYER.LEAVE, () => {
+      first.disconnect(true)
+      queuedInsideLeave = true
+      expect(counts(value.game)).toEqual([])
+      expect(disconnectFacts(value.game)).toHaveLength(1)
+    })
+    value.players[1].socket.emit(EVENTS.PLAYER.LEAVE, {
+      gameId: value.game.gameId,
+    })
+    await until(
+      () => !value.game.players.some((player) => player.id === leavingId),
+      "original participant LEAVE handler",
+    )
+    await settle()
+    expect(queuedInsideLeave).toBe(true)
+    expect(leaving.listeners(EVENTS.PLAYER.LEAVE)).toEqual(existingHandlers)
+    expect(counts(value.game)).toEqual([1])
+    expect(received).toEqual([1])
+    const facts = disconnectFacts(value.game)
+    expect(facts).toHaveLength(2)
+    expect(
+      facts
+        .map((fact) => fact.metadata.participantCount)
+        .sort((left, right) => right - left),
+    ).toEqual([2, 1])
+    expect(value.players[2].states.at(-1)?.extras.participation).toMatchObject({
+      connected: 1,
+    })
+    await settle()
+    expect(counts(value.game)).toEqual([1])
+    expect(received).toEqual([1])
+    expect(disconnectFacts(value.game)).toEqual(facts)
+  }, 40_000)
+
+  it("delivers each later-turn terminal count and preserves both durable facts", async () => {
+    const value = await finished()
+    await leaveObservers(value)
+    const received: number[] = []
+    value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
+      received.push(count)
+    })
+    native(value.players[0]).disconnect(true)
+    expect(disconnectFacts(value.game)).toHaveLength(1)
+    await settle()
+    expect(counts(value.game)).toEqual([2])
+    expect(received).toEqual([2])
+    native(value.players[1]).disconnect(true)
+    expect(disconnectFacts(value.game)).toHaveLength(2)
+    await settle()
+    expect(counts(value.game)).toEqual([2, 1])
+    expect(received).toEqual([2, 1])
+    expect(value.players[2].states).toHaveLength(2)
+    expect(value.players[2].states[1]?.seq).toBeGreaterThan(
+      value.players[2].states[0]?.seq ?? -1,
+    )
+    expect(value.players[2].states[1]?.extras.participation).toMatchObject({
+      connected: 1,
+    })
+  }, 40_000)
+
+  it.each(["player", "manager", "spectator"] as const)(
+    "flushes a pending terminal count before the real %s reconnect/bootstrap",
+    async (role) => {
+      const value = await finished()
+      let identity: Member | undefined = undefined
+
+      if (role === "manager") {
+        identity = value.manager
+      } else if (role === "player") {
+        ;[identity] = value.players
+      }
+
+      const returning = await member(role, identity)
+      await leaveObservers(value)
+      const received: number[] = []
+      value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
+        received.push(count)
+      })
+      native(value.players[0]).disconnect(true)
+      expect(counts(value.game)).toEqual([])
+      const firstFact = disconnectFacts(value.game)
+      expect(firstFact).toHaveLength(1)
+
+      if (role === "spectator") {
+        value.game.joinSpectator(native(returning))
+      } else {
+        value.game.reconnect(native(returning))
+      }
+
+      expect(counts(value.game)[0]).toBe(2)
+      const atBoundary = counts(value.game)
+      const connected = role === "player" ? 3 : 2
+      await settle()
+      expect(counts(value.game)).toEqual(atBoundary)
+      expect(received.at(-1)).toBe(connected)
+      expect(returning.states.at(-1)?.extras.participation).toMatchObject({
+        connected,
+      })
+      expect(disconnectFacts(value.game)).toEqual(firstFact)
+      expect(
+        value.game.players.filter((player) => player.connected),
+      ).toHaveLength(connected)
+    },
+    40_000,
+  )
+
+  it.each(["native-then-direct", "native-summary", "native-active"] as const)(
+    "keeps %s COUNT events immediate without a host or audience",
+    async (scope) => {
+      const value =
+        scope === "native-active"
+          ? await room()
+          : await finished(
+              scope === "native-summary"
+                ? QUIZZ_MODES.SURVEY
+                : QUIZZ_MODES.QUIZ,
+            )
+
+      if (scope === "native-active") {
+        await voting(value)
+      }
+
+      await leaveObservers(value)
+
+      for (const [index, player] of value.players.slice(0, 2).entries()) {
+        const socket = native(player)
+
+        if (scope === "native-then-direct" && index === 1) {
+          value.game.setPlayerDisconnected(socket.id)
+        } else {
+          socket.disconnect(true)
+        }
+      }
+
+      expect(counts(value.game)).toEqual(
+        scope === "native-active" ? [3, 3] : [2, 1],
+      )
+      expect(disconnectFacts(value.game)).toHaveLength(2)
+      const immediate = counts(value.game)
+      await settle()
+      expect(counts(value.game)).toEqual(immediate)
+    },
+    40_000,
+  )
+
+  it("flushes a pending terminal count before replay and publishes no stale finished state", async () => {
+    function canonicalDisconnectFacts(
+      game: Game,
+    ): Array<Fact & { receivedAt: string }> {
+      const config = process.env.CONFIG_PATH
+
+      if (!config) {
+        throw new Error("The original socket test setup did not own a config")
+      }
+
+      const db = new DatabaseSync(join(config, "tadazz-activity.sqlite"), {
+        readOnly: true,
+      })
+
+      try {
+        return db
+          .prepare(
+            `SELECT event_id, payload, received_at AS accepted_at, 'events' AS storage
+             FROM activity_events
+             WHERE name='player.disconnected' AND json_extract(payload,'$.roomId')=?
+             UNION ALL
+             SELECT event_id, payload, accepted_at, 'outbox' AS storage
+             FROM activity_outbox
+             WHERE name='player.disconnected' AND json_extract(payload,'$.roomId')=?
+             ORDER BY event_id`,
+          )
+          .all(game.gameId, game.gameId)
+          .map((row) => {
+            const fact = JSON.parse(String(row.payload)) as Fact & {
+              receivedAt?: string
+            }
+            const acceptedAt = Number(row.accepted_at)
+            expect(Number.isSafeInteger(acceptedAt)).toBe(true)
+            expect(fact.eventId).toBe(row.event_id)
+            const receivedAt = new Date(acceptedAt).toISOString()
+
+            // Promotion materializes the receipt from the already-durable timestamp.
+            if (row.storage === "events") {
+              expect(fact.receivedAt).toBe(receivedAt)
+            } else {
+              expect(fact).not.toHaveProperty("receivedAt")
+            }
+
+            return { ...fact, receivedAt }
+          })
+      } finally {
+        db.close()
+      }
+    }
+
+    const value = await finished()
+    await leaveObservers(value)
+    const epoch = sessions.get(value.game.gameId)?.currentEpoch
+    native(value.players[0]).disconnect(true)
+    const facts = canonicalDisconnectFacts(value.game)
+    expect(facts).toHaveLength(1)
+    expect(counts(value.game)).toEqual([])
+    expect(
+      value.game.handleExtensionCommand({
+        v: 1,
+        gameId: value.game.gameId,
+        requestId: randomUUID(),
+        action: "REPLAY_FROM_CHECKPOINT",
+        payload: { questionIndex: 0, confirmed: true },
+      }),
+    ).toMatchObject({ success: true })
+    expect(counts(value.game)[0]).toBe(2)
+    const atBoundary = counts(value.game)
+    await settle()
+    expect(counts(value.game)).toEqual(atBoundary)
+    await until(
+      () => value.game.roundManager.isCurrentlyAcceptingAnswers,
+      "participant-only checkpoint replay",
+    )
+    await settle()
+    const [, , { states }] = value.players
+    const firstActive = states.findIndex((state) => state.phase !== "finished")
+    expect(firstActive).toBeGreaterThanOrEqual(0)
+    expect(
+      states.slice(firstActive).every((state) => state.phase !== "finished"),
+    ).toBe(true)
+    expect(sessions.get(value.game.gameId)?.currentEpoch).toBeGreaterThan(
+      epoch ?? -1,
+    )
+    expect(states.at(-1)?.phase).toBe("question")
+    expect(canonicalDisconnectFacts(value.game)).toEqual(facts)
+  }, 40_000)
+
+  it.each(["dispose", "registry-cleanup"] as const)(
+    "cancels a participant-only terminal count at %s and preserves the real fact",
+    async (boundary) => {
+      const value = await finished()
+      await leaveObservers(value)
+      native(value.players[0]).disconnect(true)
+      const facts = disconnectFacts(value.game)
+      expect(facts).toHaveLength(1)
+      expect(counts(value.game)).toEqual([])
+
+      if (boundary === "dispose") {
+        value.game.dispose()
+      } else {
+        registry.cleanup()
+      }
+
+      await settle()
+      expect(counts(value.game)).toEqual([])
+      expect(publicFrames(value.game)).toHaveLength(0)
+      expect(disconnectFacts(value.game)).toEqual(facts)
     },
     40_000,
   )

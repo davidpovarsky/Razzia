@@ -1,0 +1,124 @@
+{
+  "format": "tadazz-original-artwork-provenance",
+  "version": 1,
+  "author": "Tadazz owner-supplied design reference; native implementation by Design Master",
+  "source": {
+    "repositoryPath": "extensions/theme-packages/time-travellers-original/original-source/section.html",
+    "bytes": 162224,
+    "sha256": "c67c61b528afec81caa2ccbf25eebe7a2dc6cd3d2d74ff87b5ff24f0e496ac26",
+    "fullDocumentSha256": "ae20a9b78d0b224e091f06c3c6b4d6493e21652bc284df25f6a277765cea333c",
+    "driveFileId": "1JDWDRwC8FVLBB0x0gF7AgxXEZpVQFeb1",
+    "gmailMessageId": "1a25649f378aa6a5",
+    "asanaTaskId": "1221285717770842"
+  },
+  "derivation": "Original SVG geometry, colours, filters and decorative placement retained. JSX attribute names adapted and noninteractive SVG focus disabled. Responsive DOM uses live public SDK state; original example PIN, roster, question, votes and scores are not runtime data.",
+  "svgSources": [
+    {
+      "sceneIndex": 0,
+      "component": "OpeningArtwork",
+      "bytes": 18135,
+      "sha256": "ed3723905fd8320cac1b21806ae01c7e9f08689fd5ea0b7415a689fb8ade6fed"
+    },
+    {
+      "sceneIndex": 1,
+      "component": "LobbyArtwork",
+      "bytes": 18117,
+      "sha256": "76b2007034adb7c81719796907f5118f79c6320317b4b70379b1c2984a9b925d"
+    },
+    {
+      "sceneIndex": 2,
+      "component": "RoundArtwork",
+      "bytes": 18128,
+      "sha256": "d6b344e75b50f743b41a877def993028f48a0259d1881fcb3b8d05f30a2bc503"
+    },
+    {
+      "sceneIndex": 3,
+      "component": "QuestionArtwork",
+      "bytes": 18125,
+      "sha256": "13144c1a92811fb394b1f4112e1e7078aec4e7f5186552e2c315b0bb7e373b22"
+    },
+    {
+      "sceneIndex": 4,
+      "component": "RevealArtwork",
+      "bytes": 18123,
+      "sha256": "185f7c9c65401cae9d28b7d673f63a1d65b827fa323459b19d7ac9ae9f4113dd"
+    },
+    {
+      "sceneIndex": 5,
+      "component": "LeaderboardArtwork",
+      "bytes": 18120,
+      "sha256": "a962eb2da684a59914ed41eeb4d67b202ebc39761cdc9864f81050d0b4084693"
+    },
+    {
+      "sceneIndex": 6,
+      "component": "WinnerArtwork",
+      "bytes": 18140,
+      "sha256": "d39b7bf21292726eb524e5daedb9d107e76be764fee3236a7176b68eb4f10e88"
+    },
+    {
+      "sceneIndex": 7,
+      "component": "OriginalConfetti",
+      "bytes": 8369,
+      "sha256": "5d2eb6d6ed7fe3fd6c8b510a0535b20c9a7d24a86a5146fadf2540e0ec54decd"
+    },
+    {
+      "sceneIndex": 8,
+      "component": "OriginalTrophy",
+      "bytes": 1401,
+      "sha256": "7c68f6b6d156e10e303cd60d2eaec37a156b1f89689adaced74906feeee8d687"
+    },
+    {
+      "sceneIndex": 9,
+      "component": "ClosingArtwork",
+      "bytes": 18113,
+      "sha256": "2c5706b4c1198756c14195cfbdf464c3b387348cb97bf3d518ca079e6e1705c7"
+    }
+  ],
+  "sourceModuleSha256": "b9d2b4eda356ceddc51558429f4077b171dcd20a6a3d033f254e56eb0f9e8411",
+  "originalCss": {
+    "bytes": 12211,
+    "sha256": "a791026d7e6c4ed1481af051ff2b30f29f9aba07e2441da80768fff00fe3b939"
+  },
+  "implementationBase": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "sdkPatternSource": "45cbce92cb6e39099d3c21f2a56654ce52c9851c — Number Quest original portable package",
+  "acceptance": "NOT_ACCEPTED. Source/geometry tests only. Native build, actual Chromium/WebKit matrix, physical devices, animation/audio review and independent acceptance pending. No catalogue/customer binding.",
+  "originalOpeningSource": {
+    "asanaTaskId": "1221202064179252",
+    "driveFileId": "1inOQhPGzzsZYPV1QEgnIGlOayeiEUfTE",
+    "path": "../original-source/time-opening-joining.png",
+    "dimensions": [1448, 1086],
+    "bytes": 2717210,
+    "sha256": "52f4e223053fd5df9ce193b6e4b5fbbf76213a87267ce20a4ba9d13016763a8f",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 1448,
+      "height": 580
+    },
+    "output": "shared/art/poster.webp",
+    "encoding": {
+      "format": "webp",
+      "quality": 92,
+      "effort": 6,
+      "upscale": false
+    },
+    "nativeOverlay": "Four live year digits only inside original black counter cells; outer chrome and integrated original3Dtitle retained.",
+    "yearSource": "Public runtimeSnapshotSchema has no event date/year; uses snapshot.serverTime UTCyear, with actualcurrentyear fallback only for invalid timestamp. Historical opening stops follow phaseElapsedMs and reducedMotion.",
+    "taskConstraint": "Illustrative dates must not become fixed production dates; the alternate1979opening may be an intermediate historical stop.",
+    "acceptance": "Root-authorized implementation from actual task/source. Counter alignment and responsive browser acceptance remain pending."
+  },
+  "derivedRuntimeAssets": {
+    "shared/art/tadazz-logo.webp": {
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672"
+    },
+    "shared/art/poster.webp": {
+      "bytes": 262718,
+      "sha256": "61451f9324e87d9640612c9aa833b52ed21cdae53ed3a754645c84a4ee9609fd"
+    },
+    "shared/art/backdrop.png": {
+      "bytes": 165761,
+      "sha256": "c954f440dc33a396b12ab9d11689855cef77a112b63e0f437917fa931809f675"
+    }
+  }
+}

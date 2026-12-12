@@ -1,0 +1,8 @@
+Running as unit: tadazz-design-original-format-1a25e258-f80ded09.service
+{"passed": true, "receipt": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-format-1a25e258/COMPILE_RECEIPT.json", "error": null, "packages": 1}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 6.215s
+CPU time consumed: 799ms
+Memory peak: 9.9M
+Memory swap peak: 0B

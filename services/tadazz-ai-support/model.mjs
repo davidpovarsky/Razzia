@@ -1,4 +1,5 @@
-// No arbitrary generated prose, arbitrary tools or previous conversation state.
+// Bounded provider utilities. The legacy classifier remains a compatibility
+// utility; customer-visible knowledge responses use answers.mjs.
 import { topics } from "./knowledge.mjs"
 const choices = [
   "phone",
@@ -19,6 +20,14 @@ const schema = {
   additionalProperties: false,
 }
 
+export const validOpenAiModel = (model) =>
+  typeof model === "string" &&
+  /^(?:gpt|o[1-9]\d*|chatgpt)(?:-[a-z0-9._-]{1,50})?$/i.test(model)
+
+export const validAsrModel = (model) =>
+  typeof model === "string" &&
+  /^(?:gpt|whisper)-[a-z0-9._-]{1,50}$/i.test(model)
+
 export const redact = (text) =>
   text
     .replace(/\b(?:sk|rk|pk)_[a-z0-9_-]{12,}\b/gi, "[redacted]")
@@ -28,13 +37,33 @@ export const redact = (text) =>
     .replace(/\b\d{5,19}\b/g, "[number]")
     .slice(0, 1500)
 
+// Conservative micro-USD estimate from reported OpenAI token usage (input $1/1M, output $4/1M).
+export function estimateUsageMicroUsd(usage) {
+  if (!usage || typeof usage !== "object") {
+    return null
+  }
+
+  // Incomplete usage must leave the conservative policy reservation intact.
+  const input = usage.input_tokens
+  const output = usage.output_tokens
+
+  if (
+    !Number.isSafeInteger(input) ||
+    !Number.isSafeInteger(output) ||
+    input < 0 ||
+    output < 0
+  ) {
+    return null
+  }
+
+  const estimate = Math.max(1, Math.ceil(input * 1 + output * 4))
+
+  return Number.isSafeInteger(estimate) ? estimate : null
+}
+
 export function topicSelector({ enabled, key, model }, fetcher = fetch) {
-  return async (text) => {
-    if (
-      enabled !== true ||
-      !key ||
-      !/^gpt-[a-z0-9.-]{2,50}$/.test(model ?? "")
-    ) {
+  return async (text, { onUsage } = {}) => {
+    if (enabled !== true || !key || !validOpenAiModel(model)) {
       return null
     }
 
@@ -77,6 +106,14 @@ export function topicSelector({ enabled, key, model }, fetcher = fetch) {
 
       const data = JSON.parse(Buffer.from(b).toString())
 
+      if (typeof onUsage === "function") {
+        const microUsd = estimateUsageMicroUsd(data.usage)
+
+        if (microUsd !== null) {
+          onUsage(microUsd)
+        }
+      }
+
       if (data.status !== "completed") {
         return null
       }
@@ -106,15 +143,29 @@ export function topicSelector({ enabled, key, model }, fetcher = fetch) {
   }
 }
 
-export function transcriber({ enabled, key }, fetcher = fetch) {
-  return async (wav) => {
-    if (enabled !== true || !key || !validWav(wav)) {
+export function transcriber(
+  { enabled, key, model = "gpt-transcribe" },
+  fetcher = fetch,
+) {
+  const asrModel = model || "gpt-transcribe"
+
+  return async (wav, { lang, signal } = {}) => {
+    if (
+      enabled !== true ||
+      !key ||
+      !validAsrModel(asrModel) ||
+      !validWav(wav) ||
+      signal?.aborted
+    ) {
       return null
     }
 
     try {
       const form = new FormData()
-      form.append("model", "gpt-transcribe")
+      form.append("model", asrModel)
+      if (lang === "he" || lang === "en") {
+        form.append("language", lang)
+      }
       form.append("file", new Blob([wav], { type: "audio/wav" }), "turn.wav")
       form.append("response_format", "json")
       const r = await fetcher(
@@ -124,7 +175,9 @@ export function transcriber({ enabled, key }, fetcher = fetch) {
           headers: { Authorization: `Bearer ${key}` },
           body: form,
           redirect: "error",
-          signal: AbortSignal.timeout(10000),
+          signal: signal
+            ? AbortSignal.any([signal, AbortSignal.timeout(10000)])
+            : AbortSignal.timeout(10000),
         },
       )
 

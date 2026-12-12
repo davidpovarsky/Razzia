@@ -6,7 +6,9 @@ import { ReadyMadeGames } from "../web/marketing/ReadyMadeGames"
 import { matchesOccasion } from "../web/marketing/game-occasions"
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ i18n: { language: "en" } }),
+  useTranslation: () => ({
+    i18n: { language: "en", dir: (): "ltr" => "ltr" },
+  }),
 }))
 vi.mock("../locales", () => {
   const translate = (

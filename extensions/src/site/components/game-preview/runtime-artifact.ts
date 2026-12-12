@@ -9,10 +9,10 @@ function canRecover(status: number) {
   return status === 404 || status === 408 || status === 429 || status >= 500
 }
 
-/** The deployed web and API bundles may briefly be on different revisions.
- * Both routes serve the same public immutable renderer, never game data.
- * Always verify the expected build bytes before importing either response.
- */
+// The deployed web and API bundles may briefly be on different revisions.
+// Both routes serve the same public immutable renderer, never game data.
+// Always verify the expected build bytes before importing either response.
+//
 export async function readRuntimeArtifact(
   file: RuntimeArtifact,
   signal: AbortSignal,
@@ -34,13 +34,10 @@ export async function readRuntimeArtifact(
   signal.throwIfAborted()
   const api =
     publicExample === "managed-client"
-      ? "/api/client-access/preview/runtime/" + file.sha256 + "/" + file.name
-      : "/api/extensions/preview/" +
-        (publicExample ? "public-runtime" : "runtime") +
-        "/" +
-        file.sha256 +
-        "/" +
-        file.name
+      ? `/api/client-access/preview/runtime/${file.sha256}/${file.name}`
+      : `/api/extensions/preview/${
+          publicExample ? "public-runtime" : "runtime"
+        }/${file.sha256}/${file.name}`
   let response: Response | undefined
 
   try {
@@ -49,7 +46,7 @@ export async function readRuntimeArtifact(
         publicExample === "managed-client"
           ? managedHeaders
           : token && !publicExample
-            ? { Authorization: "Bearer " + token }
+            ? { Authorization: `Bearer ${token}` }
             : {},
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       credentials: "same-origin",
@@ -78,7 +75,7 @@ export async function readRuntimeArtifact(
   ) {
     signal.throwIfAborted()
     // No account token or cookies are sent to the public static asset route.
-    response = await request("/tadazz-application-runtime/" + file.name, {
+    response = await request(`/tadazz-application-runtime/${file.name}`, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       credentials: "omit",
       cache: "no-store",

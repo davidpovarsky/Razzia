@@ -10,6 +10,7 @@ for (const language of ["he", "en"]) {
       const bounds = await form.locator(".tds-input").evaluateAll((fields) =>
         fields.map((field) => {
           const { x, width } = field.getBoundingClientRect()
+
           return { x, width }
         }),
       )
@@ -19,6 +20,7 @@ for (const language of ["he", "en"]) {
         expect(Math.abs(field.width - bounds[0].width)).toBeLessThanOrEqual(1)
       }
       const header = page.locator(".site-header")
+
       if (width <= 1200) {
         await header.locator(".mobile-menu").click()
         await expect(header.locator(".mobile-nav")).toBeVisible()
@@ -27,9 +29,11 @@ for (const language of ["he", "en"]) {
         const signup = await header.locator(".mobile-signup").boundingBox()
         expect(signup!.width).toBeLessThan(width - 32)
       }
+
       const footer = page.locator(".site-footer")
       await expect(footer).toBeVisible()
       await expect(footer.locator(".site-policy-links")).toHaveCount(1)
+
       if (language === "he") {
         await expect(
           footer.getByText("חיבורי AI", { exact: true }),
@@ -38,6 +42,7 @@ for (const language of ["he", "en"]) {
           footer.getByText("מדיניות פרטיות", { exact: true }),
         ).toBeVisible()
       }
+
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width + 1)
@@ -69,8 +74,11 @@ for (const language of ["he", "en"]) {
       const bounds = (await card.boundingBox())!
       expect(bounds.x).toBeGreaterThanOrEqual(0)
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1)
-      if (width === 390)
+
+      if (width === 390) {
         expect(900 - bounds.y - bounds.height).toBeGreaterThanOrEqual(75)
+      }
+
       await page.screenshot({ path: testInfo.outputPath("consent.png") })
       await card
         .getByRole("button", {

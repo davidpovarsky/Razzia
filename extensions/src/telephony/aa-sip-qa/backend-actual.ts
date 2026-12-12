@@ -22,14 +22,14 @@ const definitions = [
 mkdirSync(join(fixture, "quizz"), { recursive: true })
 for (const room of definitions) {
   writeFileSync(
-    join(fixture, "quizz", room.id + ".json"),
+    join(fixture, "quizz", `${room.id}.json`),
     JSON.stringify({
       id: room.id,
       subject: room.id,
       gameMode: "quiz",
       questions: [0, 1].map((index) => ({
         type: "single",
-        question: "Synthetic question " + index,
+        question: `Synthetic question ${index}`,
         answers: ["One", "Two", "Three", "Four", "Five"],
         solutions: [room.index],
         cooldown: 3,
@@ -49,7 +49,7 @@ const registry = Registry.getInstance()
 const base = "http://127.0.0.1:3019"
 
 type Game = NonNullable<ReturnType<typeof registry.getGameById>>
-type Room = {
+interface Room {
   game: Game
   socket: Socket
   code: string
@@ -57,6 +57,15 @@ type Room = {
   expected: number
 }
 const rooms: Room[] = []
+
+function expectedRoomForCaller(callerIndex: number): Room | undefined {
+  return rooms[callerIndex % 2]
+}
+
+function isJsonObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+
 const counters = {
   joins: 0,
   reconnects: 0,
@@ -152,73 +161,86 @@ const server = createAdaptorServer({
       return app.fetch(req)
     }
 
-    const frame = await req.clone().json()
+    const frame: unknown = await req.clone().json()
     const res = await app.fetch(req)
-    const result = await res.clone().json()
+    const result: unknown = await res.clone().json()
+    // Observe the native response only after its own admission checks ran.
+    assert.ok(isJsonObject(frame) && isJsonObject(result))
     const callerIndex = Number(String(frame.phone).slice(-4))
-    const expectedRoom = rooms[callerIndex % 2]
+    const expectedRoom = expectedRoomForCaller(callerIndex)
 
     if (frame.action === "join_or_poll" && frame.inviteCode) {
       if (!res.ok) {
-        counters.failures++
+        counters.failures += 1
       } else {
-        const actualRoom = rooms.find(
-          (room) => room.game.gameId === result.state.gameId,
+        const { state, rosterPlayerId } = result
+        assert.ok(isJsonObject(state) && typeof state.gameId === "string")
+        assert.ok(
+          typeof frame.phone === "string" && typeof rosterPlayerId === "string",
         )
+        const { phone } = frame
+        const { gameId } = state
+        const actualRoom = rooms.find((room) => room.game.gameId === gameId)
 
         if (!actualRoom || actualRoom !== expectedRoom) {
-          counters.wrongRoom++
+          counters.wrongRoom += 1
         } else {
-          const prior = actualRoom.roster.get(frame.phone)
+          const prior = actualRoom.roster.get(phone)
 
           if (prior) {
-            counters.reconnects++
+            counters.reconnects += 1
 
-            if (prior !== result.rosterPlayerId) {
-              counters.changedRoster++
+            if (prior !== rosterPlayerId) {
+              counters.changedRoster += 1
             }
           } else {
-            counters.joins++
+            counters.joins += 1
           }
 
-          actualRoom.roster.set(frame.phone, result.rosterPlayerId)
+          actualRoom.roster.set(phone, rosterPlayerId)
           launchRooms()
         }
       }
     } else {
       if (!expectedRoom || frame.gameId !== expectedRoom.game.gameId) {
-        counters.wrongRoom++
+        counters.wrongRoom += 1
       }
 
       if (res.status === 403) {
-        counters.bindingErrors++
+        counters.bindingErrors += 1
       }
 
       if (!res.ok) {
-        counters.failures++
+        counters.failures += 1
       }
 
       if (frame.action === "join_or_poll") {
-        counters.polls++
+        counters.polls += 1
       }
 
       if (frame.action === "hangup" && result.disconnected) {
-        counters.hangups++
+        counters.hangups += 1
       }
 
       if (frame.action === "answer") {
-        counters.answerRequests++
+        counters.answerRequests += 1
 
         if (result.accepted) {
-          const key =
-            frame.gameId + ":" + frame.rosterPlayerId + ":" + frame.epoch
+          const { gameId, rosterPlayerId, epoch } = frame
+          // The native protocol permits omitted binding or epoch fields.
+          assert.ok(gameId === undefined || typeof gameId === "string")
+          assert.ok(
+            rosterPlayerId === undefined || typeof rosterPlayerId === "string",
+          )
+          assert.ok(epoch === undefined || typeof epoch === "number")
+          const key = `${gameId}:${rosterPlayerId}:${epoch}`
 
           if (answered.has(key)) {
-            counters.duplicateAnswers++
+            counters.duplicateAnswers += 1
           }
 
           answered.add(key)
-          counters.accepted++
+          counters.accepted += 1
         }
       }
     }
@@ -228,14 +250,20 @@ const server = createAdaptorServer({
 })
 const io = createSocketServer(server)
 initConfig()
-await new Promise<void>((resolve) => server.listen(3019, "127.0.0.1", resolve))
+await new Promise<void>((resolve) => {
+  server.listen(3019, "127.0.0.1", resolve)
+})
 
-async function api(path: string, payload: object, token?: string) {
+async function api(
+  path: string,
+  payload: object,
+  token?: string,
+): Promise<unknown> {
   const response = await fetch(base + path, {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      ...(token ? { Authorization: "Bearer " + token } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(6_000),
@@ -248,7 +276,7 @@ async function api(path: string, payload: object, token?: string) {
 function waitEvent(socket: Socket, name: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(
-      () => reject(new Error("Socket event timed out: " + name)),
+      () => reject(new Error(`Socket event timed out: ${name}`)),
       5_000,
     )
     socket.once(name, () => {
@@ -258,15 +286,29 @@ function waitEvent(socket: Socket, name: string): Promise<void> {
   })
 }
 
-const { token } = await api("/api/auth/manager", {
+const session = await api("/api/auth/manager", {
   password: process.env.MANAGER_PASSWORD,
 })
-for (const [index, definition] of definitions.entries()) {
-  const { gameId, inviteCode } = await api(
-    "/api/games",
-    { quizzId: definition.id },
-    token,
+assert.ok(isJsonObject(session) && typeof session.token === "string")
+const { token } = session
+
+async function createRooms(
+  entries: IterableIterator<[number, (typeof definitions)[number]]>,
+): Promise<void> {
+  const next = entries.next()
+
+  if (next.done) {
+    return
+  }
+
+  const [index, definition] = next.value
+  const created = await api("/api/games", { quizzId: definition.id }, token)
+  assert.ok(
+    isJsonObject(created) &&
+      typeof created.gameId === "string" &&
+      typeof created.inviteCode === "string",
   )
+  const { gameId, inviteCode } = created
   const game = registry.getGameById(gameId)
   assert.ok(game && /^[0-9]{6}$/.test(inviteCode))
   const socket = connect(base, {
@@ -290,7 +332,11 @@ for (const [index, definition] of definitions.entries()) {
     roster: new Map(),
     expected: Math.floor((callerCount + 1 - index) / 2),
   })
+
+  return createRooms(entries)
 }
+
+await createRooms(definitions.entries())
 
 process.on("SIGTERM", () => {
   for (const { game, socket } of rooms) {

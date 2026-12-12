@@ -54,7 +54,7 @@ await build({
             ({ path: filename }) => ({
               contents: execFileSync(
                 "git",
-                ["show", base + ":" + path.relative(root, filename)],
+                ["show", `${base}:${path.relative(root, filename)}`],
                 { cwd: root, encoding: "utf8" },
               ),
               loader: "tsx",
@@ -123,10 +123,12 @@ const server = createServer((req, res) => {
     '<!doctype html><html><head><link rel="stylesheet" href="/fixture.css"></head><body style="margin:0"><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const checks = [],
   errors = []
-let browser
+let browser = undefined
 
 try {
   browser = await chromium.launch({
@@ -141,14 +143,17 @@ try {
   page.setDefaultTimeout(5000)
   page.setDefaultNavigationTimeout(30000)
   page.on("pageerror", (error) => errors.push(String(error.stack ?? error)))
-  await page.goto("http://127.0.0.1:" + server.address().port, {
+  await page.goto(`http://127.0.0.1:${server.address().port}`, {
     waitUntil: "domcontentloaded",
   })
   await page.waitForFunction(() => Boolean(window.openingQa), undefined, {
     timeout: 30000,
   })
   const reset = (options) =>
-    page.evaluate((options) => window.openingQa.reset(options), options)
+    page.evaluate(
+      (qaResetOptions) => window.openingQa.reset(qaResetOptions),
+      options,
+    )
   const records = () => page.evaluate(() => window.openingQa.records())
   const counts = () => page.evaluate(() => window.openingQa.counts())
   const nextKey = async () => {
@@ -363,7 +368,7 @@ try {
       path: filename,
       sha256: hash(
         baseline
-          ? execFileSync("git", ["show", base + ":" + filename], { cwd: root })
+          ? execFileSync("git", ["show", `${base}:${filename}`], { cwd: root })
           : await readFile(path.join(root, filename)),
       ),
     })),
@@ -386,8 +391,8 @@ try {
     bundles: { js: hash(js), css: hash(css) },
   }
   await writeFile(
-    path.join(here, label + "-browser-results.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    path.join(here, `${label}-browser-results.json`),
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
   console.log(JSON.stringify(receipt))
 

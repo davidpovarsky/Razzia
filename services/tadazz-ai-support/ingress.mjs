@@ -1,10 +1,14 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto"
+import { createHash, createHmac, timingSafeEqual, randomInt } from "node:crypto"
 import { safeId, verifyCrisp } from "./protocol.mjs"
 import { verifyMetaSignature, receiptKey } from "./transports.mjs"
 const eventKey = (v) => createHash("sha256").update(String(v)).digest("hex")
 const crispSession = (v) =>
   typeof v === "string" && /^session_[a-f0-9-]{36}$/i.test(v)
 const phone = (v) => typeof v === "string" && /^[1-9]\d{7,14}$/.test(v)
+const validFingerprint = (fp) =>
+  (typeof fp === "number" && Number.isSafeInteger(fp)) ||
+  (typeof fp === "string" && /^\d{1,18}$/.test(fp))
+
 function parse(raw) {
   try {
     return JSON.parse(raw.toString("utf8"))
@@ -13,7 +17,101 @@ function parse(raw) {
   }
 }
 
-export function crispEvents(raw, headers, { config, now = Date.now() } = {}) {
+export function createEchoTracker({
+  ttlMs = 60000,
+  maxEntries = 500,
+  clock = Date.now,
+} = {}) {
+  const byFingerprint = new Map()
+  const byContent = new Map()
+
+  const prune = (now) => {
+    for (const [k, at] of byFingerprint) {
+      if (now - at > ttlMs) {
+        byFingerprint.delete(k)
+      }
+    }
+    for (const [k, at] of byContent) {
+      if (now - at > ttlMs) {
+        byContent.delete(k)
+      }
+    }
+
+    while (byFingerprint.size > maxEntries) {
+      const oldest = byFingerprint.keys().next().value
+
+      if (oldest === undefined) {
+        break
+      }
+
+      byFingerprint.delete(oldest)
+    }
+
+    while (byContent.size > maxEntries) {
+      const oldest = byContent.keys().next().value
+
+      if (oldest === undefined) {
+        break
+      }
+
+      byContent.delete(oldest)
+    }
+  }
+
+  const contentHash = (actor, content) =>
+    createHash("sha256")
+      .update(`${actor}\0${String(content).trim()}`)
+      .digest("hex")
+
+  return {
+    remember({ actor, content, fingerprint = null, now = clock() } = {}) {
+      if (!crispSession(actor)) {
+        return
+      }
+
+      prune(now)
+
+      if (validFingerprint(fingerprint)) {
+        byFingerprint.set(`${actor}:${String(fingerprint)}`, now)
+      }
+
+      if (typeof content === "string" && content.trim()) {
+        byContent.set(contentHash(actor, content), now)
+      }
+    },
+    isEcho({ actor, content, fingerprint, now = clock() } = {}) {
+      if (!crispSession(actor)) {
+        return false
+      }
+
+      prune(now)
+
+      if (validFingerprint(fingerprint)) {
+        const at = byFingerprint.get(`${actor}:${String(fingerprint)}`)
+
+        if (at !== undefined && now - at <= ttlMs) {
+          return true
+        }
+      }
+
+      if (typeof content === "string" && content.trim()) {
+        const at = byContent.get(contentHash(actor, content))
+
+        if (at !== undefined && now - at <= ttlMs) {
+          return true
+        }
+      }
+
+      return false
+    },
+  }
+}
+
+export function crispEvents(
+  raw,
+  headers,
+  { config, now = Date.now(), isBotEcho = null } = {},
+) {
   if (
     config.enabled !== true ||
     !verifyCrisp(raw, headers, {
@@ -42,9 +140,24 @@ export function crispEvents(raw, headers, { config, now = Date.now() } = {}) {
 
   if (
     ["message:send", "message:received"].includes(body.event) &&
-    d.from === "operator" &&
-    d.origin !== "urn:tadazz:support-ai"
+    d.from === "operator"
   ) {
+    if (d.origin === "urn:tadazz:support-ai") {
+      return []
+    }
+
+    if (
+      typeof isBotEcho === "function" &&
+      isBotEcho({
+        actor: d.session_id,
+        fingerprint: d.fingerprint,
+        content: typeof d.content === "string" ? d.content : null,
+        now,
+      })
+    ) {
+      return []
+    }
+
     return [{ kind: "takeover", channel: "web", actor: d.session_id }]
   }
 
@@ -52,28 +165,49 @@ export function crispEvents(raw, headers, { config, now = Date.now() } = {}) {
     !["message:send", "message:received"].includes(body.event) ||
     d.from !== "user" ||
     d.origin !== "chat" ||
-    d.type !== "text" ||
-    typeof d.content !== "string" ||
-    d.content.length > 2000 ||
-    !(
-      (typeof d.fingerprint === "number" &&
-        Number.isSafeInteger(d.fingerprint)) ||
-      (typeof d.fingerprint === "string" && /^\d{1,18}$/.test(d.fingerprint))
-    )
+    !validFingerprint(d.fingerprint)
   ) {
     return []
   }
 
-  // Both Crisp namespaces may carry the same event; one message fingerprint.
-  return [
-    {
-      kind: "message",
-      channel: "web",
-      actor: d.session_id,
-      eventId: eventKey(`${d.session_id}:${d.fingerprint}`),
-      text: d.content,
-    },
-  ]
+  const eventId = eventKey(`${d.session_id}:${d.fingerprint}`)
+  const locale =
+    typeof d.user?.locale === "string" && d.user.locale.startsWith("he")
+      ? "he"
+      : undefined
+
+  if (d.type === "text") {
+    if (typeof d.content !== "string" || d.content.length > 2000) {
+      return []
+    }
+
+    // Both Crisp namespaces may carry the same event; one message fingerprint.
+    return [
+      {
+        kind: "message",
+        channel: "web",
+        actor: d.session_id,
+        eventId,
+        text: d.content,
+        ...(locale ? { lang: locale } : {}),
+      },
+    ]
+  }
+
+  // Non-text Crisp attachments (file, image, audio, animation, etc.) -> human intake + localized reply.
+  if (typeof d.type === "string" && d.type.length > 0 && d.type.length <= 32) {
+    return [
+      {
+        kind: "unsupported",
+        channel: "web",
+        actor: d.session_id,
+        eventId,
+        ...(locale ? { lang: locale } : {}),
+      },
+    ]
+  }
+
+  return []
 }
 
 export function metaEvents(raw, headers, { config, now = Date.now() } = {}) {
@@ -144,6 +278,7 @@ export function metaEvents(raw, headers, { config, now = Date.now() } = {}) {
             kind: "unsupported",
             channel: "whatsapp",
             actor: m.from,
+            eventId: eventKey(m.id),
           })
         }
       }
@@ -196,8 +331,12 @@ async function post(fetcher, url, { headers, body } = {}) {
   }
 }
 
+// Primary: Crisp Marketplace Plugin Hooks (X-Crisp-Tier: plugin + HMAC-SHA256).
+// Fallback: Website-Hook / user-tier token (config.tier === "website", still strictly HMAC-SHA256).
 export function crispReply(config, fetcher = fetch) {
-  return async (actor, text) => {
+  const tier = config?.tier === "website" ? "website" : "plugin"
+
+  return async (actor, text, { onSent } = {}) => {
     if (
       config.enabled !== true ||
       !crispSession(actor) ||
@@ -210,19 +349,27 @@ export function crispReply(config, fetcher = fetch) {
       return false
     }
 
+    const fingerprint = Date.now() * 1000 + randomInt(0, 1000)
+    onSent?.({ actor, content: text, fingerprint })
+
     const url = `https://api.crisp.chat/v1/website/${config.websiteId}/conversation/${actor}/message`
     const r = await post(fetcher, url, {
       headers: {
         Authorization: `Basic ${Buffer.from(`${config.identifier}:${config.key}`).toString("base64")}`,
-        "X-Crisp-Tier": "plugin",
+        "X-Crisp-Tier": tier,
       },
       body: {
         type: "text",
         from: "operator",
         origin: "urn:tadazz:support-ai",
         content: text,
+        fingerprint,
       },
     })
+
+    if (r?.error === false && validFingerprint(r?.data?.fingerprint)) {
+      onSent?.({ actor, content: text, fingerprint: r.data.fingerprint })
+    }
 
     return r?.error === false
   }
