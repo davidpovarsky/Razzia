@@ -39,26 +39,34 @@ function fixture(t, options = {}) {
     store,
     clock,
     flags: { web: true, whatsapp: true, voice: true },
-    authority: async (_principal, context) => {
-      calls.authority.push(context)
-      return {
-        entitlement: entitlement(),
-        diagnostic: { available: true, liveRooms: 0, failures: {} },
-      }
-    },
-    respond: async (text, context) => {
-      calls.responses.push({ text, context })
-      context.onUsage?.(200)
-      return mockSupportAnswer(text, context)
-    },
-    transcribe: async (_wav, context) => {
-      calls.transcriptions.push(context)
-      return "how to join the game"
-    },
-    synthesize: async (text, context) => {
-      calls.speech.push({ text, context })
-      return sampleWav()
-    },
+    authority: (_principal, context) =>
+      new Promise((resolveResult) => {
+        calls.authority.push(context)
+
+        resolveResult({
+          entitlement: entitlement(),
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
+    respond: (text, context) =>
+      new Promise((resolveResult) => {
+        calls.responses.push({ text, context })
+        context.onUsage?.(200)
+
+        resolveResult(mockSupportAnswer(text, context))
+      }),
+    transcribe: (_wav, context) =>
+      new Promise((resolveResult) => {
+        calls.transcriptions.push(context)
+
+        resolveResult("how to join the game")
+      }),
+    synthesize: (text, context) =>
+      new Promise((resolveResult) => {
+        calls.speech.push({ text, context })
+
+        resolveResult(sampleWav())
+      }),
     ...options,
   })
   function bind(
@@ -70,6 +78,7 @@ function fixture(t, options = {}) {
       store.bind({ channel, actor, principal, expiresAt: now + 3600000, tier }),
       true,
     )
+
     if (channel === "voice") {
       const admission = policy.admit({
         principal,
@@ -80,6 +89,7 @@ function fixture(t, options = {}) {
       assert.equal(store.setSession(channel, actor, admission.sessionId), true)
     }
   }
+
   return {
     runtime,
     policy,
@@ -97,14 +107,14 @@ function fixture(t, options = {}) {
       runtime.handle({
         channel: "web",
         actor: "synthetic-actor",
-        eventId: "event-" + ++sequence,
+        eventId: `event-${(sequence += 1)}`,
         text,
         ...override,
       }),
     voice: (override = {}) =>
       runtime.voiceTurn({
         actor: "synthetic-actor",
-        eventId: "voice-" + ++sequence,
+        eventId: `voice-${(sequence += 1)}`,
         wav: sampleWav(),
         lang: "en",
         ...override,
@@ -124,7 +134,7 @@ test("dynamic runtime returns generated grounded text and keeps only bounded red
   await f.message("How do I change the game title?")
   await f.message("How do I save the game title?")
   assert.equal(f.runtime.contexts.size, 1)
-  const context = [...f.runtime.contexts.values()][0]
+  const [context] = [...f.runtime.contexts.values()]
   assert.equal(context.messages.length, 4)
   assert.ok(!JSON.stringify(context.messages).includes("user@example.test"))
   assert.equal(f.calls.responses[0].context.tier, "verified_web")
@@ -168,15 +178,21 @@ test("unverified, caller-ID sensitive and expired entitlement requests never inv
 test("provider absence or invalid cited evidence produces human intake instead of a canned answer", async (t) => {
   for (const respond of [
     undefined,
-    async () => null,
-    async () => ({
-      text: "Invented answer",
-      sourceIds: ["unknown"],
-      uncertain: false,
-      verificationRequired: false,
-      handoff: false,
-      navigationTargetIds: [],
-    }),
+    () =>
+      new Promise((resolveResult) => {
+        resolveResult(null)
+      }),
+    () =>
+      new Promise((resolveResult) => {
+        resolveResult({
+          text: "Invented answer",
+          sourceIds: ["unknown"],
+          uncertain: false,
+          verificationRequired: false,
+          handoff: false,
+          navigationTargetIds: [],
+        })
+      }),
   ]) {
     const f = fixture(t, { respond })
     f.bind()
@@ -199,10 +215,12 @@ test("licence loss, human takeover or tenant rebind during generation suppresses
   ]) {
     const f = fixture(t)
     f.bind()
-    f.runtime.respond = async (text, context) => {
-      change(f)
-      return mockSupportAnswer(text, context)
-    }
+    f.runtime.respond = (text, context) =>
+      new Promise((resolveResult) => {
+        change(f)
+
+        resolveResult(mockSupportAnswer(text, context))
+      })
     assert.equal(await f.message("game title"), null)
     assert.equal(f.runtime.contexts.size, 0)
   }
@@ -270,27 +288,40 @@ test("voice turn shares one deadline and keeps the single conservative ASR/model
 
 test("invalid speech or takeover while synthesizing never returns generated playback", async (t) => {
   const unavailable = fixture(t, {
-    synthesize: async () => Buffer.from("not-wav"),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(Buffer.from("not-wav"))
+      }),
   })
   unavailable.bind("voice")
   assert.equal((await unavailable.voice()).handoff, true)
   const taken = fixture(t)
   taken.bind("voice")
-  taken.runtime.synthesize = async () => {
-    taken.store.takeover("voice", "synthetic-actor")
-    return sampleWav()
-  }
+  taken.runtime.synthesize = () =>
+    new Promise((resolveResult) => {
+      taken.store.takeover("voice", "synthetic-actor")
+
+      resolveResult(sampleWav())
+    })
   assert.equal(await taken.voice(), null)
 })
 
 test("voice return-to-game and caller-ID sensitive controls remain deterministic without generation or synthesis", async (t) => {
-  const back = fixture(t, { transcribe: async () => "return to the game" })
+  const back = fixture(t, {
+    transcribe: () =>
+      new Promise((resolveResult) => {
+        resolveResult("return to the game")
+      }),
+  })
   back.bind("voice")
   assert.equal((await back.voice()).returnToGame, true)
   assert.equal(back.calls.responses.length, 0)
   assert.equal(back.calls.speech.length, 0)
   const sensitive = fixture(t, {
-    transcribe: async () => "show my private account details",
+    transcribe: () =>
+      new Promise((resolveResult) => {
+        resolveResult("show my private account details")
+      }),
   })
   sensitive.bind("voice", "synthetic-actor", "caller_id_general")
   assert.equal((await sensitive.voice()).topic, "extra_verify")
@@ -304,8 +335,13 @@ test("operator takeover or support-data erasure removes ephemeral conversation a
     f.bind()
     await f.message("game title")
     assert.equal(f.runtime.contexts.size, 1)
-    if (erase) f.policy.db.prepare("DELETE FROM tas_bindings").run()
-    else f.store.takeover("web", "synthetic-actor")
+
+    if (erase) {
+      f.policy.db.prepare("DELETE FROM tas_bindings").run()
+    } else {
+      f.store.takeover("web", "synthetic-actor")
+    }
+
     f.runtime.pruneContexts()
     assert.equal(f.runtime.contexts.size, 0)
   }
@@ -315,10 +351,12 @@ test("aborted generation hands off only the still-owned session and never contin
   const f = fixture(t)
   f.bind()
   const controller = new AbortController()
-  f.runtime.respond = async () => {
-    controller.abort()
-    return null
-  }
+  f.runtime.respond = () =>
+    new Promise((resolveResult) => {
+      controller.abort()
+
+      resolveResult(null)
+    })
   const answer = await f.message("game title", { signal: controller.signal })
   assert.equal(answer.handoff, true)
   assert.equal(answer.topic, "human")
@@ -335,10 +373,11 @@ test("shared cancellation prevents an already-expired signed authority request w
       key: "synthetic-key-01234567890123456789012345",
       body: { accountId: "synthetic-account", gameId: "synthetic-game" },
       signal: AbortSignal.abort(),
-      fetcher: async () => {
-        calls += 1
-        throw Error("must not fetch")
-      },
+      fetcher: () =>
+        new Promise(() => {
+          calls += 1
+          throw Error("must not fetch")
+        }),
     }),
   )
   assert.equal(calls, 0)
@@ -386,17 +425,20 @@ function replaceBoundConversation(f, channel) {
     "new owner's answer",
     "save",
   )
+
   return binding
 }
 
 test("stale generated reply cannot erase a replacement session's conversation or take it over", async (t) => {
   const f = fixture(t)
   f.bind()
-  let replacement
-  f.runtime.respond = async (text, context) => {
-    replacement = replaceBoundConversation(f, "web")
-    return mockSupportAnswer(text, context)
-  }
+  let replacement = undefined
+  f.runtime.respond = (text, context) =>
+    new Promise((resolveResult) => {
+      replacement = replaceBoundConversation(f, "web")
+
+      resolveResult(mockSupportAnswer(text, context))
+    })
   assert.equal(await f.message("game title"), null)
   assert.deepEqual(f.store.binding("web", "synthetic-actor"), replacement)
   assert.deepEqual(f.runtime.context("web", "synthetic-actor", replacement), [
@@ -409,24 +451,32 @@ test("rebind during initial voice authority or ASR cannot mutate the replacement
   for (const stage of ["authority", "asr-failure", "asr-success"]) {
     const f = fixture(t)
     f.bind("voice")
-    let replacement
+    let replacement = undefined
+
     if (stage === "authority") {
-      f.runtime.authority = async () => {
-        replacement = replaceBoundConversation(f, "voice")
-        return {
-          entitlement: {
-            ...f.principal,
-            active: false,
-            expiresAt: NOW + 3600000,
-          },
-        }
-      }
+      f.runtime.authority = () =>
+        new Promise((resolveResult) => {
+          replacement = replaceBoundConversation(f, "voice")
+
+          resolveResult({
+            entitlement: {
+              ...f.principal,
+              active: false,
+              expiresAt: NOW + 3600000,
+            },
+          })
+        })
     } else {
-      f.runtime.transcribe = async () => {
-        replacement = replaceBoundConversation(f, "voice")
-        return stage === "asr-failure" ? null : "How do I save the game?"
-      }
+      f.runtime.transcribe = () =>
+        new Promise((resolveResult) => {
+          replacement = replaceBoundConversation(f, "voice")
+
+          resolveResult(
+            stage === "asr-failure" ? null : "How do I save the game?",
+          )
+        })
     }
+
     assert.equal(await f.voice(), null, stage)
     assert.deepEqual(
       f.store.binding("voice", "synthetic-actor"),

@@ -89,11 +89,14 @@ export class ChannelStore {
     })
   }
   bind(channelOrOpts, actorArg, optsArg = {}) {
-    let channel, actor, p, expires, rawTier
+    let channel = undefined
+    let actor = undefined
+    let p = undefined
+    let expires = undefined
+    let rawTier = undefined
 
     if (channelOrOpts && typeof channelOrOpts === "object") {
-      channel = channelOrOpts.channel
-      actor = channelOrOpts.actor
+      ;({ channel, actor } = channelOrOpts)
       p = channelOrOpts.principal ?? channelOrOpts.p
       expires = channelOrOpts.expiresAt ?? channelOrOpts.expires
       rawTier = channelOrOpts.tier ?? "verified_web"
@@ -105,12 +108,13 @@ export class ChannelStore {
       rawTier = optsArg?.tier ?? "verified_web"
     }
 
-    const tier =
-      rawTier === "caller_id_general"
-        ? "caller_id_general"
-        : rawTier === "verified_web"
-          ? "verified_web"
-          : null
+    let tier = null
+
+    if (rawTier === "caller_id_general") {
+      tier = "caller_id_general"
+    } else if (rawTier === "verified_web") {
+      tier = "verified_web"
+    }
 
     const now = this.clock()
 
@@ -674,6 +678,7 @@ export class ChannelStore {
       if (!item.ack) {
         unacknowledged += 1
       }
+
       byReason[item.reason] = (byReason[item.reason] ?? 0) + 1
       byChannel[item.channel] = (byChannel[item.channel] ?? 0) + 1
     }

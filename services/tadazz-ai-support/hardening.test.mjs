@@ -17,18 +17,9 @@ import { isSensitiveRequest, isReturnToGame, reply } from "./knowledge.mjs"
 import { SupportRuntime } from "./runtime.mjs"
 import { mockSupportAnswer } from "./test-support.mjs"
 import { AlertWorker } from "./outbox.mjs"
-import {
-  resendTransport,
-  metaTemplateTransport,
-  skippedUnconfiguredTransport,
-} from "./transports.mjs"
-import {
-  crispEvents,
-  crispReply,
-  metaEvents,
-  createEchoTracker,
-} from "./ingress.mjs"
-import { topicSelector, transcriber, validOpenAiModel } from "./model.mjs"
+import { skippedUnconfiguredTransport } from "./transports.mjs"
+import { crispReply } from "./ingress.mjs"
+import { transcriber, validOpenAiModel } from "./model.mjs"
 import { sign } from "./protocol.mjs"
 import { createSupportServer } from "./server.mjs"
 import { resolveSupportConfig } from "./main.mjs"
@@ -106,7 +97,7 @@ test("1. Channel decoupling: Crisp + Resend starts cleanly without Meta creds; p
 })
 
 test("1b. Channel decoupling: Resend email delivers immediately while unconfigured WhatsApp is marked skipped_unconfigured", async (t) => {
-  let now = NOW
+  const now = NOW
   const policy = new SupportPolicy(":memory:", { enabled: true }, () => now)
   t.after(() => policy.close())
 
@@ -186,7 +177,7 @@ test("2. Env-configurable pilot caps and strict validation", () => {
 })
 
 test("2b. P0 emergencyIncidentId is wired in runtime so P0 reserve is reachable for affected scope only", async (t) => {
-  let now = NOW
+  const now = NOW
   const clock = () => now
   const policy = new SupportPolicy(
     ":memory:",
@@ -205,18 +196,24 @@ test("2b. P0 emergencyIncidentId is wired in runtime so P0 reserve is reachable 
     policy.close()
   })
 
-  const authority = async (p) => ({
-    entitlement: {
-      ...p,
-      active: true,
-      checkedAt: now,
-      expiresAt: now + 3600_000,
-    },
-    diagnostic: { available: true, liveRooms: 0, failures: {} },
-  })
+  const authority = (p) =>
+    new Promise((resolveResult) => {
+      resolveResult({
+        entitlement: {
+          ...p,
+          active: true,
+          checkedAt: now,
+          expiresAt: now + 3600_000,
+        },
+        diagnostic: { available: true, liveRooms: 0, failures: {} },
+      })
+    })
   const rt = new SupportRuntime({
     respond: mockSupportAnswer,
-    synthesize: async () => sampleWav(),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(sampleWav())
+      }),
     policy,
     identity,
     store,
@@ -288,7 +285,7 @@ test("2b. P0 emergencyIncidentId is wired in runtime so P0 reserve is reachable 
 })
 
 test("2c. Voice single-charge fix: voiceTurn reserves cost ONCE and settleUsage settles real cost", async (t) => {
-  let now = NOW
+  const now = NOW
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
@@ -301,26 +298,33 @@ test("2c. Voice single-charge fix: voiceTurn reserves cost ONCE and settleUsage 
   let capturedLang = null
   const rt = new SupportRuntime({
     respond: mockSupportAnswer,
-    synthesize: async () => sampleWav(),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(sampleWav())
+      }),
     policy,
     identity,
     store,
     flags: { voice: true },
     clock,
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: true,
-        checkedAt: now,
-        expiresAt: now + 3600_000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
-    transcribe: async (_wav, opts) => {
-      capturedLang = opts?.lang
+    authority: (p) =>
+      new Promise((resolveResult) => {
+        resolveResult({
+          entitlement: {
+            ...p,
+            active: true,
+            checkedAt: now,
+            expiresAt: now + 3600_000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
+    transcribe: (_wav, opts) =>
+      new Promise((resolveResult) => {
+        capturedLang = opts?.lang
 
-      return "how to use phone keypad"
-    },
+        resolveResult("how to use phone keypad")
+      }),
   })
 
   const { code } = await rt.issue({
@@ -370,7 +374,7 @@ test("2c. Voice single-charge fix: voiceTurn reserves cost ONCE and settleUsage 
 })
 
 test("2d. Budget 80% and 100% owner alerts are emitted and deduped", (t) => {
-  let now = NOW
+  const now = NOW
   const policy = new SupportPolicy(
     ":memory:",
     {
@@ -428,7 +432,7 @@ test("2d. Budget 80% and 100% owner alerts are emitted and deduped", (t) => {
 })
 
 test("3. Outbox receipt race: delivery webhook arriving while sending/in_flight settles immediately", async (t) => {
-  let now = NOW
+  const now = NOW
   const policy = new SupportPolicy(":memory:", { enabled: true }, () => now)
   t.after(() => policy.close())
   policy.incident({
@@ -439,22 +443,22 @@ test("3. Outbox receipt race: delivery webhook arriving while sending/in_flight 
     correlationId: "race-1",
   })
 
-  let worker
-  worker = new AlertWorker(
+  const worker = new AlertWorker(
     policy,
     {
-      email: async () => {
-        // Provider delivery webhook fires BEFORE transport returns accepted!
-        const acceptedEarly = worker.receipt({
-          channel: "email",
-          receipt: "early-rcpt-1",
-          delivered: true,
-          providerAuthenticated: true,
-        })
-        assert.equal(acceptedEarly, true)
+      email: () =>
+        new Promise((resolveResult) => {
+          // Provider delivery webhook fires BEFORE transport returns accepted!
+          const acceptedEarly = worker.receipt({
+            channel: "email",
+            receipt: "early-rcpt-1",
+            delivered: true,
+            providerAuthenticated: true,
+          })
+          assert.equal(acceptedEarly, true)
 
-        return { kind: "accepted", receipt: "early-rcpt-1" }
-      },
+          resolveResult({ kind: "accepted", receipt: "early-rcpt-1" })
+        }),
       whatsapp: skippedUnconfiguredTransport(),
     },
     () => now,
@@ -486,11 +490,12 @@ test("3b. Bounded P0 unacknowledged reminders: max 2 reminders at 10m intervals;
   const worker = new AlertWorker(
     policy,
     {
-      email: async (a) => {
-        sentKeys.push({ key: a.idempotencyKey, rem: a.reminderCount })
+      email: (a) =>
+        new Promise((resolveResult) => {
+          sentKeys.push({ key: a.idempotencyKey, rem: a.reminderCount })
 
-        return { kind: "accepted", receipt: `em-${sentKeys.length}` }
-      },
+          resolveResult({ kind: "accepted", receipt: `em-${sentKeys.length}` })
+        }),
       whatsapp: skippedUnconfiguredTransport(),
     },
     () => now,
@@ -532,7 +537,7 @@ test("3b. Bounded P0 unacknowledged reminders: max 2 reminders at 10m intervals;
 })
 
 test("3c. Crisp bot-echo prevention (fingerprint & content) + non-text attachment localized replies", async (t) => {
-  let now = NOW
+  const now = NOW
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
@@ -544,21 +549,27 @@ test("3c. Crisp bot-echo prevention (fingerprint & content) + non-text attachmen
 
   const rt = new SupportRuntime({
     respond: mockSupportAnswer,
-    synthesize: async () => sampleWav(),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(sampleWav())
+      }),
     policy,
     identity,
     store,
     clock,
     flags: { web: true, whatsapp: true },
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: true,
-        checkedAt: now,
-        expiresAt: now + 3600_000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
+    authority: (p) =>
+      new Promise((resolveResult) => {
+        resolveResult({
+          entitlement: {
+            ...p,
+            active: true,
+            checkedAt: now,
+            expiresAt: now + 3600_000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
   })
   const alerts = new AlertWorker(policy, {}, clock)
   const crisp = { enabled: true, websiteId: WEBSITE_ID, signingSecret: KEY }
@@ -578,38 +589,53 @@ test("3c. Crisp bot-echo prevention (fingerprint & content) + non-text attachmen
     },
     clock,
     send: {
-      web: async (_actor, text) => {
-        sentWeb.push(text)
+      web: (_actor, text) =>
+        new Promise((resolveResult) => {
+          sentWeb.push(text)
 
-        return true
-      },
-      whatsapp: async (_actor, text) => {
-        sentWa.push(text)
+          resolveResult(true)
+        }),
+      whatsapp: (_actor, text) =>
+        new Promise((resolveResult) => {
+          sentWa.push(text)
 
-        return true
-      },
+          resolveResult(true)
+        }),
     },
   })
 
-  await new Promise((r) => server.listen(0, "127.0.0.1", r))
-  t.after(() => new Promise((r) => server.close(r)))
+  await new Promise((r) => {
+    server.listen(0, "127.0.0.1", r)
+  })
+  t.after(
+    () =>
+      new Promise((r) => {
+        server.close(r)
+      }),
+  )
   const base = `http://127.0.0.1:${server.address().port}`
 
-  const postCrisp = async (payload) => {
-    const raw = Buffer.from(JSON.stringify(payload))
-    const ts = String(now)
-    const sig = createHmac("sha256", KEY)
-      .update(`[${ts};`)
-      .update(raw)
-      .update("]")
-      .digest("hex")
+  const postCrisp = (payload) =>
+    new Promise((resolveResult) => {
+      const raw = Buffer.from(JSON.stringify(payload))
+      const ts = String(now)
+      const sig = createHmac("sha256", KEY)
+        .update(`[${ts};`)
+        .update(raw)
+        .update("]")
+        .digest("hex")
 
-    return fetch(`${base}/webhooks/crisp`, {
-      method: "POST",
-      body: raw,
-      headers: { "x-crisp-request-timestamp": ts, "x-crisp-signature": sig },
+      resolveResult(
+        fetch(`${base}/webhooks/crisp`, {
+          method: "POST",
+          body: raw,
+          headers: {
+            "x-crisp-request-timestamp": ts,
+            "x-crisp-signature": sig,
+          },
+        }),
+      )
     })
-  }
 
   // Pair Crisp session
   const { code } = await rt.issue({
@@ -757,11 +783,12 @@ test("3c. Crisp bot-echo prevention (fingerprint & content) + non-text attachmen
 
 test("3d. Crisp tier plugin default and website fallback", async () => {
   const tiers = []
-  const fake = async (_url, opt) => {
-    tiers.push(opt.headers["X-Crisp-Tier"])
+  const fake = (_url, opt) =>
+    new Promise((resolveResult) => {
+      tiers.push(opt.headers["X-Crisp-Tier"])
 
-    return new Response(JSON.stringify({ error: false }))
-  }
+      resolveResult(new Response(JSON.stringify({ error: false })))
+    })
   await crispReply(
     { enabled: true, websiteId: WEBSITE_ID, identifier: "i", key: "k" },
     fake,
@@ -791,12 +818,15 @@ test("5. Model slug validation, ASR model override & language hint", async () =>
   let seenLang = null
   const asr = transcriber(
     { enabled: true, key: "sk-test", model: "gpt-4o-transcribe" },
-    async (_url, opt) => {
-      seenModel = opt.body.get("model")
-      seenLang = opt.body.get("language")
+    (_url, opt) =>
+      new Promise((resolveResult) => {
+        seenModel = opt.body.get("model")
+        seenLang = opt.body.get("language")
 
-      return new Response(JSON.stringify({ text: "שלום" }), { status: 200 })
-    },
+        resolveResult(
+          new Response(JSON.stringify({ text: "שלום" }), { status: 200 }),
+        )
+      }),
   )
   assert.equal(await asr(sampleWav(), { lang: "he" }), "שלום")
   assert.equal(seenModel, "gpt-4o-transcribe")
@@ -880,21 +910,27 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
 
   const rt = new SupportRuntime({
     respond: mockSupportAnswer,
-    synthesize: async () => sampleWav(),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(sampleWav())
+      }),
     policy,
     identity,
     store,
     clock,
     flags: { web: true },
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: true,
-        checkedAt: now,
-        expiresAt: now + 3600_000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
+    authority: (p) =>
+      new Promise((resolveResult) => {
+        resolveResult({
+          entitlement: {
+            ...p,
+            active: true,
+            checkedAt: now,
+            expiresAt: now + 3600_000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
   })
   const alerts = new AlertWorker(policy, {}, clock)
 
@@ -950,8 +986,15 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
     keys: { site: KEY, gateway: `${KEY}g`, operator: `${KEY}o` },
     clock,
   })
-  await new Promise((r) => server.listen(0, "127.0.0.1", r))
-  t.after(() => new Promise((r) => server.close(r)))
+  await new Promise((r) => {
+    server.listen(0, "127.0.0.1", r)
+  })
+  t.after(
+    () =>
+      new Promise((r) => {
+        server.close(r)
+      }),
+  )
   const base = `http://127.0.0.1:${server.address().port}`
 
   const req = (path, key, role, body) => {
@@ -1090,7 +1133,7 @@ test("6b. deployment/backup-restore.sh online backup, 0600 permissions, verify &
 })
 
 test("7. ChannelStore tier column migration, idempotency, upgrade & downgrade protection", (t) => {
-  let now = NOW
+  const now = NOW
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   t.after(() => policy.close())
@@ -1220,7 +1263,7 @@ test("7b. Knowledge guards: isSensitiveRequest & isReturnToGame (EN + HE)", () =
 })
 
 test("7c. WhatsApp auto-recognition, sensitive guard, pairing upgrade, and unrecognized/expired rejections", async (t) => {
-  let now = NOW
+  const now = NOW
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
@@ -1266,31 +1309,39 @@ test("7c. WhatsApp auto-recognition, sensitive guard, pairing upgrade, and unrec
 
   let selectorCalls = 0
   const rt = new SupportRuntime({
-    synthesize: async () => sampleWav(),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(sampleWav())
+      }),
     policy,
     identity,
     store,
     clock,
     flags: { whatsapp: true },
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: p.accountId === "waAcc1",
-        checkedAt: now,
-        expiresAt: now + 3600_000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
-    phoneLookup: async (args) => {
-      lookupCalls.push(args)
+    authority: (p) =>
+      new Promise((resolveResult) => {
+        resolveResult({
+          entitlement: {
+            ...p,
+            active: p.accountId === "waAcc1",
+            checkedAt: now,
+            expiresAt: now + 3600_000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
+    phoneLookup: (args) =>
+      new Promise((resolveResult) => {
+        lookupCalls.push(args)
 
-      return directory[args.phone] ?? { eligible: false }
-    },
-    respond: async (text, context) => {
-      selectorCalls += 1
+        resolveResult(directory[args.phone] ?? { eligible: false })
+      }),
+    respond: (text, context) =>
+      new Promise((resolveResult) => {
+        selectorCalls += 1
 
-      return mockSupportAnswer(text, context)
-    },
+        resolveResult(mockSupportAnswer(text, context))
+      }),
   })
 
   // 1. Licensed customer gets general technical help on FIRST turn without pairing code!
@@ -1380,7 +1431,7 @@ test("7c. WhatsApp auto-recognition, sensitive guard, pairing upgrade, and unrec
 })
 
 test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_to_game & extra_verify over signed HTTP", async (t) => {
-  let now = NOW
+  const now = NOW
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
@@ -1426,27 +1477,37 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
   let lookupCount = 0
   const rt = new SupportRuntime({
     respond: mockSupportAnswer,
-    synthesize: async () => sampleWav(),
+    synthesize: () =>
+      new Promise((resolveResult) => {
+        resolveResult(sampleWav())
+      }),
     policy,
     identity,
     store,
     clock,
     flags: { voice: true },
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: p.accountId === "vCallerAcc",
-        checkedAt: now,
-        expiresAt: now + 3600_000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
-    phoneLookup: async (args) => {
-      lookupCount += 1
+    authority: (p) =>
+      new Promise((resolveResult) => {
+        resolveResult({
+          entitlement: {
+            ...p,
+            active: p.accountId === "vCallerAcc",
+            checkedAt: now,
+            expiresAt: now + 3600_000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
+    phoneLookup: (args) =>
+      new Promise((resolveResult) => {
+        lookupCount += 1
 
-      return phoneDirectory[args.phone] ?? { eligible: false }
-    },
-    transcribe: async () => nextTranscript,
+        resolveResult(phoneDirectory[args.phone] ?? { eligible: false })
+      }),
+    transcribe: () =>
+      new Promise((resolveResult) => {
+        resolveResult(nextTranscript)
+      }),
   })
 
   const alerts = new AlertWorker(policy, {}, clock)
@@ -1457,8 +1518,15 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
     keys: { site: KEY, gateway: `${KEY}g`, operator: `${KEY}o` },
     clock,
   })
-  await new Promise((r) => server.listen(0, "127.0.0.1", r))
-  t.after(() => new Promise((r) => server.close(r)))
+  await new Promise((r) => {
+    server.listen(0, "127.0.0.1", r)
+  })
+  t.after(
+    () =>
+      new Promise((r) => {
+        server.close(r)
+      }),
+  )
   const base = `http://127.0.0.1:${server.address().port}`
 
   const postGateway = (path, body) => {

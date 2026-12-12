@@ -36,14 +36,24 @@ export function createEchoTracker({
         byContent.delete(k)
       }
     }
+
     while (byFingerprint.size > maxEntries) {
       const oldest = byFingerprint.keys().next().value
-      if (oldest === undefined) break
+
+      if (oldest === undefined) {
+        break
+      }
+
       byFingerprint.delete(oldest)
     }
+
     while (byContent.size > maxEntries) {
       const oldest = byContent.keys().next().value
-      if (oldest === undefined) break
+
+      if (oldest === undefined) {
+        break
+      }
+
       byContent.delete(oldest)
     }
   }
