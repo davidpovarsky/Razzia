@@ -70,7 +70,7 @@ function fixture(t, options = {}) {
 
         return mockSupportAnswer(text, context)
       }),
-    synthesize: async () => wav(),
+    synthesize: () => Promise.try(wav),
     transcribe: () =>
       Promise.try(() => {
         calls += 1

@@ -18,6 +18,7 @@ function run(t, lines) {
     "wav=b'RIFF'+struct.pack('<I',36+len(pcm))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,8000,16000,2,16)+b'data'+struct.pack('<I',len(pcm))+pcm",
     "answer={'generated':True,'audio':{'mimeType':'audio/wav','data':base64.b64encode(wav).decode()}}",
   ]
+
   return execFileSync(
     "python3",
     [

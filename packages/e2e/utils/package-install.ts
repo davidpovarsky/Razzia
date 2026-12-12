@@ -148,13 +148,28 @@ export async function joinIdleRuntimePlayer(
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
   })
-  const player = await context.newPage()
-  await player.goto(`http://127.0.0.1:3190/game?pin=${inviteCode}`)
-  await player
-    .getByPlaceholder("Username here")
-    .fill("Runtime load participant")
-  await player.getByRole("button", { name: "Submit", exact: true }).click()
-  await expectRuntimePlayerWait(player, gameId, { kind: "sandbox", layout })
 
-  return context
+  try {
+    const player = await context.newPage()
+    await player.goto(`http://127.0.0.1:3190/game?pin=${inviteCode}`)
+    await player
+      .getByPlaceholder("Username here")
+      .fill("Runtime load participant")
+    await player.getByRole("button", { name: "Submit", exact: true }).click()
+    await expectRuntimePlayerWait(player, gameId, { kind: "sandbox", layout })
+
+    return context
+  } catch (error) {
+    try {
+      await context.close()
+    } catch (closeError) {
+      throw new AggregateError(
+        [error, closeError],
+        "Runtime participant setup and cleanup failed",
+        { cause: error },
+      )
+    }
+
+    throw error
+  }
 }

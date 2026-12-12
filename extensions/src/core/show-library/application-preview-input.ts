@@ -75,7 +75,7 @@ export function normalizeApplicationPreviewDraft(
   assertBoundedJson(contextInput)
   const source = sourceSchema.parse(sourceInput),
     context = preferencesSchema.parse(contextInput)
-  const packageContext = source.packageContext
+  const { packageContext } = source
   const publishedPackage =
     packageContext &&
     "kind" in packageContext &&
@@ -140,8 +140,7 @@ export function normalizeApplicationPreviewDraft(
   )
 
   if (
-    source.packageContext &&
-    source.packageContext.assets.some((asset) => {
+    source.packageContext?.assets.some((asset) => {
       const retained = source.assets.find((item) => item.url === asset.url)
 
       return (

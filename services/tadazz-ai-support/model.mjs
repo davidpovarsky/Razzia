@@ -56,7 +56,7 @@ export function estimateUsageMicroUsd(usage) {
     return null
   }
 
-  const estimate = Math.max(1, Math.ceil(input * 1 + output * 4))
+  const estimate = Math.max(1, Math.ceil(input + output * 4))
 
   return Number.isSafeInteger(estimate) ? estimate : null
 }
@@ -163,9 +163,11 @@ export function transcriber(
     try {
       const form = new FormData()
       form.append("model", asrModel)
+
       if (lang === "he" || lang === "en") {
         form.append("language", lang)
       }
+
       form.append("file", new Blob([wav], { type: "audio/wav" }), "turn.wav")
       form.append("response_format", "json")
       const r = await fetcher(

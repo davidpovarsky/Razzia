@@ -1480,11 +1480,38 @@ def export_private_evidence(repo, args, failure=None):
     return destination
 
 
+def public_python_namespace_failure_code(error):
+    """Classify only exact built-in guard errors without rendering their arguments."""
+    if type(error) is not RuntimeError:
+        return "UNCLASSIFIED"
+    arguments = error.args
+    if type(arguments) is not tuple or len(arguments) != 1 or type(arguments[0]) is not str:
+        return "UNCLASSIFIED"
+    return {
+        "Python root is not an ordinary directory": "PYTHON_ROOT_NOT_ORDINARY",
+        "Python directory owner/mode": "PYTHON_DIRECTORY_OWNER_OR_MODE",
+        "Python symlink leaves the admitted roots": "PYTHON_SYMLINK_OUTSIDE_ROOTS",
+        "Python directory alias requires review": "PYTHON_DIRECTORY_ALIAS",
+        "Fresh Python metadata collection bound exceeded": "PYTHON_NAMESPACE_BOUND",
+        "Unreviewed Python startup code": "PYTHON_STARTUP_CODE_UNREVIEWED",
+        "Unreviewed Python startup helper": "PYTHON_STARTUP_HELPER_UNREVIEWED",
+        "Additional Python resolution root requires review": "PYTHON_ADDITIONAL_RESOLUTION_ROOT",
+        "Nonordinary host dependency path": "HOST_DEPENDENCY_NONORDINARY",
+        "Untrusted host path": "HOST_PATH_UNTRUSTED",
+        "Non-regular input": "INPUT_NONREGULAR",
+        "Unadmitted ancestor alias": "INPUT_ANCESTOR_ALIAS",
+        "Writable shared input": "INPUT_SHARED_WRITABLE",
+        "Input owner mismatch": "INPUT_OWNER_MISMATCH",
+        "Input changed while hashing": "INPUT_CHANGED_DURING_HASH",
+    }.get(arguments[0], "UNCLASSIFIED")
+
+
 def hosted_main(args):
     global BASE
     repo = pathlib.Path(args.repository_path).resolve()
     failure, closure, exit_code = None, None, 1
     private_evidence_exported = False
+    python_namespace_failure_code = "UNCLASSIFIED"
     public_phase = "event_admission"
     try:
         event = hosted_event(args)
@@ -1517,6 +1544,8 @@ def hosted_main(args):
         exit_code = 0 if closure["service89PassedWithCustody"] else 1
         public_phase = "completion"
     except BaseException as error:
+        if public_phase == "host_toolchain" and HOST_TOOLCHAIN_SUBSTAGE == "python_namespace_admission":
+            python_namespace_failure_code = public_python_namespace_failure_code(error)
         failure = {"type": type(error).__name__, "message": str(error)}
         if BASE is not None and not (BASE / "OUTER_FAILURE.json").exists():
             save(BASE / "OUTER_FAILURE.json", {"at": now(), "failure": failure, "sourceAccepted": False})
@@ -1538,6 +1567,9 @@ def hosted_main(args):
             "phase": public_phase,
             "hostToolchainSubstage": HOST_TOOLCHAIN_SUBSTAGE if public_phase == "host_toolchain" else None,
             "sourceAccepted": False, "privateEvidenceExported": private_evidence_exported,
+            **({"pythonNamespaceFailureCode": python_namespace_failure_code}
+               if public_phase == "host_toolchain" and HOST_TOOLCHAIN_SUBSTAGE == "python_namespace_admission"
+               else {}),
         }), flush=True)
     return exit_code
 

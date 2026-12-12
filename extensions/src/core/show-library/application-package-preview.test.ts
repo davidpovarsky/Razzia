@@ -98,6 +98,29 @@ describe("private package application preview receipt", () => {
       second.runtimeUrls["private-package-theme"],
     )
     const fixture = authoredFixture(3, 4)
+    const cardThemeOverride = (index: number) => {
+      if (index === 1) {
+        return {
+          themeAssignment: {
+            round: { id: "private-package-theme", version: "1.0.0" },
+          },
+        }
+      }
+
+      if (index === 2) {
+        return {
+          themeAssignment: {
+            card: { id: "private-package-theme", version: "2.0.0" },
+          },
+        }
+      }
+
+      if (index === 3) {
+        return { themeAssignment: { round: "default" } }
+      }
+
+      return {}
+    }
     const source = {
       source: {
         kind: "account-owned",
@@ -109,21 +132,7 @@ describe("private package application preview receipt", () => {
         defaults: { showTheme: { id: classic.id, version: classic.version } },
         cards: fixture.cards.map((card, index) => ({
           ...card,
-          ...(index === 1
-            ? {
-                themeAssignment: {
-                  round: { id: "private-package-theme", version: "1.0.0" },
-                },
-              }
-            : index === 2
-              ? {
-                  themeAssignment: {
-                    card: { id: "private-package-theme", version: "2.0.0" },
-                  },
-                }
-              : index === 3
-                ? { themeAssignment: { round: "default" } }
-                : {}),
+          ...cardThemeOverride(index),
         })),
       },
       assets: context.assets,

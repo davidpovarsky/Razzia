@@ -23,7 +23,7 @@ describe("published package application adapters", () => {
     (catalogueId) => {
       const input = publishedPackagePreviewFixture(catalogueId)
       const context = input.packageContext
-      const definition = context.definitions[0]
+      const [definition] = context.definitions
       const draft = normalizeApplicationPreviewDraft(input, preferences)
       const plan = resolveApplicationPreviewPlan(draft)
 
@@ -170,7 +170,7 @@ describe("published package application adapters", () => {
   })
 
   it("adds only the exact public media helper path to theme asset selection", () => {
-    const url = publishedPackagePreviewFixture().assets[0].url
+    const { url } = publishedPackagePreviewFixture().assets[0]
 
     expect(themeAssetUrlSchema.safeParse(url).success).toBe(true)
     expect(
