@@ -200,6 +200,7 @@ describe("universal theme sequences", () => {
         `${id}.`,
       ),
     )
+
     if (
       future === null ||
       typeof future !== "object" ||

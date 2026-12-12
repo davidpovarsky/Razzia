@@ -191,7 +191,7 @@ describe("real director recap contract", () => {
         questionKey: null,
       })
       expect(steps).toHaveLength(1)
-      const step = steps[0]
+      const [step] = steps
       expect(step.op).toBe("showRoundRecap")
 
       if (step.op !== "showRoundRecap") {

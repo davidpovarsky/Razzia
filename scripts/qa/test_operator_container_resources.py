@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import call, patch
 
@@ -1142,6 +1143,8 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
             lane = operator.operator_lane(lane_name)
             events = []
             commands = []
+            synthetic_init_host = {"schema": "synthetic-init-host"}
+            synthetic_init_contract = {"schema": "synthetic-init-and-node"}
             entered, release = threading.Event(), threading.Event()
             actual_samplers = []
 
@@ -1168,9 +1171,10 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, stdout=output, stderr="")
 
             class FakeSampler:
-                def __init__(self, evidence, full_id, inspection):
+                def __init__(self, evidence, full_id, inspection, *, init_contract=None):
                     self.evidence = evidence
-                    if full_id != container or inspection != observed:
+                    if (full_id != container or inspection != observed
+                            or init_contract != synthetic_init_contract):
                         raise AssertionError("Wrong exact runtime identity")
                     events.append("construct")
 
@@ -1192,7 +1196,8 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
                 return {"at": resources.utc(), "status": "PARTIAL",
                         "files": {"pids.current": {"status": "OK", "raw": "1\\n", "value": 1}}}
 
-            def actual_sampler(evidence, full_id, inspection):
+            def actual_sampler(evidence, full_id, inspection, *, init_contract=None):
+                self.assertEqual(init_contract, synthetic_init_contract)
                 sampler = resources.ResourceSampler(evidence, full_id, inspection)
                 original_finish = sampler.finish
 
@@ -1212,6 +1217,16 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
                 patch.object(operator, "operator_lane", return_value=lane),
                 patch.object(operator, "source_refs", return_value=[]),
                 patch.object(operator, "verify_container"),
+                patch.object(operator, "admit_docker_init",
+                             side_effect=resources.EvidenceProblem("SYNTHETIC_INIT_REJECTED")
+                             if failure_stage == "init-admission" else None,
+                             return_value=synthetic_init_host),
+                patch.object(operator, "bind_container_init", return_value=synthetic_init_contract),
+                patch.object(operator, "verify_docker_init",
+                             side_effect=[{"unchanged": True, "bindings": 1},
+                                          resources.EvidenceProblem("SYNTHETIC_INIT_CHANGED")]
+                             if failure_stage == "init-bookend" else None,
+                             return_value={"unchanged": True, "bindings": 1}),
                 patch.object(operator.routing, "verify_list", return_value={}),
                 patch.object(operator, "read_json", return_value={}),
                 patch.object(operator, "verify_report", return_value={}),
@@ -1284,6 +1299,303 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
         self.assertEqual(receipt["resourceEvidence"]["status"], "ERROR")
         self.assertIn("Actual original operator browser journey failed", receipt["error"])
         self.assertLess(events.index("finish"), events.index("remove"))
+
+
+
+class InitHostAdmissionTests(unittest.TestCase):
+    """Synthetic metadata and owned files; no real daemon or init executable is run."""
+
+    def test_declared_binary_is_bounded_and_unknown_metadata_is_rejected(self):
+        for raw in (b"other-init\n", b"../docker-init\n", b"/private/../docker-init\n",
+                    b"/private//docker-init\n", b"/private/docker-init/\n",
+                    b"\xff\n", b"docker-init\nextra\n", b"x" * 4103):
+            with self.subTest(raw=raw[:32]), patch.object(resources.subprocess, "run",
+                    return_value=subprocess.CompletedProcess([], 0, stdout=raw)):
+                with self.assertRaises(resources.EvidenceProblem):
+                    resources._init_declared_binary()
+        with patch.object(resources.subprocess, "run",
+                return_value=subprocess.CompletedProcess([], 0, stdout=b"docker-init\n")) as command:
+            self.assertEqual(resources._init_declared_binary(), "docker-init")
+        self.assertEqual(command.call_args.args[0],
+                         ["docker", "info", "--format", '{{printf "%.1025s" .InitBinary}}'])
+        self.assertIs(command.call_args.kwargs["stderr"], subprocess.DEVNULL)
+
+    def test_unique_fhs_admission_retains_all_absence_and_exact_present_identity(self):
+        first, second = resources.INIT_FHS_LOCATIONS[:2]
+        pin = {"path": second, "sha256": "a" * 64, "bytes": 12,
+               "identity": {"device": 3, "inode": 9}}
+        def candidate(path):
+            return ({"path": path, "status": "PRESENT", "file": pin}
+                    if path == second else {"path": path, "status": "ABSENT"})
+        with patch.object(resources, "_init_declared_binary", return_value="docker-init"), \
+                patch.object(resources, "_init_candidate", side_effect=candidate) as calls:
+            admitted = resources.admit_docker_init()
+        self.assertEqual(admitted["selected"], pin)
+        self.assertEqual(admitted["selectionBasis"], "UNIQUE_FHS_PREADMISSION")
+        self.assertEqual([row["path"] for row in admitted["bindings"]], list(resources.INIT_FHS_LOCATIONS))
+        self.assertEqual([item.args[0] for item in calls.call_args_list],
+                         list(resources.INIT_FHS_LOCATIONS) * 2)
+        with patch.object(resources, "_init_candidate",
+                return_value={"status": "PRESENT", "file": pin}):
+            with self.assertRaisesRegex(resources.EvidenceProblem, "AMBIGUOUS"):
+                resources._init_discover("docker-init")
+
+    def test_no_fhs_binary_does_not_fall_back_to_runner_path(self):
+        with patch.object(resources, "_init_candidate",
+                side_effect=lambda path: {"path": path, "status": "ABSENT"}) as calls:
+            with self.assertRaisesRegex(resources.EvidenceProblem, "NO_FALLBACK"):
+                resources._init_discover("docker-init")
+        self.assertEqual([item.args[0] for item in calls.call_args_list],
+                         list(resources.INIT_FHS_LOCATIONS))
+        self.assertNotIn("/usr/bin/docker-init", [item.args[0] for item in calls.call_args_list])
+
+    def test_configured_absolute_location_is_exact_and_access_failure_stops_lookup(self):
+        exact = "/opt/daemon/runtime/docker-init"
+        pin = {"path": exact, "identity": {"inode": 8}}
+        with patch.object(resources, "_init_candidate",
+                return_value={"path": exact, "status": "PRESENT", "file": pin}) as calls:
+            admitted = resources._init_discover(exact)
+            self.assertEqual(admitted["selected"], pin)
+            self.assertEqual(admitted["selectionBasis"], "EXPLICIT_CANONICAL_DAEMON_PATH")
+        calls.assert_called_once_with(exact)
+        with patch.object(resources, "_init_candidate",
+                side_effect=resources.EvidenceProblem("INIT_HOST_METADATA_UNAVAILABLE")) as calls:
+            with self.assertRaisesRegex(resources.EvidenceProblem, "METADATA_UNAVAILABLE"):
+                resources._init_discover("docker-init")
+        calls.assert_called_once_with(resources.INIT_FHS_LOCATIONS[0])
+
+    def test_root_ownership_modes_type_links_and_size_are_required(self):
+        values = {"st_mode": stat.S_IFREG | 0o755, "st_uid": 0, "st_nlink": 1, "st_size": 1024}
+        resources._init_root_binary(SimpleNamespace(**values))
+        for change in ({"st_uid": 1001}, {"st_mode": stat.S_IFREG | 0o775},
+                       {"st_mode": stat.S_IFREG | 0o777}, {"st_mode": stat.S_IFREG | 0o4755},
+                       {"st_mode": stat.S_IFREG | 0o644}, {"st_mode": stat.S_IFIFO | 0o755},
+                       {"st_nlink": 2}, {"st_size": 0},
+                       {"st_size": resources.INIT_BINARY_LIMIT + 1}):
+            with self.subTest(change=change), self.assertRaises(resources.EvidenceProblem):
+                resources._init_root_binary(SimpleNamespace(**(values | change)))
+        for mode, uid in ((stat.S_IFDIR | 0o777, 0), (stat.S_IFDIR | 0o755, 1001),
+                          (stat.S_IFREG | 0o755, 0)):
+            with self.subTest(mode=mode, uid=uid), self.assertRaises(resources.EvidenceProblem):
+                resources._init_root_directory(SimpleNamespace(st_mode=mode, st_uid=uid))
+
+    def test_owned_binary_hash_bookends_and_symlink_rejection_use_real_file_operations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "docker-init"
+            content = b"synthetic non-executable init fixture"
+            path.write_bytes(content)
+            # Ownership/ancestor policy is independently tested above. This
+            # fixture isolates real no-follow open, hashing and identity bookends.
+            with patch.object(resources, "_init_root_directory"), \
+                    patch.object(resources, "_init_root_binary"):
+                row = resources._init_candidate(str(path))
+                self.assertEqual(row["file"]["sha256"], resources.hashlib.sha256(content).hexdigest())
+                self.assertEqual(row["file"]["bytes"], len(content))
+                self.assertEqual(row["file"]["identity"]["inode"], path.stat().st_ino)
+                original = resources.os.read
+                changed = False
+                def modify(fd, limit):
+                    nonlocal changed
+                    data = original(fd, limit)
+                    if data and not changed:
+                        changed = True
+                        path.write_bytes(b"changed")
+                    return data
+                with patch.object(resources.os, "read", side_effect=modify):
+                    with self.assertRaises(resources.EvidenceProblem):
+                        resources._init_candidate(str(path))
+                path.unlink()
+                path.symlink_to(Path(directory) / "absent")
+                with self.assertRaisesRegex(resources.EvidenceProblem, "METADATA_UNAVAILABLE"):
+                    resources._init_candidate(str(path))
+
+    def test_changed_selection_or_file_identity_never_passes_host_bookend(self):
+        admission = {"schema": "measured-docker-init-host-v1", "configured": "docker-init",
+                     "selected": {"identity": {"inode": 7}}, "bindings": []}
+        with patch.object(resources, "_init_declared_binary", return_value="/usr/bin/docker-init"):
+            with self.assertRaisesRegex(resources.EvidenceProblem, "BINDING_CHANGED"):
+                resources.verify_docker_init(admission)
+        changed = json.loads(json.dumps(admission))
+        changed["selected"]["identity"]["inode"] = 8
+        with patch.object(resources, "_init_declared_binary", return_value="docker-init"), \
+                patch.object(resources, "_init_discover", return_value=changed):
+            with self.assertRaisesRegex(resources.EvidenceProblem, "BINDING_CHANGED"):
+                resources.verify_docker_init(admission)
+
+
+class InitCensusContractTests(unittest.TestCase):
+    """Owned fake proc/cgroup files exercise the actual new binding and census."""
+
+    put_process = ProcessCensusTests.put_process
+    set_members = ProcessCensusTests.set_members
+    row = ProcessCensusTests.row
+
+    def setUp(self):
+        ProcessCensusTests.setUp(self)
+        self.observed["HostConfig"].update({"Init": True, "PidMode": ""})
+        self.node = self.pid + 3
+        self.put_process(self.pid, executable="/sbin/docker-init", threads=1)
+        self.put_process(self.node, parent=self.pid, start=105, threads=3)
+        self.put_process(self.browser, parent=self.node)
+        self.put_process(self.server, parent=self.node)
+        self.set_members([self.pid, self.node, self.browser, self.server], 13)
+        self.children = self.proc / str(self.pid) / "task" / str(self.pid) / "children"
+        self.children.parent.mkdir(parents=True)
+        self.children.write_text(f"{self.node}\n")
+        binary = self.image / "sbin/docker-init"
+        self.admission = {"schema": "measured-docker-init-host-v1",
+                          "configured": "docker-init", "bindings": [],
+                          "selected": {"path": str(binary),
+                                       "identity": resources._init_identity(binary.stat())}}
+        self.contract = self.bind()
+
+    def bind(self):
+        with patch.object(resources, "verify_docker_init", return_value={"unchanged": True}):
+            return resources.bind_container_init(self.container, self.observed, self.admission,
+                                                 proc_root=self.proc, cgroup_root=self.groups)
+
+    def reader(self):
+        return resources.CgroupReader(self.container, self.observed, self.proc, self.groups,
+                                      init_contract=self.contract)
+
+    def test_exact_init_and_node_have_distinct_roles_and_complete_original_arithmetic(self):
+        census = self.reader().snapshot()["processCensus"]
+        self.assertEqual(census["status"], "COLLECTED")
+        self.assertTrue(census["observedPartitionComplete"])
+        self.assertTrue(census["initExecutableQualified"])
+        self.assertTrue(census["nodeExecutableQualified"])
+        self.assertEqual(census["boundNodePid"], self.node)
+        self.assertEqual(census["boundInitStartTicks"], 100)
+        self.assertEqual(census["boundNodeStartTicks"], 105)
+        self.assertEqual(census["groups"]["container-init"]["threads"], 1)
+        self.assertEqual(census["groups"]["node-server-and-harness"]["threads"], 5)
+        self.assertEqual(census["observedThreads"], 13)
+
+    def test_flag_namespace_image_and_exact_running_init_file_are_required(self):
+        for change in ({"Init": False}, {"Init": None}, {"PidMode": "host"},
+                       {"ReadonlyRootfs": False}):
+            with self.subTest(change=change), patch.dict(self.observed["HostConfig"], change):
+                with self.assertRaises(resources.EvidenceProblem):
+                    self.bind()
+        wrong = json.loads(json.dumps(self.admission))
+        wrong["selected"]["identity"]["inode"] += 1
+        with patch.object(self, "admission", wrong):
+            with self.assertRaisesRegex(resources.EvidenceProblem, "NOT_ADMITTED_FILE"):
+                self.bind()
+
+    def test_no_node_or_two_direct_node_children_are_not_an_anchor(self):
+        self.children.write_text("")
+        with self.assertRaisesRegex(resources.EvidenceProblem, "UNIQUE_DIRECT_NODE"):
+            self.bind()
+        self.put_process(self.server, parent=self.pid)
+        self.children.write_text(f"{self.node} {self.server}\n")
+        with self.assertRaisesRegex(resources.EvidenceProblem, "UNIQUE_DIRECT_NODE"):
+            self.bind()
+
+    def test_wrong_child_parent_or_foreign_cgroup_is_rejected(self):
+        self.put_process(self.node, parent=self.browser)
+        with self.assertRaisesRegex(resources.EvidenceProblem, "PARENT_IDENTITY"):
+            self.bind()
+        self.put_process(self.node, parent=self.pid)
+        (self.proc / str(self.node) / "cgroup").write_text("0::/docker/" + "f" * 64 + "\n")
+        with self.assertRaises(resources.EvidenceProblem):
+            self.bind()
+
+    def test_start_or_executable_change_invalidates_both_anchors_without_rebinding(self):
+        reader = self.reader()
+        self.assertTrue(reader.snapshot()["processCensus"]["observedPartitionComplete"])
+        self.put_process(self.node, start=999)
+        census = reader.snapshot()["processCensus"]
+        self.assertFalse(census["observedPartitionComplete"])
+        self.assertFalse(census["initExecutableQualified"])
+        self.assertFalse(census["nodeExecutableQualified"])
+        self.assertTrue(all(row["category"] == "unclassified" for row in census["rows"]))
+        self.assertEqual(census["boundNodeStartTicks"], 105)
+        self.put_process(self.node, start=105)
+        self.put_process(self.pid, executable="/private/same-name-init")
+        census = self.reader().snapshot()["processCensus"]
+        self.assertFalse(census["observedPartitionComplete"])
+        self.assertNotIn("/private/same-name-init", json.dumps(census))
+
+    def test_adopted_known_browser_is_counted_but_unknown_and_missing_parents_stay_partial(self):
+        self.put_process(self.browser, parent=self.pid)
+        census = self.reader().snapshot()["processCensus"]
+        self.assertTrue(census["observedPartitionComplete"])
+        self.assertEqual(self.row(census, self.browser)["category"], "playwright-chromium")
+        self.put_process(self.browser, executable="/private/unknown", parent=self.pid)
+        census = self.reader().snapshot()["processCensus"]
+        self.assertFalse(census["observedPartitionComplete"])
+        self.assertEqual(self.row(census, self.browser)["category"], "unclassified")
+        self.put_process(self.browser, executable="/opt/playwright/chromium-123/chrome-linux/chrome",
+                         parent=99999)
+        census = self.reader().snapshot()["processCensus"]
+        self.assertFalse(census["observedPartitionComplete"])
+        self.assertEqual(self.row(census, self.browser)["ancestry"], "UNRESOLVED_PARENT_IDENTITY")
+
+    def test_pinned_cgroup_replacement_and_missing_node_never_become_complete(self):
+        reader = self.reader()
+        old = self.root / "old-exact-group"
+        self.group.rename(old)
+        shutil.copytree(old, self.group)
+        result = reader.snapshot()
+        self.assertEqual(result["code"], "CGROUP_DIRECTORY_IDENTITY_CHANGED")
+        shutil.rmtree(self.group)
+        old.rename(self.group)
+        shutil.rmtree(self.proc / str(self.node))
+        self.set_members([self.pid, self.browser, self.server], 10)
+        census = self.reader().snapshot()["processCensus"]
+        self.assertFalse(census["observedPartitionComplete"])
+        self.assertFalse(census["nodeExecutableQualified"])
+
+    def test_task_mismatch_is_still_partial_with_valid_reaper_and_node(self):
+        (self.group / "pids.current").write_text("14\n")
+        snapshot = self.reader().snapshot()
+        census = snapshot["processCensus"]
+        self.assertEqual(snapshot["files"]["pids.current"]["value"], 14)
+        self.assertEqual(census["observedThreads"], 13)
+        self.assertFalse(census["taskCountsReconciled"])
+        self.assertFalse(census["observedPartitionComplete"])
+
+
+    def test_empty_owned_group_cannot_qualify_missing_init_and_node_anchors(self):
+        shutil.rmtree(self.proc / str(self.pid))
+        shutil.rmtree(self.proc / str(self.node))
+        self.set_members([], 0)
+        snapshot = self.reader().snapshot()
+        census = snapshot["processCensus"]
+        self.assertEqual(snapshot["status"], "COLLECTED")
+        self.assertEqual(snapshot["files"]["pids.current"]["value"], 0)
+        self.assertEqual(census["rows"], [])
+        self.assertEqual(census["membersBefore"], [])
+        self.assertEqual(census["membersAfter"], [])
+        self.assertEqual(census["tasksBefore"], 0)
+        self.assertEqual(census["tasksAfter"], 0)
+        self.assertEqual(census["observedThreads"], 0)
+        for key in ("initExecutableQualified", "nodeExecutableQualified",
+                    "processObservationsComplete", "taskCountsReconciled",
+                    "observedPartitionComplete", "rssObservationsComplete"):
+            self.assertFalse(census[key], key)
+        self.assertEqual(census["initBindingProblem"]["code"],
+                         "INIT_AND_NODE_ANCHORS_UNAVAILABLE")
+        self.assertEqual(census["status"], "INCOMPLETE")
+
+
+class InitRunnerAdmissionTests(unittest.TestCase):
+    run_fixture = RunnerDiagnosticIsolationTests.run_fixture
+
+    def test_host_rejection_prevents_both_discovery_and_original_browser_launch(self):
+        code, receipt, events, commands = self.run_fixture("package-runtime", 0, "init-admission")
+        self.assertEqual((code, receipt["status"]), (1, "FAIL"))
+        self.assertFalse(any(command[:2] == ["docker", "run"] for command in commands))
+        self.assertNotIn("start", events)
+        self.assertNotIn("browserExit", receipt)
+
+    def test_host_bookend_failure_cannot_qualify_original_browser_success(self):
+        code, receipt, _, commands = self.run_fixture("package-runtime", 0, "init-bookend")
+        self.assertEqual((code, receipt["status"], receipt["browserExit"]), (1, "FAIL", 0))
+        self.assertEqual(receipt["initHostBookend"], {"unchanged": False})
+        self.assertTrue(all("--init" in command for command in commands
+                            if command[:2] == ["docker", "run"]))
 
 
 if __name__ == "__main__":

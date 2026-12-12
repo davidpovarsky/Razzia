@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 vi.mock("@razzia/web/lib/session", () => ({
   clearToken: vi.fn(),
-  ensureSession: vi.fn(async () => {
-    throw new Error("Unexpected session renewal in valid-session fixture")
-  }),
+  ensureSession: vi.fn(
+    () =>
+      new Promise<never>((_resolve, reject) => {
+        reject(new Error("Unexpected session renewal in valid-session fixture"))
+      }),
+  ),
   isExpired: vi.fn(() => false),
   getClientId: () => "alice",
   getRole: () => "manager",

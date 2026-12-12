@@ -8,11 +8,13 @@ from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timezone
 import errno
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import threading
 import time
 
@@ -225,10 +227,296 @@ def census_totals(rows):
     return groups
 
 
+
+# The init binary is a measured host dependency, not part of the image digest.
+# These fixed FHS candidates provide bounded pre-admission, not proof of the
+# installed daemon's PATH resolution. Actual /proc executable identity must match
+# before observation. There is no fallback to the ordinary runner's PATH.
+INIT_FHS_LOCATIONS = (
+    "/usr/local/libexec/docker/docker-init",
+    "/usr/libexec/docker/docker-init",
+    "/usr/local/lib/docker/docker-init",
+    "/usr/lib/docker/docker-init",
+    "/usr/local/libexec/docker-init",
+    "/usr/libexec/docker-init",
+)
+INIT_BINARY_LIMIT = 4 * 1024 * 1024
+INIT_QUERY_TIMEOUT_SECONDS = 10
+
+
+def _init_identity(info):
+    return {
+        "device": info.st_dev, "inode": info.st_ino, "bytes": info.st_size,
+        "uid": info.st_uid, "gid": info.st_gid, "mode": stat.S_IMODE(info.st_mode),
+        "nlink": info.st_nlink, "mtimeNs": info.st_mtime_ns, "ctimeNs": info.st_ctime_ns,
+    }
+
+
+def _init_root_directory(info):
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+        raise EvidenceProblem("INIT_ROOT_OWNED_NONWRITABLE_DIRECTORY_REQUIRED")
+
+
+def _init_root_binary(info):
+    if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+            or info.st_mode & (0o022 | 0o6000) or not info.st_mode & 0o111
+            or info.st_nlink != 1 or not 0 < info.st_size <= INIT_BINARY_LIMIT):
+        raise EvidenceProblem("INIT_ROOT_OWNED_NONWRITABLE_EXECUTABLE_REQUIRED")
+
+
+def _init_absolute_path(value):
+    return (type(value) is str and 1 < len(value) <= 1024 and value.startswith("/")
+            and len(value.split("/")) <= 33
+            and all(part not in ("", ".", "..") for part in value.split("/")[1:])
+            and all(32 <= ord(char) <= 126 and char != "\\" for char in value))
+
+
+def _init_candidate(path):
+    """No-follow read of the exact daemon-configured path or one fixed FHS candidate."""
+    if not _init_absolute_path(path):
+        raise EvidenceProblem("INIT_HOST_LOCATION_UNADMITTED")
+    parts = Path(path).parts
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    fd = None
+    binary_fd = None
+    ancestors = []
+    try:
+        fd = os.open("/", flags)
+        info = os.fstat(fd)
+        _init_root_directory(info)
+        ancestors.append({"path": "/", "identity": _init_identity(info)})
+        current = Path("/")
+        for part in parts[1:-1]:
+            current /= part
+            try:
+                next_fd = os.open(part, flags, dir_fd=fd)
+            except FileNotFoundError:
+                return {"path": path, "status": "ABSENT", "firstAbsent": str(current),
+                        "ancestors": ancestors}
+            os.close(fd)
+            fd = next_fd
+            info = os.fstat(fd)
+            _init_root_directory(info)
+            ancestors.append({"path": str(current), "identity": _init_identity(info)})
+        try:
+            binary_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW |
+                                os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=fd)
+        except FileNotFoundError:
+            return {"path": path, "status": "ABSENT", "firstAbsent": path,
+                    "ancestors": ancestors}
+        before = os.fstat(binary_fd)
+        _init_root_binary(before)
+        identity = _init_identity(before)
+        digest = hashlib.sha256()
+        total = 0
+        while total <= INIT_BINARY_LIMIT:
+            chunk = os.read(binary_fd, min(65536, INIT_BINARY_LIMIT + 1 - total))
+            if not chunk:
+                break
+            total += len(chunk)
+            digest.update(chunk)
+        if total != before.st_size or total > INIT_BINARY_LIMIT:
+            raise EvidenceProblem("INIT_BINARY_SIZE_CHANGED")
+        if (_init_identity(os.fstat(binary_fd)) != identity
+                or _init_identity(os.stat(parts[-1], dir_fd=fd, follow_symlinks=False)) != identity):
+            raise EvidenceProblem("INIT_BINARY_CHANGED_DURING_HASH")
+        return {"path": path, "status": "PRESENT", "ancestors": ancestors,
+                "file": {"path": path, "sha256": digest.hexdigest(),
+                         "bytes": total, "identity": identity}}
+    except OSError:
+        # Do not expose an exception containing a host path or use another route.
+        raise EvidenceProblem("INIT_HOST_METADATA_UNAVAILABLE") from None
+    finally:
+        if binary_fd is not None:
+            os.close(binary_fd)
+        if fd is not None:
+            os.close(fd)
+
+
+def _init_declared_binary():
+    # The format bounds stdout at the producer; stderr is not copied publicly.
+    try:
+        result = subprocess.run(
+            ["docker", "info", "--format", '{{printf "%.1025s" .InitBinary}}'],
+            capture_output=False, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=INIT_QUERY_TIMEOUT_SECONDS, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        raise EvidenceProblem("INIT_DAEMON_METADATA_UNAVAILABLE") from None
+    if result.returncode != 0 or type(result.stdout) is not bytes or len(result.stdout) > 4102:
+        raise EvidenceProblem("INIT_DAEMON_METADATA_UNAVAILABLE")
+    raw = result.stdout[:-1] if result.stdout.endswith(b"\n") else result.stdout
+    try:
+        value = raw.decode("ascii")
+    except UnicodeDecodeError:
+        raise EvidenceProblem("INIT_DAEMON_SELECTION_UNADMITTED") from None
+    if not 0 < len(value) <= 1024:
+        raise EvidenceProblem("INIT_DAEMON_SELECTION_UNADMITTED")
+    if value != "docker-init" and not _init_absolute_path(value):
+        raise EvidenceProblem("INIT_DAEMON_SELECTION_UNADMITTED")
+    return value
+
+
+def _init_discover(configured):
+    if configured == "docker-init":
+        candidates = INIT_FHS_LOCATIONS
+    elif _init_absolute_path(configured):
+        candidates = (configured,)
+    else:
+        raise EvidenceProblem("INIT_DAEMON_SELECTION_UNADMITTED")
+    bindings = []
+    present = []
+    for path in candidates:
+        binding = _init_candidate(path)
+        bindings.append(binding)
+        if binding["status"] == "PRESENT":
+            present.append(binding["file"])
+    if not present:
+        raise EvidenceProblem("INIT_DAEMON_PATH_UNRESOLVED_NO_FALLBACK")
+    if len(present) != 1:
+        raise EvidenceProblem("INIT_FHS_CANDIDATES_AMBIGUOUS")
+    selected = present[0]
+    return {"schema": "measured-docker-init-host-v1", "configured": configured,
+            "selectionBasis": ("UNIQUE_FHS_PREADMISSION" if configured == "docker-init"
+                               else "EXPLICIT_CANONICAL_DAEMON_PATH"),
+            "selected": selected, "bindings": bindings}
+
+
+def verify_docker_init(admission):
+    if type(admission) is not dict or admission.get("schema") != "measured-docker-init-host-v1":
+        raise EvidenceProblem("INIT_HOST_ADMISSION_REQUIRED")
+    configured = _init_declared_binary()
+    if configured != admission.get("configured") or _init_discover(configured) != admission:
+        raise EvidenceProblem("INIT_HOST_BINDING_CHANGED")
+    return {"unchanged": True, "bindings": len(admission["bindings"])}
+
+
+def admit_docker_init():
+    configured = _init_declared_binary()
+    admission = _init_discover(configured)
+    verify_docker_init(admission)
+    return admission
+
+
+def _init_process_pin(pid, container_id, proc_root, expected_parts=None, *, observer=None):
+    """Read only fixed proc identity files; never argv, environment or executable bytes."""
+    if type(pid) is not int or not 0 < pid < 2**31:
+        raise EvidenceProblem("INIT_PROCESS_PID_INVALID")
+    read = observer._read if observer is not None else read_file
+    def metadata_step():
+        if observer is not None:
+            observer._step()
+            observer.overhead["executableMetadataAttempts"] += 1
+    if observer is not None:
+        observer._step()
+    with directory(Path(proc_root) / str(pid)) as fd:
+        first = process_stat(read(fd, "stat"), pid)
+        parts = membership(read(fd, "cgroup"), container_id)
+        metadata_step()
+        path = os.readlink("exe", dir_fd=fd)
+        if (not path.startswith("/") or len(path) > 4096 or path.endswith(" (deleted)")
+                or any(part in ("", ".", "..") for part in path.split("/")[1:])
+                or any(ord(char) < 32 or ord(char) > 126 for char in path)):
+            raise EvidenceProblem("INIT_PROCESS_EXECUTABLE_UNAVAILABLE")
+        metadata_step()
+        executable = os.stat("exe", dir_fd=fd, follow_symlinks=True)
+        if not stat.S_ISREG(executable.st_mode):
+            raise EvidenceProblem("INIT_PROCESS_EXECUTABLE_NOT_REGULAR")
+        identity = _init_identity(executable)
+        metadata_step()
+        same_path = os.readlink("exe", dir_fd=fd)
+        metadata_step()
+        same_identity = _init_identity(os.stat("exe", dir_fd=fd, follow_symlinks=True))
+        if same_path != path or same_identity != identity:
+            raise EvidenceProblem("INIT_PROCESS_EXECUTABLE_CHANGED")
+        if membership(read(fd, "cgroup"), container_id) != parts:
+            raise EvidenceProblem("INIT_PROCESS_CGROUP_CHANGED")
+        last = process_stat(read(fd, "stat"), pid)
+        if (first["startTicks"], first["parentPid"]) != (last["startTicks"], last["parentPid"]):
+            raise EvidenceProblem("INIT_PROCESS_IDENTITY_CHANGED")
+    if expected_parts is not None and tuple(parts) != tuple(expected_parts):
+        raise EvidenceProblem("INIT_PROCESS_OUTSIDE_EXACT_CGROUP")
+    return {"pid": pid, "startTicks": last["startTicks"], "parentPid": last["parentPid"],
+            "cgroupParts": list(parts), "executablePath": path, "executableIdentity": identity}
+
+
+def _init_children(proc_root, pid):
+    with directory(Path(proc_root) / str(pid) / "task" / str(pid)) as fd:
+        return process_members("\n".join(read_file(fd, "children").split()))
+
+
+def _bind_container_init(container_id, observed, admission, *, proc_root=Path("/proc"),
+                        cgroup_root=Path("/sys/fs/cgroup")):
+    """Bind the actual reaper and the one direct Node child; no role by name alone."""
+    verify_docker_init(admission)
+    host = observed.get("HostConfig", {})
+    config = observed.get("Config", {})
+    if (type(host) is not dict or host.get("Init") is not True
+            or host.get("PidMode") not in ("", "private")
+            or type(config) is not dict or config.get("Entrypoint") != ["node"]):
+        raise EvidenceProblem("EXPLICIT_PRIVATE_DOCKER_INIT_REQUIRED")
+    reader = CgroupReader(container_id, observed, proc_root, cgroup_root)
+    if not reader.census.image_bound:
+        raise EvidenceProblem("INIT_IMMUTABLE_NODE_IMAGE_REQUIRED")
+    initial = _init_process_pin(reader.pid, container_id, proc_root)
+    if initial["executableIdentity"] != admission["selected"]["identity"]:
+        raise EvidenceProblem("INIT_RUNNING_EXECUTABLE_NOT_ADMITTED_FILE")
+    parts = tuple(initial["cgroupParts"])
+    census = reader.census
+    census.started = time.monotonic_ns()
+    census.overhead = {"fixedFileReadAttempts": 0, "decodedBytesLowerBound": 0,
+                       "executableMetadataAttempts": 0, "directoryEntriesInspected": 0}
+    with directory(Path(cgroup_root).joinpath(*parts)) as group_fd:
+        info = os.fstat(group_fd)
+        group_identity = {"device": info.st_dev, "inode": info.st_ino}
+        census._topology(group_fd)
+        members = process_members(read_file(group_fd, "cgroup.procs"))
+        children = _init_children(proc_root, reader.pid)
+        if reader.pid not in members or not set(children) <= set(members):
+            raise EvidenceProblem("INIT_CHILD_MEMBERSHIP_UNRESOLVED")
+        nodes = []
+        for pid in children:
+            census._step()
+            child = _init_process_pin(pid, container_id, proc_root, parts)
+            if child["parentPid"] != reader.pid or child["startTicks"] < initial["startTicks"]:
+                raise EvidenceProblem("INIT_CHILD_PARENT_IDENTITY_UNRESOLVED")
+            if child["executablePath"] == CENSUS_NODE_EXECUTABLE:
+                nodes.append(child)
+        if len(nodes) != 1:
+            raise EvidenceProblem("INIT_UNIQUE_DIRECT_NODE_CHILD_REQUIRED")
+        node = nodes[0]
+        if (_init_children(proc_root, reader.pid) != children
+                or _init_process_pin(reader.pid, container_id, proc_root, parts) != initial
+                or _init_process_pin(node["pid"], container_id, proc_root, parts) != node):
+            raise EvidenceProblem("INIT_ANCHOR_CHANGED_DURING_BINDING")
+        after = process_members(read_file(group_fd, "cgroup.procs"))
+        if reader.pid not in after or node["pid"] not in after:
+            raise EvidenceProblem("INIT_ANCHOR_DEPARTED_DURING_BINDING")
+        census._topology(group_fd)
+        end = os.fstat(group_fd)
+        if (end.st_dev, end.st_ino) != (info.st_dev, info.st_ino):
+            raise EvidenceProblem("INIT_CGROUP_IDENTITY_CHANGED")
+    verify_docker_init(admission)
+    return {"schema": "exact-container-init-and-node-v1", "containerId": container_id,
+            "image": observed["Image"], "init": initial, "node": node,
+            "cgroup": {"parts": list(parts), "identity": group_identity},
+            "hostAdmission": deepcopy(admission)}
+
+
+def bind_container_init(container_id, observed, admission, *, proc_root=Path("/proc"),
+                        cgroup_root=Path("/sys/fs/cgroup")):
+    try:
+        return _bind_container_init(container_id, observed, admission,
+                                    proc_root=proc_root, cgroup_root=cgroup_root)
+    except OSError:
+        raise EvidenceProblem("INIT_PROCESS_METADATA_UNAVAILABLE") from None
+
+
 class ProcessCensus:
     """One observer thread, exact cgroup members, numeric data and explicit gaps."""
 
-    def __init__(self, container_id, observed, proc_root, *, cancelled=None, allowed=None):
+    def __init__(self, container_id, observed, proc_root, *, cancelled=None, allowed=None,
+                 init_contract=None):
         self.container_id = container_id
         self.pid = observed["State"]["Pid"]
         self.proc_root = proc_root
@@ -238,6 +526,8 @@ class ProcessCensus:
         self.init_identity = None
         self.executables = {}
         self.node_executable = None
+        self.init_contract = deepcopy(init_contract)
+        self.init_binding_problem = None
         try:
             ticks = os.sysconf("SC_CLK_TCK")
             self.clock_ticks_per_second = ticks if type(ticks) is int and ticks > 0 else None
@@ -258,6 +548,20 @@ class ProcessCensus:
             and all(isinstance(item, dict) and item.get("Destination") in ("/evidence", "/tmp")
                     for item in mounts)
         )
+
+        if self.init_contract is not None:
+            bound = self.init_contract
+            if (type(bound) is not dict or bound.get("schema") != "exact-container-init-and-node-v1"
+                    or bound.get("containerId") != container_id or bound.get("image") != observed.get("Image")
+                    or not self.image_bound or bound["init"]["pid"] != self.pid
+                    or bound["node"]["pid"] == self.pid or bound["node"]["parentPid"] != self.pid
+                    or bound["node"]["executablePath"] != CENSUS_NODE_EXECUTABLE
+                    or bound["init"]["executableIdentity"] != bound["hostAdmission"]["selected"]["identity"]
+                    or bound["init"]["cgroupParts"] != bound["node"]["cgroupParts"]
+                    or bound["init"]["cgroupParts"] != bound["cgroup"]["parts"]):
+                raise EvidenceProblem("INIT_CENSUS_CONTRACT_MISMATCH")
+            membership("0::/" + "/".join(bound["cgroup"]["parts"]), container_id)
+            self.init_identity = (self.pid, bound["init"]["startTicks"])
 
     def _step(self):
         if self.cancelled():
@@ -352,6 +656,8 @@ class ProcessCensus:
                     raise EvidenceProblem("PROCESS_CGROUP_DESCENDANTS_UNSUPPORTED", "UNSUPPORTED")
 
     def _categories(self, rows):
+        if self.init_contract is not None:
+            return self._init_categories(rows)
         by_pid = {row["pid"]: row for row in rows}
         initial = by_pid.get(self.pid)
         if initial is not None:
@@ -390,6 +696,79 @@ class ProcessCensus:
             path, identity = executable
             row["executableIdentity"] = dict(zip(("device", "inode", "bytes"), identity))
             if identity == self.node_executable:
+                row["category"] = "node-server-and-harness"
+                continue
+            match = re.fullmatch(r"/opt/playwright/(chromium(?:_headless_shell)?|webkit)-[0-9]+/(?:[A-Za-z0-9_.+-]+/)*[A-Za-z0-9_.+-]+", path)
+            if match is None:
+                continue
+            previous = self.executables.get(path)
+            if previous is not None and previous != identity:
+                row["executableProblem"] = {"status": "INCOMPLETE", "code": "READONLY_EXECUTABLE_IDENTITY_CHANGED"}
+                continue
+            if previous is None and len(self.executables) >= CENSUS_EXECUTABLE_LIMIT:
+                row["executableProblem"] = {"status": "INCOMPLETE", "code": "EXECUTABLE_CATALOG_LIMIT"}
+                continue
+            self.executables[path] = identity
+            row["executablePath"] = path
+            row["category"] = "playwright-" + ("webkit" if match[1] == "webkit" else "chromium")
+
+    def _init_categories(self, rows):
+        """Use the admitted reaper and Node identities without widening browser roles."""
+        contract = self.init_contract
+        by_pid = {row["pid"]: row for row in rows}
+        initial = by_pid.get(self.pid)
+        node = by_pid.get(contract["node"]["pid"])
+        valid = False
+        try:
+            self._step()
+            if not self.image_bound or initial is None or node is None:
+                raise EvidenceProblem("INIT_AND_NODE_ANCHORS_UNAVAILABLE", "INCOMPLETE")
+            for expected, row in ((contract["init"], initial), (contract["node"], node)):
+                self._step()
+                if (_init_process_pin(expected["pid"], self.container_id, self.proc_root,
+                                      contract["cgroup"]["parts"], observer=self) != expected
+                        or (row["startTicks"], row["parentPid"]) !=
+                           (expected["startTicks"], expected["parentPid"])
+                        or row["pidReusedSincePreviousObservation"]):
+                    raise EvidenceProblem("INIT_OR_NODE_ANCHOR_CHANGED", "INCOMPLETE")
+                identity = expected["executableIdentity"]
+                exact = (expected["executablePath"],
+                         (identity["device"], identity["inode"], identity["bytes"]))
+                if row["_executable"] != exact:
+                    raise EvidenceProblem("INIT_OR_NODE_EXECUTABLE_CHANGED", "INCOMPLETE")
+            valid = True
+        except Exception as error:
+            self.init_binding_problem = failure(error)
+        if not valid:
+            for row in rows:
+                row["ancestry"] = "INIT_AND_NODE_BINDING_UNAVAILABLE"
+                row.pop("_executable", None)
+            return
+        self.init_binding_problem = None
+        node_identity = contract["node"]["executableIdentity"]
+        node_executable = (node_identity["device"], node_identity["inode"], node_identity["bytes"])
+        for row in rows:
+            chain = set()
+            cursor = row
+            while cursor["pid"] != self.pid:
+                if cursor["pid"] in chain or cursor["pidReusedSincePreviousObservation"]:
+                    break
+                chain.add(cursor["pid"])
+                parent = by_pid.get(cursor["parentPid"])
+                if parent is None or parent["startTicks"] > cursor["startTicks"]:
+                    break
+                cursor = parent
+            bound = cursor["pid"] == self.pid
+            row.setdefault("ancestry", "BOUND_TO_CONTAINER_INIT" if bound else "UNRESOLVED_PARENT_IDENTITY")
+            executable = row.pop("_executable")
+            if not bound or executable is None:
+                continue
+            path, identity = executable
+            row["executableIdentity"] = dict(zip(("device", "inode", "bytes"), identity))
+            if row["pid"] == self.pid:
+                row["category"] = "container-init"
+                continue
+            if identity == node_executable:
                 row["category"] = "node-server-and-harness"
                 continue
             match = re.fullmatch(r"/opt/playwright/(chromium(?:_headless_shell)?|webkit)-[0-9]+/(?:[A-Za-z0-9_.+-]+/)*[A-Za-z0-9_.+-]+", path)
@@ -446,6 +825,23 @@ class ProcessCensus:
         result["boundInitStartTicks"] = self.init_identity[1] if self.init_identity else None
         result["initExecutableQualified"] = any(row["pid"] == self.pid and
             row["category"] == "node-server-and-harness" for row in result["rows"])
+        if self.init_contract is not None:
+            result["expectedInitExecutablePath"] = self.init_contract["init"]["executablePath"]
+            result["initExecutableQualified"] = any(row["pid"] == self.pid and
+                row["category"] == "container-init" for row in result["rows"])
+            result["bindingMode"] = "EXACT_ADMITTED_INIT_AND_NODE"
+            result["boundNodePid"] = self.init_contract["node"]["pid"]
+            result["boundNodeStartTicks"] = self.init_contract["node"]["startTicks"]
+            result["nodeExecutableQualified"] = any(
+                row["pid"] == result["boundNodePid"] and row["category"] == "node-server-and-harness"
+                for row in result["rows"])
+            result["initBindingProblem"] = self.init_binding_problem
+            result["processObservationsComplete"] = (
+                result["processObservationsComplete"]
+                and result["initExecutableQualified"]
+                and result["nodeExecutableQualified"]
+                and self.init_binding_problem is None
+            )
         result["groups"] = census_totals(result["rows"])
         result["observedThreads"] = sum(group["threads"] for group in result["groups"].values())
         result["taskCountsReconciled"] = (result["processObservationsComplete"]
@@ -475,7 +871,8 @@ class ProcessCensus:
 
 class CgroupReader:
     def __init__(self, container_id, observed, proc_root=Path("/proc"),
-                 cgroup_root=Path("/sys/fs/cgroup"), *, cancelled=None, census_allowed=None):
+                 cgroup_root=Path("/sys/fs/cgroup"), *, cancelled=None, census_allowed=None,
+                 init_contract=None):
         if not isinstance(container_id, str) or re.fullmatch(r"[0-9a-f]{64}", container_id) is None:
             raise EvidenceProblem("FULL_CONTAINER_ID_REQUIRED")
         if observed.get("Id") != container_id:
@@ -491,7 +888,12 @@ class CgroupReader:
         self.parts = None
         self.identity = None
         self.census = ProcessCensus(container_id, observed, self.proc_root,
-                                    cancelled=cancelled, allowed=census_allowed)
+                                    cancelled=cancelled, allowed=census_allowed,
+                                    init_contract=init_contract)
+        if init_contract is not None:
+            self.parts = tuple(init_contract["cgroup"]["parts"])
+            identity = init_contract["cgroup"]["identity"]
+            self.identity = (identity["device"], identity["inode"])
 
     def snapshot(self):
         result = {"at": utc(), "status": "ERROR", "files": {}}
@@ -575,12 +977,13 @@ def public_counter_snapshot(snapshot):
 class ResourceSampler:
     """A host daemon; bounded stop; frozen receipts if a host operation stalls."""
     def __init__(self, evidence, container_id, observed, *, proc_root=Path("/proc"),
-                 cgroup_root=Path("/sys/fs/cgroup")):
+                 cgroup_root=Path("/sys/fs/cgroup"), init_contract=None):
         self.evidence = Path(evidence)
         self.container_id = container_id
         self.observed = observed
         self.proc_root = proc_root
         self.cgroup_root = cgroup_root
+        self.init_contract = deepcopy(init_contract)
         self.stop_event = threading.Event()
         self.state_lock = threading.Lock()  # In-memory state only: never held during I/O.
         self.thread = None
@@ -815,7 +1218,8 @@ class ResourceSampler:
             try:
                 reader = CgroupReader(self.container_id, self.observed,
                                       self.proc_root, self.cgroup_root,
-                                      cancelled=self.stop_event.is_set, census_allowed=self._census_allowed)
+                                      cancelled=self.stop_event.is_set, census_allowed=self._census_allowed,
+                                      init_contract=self.init_contract)
             except Exception as error:
                 self._record({"at": utc(), "files": {}, **failure(error)})
                 self._error(error)

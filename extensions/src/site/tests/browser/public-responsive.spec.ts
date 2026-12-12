@@ -9,9 +9,9 @@ for (const language of ["he", "en"]) {
       await expect(form).toBeVisible()
       const bounds = await form.locator(".tds-input").evaluateAll((fields) =>
         fields.map((field) => {
-          const { x, width } = field.getBoundingClientRect()
+          const { x, width: fieldWidth } = field.getBoundingClientRect()
 
-          return { x, width }
+          return { x, width: fieldWidth }
         }),
       )
       expect(bounds.length).toBeGreaterThan(3)

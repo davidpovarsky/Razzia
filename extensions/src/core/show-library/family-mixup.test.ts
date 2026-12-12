@@ -125,7 +125,7 @@ describe("The Great Family Mix-Up public show", () => {
       )
     }
     expect(familyMixupRounds[9].question).toBe("Which animal has three hearts?")
-    const duck = familyMixupRounds[5]
+    const [, , , , , duck] = familyMixupRounds
     expect(duck.answers[3].imageUrl).toBe(duck.media?.url)
     expect(familyVaultClues).toHaveLength(4)
     expect(familyMixupRounds[47].question).toContain("triangle sides")
@@ -355,7 +355,7 @@ describe("The Great Family Mix-Up public show", () => {
       expect(html).toContain(expectedTitle)
       expect(html).not.toContain("fm-event-eyebrow")
     })
-    const title = familyMixupSections[5]
+    const [, , , , , title] = familyMixupSections
     for (const extra of [
       { roundNumber: 2, round: 3, id: "family-round-4" },
       { round: 3, id: "family-round-4" },

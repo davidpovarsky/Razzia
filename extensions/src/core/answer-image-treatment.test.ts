@@ -82,7 +82,7 @@ describe("authored answer image treatment", () => {
       throw new Error("Expected native bundle")
     }
 
-    const questionId = compiled.bundleDraft.extras.questionIds[5]
+    const [, , , , , questionId] = compiled.bundleDraft.extras.questionIds
     expect(
       compiled.bundleDraft.extras.perQuestion[questionId].answerVisuals?.map(
         (item) => item.imageTreatment,

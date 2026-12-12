@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 from ci_managed_previews import require, verify_container
 from quality_managed_preview_ci import routing
-from operator_container_resources import ResourceSampler
+from operator_container_resources import ResourceSampler, admit_docker_init, bind_container_init, verify_docker_init
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLCHAIN = "esbuild@0.28.2;react@19.3.0;ffmpeg@5.1.9"
@@ -560,7 +560,7 @@ def main():
     (evidence / "revision.txt").write_text(revision + "\n")
     write_json(evidence / "toolchain.json", {"id": image["Id"], "revision": revision})
     base = [
-        "docker", "run", "--name", name, "--network", "none", "--read-only",
+        "docker", "run", "--init", "--name", name, "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
         "--security-opt", "no-new-privileges", "--pids-limit", "512",
         "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
@@ -599,14 +599,22 @@ def main():
 
     thread = threading.Thread(target=broker)
     resource_sampler = None
+    init_admission = None
+    init_contract = None
     receipt["resourceEvidence"] = {"diagnosticOnly": True, "status": "NOT_STARTED"}
     try:
+        init_admission = admit_docker_init()
+        require(len((json.dumps(init_admission, indent=2) + "\n").encode()) <= 65536,
+                "Init host metadata bound")
+        write_json(evidence / "container-init-host.json", init_admission)
+        receipt["initHostEvidence"] = file_ref(evidence / "container-init-host.json", evidence)
         listing = subprocess.run([*base, "--rm", args.image, *test, "--list"],
                                  cwd=ROOT, capture_output=True, text=True, timeout=60)
         (evidence / "discovery.txt").write_text(listing.stdout)
         (evidence / "discovery-stderr.log").write_text(listing.stderr)
         require(listing.returncode == 0, "Original operator discovery failed")
         write_json(evidence / "discovery-verification.json", routing.verify_list(lane, listing.stdout))
+        verify_docker_init(init_admission)
         launched = subprocess.run([*base, "--detach", args.image, *test, "--output=/evidence/artifacts",
                         "--trace=on", "--reporter=list,json"], cwd=ROOT, check=True,
                        capture_output=True, text=True, timeout=60)
@@ -620,8 +628,14 @@ def main():
             "mountDestinations": [mount["Destination"] for mount in observed["Mounts"]],
             "memoryBytes": observed["HostConfig"]["Memory"], "nanoCpus": observed["HostConfig"]["NanoCpus"],
         })
+        init_contract = bind_container_init(launched.stdout.strip(), observed, init_admission)
+        require(len((json.dumps(init_contract, indent=2) + "\n").encode()) <= 65536,
+                "Init process binding metadata bound")
+        write_json(evidence / "container-init-binding.json", init_contract)
+        receipt["initBindingEvidence"] = file_ref(evidence / "container-init-binding.json", evidence)
         try:
-            resource_sampler = ResourceSampler(evidence, launched.stdout.strip(), observed).start()
+            resource_sampler = ResourceSampler(evidence, launched.stdout.strip(), observed,
+                                               init_contract=init_contract).start()
         except Exception as error:
             receipt["resourceEvidence"] = {
                 "diagnosticOnly": True, "status": "ERROR", "errorType": type(error).__name__,
@@ -679,6 +693,13 @@ def main():
         except Exception as error:
             receipt["status"] = "FAIL"
             receipt["cleanupError"] = str(error)
+        if init_admission is not None:
+            try:
+                receipt["initHostBookend"] = verify_docker_init(init_admission)
+            except Exception:
+                receipt["status"] = "FAIL"
+                receipt["initHostBookend"] = {"unchanged": False}
+                receipt.setdefault("error", "Admitted container init dependency changed or became unavailable")
         receipt["completedAt"] = utc()
         receipt["brokerCalls"] = calls
         receipt["brokerErrors"] = errors
