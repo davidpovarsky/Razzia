@@ -59,7 +59,7 @@ test("a verified account receives the original response without reshaping custom
     await readForHomepageAccount(
       "account-a",
       () => "account-a",
-      async () => response,
+      () => Promise.resolve(response),
     ),
     response,
   )
@@ -71,8 +71,10 @@ test("logged-out requests are rejected before invoking the API", async () => {
     readForHomepageAccount(
       "",
       () => "",
-      async () => {
+      () => {
         called = true
+
+        return Promise.resolve()
       },
     ),
     HomepageAccountChangedError,
@@ -86,8 +88,10 @@ test("a different account cannot start a request using an old account's cache ke
     readForHomepageAccount(
       "account-a",
       () => "account-b",
-      async () => {
+      () => {
         called = true
+
+        return Promise.resolve()
       },
     ),
     HomepageAccountChangedError,
@@ -98,10 +102,9 @@ test("a different account cannot start a request using an old account's cache ke
 for (const nextAccount of ["account-b", ""]) {
   test(`a pending response is discarded after ${nextAccount ? "account switch" : "logout"}`, async () => {
     let current = "account-a"
-    let finish!: (value: { privateTitle: string }) => void
-    const response = new Promise<{ privateTitle: string }>((resolve) => {
-      finish = resolve
-    })
+    const { promise: response, resolve: finish } = Promise.withResolvers<{
+      privateTitle: string
+    }>()
     const request = readForHomepageAccount(
       "account-a",
       () => current,
@@ -119,9 +122,7 @@ test("service failures keep the original error for the retry state", async () =>
     readForHomepageAccount(
       "account-a",
       () => "account-a",
-      async () => {
-        throw failure
-      },
+      () => Promise.reject(failure),
     ),
     (error) => error === failure,
   )

@@ -24,15 +24,20 @@ describe("calm Family interim artwork", () => {
         }),
       )
       expect(html).toContain(`data-family-art="${art}"`)
-      expect(html).toContain(
-        `/interims/refined/${
-          art === "legends"
-            ? "legends-jewish-men-20261203"
-            : art === "verdict"
-              ? "verdict-jewish-man-20261203"
-              : art
-        }.webp`,
-      )
+
+      const expectedArtworkFile = () => {
+        if (art === "legends") {
+          return "legends-jewish-men-20261203"
+        }
+
+        if (art === "verdict") {
+          return "verdict-jewish-man-20261203"
+        }
+
+        return art
+      }
+
+      expect(html).toContain(`/interims/refined/${expectedArtworkFile()}.webp`)
       expect(html).toContain("fm-refined-interim")
       expect(html).toContain('data-studio-element="title"')
       expect(html).toContain("fm-feature-fit")

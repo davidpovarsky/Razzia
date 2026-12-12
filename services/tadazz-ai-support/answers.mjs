@@ -318,7 +318,7 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
       const res = await fetcher("https://api.openai.com/v1/responses", {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + key,
+          Authorization: `Bearer ${key}`,
           "Content-Type": "application/json",
         },
         redirect: "error",

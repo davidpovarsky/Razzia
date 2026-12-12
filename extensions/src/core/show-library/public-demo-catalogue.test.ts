@@ -191,12 +191,10 @@ describe("published gallery games", () => {
       for (const number of game.photos) {
         const card = questionCards[number - 1]
         expect(
-          Boolean(
-            card.media?.type === "image" ||
+          card.media?.type === "image" ||
             card.answers.every(
               (answer) => answer.imageUrl && answer.display !== "text",
             ),
-          ),
           `${game.id}:${number}`,
         ).toBe(true)
       }
@@ -237,9 +235,18 @@ describe("published gallery games", () => {
     const q13 = cards.find((card) => card.key === "question-13")
     expect(q12).toMatchObject({ kind: "quiz", correctAnswers: [1] })
     expect(q13).toMatchObject({ kind: "quiz", correctAnswers: [2] })
+
+    const expectedEditableNote = () => {
+      const matcher: unknown = expect.stringContaining(
+        "confirm the correct answer",
+      )
+
+      return matcher
+    }
+
     expect(cards.find((card) => card.key === "question-20")).toMatchObject({
       kind: "quiz",
-      note: expect.stringContaining("confirm the correct answer"),
+      note: expectedEditableNote(),
     })
     expect(
       cards
@@ -344,9 +351,20 @@ describe("published gallery games", () => {
       )
       demo.show.cards.splice(1, 3)
       demo.show.title = "Private edits"
-      expect(getAuthoredDemo(id)?.show.cards).toHaveLength(
-        id === "magic-storybook" ? 29 : approved ? 26 : 13,
-      )
+
+      const expectedCardCount = () => {
+        if (id === "magic-storybook") {
+          return 29
+        }
+
+        if (approved) {
+          return 26
+        }
+
+        return 13
+      }
+
+      expect(getAuthoredDemo(id)?.show.cards).toHaveLength(expectedCardCount())
       expect(getAuthoredDemo(id)?.show.title).not.toBe("Private edits")
     },
   )

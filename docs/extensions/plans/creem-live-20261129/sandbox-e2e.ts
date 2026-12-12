@@ -5,11 +5,17 @@ import type { BillingConfig } from "../../../../extensions/src/server/billing/co
 
 const keyPath = process.env.CREEM_TEST_KEY_PATH
 const dbPath = process.env.CREEM_TEST_DB_PATH
-if (!keyPath || !dbPath)
+
+if (!keyPath || !dbPath) {
   throw new Error("Explicit private sandbox paths required")
-const key = (JSON.parse(readFileSync(keyPath, "utf8")) as { key: string }).key
-if (!key.startsWith("creem_test_"))
+}
+
+const { key } = JSON.parse(readFileSync(keyPath, "utf8")) as { key: string }
+
+if (!key.startsWith("creem_test_")) {
   throw new Error("Only a test key is permitted")
+}
+
 const config: BillingConfig = {
   provider: "creem",
   enabled: true,
@@ -38,6 +44,7 @@ const config: BillingConfig = {
 }
 const safeFetch: typeof fetch = async (url, init) => {
   const response = await fetch(url, init)
+
   if (init?.method === "POST") {
     const data = (await response.clone().json()) as {
       id?: string
@@ -62,11 +69,13 @@ const safeFetch: typeof fetch = async (url, init) => {
       }),
     )
   }
+
   return response
 }
 const service = new BillingService(config, dbPath, safeFetch)
+
 try {
-  if (process.argv.includes("--create"))
+  if (process.argv.includes("--create")) {
     console.log(
       JSON.stringify(
         await service.createCheckout("isolated-sandbox-tenant", {
@@ -76,7 +85,7 @@ try {
         }),
       ),
     )
-  else {
+  } else {
     await service.reconcile("isolated-sandbox-tenant")
     const snapshot = service.snapshot("isolated-sandbox-tenant")
     console.log(

@@ -25,19 +25,24 @@ export const defaultExtraFilters: ExtraFilters = {
   audience: "",
 }
 
-export function restoreExtraFilters(
-  value: Partial<ExtraFilters> | null | undefined,
-): ExtraFilters {
+export function restoreExtraFilters(value: unknown): ExtraFilters {
+  const stored = typeof value === "object" && value !== null ? value : null
+  const duration =
+    stored !== null && "duration" in stored ? stored.duration : undefined
+  const restoredDuration =
+    durationChoices.find((choice) => choice === duration) ?? ""
+  const format =
+    stored !== null && "format" in stored ? stored.format : undefined
+  const restoredFormat = formatChoices.find((choice) => choice === format) ?? ""
+  const audience =
+    stored !== null && "audience" in stored ? stored.audience : undefined
+  const restoredAudience =
+    audienceChoices.find((choice) => choice === audience) ?? ""
+
   return {
-    duration: durationChoices.includes(value?.duration ?? "")
-      ? (value?.duration ?? "")
-      : "",
-    format: formatChoices.includes(value?.format ?? "")
-      ? (value?.format ?? "")
-      : "",
-    audience: audienceChoices.includes(value?.audience ?? "")
-      ? (value?.audience ?? "")
-      : "",
+    duration: restoredDuration,
+    format: restoredFormat,
+    audience: restoredAudience,
   }
 }
 

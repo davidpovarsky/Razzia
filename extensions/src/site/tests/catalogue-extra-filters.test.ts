@@ -41,10 +41,42 @@ describe("catalogue optional filters", () => {
     ).toBe(false)
   })
   it("rejects unsupported saved options", () => {
-    expect(
-      restoreExtraFilters(
-        JSON.parse('{"duration":"bogus","format":"bogus","audience":"bogus"}'),
-      ),
-    ).toEqual({ duration: "", format: "", audience: "" })
+    const saved: unknown = JSON.parse(
+      '{"duration":"bogus","format":"bogus","audience":"bogus"}',
+    )
+
+    expect(restoreExtraFilters(saved)).toEqual({
+      duration: "",
+      format: "",
+      audience: "",
+    })
+  })
+  it("restores empty filters from malformed saved roots", () => {
+    for (const serialized of ["null", "false", "42", '"short"', "[]"]) {
+      const saved: unknown = JSON.parse(serialized)
+
+      expect(restoreExtraFilters(saved)).toEqual({
+        duration: "",
+        format: "",
+        audience: "",
+      })
+    }
+
+    expect(restoreExtraFilters(undefined)).toEqual({
+      duration: "",
+      format: "",
+      audience: "",
+    })
+  })
+  it("preserves a valid saved field while discarding non-string fields", () => {
+    const saved: unknown = JSON.parse(
+      '{"duration":"medium","format":42,"audience":["Families"]}',
+    )
+
+    expect(restoreExtraFilters(saved)).toEqual({
+      duration: "medium",
+      format: "",
+      audience: "",
+    })
   })
 })

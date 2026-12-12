@@ -23,9 +23,9 @@ export function usesAuthoredNativeInterim(
 
     return Boolean(
       declaration &&
-        !declaration.placement &&
-        declaration.properties.includes("imageUrl") &&
-        theme.elements?.[id]?.imageUrl,
+      !declaration.placement &&
+      declaration.properties.includes("imageUrl") &&
+      theme.elements?.[id]?.imageUrl,
     )
   })
 }

@@ -25,9 +25,15 @@ let ownerId = ""
 function post(
   path: string,
   body: object,
-  cookie?: string,
-  source = origin,
-  extraHeaders: Record<string, string> = {},
+  {
+    cookie,
+    source = origin,
+    extraHeaders = {},
+  }: {
+    cookie?: string
+    source?: string
+    extraHeaders?: Record<string, string>
+  } = {},
 ) {
   return router.request(origin + path, {
     method: "POST",
@@ -98,7 +104,7 @@ describe("persistent returning owner sessions", () => {
     const response = await post(
       "/api/auth/session",
       { token: session.token },
-      cookie,
+      { cookie },
     )
     expect(response.status).toBe(200)
     const renewed = (await response.json()) as SessionResponse
@@ -113,7 +119,7 @@ describe("persistent returning owner sessions", () => {
       renewed.expiresAt - Math.floor(Date.now() / 1000),
     ).toBeLessThanOrEqual(12 * 60 * 60)
     expect(response.headers.get("set-cookie")).toContain("tdz_media_auth=")
-    const reload = await post("/api/auth/session", {}, cookie)
+    const reload = await post("/api/auth/session", {}, { cookie })
     expect((await reload.json()) as SessionResponse).toMatchObject({
       clientId: ownerId,
       role: "manager",
@@ -135,8 +141,7 @@ describe("persistent returning owner sessions", () => {
     const response = await post(
       "/api/auth/session",
       { token: session.token },
-      cookie,
-      "https://other.example.invalid",
+      { cookie, source: "https://other.example.invalid" },
     )
     expect((await response.json()) as SessionResponse).toMatchObject({
       role: "player",
@@ -146,9 +151,17 @@ describe("persistent returning owner sessions", () => {
   it("revokes the durable credential and owner anchor on explicit logout", async () => {
     const { session, cookie } = await login()
     advance(13)
-    const logout = await post("/api/auth/logout", {}, cookie, origin, {
-      Authorization: `Bearer ${session.token}`,
-    })
+    const logout = await post(
+      "/api/auth/logout",
+      {},
+      {
+        cookie,
+        source: origin,
+        extraHeaders: {
+          Authorization: `Bearer ${session.token}`,
+        },
+      },
+    )
     expect(logout.status).toBe(200)
     expect(
       logout.headers
@@ -164,7 +177,7 @@ describe("persistent returning owner sessions", () => {
         .prepare("SELECT count(*) AS count FROM account_browser_sessions")
         .get(),
     ).toMatchObject({ count: 0 })
-    const response = await post("/api/auth/session", {}, cookie)
+    const response = await post("/api/auth/session", {}, { cookie })
     expect((await response.json()) as SessionResponse).toMatchObject({
       role: "player",
     })
@@ -176,14 +189,14 @@ describe("persistent returning owner sessions", () => {
     getAccountDb().prepare("DELETE FROM sessions WHERE id=?").run(claims.sid!)
     expect(
       (await (
-        await post("/api/auth/session", {}, first.cookie)
+        await post("/api/auth/session", {}, { cookie: first.cookie })
       ).json()) as SessionResponse,
     ).toMatchObject({ role: "player" })
     const second = await login()
     advance(31 * 24)
     expect(
       (await (
-        await post("/api/auth/session", {}, second.cookie)
+        await post("/api/auth/session", {}, { cookie: second.cookie })
       ).json()) as SessionResponse,
     ).toMatchObject({ role: "player" })
   })
@@ -193,7 +206,7 @@ describe("persistent returning owner sessions", () => {
     getAccountDb()
       .prepare("UPDATE accounts SET disabled=1 WHERE id=?")
       .run(ownerId)
-    const response = await post("/api/auth/session", {}, cookie)
+    const response = await post("/api/auth/session", {}, { cookie })
     expect((await response.json()) as SessionResponse).toMatchObject({
       role: "player",
     })
@@ -204,8 +217,8 @@ describe("persistent returning owner sessions", () => {
     const first = await verifyToken(session.token)
     advance(13)
     const results = await Promise.all([
-      post("/api/auth/session", { token: session.token }, cookie),
-      post("/api/auth/session", { token: session.token }, cookie),
+      post("/api/auth/session", { token: session.token }, { cookie }),
+      post("/api/auth/session", { token: session.token }, { cookie }),
     ])
     for (const response of results) {
       const renewed = (await response.json()) as SessionResponse
