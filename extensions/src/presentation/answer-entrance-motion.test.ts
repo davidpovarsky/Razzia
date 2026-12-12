@@ -8,7 +8,7 @@ import {
 describe("shared answer entrance tracks", () => {
   it("lands all cards at their original transform and uses distinct starting directions", () => {
     const starts = new Set<string>()
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 5; i += 1) {
       const frames = answerEntranceFrames("cascade-drop", i, 1920, 1080)
       starts.add(String(frames[0].transform))
       expect(frames.at(-1)).toMatchObject({ transform: "none", opacity: 1 })

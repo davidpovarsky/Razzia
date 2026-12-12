@@ -192,14 +192,14 @@ test("Support deep links select native controls without discarding unsaved input
   const subject = uniqueSubject("Support navigation")
   seedQuizz(subject)
   const gameId = subject.toLowerCase().replace(/\W+/gu, "-")
-  await page.goto("/manager/quizz/" + gameId)
+  await page.goto(`/manager/quizz/${gameId}`)
   await expectAdvancedEditor(page)
   const title = page.getByPlaceholder(t("quizz:titleQuizzPlaceholder"))
   await title.fill("Unsaved support navigation check")
   const status = page.getByTestId("studio-support-navigation-status")
   const open = async (id: string) => {
     await page.evaluate((target) => {
-      window.location.hash = "tdz=" + target
+      window.location.hash = `tdz=${target}`
     }, id)
     await expect(status).toHaveAttribute("data-state", "opened")
   }

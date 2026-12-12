@@ -324,7 +324,7 @@ describe("The Great Family Mix-Up public show", () => {
       (scene) => scene.kind === "transition",
     )
     expect(scenes).toHaveLength(6)
-    scenes.forEach((scene, index) => {
+    for (const [index, scene] of scenes.entries()) {
       expect(scene.id).toMatch(/^[0-9a-f-]{36}$/u)
       const [step] = planTransition(
         null,
@@ -354,7 +354,7 @@ describe("The Great Family Mix-Up public show", () => {
       ).slice(6, -7)
       expect(html).toContain(expectedTitle)
       expect(html).not.toContain("fm-event-eyebrow")
-    })
+    }
     const [, , , , , title] = familyMixupSections
     for (const extra of [
       { roundNumber: 2, round: 3, id: "family-round-4" },

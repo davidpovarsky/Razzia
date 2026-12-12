@@ -98,7 +98,7 @@ describe("Shared authored native interim foreground", () => {
       expect(html).toContain('data-studio-element="title"')
       expect(html).toContain('data-studio-element="subtitle"')
       expect(html).toContain('data-theme-element="theme:interim-art"')
-      expect(html).toContain('src="' + foreground + '"')
+      expect(html).toContain(`src="${foreground}"`)
       expect(html).toContain("סיבוב 7")
       expect(html).toContain("הכוכבים של המשפחה")
       expect(html).toContain("תיאור שנשמר בנפרד מהאיור")
@@ -169,6 +169,7 @@ describe("Shared authored native interim foreground", () => {
       })
       expect(html).not.toContain('data-testid="tadazz-illustrated-interim"')
       expect(html).toContain("הכוכבים של המשפחה")
+
       if (themeId === "family-mixup") {
         expect(html).toContain("fm-round-interim")
         expect(html).toContain("fm-stars-illustration")
@@ -187,7 +188,7 @@ describe("Shared authored native interim foreground", () => {
     (themeId, kind) => {
       const { html } = renderScene(themeId, { kind })
       expect(html).not.toContain('data-testid="tadazz-illustrated-interim"')
-      expect(html).not.toContain('src="' + foreground + '"')
+      expect(html).not.toContain(`src="${foreground}"`)
     },
   )
 

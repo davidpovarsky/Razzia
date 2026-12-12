@@ -5,6 +5,13 @@ export interface RuntimeArtifact {
   sha256: string
 }
 
+interface RuntimeArtifactReadOptions {
+  publicExample: boolean | "managed-client"
+  token: string | null | undefined
+  request?: typeof fetch
+  managedHeaders?: HeadersInit
+}
+
 function canRecover(status: number) {
   return status === 404 || status === 408 || status === 429 || status >= 500
 }
@@ -16,10 +23,12 @@ function canRecover(status: number) {
 export async function readRuntimeArtifact(
   file: RuntimeArtifact,
   signal: AbortSignal,
-  publicExample: boolean | "managed-client",
-  token: string | null | undefined,
-  request: typeof fetch = fetch,
-  managedHeaders: HeadersInit = {},
+  {
+    publicExample,
+    token,
+    request = fetch,
+    managedHeaders = {},
+  }: RuntimeArtifactReadOptions,
 ): Promise<ArrayBuffer> {
   if (
     !["renderer.mjs", "renderer.css"].includes(file.name) ||

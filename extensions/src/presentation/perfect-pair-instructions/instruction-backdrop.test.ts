@@ -55,6 +55,7 @@ function nativeData(
   authored?: Parameters<typeof resolveThemeBackdrop>[2],
 ): InstructionBackdropData {
   const backdrop = resolveThemeBackdrop(theme, slot, authored)
+
   return {
     backgroundUrl: backdrop.url,
     backgroundFit: backdrop.fit,
@@ -73,6 +74,7 @@ function registryWith(edit: (theme: ShowThemeDefinition) => void) {
   const registry = new ShowThemeRegistry()
   registry.register(showThemeRegistry.classic())
   registry.register(definition)
+
   return registry
 }
 
@@ -161,8 +163,8 @@ describe("Perfect Pair instruction backdrop ownership", () => {
     const path = original.backgroundUrl!
     for (const backgroundUrl of [
       new URL(path, "https://customer.example").href,
-      new URL(path + "?variant=customer", documentUrl).href,
-      new URL(path + "#customer", documentUrl).href,
+      new URL(`${path}?variant=customer`, documentUrl).href,
+      new URL(`${path}#customer`, documentUrl).href,
     ]) {
       expect(
         resolveInstructionBackdrop({
@@ -310,7 +312,7 @@ describe("Perfect Pair instruction backdrop ownership", () => {
   it("keeps a selected declared alternate backdrop instead of covering it", () => {
     const variantId = "perfect-pair.lobby.authored-variant"
     const registry = registryWith((definition) => {
-      const original = definition.slots.lobby.variants[0]
+      const [original] = definition.slots.lobby.variants
       definition.slots.lobby.variants.push({
         ...original,
         id: variantId,
@@ -353,7 +355,7 @@ describe("Perfect Pair instruction backdrop ownership", () => {
       }).useOriginalBackdrop,
     ).toBe(false)
     const title = resolve({ elements: { title: { color: "#654321" } } })
-    expect(title.elements?.title?.color).toBe("#654321")
+    expect(title.elements?.title.color).toBe("#654321")
     expect(
       resolveInstructionBackdrop({
         theme: title,

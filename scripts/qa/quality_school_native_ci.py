@@ -863,7 +863,15 @@ def verify_wires(value, seed):
             number(event["observedAt"])
         states = [event for event in wire if event["name"] == "extensions:state"]
         require(states and states[-1]["data"].get("phase") == "finished", "Native participant did not finish")
-        steps = [event["data"].get("extras", {}).get("activeTimelineStep", {}).get("id") for event in states]
+        steps = []
+        for event in states:
+            extras = event["data"].get("extras", {})
+            require(type(extras) is dict, "Passive state extras must be an object")
+            step = extras.get("activeTimelineStep", {})
+            if step is None:
+                continue
+            require(type(step) is dict, "Passive timeline step must be an object")
+            steps.append(step.get("id"))
         steps = [item for item in steps if isinstance(item, str)]
         require([item for index, item in enumerate(steps) if index == 0 or item != steps[index - 1]] == timeline,
                 "Original twelve-step journey not observed by each participant")

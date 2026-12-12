@@ -50,6 +50,7 @@ function nativeData(
   authored?: Parameters<typeof resolveThemeBackdrop>[2],
 ): TadazzV4Data {
   const backdrop = resolveThemeBackdrop(theme, "leaderboard", authored)
+
   return {
     revealFromRank: 5,
     teams: [{ id: "qa-contract-player", name: "Contract fixture", score: 0 }],
@@ -70,6 +71,7 @@ function registryWith(edit: (theme: ShowThemeDefinition) => void) {
   const registry = new ShowThemeRegistry()
   registry.register(showThemeRegistry.classic())
   registry.register(definition)
+
   return registry
 }
 
@@ -237,8 +239,8 @@ describe("Big12 native Star List decoration ownership", () => {
     const original = nativeData(theme)
     for (const backgroundUrl of [
       new URL(original.backgroundUrl!, "https://customer.example").href,
-      new URL(original.backgroundUrl! + "?customer=1", documentUrl).href,
-      new URL(original.backgroundUrl! + "#customer", documentUrl).href,
+      new URL(`${original.backgroundUrl!}?customer=1`, documentUrl).href,
+      new URL(`${original.backgroundUrl!}#customer`, documentUrl).href,
     ]) {
       expect(
         usesBig12StarListArt(

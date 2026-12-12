@@ -1381,5 +1381,67 @@ class CommandOutcomeControls(unittest.TestCase):
         self.assertEqual(records, [{"status": "QUALIFIED", "syntheticSerializationOnly": True}])
 
 
+class PassiveTimelineCarrierControls(unittest.TestCase):
+    def setUp(self):
+        self.seed, self.imported, self.observations, self.ledger = school_fixture()
+
+    def test_producer_null_lobby_and_finished_steps_keep_the_complete_journey(self):
+        wires = [self.observations["hostWire"], self.observations["spectatorWire"],
+                 *self.observations["playerWires"]]
+        for wire in wires:
+            wire.insert(0, {"name": "extensions:state", "observedAt": 99999,
+                            "data": {"phase": "lobby", "extras": {"activeTimelineStep": None}}})
+            finished = next(event for event in wire if event["name"] == "extensions:state" and
+                            event["data"].get("phase") == "finished")
+            finished["data"]["extras"] = {"activeTimelineStep": None}
+        check.verify_wires(self.observations, self.seed)
+
+    def test_missing_optional_timeline_fields_keep_existing_semantics(self):
+        for data in ({"phase": "lobby"}, {"phase": "responses", "extras": {}},
+                     {"phase": "lobby", "extras": {"activeTimelineStep": {}}}):
+            with self.subTest(data=data):
+                observations = copy.deepcopy(self.observations)
+                observations["hostWire"].insert(0, {"name": "extensions:state",
+                                                    "observedAt": 99999, "data": data})
+                check.verify_wires(observations, self.seed)
+
+    def test_null_boundary_step_cannot_replace_a_required_timeline_identity(self):
+        first = self.observations["hostWire"][0]
+        self.assertEqual(first["data"]["extras"]["activeTimelineStep"]["id"],
+                         self.seed["extras"]["timeline"][0]["id"])
+        first["data"]["extras"]["activeTimelineStep"] = None
+        with self.assertRaisesRegex(ValueError, "Original twelve-step journey not observed"):
+            check.verify_wires(self.observations, self.seed)
+
+    def test_transient_responses_phase_null_step_keeps_the_complete_journey(self):
+        wire = self.observations["hostWire"]
+        finished_index = next(index for index, event in enumerate(wire)
+                              if event["name"] == "extensions:state" and
+                              event["data"].get("phase") == "finished")
+        wire.insert(finished_index, {"name": "extensions:state", "observedAt": 459999,
+                                     "data": {"phase": "responses",
+                                              "questionId": self.seed["extras"]["questionIds"][-1],
+                                              "extras": {"activeTimelineStep": None}}})
+        check.verify_wires(self.observations, self.seed)
+
+    def test_null_and_malformed_extras_are_rejected_without_coercion(self):
+        for extras in (None, [], False, 0, "malformed"):
+            with self.subTest(extras=extras):
+                observations = copy.deepcopy(self.observations)
+                observations["hostWire"].insert(0, {"name": "extensions:state", "observedAt": 99999,
+                                                    "data": {"phase": "lobby", "extras": extras}})
+                with self.assertRaisesRegex(ValueError, "Passive state extras must be an object"):
+                    check.verify_wires(observations, self.seed)
+
+    def test_malformed_nonnull_timeline_steps_are_rejected_without_coercion(self):
+        for step in ([], False, 0, "malformed"):
+            with self.subTest(step=step):
+                observations = copy.deepcopy(self.observations)
+                observations["hostWire"].insert(0, {"name": "extensions:state", "observedAt": 99999,
+                                                    "data": {"phase": "lobby", "extras": {"activeTimelineStep": step}}})
+                with self.assertRaisesRegex(ValueError, "Passive timeline step must be an object"):
+                    check.verify_wires(observations, self.seed)
+
+
 if __name__ == "__main__":
     unittest.main()

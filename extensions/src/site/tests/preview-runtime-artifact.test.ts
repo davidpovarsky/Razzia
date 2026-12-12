@@ -17,7 +17,11 @@ describe("preview runtime delivery", () => {
       .mockResolvedValueOnce(new Response(null, { status: 404 }))
       .mockResolvedValueOnce(valid())
     await expect(
-      readRuntimeArtifact(file, signal(), false, "test-token", request),
+      readRuntimeArtifact(file, signal(), {
+        publicExample: false,
+        token: "test-token",
+        request,
+      }),
     ).resolves.toEqual(content.buffer)
     expect(request).toHaveBeenCalledTimes(2)
     expect(request.mock.calls[1]?.[0]).toBe(
@@ -33,7 +37,11 @@ describe("preview runtime delivery", () => {
         .fn<typeof fetch>()
         .mockResolvedValue(new Response(null, { status }))
       await expect(
-        readRuntimeArtifact(file, signal(), false, "token", request),
+        readRuntimeArtifact(file, signal(), {
+          publicExample: false,
+          token: "token",
+          request,
+        }),
       ).rejects.toThrow()
       expect(request).toHaveBeenCalledTimes(1)
     }
@@ -45,7 +53,11 @@ describe("preview runtime delivery", () => {
       .mockResolvedValueOnce(new Response(null, { status: 404 }))
       .mockResolvedValueOnce(new Response(new Uint8Array(content.byteLength)))
     await expect(
-      readRuntimeArtifact(file, signal(), true, undefined, request),
+      readRuntimeArtifact(file, signal(), {
+        publicExample: true,
+        token: undefined,
+        request,
+      }),
     ).rejects.toThrow("Preview artifact changed")
   })
 
@@ -55,13 +67,21 @@ describe("preview runtime delivery", () => {
       .mockRejectedValueOnce(new TypeError("network"))
       .mockResolvedValueOnce(valid())
     await expect(
-      readRuntimeArtifact(file, signal(), true, undefined, request),
+      readRuntimeArtifact(file, signal(), {
+        publicExample: true,
+        token: undefined,
+        request,
+      }),
     ).resolves.toEqual(content.buffer)
     const controller = new AbortController()
     controller.abort()
     request.mockClear()
     await expect(
-      readRuntimeArtifact(file, controller.signal, true, undefined, request),
+      readRuntimeArtifact(file, controller.signal, {
+        publicExample: true,
+        token: undefined,
+        request,
+      }),
     ).rejects.toThrow()
     expect(request).not.toHaveBeenCalled()
   })
@@ -69,14 +89,12 @@ describe("preview runtime delivery", () => {
     const headers = { "x-tadazz-client": "synthetic-test" }
     const request = vi.fn<typeof fetch>().mockResolvedValueOnce(valid())
     await expect(
-      readRuntimeArtifact(
-        file,
-        signal(),
-        "managed-client",
-        undefined,
+      readRuntimeArtifact(file, signal(), {
+        publicExample: "managed-client",
+        token: undefined,
         request,
-        headers,
-      ),
+        managedHeaders: headers,
+      }),
     ).resolves.toEqual(content.buffer)
     expect(request.mock.calls[0]?.[0]).toBe(
       `/api/client-access/preview/runtime/${file.sha256}/${file.name}`,
@@ -85,14 +103,12 @@ describe("preview runtime delivery", () => {
     for (const status of [401, 403, 404, 503]) {
       request.mockReset().mockResolvedValueOnce(new Response(null, { status }))
       await expect(
-        readRuntimeArtifact(
-          file,
-          signal(),
-          "managed-client",
-          undefined,
+        readRuntimeArtifact(file, signal(), {
+          publicExample: "managed-client",
+          token: undefined,
           request,
-          headers,
-        ),
+          managedHeaders: headers,
+        }),
       ).rejects.toThrow()
       expect(request).toHaveBeenCalledTimes(1)
     }
