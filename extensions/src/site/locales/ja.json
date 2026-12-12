@@ -589,5 +589,17 @@
   "Rachel Green": "レイチェル・グリーン",
   "1st": "1位",
   "2nd": "2位",
-  "3rd": "3位"
+  "3rd": "3位",
+  "Support phone number": "サポート用電話番号",
+  "Country code": "国番号",
+  "Custom (+...)": "その他 (+...)",
+  "Phone number": "電話番号",
+  "Save": "Save",
+  "Remove": "Remove",
+  "Saved number": "Saved number",
+  "Support phone number saved.": "サポート用電話番号を保存しました。",
+  "Support phone number removed.": "サポート用電話番号を削除しました。",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "Enter a valid international phone number (for example +972501234567 or +447700900123).",
+  "This phone number is already linked to another account.": "This phone number is already linked to another account.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification."
 }

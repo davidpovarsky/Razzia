@@ -589,5 +589,17 @@
   "Rachel Green": "Raşel Grin",
   "1st": "1.",
   "2nd": "2.",
-  "3rd": "3."
+  "3rd": "3.",
+  "Support phone number": "Destek telefon numarası",
+  "Country code": "Ülke kodu",
+  "Custom (+...)": "Özel (+...)",
+  "Phone number": "Telefon numarası",
+  "Save": "Save",
+  "Remove": "Remove",
+  "Saved number": "Saved number",
+  "Support phone number saved.": "Destek telefon numarası kaydedildi.",
+  "Support phone number removed.": "Destek telefon numarası kaldırıldı.",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "Enter a valid international phone number (for example +972501234567 or +447700900123).",
+  "This phone number is already linked to another account.": "This phone number is already linked to another account.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification."
 }

@@ -501,7 +501,7 @@ export function SoundPackSettings({
 
     setPreviewing(key)
     const play = (index: number) => {
-      const track = tracks[index]
+      const track = tracks.at(index)
 
       if (!track?.url) {
         stopPreview()

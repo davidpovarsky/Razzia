@@ -181,8 +181,7 @@ export function AccountBilling({
 
   const returnHref = hostQuizId ? hostCheckoutHref(hostQuizId) : null
   const hostConfirmed = Boolean(
-    hostIntent &&
-    hostIntent.transactionId === pendingTransactionId &&
+    hostIntent?.transactionId === pendingTransactionId &&
     checkoutConfirmed &&
     hostIntent.quizId === hostQuizId &&
     getClientId() === owner,

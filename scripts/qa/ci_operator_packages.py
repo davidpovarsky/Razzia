@@ -92,6 +92,39 @@ def read_json(path, root):
     return json.loads(checked_file(path, root, 8_000_000).read_text(encoding="utf-8"))
 
 
+def reported_error_kind(error):
+    """Fixed message matches only; never raw error text or a root-cause claim."""
+    message = error.get("message")
+    if not isinstance(message, str) or not 0 < len(message) <= 32_768:
+        return "UNCLASSIFIED"
+    first = re.sub(r"\x1b\[[0-9;]*m", "", message.split("\n", 1)[0])
+    first = first.removeprefix("Error: ").removeprefix("TimeoutError: ")
+    if re.fullmatch(r"Test timeout of [0-9]{1,9}ms exceeded\.", first):
+        return "TEST_TIMEOUT"
+    api = re.fullmatch(
+        r"(?:page|frame|browser|browserContext|locator)\.[A-Za-z][A-Za-z0-9]*: (.*)",
+        first,
+    )
+    detail = api[1] if api else first
+    if detail == "Target page, context or browser has been closed":
+        return "TARGET_CLOSED"
+    if detail in ("Page crashed", "Page crashed."):
+        return "PAGE_CRASHED"
+    if api and re.fullmatch(r"Timeout [0-9]{1,9}ms exceeded\.", detail):
+        return "API_TIMEOUT"
+    if api and first.startswith(("page.goto: ", "page.reload: ", "frame.goto: ")):
+        for code in ("ERR_CONNECTION_REFUSED", "ERR_CONNECTION_RESET",
+                     "ERR_NAME_NOT_RESOLVED", "ERR_TIMED_OUT", "ERR_ABORTED"):
+            prefix = "net::" + code
+            if detail == prefix or detail.startswith(prefix + " at "):
+                return code
+        if re.fullmatch(
+                r'Navigation to "[^"\r\n]*" is interrupted by another navigation to "[^"\r\n]*"',
+                detail):
+            return "NAVIGATION_INTERRUPTED"
+    return "UNCLASSIFIED"
+
+
 def failure_diagnostic(lane, evidence):
     """Public failure metadata only; never a browser or operator acceptance."""
     unavailable = {
@@ -154,7 +187,8 @@ def failure_diagnostic(lane, evidence):
                     and len(test["results"]) <= 1, "Diagnostic result shape")
             item = {"project": project, "file": filename, "title": title,
                     "outcome": test["status"], "resultStatus": None,
-                    "category": "NO_RECORDED_RESULT", "location": None}
+                    "category": "NO_RECORDED_RESULT", "location": None,
+                    "reportedErrorKind": None}
             if test["results"]:
                 result = test["results"][0]
                 require(isinstance(result, dict) and result.get("status") in categories
@@ -168,7 +202,14 @@ def failure_diagnostic(lane, evidence):
                 counts[status] += 1
                 errors = result["errors"] or ([result["error"]] if result.get("error") else [])
                 category = categories[status] or ("REPORTED_ERROR" if errors else None)
-                item.update(resultStatus=status, category=category)
+                primary_error = result.get("error")
+                if primary_error is None and errors:
+                    primary_error = errors[0]
+                item.update(
+                    resultStatus=status, category=category,
+                    reportedErrorKind=(reported_error_kind(primary_error)
+                                       if primary_error is not None else None),
+                )
                 location = errors[0].get("location") if errors else None
                 relative = "packages/e2e/tests/" + filename
                 if (isinstance(location, dict)
@@ -191,6 +232,7 @@ def failure_diagnostic(lane, evidence):
             "resultStatusCounts": counts, "globalErrorCount": len(report["errors"]),
             "globalErrorCategory": "PLAYWRIGHT_GLOBAL_ERROR" if report["errors"] else None,
             "firstRecordedFailure": first, "selectionOrder": "report-order-not-time-order",
+            "reportedErrorKindBasis": "fixed-message-match-not-root-cause",
             "cases": records,
         }
         require(len(json.dumps(summary).encode("utf-8")) <= 16_384,

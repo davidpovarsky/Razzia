@@ -143,7 +143,9 @@ test("review configuration clears inherited integrations and uses only new isola
   } finally {
     for (const key of Object.keys(process.env)) {
       if (!(key in before)) {
-        delete process.env[key]
+        if (!Reflect.deleteProperty(process.env, key)) {
+          throw new TypeError(`Cannot delete review environment key: ${key}`)
+        }
       }
     }
     Object.assign(process.env, before)
@@ -220,7 +222,7 @@ test("six original-theme sample payloads validate and contain all eleven authore
       ]),
     )
     assert.equal(sample.extras.defaults.showTheme?.id, theme)
-    assert.equal(sample.extras.defaults.showTheme?.version, "1.1.0")
+    assert.equal(sample.extras.defaults.showTheme.version, "1.1.0")
     assert.equal(sample.extras.defaults.presentationLocale, "he")
   }
 })

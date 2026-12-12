@@ -589,5 +589,17 @@
   "Rachel Green": "Rachele Green",
   "1st": "1º",
   "2nd": "2º",
-  "3rd": "3º"
+  "3rd": "3º",
+  "Support phone number": "Numero di telefono per il supporto",
+  "Country code": "Prefisso internazionale",
+  "Custom (+...)": "Personalizzato (+...)",
+  "Phone number": "Numero di telefono",
+  "Save": "Save",
+  "Remove": "Remove",
+  "Saved number": "Saved number",
+  "Support phone number saved.": "Numero di supporto salvato.",
+  "Support phone number removed.": "Numero di supporto rimosso.",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "Enter a valid international phone number (for example +972501234567 or +447700900123).",
+  "This phone number is already linked to another account.": "This phone number is already linked to another account.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification."
 }

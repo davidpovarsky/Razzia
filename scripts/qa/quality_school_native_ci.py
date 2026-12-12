@@ -40,7 +40,10 @@ ORIGINAL_REPORT = "work/ci-e2e/tadazz-show/playwright-report.json"
 CONFIG = "packages/e2e/playwright.school-native.config.ts"
 ORIGINAL_CONFIG = "packages/e2e/playwright.tadazz-show.config.ts"
 ROUTING = "packages/e2e/ci-case-routing.json"
-ROUTING_SHA = "27447764f4f3f83fa21c7956e92a2b2f20cd0277121745e77dacb309b9abfea2"
+# The original153 baseline and all original lane arrays remain exact.
+# This routing adds only the separately admitted ordinary Studio support case.
+# Previous whole-file SHA256:27447764f4f3f83fa21c7956e92a2b2f20cd0277121745e77dacb309b9abfea2.
+ROUTING_SHA = "751cf8a67cab258b30afca9de0ae81ccbb6302268546f4e1a2b37371d3b4fd38"
 CONFIG_SHA = "0d2d209cf0cd5aeccbab04c586cc42b460ee033e12e79ec8f38e00fc32e08dae"
 ORIGINAL_CONFIG_SHA = "914d80aca079d9db93b54c66768a858ea65702a9a027cb161eef9b561a4b4791"
 # Historical 9eb449928baf77cb1bc2dc8af011b348d3d6fbbb oracle qualification.

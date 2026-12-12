@@ -1,7 +1,7 @@
 // Finite adaptation of the retained native-check.mjs fixtures, not a replacement renderer.
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
-import { readFile, writeFile, mkdir, readdir, stat } from "node:fs/promises"
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises"
 import { createServer } from "node:http"
 import { execFileSync } from "node:child_process"
 import { createRequire } from "node:module"
@@ -91,9 +91,9 @@ const report = {
   screenshots: [],
 }
 const save = (name, data) =>
-  writeFile(path.join(outDir, name), JSON.stringify(data, null, 2) + "\n")
-let browser,
-  server,
+  writeFile(path.join(outDir, name), `${JSON.stringify(data, null, 2)}\n`)
+let browser = undefined,
+  server = undefined,
   activeMode = "before",
   running = true,
   totalPngBytes = 0
@@ -111,7 +111,7 @@ const assetCache = new Map()
 const legacyPath = "extensions/src/core/show-library/celebration-games.ts"
 const legacyBytes = execFileSync(
   "git",
-  ["-C", beforeRoot, "show", beforeSha + ":" + legacyPath],
+  ["-C", beforeRoot, "show", `${beforeSha}:${legacyPath}`],
   { timeout: 15000, maxBuffer: 2 * 1024 * 1024 },
 )
 report.legacyFactorySha256 = sha(legacyBytes)
@@ -127,12 +127,13 @@ async function compile(mode) {
     for (const filename of (
       await readdir(path.join(localeRoot, lang))
     ).sort()) {
-      if (filename.endsWith(".json"))
-        modules["./locales/" + lang + "/" + filename] = {
+      if (filename.endsWith(".json")) {
+        modules[`./locales/${lang}/${filename}`] = {
           default: JSON.parse(
             await readFile(path.join(localeRoot, lang, filename), "utf8"),
           ),
         }
+      }
     }
   }
   const rawI18n = await readFile(i18nPath, "utf8"),
@@ -155,14 +156,30 @@ async function compile(mode) {
       base: path.dirname(file),
       from: file,
       onDependency: (p) => dependencies.push(p),
-      customCssResolver: async (id) => {
-        if (id === "tailwindcss")
-          return require.resolve("tailwindcss/index.css")
-        if (id.startsWith("tailwindcss/")) return require.resolve(id)
-        if (id === "tailwindcss-animated")
-          return "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/index.css"
-        return undefined
-      },
+      customCssResolver: (id) =>
+        new Promise((resolve) => {
+          if (id === "tailwindcss") {
+            resolve(require.resolve("tailwindcss/index.css"))
+
+            return
+          }
+
+          if (id.startsWith("tailwindcss/")) {
+            resolve(require.resolve(id))
+
+            return
+          }
+
+          if (id === "tailwindcss-animated") {
+            resolve(
+              "/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/tailwindcss-animated@2.1.0_tailwindcss@4.3.3/node_modules/tailwindcss-animated/src/index.css",
+            )
+
+            return
+          }
+
+          resolve(undefined)
+        }),
     })
     tailwindCompilers.push({ file, raw, compiler, dependencies })
   }
@@ -201,8 +218,8 @@ async function compile(mode) {
       dependencies,
     })
   }
-  await save(mode + "-TAILWIND_INPUTS.json", tailwind)
-  const outfile = path.join(outDir, mode + ".mjs")
+  await save(`${mode}-TAILWIND_INPUTS.json`, tailwind)
+  const outfile = path.join(outDir, `${mode}.mjs`)
   const result = await build({
     absWorkingDir: sourceRoot,
     entryPoints: [fixturePath],
@@ -289,23 +306,25 @@ async function compile(mode) {
   for (const name of Object.keys(result.metafile.inputs)) {
     if (name.startsWith("legacy-factory:")) {
       inputs.push({
-        path: beforeRoot + "/" + legacyPath,
+        path: `${beforeRoot}/${legacyPath}`,
         projected: true,
         sha256: sha(legacyBytes),
       })
+
       continue
     }
+
     const resolved = name.startsWith("inline-css:")
       ? name.slice(11)
       : path.resolve(sourceRoot, name)
     const bytes = await readFile(resolved)
     inputs.push({ path: resolved, bytes: bytes.length, sha256: sha(bytes) })
   }
-  await save(mode + "-BUILD_INPUTS.json", inputs)
-  await save(mode + "-BUILD_METAFILE.json", result.metafile)
+  await save(`${mode}-BUILD_INPUTS.json`, inputs)
+  await save(`${mode}-BUILD_METAFILE.json`, result.metafile)
   bundles[mode] = {
     script: await readFile(outfile),
-    css: await readFile(path.join(outDir, mode + ".css")),
+    css: await readFile(path.join(outDir, `${mode}.css`)),
   }
   report.builds.push({
     mode,
@@ -322,38 +341,50 @@ async function compile(mode) {
     JSON.stringify({ event: "compiled", mode, ...report.builds.at(-1) }),
   )
 }
-async function asset(mode, url) {
-  assert(
-    /^\/(?:tadazz-show|tadazz-design-reference|fonts|sounds|assets|favicon)[/.-]/.test(
+function asset(mode, url) {
+  return new Promise((resolve) => {
+    assert(
+      /^\/(?:tadazz-show|tadazz-design-reference|fonts|sounds|assets|favicon)[/.-]/.test(
+        url,
+      ),
+      `Asset outside native public prefixes: ${url}`,
+    )
+    const rel = decodeURIComponent(url).replace(/^\//, "")
+    assert(
+      !rel.split("/").includes("..") && !rel.includes("\0"),
+      "Invalid asset path",
+    )
+    const key = `${mode}:${rel}`
+
+    if (assetCache.has(key)) {
+      resolve(assetCache.get(key))
+
+      return
+    }
+
+    const buffer = execFileSync(
+      "git",
+      ["-C", roots[mode], "show", `${shas[mode]}:packages/web/public/${rel}`],
+      {
+        timeout: 10000,
+        maxBuffer: 20 * 1024 * 1024,
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    )
+    report.assetRequests.push({
+      mode,
       url,
-    ),
-    "Asset outside native public prefixes: " + url,
-  )
-  const rel = decodeURIComponent(url).replace(/^\//, "")
-  assert(
-    !rel.split("/").includes("..") && !rel.includes("\0"),
-    "Invalid asset path",
-  )
-  const key = mode + ":" + rel
-  if (assetCache.has(key)) return assetCache.get(key)
-  const buffer = execFileSync(
-    "git",
-    ["-C", roots[mode], "show", shas[mode] + ":packages/web/public/" + rel],
-    {
-      timeout: 10000,
-      maxBuffer: 20 * 1024 * 1024,
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  )
-  report.assetRequests.push({
-    mode,
-    url,
-    source: shas[mode],
-    bytes: buffer.length,
-    sha256: sha(buffer),
+      source: shas[mode],
+      bytes: buffer.length,
+      sha256: sha(buffer),
+    })
+
+    if (buffer.length < 4 * 1024 * 1024) {
+      assetCache.set(key, buffer)
+    }
+
+    resolve(buffer)
   })
-  if (buffer.length < 4 * 1024 * 1024) assetCache.set(key, buffer)
-  return buffer
 }
 const mime = {
   ".mjs": "text/javascript",
@@ -380,138 +411,156 @@ async function settle(page) {
         .flatMap((e) => imgs(e.shadowRoot)),
     ]
     await Promise.allSettled(imgs(document).map((img) => img.decode()))
-    await new Promise((r) =>
-      requestAnimationFrame(() => requestAnimationFrame(r)),
-    )
+    await new Promise((r) => {
+      requestAnimationFrame(() => requestAnimationFrame(r))
+    })
   })
-  await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {})
+  await page
+    .waitForLoadState("networkidle", { timeout: 4000 })
+    .catch(() => undefined)
 }
-async function observe(page) {
-  return page.evaluate(() => {
-    const roots = [document]
-    for (let n = 0; n < roots.length; n++)
-      for (const node of roots[n].querySelectorAll("*"))
-        if (node.shadowRoot) roots.push(node.shadowRoot)
-    const find = (selector) =>
-      roots.flatMap((root) => [...root.querySelectorAll(selector)])
-    const rect = (e) => {
-      const b = e.getBoundingClientRect()
-      return {
-        x: b.x,
-        y: b.y,
-        width: b.width,
-        height: b.height,
-        right: b.right,
-        bottom: b.bottom,
-      }
-    }
-    const take = (e) => {
-      const s = getComputedStyle(e),
-        r = rect(e),
-        range = document.createRange()
-      range.selectNodeContents(e)
-      const tr = range.getBoundingClientRect()
-      return {
-        tag: e.tagName,
-        className: String(e.className),
-        text: e.textContent?.trim().slice(0, 450),
-        rect: r,
-        textRect: {
-          x: tr.x,
-          y: tr.y,
-          right: tr.right,
-          bottom: tr.bottom,
-          width: tr.width,
-          height: tr.height,
-        },
-        fontFamily: s.fontFamily,
-        fontSize: s.fontSize,
-        fontWeight: s.fontWeight,
-        lineHeight: s.lineHeight,
-        letterSpacing: s.letterSpacing,
-        color: s.color,
-        backgroundColor: s.backgroundColor,
-        textShadow: s.textShadow,
-        direction: s.direction,
-        overflow: s.overflow,
-        scrollWidth: e.scrollWidth,
-        clientWidth: e.clientWidth,
-        scrollHeight: e.scrollHeight,
-        clientHeight: e.clientHeight,
-        scrollTop: e.scrollTop,
-      }
-    }
-    const selected = find(
-      ".interlude-title,.interlude-sub,.pp-instructions__title-fit,.pp-instructions__caption,.pp-instructions__poll-note,.leader-head h2,.team-name,.team-score,.team-rank,.leader-board,.answer-card,.answer-figure,.answer-title,.answer-text-fit,.answer-index,.q-frame,.q-text,.q-num,.question-text,.question-title,.reveal-digit,.game-viewer-heading,.game-viewer-controls",
-    ).filter(
-      (e) =>
-        e.getBoundingClientRect().width && e.getBoundingClientRect().height,
-    )
-    return {
-      native: window.recoveryQA.sample(),
-      viewport: { width: innerWidth, height: innerHeight },
-      document: {
-        scrollWidth: document.documentElement.scrollWidth,
-        clientWidth: document.documentElement.clientWidth,
-        scrollHeight: document.documentElement.scrollHeight,
-      },
-      stage: find(".tzv4-stage").map(take),
-      frames: find(
-        ".tzv4-viewport,.tzv4-stage-viewport,.tzv4-fit,.game-viewer-stage,.game-viewer-dialog,.game-viewer",
-      ).map(take),
-      elements: selected.slice(0, 80).map(take),
-      images: find("img").map((e) => ({
-        src: e.currentSrc,
-        complete: e.complete,
-        naturalWidth: e.naturalWidth,
-        naturalHeight: e.naturalHeight,
-        rect: rect(e),
-      })),
-      animations: find(".tzv4-stage").flatMap((e) =>
-        e
-          .getAnimations({ subtree: true })
-          .map((a) => ({
-            playState: a.playState,
-            currentTime: a.currentTime,
-            target: String(a.effect?.target?.className ?? ""),
-            animationName: a.animationName ?? null,
-          })),
-      ),
-      paint: find(".choice-slot,.answer-card")
-        .slice(0, 4)
-        .map((e) => {
-          const s = getComputedStyle(e),
-            b = getComputedStyle(e, "::before")
-          return {
-            element: String(e.className),
-            boxShadow: s.boxShadow,
-            before: {
-              display: b.display,
-              content: b.content,
-              backgroundImage: b.backgroundImage,
-              boxShadow: b.boxShadow,
-            },
+function observe(page) {
+  return new Promise((resolve) => {
+    resolve(
+      page.evaluate(() => {
+        const observationRoots = [document]
+        for (let n = 0; n < observationRoots.length; n += 1) {
+          for (const node of observationRoots[n].querySelectorAll("*")) {
+            if (node.shadowRoot) {
+              observationRoots.push(node.shadowRoot)
+            }
           }
-        }),
-      fontStatus: document.fonts.status,
-      nativePortrait: find(".tzv4-stage").map((e) =>
-        e.getAttribute("data-native-layout"),
-      ),
-      capabilities: find("[data-native-capability]").map((e) =>
-        e.getAttribute("data-native-capability"),
-      ),
-    }
+        }
+        const find = (selector) =>
+          observationRoots.flatMap((root) => [
+            ...root.querySelectorAll(selector),
+          ])
+        const rect = (e) => {
+          const b = e.getBoundingClientRect()
+
+          return {
+            x: b.x,
+            y: b.y,
+            width: b.width,
+            height: b.height,
+            right: b.right,
+            bottom: b.bottom,
+          }
+        }
+        const take = (e) => {
+          const s = getComputedStyle(e),
+            r = rect(e),
+            range = document.createRange()
+          range.selectNodeContents(e)
+          const tr = range.getBoundingClientRect()
+
+          return {
+            tag: e.tagName,
+            className: String(e.className),
+            text: e.textContent?.trim().slice(0, 450),
+            rect: r,
+            textRect: {
+              x: tr.x,
+              y: tr.y,
+              right: tr.right,
+              bottom: tr.bottom,
+              width: tr.width,
+              height: tr.height,
+            },
+            fontFamily: s.fontFamily,
+            fontSize: s.fontSize,
+            fontWeight: s.fontWeight,
+            lineHeight: s.lineHeight,
+            letterSpacing: s.letterSpacing,
+            color: s.color,
+            backgroundColor: s.backgroundColor,
+            textShadow: s.textShadow,
+            direction: s.direction,
+            overflow: s.overflow,
+            scrollWidth: e.scrollWidth,
+            clientWidth: e.clientWidth,
+            scrollHeight: e.scrollHeight,
+            clientHeight: e.clientHeight,
+            scrollTop: e.scrollTop,
+          }
+        }
+        const selected = find(
+          ".interlude-title,.interlude-sub,.pp-instructions__title-fit,.pp-instructions__caption,.pp-instructions__poll-note,.leader-head h2,.team-name,.team-score,.team-rank,.leader-board,.answer-card,.answer-figure,.answer-title,.answer-text-fit,.answer-index,.q-frame,.q-text,.q-num,.question-text,.question-title,.reveal-digit,.game-viewer-heading,.game-viewer-controls",
+        ).filter(
+          (e) =>
+            e.getBoundingClientRect().width && e.getBoundingClientRect().height,
+        )
+
+        return {
+          native: window.recoveryQA.sample(),
+          viewport: { width: innerWidth, height: innerHeight },
+          document: {
+            scrollWidth: document.documentElement.scrollWidth,
+            clientWidth: document.documentElement.clientWidth,
+            scrollHeight: document.documentElement.scrollHeight,
+          },
+          stage: find(".tzv4-stage").map(take),
+          frames: find(
+            ".tzv4-viewport,.tzv4-stage-viewport,.tzv4-fit,.game-viewer-stage,.game-viewer-dialog,.game-viewer",
+          ).map(take),
+          elements: selected.slice(0, 80).map(take),
+          images: find("img").map((e) => ({
+            src: e.currentSrc,
+            complete: e.complete,
+            naturalWidth: e.naturalWidth,
+            naturalHeight: e.naturalHeight,
+            rect: rect(e),
+          })),
+          animations: find(".tzv4-stage").flatMap((e) =>
+            e.getAnimations({ subtree: true }).map((a) => ({
+              playState: a.playState,
+              currentTime: a.currentTime,
+              target: String(a.effect?.target?.className ?? ""),
+              animationName: a.animationName ?? null,
+            })),
+          ),
+          paint: find(".choice-slot,.answer-card")
+            .slice(0, 4)
+            .map((e) => {
+              const s = getComputedStyle(e),
+                b = getComputedStyle(e, "::before")
+
+              return {
+                element: String(e.className),
+                boxShadow: s.boxShadow,
+                before: {
+                  display: b.display,
+                  content: b.content,
+                  backgroundImage: b.backgroundImage,
+                  boxShadow: b.boxShadow,
+                },
+              }
+            }),
+          fontStatus: document.fonts.status,
+          nativePortrait: find(".tzv4-stage").map((e) =>
+            e.getAttribute("data-native-layout"),
+          ),
+          capabilities: find("[data-native-capability]").map((e) =>
+            e.getAttribute("data-native-capability"),
+          ),
+        }
+      }),
+    )
   })
 }
 async function shot(page, name) {
-  const p = path.join(outDir, name + ".png")
+  const p = path.join(outDir, `${name}.png`)
   await page.screenshot({ path: p, fullPage: false, timeout: 6000 })
   const bytes = await readFile(p)
   totalPngBytes += bytes.length
-  if (totalPngBytes > 130 * 1024 * 1024)
+
+  if (totalPngBytes > 130 * 1024 * 1024) {
     throw new Error("Screenshot byte budget exceeded")
+  }
+
   const item = { file: p, bytes: bytes.length, sha256: sha(bytes) }
   report.screenshots.push(item)
+
   return item
 }
 async function contextPage(mode, viewport, reduced = "reduce") {
@@ -523,48 +572,53 @@ async function contextPage(mode, viewport, reduced = "reduce") {
   })
   await context.route("**/*", (r) => {
     const url = new URL(r.request().url())
+
     if (
       url.origin === origin ||
       url.protocol === "data:" ||
       url.protocol === "blob:"
-    )
+    ) {
       return r.continue()
+    }
+
     report.blockedRequests.push({ mode, url: r.request().url() })
+
     return r.abort("blockedbyclient")
   })
   const page = await context.newPage()
   page.on("pageerror", (e) =>
     report.errors.push({ mode, phase: "pageerror", message: String(e) }),
   )
-  await page.goto(origin + "/?mode=" + mode, {
+  await page.goto(`${origin}/?mode=${mode}`, {
     waitUntil: "load",
     timeout: 15000,
   })
   await page.waitForFunction(() => Boolean(window.recoveryQA), undefined, {
     timeout: 15000,
   })
+
   return { page, context }
 }
-let origin
+let origin = undefined
+
 try {
-  for (const mode of captureModes) await compile(mode)
+  for (const mode of captureModes) {
+    await compile(mode)
+  }
   server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? "/", "http://localhost")
+
       if (url.pathname === "/") {
         const mode =
           url.searchParams.get("mode") === "after" ? "after" : "before"
         res.writeHead(200, { "content-type": "text/html" })
         res.end(
-          '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/' +
-            mode +
-            '.css"></head><body style="margin:0;background:#111"><div id="root" data-synthetic-fixture="true"></div><script type="module" src="/' +
-            mode +
-            '.mjs"></script></body></html>',
+          `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/${mode}.css"></head><body style="margin:0;background:#111"><div id="root" data-synthetic-fixture="true"></div><script type="module" src="/${mode}.mjs"></script></body></html>`,
         )
       } else if (/^\/(before|after)\.(mjs|css)$/.test(url.pathname)) {
         const [mode, ext] = url.pathname.slice(1).split(".")
-        res.writeHead(200, { "content-type": mime["." + ext] })
+        res.writeHead(200, { "content-type": mime[`.${ext}`] })
         res.end(ext === "mjs" ? bundles[mode].script : bundles[mode].css)
       } else if (url.pathname === "/favicon.ico") {
         res.writeHead(204)
@@ -615,7 +669,8 @@ try {
     ["perfect-pair", "image-answers"],
     ["perfect-pair", "results"],
   ].filter(([family]) => !focused || family === "perfect-pair")
-  if (!shortScroll)
+
+  if (!shortScroll) {
     for (const mode of captureModes) {
       activeMode = mode
       for (const device of [
@@ -626,10 +681,11 @@ try {
           width: device.width,
           height: device.height,
         })
+
         try {
           for (const locale of device.id === "projector"
             ? ["en"]
-            : ["en", "he"])
+            : ["en", "he"]) {
             for (const [family, scene] of scenes.concat(
               mode === "after" && device.id === "projector"
                 ? [
@@ -639,7 +695,10 @@ try {
                   ]
                 : [],
             )) {
-              if (!running) throw new Error("Capture deadline reached")
+              if (!running) {
+                throw new Error("Capture deadline reached")
+              }
+
               const label = [mode, family, scene, device.id, locale].join("-"),
                 entry = {
                   label,
@@ -650,6 +709,7 @@ try {
                   locale,
                   failures: [],
                 }
+
               try {
                 await page.evaluate(
                   (config) => window.recoveryQA.load(config),
@@ -659,21 +719,29 @@ try {
                 await page.evaluate(() => window.recoveryQA.finish())
                 await settle(page)
                 entry.observation = await observe(page)
-                if (entry.observation.native.errors.length)
+
+                if (entry.observation.native.errors.length) {
                   entry.failures.push(...entry.observation.native.errors)
-                if (entry.observation.document.scrollWidth > device.width + 1)
+                }
+
+                if (entry.observation.document.scrollWidth > device.width + 1) {
                   entry.failures.push("Document horizontal overflow")
+                }
+
                 if (
                   entry.observation.images.some(
                     (i) => !i.complete || i.naturalWidth === 0,
                   )
-                )
+                ) {
                   entry.failures.push("Undecoded native image")
+                }
+
                 entry.screenshot = await shot(page, label)
               } catch (e) {
                 entry.failures.push(String(e?.stack ?? e))
-                await shot(page, label + "-error").catch(() => {})
+                await shot(page, `${label}-error`).catch(() => undefined)
               }
+
               entry.status = entry.failures.length ? "FAIL" : "CAPTURED"
               report.cases.push(entry)
               console.log(
@@ -685,18 +753,21 @@ try {
                 }),
               )
             }
+          }
         } finally {
           await context.close()
         }
       }
+
       if (!focused) {
         const { page, context } = await contextPage(mode, {
           width: 1024,
           height: 768,
         })
+
         try {
           for (const family of ["perfect-pair"]) {
-            const label = mode + "-" + family + "-public-preview-ipad",
+            const label = `${mode}-${family}-public-preview-ipad`,
               entry = {
                 label,
                 mode,
@@ -705,6 +776,7 @@ try {
                 device: "ipad",
                 failures: [],
               }
+
             try {
               await page.evaluate((c) => window.recoveryQA.load(c), {
                 family,
@@ -720,8 +792,9 @@ try {
               entry.screenshot = await shot(page, label)
             } catch (e) {
               entry.failures.push(String(e?.stack ?? e))
-              await shot(page, label + "-error").catch(() => {})
+              await shot(page, `${label}-error`).catch(() => undefined)
             }
+
             entry.status = entry.failures.length ? "FAIL" : "CAPTURED"
             report.cases.push(entry)
             console.log(
@@ -738,6 +811,8 @@ try {
         }
       }
     }
+  }
+
   activeMode = "after"
   for (const control of [
     {
@@ -783,12 +858,15 @@ try {
       "after",
       control.viewport ?? { width: 390, height: 844 },
     )
-    const entry = { label: "after-big12-" + control.id, failures: [] }
+    const entry = { label: `after-big12-${control.id}`, failures: [] }
+
     try {
-      if (control.missingArt)
+      if (control.missingArt) {
         await page.route("**/star-list-trophy.png", (route) =>
           route.abort("failed"),
         )
+      }
+
       await page.evaluate((c) => window.recoveryQA.load(c), {
         ...control,
         family: "the-big-12",
@@ -797,27 +875,34 @@ try {
       })
       await page.evaluate(() => window.recoveryQA.finish())
       await settle(page)
+
       if (focused && control.id === "short-starlist") {
         await page.locator(".leader-board").hover({ timeout: 6000 })
         await page.mouse.wheel(0, 1400)
         await settle(page)
         entry.label += "-scrolled"
       }
+
       entry.observation = await observe(page)
       entry.screenshot = await shot(page, entry.label)
-      if (control.id.startsWith("embedded"))
+
+      if (control.id.startsWith("embedded")) {
         assert.equal(
           entry.observation.nativePortrait[0],
           null,
           "Embedded landscape must remain canonical",
         )
-      if (focused && control.id === "short-starlist")
+      }
+
+      if (focused && control.id === "short-starlist") {
         assert(
           entry.observation.elements.some(
             (e) => e.className === "leader-board" && e.scrollTop > 0,
           ),
           "Short ranking must scroll",
         )
+      }
+
       entry.status = "CAPTURED"
     } catch (e) {
       entry.failures.push(String(e?.stack ?? e))
@@ -825,6 +910,7 @@ try {
     } finally {
       await context.close()
     }
+
     report.cases.push(entry)
     console.log(
       JSON.stringify({
@@ -852,8 +938,15 @@ try {
   process.exitCode = 1
 } finally {
   clearTimeout(deadline)
-  await browser?.close().catch(() => {})
-  if (server) await new Promise((resolve) => server.close(resolve))
+
+  await browser?.close().catch(() => undefined)
+
+  if (server) {
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
+  }
+
   report.finishedAt = new Date().toISOString()
   report.totalPngBytes = totalPngBytes
   report.status =

@@ -589,5 +589,17 @@
   "3rd": "3",
   "Sarah Cohen": "שרה כהן",
   "David Levy": "דוד לוי",
-  "Rachel Green": "רחל גרין"
+  "Rachel Green": "רחל גרין",
+  "Support phone number": "מספר טלפון לשירות לקוחות",
+  "Country code": "קידומת מדינה",
+  "Custom (+...)": "אחר (+...)",
+  "Phone number": "מספר טלפון",
+  "Save": "שמירה",
+  "Remove": "הסרה",
+  "Saved number": "מספר שמור",
+  "Support phone number saved.": "מספר הטלפון לשירות לקוחות נשמר.",
+  "Support phone number removed.": "מספר הטלפון לשירות לקוחות הוסר.",
+  "Enter a valid international phone number (for example +972501234567 or +447700900123).": "יש להזין מספר טלפון בינלאומי תקין (לדוגמה +972501234567 או +447700900123).",
+  "This phone number is already linked to another account.": "מספר טלפון זה כבר משויך לחשבון אחר.",
+  "Used to recognize your account automatically when you call or message Tadazz support on WhatsApp for an active licence. Sensitive actions still require extra verification.": "משמש לזיהוי אוטומטי של החשבון שלך בשיחות טלפון ובווטסאפ לשירות הלקוחות של Tadazz עבור רישיון פעיל. פעולות רגישות עדיין דורשות אימות נוסף."
 }

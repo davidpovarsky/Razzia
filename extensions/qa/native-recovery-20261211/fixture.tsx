@@ -2,7 +2,7 @@
 // These are the real renderer/factory/director components with synthetic content.
 import "@fontsource-variable/rubik/wght.css"
 import "@qa/source/packages/web/src/index.css"
-import { createRef } from "react"
+import { createRef, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 import { flushSync } from "react-dom"
 import { I18nextProvider } from "react-i18next"
@@ -11,6 +11,7 @@ import { ShowThemeScope } from "@qa/source/extensions/src/presentation/show-them
 import {
   resolveShowTheme,
   resolveThemeBackdrop,
+  type ResolvedShowTheme,
 } from "@qa/source/extensions/src/core/show-themes/resolve"
 import { resolveTadazzStageBackground } from "@qa/source/extensions/src/core/tadazz-appearance"
 import { themeSlotForSceneKind } from "@qa/source/extensions/src/presentation/show-themes/scene"
@@ -29,6 +30,12 @@ import {
   runSteps,
 } from "@qa/source/extensions/src/presentation/tadazz-show/show-director"
 import { TadazzV4Stage } from "@qa/source/extensions/src/presentation/tadazz-v4/TadazzV4Stage"
+import type {
+  TadazzV4Cue,
+  TadazzV4Data,
+  TadazzV4Scene,
+  TadazzV4StageHandle,
+} from "@qa/source/extensions/src/presentation/tadazz-v4/types"
 import { ReferenceCanvas } from "@qa/source/extensions/src/site/web/shared/ReferenceCanvas"
 import { CatalogueGameDemo } from "@qa/source/extensions/src/site/web/marketing/CatalogueGameDemo"
 import {
@@ -42,22 +49,32 @@ import catalogueCss from "@qa/source/extensions/src/site/web/marketing/catalogue
 import marketingLayout from "@qa/source/extensions/src/site/web/marketing/marketing-layout.css?inline"
 import "@qa/source/extensions/src/presentation/tadazz-show/tadazz-show-adaptations.css"
 
+interface NativeRecoveryLoadConfig {
+  [key: string]: unknown
+  family?: string | null
+  scene?: string | null
+  locale?: string | null
+  surface?: { width: number; height: number } | null
+  reduced?: boolean | null
+  authoredGeometry?: unknown
+}
+
 const el = document.getElementById("root")!
 const root = createRoot(el)
 const frame = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 let adapter = createRef<any>(),
-  direct = createRef<any>(),
+  direct = createRef<TadazzV4StageHandle>(),
   serial = 0,
   generation = 0
-let current: any = {},
+let current: NativeRecoveryLoadConfig = {},
   route: any = {},
   errors: string[] = [],
-  cues: any[] = [],
-  complete: any[] = []
-function scope(theme: any, child: any) {
+  cues: TadazzV4Cue[] = [],
+  complete: (TadazzV4Scene | boolean)[] = []
+function scope(theme: ResolvedShowTheme, child: ReactNode) {
   return (
     <I18nextProvider i18n={i18n}>
       <ShowThemeScope theme={theme}>{child}</ShowThemeScope>
@@ -65,11 +82,11 @@ function scope(theme: any, child: any) {
   )
 }
 function stop() {
-  generation++
+  generation += 1
   adapter.current?.finishAnimations()
   direct.current?.stop()
 }
-function backdropData(backdrop: any) {
+function backdropData(backdrop: ReturnType<typeof resolveThemeBackdrop>) {
   return {
     backgroundUrl: backdrop.url,
     backgroundFit: backdrop.fit,
@@ -79,14 +96,22 @@ function backdropData(backdrop: any) {
     backgroundFill: backdrop.fill,
   }
 }
-function translatedCard(card: any, locale: string, scene: string) {
+function translatedCard(
+  card: any,
+  locale: NativeRecoveryLoadConfig["locale"],
+  scene: NativeRecoveryLoadConfig["scene"],
+) {
   if (
     locale !== "he" ||
     (scene === "instructions" && card.kind === "animation")
-  )
+  ) {
     return card
-  if (scene === "closing")
+  }
+
+  if (scene === "closing") {
     return { ...card, title: "תודה שחגגתם איתנו — הרגעים הטובים עוד לפנינו!" }
+  }
+
   return {
     ...card,
     title: "איך משחקים ביחד?",
@@ -96,10 +121,10 @@ function translatedCard(card: any, locale: string, scene: string) {
 }
 Object.assign(window, {
   recoveryQA: {
-    async load(config: any) {
+    async load(config: NativeRecoveryLoadConfig) {
       stop()
       current = config
-      serial++
+      serial += 1
       errors = []
       cues = []
       complete = []
@@ -109,12 +134,18 @@ Object.assign(window, {
       document.documentElement.dir = i18n.dir()
       el.style.position = "relative"
       el.style.width = config.surface ? config.surface.width + "px" : "100vw"
-      el.style.height = config.surface
-        ? config.surface.height + "px"
-        : config.scene === "preview" || config.scene === "covers"
-          ? "auto"
-          : "100vh"
+      const heightStyle = el.style
+
+      if (config.surface) {
+        heightStyle.height = config.surface.height + "px"
+      } else if (config.scene === "preview" || config.scene === "covers") {
+        heightStyle.height = "auto"
+      } else {
+        heightStyle.height = "100vh"
+      }
+
       const family = config.family ?? "perfect-pair"
+
       if (config.scene === "preview" || config.scene === "covers") {
         route = {
           kind: "native-public-preview",
@@ -134,7 +165,7 @@ Object.assign(window, {
                   <CatalogueGameDemo
                     key={serial}
                     catalogueId={family}
-                    onClose={() => {}}
+                    onClose={() => undefined}
                   />
                 ) : (
                   <div className="catalogue-grid">
@@ -155,8 +186,10 @@ Object.assign(window, {
         )
         await frame()
         await frame()
+
         return route
       }
+
       const theme = resolveShowTheme({
         selection: {
           id: family,
@@ -167,17 +200,28 @@ Object.assign(window, {
         },
         role: "spectator",
       })
+
       if (
-        ["leaderboard", "answers", "image-answers", "results"].includes(
-          config.scene,
-        )
+        (
+          [
+            "leaderboard",
+            "answers",
+            "image-answers",
+            "results",
+          ] as ReadonlyArray<NativeRecoveryLoadConfig["scene"]>
+        ).includes(config.scene)
       ) {
-        const slot =
-          config.scene === "leaderboard"
-            ? "leaderboard"
-            : config.scene === "results"
-              ? "resultsReveal"
-              : "voting"
+        const slot = ((): "leaderboard" | "resultsReveal" | "voting" => {
+          if (config.scene === "leaderboard") {
+            return "leaderboard"
+          }
+
+          if (config.scene === "results") {
+            return "resultsReveal"
+          }
+
+          return "voting"
+        })()
         const backdrop = resolveThemeBackdrop(theme, slot)
         const he = config.locale === "he"
         const names = he
@@ -195,7 +239,7 @@ Object.assign(window, {
               "Friendly neighbourhood stars",
               "Daniel and Morgan",
             ]
-        const data =
+        const data: TadazzV4Data =
           config.scene === "leaderboard"
             ? {
                 ...backdropData(backdrop),
@@ -204,13 +248,11 @@ Object.assign(window, {
                 revealFromRank: config.podium ? 3 : 5,
                 teams: config.empty
                   ? []
-                  : names
-                      .slice(0, config.podium ? 3 : 5)
-                      .map((name, i) => ({
-                        id: "synthetic-" + i,
-                        name,
-                        score: [1234567, 987654, 234567, 123456, 98765][i],
-                      })),
+                  : names.slice(0, config.podium ? 3 : 5).map((name, i) => ({
+                      id: `synthetic-${i}`,
+                      name,
+                      score: [1234567, 987654, 234567, 123456, 98765][i],
+                    })),
                 labels: { points: he ? "נק׳" : "PTS" },
                 showQuestionNumber: false,
               }
@@ -244,6 +286,7 @@ Object.assign(window, {
                 seconds: 25,
               }
         let authoredImageQuestion: any = null
+
         if (config.scene === "image-answers" || config.scene === "results") {
           const authored = celebrationShow(celebrationGame(family)!)
           authoredImageQuestion = authored.cards.find(
@@ -251,10 +294,13 @@ Object.assign(window, {
               (c.kind === "quiz" || c.kind === "survey") &&
               c.answers.some((a: any) => a.imageUrl && a.display === "both"),
           )
-          if (!authoredImageQuestion)
+
+          if (!authoredImageQuestion) {
             throw new Error(
               "No actual authored image+caption question available",
             )
+          }
+
           Object.assign(data, {
             question: authoredImageQuestion.question,
             questionKey: authoredImageQuestion.key,
@@ -270,7 +316,8 @@ Object.assign(window, {
               (n: number) => n - 1,
             ),
           })
-          if (config.scene === "results")
+
+          if (config.scene === "results") {
             Object.assign(data, {
               counts: [49, 30, 16, 5],
               percentages: [49, 30, 16, 5],
@@ -278,18 +325,25 @@ Object.assign(window, {
               selectedIndex: 0,
               showPercentages: true,
             })
+          }
         }
-        direct = createRef<any>()
+
+        direct = createRef<TadazzV4StageHandle>()
         adapter = createRef<any>()
         route = {
           kind: "actual-TadazzV4Stage",
           scene: config.scene,
-          nativeScene:
-            config.scene === "leaderboard"
-              ? "leaderboard"
-              : config.scene === "results"
-                ? "survey-results"
-                : "picture-answers",
+          nativeScene: (() => {
+            if (config.scene === "leaderboard") {
+              return "leaderboard"
+            }
+
+            if (config.scene === "results") {
+              return "survey-results"
+            }
+
+            return "picture-answers"
+          })(),
           family,
           slot,
           data,
@@ -304,34 +358,49 @@ Object.assign(window, {
                 key={serial}
                 ref={direct}
                 direction={i18n.dir()}
-                themeSlot={slot as any}
+                themeSlot={slot}
                 initialScene={route.nativeScene}
-                initialData={data as any}
+                initialData={data}
                 reducedMotion={config.reduced ?? true}
-                onCue={(cue: any) => cues.push(cue)}
-                onComplete={(scene: any) => complete.push(scene)}
+                onCue={(cue) => cues.push(cue)}
+                onComplete={(scene) => complete.push(scene)}
               />,
             ),
           ),
         )
         await frame()
+
         return route
       }
+
       const game = (config.scene === "legacy" ? legacyGame : celebrationGame)(
         family,
       )
-      if (!game) throw new Error("Actual native factory game absent: " + family)
+
+      if (!game) {
+        throw new Error("Actual native factory game absent: " + family)
+      }
+
       const authored = (
         config.scene === "legacy" ? legacyShow : celebrationShow
       )(game)
-      const key =
-        config.scene === "closing"
-          ? "closing"
-          : config.scene === "grand-finale"
-            ? "celebration-finale"
-            : "how-to-play"
-      const index = authored.cards.findIndex((card: any) => card.key === key)
-      if (index < 0) throw new Error("Native authored card absent: " + key)
+      const key = ((): "closing" | "celebration-finale" | "how-to-play" => {
+        if (config.scene === "closing") {
+          return "closing"
+        }
+
+        if (config.scene === "grand-finale") {
+          return "celebration-finale"
+        }
+
+        return "how-to-play"
+      })()
+      const index = authored.cards.findIndex((card) => card.key === key)
+
+      if (index < 0) {
+        throw new Error(`Native authored card absent: ${key}`)
+      }
+
       authored.cards[index] = translatedCard(
         authored.cards[index],
         config.locale,
@@ -342,12 +411,18 @@ Object.assign(window, {
         authored,
         "cc4f1351-fdc3-4c77-b23f-4a12c349412a",
       )
-      if (!converted.ok || !converted.bundleDraft)
+
+      if (!converted.ok || !converted.bundleDraft) {
         throw new Error("Actual authoring conversion failed")
+      }
+
       const bundle = converted.bundleDraft,
         item = bundle.extras.timeline[index]
-      if (!item || item.kind === "question")
+
+      if (!item || item.kind === "question") {
         throw new Error("Expected native scene timeline item")
+      }
+
       const scene = bundle.extras.scenes[item.sceneId]
       const slot = themeSlotForSceneKind(scene.kind)
       const authoredBackground = resolveTadazzStageBackground({
@@ -357,7 +432,7 @@ Object.assign(window, {
       })
       const backdrop = resolveThemeBackdrop(theme, slot, authoredBackground)
       adapter = createRef<any>()
-      direct = createRef<any>()
+      direct = createRef<TadazzV4StageHandle>()
       route = {
         kind: "actual-factory-converter-director-adapter",
         family,
@@ -387,7 +462,7 @@ Object.assign(window, {
               backdropTreatment={backdrop.treatment}
               backdropFill={backdrop.fill}
               reducedMotion={config.reduced ?? true}
-              onCue={(cue: any) => cues.push(cue)}
+              onCue={(cue) => cues.push(cue)}
             />,
           ),
         ),
@@ -400,8 +475,9 @@ Object.assign(window, {
         elapsedMs: 0,
         paused: false,
       }
-      const handle = adapter.current,
-        ownGeneration = ++generation
+      const handle = adapter.current
+      generation += 1
+      const ownGeneration = generation
       const plan = planTransition(null, nativeScene as any, {
         questionKey: handle.questionKey,
         mode: handle.mode,
@@ -412,9 +488,10 @@ Object.assign(window, {
       }))
       void runSteps(handle, plan, () => ownGeneration === generation)
         .then((value) => complete.push(value))
-        .catch((error) => errors.push(String(error)))
+        .catch((error: unknown) => errors.push(String(error)))
       await frame()
       await frame()
+
       return route
     },
     finish() {

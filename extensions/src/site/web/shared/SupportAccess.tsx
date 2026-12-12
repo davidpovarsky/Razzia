@@ -7,7 +7,7 @@ import { SESSION_ROLES } from "@razzia/common/constants"
 type Channel = "web" | "voice" | "whatsapp"
 interface Options {
   games: Array<{ id: string; title: string; paid: boolean }>
-  channels: Record<Channel, boolean>
+  channels: Record<Channel, boolean> & { native?: boolean }
   phone: string | null
   whatsapp: string | null
 }
@@ -43,7 +43,13 @@ async function supportRequest<T>(path: string, body?: object): Promise<T> {
   return response.json() as Promise<T>
 }
 
-export function SupportAccess() {
+export function SupportAccess({
+  onNativeGame,
+  onGameChange,
+}: {
+  onNativeGame?: (gameId: string) => void
+  onGameChange?: () => void | Promise<void>
+} = {}) {
   const { i18n } = useTranslation("tadazzSite")
   const he = (i18n.resolvedLanguage ?? i18n.language).startsWith("he")
   const tr = (en: string, heb: string) => (he ? heb : en)
@@ -206,9 +212,23 @@ export function SupportAccess() {
               value={game}
               disabled={busy}
               onChange={(e) => {
-                setGame(e.target.value)
-                setCredential(null)
-                setStatus("")
+                const next = e.target.value
+                setBusy(true)
+                void Promise.resolve(onGameChange?.())
+                  .then(() => {
+                    setGame(next)
+                    setCredential(null)
+                    setStatus("")
+                  })
+                  .catch(() =>
+                    setStatus(
+                      tr(
+                        "Unable to change games. Please try again.",
+                        "לא ניתן להחליף משחק. נסו שוב.",
+                      ),
+                    ),
+                  )
+                  .finally(() => setBusy(false))
               }}
             >
               {!options.games.length && (
@@ -228,6 +248,19 @@ export function SupportAccess() {
           </label>
           {selected?.paid && (
             <div className="tadazz-support-channel-actions">
+              {options.channels.native &&
+                import.meta.env.VITE_TADAZZ_NATIVE_SUPPORT_ENABLED === "true" &&
+                onNativeGame && (
+                  <TadazzButton
+                    variant="unstyled"
+                    classNameContent="contents"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => onNativeGame(game)}
+                  >
+                    {tr("Ask Tadazz here", "שאלו את Tadazz כאן")}
+                  </TadazzButton>
+                )}
               {options.channels.web && (
                 <TadazzButton
                   variant="unstyled"

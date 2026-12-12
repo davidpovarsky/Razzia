@@ -192,6 +192,7 @@ const text = (
   values?: Record<string, unknown>,
 ) =>
   fallback.replace(/\{\{(\w+)\}\}/g, (_, key: string) =>
+    // oxlint-disable-next-line typescript/no-base-to-string -- Shared generic tx contract intentionally uses String: preserve nullish fallback, 0, false, Symbol, custom coercion and thrown errors.
     String(values?.[key] ?? ""),
   )
 

@@ -1,7 +1,14 @@
 import { createServer } from "node:http"
 import { verify, safeId } from "./protocol.mjs"
-import { crispEvents, metaEvents, resendEvents } from "./ingress.mjs"
-import { timingSafeEqual } from "node:crypto"
+import {
+  crispEvents,
+  metaEvents,
+  resendEvents,
+  createEchoTracker,
+} from "./ingress.mjs"
+import { reply } from "./knowledge.mjs"
+import { createNativeChat } from "./native-chat.mjs"
+import { timingSafeEqual, randomUUID } from "node:crypto"
 const strict = (o, keys) =>
   o &&
   typeof o === "object" &&
@@ -51,8 +58,27 @@ export function createSupportServer({
   meta = {},
   resend = {},
   send = {},
+  retention = {},
   clock = Date.now,
 }) {
+  const nativeChat = createNativeChat(runtime)
+  const echoTracker = createEchoTracker({ clock })
+  const sendReply = async (channel, actor, text) => {
+    if (channel === "web") {
+      echoTracker.remember({ actor, content: text })
+    }
+
+    return Boolean(
+      await send[channel]?.(actor, text, {
+        onSent: (info) => {
+          if (channel === "web") {
+            echoTracker.remember(info)
+          }
+        },
+      }),
+    )
+  }
+
   const server = createServer(
     { requestTimeout: 15000, headersTimeout: 5000, maxHeaderSize: 8192 },
     async (req, res) => {
@@ -67,6 +93,10 @@ export function createSupportServer({
               web: runtime.enabled("web"),
               whatsapp: runtime.enabled("whatsapp"),
               voice: runtime.enabled("voice"),
+            },
+            alerts: {
+              email: Boolean(resend.enabled),
+              whatsapp: Boolean(meta.enabled),
             },
           })
         }
@@ -120,6 +150,7 @@ export function createSupportServer({
             events = crispEvents(raw, req.headers, {
               config: crisp,
               now: clock(),
+              isBotEcho: (info) => echoTracker.isEcho(info),
             })
           } else if (path.endsWith("resend")) {
             events = resendEvents(raw, req.headers, {
@@ -145,7 +176,15 @@ export function createSupportServer({
             } else if (e.kind === "takeover") {
               store.takeover(e.channel, e.actor)
             } else if (e.kind === "unsupported") {
+              store.saveContact(e.channel, e.actor)
               store.intake(e.channel, e.actor, "unsupported_attachment")
+              store.enqueue({
+                kind: "unsupported",
+                channel: e.channel,
+                actor: e.actor,
+                eventId: e.eventId ?? randomUUID(),
+                lang: e.lang ?? null,
+              })
             } else if (e.kind === "message" && !store.enqueue(e)) {
               return json(res, 503, { error: "intake-busy" })
             }
@@ -158,11 +197,21 @@ export function createSupportServer({
 
         if (path.startsWith("/internal/voice/")) {
           role = "gateway"
-        } else if (path.startsWith("/internal/operator/")) {
+        } else if (
+          path.startsWith("/internal/operator/") ||
+          path === "/operator/privacy/export" ||
+          path === "/operator/privacy/delete"
+        ) {
           role = "operator"
         } else if (
           path === "/internal/issue" ||
-          path === "/internal/customer-intake"
+          path === "/internal/customer-intake" ||
+          [
+            "/internal/native/state",
+            "/internal/native/turn",
+            "/internal/native/handoff",
+            "/internal/native/end",
+          ].includes(path)
         ) {
           role = "site"
         }
@@ -189,6 +238,61 @@ export function createSupportServer({
           return json(res, 400, { error: "invalid-request" })
         }
 
+        if (path.startsWith("/internal/native/")) {
+          if (!runtime.enabled("native"))
+            return json(res, 404, { error: "not-found" })
+          const action = path.slice("/internal/native/".length)
+          const fields =
+            action === "turn"
+              ? [
+                  "accountId",
+                  "gameId",
+                  "eventId",
+                  "text",
+                  "lang",
+                  "navigationTargetIds",
+                ]
+              : ["accountId", "gameId"]
+          if (
+            !strict(body, fields) ||
+            !safeId(body.accountId) ||
+            !safeId(body.gameId)
+          ) {
+            return json(res, 400, { error: "invalid-request" })
+          }
+          const disconnected = new AbortController()
+          res.once("close", () => disconnected.abort())
+          const signal = AbortSignal.any([
+            disconnected.signal,
+            AbortSignal.timeout(13000),
+          ])
+          if (action !== "turn")
+            return json(res, 200, await nativeChat[action](body, { signal }))
+          res.writeHead(200, {
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-Accel-Buffering": "no",
+          })
+          const emit = (event, data) => {
+            if (!signal.aborted && !res.destroyed)
+              res.write(
+                "event: " +
+                  event +
+                  "\n" +
+                  "data: " +
+                  JSON.stringify(data) +
+                  "\n\n",
+              )
+          }
+          const answer = await nativeChat.turn(body, {
+            signal,
+            onProgress: (kind) => emit("progress", { kind }),
+          })
+          emit("answer", answer)
+          return res.end()
+        }
+
         if (
           path === "/internal/issue" &&
           strict(body, ["accountId", "gameId", "channel"])
@@ -210,6 +314,45 @@ export function createSupportServer({
               `customer_${body.reason}`,
             ),
           })
+        }
+
+        if (
+          path === "/internal/voice/eligible" &&
+          strict(body, ["caller", "lineLanguage"]) &&
+          typeof body.caller === "string" &&
+          (body.lineLanguage === undefined ||
+            body.lineLanguage === null ||
+            ["he", "en"].includes(body.lineLanguage))
+        ) {
+          return json(
+            res,
+            200,
+            await runtime.checkVoiceEligible({
+              caller: body.caller,
+              lineLanguage:
+                body.lineLanguage === "he" || body.lineLanguage === "en"
+                  ? body.lineLanguage
+                  : undefined,
+            }),
+          )
+        }
+
+        if (
+          path === "/internal/voice/begin-caller" &&
+          strict(body, ["actor", "caller", "lang"]) &&
+          safeId(body.actor) &&
+          typeof body.caller === "string" &&
+          ["he", "en"].includes(body.lang)
+        ) {
+          return json(
+            res,
+            200,
+            await runtime.beginVoiceCaller({
+              actor: body.actor,
+              caller: body.caller,
+              lang: body.lang,
+            }),
+          )
         }
 
         if (
@@ -236,7 +379,14 @@ export function createSupportServer({
             res,
             200,
             r
-              ? { topic: r.topic, handoff: Boolean(r.handoff) }
+              ? {
+                  topic: r.topic,
+                  handoff: Boolean(r.handoff),
+                  ...(r.generated && r.audio
+                    ? { generated: true, audio: r.audio }
+                    : {}),
+                  ...(r.returnToGame ? { returnToGame: true } : {}),
+                }
               : { topic: "limit", handoff: true },
           )
         }
@@ -252,8 +402,24 @@ export function createSupportServer({
         }
 
         if (path === "/internal/operator/overview" && strict(body, [])) {
+          const c = runtime.policy.config
+
           return json(res, 200, {
             ...store.overview(),
+            channels: {
+              web: runtime.enabled("web"),
+              whatsapp: runtime.enabled("whatsapp"),
+              voice: runtime.enabled("voice"),
+              emailAlerts: Boolean(resend.enabled),
+              whatsappAlerts: Boolean(meta.enabled),
+            },
+            limits: {
+              dailyMicroUsd: c.globalDailyMicroUsd,
+              monthlyMicroUsd: c.globalMonthlyMicroUsd,
+              emergencyDailyMicroUsd: c.emergencyDailyReserveMicroUsd,
+              emergencyMonthlyMicroUsd: c.emergencyMonthlyReserveMicroUsd,
+              maxSessions: c.maxSessions,
+            },
             usage: {
               day: runtime.policy.rollingUsage(86400000, clock()),
               month: runtime.policy.rollingUsage(30 * 86400000, clock()),
@@ -287,6 +453,30 @@ export function createSupportServer({
           if (body.action === "takeover") {
             return json(res, 200, { ok: store.operatorTakeover(body.id) })
           }
+        }
+
+        if (
+          (path === "/internal/operator/privacy/export" ||
+            path === "/operator/privacy/export") &&
+          strict(body, ["accountId"]) &&
+          safeId(body.accountId)
+        ) {
+          return json(res, 200, {
+            ok: true,
+            export: store.exportAccount(body.accountId, runtime.identity),
+          })
+        }
+
+        if (
+          (path === "/internal/operator/privacy/delete" ||
+            path === "/operator/privacy/delete") &&
+          strict(body, ["accountId"]) &&
+          safeId(body.accountId)
+        ) {
+          return json(res, 200, {
+            ok: true,
+            deleted: store.deleteAccount(body.accountId, runtime.identity),
+          })
         }
 
         return json(res, 404, { error: "not-found" })
@@ -323,6 +513,27 @@ export function createSupportServer({
       await Promise.all(
         jobs.map(async (j) => {
           try {
+            if (j.event?.kind === "unsupported") {
+              const binding = store.binding(j.event.channel, j.event.actor)
+
+              if (binding?.human) {
+                store.finish(j, "human")
+
+                return
+              }
+
+              const lang =
+                j.event.lang === "he" || binding?.lang === "he" ? "he" : "en"
+              const sent = await sendReply(
+                j.event.channel,
+                j.event.actor,
+                reply("attachment", lang),
+              )
+              store.finish(j, sent ? "done" : "uncertain")
+
+              return
+            }
+
             const answer = await runtime.handle(j.event)
 
             if (!answer) {
@@ -341,7 +552,8 @@ export function createSupportServer({
               return
             }
 
-            const sent = await send[j.event.channel]?.(
+            const sent = await sendReply(
+              j.event.channel,
               j.event.actor,
               answer.text,
             )
@@ -352,11 +564,12 @@ export function createSupportServer({
         }),
       )
       runtime.policy.pendingVoiceDisconnects()
-      store.maintain()
+      store.maintain({ ...retention, identity: runtime.identity })
+      runtime.pruneContexts?.()
     } finally {
       ticking = false
     }
   }
 
-  return { server, tick }
+  return { server, tick, echoTracker }
 }

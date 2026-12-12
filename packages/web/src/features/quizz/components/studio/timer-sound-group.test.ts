@@ -16,7 +16,7 @@ const resolve = (id: (typeof TIMER_SOUND_STAGES)[number]) => {
 
   return {
     url: effect.url,
-    volume: effect.volume ?? 0,
+    volume: effect.volume,
     loop: effect.loop ?? false,
   }
 }

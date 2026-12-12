@@ -313,6 +313,59 @@ class OperatorMetadataTests(unittest.TestCase):
         self.assertEqual(diagnostic["resultStatusCounts"]["skipped"], 1)
         self.assertIsNone(diagnostic["firstRecordedFailure"])
 
+        marker = "SYNTHETIC_PRIVATE_ERROR_DETAIL_MUST_NOT_BE_PUBLIC"
+        examples = [
+            ("page.goto: net::ERR_CONNECTION_REFUSED at https://private.invalid/" + marker,
+             "ERR_CONNECTION_REFUSED"),
+            ("page.reload: net::ERR_CONNECTION_RESET", "ERR_CONNECTION_RESET"),
+            ("frame.goto: net::ERR_NAME_NOT_RESOLVED", "ERR_NAME_NOT_RESOLVED"),
+            ("page.goto: net::ERR_TIMED_OUT", "ERR_TIMED_OUT"),
+            ("page.goto: net::ERR_ABORTED", "ERR_ABORTED"),
+            ("\x1b[31mTest timeout of 420000ms exceeded.\x1b[39m\n" + marker,
+             "TEST_TIMEOUT"),
+            ("TimeoutError: page.goto: Timeout 20000ms exceeded.\n" + marker, "API_TIMEOUT"),
+            ("page.goto: Target page, context or browser has been closed\n" + marker,
+             "TARGET_CLOSED"),
+            ("page.goto: Page crashed\n" + marker, "PAGE_CRASHED"),
+            ('page.goto: Navigation to "' + marker
+             + '" is interrupted by another navigation to "private"', "NAVIGATION_INTERRUPTED"),
+            (marker + " page.goto: net::ERR_CONNECTION_REFUSED", "UNCLASSIFIED"),
+            ("page.goto: net::ERR_CONNECTION_REFUSED_PRIVATE", "UNCLASSIFIED"),
+            ("page.goto: net::PRIVATE_" + marker, "UNCLASSIFIED"),
+            ("ordinary failure\npage.goto: Page crashed", "UNCLASSIFIED"),
+            ("page.goto: Page crashed\n" + marker * 1000, "UNCLASSIFIED"),
+            (None, "UNCLASSIFIED"),
+            ({"private": marker}, "UNCLASSIFIED"),
+        ]
+        for message, kind in examples:
+            report = self.failed_report()
+            result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+            result.update(error={"message": message, "stack": marker, "value": marker},
+                          errors=[{"message": "page.goto: Page crashed\n" + marker}])
+            before = copy.deepcopy(report)
+            with self.subTest(kind=kind, messageType=type(message).__name__):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(report, before)
+                self.assertEqual(diagnostic["status"], "COLLECTED")
+                self.assertEqual(diagnostic["firstRecordedFailure"]["category"], "TEST_FAILURE")
+                self.assertEqual(diagnostic["firstRecordedFailure"]["reportedErrorKind"], kind)
+                self.assertEqual(diagnostic["recordedResults"], 12)
+                self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+                self.assertIsNone(diagnostic["cases"][1]["reportedErrorKind"])
+                self.assertNotIn(marker, json.dumps(diagnostic))
+                self.assertNotIn("private.invalid", json.dumps(diagnostic))
+                self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+                with self.assertRaises((RuntimeError, AssertionError)):
+                    operator.verify_report(self.lane(), report, self.evidence)
+        report = self.failed_report()
+        report["suites"][0]["specs"][0]["tests"][0]["results"][0]["errors"][0] = {
+            "message": "Error: page.goto: Timeout 20000ms exceeded.\n" + marker,
+        }
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["firstRecordedFailure"]["reportedErrorKind"], "API_TIMEOUT")
+        self.assertEqual(diagnostic["reportedErrorKindBasis"], "fixed-message-match-not-root-cause")
+        self.assertNotIn(marker, json.dumps(diagnostic))
+
     def test_failure_diagnostic_rejects_excessive_tree_or_result_shape_without_raw_output(self):
         original = self.failed_report()
         variants = []

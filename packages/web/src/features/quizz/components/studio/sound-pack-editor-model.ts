@@ -85,7 +85,7 @@ export function editTimerSound(
     const stage = resolve(id)
 
     if (change.mode === "inherit") {
-      delete next[id]
+      Reflect.deleteProperty(next, id)
     } else if (change.mode === "mute") {
       next[id] = { mode: "mute", volume: 0, loop: false }
     } else if (change.mode === "recording") {

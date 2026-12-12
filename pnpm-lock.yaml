@@ -68,6 +68,9 @@ importers:
 
   extensions:
     dependencies:
+      '@openuidev/react-lang':
+        specifier: 1.3.0
+        version: 1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.6)
       '@fontsource-variable/rubik':
         specifier: ^5.3.0
         version: 5.3.0
@@ -429,6 +432,51 @@ importers:
         version: 5.9.3
 
 packages:
+
+  '@openuidev/react-lang@1.3.0':
+    resolution: {integrity: sha512-R/qUaNpWMXYM2Tvkg0omeL8XcFdLucAd131fEanp9KoYzS+Gm3p/3lHPcEj8zjMKMCPCX8SHlLuJZl1R/5qIJw==}
+    peerDependencies:
+      '@modelcontextprotocol/sdk': '>=1.0.0'
+      'react': '*'
+      'react-dom': '*'
+      'react-native': '*'
+      'zod': '^3.25.0 || ^4.0.0'
+    peerDependenciesMeta:
+      '@modelcontextprotocol/sdk':
+        optional: true
+      'react-dom':
+        optional: true
+      'react-native':
+        optional: true
+
+  '@openuidev/lang-core@1.3.0':
+    resolution: {integrity: sha512-vaCeGPUb5++Vqc4LBf0HlACLH/i5xGwKDFyFr8soFG8Pje45H0NzFQKFfzHHlTFmAL91phOS7Jm/AITvWLUa7Q==}
+    requiresBuild: true
+    peerDependencies:
+      '@modelcontextprotocol/sdk': '>=1.0.0'
+      'zod': '^3.25.0 || ^4.0.0'
+    peerDependenciesMeta:
+      '@modelcontextprotocol/sdk':
+        optional: true
+
+  '@openuidev/observability@0.0.4':
+    resolution: {integrity: sha512-4fjIrWu3TqTlfDE/m7cG10CH1vV7wQk5GPwMOmXeF9vJtkg92dg4Bdk3AjKgud7H7Xypwwjgt52VcLGZCE2CJQ==}
+
+  '@openuidev/devtools@0.3.2':
+    resolution: {integrity: sha512-ToTW6bDbCrz5pmPmtZ7tXddTBcE5R4D+pRyuyuF1cT3T2XhbwYfwMWF+Fpq+Fl9USNwUxWkMSSeiajtNbRbkOQ==}
+    peerDependencies:
+      '@openuidev/observability': '>=0.0.4 <0.1.0'
+      '@openuidev/react-lang': '>=1.0.0 <2.0.0'
+      'react': '^18.3.1 || ^19.0.0'
+      'react-dom': '^18.0.0 || ^19.0.0'
+    peerDependenciesMeta:
+      '@openuidev/react-lang':
+        optional: true
+
+  'lucide-react@0.575.0':
+    resolution: {integrity: sha512-VuXgKZrk0uiDlWjGGXmKV6MSk9Yy4l10qgVvzGn2AWBx1Ylt0iBexKOAoA6I7JO3m+M9oeovJd3yYENfkUbOeg==}
+    peerDependencies:
+      'react': '^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0'
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -3639,6 +3687,40 @@ packages:
     resolution: {integrity: sha512-Ny6QZ2Nju20vw1SRHe3d9jVu6gJ+4e3+MMpqu7pqE5HT6WsTSlce++GQmK5UXS8mzV8DSYHrQH+Xrf2jVcuKNg==}
 
 snapshots:
+
+  '@openuidev/observability@0.0.4': {}
+
+  '@openuidev/lang-core@1.3.0(zod@4.6.6)':
+    dependencies:
+      'zod': '4.6.6'
+    transitivePeerDependencies:
+      - '@modelcontextprotocol/sdk'
+
+  '@openuidev/react-lang@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.6)':
+    dependencies:
+      '@openuidev/devtools': '0.3.2(@openuidev/observability@0.0.4)(@openuidev/react-lang@1.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)'
+      '@openuidev/lang-core': '1.3.0(zod@4.6.6)'
+      '@openuidev/observability': '0.0.4'
+      'react': '19.3.0'
+      'zod': '4.6.6'
+    optionalDependencies:
+      'react-dom': '19.3.0(react@19.3.0)'
+    transitivePeerDependencies:
+      - '@modelcontextprotocol/sdk'
+      - 'react-native'
+
+  '@openuidev/devtools@0.3.2(@openuidev/observability@0.0.4)(@openuidev/react-lang@1.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    dependencies:
+      '@openuidev/observability': '0.0.4'
+      'lucide-react': '0.575.0(react@19.3.0)'
+      'react': '19.3.0'
+      'react-dom': '19.3.0(react@19.3.0)'
+    optionalDependencies:
+      '@openuidev/react-lang': '1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@4.6.6)'
+
+  'lucide-react@0.575.0(react@19.3.0)':
+    dependencies:
+      'react': '19.3.0'
 
   '@babel/code-frame@7.29.7':
     dependencies:
