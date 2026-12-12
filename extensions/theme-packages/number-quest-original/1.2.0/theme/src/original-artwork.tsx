@@ -319,6 +319,7 @@ export const OpeningArtwork = memo(function OpeningArtwork() {
     </svg>
   )
 })
+
 export const LobbyArtwork = memo(function LobbyArtwork() {
   return (
     <svg
@@ -636,6 +637,7 @@ export const LobbyArtwork = memo(function LobbyArtwork() {
     </svg>
   )
 })
+
 export const RoundArtwork = memo(function RoundArtwork() {
   return (
     <svg
@@ -953,6 +955,7 @@ export const RoundArtwork = memo(function RoundArtwork() {
     </svg>
   )
 })
+
 export const QuestionArtwork = memo(function QuestionArtwork() {
   return (
     <svg
@@ -1270,6 +1273,7 @@ export const QuestionArtwork = memo(function QuestionArtwork() {
     </svg>
   )
 })
+
 export const RevealArtwork = memo(function RevealArtwork() {
   return (
     <svg
@@ -1587,6 +1591,7 @@ export const RevealArtwork = memo(function RevealArtwork() {
     </svg>
   )
 })
+
 export const LeaderboardArtwork = memo(function LeaderboardArtwork() {
   return (
     <svg
@@ -1904,6 +1909,7 @@ export const LeaderboardArtwork = memo(function LeaderboardArtwork() {
     </svg>
   )
 })
+
 export const WinnerArtwork = memo(function WinnerArtwork() {
   return (
     <svg
@@ -2221,6 +2227,7 @@ export const WinnerArtwork = memo(function WinnerArtwork() {
     </svg>
   )
 })
+
 export const OriginalConfetti = memo(function OriginalConfetti() {
   return (
     <svg
@@ -2982,6 +2989,7 @@ export const OriginalConfetti = memo(function OriginalConfetti() {
     </svg>
   )
 })
+
 export const OriginalTrophy = memo(function OriginalTrophy() {
   return (
     <svg
@@ -3043,6 +3051,7 @@ export const OriginalTrophy = memo(function OriginalTrophy() {
     </svg>
   )
 })
+
 export const ClosingArtwork = memo(function ClosingArtwork() {
   return (
     <svg
@@ -3372,11 +3381,13 @@ const artwork = {
   closing: ClosingArtwork,
   content: RoundArtwork,
 }
+
 export const OriginalArtwork = memo(function OriginalArtwork({
   scene,
 }: {
   scene: NumberQuestScene
 }) {
   const Artwork = artwork[scene]
+
   return <Artwork />
 })

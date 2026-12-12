@@ -22,7 +22,7 @@
       "path": "original-artwork.provenance.json",
       "kind": "descriptor",
       "bytes": 3177,
-      "sha256": "902a5ba20f0d22a4c207406b70cb6f4dc1fea180387e3468473807ba84524055",
+      "sha256": "7c93b5f2e3a55591d2baea3d052f8d462f26f92dd142f7b35fd02f44490ad223",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -57,8 +57,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 23315,
-      "sha256": "39404fd0413e60b396a56aeb2593894e469be7a7c6b7d8623bbd13fcbac90bcd",
+      "bytes": 24457,
+      "sha256": "ce27ca4a7d63dd6a50537f31cfc7d519480ef601b6ba3fe3314dcb3e74296bae",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -75,8 +75,8 @@
     {
       "path": "theme/src/original-artwork.tsx",
       "kind": "source",
-      "bytes": 93930,
-      "sha256": "ab3f70a78913f1791b8abac6ed62042da58a9ab7c4927af16866e0e891481aa2",
+      "bytes": 93941,
+      "sha256": "0712b2cecc8975eb86ca9fb7f73445d27634c6a8c0a9a55916ebd9d9900596d9",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true
@@ -84,8 +84,8 @@
     {
       "path": "theme/src/scene-model.ts",
       "kind": "source",
-      "bytes": 3517,
-      "sha256": "242b5ccd84dbdefe2fceaba8dcd1595b6c2379dc37fcc7a9965637c7e10d9978",
+      "bytes": 3539,
+      "sha256": "639da63478722d38d9fe1d64b57655f34a689b6fcf98647feb68b909ea456630",
       "rights": "owner-authorized",
       "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
       "exportable": true

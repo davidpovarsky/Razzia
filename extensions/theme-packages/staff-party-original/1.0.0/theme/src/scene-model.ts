@@ -1,6 +1,7 @@
 import type { ThemeSDK } from "@tadazz/theme-sdk"
 
 export type Snapshot = ThemeSDK["snapshot"]
+
 export type StaffPartyScene =
   | "opening"
   | "lobby"
@@ -16,25 +17,35 @@ export type StaffPartyScene =
 export function confirmedWinners(snapshot: Snapshot) {
   const confirmed =
     snapshot.cardKind === "finale" || snapshot.finalLeaderboard === true
+
   return confirmed ? snapshot.leaders.filter((leader) => leader.rank === 1) : []
 }
 
 export function staffPartyScene(snapshot: Snapshot): StaffPartyScene {
   switch (snapshot.phase) {
     case "opening":
+
     case "lobby":
       return snapshot.phase
+
     case "question":
+
     case "answerCards":
+
     case "voting":
+
     case "voteLocked":
       return "question"
+
     case "results":
       return snapshot.answerRecap ? "content" : "results"
+
     case "leaderboard":
       return "leaderboard"
+
     case "closing":
       return confirmedWinners(snapshot).length ? "winner" : "closing"
+
     case "interlude":
       return snapshot.cardKind === "transition" ||
         /^(round-one|round-two|round-three|round-four)$/u.test(
@@ -42,6 +53,7 @@ export function staffPartyScene(snapshot: Snapshot): StaffPartyScene {
         )
         ? "round"
         : "content"
+
     default:
       return "content"
   }
@@ -65,11 +77,15 @@ export function displayRoster(snapshot: Snapshot) {
   ) {
     return undefined
   }
+
   return snapshot.roster
 }
 
 export function secondaryJoinNumbers(snapshot: Snapshot): string[] {
-  if (snapshot.lobby?.joinMode === "web-only") return []
+  if (snapshot.lobby?.joinMode === "web-only") {
+    return []
+  }
+
   return [...new Set(Object.values(snapshot.lobby?.dialNumbers ?? {}))].filter(
     (number): number is string =>
       Boolean(number) && number !== snapshot.joinPhoneNumber,
@@ -95,8 +111,8 @@ export function formatPercent(locale: string, percentage: number) {
   }
 }
 
-/** Survey favourites appear only after the host completes the result reveal.
- * Preserve ties, and never call a quiz option correct from vote popularity. */
+// Survey favourites appear only after the host completes the result reveal.
+// Preserve ties, and never call a quiz option correct from vote popularity.
 export function audienceFavoriteIds(snapshot: Snapshot): string[] {
   if (
     snapshot.phase !== "results" ||
@@ -109,11 +125,14 @@ export function audienceFavoriteIds(snapshot: Snapshot): string[] {
         !Number.isSafeInteger(answer.votes) ||
         answer.votes < 0,
     )
-  )
+  ) {
     return []
+  }
+
   const mostVotes = Math.max(
     ...snapshot.answers.map((answer) => answer.votes ?? 0),
   )
+
   return mostVotes > 0
     ? snapshot.answers
         .filter((answer) => answer.votes === mostVotes)

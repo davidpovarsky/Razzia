@@ -44,7 +44,9 @@ import {
 import { OriginalTimeCover } from "./original-cover"
 import "./style.css"
 
-type SceneProps = { sdk: ThemeSDK }
+interface SceneProps {
+  sdk: ThemeSDK
+}
 
 function Brand({ sdk, large = false }: SceneProps & { large?: boolean }) {
   return (
@@ -60,6 +62,7 @@ function Brand({ sdk, large = false }: SceneProps & { large?: boolean }) {
 function Header({ sdk, badge }: SceneProps & { badge?: ReactNode }) {
   const { snapshot: s } = sdk
   const copy = themeCopy(s.locale)
+
   return (
     <header className="tt-header">
       <Brand sdk={sdk} />
@@ -86,18 +89,27 @@ function MediaContent({ sdk }: SceneProps) {
       media.key !== s.media?.key &&
       media.key !== s.presentation?.questionDecoration?.lottieKey,
   )
+
   return (
     <>
-      {s.questionImage ? (
-        <img
-          className="tt-question-image"
-          data-studio-element="media"
-          src={s.questionImage}
-          alt={s.questionImageAlt ?? s.question}
-        />
-      ) : s.media ? (
-        <ThemeMedia className="tt-media" />
-      ) : null}
+      {(() => {
+        if (s.questionImage) {
+          return (
+            <img
+              className="tt-question-image"
+              data-studio-element="media"
+              src={s.questionImage}
+              alt={s.questionImageAlt ?? s.question}
+            />
+          )
+        }
+
+        if (s.media) {
+          return <ThemeMedia className="tt-media" />
+        }
+
+        return null
+      })()}
       {extra.length ? (
         <div className="tt-media-slots">
           {extra.map((media) => (
@@ -124,6 +136,7 @@ function Lobby({ sdk }: SceneProps) {
   const roster = displayRoster(s)
   const publicCount = s.roster?.filter((player) => player.connected).length
   const extraNumbers = secondaryJoinNumbers(s)
+
   return (
     <section className="tt-scene" data-time-travellers-scene="lobby">
       <Header sdk={sdk} badge={copy.lobby} />
@@ -197,6 +210,7 @@ function Round({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = themeCopy(s.locale)
   const round = authoredRound(s)
+
   return (
     <section className="tt-scene" data-time-travellers-scene="round">
       <Header sdk={sdk} />
@@ -234,6 +248,7 @@ function Estimation({ sdk }: SceneProps) {
     !s.estimation ||
     value < s.estimation.min ||
     value > s.estimation.max
+
   return (
     <div className="tt-estimation">
       <EstimationInput
@@ -262,6 +277,7 @@ function AnswerResultRow({ sdk, answerId }: SceneProps & { answerId: string }) {
     s.revealStage !== "pending" &&
     s.revealStage !== "audience"
   const favorite = audienceFavorites(s).includes(answerId)
+
   return (
     <div className="tt-answer-results" aria-hidden={results ? undefined : true}>
       {results && answer ? (
@@ -292,18 +308,25 @@ function QuestionScene({ sdk }: SceneProps) {
   const choicesVisible = s.phase !== "question"
   const round = authoredRound(s)
   const count = responseCount(s)
+  const questionCountSuffix = (questionCount: number | null | undefined) => {
+    if (questionCount === null || questionCount === undefined) {
+      return ""
+    }
+
+    return ` / ${formatNumber(s.locale, questionCount)}`
+  }
+
   const progress =
     s.questionNumber === undefined ? undefined : (
       <>
         {copy.question}{" "}
         <bdi>
           {formatNumber(s.locale, s.questionNumber)}
-          {s.questionCount == null
-            ? ""
-            : ` / ${formatNumber(s.locale, s.questionCount)}`}
+          {questionCountSuffix(s.questionCount)}
         </bdi>
       </>
     )
+
   return (
     <section
       className="tt-scene tt-question-scene"
@@ -317,14 +340,26 @@ function QuestionScene({ sdk }: SceneProps) {
               ? ""
               : `${copy.round} ${formatNumber(s.locale, round)}`}
           </span>
-          {s.phase === "voting" || s.phase === "voteLocked" ? (
-            <div className="tt-timer">
-              <Timer format={(seconds) => formatNumber(s.locale, seconds)} />
-              <span>{labels.time}</span>
-            </div>
-          ) : results ? (
-            <span className="tt-results-label">{s.labels.results}</span>
-          ) : null}
+          {(() => {
+            if (s.phase === "voting" || s.phase === "voteLocked") {
+              return (
+                <div className="tt-timer">
+                  <Timer
+                    format={(seconds) => formatNumber(s.locale, seconds)}
+                  />
+                  <span>{labels.time}</span>
+                </div>
+              )
+            }
+
+            if (results) {
+              return (
+                <span className="tt-results-label">{s.labels.results}</span>
+              )
+            }
+
+            return null
+          })()}
         </div>
         <QuestionTitle className="tt-question-title">
           {s.question || s.cardTitle || s.title}
@@ -357,6 +392,7 @@ function QuestionScene({ sdk }: SceneProps) {
                   <AnswerResultRow sdk={sdk} answerId={answer.id} />
                 </>
               )
+
               return s.role === "player" && s.phase === "voting" ? (
                 <AnswerButton
                   key={answer.id}
@@ -417,18 +453,24 @@ function QuestionScene({ sdk }: SceneProps) {
           </div>
         ) : null}
         <p className="tt-question-foot">
-          {results ? (
-            <>
-              {count === undefined
-                ? null
-                : `${formatNumber(s.locale, count)} ${copy.responses} · `}
-              {copy.votingClosed}
-            </>
-          ) : s.phase === "voting" ? (
-            copy.answerPrompt
-          ) : (
-            s.labels.waiting
-          )}
+          {(() => {
+            if (results) {
+              return (
+                <>
+                  {count === undefined
+                    ? null
+                    : `${formatNumber(s.locale, count)} ${copy.responses} · `}
+                  {copy.votingClosed}
+                </>
+              )
+            }
+
+            if (s.phase === "voting") {
+              return copy.answerPrompt
+            }
+
+            return s.labels.waiting
+          })()}
         </p>
       </div>
     </section>
@@ -439,6 +481,7 @@ function Standings({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = themeCopy(s.locale)
   const labels = themeControlLabels(s.locale)
+
   return (
     <section className="tt-scene" data-time-travellers-scene="leaderboard">
       <Header sdk={sdk} />
@@ -473,6 +516,7 @@ function Winner({ sdk }: SceneProps) {
   const copy = themeCopy(s.locale)
   const labels = themeControlLabels(s.locale)
   const winners = confirmedWinners(s)
+
   return (
     <section className="tt-scene" data-time-travellers-scene="winner">
       <ThemeMotion
@@ -516,6 +560,7 @@ function Winner({ sdk }: SceneProps) {
 function Closing({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const copy = themeCopy(s.locale)
+
   return (
     <section
       className="tt-scene tt-closing"
@@ -555,6 +600,7 @@ function Closing({ sdk }: SceneProps) {
 function Content({ sdk }: SceneProps) {
   const { snapshot: s } = sdk
   const labels = themeControlLabels(s.locale)
+
   return (
     <section className="tt-scene" data-time-travellers-scene="content">
       <Header sdk={sdk} />
@@ -649,6 +695,7 @@ export default function TimeTravellers(sdk: ThemeSDK) {
     s.backgroundImage &&
     s.backgroundImage !== sdk.asset("shared/art/backdrop.png"),
   )
+
   return (
     <ThemeStage
       className="tt-stage"
@@ -665,23 +712,37 @@ export default function TimeTravellers(sdk: ThemeSDK) {
           <ThemeBackground className="tt-custom-background" />
         ) : null}
         <div className="tt-shade" aria-hidden="true" />
-        {scene === "opening" ? (
-          <Opening sdk={sdk} />
-        ) : scene === "lobby" ? (
-          <Lobby sdk={sdk} />
-        ) : scene === "round" ? (
-          <Round sdk={sdk} />
-        ) : scene === "question" || scene === "results" ? (
-          <QuestionScene sdk={sdk} key={s.questionId} />
-        ) : scene === "leaderboard" ? (
-          <Standings sdk={sdk} />
-        ) : scene === "winner" ? (
-          <Winner sdk={sdk} />
-        ) : scene === "closing" ? (
-          <Closing sdk={sdk} />
-        ) : (
-          <Content sdk={sdk} />
-        )}
+        {(() => {
+          if (scene === "opening") {
+            return <Opening sdk={sdk} />
+          }
+
+          if (scene === "lobby") {
+            return <Lobby sdk={sdk} />
+          }
+
+          if (scene === "round") {
+            return <Round sdk={sdk} />
+          }
+
+          if (scene === "question" || scene === "results") {
+            return <QuestionScene sdk={sdk} key={s.questionId} />
+          }
+
+          if (scene === "leaderboard") {
+            return <Standings sdk={sdk} />
+          }
+
+          if (scene === "winner") {
+            return <Winner sdk={sdk} />
+          }
+
+          if (scene === "closing") {
+            return <Closing sdk={sdk} />
+          }
+
+          return <Content sdk={sdk} />
+        })()}
         <ThemeDecorations />
       </div>
     </ThemeStage>

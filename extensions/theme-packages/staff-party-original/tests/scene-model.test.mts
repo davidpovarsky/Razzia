@@ -229,11 +229,12 @@ test("survey favourites wait for completed reveal and preserve tied actual count
     ),
     ["a", "b"],
   )
-  for (const revealStage of ["pending", "audience"] as const)
+  for (const revealStage of ["pending", "audience"] as const) {
     assert.deepEqual(
       audienceFavoriteIds(snapshot({ phase: "results", revealStage, answers })),
       [],
     )
+  }
 })
 test("quiz popularity can never turn an incorrect answer into a favourite badge", () => {
   const answers = [
@@ -252,11 +253,12 @@ test("unknown or zero poll counts cannot manufacture an audience favourite", () 
     [{ id: "a", label: "A", votes: 0 }],
     [{ id: "a", label: "A" }],
     [{ id: "a", label: "A", votes: -1 }],
-  ])
+  ]) {
     assert.deepEqual(
       audienceFavoriteIds(
         snapshot({ phase: "results", revealStage: "correct", answers }),
       ),
       [],
     )
+  }
 })

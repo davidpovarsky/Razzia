@@ -22,7 +22,7 @@
       "path": "original-artwork.provenance.json",
       "kind": "descriptor",
       "bytes": 5043,
-      "sha256": "2d5f36f833cb77887b54c106d7b70d27069d3a7bdebbe8a0eb00a78672686116",
+      "sha256": "e6ab3d22b53174e1618efedbcb0485681bde2bbb5b83473bb66c6f2766a12480",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
@@ -57,8 +57,8 @@
     {
       "path": "theme/src/entry.tsx",
       "kind": "source",
-      "bytes": 21822,
-      "sha256": "405df3910144cf5f8a22c7d82bf19655c8bf7c00ae6768ffdaab1d93d75c7dc9",
+      "bytes": 22635,
+      "sha256": "f78840cbba5f4ba767758de58c48b879990e7a6594c2feec474e9efc1223b5e5",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
@@ -75,8 +75,8 @@
     {
       "path": "theme/src/original-artwork.tsx",
       "kind": "source",
-      "bytes": 164585,
-      "sha256": "3ca69847e611fcbb0a4dc9d7870d2c410a93d16fb6fcbdf342075bd63613b5ee",
+      "bytes": 247105,
+      "sha256": "b9d2b4eda356ceddc51558429f4077b171dcd20a6a3d033f254e56eb0f9e8411",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
@@ -84,8 +84,8 @@
     {
       "path": "theme/src/original-cover.tsx",
       "kind": "source",
-      "bytes": 3739,
-      "sha256": "c1dd603d1fab24935cf52c403fe203a9533ee7103ecba65437a654df6e2e649a",
+      "bytes": 4100,
+      "sha256": "3dd1ab9a814d203c45595955496d3ab2fada87fa2fc04168194ae31123f93d0f",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
@@ -93,8 +93,8 @@
     {
       "path": "theme/src/scene-model.ts",
       "kind": "source",
-      "bytes": 4626,
-      "sha256": "57a43e39562cd86b5d25ab606502a1e7ba6ed63f922a647bd6aafe76897dca52",
+      "bytes": 4782,
+      "sha256": "0619a809c9d90059c587fe3fddb023e30da5756928800385b68c84c4f189ce4b",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true

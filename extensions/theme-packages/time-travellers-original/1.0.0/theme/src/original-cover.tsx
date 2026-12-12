@@ -13,9 +13,15 @@ function YearCounter({ sdk }: { sdk: ThemeSDK }) {
     { points: "498,188 564,198 571,362 499,354", x: 534, y: 348, size: 178 },
     { points: "571,199 644,209 652,368 576,360", x: 611, y: 356, size: 172 },
   ]
+
   return (
     <ThemeElement elementId="theme:year" className="tt-cover-year">
-      <svg viewBox="0 0 1448 580" role="img" aria-label={String(year)} focusable="false">
+      <svg
+        viewBox="0 0 1448 580"
+        role="img"
+        aria-label={String(year)}
+        focusable="false"
+      >
         <defs>
           <linearGradient id="tt-counter-cell" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#30271c" />
@@ -27,7 +33,10 @@ function YearCounter({ sdk }: { sdk: ThemeSDK }) {
             <stop offset="1" stopColor="#e7bd72" />
           </linearGradient>
         </defs>
-        <polygon points="338,153 657,195 664,370 338,349" fill="url(#tt-counter-cell)" />
+        <polygon
+          points="338,153 657,195 664,370 338,349"
+          fill="url(#tt-counter-cell)"
+        />
         {cells.map((cell, index) => (
           <g key={index}>
             <polygon points={cell.points} fill="url(#tt-counter-cell)" />
@@ -46,9 +55,25 @@ function YearCounter({ sdk }: { sdk: ThemeSDK }) {
             </text>
           </g>
         ))}
-        <path d="M419 167 L423 350 M494 178 L500 357 M568 188 L574 364" fill="none" stroke="#080602" strokeWidth="5" />
-        <path d="M340 249 L416 258 M423 260 L494 270 M500 270 L568 280 M574 281 L648 290" fill="none" stroke="#090705" strokeWidth="3" />
-        <path d="M340 252 L416 261 M423 263 L494 273 M500 273 L568 283 M574 284 L648 293" fill="none" stroke="#9c743b" strokeWidth="1" opacity=".7" />
+        <path
+          d="M419 167 L423 350 M494 178 L500 357 M568 188 L574 364"
+          fill="none"
+          stroke="#080602"
+          strokeWidth="5"
+        />
+        <path
+          d="M340 249 L416 258 M423 260 L494 270 M500 270 L568 280 M574 281 L648 290"
+          fill="none"
+          stroke="#090705"
+          strokeWidth="3"
+        />
+        <path
+          d="M340 252 L416 261 M423 263 L494 273 M500 273 L568 283 M574 284 L648 293"
+          fill="none"
+          stroke="#9c743b"
+          strokeWidth="1"
+          opacity=".7"
+        />
       </svg>
     </ThemeElement>
   )
@@ -58,19 +83,36 @@ export function OriginalTimeCover({ sdk }: { sdk: ThemeSDK }) {
   const s = sdk.snapshot
   const copy = themeCopy(s.locale)
   const title = s.cardTitle || s.title || copy.themeName
-  const defaultEnglish = /^time travellers(?:\s*[—–-]\s*the retro edition)?$/iu.test(title.trim())
+  const defaultEnglish =
+    /^time travellers(?:\s*[—–-]\s*the retro edition)?$/iu.test(title.trim())
+
   return (
-    <section className="tt-opening tt-original-opening tt-scene" data-time-travellers-scene="opening">
+    <section
+      className="tt-opening tt-original-opening tt-scene"
+      data-time-travellers-scene="opening"
+    >
       <ThemeElement elementId="theme:brand" className="tt-brand">
         <img src={sdk.asset("shared/art/tadazz-logo.webp")} alt="Tadazz" />
       </ThemeElement>
       <figure className="tt-original-cover">
-        <img src={sdk.asset("shared/art/poster.webp")} alt="" width="1448" height="580" />
+        <img
+          src={sdk.asset("shared/art/poster.webp")}
+          alt=""
+          width="1448"
+          height="580"
+        />
         <YearCounter sdk={sdk} />
       </figure>
-      <div className="tt-original-caption" data-default-english={defaultEnglish ? "true" : "false"}>
+      <div
+        className="tt-original-caption"
+        data-default-english={defaultEnglish ? "true" : "false"}
+      >
         <QuestionTitle className="tt-original-title">{title}</QuestionTitle>
-        {s.scene?.subtitle ? <p className="tt-subtitle" data-studio-element="subtitle" dir="auto">{s.scene.subtitle}</p> : null}
+        {s.scene?.subtitle ? (
+          <p className="tt-subtitle" data-studio-element="subtitle" dir="auto">
+            {s.scene.subtitle}
+          </p>
+        ) : null}
         {s.scene?.description ? <p dir="auto">{s.scene.description}</p> : null}
       </div>
     </section>

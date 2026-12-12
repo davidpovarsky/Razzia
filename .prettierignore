@@ -127,3 +127,22 @@ docs/design-reference/upstream/**
 /extensions/qa/preview-label-geometry-20261204/baseline/server.mjs
 /extensions/qa/preview-label-geometry-20261204/geometry-check-initial.mjs
 /extensions/qa/preview-label-geometry-20261204/scoped-layout-patch-initial.css
+
+# Exact immutable executed-capture snapshots; preserve outcomes and replay bytes.
+# Custody: scripts/qa/immutable-lint-evidence.sha256 (original CI guard).
+/extensions/qa/stern-application-entry-20261211/harness/native-check.mjs
+/extensions/qa/crown-phone-recovery-20261211/native-check.mjs
+/extensions/qa/birthday-rows-rtl-recovery-20261211/native-check.mjs
+/extensions/qa/stern-application-entry-20261211/harness/fixture.tsx
+/extensions/qa/original-package-lobby-copy-20261211/native-check.mjs
+/extensions/qa/crown-phone-recovery-20261211/fixture.tsx
+/extensions/qa/original-package-lobby-copy-20261211/fixture.tsx
+/extensions/qa/birthday-rows-rtl-recovery-20261211/fixture.tsx
+/extensions/qa/editor-toolbar-recovery-20261211/receipts/executed-compile-driver.mjs
+/extensions/qa/original-packages-native-20261211/harness/after/native-check.mjs
+/extensions/qa/original-packages-native-20261211/harness/scroll/native-check.mjs
+/extensions/qa/original-packages-native-20261211/harness/baseline/native-check.mjs
+/extensions/qa/editor-toolbar-recovery-20261211/sealed-capture.mjs
+/extensions/qa/original-packages-native-20261211/harness/after/fixture.tsx
+/extensions/qa/original-packages-native-20261211/harness/baseline/fixture.tsx
+/extensions/qa/original-packages-native-20261211/harness/scroll/fixture.tsx
