@@ -186,3 +186,114 @@ test("provider failure never falls back to a prepared knowledge answer", async (
     )
   }
 })
+
+test("answer validation rejects only NUL among C0 controls and preserves other text guards", () => {
+  const evidence = retrieveSupportFacts("game title")
+  const answer = mockSupportAnswer("game title", { evidence })
+
+  for (const options of [{}, { channel: "voice" }, { native: true }]) {
+    const value = options.native ? { ...answer, openUi: null } : answer
+
+    assert.equal(validSupportAnswer(value, evidence, options), true)
+
+    for (let code = 0; code < 32; code += 1) {
+      const control = String.fromCodePoint(code)
+
+      for (const text of [
+        `${control}answer`,
+        `an${control}swer`,
+        `answer${control}`,
+      ]) {
+        assert.equal(
+          validSupportAnswer({ ...value, text }, evidence, options),
+          code !== 0,
+          `C0 ${code}`,
+        )
+      }
+    }
+
+    for (const text of ["\\0", "\\u0000", "\\x00", "<1", "www"]) {
+      assert.equal(
+        validSupportAnswer({ ...value, text }, evidence, options),
+        true,
+      )
+    }
+
+    for (const text of ["HTTP:", "HtTpS:", "WwW.", "<A", "</Z", "<ſ", "</K"]) {
+      assert.equal(
+        validSupportAnswer({ ...value, text }, evidence, options),
+        false,
+      )
+    }
+  }
+})
+
+test("answer validation preserves native string coercion at the existing text read", () => {
+  const evidence = retrieveSupportFacts("game title")
+  const answer = mockSupportAnswer("game title", { evidence })
+  const makeAnswer = (textValue) => {
+    let reads = 0
+
+    return {
+      value: {
+        ...answer,
+        get text() {
+          reads += 1
+
+          return reads < 4 ? answer.text : textValue
+        },
+      },
+      reads: () => reads,
+    }
+  }
+
+  for (const [coerced, expected] of [
+    ["ordinary answer", true],
+    ["before\0after", false],
+    ["HtTpS:", false],
+    [42, true],
+    [null, true],
+    [false, true],
+    [Symbol("answer"), TypeError],
+    [{}, TypeError],
+  ]) {
+    const hints = []
+    const input = makeAnswer({
+      [Symbol.toPrimitive](hint) {
+        hints.push(hint)
+
+        return coerced
+      },
+    })
+
+    if (expected === TypeError) {
+      assert.throws(() => validSupportAnswer(input.value, evidence), TypeError)
+    } else {
+      assert.equal(validSupportAnswer(input.value, evidence), expected)
+    }
+
+    assert.equal(input.reads(), 4)
+    assert.deepEqual(hints, ["string"])
+  }
+
+  const symbolInput = makeAnswer(Symbol("direct answer"))
+
+  assert.throws(
+    () => validSupportAnswer(symbolInput.value, evidence),
+    TypeError,
+  )
+  assert.equal(symbolInput.reads(), 4)
+
+  const failure = new Error("synthetic string conversion failure")
+  const throwingInput = makeAnswer({
+    [Symbol.toPrimitive]() {
+      throw failure
+    },
+  })
+
+  assert.throws(
+    () => validSupportAnswer(throwingInput.value, evidence),
+    (error) => error === failure,
+  )
+  assert.equal(throwingInput.reads(), 4)
+})

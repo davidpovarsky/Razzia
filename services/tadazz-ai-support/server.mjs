@@ -239,8 +239,10 @@ export function createSupportServer({
         }
 
         if (path.startsWith("/internal/native/")) {
-          if (!runtime.enabled("native"))
+          if (!runtime.enabled("native")) {
             return json(res, 404, { error: "not-found" })
+          }
+
           const action = path.slice("/internal/native/".length)
           const fields =
             action === "turn"
@@ -253,6 +255,7 @@ export function createSupportServer({
                   "navigationTargetIds",
                 ]
               : ["accountId", "gameId"]
+
           if (
             !strict(body, fields) ||
             !safeId(body.accountId) ||
@@ -260,14 +263,18 @@ export function createSupportServer({
           ) {
             return json(res, 400, { error: "invalid-request" })
           }
+
           const disconnected = new AbortController()
           res.once("close", () => disconnected.abort())
           const signal = AbortSignal.any([
             disconnected.signal,
             AbortSignal.timeout(13000),
           ])
-          if (action !== "turn")
+
+          if (action !== "turn") {
             return json(res, 200, await nativeChat[action](body, { signal }))
+          }
+
           res.writeHead(200, {
             "Content-Type": "text/event-stream",
             "Cache-Control": "no-store",
@@ -275,21 +282,16 @@ export function createSupportServer({
             "X-Accel-Buffering": "no",
           })
           const emit = (event, data) => {
-            if (!signal.aborted && !res.destroyed)
-              res.write(
-                "event: " +
-                  event +
-                  "\n" +
-                  "data: " +
-                  JSON.stringify(data) +
-                  "\n\n",
-              )
+            if (!signal.aborted && !res.destroyed) {
+              res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
+            }
           }
           const answer = await nativeChat.turn(body, {
             signal,
             onProgress: (kind) => emit("progress", { kind }),
           })
           emit("answer", answer)
+
           return res.end()
         }
 

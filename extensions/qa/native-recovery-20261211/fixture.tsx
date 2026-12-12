@@ -110,7 +110,12 @@ interface NativeRecoveryRoute {
   plan?: NativeRecoveryPlanRow[]
 }
 
-const el = document.getElementById("root")!
+const el = document.getElementById("root")
+
+if (el === null) {
+  throw new Error("Native recovery root element is missing")
+}
+
 const root = createRoot(el)
 const frame = () =>
   new Promise<void>((resolve) => {
@@ -124,7 +129,7 @@ let current: NativeRecoveryLoadConfig = {},
   route: NativeRecoveryRoute = {},
   errors: string[] = [],
   cues: TadazzV4Cue[] = [],
-  complete: (TadazzV4Scene | boolean)[] = []
+  complete: Array<TadazzV4Scene | boolean> = []
 function scope(theme: ResolvedShowTheme, child: ReactNode) {
   return (
     <I18nextProvider i18n={i18n}>
@@ -498,8 +503,8 @@ Object.assign(window, {
         bundle.extras.scenes[item.sceneId]
       const slot = themeSlotForSceneKind(scene.kind)
       const authoredBackground = resolveTadazzStageBackground({
-        settings: authored.defaults?.tadazzBackground,
-        cardBackground: card.background,
+        settings: bundle.extras.defaults.tadazzBackground,
+        cardBackground: scene.background,
         reducedMotion: config.reduced ?? true,
       })
       const backdrop = resolveThemeBackdrop(theme, slot, authoredBackground)

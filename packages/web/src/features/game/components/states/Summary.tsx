@@ -17,7 +17,7 @@ const Summary = ({
   const { t } = useTranslation()
   const theme = useOptionalShowTheme()
   const activeSlot = useThemeVisualSlot() ?? "closing"
-  let headingColor: string | undefined
+  let headingColor: string | undefined = undefined
 
   if (theme?.definition.id === "family-mixup") {
     headingColor =

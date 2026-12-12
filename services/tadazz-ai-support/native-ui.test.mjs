@@ -20,36 +20,43 @@ test("native UI rejects malformed, cyclic, oversized and nonregistered structure
     'root = SupportCard("T", [Text("https://example.test")])',
     'unused = Text("unused")\nroot = SupportCard("T", [])',
     'root = SupportCard("T", [Comparison("T", ["A", "B"], [["one"]])])',
-    'root = SupportCard("T", [Text("' + "x".repeat(6100) + '")])',
-  ])
+    `root = SupportCard("T", [Text("${"x".repeat(6100)}")])`,
+  ]) {
     assert.equal(validNativeUi(source, []), false)
+  }
 })
 test("native responder generates a grounded JSON answer plus optional actual OpenUI Lang within the original reservation", async () => {
   const requests = []
   const respond = groundedResponder(
     { enabled: true, key: "synthetic", model: "gpt-test" },
-    async (_url, init) => {
-      const request = JSON.parse(init.body),
-        input = JSON.parse(request.input)
-      requests.push(request)
-      const answer = {
-        ...mockSupportAnswer(input.question, { evidence: input.evidence }),
-        openUi:
-          'root = SupportCard("Game title", [Steps("Edit", ["Change the title"])])',
-      }
-      return new Response(
-        JSON.stringify({
-          status: "completed",
-          usage: { input_tokens: 100, output_tokens: 50 },
-          output: [
-            {
-              type: "message",
-              content: [{ type: "output_text", text: JSON.stringify(answer) }],
-            },
-          ],
-        }),
-      )
-    },
+    (_url, init) =>
+      new Promise((resolve) => {
+        const request = JSON.parse(init.body),
+          input = JSON.parse(request.input)
+        requests.push(request)
+        const answer = {
+          ...mockSupportAnswer(input.question, { evidence: input.evidence }),
+          openUi:
+            'root = SupportCard("Game title", [Steps("Edit", ["Change the title"])])',
+        }
+
+        resolve(
+          new Response(
+            JSON.stringify({
+              status: "completed",
+              usage: { input_tokens: 100, output_tokens: 50 },
+              output: [
+                {
+                  type: "message",
+                  content: [
+                    { type: "output_text", text: JSON.stringify(answer) },
+                  ],
+                },
+              ],
+            }),
+          ),
+        )
+      }),
   )
   const answer = await respond("game title", {
     native: true,
@@ -67,25 +74,31 @@ test("invalid optional UI keeps the valid grounded text instead of making a seco
   let calls = 0
   const respond = groundedResponder(
     { enabled: true, key: "synthetic", model: "gpt-test" },
-    async (_url, init) => {
-      calls++
-      const input = JSON.parse(JSON.parse(init.body).input)
-      const answer = {
-        ...mockSupportAnswer(input.question, { evidence: input.evidence }),
-        openUi: 'root = SupportCard("T", [Navigate("unknown.target")])',
-      }
-      return new Response(
-        JSON.stringify({
-          status: "completed",
-          output: [
-            {
-              type: "message",
-              content: [{ type: "output_text", text: JSON.stringify(answer) }],
-            },
-          ],
-        }),
-      )
-    },
+    (_url, init) =>
+      new Promise((resolve) => {
+        calls += 1
+        const input = JSON.parse(JSON.parse(init.body).input)
+        const answer = {
+          ...mockSupportAnswer(input.question, { evidence: input.evidence }),
+          openUi: 'root = SupportCard("T", [Navigate("unknown.target")])',
+        }
+
+        resolve(
+          new Response(
+            JSON.stringify({
+              status: "completed",
+              output: [
+                {
+                  type: "message",
+                  content: [
+                    { type: "output_text", text: JSON.stringify(answer) },
+                  ],
+                },
+              ],
+            }),
+          ),
+        )
+      }),
   )
   const answer = await respond("game title", {
     native: true,

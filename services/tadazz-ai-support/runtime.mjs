@@ -85,12 +85,17 @@ export class SupportRuntime {
   }
   forget(channel, actor, sessionId) {
     const owner = this.store.actor(channel, actor)
+
     if (sessionId !== undefined) {
-      this.contexts.delete(owner + ":" + sessionId)
+      this.contexts.delete(`${owner}:${sessionId}`)
+
       return
     }
+
     for (const [key, value] of this.contexts) {
-      if (value.owner === owner) this.contexts.delete(key)
+      if (value.owner === owner) {
+        this.contexts.delete(key)
+      }
     }
   }
   pruneContexts() {
@@ -102,14 +107,18 @@ export class SupportRuntime {
             "SELECT 1 FROM tas_bindings b JOIN sessions s ON s.id=b.session WHERE b.actor=? AND b.session=? AND b.human=0 AND b.expires>? AND s.state='open' AND s.deadline>?",
           )
           .get(value.owner, value.sessionId, this.clock(), this.clock())
-      if (!current) this.contexts.delete(key)
+
+      if (!current) {
+        this.contexts.delete(key)
+      }
     }
   }
   context(channel, actor, binding) {
     this.pruneContexts()
+
     return (
       this.contexts.get(
-        this.store.actor(channel, actor) + ":" + binding.sessionId,
+        `${this.store.actor(channel, actor)}:${binding.sessionId}`,
       )?.messages ?? []
     )
   }
@@ -123,7 +132,7 @@ export class SupportRuntime {
     topic = "knowledge",
   ) {
     const owner = this.store.actor(channel, actor)
-    const key = owner + ":" + binding.sessionId
+    const key = `${owner}:${binding.sessionId}`
     const messages = [
       ...this.context(channel, actor, binding),
       { role: "user", text: redact(text).slice(0, 400) },
@@ -136,12 +145,14 @@ export class SupportRuntime {
       expires: Math.min(binding.expires, deadline),
       messages,
     })
+
     while (this.contexts.size > this.policy.config.maxSessions) {
       this.contexts.delete(this.contexts.keys().next().value)
     }
   }
   ownedBinding(channel, actor, binding) {
     const current = this.store.binding(channel, actor)
+
     return binding &&
       current &&
       !current.human &&
@@ -153,7 +164,11 @@ export class SupportRuntime {
   }
   timedOutHandoff(channel, actor, binding, topic, lang, signal) {
     const current = this.ownedBinding(channel, actor, binding)
-    if (!signal?.aborted || !current) return null
+
+    if (!signal?.aborted || !current) {
+      return null
+    }
+
     this.report(channel, actor, {
       b: binding,
       topic,
@@ -161,15 +176,21 @@ export class SupportRuntime {
     })
     this.forget(channel, actor)
     this.store.takeover(channel, actor)
+
     return result("human", lang, { handoff: true })
   }
   async currentTurn(channel, actor, binding, deadline, signal, native = false) {
     const fresh = await this.auth(binding.principal, signal)
-    if (nativeClientCancelled(native, signal)) return null
+
+    if (nativeClientCancelled(native, signal)) {
+      return null
+    }
+
     const after = this.store.binding(channel, actor)
     const session = this.policy.db
       .prepare("SELECT state,deadline FROM sessions WHERE id=?")
       .get(binding.sessionId)
+
     if (
       signal?.aborted ||
       !after ||
@@ -184,8 +205,10 @@ export class SupportRuntime {
         Math.min(deadline, session.deadline, fresh.entitlement.expiresAt)
     ) {
       this.forget(channel, actor, binding.sessionId)
+
       return null
     }
+
     return fresh
   }
   enabled(channel) {
@@ -405,6 +428,7 @@ export class SupportRuntime {
     let c = classify(text)
     native?.onProgress?.("lookup")
     const currentEvidence = retrieveSupportFacts(text, lang)
+
     // A known factual article can cover product areas outside the legacy seven
     // topics; the existing deterministic refusal predicate always wins.
     if (c.intent === "off_topic" && !isSupportRefusal(text)) {
@@ -416,7 +440,7 @@ export class SupportRuntime {
         this.context(channel, actor, b).length
       ) {
         const previous = this.contexts.get(
-          this.store.actor(channel, actor) + ":" + b.sessionId,
+          `${this.store.actor(channel, actor)}:${b.sessionId}`,
         )
         c = { intent: "clarification", topic: previous?.topic ?? "clarify" }
       }
@@ -438,11 +462,14 @@ export class SupportRuntime {
 
     if (!this.ownedBinding(channel, actor, b)) {
       this.forget(channel, actor, b.sessionId)
+
       return null
     }
 
     // A closed native drawer is not an instruction to transfer human custody.
-    if (nativeClientCancelled(native, signal)) return null
+    if (nativeClientCancelled(native, signal)) {
+      return null
+    }
 
     // Credible outage can be reported even if AI authority unavailable.
     if (!a?.entitlement?.active) {
@@ -567,12 +594,10 @@ export class SupportRuntime {
     const evidence = currentEvidence.length
       ? currentEvidence
       : retrieveSupportFacts(
-          text +
-            " " +
-            history
-              .filter((item) => item.role === "user")
-              .map((item) => item.text)
-              .join(" "),
+          `${text} ${history
+            .filter((item) => item.role === "user")
+            .map((item) => item.text)
+            .join(" ")}`,
           lang,
           { clarification: c.intent === "clarification" },
         )
@@ -586,6 +611,7 @@ export class SupportRuntime {
       : evidence
     let answer = null
     let actualUsageMicroUsd = null
+
     if (this.respond && scopedEvidence.length && !signal?.aborted) {
       try {
         native?.onProgress?.("compose")
@@ -606,6 +632,7 @@ export class SupportRuntime {
         // Keep the conservative reservation; failure becomes human intake below.
       }
     }
+
     // A voice reservation also covers transcription/synthesis. Never settle it
     // down to the language-model portion alone; the existing call reserve stays.
     if (
@@ -618,6 +645,7 @@ export class SupportRuntime {
         actualMicroUsd: actualUsageMicroUsd,
       })
     }
+
     const fresh = await this.currentTurn(
       channel,
       actor,
@@ -626,8 +654,12 @@ export class SupportRuntime {
       signal,
       Boolean(native),
     )
+
     if (!fresh) {
-      if (nativeClientCancelled(native, signal)) return null
+      if (nativeClientCancelled(native, signal)) {
+        return null
+      }
+
       return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
     }
 
@@ -674,19 +706,23 @@ export class SupportRuntime {
       })
       this.forget(channel, actor)
       this.store.takeover(channel, actor)
+
       return result("human", lang, { handoff: true })
     }
 
-    let audio
+    let audio = undefined
+
     if (channel === "voice") {
       try {
         audio = await this.synthesize?.(answer.text, { lang, signal })
       } catch {
         audio = null
       }
+
       if (!(await this.currentTurn(channel, actor, b, t.deadline, signal))) {
         return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
       }
+
       if (!validReplyWav(audio)) {
         this.report(channel, actor, {
           b,
@@ -695,14 +731,19 @@ export class SupportRuntime {
         })
         this.forget(channel, actor)
         this.store.takeover(channel, actor)
+
         return result("human", lang, { handoff: true })
       }
     }
+
     if (!this.ownedBinding(channel, actor, b)) {
       this.forget(channel, actor, b.sessionId)
+
       return null
     }
+
     this.remember(channel, actor, b, t.deadline, text, answer.text, topic)
+
     return {
       topic,
       text: answer.text,
@@ -900,6 +941,7 @@ export class SupportRuntime {
 
     if (b && !this.ownedBinding("voice", actor, b)) {
       this.forget("voice", actor, b.sessionId)
+
       return null
     }
 
@@ -987,6 +1029,7 @@ export class SupportRuntime {
 
     if (!this.ownedBinding("voice", actor, b)) {
       this.forget("voice", actor, b.sessionId)
+
       return null
     }
 

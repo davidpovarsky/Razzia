@@ -45,6 +45,7 @@ const words = (text) => [
   ),
 ]
 const catalogIds = new Set(catalog.entries.map((entry) => entry.id))
+
 if (
   catalog.schema_version !== 1 ||
   catalog.entries.length !== 77 ||
@@ -78,7 +79,10 @@ export function retrieveSupportFacts(
   lang = "en",
   { clarification = false } = {},
 ) {
-  if (typeof text !== "string" || text.length > 4000) return []
+  if (typeof text !== "string" || text.length > 4000) {
+    return []
+  }
+
   const tokens = words(text)
   const scored = catalog.entries
     .map((entry, index) => {
@@ -92,30 +96,36 @@ export function retrieveSupportFacts(
       const factWords = new Set(
         words(
           entry.facts
-            .map((fact) => (fact.en || "") + " " + (fact.he || ""))
+            .map((fact) => `${fact.en || ""} ${fact.he || ""}`)
             .join(" "),
         ),
       )
-      const score = tokens.reduce(
-        (sum, token) =>
-          sum + (titleWords.has(token) ? 6 : factWords.has(token) ? 1 : 0),
-        0,
-      )
+      const score = tokens.reduce((sum, token) => {
+        if (titleWords.has(token)) {
+          return sum + 6
+        }
+
+        return sum + (factWords.has(token) ? 1 : 0)
+      }, 0)
+
       return { entry, score, index }
     })
     .filter((item) => item.score >= 6)
     .sort((a, b) => b.score - a.score || a.index - b.index)
   const selected = scored.slice(0, 4).map(({ entry }) => project(entry, lang))
+
   if (!selected.length && clarification) {
     return catalog.entries
       .filter((entry) => ["product-flow", "support-access"].includes(entry.id))
       .map((entry) => project(entry, lang))
   }
+
   return selected
 }
 
 export function supportCitations(ids, lang = "en") {
   const wanted = new Set(Array.isArray(ids) ? ids.slice(0, 4) : [])
+
   return catalog.entries
     .filter((entry) => wanted.has(entry.id))
     .map((entry) => ({
@@ -132,12 +142,21 @@ const keys = [
   "handoff",
   "navigationTargetIds",
 ]
+
+function hasBlockedAnswerText(value) {
+  // Match RegExp.test's implicit ToString, including Symbol rejection.
+  const text = `${value}`
+
+  return /https?:|www\.|<\/?[a-z]/iu.test(text) || text.includes("\0")
+}
+
 export function validSupportAnswer(
   value,
   evidence,
   { channel = "web", native = false } = {},
 ) {
   const expected = native ? [...keys, "openUi"] : keys
+
   if (
     !value ||
     typeof value !== "object" ||
@@ -150,7 +169,7 @@ export function validSupportAnswer(
     typeof value.text !== "string" ||
     !value.text.trim() ||
     value.text.length > (channel === "voice" ? 500 : 700) ||
-    /https?:|www\.|<\/?[a-z]|\u0000/iu.test(value.text) ||
+    hasBlockedAnswerText(value.text) ||
     typeof value.uncertain !== "boolean" ||
     typeof value.verificationRequired !== "boolean" ||
     typeof value.handoff !== "boolean" ||
@@ -160,25 +179,35 @@ export function validSupportAnswer(
     value.navigationTargetIds.length > 3 ||
     new Set(value.sourceIds).size !== value.sourceIds.length ||
     new Set(value.navigationTargetIds).size !== value.navigationTargetIds.length
-  )
+  ) {
     return false
+  }
+
   const byId = new Map(evidence.map((entry) => [entry.id, entry]))
+
   if (
     (!value.handoff && !value.sourceIds.length) ||
     value.sourceIds.some((id) => typeof id !== "string" || !byId.has(id))
-  )
+  ) {
     return false
+  }
+
   const cited = value.sourceIds.map((id) => byId.get(id))
   const allowedNavigation = new Set(
     cited.flatMap((entry) => entry.navigationTargetIds),
   )
-  if (value.navigationTargetIds.some((id) => !allowedNavigation.has(id)))
+
+  if (value.navigationTargetIds.some((id) => !allowedNavigation.has(id))) {
     return false
+  }
+
   if (
     cited.some((entry) => entry.verificationRequired) &&
     (!value.uncertain || !value.verificationRequired)
-  )
+  ) {
     return false
+  }
+
   return true
 }
 
@@ -233,11 +262,13 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
       !evidence.length ||
       !Number.isSafeInteger(maxCostMicroUsd) ||
       maxCostMicroUsd <= 0
-    )
+    ) {
       return null
+    }
+
     const selected = evidence.slice(0, 4)
     const prompt = native
-      ? instructions + " " + nativeUiInstructions
+      ? `${instructions} ${nativeUiInstructions}`
       : instructions
     const responseSchema = native
       ? {
@@ -270,9 +301,19 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
         768 * 4 +
         512 <=
       maxCostMicroUsd
-    while (!fits() && previous.length) previous.shift()
-    while (!fits() && selected.length > 1) selected.pop()
-    if (!fits()) return null
+
+    while (!fits() && previous.length) {
+      previous.shift()
+    }
+
+    while (!fits() && selected.length > 1) {
+      selected.pop()
+    }
+
+    if (!fits()) {
+      return null
+    }
+
     try {
       const res = await fetcher("https://api.openai.com/v1/responses", {
         method: "POST",
@@ -301,36 +342,59 @@ export function groundedResponder({ enabled, key, model }, fetcher = fetch) {
           },
         }),
       })
-      if (!res.ok) return null
+
+      if (!res.ok) {
+        return null
+      }
+
       const bytes = await res.arrayBuffer()
-      if (bytes.byteLength > 32768) return null
+
+      if (bytes.byteLength > 32768) {
+        return null
+      }
+
       const output = JSON.parse(Buffer.from(bytes).toString())
       const cost = estimateUsageMicroUsd(output.usage)
-      if (cost !== null && typeof onUsage === "function") onUsage(cost)
+
+      if (cost !== null && typeof onUsage === "function") {
+        onUsage(cost)
+      }
+
       if (
         output.status !== "completed" ||
         !Array.isArray(output.output) ||
         output.output.some(
           (item) => !["message", "reasoning"].includes(item.type),
         )
-      )
+      ) {
         return null
+      }
+
       const content = output.output.flatMap((item) =>
         item.type === "message" ? (item.content ?? []) : [],
       )
+
       if (
         content.some((item) => item.type !== "output_text") ||
         content.length !== 1
-      )
+      ) {
         return null
+      }
+
       const value = JSON.parse(content[0].text)
-      if (!validSupportAnswer(value, selected, { channel, native })) return null
+
+      if (!validSupportAnswer(value, selected, { channel, native })) {
+        return null
+      }
+
       if (
         native &&
         value.openUi !== null &&
         !validNativeUi(value.openUi, value.navigationTargetIds)
-      )
+      ) {
         value.openUi = null
+      }
+
       return value
     } catch {
       return null

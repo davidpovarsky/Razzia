@@ -211,6 +211,7 @@ export function validNativeUi(source, navigationIds = [], factIds = []) {
           return args.length === 1 && safeText(args[0], 2400)
 
         case "Steps":
+
         case "Checklist":
           return args.length === 2 && safeText(args[0]) && textItems(args[1])
 
