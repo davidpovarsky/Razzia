@@ -11,20 +11,9 @@
   "posterAssetId": "time-travellers-original.poster",
   "provenance": "Owner-supplied Dec6 Time Travellers original 3D opening with native current-year plate; remaining live scene composition from supplied Dec8 HTML. Isolated native implementation candidate. NOT_ACCEPTED; no catalogue/customer binding or deployment.",
   "capabilities": {
-    "playModes": [
-      "quiz",
-      "survey"
-    ],
-    "questionTypes": [
-      "single",
-      "multi",
-      "estimation"
-    ],
-    "roles": [
-      "manager",
-      "player",
-      "spectator"
-    ],
+    "playModes": ["quiz", "survey"],
+    "questionTypes": ["single", "multi", "estimation"],
+    "roles": ["manager", "player", "spectator"],
     "minAnswers": 2,
     "maxAnswers": 5,
     "reducedMotion": "same-theme-static",
@@ -295,10 +284,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": true
@@ -315,10 +301,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         },
         {
           "id": "time-travellers-original.audio.lobby.accent",
@@ -329,10 +312,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         }
       ],
@@ -350,10 +330,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -365,10 +342,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": true
@@ -385,10 +359,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "epoch",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -400,10 +371,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "epoch",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": true
@@ -420,9 +388,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "player"
-          ]
+          "roles": ["player"]
         }
       ],
       "customMedia": false
@@ -439,9 +405,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "player"
-          ],
+          "roles": ["player"],
           "inheritPlatform": true
         },
         {
@@ -453,9 +417,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "player"
-          ]
+          "roles": ["player"]
         }
       ],
       "customMedia": false
@@ -472,10 +434,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -487,10 +446,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         },
         {
           "id": "time-travellers-original.audio.timerWarning.urgent",
@@ -501,10 +457,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -516,10 +469,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         }
       ],
@@ -537,10 +487,7 @@
           "priority": 90,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -552,10 +499,7 @@
           "priority": 90,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": false
@@ -572,10 +516,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -587,10 +528,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": false
@@ -607,10 +545,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -622,10 +557,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         },
         {
           "id": "time-travellers-original.audio.revealResults.accent",
@@ -636,10 +568,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -651,10 +580,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -666,10 +592,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -681,10 +604,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -696,10 +616,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         }
       ],
@@ -717,10 +634,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -732,10 +646,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": true
@@ -752,10 +663,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -767,10 +675,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": true
@@ -787,10 +692,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -802,10 +704,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": false
@@ -822,10 +721,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -837,10 +733,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": false
@@ -857,10 +750,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -872,10 +762,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": false
@@ -892,10 +779,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ],
+          "roles": ["manager", "spectator"],
           "inheritPlatform": true
         },
         {
@@ -907,10 +791,7 @@
           "priority": 60,
           "fadeMs": 0,
           "restart": "event",
-          "roles": [
-            "manager",
-            "spectator"
-          ]
+          "roles": ["manager", "spectator"]
         }
       ],
       "customMedia": true
@@ -1127,11 +1008,7 @@
       "closing": "implemented",
       "personalResult": "implemented"
     },
-    "roles": [
-      "manager",
-      "player",
-      "spectator"
-    ],
+    "roles": ["manager", "player", "spectator"],
     "assetPaths": [
       "shared/art/poster.webp",
       "shared/art/backdrop.png",
@@ -1146,13 +1023,7 @@
         "en": "Tadazz brand",
         "he": "מותג Tadazz"
       },
-      "properties": [
-        "width",
-        "opacity",
-        "offsetX",
-        "offsetY",
-        "hidden"
-      ]
+      "properties": ["width", "opacity", "offsetX", "offsetY", "hidden"]
     },
     {
       "id": "theme:trophy",
@@ -1170,12 +1041,7 @@
         "effectDurationMs",
         "hidden"
       ],
-      "effects": [
-        "none",
-        "fade",
-        "zoom-soft",
-        "spotlight"
-      ],
+      "effects": ["none", "fade", "zoom-soft", "spotlight"],
       "defaultEffect": "none"
     },
     {
@@ -1184,10 +1050,7 @@
         "en": "Current-year counter position",
         "he": "מיקום מונה השנה הנוכחית"
       },
-      "properties": [
-        "offsetX",
-        "offsetY"
-      ]
+      "properties": ["offsetX", "offsetY"]
     }
   ]
 }

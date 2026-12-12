@@ -167,7 +167,7 @@ export function applyTransaction(
     sourceQuizId: intent?.source_quiz_id,
     uniqueParticipants:
       intent?.unique_participants === 0 || intent?.unique_participants === 1
-        ? intent?.unique_participants === 1
+        ? intent.unique_participants === 1
         : undefined,
   })
 

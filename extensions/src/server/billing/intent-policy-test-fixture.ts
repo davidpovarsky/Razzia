@@ -15,7 +15,9 @@ import {
 } from "./checkout-provider-test-fixture"
 
 export const providers: Provider[] = ["paddle", "stripe", "creem"]
+
 export const tenant = "policy-snapshot-owner"
+
 export const quizId = "policy-snapshot-owned-quiz"
 
 const reserved = z.object({
@@ -308,7 +310,7 @@ export class PolicyProvider {
   }
 }
 
-type Owned = {
+interface Owned {
   open: () => BillingService
   close: (billing: BillingService) => void
   wait: <T>(promise: Promise<T>, label: string) => Promise<T>
@@ -320,7 +322,7 @@ export async function withPolicyDatabase(
 ) {
   const directory = mkdtempSync(join(tmpdir(), "tql-intent-policy-"))
   const opened = new Set<BillingService>()
-  const inFlight: Promise<unknown>[] = []
+  const inFlight: Array<Promise<unknown>> = []
   const failures: unknown[] = []
   let bodyFailed = false
   let bodyError: unknown = undefined

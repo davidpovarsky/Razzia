@@ -2813,11 +2813,13 @@ const artwork = {
   closing: ClosingArtwork,
   content: RoundArtwork,
 }
+
 export const OriginalArtwork = memo(function OriginalArtwork({
   scene,
 }: {
   scene: StaffPartyScene
 }) {
   const Artwork = artwork[scene]
+
   return <Artwork />
 })

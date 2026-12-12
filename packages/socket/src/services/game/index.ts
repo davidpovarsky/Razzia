@@ -1700,6 +1700,7 @@ class Game {
     }
 
     this.playerManager.setDisconnected(socketId)
+
     // Publish the latest terminal participant count after same-turn disconnects.
     // Every host/audience, active-game and direct-call COUNT stays synchronous.
     if (deferFinishedPlayerCount) {
@@ -1707,6 +1708,7 @@ class Game {
     } else {
       this.playerManager.broadcastCount()
     }
+
     this.round.endIfEveryoneAnswered()
 
     const player = this.playerManager.findById(socketId)

@@ -6,8 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 import { BillingDatabase } from "./database"
 
-type Connection = { close: () => void }
-type Owned = {
+interface Connection {
+  close: () => void
+}
+
+interface Owned {
   raw: () => DatabaseSync
   current: () => BillingDatabase
   close: (connection: Connection) => void

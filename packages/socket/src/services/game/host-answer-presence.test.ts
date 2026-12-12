@@ -5,7 +5,7 @@ import { setup, MANAGER, TICK_MS } from "@razzia/socket/test/game-setup"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 type Room = ReturnType<typeof setup>
-const games: Room["game"][] = []
+const games: Array<Room["game"]> = []
 
 function room(mode: "quiz" | "survey" = QUIZZ_MODES.QUIZ) {
   const questions = [0, 1].map(() =>

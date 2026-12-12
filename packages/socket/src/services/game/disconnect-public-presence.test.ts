@@ -1052,14 +1052,15 @@ describe("FINISHED participant-only COUNT snapshots", () => {
     "flushes a pending terminal count before the real %s reconnect/bootstrap",
     async (role) => {
       const value = await finished()
-      const returning = await member(
-        role,
-        role === "manager"
-          ? value.manager
-          : role === "player"
-            ? value.players[0]
-            : undefined,
-      )
+      let identity: Member | undefined
+
+      if (role === "manager") {
+        identity = value.manager
+      } else if (role === "player") {
+        identity = value.players[0]
+      }
+
+      const returning = await member(role, identity)
       await leaveObservers(value)
       const received: number[] = []
       value.players[2].socket.on(EVENTS.GAME.TOTAL_PLAYERS, (count: number) => {
@@ -1104,13 +1105,16 @@ describe("FINISHED participant-only COUNT snapshots", () => {
                 ? QUIZZ_MODES.SURVEY
                 : QUIZZ_MODES.QUIZ,
             )
+
       if (scope === "native-active") {
         await voting(value)
       }
+
       await leaveObservers(value)
 
       for (const [index, player] of value.players.slice(0, 2).entries()) {
         const socket = native(player)
+
         if (scope === "native-then-direct" && index === 1) {
           value.game.setPlayerDisconnected(socket.id)
         } else {
@@ -1134,6 +1138,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
       game: Game,
     ): Array<Fact & { receivedAt: string }> {
       const config = process.env.CONFIG_PATH
+
       if (!config) {
         throw new Error("The original socket test setup did not own a config")
       }
@@ -1141,6 +1146,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
       const db = new DatabaseSync(join(config, "tadazz-activity.sqlite"), {
         readOnly: true,
       })
+
       try {
         return db
           .prepare(
@@ -1169,6 +1175,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
             } else {
               expect(fact).not.toHaveProperty("receivedAt")
             }
+
             return { ...fact, receivedAt }
           })
       } finally {
@@ -1201,7 +1208,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
       "participant-only checkpoint replay",
     )
     await settle()
-    const states = value.players[2].states
+    const { states } = value.players[2]
     const firstActive = states.findIndex((state) => state.phase !== "finished")
     expect(firstActive).toBeGreaterThanOrEqual(0)
     expect(

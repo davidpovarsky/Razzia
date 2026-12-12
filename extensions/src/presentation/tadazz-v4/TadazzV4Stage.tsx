@@ -145,13 +145,19 @@ export const TadazzV4Stage = forwardRef<
       setContentCapabilities((current) => {
         const next = new Map(current)
         next.set(instanceId, capability)
+
         return next
       })
+
       return () => {
         setContentCapabilities((current) => {
-          if (!current.has(instanceId)) return current
+          if (!current.has(instanceId)) {
+            return current
+          }
+
           const next = new Map(current)
           next.delete(instanceId)
+
           return next
         })
       }
@@ -237,6 +243,7 @@ export const TadazzV4Stage = forwardRef<
 
       const scale = Math.min(vw / layout.width, vh / stageHeight)
       element.style.setProperty("--scale", String(scale > 0 ? scale : 0.0001))
+
       if (nativePortraitSupported) {
         setNativeLayout((current) =>
           current.portrait === layout.portrait &&
@@ -281,7 +288,10 @@ export const TadazzV4Stage = forwardRef<
     }
   }, [fitRevision, originalFamily, nativePortraitSupported])
   const start = useCallback(
-    (scene: TadazzV4Scene, data: TadazzV4Data): Promise<boolean> => {
+    (
+      requestedScene: TadazzV4Scene,
+      requestedData: TadazzV4Data,
+    ): Promise<boolean> => {
       const revision = sequence.current + 1
       // Superseded play requests settle predictably, including pending React renders.
       sequence.current = revision
@@ -297,15 +307,19 @@ export const TadazzV4Stage = forwardRef<
         pausedCountdownRemainingMsRef.current,
       )
       const nextData =
-        scene === "countdown" && remainingMs !== undefined
-          ? { ...data, remainingSeconds: remainingMs / 1000 }
-          : data
+        requestedScene === "countdown" && remainingMs !== undefined
+          ? { ...requestedData, remainingSeconds: remainingMs / 1000 }
+          : requestedData
       setView((previous) => ({
-        scene,
+        scene: requestedScene,
         data: normalizeData(nextData),
         revision,
         contentRevision:
-          previous && continuesQuestionStage(previous, { scene, data })
+          previous &&
+          continuesQuestionStage(previous, {
+            scene: requestedScene,
+            data: requestedData,
+          })
             ? previous.contentRevision
             : revision,
       }))

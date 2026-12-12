@@ -225,7 +225,7 @@ describe("Prospective checkout policy snapshots — real service, synthetic prov
       })
       expect(granted.expires_at - granted.starts_at).toBe(30 * dayMs)
       const licence = required(
-        reopened.snapshot(otherTenant).eventLicences.at(0),
+        reopened.snapshot(otherTenant).eventLicences?.at(0),
         "explicit legacy fixture licence",
       )
 
@@ -276,89 +276,97 @@ describe("Prospective checkout policy snapshots — real service, synthetic prov
   ] as const)("%s", async (id, originalPolicy, oppositePolicy) => {
     const provider = new PolicyProvider("paddle")
 
-    await withPolicyDatabase(provider, async (owned) => {
-      const billing = owned.open()
-      const plan = required(provider.config.catalog.at(0), "event plan")
-      const original = {
-        id: "policy-existing-grant",
-        transactionId: "policy-existing-transaction",
-        tenantId: tenant,
-        sourceQuizId: quizId,
-        plan,
-        startsAt: Date.now(),
-        expiresAt: null,
-        uniqueParticipants: originalPolicy,
-      }
-      const other = {
-        ...original,
-        id: "policy-other-grant",
-        transactionId: "policy-other-transaction",
-        tenantId: otherTenant,
-        uniqueParticipants: oppositePolicy,
-      }
+    await withPolicyDatabase(
+      provider,
+      (owned) =>
+        new Promise<void>((resolve) => {
+          const billing = owned.open()
+          const plan = required(provider.config.catalog.at(0), "event plan")
+          const original = {
+            id: "policy-existing-grant",
+            transactionId: "policy-existing-transaction",
+            tenantId: tenant,
+            sourceQuizId: quizId,
+            plan,
+            startsAt: Date.now(),
+            expiresAt: null,
+            uniqueParticipants: originalPolicy,
+          }
+          const other = {
+            ...original,
+            id: "policy-other-grant",
+            transactionId: "policy-other-transaction",
+            tenantId: otherTenant,
+            uniqueParticipants: oppositePolicy,
+          }
 
-      recordPurchase(billing.database, original)
-      recordPurchase(billing.database, other)
-      billing.database.sql
-        .prepare(
-          "INSERT INTO billing_games(game_id,tenant_id,grant_id,participants,started_at,phone_minutes,source_quiz_id,room_mode) VALUES (?,?,?,?,?,?,?,?)",
-        )
-        .run(
-          "synthetic-started-room",
-          tenant,
-          original.id,
-          20,
-          original.startsAt,
-          0,
-          quizId,
-          "live",
-        )
-      billing.database.sql
-        .prepare(
-          "INSERT INTO billing_participants(game_id,identity) VALUES (?,?)",
-        )
-        .run("synthetic-started-room", "synthetic-retained-room-identity")
+          recordPurchase(billing.database, original)
+          recordPurchase(billing.database, other)
+          billing.database.sql
+            .prepare(
+              "INSERT INTO billing_games(game_id,tenant_id,grant_id,participants,started_at,phone_minutes,source_quiz_id,room_mode) VALUES (?,?,?,?,?,?,?,?)",
+            )
+            .run(
+              "synthetic-started-room",
+              tenant,
+              original.id,
+              20,
+              original.startsAt,
+              0,
+              quizId,
+              "live",
+            )
+          billing.database.sql
+            .prepare(
+              "INSERT INTO billing_participants(game_id,identity) VALUES (?,?)",
+            )
+            .run("synthetic-started-room", "synthetic-retained-room-identity")
 
-      if (originalPolicy) {
-        billing.database.sql
-          .prepare(
-            "INSERT INTO billing_grant_participants(grant_id,mode,identity) VALUES (?,?,?)",
+          if (originalPolicy) {
+            billing.database.sql
+              .prepare(
+                "INSERT INTO billing_grant_participants(grant_id,mode,identity) VALUES (?,?,?)",
+              )
+              .run(original.id, "live", "synthetic-retained-live-identity")
+          }
+
+          const before = financialState(billing)
+
+          expect(before.grants).toHaveLength(2)
+          expect(before.purchases).toHaveLength(2)
+          expect(before.participants).toHaveLength(originalPolicy ? 1 : 0)
+          expect(before.games).toHaveLength(1)
+          expect(before.roomParticipants).toHaveLength(1)
+          expect(
+            billing.database.sql
+              .prepare(
+                "SELECT unique_participants FROM billing_grants WHERE id=?",
+              )
+              .get(original.id),
+          ).toEqual({ unique_participants: Number(originalPolicy) })
+          recordPurchase(billing.database, {
+            ...original,
+            uniqueParticipants: oppositePolicy,
+          })
+
+          expect(
+            financialState(billing),
+            "A repeated purchase cannot alter issued policy, source, dates, usage or another tenant",
+          ).toEqual(before)
+          expect(provider.requests).toEqual([])
+          console.info(
+            "TQL_INTENT_POLICY_OBSERVATION",
+            JSON.stringify({
+              id,
+              originalPolicy: Number(originalPolicy),
+              replayInputPolicy: Number(oppositePolicy),
+              issuedGrantPreserved: true,
+              otherTenantPreserved: true,
+            }),
           )
-          .run(original.id, "live", "synthetic-retained-live-identity")
-      }
 
-      const before = financialState(billing)
-
-      expect(before.grants).toHaveLength(2)
-      expect(before.purchases).toHaveLength(2)
-      expect(before.participants).toHaveLength(originalPolicy ? 1 : 0)
-      expect(before.games).toHaveLength(1)
-      expect(before.roomParticipants).toHaveLength(1)
-      expect(
-        billing.database.sql
-          .prepare("SELECT unique_participants FROM billing_grants WHERE id=?")
-          .get(original.id),
-      ).toEqual({ unique_participants: Number(originalPolicy) })
-      recordPurchase(billing.database, {
-        ...original,
-        uniqueParticipants: oppositePolicy,
-      })
-
-      expect(
-        financialState(billing),
-        "A repeated purchase cannot alter issued policy, source, dates, usage or another tenant",
-      ).toEqual(before)
-      expect(provider.requests).toEqual([])
-      console.info(
-        "TQL_INTENT_POLICY_OBSERVATION",
-        JSON.stringify({
-          id,
-          originalPolicy: Number(originalPolicy),
-          replayInputPolicy: Number(oppositePolicy),
-          issuedGrantPreserved: true,
-          otherTenantPreserved: true,
+          resolve()
         }),
-      )
-    })
+    )
   })
 })

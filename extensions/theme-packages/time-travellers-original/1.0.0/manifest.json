@@ -111,8 +111,8 @@
     {
       "path": "theme/theme.json",
       "kind": "descriptor",
-      "bytes": 36511,
-      "sha256": "89c52afb9a8a5c2a6b9f1af405c3d545c1056c1972173fabbd26f737cec44462",
+      "bytes": 35013,
+      "sha256": "532fb99df465d0ce290aafcbae04e3edaac674fb3e19d75bc011ba998f2ca039",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true
