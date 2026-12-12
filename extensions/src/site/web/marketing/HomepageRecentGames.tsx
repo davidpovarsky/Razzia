@@ -177,6 +177,70 @@ function AccountRecentGames({ accountId }: { accountId: string }) {
     return null
   }
 
+  const renderRecentContent = () => {
+    if (loading) {
+      return (
+        <div className="homepage-recents__state" role="status">
+          <p>{t("Loading your games…")}</p>
+        </div>
+      )
+    }
+
+    if (failed) {
+      return (
+        <div className="homepage-recents__state" role="alert">
+          <p>{t("Could not load your games")}</p>
+          <SiteButton
+            className="btn btn-outline"
+            onClick={() =>
+              void (profile.isError ? profile.refetch() : games.refetch())
+            }
+          >
+            {t("Retry")}
+          </SiteButton>
+        </div>
+      )
+    }
+
+    if (recent.length === 0) {
+      return (
+        <div className="homepage-recents__state homepage-recents__empty">
+          <FolderOpen size={32} aria-hidden="true" />
+          <p>{t("Let's create your first game.")}</p>
+          <SiteLink className="btn btn-primary" href="/studio/create">
+            <Plus size={18} aria-hidden="true" />
+            {t("Create a game")}
+          </SiteLink>
+        </div>
+      )
+    }
+
+    return (
+      <InlineGamePreviewBoundary
+        enabled
+        isolate
+        provider={previewProvider}
+        routeKey={accountId}
+      >
+        <ul className="homepage-recents__grid">
+          {recent.map((game) => (
+            <li key={game.id}>
+              <HomepageRecentGame
+                game={game}
+                licence={quizLicence(billing.data?.eventLicences, game.id)}
+                licenceKnown={Boolean(
+                  billing.isSuccess &&
+                  billing.data.eventLicences &&
+                  !billing.data.legacyAccess,
+                )}
+              />
+            </li>
+          ))}
+        </ul>
+      </InlineGamePreviewBoundary>
+    )
+  }
+
   return (
     <section
       className="wide homepage-recents"
@@ -198,55 +262,7 @@ function AccountRecentGames({ accountId }: { accountId: string }) {
           />
         </SiteLink>
       </div>
-      {loading ? (
-        <div className="homepage-recents__state" role="status">
-          <p>{t("Loading your games…")}</p>
-        </div>
-      ) : failed ? (
-        <div className="homepage-recents__state" role="alert">
-          <p>{t("Could not load your games")}</p>
-          <SiteButton
-            className="btn btn-outline"
-            onClick={() =>
-              void (profile.isError ? profile.refetch() : games.refetch())
-            }
-          >
-            {t("Retry")}
-          </SiteButton>
-        </div>
-      ) : recent.length === 0 ? (
-        <div className="homepage-recents__state homepage-recents__empty">
-          <FolderOpen size={32} aria-hidden="true" />
-          <p>{t("Let's create your first game.")}</p>
-          <SiteLink className="btn btn-primary" href="/studio/create">
-            <Plus size={18} aria-hidden="true" />
-            {t("Create a game")}
-          </SiteLink>
-        </div>
-      ) : (
-        <InlineGamePreviewBoundary
-          enabled
-          isolate
-          provider={previewProvider}
-          routeKey={accountId}
-        >
-          <ul className="homepage-recents__grid">
-            {recent.map((game) => (
-              <li key={game.id}>
-                <HomepageRecentGame
-                  game={game}
-                  licence={quizLicence(billing.data?.eventLicences, game.id)}
-                  licenceKnown={Boolean(
-                    billing.isSuccess &&
-                    billing.data.eventLicences &&
-                    !billing.data.legacyAccess,
-                  )}
-                />
-              </li>
-            ))}
-          </ul>
-        </InlineGamePreviewBoundary>
-      )}
+      {renderRecentContent()}
     </section>
   )
 }

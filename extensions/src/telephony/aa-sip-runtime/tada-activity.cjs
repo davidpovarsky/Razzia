@@ -18,7 +18,7 @@ function createActivityReporter({
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 1000)
     timer.unref?.()
-    inFlight++
+    inFlight += 1
     Promise.resolve()
       .then(() =>
         request(endpoint, {
@@ -32,10 +32,10 @@ function createActivityReporter({
         }),
       )
       .then((response) => response.body?.cancel())
-      .catch(() => {})
+      .catch(() => undefined)
       .finally(() => {
         clearTimeout(timer)
-        inFlight--
+        inFlight -= 1
       })
   }
 }

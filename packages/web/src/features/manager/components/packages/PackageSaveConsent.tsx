@@ -174,7 +174,11 @@ function parseInspection(value: unknown, requestId: string): SaveInspection {
       }
 
       const parsed = packageContentLabelSchema.safeParse(item)
-      if (!parsed.success) throw new Error("PACKAGE_SAVE_RESPONSE")
+
+      if (!parsed.success) {
+        throw new Error("PACKAGE_SAVE_RESPONSE")
+      }
+
       return parsed.data
     },
   )

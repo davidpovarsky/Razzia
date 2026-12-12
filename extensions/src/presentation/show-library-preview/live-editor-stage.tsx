@@ -181,24 +181,24 @@ export function LiveEditorStagePreview({
   const { appearance } = selectedAppearance
   const reducedMotion = useReducedMotion()
   const snapshot = useMemo(() => {
-    const snapshot = rawSnapshot
+    const currentSnapshot = rawSnapshot
 
-    if (!snapshot || !appearance || selectedAppearance.mixed) {
-      return snapshot
+    if (!currentSnapshot || !appearance || selectedAppearance.mixed) {
+      return currentSnapshot
     }
 
     return {
-      ...snapshot,
+      ...currentSnapshot,
       show: tadaShowV1Schema.parse({
-        ...snapshot.show,
+        ...currentSnapshot.show,
         defaults: {
-          ...snapshot.show.defaults,
+          ...currentSnapshot.show.defaults,
           showTheme: appearance.document.selection,
         },
-        cards: snapshot.show.cards.map((card) => {
+        cards: currentSnapshot.show.cards.map((card) => {
           const scope = applicationCardThemeScope(
             appearance,
-            snapshot.scopeIds?.[card.key] ?? card.key,
+            currentSnapshot.scopeIds?.[card.key] ?? card.key,
             card.themeOverrides,
           )
 
@@ -258,16 +258,18 @@ export function LiveEditorStagePreview({
       committedCallback.current?.(replay)
     }
   }, [usesApplicationStage, phase, replay, revision])
+  let fallbackReason = "renderer-unavailable"
+
+  if (!snapshot) {
+    fallbackReason = "incomplete-draft"
+  } else if (selectedAppearance.required && !appearance) {
+    fallbackReason = "composition-not-admitted"
+  }
+
   const fallback = (
     <div
       data-editor-preview-fallback
-      data-editor-preview-fallback-reason={
-        !snapshot
-          ? "incomplete-draft"
-          : selectedAppearance.required && !appearance
-            ? "composition-not-admitted"
-            : "renderer-unavailable"
-      }
+      data-editor-preview-fallback-reason={fallbackReason}
       className="relative flex h-full min-h-0 w-full flex-1 flex-col"
     >
       {children}

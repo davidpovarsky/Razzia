@@ -9,6 +9,7 @@
   "devDependencies": {
     "@playwright/test": "^1.64.0",
     "@types/node": "catalog:",
-    "i18next": "catalog:"
+    "i18next": "catalog:",
+    "zod": "catalog:"
   }
 }

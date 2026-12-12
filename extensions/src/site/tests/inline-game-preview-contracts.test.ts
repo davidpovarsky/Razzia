@@ -44,7 +44,7 @@ function familySession() {
     },
     { role: "spectator", locale: "en", reducedMotion: false },
   )
-  const session: GamePreviewSession = {
+  const session = {
     source: draft.source,
     plan: resolveApplicationPreviewPlan(draft),
     coverage: "full-show",
@@ -58,7 +58,7 @@ function familySession() {
     replay: vi.fn(),
     seekChapter: vi.fn(),
     dispose: vi.fn(),
-  }
+  } satisfies GamePreviewSession
 
   return { familySelection, session }
 }
@@ -107,9 +107,12 @@ describe("inline consumer source contract, not ACL/executable admission", () => 
       [{ ...chapter, duration: { kind: "known", milliseconds: Infinity } }],
     ]
 
-    for (const chapters of invalid) {
+    for (const invalidChapters of invalid) {
       expect(
-        sessionMatchesSelection({ ...session, chapters }, familySelection),
+        sessionMatchesSelection(
+          { ...session, chapters: invalidChapters },
+          familySelection,
+        ),
       ).toBe(false)
     }
     expect(session.mount).not.toHaveBeenCalled()

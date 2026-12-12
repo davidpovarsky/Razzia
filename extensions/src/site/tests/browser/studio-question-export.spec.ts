@@ -213,21 +213,33 @@ async function reachRotatedExport(
       viewport,
       documentScroll: await page.evaluate(() => ({ x: scrollX, y: scrollY })),
     })
-    if (visible) break
+
+    if (visible) {
+      break
+    }
+
     const surface = await library.boundingBox()
-    if (!surface) throw new Error("Original library dialog is not rendered")
+
+    if (!surface) {
+      throw new Error("Original library dialog is not rendered")
+    }
+
     const left = Math.max(0, surface.x),
       right = Math.min(viewport.width, surface.x + surface.width)
     const top = Math.max(0, surface.y),
       bottom = Math.min(viewport.height, surface.y + surface.height)
-    if (right - left < 24 || bottom - top < 24)
+
+    if (right - left < 24 || bottom - top < 24) {
       throw new Error("Library dialog has no visible wheel target")
+    }
+
     await page.mouse.move(right - 8, top + (bottom - top) / 2)
     await page.mouse.wheel(0, 350)
     await page.waitForTimeout(100)
   }
   await expect(button).toBeInViewport({ ratio: 1 })
   await expect(button).toBeEnabled()
+
   return samples
 }
 
@@ -293,6 +305,7 @@ for (const scenario of [
       ).toBeEnabled()
       const before = await observedSnapshot(page)
       const savedBefore = await persisted(page, quizId)
+
       if (
         !(await page.getByTestId("studio-question-library-button").isVisible())
       ) {
@@ -303,6 +316,7 @@ for (const scenario of [
           })
           .click()
       }
+
       await expect(
         page.getByTestId("studio-question-library-button"),
       ).toBeVisible()
@@ -381,7 +395,7 @@ for (const scenario of [
       )
       await page.screenshot({
         path: join(
-          evidence!,
+          evidence,
           "screenshots",
           `${scenario.name}-export-rotated-actions.png`,
         ),
@@ -424,7 +438,7 @@ for (const scenario of [
       ).toBeFocused()
       await page.screenshot({
         path: join(
-          evidence!,
+          evidence,
           "screenshots",
           `${scenario.name}-export-rotated-return-focus.png`,
         ),

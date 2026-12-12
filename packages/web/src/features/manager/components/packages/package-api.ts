@@ -90,6 +90,7 @@ export function withPackageContentLabels(path: string): string {
     PACKAGE_CONTENT_LABELS_QUERY,
     PACKAGE_CONTENT_LABELS_VERSION,
   )
+
   return url.pathname + url.search
 }
 
@@ -105,5 +106,6 @@ export async function packageReceiptJson(
     receipt.contentLabels,
     receipt.manifest.contents,
   )
+
   return contentLabels === undefined ? receipt : { ...receipt, contentLabels }
 }

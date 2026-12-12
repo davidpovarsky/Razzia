@@ -117,11 +117,12 @@ export function ApplicationPreviewStage(props: ApplicationPreviewStageProps) {
   const definition = selection
     ? registry.get(selection.id, selection.version)
     : registry.classic()
+
   return frame.packageContext && definition?.kind === "sandboxed-react" ? (
     <PackageApplicationPreviewStage
       {...props}
-      renderNative={(frame) => (
-        <NativeApplicationPreviewStage {...props} frame={frame} />
+      renderNative={(nativeFrame) => (
+        <NativeApplicationPreviewStage {...props} frame={nativeFrame} />
       )}
     />
   ) : (
@@ -193,34 +194,37 @@ function NativeApplicationPreviewStage({
   const cardScopeId = card
     ? (frame.scopeIds?.[card.key] ?? card.key)
     : undefined
-  const theme = useMemo(
-    () =>
-      resolveShowTheme({
-        selection: mixedAppearance?.document.selection ?? activeSelection,
-        scope: frame.stagePhase
-          ? undefined
-          : mixedAppearance
-            ? applicationCardThemeScope(
-                mixedAppearance,
-                cardScopeId,
-                card?.themeOverrides,
-              )
-            : card?.themeOverrides,
-        role: frame.role,
-        registry,
-        editableElements: frame.appearance?.document.editableElements,
-      }),
-    [
-      activeSelection,
-      mixedAppearance,
-      cardScopeId,
-      card,
-      frame.role,
-      frame.stagePhase,
+  const theme = useMemo(() => {
+    const selection = mixedAppearance?.document.selection ?? activeSelection
+    let scope: unknown = undefined
+
+    if (!frame.stagePhase) {
+      scope = mixedAppearance
+        ? applicationCardThemeScope(
+            mixedAppearance,
+            cardScopeId,
+            card?.themeOverrides,
+          )
+        : card?.themeOverrides
+    }
+
+    return resolveShowTheme({
+      selection,
+      scope,
+      role: frame.role,
       registry,
-      frame.appearance?.document.editableElements,
-    ],
-  )
+      editableElements: frame.appearance?.document.editableElements,
+    })
+  }, [
+    activeSelection,
+    mixedAppearance,
+    cardScopeId,
+    card,
+    frame.role,
+    frame.stagePhase,
+    registry,
+    frame.appearance?.document.editableElements,
+  ])
   const celebrationResult = useMemo(() => {
     if (
       frame.show.defaults?.showTheme?.id !== "the-big-12" ||
@@ -239,8 +243,10 @@ function NativeApplicationPreviewStage({
       const final =
         afterLastQuestion &&
         !remaining.some((next) => next.kind === "leaderboard")
+
       return final ? "podium" : "leaderboard"
     }
+
     if (
       card.kind === "animation" &&
       card.preset === "grand-finale" &&
@@ -248,9 +254,11 @@ function NativeApplicationPreviewStage({
     ) {
       return "winner"
     }
+
     if (card.kind === "closing") {
       return "closing"
     }
+
     return undefined
   }, [card, chapter, frame.show.cards, frame.show.defaults?.showTheme?.id])
 
@@ -756,6 +764,7 @@ function NativeApplicationPreviewStage({
     }
 
     let current = true
+
     if (!frame.clock.paused) {
       handle.resumeAnimations?.()
     }
@@ -796,6 +805,7 @@ function NativeApplicationPreviewStage({
     if (frame.clock.paused) {
       handle.pauseAnimations?.(countdownRemainingMs)
     }
+
     return () => {
       current = false
     }
@@ -942,7 +952,10 @@ function NativeApplicationPreviewStage({
                       ref={stage}
                       direction={frame.locale === "he" ? "rtl" : "ltr"}
                       themeSlot={slot}
-                      authoredInterim={usesAuthoredNativeInterim(theme, safeConfig?.kind)}
+                      authoredInterim={usesAuthoredNativeInterim(
+                        theme,
+                        safeConfig?.kind,
+                      )}
                       labels={labels.labels}
                       v4Labels={
                         guessOffLook

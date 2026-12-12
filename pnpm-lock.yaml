@@ -199,6 +199,9 @@ importers:
       i18next:
         specifier: 'catalog:'
         version: 26.4.3(typescript@7.0.2)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.6
 
   packages/socket:
     dependencies:

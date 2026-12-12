@@ -6,8 +6,8 @@ function fixture() {
   const nextTenant = vi.fn(() => ({ tenant_id: "fixture-tenant" }))
   const inbox = vi.fn()
   const creem = vi.fn()
-  const stripe = vi.fn(async () => undefined)
-  const reconcile = vi.fn(async () => undefined)
+  const stripe = vi.fn(() => Promise.resolve(undefined))
+  const reconcile = vi.fn(() => Promise.resolve(undefined))
 
   return {
     nextTenant,
