@@ -29,9 +29,11 @@ function sameAsset(
   if (!first || !second) {
     return false
   }
+
   if (first === second) {
     return true
   }
+
   try {
     // Keep origin, query and fragment identity. A foreign URL with the same
     // pathname is authored media, not the local declared theme asset.
@@ -76,8 +78,8 @@ export function resolveInstructionBackdrop({
     background?.borderRadius,
   )
   const authoredPresentation = Boolean(
-    data.backgroundFill ||
-    data.backgroundTreatment ||
+    Boolean(data.backgroundFill) ||
+    Boolean(data.backgroundTreatment) ||
     (data.backgroundFit && data.backgroundFit !== "cover") ||
     (data.backgroundPosition && data.backgroundPosition !== "center") ||
     data.backgroundOverlayOpacity ||

@@ -15,6 +15,12 @@ export interface PackageRevealClock {
   paused: boolean
 }
 
+function previousPauseState(
+  clock: PackageRevealClock | null,
+): boolean | undefined {
+  return clock?.paused
+}
+
 /** Server transport edges may correct the clock; ordinary presence updates cannot rewind it. */
 export function advancePackageRevealClock(
   previous: PackageRevealClock | null,
@@ -35,14 +41,22 @@ export function advancePackageRevealClock(
     Number.isFinite(input.elapsedMs) &&
     (!sameResult ||
       input.paused ||
-      input.paused !== previous?.paused ||
+      input.paused !== previousPauseState(previous) ||
       reconnected)
-  const elapsedMs = authoritative
-    ? Math.max(0, input.elapsedMs ?? 0)
-    : sameResult
-      ? previous.elapsedMs +
+  const elapsedMs = (() => {
+    if (authoritative) {
+      return Math.max(0, input.elapsedMs ?? 0)
+    }
+
+    if (sameResult) {
+      return (
+        previous.elapsedMs +
         (previous.paused ? 0 : Math.max(0, input.now - previous.sampledAt))
-      : Math.max(0, input.now - (input.startedAt ?? input.now))
+      )
+    }
+
+    return Math.max(0, input.now - (input.startedAt ?? input.now))
+  })()
 
   return {
     identity: input.identity,

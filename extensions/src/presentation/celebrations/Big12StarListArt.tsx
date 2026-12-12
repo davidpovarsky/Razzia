@@ -28,7 +28,9 @@ export function Big12StarListArt({ data }: { data: TadazzV4Data }) {
     })
   useNativeStageCapability("big12-star-list", enabled)
 
-  if (!enabled) return null
+  if (!enabled) {
+    return null
+  }
 
   return (
     <>

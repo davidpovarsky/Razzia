@@ -95,3 +95,57 @@ test("invalid optional UI keeps the valid grounded text instead of making a seco
   assert.equal(answer.openUi, null)
   assert.equal(calls, 1)
 })
+
+test("native UI rejects every raw C0 code point inside quoted tokens", () => {
+  for (let code = 0; code < 32; code += 1) {
+    const value = `a${String.fromCodePoint(code)}b`
+    const sources = [
+      `root = SupportCard("Title", [Text("${value}")])`,
+      `root = SupportCard("Title", [t])\nt = Text("${value}")`,
+      `root = SupportCard("Title", [Navigate("${value}")])`,
+      `root = SupportCard("Title", [LiveFact("${value}")])`,
+    ]
+
+    for (const source of sources) {
+      assert.equal(
+        validNativeUi(source, [value], [value]),
+        false,
+        `Raw C0 code point ${code} must not be accepted`,
+      )
+    }
+  }
+})
+
+test("native UI preserves JSON-escaped controls and supplied opaque IDs", () => {
+  for (let code = 0; code < 32; code += 1) {
+    const value = `a${String.fromCodePoint(code)}b`
+    const escaped = `a\\u${code.toString(16).padStart(4, "0")}b`
+    assert.equal(
+      validNativeUi(`root = SupportCard("Title", [Text("${escaped}")])`),
+      code !== 0,
+      `Escaped C0 code point ${code} must retain the display-text rule`,
+    )
+
+    const source = `root = SupportCard("Title", [Navigate("${escaped}"), LiveFact("${escaped}")])`
+    assert.equal(validNativeUi(source, [value], [value]), true)
+    assert.equal(validNativeUi(source, [], [value]), false)
+    assert.equal(validNativeUi(source, [value], []), false)
+  }
+
+  for (const escaped of [
+    '\\"',
+    "\\\\",
+    "\\/",
+    "\\b",
+    "\\f",
+    "\\n",
+    "\\r",
+    "\\t",
+  ]) {
+    assert.equal(
+      validNativeUi(`root = SupportCard("Title", [Text("a${escaped}b")])`),
+      true,
+      `Legal JSON escape ${escaped} must remain accepted`,
+    )
+  }
+})

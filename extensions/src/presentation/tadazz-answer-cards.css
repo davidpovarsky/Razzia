@@ -190,7 +190,7 @@ button.tdz-answer-card:not(:disabled):hover {
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: #eaff55;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  text-shadow: none;
 }
 .tdz-answer-card__track {
   position: absolute;

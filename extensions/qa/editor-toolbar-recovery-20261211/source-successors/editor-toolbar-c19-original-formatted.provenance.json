@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "kind": "EDITOR_TOOLBAR_THREE_SOURCE_ACTUAL_FORMATTER_LINEAGE",
+  "status": "ACTUAL_FORMATTED_SOURCE_ACCEPTED_APPLICATION_NOT_QUALIFIED",
+  "preparedAtUtc": "2026-12-12T06:19:18.294053+00:00",
+  "sourceBase": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+  "sourceTree": "a61050543223d349e842d416d6dc15fe60efce4b",
+  "compositionParent": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+  "repositoryPath": "extensions/qa/editor-toolbar-recovery-20261211/source-successors/editor-toolbar-c19-original-formatted.provenance.json",
+  "writePolicy": "ADD_ONLY_FAIL_IF_DESTINATION_EXISTS",
+  "publicationState": "PROPOSED_C20_ADDITIVE_RECORD_NOT_COMMITTED",
+  "actualSourceAcceptance": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/root-actual-source-review-v1/ROOT_ENGINEERING11_ACTUAL_POSTIMAGE_ACCEPTANCE_v1.json",
+    "bytes": 30429,
+    "sha256": "e32c0571bc3be11072a0673a44c1e977edc451bc72c6fc2d8b7413835fbda24a"
+  },
+  "priorImmutableProposal": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/PROPOSED_EDITOR3_ACTUAL_FORMATTER_LINEAGE_v1.json",
+    "bytes": 19432,
+    "sha256": "2b5c4f90cdada1266a4f339360201aa89d246439d9e0f98bcee14523c66d2935"
+  },
+  "semanticSourceProposal": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-editor-toolbar-maintained-source-recovery-45bfb9f5/source-proposal-v1/EDITOR_TOOLBAR_THREE_SOURCE_PROPOSAL_v1.json",
+    "bytes": 16530,
+    "sha256": "bbfcd3ad489604776f5e2fc864f940dd1d1a532f073da23c1e38ab687f41d73a"
+  },
+  "semanticSourceMap": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-editor-toolbar-maintained-source-recovery-45bfb9f5/source-proposal-v1/CURRENT_C18_THREE_SOURCE_MAP_v1.json",
+    "bytes": 4859,
+    "sha256": "82d4a418a4b306d99c921231691d4114a7c6291e6bbe4d4f4919256a025145da"
+  },
+  "semanticRootAcceptance": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-editor-toolbar-maintained-source-recovery-45bfb9f5/root-source-review-v1/ROOT_EDITOR3_SOURCE_ACCEPTANCE_v1.json",
+    "bytes": 5783,
+    "sha256": "fcf272b1bc18727f44db971cad92116bda4ec25fe5a2b20460da4b498b7cae82"
+  },
+  "selectedSources": [
+    {
+      "repositoryPath": "extensions/qa/editor-toolbar-recovery-20261211/native-check.mjs",
+      "bytes": 24055,
+      "sha256": "e50d907f21d9aeddc8c016591acfd4275e6e128a73c828bf2d2f0b943feb71a0",
+      "gitBlob": "c754702530b5474c6073d61470a2e7e5e346c033",
+      "currentC19Preimage": {
+        "commit": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+        "mode": "100644",
+        "gitBlob": "ca8fee00f5513d6773caab7f25c377bb72a32deb",
+        "bytes": 18979,
+        "sha256": "3d5ba88761c0af9b42cfc7603c62510befc3c46ea5c5619def6dbf507fc158b1"
+      },
+      "acceptedSemanticInput": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/source-preparation-v1/inputs/extensions/qa/editor-toolbar-recovery-20261211/native-check.mjs",
+        "bytes": 20211,
+        "sha256": "3fc1849c1062b5cd311060d79f3160356dacccc5ffd181ab2b1e6ef3e3d9a739"
+      },
+      "actualFormatterPatch": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/patches/formatter-08.patch",
+        "bytes": 41247,
+        "sha256": "f79544997ad067dcfbaff04701b8cb3a6bdaf5139c8c8d90ea58378d9bf8b54b"
+      }
+    },
+    {
+      "repositoryPath": "extensions/qa/editor-toolbar-recovery-20261211/context.tsx",
+      "bytes": 2092,
+      "sha256": "de6a1bcb830453822635438b9b20be2478de7ab73841d3d68497832d3241a9d0",
+      "gitBlob": "71a4fecd50dbd89a3b89715c4463a50e5ad0fb34",
+      "currentC19Preimage": {
+        "commit": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+        "mode": "100644",
+        "gitBlob": "a51179416487bbf5d4f8ce17607c5591a0cc3825",
+        "bytes": 1786,
+        "sha256": "f08b3be2dc5adc25c1000fcd7599500ed98be252b425682ac025e78dda2046e5"
+      },
+      "acceptedSemanticInput": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/source-preparation-v1/inputs/extensions/qa/editor-toolbar-recovery-20261211/context.tsx",
+        "bytes": 1840,
+        "sha256": "d574459af409b14043e53a4684b0ac90a92e9d2739817f075b320d1e4836faa2"
+      },
+      "actualFormatterPatch": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/patches/formatter-09.patch",
+        "bytes": 3878,
+        "sha256": "4b203dcd086f14099e2bdc09c4ab8a39c8cf3530b26379ce92d46747ac622b19"
+      }
+    },
+    {
+      "repositoryPath": "extensions/qa/editor-toolbar-recovery-20261211/fixture.tsx",
+      "bytes": 3879,
+      "sha256": "82b6d0d98600d9576e99f3e2fea98d30b65420aa4fddfb7e7af602cc423ae107",
+      "gitBlob": "df2aac4f8b7a38cd5ae6ea37f0fdd220903405fc",
+      "currentC19Preimage": {
+        "commit": "acde8dd4da4b6c33526dc0b74c885df20209bf69",
+        "mode": "100644",
+        "gitBlob": "c66532363730f0eb28344dba56f9344b1f384cf4",
+        "bytes": 2618,
+        "sha256": "32753e58033d1f7330e67fc49703d846448dd80eb6c6d70deea332ade52b722f"
+      },
+      "acceptedSemanticInput": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/source-preparation-v1/inputs/extensions/qa/editor-toolbar-recovery-20261211/fixture.tsx",
+        "bytes": 3385,
+        "sha256": "b81bd80036ec8585c9e26fceb026b7f0f55103e7bc1a4210a3ebb348cbcf1b5d"
+      },
+      "actualFormatterPatch": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/patches/formatter-10.patch",
+        "bytes": 4087,
+        "sha256": "93cea858e07b733d293d2ac69dc0c15061cca59d7633ef33680be650346745be"
+      }
+    }
+  ],
+  "originalFormatter": {
+    "scopeCount": 11,
+    "inputMap": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/source-preparation-v1/ENGINEERING11_ACCEPTED_SOURCE_AND_CURRENT_C19_CONFIG_INPUT_MAP_v1.json",
+      "bytes": 42208,
+      "sha256": "f7da87268319527cd2c32cdd9cdd0e1dfe83c58523929870a287079e1b500c9c"
+    },
+    "actualMap": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/ACTUAL_ENGINEERING11_C19_POSTIMAGE_MAP_v1.json",
+      "bytes": 44157,
+      "sha256": "cab8f53c4b8b7141c4255ee90a509849aac6e3c3aa70712f5da6d67ff4f8df05"
+    },
+    "result": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/originals/run01/RESULT.json",
+      "bytes": 21248,
+      "sha256": "751cc522c311c677cbfbbedb23166b7298d46b272c4be4e82cc07091e3f4fd42"
+    },
+    "physicalClosure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/originals/run01/CLOSURE.json",
+      "bytes": 11260,
+      "sha256": "41667d0d7e0813b590b8e33ed7aa42d1bcec8235275633233881109e0be2282f"
+    },
+    "runtimeGrant": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-engineering11-original-formatter-45bfb9f5/actual-result-v1/originals/controller/ROOT_RUNTIME_GRANT_v1.json",
+      "bytes": 1179,
+      "sha256": "b4f952ffced5325864e22bcc5b12378925b8edc2bc55bc9e0c3de987b4ecc9ff"
+    },
+    "commands": [
+      {
+        "name": "formatter-debug-check",
+        "returncode": 0,
+        "naturalExit": true,
+        "startedAt": "2026-12-12T05:12:19.360649+00:00",
+        "finishedAt": "2026-12-12T05:12:21.230014+00:00"
+      },
+      {
+        "name": "formatter-write",
+        "returncode": 0,
+        "naturalExit": true,
+        "startedAt": "2026-12-12T05:12:21.239732+00:00",
+        "finishedAt": "2026-12-12T05:12:22.328564+00:00"
+      },
+      {
+        "name": "formatter-check",
+        "returncode": 0,
+        "naturalExit": true,
+        "startedAt": "2026-12-12T05:12:22.342485+00:00",
+        "finishedAt": "2026-12-12T05:12:23.479871+00:00"
+      }
+    ]
+  },
+  "historicalEvidence": {
+    "policy": "Existing FILE_MANIFEST, captures, run-bounded and replay evidence continue to certify their original exact bytes only. This additive record does not rewrite or rebind them.",
+    "unchangedCurrentC19EntriesInEditorDirectory": 55
+  },
+  "qualification": {
+    "actualPostimageSourceAccepted": true,
+    "actualSourceAcceptanceSha256": "e32c0571bc3be11072a0673a44c1e977edc451bc72c6fc2d8b7413835fbda24a",
+    "originalFormatter": "PASS_ACTUAL_THREE_COMMANDS",
+    "physicalClosure": "PASS_ACTUAL",
+    "applicationCasesExecutedByFormatter": 0,
+    "typedLint": "NOT_RUN_ON_CHANGED_SOURCE",
+    "typecheck": "NOT_RUN_ON_CHANGED_SOURCE",
+    "browser": "NOT_RUN_ON_CHANGED_SOURCE",
+    "visualAcceptance": false
+  },
+  "preservation": "The three selected sources match the accepted actual formatter outputs. All unselected current C19 entries, old captures and qualification records stay byte-identical. No test/assertion result is inferred from formatting."
+}

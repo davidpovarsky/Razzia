@@ -1,4 +1,4 @@
-import test from "node:test"
+import { test } from "vitest"
 import assert from "node:assert/strict"
 import {
   SUPPORT_NAVIGATION_TARGETS as targets,
@@ -65,8 +65,9 @@ test("all registered targets resolve and external URL stays first-party", () => 
   }
 })
 test("only compiled editor bridge targets can be parsed", () => {
-  for (const t of targets.filter((t) => t.mode === "bridge"))
-    assert.equal(supportEditorTargetFromHash("#tdz=" + t.id), t.id)
+  for (const t of targets.filter((target) => target.mode === "bridge")) {
+    assert.equal(supportEditorTargetFromHash(`#tdz=${t.id}`), t.id)
+  }
   assert.equal(supportEditorTargetFromHash("#tdz=unknown"), null)
   assert.equal(supportEditorTargetFromHash("#tdz=public.pricing"), null)
   assert.equal(supportEditorTargetFromHash("#themes"), null)

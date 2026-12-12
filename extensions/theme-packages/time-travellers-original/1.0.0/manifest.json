@@ -21,8 +21,8 @@
     {
       "path": "original-artwork.provenance.json",
       "kind": "descriptor",
-      "bytes": 5043,
-      "sha256": "e6ab3d22b53174e1618efedbcb0485681bde2bbb5b83473bb66c6f2766a12480",
+      "bytes": 5025,
+      "sha256": "192c25a88a86d6dcc434e39dfafb496cc6302b1ac10cebc43bc8069ee80f26d7",
       "rights": "owner-authorized",
       "provenance": "Owner-supplied native implementation candidate. Original-artwork.provenance.json records exact source and restrictions. NOT_ACCEPTED until independent browser and original-artwork checks.",
       "exportable": true

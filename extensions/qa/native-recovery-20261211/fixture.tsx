@@ -23,11 +23,26 @@ import {
   celebrationGame as legacyGame,
   celebrationShow as legacyShow,
 } from "@qa/legacy-factory"
+import type {
+  AuthoredAnswer,
+  AuthoredCard,
+} from "@qa/source/extensions/src/core/show-authoring-schema"
+import type {
+  SceneConfig,
+  TimelineItem,
+} from "@qa/source/extensions/src/core/studio-timeline-schema"
+import type { ShowThemeSlotId } from "@qa/source/extensions/src/core/show-themes/selection"
+import type {
+  SceneDescriptor,
+  ShowScene,
+} from "@qa/source/extensions/src/presentation/tadazz-show/presentation-scene"
 import { authoredShowToNativeBundleDraft } from "@qa/source/extensions/src/core/show-authoring-convert"
+import type { TadazzStageHandle } from "@qa/source/extensions/src/presentation/tadazz-show/TadazzStage"
 import { TadazzV4StageAdapter } from "@qa/source/extensions/src/presentation/tadazz-show/TadazzV4StageAdapter"
 import {
   planTransition,
   runSteps,
+  type StageStep,
 } from "@qa/source/extensions/src/presentation/tadazz-show/show-director"
 import { TadazzV4Stage } from "@qa/source/extensions/src/presentation/tadazz-v4/TadazzV4Stage"
 import type {
@@ -59,18 +74,54 @@ interface NativeRecoveryLoadConfig {
   authoredGeometry?: unknown
 }
 
+type FullShowStepScene = Extract<
+  StageStep,
+  { op: "showFullShowScene" }
+>["scene"]
+
+type NativeRecoveryStepView = Pick<StageStep, "op"> & {
+  scene?: FullShowStepScene
+}
+
+interface NativeRecoveryPlanRow {
+  op: StageStep["op"]
+  scene: FullShowStepScene | null
+}
+
+interface NativeRecoveryRoute {
+  [key: string]: unknown
+  kind?: string
+  family?: string
+  locale?: string
+  physicalDevice?: boolean
+  scene?: NativeRecoveryLoadConfig["scene"]
+  nativeScene?: TadazzV4Scene
+  slot?: ShowThemeSlotId
+  data?: TadazzV4Data
+  synthetic?: boolean
+  authoredImageQuestionKey?: string | null
+  authoredCardKey?: AuthoredCard["key"]
+  authoredCardKind?: AuthoredCard["kind"]
+  authoredTitle?: string | null
+  nativeKind?: SceneConfig["kind"]
+  nativePreset?: string | null
+  legacyFactory?: boolean
+  syntheticHebrewEdit?: boolean
+  plan?: NativeRecoveryPlanRow[]
+}
+
 const el = document.getElementById("root")!
 const root = createRoot(el)
 const frame = () =>
   new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
   })
-let adapter = createRef<any>(),
+let adapter = createRef<TadazzStageHandle>(),
   direct = createRef<TadazzV4StageHandle>(),
   serial = 0,
   generation = 0
 let current: NativeRecoveryLoadConfig = {},
-  route: any = {},
+  route: NativeRecoveryRoute = {},
   errors: string[] = [],
   cues: TadazzV4Cue[] = [],
   complete: (TadazzV4Scene | boolean)[] = []
@@ -97,7 +148,7 @@ function backdropData(backdrop: ReturnType<typeof resolveThemeBackdrop>) {
   }
 }
 function translatedCard(
-  card: any,
+  card: AuthoredCard,
   locale: NativeRecoveryLoadConfig["locale"],
   scene: NativeRecoveryLoadConfig["scene"],
 ) {
@@ -133,11 +184,11 @@ Object.assign(window, {
       document.documentElement.lang = config.locale ?? "en"
       document.documentElement.dir = i18n.dir()
       el.style.position = "relative"
-      el.style.width = config.surface ? config.surface.width + "px" : "100vw"
+      el.style.width = config.surface ? `${config.surface.width}px` : "100vw"
       const heightStyle = el.style
 
       if (config.surface) {
-        heightStyle.height = config.surface.height + "px"
+        heightStyle.height = `${config.surface.height}px`
       } else if (config.scene === "preview" || config.scene === "covers") {
         heightStyle.height = "auto"
       } else {
@@ -285,17 +336,28 @@ Object.assign(window, {
                 solutions: [0],
                 seconds: 25,
               }
-        let authoredImageQuestion: any = null
+        let authoredImageQuestion: AuthoredCard | null | undefined = null
 
         if (config.scene === "image-answers" || config.scene === "results") {
-          const authored = celebrationShow(celebrationGame(family)!)
+          const createAuthoredShow = celebrationShow
+          const authoredGame = celebrationGame(family)
+
+          if (authoredGame === undefined) {
+            throw new TypeError("Native recovery celebration game is missing")
+          }
+
+          const authored = createAuthoredShow(authoredGame)
           authoredImageQuestion = authored.cards.find(
-            (c: any) =>
+            (c) =>
               (c.kind === "quiz" || c.kind === "survey") &&
-              c.answers.some((a: any) => a.imageUrl && a.display === "both"),
+              c.answers.some((a) => a.imageUrl && a.display === "both"),
           )
 
-          if (!authoredImageQuestion) {
+          if (
+            !authoredImageQuestion ||
+            (authoredImageQuestion.kind !== "quiz" &&
+              authoredImageQuestion.kind !== "survey")
+          ) {
             throw new Error(
               "No actual authored image+caption question available",
             )
@@ -305,16 +367,22 @@ Object.assign(window, {
             question: authoredImageQuestion.question,
             questionKey: authoredImageQuestion.key,
             answerCount: authoredImageQuestion.answers.length,
-            answers: authoredImageQuestion.answers.map((a: any) => ({
+            answers: authoredImageQuestion.answers.map((a: AuthoredAnswer) => ({
               title: a.text,
               display: a.display,
               imageUrl: a.imageUrl,
               alt: a.alt,
             })),
             mode: authoredImageQuestion.kind,
-            solutions: authoredImageQuestion.correctAnswers.map(
-              (n: number) => n - 1,
-            ),
+            solutions: ((correctAnswers: number[] | undefined) => {
+              if (correctAnswers === undefined) {
+                throw new TypeError(
+                  "Native recovery authored image question correctAnswers is missing",
+                )
+              }
+
+              return correctAnswers.map((n: number) => n - 1)
+            })(authoredImageQuestion.correctAnswers),
           })
 
           if (config.scene === "results") {
@@ -329,11 +397,11 @@ Object.assign(window, {
         }
 
         direct = createRef<TadazzV4StageHandle>()
-        adapter = createRef<any>()
+        adapter = createRef<TadazzStageHandle>()
         route = {
           kind: "actual-TadazzV4Stage",
           scene: config.scene,
-          nativeScene: (() => {
+          nativeScene: ((): TadazzV4Scene => {
             if (config.scene === "leaderboard") {
               return "leaderboard"
             }
@@ -378,7 +446,7 @@ Object.assign(window, {
       )
 
       if (!game) {
-        throw new Error("Actual native factory game absent: " + family)
+        throw new Error(`Actual native factory game absent: ${family}`)
       }
 
       const authored = (
@@ -406,7 +474,8 @@ Object.assign(window, {
         config.locale,
         config.scene,
       )
-      const card = authored.cards[index]
+      const card: AuthoredCard & Pick<SceneDescriptor, "title"> =
+        authored.cards[index]
       const converted = authoredShowToNativeBundleDraft(
         authored,
         "cc4f1351-fdc3-4c77-b23f-4a12c349412a",
@@ -417,13 +486,16 @@ Object.assign(window, {
       }
 
       const bundle = converted.bundleDraft,
-        item = bundle.extras.timeline[index]
+        item = (
+          bundle.extras.timeline as ReadonlyArray<TimelineItem | undefined>
+        )[index]
 
       if (!item || item.kind === "question") {
         throw new Error("Expected native scene timeline item")
       }
 
-      const scene = bundle.extras.scenes[item.sceneId]
+      const scene: SceneConfig & Pick<SceneDescriptor, "preset"> =
+        bundle.extras.scenes[item.sceneId]
       const slot = themeSlotForSceneKind(scene.kind)
       const authoredBackground = resolveTadazzStageBackground({
         settings: authored.defaults?.tadazzBackground,
@@ -431,7 +503,7 @@ Object.assign(window, {
         reducedMotion: config.reduced ?? true,
       })
       const backdrop = resolveThemeBackdrop(theme, slot, authoredBackground)
-      adapter = createRef<any>()
+      adapter = createRef<TadazzStageHandle>()
       direct = createRef<TadazzV4StageHandle>()
       route = {
         kind: "actual-factory-converter-director-adapter",
@@ -468,7 +540,7 @@ Object.assign(window, {
         ),
       )
       await frame()
-      const nativeScene = {
+      const nativeScene: Extract<ShowScene, { kind: "scene" }> = {
         kind: "scene",
         key: scene.id,
         scene,
@@ -478,11 +550,16 @@ Object.assign(window, {
       const handle = adapter.current
       generation += 1
       const ownGeneration = generation
-      const plan = planTransition(null, nativeScene as any, {
+
+      if (handle === null) {
+        throw new TypeError("Native recovery stage adapter handle is missing")
+      }
+
+      const plan = planTransition(null, nativeScene, {
         questionKey: handle.questionKey,
         mode: handle.mode,
       })
-      route.plan = plan.map((step: any) => ({
+      route.plan = plan.map((step: NativeRecoveryStepView) => ({
         op: step.op,
         scene: step.scene ?? null,
       }))

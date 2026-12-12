@@ -22,7 +22,17 @@ export function StageSceneCaption({
   const subtitle = text?.subtitle?.trim() ? text.subtitle : undefined
   const titleStyle: CSSProperties | undefined = title
     ? {
-        fontSize: `var(--native-scene-caption-size, ${title.length > 90 ? 40 : title.length > 50 ? 48 : 60}px)`,
+        fontSize: `var(--native-scene-caption-size, ${(() => {
+          if (title.length > 90) {
+            return 40
+          }
+
+          if (title.length > 50) {
+            return 48
+          }
+
+          return 60
+        })()}px)`,
         lineHeight: 1.15,
         letterSpacing: "normal",
         maxWidth: "82%",

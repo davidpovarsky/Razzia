@@ -86,10 +86,7 @@
     "asanaTaskId": "1221202064179252",
     "driveFileId": "1inOQhPGzzsZYPV1QEgnIGlOayeiEUfTE",
     "path": "../original-source/time-opening-joining.png",
-    "dimensions": [
-      1448,
-      1086
-    ],
+    "dimensions": [1448, 1086],
     "bytes": 2717210,
     "sha256": "52f4e223053fd5df9ce193b6e4b5fbbf76213a87267ce20a4ba9d13016763a8f",
     "crop": {

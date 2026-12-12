@@ -380,7 +380,7 @@ export const PhotoCardGrid = ({
 
                     return (
                       <p
-                        className="w-full px-2 text-center text-sm leading-tight font-black break-words text-white drop-shadow-md sm:text-lg md:text-xl"
+                        className="w-full px-2 text-center text-sm leading-tight font-black break-words text-white sm:text-lg md:text-xl"
                         data-testid={`photo-card-caption-${index}`}
                       >
                         {winner.label}
@@ -398,7 +398,7 @@ export const PhotoCardGrid = ({
                   return showText ? (
                     <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
                       <p
-                        className="w-full text-center text-[11px] leading-tight font-black break-words text-white drop-shadow-md sm:text-xs md:text-sm"
+                        className="w-full text-center text-[11px] leading-tight font-black break-words text-white sm:text-xs md:text-sm"
                         data-testid={`photo-card-caption-${index}`}
                       >
                         {winner.label}
@@ -539,7 +539,7 @@ export const PhotoCardGrid = ({
 
                       return (
                         <p
-                          className="w-full px-1 text-center text-xs leading-tight font-bold break-words text-white drop-shadow-md sm:text-sm"
+                          className="w-full px-1 text-center text-xs leading-tight font-bold break-words text-white sm:text-sm"
                           data-testid={`photo-card-caption-${index}`}
                         >
                           {runner.label}
@@ -557,7 +557,7 @@ export const PhotoCardGrid = ({
                     return showText ? (
                       <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-0.5">
                         <p
-                          className="w-full text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs"
+                          className="w-full text-center text-[10px] leading-tight font-bold break-words text-white sm:text-xs"
                           data-testid={`photo-card-caption-${index}`}
                         >
                           {runner.label}
@@ -704,7 +704,7 @@ export const PhotoCardGrid = ({
                       data-studio-element="results"
                     >
                       <span
-                        className="text-xs font-black whitespace-nowrap tabular-nums drop-shadow-md sm:text-sm"
+                        className="text-xs font-black whitespace-nowrap tabular-nums sm:text-sm"
                         dir="ltr"
                       >
                         {pct}%
@@ -793,7 +793,7 @@ export const PhotoCardGrid = ({
 
                     return (
                       <p
-                        className="w-full px-1.5 text-center text-sm leading-tight font-bold break-words text-white drop-shadow-md sm:text-base md:text-lg"
+                        className="w-full px-1.5 text-center text-sm leading-tight font-bold break-words text-white sm:text-base md:text-lg"
                         data-testid={`photo-card-caption-${index}`}
                       >
                         {answer}
@@ -811,7 +811,7 @@ export const PhotoCardGrid = ({
                   return showText ? (
                     <div className="relative z-10 mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
                       <p
-                        className="w-full text-center text-[11px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs md:text-sm"
+                        className="w-full text-center text-[11px] leading-tight font-bold break-words text-white sm:text-xs md:text-sm"
                         data-testid={`photo-card-caption-${index}`}
                       >
                         {answer}
