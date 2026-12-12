@@ -24,7 +24,13 @@ import {
 import { ApiError, api, unwrap } from "@razzia/web/lib/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
-import { useEffect, useRef, useState, type BaseSyntheticEvent } from "react"
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type BaseSyntheticEvent,
+} from "react"
 import { useFormContext, useWatch } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
@@ -374,8 +380,7 @@ export function useCompositeQuizzSave() {
 
   // Autosave only an existing identity, through the same revision/conflict path.
   // Recovery decisions and conflicts always require the user's existing dialog.
-  const saveRef = useRef(handleSave)
-  saveRef.current = handleSave
+  const saveFromAutoEffect = useEffectEvent(() => handleSave())
   const content = JSON.stringify([watchedValues, extras])
   useEffect(() => {
     if (
@@ -398,7 +403,7 @@ export function useCompositeQuizzSave() {
 
       lastAutoAttempt.current = content
       autoSaving.current = true
-      void saveRef.current().finally(() => {
+      void saveFromAutoEffect().finally(() => {
         autoSaving.current = false
       })
     }, 1400)

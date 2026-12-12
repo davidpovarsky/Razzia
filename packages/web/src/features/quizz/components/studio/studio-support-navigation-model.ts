@@ -7,6 +7,7 @@ export interface StudioSupportTarget extends Partial<StudioHelpTarget> {
   /** Only these semantic UI actions may be invoked, never a game edit. */
   action?: "open-question-library"
 }
+
 const extra = {
   "preview-tab": { tab: "preview" },
   "launch-tab": {
@@ -53,12 +54,20 @@ const extra = {
     action: "open-question-library",
   },
 } as const satisfies Record<string, StudioSupportTarget>
+
 export function getStudioSupportTarget(
   id: string | null,
 ): StudioSupportTarget | null {
-  if (!id?.startsWith("editor.")) return null
+  if (!id?.startsWith("editor.")) {
+    return null
+  }
+
   const key = id.slice(7)
   const topic = HELP_TOPIC_IDS.find((t) => t === key)
-  if (topic) return STUDIO_HELP_TARGETS[topic]
+
+  if (topic) {
+    return STUDIO_HELP_TARGETS[topic]
+  }
+
   return Object.hasOwn(extra, key) ? extra[key as keyof typeof extra] : null
 }

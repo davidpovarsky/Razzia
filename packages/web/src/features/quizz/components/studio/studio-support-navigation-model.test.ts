@@ -9,23 +9,33 @@ describe("Native support navigation mapping", () => {
     const targets = SUPPORT_NAVIGATION_TARGETS.filter(
       (t) => t.mode === "bridge",
     )
+
     expect(targets).toHaveLength(28)
-    for (const target of targets)
+
+    for (const target of targets) {
       expect(getStudioSupportTarget(target.id), target.id).not.toBeNull()
+    }
   })
+
   it("uses the original native help registry", () => {
-    for (const topic of HELP_TOPIC_IDS)
-      expect(getStudioSupportTarget("editor." + topic)).toBe(
+    for (const topic of HELP_TOPIC_IDS) {
+      expect(getStudioSupportTarget(`editor.${topic}`)).toBe(
         STUDIO_HELP_TARGETS[topic],
       )
+    }
   })
+
   it("keeps mutations separate from navigation", () => {
     for (const target of SUPPORT_NAVIGATION_TARGETS) {
       const plan = getStudioSupportTarget(target.id)
-      if (target.id === "editor.question-library")
+
+      if (target.id === "editor.question-library") {
         expect(plan?.action).toBe("open-question-library")
-      else expect(plan?.action).toBeUndefined()
+      } else {
+        expect(plan?.action).toBeUndefined()
+      }
     }
+
     expect(getStudioSupportTarget("editor.unknown")).toBeNull()
     expect(getStudioSupportTarget("studio.games")).toBeNull()
   })
