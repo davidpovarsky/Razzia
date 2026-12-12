@@ -36,12 +36,12 @@ for (const [name, css] of [
     `${compact + root}{max-width:calc(100% - 96px);inset-inline-end:6px}`,
   ],
 ]) {
-  await page.evaluate((css) => {
+  await page.evaluate((injectedCss) => {
     const shadow = document.querySelector("#stage").shadowRoot
     shadow.querySelector("#badge-probe")?.remove()
     const s = document.createElement("style")
     s.id = "badge-probe"
-    s.textContent = css
+    s.textContent = injectedCss
     shadow.append(s)
   }, css)
   await page.waitForTimeout(200)

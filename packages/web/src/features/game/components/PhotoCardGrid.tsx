@@ -335,61 +335,79 @@ export const PhotoCardGrid = ({
                     maxHeight: `${heroPhotoHeightPx}px`,
                   }}
                 >
-                  {showImage && !hasError && winner.imageUrl ? (
-                    <img
-                      src={winner.imageUrl}
-                      style={answerImageTreatmentStyle(visual?.imageTreatment)}
-                      alt={winner.alt || winner.label}
-                      data-testid={`photo-card-image-${index}`}
-                      loading="eager"
-                      onError={() =>
-                        setImageErrors((prev) => ({
-                          ...prev,
-                          [index]: true,
-                        }))
-                      }
-                      className="h-full w-full rounded-lg object-contain p-1 transition-transform duration-300"
-                    />
-                  ) : showImage ? (
-                    <div
-                      className="flex flex-col items-center justify-center gap-1 p-2 text-white/80"
-                      data-testid={`photo-card-image-error-${index}`}
-                      role="img"
-                      aria-label={winner.alt || winner.label}
-                    >
-                      <ImageOff
-                        className="size-6 sm:size-8"
-                        aria-hidden="true"
-                      />
-                      {!showText && (
-                        <span className="text-xs leading-tight font-semibold break-words">
-                          {winner.alt || winner.label}
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <p
-                      className="w-full px-2 text-center text-sm leading-tight font-black break-words text-white drop-shadow-md sm:text-lg md:text-xl"
-                      data-testid={`photo-card-caption-${index}`}
-                    >
-                      {winner.label}
-                    </p>
-                  )}
+                  {(() => {
+                    if (showImage && !hasError && winner.imageUrl) {
+                      return (
+                        <img
+                          src={winner.imageUrl}
+                          style={answerImageTreatmentStyle(
+                            visual?.imageTreatment,
+                          )}
+                          alt={winner.alt || winner.label}
+                          data-testid={`photo-card-image-${index}`}
+                          loading="eager"
+                          onError={() =>
+                            setImageErrors((prev) => ({
+                              ...prev,
+                              [index]: true,
+                            }))
+                          }
+                          className="h-full w-full rounded-lg object-contain p-1 transition-transform duration-300"
+                        />
+                      )
+                    }
+
+                    if (showImage) {
+                      return (
+                        <div
+                          className="flex flex-col items-center justify-center gap-1 p-2 text-white/80"
+                          data-testid={`photo-card-image-error-${index}`}
+                          role="img"
+                          aria-label={winner.alt || winner.label}
+                        >
+                          <ImageOff
+                            className="size-6 sm:size-8"
+                            aria-hidden="true"
+                          />
+                          {!showText && (
+                            <span className="text-xs leading-tight font-semibold break-words">
+                              {winner.alt || winner.label}
+                            </span>
+                          )}
+                        </div>
+                      )
+                    }
+
+                    return (
+                      <p
+                        className="w-full px-2 text-center text-sm leading-tight font-black break-words text-white drop-shadow-md sm:text-lg md:text-xl"
+                        data-testid={`photo-card-caption-${index}`}
+                      >
+                        {winner.label}
+                      </p>
+                    )
+                  })()}
                 </div>
 
                 {/* Image captions stay separate; text-only answers occupy the card body. */}
-                {showImage && showText ? (
-                  <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
-                    <p
-                      className="w-full text-center text-[11px] leading-tight font-black break-words text-white drop-shadow-md sm:text-xs md:text-sm"
-                      data-testid={`photo-card-caption-${index}`}
-                    >
-                      {winner.label}
-                    </p>
-                  </div>
-                ) : showImage ? (
-                  <span className="sr-only">{winner.label}</span>
-                ) : null}
+                {(() => {
+                  if (!showImage) {
+                    return null
+                  }
+
+                  return showText ? (
+                    <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-1 sm:mt-1.5">
+                      <p
+                        className="w-full text-center text-[11px] leading-tight font-black break-words text-white drop-shadow-md sm:text-xs md:text-sm"
+                        data-testid={`photo-card-caption-${index}`}
+                      >
+                        {winner.label}
+                      </p>
+                    </div>
+                  ) : (
+                    <span className="sr-only">{winner.label}</span>
+                  )
+                })()}
               </div>
             )
           })}
@@ -476,63 +494,79 @@ export const PhotoCardGrid = ({
                       maxHeight: `${runnerPhotoHeightPx}px`,
                     }}
                   >
-                    {showImage && !hasError && runner.imageUrl ? (
-                      <img
-                        src={runner.imageUrl}
-                        style={answerImageTreatmentStyle(
-                          visual?.imageTreatment,
-                        )}
-                        alt={runner.alt || runner.label}
-                        data-testid={`photo-card-image-${index}`}
-                        loading="eager"
-                        onError={() =>
-                          setImageErrors((prev) => ({
-                            ...prev,
-                            [index]: true,
-                          }))
-                        }
-                        className="h-full w-full rounded-md object-contain p-0.5 transition-transform duration-300"
-                      />
-                    ) : showImage ? (
-                      <div
-                        className="flex flex-col items-center justify-center gap-0.5 p-1 text-white/80"
-                        data-testid={`photo-card-image-error-${index}`}
-                        role="img"
-                        aria-label={runner.alt || runner.label}
-                      >
-                        <ImageOff
-                          className="size-4 sm:size-5"
-                          aria-hidden="true"
-                        />
-                        {!showText && (
-                          <span className="text-[10px] leading-tight font-semibold break-words">
-                            {runner.alt || runner.label}
-                          </span>
-                        )}
-                      </div>
-                    ) : (
-                      <p
-                        className="w-full px-1 text-center text-xs leading-tight font-bold break-words text-white drop-shadow-md sm:text-sm"
-                        data-testid={`photo-card-caption-${index}`}
-                      >
-                        {runner.label}
-                      </p>
-                    )}
+                    {(() => {
+                      if (showImage && !hasError && runner.imageUrl) {
+                        return (
+                          <img
+                            src={runner.imageUrl}
+                            style={answerImageTreatmentStyle(
+                              visual?.imageTreatment,
+                            )}
+                            alt={runner.alt || runner.label}
+                            data-testid={`photo-card-image-${index}`}
+                            loading="eager"
+                            onError={() =>
+                              setImageErrors((prev) => ({
+                                ...prev,
+                                [index]: true,
+                              }))
+                            }
+                            className="h-full w-full rounded-md object-contain p-0.5 transition-transform duration-300"
+                          />
+                        )
+                      }
+
+                      if (showImage) {
+                        return (
+                          <div
+                            className="flex flex-col items-center justify-center gap-0.5 p-1 text-white/80"
+                            data-testid={`photo-card-image-error-${index}`}
+                            role="img"
+                            aria-label={runner.alt || runner.label}
+                          >
+                            <ImageOff
+                              className="size-4 sm:size-5"
+                              aria-hidden="true"
+                            />
+                            {!showText && (
+                              <span className="text-[10px] leading-tight font-semibold break-words">
+                                {runner.alt || runner.label}
+                              </span>
+                            )}
+                          </div>
+                        )
+                      }
+
+                      return (
+                        <p
+                          className="w-full px-1 text-center text-xs leading-tight font-bold break-words text-white drop-shadow-md sm:text-sm"
+                          data-testid={`photo-card-caption-${index}`}
+                        >
+                          {runner.label}
+                        </p>
+                      )
+                    })()}
                   </div>
 
                   {/* Caption */}
-                  {showImage && showText ? (
-                    <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-0.5">
-                      <p
-                        className="w-full text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs"
-                        data-testid={`photo-card-caption-${index}`}
-                      >
-                        {runner.label}
-                      </p>
-                    </div>
-                  ) : showImage ? (
-                    <span className="sr-only">{runner.label}</span>
-                  ) : null}
+                  {(() => {
+                    if (!showImage) {
+                      return null
+                    }
+
+                    return showText ? (
+                      <div className="relative z-10 mt-1 flex w-full flex-col items-center justify-center px-0.5">
+                        <p
+                          className="w-full text-center text-[10px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs"
+                          data-testid={`photo-card-caption-${index}`}
+                        >
+                          {runner.label}
+                        </p>
+                      </div>
+                    ) : (
+                      <span className="sr-only">{runner.label}</span>
+                    )
+                  })()}
                 </div>
               )
             })}
@@ -591,12 +625,13 @@ export const PhotoCardGrid = ({
           const correct =
             isRevealed && !isSurvey ? solutions?.includes(index) : undefined
           const CorrectIcon = correct ? Check : X
-          const cardBg =
-            correct === undefined
-              ? getCardColor(index)
-              : correct
-                ? "#059669"
-                : "#b91c1c"
+          const cardBg = (() => {
+            if (correct === undefined) {
+              return getCardColor(index)
+            }
+
+            return correct ? "#059669" : "#b91c1c"
+          })()
           const cardPreset = activeCardSlot?.preset ?? "none"
           const badgePreset = activeBadgeSlot?.preset ?? "none"
 
@@ -713,61 +748,79 @@ export const PhotoCardGrid = ({
                     maxHeight: `${votingPhotoHeightPx}px`,
                   }}
                 >
-                  {showImage && !hasError && visual?.url ? (
-                    <img
-                      src={visual.url}
-                      style={answerImageTreatmentStyle(visual.imageTreatment)}
-                      alt={visual.alt || answer}
-                      data-testid={`photo-card-image-${index}`}
-                      loading="eager"
-                      onError={() =>
-                        setImageErrors((prev) => ({
-                          ...prev,
-                          [index]: true,
-                        }))
-                      }
-                      className="h-full w-full rounded-lg object-contain p-0.5 transition-transform duration-300 group-hover:scale-105 sm:p-1"
-                    />
-                  ) : showImage ? (
-                    <div
-                      className="flex flex-col items-center justify-center gap-1 p-1.5 text-white/80"
-                      data-testid={`photo-card-image-error-${index}`}
-                      role="img"
-                      aria-label={visual?.alt || answer}
-                    >
-                      <ImageOff
-                        className="size-5 sm:size-7"
-                        aria-hidden="true"
-                      />
-                      {!showText && (
-                        <span className="text-[10px] leading-tight font-semibold break-words sm:text-xs">
-                          {visual?.alt || answer}
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <p
-                      className="w-full px-1.5 text-center text-sm leading-tight font-bold break-words text-white drop-shadow-md sm:text-base md:text-lg"
-                      data-testid={`photo-card-caption-${index}`}
-                    >
-                      {answer}
-                    </p>
-                  )}
+                  {(() => {
+                    if (showImage && !hasError && visual?.url) {
+                      return (
+                        <img
+                          src={visual.url}
+                          style={answerImageTreatmentStyle(
+                            visual.imageTreatment,
+                          )}
+                          alt={visual.alt || answer}
+                          data-testid={`photo-card-image-${index}`}
+                          loading="eager"
+                          onError={() =>
+                            setImageErrors((prev) => ({
+                              ...prev,
+                              [index]: true,
+                            }))
+                          }
+                          className="h-full w-full rounded-lg object-contain p-0.5 transition-transform duration-300 group-hover:scale-105 sm:p-1"
+                        />
+                      )
+                    }
+
+                    if (showImage) {
+                      return (
+                        <div
+                          className="flex flex-col items-center justify-center gap-1 p-1.5 text-white/80"
+                          data-testid={`photo-card-image-error-${index}`}
+                          role="img"
+                          aria-label={visual?.alt || answer}
+                        >
+                          <ImageOff
+                            className="size-5 sm:size-7"
+                            aria-hidden="true"
+                          />
+                          {!showText && (
+                            <span className="text-[10px] leading-tight font-semibold break-words sm:text-xs">
+                              {visual?.alt || answer}
+                            </span>
+                          )}
+                        </div>
+                      )
+                    }
+
+                    return (
+                      <p
+                        className="w-full px-1.5 text-center text-sm leading-tight font-bold break-words text-white drop-shadow-md sm:text-base md:text-lg"
+                        data-testid={`photo-card-caption-${index}`}
+                      >
+                        {answer}
+                      </p>
+                    )
+                  })()}
                 </div>
 
                 {/* Caption / Label Text */}
-                {showImage && showText ? (
-                  <div className="relative z-10 mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
-                    <p
-                      className="w-full text-center text-[11px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs md:text-sm"
-                      data-testid={`photo-card-caption-${index}`}
-                    >
-                      {answer}
-                    </p>
-                  </div>
-                ) : showImage ? (
-                  <span className="sr-only">{answer}</span>
-                ) : null}
+                {(() => {
+                  if (!showImage) {
+                    return null
+                  }
+
+                  return showText ? (
+                    <div className="relative z-10 mt-1 flex w-full shrink-0 flex-col items-center justify-center px-0.5 sm:mt-1.5">
+                      <p
+                        className="w-full text-center text-[11px] leading-tight font-bold break-words text-white drop-shadow-md sm:text-xs md:text-sm"
+                        data-testid={`photo-card-caption-${index}`}
+                      >
+                        {answer}
+                      </p>
+                    </div>
+                  ) : (
+                    <span className="sr-only">{answer}</span>
+                  )
+                })()}
               </NativeButton>
             </div>
           )

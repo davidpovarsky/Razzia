@@ -205,9 +205,7 @@ test("Staff template: real review, cancellation, native build, private install a
     const manager = page.getByTestId("package-manager")
     const managerHandle = await manager.elementHandle()
 
-    if (!managerHandle) {
-      throw new Error("The real PackageManager did not mount")
-    }
+    expect(managerHandle, "The real PackageManager did not mount").toBeTruthy()
 
     const preflight = page.getByTestId("package-preflight")
     await expect(preflight).toContainText("Staff Party")
@@ -324,6 +322,7 @@ test("Staff template: real review, cancellation, native build, private install a
     await expect(playback).toBeVisible()
     const pauseLabel = await playback.getAttribute("aria-label")
     journal.note({ initialPlaybackLabel: pauseLabel })
+
     // Assert the actual localized control vocabulary; no clock/state injection.
     if (pauseLabel === copy.pause) {
       await playback.click()
@@ -490,7 +489,7 @@ test("Staff template: real review, cancellation, native build, private install a
       ([, scene]) => scene.kind === "opening",
     )
 
-    if (!opening || opening[1].kind !== "opening") {
+    if (opening?.[1].kind !== "opening") {
       throw new Error("The imported authored opening scene is missing")
     }
 

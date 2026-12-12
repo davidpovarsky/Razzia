@@ -39,7 +39,7 @@ const account = (id: string) =>
     )}.synthetic`,
   )
 account("a")
-type SelectionRecord = {
+interface SelectionRecord {
   account: ReturnType<typeof getClientId>
   value: Parameters<
     ComponentProps<typeof PublishedCompositionSelect>["onSelect"]

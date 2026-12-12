@@ -25,15 +25,23 @@ const formatScore = (score: number) =>
 export function homepagePreviewPhase(ms: number) {
   const t = ((ms % LOOP_MS) + LOOP_MS) % LOOP_MS
 
-  return t < 4000
-    ? "question"
-    : t < 8000
-      ? "timer"
-      : t < 10000
-        ? "answer"
-        : t < 14000
-          ? "leaderboard"
-          : "winner"
+  if (t < 4000) {
+    return "question"
+  }
+
+  if (t < 8000) {
+    return "timer"
+  }
+
+  if (t < 10000) {
+    return "answer"
+  }
+
+  if (t < 14000) {
+    return "leaderboard"
+  }
+
+  return "winner"
 }
 
 /** Measure the real card/text box, rather than guessing font size from string length. */
@@ -66,9 +74,9 @@ function FitText({
 
       let low = 10
       let high = Math.min(limit, Math.max(10, container.clientHeight))
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 10; i += 1) {
         const candidate = (low + high) / 2
-        span.style.fontSize = candidate + "px"
+        span.style.fontSize = `${candidate}px`
 
         if (
           span.scrollHeight <= container.clientHeight &&
@@ -79,13 +87,15 @@ function FitText({
           high = candidate
         }
       }
-      span.style.fontSize = Math.max(10, Math.floor(low * scale)) + "px"
+      span.style.fontSize = `${Math.max(10, Math.floor(low * scale))}px`
     }
     fit()
     const observer = new ResizeObserver(fit)
     observer.observe(container)
     window.addEventListener("resize", fit)
-    void document.fonts?.ready.then(fit)
+    const fontSource: { fonts?: FontFaceSet } = document
+
+    void fontSource.fonts?.ready.then(fit)
 
     return () => {
       cancelled = true
@@ -95,7 +105,7 @@ function FitText({
   }, [children, limit, scale])
 
   return (
-    <div ref={box} className={"homepage-show-fit " + className}>
+    <div ref={box} className={`homepage-show-fit ${className}`}>
       <span ref={text}>{children}</span>
     </div>
   )
@@ -206,7 +216,7 @@ export function HomepageShowPreview() {
                     strokeWidth="7"
                     pathLength="100"
                     strokeDasharray={
-                      revealed ? "0 100" : (8000 - elapsed) / 40 + " 100"
+                      revealed ? "0 100" : `${(8000 - elapsed) / 40} 100`
                     }
                     strokeLinecap="round"
                     transform="rotate(-90 50 50)"
@@ -217,21 +227,26 @@ export function HomepageShowPreview() {
             )}
           </div>
           <div className="homepage-show-answers">
-            {answers.map((answer, index) => (
-              <div
-                key={answer}
-                className={
-                  "homepage-show-card" +
-                  (revealed ? (index === 3 ? " is-correct" : " is-dimmed") : "")
-                }
-                style={{ animationDelay: index * 75 + "ms" }}
-              >
-                <strong className="homepage-show-number">0{index + 1}</strong>
-                <FitText limit={54} scale={0.86}>
-                  {t(answer)}
-                </FitText>
-              </div>
-            ))}
+            {answers.map((answer, index) => {
+              let answerStateClass = ""
+
+              if (revealed) {
+                answerStateClass = index === 3 ? " is-correct" : " is-dimmed"
+              }
+
+              return (
+                <div
+                  key={answer}
+                  className={`homepage-show-card${answerStateClass}`}
+                  style={{ animationDelay: `${index * 75}ms` }}
+                >
+                  <strong className="homepage-show-number">0{index + 1}</strong>
+                  <FitText limit={54} scale={0.86}>
+                    {t(answer)}
+                  </FitText>
+                </div>
+              )
+            })}
           </div>
         </div>
       )}
@@ -248,7 +263,9 @@ export function HomepageShowPreview() {
               <div
                 key={rank}
                 className={
-                  "homepage-show-row" + (index === 0 ? " is-first" : "")
+                  index === 0
+                    ? "homepage-show-row is-first"
+                    : "homepage-show-row"
                 }
               >
                 <strong>{t(rank)}</strong>
@@ -271,12 +288,12 @@ export function HomepageShowPreview() {
               <i
                 key={i}
                 style={{
-                  left: ((i * 37 + 9) % 100) + "%",
+                  left: `${(i * 37 + 9) % 100}%`,
                   background: ["#f7d66b", "#a677ff", "#e5ff37", "#59b8ff"][
                     i % 4
                   ],
-                  animationDelay: (i % 8) * 0.12 + "s",
-                  animationDuration: 2.3 + (i % 5) * 0.3 + "s",
+                  animationDelay: `${(i % 8) * 0.12}s`,
+                  animationDuration: `${2.3 + (i % 5) * 0.3}s`,
                 }}
               />
             ))}
@@ -286,10 +303,10 @@ export function HomepageShowPreview() {
           </FitText>
           <HomepageGoldTrophy paused={paused} />
           <FitText className="homepage-show-winner-name" limit={100}>
-            {t(players[0].name).toUpperCase() + "!"}
+            {`${t(players[0].name).toUpperCase()}!`}
           </FitText>
           <FitText className="homepage-show-winner-points" limit={52}>
-            {formatScore(players[0].score) + " " + t("POINTS")}
+            {`${formatScore(players[0].score)} ${t("POINTS")}`}
           </FitText>
         </div>
       )}

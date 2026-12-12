@@ -21,9 +21,6 @@ await page.waitForFunction(
 await page.evaluate(() => window.fullPreviewQA.seek(48))
 const root =
   '.tzv4-stage[data-original-version="1.1.0"] .ap-world .og-answers[data-images="true"] .answer-result-badge'
-const compact = `${root}{gap:4px;padding-inline:6px}${
-  root
-}>svg{width:16px;height:16px;flex-basis:16px}`
 const report = { variants: [] }
 for (const [name, css] of [
   ["baseline", ""],
@@ -32,12 +29,12 @@ for (const [name, css] of [
     `${root}{max-width:calc(100% - 24px);inset-block-start:-30px}`,
   ],
 ]) {
-  await page.evaluate((css) => {
+  await page.evaluate((injectedCss) => {
     const shadow = document.querySelector("#stage").shadowRoot
     shadow.querySelector("#badge-probe")?.remove()
     const s = document.createElement("style")
     s.id = "badge-probe"
-    s.textContent = css
+    s.textContent = injectedCss
     shadow.append(s)
   }, css)
   await page.waitForTimeout(200)

@@ -45,9 +45,7 @@ const games = [
     subject: titles[0],
     updatedAt: "2026-12-11T09:00:00.000Z",
     posterUrl:
-      state === "missing-poster"
-        ? undefined
-        : gamePreviewCover("family-mixup"),
+      state === "missing-poster" ? undefined : gamePreviewCover("family-mixup"),
   },
   {
     id: "qa-home-recents-crown",
@@ -62,22 +60,26 @@ const games = [
     posterUrl: gamePreviewCover("mystery-noir"),
   },
 ]
-const observations: { path: string; method: string; response: string }[] = []
+const observations: Array<{ path: string; method: string; response: string }> =
+  []
 
 // The actual components and API client run unchanged. Only this local QA
 // entry supplies deterministic read responses; no request reaches an account.
 window.fetch = async (input, init) => {
   const requestUrl =
-    typeof input === "string" || input instanceof URL ? String(input) : input.url
+    typeof input === "string" || input instanceof URL
+      ? String(input)
+      : input.url
   const url = new URL(requestUrl, location.href)
   const method = (
-    init?.method ||
-    (input instanceof Request ? input.method : "GET")
+    init?.method || (input instanceof Request ? input.method : "GET")
   ).toUpperCase()
 
   if (url.origin !== location.origin || method !== "GET") {
     observations.push({ path: url.pathname, method, response: "blocked" })
-    throw new Error("The local recent-games fixture permits no remote or write requests")
+    throw new Error(
+      "The local recent-games fixture permits no remote or write requests",
+    )
   }
 
   if (!url.pathname.startsWith("/api/")) {
@@ -90,6 +92,7 @@ window.fetch = async (input, init) => {
       method,
       response: String(status),
     })
+
     return new Response(JSON.stringify(value), {
       status,
       headers: { "content-type": "application/json" },
@@ -108,25 +111,37 @@ window.fetch = async (input, init) => {
     if (state === "error") {
       return json({ error: "qa-read-error" }, 503)
     }
+
     if (state === "loading") {
       observations.push({ path: url.pathname, method, response: "pending" })
-      const signal = init?.signal || (input instanceof Request ? input.signal : null)
+      const signal =
+        init?.signal ?? (input instanceof Request ? input.signal : null)
+
       return new Promise<Response>((_resolve, reject) => {
         if (signal?.aborted) {
           reject(new DOMException("Fixture request aborted", "AbortError"))
+
           return
         }
+
         signal?.addEventListener(
           "abort",
-          () => reject(new DOMException("Fixture request aborted", "AbortError")),
+          () =>
+            reject(new DOMException("Fixture request aborted", "AbortError")),
           { once: true },
         )
       })
     }
-    return json({
-      quizz:
-        state === "empty" ? [] : state === "single" ? [games[1]] : games,
-    })
+
+    if (state === "empty") {
+      return json({ quizz: [] })
+    }
+
+    if (state === "single") {
+      return json({ quizz: [games[1]] })
+    }
+
+    return json({ quizz: games })
   }
 
   if (url.pathname === "/api/billing/config") {
@@ -157,7 +172,13 @@ const indexRoute = createRoute({
 const router = createRouter({ routeTree: rootRoute.addChildren([indexRoute]) })
 
 await i18n.changeLanguage(language)
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("The recent-games fixture requires a #root element")
+}
+
+createRoot(rootElement).render(
   <QueryClientProvider client={queryClient}>
     <RouterProvider router={router} />
   </QueryClientProvider>,

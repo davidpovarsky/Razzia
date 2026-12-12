@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test"
-import { readFile, writeFile, mkdir } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -102,12 +102,12 @@ for (const [name, css] of [
     '.tzv4-stage[data-original-version="1.1.0"] .ap-world .og-choice-body{height:100%;grid-template-rows:minmax(0,1fr)}',
   ],
 ]) {
-  await page.evaluate((css) => {
+  await page.evaluate((injectedCss) => {
     const root = document.querySelector("#stage").shadowRoot
     root.querySelector("#probe-css")?.remove()
     const s = document.createElement("style")
     s.id = "probe-css"
-    s.textContent = css
+    s.textContent = injectedCss
     root.append(s)
   }, css)
   await page.waitForTimeout(180)

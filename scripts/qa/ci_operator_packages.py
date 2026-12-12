@@ -92,6 +92,114 @@ def read_json(path, root):
     return json.loads(checked_file(path, root, 8_000_000).read_text(encoding="utf-8"))
 
 
+def failure_diagnostic(lane, evidence):
+    """Public failure metadata only; never a browser or operator acceptance."""
+    unavailable = {
+        "diagnosticOnly": True, "status": "UNAVAILABLE",
+        "reportedIdentities": None, "recordedResults": None,
+        "firstRecordedFailure": None,
+    }
+    reason = "REPORT_UNAVAILABLE"
+    report_ref = None
+    try:
+        path = checked_file(evidence / "playwright-report.json", evidence, 8_000_000)
+        with path.open("rb") as stream:
+            raw = stream.read(8_000_001)
+        require(0 < len(raw) <= 8_000_000, "Diagnostic report size limit")
+        report_ref = {"path": "playwright-report.json", "bytes": len(raw),
+                      "sha256": hashlib.sha256(raw).hexdigest()}
+        reason = "MALFORMED_REPORT"
+        report = json.loads(raw)
+        require(isinstance(report, dict) and isinstance(report.get("suites"), list)
+                and isinstance(report.get("errors"), list), "Diagnostic report shape")
+        require(len(report["errors"]) <= 32
+                and all(isinstance(error, dict) for error in report["errors"]),
+                "Diagnostic global error bound")
+        expected = set(routing.expected_identities(lane))
+        require(0 < len(expected) <= 12, "Diagnostic original identity bound")
+        pending = [(suite, 0) for suite in report["suites"]]
+        nodes = 0
+        while pending:
+            require(nodes + len(pending) <= 64, "Diagnostic suite bound")
+            suite, depth = pending.pop()
+            nodes += 1
+            require(isinstance(suite, dict) and depth <= 8
+                    and isinstance(suite.get("title"), str), "Diagnostic suite shape")
+            specs, children = suite.get("specs", []), suite.get("suites", [])
+            require(isinstance(specs, list) and len(specs) <= 12
+                    and isinstance(children, list) and len(children) <= 64,
+                    "Diagnostic suite members")
+            for spec in specs:
+                require(isinstance(spec, dict) and isinstance(spec.get("file"), str)
+                        and isinstance(spec.get("title"), str)
+                        and isinstance(spec.get("tests"), list)
+                        and len(spec["tests"]) <= 12, "Diagnostic case shape")
+            pending.extend((child, depth + 1) for child in children)
+        rows = routing.report_cases(report)
+        reason = "UNRECOGNIZED_REPORT_IDENTITY"
+        identities = [row[:3] for row in rows]
+        require(len(rows) <= len(expected) and len(set(identities)) == len(rows)
+                and set(identities) <= expected, "Diagnostic identity mismatch")
+        reason = "MALFORMED_REPORT"
+        categories = {"passed": None, "failed": "TEST_FAILURE",
+                      "timedOut": "TEST_TIMEOUT", "interrupted": "TEST_INTERRUPTED",
+                      "skipped": "SKIPPED_RESULT"}
+        records = []
+        counts = {status: 0 for status in categories}
+        first = None
+        for project, filename, title, test in rows:
+            require(isinstance(test, dict)
+                    and test.get("status") in ("expected", "unexpected", "flaky", "skipped")
+                    and isinstance(test.get("results"), list)
+                    and len(test["results"]) <= 1, "Diagnostic result shape")
+            item = {"project": project, "file": filename, "title": title,
+                    "outcome": test["status"], "resultStatus": None,
+                    "category": "NO_RECORDED_RESULT", "location": None}
+            if test["results"]:
+                result = test["results"][0]
+                require(isinstance(result, dict) and result.get("status") in categories
+                        and type(result.get("retry")) is int and result["retry"] == 0
+                        and isinstance(result.get("errors"), list)
+                        and len(result["errors"]) <= 32
+                        and all(isinstance(error, dict) for error in result["errors"])
+                        and (result.get("error") is None
+                             or isinstance(result["error"], dict)), "Diagnostic result fields")
+                status = result["status"]
+                counts[status] += 1
+                errors = result["errors"] or ([result["error"]] if result.get("error") else [])
+                category = categories[status] or ("REPORTED_ERROR" if errors else None)
+                item.update(resultStatus=status, category=category)
+                location = errors[0].get("location") if errors else None
+                relative = "packages/e2e/tests/" + filename
+                if (isinstance(location, dict)
+                        and location.get("file") in
+                        (filename, relative, "/cleanup/" + relative, str(ROOT / relative))
+                        and type(location.get("line")) is int
+                        and type(location.get("column")) is int
+                        and 1 <= location["line"] <= 1_000_000
+                        and 1 <= location["column"] <= 1_000_000):
+                    item["location"] = {"file": relative, "line": location["line"],
+                                        "column": location["column"]}
+                if first is None and category in (
+                        "TEST_FAILURE", "TEST_TIMEOUT", "TEST_INTERRUPTED", "REPORTED_ERROR"):
+                    first = dict(item)
+            records.append(item)
+        summary = {
+            "diagnosticOnly": True, "status": "COLLECTED", "report": report_ref,
+            "reportedIdentities": len(records), "recordedResults": sum(counts.values()),
+            "identitiesComplete": set(identities) == expected,
+            "resultStatusCounts": counts, "globalErrorCount": len(report["errors"]),
+            "globalErrorCategory": "PLAYWRIGHT_GLOBAL_ERROR" if report["errors"] else None,
+            "firstRecordedFailure": first, "selectionOrder": "report-order-not-time-order",
+            "cases": records,
+        }
+        require(len(json.dumps(summary).encode("utf-8")) <= 16_384,
+                "Diagnostic public output bound")
+        return summary
+    except Exception:
+        return {**unavailable, "reason": reason, "report": report_ref}
+
+
 def verify_image(image, image_id, revision):
     require(re.fullmatch(r"sha256:[0-9a-f]{64}", image_id), "Immutable image ID required")
     require(re.fullmatch(r"[0-9a-f]{40}", revision), "Exact candidate revision required")
@@ -532,6 +640,8 @@ def main():
         receipt["completedAt"] = utc()
         receipt["brokerCalls"] = calls
         receipt["brokerErrors"] = errors
+        if receipt["status"] == "FAIL":
+            receipt["failureDiagnostic"] = failure_diagnostic(lane, evidence)
         write_json(evidence / "receipt.json", receipt)
     print(json.dumps({key: value for key, value in receipt.items()
                       if key not in ("sourceArtifacts", "brokerCalls", "buildVerification")}))

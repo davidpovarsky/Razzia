@@ -143,7 +143,7 @@ export function readStaffAdmission(root: string) {
     throw new Error("Staff acceptance is held; no runtime grant is bound")
   }
 
-  const runtime = binding.runtime
+  const { runtime } = binding
 
   if (
     process.platform !== "linux" ||
@@ -231,10 +231,16 @@ export function parsePreview(value: unknown) {
     .object({
       show: tadaShowV1Schema,
     })
-    .passthrough()
+    .loose()
     .parse(value)
 
   return { show, context: applicationPackagePreviewSchema.parse(context) }
+}
+
+function displayOrText<T>(
+  display: T | null | undefined,
+): NonNullable<T> | "text" {
+  return display ?? "text"
 }
 
 export function questionSemantics(
@@ -256,7 +262,7 @@ export function questionSemantics(
         timeSeconds: card.timeSeconds,
         answers: card.answers.map((answer) => ({
           text: answer.text,
-          display: answer.display ?? "text",
+          display: displayOrText(answer.display),
           imageUrl: answer.imageUrl ?? null,
         })),
         correctAnswers: card.kind === "quiz" ? card.correctAnswers : [],
@@ -285,10 +291,9 @@ export function expectOriginalQuestions(
   }
 }
 
-/** The nine current Staff scenes have no scene media to rewrite.
- * Compare every original parsed field; only the importer-generated key differs.
- * Additional parser defaults on the native export do not erase authored fields.
- */
+// The nine current Staff scenes have no scene media to rewrite.
+// Compare every original parsed field; only the importer-generated key differs.
+// Additional parser defaults on the native export do not erase authored fields.
 export function expectOriginalScenes(
   actual: TadaShowV1Output,
   original: TadaShowV1Output,
@@ -522,10 +527,16 @@ export async function observeStaffJourney(page: Page, info: TestInfo) {
     },
   )
   await page.addInitScript(() => {
+    function isReporter(
+      value: unknown,
+    ): value is (payload: unknown) => unknown {
+      return typeof value === "function"
+    }
+
     document.addEventListener("securitypolicyviolation", (event) => {
       const report: unknown = Reflect.get(window, "__staffQaSecurityViolation")
 
-      if (typeof report === "function") {
+      if (isReporter(report)) {
         void report({
           effectiveDirective: event.effectiveDirective,
           blockedURI: event.blockedURI,
@@ -649,7 +660,7 @@ export async function observeStaffJourney(page: Page, info: TestInfo) {
         null,
         2,
       )
-      writeFileSync(info.outputPath("STAFF_JOURNEY.json"), report + "\n", {
+      writeFileSync(info.outputPath("STAFF_JOURNEY.json"), `${report}\n`, {
         flag: "wx",
       })
       await info.attach("Staff actual journey", {

@@ -35,8 +35,14 @@ function sameAsset(
   second: string | undefined,
   baseUrl: string | undefined,
 ): boolean {
-  if (!first || !second) return false
-  if (first === second) return true
+  if (!first || !second) {
+    return false
+  }
+
+  if (first === second) {
+    return true
+  }
+
   try {
     // Preserve origin, query and fragment. A foreign same-path image is custom.
     return new URL(first, baseUrl).href === new URL(second, baseUrl).href
@@ -63,8 +69,7 @@ export function usesBig12StarListArt(
   { visualSlot = "leaderboard", assetBaseUrl }: StarListOptions = {},
 ): boolean {
   if (
-    !theme ||
-    theme.definition.id !== "the-big-12" ||
+    theme?.definition.id !== "the-big-12" ||
     theme.definition.kind !== "declarative" ||
     theme.definition.rendererId !== "tadazz-classic-stage" ||
     visualSlot !== "leaderboard" ||
@@ -86,6 +91,7 @@ export function usesBig12StarListArt(
   const defaultUrl = assetUrl(original?.backgroundAssetId)
   const selectedUrl = assetUrl(slot.backgroundAssetId)
   const background = theme.elements?.background
+  const leaderboard = theme.elements?.leaderboard
 
   // Read resolved values only. Rejected raw choices and explicit inherited
   // defaults must not suppress the original composition. Native typography
@@ -96,8 +102,8 @@ export function usesBig12StarListArt(
     (background?.opacity !== undefined && background.opacity !== 1) ||
     background?.borderRadius ||
     changesLayout(theme.elements?.title) ||
-    changesLayout(theme.elements?.leaderboard) ||
-    theme.elements?.leaderboard?.backgroundColor,
+    changesLayout(leaderboard) ||
+    leaderboard?.backgroundColor,
   )
   const authoredBackdrop = Boolean(
     slot.inheritance === "independent" ||

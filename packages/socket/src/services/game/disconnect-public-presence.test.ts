@@ -1052,12 +1052,12 @@ describe("FINISHED participant-only COUNT snapshots", () => {
     "flushes a pending terminal count before the real %s reconnect/bootstrap",
     async (role) => {
       const value = await finished()
-      let identity: Member | undefined
+      let identity: Member | undefined = undefined
 
       if (role === "manager") {
         identity = value.manager
       } else if (role === "player") {
-        identity = value.players[0]
+        ;[identity] = value.players
       }
 
       const returning = await member(role, identity)
@@ -1208,7 +1208,7 @@ describe("FINISHED participant-only COUNT snapshots", () => {
       "participant-only checkpoint replay",
     )
     await settle()
-    const { states } = value.players[2]
+    const [, , { states }] = value.players
     const firstActive = states.findIndex((state) => state.phase !== "finished")
     expect(firstActive).toBeGreaterThanOrEqual(0)
     expect(

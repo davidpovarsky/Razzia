@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test"
-import { readFile, writeFile, mkdir } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -94,12 +94,12 @@ for (const [name, css] of [
     await readFile(path.join(here, "scoped-layout-patch.css"), "utf8"),
   ],
 ]) {
-  await page.evaluate((css) => {
+  await page.evaluate((injectedCss) => {
     const root = document.querySelector("#stage").shadowRoot
     root.querySelector("#probe-css")?.remove()
     const s = document.createElement("style")
     s.id = "probe-css"
-    s.textContent = css
+    s.textContent = injectedCss
     root.append(s)
   }, css)
   await page.waitForTimeout(180)

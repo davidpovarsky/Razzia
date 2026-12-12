@@ -100,7 +100,7 @@ function Fixture() {
   useEffect(() => {
     window.fixtureReset = async (options = {}) => {
       window.audioCommands = []
-      setRole(String(options.role ?? "manager"))
+      setRole(options.role ?? "manager")
       const snapshot: unknown = await fetch("/reset", {
         method: "POST",
         body: JSON.stringify(options),
