@@ -39,8 +39,10 @@ export function voiceSynthesizer(
       typeof text !== "string" ||
       !text.trim() ||
       text.length > 500
-    )
+    ) {
       return null
+    }
+
     try {
       const { wav } = await renderTts(text, key, {
         model,
@@ -51,6 +53,7 @@ export function voiceSynthesizer(
           ? AbortSignal.any([signal, AbortSignal.timeout(13000)])
           : AbortSignal.timeout(13000),
       })
+
       return validReplyWav(wav) ? wav : null
     } catch {
       return null

@@ -411,6 +411,123 @@ class ResourceEvidenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "ERROR")
         self.assertEqual(list(outside.iterdir()), [])
 
+    def test_public_counter_projection_uses_existing_snapshot_without_more_host_reads(self):
+        snapshot = self.reader().snapshot()
+        before = json.loads(json.dumps(snapshot))
+        expected = {
+            "memory.current": {"status": "OBSERVED", "value": 12345678},
+            "memory.peak": {"status": "OBSERVED", "value": 23456789},
+            "memory.max": {"status": "OBSERVED", "value": 4294967296},
+            "memory.events.low": {"status": "OBSERVED", "value": 0},
+            "memory.events.high": {"status": "OBSERVED", "value": 1},
+            "memory.events.max": {"status": "OBSERVED", "value": 2},
+            "memory.events.oom": {"status": "OBSERVED", "value": 3},
+            "memory.events.oom_kill": {"status": "OBSERVED", "value": 1},
+            "memory.events.oom_group_kill": {"status": "UNKNOWN", "value": None},
+            "pids.current": {"status": "OBSERVED", "value": 57},
+            "pids.peak": {"status": "OBSERVED", "value": 86},
+            "pids.max": {"status": "OBSERVED", "value": 512},
+            "pids.events.max": {"status": "OBSERVED", "value": 3},
+        }
+        with patch.object(resources, "read_file", side_effect=AssertionError("No extra host read")), \
+                patch.object(resources, "directory", side_effect=AssertionError("No extra directory read")):
+            actual = resources.public_counter_snapshot(snapshot)
+        self.assertEqual(actual, expected)
+        self.assertEqual(snapshot, before)
+
+    def test_public_counter_projection_never_echoes_private_or_future_fields(self):
+        snapshot = self.reader().snapshot()
+        private = "PRIVATE-COUNTER-SENTINEL"
+        snapshot.update({"cgroupPath": "/" + private, "containerId": private,
+                         "error": private, "processCensus": {"rows": [{"executablePath": private}]}})
+        for entry in snapshot["files"].values():
+            entry["raw"] = private
+            entry["error"] = private
+        snapshot["files"][private] = {"status": "OK", "value": private}
+        snapshot["files"]["memory.events"]["value"][private] = private
+        before = json.loads(json.dumps(snapshot))
+        actual = resources.public_counter_snapshot(snapshot)
+        encoded = json.dumps(actual, separators=(",", ":"))
+        self.assertNotIn(private, encoded)
+        self.assertEqual(len(actual), 13)
+        self.assertLess(len(encoded.encode("utf-8")), 2048)
+        for row in actual.values():
+            self.assertEqual(set(row), {"status", "value"})
+            self.assertIn(row["status"], ("OBSERVED", "UNKNOWN", "UNLIMITED"))
+            if row["status"] == "OBSERVED":
+                self.assertIs(type(row["value"]), int)
+            else:
+                self.assertIsNone(row["value"])
+        self.assertEqual(actual["memory.events.oom_kill"], {"status": "OBSERVED", "value": 1})
+        self.assertEqual(snapshot, before)
+
+    def test_public_counter_projection_missing_invalid_or_oversized_values_are_unknown(self):
+        unknown = {"status": "UNKNOWN", "value": None}
+        for snapshot in (None, [], {}, {"status": "ERROR", "files": {}},
+                         {"status": "COLLECTED", "files": []},
+                         {"status": True, "files": {}}):
+            with self.subTest(snapshot=snapshot):
+                actual = resources.public_counter_snapshot(snapshot)
+                self.assertEqual(len(actual), 13)
+                self.assertTrue(all(row == unknown for row in actual.values()))
+        original = self.reader().snapshot()
+        for value in (None, True, False, -1, 9007199254740992, 1.5, "3", "max", [], {}):
+            with self.subTest(value=value):
+                snapshot = json.loads(json.dumps(original))
+                snapshot["files"]["memory.peak"]["value"] = value
+                self.assertEqual(resources.public_counter_snapshot(snapshot)["memory.peak"], unknown)
+                self.assertEqual(resources.public_counter_snapshot(snapshot)["pids.peak"],
+                                 {"status": "OBSERVED", "value": 86})
+        for entry in (None, [], {"status": "MISSING", "value": 0},
+                      {"status": True, "value": 0}, {"status": "OK"},
+                      {"status": "OK", "value": {"max": True}}):
+            with self.subTest(entry=entry):
+                snapshot = json.loads(json.dumps(original))
+                snapshot["files"]["pids.events"] = entry
+                self.assertEqual(resources.public_counter_snapshot(snapshot)["pids.events.max"], unknown)
+        (self.group / "pids.peak").unlink()
+        self.assertEqual(resources.public_counter_snapshot(self.reader().snapshot())["pids.peak"], unknown)
+
+    def test_public_counter_projection_distinguishes_unlimited_limits_zero_and_exact_integer_bound(self):
+        (self.group / "pids.max").write_text("max\n")
+        (self.group / "memory.max").write_text("max\n")
+        (self.group / "memory.peak").write_text("9007199254740991\n")
+        actual = resources.public_counter_snapshot(self.reader().snapshot())
+        self.assertEqual(actual["pids.max"], {"status": "UNLIMITED", "value": None})
+        self.assertEqual(actual["memory.max"], {"status": "UNLIMITED", "value": None})
+        self.assertEqual(actual["memory.peak"], {"status": "OBSERVED", "value": 9007199254740991})
+        self.assertEqual(actual["memory.events.low"], {"status": "OBSERVED", "value": 0})
+        self.assertEqual(actual["memory.events.oom_group_kill"], {"status": "UNKNOWN", "value": None})
+
+    def test_public_counter_metadata_keeps_snapshot_gaps_and_original_finish_freeze(self):
+        snapshot = self.reader().snapshot()
+        sampler = self.sampler()
+        sampler.initial = snapshot
+        sampler.last = {"status": "MISSING", "files": {}}
+        sampler.last_valid = snapshot
+        sampler.sample_count = 2
+        sampler.written_count = 2
+        sampler.valid_count = 1
+        sampler.status_counts = {"COLLECTED": 1, "MISSING": 1}
+        with patch.object(resources, "read_file", side_effect=AssertionError("No extra host read")), \
+                patch.object(resources, "directory", side_effect=AssertionError("No extra directory read")):
+            result = sampler.finish()
+        counters = result["cgroupCounterEvidence"]
+        self.assertTrue(counters["diagnosticOnly"])
+        self.assertFalse(counters["causeInference"])
+        self.assertEqual(counters["initialSnapshot"]["memory.peak"],
+                         {"status": "OBSERVED", "value": 23456789})
+        self.assertEqual(counters["lastValidSnapshot"], counters["initialSnapshot"])
+        self.assertTrue(all(row == {"status": "UNKNOWN", "value": None}
+                            for row in counters["lastSnapshot"].values()))
+        self.assertEqual((result["sampleCount"], result["writtenSampleCount"],
+                          result["readableSnapshotCount"]), (2, 2, 1))
+        self.assertEqual((result["status"], result["lastSampleStatus"]), ("PARTIAL", "MISSING"))
+        self.assertFalse(result["observerStarted"])
+        self.assertFalse(result["shutdownIncomplete"])
+        snapshot["files"]["memory.peak"]["value"] = 0
+        self.assertEqual(sampler.metadata(), result)
+
 
 class ProcessCensusTests(unittest.TestCase):
     """Only disposable files; no live /proc census, process launch or Docker."""

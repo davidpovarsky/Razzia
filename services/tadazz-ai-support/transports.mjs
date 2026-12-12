@@ -53,7 +53,10 @@ async function request(fetcher, url, { headers, body } = {}) {
 }
 
 export function skippedUnconfiguredTransport() {
-  return async () => ({ kind: "skipped_unconfigured" })
+  return () =>
+    new Promise((resolveResult) => {
+      resolveResult({ kind: "skipped_unconfigured" })
+    })
 }
 
 export function resendTransport(config, fetcher = fetch) {

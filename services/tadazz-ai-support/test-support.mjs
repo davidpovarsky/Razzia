@@ -1,6 +1,7 @@
 // Synthetic response fixture only; never imported by the service entry point.
 export function mockSupportAnswer(text, { evidence, lang } = {}) {
   const cited = evidence.slice(0, 1)
+
   return {
     text:
       (lang === "he" ? "תשובה סינתטית לבדיקה: " : "Synthetic test response: ") +

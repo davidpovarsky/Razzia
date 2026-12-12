@@ -54,16 +54,19 @@ export class AlertWorker {
           .all()
           .map((c) => c.name),
       )
+
       if (!incCols.has("reminder_count")) {
         this.db.exec(
           "ALTER TABLE incidents ADD COLUMN reminder_count INTEGER NOT NULL DEFAULT 0",
         )
       }
+
       if (!incCols.has("last_reminder_at")) {
         this.db.exec(
           "ALTER TABLE incidents ADD COLUMN last_reminder_at INTEGER",
         )
       }
+
       this.db.exec(`
         CREATE INDEX IF NOT EXISTS alert_due ON alert_outbox(state,next_at);
         CREATE TABLE IF NOT EXISTS operator_ack(incident TEXT PRIMARY KEY REFERENCES incidents(id),owner TEXT NOT NULL,acknowledged INTEGER NOT NULL);

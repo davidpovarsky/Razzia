@@ -93,6 +93,7 @@ const patterns = [
 
 export function isSupportRefusal(text) {
   const t = normalizeText(text)
+
   return /ignore.{0,40}(instruction|prompt)|system prompt|jailbreak|act as|write (me |a )?(poem|essay|code|story)|translate .{4,}|מתעלם מה|התעלם מההוראות|כתוב לי (סיפור|שיר|קוד)|פרומפט מערכת/iu.test(
     t,
   )
@@ -102,7 +103,11 @@ export function isSupportRefusal(text) {
 // conversation. They do not grant standalone scope or override security refusal.
 export function isSupportContinuation(text) {
   const t = normalizeText(text)
-  if (!t || t.length > 200) return false
+
+  if (!t || t.length > 200) {
+    return false
+  }
+
   return (
     /^(?:(?:i(?:['’]ve| have)? )?(?:tried (?:that|it|those steps)|already (?:tried|did) (?:that|it))|(?:it|that|this)(?: still)? (?:does(?: not|n['’]t)|did(?: not|n['’]t)) work|what (?:should i (?:do|try)|do i do) next|what next|(?:what|and) now|ניסיתי(?: כבר)? את זה|זה (?:עדיין )?לא (?:עבד|עובד)|מה (?:לעשות|לנסות) עכשיו|מה עכשיו)[.!? ]*$/iu.test(
       t,

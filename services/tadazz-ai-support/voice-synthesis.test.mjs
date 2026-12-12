@@ -12,16 +12,19 @@ const configuration = {
 
 test("dynamic speech requires explicit enablement and approved configured language voice", async () => {
   let calls = 0
-  const fetcher = async () => {
-    calls += 1
-    throw Error("no provider call expected")
-  }
-  for (const config of [
+  const fetcher = () =>
+    new Promise(() => {
+      calls += 1
+      throw Error("no provider call expected")
+    })
+  const [disabled, unapproved, missingModel, missingVoice] = [
     { ...configuration, enabled: false },
     { ...configuration, approved: false },
     { ...configuration, model: undefined },
     { ...configuration, voices: {} },
-  ]) {
+  ]
+
+  async function checkDisabledConfiguration(config) {
     assert.equal(
       await voiceSynthesizer(config, fetcher)("synthetic answer", {
         lang: "he",
@@ -29,15 +32,25 @@ test("dynamic speech requires explicit enablement and approved configured langua
       null,
     )
   }
+
+  await checkDisabledConfiguration(disabled)
+  await checkDisabledConfiguration(unapproved)
+  await checkDisabledConfiguration(missingModel)
+  await checkDisabledConfiguration(missingVoice)
   assert.equal(calls, 0)
 })
 
 test("dynamic speech passes fresh text and explicit language voice through existing PCM converter", async () => {
   const requests = []
-  const synthesize = voiceSynthesizer(configuration, async (_url, options) => {
-    requests.push(JSON.parse(options.body))
-    return new Response(Buffer.alloc(4800))
-  })
+  const synthesize = voiceSynthesizer(
+    configuration,
+    (_url, options) =>
+      new Promise((resolveResponse) => {
+        requests.push(JSON.parse(options.body))
+
+        resolveResponse(new Response(Buffer.alloc(4800)))
+      }),
+  )
   const first = await synthesize("תשובה חדשה מתוך הידע.", { lang: "he" })
   const second = await synthesize("A different answer for this turn.", {
     lang: "en",
@@ -54,21 +67,38 @@ test("dynamic speech passes fresh text and explicit language voice through exist
 
 test("aborted, malformed or oversized speech yields no playback audio", async () => {
   let calls = 0
-  const aborted = voiceSynthesizer(configuration, async () => {
-    calls += 1
-    return new Response(Buffer.alloc(4800))
-  })
+  const aborted = voiceSynthesizer(
+    configuration,
+    () =>
+      new Promise((resolveResponse) => {
+        calls += 1
+
+        resolveResponse(new Response(Buffer.alloc(4800)))
+      }),
+  )
   assert.equal(
     await aborted("answer", { lang: "en", signal: AbortSignal.abort() }),
     null,
   )
   assert.equal(calls, 0)
-  for (const response of [
+  const [malformedPcm, rejectedProvider, oversizedPcm] = [
     new Response(Buffer.alloc(3)),
     new Response("", { status: 503 }),
     new Response(Buffer.alloc(41 * 48000)),
-  ]) {
-    const synthesize = voiceSynthesizer(configuration, async () => response)
+  ]
+
+  async function checkUnusableResponse(response) {
+    const synthesize = voiceSynthesizer(
+      configuration,
+      () =>
+        new Promise((resolveResponse) => {
+          resolveResponse(response)
+        }),
+    )
     assert.equal(await synthesize("answer", { lang: "en" }), null)
   }
+
+  await checkUnusableResponse(malformedPcm)
+  await checkUnusableResponse(rejectedProvider)
+  await checkUnusableResponse(oversizedPcm)
 })

@@ -81,26 +81,35 @@ test("fixed prompt validation and socket construction reject through promises", 
 test("renderTts uses gpt-4o-mini-tts HTTP PCM endpoint and outputs valid 8kHz mono WAV", async () => {
   let seenUrl = null
   let seenBody = null
-  const result = await renderTts("Approved fixed text.", "synthetic-key", {
-    model: "gpt-4o-mini-tts",
-    lang: "he",
-    fetcher: async (url, init) => {
+  function arrayBuffer() {
+    return new Promise((resolveBuffer) => {
+      const buf = Buffer.alloc(48002)
+
+      resolveBuffer(
+        buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+      )
+    })
+  }
+
+  function fetcher(url, init) {
+    return new Promise((resolveResponse) => {
       seenUrl = url
       assert.equal(init.method, "POST")
       assert.equal(init.headers.Authorization, "Bearer synthetic-key")
       seenBody = JSON.parse(init.body)
-      return {
+
+      resolveResponse({
         ok: true,
         status: 200,
-        async arrayBuffer() {
-          const buf = Buffer.alloc(48002)
-          return buf.buffer.slice(
-            buf.byteOffset,
-            buf.byteOffset + buf.byteLength,
-          )
-        },
-      }
-    },
+        arrayBuffer,
+      })
+    })
+  }
+
+  const result = await renderTts("Approved fixed text.", "synthetic-key", {
+    model: "gpt-4o-mini-tts",
+    lang: "he",
+    fetcher,
   })
   assert.equal(seenUrl, "https://api.openai.com/v1/audio/speech")
   assert.equal(seenBody.model, "gpt-4o-mini-tts")

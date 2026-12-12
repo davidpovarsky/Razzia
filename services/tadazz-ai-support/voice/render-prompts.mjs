@@ -267,11 +267,14 @@ export async function render(
 
 function parseArgValue(argv, flag, fallback) {
   const idx = argv.indexOf(flag)
+
   if (idx !== -1 && idx + 1 < argv.length) {
     return argv[idx + 1]
   }
+
   const prefix = `${flag}=`
   const eq = argv.find((a) => a.startsWith(prefix))
+
   return eq ? eq.slice(prefix.length) : fallback
 }
 

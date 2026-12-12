@@ -66,6 +66,7 @@ INPUT = None
 UNIT = None
 OWNER_UID = None
 OWNER_GID = None
+HOST_TOOLCHAIN_SUBSTAGE = None
 
 
 def require(value, message):
@@ -595,11 +596,14 @@ def python_membership():
 
 
 def host_toolchain(node, setup_uid):
+    global HOST_TOOLCHAIN_SUBSTAGE
+    HOST_TOOLCHAIN_SUBSTAGE = "platform_admission"
     require(os.uname().machine == "x86_64" and sys.version_info[:2] == (3, 12),
             "This reviewed hosted adapter requires Linux x86-64/system Python 3.12")
     require(pathlib.Path("/sys/fs/cgroup/cgroup.controllers").is_file(), "cgroup v2 unavailable")
     require(not os.path.lexists("/etc/ld.so.preload"), "Unreviewed loader preload")
     root_files, bindings, resolved = {}, [], {}
+    HOST_TOOLCHAIN_SUBSTAGE = "node_binary_admission"
     node = pathlib.Path(node).resolve()
     require(node.is_relative_to(pathlib.Path("/opt/hostedtoolcache")),
             "Node must come from the selected hosted toolcache, outside protected home")
@@ -607,6 +611,7 @@ def host_toolchain(node, setup_uid):
     require(node_pin["identity"]["uid"] in (0, setup_uid), "Unexpected setup-node owner")
     require((node_pin["bytes"], node_pin["sha256"]) == (NODE_BYTES, NODE_SHA256),
             "Exact original Node 24.22.0 executable required")
+    HOST_TOOLCHAIN_SUBSTAGE = "node_license_admission"
     license_path = node.parent.parent / "LICENSE"
     license_pin = pin_file(license_path)
     require(license_pin["identity"]["uid"] in (0, setup_uid), "Unexpected Node license owner")
@@ -614,6 +619,7 @@ def host_toolchain(node, setup_uid):
             "Original Node license pin mismatch")
     root_files[str(node)] = node_pin
     root_files[str(license_path)] = license_pin
+    HOST_TOOLCHAIN_SUBSTAGE = "helper_resolution"
     for name in (*HELPER_NAMES, *OBSERVER_NAMES):
         search = HOST_PATH if name in HELPER_NAMES else HOST_PATH + ":/usr/sbin:/sbin"
         # Preserve the original PATH order, including the absence of every earlier candidate.
@@ -632,13 +638,16 @@ def host_toolchain(node, setup_uid):
             "Original PATH-selected Python must be system Python 3.12")
     require(resolved["sqlite3"] == "/usr/bin/sqlite3",
             "Original sqlite3-first backup branch is required; no fallback installation")
+    HOST_TOOLCHAIN_SUBSTAGE = "python_namespace_admission"
     python = python_membership()
     for row in python["files"]:
         root_files[row["path"]] = row
+    HOST_TOOLCHAIN_SUBSTAGE = "system_file_admission"
     cache_before = pin_file("/etc/ld.so.cache", 0)
     root_files[cache_before["path"]] = cache_before
     root_files["/etc/os-release"] = pin_file(pathlib.Path("/etc/os-release").resolve(), 0)
     apport = pin_file("/etc/default/apport", 0)
+    HOST_TOOLCHAIN_SUBSTAGE = "loader_provider_index"
     cache_text = metadata_command([resolved["ldconfig"], "-p"]).decode()
     providers = {}
     for line in cache_text.splitlines():
@@ -646,6 +655,7 @@ def host_toolchain(node, setup_uid):
         if match and "x86-64" in match.group(2):
             providers.setdefault(match.group(1), set()).add(str(pathlib.Path(match.group(3)).resolve()))
     require(pin_file("/etc/ld.so.cache", 0) == cache_before, "Loader cache changed during collection")
+    HOST_TOOLCHAIN_SUBSTAGE = "elf_dependency_closure"
     queue = [str(node), *resolved.values()]
     queue += [row["path"] for row in python["files"] if row["path"].endswith(".so")]
     elf_rows, requirements = {}, []
@@ -675,9 +685,11 @@ def host_toolchain(node, setup_uid):
             required = row["versionRequirements"].get(library, [])
             requirements.append({"consumer": current, "soname": library, "provider": provider,
                                  "versions": required})
+    HOST_TOOLCHAIN_SUBSTAGE = "elf_version_requirements"
     for row in requirements:
         require(set(row["versions"]) <= set(elf_rows[row["provider"]]["versionDefinitions"]),
                 "Required GNU symbol version unavailable")
+    HOST_TOOLCHAIN_SUBSTAGE = "resolver_binding_bookend"
     # The same default-cache resolution paths and all canonical files remain pinned.
     for row in requirements:
         for candidate_line in cache_text.splitlines():
@@ -689,6 +701,7 @@ def host_toolchain(node, setup_uid):
     for row in bindings:
         previous = unique.setdefault(row["path"], row)
         require(previous == row, "Host path changed during collection")
+    HOST_TOOLCHAIN_SUBSTAGE = "metadata_bound"
     result = {
         "schema": "fresh-hosted-service89-toolchain-v1", "observedAt": now(),
         "machine": os.uname().machine, "hostname": os.uname().nodename,
@@ -703,7 +716,9 @@ def host_toolchain(node, setup_uid):
         "awsIdentityOrRuntimeAcceptanceReused": False,
     }
     require(len(json_bytes(result)) <= 8 * 1048576, "Hosted toolchain metadata bound")
+    HOST_TOOLCHAIN_SUBSTAGE = "toolchain_bookend"
     check_host_toolchain(result, private=False)
+    HOST_TOOLCHAIN_SUBSTAGE = "complete"
     return result
 
 
@@ -1521,6 +1536,7 @@ def hosted_main(args):
             "physicallyClosed": bool(closure and closure.get("physicallyClosed")),
             "qualified": bool(exit_code == 0 and failure is None),
             "phase": public_phase,
+            "hostToolchainSubstage": HOST_TOOLCHAIN_SUBSTAGE if public_phase == "host_toolchain" else None,
             "sourceAccepted": False, "privateEvidenceExported": private_evidence_exported,
         }), flush=True)
     return exit_code

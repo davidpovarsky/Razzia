@@ -537,6 +537,41 @@ def counter_snapshot(snapshot):
     return None if snapshot is None else {key: value for key, value in snapshot.items() if key != "processCensus"}
 
 
+def public_counter_snapshot(snapshot):
+    """Project only fixed, parsed counters; missing or invalid observations stay unknown."""
+    fields = (
+        ("memory.current", None), ("memory.peak", None), ("memory.max", None),
+        ("memory.events", "low"), ("memory.events", "high"), ("memory.events", "max"),
+        ("memory.events", "oom"), ("memory.events", "oom_kill"),
+        ("memory.events", "oom_group_kill"),
+        ("pids.current", None), ("pids.peak", None), ("pids.max", None),
+        ("pids.events", "max"),
+    )
+    files = None
+    if (type(snapshot) is dict and type(snapshot.get("status")) is str
+            and snapshot["status"] in ("COLLECTED", "PARTIAL")):
+        files = snapshot.get("files")
+    if type(files) is not dict:
+        files = {}
+    projected = {}
+    for name, key in fields:
+        field = name if key is None else name + "." + key
+        projected[field] = {"status": "UNKNOWN", "value": None}
+        entry = files.get(name)
+        if (type(entry) is not dict or type(entry.get("status")) is not str
+                or entry["status"] != "OK"):
+            continue
+        value = entry.get("value")
+        if key is not None:
+            value = value.get(key) if type(value) is dict else None
+        if type(value) is int and 0 <= value <= 9007199254740991:
+            projected[field] = {"status": "OBSERVED", "value": value}
+        elif (key is None and name in ("memory.max", "pids.max")
+                and type(value) is str and value == "max"):
+            projected[field] = {"status": "UNLIMITED", "value": None}
+    return projected
+
+
 class ResourceSampler:
     """A host daemon; bounded stop; frozen receipts if a host operation stalls."""
     def __init__(self, evidence, container_id, observed, *, proc_root=Path("/proc"),
@@ -705,6 +740,16 @@ class ResourceSampler:
             "summaryPath": "container-resources/summary.json" if self.summary_fd is not None else None,
             "summaryFinalized": self.summary_finalized,
             "collectionErrors": [dict(item) for item in self.errors],
+            "cgroupCounterEvidence": {
+                "diagnosticOnly": True, "scope": "CONTAINER_CGROUP_ONLY",
+                "sampling": "EXISTING_INITIAL_LAST_LAST_VALID",
+                "observationsAreNotAtomic": True, "causeInference": False,
+                "numericValueMaximum": 9007199254740991,
+                "initialSnapshot": public_counter_snapshot(self.initial),
+                "lastSnapshot": public_counter_snapshot(self.last),
+                "lastValidSnapshot": public_counter_snapshot(self.last_valid),
+                "lastValidMeans": "AT_LEAST_ONE_COUNTER_READ_NOT_COMPLETE",
+            },
             "processCensusEvidence": {
                 "diagnosticOnly": True, "additionalByteLimit": CENSUS_OUTPUT_LIMIT,
                 "summaryByteReserve": CENSUS_SUMMARY_RESERVE,
