@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { activityMetadataSchemas } from "@razzia/common/validators/activity"
+import {
+  activityMetadataSchemas,
+  browserActivityBatchSchema,
+} from "@razzia/common/validators/activity"
 import {
   ACTIVITY_PREFERENCE_KEY,
   activityPageKey,
@@ -8,16 +11,35 @@ import {
   createBrowserActivity,
 } from "./browser-telemetry"
 
+function collectorBodyText(body: unknown): string {
+  if (typeof body !== "string") {
+    throw new TypeError("Collector request body must be a JSON string")
+  }
+
+  return body
+}
+
+function parseCollectorBatch(body: unknown) {
+  const value: unknown = JSON.parse(collectorBodyText(body))
+
+  return browserActivityBatchSchema.parse(value)
+}
+
 function fixture(preference: string | null = null) {
   const storage = { getItem: vi.fn(() => preference), setItem: vi.fn() }
-  const fetcher = vi.fn<typeof fetch>(async (_path, options) =>
-    options?.method === "POST"
-      ? new Response(null, { status: 202 })
-      : Response.json({
-          enabled: true,
-          consentRequired: true,
-          allowedCampaigns: ["public_launch"],
-        }),
+  const fetcher = vi.fn<typeof fetch>(
+    (_path, options) =>
+      new Promise<Response>((resolve) => {
+        resolve(
+          options?.method === "POST"
+            ? new Response(null, { status: 202 })
+            : Response.json({
+                enabled: true,
+                consentRequired: true,
+                allowedCampaigns: ["public_launch"],
+              }),
+        )
+      }),
   )
   const uuid = vi.fn(() => "11111111-1111-4111-8111-111111111111")
   const token = vi.fn((): string | null => null)
@@ -45,7 +67,7 @@ function holdCollectorPosts(f: ReturnType<typeof fixture>) {
       return Promise.resolve(new Response(null, { status: 204 }))
     }
 
-    const signal = options.signal
+    const { signal } = options
 
     if (!signal) {
       throw new Error("Collector request must remain abortable")
@@ -54,7 +76,7 @@ function holdCollectorPosts(f: ReturnType<typeof fixture>) {
     return new Promise<Response>((_resolve, reject) => {
       posts.push({
         signal,
-        body: String(options.body),
+        body: collectorBodyText(options.body),
         keepalive: options.keepalive,
         headers: new Headers(options.headers),
       })
@@ -88,7 +110,7 @@ describe("consent boundary", () => {
     await f.client.choose("granted")
     f.client.observe("editor.previewed", { pageKey: "gallery" })
     await f.client.flush()
-    const body = JSON.parse(String(f.fetcher.mock.calls.at(-1)?.[1]?.body))
+    const body = parseCollectorBatch(f.fetcher.mock.calls.at(-1)?.[1]?.body)
     expect(body).toEqual({
       schemaVersion: 1,
       consent: "granted",
@@ -155,7 +177,7 @@ describe("consent boundary", () => {
     const f = fixture("granted")
     await f.client.initialize()
     f.fetcher.mockResolvedValue(new Response(null, { status: 503 }))
-    for (let index = 0; index < 110; index++) {
+    for (let index = 0; index < 110; index += 1) {
       f.client.observe("page.viewed", { pageKey: "landing" })
     }
     expect(f.uuid).toHaveBeenCalledTimes(100)
@@ -166,7 +188,7 @@ describe("consent boundary", () => {
       ([, options]) => options?.method === "POST",
     )
     expect(posts).toHaveLength(3)
-    expect(JSON.parse(String(posts[0][1]?.body)).events).toHaveLength(25)
+    expect(parseCollectorBatch(posts[0][1]?.body).events).toHaveLength(25)
     expect(posts[0][1]?.body).toBe(posts[1][1]?.body)
     f.client.discard()
   })
@@ -189,7 +211,7 @@ describe("consent boundary", () => {
     // The old document can leave immediately; do not resolve the first POST.
     expect(posts).toHaveLength(2)
     expect(
-      JSON.parse(posts[1].body).events.map(
+      parseCollectorBatch(posts[1].body).events.map(
         (event: { name: string }) => event.name,
       ),
     ).toEqual(["editor.create.requested", "auth.signup.abandoned"])
@@ -258,7 +280,7 @@ describe("consent boundary", () => {
     expect(total).toBeLessThanOrEqual(64 * 1024)
     expect(total + bytes[0]).toBeGreaterThan(64 * 1024)
     expect(
-      posts.every(({ body }) => JSON.parse(body).events.length === 25),
+      posts.every(({ body }) => parseCollectorBatch(body).events.length === 25),
     ).toBe(true)
     const countBeforeRetry = posts.length
     await f.client.flushBeforeNavigation()
@@ -351,7 +373,7 @@ describe("data minimization", () => {
       }),
     ).toBe(true)
     await f.client.flush()
-    const body = JSON.parse(String(f.fetcher.mock.calls.at(-1)?.[1]?.body))
+    const body = parseCollectorBatch(f.fetcher.mock.calls.at(-1)?.[1]?.body)
     expect(body.events.map((e: { name: string }) => e.name)).toEqual([
       "editor.create.requested",
       "auth.signup.abandoned",

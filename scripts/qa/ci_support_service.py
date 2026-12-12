@@ -1470,16 +1470,22 @@ def hosted_main(args):
     repo = pathlib.Path(args.repository_path).resolve()
     failure, closure, exit_code = None, None, 1
     private_evidence_exported = False
+    public_phase = "event_admission"
     try:
         event = hosted_event(args)
+        public_phase = "resource_admission"
         require(sys.platform == "linux", "Linux is required")
         available = next(int(line.split()[1]) * 1024 for line in pathlib.Path("/proc/meminfo").read_text().splitlines()
                          if line.startswith("MemAvailable:"))
         require(available >= 4294967296 and shutil.disk_usage("/var/tmp").free >= 67108864,
                 "Original fresh preparation floors are not met")
+        public_phase = "source_binding"
         graph = source_graph(repo, args)
+        public_phase = "host_toolchain"
         toolchain = host_toolchain(args.node, args.export_uid)
+        public_phase = "namespace_preparation"
         plan_path = create_hosted_plan(args, event, graph, toolchain)
+        public_phase = "initialization"
         initialize(plan_path)
         # A cancelled hosted step must still enter the same owned closure path.
         import signal
@@ -1487,11 +1493,14 @@ def hosted_main(args):
             raise InterruptedError("Hosted supervisor interrupted: " + str(signum))
         signal.signal(signal.SIGTERM, interrupted)
         signal.signal(signal.SIGINT, interrupted)
+        public_phase = "original_qualification"
         closure = launch_original()
+        public_phase = "final_bookend"
         final_graph = source_graph(repo, args)
         require(final_graph == graph, "Checked-out source graph changed during qualification")
         save(BASE / "SOURCE_BOOKEND.json", {"at": now(), "before": graph, "after": final_graph, "matches": True})
         exit_code = 0 if closure["service89PassedWithCustody"] else 1
+        public_phase = "completion"
     except BaseException as error:
         failure = {"type": type(error).__name__, "message": str(error)}
         if BASE is not None and not (BASE / "OUTER_FAILURE.json").exists():
@@ -1511,6 +1520,7 @@ def hosted_main(args):
             "all89Passed": bool(closure and closure.get("allStagesPassed")),
             "physicallyClosed": bool(closure and closure.get("physicallyClosed")),
             "qualified": bool(exit_code == 0 and failure is None),
+            "phase": public_phase,
             "sourceAccepted": False, "privateEvidenceExported": private_evidence_exported,
         }), flush=True)
     return exit_code

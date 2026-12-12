@@ -6,8 +6,8 @@ import { SiteButton } from "../shared/SiteButton"
 import { Card, Badge, type StatusTone } from "@razzia/extensions/platform-ui"
 
 interface IncidentDelivery {
-  recipient: "owner_a" | "owner_b" | string
-  channel: "email" | "whatsapp" | string
+  recipient: string
+  channel: string
   state: string
   attempts: number
   sentAt: number | null
@@ -86,6 +86,17 @@ async function call<T>(path: string, body: object): Promise<T> {
   })
 }
 
+function findIncidentDelivery(
+  deliveries: IncidentDelivery[] | undefined,
+  recipient: string,
+  channel: string,
+) {
+  return deliveries?.find(
+    (delivery) =>
+      delivery.recipient === recipient && delivery.channel === channel,
+  )
+}
+
 function deliveryTone(state: string): StatusTone {
   if (state === "delivered") {
     return "success"
@@ -103,7 +114,7 @@ function deliveryTone(state: string): StatusTone {
 }
 
 function deliveryLabel(state: string, he: boolean): string {
-  const labels: Record<string, [string, string]> = {
+  const labels: Partial<Record<string, [string, string]>> = {
     delivered: ["Delivered", "נמסר"],
     accepted: ["Accepted", "התקבל בספק"],
     pending: ["Queued", "בתור"],
@@ -134,7 +145,7 @@ function ownerLabel(recipient: string, he: boolean): string {
 }
 
 function channelLabel(channel: string, he: boolean): string {
-  const map: Record<string, [string, string]> = {
+  const map: Partial<Record<string, [string, string]>> = {
     web: ["Crisp Web", "צ'אט Crisp"],
     whatsapp: ["WhatsApp", "וואטסאפ"],
     voice: ["Voice Phone", "טלפון קולי"],
@@ -475,8 +486,10 @@ export function SupportOperations({ accountId }: { accountId?: string }) {
                     >
                       {(["owner_a", "owner_b"] as const).map((ownerKey) =>
                         (["email", "whatsapp"] as const).map((ch) => {
-                          const row = i.deliveries?.find(
-                            (d) => d.recipient === ownerKey && d.channel === ch,
+                          const row = findIncidentDelivery(
+                            i.deliveries,
+                            ownerKey,
+                            ch,
                           )
 
                           if (!row) {

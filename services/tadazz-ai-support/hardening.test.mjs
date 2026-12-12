@@ -997,7 +997,7 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
   )
   const base = `http://127.0.0.1:${server.address().port}`
 
-  const req = (path, key, role, body) => {
+  const req = (path, { key, role }, body) => {
     const raw = Buffer.from(JSON.stringify(body))
 
     return fetch(base + path, {
@@ -1010,17 +1010,25 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
   // Non-operator key rejected (404)
   assert.equal(
     (
-      await req("/operator/privacy/export", KEY, "site", {
-        accountId: "accDel",
-      })
+      await req(
+        "/operator/privacy/export",
+        { key: KEY, role: "site" },
+        {
+          accountId: "accDel",
+        },
+      )
     ).status,
     404,
   )
 
   // Operator export succeeds and contains only accDel (never code digests!)
-  const expRes = await req("/operator/privacy/export", `${KEY}o`, "operator", {
-    accountId: "accDel",
-  })
+  const expRes = await req(
+    "/operator/privacy/export",
+    { key: `${KEY}o`, role: "operator" },
+    {
+      accountId: "accDel",
+    },
+  )
   assert.equal(expRes.status, 200)
   const expJson = await expRes.json()
   assert.equal(expJson.ok, true)
@@ -1031,9 +1039,13 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
   assert.equal("digest" in expJson.export.identity.codes[0], false)
 
   // Operator delete removes accDel across both DBs while keeping accKeep intact
-  const delRes = await req("/operator/privacy/delete", `${KEY}o`, "operator", {
-    accountId: "accDel",
-  })
+  const delRes = await req(
+    "/operator/privacy/delete",
+    { key: `${KEY}o`, role: "operator" },
+    {
+      accountId: "accDel",
+    },
+  )
   assert.equal(delRes.status, 200)
   const delJson = await delRes.json()
   assert.equal(delJson.ok, true)
@@ -1586,7 +1598,14 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
   assert.deepEqual(eligUnknown, { eligible: false })
 
   const beforeAnon = lookupCount
-  for (const anon of ["anonymous", "withheld", "private", ""]) {
+  const [anonymous, withheld, privateCaller, emptyCaller] = [
+    "anonymous",
+    "withheld",
+    "private",
+    "",
+  ]
+
+  async function checkAnonymousCaller(anon) {
     const res = await (
       await postGateway("/internal/voice/eligible", {
         caller: anon,
@@ -1595,6 +1614,11 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
     ).json()
     assert.deepEqual(res, { eligible: false })
   }
+
+  await checkAnonymousCaller(anonymous)
+  await checkAnonymousCaller(withheld)
+  await checkAnonymousCaller(privateCaller)
+  await checkAnonymousCaller(emptyCaller)
   assert.equal(lookupCount, beforeAnon)
 
   // /internal/voice/begin-caller: rejected for expired, unrecognized, anonymous

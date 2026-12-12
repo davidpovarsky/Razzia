@@ -111,6 +111,7 @@ export function ActivityPrivacy() {
 
       return
     }
+
     const recordPage = () => {
       // Only the allowlisted page label crosses the telemetry boundary.
       const currentPath = window.location.pathname
@@ -160,7 +161,10 @@ export function ActivityPrivacy() {
         windowAt = Date.now()
       }
 
-      if (errors++ >= 5) {
+      const previousErrors = errors
+      errors += 1
+
+      if (previousErrors >= 5) {
         return
       }
 
@@ -172,8 +176,9 @@ export function ActivityPrivacy() {
       }
     }
     const checkout = (event: Event) => {
-      const provider = (event as CustomEvent<{ provider?: unknown }>).detail
-        ?.provider
+      const provider = (
+        event as CustomEvent<{ provider?: unknown } | null | undefined>
+      ).detail?.provider
 
       if (
         provider !== "stripe" &&
