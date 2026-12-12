@@ -12,6 +12,7 @@ import {
   presentationControlText,
 } from "../../../platform-ui"
 import { gameViewerCss } from "./styles"
+import { registerNativeModalLayer } from "../native-modal-layer"
 
 export interface GameViewerProps {
   title: string
@@ -45,6 +46,7 @@ export function GameViewer({
 }: GameViewerProps) {
   const { i18n } = useTranslation()
   const dialog = useRef<HTMLDialogElement>(null)
+  const modalHost = useRef<HTMLDivElement>(null)
   const [expanded, setExpanded] = useState(modal)
   const inModalLayer = !embedded && (modal || expanded)
 
@@ -84,6 +86,10 @@ export function GameViewer({
       } else {
         element.show()
       }
+    }
+
+    if (inModalLayer && modalHost.current) {
+      return registerNativeModalLayer(element, modalHost.current)
     }
   }, [open, inModalLayer, modal, embedded])
 
@@ -230,7 +236,12 @@ export function GameViewer({
               }
             />
           </header>
-          <div className="game-viewer-stage">{children}</div>
+          <div
+            className="game-viewer-stage"
+            data-native-layout-host={embedded ? "fixed" : "responsive"}
+          >
+            {children}
+          </div>
           {controls && <div className="game-viewer-controls">{controls}</div>}
           {details && (
             <details className="game-viewer-details">
@@ -247,6 +258,11 @@ export function GameViewer({
             </details>
           )}
         </section>
+        <div
+          ref={modalHost}
+          data-native-modal-portal-host=""
+          style={{ display: "contents" }}
+        />
       </dialog>
     </>
   )

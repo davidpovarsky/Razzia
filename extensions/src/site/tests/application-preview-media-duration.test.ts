@@ -14,7 +14,9 @@ beforeEach(() => {
   vi.stubGlobal("document", Object.assign(new EventTarget(), { hidden: false }))
 })
 afterEach(() => {
-  for (const session of sessions.splice(0)) session.dispose()
+  for (const session of sessions.splice(0)) {
+    session.dispose()
+  }
   vi.clearAllTimers()
   vi.unstubAllGlobals()
   vi.useRealTimers()
@@ -108,22 +110,29 @@ function fixture({
         update: (frame) => {
           current = frame.chapterIndex
           frames.push(frame)
+
           return Promise.resolve()
         },
-        mediaElement: (foreground?: boolean) =>
-          current !== 0
-            ? null
-            : ((foreground
-                ? available
-                  ? media
-                  : null
-                : background) as unknown as HTMLMediaElement | null),
+        mediaElement: (foreground?: boolean) => {
+          if (current !== 0) {
+            return null
+          }
+
+          if (foreground) {
+            return (available
+              ? media
+              : null) as unknown as HTMLMediaElement | null
+          }
+
+          return background as unknown as HTMLMediaElement | null
+        },
         dispose: () => undefined,
       }),
       dispose: () => undefined,
     },
   })
   sessions.push(session)
+
   return {
     session,
     media,
@@ -181,7 +190,7 @@ describe("shared foreground media rehearsal timing", () => {
       media.ended = true
       media.currentTime = media.duration
       await vi.advanceTimersByTimeAsync(20_000)
-      expect(session.snapshot().chapterId).toBe("clip:" + kind)
+      expect(session.snapshot().chapterId).toBe(`clip:${kind}`)
       expect(session.snapshot().clock).toMatchObject({
         paused: true,
         elapsedMs: 49_016,

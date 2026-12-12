@@ -14,7 +14,12 @@
     "human": "I cannot confirm a solution. Human support is needed; please use the support contact shown in your account if you have not heard back. Keep your game open if it is running.",
     "denied": "AI support requires verification and an active paid game licence. Please use the human support option for help with payment or account access.",
     "limit": "The AI session has ended. You can still report a genuine Tadazz issue for human review.",
-    "linked": "Verified. I am Tadazz's AI support. What is happening with your game?"
+    "linked": "Verified. I am Tadazz's AI support. What is happening with your game?",
+    "lang_select": "For English press 1. לעברית הקישו שתיים.",
+    "shared_menu": "Enter your six digit room code. For customer support, press 1 pound, or wait.",
+    "support_greeting": "Hello, this is Tadazz AI customer support. This is an AI-generated voice. Please describe the issue with your game. To return to joining a game, press star.",
+    "extra_verify": "For sensitive actions or private account details, additional verification from your Tadazz web account is required. I can still help with general game troubleshooting.",
+    "return_to_game": "Returning you to the game join menu now."
   },
   "he": {
     "welcome": "ברוכים הבאים לתמיכה החכמה של טאדאז. זהו קול שנוצר באמצעות בינה מלאכותית. לעברית הקישו שתיים.",
@@ -31,6 +36,11 @@
     "human": "לא הצלחתי לאמת פתרון. נדרש טיפול אנושי; אם טרם קיבלתם מענה, פנו לפרטי התמיכה בחשבון. אם המשחק פועל, השאירו אותו פתוח.",
     "denied": "תמיכת AI דורשת אימות ורישיון משחק בתוקף. לבעיית תשלום או גישה לחשבון אפשר לפנות לתמיכה האנושית.",
     "limit": "שיחת התמיכה החכמה הסתיימה. עדיין אפשר לדווח על תקלה אמיתית לבדיקה אנושית.",
-    "linked": "האימות הצליח. אני סוכן התמיכה של Tadazz. מה קורה במשחק?"
+    "linked": "האימות הצליח. אני סוכן התמיכה של Tadazz. מה קורה במשחק?",
+    "lang_select": "לעברית הקישו שתיים. For English press 1.",
+    "shared_menu": "הקישו את קוד החדר בן שש הספרות. לשירות לקוחות, הקישו אחת וסולמית, או המתינו.",
+    "support_greeting": "שלום, זוהי התמיכה החכמה של טאדאז. זהו קול שנוצר באמצעות בינה מלאכותית. אנא ספרו לי מה הבעיה במשחק. לחזרה להצטרפות למשחק הקישו כוכבית.",
+    "extra_verify": "לפעולות רגישות או לחשיפת מידע פרטי מהחשבון נדרש אימות נוסף מתוך החשבון שלכם באתר טאדאז. בינתיים אפשר להמשיך בסיוע טכני כללי למשחק.",
+    "return_to_game": "מחזיר אתכם עכשיו לתפריט ההצטרפות למשחק."
   }
 }

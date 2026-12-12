@@ -3,7 +3,7 @@ import { tadaShowV1Schema } from "../../core/show-authoring-schema"
 import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
 import { stageOwnsQuestionImage } from "./question-media-owner"
 
-const cards = tadaShowV1Schema.parse(getPublicDemo("family-mixup")!.show).cards
+const { cards } = tadaShowV1Schema.parse(getPublicDemo("family-mixup")!.show)
 function question(key: string) {
   const card = cards.find((item) => item.key === key)
 

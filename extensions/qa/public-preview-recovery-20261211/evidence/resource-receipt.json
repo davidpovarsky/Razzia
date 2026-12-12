@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+  "backend": "actual existing extensions/qa/site-fixture-server.ts",
+  "fixture": "actual MarketingSite + global ActivityPrivacy with real session module and no injected state",
+  "nativeBuildReceipt": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/native-build-resource-05.json",
+  "availableMemoryBefore": 6605557760,
+  "browserReturncode": 0,
+  "status": "PASS_PENDING_VISUAL",
+  "seconds": 83.782,
+  "peakOwnedRssBytes": 1081044992,
+  "budgetStop": null,
+  "portsAfter": {
+    "45420": false,
+    "45421": false
+  },
+  "sourceHeadAfter": "28e4c1e5582bfaa42c8d3262dc508493c052c85d",
+  "trackedChangesAfter": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ]
+}

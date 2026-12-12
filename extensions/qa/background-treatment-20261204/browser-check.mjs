@@ -24,7 +24,7 @@ const productCss = [...productHtml.matchAll(/href="([^"]+\.css)"/g)].map(
 )
 assert.ok(productCss.length > 0, "Real built product CSS is required")
 const productLinks = productCss
-  .map((url) => '<link rel="stylesheet" href="/product' + url + '">')
+  .map((url) => `<link rel="stylesheet" href="/product${url}">`)
   .join("")
 
 const pin = JSON.parse(
@@ -64,7 +64,7 @@ const crc32 = (bytes) => {
   let crc = 0xffffffff
   for (const byte of bytes) {
     crc ^= byte
-    for (let bit = 0; bit < 8; bit++) {
+    for (let bit = 0; bit < 8; bit += 1) {
       crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1))
     }
   }
@@ -85,20 +85,24 @@ const fixturePng = (kind) => {
   const width = 960,
     height = 540
   const raw = Buffer.alloc(height * (1 + width * 3))
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
       const index = y * (1 + width * 3) + 1 + x * 3
-      const pixel =
-        kind === "dark"
-          ? [0, 0, 0]
-          : kind === "busy" && (Math.floor(x / 24) + Math.floor(y / 24)) % 2
-            ? [0, 0, 0]
-            : kind === "busy"
-              ? [255, 102, 0]
-              : [255, 255, 255]
-      raw[index] = pixel[0]
-      raw[index + 1] = pixel[1]
-      raw[index + 2] = pixel[2]
+      let pixel = [255, 255, 255]
+
+      if (
+        kind === "dark" ||
+        (kind === "busy" && (Math.floor(x / 24) + Math.floor(y / 24)) % 2)
+      ) {
+        pixel = [0, 0, 0]
+      } else if (kind === "busy") {
+        pixel = [255, 102, 0]
+      }
+
+      const [red, green, blue] = pixel
+      raw[index] = red
+      raw[index + 1] = green
+      raw[index + 2] = blue
     }
   }
   const ihdr = Buffer.alloc(13)
@@ -124,8 +128,10 @@ const crossServer = createServer((req, res) => {
   res.writeHead(200, { "content-type": "image/png" })
   res.end(fixturePng("bright"))
 })
-await new Promise((resolve) => crossServer.listen(0, "127.0.0.1", resolve))
-const cross = "http://127.0.0.1:" + crossServer.address().port + "/no-cors.png"
+await new Promise((resolve) => {
+  crossServer.listen(0, "127.0.0.1", resolve)
+})
+const cross = `http://127.0.0.1:${crossServer.address().port}/no-cors.png`
 const mime = {
   ".mjs": "text/javascript",
   ".css": "text/css",
@@ -140,9 +146,9 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html" })
     res.end(
-      '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css">' +
-        productLinks +
-        '</head><body style="margin:0;background:#111;color:white"><div id="surface" style="width:100vw;height:100vh;position:relative"></div><div id="panel" style="display:none;box-sizing:border-box;width:min(100%,440px);padding:24px"></div><div id="layers" style="display:none;position:relative;width:100vw;height:100vh"></div><script type="module" src="/fixture.mjs"></script></body></html>',
+      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css">${
+        productLinks
+      }</head><body style="margin:0;background:#111;color:white"><div id="surface" style="width:100vw;height:100vh;position:relative"></div><div id="panel" style="display:none;box-sizing:border-box;width:min(100%,440px);padding:24px"></div><div id="layers" style="display:none;position:relative;width:100vw;height:100vh"></div><script type="module" src="/fixture.mjs"></script></body></html>`,
     )
 
     return
@@ -151,15 +157,15 @@ const server = createServer(async (req, res) => {
   if (/^\/media\/(bright|dark|busy|slow)\.png$/.test(url.pathname)) {
     const send = () => {
       res.writeHead(200, { "content-type": "image/png" })
-      res.end(
-        fixturePng(
-          url.pathname.includes("busy")
-            ? "busy"
-            : url.pathname.includes("dark")
-              ? "dark"
-              : "bright",
-        ),
-      )
+      let kind = "bright"
+
+      if (url.pathname.includes("busy")) {
+        kind = "busy"
+      } else if (url.pathname.includes("dark")) {
+        kind = "dark"
+      }
+
+      res.end(fixturePng(kind))
     }
 
     if (url.pathname.includes("slow")) {
@@ -179,7 +185,7 @@ const server = createServer(async (req, res) => {
     return
   }
 
-  let base
+  let base = ""
 
   if (
     url.pathname.startsWith("/product/") ||
@@ -197,7 +203,7 @@ const server = createServer(async (req, res) => {
   const requestedPath = url.pathname.startsWith("/product/")
     ? url.pathname.slice("/product".length)
     : url.pathname
-  const file = path.resolve(base, "." + decodeURIComponent(requestedPath))
+  const file = path.resolve(base, `.${decodeURIComponent(requestedPath)}`)
 
   if (!file.startsWith(base + path.sep)) {
     res.writeHead(403)
@@ -218,12 +224,15 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const base = "http://127.0.0.1:" + server.address().port
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+const base = `http://127.0.0.1:${server.address().port}`
 const checks = [],
   screenshots = [],
   errors = []
-let browser, failure
+let browser = undefined,
+  failure = undefined
 const record = (name) => checks.push(name)
 
 try {
@@ -241,7 +250,7 @@ try {
   await page.goto(base)
   await page.waitForFunction(() => Boolean(window.backgroundQA))
   const capture = async (name) => {
-    const file = name + ".png"
+    const file = `${name}.png`
     await page.screenshot({ path: path.join(evidence, file) })
     const bytes = await readFile(path.join(evidence, file))
     screenshots.push({ file, bytes: bytes.length, sha256: sha(bytes) })
@@ -255,13 +264,13 @@ try {
       await page.evaluate((args) => window.backgroundQA.load(args), {
         theme,
         count,
-        image: "/media/" + kind + ".png",
+        image: `/media/${kind}.png`,
         treatment: { brightness: 0.7, blurPx: 6, autoContrast: true },
       })
       await page.evaluate(() => window.backgroundQA.seek("voting"))
-      for (let i = 1; i <= count; i++) {
+      for (let i = 1; i <= count; i += 1) {
         await page
-          .getByText("Choice " + i, { exact: true })
+          .getByText(`Choice ${i}`, { exact: true })
           .first()
           .waitFor({ state: "visible" })
       }
@@ -272,9 +281,11 @@ try {
         /brightness\(0.7\).*blur\(6px\)/,
       )
       await page.waitForFunction(() => {
-        const root = document.querySelector("#surface").shadowRoot
+        const { shadowRoot } = document.querySelector("#surface")
 
-        return Boolean(root?.querySelector('[data-backdrop-sampled="true"]'))
+        return Boolean(
+          shadowRoot?.querySelector('[data-backdrop-sampled="true"]'),
+        )
       })
       const question = page
         .getByText("Which answer is correct?", { exact: true })
@@ -296,20 +307,18 @@ try {
         await page.locator("#surface [data-backdrop-fade]").count(),
         0,
       )
-      await capture(theme + "-" + count + "-answers-" + kind)
+      await capture(`${theme}-${count}-answers-${kind}`)
       record(
-        theme +
-          ": " +
-          count +
-          " real answer cards on " +
-          kind +
-          " image; sampled contrast; only background filtered; paused preview has no fade",
+        `${theme}: ${count} real answer cards on ${
+          kind
+        } image; sampled contrast; only background filtered; paused preview has no fade`,
       )
       await page.evaluate(() => window.backgroundQA.seek("results"))
       await image.waitFor({ state: "attached" })
       record(
-        theme +
-          ": same authored background treatment retained in actual results",
+        `${
+          theme
+        }: same authored background treatment retained in actual results`,
       )
     }
   }
@@ -499,7 +508,7 @@ try {
   await page.keyboard.press("ArrowLeft")
   await page.getByTestId("background-auto-contrast").check()
   await page.getByTestId("background-blur").focus()
-  for (let step = 0; step < 5; step++) {
+  for (let step = 0; step < 5; step += 1) {
     await page.keyboard.press("ArrowRight")
   }
   assert.deepEqual(
@@ -520,7 +529,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 })
   for (const locale of ["en", "he", "de", "es", "fr", "it", "ja", "tr", "vi"]) {
     await page.evaluate(
-      (locale) => window.backgroundQA.controls(locale),
+      (requestedLocale) => window.backgroundQA.controls(requestedLocale),
       locale,
     )
     assert.doesNotMatch(
@@ -554,8 +563,12 @@ try {
   failure = String(error?.stack ?? error)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
-  await new Promise((resolve) => crossServer.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
+  await new Promise((resolve) => {
+    crossServer.close(resolve)
+  })
 }
 
 const report = {
@@ -582,7 +595,7 @@ const report = {
 }
 await writeFile(
   path.join(evidence, "browser-results.json"),
-  JSON.stringify(report, null, 2) + "\n",
+  `${JSON.stringify(report, null, 2)}\n`,
 )
 console.log(JSON.stringify(report, null, 2))
 

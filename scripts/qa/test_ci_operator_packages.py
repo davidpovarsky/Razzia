@@ -176,6 +176,217 @@ class OperatorMetadataTests(unittest.TestCase):
         value.update(changes)
         operator.write_json(path, value)
 
+
+    def diagnostic(self, report):
+        operator.write_json(self.evidence / "playwright-report.json", report)
+        return operator.failure_diagnostic(self.lane(), self.evidence)
+
+    def failed_report(self):
+        report = self.report()
+        test = report["suites"][0]["specs"][0]["tests"][0]
+        test["status"] = "unexpected"
+        test["results"][0].update(status="failed", errors=[{"message": "offline failure"}])
+        return report
+
+    def test_failure_diagnostic_redacts_raw_errors_and_publishes_only_known_identity(self):
+        report = self.failed_report()
+        marker = "SYNTHETIC_PRIVATE_TOKEN_MUST_NEVER_BE_PUBLIC"
+        case = self.lane()["cases"][0]
+        error = {
+            "message": marker + " https://private.invalid/account?token=" + marker,
+            "stack": marker, "snippet": marker,
+            "location": {"file": "/cleanup/packages/e2e/tests/" + case["file"],
+                         "line": 47, "column": 9, "private": marker},
+        }
+        result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        result.update(errors=[error], error=error, stdout=[{"text": marker}],
+                      stderr=[{"text": marker}], attachments=[{"path": marker}])
+        report["config"]["privateEnvironment"] = marker
+        report["errors"] = [{"message": marker, "stack": marker}]
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertTrue(diagnostic["diagnosticOnly"])
+        self.assertEqual(diagnostic["recordedResults"], 12)
+        self.assertEqual(diagnostic["globalErrorCategory"], "PLAYWRIGHT_GLOBAL_ERROR")
+        failure = diagnostic["firstRecordedFailure"]
+        self.assertEqual((failure["project"], failure["file"], failure["title"]),
+                         ("chromium", case["file"], case["title"]))
+        self.assertEqual(failure["category"], "TEST_FAILURE")
+        self.assertEqual(failure["location"],
+                         {"file": "packages/e2e/tests/" + case["file"], "line": 47, "column": 9})
+        encoded = json.dumps(diagnostic)
+        for forbidden in (marker, "private.invalid", "stack", "snippet", "stdout",
+                          "stderr", "attachments", "privateEnvironment"):
+            self.assertNotIn(forbidden, encoded)
+        self.assertLessEqual(len(encoded.encode()), 16_384)
+        self.assertEqual(diagnostic["report"]["sha256"],
+                         hashlib.sha256((self.evidence / "playwright-report.json").read_bytes()).hexdigest())
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_unknown_or_duplicate_identity_is_unknown_without_echo(self):
+        original = self.failed_report()
+        marker = "SYNTHETIC_UNKNOWN_IDENTITY_PRIVATE_MARKER"
+        for field in ("project", "file", "title", "duplicate"):
+            report = copy.deepcopy(original)
+            spec = report["suites"][0]["specs"][0]
+            if field == "project":
+                spec["tests"][0]["projectName"] = marker
+            elif field == "duplicate":
+                report["suites"].append(copy.deepcopy(report["suites"][0]))
+            else:
+                spec[field] = marker
+            with self.subTest(field=field):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(diagnostic["status"], "UNAVAILABLE")
+                self.assertEqual(diagnostic["reason"], "UNRECOGNIZED_REPORT_IDENTITY")
+                self.assertIsNone(diagnostic["reportedIdentities"])
+                self.assertIsNone(diagnostic["recordedResults"])
+                self.assertIsNone(diagnostic["firstRecordedFailure"])
+                self.assertNotIn(marker, json.dumps(diagnostic))
+
+    def test_failure_diagnostic_missing_malformed_and_oversized_report_stay_unknown(self):
+        path = self.evidence / "playwright-report.json"
+        absent = operator.failure_diagnostic(self.lane(), self.evidence)
+        self.assertEqual(absent["reason"], "REPORT_UNAVAILABLE")
+        for raw in (b'{"suites":', b'{"suites":"PRIVATE_MARKER","errors":[]}'):
+            path.write_bytes(raw)
+            diagnostic = operator.failure_diagnostic(self.lane(), self.evidence)
+            self.assertEqual(diagnostic["status"], "UNAVAILABLE")
+            self.assertEqual(diagnostic["reason"], "MALFORMED_REPORT")
+            self.assertIsNone(diagnostic["recordedResults"])
+            self.assertNotIn("PRIVATE_MARKER", json.dumps(diagnostic))
+        with path.open("wb") as stream:
+            stream.truncate(8_000_001)
+        oversized = operator.failure_diagnostic(self.lane(), self.evidence)
+        self.assertEqual(oversized["reason"], "REPORT_UNAVAILABLE")
+        self.assertIsNone(oversized["report"])
+        self.assertIsNone(oversized["reportedIdentities"])
+
+    def test_failure_diagnostic_global_error_does_not_invent_a_failed_case(self):
+        diagnostic = self.diagnostic({
+            "suites": [], "errors": [{"message": "SYNTHETIC_PRIVATE_STARTUP_FAILURE"}],
+        })
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["globalErrorCategory"], "PLAYWRIGHT_GLOBAL_ERROR")
+        self.assertEqual(diagnostic["globalErrorCount"], 1)
+        self.assertEqual(diagnostic["reportedIdentities"], 0)
+        self.assertEqual(diagnostic["recordedResults"], 0)
+        self.assertFalse(diagnostic["identitiesComplete"])
+        self.assertIsNone(diagnostic["firstRecordedFailure"])
+        self.assertNotIn("SYNTHETIC_PRIVATE_STARTUP_FAILURE", json.dumps(diagnostic))
+
+    def test_failure_diagnostic_locations_reject_foreign_paths_and_invalid_numbers(self):
+        original = self.failed_report()
+        for location in (
+                {"file": "/private/credentials", "line": 1, "column": 1},
+                {"file": "https://private.invalid/token", "line": 1, "column": 1},
+                {"file": self.lane()["cases"][0]["file"], "line": True, "column": 1},
+                {"file": self.lane()["cases"][0]["file"], "line": -1, "column": 1},
+                {"file": self.lane()["cases"][0]["file"], "line": 1, "column": 1_000_001}):
+            report = copy.deepcopy(original)
+            report["suites"][0]["specs"][0]["tests"][0]["results"][0]["errors"][0]["location"] = location
+            with self.subTest(location=location):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(diagnostic["status"], "COLLECTED")
+                self.assertIsNone(diagnostic["firstRecordedFailure"]["location"])
+                self.assertNotIn("private.invalid", json.dumps(diagnostic))
+                self.assertNotIn("/private", json.dumps(diagnostic))
+
+    def test_failure_diagnostic_uses_fixed_status_categories_and_keeps_unrun_results_distinct(self):
+        for status, category in (("failed", "TEST_FAILURE"), ("timedOut", "TEST_TIMEOUT"),
+                                 ("interrupted", "TEST_INTERRUPTED")):
+            report = self.failed_report()
+            report["suites"][0]["specs"][0]["tests"][0]["results"][0]["status"] = status
+            with self.subTest(status=status):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(diagnostic["firstRecordedFailure"]["category"], category)
+                self.assertEqual(diagnostic["resultStatusCounts"][status], 1)
+        report = self.report()
+        report["suites"][0]["specs"][0]["tests"][0]["results"] = []
+        report["suites"][0]["specs"][0]["tests"][1]["results"][0]["status"] = "skipped"
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["recordedResults"], 11)
+        self.assertEqual(diagnostic["cases"][0]["category"], "NO_RECORDED_RESULT")
+        self.assertEqual(diagnostic["resultStatusCounts"]["skipped"], 1)
+        self.assertIsNone(diagnostic["firstRecordedFailure"])
+
+        marker = "SYNTHETIC_PRIVATE_ERROR_DETAIL_MUST_NOT_BE_PUBLIC"
+        examples = [
+            ("page.goto: net::ERR_CONNECTION_REFUSED at https://private.invalid/" + marker,
+             "ERR_CONNECTION_REFUSED"),
+            ("page.reload: net::ERR_CONNECTION_RESET", "ERR_CONNECTION_RESET"),
+            ("frame.goto: net::ERR_NAME_NOT_RESOLVED", "ERR_NAME_NOT_RESOLVED"),
+            ("page.goto: net::ERR_TIMED_OUT", "ERR_TIMED_OUT"),
+            ("page.goto: net::ERR_ABORTED", "ERR_ABORTED"),
+            ("\x1b[31mTest timeout of 420000ms exceeded.\x1b[39m\n" + marker,
+             "TEST_TIMEOUT"),
+            ("TimeoutError: page.goto: Timeout 20000ms exceeded.\n" + marker, "API_TIMEOUT"),
+            ("page.goto: Target page, context or browser has been closed\n" + marker,
+             "TARGET_CLOSED"),
+            ("page.goto: Page crashed\n" + marker, "PAGE_CRASHED"),
+            ('page.goto: Navigation to "' + marker
+             + '" is interrupted by another navigation to "private"', "NAVIGATION_INTERRUPTED"),
+            (marker + " page.goto: net::ERR_CONNECTION_REFUSED", "UNCLASSIFIED"),
+            ("page.goto: net::ERR_CONNECTION_REFUSED_PRIVATE", "UNCLASSIFIED"),
+            ("page.goto: net::PRIVATE_" + marker, "UNCLASSIFIED"),
+            ("ordinary failure\npage.goto: Page crashed", "UNCLASSIFIED"),
+            ("page.goto: Page crashed\n" + marker * 1000, "UNCLASSIFIED"),
+            (None, "UNCLASSIFIED"),
+            ({"private": marker}, "UNCLASSIFIED"),
+        ]
+        for message, kind in examples:
+            report = self.failed_report()
+            result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+            result.update(error={"message": message, "stack": marker, "value": marker},
+                          errors=[{"message": "page.goto: Page crashed\n" + marker}])
+            before = copy.deepcopy(report)
+            with self.subTest(kind=kind, messageType=type(message).__name__):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(report, before)
+                self.assertEqual(diagnostic["status"], "COLLECTED")
+                self.assertEqual(diagnostic["firstRecordedFailure"]["category"], "TEST_FAILURE")
+                self.assertEqual(diagnostic["firstRecordedFailure"]["reportedErrorKind"], kind)
+                self.assertEqual(diagnostic["recordedResults"], 12)
+                self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+                self.assertIsNone(diagnostic["cases"][1]["reportedErrorKind"])
+                self.assertNotIn(marker, json.dumps(diagnostic))
+                self.assertNotIn("private.invalid", json.dumps(diagnostic))
+                self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+                with self.assertRaises((RuntimeError, AssertionError)):
+                    operator.verify_report(self.lane(), report, self.evidence)
+        report = self.failed_report()
+        report["suites"][0]["specs"][0]["tests"][0]["results"][0]["errors"][0] = {
+            "message": "Error: page.goto: Timeout 20000ms exceeded.\n" + marker,
+        }
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["firstRecordedFailure"]["reportedErrorKind"], "API_TIMEOUT")
+        self.assertEqual(diagnostic["reportedErrorKindBasis"], "fixed-message-match-not-root-cause")
+        self.assertNotIn(marker, json.dumps(diagnostic))
+
+    def test_failure_diagnostic_rejects_excessive_tree_or_result_shape_without_raw_output(self):
+        original = self.failed_report()
+        variants = []
+        deep = copy.deepcopy(original)
+        for _ in range(10):
+            deep["suites"] = [{"title": "PRIVATE_DEEP_MARKER", "suites": deep["suites"]}]
+        variants.append(deep)
+        malformed = copy.deepcopy(original)
+        malformed["suites"][0]["specs"][0]["tests"][0]["results"][0]["status"] = "PRIVATE_STATUS_MARKER"
+        variants.append(malformed)
+        repeated = copy.deepcopy(original)
+        result = repeated["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        repeated["suites"][0]["specs"][0]["tests"][0]["results"].append(copy.deepcopy(result))
+        variants.append(repeated)
+        for report in variants:
+            diagnostic = self.diagnostic(report)
+            self.assertEqual(diagnostic["status"], "UNAVAILABLE")
+            self.assertEqual(diagnostic["reason"], "MALFORMED_REPORT")
+            self.assertIsNone(diagnostic["recordedResults"])
+            self.assertNotIn("PRIVATE_", json.dumps(diagnostic))
+
     def test_original_identity_contract_is_seven_cases_thirteen_executions(self):
         ledger = operator.routing.read_ledger()
         lanes = [operator.operator_lane(name, ledger) for name in ("package-runtime", "package-sequence")]

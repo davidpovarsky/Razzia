@@ -123,14 +123,15 @@ export function NativeComposition({
     root?.component.id !== "native.cinematic-stage" &&
     (root?.component.id === "native.original-stage" ||
       theme.definition.rendererId === "razzia-native-stage")
-  const slot = ((
-    { results: "resultsReveal", voteLocked: "voteLock" } as Record<
-      string,
-      ShowThemeSlotId
-    >
-  )[template?.phase ?? ""] ??
+  const slot =
+    (
+      { results: "resultsReveal", voteLocked: "voteLock" } as Record<
+        string,
+        ShowThemeSlotId
+      >
+    )[template?.phase ?? ""] ??
     template?.phase ??
-    "question") as ShowThemeSlotId
+    "question"
 
   if (!root) {
     return children

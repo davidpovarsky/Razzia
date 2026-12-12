@@ -747,6 +747,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
       const celebrationArtwork = celebrationCover(item.id)
+
       if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
       } else if (item.id === "story") {

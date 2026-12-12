@@ -33,6 +33,7 @@ export default defineConfig({
     "**/quality-lab-golden.spec.ts",
     "**/managed-client-native-preview.spec.ts",
     "**/managed-client-preview.spec.ts",
+    "**/staff-template-flow.spec.ts",
   ],
   outputDir: "test-results",
   timeout: 90_000,

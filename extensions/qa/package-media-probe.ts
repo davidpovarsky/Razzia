@@ -10,6 +10,23 @@ export function probePackageMedia(pkg: PortablePackage) {
     throw new Error("Decoder sandbox required")
   }
 
+  for (const tool of ["ffmpeg", "ffprobe"]) {
+    const banner = execFileSync(tool, ["-version"], {
+      timeout: 5000,
+      maxBuffer: 100_000,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    })
+    const prefix = `${tool} version `
+
+    if (
+      !banner.startsWith(prefix) ||
+      !/^5\.1\.9(?:[-\s]|$)/u.test(banner.slice(prefix.length))
+    ) {
+      throw new Error(`Pinned ${tool} 5.1.9 required`)
+    }
+  }
+
   const dir = fs.mkdtempSync("/tmp/tadazz-media-")
   for (const file of pkg.manifest.files.filter((f) =>
     ["image", "audio", "video", "font"].includes(f.kind),

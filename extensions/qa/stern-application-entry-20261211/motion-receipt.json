@@ -1,0 +1,286 @@
+{
+  "motion": {
+    "first": {
+      "time": 3008.100000023842,
+      "native": {
+        "entry": "live",
+        "round": 1,
+        "reduced": false,
+        "paused": false,
+        "id": "live-round-1-pause-resume",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaMotion": "no-preference",
+        "motionProbe": true
+      },
+      "transform": "none",
+      "translate": "0px -12.0245px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 1499.858999933824
+        }
+      ]
+    },
+    "second": {
+      "time": 3197.600000023842,
+      "native": {
+        "entry": "live",
+        "round": 1,
+        "reduced": false,
+        "paused": false,
+        "id": "live-round-1-pause-resume",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaMotion": "no-preference",
+        "motionProbe": true
+      },
+      "transform": "none",
+      "translate": "0px -13.9935px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 1683.296999933824
+        }
+      ]
+    },
+    "advancedMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 183.4380000000001
+      }
+    ]
+  },
+  "paused": {
+    "first": {
+      "time": 3344.6999999284744,
+      "native": {
+        "entry": "live",
+        "round": 1,
+        "reduced": false,
+        "paused": true,
+        "id": "live-round-1-pause-resume",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaMotion": "no-preference",
+        "motionProbe": true
+      },
+      "transform": "none",
+      "translate": "0px -14.3155px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "paused",
+          "currentTime": 1716.5689999338238
+        }
+      ]
+    },
+    "second": {
+      "time": 3530.5,
+      "native": {
+        "entry": "live",
+        "round": 1,
+        "reduced": false,
+        "paused": true,
+        "id": "live-round-1-pause-resume",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaMotion": "no-preference",
+        "motionProbe": true
+      },
+      "transform": "none",
+      "translate": "0px -14.3155px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "paused",
+          "currentTime": 1716.5689999338238
+        }
+      ]
+    },
+    "advancedMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 0
+      }
+    ]
+  },
+  "resumed": {
+    "first": {
+      "time": 3717.100000023842,
+      "native": {
+        "entry": "live",
+        "round": 1,
+        "reduced": false,
+        "paused": false,
+        "id": "live-round-1-pause-resume",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaMotion": "no-preference",
+        "motionProbe": true
+      },
+      "transform": "none",
+      "translate": "0px -15.6102px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 1866.549999852948
+        }
+      ]
+    },
+    "second": {
+      "time": 3905.7999999523163,
+      "native": {
+        "entry": "live",
+        "round": 1,
+        "reduced": false,
+        "paused": false,
+        "id": "live-round-1-pause-resume",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaMotion": "no-preference",
+        "motionProbe": true
+      },
+      "transform": "none",
+      "translate": "0px -16.816px",
+      "animations": [
+        {
+          "name": "tadazz-editable-float",
+          "playState": "running",
+          "currentTime": 2049.9139998529477
+        }
+      ]
+    },
+    "advancedMilliseconds": [
+      {
+        "name": "tadazz-editable-float",
+        "delta": 183.36399999999958
+      }
+    ]
+  },
+  "pausedFlags": [
+    {
+      "reduced": "false",
+      "paused": "true",
+      "scene": "idle"
+    }
+  ],
+  "builds": [
+    {
+      "mode": "after",
+      "source": "19714c98b413c41858447f8d2077eec4293b6abd",
+      "inputs": 3284,
+      "scriptBytes": 9547021,
+      "scriptSha256": "5686159ab6e175c3a56f1a6a53317a66a78b4d5465cbfaa70515d13d23cd7a5c",
+      "cssBytes": 626634,
+      "cssSha256": "4fc988f2a252b4c936b6235f1420bcd6bbcfb11e4b375849964e8fb68b24d461",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45
+    }
+  ],
+  "assetCount": 14,
+  "metadataPolicy": {
+    "rawSavedBeforeNormalization": true,
+    "inlineCss": "retained executed native bridge",
+    "jsonImportAttribute": "new exact terminal JSON-type decoration only; raw key retained",
+    "unknownVirtualKeys": "rejected"
+  },
+  "nativeStates": [
+    {
+      "label": "stern-entry-preview-round-1-he-projector",
+      "committed": 1,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-preview-round-2-he-projector",
+      "committed": 1,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-preview-round-3-he-projector",
+      "committed": 1,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-preview-round-4-he-projector",
+      "committed": 1,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-live-round-1-he-projector",
+      "committed": 0,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-live-round-2-he-projector",
+      "committed": 0,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-live-round-3-he-projector",
+      "committed": 0,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-live-round-4-he-projector",
+      "committed": 0,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    },
+    {
+      "label": "stern-entry-live-round-1-pause-resume",
+      "committed": 0,
+      "transport": {
+        "connected": false,
+        "outgoingEvents": [],
+        "bufferedEvents": []
+      }
+    }
+  ]
+}

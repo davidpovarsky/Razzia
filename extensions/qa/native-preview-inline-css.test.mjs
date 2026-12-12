@@ -40,6 +40,9 @@ for (const relative of [
   "extensions/src/presentation/original-themes/approved-theme.css",
   "extensions/src/presentation/family-mixup/family-mixup.css",
   "extensions/src/presentation/tadazz-v4/celebration-stage.css",
+  "extensions/src/presentation/tadazz-v4/native-portrait.css",
+  "extensions/src/presentation/celebrations/big12-scene.css",
+  "extensions/src/presentation/celebrations/big12-star-list.css",
   "extensions/src/presentation/school-files/school-files.css",
 ]) {
   test(`real inline CSS is preserved: ${relative}`, async () => {

@@ -77,7 +77,7 @@ wav.writeUInt16LE(2, 32)
 wav.writeUInt16LE(16, 34)
 wav.write("data", 36)
 wav.writeUInt32LE(samples * 2, 40)
-for (let n = 0; n < samples; n++) {
+for (let n = 0; n < samples; n += 1) {
   wav.writeInt16LE(
     Math.round(Math.sin((n * 2 * Math.PI * 440) / rate) * 900),
     44 + n * 2,
@@ -145,12 +145,17 @@ const server = createServer(async (req, res) => {
     const body = chunks.length
       ? JSON.parse(Buffer.concat(chunks).toString())
       : {}
-    const data =
-      req.url === "/reset"
-        ? controller.reset(body)
-        : req.url === "/command"
-          ? controller.command(body)
-          : controller.snapshot()
+    const data = (() => {
+      if (req.url === "/reset") {
+        return controller.reset(body)
+      }
+
+      if (req.url === "/command") {
+        return controller.command(body)
+      }
+
+      return controller.snapshot()
+    })()
     res.writeHead(200, { "Content-Type": "application/json" })
     res.end(JSON.stringify(data))
 
@@ -169,7 +174,9 @@ const server = createServer(async (req, res) => {
     '<!doctype html><html><body><div id="root"></div><script type="module" src="/fixture.mjs"></script></body></html>',
   )
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
   headless: true,
@@ -225,7 +232,7 @@ const capture = async (name) => {
     sha256: createHash("sha256").update(bytes).digest("hex"),
   })
 }
-let failure
+let failure = undefined
 
 try {
   await page.goto(`http://127.0.0.1:${server.address().port}/`)
@@ -577,7 +584,7 @@ try {
     .catch(() => null)
   await writeFile(
     path.join(here, "browser-results.json"),
-    JSON.stringify(
+    `${JSON.stringify(
       {
         at: new Date().toISOString(),
         status: failure ? "failed" : "passed",
@@ -593,10 +600,12 @@ try {
       },
       null,
       2,
-    ) + "\n",
+    )}\n`,
   )
   await browser.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 console.log(

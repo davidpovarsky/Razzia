@@ -1,6 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 vi.mock("@razzia/web/lib/session", () => ({
   clearToken: vi.fn(),
+  ensureSession: vi.fn(
+    () =>
+      new Promise<never>((_resolve, reject) => {
+        reject(new Error("Unexpected session renewal in valid-session fixture"))
+      }),
+  ),
+  isExpired: vi.fn(() => false),
   getClientId: () => "alice",
   getRole: () => "manager",
   getToken: vi.fn(() => "secret-test-token"),
@@ -56,8 +63,9 @@ describe("site security boundaries", () => {
       "/studio/prepare?quiz=a&token=secret",
       "/studio/prepare?quiz=//evil.test",
       "/?view=product&game=great-guessoff&intent=edit&intent=edit",
-    ])
+    ]) {
       expect(safeReturnTo(value)).toBe("/studio")
+    }
   })
   it("preserves only exact public catalogue product selections after sign-in", () => {
     expect(safeReturnTo("/?view=product&game=great-guessoff")).toBe(

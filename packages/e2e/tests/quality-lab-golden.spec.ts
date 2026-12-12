@@ -10,7 +10,11 @@ import { join } from "node:path"
 // Independent acceptance oracle: these expected scores come from the rules,
 // never from the scoring implementation or a response that is being checked.
 const expectedPoints = [500, 1000, 800, 1550]
-type Wire = { direction: string; payload: string; at: number }
+interface Wire {
+  direction: string
+  payload: string
+  at: number
+}
 function capture(page: Page, wire: Wire[]) {
   page.on("websocket", (socket) => {
     socket.on("framereceived", ({ payload }) =>
@@ -34,13 +38,21 @@ async function manualCompletion(host: Page) {
   await host.getByRole("button", { name: t("game:settings.title") }).click()
   const dialog = host.getByRole("dialog")
   const all = dialog.getByTestId("settings-end-on-all-answered")
-  if ((await all.getAttribute("aria-checked")) === "true") await all.click()
+
+  if ((await all.getAttribute("aria-checked")) === "true") {
+    await all.click()
+  }
+
   await expect(all).toHaveAttribute("aria-checked", "false")
   const auto = dialog.getByRole("switch", {
     name: t("game:settings.autoAdvance.label"),
     exact: true,
   })
-  if ((await auto.getAttribute("aria-checked")) === "true") await auto.click()
+
+  if ((await auto.getAttribute("aria-checked")) === "true") {
+    await auto.click()
+  }
+
   await expect(auto).toHaveAttribute("aria-checked", "false")
   await dialog
     .getByRole("button", { name: t("common:save"), exact: true })
@@ -148,26 +160,31 @@ test("TQL-07 independent all-type score oracle, host/display agreement and reloa
   capture(player, wire)
   capture(display, wire)
   const errors: string[] = []
-  for (const page of [host, player, display])
+  for (const page of [host, player, display]) {
     page.on("pageerror", (e) => errors.push(e.message))
+  }
+
   try {
     await joinGame(player, pin, "TQL Alice")
     await display.goto(`/display/${gameId}`)
     await startGame(host)
-    for (let index = 0; index < 4; index++) {
+    for (let index = 0; index < 4; index += 1) {
       await test.step(`Question ${index + 1}: independently expected total ${expectedPoints[index]}`, async () => {
-        if (index === 0) await answer(player, "Right")
-        else if (index < 3) {
+        if (index === 0) {
+          await answer(player, "Right")
+        } else if (index < 3) {
           await answer(player, "Red")
           await confirm(player)
         } else {
           await player.getByLabel(t("game:estimation.yourAnswer")).fill("55")
           await confirm(player)
         }
+
         const end = host.getByTestId("host-end-timer-btn")
         await expect(end).toBeEnabled()
         await end.click()
         await expectPoints(player, expectedPoints[index])
+
         if (index === 0) {
           await player.reload()
           await expectPoints(player, 500)
@@ -181,6 +198,7 @@ test("TQL-07 independent all-type score oracle, host/display agreement and reloa
             "results",
           )
         }
+
         await player.screenshot({
           path: info.outputPath(`player-question-${index + 1}.png`),
         })

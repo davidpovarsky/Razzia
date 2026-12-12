@@ -1,0 +1,133 @@
+{
+  "status": "FAILED_OR_BLOCKED",
+  "startedAt": "2026-12-10T03:33:09.821559+00:00",
+  "revision": "bfa3bdc455727255f8340335de5131045bb0ce4b",
+  "webArtifact": "/mnt/development/evidence/tadazz-engineering-app-wave1-8f36-20261210/artifacts/artifact-01/overlay/web",
+  "expectedIndex": "3620af66e90ac97156141f8370e597379a5161bb74e74d167fecd8394ed0af32",
+  "sourceAPI": "bfa3bdc455727255f8340335de5131045bb0ce4b",
+  "compiledBackendExecuted": false,
+  "scope": "Three fresh actual native public preview privacy cases: HE820 Chromium keyboard, EN390 lifecycle, HE390 WebKit; same combined source API, compiled backend separately qualified",
+  "noProductionMutation": true,
+  "noAccountCreation": true,
+  "noProviderNetwork": true,
+  "noBuild": true,
+  "privateCompiledArtifactModesChanged": false,
+  "frozenHandoffSHA256": "d500008d1e3845bf07527209e52bb37e6d99c01df902f808abc7b78346a06a4c",
+  "frozenHandoffPath": "/mnt/development/evidence/tadazz-engineering-app-wave1-8f36-20261210/FROZEN_ARTIFACT_HANDOFF.json",
+  "artifactBuildSourceHead": "bfa3bdc455727255f8340335de5131045bb0ce4b",
+  "buildReceiptSHA256": "05805821e9780f096ef012b47078d75ae9e16dc204474f06c543bb1d8a812dfd",
+  "buildSourcePinsSHA256": "211baaaba407e5d5a7afb1c6c8a566d691eeade69f3bb41da83b66e8008e34ea",
+  "buildSourcePinCount": 2713,
+  "artifactOriginalStatus": "PASS_BUILD_ONLY",
+  "cases": [
+    {
+      "name": "privacy-he-820-keyboard",
+      "status": "PASS",
+      "uiStatus": null,
+      "artifactPass": true,
+      "images": [
+        {
+          "file": "privacy-he-820-keyboard-direct-before-choice.png",
+          "sha256": "56b4d606a74fe2d59c6b154f8d245a58cb2c662644484ff281dccecd8edcfe9f"
+        },
+        {
+          "file": "privacy-he-820-keyboard-native-after-choice.png",
+          "sha256": "98848c5f4a81e48089854a915121da669f7f87b092f3aa693f796de2c661a1ad"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "privacy-en-390-lifecycle",
+      "status": "FAIL",
+      "uiStatus": null,
+      "artifactPass": true,
+      "images": [
+        {
+          "file": "privacy-en-390-lifecycle-direct-before-choice.png",
+          "sha256": "3bfd98136f70b10e9e03a8e5b47393394f4928a67480198999fd8d35ca9cde9b"
+        },
+        {
+          "file": "privacy-en-390-lifecycle-failure.png",
+          "sha256": "735ba4bc6c4069e12fe02b4e50c27d9e78c5263ee8701a571df235cdd2efa723"
+        }
+      ],
+      "error": "locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByTestId('game-viewer-expand')\n    - locator resolved to <button type=\"button\" data-size=\"sm\" title=\"Collapse\" aria-expanded=\"true\" aria-label=\"Collapse\" data-variant=\"secondary\" data-control-source=\"tadazz\" data-testid=\"game-viewer-expand\" data-platform-component=\"button\" data-presentation-action=\"expand\" class=\"tds-button tds-presentation-control\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section role=\"region\" aria-label=\"Privacy preferences\" class=\"tds-card activity-privacy-card\">\u2026</section> from <div data-native-modal-portal-host=\"\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section role=\"region\" aria-label=\"Privacy preferences\" class=\"tds-card activity-privacy-card\">\u2026</section> from <div data-native-modal-portal-host=\"\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    20 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <section role=\"region\" aria-label=\"Privacy preferences\" class=\"tds-card activity-privacy-card\">\u2026</section> from <div data-native-modal-portal-host=\"\">\u2026</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at reopenAndNavigate (/mnt/development/projects/agent-evidence/tadazz-quality-master-c639b0d4/runtime/observer-native-qualification-c639b0d4/privacy/privacy-direct-entry-browser.cjs:457:16)\n    at async runCase (/mnt/development/projects/agent-evidence/tadazz-quality-master-c639b0d4/runtime/observer-native-qualification-c639b0d4/privacy/privacy-direct-entry-browser.cjs:604:36)\n    at async /mnt/development/projects/agent-evidence/tadazz-quality-master-c639b0d4/runtime/observer-native-qualification-c639b0d4/privacy/privacy-direct-entry-browser.cjs:666:5"
+    },
+    {
+      "name": "privacy-he-390-webkit",
+      "status": "PASS",
+      "uiStatus": null,
+      "artifactPass": true,
+      "images": [
+        {
+          "file": "privacy-he-390-webkit-direct-before-choice.png",
+          "sha256": "7e92e1febce35a020ed4f576c313d12406510734b5a706544ffbdf0dc1461f49"
+        },
+        {
+          "file": "privacy-he-390-webkit-native-after-choice.png",
+          "sha256": "c7d327478153150122b26b158f0fe5e24bc743f3e2eed039272300de40325236"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "browserReturncode": 1,
+  "error": "",
+  "closed": true,
+  "signals": [
+    {
+      "pid": 4175613,
+      "signal": "SIGTERM",
+      "reason": "normal owned fixture closure"
+    },
+    {
+      "pid": 4175619,
+      "signal": "SIGTERM",
+      "reason": "normal owned fixture closure"
+    }
+  ],
+  "processExitCodes": [
+    {
+      "pid": 4175613,
+      "exit": 0
+    },
+    {
+      "pid": 4175619,
+      "exit": 143
+    },
+    {
+      "pid": 4175783,
+      "exit": 1
+    }
+  ],
+  "syntheticStateArchived": true,
+  "temporaryDirectoryRemoved": true,
+  "artifactUnchanged": true,
+  "sourcePinsUnchanged": true,
+  "sourceBoundaryAfter": {
+    "sourceHead": "bfa3bdc455727255f8340335de5131045bb0ce4b",
+    "trackedDiff": [
+      "extensions/src/core/show-library/application-preview-build.json"
+    ],
+    "untrackedProductPaths": []
+  },
+  "resourceAccounting": {
+    "observedMemoryCurrentMax": 1670062080,
+    "observedMemoryPeakMax": 1678254080,
+    "observedSwapCurrentMax": 0,
+    "lastEvents": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "samples": 265
+  },
+  "finishedAt": "2026-12-10T03:34:41.232611+00:00",
+  "elapsedSeconds": 91.411,
+  "artifactFiles": 740
+}

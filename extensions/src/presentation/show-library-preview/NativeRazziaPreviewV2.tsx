@@ -137,8 +137,12 @@ export function NativeRazziaPreviewV2({
       <div
         ref={(node) => {
           entranceRoot.current = node
-          if (typeof rootRef === "function") rootRef(node)
-          else if (rootRef) rootRef.current = node
+
+          if (typeof rootRef === "function") {
+            rootRef(node)
+          } else if (rootRef) {
+            rootRef.current = node
+          }
         }}
         className="native-razzia-preview-v2"
         style={{

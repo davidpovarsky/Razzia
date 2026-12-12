@@ -1,0 +1,10 @@
+{
+  "phase": "Observed immediately after pass-05-sealed and before release to root",
+  "port": 45430,
+  "connectEx": 111,
+  "ownedPids": [],
+  "globalBrowserProcesses": [],
+  "sourceCommit": "9dc663096a38adde6a0874a956ad61be2fb665c9",
+  "sourceUnchanged": true,
+  "observation": "Recorded from completed controller receipt and post-run read-only Sentinel process/port probe; no continuing ownership asserted after release."
+}

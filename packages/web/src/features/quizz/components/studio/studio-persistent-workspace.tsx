@@ -51,8 +51,8 @@ export function StudioPersistentWorkspace({
   )
 }
 
-/** Only the selected card's fields and canvas change. React events still bubble
- * through EditorWorkspace, including keyboard handling for compact drawers. */
+// Only the selected card's fields and canvas change. React events still bubble
+// through EditorWorkspace, including keyboard handling for compact drawers.
 export function StudioWorkspaceContent({
   inspector,
   children,

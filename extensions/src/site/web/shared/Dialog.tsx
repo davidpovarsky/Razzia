@@ -1,6 +1,7 @@
 import { Dialog } from "@razzia/extensions/platform-ui"
 import { useEffect, useRef, type ReactNode } from "react"
 import { useSiteText } from "../../locales"
+import { registerNativeModalLayer } from "../../components/native-modal-layer"
 
 export function SiteDialog({
   title,
@@ -35,11 +36,19 @@ export function ResultDialog({
   onClose: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const modalHost = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
+    const release =
+      dialog && modalHost.current
+        ? registerNativeModalLayer(dialog, modalHost.current)
+        : undefined
 
-    return () => dialog?.close()
+    return () => {
+      release?.()
+      dialog?.close()
+    }
   }, [])
 
   return (
@@ -53,6 +62,11 @@ export function ResultDialog({
       }}
     >
       {children}
+      <div
+        ref={modalHost}
+        data-native-modal-portal-host=""
+        style={{ display: "contents" }}
+      />
     </dialog>
   )
 }

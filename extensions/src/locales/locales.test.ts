@@ -58,6 +58,51 @@ describe("extensions/locales parity", () => {
     )
   })
 
+  it("preserves question-export labels and interpolation in every language", () => {
+    const names = [
+      "button",
+      "scope",
+      "selected",
+      "game",
+      "description",
+      "summary",
+      "excluded",
+      "media",
+      "settings",
+      "type",
+      "invalid",
+      "download",
+      "error",
+      "limit",
+    ]
+    const prefix = "studio.questionImport.export."
+
+    for (const lang of SUPPORTED_EXTENSION_LANGUAGES) {
+      const dictionary = flatten(EXTENSION_LOCALES[lang])
+      expect(
+        Object.keys(dictionary)
+          .filter((key) => key.startsWith(prefix))
+          .sort(),
+        lang,
+      ).toEqual(names.map((name) => prefix + name).sort())
+
+      for (const name of names) {
+        const key = prefix + name
+        const value = dictionary[key]
+        expect(value.trim(), `${lang}:${key}`).not.toBe("")
+        expect(value, `${lang}:${key}`).not.toContain(prefix)
+        const bindings = [...value.matchAll(/\{\{([^}]+)\}\}/gu)]
+          .map((match) => match[1])
+          .sort()
+        const countBindings = ["excluded", "download", "limit"].includes(name)
+          ? ["count"]
+          : []
+        const expected = name === "summary" ? ["ready", "total"] : countBindings
+        expect(bindings, `${lang}:${key}`).toEqual(expected)
+      }
+    }
+  })
+
   for (const lang of SUPPORTED_EXTENSION_LANGUAGES) {
     if (lang === "en") {
       continue

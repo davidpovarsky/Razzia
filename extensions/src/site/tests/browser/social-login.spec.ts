@@ -55,7 +55,10 @@ test("Windows prefers Google, retains Apple, and starts only the chosen method",
   )
   let returnTo = ""
   await page.route("**/api/auth/google/start", (route) => {
-    returnTo = (route.request().postDataJSON() as { returnTo: string }).returnTo
+    const { returnTo: observedReturnTo } = route.request().postDataJSON() as {
+      returnTo: string
+    }
+    returnTo = observedReturnTo
 
     return route.fulfill({
       json: {
@@ -98,7 +101,7 @@ test("StrictMode completes once and preserves first-party MCP consent without ap
     }
   })
   await page.route("**/api/auth/social/complete", async (route) => {
-    completions++
+    completions += 1
     await route.fulfill({
       json: { ...session, status: "authenticated", returnTo: CONSENT_PATH },
     })

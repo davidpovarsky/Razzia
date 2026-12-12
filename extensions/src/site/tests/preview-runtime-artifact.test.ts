@@ -79,7 +79,7 @@ describe("preview runtime delivery", () => {
       ),
     ).resolves.toEqual(content.buffer)
     expect(request.mock.calls[0]?.[0]).toBe(
-      "/api/client-access/preview/runtime/" + file.sha256 + "/" + file.name,
+      `/api/client-access/preview/runtime/${file.sha256}/${file.name}`,
     )
     expect(request.mock.calls[0]?.[1]?.headers).toEqual(headers)
     for (const status of [401, 403, 404, 503]) {

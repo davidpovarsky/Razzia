@@ -2,15 +2,21 @@ import { defineConfig, devices } from "@playwright/test"
 import { join } from "node:path"
 import base from "./site.playwright.config"
 const evidence = process.env.TADAZZ_RESPONSIVE_EVIDENCE
+
 if (
   !evidence?.startsWith(
     "/mnt/development/projects/tadazz-responsive-e17-20261209-evidence/",
   )
-)
+) {
   throw new Error("Owned responsive evidence required")
+}
+
 const servers = base.webServer
-if (!Array.isArray(servers) || servers.length !== 2)
+
+if (!Array.isArray(servers) || servers.length !== 2) {
   throw new Error("Original fixture server pair required")
+}
+
 export default defineConfig({
   ...base,
   testMatch: "responsive-recovery.spec.ts",

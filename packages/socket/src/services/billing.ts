@@ -1,4 +1,6 @@
-import { resolve } from "node:path"
+import { mkdirSync } from "node:fs"
+import { dirname, resolve } from "node:path"
+import { DatabaseSync } from "node:sqlite"
 import {
   BillingError,
   BillingService,
@@ -45,10 +47,7 @@ export function getBilling(): BillingService | null {
 
   if (!service) {
     const config = readBillingConfig()
-    service = new BillingService(
-      config,
-      resolve(process.env.CONFIG_PATH ?? "config", "tadazz-billing.sqlite"),
-    )
+    service = new BillingService(config, billingDatabasePath())
     stopMaintenance = startBillingMaintenance(
       service,
       () => !roomAdmissionDraining(),
@@ -62,6 +61,74 @@ export function getBilling(): BillingService | null {
   }
 
   return service
+}
+
+function billingDatabasePath() {
+  return resolve(process.env.CONFIG_PATH ?? "config", "tadazz-billing.sqlite")
+}
+
+function openBillingDeletionGuard() {
+  const path = billingDatabasePath()
+  const prior = process.platform === "win32" ? null : process.umask(0o077)
+
+  try {
+    mkdirSync(dirname(path), { recursive: true })
+
+    return new DatabaseSync(path, { timeout: 3000 })
+  } finally {
+    if (prior !== null) {
+      process.umask(prior)
+    }
+  }
+}
+
+/** Protect the saved source without starting providers or migrating licences. */
+export function withPendingCheckoutDeletionGuard(
+  tenantId: string,
+  quizId: string,
+  remove: () => void,
+) {
+  // Open even an empty store: an absence check would race its first creation.
+  // This connection performs no schema migration or payment/entitlement write.
+  const sql = openBillingDeletionGuard()
+
+  try {
+    sql.exec("BEGIN IMMEDIATE")
+
+    try {
+      const hasIntents = sql
+        .prepare(
+          "SELECT 1 FROM sqlite_master WHERE type='table' AND name='billing_intents'",
+        )
+        .get()
+
+      const hasSourceBindings =
+        hasIntents &&
+        sql
+          .prepare("PRAGMA table_info(billing_intents)")
+          .all()
+          .some((column) => column.name === "source_quiz_id")
+
+      if (
+        hasSourceBindings &&
+        sql
+          .prepare(
+            "SELECT 1 FROM billing_intents WHERE tenant_id=? AND source_quiz_id=? AND completed=0 LIMIT 1",
+          )
+          .get(tenantId, quizId)
+      ) {
+        throw new BillingError("checkoutPending")
+      }
+
+      remove()
+      sql.exec("COMMIT")
+    } catch (error) {
+      sql.exec("ROLLBACK")
+      throw error
+    }
+  } finally {
+    sql.close()
+  }
 }
 
 export function closeBilling() {

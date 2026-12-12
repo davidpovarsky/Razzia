@@ -1,5 +1,5 @@
 import { chromium, expect } from "@playwright/test"
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs"
+import { writeFileSync, mkdirSync } from "node:fs"
 const origin = "http://127.0.0.1:39521",
   out = `../docs/quality-lab/product-evidence-20261207/${process.env.TQL_LAYOUT_RUN ?? "library-layout"}`
 mkdirSync(out, { recursive: true })
@@ -42,7 +42,7 @@ try {
         await expect(gallery).toBeVisible()
         const trigger = gallery.locator(".catalogue-filter-trigger")
         await expect(trigger).toBeVisible()
-        const search = gallery.locator('input[type="search"]')
+        gallery.locator('input[type="search"]')
         item.document = await page.evaluate(() => ({
           lang: document.documentElement.lang,
           dir: document.documentElement.dir,
@@ -111,7 +111,7 @@ try {
         item.error = String(e)
         await page
           .screenshot({ path: `${out}/${locale}-${width}-failure.png` })
-          .catch(() => {})
+          .catch(() => undefined)
       }
 
       results.scenarios.push(item)

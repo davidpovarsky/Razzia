@@ -1,5 +1,6 @@
 import { expect, type APIRequestContext, type Browser } from "@playwright/test"
 import { createPackageFixture } from "../../../extensions/src/testkit/package-fixtures"
+import { injectPackageHeavyWorkload } from "../../../extensions/src/testkit/package-heavy-workload"
 import {
   packPackage,
   packageSha,
@@ -64,12 +65,7 @@ export async function installRuntimeFixture(
 
     // A bounded 60ms main-thread task every 500ms: actual customer TSX work,
     // not an infinite loop that could freeze a shared browser process.
-    const code = original
-      .toString()
-      .replace(
-        "return <main",
-        "React.useEffect(()=>{const timer=setInterval(()=>{const until=performance.now()+60;while(performance.now()<until){}},500);return()=>clearInterval(timer)},[]);return <main",
-      )
+    const code = injectPackageHeavyWorkload(original.toString())
     const bytes = Buffer.from(code)
     fixture.files.set(entry.path, bytes)
     entry.bytes = bytes.length
@@ -152,13 +148,28 @@ export async function joinIdleRuntimePlayer(
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
   })
-  const player = await context.newPage()
-  await player.goto(`http://127.0.0.1:3190/game?pin=${inviteCode}`)
-  await player
-    .getByPlaceholder("Username here")
-    .fill("Runtime load participant")
-  await player.getByRole("button", { name: "Submit", exact: true }).click()
-  await expectRuntimePlayerWait(player, gameId, { kind: "sandbox", layout })
 
-  return context
+  try {
+    const player = await context.newPage()
+    await player.goto(`http://127.0.0.1:3190/game?pin=${inviteCode}`)
+    await player
+      .getByPlaceholder("Username here")
+      .fill("Runtime load participant")
+    await player.getByRole("button", { name: "Submit", exact: true }).click()
+    await expectRuntimePlayerWait(player, gameId, { kind: "sandbox", layout })
+
+    return context
+  } catch (error) {
+    try {
+      await context.close()
+    } catch (closeError) {
+      throw new AggregateError(
+        [error, closeError],
+        "Runtime participant setup and cleanup failed",
+        { cause: error },
+      )
+    }
+
+    throw error
+  }
 }

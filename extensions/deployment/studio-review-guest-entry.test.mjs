@@ -50,13 +50,19 @@ async function boot({
       setItem: (key, value) => storage.set(key, value),
     },
     location: { replace: (path) => redirects.push(path) },
-    fetch: async (path) => {
-      calls.push(path)
+    fetch: (path) =>
+      new Promise((resolve) => {
+        calls.push(path)
 
-      return { ok: !fail, json: async () => ({ token: "new-test-token" }) }
-    },
+        resolve({
+          ok: !fail,
+          json: () => Promise.resolve({ token: "new-test-token" }),
+        })
+      }),
   })
-  await new Promise((resolve) => setImmediate(resolve))
+  await new Promise((resolve) => {
+    setImmediate(resolve)
+  })
 
   return { root, elements, storage, calls, redirects, html }
 }

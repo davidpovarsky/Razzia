@@ -16,13 +16,27 @@ import {
   ANSWERS_LABELS,
 } from "../../../packages/web/src/features/game/utils/answer-style"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 await i18n.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   resources: { en: { translation: {} } },
   interpolation: { escapeValue: false },
 })
-const node = document.getElementById("root")!
+const node = requireFixtureValue(
+  document.getElementById("root"),
+  "Missing answer digit fixture root",
+)
 const root = createRoot(node)
 const names = [
   "First choice",
@@ -31,20 +45,23 @@ const names = [
   "Fourth choice",
   "Fifth choice",
 ]
-const photo =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#133878"/><circle cx="160" cy="120" r="80" fill="#ffc851"/></svg>',
-  )
+const photo = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="320" height="240" fill="#133878"/><circle cx="160" cy="120" r="80" fill="#ffc851"/></svg>',
+)}`
 let generation = 0
 const selections: Array<{ mode: string; indices: number[] }> = []
 const nextFrame = () =>
-  new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => resolve())
+  })
 
 async function load(mode: string, result = false, count = 4) {
   const answers = names.slice(0, count)
   const select = (indices: number[]) => selections.push({ mode, indices })
-  const key = ++generation
+
+  generation += 1
+
+  const key = generation
   const legacy = createRef<TadazzStageHandle>()
   const data = {
     question: "Choose the matching telephone key",
@@ -65,17 +82,12 @@ async function load(mode: string, result = false, count = 4) {
   }
   flushSync(() => {
     if (mode.startsWith("v4")) {
+      const resultScene = result ? "survey-results" : "voting-open"
       root.render(
         <TadazzV4Stage
           key={key}
           reducedMotion
-          initialScene={
-            mode === "v4-photo"
-              ? "question-image"
-              : result
-                ? "survey-results"
-                : "voting-open"
-          }
+          initialScene={mode === "v4-photo" ? "question-image" : resultScene}
           initialData={{
             ...data,
             ...(mode === "v4-photo" ? { questionImage: photo } : {}),
@@ -125,12 +137,24 @@ async function load(mode: string, result = false, count = 4) {
       totalQuestions: 1,
       options: answers.map((label) => ({ label })),
     }
-    await legacy.current!.showQuestion(question)
-    await legacy.current!.openVoting(30, undefined, question)
+    await requireFixtureValue(
+      legacy.current,
+      "Legacy answer stage has not committed",
+    ).showQuestion(question)
+    await requireFixtureValue(
+      legacy.current,
+      "Legacy answer stage has not committed",
+    ).openVoting(30, undefined, question)
 
     if (result) {
-      await legacy.current!.lockVoting()
-      await legacy.current!.revealResults({
+      await requireFixtureValue(
+        legacy.current,
+        "Legacy answer stage has not committed",
+      ).lockVoting()
+      await requireFixtureValue(
+        legacy.current,
+        "Legacy answer stage has not committed",
+      ).revealResults({
         mode: "quiz",
         solutions: [count - 1],
         counts: answers.map((_, i) => (i === count - 1 ? 3 : 0)),

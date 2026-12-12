@@ -11,3 +11,7 @@ export * from "./runtime-access"
 export * from "./transfers"
 
 export * from "./mcp-preview-access"
+
+export * from "./public-publication"
+
+export * from "./public-configuration"

@@ -5,6 +5,7 @@
     "checkJs": false,
     "types": ["node", "vite/client"],
     "paths": {
+      "@qa/source/*": ["../../*"],
       "@razzia/common/*": ["../../packages/common/src/*"],
       "@razzia/e2e/*": ["../../packages/e2e/*"],
       "@razzia/extensions": ["../src/index.ts"],
@@ -12,6 +13,7 @@
       "@razzia/socket/*": ["../../packages/socket/src/*"],
       "@razzia/web/*": ["../../packages/web/src/*"],
       "/renderer.mjs": ["./fixture-type-context/application-renderer.d.mts"],
+      "@qa/legacy-factory": ["./fixture-type-context/legacy-factory-2fa.ts"],
       "@qa-source/site/components/game-preview/contracts": [
         "./fixture-type-context/frozen-6aea/source/extensions/src/site/components/game-preview/contracts.ts"
       ],

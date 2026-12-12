@@ -438,6 +438,10 @@ const eventLabels: Record<ActivityEventName, [string, string]> = {
     "נצפתה פעולת לקוח",
   ],
   "auth.signup": ["Account created", "חשבון נוצר"],
+  "auth.signup.abandoned": [
+    "Registration explicitly exited",
+    "יציאה מפורשת מההרשמה",
+  ],
   "auth.login": ["Signed in", "התחברות"],
   "auth.logout": ["Signed out", "התנתקות"],
   "auth.failure": ["Sign-in failed", "התחברות נכשלה"],
@@ -446,6 +450,7 @@ const eventLabels: Record<ActivityEventName, [string, string]> = {
   "client.game.assigned": ["Game assigned", "משחק שויך"],
   "client.game.opened": ["Client game opened", "משחק לקוח נפתח"],
   "editor.created": ["Game created", "משחק נוצר"],
+  "editor.create.requested": ["Create game clicked", "לחיצה על יצירת משחק"],
   "editor.imported": ["Game imported", "משחק יובא"],
   "editor.saved": ["Game saved", "משחק נשמר"],
   "editor.theme.changed": ["Theme changed", "ערכת נושא הוחלפה"],

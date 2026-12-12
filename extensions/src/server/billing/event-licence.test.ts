@@ -36,7 +36,9 @@ function open(participants = 20, path = ":memory:") {
   return { service, offer }
 }
 afterEach(() => {
-  for (const service of services.splice(0)) service.close()
+  for (const service of services.splice(0)) {
+    service.close()
+  }
   vi.useRealTimers()
   vi.unstubAllEnvs()
 })
@@ -49,7 +51,7 @@ describe("commercial event licence policy", () => {
       const { service: s } = open(seats)
       expect(s.snapshot("customer").grants[0].expiresAt).toBe(now + 30 * day)
       s.entitlements.reserve("customer", "event", Date.now(), "quiz-a")
-      for (let n = 0; n < seats + 4; n++) {
+      for (let n = 0; n < seats + 4; n += 1) {
         const id = `call-${n}`
         expect(beginPhoneCall(s.database, "customer", "event", id, now)).toBe(
           true,
@@ -60,7 +62,7 @@ describe("commercial event licence policy", () => {
         phoneUnlimited: true,
         phoneSeconds: (seats + 4) * 3600,
       })
-      for (let n = 0; n < seats; n++) {
+      for (let n = 0; n < seats; n += 1) {
         expect(
           s.entitlements.admit("customer", "event", `seat-${n}`, () => null),
         ).toBeNull()
@@ -127,7 +129,7 @@ describe("commercial event licence policy", () => {
     vi.setSystemTime(now)
     const dir = mkdtempSync(join(tmpdir(), "tadazz-event-licence-"))
     const path = join(dir, "billing.sqlite")
-    let current: BillingService | undefined
+    let current: BillingService | undefined = undefined
 
     try {
       const { service: s, offer } = open(20, path)
@@ -213,7 +215,7 @@ describe("commercial event licence policy", () => {
     expect(() => s.assignLicence("customer", "paid", "quiz-b")).toThrow(
       "invalidRequest",
     )
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 5; i += 1) {
       s.entitlements.reserve("customer", `room-${i}`, now, "quiz-a")
       s.entitlements.start("customer", `room-${i}`, now)
     }

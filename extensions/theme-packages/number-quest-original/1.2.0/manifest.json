@@ -1,0 +1,112 @@
+{
+  "format": "tadazz-package",
+  "formatVersion": 1,
+  "id": "number-quest-original",
+  "version": "1.2.0",
+  "displayName": "Number Quest — Original",
+  "author": "Tadazz / Goldy, owner-authorized",
+  "requires": {
+    "packageApi": 1,
+    "runtimeApi": 1
+  },
+  "contents": [
+    {
+      "kind": "sandboxed-react-theme",
+      "id": "number-quest-original",
+      "path": "theme/theme.json",
+      "demo": false
+    }
+  ],
+  "files": [
+    {
+      "path": "original-artwork.provenance.json",
+      "kind": "descriptor",
+      "bytes": 3177,
+      "sha256": "7c93b5f2e3a55591d2baea3d052f8d462f26f92dd142f7b35fd02f44490ad223",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/backdrop.png",
+      "kind": "image",
+      "bytes": 137677,
+      "sha256": "e40c18f9a3078acc3cf31a961e49a1142b21e37efda36e47372deb614bd4d1a2",
+      "rights": "owner-authorized",
+      "provenance": "Existing Number Quest legacy fallback backdrop retained byte-exact. SDK implementation draws original approved inline SVG artwork; this is the trusted classic fallback asset.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/poster.png",
+      "kind": "image",
+      "bytes": 662759,
+      "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+      "rights": "owner-authorized",
+      "provenance": "Corrected v2 original Number Quest poster; static root visual acceptance only. SHA retained from number-quest@1.1.0.",
+      "exportable": true
+    },
+    {
+      "path": "shared/art/tadazz-logo.webp",
+      "kind": "image",
+      "rights": "owner-authorized",
+      "provenance": "Existing native Tadazz motion/logo.webp, personally viewed unchanged brand art. Reused bytes fit the original package compiler budget; no generated asset.",
+      "exportable": true,
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672"
+    },
+    {
+      "path": "theme/src/entry.tsx",
+      "kind": "source",
+      "bytes": 24457,
+      "sha256": "ce27ca4a7d63dd6a50537f31cfc7d519480ef601b6ba3fe3314dcb3e74296bae",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/messages.ts",
+      "kind": "source",
+      "bytes": 10091,
+      "sha256": "99656ca66b380190ca5cd84c7869d21a2922655ffb3520b2bd540b99f80a8775",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/original-artwork.tsx",
+      "kind": "source",
+      "bytes": 93941,
+      "sha256": "0712b2cecc8975eb86ca9fb7f73445d27634c6a8c0a9a55916ebd9d9900596d9",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/scene-model.ts",
+      "kind": "source",
+      "bytes": 3539,
+      "sha256": "639da63478722d38d9fe1d64b57655f34a689b6fcf98647feb68b909ea456630",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    },
+    {
+      "path": "theme/src/style.css",
+      "kind": "style",
+      "bytes": 26105,
+      "sha256": "5c76990ee417d0aa054200acead033e98c8e99a8fdc99dd387e01fe7599db1b1",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    },
+    {
+      "path": "theme/theme.json",
+      "kind": "descriptor",
+      "bytes": 35235,
+      "sha256": "fe67f5a09e233e8ce46cee3aa941f9e38216e9d322a31f140d64c606d4963e6a",
+      "rights": "owner-authorized",
+      "provenance": "Original owner-authorized Number Quest presentation source; see original-artwork.provenance.json. Gameplay uses public Tadazz SDK only.",
+      "exportable": true
+    }
+  ]
+}

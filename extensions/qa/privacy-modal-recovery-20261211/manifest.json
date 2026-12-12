@@ -1,0 +1,208 @@
+{
+  "format": "tadazz-privacy-modal-design-evidence-v1",
+  "status": "DESIGN_SCOPED_VISUAL_ACCEPTANCE_INDEPENDENT_QA_PENDING",
+  "capturedSourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+  "portalOnlyCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+  "clearanceCommit": "3c31af155c07788ae338f04f1f3767e4115180cc",
+  "requiredAnalyticsDependency": "5d60faa76d877695cfb606aebda355eec807115b",
+  "localDependencyCompositionDoNotDuplicate": "7f83c6a937f684ceb8e478372fac1d1a73778ed8",
+  "historicalPortalSource": "5b199533ec1962e6de5059a10350cf0081df426b",
+  "historicalClearanceSource": "98a157662eb362f5bc21e3e435b99abb2e8bd1ea",
+  "productFiles": {
+    "extensions/src/site/components/ModalLayerPortal.tsx": "9bb690b00b3adf6d150c63d1f33064375b08af028240cc3c67be298f44f6813c",
+    "extensions/src/site/components/game-viewer/GameViewer.tsx": "6aa700b76327372b9503db09be1dbb37fb4b5aa5c853191fd91180092fbf7014",
+    "extensions/src/site/components/native-modal-layer.ts": "5e547fe8b051714aef8d1baa182bac35d629280309573bf5798034cb321e02e9",
+    "extensions/src/site/web/activity/ActivityPrivacy.tsx": "625358dc6b06b4b5ec21ed32badd2a528c7ff4bd299629a1f895d263c1c33474",
+    "extensions/src/site/web/shared/Dialog.tsx": "8a6a90332c9d47d55851094cb3bbf5ebc6225841e34d7c2660d6dda86ac23706",
+    "extensions/src/site/components/game-viewer/styles.ts": "e1bbd1182286ccf459e1a23bfd8695848566612341a7aa34c5b4b28bc54771cc"
+  },
+  "sourceInputChecks": {
+    "native": 4210,
+    "frontend": 3054,
+    "frontendProductGitBlobsVerified": true
+  },
+  "nativeFiles": {
+    "renderer.mjs": {
+      "name": "renderer.mjs",
+      "bytes": 3645725,
+      "sha256": "c6bed8b34722ca38d84d70c2424340f6b51c932a74e2a254235f2a1f021123ca"
+    },
+    "renderer.css": {
+      "name": "renderer.css",
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938"
+    }
+  },
+  "nativeArtifactSha256": "a4cb117a6fc9d8f9b9d7057859cd07b5924258a47a4618fdc5d0b1eda8c52bbc",
+  "images": [
+    {
+      "file": "before-historical-bfa-details-blocked-collapse.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/before-privacy-bfa-details-blocked-collapse.png",
+      "bytes": 67055,
+      "sha256": "735ba4bc6c4069e12fe02b4e50c27d9e78c5263ee8701a571df235cdd2efa723",
+      "sourceCommit": "bfa3bdc455727255f8340335de5131045bb0ce4b",
+      "meaning": "Historical bfa3bdc4 independent QA failure; header Collapse intercepted by open Details.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-en-phone-details-expanded.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-details-open-expanded.png",
+      "bytes": 164310,
+      "sha256": "6c0f6614150d1005fbd2616ec88ec7248a09abbba756c81d4c2c3fdcd8413f51",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "Chromium390 EN; ordinary Details and Expand, then ordinary Collapse succeeds.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-en-phone-escape-no-choice.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-after-escape-no-consent.png",
+      "bytes": 166435,
+      "sha256": "de2d4b9cdfb8fc33aca3207a30416f7ecc51f916e1420c9c29bc5e08b213a7ca",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "Escape closes viewer; the same card moves to document without choosing.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-en-phone-native-after-choice.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-en-390-native-after-choice.png",
+      "bytes": 156369,
+      "sha256": "5d147175d8709515f007088d504f17f698c08413319a7ed0441b117cff01d1d7",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "Actual Essential-only click acknowledged by source API; card removed and focus restored.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-he-phone-webkit-details.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-webkit-he-390-details-open.png",
+      "bytes": 212092,
+      "sha256": "c63174ac8e1dc3a6ac60cf0fd4ad04b476dc67ace710f10072dad367ea6c424e",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "WebKit390 HE; open Details, original typography and unobstructed viewer header.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-he-phone-webkit-choice.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-webkit-he-390-native-after-choice.png",
+      "bytes": 151379,
+      "sha256": "2dcbd7282a90a0d7bef154d0dc0474a9b4a3f4c6ca9e872711d52804fe5d8caf",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "WebKit actual choice and native control focus; autoplay reached Big12 question6, whose layout is outside this acceptance.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-he-tablet-details.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-he-820-details-open.png",
+      "bytes": 403720,
+      "sha256": "af1305fc84d8546390742960e9d8a0011ce91458792c5573442a977862c9f73f",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "Chromium820x1180 HE; actual Details panel and readable action controls.",
+      "visuallyOpenedByDesignWorker": true
+    },
+    {
+      "file": "after-he-tablet-keyboard-choice.png",
+      "originalPath": "/mnt/development/projects/tadazz-design-public-preview-evidence-a98c060f/public-pass-privacy-03/capture/privacy-chromium-he-820-native-after-choice.png",
+      "bytes": 443041,
+      "sha256": "6247f30ca10ca2fc3b895b2f59810468019513eb026471d327891bcbb51b5524",
+      "sourceCommit": "e4b70dc9181592c73f084015ab5f65cfab6bca2e",
+      "meaning": "Actual Tab/Enter Essential-only choice; native Expand control receives focus.",
+      "visuallyOpenedByDesignWorker": true
+    }
+  ],
+  "limitations": [
+    "Source qualification with actual MarketingSite and actual digest-verified native runtime; not production or independent QA.",
+    "Viewport emulation in Chromium and WebKit, no physical-device claim.",
+    "Generic ResultDialog/managed-client retained trigger not exercised in this public preview matrix.",
+    "Big12 question and other game-scene typography are not accepted by this privacy wave.",
+    "Prior two failed runs exposed QA reverse-proxy Host rewriting; source guard remained unchanged."
+  ],
+  "evidenceFiles": {
+    "after-en-phone-details-expanded.png": {
+      "bytes": 164310,
+      "sha256": "6c0f6614150d1005fbd2616ec88ec7248a09abbba756c81d4c2c3fdcd8413f51"
+    },
+    "after-en-phone-escape-no-choice.png": {
+      "bytes": 166435,
+      "sha256": "de2d4b9cdfb8fc33aca3207a30416f7ecc51f916e1420c9c29bc5e08b213a7ca"
+    },
+    "failed-proxy-pass01.json": {
+      "bytes": 19663,
+      "sha256": "aeee18f42013293250c3b196faf02a61ee11c011f257b11ca6b59c7345a6128b"
+    },
+    "frozen-browser-driver.mjs.txt": {
+      "bytes": 32455,
+      "sha256": "b284592711513acf84872341d6b4099d7386d76d1b9120364ef41d1e49ec02fd"
+    },
+    "fixture-proxy-failure-diagnosis.json": {
+      "bytes": 477,
+      "sha256": "b77b56f6f91817654418172a65a68d54a3ffd3a9ebe17404d953c99b7d8ad60e"
+    },
+    "before-historical-bfa-details-blocked-collapse.png": {
+      "bytes": 67055,
+      "sha256": "735ba4bc6c4069e12fe02b4e50c27d9e78c5263ee8701a571df235cdd2efa723"
+    },
+    "actual-resource-receipt.json": {
+      "bytes": 779,
+      "sha256": "d0de822820a8859197cbdfb33c37a239ed1794759a213592e077c1fbc990ace7"
+    },
+    "after-he-phone-webkit-choice.png": {
+      "bytes": 151379,
+      "sha256": "2dcbd7282a90a0d7bef154d0dc0474a9b4a3f4c6ca9e872711d52804fe5d8caf"
+    },
+    "frozen-runner.py.txt": {
+      "bytes": 5529,
+      "sha256": "83007decf715ce4beeae0803f06396b71acae78cd47b9cf305c19a3a999663ae"
+    },
+    "after-he-tablet-keyboard-choice.png": {
+      "bytes": 443041,
+      "sha256": "6247f30ca10ca2fc3b895b2f59810468019513eb026471d327891bcbb51b5524"
+    },
+    "frozen-fixture.tsx.txt": {
+      "bytes": 1169,
+      "sha256": "fe56e78ecddf84eef068cb071222c2149277a251a94bd9d229c1cf77fddf68b4"
+    },
+    "generated-native-pins.json": {
+      "bytes": 1754,
+      "sha256": "d5dd28f9ab2e54830b12f29f74511bfccf5410494b778434866d37a8d38e8c4c"
+    },
+    "failed-proxy-pass02.json": {
+      "bytes": 20465,
+      "sha256": "e9b123b4b5c7b0b73bd619151f92587788c08edd8e4cb1a3d0bb70bb1c50e585"
+    },
+    "source-composition-proof.json": {
+      "bytes": 1029,
+      "sha256": "7e6a375ee6d95753e77b91b153a677d2ad97c1ded33df56c21667a9d5650dc05"
+    },
+    "frontend-compile-driver.mjs.txt": {
+      "bytes": 31011,
+      "sha256": "17c7c4215d741a627f765f114228f77c17980f556b40a3d9e9f579ba665c24d2"
+    },
+    "after-he-tablet-details.png": {
+      "bytes": 403720,
+      "sha256": "af1305fc84d8546390742960e9d8a0011ce91458792c5573442a977862c9f73f"
+    },
+    "historical-before-receipt.json": {
+      "bytes": 6632,
+      "sha256": "3d6ef92caa15d0faec1c66ae8d4d6a35025cf310ddb1949bba29b6c03e5904b5"
+    },
+    "after-he-phone-webkit-details.png": {
+      "bytes": 212092,
+      "sha256": "c63174ac8e1dc3a6ac60cf0fd4ad04b476dc67ace710f10072dad367ea6c424e"
+    },
+    "canonical-native-build-receipt.json": {
+      "bytes": 1518,
+      "sha256": "cdeb407859e7c33f052093782b095e5931f9c36144d888af880a8a5ee5433171"
+    },
+    "after-en-phone-native-after-choice.png": {
+      "bytes": 156369,
+      "sha256": "5d147175d8709515f007088d504f17f698c08413319a7ed0441b117cff01d1d7"
+    },
+    "actual-browser-report.json": {
+      "bytes": 39445,
+      "sha256": "0a9d8222d72cb34c896e2b2b5f1c93bd5d0a496211968871c59d0182f2ad02a7"
+    },
+    "README.md": {
+      "bytes": 7052,
+      "sha256": "0c189365b3d27a343ad527c3de2ec967b9ee2defde7e4bdf9533652fcb2b8d5b"
+    }
+  }
+}

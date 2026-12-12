@@ -1,0 +1,8 @@
+Running as unit: tadazz-design-original-copy-770298-a98c060f-44acdbc6.service; invocation ID: 51d4dd172c6b47b6a27fa74f69ad5490
+{"passed": true, "receipt": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-7702986e/COMPILE_RECEIPT.json", "error": null, "packages": 3}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 22.345s
+CPU time consumed: 2.976s
+Memory peak: 9.5M
+Memory swap peak: 0B

@@ -2,9 +2,14 @@
 import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
 import {
   useOptionalShowTheme,
+  useThemeEditableElement,
   useThemeVisualSlot,
 } from "../show-themes/context"
-import { FamilyFrame, FamilyMixupEvent } from "../family-mixup/FamilyMixupScene"
+import {
+  FamilyFrame,
+  FamilyMixupEvent,
+  familyRoundHeading,
+} from "../family-mixup/FamilyMixupScene"
 import {
   SchoolFilesOpening,
   SchoolFilesWinner,
@@ -338,6 +343,12 @@ export function TadazzRecapScreen({
 
 export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
   const theme = useOptionalShowTheme()
+  const boundedArtwork = useThemeEditableElement("theme:interim-art")
+  const layeredArtwork = useThemeEditableElement("theme:interim-layer")
+  const hasLayeredArtwork = Boolean(
+    layeredArtwork.style?.imageUrl && !layeredArtwork.declaration?.placement,
+  )
+  const artwork = hasLayeredArtwork ? layeredArtwork : boundedArtwork
   const slot = useThemeVisualSlot() ?? themeSlotForSceneKind(scene.kind)
   const backdrop = theme
     ? resolveThemeBackdrop(theme, "opening", scene.background)
@@ -359,6 +370,91 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
         title={scene.title}
         subtitle={scene.subtitle ?? scene.description}
       />
+    )
+  }
+
+  // An explicit authored foreground takes precedence over title-based Family
+  // art. Shared placement decorations, other scene kinds and unconfigured
+  // transitions keep their existing native renderer.
+  if (
+    scene.kind === "transition" &&
+    artwork.style?.imageUrl &&
+    !artwork.declaration?.placement &&
+    theme &&
+    (theme.definition.rendererId === "tadazz-original-stage" ||
+      theme.definition.rendererId === "tadazz-classic-stage")
+  ) {
+    const round = familyRoundHeading(scene.title)
+    const subtitle = scene.subtitle ?? scene.description
+    const tokens = theme.definition.tokens
+    const dark = theme.slots[slot].surfaceTone === "dark"
+
+    return (
+      <section
+        className="tdz-illustrated-interim"
+        data-testid="tadazz-illustrated-interim"
+        data-native-theme={theme.definition.id}
+        data-art-layout={hasLayeredArtwork ? "full-frame" : undefined}
+        dir="auto"
+        style={
+          {
+            "--interim-ink": dark ? "#fff5db" : tokens.foreground,
+            "--interim-accent": tokens.palette.gold,
+            "--interim-pill": tokens.palette.royal,
+            fontFamily:
+              tokens.fontId === "rubik"
+                ? '"Rubik Variable", Rubik, sans-serif'
+                : "inherit",
+          } as CSSProperties
+        }
+      >
+        <div className="tdz-illustrated-interim__copy">
+          {round && (
+            <p className="tdz-illustrated-interim__round" dir="auto">
+              {round.label}
+            </p>
+          )}
+          <h1
+            className="tdz-illustrated-interim__title"
+            data-studio-element="title"
+            dir="auto"
+          >
+            <StageFitText
+              as="span"
+              className="tdz-illustrated-interim__text-fit"
+              text={round?.title ?? scene.title ?? ""}
+              minFontSize={64}
+            />
+          </h1>
+          {subtitle && subtitle !== scene.title && (
+            <>
+              <div
+                className="tdz-illustrated-interim__rule"
+                aria-hidden="true"
+              />
+              <p
+                className="tdz-illustrated-interim__subtitle"
+                data-studio-element="subtitle"
+                dir="auto"
+              >
+                <StageFitText
+                  as="span"
+                  className="tdz-illustrated-interim__text-fit"
+                  text={subtitle}
+                  minFontSize={36}
+                />
+              </p>
+            </>
+          )}
+        </div>
+        <div
+          className="tdz-illustrated-interim__art"
+          {...artwork.attributes}
+          aria-hidden="true"
+        >
+          <img src={artwork.style.imageUrl} alt="" />
+        </div>
+      </section>
     )
   }
 

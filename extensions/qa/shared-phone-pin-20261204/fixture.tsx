@@ -21,6 +21,17 @@ import LobbyPresentationSettings from "../../../packages/web/src/features/game/c
 import en from "../../src/locales/en/extensions.json"
 import he from "../../src/locales/he/extensions.json"
 
+function requireFixtureValue<T>(
+  value: T | null | undefined,
+  message: string,
+): T {
+  if (value === null || value === undefined) {
+    throw new TypeError(message)
+  }
+
+  return value
+}
+
 const i18n = createInstance()
 await i18n.init({
   lng: "en",
@@ -49,15 +60,26 @@ await i18n.init({
     },
   },
 })
-const root = createRoot(document.getElementById("root")!)
+const root = createRoot(
+  requireFixtureValue(
+    document.getElementById("root"),
+    "Missing phone PIN fixture root",
+  ),
+)
 const themes = showThemeRegistry
   .listLatest()
   .map(({ id, version, rendererId }) => ({ id, version, rendererId }))
 const tick = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 let generation = 0
+
+function nextGeneration() {
+  generation += 1
+
+  return generation
+}
 Object.assign(window, {
   pinThemes: themes,
   renderPinFixture: async (config: {
@@ -101,8 +123,8 @@ Object.assign(window, {
       ? {
           playerDisplay: "registered" as const,
           roster: Array.from({ length: 40 }, (_, index) => ({
-            id: "synthetic-" + index,
-            label: "Synthetic Player " + (index + 1),
+            id: `synthetic-${index}`,
+            label: `Synthetic Player ${index + 1}`,
             connected: index < 5,
           })),
         }
@@ -131,7 +153,9 @@ Object.assign(window, {
                 <LobbyPresentationSettings
                   value={policy}
                   pinRequired={directory.pinRequired}
-                  onChange={() => {}}
+                  onChange={() => {
+                    /* Policy changes are driven by the fixture controls. */
+                  }}
                 />
               </div>
             ) : (
@@ -163,7 +187,7 @@ Object.assign(window, {
                   </div>
                 ) : (
                   <TadazzV4StageAdapter
-                    key={++generation}
+                    key={nextGeneration()}
                     ref={stage}
                     customScreen={custom}
                     reducedMotion

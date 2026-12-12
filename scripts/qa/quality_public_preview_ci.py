@@ -133,7 +133,31 @@ def original_runner_projection(content):
         '      await requireFirstQuestionPaint(stage, item.firstQuestionPaint, expect)\n'
         '      // END first-authored-question paint admission\n',
     )
+    # Reverse only the independently reviewed maintained-formatting spans.
+    # Every original byte is still checked against ORIGINAL_RUNNER_SHA256 below.
+    maintained_formatting = (
+        ('  scenarios: [],\n}\n\ntry {\n  for (const id of ids) {\n',
+         '  scenarios: [],\n}\ntry {\n  for (const id of ids) {\n'),
+        ('    page.on("pageerror", (e) => errors.push(e.message))\n    page.on("response", (r) => {\n      if (r.status() >= 400) {\n        failures.push({ url: r.url(), status: r.status() })\n      }\n    })\n    const item = { id, status: "NOT_RUN", errors, failures }\n    const started = Date.now()\n\n    try {\n      const response = await page.request.get(\n',
+         '    page.on("pageerror", (e) => errors.push(e.message))\n    page.on("response", (r) => {\n      if (r.status() >= 400) failures.push({ url: r.url(), status: r.status() })\n    })\n    const item = { id, status: "NOT_RUN", errors, failures }\n    const started = Date.now()\n    try {\n      const response = await page.request.get(\n'),
+        ('        sha256: createHash("sha256").update(bytes).digest("hex"),\n      }\n\n      if (response.status() !== 200) {\n        throw Error("public source unavailable")\n      }\n\n      const source = JSON.parse(bytes)\n      item.revision = source.source.immutableRevision\n',
+         '        sha256: createHash("sha256").update(bytes).digest("hex"),\n      }\n      if (response.status() !== 200) throw Error("public source unavailable")\n      const source = JSON.parse(bytes)\n      item.revision = source.source.immutableRevision\n'),
+        ('      item.initialPhase = await stage.getAttribute("data-preview-phase")\n      const pause = page.getByRole("button", { name: "Pause", exact: true })\n\n      if (await pause.isVisible()) {\n        await pause.click()\n      }\n\n      const next = page.getByRole("button", { name: "Next", exact: true })\n      const firstQuestion = source.show.cards.find((c) =>\n        ["quiz", "survey"].includes(c.kind),\n      )\n      for (let n = 0; n < 10; n += 1) {\n        if (\n          await stage.getByText(firstQuestion.question, { exact: true }).count()\n        ) {\n          item.firstQuestion = firstQuestion.question\n\n          break\n        }\n\n        const before = await stage.getAttribute("data-preview-chapter-index")\n        await next.click()\n',
+         '      item.initialPhase = await stage.getAttribute("data-preview-phase")\n      const pause = page.getByRole("button", { name: "Pause", exact: true })\n      if (await pause.isVisible()) await pause.click()\n      const next = page.getByRole("button", { name: "Next", exact: true })\n      const firstQuestion = source.show.cards.find((c) =>\n        ["quiz", "survey"].includes(c.kind),\n      )\n      for (let n = 0; n < 10; n++) {\n        if (\n          await stage.getByText(firstQuestion.question, { exact: true }).count()\n        ) {\n          item.firstQuestion = firstQuestion.question\n          break\n        }\n        const before = await stage.getAttribute("data-preview-chapter-index")\n        await next.click()\n'),
+        ('        await stage.waitFor()\n      }\n\n      if (!item.firstQuestion) {\n        throw Error("could not reach first authored question using Next")\n      }\n\n      // BEGIN first-authored-question paint checkpoint\n',
+         '        await stage.waitFor()\n      }\n      if (!item.firstQuestion)\n        throw Error("could not reach first authored question using Next")\n\n      // BEGIN first-authored-question paint checkpoint\n'),
+        ('      // END first-authored-question paint admission\n      await page.screenshot({ path: `${out}/preview-${id}.png` })\n\n      if (errors.length) {\n        throw Error("page error")\n      }\n\n      if (failures.some((f) => !f.url.endsWith("/branding/theme.json"))) {\n        throw Error("failed runtime resource")\n      }\n\n      await page.getByRole("button", { name: "Close", exact: true }).click()\n      await page.locator(".game-viewer-dialog").waitFor({ state: "hidden" })\n',
+         '      // END first-authored-question paint admission\n      await page.screenshot({ path: `${out}/preview-${id}.png` })\n      if (errors.length) throw Error("page error")\n      if (failures.some((f) => !f.url.endsWith("/branding/theme.json")))\n        throw Error("failed runtime resource")\n      await page.getByRole("button", { name: "Close", exact: true }).click()\n      await page.locator(".game-viewer-dialog").waitFor({ state: "hidden" })\n'),
+        ('      await page\n        .screenshot({ path: `${out}/preview-${id}-failure.png` })\n        .catch(() => {\n          /* Preserve the primary failure if its screenshot cannot be saved. */\n        })\n    }\n\n    item.elapsedMs = Date.now() - started\n    results.scenarios.push(item)\n',
+         '      await page\n        .screenshot({ path: `${out}/preview-${id}-failure.png` })\n        .catch(() => {})\n    }\n    item.elapsedMs = Date.now() - started\n    results.scenarios.push(item)\n'),
+        ('  await browser.close()\n}\n\nif (results.scenarios.some((s) => s.status !== "PASS")) {\n  process.exitCode = 1\n}\n',
+         '  await browser.close()\n}\nif (results.scenarios.some((s) => s.status !== "PASS")) process.exitCode = 1\n'),
+    )
     projected = content
+    for maintained, original in maintained_formatting:
+        require(projected.count(maintained.encode()) == 1,
+                "Reviewed maintained runner formatting changed or is missing")
+        projected = projected.replace(maintained.encode(), original.encode(), 1)
     for insertion in inserts:
         encoded = insertion.encode()
         require(projected.count(encoded) == 1, "Reviewed paint addition changed or is missing")

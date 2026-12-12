@@ -22,6 +22,12 @@ ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "packages/e2e/ci-case-routing.json"
 OPERATOR_CONTEXT = "Tadazz / operator E2E"
 OPERATOR_CREATOR = {"login": "davidpovarsky", "id": 202663769}
+ADDITIONAL_ORDINARY_IDENTITIES = (
+    (
+        "studio-native-parity.spec.ts",
+        "Support deep links select native controls without discarding unsaved input",
+    ),
+)
 
 
 def identity(case):
@@ -48,6 +54,29 @@ def validate_reviewed_identities(ledger, actual, root=ROOT):
         expected[expected.index(before)] = after
         migrated.add(before)
     require_exact_identities(actual, expected)
+
+
+def additional_ordinary_cases(ledger):
+    additions = ledger.get("additionalOrdinaryCases", [])
+    count = ledger.get("additionalOrdinarySourceCases", 0)
+    assert type(count) is int and count >= 0
+    assert isinstance(additions, list) and len(additions) == count
+    for case in additions:
+        assert isinstance(case, dict) and set(case) == {"file", "title"}
+        assert isinstance(case["file"], str) and isinstance(case["title"], str)
+        assert case["file"] and case["title"]
+    identities = [identity(case) for case in additions]
+    require_exact_identities(identities, ADDITIONAL_ORDINARY_IDENTITIES)
+    originals = [case for lane in [*ledger["lanes"], *ledger["operatorLanes"]]
+                 for case in lane["cases"]]
+    assert not set(identities) & set(map(identity, originals))
+    ordinary = [lane for lane in ledger["lanes"] if lane["name"] == "ordinary"]
+    assert len(ordinary) == 1
+    assert {case["file"] for case in additions} <= set(ordinary[0]["files"])
+    dedicated = [*ledger["normalSpeedAcceptance"]["cases"],
+                 *ledger["nativeFamilyAcceptance"]["cases"]]
+    assert not set(identities) & set(map(identity, dedicated))
+    return additions
 
 
 def read_ledger():
@@ -80,6 +109,7 @@ def read_ledger():
         assert set(map(identity, lane["existingGuardedCases"])) <= set(map(identity, lane["cases"]))
     guarded = [identity(case) for lane in all_lanes for case in lane["existingGuardedCases"]]
     assert len(guarded) == len(set(guarded)) == 7
+    additional_ordinary_cases(ledger)
     return ledger
 
 
@@ -88,11 +118,14 @@ def selected_lane(ledger, name):
         return {
             "name": name,
             "projects": ["chromium"],
-            "cases": [case for lane in [*ledger["lanes"], *ledger["operatorLanes"]] for case in lane["cases"]],
+            "cases": [case for lane in [*ledger["lanes"], *ledger["operatorLanes"]] for case in lane["cases"]] + additional_ordinary_cases(ledger),
         }
     matches = [lane for lane in [*ledger["lanes"], ledger["normalSpeedAcceptance"], ledger["nativeFamilyAcceptance"]] if lane["name"] == name]
     assert len(matches) == 1, "Unknown or operator-only lane"
-    return matches[0]
+    lane = matches[0]
+    if name == "ordinary":
+        return {**lane, "cases": [*lane["cases"], *additional_ordinary_cases(ledger)]}
+    return lane
 
 
 def expected_identities(lane):

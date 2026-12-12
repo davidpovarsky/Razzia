@@ -1,0 +1,21 @@
+/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1752
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 1 error:
+packages/web/src/features/quizz/components/studio/theme-scope-controls.tsx:22:9: ERROR: No matching export in "extensions/qa/editor-toolbar-recovery-20261211/context.tsx" for import "useActiveStudioTheme"
+    at failureErrorWithLog (/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1752:15)
+    at /mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1211:25
+    at runOnEndCallbacks (/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1592:45)
+    at buildResponseToResult (/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1209:7)
+    at /mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1236:16
+    at responseCallbacks.<computed> (/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/mnt/development/projects/tadazz-live-licence-upgrade-release-b0695abc/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.0

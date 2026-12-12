@@ -1,0 +1,35 @@
+{
+  "format": "tadazz-toolbar-review-base-binding",
+  "atUtc": "2026-12-11T04:43:57.000387+00:00",
+  "reviewBaseBranch": "recovery/tadazz-wave4-design-base-20261211-45bfb9f5",
+  "reviewBaseSha": "d57877f625ac97c0fef4b952b238c32cf9698b76",
+  "ordinaryMergeCommit": "35028058e7483cb687ff15711cdcbb3a682756f4",
+  "preMergeBranchHead": "5f66842c1717d4b8cb1b64b7a6b9a47a35ff3ff2",
+  "captureSourceSha": "9dc663096a38adde6a0874a956ad61be2fb665c9",
+  "captureBaseSha": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "scope": "Source composition and review base update only. No new browser or authenticated Editor acceptance.",
+  "onlyProductDelta": "packages/web/src/features/quizz/components/studio/studio-question-shuffle.css",
+  "productPostimageSha256": "4124723fe8bdd0ae95fef8442bd626e4ed5faf4a0387dee383301fdd18b35b3f",
+  "productDiffEqualsOriginalCapturedDelta": true,
+  "allOriginalCapturedQaFilesUnchanged": true,
+  "preservedCurrentEngineeringSource": [
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-question-import-controls.tsx",
+      "sha256": "e06fa1f3ad0a07694ab38dbd5f7ebb4f0b8471f06501f6677849269424241ea5",
+      "exactlyEqualsReviewBase": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/QuestionLibraryExport.tsx",
+      "sha256": "0feb480101436b730a0ebeb8e4c89576fb7635ad64199ba8b7f58f1a9c5ee4f7",
+      "exactlyEqualsReviewBase": true
+    },
+    {
+      "path": "packages/web/src/features/quizz/components/studio/studio-question-library-export.ts",
+      "sha256": "548c77553e52b031f824bed4fa91a1858b417dd7debb8e1c64ab4b16aae47cfe",
+      "exactlyEqualsReviewBase": true
+    }
+  ],
+  "latestSelectedLibraryStateCaptured": false,
+  "productionChanged": false,
+  "testsRepeated": false
+}

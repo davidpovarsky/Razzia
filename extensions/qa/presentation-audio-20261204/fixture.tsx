@@ -5,15 +5,42 @@ import {
   AudioCuePlayer,
   type AudioCuePlayerProps,
 } from "../../src/presentation/audio-cue-player"
-import { createPlatformAudioExtras } from "../../src/core/platform-audio-defaults"
-import { CUE_IDS, SOUNDTRACK_SLOT_IDS } from "../../src/core/constants"
-import { SOUND_EFFECT_IDS } from "../../src/core/sound-events"
+import {
+  createPlatformAudioExtras,
+  resolvePlatformAudioDefaults,
+} from "../../src/core/platform-audio-defaults"
+import {
+  CUE_IDS,
+  SOUNDTRACK_SLOT_IDS,
+  type CueId,
+  type SoundtrackSlotId,
+} from "../../src/core/constants"
+import { SOUND_EFFECT_IDS, type SoundEffectId } from "../../src/core/sound-events"
+import type {
+  AudioCueSetting,
+  SoundtrackSetting,
+} from "../../src/core/quiz-extras"
 import { resolveGameAudioEffect } from "../../src/presentation/game-audio-effects"
-import { resolvePlatformAudioDefaults } from "../../src/core/platform-audio-defaults"
+
+interface AudioQa {
+  ready: boolean
+  unmount: () => void
+  configure: (patch: Partial<AudioCuePlayerProps>) => void
+  audio: () => ReturnType<typeof createPlatformAudioExtras>
+  inventory: () => {
+    music: Array<{ id: SoundtrackSlotId; setting: SoundtrackSetting | undefined }>
+    cues: Array<{ id: CueId; setting: AudioCueSetting }>
+    effects: Array<{
+      id: SoundEffectId
+      setting: ReturnType<typeof resolveGameAudioEffect>
+    }>
+  }
+  emit: (name: string, identity: string) => boolean
+}
 
 declare global {
   interface Window {
-    audioQa: any
+    audioQa: AudioQa
   }
 }
 function initialAudio() {
@@ -91,5 +118,11 @@ function Fixture() {
     </div>
   )
 }
-const root = createRoot(document.getElementById("root")!)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing audio acceptance root")
+}
+
+const root = createRoot(rootElement)
 root.render(<Fixture />)

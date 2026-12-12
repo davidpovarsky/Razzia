@@ -54,15 +54,27 @@ await i18n.init({
     },
   },
 })
-const root = createRoot(document.getElementById("root")!)
+const rootElement = document.getElementById("root")
+
+if (!rootElement) {
+  throw new Error("Missing unified lobby fixture root")
+}
+
+const root = createRoot(rootElement)
 const themes = showThemeRegistry
   .listLatest()
   .map(({ id, version, rendererId }) => ({ id, version, rendererId }))
 const tick = () =>
-  new Promise<void>((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-  )
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  })
 let generation = 0
+const nextGeneration = () => {
+  generation += 1
+
+  return generation
+}
+
 Object.assign(window, {
   pinThemes: themes,
   renderPinFixture: async (config: {
@@ -111,8 +123,8 @@ Object.assign(window, {
       ? {
           playerDisplay: "registered" as const,
           roster: Array.from({ length: 40 }, (_, index) => ({
-            id: "synthetic-" + index,
-            label: "Synthetic Player " + (index + 1),
+            id: `synthetic-${index}`,
+            label: `Synthetic Player ${index + 1}`,
             connected: index < 5,
           })),
         }
@@ -141,7 +153,7 @@ Object.assign(window, {
                 <LobbyPresentationSettings
                   value={policy}
                   pinRequired={directory.pinRequired}
-                  onChange={() => {}}
+                  onChange={() => undefined}
                 />
               </div>
             ) : (
@@ -173,16 +185,16 @@ Object.assign(window, {
                   </div>
                 ) : (
                   <TadazzV4StageAdapter
-                    key={++generation}
+                    key={nextGeneration()}
                     ref={stage}
                     customScreen={custom}
                     themeSlot="lobby"
-                    backdropUrl={backdrop?.url}
-                    backdropFit={backdrop?.fit}
-                    backdropPosition={backdrop?.position}
-                    backdropOverlayOpacity={backdrop?.overlayOpacity}
-                    backdropTreatment={backdrop?.treatment}
-                    backdropFill={backdrop?.fill}
+                    backdropUrl={backdrop.url}
+                    backdropFit={backdrop.fit}
+                    backdropPosition={backdrop.position}
+                    backdropOverlayOpacity={backdrop.overlayOpacity}
+                    backdropTreatment={backdrop.treatment}
+                    backdropFill={backdrop.fill}
                     reducedMotion
                   />
                 )}

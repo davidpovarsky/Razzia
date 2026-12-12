@@ -9,6 +9,8 @@ import type {
   SceneAudio,
 } from "../../src/core"
 import { NativeAudioCuePlayer } from "../../../packages/web/src/features/game/components/tadazz-show/NativeAudioCuePlayer"
+import { extensionStateEnvelopeSchema } from "../../src/core/state"
+import type { reset } from "./server-fixture"
 
 declare global {
   interface Window {
@@ -16,7 +18,7 @@ declare global {
     audioEvents: unknown[]
     blockPlayback: boolean
     audioCommands: unknown[]
-    fixtureReset: (options?: Record<string, unknown>) => Promise<void>
+    fixtureReset: (options?: Parameters<typeof reset>[0]) => Promise<void>
     staleEnded?: (() => unknown) | null
   }
 }
@@ -52,8 +54,13 @@ window.Audio = new Proxy(BrowserAudio, {
     return audio
   },
 })
-const play = HTMLMediaElement.prototype.play
-HTMLMediaElement.prototype.play = function () {
+const nativeMedia: {
+  play: (this: HTMLMediaElement) => ReturnType<HTMLMediaElement["play"]>
+} = HTMLMediaElement.prototype
+const { play } = nativeMedia
+HTMLMediaElement.prototype.play = function controlledMediaPlay(
+  this: HTMLMediaElement,
+) {
   return window.blockPlayback
     ? Promise.reject(new DOMException("QA autoplay denial", "NotAllowedError"))
     : play.call(this)
@@ -65,6 +72,26 @@ await i18next.init({
   interpolation: { escapeValue: false },
 })
 
+function isFixtureSnapshot(value: unknown): value is ExtensionStateEnvelope {
+  return extensionStateEnvelopeSchema.safeParse(value).success
+}
+
+function fixtureSnapshot(value: unknown): ExtensionStateEnvelope {
+  if (!isFixtureSnapshot(value)) {
+    throw new Error("Invalid fixture state response")
+  }
+
+  return value
+}
+
+function fixtureCommandState(value: unknown): ExtensionStateEnvelope {
+  if (typeof value !== "object" || value === null || !("state" in value)) {
+    throw new Error("Invalid fixture command response")
+  }
+
+  return fixtureSnapshot(value.state)
+}
+
 function Fixture() {
   const [state, setState] = useState<ExtensionStateEnvelope | null>(null)
   const [role, setRole] = useState("manager")
@@ -73,26 +100,27 @@ function Fixture() {
   useEffect(() => {
     window.fixtureReset = async (options = {}) => {
       window.audioCommands = []
-      setRole(String(options.role ?? "manager"))
-      const snapshot = await fetch("/reset", {
+      setRole(options.role ?? "manager")
+      const snapshot: unknown = await fetch("/reset", {
         method: "POST",
         body: JSON.stringify(options),
       }).then((r) => r.json())
       setMounted(true)
       setMountKey((key) => key + 1)
-      setState(snapshot)
+      setState(fixtureSnapshot(snapshot))
     }
     const interval = setInterval(() => {
       if (state) {
         void fetch("/snapshot")
           .then((r) => r.json())
-          .then((fresh: ExtensionStateEnvelope) =>
+          .then((value: unknown) => {
+            const fresh = fixtureSnapshot(value)
             setState((old) =>
-              old?.seq === fresh.seq && old?.gameId === fresh.gameId
+              old?.seq === fresh.seq && old.gameId === fresh.gameId
                 ? old
                 : fresh,
-            ),
-          )
+            )
+          })
       }
     }, 100)
 
@@ -100,11 +128,11 @@ function Fixture() {
   }, [state])
   const send = async (value: ExtensionCommand) => {
     window.audioCommands.push(value)
-    const result = await fetch("/command", {
+    const result: unknown = await fetch("/command", {
       method: "POST",
       body: JSON.stringify(value),
     }).then((r) => r.json())
-    setState(result.state)
+    setState(fixtureCommandState(result))
   }
   const host = (action: "NEXT_SCREEN" | "PAUSE_GAME" | "RESUME_GAME") => {
     if (state) {
@@ -176,4 +204,10 @@ function Fixture() {
     </I18nextProvider>
   )
 }
-createRoot(document.getElementById("root")!).render(<Fixture />)
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Missing interlude fixture root")
+}
+
+createRoot(root).render(<Fixture />)

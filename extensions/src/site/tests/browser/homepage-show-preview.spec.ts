@@ -71,7 +71,7 @@ test("home hero plays all five scenes and keeps the existing primary actions", a
           const text = element.querySelector("span")
 
           return (
-            !!text &&
+            text !== null &&
             text.scrollHeight <= element.clientHeight + 1 &&
             text.scrollWidth <= element.clientWidth + 1
           )

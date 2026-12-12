@@ -1,7 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import Button from "@razzia/web/components/Button"
-import { packageJson, packageRequest, type PackageReceipt } from "./package-api"
+import { packageContentDisplayName } from "@razzia/extensions/core"
+import {
+  packageJson,
+  packageReceiptJson,
+  packageRequest,
+  type PackageReceipt,
+} from "./package-api"
 import { PackageRuntimePreview } from "./PackageRuntimePreview"
 import { packageSaveText } from "./package-save-strings"
 import { SiteLink } from "../../../../../../../extensions/src/site/web/shared/SiteLink"
@@ -66,7 +72,7 @@ export function PackageManager({
           new URLSearchParams(window.location.search).get("packageUpload")
 
         if (initial && !themesOnly) {
-          const result = await packageJson<PackageReceipt>(
+          const result = await packageReceiptJson(
             `/uploads/${encodeURIComponent(initial)}`,
             { signal: controller.signal },
           )
@@ -137,7 +143,7 @@ export function PackageManager({
       setPreview(false)
       const bytes = await value.arrayBuffer()
       await packageJson("/preflight", { method: "POST", body: bytes })
-      const result = await packageJson<PackageReceipt>("/uploads", {
+      const result = await packageReceiptJson("/uploads", {
         method: "POST",
         body: bytes,
         headers: { "Idempotency-Key": crypto.randomUUID() },
@@ -185,7 +191,7 @@ export function PackageManager({
 
     const controller = new AbortController()
     const timer = setInterval(() => {
-      void packageJson<PackageReceipt>(`/uploads/${receipt.uploadId}`, {
+      void packageReceiptJson(`/uploads/${receipt.uploadId}`, {
         signal: controller.signal,
       })
         .then((value) => {
@@ -386,8 +392,17 @@ export function PackageManager({
                     )
                   }
                 />
-                <span>
-                  {item.id} ·{" "}
+                <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                  <bdi>
+                    {packageContentDisplayName(
+                      receipt.contentLabels?.find(
+                        (label) =>
+                          label.id === item.id && label.kind === item.kind,
+                      ) ?? item,
+                      i18n.resolvedLanguage ?? i18n.language,
+                    )}
+                  </bdi>{" "}
+                  ·{" "}
                   {t(
                     item.kind === "game"
                       ? "extensions:packages.game"
@@ -452,7 +467,7 @@ export function PackageManager({
               }
               onClick={() =>
                 void run(async () => {
-                  const result = await packageJson<PackageReceipt>(
+                  const result = await packageReceiptJson(
                     `/uploads/${receipt.uploadId}/install`,
                     {
                       method: "POST",
@@ -577,7 +592,7 @@ export function PackageManager({
                 className="bg-accent text-foreground"
                 onClick={() =>
                   void run(async () => {
-                    const result = await packageJson<PackageReceipt>(
+                    const result = await packageReceiptJson(
                       `/uploads/${item.upload}`,
                     )
                     setReceipt(result)

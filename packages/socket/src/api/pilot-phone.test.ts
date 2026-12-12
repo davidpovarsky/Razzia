@@ -138,11 +138,13 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     vi.stubEnv("TADA_ACTIVE_INVITE_CODE", "")
     vi.stubEnv("TADA_ACTIVE_GAME_ID", "")
 
-    const backend = createAdaptorServer({ fetch: app.fetch })
+    // Hono returns a broad server union; its default factory here is node:http.
+    const backend = createAdaptorServer({ fetch: app.fetch }) as Server
     const listen = async (server: Server) => {
       server.listen(0, "127.0.0.1")
       await once(server, "listening")
       const address = server.address()
+
       if (!address || typeof address === "string") {
         throw new Error("Expected a loopback TCP server")
       }
@@ -150,14 +152,14 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
       return `http://127.0.0.1:${address.port}`
     }
     const close = async (server: Server) => {
-      const closed = new Promise<void>((resolve, reject) =>
-        server.close((error) => (error ? reject(error) : resolve())),
-      )
+      const closed = new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()))
+      })
       server.closeAllConnections()
       await closed
     }
     const origin = await listen(backend)
-    vi.stubEnv("TADA_RAZZIA_API_URL", origin + "/api/games/pilot-phone")
+    vi.stubEnv("TADA_RAZZIA_API_URL", `${origin}/api/games/pilot-phone`)
     const { server: gateway } = createRequire(import.meta.url)(
       "../../../../extensions/src/telephony/pilot-runtime/tada-pilot-gateway.cjs",
     ) as { server: Server }
@@ -165,10 +167,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
     try {
       const callbackUrl = `${await listen(gateway)}/yemot/${TEST_PILOT_SECRET}`
       const callId = "synthetic-switch-room"
-      const dial = async (
-        digits: Record<string, string> = {},
-        id = callId,
-      ) => {
+      const dial = async (digits: Record<string, string> = {}, id = callId) => {
         const response = await fetch(callbackUrl, {
           method: "POST",
           signal: AbortSignal.timeout(8000),
@@ -253,7 +252,7 @@ describe("POST /api/games/pilot-phone (PSTN DTMF 1-5 Acceptance)", () => {
         { timeout: FIRST_QUESTION_DELAY_MS + QUESTION_LEAD_IN_MS + 2000 },
       )
       const prompted = await dial({ td1: "1" })
-      const answerKey = prompted.match(/=(td\d+),/)?.[1]
+      const answerKey = /=(td\d+),/.exec(prompted)?.[1]
       expect(answerKey).toBeDefined()
       expect(answerKey).not.toBe("td1")
       await dial({ [answerKey!]: "2" })

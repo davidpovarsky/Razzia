@@ -1,0 +1,9 @@
+{
+  "captureFinishedAt": "2026-12-11T04:23:20.685Z",
+  "port": 45430,
+  "portRefusedAfterCapture": true,
+  "remainingBrowserProcesses": [],
+  "remainingOwnedRuntimeProcesses": [],
+  "observedBy": "post-capture Sentinel proc/port read",
+  "sourcePin": "19714c98b413c41858447f8d2077eec4293b6abd"
+}

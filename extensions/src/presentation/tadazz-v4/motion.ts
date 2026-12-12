@@ -546,12 +546,21 @@ export class TadazzV4Motion {
   }
   private sharedCardsMotion(baseDelay: number): boolean {
     const preset = this.config.answerEntrance
-    if (!isSharedAnswerEntrance(preset)) return false
-    if (this.config.reducedMotion) return true
+
+    if (!isSharedAnswerEntrance(preset)) {
+      return false
+    }
+
+    if (this.config.reducedMotion) {
+      return true
+    }
+
     const cards = sharedAnswerCards(this.root()).filter(
       (card) => !this.enteredAnswerCards.has(card),
     )
-    for (const card of cards) this.enteredAnswerCards.add(card)
+    for (const card of cards) {
+      this.enteredAnswerCards.add(card)
+    }
     for (const track of planAnswerEntrance(
       preset,
       cards,
@@ -565,12 +574,19 @@ export class TadazzV4Motion {
         exactFrames: true,
         fill: "backwards",
       })
-      if (animation) animation.id = "tadazz-answer-entrance"
+
+      if (animation) {
+        animation.id = "tadazz-answer-entrance"
+      }
     }
+
     return true
   }
   private cardsMotion(baseDelay = 460) {
-    if (this.sharedCardsMotion(baseDelay)) return
+    if (this.sharedCardsMotion(baseDelay)) {
+      return
+    }
+
     all(this.root(), ".choice-slot").forEach((slot, i) => {
       const side = i % 2 ? 1 : -1
       this.animate(
@@ -746,11 +762,12 @@ export class TadazzV4Motion {
       [
         {
           opacity: 0,
-          transform: "translate(-50%,65px) scale(.72)",
+          transform:
+            "translate(var(--vote-status-anchor-x, -50%),65px) scale(.72)",
         },
         {
           opacity: 1,
-          transform: "translate(-50%,0) scale(1)",
+          transform: "translate(var(--vote-status-anchor-x, -50%),0) scale(1)",
         },
       ],
       {
@@ -950,11 +967,12 @@ export class TadazzV4Motion {
       [
         {
           opacity: 0,
-          transform: "translate(-50%,70px) scale(.84)",
+          transform:
+            "translate(var(--vote-status-anchor-x, -50%),70px) scale(.84)",
         },
         {
           opacity: 1,
-          transform: "translate(-50%,0) scale(1)",
+          transform: "translate(var(--vote-status-anchor-x, -50%),0) scale(1)",
         },
       ],
       {
@@ -1427,6 +1445,7 @@ export class TadazzV4Motion {
     }
 
     const root = this.root()
+
     if (!this.sharedCardsMotion(data.questionAlreadyOnStage ? 0 : 740)) {
       all(root, ".photo-option").forEach((option, i) => {
         this.animate(
@@ -1543,15 +1562,14 @@ export class TadazzV4Motion {
           delay: roll?.delayMs ?? 270 + i * 180,
         },
       )
+
       if (roll) {
         const value = query(row, ".tz-rolling-score")
-        this.startRollingScore(
-          value,
-          value?.dataset.score,
-          roll.delayMs,
-          roll.rollMs,
+        this.startRollingScore(value, value?.dataset.score, {
+          delay: roll.delayMs,
+          duration: roll.rollMs,
           runningScores,
-        )
+        })
       }
     })
     this.paintRollingScores(runningScores)
@@ -1613,13 +1631,12 @@ export class TadazzV4Motion {
           { duration: entryMs, delay: delayMs },
         )
         const value = query(row, ".fm-score-value")
-        this.startRollingScore(
-          value,
-          value?.dataset.fmScore,
-          delayMs,
-          rollMs,
+        this.startRollingScore(value, value?.dataset.fmScore, {
+          delay: delayMs,
+          duration: rollMs,
           runningScores,
-        )
+        })
+
         if (row.classList.contains("fm-first")) {
           this.animate(
             query(row, ".fm-rank"),
@@ -1642,19 +1659,31 @@ export class TadazzV4Motion {
   private startRollingScore(
     node: HTMLElement | null,
     rawScore: string | undefined,
-    delay: number,
-    duration: number,
-    runningScores: RollingScore[],
+    {
+      delay,
+      duration,
+      runningScores,
+    }: {
+      delay: number
+      duration: number
+      runningScores: RollingScore[]
+    },
   ) {
     const target = Number(rawScore)
-    if (this.config.reducedMotion || !node || !Number.isFinite(target)) return
+
+    if (this.config.reducedMotion || !node || !Number.isFinite(target)) {
+      return
+    }
 
     const animation = this.animate(
       node,
       [{ transform: "translateY(0.22em)" }, { transform: "none" }],
       { duration, delay, easing: "cubic-bezier(.2,.7,.3,1)" },
     )
-    if (!animation) return
+
+    if (!animation) {
+      return
+    }
 
     const { token } = this
     const settle = () => {
@@ -1665,7 +1694,9 @@ export class TadazzV4Motion {
     runningScores.push({ node, target, animation })
     void animation.finished
       .then(() => {
-        if (token === this.token) settle()
+        if (token === this.token) {
+          settle()
+        }
       })
       .catch(() => undefined)
   }

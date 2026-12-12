@@ -75,8 +75,9 @@ describe("published gallery games", () => {
       "mystery-noir",
     ])
     for (const game of authoredDemoCatalogue) {
-      if (!(publishedGameIds as readonly string[]).includes(game.id))
+      if (!(publishedGameIds as readonly string[]).includes(game.id)) {
         expect(getPublicDemo(game.id)).toBeUndefined()
+      }
     }
     expect(getPublicDemo("private-customer-game")).toBeUndefined()
   })
@@ -84,21 +85,26 @@ describe("published gallery games", () => {
   it.each([
     ["royal-quiz", "The Crown Challenge"],
     ["mystery-noir", "The Midnight Case"],
-  ] as const)("restores %s exactly once without changing its authored show", (id, title) => {
-    const original = getAuthoredDemo(id)!
-    const restored = getPublicDemo(id)!
-    expect(publicDemoCatalogue.filter((game) => game.id === id)).toHaveLength(1)
-    expect(restored.metadata.title).toBe(title)
-    expect(restored.show).toEqual(original.show)
-    expect(restored.show.defaults?.showTheme).toEqual({
-      id,
-      version: "1.1.0",
-      overrides: {},
-    })
-    expect(restored.metadata.coverUrl).toBe(
-      `/tadazz-show/originals/${id}/1.1.0/poster.webp`,
-    )
-  })
+  ] as const)(
+    "restores %s exactly once without changing its authored show",
+    (id, title) => {
+      const original = getAuthoredDemo(id)!
+      const restored = getPublicDemo(id)!
+      expect(publicDemoCatalogue.filter((game) => game.id === id)).toHaveLength(
+        1,
+      )
+      expect(restored.metadata.title).toBe(title)
+      expect(restored.show).toEqual(original.show)
+      expect(restored.show.defaults?.showTheme).toEqual({
+        id,
+        version: "1.1.0",
+        overrides: {},
+      })
+      expect(restored.metadata.coverUrl).toBe(
+        `/tadazz-show/originals/${id}/1.1.0/poster.webp`,
+      )
+    },
+  )
 
   it.each(publicDemoCatalogue)(
     "admits $id as a complete public native preview with no customer data",
@@ -165,7 +171,9 @@ describe("published gallery games", () => {
     (game) => {
       const sample = getPublicDemo(game.id)
 
-      if (!sample) throw new Error("Missing celebration")
+      if (!sample) {
+        throw new Error("Missing celebration")
+      }
 
       const show = tadaShowV1Schema.parse(sample.show)
       const questionCards = show.cards.filter(
@@ -189,7 +197,7 @@ describe("published gallery games", () => {
               (answer) => answer.imageUrl && answer.display !== "text",
             ),
           ),
-          game.id + ":" + number,
+          `${game.id}:${number}`,
         ).toBe(true)
       }
       for (const card of questionCards) {
@@ -224,7 +232,7 @@ describe("published gallery games", () => {
 
   it("keeps Bas Mitzvah Torah answers accurate and personal facts editable", () => {
     const game = celebrationGame("the-big-12")!
-    const cards = celebrationShow(game, { editable: true }).cards
+    const { cards } = celebrationShow(game, { editable: true })
     const q12 = cards.find((card) => card.key === "question-12")
     const q13 = cards.find((card) => card.key === "question-13")
     expect(q12).toMatchObject({ kind: "quiz", correctAnswers: [1] })

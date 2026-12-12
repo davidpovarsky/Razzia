@@ -34,10 +34,13 @@ describe("bounded preview validation retry", () => {
   })
   it("does not retry a revoked session", async () => {
     const controller = new AbortController()
-    const read = vi.fn(async () => {
-      controller.abort()
-      throw new TypeError("network")
-    })
+    const read = vi.fn(
+      () =>
+        new Promise<never>((_resolve, reject) => {
+          controller.abort()
+          reject(new TypeError("network"))
+        }),
+    )
     await expect(
       retryPreviewValidation(read, controller.signal),
     ).rejects.toMatchObject({ name: "AbortError" })

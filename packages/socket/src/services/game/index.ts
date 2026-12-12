@@ -121,7 +121,12 @@ class Game {
   private answerPresenceTask: ReturnType<typeof setImmediate> | null = null
   private finishedPresenceTask: ReturnType<typeof setImmediate> | null = null
   private finishedPresenceFrame: {
-    snapshot: ExtensionStateEnvelope
+    session: ExtensionGameSession
+    gameId: string
+    phase: ExtensionStateEnvelope["phase"]
+    epoch: number
+    seq: number
+    projectSnapshot: () => ExtensionStateEnvelope
     recipients: string[]
   } | null = null
 
@@ -861,7 +866,7 @@ class Game {
       ...this.roster.snapshot(
         this.gameId,
         this.phoneInviteOnly,
-        this.round.getAnsweredPlayerIds(),
+        this.round.getHostAnsweredPlayerIds(),
       ),
       allowUnregisteredPlayers: this.allowUnregisteredPlayers,
       ...(this.billingMode === "practice"
@@ -909,28 +914,62 @@ class Game {
   }
 
   private flushFinishedPresence(): void {
+    this.playerManager.flushQueuedCount()
     const frame = this.finishedPresenceFrame
     this.cancelFinishedPresence()
 
+    if (!frame || frame.recipients.length === 0) {
+      return
+    }
+
+    // Validate the enqueue-time stamp before invoking the deferred projection.
+    // A newly sampled seq/epoch must never make an invalidated frame current.
+    const isCurrent = () =>
+      this.canDeferFinishedPresence() &&
+      this.extensionSession === frame.session &&
+      frame.gameId === this.gameId &&
+      frame.phase === "finished" &&
+      frame.epoch === frame.session.currentEpoch &&
+      frame.seq === frame.session.currentSeq
+
+    if (!isCurrent()) {
+      return
+    }
+
+    const snapshot = frame.projectSnapshot()
+
     if (
-      !frame ||
-      !this.canDeferFinishedPresence() ||
-      frame.snapshot.gameId !== this.gameId ||
-      frame.snapshot.phase !== "finished" ||
-      frame.snapshot.epoch !== this.extensionSession?.currentEpoch ||
-      frame.snapshot.seq !== this.extensionSession?.currentSeq
+      !isCurrent() ||
+      snapshot.gameId !== frame.gameId ||
+      snapshot.phase !== frame.phase ||
+      snapshot.epoch !== frame.epoch ||
+      snapshot.seq !== frame.seq
     ) {
       return
     }
 
-    this.io.to(frame.recipients).emit(EVENTS.EXTENSIONS.STATE, frame.snapshot)
+    this.io.to(frame.recipients).emit(EVENTS.EXTENSIONS.STATE, snapshot)
   }
 
   private queueFinishedPresence(
-    snapshot: ExtensionStateEnvelope,
+    projectSnapshot: () => ExtensionStateEnvelope,
     recipients: string[],
   ): void {
-    this.finishedPresenceFrame = { snapshot, recipients }
+    const session = this.extensionSession
+
+    if (!session || recipients.length === 0) {
+      return
+    }
+
+    this.finishedPresenceFrame = {
+      session,
+      gameId: this.gameId,
+      phase: session.currentPhase,
+      epoch: session.currentEpoch,
+      seq: session.currentSeq,
+      projectSnapshot,
+      recipients,
+    }
 
     if (this.finishedPresenceTask) {
       return
@@ -1092,9 +1131,9 @@ class Game {
       ...(deferPublic
         ? {
             publishPublic: (
-              snapshot: ExtensionStateEnvelope,
+              projectSnapshot: () => ExtensionStateEnvelope,
               recipients: string[],
-            ) => this.queueFinishedPresence(snapshot, recipients),
+            ) => this.queueFinishedPresence(projectSnapshot, recipients),
           }
         : {}),
     })
@@ -1388,6 +1427,7 @@ class Game {
   }
 
   dispose() {
+    this.playerManager.cancelQueuedCount()
     this.cancelFinishedPresence()
     this.cancelAnswerPresence()
     this.recordActivityEnded("room_closed")
@@ -1650,8 +1690,25 @@ class Game {
       publication === "native-disconnect" &&
       wasConnected &&
       this.canDeferFinishedPresence()
+    const deferFinishedPlayerCount =
+      deferFinishedPublicPresence &&
+      !this._manager.connected &&
+      this.spectatorSocketIds.size === 0
+
+    if (!deferFinishedPlayerCount) {
+      this.playerManager.flushQueuedCount()
+    }
+
     this.playerManager.setDisconnected(socketId)
-    this.playerManager.broadcastCount()
+
+    // Publish the latest terminal participant count after same-turn disconnects.
+    // Every host/audience, active-game and direct-call COUNT stays synchronous.
+    if (deferFinishedPlayerCount) {
+      this.playerManager.queueCount(() => this.canDeferFinishedPresence())
+    } else {
+      this.playerManager.broadcastCount()
+    }
+
     this.round.endIfEveryoneAnswered()
 
     const player = this.playerManager.findById(socketId)
