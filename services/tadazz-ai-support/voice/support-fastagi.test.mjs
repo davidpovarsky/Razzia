@@ -49,7 +49,7 @@ function sampleWav() {
   return Buffer.concat([h, pcm])
 }
 
-async function runFastAgiSession(port, envLines, responder) {
+function runFastAgiSession(port, envLines, responder) {
   return new Promise((resolvePromise, reject) => {
     const cmds = []
     const sock = createConnection({ host: "127.0.0.1", port })
@@ -60,13 +60,19 @@ async function runFastAgiSession(port, envLines, responder) {
     })
     sock.on("data", (chunk) => {
       buf += chunk.toString("utf8")
-      let idx
+      let idx = -1
+
       while ((idx = buf.indexOf("\n")) !== -1) {
         const line = buf.slice(0, idx).trim()
         buf = buf.slice(idx + 1)
-        if (!line) continue
+
+        if (!line) {
+          continue
+        }
+
         cmds.push(line)
         const reply = responder(line)
+
         if (reply !== null) {
           sock.write(`${reply}\n`)
         }
@@ -103,7 +109,7 @@ test("support-fastagi.py: loopback call tracks elapsed seconds internally and pl
     identity,
     store,
     flags: { voice: true },
-    authority: async (p) => ({
+    authority: (p) => Promise.resolve({
       entitlement: {
         ...p,
         active: true,
@@ -112,7 +118,7 @@ test("support-fastagi.py: loopback call tracks elapsed seconds internally and pl
       },
       diagnostic: { available: true, liveRooms: 0, failures: {} },
     }),
-    transcribe: async () => "human",
+    transcribe: () => Promise.resolve("human"),
   })
   const alerts = new AlertWorker(policy, {})
   const { server } = createSupportServer({
@@ -121,8 +127,12 @@ test("support-fastagi.py: loopback call tracks elapsed seconds internally and pl
     alerts,
     keys: { site: key, gateway: key, operator: `${key}o` },
   })
-  await new Promise((r) => server.listen(0, "127.0.0.1", r))
-  t.after(() => new Promise((r) => server.close(r)))
+  await new Promise((r) => {
+    server.listen(0, "127.0.0.1", r)
+  })
+  t.after(() => new Promise((r) => {
+    server.close(r)
+  }))
   const httpPort = server.address().port
 
   const { code } = await rt.issue({
@@ -159,8 +169,11 @@ srv.serve_forever()
     let out = ""
     proc.stdout.on("data", (d) => {
       out += d.toString()
-      const line = out.trim().split("\n")[0]
-      if (/^\d+$/.test(line)) resolvePort(Number(line))
+      const [line] = out.trim().split("\n")
+
+      if (/^\d+$/.test(line)) {
+        resolvePort(Number(line))
+      }
     })
     proc.on("exit", (c) => reject(new Error(`FastAGI exited early: ${c}`)))
   })
@@ -173,11 +186,13 @@ srv.serve_forever()
       if (cmd.startsWith("GET DATA ") && cmd.includes("/welcome")) {
         return "200 result=2"
       }
+
       if (cmd.startsWith("GET DATA ") && cmd.includes("/code")) {
         return `200 result=${code}`
       }
+
       if (cmd.startsWith("RECORD FILE ")) {
-        const stem = cmd.split(" ")[2]
+        const [, , stem] = cmd.split(" ")
         writeFileSync(`${stem}.wav`, sampleWav())
 
         return "200 result=0 (dtmf)"
@@ -195,14 +210,18 @@ srv.serve_forever()
   )
 
   // Verify FastAGI reported /internal/voice/end automatically (session closed without CDR(billsec)!)
-  await new Promise((r) => setTimeout(r, 150))
+  await new Promise((r) => {
+    setTimeout(r, 150)
+  })
   const sess = policy.db
     .prepare("SELECT state FROM sessions WHERE account='fastAcc'")
     .get()
   assert.equal(sess.state, "closed")
 
   // 2. Outage path: stop HTTP server and verify FastAGI plays localized Hebrew fallback prompt (/he/human)
-  await new Promise((r) => server.close(r))
+  await new Promise((r) => {
+    server.close(r)
+  })
   const outageCmds = await runFastAgiSession(
     agiPort,
     ["agi_network_script: support", "agi_uniqueid: call.1002"],
@@ -210,6 +229,7 @@ srv.serve_forever()
       if (cmd.startsWith("GET DATA ") && cmd.includes("/welcome")) {
         return "200 result=2"
       }
+
       if (cmd.startsWith("GET DATA ") && cmd.includes("/code")) {
         return "200 result=0000000000"
       }
@@ -273,10 +293,13 @@ print("MANIFEST_OK")
   const seen = []
   const mockSupport = createServer(async (req, res) => {
     const chunks = []
-    for await (const c of req) chunks.push(c)
+    for await (const c of req) {
+      chunks.push(c)
+    }
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8"))
     seen.push({ path: req.url, body })
     res.setHeader("content-type", "application/json")
+
     if (req.url === "/internal/voice/begin-caller") {
       res.end(JSON.stringify({ ok: true, deadline: Date.now() + 600_000 }))
     } else if (req.url === "/internal/voice/end") {
@@ -285,8 +308,12 @@ print("MANIFEST_OK")
       res.end(JSON.stringify({ topic: "extra_verify", handoff: false }))
     }
   })
-  await new Promise((r) => mockSupport.listen(0, "127.0.0.1", r))
-  t.after(() => new Promise((r) => mockSupport.close(r)))
+  await new Promise((r) => {
+    mockSupport.listen(0, "127.0.0.1", r)
+  })
+  t.after(() => new Promise((r) => {
+    mockSupport.close(r)
+  }))
 
   const key = "synthetic-fastagi-key-01234567890123456789"
   const proc = spawn(
@@ -317,8 +344,11 @@ srv.serve_forever()
     let out = ""
     proc.stdout.on("data", (d) => {
       out += d.toString()
-      const line = out.trim().split("\n")[0]
-      if (/^\d+$/.test(line)) resolvePort(Number(line))
+      const [line] = out.trim().split("\n")
+
+      if (/^\d+$/.test(line)) {
+        resolvePort(Number(line))
+      }
     })
     proc.on("exit", (c) => reject(new Error(`FastAGI exited early: ${c}`)))
   })
@@ -335,12 +365,14 @@ srv.serve_forever()
       if (cmd.startsWith("GET DATA ") && cmd.includes("/lang_select")) {
         return "200 result=2"
       }
+
       if (
         cmd.startsWith("STREAM FILE ") &&
         cmd.includes("/he/support_greeting")
       ) {
         return "200 result=42"
       }
+
       return "200 result=0"
     },
   )
@@ -384,33 +416,35 @@ test("support-fastagi.py: generated signed voice audio plays privately and star 
     store,
     clock,
     flags: { voice: true },
-    authority: async () => ({
+    authority: () => Promise.resolve({
       entitlement: entitlement(),
       diagnostic: { available: true, liveRooms: 0, failures: {} },
     }),
-    phoneLookup: async () => ({
+    phoneLookup: () => Promise.resolve({
       eligible: true,
       accountId: principal.accountId,
       gameId: principal.gameId,
       entitlement: entitlement(),
     }),
-    transcribe: async () => "How do I save the game title?",
-    respond: async (text, context) => {
+    transcribe: () => Promise.resolve("How do I save the game title?"),
+    respond: (text, context) => {
       generated += 1
-      return mockSupportAnswer(text, context)
+
+      return Promise.resolve(mockSupportAnswer(text, context))
     },
-    synthesize: async () => {
+    synthesize: () => {
       synthesized += 1
-      return generatedWav
+
+      return Promise.resolve(generatedWav)
     },
   })
   const { server } = createSupportServer({
     runtime,
     store,
     alerts: new AlertWorker(policy, {}),
-    keys: { site: key, gateway: key, operator: key + "-operator" },
+    keys: { site: key, gateway: key, operator: `${key}-operator` },
   })
-  let proc
+  let proc = null
   t.after(async () => {
     if (proc && proc.exitCode === null && proc.signalCode === null) {
       await new Promise((resolveExit) => {
@@ -418,13 +452,20 @@ test("support-fastagi.py: generated signed voice audio plays privately and star 
         proc.kill("SIGTERM")
       })
     }
-    if (server.listening)
-      await new Promise((resolveClose) => server.close(resolveClose))
+
+    if (server.listening) {
+      await new Promise((resolveClose) => {
+        server.close(resolveClose)
+      })
+    }
+
     identity.close()
     policy.close()
     rmSync(work, { recursive: true, force: true })
   })
-  await new Promise((ready) => server.listen(0, "127.0.0.1", ready))
+  await new Promise((ready) => {
+    server.listen(0, "127.0.0.1", ready)
+  })
   const python = [
     "import importlib.util,sys",
     "from pathlib import Path",
@@ -442,7 +483,7 @@ test("support-fastagi.py: generated signed voice audio plays privately and star 
       "-c",
       python,
       FASTAGI_SCRIPT,
-      "http://127.0.0.1:" + server.address().port,
+      `http://127.0.0.1:${server.address().port}`,
       key,
       work,
     ],
@@ -452,11 +493,14 @@ test("support-fastagi.py: generated signed voice audio plays privately and star 
     let output = ""
     proc.stdout.on("data", (data) => {
       output += data.toString()
-      const first = output.trim().split("\n")[0]
-      if (/^\d+$/.test(first)) ready(Number(first))
+      const [first] = output.trim().split("\n")
+
+      if (/^\d+$/.test(first)) {
+        ready(Number(first))
+      }
     })
     proc.on("exit", (code) =>
-      reject(new Error("FastAGI exited before readiness: " + code)),
+      reject(new Error(`FastAGI exited before readiness: ${code}`)),
     )
   })
   const played = []
@@ -469,19 +513,25 @@ test("support-fastagi.py: generated signed voice audio plays privately and star 
       "agi_callingpres: 0",
     ],
     (command) => {
-      if (command.startsWith("GET DATA ") && command.includes("/lang_select"))
+      if (command.startsWith("GET DATA ") && command.includes("/lang_select")) {
         return "200 result=2"
+      }
+
       if (command.startsWith("RECORD FILE ")) {
-        writeFileSync(command.split(" ")[2] + ".wav", sampleWav())
+        writeFileSync(`${command.split(" ")[2]}.wav`, sampleWav())
+
         return "200 result=0"
       }
+
       if (command.startsWith("STREAM FILE ") && command.includes("/answer-")) {
-        const filename = command.split(" ")[2] + ".wav"
+        const filename = `${command.split(" ")[2]}.wav`
         assert.deepEqual(readFileSync(filename), generatedWav)
         assert.equal(statSync(filename).mode & 0o777, 0o600)
         played.push(filename)
+
         return "200 result=42"
       }
+
       return "200 result=0"
     },
   )

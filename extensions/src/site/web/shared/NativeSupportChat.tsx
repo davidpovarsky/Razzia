@@ -30,7 +30,7 @@ import {
 
 type Answer = z.infer<typeof nativeAnswer>
 type Destination = z.infer<typeof nativeNavigation>
-type Message = {
+interface Message {
   id: string
   role: "user" | "assistant"
   text: string
@@ -54,6 +54,7 @@ class OptionalUi extends Component<
     )
   }
 }
+
 function NativeTable({ children }: { children?: ReactNode }) {
   const items = Children.toArray(children)
   const caption = items.find(
@@ -64,6 +65,7 @@ function NativeTable({ children }: { children?: ReactNode }) {
     typeof caption.props.children === "string"
       ? caption.props.children
       : ""
+
   return (
     <Table caption={text}>{items.filter((item) => item !== caption)}</Table>
   )
@@ -103,7 +105,8 @@ export default function NativeSupportChat({
     owner === nativeSupportOwner()
 
   useEffect(() => {
-    const id = ++generation.current
+    generation.current += 1
+    const id = generation.current
     const abort = new AbortController()
     controller.current?.abort()
     controller.current = abort
@@ -114,24 +117,31 @@ export default function NativeSupportChat({
     setHandoff(false)
     void nativeSupportState(gameId, abort.signal, owner)
       .then((state) => {
-        if (!current(id, abort.signal)) return
-        if (!state.ok) throw Error("Support unavailable")
+        if (!current(id, abort.signal)) {
+          return
+        }
+
+        if (!state.ok) {
+          throw Error("Support unavailable")
+        }
+
         setMessages(
           (state.history ?? []).map((message, index) => ({
             ...message,
-            id: "history-" + index,
+            id: `history-${index}`,
           })),
         )
         setHandoff(state.handoff === true)
       })
       .catch(() => {
-        if (current(id, abort.signal))
+        if (current(id, abort.signal)) {
           setStatus(
             tr(
               "AI support is unavailable. Human support remains available.",
               "התמיכה החכמה אינה זמינה. אפשר לפנות לתמיכה האנושית.",
             ),
           )
+        }
       })
       .finally(() => {
         if (current(id, abort.signal)) {
@@ -141,7 +151,7 @@ export default function NativeSupportChat({
       })
     const invalidate = () => {
       if (nativeSupportOwner() !== owner) {
-        ++generation.current
+        generation.current += 1
         abort.abort()
         controller.current?.abort()
         setMessages([])
@@ -150,8 +160,9 @@ export default function NativeSupportChat({
     }
     window.addEventListener("storage", invalidate)
     document.addEventListener("visibilitychange", invalidate)
+
     return () => {
-      ++generation.current
+      generation.current += 1
       abort.abort()
       controller.current?.abort()
       window.removeEventListener("storage", invalidate)
@@ -160,12 +171,14 @@ export default function NativeSupportChat({
   }, [gameId, owner])
 
   useEffect(() => {
-    if (nearEnd.current)
+    if (nearEnd.current) {
       logRef.current?.scrollTo({ top: logRef.current.scrollHeight })
+    }
   }, [messages, events])
 
   const send = async (text: string) => {
     const value = text.trim()
+
     if (
       !value ||
       value.length > 2000 ||
@@ -173,9 +186,12 @@ export default function NativeSupportChat({
       handoff ||
       !owner ||
       owner !== nativeSupportOwner()
-    )
+    ) {
       return
-    const id = ++generation.current
+    }
+
+    generation.current += 1
+    const id = generation.current
     controller.current?.abort()
     const abort = new AbortController()
     controller.current = abort
@@ -190,14 +206,18 @@ export default function NativeSupportChat({
         -12,
       ),
     )
-    let answered = false
+    const responseState = { answered: false }
+
     try {
-      await nativeSupportTurn(
-        { gameId, locale, eventId, text: value },
-        abort.signal,
+      await nativeSupportTurn({
+        body: { gameId, locale, eventId, text: value },
+        signal: abort.signal,
         owner,
-        (event) => {
-          if (!current(id, abort.signal)) return
+        onEvent: (event) => {
+          if (!current(id, abort.signal)) {
+            return
+          }
+
           if (event.event === "progress") {
             const labels = {
               diagnostic: tr(
@@ -217,18 +237,24 @@ export default function NativeSupportChat({
                 { kind: event.data.kind, label: labels[event.data.kind] },
               ].slice(-4),
             )
+
             return
           }
-          if (!event.data.ok) throw Error("Support unavailable")
-          answered = true
+
+          if (!event.data.ok) {
+            throw Error("Support unavailable")
+          }
+
+          responseState.answered = true
           setHandoff(event.data.handoff === true)
+
           if (event.data.answer) {
-            const answer = event.data.answer
+            const { answer } = event.data
             setMessages((items) =>
               [
                 ...items,
                 {
-                  id: eventId + "-answer",
+                  id: `${eventId}-answer`,
                   role: "assistant" as const,
                   text: answer.text,
                   answer,
@@ -245,8 +271,11 @@ export default function NativeSupportChat({
             )
           }
         },
-      )
-      if (!answered) throw Error("No answer")
+      })
+
+      if (!responseState.answered) {
+        throw Error("No answer")
+      }
     } catch {
       if (current(id, abort.signal)) {
         setStatus(
@@ -264,13 +293,16 @@ export default function NativeSupportChat({
     }
   }
   const end = async () => {
-    const id = ++generation.current
+    generation.current += 1
+    const id = generation.current
     controller.current?.abort()
     const abort = new AbortController()
     controller.current = abort
     setBusy(true)
+
     try {
       const ended = await nativeSupportEnd(gameId, abort.signal, owner)
+
       if (current(id, abort.signal)) {
         setMessages([])
         setEvents([])
@@ -288,62 +320,82 @@ export default function NativeSupportChat({
         )
       }
     } catch {
-      if (current(id, abort.signal))
+      if (current(id, abort.signal)) {
         setStatus(
           tr(
             "Unable to end the conversation. Please try again.",
             "לא ניתן לסיים את השיחה. נסו שוב.",
           ),
         )
+      }
     } finally {
-      if (current(id, abort.signal)) setBusy(false)
+      if (current(id, abort.signal)) {
+        setBusy(false)
+      }
     }
   }
   const human = async () => {
-    ++generation.current
+    generation.current += 1
     controller.current?.abort()
     const abort = new AbortController()
     controller.current = abort
     setBusy(true)
+
     try {
       await nativeSupportHandoff(gameId, abort.signal, owner)
     } catch {
       /* Human chat remains reachable on an outage. */
     }
-    if (!abort.signal.aborted && owner === nativeSupportOwner()) onHuman()
+
+    if (!abort.signal.aborted && owner === nativeSupportOwner()) {
+      onHuman()
+    }
   }
   const openTarget = async (targetId: string, allowed: Destination[]) => {
-    if (!allowed.some((target) => target.targetId === targetId) || busy) return
-    const id = ++generation.current
+    if (!allowed.some((target) => target.targetId === targetId) || busy) {
+      return
+    }
+
+    generation.current += 1
+    const id = generation.current
     controller.current?.abort()
     const abort = new AbortController()
     controller.current = abort
     setBusy(true)
     setStatus("")
+
     try {
-      const target = await resolveNativeTarget(
+      const target = await resolveNativeTarget({
         targetId,
         gameId,
         locale,
-        abort.signal,
+        signal: abort.signal,
         owner,
-      )
-      if (!current(id, abort.signal)) return
+      })
+
+      if (!current(id, abort.signal)) {
+        return
+      }
+
       // The native router owns dirty-edit/route blockers. The existing semantic
       // bridge, not model selectors or callbacks, handles admitted hash targets.
       await router.navigate({ href: target.href })
     } catch {
-      if (current(id, abort.signal))
+      if (current(id, abort.signal)) {
         setStatus(
           tr(
             "This control is unavailable. The answer remains here.",
             "הרכיב אינו זמין. התשובה נשארת כאן.",
           ),
         )
+      }
     } finally {
-      if (current(id, abort.signal)) setBusy(false)
+      if (current(id, abort.signal)) {
+        setBusy(false)
+      }
     }
   }
+
   return (
     <PlatformScope
       context="platform.studio"
@@ -431,7 +483,7 @@ export default function NativeSupportChat({
                 />
               </OptionalUi>
             )}
-            {!!message.answer?.citations.length && (
+            {message.answer !== undefined && message.answer.citations.length > 0 && (
               <details>
                 <summary>{tr("Help sources", "מקורות המידע")}</summary>
                 <ul>
@@ -441,7 +493,7 @@ export default function NativeSupportChat({
                 </ul>
               </details>
             )}
-            {!message.answer?.openUi && !!message.navigation?.length && (
+            {!message.answer?.openUi && message.navigation !== undefined && message.navigation.length > 0 && (
               <div className="tadazz-native-support-actions">
                 {message.navigation.map((target) => (
                   <Button

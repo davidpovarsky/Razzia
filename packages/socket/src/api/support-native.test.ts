@@ -13,7 +13,7 @@ const key = "synthetic-native-site-key-012345678901234567890"
 const base = "http://127.0.0.1:29999"
 const route = "/support/native/v1/"
 const frame = (event: string, data: unknown) =>
-  "event: " + event + "\ndata: " + JSON.stringify(data) + "\n\n"
+  `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`
 const reply = {
   ok: true,
   handoff: false,
@@ -47,22 +47,22 @@ describe("mounted native conversation API", () => {
       eventId: crypto.randomUUID(),
     }
     vi.stubEnv("TADAZZ_SUPPORT_NATIVE_ENABLED", "false")
-    expect((await http(route + "turn", own.token, body)).status).toBe(404)
+    expect((await http(`${route}turn`, own.token, body)).status).toBe(404)
     vi.stubEnv("TADAZZ_SUPPORT_NATIVE_ENABLED", "true")
     const player = await mintToken(crypto.randomUUID(), SESSION_ROLES.PLAYER)
-    expect((await http(route + "turn", player.token, body)).status).toBe(401)
-    expect((await http(route + "turn", other.token, body)).status).toBe(404)
+    expect((await http(`${route}turn`, player.token, body)).status).toBe(401)
+    expect((await http(`${route}turn`, other.token, body)).status).toBe(404)
     const unpaid = await createOwnedQuiz(
       own.tenant,
       "Synthetic unpaid native game",
     )
     expect(
-      (await http(route + "turn", own.token, { ...body, gameId: unpaid }))
+      (await http(`${route}turn`, own.token, { ...body, gameId: unpaid }))
         .status,
     ).toBe(403)
     expect(
       (
-        await http(route + "turn", own.token, {
+        await http(`${route}turn`, own.token, {
           ...body,
           accountId: other.tenant,
         })
@@ -73,9 +73,12 @@ describe("mounted native conversation API", () => {
     setup()
     const own = await fixture(20)
     const real = globalThis.fetch
-    const calls: Record<string, unknown>[] = []
+    const calls: Array<Record<string, unknown>> = []
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
-      if (!String(url).startsWith(base + "/")) return real(url, init)
+      if (!String(url).startsWith(`${base}/`)) {
+        return real(url, init)
+      }
+
       const raw = String(init?.body),
         body = JSON.parse(raw) as Record<string, unknown>
       const headers = new Headers(init?.headers),
@@ -87,12 +90,13 @@ describe("mounted native conversation API", () => {
         .digest("hex")
       expect(headers.get("x-tas-signature")).toBe(expected)
       calls.push(body)
+
       return new Response(
         frame("progress", { kind: "compose" }) + frame("answer", reply),
         { headers: { "content-type": "text/event-stream" } },
       )
     })
-    const res = await http(route + "turn", own.token, {
+    const res = await http(`${route}turn`, own.token, {
       gameId: own.quiz,
       text: "How do I change the title?",
       eventId: crypto.randomUUID(),
@@ -100,7 +104,9 @@ describe("mounted native conversation API", () => {
     })
     expect(res.status).toBe(200)
     const events = []
-    for await (const event of readNativeEvents(res)) events.push(event)
+    for await (const event of readNativeEvents(res)) {
+      events.push(event)
+    }
     expect(calls).toHaveLength(1)
     expect(calls[0]).toMatchObject({
       accountId: own.tenant,
@@ -110,12 +116,16 @@ describe("mounted native conversation API", () => {
     expect(calls[0].navigationTargetIds).toContain("editor.title")
     const last = events.at(-1)
     expect(last?.event).toBe("answer")
-    if (last?.event !== "answer") throw Error("Missing answer")
+
+    if (last?.event !== "answer") {
+      throw Error("Missing answer")
+    }
+
     expect(last.data.answer?.text).toBe(reply.answer.text)
     expect(last.data.navigation).toEqual([
       expect.objectContaining({
         targetId: "editor.title",
-        href: "/manager/quizz/" + own.quiz + "#tdz=editor.title",
+        href: `/manager/quizz/${own.quiz}#tdz=editor.title`,
       }),
     ])
   }, 30000)
@@ -124,17 +134,21 @@ describe("mounted native conversation API", () => {
     const own = await fixture(20),
       real = globalThis.fetch
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
-      if (!String(url).startsWith(base + "/")) return real(url, init)
+      if (!String(url).startsWith(`${base}/`)) {
+        return real(url, init)
+      }
+
       requireBilling()
         .database.sql.prepare(
           "UPDATE billing_grants SET expires_at=? WHERE id=?",
         )
         .run(Date.now() - 1, own.grantId)
+
       return new Response(frame("answer", reply), {
         headers: { "content-type": "text/event-stream" },
       })
     })
-    const response = await http(route + "turn", own.token, {
+    const response = await http(`${route}turn`, own.token, {
       gameId: own.quiz,
       text: "game title",
       eventId: crypto.randomUUID(),

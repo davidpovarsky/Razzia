@@ -529,14 +529,14 @@ describe("Support navigation contract", () => {
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS", "editor.timer")
     const route = "/support/navigation/v1"
-    expect((await http(route + "/targets", own.token)).status).toBe(404)
+    expect((await http(`${route}/targets`, own.token)).status).toBe(404)
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "true")
     const list = await http(
-      route + "/targets?locale=he&gameId=" + own.quiz,
+      `${route}/targets?locale=he&gameId=${own.quiz}`,
       own.token,
     )
     expect(list.status).toBe(200)
-    expect(await list.json()).toMatchObject({
+    expect(await list.json()).toMatchObject<{ version: 1; targets: unknown }>({
       version: 1,
       targets: expect.arrayContaining([
         expect.objectContaining({
@@ -546,7 +546,7 @@ describe("Support navigation contract", () => {
         }),
       ]),
     })
-    const resolved = await http(route + "/resolve", own.token, {
+    const resolved = await http(`${route}/resolve`, own.token, {
       targetId: "editor.timer",
       gameId: own.quiz,
       locale: "he",
@@ -554,12 +554,12 @@ describe("Support navigation contract", () => {
     expect(resolved.status).toBe(200)
     expect(await resolved.json()).toMatchObject({
       targetId: "editor.timer",
-      href: "/manager/quizz/" + own.quiz + "#tdz=editor.timer",
+      href: `/manager/quizz/${own.quiz}#tdz=editor.timer`,
     })
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_BRIDGE_TARGETS", "")
     expect(
       (
-        await http(route + "/resolve", own.token, {
+        await http(`${route}/resolve`, own.token, {
           targetId: "editor.timer",
           gameId: own.quiz,
         })
@@ -574,18 +574,18 @@ describe("Support navigation contract", () => {
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "true")
     const route = "/support/navigation/v1"
     expect(
-      (await http(route + "/targets?gameId=" + other.quiz, own.token)).status,
+      (await http(`${route}/targets?gameId=${other.quiz}`, own.token)).status,
     ).toBe(404)
     expect(
       (
-        await http(route + "/resolve", own.token, {
+        await http(`${route}/resolve`, own.token, {
           targetId: "editor.game",
           gameId: other.quiz,
         })
       ).status,
     ).toBe(404)
     const player = await mintToken(crypto.randomUUID(), SESSION_ROLES.PLAYER)
-    expect((await http(route + "/targets", player.token)).status).not.toBe(200)
+    expect((await http(`${route}/targets`, player.token)).status).not.toBe(200)
     vi.stubEnv("TADAZZ_SUPPORT_NAVIGATION_ENABLED", "false")
   }, 30000)
 })

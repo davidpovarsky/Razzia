@@ -664,10 +664,10 @@ export function resolveSupportNavigation(
     return null
   }
 
-  let href = t.href
+  let { href } = t
 
   if (t.scope === "game") {
-    const gameId = context.gameId
+    const { gameId } = context
 
     if (!safeSupportGameId(gameId)) {
       return null

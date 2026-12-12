@@ -8,9 +8,13 @@ import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { streamSSE } from "hono/streaming"
 import {
+  isEventLicence,
+  listSupportNavigation,
   nativeResult,
   nativeState,
   readNativeEvents,
+  resolveSupportNavigation,
+  type SupportNavigationContext,
 } from "@razzia/extensions/core"
 import { z } from "zod"
 import { readClaims, requireManager } from "./middleware"
@@ -21,12 +25,6 @@ import { findAccountIdBySupportPhone } from "../services/account-directory"
 import { normalizeSupportPhone } from "../services/support-phone"
 import { getQuizzMeta } from "../services/config"
 import { getBilling } from "../services/billing"
-import {
-  isEventLicence,
-  listSupportNavigation,
-  resolveSupportNavigation,
-  type SupportNavigationContext,
-} from "@razzia/extensions/core"
 import {
   getActivityStore,
   activityEnvironment,
@@ -106,8 +104,10 @@ function verifyAuthority(raw: Uint8Array, headers: Headers, path: string) {
 async function supportResponse(
   role: "site" | "operator",
   path: string,
-  body: object,
-  signal = AbortSignal.timeout(6000),
+  { body, signal = AbortSignal.timeout(6000) }: {
+    body: object
+    signal?: AbortSignal
+  },
 ): Promise<Response> {
   const key = keyFor(role)
 
@@ -163,7 +163,7 @@ async function callSupport(
   path: string,
   body: object,
 ): Promise<unknown> {
-  const res = await supportResponse(role, path, body)
+  const res = await supportResponse(role, path, { body })
   const bytes = await res.arrayBuffer()
 
   if (bytes.byteLength > 262144) {
@@ -330,11 +330,7 @@ export async function supportAuthority(accountId: string, gameId: string) {
             event.name === "editor.saved"
           ) {
             failures.save += 1
-          } else if (
-            event.name === "phone.playback" &&
-            (event.metadata.verification === "failed" ||
-              event.outcome === "failure")
-          ) {
+          } else if (event.name === "phone.playback") {
             failures.audio += 1
           } else if (
             event.name === "game.launched" ||
@@ -618,13 +614,16 @@ const navigationRequest = navigationQuery.extend({
   targetId: z.string().regex(/^[a-z][a-z0-9.-]{1,100}$/u),
 })
 
-// requireManager already establishes the authenticated tenant's AsyncLocalStorage.
+// The requireManager middleware already establishes the authenticated tenant's AsyncLocalStorage.
 // Game identity is selected by the host UI and must be checked against that scope.
 function supportNavigationContext(
   accountId: string,
   gameId?: string,
 ): SupportNavigationContext | null {
-  if (gameId && !getQuizzMeta().some((game) => game.id === gameId)) return null
+  if (gameId && !getQuizzMeta().some((game) => game.id === gameId)) {
+    return null
+  }
+
   return {
     enabled: true,
     authenticated: true,
@@ -662,15 +661,26 @@ export const supportRoutes = new Hono<ApiEnv>()
     if (process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED !== "true") {
       return c.json({ error: "not-found" }, 404)
     }
+
     const accountId = c.get("claims").sub
+
     if (!limitAction(`support-navigation:${accountId}`, 120, 60_000)) {
       return c.json({ error: "rate-limited" }, 429)
     }
+
     const parsed = navigationQuery.safeParse(c.req.query())
-    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+
+    if (!parsed.success) {
+      return c.json({ error: "invalid-request" }, 400)
+    }
+
     try {
       const context = supportNavigationContext(accountId, parsed.data.gameId)
-      if (!context) return c.json({ error: "not-found" }, 404)
+
+      if (!context) {
+        return c.json({ error: "not-found" }, 404)
+      }
+
       return c.json({
         version: 1,
         targets: listSupportNavigation(context, parsed.data.locale),
@@ -683,22 +693,34 @@ export const supportRoutes = new Hono<ApiEnv>()
     if (process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED !== "true") {
       return c.json({ error: "not-found" }, 404)
     }
+
     const accountId = c.get("claims").sub
+
     if (!limitAction(`support-navigation:${accountId}`, 120, 60_000)) {
       return c.json({ error: "rate-limited" }, 429)
     }
+
     const parsed = navigationRequest.safeParse(
       await c.req.json().catch(() => null),
     )
-    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+
+    if (!parsed.success) {
+      return c.json({ error: "invalid-request" }, 400)
+    }
+
     try {
       const context = supportNavigationContext(accountId, parsed.data.gameId)
-      if (!context) return c.json({ error: "not-found" }, 404)
+
+      if (!context) {
+        return c.json({ error: "not-found" }, 404)
+      }
+
       const result = resolveSupportNavigation(
         parsed.data.targetId,
         context,
         parsed.data.locale,
       )
+
       return result ? c.json(result) : c.json({ error: "not-found" }, 404)
     } catch {
       return c.json({ error: "support-unavailable" }, 503)
@@ -706,16 +728,20 @@ export const supportRoutes = new Hono<ApiEnv>()
   })
   .post("/native/v1/:action", async (c) => {
     const action = c.req.param("action")
+
     if (
       process.env.TADAZZ_SUPPORT_NATIVE_ENABLED !== "true" ||
       !["state", "turn", "handoff", "end"].includes(action)
     ) {
       return c.json({ error: "not-found" }, 404)
     }
+
     const accountId = c.get("claims").sub
+
     if (!limitAction(`support-native:${accountId}`, 30, 60_000)) {
       return c.json({ error: "rate-limited" }, 429)
     }
+
     const baseSchema = z.strictObject({
       gameId: identifier,
       locale: z.enum(["he", "en"]).optional(),
@@ -723,35 +749,45 @@ export const supportRoutes = new Hono<ApiEnv>()
     const parsed = (
       action === "turn"
         ? baseSchema.extend({
-            eventId: z.string().uuid(),
+            eventId: z.uuid(),
             text: z.string().trim().min(1).max(2000),
           })
         : baseSchema
     ).safeParse(await c.req.json().catch(() => null))
-    if (!parsed.success) return c.json({ error: "invalid-request" }, 400)
+
+    if (!parsed.success) {
+      return c.json({ error: "invalid-request" }, 400)
+    }
+
     const { gameId, locale = "en" } = parsed.data
+
     if (!getQuizzMeta().some((game) => game.id === gameId)) {
       return c.json({ error: "not-found" }, 404)
     }
+
     if (
       !["handoff", "end"].includes(action) &&
       !(await supportAuthority(accountId, gameId)).entitlement.active
     ) {
       return c.json({ error: "active-paid-licence-required" }, 403)
     }
+
     try {
       if (action !== "turn") {
         const result = await callSupport("site", `/internal/native/${action}`, {
           accountId,
           gameId,
         })
+
         return c.json(
           (action === "state" ? nativeState : nativeResult).parse(result),
         )
       }
+
       if (!("text" in parsed.data) || !("eventId" in parsed.data)) {
         return c.json({ error: "invalid-request" }, 400)
       }
+
       const context = supportNavigationContext(accountId, gameId)
       const targets =
         context && process.env.TADAZZ_SUPPORT_NAVIGATION_ENABLED === "true"
@@ -765,6 +801,7 @@ export const supportRoutes = new Hono<ApiEnv>()
         lang: locale,
         navigationTargetIds: targets.map((target) => target.id),
       }
+
       return streamSSE(c, async (stream) => {
         const cancelled = new AbortController()
         stream.onAbort(() => cancelled.abort())
@@ -773,23 +810,29 @@ export const supportRoutes = new Hono<ApiEnv>()
           cancelled.signal,
           AbortSignal.timeout(15000),
         ])
+
         try {
           const upstream = await supportResponse(
             "site",
             "/internal/native/turn",
-            body,
-            signal,
+            { body, signal },
           )
           for await (const event of readNativeEvents(upstream)) {
-            if (signal.aborted) break
+            if (signal.aborted) {
+              break
+            }
+
             if (event.event === "progress") {
               await stream.writeSSE({
                 event: "progress",
                 data: JSON.stringify(event.data),
               })
+
               continue
             }
+
             const currentClaims = await readClaims(c)
+
             if (
               !currentClaims ||
               currentClaims.sub !== accountId ||
@@ -804,8 +847,10 @@ export const supportRoutes = new Hono<ApiEnv>()
                 event: "answer",
                 data: JSON.stringify({ ok: false, code: "unavailable" }),
               })
+
               break
             }
+
             const current = supportNavigationContext(accountId, gameId)
             const navigation =
               current &&
@@ -817,6 +862,7 @@ export const supportRoutes = new Hono<ApiEnv>()
                         current,
                         locale,
                       )
+
                       return target ? [target] : []
                     },
                   )

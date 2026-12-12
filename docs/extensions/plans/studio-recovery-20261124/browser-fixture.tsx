@@ -225,7 +225,7 @@ function Controls() {
 }
 
 function EditorFixture() {
-  const { quizzId } = useParams({ strict: false }) as { quizzId: string }
+  const { quizzId } = useParams({ strict: false })
   const [base, setBase] = useState<QuizzWithId | null>(null)
   useEffect(() => {
     let active = true

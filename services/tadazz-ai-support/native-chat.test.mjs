@@ -23,18 +23,19 @@ function fixture(t, override = {}) {
     store,
     clock,
     flags: { native: true, web: false },
-    authority: async (p) => ({
+    authority: (p) => Promise.resolve({
       entitlement: { ...p, active, checkedAt: now, expiresAt: now + 3600000 },
       diagnostic: { available: true, liveRooms: 0, failures: {} },
     }),
-    respond: async (text, context) => {
-      calls++
+    respond: (text, context) => {
+      calls += 1
       context.onUsage?.(200)
-      return {
+
+      return Promise.resolve({
         ...mockSupportAnswer(text, context),
         openUi:
           'root = SupportCard("Game title", [Steps("Edit", ["Change the title"])])',
-      }
+      })
     },
     ...override,
   })
@@ -47,6 +48,7 @@ function fixture(t, override = {}) {
     lang: "en",
     navigationTargetIds: ["editor.title"],
   }
+
   return {
     runtime,
     policy,
@@ -129,17 +131,13 @@ test("native explicit human handoff blocks subsequent generation and clears reme
   assert.equal(f.calls(), 1)
 })
 test("native pending turn cannot publish after human takeover, and concurrent turn cannot charge twice", async (t) => {
-  let release, entered
-  const ready = new Promise((resolve) => {
-    entered = resolve
-  })
-  const blocked = new Promise((resolve) => {
-    release = resolve
-  })
+  const { promise: ready, resolve: entered } = Promise.withResolvers()
+  const { promise: blocked, resolve: release } = Promise.withResolvers()
   const f = fixture(t, {
     respond: async (text, context) => {
       entered()
       await blocked
+
       return { ...mockSupportAnswer(text, context), openUi: null }
     },
   })
@@ -155,11 +153,12 @@ test("native pending turn cannot publish after human takeover, and concurrent tu
   assert.equal(f.policy.db.prepare("SELECT turns FROM sessions").get().turns, 1)
 })
 test("native unavailable navigation never reaches the provider projection and prompt controls remain deterministic", async (t) => {
-  let context
+  let context = null
   const f = fixture(t, {
-    respond: async (text, options) => {
+    respond: (text, options) => {
       context = options
-      return { ...mockSupportAnswer(text, options), openUi: null }
+
+      return Promise.resolve({ ...mockSupportAnswer(text, options), openUi: null })
     },
   })
   const result = await f.native.turn({ ...f.body, navigationTargetIds: [] })
@@ -184,7 +183,7 @@ test("native cancellation and failed generation preserve the conservative budget
     false,
   )
   assert.equal(aborted.calls(), 0)
-  const failed = fixture(t, { respond: async () => null })
+  const failed = fixture(t, { respond: () => Promise.resolve(null) })
   const result = await failed.native.turn(failed.body)
   assert.equal(result.handoff, true)
   assert.equal(result.answer.generated, false)
@@ -215,22 +214,19 @@ test("native end closes only its own session, cancels pending work and preserves
 })
 
 test("native client cancellation during authority preserves AI custody for a later drawer reopen", async (t) => {
-  let call = 0,
-    entered,
-    release
-  const ready = new Promise((resolve) => {
-    entered = resolve
-  })
-  const pending = new Promise((resolve) => {
-    release = resolve
-  })
+  let call = 0
+  const { promise: ready, resolve: entered } = Promise.withResolvers()
+  const { promise: pending, resolve: release } = Promise.withResolvers()
   const now = Date.UTC(2026, 11, 11)
   const f = fixture(t, {
     authority: async (p) => {
-      if (++call === 2) {
+      call += 1
+
+      if (call === 2) {
         entered()
         await pending
       }
+
       return {
         entitlement: {
           ...p,
@@ -259,16 +255,12 @@ test("native client cancellation during generation keeps prior bounded context w
   const f = fixture(t)
   await f.native.turn(f.body)
   const original = f.runtime.respond
-  let entered, release
-  const ready = new Promise((resolve) => {
-    entered = resolve
-  })
-  const pending = new Promise((resolve) => {
-    release = resolve
-  })
+  const { promise: ready, resolve: entered } = Promise.withResolvers()
+  const { promise: pending, resolve: release } = Promise.withResolvers()
   f.runtime.respond = async (text, context) => {
     entered()
     await pending
+
     return { ...mockSupportAnswer(text, context), openUi: null }
   }
   const controller = new AbortController()
@@ -292,17 +284,13 @@ test("native client cancellation during generation keeps prior bounded context w
   )
 })
 test("native End after client abort cannot be converted into human custody by the finishing old turn", async (t) => {
-  let entered, release
-  const ready = new Promise((resolve) => {
-    entered = resolve
-  })
-  const pending = new Promise((resolve) => {
-    release = resolve
-  })
+  const { promise: ready, resolve: entered } = Promise.withResolvers()
+  const { promise: pending, resolve: release } = Promise.withResolvers()
   const f = fixture(t, {
     respond: async (text, context) => {
       entered()
       await pending
+
       return { ...mockSupportAnswer(text, context), openUi: null }
     },
   })
@@ -322,8 +310,11 @@ test("native End after client abort cannot be converted into human custody by th
 })
 test("native human handoff before the first message or after binding expiry persists without admitting AI spend", async (t) => {
   const f = fixture(t)
-  for (const eventId of ["before-first-message", "after-binding-expiry"]) {
-    if (eventId === "after-binding-expiry") f.advance(31 * 60000)
+  const assertHumanHandoff = async (eventId) => {
+    if (eventId === "after-binding-expiry") {
+      f.advance(31 * 60000)
+    }
+
     assert.deepEqual(await f.native.handoff(f.body), {
       ok: true,
       handoff: true,
@@ -332,6 +323,9 @@ test("native human handoff before the first message or after binding expiry pers
     assert.equal((await f.native.end(f.body)).handoff, true)
     assert.equal((await f.native.turn({ ...f.body, eventId })).handoff, true)
   }
+
+  await assertHumanHandoff("before-first-message")
+  await assertHumanHandoff("after-binding-expiry")
   assert.equal(f.calls(), 0)
   assert.equal(
     f.policy.db.prepare("SELECT count(*) n FROM sessions").get().n,
@@ -340,17 +334,13 @@ test("native human handoff before the first message or after binding expiry pers
 })
 
 test("native actual response deadline still hands over while benign drawer cancellation does not", async (t) => {
-  let entered, release
-  const ready = new Promise((resolve) => {
-    entered = resolve
-  })
-  const pending = new Promise((resolve) => {
-    release = resolve
-  })
+  const { promise: ready, resolve: entered } = Promise.withResolvers()
+  const { promise: pending, resolve: release } = Promise.withResolvers()
   const f = fixture(t, {
     respond: async (text, context) => {
       entered()
       await pending
+
       return { ...mockSupportAnswer(text, context), openUi: null }
     },
   })

@@ -11,6 +11,13 @@ import { allowSupportChat, crispChatUrl } from "./support-chat-policy"
 import "./support-chat.css"
 import { SupportAccess } from "./SupportAccess"
 
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_TADAZZ_CRISP_WEBSITE_ID?: string
+    readonly VITE_TADAZZ_SUPPORT_CHAT_ENABLED?: string
+  }
+}
+
 // The Website ID is a public client identifier supplied by the Tadazz owner.
 const productionSite = ["tadazz.com", "www.tadazz.com"].includes(
   window.location.hostname,
@@ -54,6 +61,29 @@ function SupportPanel({ url }: { url: string | null }) {
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [open])
 
+  const renderConversation = () => {
+    if (nativeEnabled && nativeGame) {
+      return (
+        <Suspense fallback={<p role="status">{t("Tadazz Support")}</p>}>
+          <NativeSupportChat
+            key={`${getClientId()}:${nativeGame}`}
+            gameId={nativeGame}
+            onHuman={() => setNativeGame(null)}
+          />
+        </Suspense>
+      )
+    }
+
+    return url ? (
+      <iframe
+        src={url}
+        title={t("Live support chat")}
+        allow="microphone 'none'; camera 'none'; geolocation 'none'"
+        referrerPolicy="no-referrer"
+      />
+    ) : null
+  }
+
   return (
     <aside className="tadazz-support" aria-label={t("Tadazz Support")}>
       {open && (
@@ -86,25 +116,11 @@ function SupportPanel({ url }: { url: string | null }) {
                   nativeSupportOwner(),
                 )
               }
+
               setNativeGame(null)
             }}
           />
-          {nativeEnabled && nativeGame ? (
-            <Suspense fallback={<p role="status">{t("Tadazz Support")}</p>}>
-              <NativeSupportChat
-                key={getClientId() + ":" + nativeGame}
-                gameId={nativeGame}
-                onHuman={() => setNativeGame(null)}
-              />
-            </Suspense>
-          ) : url ? (
-            <iframe
-              src={url}
-              title={t("Live support chat")}
-              allow="microphone 'none'; camera 'none'; geolocation 'none'"
-              referrerPolicy="no-referrer"
-            />
-          ) : null}
+          {renderConversation()}
           <footer className="tadazz-support-footer">
             {url && (
               <a href={url} target="_blank" rel="noopener noreferrer">

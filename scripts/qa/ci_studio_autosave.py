@@ -643,6 +643,63 @@ def run_phase(name, contract, old_hook):
     return receipt
 
 
+# Codes describe existing verifier failures; they never affect qualification.
+PUBLIC_REPORT_ERROR_CODES = {
+    "Global/setup errors do not qualify": "REPORT_GLOBAL_ERRORS",
+    "Wrong original single-worker configuration": "REPORT_SINGLE_WORKER_CONFIG",
+    "Original case/retry/deadline configuration changed": "REPORT_CASE_CONFIG",
+    "Exactly one original spec is required": "REPORT_SPEC_COUNT",
+    "Unexpected case identity/source": "REPORT_CASE_IDENTITY",
+    "Exactly one original case is required": "REPORT_CASE_COUNT",
+    "Original expected status/case cardinality changed": "REPORT_EXPECTED_STATUS",
+    "Retries/expected-failure annotations cannot qualify": "REPORT_RETRY_OR_ANNOTATION",
+    "Invalid or timed-out original case duration": "REPORT_DURATION",
+    "Original report totals do not match the required one-case outcome": "REPORT_TOTALS",
+    "Candidate did not pass the original case": "CANDIDATE_NOT_PASSED",
+    "Old control must be one genuine assertion failure with exit1": "OLD_CONTROL_NOT_ASSERTION_FAILURE",
+    "Original raw assertion error is unavailable": "OLD_RAW_ASSERTION_MISSING",
+    "Old hook failed for a reason other than Expected A / Received B": "OLD_ASSERTION_VALUES_MISMATCH",
+    "Old control did not fail at the original first.note assertion": "OLD_ASSERTION_LOCATION_MISMATCH",
+    "Original formatted error evidence is malformed": "OLD_FORMATTED_ERROR_MALFORMED",
+    "Formatted error location conflicts with the raw assertion": "OLD_FORMATTED_LOCATION_MISMATCH",
+    "Invalid report source location": "REPORT_SOURCE_LOCATION_INVALID",
+}
+
+
+def public_outcome(summary):
+    """Project fixed phase metadata from the already-retained private summary."""
+    public = {key: summary[key] for key in
+              ("schema", "revision", "state", "exit", "combinedPass",
+               "candidateQualified", "oldHookQualified", "sourceRestored")}
+    public_phases = {}
+    phases = summary.get("phases")
+    if type(phases) is dict:
+        for name in ("candidate", "old-hook"):
+            phase = phases.get(name)
+            if type(phase) is not dict:
+                continue
+            state = phase.get("state")
+            exit_code = phase.get("exit")
+            qualified = phase.get("qualified")
+            report_error = phase.get("reportError")
+            if "reportError" not in phase:
+                error_code = "NOT_RECORDED"
+            elif type(report_error) is str and len(report_error) <= 128:
+                error_code = PUBLIC_REPORT_ERROR_CODES.get(report_error, "UNKNOWN")
+            else:
+                error_code = "UNKNOWN"
+            public_phases[name] = {
+                "state": state if type(state) is str and state in
+                ("STARTING", "COMPLETED", "ERROR", "UNQUALIFIED") else "UNKNOWN",
+                # Linux Popen returns an exit byte or a negative signal number.
+                "exit": exit_code if type(exit_code) is int and -64 <= exit_code <= 255 else None,
+                "qualified": qualified if type(qualified) is bool else None,
+                "reportErrorCode": error_code,
+            }
+    public["phases"] = public_phases
+    return public
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision")
@@ -800,9 +857,7 @@ def main():
                            combinedPass=False, exit=1)
             original.save(EVIDENCE / "run.json", summary, replace=True)
             exit_code = 1
-        print(json.dumps({key: summary[key] for key in
-                          ("schema", "revision", "state", "exit", "combinedPass",
-                           "candidateQualified", "oldHookQualified", "sourceRestored")}))
+        print(json.dumps(public_outcome(summary)))
     return exit_code
 
 
