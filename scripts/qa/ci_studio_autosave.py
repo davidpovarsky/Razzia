@@ -483,10 +483,30 @@ def report_file(value, root):
     return path.resolve()
 
 
+def original_old_control_max_failure_notice(report):
+    """Recognize only the pinned reporter notice; this is not qualification."""
+    config = report.get("config")
+    errors = report.get("errors")
+    if type(config) is not dict or config.get("version") != "1.64.0" \
+            or type(config.get("maxFailures")) is not int or config["maxFailures"] != 1:
+        return False
+    if type(errors) is not list or len(errors) != 1 \
+            or type(errors[0]) is not dict or len(errors[0]) != 1:
+        return False
+    message = errors[0].get("message")
+    notice = "Testing stopped early after 1 maximum allowed failures."
+    return type(message) is str and message in (
+        notice, "\x1b[31m" + notice + "\x1b[39m",
+    )
+
+
 def verify_report(directory, exit_code, contract, old_hook):
     report = json.loads(regular(directory / "report.json")[0])
-    require(isinstance(report, dict) and report.get("errors") == [],
-            "Global/setup errors do not qualify")
+    # Recognizing the notice never replaces the original old-control checks below.
+    require(isinstance(report, dict) and (
+        report.get("errors") == []
+        or old_hook and original_old_control_max_failure_notice(report)
+    ), "Global/setup errors do not qualify")
     config = report["config"]
     root = Path(config["rootDir"]).resolve()
     require(root == FIXTURE and config["workers"] == 1 and config["forbidOnly"] is True,

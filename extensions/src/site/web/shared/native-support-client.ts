@@ -70,7 +70,11 @@ export async function nativeSupportState(
   )
   const data: unknown = await response.json()
 
-  if (signal.aborted || nativeSupportOwner() !== owner || getToken() !== token) {
+  if (
+    signal.aborted ||
+    nativeSupportOwner() !== owner ||
+    getToken() !== token
+  ) {
     throw Error("Session changed")
   }
 
@@ -83,11 +87,10 @@ export async function nativeSupportTurn({
   owner,
   onEvent,
 }: NativeSupportTurnOptions) {
-  const { response, token } = await request(
-    "native/v1/turn",
-    body,
-    { signal, owner },
-  )
+  const { response, token } = await request("native/v1/turn", body, {
+    signal,
+    owner,
+  })
   for await (const event of readNativeEvents(response)) {
     if (
       signal.aborted ||
@@ -146,7 +149,11 @@ export async function resolveNativeTarget({
   )
   const resolved = nativeNavigation.parse(await response.json())
 
-  if (signal.aborted || nativeSupportOwner() !== owner || getToken() !== token) {
+  if (
+    signal.aborted ||
+    nativeSupportOwner() !== owner ||
+    getToken() !== token
+  ) {
     throw Error("Session changed")
   }
 

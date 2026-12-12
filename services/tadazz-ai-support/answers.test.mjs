@@ -11,31 +11,38 @@ function fixture(transform = (value) => value) {
   const requests = []
   const responder = groundedResponder(
     { enabled: true, key: "synthetic-key", model: "gpt-test" },
-    async (url, options) => {
-      const body = JSON.parse(options.body)
-      const input = JSON.parse(body.input)
-      requests.push({ url, body, input, options })
-      const answer = transform(
-        mockSupportAnswer(input.question, {
-          evidence: input.evidence,
-          lang: input.lang,
-        }),
-        input,
-      )
-      return new Response(
-        JSON.stringify({
-          status: "completed",
-          usage: { input_tokens: 100, output_tokens: 25 },
-          output: [
-            {
-              type: "message",
-              content: [{ type: "output_text", text: JSON.stringify(answer) }],
-            },
-          ],
-        }),
-      )
-    },
+    (url, options) =>
+      new Promise((resolve) => {
+        const body = JSON.parse(options.body)
+        const input = JSON.parse(body.input)
+        requests.push({ url, body, input, options })
+        const answer = transform(
+          mockSupportAnswer(input.question, {
+            evidence: input.evidence,
+            lang: input.lang,
+          }),
+          input,
+        )
+
+        resolve(
+          new Response(
+            JSON.stringify({
+              status: "completed",
+              usage: { input_tokens: 100, output_tokens: 25 },
+              output: [
+                {
+                  type: "message",
+                  content: [
+                    { type: "output_text", text: JSON.stringify(answer) },
+                  ],
+                },
+              ],
+            }),
+          ),
+        )
+      }),
   )
+
   return { requests, responder }
 }
 
@@ -92,7 +99,7 @@ test("invalid citation, extra authority field, URL, or arbitrary navigation cann
     (value) => ({ ...value, navigationTargetIds: ["admin.delete-everything"] }),
     (value) => ({ ...value, sourceIds: [] }),
   ]
-  for (const mutate of mutations) {
+  const checkMutation = async (mutate) => {
     const f = fixture(mutate)
     assert.equal(
       await f.responder("game title", {
@@ -102,9 +109,14 @@ test("invalid citation, extra authority field, URL, or arbitrary navigation cann
     )
     assert.equal(f.requests.length, 1)
   }
+
+  await mutations.reduce(
+    (previous, mutate) => previous.then(() => checkMutation(mutate)),
+    Promise.resolve(),
+  )
 })
 
-test("live snapshot citations require explicit uncertainty and verification", async () => {
+test("live snapshot citations require explicit uncertainty and verification", () => {
   const evidence = retrieveSupportFacts("phone-join")
   assert.ok(evidence.some((entry) => entry.verificationRequired))
   const answer = mockSupportAnswer("telephone", {
@@ -136,10 +148,11 @@ test("empty knowledge, disabled provider, aborted request and insufficient reser
   let disabledCalls = 0
   const disabled = groundedResponder(
     { enabled: false, key: "synthetic", model: "gpt-test" },
-    async () => {
-      disabledCalls += 1
-      throw Error("must not call")
-    },
+    () =>
+      new Promise(() => {
+        disabledCalls += 1
+        throw Error("must not call")
+      }),
   )
   assert.equal(await disabled("game title", { evidence }), null)
   assert.equal(disabledCalls, 0)
@@ -153,7 +166,7 @@ test("provider request redacts identifiers and bounds conversation without accou
     evidence,
     history: Array.from({ length: 10 }, (_, i) => ({
       role: i % 2 ? "assistant" : "user",
-      text: "user@example.test " + "x".repeat(800),
+      text: `user@example.test ${"x".repeat(800)}`,
     })),
   })
   assert.ok(answer)
@@ -169,14 +182,18 @@ test("provider request redacts identifiers and bounds conversation without accou
 })
 
 test("provider failure never falls back to a prepared knowledge answer", async () => {
-  for (const response of [
+  const responses = [
     new Response("", { status: 503 }),
     new Response("{broken"),
     new Response(JSON.stringify({ status: "incomplete", output: [] })),
-  ]) {
+  ]
+  const checkResponse = async (response) => {
     const answer = groundedResponder(
       { enabled: true, key: "synthetic", model: "gpt-test" },
-      async () => response,
+      () =>
+        new Promise((resolve) => {
+          resolve(response)
+        }),
     )
     assert.equal(
       await answer("game title", {
@@ -185,6 +202,11 @@ test("provider failure never falls back to a prepared knowledge answer", async (
       null,
     )
   }
+
+  await responses.reduce(
+    (previous, response) => previous.then(() => checkResponse(response)),
+    Promise.resolve(),
+  )
 })
 
 test("answer validation rejects only NUL among C0 controls and preserves other text guards", () => {

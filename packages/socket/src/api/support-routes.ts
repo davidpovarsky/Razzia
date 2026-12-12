@@ -104,7 +104,10 @@ function verifyAuthority(raw: Uint8Array, headers: Headers, path: string) {
 async function supportResponse(
   role: "site" | "operator",
   path: string,
-  { body, signal = AbortSignal.timeout(6000) }: {
+  {
+    body,
+    signal = AbortSignal.timeout(6000),
+  }: {
     body: object
     signal?: AbortSignal
   },

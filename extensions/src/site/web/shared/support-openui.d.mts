@@ -1,8 +1,10 @@
 import type { ComponentType, HTMLAttributes, ReactNode } from "react"
+
 export interface AssistantTarget {
   id: string
   title: string
 }
+
 export interface AssistantMessageProps {
   response?: string | null
   isStreaming?: boolean
@@ -24,8 +26,11 @@ export interface AssistantMessageProps {
   locale?: "he" | "en"
   fallbackText?: string
 }
-export const TadazzAssistantMessage: ComponentType<AssistantMessageProps>
-export const AssistantProgress: ComponentType<{
+
+export declare const TadazzAssistantMessage: ComponentType<AssistantMessageProps>
+
+export declare const AssistantProgress: ComponentType<{
   events?: Array<{ kind: string; label: string }>
 }>
-export const library: { prompt(): string }
+
+export declare const library: { prompt(): string }

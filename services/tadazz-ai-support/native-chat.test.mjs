@@ -23,10 +23,11 @@ function fixture(t, override = {}) {
     store,
     clock,
     flags: { native: true, web: false },
-    authority: (p) => Promise.resolve({
-      entitlement: { ...p, active, checkedAt: now, expiresAt: now + 3600000 },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
+    authority: (p) =>
+      Promise.resolve({
+        entitlement: { ...p, active, checkedAt: now, expiresAt: now + 3600000 },
+        diagnostic: { available: true, liveRooms: 0, failures: {} },
+      }),
     respond: (text, context) => {
       calls += 1
       context.onUsage?.(200)
@@ -158,7 +159,10 @@ test("native unavailable navigation never reaches the provider projection and pr
     respond: (text, options) => {
       context = options
 
-      return Promise.resolve({ ...mockSupportAnswer(text, options), openUi: null })
+      return Promise.resolve({
+        ...mockSupportAnswer(text, options),
+        openUi: null,
+      })
     },
   })
   const result = await f.native.turn({ ...f.body, navigationTargetIds: [] })

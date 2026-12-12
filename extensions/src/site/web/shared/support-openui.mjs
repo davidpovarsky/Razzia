@@ -40,6 +40,7 @@ const Steps = defineComponent({
 })
 function ChecklistView({ props }) {
   const [checked, setChecked] = useState({})
+
   return h(
     "fieldset",
     null,
@@ -50,7 +51,7 @@ function ChecklistView({ props }) {
         { key: i },
         h("input", {
           type: "checkbox",
-          checked: !!checked[i],
+          checked: Boolean(checked[i]),
           onChange: (e) => setChecked((s) => ({ ...s, [i]: e.target.checked })),
         }),
         x,
@@ -67,8 +68,9 @@ const Checklist = defineComponent({
 })
 function NavView({ props }) {
   const host = useHost()
-  const t = host?.targets?.find((t) => t.id === props.targetId)
+  const t = host?.targets?.find((target) => target.id === props.targetId)
   const Button = host?.primitives?.Button ?? defaults.Button
+
   return t
     ? h(
         Button,
@@ -91,6 +93,7 @@ function FactView({ props }) {
       ? host.facts[props.factId]
       : null
   const Badge = host?.primitives?.Badge ?? defaults.Badge
+
   return f
     ? h(
         "div",
@@ -111,6 +114,7 @@ const LiveFact = defineComponent({
 function ChoiceView({ props }) {
   const host = useHost()
   const Button = host?.primitives?.Button ?? defaults.Button
+
   return host
     ? h(
         Button,
@@ -138,6 +142,7 @@ const Comparison = defineComponent({
   component: ({ props }) => {
     const host = useHost()
     const Table = host?.primitives?.Table ?? defaults.Table
+
     return h(
       Table,
       null,
@@ -188,6 +193,7 @@ const SupportCard = defineComponent({
   component: ({ props, renderNode }) => {
     const host = useHost()
     const Card = host?.primitives?.Card ?? defaults.Card
+
     return h(
       Card,
       { className: "tadazz-ai-response" },
@@ -196,6 +202,7 @@ const SupportCard = defineComponent({
     )
   },
 })
+
 export const library = createLibrary({
   root: "SupportCard",
   components: [
@@ -209,6 +216,7 @@ export const library = createLibrary({
     Comparison,
   ],
 })
+
 export function TadazzAssistantMessage({
   response,
   isStreaming = false,
@@ -224,17 +232,24 @@ export function TadazzAssistantMessage({
   const ctx = {
     targets,
     facts,
-    openTarget: (id) => {
-      if (targets.some((t) => t.id === id)) openTarget?.(id)
+    openTarget: (targetId) => {
+      if (targets.some((t) => t.id === targetId)) {
+        openTarget?.(targetId)
+      }
     },
     sendFollowup: (text) => {
-      if (typeof text === "string" && text.length <= 240) sendFollowup?.(text)
+      if (typeof text === "string" && text.length <= 240) {
+        sendFollowup?.(text)
+      }
     },
     primitives,
   }
   const [failed, setFailed] = useState(null)
-  if (!response || failed === response)
+
+  if (!response || failed === response) {
     return h("p", { dir: locale === "he" ? "rtl" : "ltr" }, fallbackText)
+  }
+
   return h(
     Host.Provider,
     { value: ctx },
@@ -250,12 +265,15 @@ export function TadazzAssistantMessage({
         isStreaming,
         publishObservability: false,
         onError: (errors) => {
-          if (errors.length) setFailed(response)
+          if (errors.length) {
+            setFailed(response)
+          }
         },
       }),
     ),
   )
 }
+
 // Show factual tool milestones only, never hidden chain-of-thought.
 export function AssistantProgress({ events = [] }) {
   return h(

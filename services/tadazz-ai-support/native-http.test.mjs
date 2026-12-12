@@ -19,23 +19,28 @@ test("signed native local HTTP streams real milestones and a grounded answer, re
     store,
     clock,
     flags: { native: true, web: false },
-    authority: async (p) => ({
-      entitlement: {
-        ...p,
-        active: true,
-        checkedAt: now,
-        expiresAt: now + 3600000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
-    respond: async (text, context) => {
-      calls++
-      return {
-        ...mockSupportAnswer(text, context),
-        openUi:
-          'root = SupportCard("Title", [Steps("Edit", ["Change the title"])])',
-      }
-    },
+    authority: (p) =>
+      new Promise((resolve) => {
+        resolve({
+          entitlement: {
+            ...p,
+            active: true,
+            checkedAt: now,
+            expiresAt: now + 3600000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
+    respond: (text, context) =>
+      new Promise((resolve) => {
+        calls += 1
+
+        resolve({
+          ...mockSupportAnswer(text, context),
+          openUi:
+            'root = SupportCard("Title", [Steps("Edit", ["Change the title"])])',
+        })
+      }),
   })
   const { server } = createSupportServer({
     runtime,
@@ -44,12 +49,16 @@ test("signed native local HTTP streams real milestones and a grounded answer, re
     keys: { site: key },
     clock,
   })
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+  await new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", resolve)
+  })
   t.after(async () => {
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolve) => {
+      server.close(resolve)
+    })
     policy.close()
   })
-  const base = "http://127.0.0.1:" + server.address().port
+  const base = `http://127.0.0.1:${server.address().port}`
   const body = {
     accountId: "http-account",
     gameId: "http-game",
@@ -58,15 +67,19 @@ test("signed native local HTTP streams real milestones and a grounded answer, re
     lang: "en",
     navigationTargetIds: [],
   }
-  const request = async (action, payload, signed = true) => {
-    const path = "/internal/native/" + action
-    const raw = Buffer.from(JSON.stringify(payload))
-    return fetch(base + path, {
-      method: "POST",
-      body: raw,
-      headers: signed ? sign(key, { role: "site", path, raw, now }) : {},
+  const request = (action, payload, signed = true) =>
+    new Promise((resolve) => {
+      const path = `/internal/native/${action}`
+      const raw = Buffer.from(JSON.stringify(payload))
+
+      resolve(
+        fetch(base + path, {
+          method: "POST",
+          body: raw,
+          headers: signed ? sign(key, { role: "site", path, raw, now }) : {},
+        }),
+      )
     })
-  }
   assert.equal((await request("turn", body, false)).status, 404)
   const res = await request("turn", body)
   assert.equal(res.status, 200)
@@ -76,6 +89,7 @@ test("signed native local HTTP streams real milestones and a grounded answer, re
     .split("\n\n")
     .map((frame) => {
       const [event, data] = frame.split("\n")
+
       return { event: event.slice(7), data: JSON.parse(data.slice(6)) }
     })
   assert.deepEqual(

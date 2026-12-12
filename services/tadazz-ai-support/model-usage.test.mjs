@@ -29,43 +29,51 @@ function fixture(t, usage, config = {}) {
   let calls = 0
   const respond = groundedResponder(
     { enabled: true, key: "synthetic-provider-key", model: "gpt-test" },
-    async (_url, options) => {
-      calls += 1
-      const input = JSON.parse(JSON.parse(options.body).input)
-      const answer = mockSupportAnswer(input.question, {
-        evidence: input.evidence,
-        lang: input.lang,
-      })
+    (_url, options) =>
+      new Promise((resolve) => {
+        calls += 1
+        const input = JSON.parse(JSON.parse(options.body).input)
+        const answer = mockSupportAnswer(input.question, {
+          evidence: input.evidence,
+          lang: input.lang,
+        })
 
-      return new Response(
-        JSON.stringify({
-          status: "completed",
-          usage,
-          output: [
-            {
-              type: "message",
-              content: [{ type: "output_text", text: JSON.stringify(answer) }],
-            },
-          ],
-        }),
-        { status: 200 },
-      )
-    },
+        resolve(
+          new Response(
+            JSON.stringify({
+              status: "completed",
+              usage,
+              output: [
+                {
+                  type: "message",
+                  content: [
+                    { type: "output_text", text: JSON.stringify(answer) },
+                  ],
+                },
+              ],
+            }),
+            { status: 200 },
+          ),
+        )
+      }),
   )
   const runtime = new SupportRuntime({
     policy,
     store,
     clock,
     flags: { web: true },
-    authority: async () => ({
-      entitlement: {
-        ...principal,
-        active: true,
-        checkedAt: NOW,
-        expiresAt: NOW + 3600000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
+    authority: () =>
+      new Promise((resolve) => {
+        resolve({
+          entitlement: {
+            ...principal,
+            active: true,
+            checkedAt: NOW,
+            expiresAt: NOW + 3600000,
+          },
+          diagnostic: { available: true, liveRooms: 0, failures: {} },
+        })
+      }),
     respond,
   })
   assert.equal(
@@ -115,7 +123,7 @@ test("incomplete or invalid provider usage keeps the conservative reservation", 
     { input_tokens: Number.MAX_SAFE_INTEGER, output_tokens: 1 },
   ]
 
-  for (const [index, usage] of unknownUsage.entries()) {
+  const checkUsage = async (index, usage) => {
     const f = fixture(t, usage)
     assert.equal((await f.turn("turn-1")).topic, "join")
     assert.equal(f.calls(), 1)
@@ -128,13 +136,19 @@ test("incomplete or invalid provider usage keeps the conservative reservation", 
     )
     assert.equal(rows[0].settled, 0)
   }
+
+  await unknownUsage.reduce(
+    (previous, usage, index) => previous.then(() => checkUsage(index, usage)),
+    Promise.resolve(),
+  )
 })
 
 test("complete integer usage settles once at the unchanged estimate", async (t) => {
-  for (const [usage, expected] of [
+  const completeUsage = [
     [{ input_tokens: 100, output_tokens: 25 }, 200],
     [{ input_tokens: 0, output_tokens: 0 }, 1],
-  ]) {
+  ]
+  const checkUsage = async ([usage, expected]) => {
     const f = fixture(t, usage)
     assert.equal((await f.turn("turn-1")).topic, "join")
     const rows = f.reservations()
@@ -145,6 +159,11 @@ test("complete integer usage settles once at the unchanged estimate", async (t) 
     assert.equal(f.calls(), 1)
     assert.deepEqual(f.reservations(), rows)
   }
+
+  await completeUsage.reduce(
+    (previous, usageCase) => previous.then(() => checkUsage(usageCase)),
+    Promise.resolve(),
+  )
 })
 
 test("unknown usage reaches the local budget cap before another model call", async (t) => {

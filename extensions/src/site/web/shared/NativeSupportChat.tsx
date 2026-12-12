@@ -483,32 +483,38 @@ export default function NativeSupportChat({
                 />
               </OptionalUi>
             )}
-            {message.answer !== undefined && message.answer.citations.length > 0 && (
-              <details>
-                <summary>{tr("Help sources", "מקורות המידע")}</summary>
-                <ul>
-                  {message.answer.citations.map((citation) => (
-                    <li key={citation.id}>{citation.title}</li>
+            {message.answer !== undefined &&
+              message.answer.citations.length > 0 && (
+                <details>
+                  <summary>{tr("Help sources", "מקורות המידע")}</summary>
+                  <ul>
+                    {message.answer.citations.map((citation) => (
+                      <li key={citation.id}>{citation.title}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            {!message.answer?.openUi &&
+              message.navigation !== undefined &&
+              message.navigation.length > 0 && (
+                <div className="tadazz-native-support-actions">
+                  {message.navigation.map((target) => (
+                    <Button
+                      key={target.targetId}
+                      size="sm"
+                      disabled={busy}
+                      onClick={() =>
+                        void openTarget(
+                          target.targetId,
+                          message.navigation ?? [],
+                        )
+                      }
+                    >
+                      {target.title}
+                    </Button>
                   ))}
-                </ul>
-              </details>
-            )}
-            {!message.answer?.openUi && message.navigation !== undefined && message.navigation.length > 0 && (
-              <div className="tadazz-native-support-actions">
-                {message.navigation.map((target) => (
-                  <Button
-                    key={target.targetId}
-                    size="sm"
-                    disabled={busy}
-                    onClick={() =>
-                      void openTarget(target.targetId, message.navigation ?? [])
-                    }
-                  >
-                    {target.title}
-                  </Button>
-                ))}
-              </div>
-            )}
+                </div>
+              )}
           </article>
         ))}
         {busy && events.length > 0 && <AssistantProgress events={events} />}

@@ -109,15 +109,16 @@ test("support-fastagi.py: loopback call tracks elapsed seconds internally and pl
     identity,
     store,
     flags: { voice: true },
-    authority: (p) => Promise.resolve({
-      entitlement: {
-        ...p,
-        active: true,
-        checkedAt: Date.now(),
-        expiresAt: Date.now() + 3600_000,
-      },
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
+    authority: (p) =>
+      Promise.resolve({
+        entitlement: {
+          ...p,
+          active: true,
+          checkedAt: Date.now(),
+          expiresAt: Date.now() + 3600_000,
+        },
+        diagnostic: { available: true, liveRooms: 0, failures: {} },
+      }),
     transcribe: () => Promise.resolve("human"),
   })
   const alerts = new AlertWorker(policy, {})
@@ -130,9 +131,12 @@ test("support-fastagi.py: loopback call tracks elapsed seconds internally and pl
   await new Promise((r) => {
     server.listen(0, "127.0.0.1", r)
   })
-  t.after(() => new Promise((r) => {
-    server.close(r)
-  }))
+  t.after(
+    () =>
+      new Promise((r) => {
+        server.close(r)
+      }),
+  )
   const httpPort = server.address().port
 
   const { code } = await rt.issue({
@@ -311,9 +315,12 @@ print("MANIFEST_OK")
   await new Promise((r) => {
     mockSupport.listen(0, "127.0.0.1", r)
   })
-  t.after(() => new Promise((r) => {
-    mockSupport.close(r)
-  }))
+  t.after(
+    () =>
+      new Promise((r) => {
+        mockSupport.close(r)
+      }),
+  )
 
   const key = "synthetic-fastagi-key-01234567890123456789"
   const proc = spawn(
@@ -416,16 +423,18 @@ test("support-fastagi.py: generated signed voice audio plays privately and star 
     store,
     clock,
     flags: { voice: true },
-    authority: () => Promise.resolve({
-      entitlement: entitlement(),
-      diagnostic: { available: true, liveRooms: 0, failures: {} },
-    }),
-    phoneLookup: () => Promise.resolve({
-      eligible: true,
-      accountId: principal.accountId,
-      gameId: principal.gameId,
-      entitlement: entitlement(),
-    }),
+    authority: () =>
+      Promise.resolve({
+        entitlement: entitlement(),
+        diagnostic: { available: true, liveRooms: 0, failures: {} },
+      }),
+    phoneLookup: () =>
+      Promise.resolve({
+        eligible: true,
+        accountId: principal.accountId,
+        gameId: principal.gameId,
+        entitlement: entitlement(),
+      }),
     transcribe: () => Promise.resolve("How do I save the game title?"),
     respond: (text, context) => {
       generated += 1
