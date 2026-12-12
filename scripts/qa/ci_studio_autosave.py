@@ -97,6 +97,7 @@ SOURCE_PATHS = (
     "scripts/qa/ci_studio_autosave.py",
     "scripts/qa/quality_native_auth_ci.py",
     "scripts/qa/seal_artifact.py",
+    "scripts/qa/test_ci_studio_autosave.py",
     "tsconfig.json",
     "vitest.config.ts",
 )
@@ -461,8 +462,9 @@ console.log(JSON.stringify({
 
 def spec_contract():
     source = regular(SPEC)[0].decode()
-    require(len(re.findall(r"\btest\s*\(", source)) == 1
-            and re.search(r"\btest\s*\(\s*" + re.escape(json.dumps(CASE)), source),
+    registration = r"(?<![\w$.])test\s*\("
+    require(len(re.findall(registration, source)) == 1
+            and re.search(registration + r"\s*" + re.escape(json.dumps(CASE)), source),
             "Dedicated original case identity changed")
     require(re.search(r"\btest\.(?:only|skip|fixme|fail)\b", source) is None,
             "Dedicated case cannot be skipped or expected-failed")

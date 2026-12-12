@@ -15,10 +15,13 @@ const answer = {
   },
 }
 const frame = (event: string, data: unknown) =>
-  "event: " + event + "\ndata: " + JSON.stringify(data) + "\n\n"
+  `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`
 const collect = async (response: Response) => {
   const out = []
-  for await (const event of readNativeEvents(response)) out.push(event)
+  for await (const event of readNativeEvents(response)) {
+    out.push(event)
+  }
+
   return out
 }
 const response = (text: string) =>
@@ -30,8 +33,9 @@ describe("native support event contract", () => {
     )
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
-        for (let i = 0; i < bytes.length; i += 3)
+        for (let i = 0; i < bytes.length; i += 3) {
           controller.enqueue(bytes.slice(i, i + 3))
+        }
         controller.close()
       },
     })
@@ -50,10 +54,11 @@ describe("native support event contract", () => {
     for (const text of [
       frame("progress", { kind: "lookup" }),
       frame("answer", answer) + frame("answer", answer),
-      frame("answer", answer) + "unfinished",
+      `${frame("answer", answer)}unfinished`,
       frame("progress", { kind: "hidden" }) + frame("answer", answer),
-    ])
+    ]) {
       await expect(collect(response(text))).rejects.toThrow()
+    }
     await expect(
       collect(new Response("unavailable", { status: 503 })),
     ).rejects.toThrow()

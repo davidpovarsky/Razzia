@@ -5,7 +5,8 @@
  */
 export type SupportNavigationScope =
   "public" | "authenticated" | "owner" | "game"
-export type SupportNavigationTarget = {
+
+export interface SupportNavigationTarget {
   id: string
   title: { en: string; he: string }
   href: string
@@ -13,6 +14,7 @@ export type SupportNavigationTarget = {
   kind: "page" | "tab" | "control" | "panel" | "dialog"
   mode: "route" | "bridge"
 }
+
 const entries: readonly SupportNavigationTarget[] = [
   {
     id: "public.home",
@@ -598,21 +600,26 @@ const entries: readonly SupportNavigationTarget[] = [
     mode: "bridge",
   },
 ]
+
 export const SUPPORT_NAVIGATION_TARGETS = Object.freeze(
   entries.map((entry) =>
     Object.freeze({ ...entry, title: Object.freeze({ ...entry.title }) }),
   ),
 )
+
 const byId = new Map(SUPPORT_NAVIGATION_TARGETS.map((t) => [t.id, t]))
-export type SupportNavigationContext = {
+
+export interface SupportNavigationContext {
   enabled: boolean
   authenticated: boolean
   owner: boolean
   gameId?: string
   bridgeTargets: ReadonlySet<string>
 }
+
 export const safeSupportGameId = (value: unknown): value is string =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/u.test(value)
+
 export function permittedSupportNavigation(
   target: SupportNavigationTarget,
   context: SupportNavigationContext,
@@ -625,7 +632,9 @@ export function permittedSupportNavigation(
     (target.mode !== "bridge" || context.bridgeTargets.has(target.id))
   )
 }
+
 const localeOf = (locale: unknown) => (locale === "he" ? "he" : "en")
+
 export function listSupportNavigation(
   context: SupportNavigationContext,
   locale: unknown,
@@ -639,30 +648,52 @@ export function listSupportNavigation(
     mode: t.mode,
   }))
 }
+
 export function resolveSupportNavigation(
   targetId: unknown,
   context: SupportNavigationContext,
   locale: unknown,
 ) {
-  if (typeof targetId !== "string") return null
+  if (typeof targetId !== "string") {
+    return null
+  }
+
   const t = byId.get(targetId)
-  if (!t || !permittedSupportNavigation(t, context)) return null
-  const href =
-    t.scope === "game"
-      ? t.href.replace("{gameId}", encodeURIComponent(context.gameId!))
-      : t.href
+
+  if (!t || !permittedSupportNavigation(t, context)) {
+    return null
+  }
+
+  let href = t.href
+
+  if (t.scope === "game") {
+    const gameId = context.gameId
+
+    if (!safeSupportGameId(gameId)) {
+      return null
+    }
+
+    href = t.href.replace("{gameId}", encodeURIComponent(gameId))
+  }
+
   return {
     targetId: t.id,
     title: t.title[localeOf(locale)],
     kind: t.kind,
     mode: t.mode,
     href,
-    url: "https://tadazz.com" + href,
+    url: `https://tadazz.com${href}`,
   }
 }
+
 export function supportEditorTargetFromHash(hash: string) {
   const value = hash.startsWith("#") ? hash.slice(1) : hash
-  if (!value.startsWith("tdz=")) return null
+
+  if (!value.startsWith("tdz=")) {
+    return null
+  }
+
   const target = byId.get(value.slice(4))
+
   return target?.mode === "bridge" && target.scope === "game" ? target.id : null
 }

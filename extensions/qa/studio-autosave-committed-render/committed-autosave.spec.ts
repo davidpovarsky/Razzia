@@ -52,7 +52,7 @@ test("Autosave uses committed extras across a suspended transition and cancels o
   await page.clock.install({ time: new Date("2030-01-01T00:00:00Z") })
   await page.route("**/api/**", async (route) => {
     const request = route.request()
-    const pathname = new URL(request.url()).pathname
+    const { pathname } = new URL(request.url())
 
     if (request.method() === "GET" && pathname === "/api/themes/catalog") {
       // The actual catalog provider's documented installer-off branch.
@@ -91,7 +91,7 @@ test("Autosave uses committed extras across a suspended transition and cancels o
       return
     }
 
-    unexpectedRequests.push(request.method() + " " + pathname)
+    unexpectedRequests.push(`${request.method()} ${pathname}`)
     await route.abort("blockedbyclient")
   })
 

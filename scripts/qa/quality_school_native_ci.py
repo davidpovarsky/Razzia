@@ -781,7 +781,7 @@ def verify_seed(seed, imported):
         0: {"key": "welcome", "kind": "opening", "title": "Class Files", "subtitle": "Choose your answer. Share the moment.", "durationMs": 4000, "advance": "auto"},
         5: {"key": "halfway", "kind": "transition", "title": "Keep the momentum", "description": "There is still time for a surprise.", "durationMs": 2500, "advance": "auto"},
         10: {"key": "final-scores", "kind": "leaderboard", "title": "Your moment to shine", "durationMs": 6000, "advance": "manual"},
-        11: {"key": "thank-you", "kind": "closing", "title": "Thanks for playing together!", "subtitle": "Keep the laughter. Take the memories.", "durationMs": 5000, "advance": "manual"},
+        11: {"key": "thank-you", "kind": "closing", "title": "Thanks for playing together!", "durationMs": 5000, "advance": "manual"},
     }
     require(all(same_json(cards[index], value) for index, value in expected_scenes.items()), "Authored non-question scene changed")
     authored = [x for x in cards if x["kind"] in ("quiz", "survey")]

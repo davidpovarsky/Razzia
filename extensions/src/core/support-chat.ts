@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 const targetId = z.string().regex(/^[a-z][a-z0-9.-]{1,100}$/u)
+
 export const nativeAnswer = z.strictObject({
   text: z.string().min(1).max(700),
   generated: z.boolean(),
@@ -17,6 +18,7 @@ export const nativeAnswer = z.strictObject({
   navigationTargetIds: z.array(targetId).max(3),
   openUi: z.string().max(6000).nullable(),
 })
+
 export const nativeNavigation = z.strictObject({
   targetId,
   title: z.string().min(1).max(240),
@@ -25,6 +27,7 @@ export const nativeNavigation = z.strictObject({
   href: z.string().max(500).startsWith("/"),
   url: z.string().max(550),
 })
+
 export const nativeResult = z.strictObject({
   ok: z.boolean(),
   code: z
@@ -34,6 +37,7 @@ export const nativeResult = z.strictObject({
   answer: nativeAnswer.optional(),
   navigation: z.array(nativeNavigation).max(3).optional(),
 })
+
 export const nativeState = z.strictObject({
   ok: z.boolean(),
   code: z.enum(["unavailable"]).optional(),
@@ -48,9 +52,11 @@ export const nativeState = z.strictObject({
     .max(4)
     .optional(),
 })
+
 const progress = z.strictObject({
   kind: z.enum(["diagnostic", "lookup", "compose", "handoff"]),
 })
+
 export type NativeEvent =
   | { event: "progress"; data: z.infer<typeof progress> }
   | { event: "answer"; data: z.infer<typeof nativeResult> }
@@ -67,40 +73,71 @@ export async function* readNativeEvents(
   ) {
     throw Error("Support stream unavailable")
   }
+
   const reader = response.body.getReader()
   const decoder = new TextDecoder("utf-8", { fatal: true })
+  const chunks: AsyncIterable<Uint8Array> = {
+    [Symbol.asyncIterator]: () => ({
+      next: async (): Promise<IteratorResult<Uint8Array>> => {
+        const chunk = await reader.read()
+
+        return chunk.done
+          ? { done: true, value: undefined }
+          : { done: false, value: chunk.value }
+      },
+    }),
+  }
   let pending = "",
     bytes = 0,
     count = 0,
     answered = false
+
   try {
-    while (true) {
-      const { value, done } = await reader.read()
-      if (done) {
-        pending += decoder.decode()
-        break
-      }
+    for await (const value of chunks) {
       bytes += value.byteLength
-      if (bytes > 32768) throw Error("Large support stream")
+
+      if (bytes > 32768) {
+        throw Error("Large support stream")
+      }
+
       pending += decoder.decode(value, { stream: true })
+
       let boundary = pending.indexOf("\n\n")
+
       while (boundary !== -1) {
         const frame = pending.slice(0, boundary)
+
         pending = pending.slice(boundary + 2)
-        if (++count > 8 || answered) throw Error("Invalid support stream")
+        count += 1
+
+        if (count > 8 || answered) {
+          throw Error("Invalid support stream")
+        }
+
         const match = /^event: (progress|answer)\ndata: ([^\n]+)$/u.exec(frame)
-        if (!match) throw Error("Invalid support event")
+
+        if (!match) {
+          throw Error("Invalid support event")
+        }
+
         const data: unknown = JSON.parse(match[2])
+
         if (match[1] === "progress") {
           yield { event: "progress", data: progress.parse(data) }
         } else {
           answered = true
           yield { event: "answer", data: nativeResult.parse(data) }
         }
+
         boundary = pending.indexOf("\n\n")
       }
     }
-    if (!answered || pending.trim()) throw Error("Incomplete support stream")
+
+    pending += decoder.decode()
+
+    if (!answered || pending.trim()) {
+      throw Error("Incomplete support stream")
+    }
   } finally {
     await reader.cancel().catch(() => undefined)
     reader.releaseLock()

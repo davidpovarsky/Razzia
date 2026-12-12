@@ -26,7 +26,7 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router"
-import { startTransition, Suspense, useEffect, useState } from "react"
+import { startTransition, Suspense, use, useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { useFormContext } from "react-hook-form"
 
@@ -105,11 +105,10 @@ const observations: AutosaveFixtureObservation = {
   committedNotes: [],
   committed: null,
 }
-const suspendedB = Promise.withResolvers<void>()
-let releaseB = false
-const suspenseGate: PromiseLike<void> = {
+const suspendedB = Promise.withResolvers<undefined>()
+const suspenseGate: PromiseLike<undefined> = {
   then(onFulfilled, onRejected) {
-    // React subscribes only after the gate below was thrown after the real
+    // React subscribes to this stable gate when use() suspends after the real
     // save hook. This test-only observation never publishes a save callback.
     observations.suspendedAfterSaveHook = true
     observations.suspendedAtCommit = observations.commitCount
@@ -150,9 +149,10 @@ function SaveProbe() {
   const {
     formState: { isDirty: formDirty },
   } = useFormContext<QuizzFormValues>()
-  const note = extras && isQuizExtrasV2(extras)
-    ? (extras.authoring?.showNote ?? null)
-    : null
+  const note =
+    extras && isQuizExtrasV2(extras)
+      ? (extras.authoring?.showNote ?? null)
+      : null
   const snapshotReady = captureStudioSnapshot() !== null
 
   useEffect(() => {
@@ -183,8 +183,8 @@ function SaveProbe() {
     }
   })
 
-  if (note === "B" && !releaseB) {
-    throw suspenseGate
+  if (note === "B") {
+    use(suspenseGate)
   }
 
   const editNote = (next: string) => {
@@ -227,8 +227,7 @@ function FixturePage() {
       <button
         type="button"
         onClick={() => {
-          releaseB = true
-          suspendedB.resolve()
+          suspendedB.resolve(undefined)
         }}
       >
         Release B

@@ -29,11 +29,7 @@ export default defineConfig({
   },
   webServer: {
     cwd: webDirectory,
-    command:
-      "node --experimental-strip-types node_modules/vite/bin/vite.js build --config " +
-      viteConfig +
-      " && node node_modules/vite/bin/vite.js preview --config " +
-      viteConfig,
+    command: `node --experimental-strip-types node_modules/vite/bin/vite.js build --config ${viteConfig} && node node_modules/vite/bin/vite.js preview --config ${viteConfig}`,
     url: "http://127.0.0.1:45720",
     reuseExistingServer: false,
     env: { NODE_OPTIONS: "--experimental-strip-types" },
