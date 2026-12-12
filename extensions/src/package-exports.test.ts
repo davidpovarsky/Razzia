@@ -63,7 +63,7 @@ describe("published extension package boundary", () => {
             continue
           }
 
-          checked++
+          checked += 1
 
           try {
             createRequire(file).resolve(specifier)

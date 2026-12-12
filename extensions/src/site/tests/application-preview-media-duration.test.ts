@@ -113,14 +113,19 @@ function fixture({
 
           return Promise.resolve()
         },
-        mediaElement: (foreground?: boolean) =>
-          current !== 0
-            ? null
-            : ((foreground
-                ? available
-                  ? media
-                  : null
-                : background) as unknown as HTMLMediaElement | null),
+        mediaElement: (foreground?: boolean) => {
+          if (current !== 0) {
+            return null
+          }
+
+          if (foreground) {
+            return (available
+              ? media
+              : null) as unknown as HTMLMediaElement | null
+          }
+
+          return background as unknown as HTMLMediaElement | null
+        },
         dispose: () => undefined,
       }),
       dispose: () => undefined,

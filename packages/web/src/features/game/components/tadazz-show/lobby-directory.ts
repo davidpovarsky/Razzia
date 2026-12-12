@@ -59,10 +59,13 @@ export function readPublicLobbyDirectory(
 
   if (regional && typeof regional === "object" && !Array.isArray(regional)) {
     for (const country of ["il", "uk"] as const) {
-      const value = (regional as Record<string, unknown>)[country]
+      const dialNumber = (regional as Record<string, unknown>)[country]
 
-      if (typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)) {
-        dialNumbers[country] = value
+      if (
+        typeof dialNumber === "string" &&
+        /^[+0-9 ()-]{5,32}$/u.test(dialNumber)
+      ) {
+        dialNumbers[country] = dialNumber
       }
     }
   }

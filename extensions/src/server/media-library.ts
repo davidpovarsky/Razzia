@@ -93,7 +93,7 @@ function persistMediaJournal(
     return null
   }
 
-  let prepared: DurableImage
+  let prepared: DurableImage | undefined = undefined
 
   try {
     prepared = writeDurableExclusive(temporary, raw)

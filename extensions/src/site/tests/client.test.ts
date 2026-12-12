@@ -60,8 +60,9 @@ describe("site security boundaries", () => {
       "/studio/prepare?quiz=a&token=secret",
       "/studio/prepare?quiz=//evil.test",
       "/?view=product&game=great-guessoff&intent=edit&intent=edit",
-    ])
+    ]) {
       expect(safeReturnTo(value)).toBe("/studio")
+    }
   })
   it("preserves only exact public catalogue product selections after sign-in", () => {
     expect(safeReturnTo("/?view=product&game=great-guessoff")).toBe(

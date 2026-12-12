@@ -38,16 +38,18 @@ export async function readRuntimeArtifact(
       : `/api/extensions/preview/${
           publicExample ? "public-runtime" : "runtime"
         }/${file.sha256}/${file.name}`
-  let response: Response | undefined
+  let response: Response | undefined = undefined
 
   try {
+    let headers = managedHeaders
+
+    if (publicExample !== "managed-client") {
+      headers =
+        token && !publicExample ? { Authorization: `Bearer ${token}` } : {}
+    }
+
     response = await request(api, {
-      headers:
-        publicExample === "managed-client"
-          ? managedHeaders
-          : token && !publicExample
-            ? { Authorization: `Bearer ${token}` }
-            : {},
+      headers,
       signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)]),
       credentials: "same-origin",
       cache: "no-store",

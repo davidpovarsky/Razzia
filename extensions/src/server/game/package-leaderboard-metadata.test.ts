@@ -103,7 +103,7 @@ describe("public authored leaderboard metadata", () => {
             leaderboard: {
               entries: realPlayers
                 .slice(0, count)
-                .map((player, i) => ({ ...player, rank: i + 1 })),
+                .map((entry, i) => ({ ...entry, rank: i + 1 })),
               isFinal: index === 2,
             },
           })

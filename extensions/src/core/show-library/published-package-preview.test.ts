@@ -170,7 +170,7 @@ describe("published package application adapters", () => {
   })
 
   it("adds only the exact public media helper path to theme asset selection", () => {
-    const { url } = publishedPackagePreviewFixture().assets[0]
+    const [{ url }] = publishedPackagePreviewFixture().assets
 
     expect(themeAssetUrlSchema.safeParse(url).success).toBe(true)
     expect(

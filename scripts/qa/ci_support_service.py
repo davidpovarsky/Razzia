@@ -531,7 +531,73 @@ def elf_metadata(path):
             "versionDefinitions": sorted(definitions), "rpathRunpath": search_paths}
 
 
-def python_membership():
+def private_python_symlink_rejection(error, root, binding, canonical):
+    """Bound a rejected binding for the sealed export; never admit its target."""
+    if public_python_namespace_failure_code(error) != "PYTHON_SYMLINK_OUTSIDE_ROOTS":
+        return None
+    if type(root) is not str or root not in PYTHON_ROOTS or type(binding) is not dict:
+        return None
+    if binding.get("exists") is not True:
+        return None
+    texts = {
+        "root": root, "lexicalPath": binding.get("path"),
+        "linkText": binding.get("symlink"), "canonicalAtBinding": binding.get("canonical"),
+        "canonicalAtGuard": canonical,
+    }
+    for value in texts.values():
+        if type(value) is not str or not 0 < len(value) <= 4096 or "\0" in value:
+            return None
+        try:
+            if len(value.encode("utf-8")) > 4096:
+                return None
+        except UnicodeError:
+            return None
+    if not texts["lexicalPath"].startswith(root + "/"):
+        return None
+    for key in ("lexicalPath", "canonicalAtBinding", "canonicalAtGuard"):
+        path = pathlib.PurePosixPath(texts[key])
+        if not path.is_absolute() or ".." in path.parts:
+            return None
+    identity = binding.get("identity")
+    numeric = ("device", "inode", "uid", "gid", "mode", "nlink", "bytes")
+    if type(identity) is not dict:
+        return None
+    for key in numeric:
+        value = identity.get(key)
+        if type(value) is not int or not 0 <= value <= 18446744073709551615:
+            return None
+    if identity["uid"] != 0 or identity["mode"] > 0o7777:
+        return None
+    for key in ("mtimeNs", "ctimeNs"):
+        value = identity.get(key)
+        if type(value) is not str or re.fullmatch(r"-?(?:0|[1-9][0-9]{0,23})", value) is None:
+            return None
+    record = {
+        "schema": "hosted-python-symlink-rejection-private-v1",
+        "guardCode": "PYTHON_SYMLINK_OUTSIDE_ROOTS",
+        **texts,
+        "lexicalType": "SYMLINK",
+        "lexicalIdentity": {key: identity[key] for key in (*numeric, "mtimeNs", "ctimeNs")},
+        "targetType": "UNAVAILABLE", "targetObservation": "POST_REJECTION_LSTAT",
+        "targetMetadataOnly": True, "admitted": False,
+    }
+    if len(json_bytes(record)) > 32768:
+        return None
+    try:
+        mode = os.lstat(canonical).st_mode
+        record["targetType"] = (
+            "REGULAR" if stat.S_ISREG(mode) else
+            "DIRECTORY" if stat.S_ISDIR(mode) else
+            "SYMLINK" if stat.S_ISLNK(mode) else "OTHER"
+        )
+    except FileNotFoundError:
+        record["targetType"] = "MISSING"
+    except OSError:
+        pass
+    return record
+
+
+def python_membership(failure_context=None):
     """Bound the fresh host's full Python namespaces, not an inferred import trace."""
     members, directories, files, total = [], [], {}, 0
     for root_text in PYTHON_ROOTS:
@@ -552,9 +618,20 @@ def python_membership():
                 members.append(binding)
                 if path.is_symlink():
                     target = path.resolve()
-                    require(any(target.is_relative_to(pathlib.Path(r)) for r in PYTHON_ROOTS)
-                            or target == pathlib.Path("/etc/python3.12/sitecustomize.py"),
-                            "Python symlink leaves the admitted roots")
+                    try:
+                        require(any(target.is_relative_to(pathlib.Path(r)) for r in PYTHON_ROOTS)
+                                or target == pathlib.Path("/etc/python3.12/sitecustomize.py"),
+                                "Python symlink leaves the admitted roots")
+                    except RuntimeError as error:
+                        # Diagnostic collection must never replace the original guard failure.
+                        try:
+                            if type(failure_context) is dict and not failure_context:
+                                detail = private_python_symlink_rejection(error, root_text, binding, str(target))
+                                if detail is not None:
+                                    failure_context.update(detail)
+                        except BaseException:
+                            pass
+                        raise
                     require(not target.is_dir(), "Python directory alias requires review")
                 if path.is_file():
                     canonical = str(path.resolve())
@@ -595,7 +672,7 @@ def python_membership():
             "totalBytes": total}
 
 
-def host_toolchain(node, setup_uid):
+def host_toolchain(node, setup_uid, failure_context=None):
     global HOST_TOOLCHAIN_SUBSTAGE
     HOST_TOOLCHAIN_SUBSTAGE = "platform_admission"
     require(os.uname().machine == "x86_64" and sys.version_info[:2] == (3, 12),
@@ -639,7 +716,7 @@ def host_toolchain(node, setup_uid):
     require(resolved["sqlite3"] == "/usr/bin/sqlite3",
             "Original sqlite3-first backup branch is required; no fallback installation")
     HOST_TOOLCHAIN_SUBSTAGE = "python_namespace_admission"
-    python = python_membership()
+    python = python_membership(failure_context)
     for row in python["files"]:
         root_files[row["path"]] = row
     HOST_TOOLCHAIN_SUBSTAGE = "system_file_admission"
@@ -1438,7 +1515,7 @@ def create_hosted_plan(args, event, graph, toolchain):
     return controller / "PLAN.json"
 
 
-def export_private_evidence(repo, args, failure=None):
+def export_private_evidence(repo, args, failure=None, python_namespace_failure_context=None):
     root = pathlib.Path(repo)
     for component in ("work", "quality-lab"):
         root /= component
@@ -1474,6 +1551,8 @@ def export_private_evidence(repo, args, failure=None):
         copied.append({"source": before, "copy": after})
     receipt = {"at": now(), "source": args.revision, "runId": args.run_id, "runAttempt": args.run_attempt,
                "files": copied, "failure": failure, "sourceAccepted": False, "plaintextPublic": False}
+    if type(python_namespace_failure_context) is dict and python_namespace_failure_context:
+        receipt["pythonNamespaceFailureContext"] = python_namespace_failure_context
     exclusive(destination / "EXPORT.json", json_bytes(receipt), args.export_uid, args.export_gid)
     require(sum(path.stat().st_size for path in destination.rglob("*") if path.is_file()) <= OUTPUT_LIMIT,
             "Final private evidence bound")
@@ -1512,6 +1591,7 @@ def hosted_main(args):
     failure, closure, exit_code = None, None, 1
     private_evidence_exported = False
     python_namespace_failure_code = "UNCLASSIFIED"
+    python_namespace_failure_context = {}
     public_phase = "event_admission"
     try:
         event = hosted_event(args)
@@ -1524,7 +1604,7 @@ def hosted_main(args):
         public_phase = "source_binding"
         graph = source_graph(repo, args)
         public_phase = "host_toolchain"
-        toolchain = host_toolchain(args.node, args.export_uid)
+        toolchain = host_toolchain(args.node, args.export_uid, python_namespace_failure_context)
         public_phase = "namespace_preparation"
         plan_path = create_hosted_plan(args, event, graph, toolchain)
         public_phase = "initialization"
@@ -1551,7 +1631,7 @@ def hosted_main(args):
             save(BASE / "OUTER_FAILURE.json", {"at": now(), "failure": failure, "sourceAccepted": False})
     finally:
         try:
-            export_private_evidence(repo, args, failure)
+            export_private_evidence(repo, args, failure, python_namespace_failure_context)
             private_evidence_exported = True
         except BaseException as error:
             exit_code = 1

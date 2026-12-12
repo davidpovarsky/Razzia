@@ -45,7 +45,7 @@ const CRISP_KEYS = [
   "TAS_CRISP_SIGNING_SECRET",
 ]
 
-function parseIntEnv(env, key, fallback, { min = 0, max = 3650 } = {}) {
+function parseIntEnv(env, key, { fallback, min = 0, max = 3650 }) {
   const raw = env[key]
 
   if (raw === undefined || raw === "") {
@@ -157,22 +157,26 @@ export function resolveSupportConfig(env = process.env) {
   const crispTier = env.TAS_CRISP_TIER === "website" ? "website" : "plugin"
   const policyOverrides = policyConfigFromEnv(env)
   const retention = {
-    operationalDays: parseIntEnv(env, "TAS_OPERATIONAL_RETENTION_DAYS", 30, {
+    operationalDays: parseIntEnv(env, "TAS_OPERATIONAL_RETENTION_DAYS", {
+      fallback: 30,
       min: 1,
       max: 365,
     }),
-    auditDays: parseIntEnv(env, "TAS_AUDIT_RETENTION_DAYS", 90, {
+    auditDays: parseIntEnv(env, "TAS_AUDIT_RETENTION_DAYS", {
+      fallback: 90,
       min: 31,
       max: 3650,
     }),
   }
   const reminders = {
     reminderIntervalMs:
-      parseIntEnv(env, "TAS_P0_REMINDER_INTERVAL_MIN", 10, {
+      parseIntEnv(env, "TAS_P0_REMINDER_INTERVAL_MIN", {
+        fallback: 10,
         min: 1,
         max: 1440,
       }) * 60_000,
-    maxReminders: parseIntEnv(env, "TAS_P0_REMINDER_MAX", 2, {
+    maxReminders: parseIntEnv(env, "TAS_P0_REMINDER_MAX", {
+      fallback: 2,
       min: 0,
       max: 10,
     }),
@@ -316,9 +320,11 @@ export function startSupportService(env = process.env) {
   })
 
   const unconfiguredChannels = []
+
   if (!cfg.emailAlertsActive) {
     unconfiguredChannels.push("email")
   }
+
   if (!cfg.metaAlertsActive) {
     unconfiguredChannels.push("whatsapp")
   }

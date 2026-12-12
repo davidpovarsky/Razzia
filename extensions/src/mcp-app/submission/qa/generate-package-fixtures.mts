@@ -11,7 +11,7 @@ if (!output || !path.isAbsolute(output)) {
 
 fs.mkdirSync(output, { recursive: true })
 const manifest = []
-for (const [kind, style, name] of [
+for (const [fixtureKind, style, name] of [
   [
     "complete",
     "directory-review-20261129",
@@ -23,7 +23,7 @@ for (const [kind, style, name] of [
     "reviewer-original-delete.tadazz",
   ],
 ] as const) {
-  const fixture = createPackageFixture(kind, style)
+  const fixture = createPackageFixture(fixtureKind, style)
   fs.writeFileSync(path.join(output, name), fixture.bytes, { mode: 0o600 })
   manifest.push({
     filename: name,
