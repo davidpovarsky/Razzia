@@ -20,6 +20,7 @@ export function usesAuthoredNativeInterim(
 
   return ["theme:interim-layer", "theme:interim-art"].some((id) => {
     const declaration = declarations.find((element) => element.id === id)
+
     return Boolean(
       declaration &&
         !declaration.placement &&

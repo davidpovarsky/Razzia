@@ -127,6 +127,41 @@ OWNERSHIP_POSITIVE = "import subprocess,sys,os; p=subprocess.Popen([sys.executab
 OWNERSHIP_NEGATIVE = "import subprocess,sys; subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)'],start_new_session=True)"
 
 
+# Only failures created in this module can contribute public command metadata.
+_COMMAND_OUTCOME_TOKEN = object()
+_COMMAND_OUTCOME_PHASES = (
+    "ownership-positive", "ownership-negative", "original", "verifier-controls",
+    "pure-controls", "discovery-command", "school-command",
+)
+
+
+def require_command_exit(condition, phase, exit_code):
+    if not condition:
+        error = ValueError("Command phase failed")
+        error._school_command_outcome = (_COMMAND_OUTCOME_TOKEN, phase, exit_code)
+        raise error
+
+
+def command_failure_outcome(error):
+    """Project only token-bound phase/exit metadata, never exception text."""
+    if type(error) is not ValueError:
+        return {}
+    attributes = object.__getattribute__(error, "__dict__")
+    if type(attributes) is not dict or len(attributes) != 1:
+        return {}
+    name, metadata = next(iter(dict.items(attributes)))
+    if type(name) is not str or name != "_school_command_outcome":
+        return {}
+    if type(metadata) is not tuple or len(metadata) != 3:
+        return {}
+    token, phase, exit_code = metadata
+    if token is not _COMMAND_OUTCOME_TOKEN or type(phase) is not str or phase not in _COMMAND_OUTCOME_PHASES:
+        return {}
+    if type(exit_code) is not int or not -255 <= exit_code <= 255:
+        return {}
+    return {"commandOutcome": {"phase": phase, "exitCode": exit_code, "classification": "EXIT_MISMATCH"}}
+
+
 def obj(value):
     require(type(value) is dict, "Expected object")
     return value
@@ -477,8 +512,8 @@ def verify_command(directory, root, argv, cwd, bound, expected_exit=0, residual_
             raise ValueError("Ownership counterexample was falsely admitted")
     else:
         verify_unit_records(intent, samples, command, interventions)
-    require(command["exit"] in expected_exit if isinstance(expected_exit, tuple) else command["exit"] == expected_exit,
-            "Original command failed")
+    require_command_exit(command["exit"] in expected_exit if isinstance(expected_exit, tuple) else command["exit"] == expected_exit,
+                         directory.name, command["exit"])
     for name in ("stdout", "stderr"):
         require(file_record(directory / name, root) == command[name], "Command log bytes changed")
     return command
@@ -1251,6 +1286,7 @@ def main():
     except Exception as error:
         result = {"schema": SCHEMA, "status": "INCOMPLETE", "candidate": args.candidate,
                   "errorType": type(error).__name__, "error": str(error)}
+        result.update(command_failure_outcome(error))
     finally:
         signal.alarm(0)
         signal.signal(signal.SIGALRM, old_handler)

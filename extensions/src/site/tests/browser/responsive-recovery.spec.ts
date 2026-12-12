@@ -151,7 +151,10 @@ async function persisted(page: Page, quizId: string) {
   expect(base.ok()).toBe(true)
   expect(sidecar.ok()).toBe(true)
 
-  return { quizz: await base.json(), extras: await sidecar.json() }
+  const quizz: unknown = await base.json()
+  const extras: unknown = await sidecar.json()
+
+  return { quizz, extras }
 }
 
 async function geometry(locator: Locator) {

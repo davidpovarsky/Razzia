@@ -423,8 +423,11 @@ class OwnershipControls(unittest.TestCase):
     def test_original_child_failure_is_not_custody_envelope_success(self):
         self.command["exit"] = 7
         put(self.directory / "command.json", self.command)
-        with self.assertRaisesRegex(ValueError, "Original command failed"):
+        with self.assertRaisesRegex(ValueError, "^Command phase failed$") as failure:
             check.verify_command(self.directory, self.directory.parent, self.command["argv"], self.repo, 10)
+        self.assertIs(type(failure.exception), ValueError)
+        self.assertEqual(failure.exception.args, ("Command phase failed",))
+        self.assertEqual(check.command_failure_outcome(failure.exception), {})
 
     def test_phase_stop_refuses_foreign_nonce_before_service_command(self):
         owner = producer.UnitOwner(self.directory.parent, self.repo, "c" * 32, {})
@@ -1193,6 +1196,189 @@ class SchoolReportControls(unittest.TestCase):
 
     def test_matching_actual_interval_is_admitted(self):
         self.verify({"startedAt": "2026-12-07T00:00:00Z", "finishedAt": "2026-12-07T00:00:03Z"})
+
+
+class CommandOutcomeControls(unittest.TestCase):
+    def failure(self, phase="school-command", exit_code=7):
+        with self.assertRaises(ValueError) as caught:
+            check.require_command_exit(False, phase, exit_code)
+        self.assertIs(type(caught.exception), ValueError)
+        self.assertEqual(caught.exception.args, ("Command phase failed",))
+        return caught.exception
+
+    def outer(self, verifier, failure=None):
+        with tempfile.TemporaryDirectory() as temporary:
+            repository = Path(temporary).resolve()
+            output = repository / check.OUTPUT
+            output.mkdir(parents=True, mode=0o700)
+            put(output / "owner.json", {"syntheticSerializationOnly": True})
+            dist = repository / "packages/web/dist"
+            candidate = "b" * 40
+            module = check if verifier else producer
+            operation = "verify_all" if verifier else "continue_school"
+            argv = ["synthetic-school-reporting", "verify" if verifier else "continue",
+                    "--repo-root", str(repository), "--candidate", candidate,
+                    "--output", str(output), "--dist", str(dist)]
+            stdout = io.StringIO()
+            prior_umask = os.umask(0o077)
+            try:
+                with patch.object(module, operation, side_effect=failure,
+                                  return_value={"syntheticSerializationOnly": True} if verifier else None) as work, \
+                        patch.object(sys, "argv", argv), patch.object(sys, "stdout", stdout):
+                    with self.assertRaises(SystemExit) as stopped:
+                        module.main()
+                work.assert_called_once_with(repository, candidate, output, dist)
+                paths = list(output.glob("verification.json" if verifier else "continue-error-*.json"))
+                records = [json.loads(path.read_text()) for path in paths]
+                self.assertEqual(len(paths), 1 if verifier or failure is not None else 0)
+                for path in paths:
+                    self.assertEqual(path.stat().st_mode & 0o7777, 0o600)
+                if records:
+                    self.assertEqual(json.loads(stdout.getvalue()), records[0])
+                else:
+                    self.assertEqual(stdout.getvalue(), "")
+                return stopped.exception.code, records
+            finally:
+                os.umask(prior_umask)
+
+    def test_known_phase_command_failure_keeps_actual_rejection_and_private_records(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repository = Path(temporary).resolve()
+            directory = repository / "evidence/ownership-positive"
+            _, _, command = unit_fixture(directory, repository, phase="ownership-positive")
+            self.assertEqual(check.verify_command(directory, directory.parent, command["argv"], repository, 10), command)
+            private = "SYNTHETIC_PRIVATE_CUSTOMER_LOG"
+            (directory / "stdout").write_text(private)
+            command["stdout"] = check.file_record(directory / "stdout", directory.parent)
+            command["exit"] = 7
+            put(directory / "command.json", command)
+            with self.assertRaises(ValueError) as caught:
+                check.verify_command(directory, directory.parent, command["argv"], repository, 10)
+            self.assertIs(type(caught.exception), ValueError)
+            self.assertEqual(caught.exception.args, ("Command phase failed",))
+            outcome = check.command_failure_outcome(caught.exception)
+            self.assertEqual(outcome, {"commandOutcome": {"phase": "ownership-positive", "exitCode": 7,
+                                                         "classification": "EXIT_MISMATCH"}})
+            public = json.dumps(outcome)
+            for forbidden in (private, str(repository), command["argv"][0], "stdout", "stderr", "argv", "cwd"):
+                self.assertNotIn(forbidden, public)
+            self.assertEqual(json.loads((directory / "command.json").read_text()), command)
+            self.assertEqual((directory / "stdout").read_text(), private)
+
+    def test_public_projection_omits_unowned_and_hostile_metadata_without_hooks(self):
+        class Hostile:
+            __hash__ = object.__hash__
+
+            def __getattribute__(self, name):
+                raise AssertionError("Metadata attribute hook invoked")
+
+            def __str__(self):
+                raise AssertionError("Metadata string hook invoked")
+
+            def __eq__(self, other):
+                raise AssertionError("Metadata equality hook invoked")
+
+            def __int__(self):
+                raise AssertionError("Metadata integer hook invoked")
+
+        class HostileError(ValueError):
+            def __getattribute__(self, name):
+                raise AssertionError("Exception attribute hook invoked")
+
+            def __str__(self):
+                raise AssertionError("Exception string hook invoked")
+
+        class StringSubclass(str):
+            def __eq__(self, other):
+                raise AssertionError("String subclass equality invoked")
+
+        class IntegerSubclass(int):
+            def __le__(self, other):
+                raise AssertionError("Integer subclass comparison invoked")
+
+        class TupleSubclass(tuple):
+            def __len__(self):
+                raise AssertionError("Tuple subclass length invoked")
+
+        class DictionarySubclass(dict):
+            def __len__(self):
+                raise AssertionError("Dictionary subclass length invoked")
+
+        valid = self.failure()
+        token = object.__getattribute__(valid, "__dict__")["_school_command_outcome"][0]
+        hostile = Hostile()
+        private = "SYNTHETIC_PRIVATE_PATH_OR_CUSTOMER"
+        invalid = [ValueError(private), RuntimeError(private), OSError(13, private), HostileError(private)]
+        for metadata in (
+            (object(), "school-command", 7), (hostile, "school-command", 7),
+            [token, "school-command", 7], (token, "school-command"), (token, "school-command", 7, private),
+            TupleSubclass((token, "school-command", 7)), (token, private, 7), (token, hostile, 7),
+            (token, StringSubclass("school-command"), 7), (token, "school-command", True),
+            (token, "school-command", IntegerSubclass(7)), (token, "school-command", hostile),
+        ):
+            error = ValueError(private)
+            error._school_command_outcome = metadata
+            invalid.append(error)
+        wrong_key = ValueError(private)
+        wrong_key.__dict__[hostile] = (token, "school-command", 7)
+        invalid.append(wrong_key)
+        extra = self.failure()
+        extra.private = private
+        invalid.append(extra)
+        dictionary_subclass = ValueError(private)
+        dictionary_subclass.__dict__ = DictionarySubclass({"_school_command_outcome": (token, "school-command", 7)})
+        invalid.append(dictionary_subclass)
+        for index, error in enumerate(invalid):
+            with self.subTest(index=index):
+                self.assertEqual(check.command_failure_outcome(error), {})
+
+    def test_numeric_projection_bounds_do_not_turn_failure_into_acceptance(self):
+        self.assertIsNone(check.require_command_exit(True, "school-command", 0))
+        for exit_code in (-255, -9, 7, 255):
+            with self.subTest(exit_code=exit_code):
+                error = self.failure(exit_code=exit_code)
+                self.assertEqual(check.command_failure_outcome(error),
+                                 {"commandOutcome": {"phase": "school-command", "exitCode": exit_code,
+                                                     "classification": "EXIT_MISMATCH"}})
+        for exit_code in (-256, 256, None, "7", 7.0, False):
+            with self.subTest(exit_code=exit_code):
+                error = self.failure(exit_code=exit_code)
+                self.assertEqual(check.command_failure_outcome(error), {})
+
+    def test_producer_public_serializer_preserves_failure_success_and_unrelated_errors(self):
+        code, records = self.outer(False, self.failure())
+        self.assertEqual(code, 1)
+        self.assertEqual(records[0]["phase"], "continue")
+        self.assertEqual(records[0]["status"], "BLOCKED")
+        self.assertEqual(records[0]["errorType"], "ValueError")
+        self.assertEqual(records[0]["error"], "Command phase failed")
+        self.assertEqual(records[0]["commandOutcome"],
+                         {"phase": "school-command", "exitCode": 7, "classification": "EXIT_MISMATCH"})
+        code, records = self.outer(False, ValueError("Unrelated synthetic failure"))
+        self.assertEqual(code, 1)
+        self.assertEqual(records[0]["status"], "BLOCKED")
+        self.assertEqual(records[0]["error"], "Unrelated synthetic failure")
+        self.assertNotIn("commandOutcome", records[0])
+        code, records = self.outer(False)
+        self.assertEqual(code, 0)
+        self.assertEqual(records, [])
+
+    def test_verifier_public_serializer_preserves_failure_success_and_unrelated_errors(self):
+        code, records = self.outer(True, self.failure())
+        self.assertEqual(code, 1)
+        self.assertEqual(records[0]["status"], "INCOMPLETE")
+        self.assertEqual(records[0]["errorType"], "ValueError")
+        self.assertEqual(records[0]["error"], "Command phase failed")
+        self.assertEqual(records[0]["commandOutcome"],
+                         {"phase": "school-command", "exitCode": 7, "classification": "EXIT_MISMATCH"})
+        code, records = self.outer(True, ValueError("Unrelated synthetic failure"))
+        self.assertEqual(code, 1)
+        self.assertEqual(records[0]["status"], "INCOMPLETE")
+        self.assertEqual(records[0]["error"], "Unrelated synthetic failure")
+        self.assertNotIn("commandOutcome", records[0])
+        code, records = self.outer(True)
+        self.assertEqual(code, 0)
+        self.assertEqual(records, [{"status": "QUALIFIED", "syntheticSerializationOnly": True}])
 
 
 if __name__ == "__main__":

@@ -628,5 +628,6 @@ export function PackageManager({
       )}
     </section>
   )
+
   return focused ? <div className="site-package-tools">{manager}</div> : manager
 }
