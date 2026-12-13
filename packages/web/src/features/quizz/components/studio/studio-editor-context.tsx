@@ -1491,17 +1491,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             nextSelectedId: newItem.id,
             nextCurrentIndex: qIndex + 1,
             nextPerQuestion,
-            nextDefaults: cloneApplicationCardScope(
-              defaults,
-              item.questionId,
-              {
-                newId: newQId,
-                hasComposition: sequenceAppearanceReferences(
-                  defaults,
-                  currentTimeline,
-                ).some((entry) => entry.composition),
-              },
-            ),
+            nextDefaults: cloneApplicationCardScope(defaults, item.questionId, {
+              newId: newQId,
+              hasComposition: sequenceAppearanceReferences(
+                defaults,
+                currentTimeline,
+              ).some((entry) => entry.composition),
+            }),
           })
         }
       } else if ("sceneId" in item) {
