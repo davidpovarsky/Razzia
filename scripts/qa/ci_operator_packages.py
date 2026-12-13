@@ -589,8 +589,8 @@ def main():
     base = [
         "docker", "run", "--init", "--name", name, "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "--pids-limit", "512",
-        "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
+        "--security-opt", "no-new-privileges", "--pids-limit", "1536",
+        "--memory", "8g", "--cpus", "2", "--shm-size", "512m",
         "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--mount", f"type=bind,src={evidence},dst=/evidence",
         "--env", "TADAZZ_REMOTE_QA=1",

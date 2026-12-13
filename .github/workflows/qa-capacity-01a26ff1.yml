@@ -1,0 +1,61 @@
+name: Tadazz diagnostic capacity 716ed7cb
+on:
+  push:
+    branches: [qa/tadazz-716ed7cb-capacity-01a26ff1]
+permissions:
+  contents: read
+jobs:
+  operator_package_lanes:
+    name: Operator package / ${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: package-runtime
+            timeout: 90
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      TQL_PACKAGE_CI_ISOLATED: "1"
+    steps:
+      - name: Checkout candidate head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify canonical native asset before image build
+        run: python3 scripts/qa/quality_original_assets.py --output work/quality-lab/operator-source-assets.json
+
+      - name: Build immutable isolated candidate toolchain
+        shell: bash
+        run: |
+          mkdir -p work/quality-lab
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          docker pull node:26-bookworm
+          tql_node_image="$(docker image inspect --format '{{index .RepoDigests 0}}' node:26-bookworm)"
+          printf '%s\n' "$tql_node_image" > work/quality-lab/operator-base.txt
+          docker build --file scripts/qa/managed-preview-ci.Dockerfile --build-arg "TQL_NODE_IMAGE=$tql_node_image" --build-arg "TQL_CANDIDATE_SHA=$CANDIDATE_SHA" --iidfile work/quality-lab/operator-image.id .
+
+      - name: Preserve candidate image preview provenance
+        run: |
+          mkdir -p work/quality-lab/preview-provenance
+          python3 scripts/qa/capture_application_preview.py --repo-root . --candidate "$CANDIDATE_SHA" --image "$(cat work/quality-lab/operator-image.id)" --output "work/quality-lab/preview-provenance/operator-${{ matrix.lane }}"
+
+      - name: Run exact original operator package cases
+        run: python3 -B scripts/qa/ci_operator_packages.py --image "$(cat work/quality-lab/operator-image.id)" --lane "${{ matrix.lane }}"
+
+      - name: Upload original package, boundary and browser evidence
+        if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: operator-package-${{ matrix.lane }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            work/quality-lab/operator-source-assets.json
+            work/quality-lab/operator-base.txt
+            work/quality-lab/operator-image.id
+            work/quality-lab/preview-provenance/operator-${{ matrix.lane }}
+            work/quality-lab/operator-packages/${{ matrix.lane }}
+          if-no-files-found: error
+          retention-days: 14
+
