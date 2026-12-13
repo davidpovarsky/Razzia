@@ -41,7 +41,7 @@ describe("recap page lifetime", () => {
   })
 
   it("fits every page within even a short authored lifetime", () => {
-    expect([0, 167, 334, 499].map((t) => recapPageAt(t, 3, 500))).toEqual([
+    expect([0, 167, 334, 499].map((t) => recapPageAt(t, 3, { durationMs: 500 }))).toEqual([
       0, 1, 2, 2,
     ])
   })

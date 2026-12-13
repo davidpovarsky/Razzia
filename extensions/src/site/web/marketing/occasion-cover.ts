@@ -5,7 +5,7 @@ import { gameOccasions } from "./game-occasions"
 export const featuredOccasionIds = ["family", "staff", "school"] as const
 
 export const featuredOccasions = featuredOccasionIds.map((id) => {
-  const occasion = gameOccasions.find((occasion) => occasion.id === id)
+  const occasion = gameOccasions.find((item) => item.id === id)
 
   if (!occasion) {
     throw new Error(`Missing featured occasion: ${id}`)
