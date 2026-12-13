@@ -2,7 +2,7 @@ import type { Page, Locator } from "@playwright/test"
 
 // Serialized unchanged into the actual page. Read-only DOM/native-WAAPI
 // observation: no seek, finish, rate, clock, event, answer or result mutation.
-export function inspectSchoolSurface(
+export async function inspectSchoolSurface(
   startButton?: Element,
   request?: SchoolObservationRequest,
 ) {
@@ -217,6 +217,12 @@ export function inspectSchoolSurface(
         digitsPaint: paint(timerDigits[0] ?? null),
       },
     }
+  }
+
+  // Sample the same rendered frame as the native animation callback.
+  // WebKit advances the WAAPI time between paints, before updating text.
+  if (!startButton) {
+    await new Promise<number>((resolve) => requestAnimationFrame(resolve))
   }
 
   const frame = readFrame()
@@ -481,7 +487,7 @@ export function inspectSchoolSurface(
   return frame
 }
 
-export type SchoolFrame = ReturnType<typeof inspectSchoolSurface>
+export type SchoolFrame = Awaited<ReturnType<typeof inspectSchoolSurface>>
 
 export const schoolFrame = (page: Page) =>
   page.evaluate(inspectSchoolSurface, undefined)

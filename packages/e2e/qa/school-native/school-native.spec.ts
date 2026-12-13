@@ -679,6 +679,14 @@ test("School Files 1.1: eight original public questions with real votes, paused 
           .getByTestId("tadazz-stage")
           .locator('[data-v4="answer-cards"] [data-v4-choice]'),
       ).toHaveCount(4)
+      // Countdown cards are mounted before WebKit paints the entering clock.
+      await expect
+        .poll(async () => {
+          const { timer } = await schoolFrame(manager)
+
+          return timer.framePaint.presented && timer.digitsPaint.presented
+        })
+        .toBe(true)
       const voting = await schoolFrame(manager)
       assertQuestionPaint(voting, index)
       expect(voting.cards.map((card) => card.text)).toEqual(expected.answers)

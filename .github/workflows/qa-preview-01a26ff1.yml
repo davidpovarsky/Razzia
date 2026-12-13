@@ -1,0 +1,51 @@
+name: Tadazz room and school cross-browser checks
+on:
+  push:
+    branches: [qa/tadazz-preview-check-01a26ff1]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [school-webkit,school-chromium,show-chromium,show-webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build ordinary preview
+        env:
+          TADAZZ_SITE_ENABLED: "false"
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          pnpm --filter @razzia/web exec vite build --config ../../extensions/site.vite.config.ts --configLoader runner
+      - name: Run original show or frame-aligned School checks and record outcome
+        env:
+          SELECTED: ${{ matrix.case }}
+        run: |
+          export TADAZZ_SCHOOL_NATIVE_DIST="$PWD/packages/web/dist"
+          export TADAZZ_SCHOOL_NATIVE_RUN_ROOT="$(mktemp -d)"
+          cd packages/e2e
+          case "$SELECTED" in
+            school-webkit) browser=webkit; args=(--config=playwright.school-native.config.ts --project=webkit-ipad);;
+            school-chromium) browser=chromium; args=(--config=playwright.school-native.config.ts --project=chromium);;
+            show-webkit) browser=webkit; args=(--config=playwright.tadazz-show.config.ts --project=webkit-ipad tadazz-full-show-parity.spec.ts -g 'Live 5-Image');;
+            phone-chromium) browser=chromium; args=(--config=playwright.host-live-overlays.config.ts --project=chromium host-live-room-overlays-phone.spec.ts);;
+            show-chromium) browser=chromium; args=(--config=playwright.tadazz-show.config.ts --project=chromium tadazz-full-show-parity.spec.ts -g 'Live 5-Image');;
+          esac
+          pnpm exec playwright install --with-deps "$browser"
+          mkdir -p ../../work/qa
+          trap 'cp -r "$TADAZZ_SCHOOL_NATIVE_RUN_ROOT/evidence" ../../work/qa/school 2>/dev/null || true' EXIT
+          pnpm exec playwright test "${args[@]}" --trace off >../../work/qa/case.log 2>&1 || { grep -E 'Test timeout| at .*spec.ts:[0-9]+|[0-9]+ failed' ../../work/qa/case.log |head -10; exit 1; }
+          tail -2 ../../work/qa/case.log
+      - if: always()
+        uses: ./.github/actions/seal-artifact
+        with:
+          name: browser-53b2aa2b-${{ matrix.case }}
+          path: work/qa
+          retention-days: 7
