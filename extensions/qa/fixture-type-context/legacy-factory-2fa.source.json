@@ -1292,11 +1292,7 @@
       ],
       "scope": "Exact historical Linux/x64 runtime pins for the separate hosted outer admission; not common-command platform restrictions."
     },
-    "maintainedPlatforms": [
-      "linux",
-      "darwin",
-      "win32"
-    ],
+    "maintainedPlatforms": ["linux", "darwin", "win32"],
     "nativeSelection": "The exact hash-checked upstream getExePath.js selects the installed platform package. The helper invokes its selected native CLI directly; unchanged original qa:typecheck still uses node typescript/bin/tsc.",
     "portableReceipt": "Normalized declaration and exact shared frontend/config/source/type-library bytes are compared. Node executable, selected native package/binary and raw OS-specific declaration newline pins remain complete per-runtime evidence; no cross-platform physical equivalence is asserted.",
     "publisherFrontendAuthority": "microsoft/typescript-go@2bd066d87f5bafd315be9f40889d0a60b9e58e0b; lib/tsgo.js and lib/getExePath.js byte-match actual installed7.0.2. bin/tsgo with one tsgo.js→tsc.js publication spelling substitution byte-matches the original44B installed entry."
