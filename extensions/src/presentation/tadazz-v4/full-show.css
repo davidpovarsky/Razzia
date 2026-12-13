@@ -1446,3 +1446,54 @@
     animation-delay: 0ms !important;
   }
 }
+
+/* The catalogue player can seek straight to the final animation frame.
+   Keep this cover in that frame, without changing authored event media. */
+.tzv4-stage
+  .full-grand-opening
+  .full-opening-event[src$="/gallery/story-builder-original.png"] {
+  animation-name: story-poster-arrival;
+  object-fit: contain;
+}
+@keyframes story-poster-arrival {
+  from {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tzv4-stage
+  .full-grand-opening:has(> img[src$="/gallery/story-builder-original.png"]) {
+  justify-content: flex-start;
+  background: #102e24;
+}
+.tzv4-stage
+  .full-grand-opening:has(> img[src$="/gallery/story-builder-original.png"])
+  .full-opening-logo {
+  position: absolute;
+  inset: 45px auto auto 54px;
+}
+.tzv4-stage
+  .full-grand-opening:has(> img[src$="/gallery/story-builder-original.png"])
+  .full-opening-logo
+  .full-brand-img {
+  height: 80px;
+}
+.tzv4-stage
+  .full-grand-opening:has(> img[src$="/gallery/story-builder-original.png"])
+  .full-opening-tag {
+  position: absolute;
+  top: 15px;
+  right: 54px;
+  max-width: 72%;
+  background: #0b211dea;
+  border: 2px solid #dfbb76;
+  color: #ffebbb;
+  padding: 12px 26px;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}

@@ -219,8 +219,13 @@
   text-shadow: none;
 }
 .tzv4-stage[data-theme-palette="number-quest"]
-  .choice-slot[data-answer-layout="text"]
+  .choice-slot.is-text-answer[data-answer-layout="text"][data-v4-choice]
   .answer-index {
+  transform: none;
+  background: #e7ff54;
+  color: #111947;
+  border-color: #e7ff54;
+  text-shadow: none;
   position: absolute;
   top: 14px;
   left: 14px;

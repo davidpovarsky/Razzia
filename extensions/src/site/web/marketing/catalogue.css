@@ -956,6 +956,7 @@
   margin-block: 0.75rem;
 }
 .tds-scope .ready-made-gallery .catalogue-card-description {
+  min-block-size: 4.5em;
   font-size: 0.9rem;
   line-height: 1.5;
   margin-block: 0.45rem 0.65rem;
@@ -1178,11 +1179,6 @@
   }
 }
 
-@media (max-width: 760px) {
-  .tds-scope .ready-made-gallery .catalogue-card-description {
-    min-block-size: 4.5em;
-  }
-}
 .tds-scope .catalogue-cover[data-catalogue-cover="around-the-world"] {
   container-type: inline-size;
 }
