@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+**/.config
+**/.site-test-config
+**/test-results
+.pnpm-store
+.git
+.github
+config
+.env
+.env.*
+.secrets
+release.json
+docs
+work
+**/__pycache__
+**/*.cpuprofile
