@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "url": "https://tadazz.com/game",
+  "browser_tab": "1119241419",
+  "capture_method": "Actual cloud Chromium screenshots, each opened visually by root",
+  "served_commit": "UNBOUND",
+  "candidate_after_evidence": false,
+  "screenshots": [
+    {
+      "name": "tadazz-public-player-join-he-20261211T1242Z.jpg",
+      "sha256": "57ea2c4bfd1032665f3690c336e93cb4a1aa668090f7c216dcb4d71a4ff559b1",
+      "bytes": 60817,
+      "dimensions": [
+        1363,
+        936
+      ],
+      "saved_utc": "2026-12-11T12:41:36.819162+00:00",
+      "file": "player-join-he.jpg"
+    },
+    {
+      "name": "tadazz-public-player-join-en-20261211T1243Z.jpg",
+      "sha256": "814b462a687e3aa8d922840e54d09010a5c71da065e8a6284c2d715b35701abb",
+      "bytes": 59512,
+      "dimensions": [
+        1363,
+        936
+      ],
+      "saved_utc": "2026-12-11T12:42:10.210690+00:00",
+      "file": "player-join-en.jpg"
+    }
+  ],
+  "observation": "HE and EN heading, six empty PIN boxes and CTA fit without overlap in these1363x936 frames. Language changed through visible menu to English and back to Hebrew, with fresh AX verification.",
+  "he_pin_layout": [
+    {
+      "label": "ספרה 1 בקוד המשחק",
+      "x": 466.5,
+      "direction": "ltr",
+      "maxLength": "1"
+    },
+    {
+      "label": "ספרה 2 בקוד המשחק",
+      "x": 539.828125,
+      "direction": "ltr",
+      "maxLength": "1"
+    },
+    {
+      "label": "ספרה 3 בקוד המשחק",
+      "x": 613.171875,
+      "direction": "ltr",
+      "maxLength": "1"
+    },
+    {
+      "label": "ספרה 4 בקוד המשחק",
+      "x": 686.5,
+      "direction": "ltr",
+      "maxLength": "1"
+    },
+    {
+      "label": "ספרה 5 בקוד המשחק",
+      "x": 759.84375,
+      "direction": "ltr",
+      "maxLength": "1"
+    },
+    {
+      "label": "ספרה 6 בקוד המשחק",
+      "x": 833.171875,
+      "direction": "ltr",
+      "maxLength": "1"
+    }
+  ],
+  "no_code_entered": true,
+  "no_game_joined": true,
+  "limitations": [
+    "Entry layout only; no completed join, room, scoring, player transition or socket test",
+    "Desktop only; no phone or physical iPad",
+    "Not a rendering of Engineering8aa or any held source wave"
+  ],
+  "recorded_at_utc": "2026-12-11T12:43:39.961834+00:00"
+}

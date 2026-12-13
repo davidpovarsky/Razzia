@@ -1,0 +1,57 @@
+{
+  "format": "tadazz-class-files-live-before-counter-v1",
+  "sourceProduct": "74ed9a5e42e1dcbf9f437fd1119a076643264b1b",
+  "sourceParent": "8940ee97283bfc0b1c91a162f3f46b2d47a54b0e",
+  "url": "https://tadazz.com/?view=preview&game=classroom",
+  "viewport": [
+    1348,
+    926
+  ],
+  "language": "he",
+  "captures": [
+    {
+      "name": "tadazz-public-classfiles-he-opening-20261211.jpg",
+      "bytes": 95533,
+      "sha256": "0722c8e7d2d46d2f1597c55e52c89f288c978f6c3074a6ef7df66199dfd0b878",
+      "size": [
+        1348,
+        926
+      ],
+      "localSavedUtc": "2026-12-11T11:55:21.679162+00:00"
+    },
+    {
+      "name": "tadazz-public-classfiles-he-question-20261211.jpg",
+      "bytes": 68937,
+      "sha256": "30baf7f2392efe287d6bbc00b4893934ee2bad252db237ba451f73adc2da8f06",
+      "size": [
+        1348,
+        926
+      ],
+      "localSavedUtc": "2026-12-11T11:55:39.814561+00:00"
+    },
+    {
+      "name": "tadazz-public-classfiles-he-longanswers-20261211.jpg",
+      "bytes": 89449,
+      "sha256": "8503306d23e27e174b5428789934dcbef7688c35c5dad4750d63a5fe96a29b37",
+      "size": [
+        1348,
+        926
+      ],
+      "localSavedUtc": "2026-12-11T11:55:58.970284+00:00"
+    },
+    {
+      "name": "tadazz-public-classfiles-he-leaderboard-20261211.jpg",
+      "bytes": 77352,
+      "sha256": "9be831719ec1e9169cee401a0297292bbd20a7d2237ad8a9288366f0bf87c191",
+      "size": [
+        1348,
+        926
+      ],
+      "localSavedUtc": "2026-12-11T11:56:03.778215+00:00"
+    }
+  ],
+  "imagesPersonallyOpened": 4,
+  "sourceBoundAfterCapture": "NOT_RUN",
+  "deployedCommitIndependentlyBound": false,
+  "noCustomerMutation": true
+}
