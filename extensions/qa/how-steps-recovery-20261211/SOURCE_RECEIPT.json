@@ -1,0 +1,72 @@
+{
+  "createdUtc": "2026-12-11T08:06:30.112307+00:00",
+  "baseCommit": "872f97669a15c5b53248226137b67bca46412812",
+  "productCommits": [
+    "3dede6a4c7ab0cdba8ea3db93a8317d3dfd0beba",
+    "b6e346c27c902bc08132448b2f1f58eb6325f7eb"
+  ],
+  "files": [
+    {
+      "path": "extensions/src/site/web/marketing/HowToPlay.tsx",
+      "baseSha256": "6b5d7c13fb79dc9faf79dd03156153443a0f9a7eeda5d820b9d4c9e32e7f5366",
+      "currentSha256": "6b5d7c13fb79dc9faf79dd03156153443a0f9a7eeda5d820b9d4c9e32e7f5366",
+      "base2faAnd872BytesIdentical": true,
+      "changed": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/HowItWorksIllustrations.tsx",
+      "baseSha256": "fe55fc800f5deee37fdcd989d2b350e650c5c44a696205dc09e8b19718749676",
+      "currentSha256": "fe55fc800f5deee37fdcd989d2b350e650c5c44a696205dc09e8b19718749676",
+      "base2faAnd872BytesIdentical": true,
+      "changed": false
+    },
+    {
+      "path": "extensions/src/site/web/marketing/walkthrough.css",
+      "baseSha256": "727b11db9a40f2116bab92aafd0eb1d358c34aceef9393bf7024493ec5bb6435",
+      "currentSha256": "db4b9b716ac3b096dd3cddc00096962ad329857a9d304b095d1300f4d72f7712",
+      "base2faAnd872BytesIdentical": true,
+      "changed": true
+    }
+  ],
+  "beforeImages": [
+    {
+      "file": "before/tadazz-public-how-20261211.jpg",
+      "originalPath": "/var/lib/sentinelx/uploads/tadazz-public-how-20261211.jpg",
+      "sha256": "8c97ce6e581436d59c06362deb1498cc2c966b3e8249719f4f1a9717bbca7ca3",
+      "bytes": 104346,
+      "width": 1348,
+      "height": 926,
+      "independentByteCopy": true,
+      "capturedBy": "Parent Design agent, actual public CUA Chrome page",
+      "sourceUrl": "https://tadazz.com/?view=how",
+      "runtime": "Actual public before image; after render not yet run"
+    },
+    {
+      "file": "before/tadazz-public-how-step03-20261211.jpg",
+      "originalPath": "/var/lib/sentinelx/uploads/tadazz-public-how-step03-20261211.jpg",
+      "sha256": "e033acc18ab29f65a94dd45ef44ae5f9790f1972f6b26a81046bf31cbaa2ce6e",
+      "bytes": 7098,
+      "width": 268,
+      "height": 177,
+      "independentByteCopy": true,
+      "capturedBy": "Parent Design agent, actual public CUA Chrome page",
+      "sourceUrl": "https://tadazz.com/?view=how",
+      "runtime": "Actual public before image; after render not yet run"
+    }
+  ],
+  "rootCause": "Positioned step-number span shares the visual area with a later filtered SVG; its projector top bar covers03. Shared absolute positioning also risks laptop corners, compact homepage03 and RTL.",
+  "fix": "Existing number in normal block flow, original4px/6px inset as padding, logical0.5rem end margin. Visual container/card height is automatic; original art moves with subsequent heading.",
+  "unchanged": [
+    "SVG artwork",
+    "approved fonts, colors and typography",
+    "titles, translations, markup and navigation",
+    "responsive grid rules"
+  ],
+  "staticReview": {
+    "diffCheck": true,
+    "noFixedHeightOnVisualOrCard": true,
+    "rtlInheritedTextAlignStart": true,
+    "insetPreservedInsideRoundedOverflowClip": true
+  },
+  "acceptance": "SOURCE_READY; new visual/container-height/RTL acceptance NOT_RUN; no new unit tests for this reversible CSS."
+}

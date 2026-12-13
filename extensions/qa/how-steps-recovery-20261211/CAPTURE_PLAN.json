@@ -1,0 +1,136 @@
+{
+  "status": "PREPARED_NOT_RUN; requires physical serial handoff",
+  "sourceCommit": "b6e346c27c902bc08132448b2f1f58eb6325f7eb",
+  "renderer": "Actual MarketingSite/HowToPlay plus native site CSS/fonts/original SVGs; reuse existing marketing harness, no replacement drawing or repair CSS injection.",
+  "cases": [
+    {
+      "id": "compact-home-en-desktop",
+      "view": "home",
+      "locale": "en",
+      "width": 1363,
+      "height": 936,
+      "stepCount": 3,
+      "direction": "ltr"
+    },
+    {
+      "id": "compact-home-en-tablet",
+      "view": "home",
+      "locale": "en",
+      "width": 820,
+      "height": 1180,
+      "stepCount": 3,
+      "direction": "ltr"
+    },
+    {
+      "id": "compact-home-en-phone",
+      "view": "home",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "stepCount": 3,
+      "direction": "ltr"
+    },
+    {
+      "id": "compact-home-he-desktop",
+      "view": "home",
+      "locale": "he",
+      "width": 1363,
+      "height": 936,
+      "stepCount": 3,
+      "direction": "rtl"
+    },
+    {
+      "id": "compact-home-he-tablet",
+      "view": "home",
+      "locale": "he",
+      "width": 820,
+      "height": 1180,
+      "stepCount": 3,
+      "direction": "rtl"
+    },
+    {
+      "id": "compact-home-he-phone",
+      "view": "home",
+      "locale": "he",
+      "width": 390,
+      "height": 844,
+      "stepCount": 3,
+      "direction": "rtl"
+    },
+    {
+      "id": "full-how-en-desktop",
+      "view": "how",
+      "locale": "en",
+      "width": 1363,
+      "height": 936,
+      "stepCount": 4,
+      "direction": "ltr"
+    },
+    {
+      "id": "full-how-en-tablet",
+      "view": "how",
+      "locale": "en",
+      "width": 820,
+      "height": 1180,
+      "stepCount": 4,
+      "direction": "ltr"
+    },
+    {
+      "id": "full-how-en-phone",
+      "view": "how",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "stepCount": 4,
+      "direction": "ltr"
+    },
+    {
+      "id": "full-how-he-desktop",
+      "view": "how",
+      "locale": "he",
+      "width": 1363,
+      "height": 936,
+      "stepCount": 4,
+      "direction": "rtl"
+    },
+    {
+      "id": "full-how-he-tablet",
+      "view": "how",
+      "locale": "he",
+      "width": 820,
+      "height": 1180,
+      "stepCount": 4,
+      "direction": "rtl"
+    },
+    {
+      "id": "full-how-he-phone",
+      "view": "how",
+      "locale": "he",
+      "width": 390,
+      "height": 844,
+      "stepCount": 4,
+      "direction": "rtl"
+    }
+  ],
+  "assertions": [
+    "Expected3/4 number spans, SVGs and headings",
+    "Number bounds precede SVG top with a visible gap, inside rounded visual bounds",
+    "SVG/heading fit automatic card height; no horizontal page overflow",
+    "Actual EN LTR/HE RTL; original typography, colors and art",
+    "Original links and compact step arrows retain usable position",
+    "Capture and personally open every screenshot; preserve failures"
+  ],
+  "caps": {
+    "wallSeconds": 150,
+    "aggregateOwnedRssBytes": 1073741824,
+    "minAvailableRamBytes": 3221225472,
+    "maxOutputBytes": 83886080,
+    "workers": 1,
+    "retries": 0
+  },
+  "writesToAccountsOrGames": false,
+  "formsSubmitted": false,
+  "newUnitTests": false,
+  "sealRule": "Independent byte copies; reject symlinks,nlink>1/inode alias with mutable output; exact source/input/output hashes.",
+  "scope": "Twelve public-component views for two shared layouts, EN/HE and three existing responsive grid ranges. No authenticated or production deployment acceptance."
+}
