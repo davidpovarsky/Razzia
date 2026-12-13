@@ -1,0 +1,307 @@
+{
+  "schema": "TADAZZ_HOSTED_REVIEWED_FORMATTER11_INPUTS_V1",
+  "repository": "davidpovarsky/Razzia",
+  "branch": "recovery/tadazz-formatter11-20261213-45bfb9f5",
+  "base": "ab9791b4332a4edfe69176ff6e6ea08a11d26bc9",
+  "baseTree": "7d303345738da62b59292cb044b9fb777c0b5141",
+  "controls": {
+    "workflow": ".github/workflows/formatter-reviewed-source.yml",
+    "controller": "scripts/qa/hosted_formatter11.py",
+    "manifest": "scripts/qa/hosted-formatter11-inputs.json"
+  },
+  "expectedCommitChanges": [
+    {
+      "path": ".github/workflows/formatter-reviewed-source.yml",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted-formatter11-inputs.json",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted_formatter11.py",
+      "status": "A"
+    }
+  ],
+  "sources": [
+    {
+      "path": "extensions/qa/family-result-clearance-20261204/family-gap-check.mjs",
+      "mode": "100644",
+      "bytes": 11392,
+      "sha256": "09820b9e24c47ba5e2dc4287313a8003775cd49841e99d3650c609e3e97d652e",
+      "gitBlob": "64546349c5281f240c724f55dd1821f9c57db1b7",
+      "cohort": "Driver5"
+    },
+    {
+      "path": "extensions/qa/goldy-finale-badges-20261204/browser-check.mjs",
+      "mode": "100644",
+      "bytes": 20418,
+      "sha256": "c3b6ae33252fa5c2290ec7c87121032c6f35d10b10746c073f77191c63dac93e",
+      "gitBlob": "72ab2114d06b23cd5a17934661c2ac601bf60428",
+      "cohort": "Driver5"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/geometry-check.mjs",
+      "mode": "100644",
+      "bytes": 15046,
+      "sha256": "56d0052d5fa1171f2ff4d2ee1e6b8a79184ea710f855033e620142886535b0c2",
+      "gitBlob": "67e0f19f2ec0e790a7dd53bb1966e5db5e1dcdb6",
+      "cohort": "Driver5"
+    },
+    {
+      "path": "extensions/qa/theme-selection-recovery-20261204/browser-check.mjs",
+      "mode": "100644",
+      "bytes": 6080,
+      "sha256": "d654302ff2e615b58cd67a9e2f6e60a1094cfdc25408e81fe562635bcde27f63",
+      "gitBlob": "357ddac77c906d6d8e6c924bc5bb4826378158c5",
+      "cohort": "Driver5"
+    },
+    {
+      "path": "extensions/qa/unified-lobby-20261206/browser-check.mjs",
+      "mode": "100644",
+      "bytes": 12895,
+      "sha256": "0cfd24bdc165ffc85fd233c4da9681d2e85c90adbbe789c398f8448e3a8bc342",
+      "gitBlob": "7f4147b0d3a579056d06ec63eda0ef3b9a6e9489",
+      "cohort": "Driver5"
+    },
+    {
+      "path": "docs/quality-lab/finished-presence-qualification-20261208/PUBLIC_SAFE_RESULT.json",
+      "mode": "100644",
+      "bytes": 12504,
+      "sha256": "430d6ff2f4acd3c6f16c9e8a6ff7049abfc458cbffdd7e1a5ef5de1fca162eaf",
+      "gitBlob": "1a7915f4059d7f140785c732774af2a724c0fbae",
+      "cohort": "Remaining6"
+    },
+    {
+      "path": "docs/quality-lab/finished-presence-qualification-20261208/README.md",
+      "mode": "100644",
+      "bytes": 9338,
+      "sha256": "0049830d3f925ae891dc28040740daa29ce73b2dc233795423f3d63e3e01cbc7",
+      "gitBlob": "aa8b5322a50c055d07cf01b53d84278e4486f4b2",
+      "cohort": "Remaining6"
+    },
+    {
+      "path": "extensions/qa/ap-scores-native-recovery-20261211/index.html",
+      "mode": "100644",
+      "bytes": 2297,
+      "sha256": "6e2ebc067acb6973961d405218dcaaa77831aac1ab9618e2e7c6ea207792436d",
+      "gitBlob": "b6fe06d1290f5e0a700af34e81b2c5639449538e",
+      "cohort": "Remaining6"
+    },
+    {
+      "path": "extensions/qa/stern-application-entry-20261211/index.html",
+      "mode": "100644",
+      "bytes": 6562,
+      "sha256": "f7f26cacbe338e8dcd9d86b3772844b5c17f790eceebe4a056f17ebd1e4efcfe",
+      "gitBlob": "3d9b4a4d615964de0cc469c4ff7866256604ed40",
+      "cohort": "Remaining6"
+    },
+    {
+      "path": "extensions/qa/stern-native-recovery-20261211/index.html",
+      "mode": "100644",
+      "bytes": 9446,
+      "sha256": "4ca048b03b7d2afd80397e8c9f801d097f2d5ae8874a2cf170120257ad6fd69f",
+      "gitBlob": "b9fddf8efda0348c42418ce50cea2a0bd95b64da",
+      "cohort": "Remaining6"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/theme.json",
+      "mode": "100644",
+      "bytes": 35235,
+      "sha256": "fe67f5a09e233e8ce46cee3aa941f9e38216e9d322a31f140d64c606d4963e6a",
+      "gitBlob": "c70407a66657acdb0bb4cec93fde8829532ee321",
+      "cohort": "Remaining6"
+    }
+  ],
+  "configs": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 767,
+      "sha256": "c64aad437345c2c3174f5cd7f55024c111ff603fafe7e68776b6f4199cbb4faf",
+      "gitBlob": "0a002267583df1dfa748c8bf516821ec91d7164a"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "bytes": 10325,
+      "sha256": "869902aee5c1ace530fc72724f5fd4f4f79745374b9935f6f458ea419c8ca867",
+      "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb"
+    },
+    {
+      "path": ".prettierrc.json",
+      "mode": "100644",
+      "bytes": 209,
+      "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97",
+      "gitBlob": "8152947c792c5efdcacabf83db1ab8728fba76a1"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "bytes": 1284,
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd",
+      "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef"
+    },
+    {
+      "path": "extensions/.gitignore",
+      "mode": "100644",
+      "bytes": 20,
+      "sha256": "790e3169bc19b046fe55ba1da6d13b976c28363c8c00462a2195fe5faf260910",
+      "gitBlob": "b9470778764f72c5257a3361590d2994547f90e1"
+    },
+    {
+      "path": "extensions/package.json",
+      "mode": "100644",
+      "bytes": 5376,
+      "sha256": "eefda15fd09e7a429d9d37266bb0cdb67bc9f3073b42e5df33d4ac360ab84888",
+      "gitBlob": "280f9d982b53bf1c45540dfa5d8898f18acdb3a6"
+    },
+    {
+      "path": "extensions/qa/preview-label-geometry-20261204/.gitignore",
+      "mode": "100644",
+      "bytes": 305,
+      "sha256": "dcc1d779c9b214964aefb323f8f8d5018ec5c3722dc3e66ba1c628040228dae0",
+      "gitBlob": "73297664218d9271570001515f7aaefb0626ff68"
+    }
+  ],
+  "pinnedReadonlyInputs": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "bytes": 2631,
+      "sha256": "a7b9e2f5bf2c66aadff08c731de8319559d3c0c14decf9b5843cf1343f1bfe27",
+      "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "bytes": 242460,
+      "sha256": "e09b441ab585c0785b060e63b7b722af5ac65d7542837886f4df23f1351038de",
+      "gitBlob": "51863a40725a652d4abcd6023d14bed469e44380"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "bytes": 407,
+      "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a",
+      "gitBlob": "83767511b81966538c73f4721d45d6a080e35f0c"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "mode": "100644",
+      "bytes": 4399,
+      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
+      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+    }
+  ],
+  "formatterConfigBasenames": [
+    ".editorconfig",
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "AGENTS.md",
+    "AGENTS.override.md",
+    "package.json",
+    "package.yaml",
+    "package.yml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+  ],
+  "formatterAncestorDirectories": [
+    "",
+    "docs",
+    "docs/quality-lab",
+    "docs/quality-lab/finished-presence-qualification-20261208",
+    "extensions",
+    "extensions/qa",
+    "extensions/qa/ap-scores-native-recovery-20261211",
+    "extensions/qa/family-result-clearance-20261204",
+    "extensions/qa/goldy-finale-badges-20261204",
+    "extensions/qa/preview-label-geometry-20261204",
+    "extensions/qa/stern-application-entry-20261211",
+    "extensions/qa/stern-native-recovery-20261211",
+    "extensions/qa/theme-selection-recovery-20261204",
+    "extensions/qa/unified-lobby-20261206",
+    "extensions/theme-packages",
+    "extensions/theme-packages/number-quest-original",
+    "extensions/theme-packages/number-quest-original/1.2.0",
+    "extensions/theme-packages/number-quest-original/1.2.0/theme"
+  ],
+  "dependencyRoots": [
+    "node_modules",
+    "extensions/node_modules",
+    "packages/web/node_modules"
+  ],
+  "toolchain": {
+    "node": {
+      "version": "26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "bytes": 152966624,
+      "sha256": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6"
+    },
+    "pnpmVersion": "11.29.1",
+    "prettierVersion": "3.9.10",
+    "tailwindPluginVersion": "0.8.1",
+    "prettierIntegrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
+    "tailwindPluginIntegrity": "sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw=="
+  },
+  "bounds": {
+    "memoryReserveBytes": 4294967296,
+    "diskReserveBytes": 4294967296,
+    "formatMemoryMax": 1073741824,
+    "formatCpuPercent": 100,
+    "formatTasksMax": 64,
+    "formatUnitSeconds": 90,
+    "formatStageSeconds": 20,
+    "swapMax": 0,
+    "stopSeconds": 5,
+    "dependencyMemoryMax": 4294967296,
+    "dependencyCpuPercent": 200,
+    "dependencyTasksMax": 128,
+    "dependencyUnitSeconds": 300,
+    "dependencyCommandSeconds": 270,
+    "perLogBytes": 16777216,
+    "controlBytes": 134217728,
+    "publicArtifactBytes": 134217728,
+    "sourceFileMaxBytes": 1048576,
+    "dependencyEntries": 100000,
+    "dependencyTotalBytes": 4294967296
+  },
+  "formatterStages": [
+    "--debug-check",
+    "--write",
+    "--check"
+  ],
+  "logLevel": "warn",
+  "originalIgnoreRetained": true,
+  "forceIgnored": false,
+  "status": "HELD_SOURCE_ONLY_NOT_EXECUTED",
+  "nativeFailedGraphReused": false,
+  "automaticRetry": false,
+  "applicationTestsRun": false,
+  "sourcePublicationByJob": false,
+  "existingSourcePolicy": {
+    "protectedManifest": "scripts/qa/immutable-lint-evidence.sha256",
+    "protectedCount": 32,
+    "failedGcpGraph": "CLOSED_NOT_REUSED",
+    "failedGraphReceipt": "7YAE7ZJF",
+    "freshDependencyImportMethod": "copy",
+    "newArtifactScope": "Public source/configuration bytes and controlled fresh formatter/dependency evidence only; no old sealed evidence is read, decrypted, or reclassified."
+  }
+}
