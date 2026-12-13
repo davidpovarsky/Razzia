@@ -18,6 +18,17 @@ export function SiteLink({
   exact?: boolean
   primary?: boolean
 }) {
+  if (typeof window === "undefined") {
+    return (
+      <a
+        {...props}
+        href={href}
+        className={primary ? buttonStyles(className) : className}
+        data-variant={primary ? "primary" : undefined}
+      />
+    )
+  }
+
   const url = new URL(href, window.location.origin)
   const managed =
     url.origin === window.location.origin &&
