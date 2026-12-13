@@ -624,8 +624,7 @@ const classicCoverQuestions = Object.freeze({
   "birthday-spotlight":
     "Which of these children grew up to become our birthday star?",
   "through-the-years": "In which year did our family's story begin?",
-  "the-big-12":
-    "Which of these adorable little girls is our Bas Mitzvah girl?",
+  "the-big-12": "Which of these adorable little girls is our Bas Mitzvah girl?",
   "number-quest": "What is 7 × 8?",
 })
 
