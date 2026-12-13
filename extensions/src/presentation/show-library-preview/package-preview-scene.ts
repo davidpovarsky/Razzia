@@ -39,11 +39,9 @@ export function packagePreviewScene(
       elapsedMs: frame.clock.elapsedMs,
       paused: frame.clock.paused,
       activeSceneData:
-        previewSampleSceneData(
-          card.kind,
-          input.activeSceneData,
-          frame.locale,
-        ) ?? undefined,
+        previewSampleSceneData(card.kind, input.activeSceneData, {
+          locale: frame.locale,
+        }) ?? undefined,
     }
   }
 

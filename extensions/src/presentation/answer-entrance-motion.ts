@@ -24,12 +24,16 @@ export function sharedAnswerCards(root: Element): HTMLElement[] {
   )
 }
 
+interface AnswerEntranceFrameOptions {
+  width: number
+  height: number
+  badgeAnchor?: number
+}
+
 export function answerEntranceFrames(
   preset: SharedAnswerEntrancePreset,
   index: number,
-  width: number,
-  height: number,
-  badgeAnchor = 0.08,
+  { width, height, badgeAnchor = 0.08 }: AnswerEntranceFrameOptions,
 ): Keyframe[] {
   const directions = [
     [-0.43, -0.44, -22, 35],
@@ -171,11 +175,15 @@ function preserveSurface(target: Element, frames: Keyframe[]): Keyframe[] {
 
 // A finite animation plan consumed by the existing WAAPI owners. No timers,
 // theme-specific DOM replacements or independent scene lifecycle.
+interface AnswerEntrancePlanOptions {
+  stage: HTMLElement
+  baseDelay?: number
+}
+
 export function planAnswerEntrance(
   preset: SharedAnswerEntrancePreset,
   cards: readonly HTMLElement[],
-  stage: HTMLElement,
-  baseDelay = 0,
+  { stage, baseDelay = 0 }: AnswerEntrancePlanOptions,
 ): AnswerEntranceTrack[] {
   const spec = ANSWER_ENTRANCE_LIBRARY[preset]
 
@@ -208,13 +216,11 @@ export function planAnswerEntrance(
     const tracks = [
       track(
         card,
-        answerEntranceFrames(
-          preset,
-          index,
-          stage.clientWidth || 1920,
-          stage.clientHeight || 1080,
-          anchor,
-        ),
+        answerEntranceFrames(preset, index, {
+          width: stage.clientWidth || 1920,
+          height: stage.clientHeight || 1080,
+          badgeAnchor: anchor,
+        }),
         { duration: spec.durationMs, offset: undefined },
       ),
     ]

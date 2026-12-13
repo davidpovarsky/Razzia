@@ -125,7 +125,96 @@ def reported_error_kind(error):
     return "UNCLASSIFIED"
 
 
-def failure_diagnostic(lane, evidence):
+def reported_error_context(error, filename):
+    """Finite context labels only; never inspect cause, stack, or captured data."""
+    detail = {"messageState": "ABSENT", "wrapper": None,
+              "locationState": "ABSENT", "location": None}
+    if "message" in error:
+        message = error["message"]
+        if not isinstance(message, str):
+            detail["messageState"] = "NON_STRING"
+        elif not message:
+            detail["messageState"] = "EMPTY"
+        elif len(message) > 32_768:
+            detail["messageState"] = "OVER_BOUND"
+        else:
+            detail["messageState"] = "BOUNDED"
+            first = re.sub(r"\x1b\[[0-9;]*m", "", message.split("\n", 1)[0])
+            first = first.removeprefix("Error: ").removeprefix("AggregateError: ")
+            detail["wrapper"] = {
+                "Runtime display failure and cleanup errors": "DISPLAY_FAILURE_AGGREGATE",
+                "Runtime participant setup and cleanup failed": "PARTICIPANT_SETUP_AGGREGATE",
+            }.get(first)
+    location = error.get("location")
+    if location is None:
+        return detail
+    if not isinstance(location, dict):
+        detail["locationState"] = "NON_OBJECT"
+        return detail
+    sources = (
+        ("CURRENT_CASE", "packages/e2e/tests/" + filename),
+        ("PACKAGE_INSTALL_HELPER", "packages/e2e/utils/package-install.ts"),
+        ("PACKAGE_LOBBY_HELPER", "packages/e2e/utils/package-lobby.ts"),
+    )
+    detail["locationState"] = "OUTSIDE_KNOWN_SOURCES"
+    for source, relative in sources:
+        admitted = (relative, "/cleanup/" + relative, str(ROOT / relative))
+        if source == "CURRENT_CASE":
+            admitted += (filename,)
+        if location.get("file") not in admitted:
+            continue
+        line, column = location.get("line"), location.get("column")
+        if (type(line) is not int or type(column) is not int
+                or not 1 <= line <= 1_000_000 or not 1 <= column <= 1_000_000):
+            detail["locationState"] = "INVALID_COORDINATES"
+            return detail
+        detail["locationState"] = source
+        detail["location"] = {"source": source, "line": line, "column": column}
+        return detail
+    return detail
+
+
+def concurrent_error_context(summary, rows):
+    """Optional post-run context for the two original concurrent-display identities."""
+    try:
+        cases = []
+        for case_ordinal, (project, filename, title, test) in enumerate(rows):
+            if (project not in ("chromium", "webkit")
+                    or filename != "package-runtime-load.spec.ts"
+                    or title != "concurrent package displays keep authoritative pause, results and reconnect"
+                    or not test["results"]):
+                continue
+            result = test["results"][0]
+            if (result["status"] == "passed" and not result["errors"]
+                    and result.get("error") is None):
+                continue
+            primary = result.get("error")
+            primary_source = "RESULT_ERROR" if primary is not None else "NONE"
+            if primary is None and result["errors"]:
+                primary, primary_source = result["errors"][0], "ERRORS_FIRST"
+            cases.append({
+                "caseOrdinal": case_ordinal, "project": project,
+                "primarySource": primary_source,
+                "primary": reported_error_context(primary, filename) if primary is not None else None,
+                "errors": [
+                    {"ordinal": ordinal, **reported_error_context(error, filename)}
+                    for ordinal, error in enumerate(result["errors"])
+                ],
+            })
+        if not cases:
+            return summary
+        enriched = {**summary, "concurrentErrorContext": {
+            "diagnosticOnly": True, "basis": "bounded-fields-not-root-cause", "cases": cases,
+        }}
+        if len(json.dumps(enriched).encode("utf-8")) <= 16_384:
+            return enriched
+    except Exception:
+        # Optional context must never replace the original bounded projection.
+        pass
+    return summary
+
+
+def failure_diagnostic(lane, evidence, *, include_context=False):
     """Public failure metadata only; never a browser or operator acceptance."""
     unavailable = {
         "diagnosticOnly": True, "status": "UNAVAILABLE",
@@ -263,7 +352,7 @@ def failure_diagnostic(lane, evidence):
         # If enrichment does not fit, absence means unavailable, never no errors.
         enriched = {**summary, "cases": enriched_records}
         if len(json.dumps(enriched).encode("utf-8")) <= 16_384:
-            return enriched
+            return concurrent_error_context(enriched, rows) if include_context else enriched
         return summary
     except Exception:
         return {**unavailable, "reason": reason, "report": report_ref}
@@ -731,7 +820,7 @@ def main():
         receipt["brokerCalls"] = calls
         receipt["brokerErrors"] = errors
         if receipt["status"] == "FAIL":
-            receipt["failureDiagnostic"] = failure_diagnostic(lane, evidence)
+            receipt["failureDiagnostic"] = failure_diagnostic(lane, evidence, include_context=True)
         write_json(evidence / "receipt.json", receipt)
     print(json.dumps({key: value for key, value in receipt.items()
                       if key not in ("sourceArtifacts", "brokerCalls", "buildVerification")}))

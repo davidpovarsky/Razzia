@@ -857,5 +857,189 @@ class OperatorMetadataTests(unittest.TestCase):
             operator.verify_report(self.lane("package-sequence"), sequence, self.evidence)
 
 
+    def test_concurrent_context_is_additive_redacted_and_keeps_aggregate_primary(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        test = next(test for project, filename, case, test in operator.routing.report_cases(report)
+                    if project == "webkit" and filename == "package-runtime-load.spec.ts"
+                    and case == title)
+        marker = "SYNTHETIC_CONCURRENT_CONTEXT_PRIVATE"
+        outer = {
+            "message": "AggregateError: Runtime display failure and cleanup errors",
+            "location": {"file": "/cleanup/packages/e2e/tests/package-runtime-load.spec.ts",
+                         "line": 255, "column": 11},
+            "cause": {"message": marker}, "stack": marker,
+        }
+        leaf = {
+            "message": "page.goto: Page crashed\n" + marker,
+            "location": {"file": "/cleanup/packages/e2e/tests/package-runtime-load.spec.ts",
+                         "line": 77, "column": 27},
+            "snippet": marker,
+        }
+        test["status"] = "unexpected"
+        test["results"][0].update(status="failed", error=outer, errors=[outer, leaf])
+        before = copy.deepcopy(report)
+        legacy = self.diagnostic(report)
+        actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        self.assertEqual(report, before)
+        self.assertEqual({key: value for key, value in actual.items()
+                          if key != "concurrentErrorContext"}, legacy)
+        context = actual["concurrentErrorContext"]
+        self.assertTrue(context["diagnosticOnly"])
+        self.assertEqual(context["basis"], "bounded-fields-not-root-cause")
+        self.assertEqual(len(context["cases"]), 1)
+        row = context["cases"][0]
+        self.assertEqual(actual["cases"][row["caseOrdinal"]]["title"], title)
+        self.assertEqual(row["project"], "webkit")
+        self.assertEqual(row["primarySource"], "RESULT_ERROR")
+        self.assertEqual(row["primary"]["wrapper"], "DISPLAY_FAILURE_AGGREGATE")
+        self.assertEqual(row["primary"]["location"],
+                         {"source": "CURRENT_CASE", "line": 255, "column": 11})
+        self.assertEqual([item["ordinal"] for item in row["errors"]], [0, 1])
+        self.assertEqual(row["errors"][1]["location"],
+                         {"source": "CURRENT_CASE", "line": 77, "column": 27})
+        self.assertIsNone(row["errors"][1]["wrapper"])
+        self.assertEqual(legacy["firstRecordedFailure"]["reportedErrorKind"], "UNCLASSIFIED")
+        for private in (marker, "stack", "snippet", '"cause":'):
+            self.assertNotIn(private, json.dumps(actual))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_concurrent_context_distinguishes_known_helper_locations_without_path_echo(self):
+        original = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        filename = "package-runtime-load.spec.ts"
+        marker = "SYNTHETIC_PRIVATE_LOCATION"
+        examples = [
+            (None, "ABSENT", None),
+            ([marker], "NON_OBJECT", None),
+            ({"file": filename, "line": 7, "column": 3}, "CURRENT_CASE", "CURRENT_CASE"),
+            ({"file": "packages/e2e/utils/package-install.ts", "line": 7, "column": 3},
+             "PACKAGE_INSTALL_HELPER", "PACKAGE_INSTALL_HELPER"),
+            ({"file": "/cleanup/packages/e2e/utils/package-lobby.ts", "line": 7, "column": 3},
+             "PACKAGE_LOBBY_HELPER", "PACKAGE_LOBBY_HELPER"),
+            ({"file": str(operator.ROOT / "packages/e2e/utils/package-lobby.ts"),
+              "line": 7, "column": 3}, "PACKAGE_LOBBY_HELPER", "PACKAGE_LOBBY_HELPER"),
+            ({"file": "package-lobby.ts", "line": 7, "column": 3}, "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": "/private/" + marker, "line": 7, "column": 3}, "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": "https://private.invalid/" + marker, "line": 7, "column": 3},
+             "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": "packages/e2e/utils/../utils/package-lobby.ts", "line": 7, "column": 3},
+             "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": filename, "line": True, "column": 3}, "INVALID_COORDINATES", None),
+            ({"file": filename, "line": 7.0, "column": 3}, "INVALID_COORDINATES", None),
+            ({"file": filename, "line": 7, "column": 1_000_001}, "INVALID_COORDINATES", None),
+        ]
+        for location, state, source in examples:
+            report = copy.deepcopy(original)
+            test = next(test for project, file, case, test in operator.routing.report_cases(report)
+                        if project == "chromium" and file == filename and case == title)
+            test["status"] = "unexpected"
+            test["results"][0].update(status="failed", errors=[{
+                "message": marker, "location": location,
+                "cause": {"message": "page.goto: Page crashed"},
+            }])
+            legacy = self.diagnostic(report)
+            with self.subTest(state=state, source=source):
+                actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+                self.assertEqual({key: value for key, value in actual.items()
+                                  if key != "concurrentErrorContext"}, legacy)
+                row = actual["concurrentErrorContext"]["cases"][0]
+                self.assertEqual(row["primarySource"], "ERRORS_FIRST")
+                detail = row["primary"]
+                self.assertEqual(detail["locationState"], state)
+                expected = {"source": source, "line": 7, "column": 3} if source else None
+                self.assertEqual(detail["location"], expected)
+                self.assertEqual(row["errors"][0]["location"], expected)
+                for private in (marker, "private.invalid", "/private/", '"cause":'):
+                    self.assertNotIn(private, json.dumps(actual))
+                with self.assertRaises((RuntimeError, AssertionError)):
+                    operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_concurrent_context_keeps_message_bounds_primary_selection_and_original_rejection(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        test = next(test for project, filename, case, test in operator.routing.report_cases(report)
+                    if project == "chromium" and filename == "package-runtime-load.spec.ts"
+                    and case == title)
+        marker = "SYNTHETIC_PRIVATE_MESSAGE_VALUE"
+        errors = [
+            {"value": marker},
+            {"message": None},
+            {"message": {"private": marker}},
+            {"message": ""},
+            {"message": marker * 1500},
+            {"message": "Runtime display failure and cleanup errors " + marker},
+            {"message": "Error: AggregateError: Runtime participant setup and cleanup failed\n" + marker},
+        ]
+        test["status"] = "unexpected"
+        test["results"][0].update(
+            status="failed", error={"value": marker, "cause": errors[-1]}, errors=errors,
+        )
+        legacy = self.diagnostic(report)
+        actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        row = actual["concurrentErrorContext"]["cases"][0]
+        self.assertEqual(row["primarySource"], "RESULT_ERROR")
+        self.assertEqual(row["primary"]["messageState"], "ABSENT")
+        self.assertIsNone(row["primary"]["wrapper"])
+        self.assertEqual([item["messageState"] for item in row["errors"]],
+                         ["ABSENT", "NON_STRING", "NON_STRING", "EMPTY", "OVER_BOUND",
+                          "BOUNDED", "BOUNDED"])
+        self.assertEqual([item["wrapper"] for item in row["errors"]],
+                         [None] * 6 + ["PARTICIPANT_SETUP_AGGREGATE"])
+        self.assertEqual({key: value for key, value in actual.items()
+                          if key != "concurrentErrorContext"}, legacy)
+        self.assertNotIn(marker, json.dumps(actual))
+        self.assertLessEqual(len(json.dumps(actual).encode()), 16_384)
+        test["results"][0]["errors"] = [{"message": marker}] * 33
+        self.diagnostic(report)
+        rejected = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        self.assertEqual(rejected["status"], "UNAVAILABLE")
+        self.assertEqual(rejected["reason"], "MALFORMED_REPORT")
+        self.assertNotIn("concurrentErrorContext", rejected)
+        self.assertNotIn(marker, json.dumps(rejected))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_concurrent_context_overflow_and_irrelevant_cases_keep_exact_original_projection(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        for _, filename, case, test in operator.routing.report_cases(report):
+            if filename == "package-runtime-load.spec.ts" and case == title:
+                error = {"message": "page.goto: Page crashed",
+                         "location": {"file": filename, "line": 1_000_000, "column": 1_000_000}}
+                test["status"] = "unexpected"
+                test["results"][0].update(
+                    status="failed", error=error, errors=[copy.deepcopy(error) for _ in range(32)],
+                )
+        before = copy.deepcopy(report)
+        legacy = self.diagnostic(report)
+        self.assertTrue(all("reportedErrors" in row for row in legacy["cases"]))
+        self.assertLessEqual(len(json.dumps(legacy).encode()), 16_384)
+        actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        self.assertEqual(actual, legacy)
+        self.assertEqual(report, before)
+        self.assertNotIn("concurrentErrorContext", actual)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+        passed = self.report()
+        passed_legacy = self.diagnostic(passed)
+        self.assertEqual(operator.failure_diagnostic(self.lane(), self.evidence, include_context=True),
+                         passed_legacy)
+        unrelated = self.failed_report()
+        unrelated_legacy = self.diagnostic(unrelated)
+        self.assertEqual(operator.failure_diagnostic(self.lane(), self.evidence, include_context=True),
+                         unrelated_legacy)
+        sequence = self.report("package-sequence")
+        sequence["suites"][0]["specs"][0]["tests"][0]["status"] = "unexpected"
+        sequence["suites"][0]["specs"][0]["tests"][0]["results"][0].update(
+            status="failed", errors=[{"message": "page.goto: Page crashed"}],
+        )
+        operator.write_json(self.evidence / "playwright-report.json", sequence)
+        sequence_legacy = operator.failure_diagnostic(self.lane("package-sequence"), self.evidence)
+        self.assertEqual(operator.failure_diagnostic(self.lane("package-sequence"), self.evidence,
+                                                    include_context=True), sequence_legacy)
+
+
 if __name__ == "__main__":
     unittest.main()

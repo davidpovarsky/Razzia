@@ -146,3 +146,17 @@ docs/design-reference/upstream/**
 /extensions/qa/original-packages-native-20261211/harness/after/fixture.tsx
 /extensions/qa/original-packages-native-20261211/harness/baseline/fixture.tsx
 /extensions/qa/original-packages-native-20261211/harness/scroll/fixture.tsx
+
+# Exact checksum-bound gallery members and captured product-source receipts.
+/extensions/qa/editor-toolbar-recovery-20261211/gallery.html
+/extensions/qa/editor-toolbar-recovery-20261211/receipts/after-product-source.css
+/extensions/qa/editor-toolbar-recovery-20261211/receipts/before-product-source.css
+/extensions/qa/original-package-lobby-copy-20261211/index.html
+/extensions/qa/original-packages-native-20261211/gallery.html
+
+# Exact original Wave7 executed input; its acceptance receipt preserves replay bytes.
+/extensions/qa/wave7-integrated-20261204/preview-geometry/native-wave7-critical.mjs
+
+# Owner-supplied Time Travellers originals checked by qa/verify-source.py.
+/extensions/theme-packages/time-travellers-original/original-source/concepts.css
+/extensions/theme-packages/time-travellers-original/original-source/section.html
