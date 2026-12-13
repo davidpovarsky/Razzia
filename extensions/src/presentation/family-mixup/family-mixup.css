@@ -207,7 +207,7 @@
   transform: skew(-7deg);
   font-size: 56px;
   font-weight: 800;
-  color: #fff;
+  color: var(--fm-choice-number-ink, #fff);
   text-shadow: none;
   filter: none;
   box-shadow: 0 4px 0 #173a9b;
@@ -224,6 +224,7 @@
   .fm-world
   .fm-choice[data-index="2"]
   .fm-choice-number {
+  --fm-choice-number-ink: #173269;
   background: linear-gradient(145deg, #f9ae59, #ed8229);
   box-shadow: 0 4px 0 #bd611f;
 }
@@ -231,6 +232,7 @@
   .fm-world
   .fm-choice[data-index="3"]
   .fm-choice-number {
+  --fm-choice-number-ink: #173269;
   background: linear-gradient(145deg, #ffdf83, #efb83f);
   box-shadow: 0 4px 0 #bd8b23;
 }
@@ -1330,7 +1332,7 @@
   .fm-world
   .fm-choice:is(.is-favourite, .is-selected, .is-correct, .is-incorrect)
   .fm-choice-number {
-  color: #fff;
+  color: var(--fm-choice-number-ink, #fff);
   border-color: #fff9e9;
   text-shadow: none;
   filter: none;
