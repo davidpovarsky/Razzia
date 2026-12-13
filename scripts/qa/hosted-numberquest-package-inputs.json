@@ -1,0 +1,415 @@
+{
+  "schema": "TADAZZ_HOSTED_NUMBERQUEST_PACKAGE_INPUTS_V1",
+  "repository": "davidpovarsky/Razzia",
+  "branch": "recovery/tadazz-numberquest-package-20261213-45bfb9f5",
+  "base": "ab9791b4332a4edfe69176ff6e6ea08a11d26bc9",
+  "baseTree": "7d303345738da62b59292cb044b9fb777c0b5141",
+  "controls": {
+    "workflow": ".github/workflows/numberquest-package-reviewed-source.yml",
+    "controller": "scripts/qa/hosted_numberquest_package.py",
+    "manifest": "scripts/qa/hosted-numberquest-package-inputs.json"
+  },
+  "expectedCommitChanges": [
+    {
+      "path": ".github/workflows/numberquest-package-reviewed-source.yml",
+      "status": "A"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
+      "status": "M"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/theme.json",
+      "status": "M"
+    },
+    {
+      "path": "scripts/qa/hosted-numberquest-package-inputs.json",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted_numberquest_package.py",
+      "status": "A"
+    }
+  ],
+  "sources": [
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
+      "mode": "100644",
+      "bytes": 4532,
+      "sha256": "7e92ed5d5ca5914e4f5f065e2034d255dbeca38d4b4d05b594da49cb9ce95dc1",
+      "gitBlob": "c1048ff2660cbd4012bebefa6f2d1cba056d1b73"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/original-artwork.provenance.json",
+      "mode": "100644",
+      "bytes": 3177,
+      "sha256": "7c93b5f2e3a55591d2baea3d052f8d462f26f92dd142f7b35fd02f44490ad223",
+      "gitBlob": "c34802070903ee4daa6b15f69c9d0369e4f094fe"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/shared/art/backdrop.png",
+      "mode": "100644",
+      "bytes": 137677,
+      "sha256": "e40c18f9a3078acc3cf31a961e49a1142b21e37efda36e47372deb614bd4d1a2",
+      "gitBlob": "1b1fb3daf11ada962d448a0104ea86756c17d167"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/shared/art/poster.png",
+      "mode": "100644",
+      "bytes": 662759,
+      "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+      "gitBlob": "e2d01fa9b42d8e4ac6797692134f7388eeebc5fb"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/shared/art/tadazz-logo.webp",
+      "mode": "100644",
+      "bytes": 151654,
+      "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+      "gitBlob": "b5448c73e1201a0d283f60c585e57594146b14a8"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/entry.tsx",
+      "mode": "100644",
+      "bytes": 24457,
+      "sha256": "ce27ca4a7d63dd6a50537f31cfc7d519480ef601b6ba3fe3314dcb3e74296bae",
+      "gitBlob": "18b9fe08d025dbcce7692aedeb0049ecfd08be07"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/messages.ts",
+      "mode": "100644",
+      "bytes": 10091,
+      "sha256": "99656ca66b380190ca5cd84c7869d21a2922655ffb3520b2bd540b99f80a8775",
+      "gitBlob": "fac2fb883308bd434c041d52e553eada346ae9f4"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/original-artwork.tsx",
+      "mode": "100644",
+      "bytes": 93941,
+      "sha256": "0712b2cecc8975eb86ca9fb7f73445d27634c6a8c0a9a55916ebd9d9900596d9",
+      "gitBlob": "722c90876247db3127831826c9aeec1e6bb6e957"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/scene-model.ts",
+      "mode": "100644",
+      "bytes": 3539,
+      "sha256": "639da63478722d38d9fe1d64b57655f34a689b6fcf98647feb68b909ea456630",
+      "gitBlob": "9d9f5ceac49e539879ad1cc46ba6fcd92c7acbd1"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/src/style.css",
+      "mode": "100644",
+      "bytes": 26105,
+      "sha256": "5c76990ee417d0aa054200acead033e98c8e99a8fdc99dd387e01fe7599db1b1",
+      "gitBlob": "21205d695802e37e4c875aa04e6993e03e83586b"
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/theme.json",
+      "mode": "100644",
+      "bytes": 33761,
+      "sha256": "f8d397246b11f081a39b8aeed35f3eee4e8c7a9f0662bfcf6747ac21cdcb11f1",
+      "gitBlob": "dbf5da4e936a49665a0db2889a04d16478355d88"
+    }
+  ],
+  "configs": [
+    {
+      "path": "extensions/package.json",
+      "mode": "100644",
+      "bytes": 5376,
+      "sha256": "eefda15fd09e7a429d9d37266bb0cdb67bc9f3073b42e5df33d4ac360ab84888",
+      "gitBlob": "280f9d982b53bf1c45540dfa5d8898f18acdb3a6"
+    },
+    {
+      "path": "extensions/tsconfig.json",
+      "mode": "100644",
+      "bytes": 391,
+      "sha256": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df",
+      "gitBlob": "15ac43883d2deba097352b6138bc6571d0fe5caa"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "bytes": 1284,
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd",
+      "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "bytes": 498,
+      "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474",
+      "gitBlob": "a75970d4b605bf6975cae3a5f9ac0bde86b533a9"
+    }
+  ],
+  "pinnedReadonlyInputs": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "bytes": 2631,
+      "sha256": "a7b9e2f5bf2c66aadff08c731de8319559d3c0c14decf9b5843cf1343f1bfe27",
+      "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7"
+    },
+    {
+      "path": "extensions/qa/package-authoring.ts",
+      "mode": "100644",
+      "bytes": 8504,
+      "sha256": "b1ca8f9efc7b9242ec4d11d605d9e9c36df1212caef7e74513ff4cc270d17ae3",
+      "gitBlob": "82957cfa4dd4bddc107248222fe6ee6f9d712a8c"
+    },
+    {
+      "path": "extensions/src/core/packages/content-labels.ts",
+      "mode": "100644",
+      "bytes": 2942,
+      "sha256": "4faf8a111d6c5725a21519dcf99fac6477180759fca2b2c0757319db4d693916",
+      "gitBlob": "183fcd52da9ceba2cb2f555b8019cc3dd26f6a38"
+    },
+    {
+      "path": "extensions/src/core/packages/index.ts",
+      "mode": "100644",
+      "bytes": 114,
+      "sha256": "b62fe4421554ffadb040dcfedc4147a5b5d53cfe1400c9b95401e315c4340783",
+      "gitBlob": "2cc298e584873d64e916b14f41fb28214fb83fac"
+    },
+    {
+      "path": "extensions/src/core/packages/manifest.ts",
+      "mode": "100644",
+      "bytes": 3956,
+      "sha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019",
+      "gitBlob": "8044096b6119aecd920fedf865c777b465a0143f"
+    },
+    {
+      "path": "extensions/src/core/packages/paths.ts",
+      "mode": "100644",
+      "bytes": 1981,
+      "sha256": "6edd30a1b784db72be98cf760a557b1a55b6eda895e20e4fac25a984c6ab8508",
+      "gitBlob": "4e8618d4fccdbbd547e63da20bbc4f0b0c8654e7"
+    },
+    {
+      "path": "extensions/src/core/packages/protocol.ts",
+      "mode": "100644",
+      "bytes": 22121,
+      "sha256": "2d404ee2ce19bbf620b293e0001cf5e4b4665659598eaa77fc99cc1a87b83367",
+      "gitBlob": "0a8d1f6b515b46c42a5c962543102c90baa029b1"
+    },
+    {
+      "path": "extensions/src/server/packages/archive.ts",
+      "mode": "100644",
+      "bytes": 7632,
+      "sha256": "8faf12897286353c8ab6c460eca236ffb76b35af79b05039ae8019a89202b31f",
+      "gitBlob": "2c47040777e4b0d8d67fd94d0c87460c6ca9efe8"
+    },
+    {
+      "path": "extensions/src/server/packages/index.ts",
+      "mode": "100644",
+      "bytes": 289,
+      "sha256": "320282520293119a451e6f3639a46ad43eaa1ede8f186322ee6ca44e0a0d8243",
+      "gitBlob": "05a4f79bc2bf6f4d5c32ff2beb44a2252efe4d6f"
+    },
+    {
+      "path": "extensions/src/server/packages/mcp-preview-access.ts",
+      "mode": "100644",
+      "bytes": 3748,
+      "sha256": "e3143230346fd4a1622a75dcb75adedb21f8b1c510cfcdbd4bd15de84c4d86d4",
+      "gitBlob": "9e98b30d8913f04053cbfd1cfb11f33f4a515803"
+    },
+    {
+      "path": "extensions/src/server/packages/preflight.ts",
+      "mode": "100644",
+      "bytes": 7882,
+      "sha256": "4771a575b86afdc29f25b3ba18585f60db49e59af232fb5877a6b1789a6b752b",
+      "gitBlob": "9852141d9299e7525361afb79d05bc6855d32f95"
+    },
+    {
+      "path": "extensions/src/server/packages/public-configuration.ts",
+      "mode": "100644",
+      "bytes": 2794,
+      "sha256": "a5af46e27b3392edbd567d8cd888968202fa1b807da312e8d27c4496364840ab",
+      "gitBlob": "20f0e033e1bb8c102dff1f587ef5f38d0e0e9d95"
+    },
+    {
+      "path": "extensions/src/server/packages/public-publication.ts",
+      "mode": "100644",
+      "bytes": 15393,
+      "sha256": "784bf70b80b25f9ea43aecbcd762eeef1602f1995de2867e0d2d8fedd3b008ae",
+      "gitBlob": "dc43682c968f45ee4429d3b99c14c0e665be6415"
+    },
+    {
+      "path": "extensions/src/server/packages/references.ts",
+      "mode": "100644",
+      "bytes": 2729,
+      "sha256": "e823b770ab0e227242001f42671f8fac7a540521b95868d8f0d654d76cb9a53e",
+      "gitBlob": "77084eef452940e9ce014a443170c9c0485ac1d9"
+    },
+    {
+      "path": "extensions/src/server/packages/runtime-access.ts",
+      "mode": "100644",
+      "bytes": 7963,
+      "sha256": "3f0d209958455782ad449d10dcfc2ea45affd5b85338ef32cc8d44853d4b8519",
+      "gitBlob": "4e03f88ed65cc9ddd2a60cda977a24a137ebfd84"
+    },
+    {
+      "path": "extensions/src/server/packages/store.ts",
+      "mode": "100644",
+      "bytes": 31797,
+      "sha256": "f7ac88f2c4cac70b5111b38c4101d1dce3e4cc3a717fffaab05df706f2a3af31",
+      "gitBlob": "b12c48f76c92cf8ea47479b9f9507dd530cc1d82"
+    },
+    {
+      "path": "extensions/src/server/packages/transfers.ts",
+      "mode": "100644",
+      "bytes": 21636,
+      "sha256": "89b27fb90c635e297d3f99417e3a94105f9513fbdc57116d12f5d1e77a0e2852",
+      "gitBlob": "514eb51e09e63f8e4ec1c5aa287874ced8d8ccb1"
+    },
+    {
+      "path": "extensions/src/testkit/package-fixtures.ts",
+      "mode": "100644",
+      "bytes": 11794,
+      "sha256": "a1d2a7b4d4e3ba055271f6932aba72b98116a007af2fd6fc37140f82442719b6",
+      "gitBlob": "70582a58c65f25df977dc29145aa9245da3a8c48"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "bytes": 242460,
+      "sha256": "e09b441ab585c0785b060e63b7b722af5ac65d7542837886f4df23f1351038de",
+      "gitBlob": "51863a40725a652d4abcd6023d14bed469e44380"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "bytes": 407,
+      "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a",
+      "gitBlob": "83767511b81966538c73f4721d45d6a080e35f0c"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "mode": "100644",
+      "bytes": 4399,
+      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
+      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+    }
+  ],
+  "dependencyRoots": [
+    "node_modules",
+    "extensions/node_modules",
+    "packages/web/node_modules"
+  ],
+  "toolchain": {
+    "node": {
+      "version": "26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "bytes": 152966624,
+      "sha256": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6"
+    },
+    "pnpmVersion": "11.29.1",
+    "prettierVersion": "3.9.10",
+    "tailwindPluginVersion": "0.8.1",
+    "prettierIntegrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
+    "tailwindPluginIntegrity": "sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw==",
+    "tsxVersion": "4.23.15",
+    "tsxIntegrity": "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw=="
+  },
+  "bounds": {
+    "memoryReserveBytes": 4294967296,
+    "diskReserveBytes": 4294967296,
+    "swapMax": 0,
+    "stopSeconds": 5,
+    "dependencyMemoryMax": 4294967296,
+    "dependencyCpuPercent": 200,
+    "dependencyTasksMax": 128,
+    "dependencyUnitSeconds": 300,
+    "dependencyCommandSeconds": 270,
+    "perLogBytes": 16777216,
+    "controlBytes": 134217728,
+    "publicArtifactBytes": 134217728,
+    "sourceFileMaxBytes": 1048576,
+    "dependencyEntries": 100000,
+    "dependencyTotalBytes": 4294967296,
+    "packageMemoryMax": 1073741824,
+    "packageCpuPercent": 100,
+    "packageTasksMax": 64,
+    "packageUnitSeconds": 90,
+    "packageStageSeconds": 20,
+    "packageArchiveBytes": 16777216,
+    "trackedSourceEntries": 100000,
+    "trackedSourceTotalBytes": 4294967296,
+    "trackedSourceFileBytes": 200000000,
+    "trackedSourceListingBytes": 16777216,
+    "trackedSourceMapBytes": 33554432,
+    "trackedSourceSeconds": 60
+  },
+  "status": "HELD_SOURCE_ONLY_NOT_EXECUTED",
+  "nativeFailedGraphReused": false,
+  "automaticRetry": false,
+  "applicationTestsRun": false,
+  "sourcePublicationByJob": false,
+  "existingSourcePolicy": {
+    "protectedManifest": "scripts/qa/immutable-lint-evidence.sha256",
+    "protectedCount": 32,
+    "failedGcpGraph": "CLOSED_NOT_REUSED",
+    "failedGraphReceipt": "7YAE7ZJF",
+    "freshDependencyImportMethod": "copy",
+    "newArtifactScope": "Public exact package inputs, original two-command archive/inspect output, immutable tracked-source map and controlled fresh dependency/cgroup evidence only. No old sealed evidence or GCP graph is read."
+  },
+  "packageStages": [
+    "pack",
+    "inspect"
+  ],
+  "packageRoot": "extensions/theme-packages/number-quest-original/1.2.0",
+  "archiveBasename": "number-quest-original-1.2.0.tadazz",
+  "originalCli": "extensions/qa/package-authoring.ts",
+  "originalTsxLoader": "./extensions/node_modules/tsx/dist/loader.mjs",
+  "expectedInventoryBytes": 1147161,
+  "expectedInspectValues": {
+    "type": "theme",
+    "code": true,
+    "games": [],
+    "themes": [
+      {
+        "id": "number-quest-original",
+        "kind": "sandboxed-react-theme",
+        "version": "1.2.0"
+      }
+    ],
+    "assetCount": 3,
+    "totalBytes": 1147161,
+    "requiresIndependentReview": true,
+    "status": "validated"
+  },
+  "coupledChanges": [
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/manifest.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 4532,
+        "sha256": "55f36a0105f452368ffc54d10caa18d4102120bfaadb40e2a335df4235c2087c",
+        "gitBlob": "8ec1db2c885f513e746d140a1dac3729c546be57"
+      },
+      "after": {
+        "bytes": 4532,
+        "sha256": "7e92ed5d5ca5914e4f5f065e2034d255dbeca38d4b4d05b594da49cb9ce95dc1",
+        "gitBlob": "c1048ff2660cbd4012bebefa6f2d1cba056d1b73"
+      }
+    },
+    {
+      "path": "extensions/theme-packages/number-quest-original/1.2.0/theme/theme.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 35235,
+        "sha256": "fe67f5a09e233e8ce46cee3aa941f9e38216e9d322a31f140d64c606d4963e6a",
+        "gitBlob": "c70407a66657acdb0bb4cec93fde8829532ee321"
+      },
+      "after": {
+        "bytes": 33761,
+        "sha256": "f8d397246b11f081a39b8aeed35f3eee4e8c7a9f0662bfcf6747ac21cdcb11f1",
+        "gitBlob": "dbf5da4e936a49665a0db2889a04d16478355d88"
+      }
+    }
+  ],
+  "inventoryRowPath": "theme/theme.json",
+  "packageInstalled": false,
+  "packageCompiled": false,
+  "packagePublished": false,
+  "sourceAcceptedByJob": false
+}
