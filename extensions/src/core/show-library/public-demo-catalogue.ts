@@ -844,7 +844,7 @@ export const editableCatalogue = Object.freeze([
   ...publicDemoCatalogue,
   staffGame,
 ])
-function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
+function storyBuilderCards(questions: Round[],title:string): TadaShowV1["cards"] {
   const scene = (
     preset: string,
     round: number,
@@ -858,6 +858,7 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
       advance?: "auto" | "manual"
     } = {},
   ): TadaShowV1["cards"][number] => ({
+    ...(preset==="grand-opening"?{title}:{}),
     key: `${preset}-${round}-${suffix}`,
     kind: "animation",
     preset,
@@ -931,7 +932,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
 
   const makeCards = (): TadaShowV1["cards"] => {
     if (metadata.id === "story") {
-      return storyBuilderCards(questions)
+      return storyBuilderCards(questions,metadata.title)
     }
 
     if (metadata.id === "family-mixup") {

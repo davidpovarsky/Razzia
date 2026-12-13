@@ -27,4 +27,9 @@
 [data-reduced-motion=true] .sb-book *,[data-reduced-motion=true] .sb-book:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){.sb-book *,.sb-book:after{animation:none!important}}
 .sb-book:after{opacity:0}
+.sb-book .sb-empty{background:#051a3a;border:4px solid #d89537;border-radius:30px}
+.sb-book .sb-answer.sb-text .stage-fit-text{background:#091b3ee8;border-radius:32px;padding-inline:12px}
+.tzv4-stage .sb-book[data-story-screen] .countdown-floater{top:26px!important;right:28px!important;left:auto!important;width:174px!important;height:174px!important;background:radial-gradient(#fffbe9,#fce2a3)!important;border:12px ridge #dca540!important;box-shadow:0 6px 0 #64320b!important}
+.tzv4-stage .sb-book[data-story-screen] .countdown-floater:before,.tzv4-stage .sb-book[data-story-screen] .countdown-floater:after{display:none!important}
+.tzv4-stage .sb-book[data-story-screen] .countdown-floater .countdown-value{color:#341d08!important;font-size:45px!important}
 @keyframes sb-turn{from{opacity:.94;transform:perspective(2600px) rotateY(0deg)}to{opacity:0;transform:perspective(2600px) rotateY(-93deg)}}

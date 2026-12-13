@@ -69,17 +69,17 @@ export function StoryBook({scene,screen,data:d,motionOwned=false}:{scene:TadazzV
  const pct=percentagesFor(d,answers.length)
  const top=d.topIndex!=null?[d.topIndex]:topIndicesFor(d,answers.length)
  const results=screen===5, photo=screen===3, question=screen===2||photo
- const custom=count!==4 || Boolean(d.questionImage)
+ const custom=count!==4 || Boolean(d.questionImage) || (photo && answers.some(a=>!a.imageUrl || a.display==="text"))
  const teams=d.teams??[],offset=d.revealFromRank?0:(d.page??0)*4
  const rows=d.revealFromRank?teams:teams.slice(offset,offset+4)
  const tie=scene==="tie-break"
  const recap=["story-assembly","story-live","story-progress","round-recap"].includes(scene)
  const picks=tie?d.contestants:recap?d.winners:scene==="top-pick"?top.map(i=>answers[i]).filter(Boolean):undefined
- const heading=d.title || (tie?t.jointAudienceFavourite:scene==="story-live"?t.storyTime:scene==="story-assembly"?t.storyBuild:recap?t.roundRecap:scene==="top-pick"?t.mostChosenAnswer:t.upNext)
+ const heading=d.title || (tie?(picks?.length?t.jointAudienceFavourite:t.noVotes):scene==="story-live"?t.storyTime:scene==="story-assembly"?t.storyBuild:recap?t.roundRecap:scene==="top-pick"?t.mostChosenAnswer:t.upNext)
  const annotation=d.subtitle||d.note||d.eyebrow
  return <div className="sb-book" data-story-screen={screen} key={String(screen)+"-"+(d.questionKey??scene)} data-studio-element="animation">
  <img className="sb-art" alt="" src={screens[screen-1].url}/>
- {screen===1&&<>{text(d.title||t.storyBuild,28,35,44,18,100,true)}{text(annotation,30,57,40,9,54,false,"subtitle")}</>}
+ {screen===1&&<>{text(d.title||t.storyBuild,28,35,44,18,100,true)}{text(annotation||(d.title?t.storyBuild:undefined),30,57,40,9,54,false,"subtitle")}</>}
  {question&&<>
  <div data-native-question-heading data-testid="tadazz-question-panel" style={box(0,0,100,100)}>
  {text(d.question||d.questionImageText||d.title,photo?29:13,photo?6:19,photo?42:74,photo?10:25,photo?65:90,photo)}
@@ -92,7 +92,7 @@ export function StoryBook({scene,screen,data:d,motionOwned=false}:{scene:TadazzV
  const pos=custom?box((d.questionImage?32:7)+col*(d.questionImage?31:43),(photo?34:60)+row*step,d.questionImage?30:42,step-1):photo?box(15.5+37.5*col,32+31*row,32.2,28):box(5.2+45.6*col,60+18*row,44,15)
  const selected=d.selectedIndices?.includes(i)||d.selectedIndex===i
  const has=!!a.imageUrl&&a.display!=="text"
- return <PlatformButton key={i} type="button" size="sm" classNameContent="contents" className={"sb-answer"+(custom?" sb-panel":"")} style={pos} data-v4-choice={i} data-index={i} data-testid={"tadazz-card-"+i} data-studio-element={"answer:"+i} disabled={!d.interactive} aria-pressed={selected} aria-label={(i+1)+" "+a.title} onClick={()=>d.onSelectOption?.(i)}>
+ return <PlatformButton key={i} type="button" size="sm" classNameContent="contents" className={"sb-answer"+(custom?" sb-panel":"")+(has?"":" sb-text")} style={pos} data-v4-choice={i} data-index={i} data-testid={"tadazz-card-"+i} data-studio-element={"answer:"+i} disabled={!d.interactive} aria-pressed={selected} aria-label={(i+1)+" "+a.title} onClick={()=>d.onSelectOption?.(i)}>
  {picture(a,box(10,2,83,a.display==="image"?85:73))}
  {a.display!=="image"&& (photo&&has?text(a.title,15,79,70,21,45,false,"answer:"+i):text(a.title,photo?13:21,6,photo?78:74,88,photo?57:63,!photo||custom,"answer:"+i))}
  <span className="sb-number" data-studio-element={"answer-badge:"+i} style={photo?box(-4,-1,17,34):box(2,10,16,80)}>{i+1}</span>
@@ -111,7 +111,7 @@ export function StoryBook({scene,screen,data:d,motionOwned=false}:{scene:TadazzV
  {d.showPercentages!==false&&text(Math.round(pct[i])+"%",79,0,18,100,58,false,"results")}
  </div>)}
  </div>
- {d.mode!=="quiz"&&!pct.some(Boolean)&&text(t.noVotes,35,23,30,12,46,true,"results")}
+ {d.mode!=="quiz"&&!pct.some(Boolean)&&<div className="sb-empty" style={box(39,18,22,19)}>{text(t.noVotes,4,4,92,92,44,true,"results")}</div>}
  </>}
 {(screen===4||screen===9)&&<div data-testid="tadazz-leaderboard-screen" data-studio-element="leaderboard" data-total-entries={teams.length}>
  {text(d.title||t.leaderboard,31,screen===9?10:7,38,12,64,screen===9)}
@@ -132,7 +132,7 @@ export function StoryBook({scene,screen,data:d,motionOwned=false}:{scene:TadazzV
  {a&&picture(a,box(2,0,96,61))}
  {text(a?.title||t.noVotes,2,a?.imageUrl?62:0,96,a?.imageUrl?38:100,48,false,"results")}
  </PlatformButton>)}</div>:null}
- {text(annotation||(tie?(d.resolvedIndex!=null?t.choiceSelected:t.chooseOne):d.round?t.storyRound+" "+d.round:undefined),31,61,38,10,55,true,"subtitle")}
+ {text(annotation||(tie?(picks?.length?(d.resolvedIndex!=null?t.choiceSelected:t.chooseOne):undefined):d.round?t.storyRound+" "+d.round:undefined),31,61,38,10,55,true,"subtitle")}
  {scene==="story-live"&&<Clock data={d}/>}
  </>}
  {screen===7&&<>{text(d.title||t.storyRound+" "+(d.round??(scene==="round-one"?1:2)),22,27,56,29,120)}{text(annotation||t.storyBegin,34,63,32,11,53,true,"subtitle")}</>}
