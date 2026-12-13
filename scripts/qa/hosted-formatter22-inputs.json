@@ -1,0 +1,477 @@
+{
+  "schema": "TADAZZ_HOSTED_REVIEWED_FORMATTER22_INPUTS_V1",
+  "repository": "davidpovarsky/Razzia",
+  "branch": "recovery/tadazz-formatter22-v3-20261213-45bfb9f5",
+  "base": "81779d6e84c579dc49018277b9f433aac2562e4a",
+  "baseTree": "7c26df235f06c1e2143d4018484467450c08c73b",
+  "controls": {
+    "workflow": ".github/workflows/formatter-reviewed-source.yml",
+    "controller": "scripts/qa/hosted_formatter22.py",
+    "manifest": "scripts/qa/hosted-formatter22-inputs.json"
+  },
+  "expectedCommitChanges": [
+    {
+      "path": ".github/workflows/formatter-reviewed-source.yml",
+      "status": "A"
+    },
+    {
+      "path": ".github/workflows/studio-session-renewal.yml",
+      "status": "A"
+    },
+    {
+      "path": "extensions/src/presentation/answer-entrance-motion.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/answer-entrance-motion.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-motion.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-preview-scene.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-preview-scene.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/preview-sample-scene-data.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/preview-sample-scene-data.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/recap-playback.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/presentation/use-shared-answer-entrance.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/site/tests/browser/studio-session-renewal.spec.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/occasion-cover.ts",
+      "status": "M"
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeNativePreview.tsx",
+      "status": "M"
+    },
+    {
+      "path": "scripts/qa/hosted_formatter22.py",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted-formatter22-inputs.json",
+      "status": "A"
+    }
+  ],
+  "sources": [
+    {
+      "path": "extensions/src/presentation/show-library-preview/preview-sample-scene-data.ts",
+      "mode": "100644",
+      "bytes": 1727,
+      "sha256": "5ebe8cf4472a587438a9fb5808e940a44b2070d36ab7eceb20986970a290ab9c",
+      "gitBlob": "6e8b2dda4103aeeed19b679aa6a6e255a703e16d",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/application-preview-stage.tsx",
+      "mode": "100644",
+      "bytes": 36929,
+      "sha256": "957763511b534f8df32750f2ea00418a546994c2200dc3a090777b7b0fe4c7f7",
+      "gitBlob": "fb5685677e70254ff47af7427087b4d3e9b63165",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-preview-scene.ts",
+      "mode": "100644",
+      "bytes": 5075,
+      "sha256": "1d0335e9c35f3d59ff44bb439747bedc306c61fc8d0405f1fb272cc829e07ba3",
+      "gitBlob": "e95eaa2746c20c81750e29b95fe326ca97c8db3c",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/package-preview-scene.test.ts",
+      "mode": "100644",
+      "bytes": 5129,
+      "sha256": "7dc201fe8e0ea454f499e5b465f9e9fcba2640d71e40ee676420742b3ae8e08e",
+      "gitBlob": "6befcaeaf4c1a6d35ac144e9c887d5658771ed98",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/preview-sample-scene-data.test.ts",
+      "mode": "100644",
+      "bytes": 2438,
+      "sha256": "da6d4770c42fcc3b2dc42ec7d131c4121456ed5a64b7838c66565e3a70d35580",
+      "gitBlob": "b07f318c35de37f10770ef259ab374c1ad970cd8",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/site/web/studio/StudioThemeNativePreview.tsx",
+      "mode": "100644",
+      "bytes": 11905,
+      "sha256": "84d218344c5b215e5f8a92a8616aba4c0bb4359a8eab3989228cd5469ea997ec",
+      "gitBlob": "034804ef1c88c9acb54f076de3e8fc160147f07c",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/recap-playback.ts",
+      "mode": "100644",
+      "bytes": 3229,
+      "sha256": "309179c490342486c6c6bd20bf686eee5df829a4d2e5d50196add2ebf70f0bca",
+      "gitBlob": "c4d70f2eb87dc8ba7e155d0f1f0f6aa40357cd14",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-show/recap-playback.test.ts",
+      "mode": "100644",
+      "bytes": 7407,
+      "sha256": "9f747c6b8c8a907bf0cade8d87a221fff7c7f46a25f464018f2fc1337e223da4",
+      "gitBlob": "b494c1c01b032cb6fea9a56d2a0c81c1ae5f7013",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/site/web/marketing/occasion-cover.ts",
+      "mode": "100644",
+      "bytes": 1842,
+      "sha256": "786145429acf23367f9bcdd753946e73a339aec540efab7d9ff26d6d78ac9f2d",
+      "gitBlob": "bb8e06c27f6bdb50ad757cde93a46d2e648cd578",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/src/site/tests/browser/studio-session-renewal.spec.ts",
+      "mode": "100644",
+      "bytes": 10802,
+      "sha256": "f25a563bd910a8150594bc9004cd8766bd05cdd69899692df918244267ad4afc",
+      "gitBlob": "550c3023b7886d952316666d94ad652afb869220",
+      "cohort": "next11"
+    },
+    {
+      "path": ".github/workflows/studio-session-renewal.yml",
+      "mode": "100644",
+      "bytes": 37002,
+      "sha256": "ab89abd995463f596b61178438ea118249ade0b8bf364aaba1dd66bfaca5d66c",
+      "gitBlob": "05420efb89941071770287ed72678d641de708eb",
+      "cohort": "next11"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/picker-fixture/mock-queries.ts",
+      "mode": "100644",
+      "bytes": 673,
+      "sha256": "ed3a2bc8ddf49ef28152c908ccfdd1bf345464500b6958c62eb3a042e5fa6a7c",
+      "gitBlob": "752e04081d299083cb31457515fa7601d88aec48",
+      "cohort": "maintained6"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/mock-queries.ts",
+      "mode": "100644",
+      "bytes": 673,
+      "sha256": "ed3a2bc8ddf49ef28152c908ccfdd1bf345464500b6958c62eb3a042e5fa6a7c",
+      "gitBlob": "752e04081d299083cb31457515fa7601d88aec48",
+      "cohort": "maintained6"
+    },
+    {
+      "path": "extensions/qa/presentation-audio-20261204/catalogue-native-transition.tsx",
+      "mode": "100644",
+      "bytes": 3293,
+      "sha256": "f85a41dbb7c28672d48090c22934c81005d27054099084462933ee4e851c31ef",
+      "gitBlob": "7e72d1883526492782bf1cbe4338efc695eb6872",
+      "cohort": "maintained6"
+    },
+    {
+      "path": "extensions/qa/presentation-audio-20261204/catalogue-transport.tsx",
+      "mode": "100644",
+      "bytes": 2742,
+      "sha256": "414651ad465b48b4f843b8c090a1c7849f11420485aa498eea65b5aa92a8beef",
+      "gitBlob": "830edc9ae1ad9b89d8d9c9622def0bf8216e2312",
+      "cohort": "maintained6"
+    },
+    {
+      "path": "extensions/qa/presentation-audio-20261204/fixture.tsx",
+      "mode": "100644",
+      "bytes": 3484,
+      "sha256": "fdc61e87cc68ab0cda8bbf76001db5da30fe20894d00435d44b530a73fe500fa",
+      "gitBlob": "ed6a463ab56d5aed46e3527963f5436afc573a81",
+      "cohort": "maintained6"
+    },
+    {
+      "path": "extensions/qa/readability/run.mjs",
+      "mode": "100644",
+      "bytes": 16194,
+      "sha256": "50625769bab41a7e32e13534b93440e645d95fe60bafcf0616bc0485d579bc8e",
+      "gitBlob": "7f1dbbbe2fbff39aaa01bb6ddb7d58b0645555d7",
+      "cohort": "maintained6"
+    },
+    {
+      "path": "extensions/src/presentation/answer-entrance-motion.ts",
+      "mode": "100644",
+      "bytes": 8466,
+      "sha256": "5bd85219881ea860e88065525db06e86881aaa11cedd386b9709c5cc8b461d08",
+      "gitBlob": "779b8eae7cf4ee7d1127c88b19ed18fc5b3a4448",
+      "cohort": "Entrance5"
+    },
+    {
+      "path": "extensions/src/presentation/answer-entrance-motion.test.ts",
+      "mode": "100644",
+      "bytes": 1632,
+      "sha256": "f2f9b3ff02e99acbd05e4a7dd0f87c1c230ba5aa97b13481b47025cdbbc8aa6b",
+      "gitBlob": "0b2adaa138cbbadd782f942b581316a37a373816",
+      "cohort": "Entrance5"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-motion.ts",
+      "mode": "100644",
+      "bytes": 13916,
+      "sha256": "34ca323fb8184f6d05bce8c178f3e81732857ff3af49287291d6572b0cb30e9d",
+      "gitBlob": "12595f3a72b95b0d7bb68d0d67ac638c03297722",
+      "cohort": "Entrance5"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-v4/motion.ts",
+      "mode": "100644",
+      "bytes": 63285,
+      "sha256": "0adfa4344998b8aab28611cf7bc809cd905a7e002dfd6603247422fcff427105",
+      "gitBlob": "bb9c933546944234edd26434f6d94f33f9baf1d1",
+      "cohort": "Entrance5"
+    },
+    {
+      "path": "extensions/src/presentation/use-shared-answer-entrance.ts",
+      "mode": "100644",
+      "bytes": 3315,
+      "sha256": "0e9a136a5f0f6f19c3f9443e9016d3b8f2204cf9a87446f2217b9684e6866123",
+      "gitBlob": "605b109b10194747e9812e92679f6e409b56ff34",
+      "cohort": "Entrance5"
+    }
+  ],
+  "configs": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 767,
+      "sha256": "c64aad437345c2c3174f5cd7f55024c111ff603fafe7e68776b6f4199cbb4faf",
+      "gitBlob": "0a002267583df1dfa748c8bf516821ec91d7164a"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "bytes": 9487,
+      "sha256": "6e43d100f3544e37e96499ce9def701e17f15e21d676fde70ff247cb5dafdd85",
+      "gitBlob": "0820412b8117afddfe37ec4d300dedb2d654d9c7"
+    },
+    {
+      "path": ".prettierrc.json",
+      "mode": "100644",
+      "bytes": 209,
+      "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97",
+      "gitBlob": "8152947c792c5efdcacabf83db1ab8728fba76a1"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "bytes": 1284,
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd",
+      "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef"
+    },
+    {
+      "path": "extensions/.gitignore",
+      "mode": "100644",
+      "bytes": 20,
+      "sha256": "790e3169bc19b046fe55ba1da6d13b976c28363c8c00462a2195fe5faf260910",
+      "gitBlob": "b9470778764f72c5257a3361590d2994547f90e1"
+    },
+    {
+      "path": "extensions/package.json",
+      "mode": "100644",
+      "bytes": 5376,
+      "sha256": "eefda15fd09e7a429d9d37266bb0cdb67bc9f3073b42e5df33d4ac360ab84888",
+      "gitBlob": "280f9d982b53bf1c45540dfa5d8898f18acdb3a6"
+    },
+    {
+      "path": "extensions/qa/catalog-inventory-20261204/.gitignore",
+      "mode": "100644",
+      "bytes": 222,
+      "sha256": "1596c8b052088a7df5e4413fb6d420e4a105759187c4625370200a393e55e52b",
+      "gitBlob": "11069cb9b384afccbdc6d5f7a597ebbe8d30dada"
+    },
+    {
+      "path": "extensions/qa/rich-media-picker-20261203/.gitignore",
+      "mode": "100644",
+      "bytes": 64,
+      "sha256": "dd16394089d8aee782a36a158a97042315603c2f0967a2ae580abb436acdbb53",
+      "gitBlob": "62d198663b3c61b346d8bc7d1034a30b13a82df0"
+    },
+    {
+      "path": "extensions/qa/presentation-audio-20261204/.gitignore",
+      "mode": "100644",
+      "bytes": 29,
+      "sha256": "14f47a2e356c59a9d431ca59f42cb531539a80176faea3749da9b54b1816e04a",
+      "gitBlob": "a3259b2f9afd8e570da34b849fd40e629fc64672"
+    }
+  ],
+  "pinnedReadonlyInputs": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "bytes": 2631,
+      "sha256": "a7b9e2f5bf2c66aadff08c731de8319559d3c0c14decf9b5843cf1343f1bfe27",
+      "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "bytes": 242460,
+      "sha256": "e09b441ab585c0785b060e63b7b722af5ac65d7542837886f4df23f1351038de",
+      "gitBlob": "51863a40725a652d4abcd6023d14bed469e44380"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "bytes": 407,
+      "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a",
+      "gitBlob": "83767511b81966538c73f4721d45d6a080e35f0c"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "mode": "100644",
+      "bytes": 4399,
+      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
+      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+    }
+  ],
+  "formatterConfigBasenames": [
+    ".editorconfig",
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "AGENTS.md",
+    "AGENTS.override.md",
+    "package.json",
+    "package.yaml",
+    "package.yml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+  ],
+  "formatterAncestorDirectories": [
+    "",
+    ".github",
+    ".github/workflows",
+    "extensions",
+    "extensions/qa",
+    "extensions/qa/catalog-inventory-20261204",
+    "extensions/qa/catalog-inventory-20261204/picker-fixture",
+    "extensions/qa/presentation-audio-20261204",
+    "extensions/qa/readability",
+    "extensions/qa/rich-media-picker-20261203",
+    "extensions/src",
+    "extensions/src/presentation",
+    "extensions/src/presentation/package-runtime",
+    "extensions/src/presentation/show-library-preview",
+    "extensions/src/presentation/tadazz-show",
+    "extensions/src/presentation/tadazz-v4",
+    "extensions/src/site",
+    "extensions/src/site/tests",
+    "extensions/src/site/tests/browser",
+    "extensions/src/site/web",
+    "extensions/src/site/web/marketing",
+    "extensions/src/site/web/studio"
+  ],
+  "dependencyRoots": [
+    "node_modules",
+    "extensions/node_modules",
+    "packages/web/node_modules"
+  ],
+  "toolchain": {
+    "node": {
+      "version": "26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "bytes": 152966624,
+      "sha256": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6"
+    },
+    "pnpmVersion": "11.29.1",
+    "prettierVersion": "3.9.10",
+    "tailwindPluginVersion": "0.8.1",
+    "prettierIntegrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
+    "tailwindPluginIntegrity": "sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw=="
+  },
+  "bounds": {
+    "memoryReserveBytes": 4294967296,
+    "diskReserveBytes": 4294967296,
+    "formatMemoryMax": 1073741824,
+    "formatCpuPercent": 100,
+    "formatTasksMax": 64,
+    "formatUnitSeconds": 90,
+    "formatStageSeconds": 20,
+    "swapMax": 0,
+    "stopSeconds": 5,
+    "dependencyMemoryMax": 4294967296,
+    "dependencyCpuPercent": 200,
+    "dependencyTasksMax": 128,
+    "dependencyUnitSeconds": 300,
+    "dependencyCommandSeconds": 270,
+    "perLogBytes": 16777216,
+    "controlBytes": 134217728,
+    "publicArtifactBytes": 134217728,
+    "sourceFileMaxBytes": 1048576,
+    "dependencyEntries": 100000,
+    "dependencyTotalBytes": 4294967296
+  },
+  "formatterStages": [
+    "--debug-check",
+    "--write",
+    "--check"
+  ],
+  "logLevel": "warn",
+  "originalIgnoreRetained": true,
+  "forceIgnored": false,
+  "status": "HELD_SOURCE_ONLY_NOT_EXECUTED",
+  "nativeFailedGraphReused": false,
+  "automaticRetry": false,
+  "applicationTestsRun": false,
+  "sourcePublicationByJob": false,
+  "existingSourcePolicy": {
+    "protectedManifest": "scripts/qa/immutable-lint-evidence.sha256",
+    "protectedCount": 32,
+    "failedGcpGraph": "CLOSED_NOT_REUSED",
+    "failedGraphReceipt": "7YAE7ZJF",
+    "freshDependencyImportMethod": "copy",
+    "newArtifactScope": "Public source/configuration bytes and controlled fresh formatter/dependency evidence only; no old sealed evidence is read, decrypted, or reclassified."
+  }
+}
