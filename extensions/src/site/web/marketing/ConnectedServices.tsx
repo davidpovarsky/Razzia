@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next"
+import { siteText as t } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import policyStyles from "./legal-policies.css?inline"
 
@@ -133,52 +135,56 @@ export function ConnectedServicesPage() {
 }
 
 export function SupportPage() {
+  const { i18n } = useTranslation("tadazzSite")
+  const he = (i18n.resolvedLanguage ?? i18n.language).startsWith("he")
+
   return (
     <article
       className="section wrap site-policy"
-      lang="en"
-      dir="ltr"
+      lang={he ? "he" : "en"}
+      dir={he ? "rtl" : "ltr"}
       aria-labelledby="support-title"
     >
       <style>{policyStyles}</style>
       <h1 className="h1" id="support-title">
-        Tadazz support
+        {t("Tadazz support")}
       </h1>
       <p>
-        For help with your account, Google or Apple sign-in, quiz creation, a
-        connected AI service, a purchase or a privacy request, email
-        <a href="mailto:hello@tadazz.com"> hello@tadazz.com</a>.
+        {t(
+          "For help with your account, Google or Apple sign-in, quiz creation, a connected AI service, a purchase or a privacy request, email",
+        )}
+        <a href="mailto:hello@tadazz.com" dir="ltr"> hello@tadazz.com</a>.
       </p>
       <p>
-        Tell us what you were trying to do, the page or integration you used,
-        and any error message. Include a purchase reference when asking about a
-        payment. Do not send passwords, sign-in codes, access tokens or full
-        card details. Avoid including participant data that is not needed to
-        explain the issue.
+        {t(
+          "Tell us what you were trying to do, the page or integration you used, and any error message. Include a purchase reference when asking about a payment. Do not send passwords, sign-in codes, access tokens or full card details. Avoid including participant data that is not needed to explain the issue.",
+        )}
       </p>
-      <h2>Useful links</h2>
+      <h2>{t("Useful links")}</h2>
       <ul>
         <li>
           <SiteLink href="/?view=integrations">
-            Using the AI integrations
+            {t("Using the AI integrations")}
           </SiteLink>
         </li>
         <li>
-          <SiteLink href="/login">Sign in or reset your password</SiteLink>
+          <SiteLink href="/login">
+            {t("Sign in or reset your password")}
+          </SiteLink>
         </li>
         <li>
-          <SiteLink href="/?view=privacy">Privacy policy</SiteLink>
+          <SiteLink href="/?view=privacy">{t("Privacy policy")}</SiteLink>
         </li>
         <li>
-          <SiteLink href="/?view=terms">Terms and conditions</SiteLink>
+          <SiteLink href="/?view=terms">{t("Terms and conditions")}</SiteLink>
         </li>
         <li>
           <SiteLink href="/?view=refunds">
-            Refund and cancellation policy
+            {t("Refund and cancellation policy")}
           </SiteLink>
         </li>
       </ul>
-      <p>Tadazz is operated by Golda Sterling trading as Tadazz.</p>
+      <p>{t("Tadazz is operated by Golda Sterling trading as Tadazz.")}</p>
     </article>
   )
 }
