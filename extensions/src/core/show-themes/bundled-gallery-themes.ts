@@ -1,5 +1,6 @@
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
+import { numberQuestCoverArt } from "./number-quest-cover-art"
 import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
 import galleryAssets from "./gallery-assets.json" with { type: "json" }
@@ -671,8 +672,36 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
   return showThemeDefinitionSchema.parse(theme)
 })
 
+const galleryThemes = styles.map(makeGalleryTheme)
+
+// A new immutable revision updates the cover without rewriting existing pins.
+const numberQuestCoverTheme = (() => {
+  const previous = galleryThemes.find(
+    (theme) => theme.id === numberQuestCoverArt.id,
+  )
+  if (!previous) throw new Error("Missing original Number Quest theme")
+  const theme = structuredClone(previous)
+  const assetId = "number-quest.original.cover"
+  theme.version = numberQuestCoverArt.version
+  theme.assets.push({
+    id: assetId,
+    url: numberQuestCoverArt.url,
+    kind: "image",
+    sha256: numberQuestCoverArt.sha256,
+    bytes: numberQuestCoverArt.bytes,
+    rights: "owner-authorized",
+    provenance:
+      "Goldy's original Number Quest cover composition with native Tadazz branding. Source SHA-256: " +
+      numberQuestCoverArt.source_sha256,
+    preload: "slot",
+  })
+  theme.posterAssetId = assetId
+  return showThemeDefinitionSchema.parse(theme)
+})()
+
 export const bundledGalleryThemes = Object.freeze([
-  ...styles.map(makeGalleryTheme),
+  ...galleryThemes,
+  numberQuestCoverTheme,
   ...legacyCelebrations,
   ...celebrationCoverThemes,
   storyBuilderTheme,

@@ -26,6 +26,7 @@ const classicCoverRevisions = Object.freeze({
   "birthday-spotlight": "1.1.0",
   "through-the-years": "1.1.0",
   "the-big-12": "1.1.0",
+  "number-quest": "1.1.0",
 })
 
 const normalize = (value) => value.replace(/\s+/gu, " ").trim()
