@@ -245,11 +245,14 @@ export function planAnswerEntrance(
           ".answer-title, .photo-option-label, .answer-image, .tdz-answer-card__caption, .tdz-answer-card__photo",
         ),
       )
-      const contents = figure
-        ? [figure]
-        : marked.length
-          ? marked
-          : Array.from(card.querySelectorAll("p, img"))
+      let contents = marked
+
+      if (figure) {
+        contents = [figure]
+      } else if (!marked.length) {
+        contents = Array.from(card.querySelectorAll("p, img"))
+      }
+
       for (const content of contents) {
         tracks.push(
           track(

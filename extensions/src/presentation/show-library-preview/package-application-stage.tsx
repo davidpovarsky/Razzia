@@ -544,6 +544,22 @@ export function PackageApplicationPreviewStage({
     scenePreset: scene.kind === "scene" ? scene.scene.preset : undefined,
   })
 
+  const previewPackageId = () => {
+    if ("kind" in context && context.kind === "published-package") {
+      return undefined
+    }
+
+    if ("kind" in context) {
+      return context.receipts.find(
+        (receipt) =>
+          receipt.sourceDigest === theme.definition.runtime?.sourceDigest &&
+          receipt.buildDigest === theme.definition.runtime.buildDigest,
+      )?.uploadId
+    }
+
+    return context.uploadId
+  }
+
   return (
     <I18nextProvider i18n={labels.i18n}>
       <ShowThemeScope theme={theme}>
@@ -556,19 +572,7 @@ export function PackageApplicationPreviewStage({
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}
           data-preview-question-total={count}
-          data-preview-package={
-            "kind" in context && context.kind === "published-package"
-              ? undefined
-              : "kind" in context
-                ? context.receipts.find(
-                    (receipt) =>
-                      receipt.sourceDigest ===
-                        theme.definition.runtime?.sourceDigest &&
-                      receipt.buildDigest ===
-                        theme.definition.runtime.buildDigest,
-                  )?.uploadId
-                : context.uploadId
-          }
+          data-preview-package={previewPackageId()}
           data-preview-publication={
             "kind" in context && context.kind === "published-package"
               ? context.publicationDigest
