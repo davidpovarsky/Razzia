@@ -1,3 +1,4 @@
+import { TZILA_PILOT_SECRET } from "../utils/constants"
 import { test, expect } from "@playwright/test"
 import {
   computeCanonicalBaseDigest,
@@ -91,7 +92,7 @@ test("live overlays preserve paused question, private phone identity, redial and
   const stage = host.getByTestId("tadazz-show")
   const pilot = async (data: Record<string, unknown>) => {
     const response = await request.post("/api/games/pilot-phone", {
-      headers: { "x-tada-pilot-secret": "host-overlay-loopback-only" },
+      headers: { "x-tada-pilot-secret": TZILA_PILOT_SECRET },
       data,
     })
     expect(response.ok(), await response.text()).toBe(true)
