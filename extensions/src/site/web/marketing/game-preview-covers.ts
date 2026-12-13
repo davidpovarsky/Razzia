@@ -28,6 +28,7 @@ const covers = new Set<string>([
 ])
 
 export function gamePreviewCover(id: string): string | undefined {
+  if (id === "story") return "/tadazz-show/gallery/story-builder-original.png"
   if (id === "around-the-world")
     return "/tadazz-show/gallery/around-the-world-original.png"
   if (id === "time-travellers")

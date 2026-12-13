@@ -716,6 +716,16 @@ export const TadazzV4Stage = forwardRef<
   if (view) {
     const sceneData = {
       ...data,
+      ...(view.scene === "grand-opening" &&
+      !data.eventArtworkUrl &&
+      theme?.definition.id === "story-builder" &&
+      theme.definition.version === "1.1.0"
+        ? {
+            eventArtworkUrl: theme.definition.assets.find(
+              (a) => a.id === theme.definition.posterAssetId,
+            )?.url,
+          }
+        : {}),
       showPercentages: data.showPercentages ?? showPercentagesRef.current,
     }
     sceneContent = originalFamily ? (

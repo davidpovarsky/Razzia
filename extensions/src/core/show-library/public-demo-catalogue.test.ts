@@ -125,6 +125,13 @@ describe("published gallery games", () => {
       expect(questions.length).toBeGreaterThanOrEqual(5)
 
       if (metadata.id === "story") {
+        expect(show.posterUrl).toBe(
+          "/tadazz-show/gallery/story-builder-original.png",
+        )
+        expect(show.defaults?.showTheme).toMatchObject({
+          id: "story-builder",
+          version: "1.1.0",
+        })
         expect(show.cards[0]).toMatchObject({
           kind: "animation",
           preset: "grand-opening",

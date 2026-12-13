@@ -768,6 +768,21 @@ worldTheme.assets.push({
   preload: "slot",
 })
 worldTheme.posterAssetId = "around-the-world.poster"
+const storyCoverTheme = structuredClone(storyBuilderTheme)
+storyCoverTheme.version = "1.1.0"
+const storyPoster = officeArt.find((a) => a.name === "story-builder-original")!
+storyCoverTheme.assets.push({
+  id: "story-builder.poster",
+  url: storyPoster.url,
+  sha256: storyPoster.sha256,
+  bytes: storyPoster.bytes,
+  kind: "image",
+  rights: "owner-authorized",
+  provenance:
+    "Creating Worlds original PNG sheets supplied by Goldy, 13 Dec 2026. Round one categories 1–4, panels 2, 4, 2, 2. Source ZIP SHA-256 fab0dc453776585446f063ff28aebeb2000146cf7a0a57145ab5105b321bc2ca.",
+  preload: "slot",
+})
+storyCoverTheme.posterAssetId = "story-builder.poster"
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
@@ -776,5 +791,6 @@ export const bundledGalleryThemes = Object.freeze([
   ...legacyCelebrations,
   ...celebrationCoverThemes,
   storyBuilderTheme,
+  storyCoverTheme,
   staffTheme,
 ])

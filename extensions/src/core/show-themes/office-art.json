@@ -22,5 +22,11 @@
     "url": "/tadazz-show/gallery/around-the-world-original.png",
     "sha256": "e89c6279b1626bc1a24a52187ee5e4d65588c7f0d2009a6b3ad8097dce5871d6",
     "bytes": 2482497
+  },
+  {
+    "name": "story-builder-original",
+    "url": "/tadazz-show/gallery/story-builder-original.png",
+    "sha256": "a802afba89b9ea7732cdafd79d32489fd129211df74208a28a5d2f93fee66f59",
+    "bytes": 1354514
   }
 ]
