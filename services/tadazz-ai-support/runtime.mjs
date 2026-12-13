@@ -125,11 +125,7 @@ export class SupportRuntime {
   remember(
     channel,
     actor,
-    binding,
-    deadline,
-    text,
-    answer,
-    topic = "knowledge",
+    { binding, deadline, text, answer, topic = "knowledge" },
   ) {
     const owner = this.store.actor(channel, actor)
     const key = `${owner}:${binding.sessionId}`
@@ -162,7 +158,7 @@ export class SupportRuntime {
       ? current
       : null
   }
-  timedOutHandoff(channel, actor, binding, topic, lang, signal) {
+  timedOutHandoff(channel, actor, { binding, topic, lang, signal }) {
     const current = this.ownedBinding(channel, actor, binding)
 
     if (!signal?.aborted || !current) {
@@ -179,7 +175,11 @@ export class SupportRuntime {
 
     return result("human", lang, { handoff: true })
   }
-  async currentTurn(channel, actor, binding, deadline, signal, native = false) {
+  async currentTurn(
+    channel,
+    actor,
+    { binding, deadline, signal, native = false },
+  ) {
     const fresh = await this.auth(binding.principal, signal)
 
     if (nativeClientCancelled(native, signal)) {
@@ -646,21 +646,24 @@ export class SupportRuntime {
       })
     }
 
-    const fresh = await this.currentTurn(
-      channel,
-      actor,
-      b,
-      t.deadline,
+    const fresh = await this.currentTurn(channel, actor, {
+      binding: b,
+      deadline: t.deadline,
       signal,
-      Boolean(native),
-    )
+      native: Boolean(native),
+    })
 
     if (!fresh) {
       if (nativeClientCancelled(native, signal)) {
         return null
       }
 
-      return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
+      return this.timedOutHandoff(channel, actor, {
+        binding: b,
+        topic,
+        lang,
+        signal,
+      })
     }
 
     // Repeat failure report after two support turns rather than endless advice.
@@ -719,8 +722,19 @@ export class SupportRuntime {
         audio = null
       }
 
-      if (!(await this.currentTurn(channel, actor, b, t.deadline, signal))) {
-        return this.timedOutHandoff(channel, actor, b, topic, lang, signal)
+      if (
+        !(await this.currentTurn(channel, actor, {
+          binding: b,
+          deadline: t.deadline,
+          signal,
+        }))
+      ) {
+        return this.timedOutHandoff(channel, actor, {
+          binding: b,
+          topic,
+          lang,
+          signal,
+        })
       }
 
       if (!validReplyWav(audio)) {
@@ -742,7 +756,13 @@ export class SupportRuntime {
       return null
     }
 
-    this.remember(channel, actor, b, t.deadline, text, answer.text, topic)
+    this.remember(channel, actor, {
+      binding: b,
+      deadline: t.deadline,
+      text,
+      answer: answer.text,
+      topic,
+    })
 
     return {
       topic,

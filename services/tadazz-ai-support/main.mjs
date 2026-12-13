@@ -339,10 +339,12 @@ export function startSupportService(env = process.env) {
         ? metaTemplateTransport(cfg.meta)
         : skippedUnconfiguredTransport(),
     },
-    Date.now,
     {
-      ...cfg.reminders,
-      unconfiguredChannels,
+      clock: Date.now,
+      options: {
+        ...cfg.reminders,
+        unconfiguredChannels,
+      },
     },
   )
 

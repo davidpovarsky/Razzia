@@ -123,7 +123,7 @@ test("1b. Channel decoupling: Resend email delivers immediately while unconfigur
       },
       whatsapp: skippedUnconfiguredTransport(),
     },
-    () => now,
+    { clock: () => now },
   )
 
   const count = await worker.runBatch(4)
@@ -461,7 +461,7 @@ test("3. Outbox receipt race: delivery webhook arriving while sending/in_flight 
         }),
       whatsapp: skippedUnconfiguredTransport(),
     },
-    () => now,
+    { clock: () => now },
   )
 
   await worker.runOne()
@@ -498,8 +498,10 @@ test("3b. Bounded P0 unacknowledged reminders: max 2 reminders at 10m intervals;
         }),
       whatsapp: skippedUnconfiguredTransport(),
     },
-    () => now,
-    { reminderIntervalMs: 10 * 60_000, maxReminders: 2 },
+    {
+      clock: () => now,
+      options: { reminderIntervalMs: 10 * 60_000, maxReminders: 2 },
+    },
   )
 
   // Initial send: 2 emails + 2 skipped whatsapp
@@ -571,7 +573,7 @@ test("3c. Crisp bot-echo prevention (fingerprint & content) + non-text attachmen
         })
       }),
   })
-  const alerts = new AlertWorker(policy, {}, clock)
+  const alerts = new AlertWorker(policy, {}, { clock })
   const crisp = { enabled: true, websiteId: WEBSITE_ID, signingSecret: KEY }
   const sentWeb = []
   const sentWa = []
@@ -932,7 +934,7 @@ test("6. Schema migrations (PRAGMA user_version), full retention maintain() & op
         })
       }),
   })
-  const alerts = new AlertWorker(policy, {}, clock)
+  const alerts = new AlertWorker(policy, {}, { clock })
 
   // Populate data for accDel and accKeep
   const c1 = await rt.issue({
@@ -1522,7 +1524,7 @@ test("7d. Voice /internal/voice/eligible, /internal/voice/begin-caller, return_t
       }),
   })
 
-  const alerts = new AlertWorker(policy, {}, clock)
+  const alerts = new AlertWorker(policy, {}, { clock })
   const { server } = createSupportServer({
     runtime: rt,
     store,

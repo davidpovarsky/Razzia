@@ -418,10 +418,11 @@ export const activityText = (
 
 export function useActivityText() {
   const { i18n: instance } = useTranslation("tadazzActivity")
+  const languageState: { language?: string } = instance
 
   return {
     t: activityText,
-    locale: instance.resolvedLanguage ?? instance.language ?? "en",
+    locale: instance.resolvedLanguage ?? languageState.language ?? "en",
     dir: instance.dir(),
   }
 }

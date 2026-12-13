@@ -84,31 +84,50 @@ export function editTimerSound(
   TIMER_SOUND_STAGES.forEach((id, index) => {
     const stage = resolve(id)
 
-    if (change.mode === "inherit") {
-      Reflect.deleteProperty(next, id)
-    } else if (change.mode === "mute") {
-      next[id] = { mode: "mute", volume: 0, loop: false }
-    } else if (change.mode === "recording") {
-      next[id] = {
-        mode: "custom",
-        url: change.url,
-        volume: peak > 0 ? stage.volume : defaults[index],
-        loop: false,
-      }
-    } else if (change.mode === "volume" && stage.url) {
-      next[id] = {
-        mode: "custom",
-        url: stage.url,
-        volume: Math.max(
-          0,
-          Math.min(
-            1,
-            change.volume *
-              (peak > 0 ? stage.volume / peak : defaults[index] / defaults[2]),
-          ),
-        ),
-        loop: false,
-      }
+    switch (change.mode) {
+      case "inherit":
+        Reflect.deleteProperty(next, id)
+
+        break
+
+      case "mute":
+        next[id] = { mode: "mute", volume: 0, loop: false }
+
+        break
+
+      case "recording":
+        next[id] = {
+          mode: "custom",
+          url: change.url,
+          volume: peak > 0 ? stage.volume : defaults[index],
+          loop: false,
+        }
+
+        break
+
+      case "volume":
+        if (stage.url) {
+          next[id] = {
+            mode: "custom",
+            url: stage.url,
+            volume: Math.max(
+              0,
+              Math.min(
+                1,
+                change.volume *
+                  (peak > 0
+                    ? stage.volume / peak
+                    : defaults[index] / defaults[2]),
+              ),
+            ),
+            loop: false,
+          }
+        }
+
+        break
+
+      default:
+        break
     }
   })
 

@@ -439,15 +439,13 @@ function replaceBoundConversation(f, channel) {
     true,
   )
   const binding = f.store.binding(channel, "synthetic-actor")
-  f.runtime.remember(
-    channel,
-    "synthetic-actor",
+  f.runtime.remember(channel, "synthetic-actor", {
     binding,
-    admission.deadline,
-    "new owner's question",
-    "new owner's answer",
-    "save",
-  )
+    deadline: admission.deadline,
+    text: "new owner's question",
+    answer: "new owner's answer",
+    topic: "save",
+  })
 
   return binding
 }

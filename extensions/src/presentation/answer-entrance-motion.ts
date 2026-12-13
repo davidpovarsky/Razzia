@@ -192,8 +192,10 @@ export function planAnswerEntrance(
     const track = (
       target: Element,
       frames: Keyframe[],
-      duration: number,
-      offset = 0,
+      { duration, offset = 0 }: {
+        duration: number
+        offset: number | undefined
+      },
     ): AnswerEntranceTrack => ({
       target,
       frames: preserveSurface(target, frames),
@@ -210,7 +212,7 @@ export function planAnswerEntrance(
           stage.clientHeight || 1080,
           anchor,
         ),
-        spec.durationMs,
+        { duration: spec.durationMs, offset: undefined },
       ),
     ]
 
@@ -232,7 +234,7 @@ export function planAnswerEntrance(
               { offset: 0.77, opacity: 1, transform: "scale(.94)" },
               { opacity: 1, transform: "none" },
             ],
-            530,
+            { duration: 530, offset: undefined },
           ),
         )
       }
@@ -262,8 +264,7 @@ export function planAnswerEntrance(
               { offset: 0.75, opacity: 1, transform: "translateX(3px)" },
               { opacity: 1, transform: "none" },
             ],
-            480,
-            390,
+            { duration: 480, offset: 390 },
           ),
         )
       }

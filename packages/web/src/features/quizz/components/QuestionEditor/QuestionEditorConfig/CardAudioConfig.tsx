@@ -125,7 +125,10 @@ function CardAudioPanel({
     ...(media.data?.media ?? []),
     ...(extras?.mediaCatalog ?? []),
   ]
-  const stopPreview = useCallback(() => setPreviewTrack(null), [setPreviewTrack])
+  const stopPreview = useCallback(
+    () => setPreviewTrack(null),
+    [setPreviewTrack],
+  )
   // A different pack or edited card revokes a pending preview, including async play().
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- Synchronize the external audio element with its new source.
@@ -472,9 +475,9 @@ function CardAudioPanel({
               }
 
               setFailed(null)
-              const tracks = timerSoundTracks(
-                resolveTimerStage,
-              ).filter((track) => track.url && track.volume > 0)
+              const tracks = timerSoundTracks(resolveTimerStage).filter(
+                (track) => track.url && track.volume > 0,
+              )
               const first = tracks.at(0)
               const remaining = tracks.slice(1)
               setPreviewTrack(

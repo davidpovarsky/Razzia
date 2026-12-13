@@ -28,7 +28,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { createExtensionRoutes } from "./api/routes"
 import { createStagedJournal, recoverJournals } from "./storage/journal"
 import { readSidecar, writeSidecar } from "./storage/sidecar"
-function requireMediaObservationRecord(value: unknown): Record<string, unknown> {
+function requireMediaObservationRecord(
+  value: unknown,
+): Record<string, unknown> {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("Invalid media test observation record")
   }
@@ -1453,7 +1455,8 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     const baseFile = getPath(`quizz/${showId}.json`)
     const app = createExtensionRoutes({
       getPath,
-      getQuizzById: (): unknown => JSON.parse(fs.readFileSync(baseFile, "utf8")),
+      getQuizzById: (): unknown =>
+        JSON.parse(fs.readFileSync(baseFile, "utf8")),
       saveQuizz: (data) => {
         fs.writeFileSync(
           baseFile,
@@ -1573,7 +1576,9 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     expect(rawCatalogEntry).not.toHaveProperty("size")
     expect(quizExtrasV2Schema.safeParse(raw).success).toBe(true)
     const fetched = await app.request(`/quizzes/${showId}`)
-    expect(requireMediaObservationRecord(await fetched.json()).extras).toEqual(after)
+    expect(requireMediaObservationRecord(await fetched.json()).extras).toEqual(
+      after,
+    )
 
     const saved = await app.request(`/quizzes/${showId}`, {
       method: "PUT",
@@ -1650,7 +1655,9 @@ describe("Gate C: Persistent Media Catalog & Reference-Safe Deletion", () => {
     const committed = requireMediaObservationRecord(
       JSON.parse(fs.readFileSync(sidecar, "utf8")),
     )
-    const [committedCatalogEntry] = requireMediaObservationArray(committed.mediaCatalog)
+    const [committedCatalogEntry] = requireMediaObservationArray(
+      committed.mediaCatalog,
+    )
     expect(quizExtrasV2Schema.safeParse(committed).success).toBe(true)
     expect(committedCatalogEntry).not.toHaveProperty("format")
     expect(committedCatalogEntry).not.toHaveProperty("size")

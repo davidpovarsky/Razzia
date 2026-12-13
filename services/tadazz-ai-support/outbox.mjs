@@ -9,7 +9,11 @@ const maxAttempts = 5
 const retryMs = [15000, 60000, 300000, 900000, 3600000]
 
 export class AlertWorker {
-  constructor(policy, transports = {}, clock = Date.now, options = {}) {
+  constructor(
+    policy,
+    transports = {},
+    { clock = Date.now, options = {} } = {},
+  ) {
     this.policy = policy
     this.db = policy.db
     this.transports = transports
