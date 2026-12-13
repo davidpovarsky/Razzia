@@ -29,8 +29,14 @@ export function previewSampleSceneData(
     tr: "Örnek oyuncu",
     vi: "Người chơi mẫu",
   }
-  const revealFromRank =
-    celebration === "podium" ? 3 : celebration === "leaderboard" ? 5 : undefined
+  let revealFromRank: 3 | 5 | undefined = undefined
+
+  if (celebration === "podium") {
+    revealFromRank = 3
+  } else if (celebration === "leaderboard") {
+    revealFromRank = 5
+  }
+
   const scores = [1480, 1320, 1150, 960, 830]
 
   return {

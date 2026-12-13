@@ -89,6 +89,11 @@
   font-size: 24px;
   color: #dde5ff;
 }
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-question-count {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-question {
   position: absolute;
   inset: 205px 235px auto;

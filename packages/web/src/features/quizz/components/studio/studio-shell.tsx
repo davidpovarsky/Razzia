@@ -113,13 +113,17 @@ const StudioContent = () => {
     )
   }
 
+  const renderSelectedEditor = () => {
+    if (selectedTimelineItem?.kind === "question") {
+      return <QuestionEditor />
+    }
+
+    return selectedTimelineItem ? <StudioSceneEditor /> : null
+  }
+
   return (
     <StudioPersistentWorkspace>
-      {selectedTimelineItem?.kind === "question" ? (
-        <QuestionEditor />
-      ) : selectedTimelineItem ? (
-        <StudioSceneEditor />
-      ) : null}
+      {renderSelectedEditor()}
     </StudioPersistentWorkspace>
   )
 }

@@ -363,10 +363,13 @@ function FamilyQuestion({
               {labels.storyRound} {pad(data.round)} ·
             </span>
           )}
-          {labels.questionLabel} <b>{pad(data.number)}</b>
-          {data.totalQuestions ? (
-            <span>/ {pad(data.totalQuestions)}</span>
-          ) : null}
+          {labels.questionLabel}{" "}
+          <bdi className="fm-question-count" dir="ltr">
+            <b>{pad(data.number)}</b>
+            {data.totalQuestions ? (
+              <span>/ {pad(data.totalQuestions)}</span>
+            ) : null}
+          </bdi>
         </div>
       ) : null}
       <FamilyClock data={data} scene={scene} motionOwned={motionOwned} />

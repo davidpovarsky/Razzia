@@ -30,6 +30,7 @@ export function occasionCoverGame(
 
 /** Prioritise the event-specific, approved games without renaming published games. */
 const approvedOrder = [
+  "great-guessoff",
   "perfect-pair",
   "birthday-spotlight",
   "through-the-years",
