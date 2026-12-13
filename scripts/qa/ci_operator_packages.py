@@ -383,6 +383,13 @@ def verify_export_lineage(evidence, project, arcade, exported):
         for member in archive.infolist():
             if not member.filename.endswith(".network"):
                 continue
+            # Playwright creates an empty network stream for idle contexts.
+            # Still require a unique, readable member. Actual install, export
+            # and reimport responses below must each be present exactly once.
+            if member.file_size == 0:
+                require(sum(item.filename == member.filename for item in archive.infolist()) == 1
+                        and archive.read(member) == b"", "Ambiguous empty network stream")
+                continue
             for line in zip_member(archive, member.filename, 32_000_000).splitlines():
                 snapshot = json.loads(line).get("snapshot", {})
                 request = snapshot.get("request", {})

@@ -1,4 +1,5 @@
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
+import { QuestBlocks } from "./CatalogueStageArt"
 import { useAnswerImageLayout } from "../answer-image-layout"
 import { StageFitText } from "../stage-fit-text"
 import {
@@ -926,7 +927,11 @@ export function InterludeV4({ data }: { data: TadazzV4Data }) {
       data-native-capability={big12 ? "big12-interlude" : undefined}
       tabIndex={big12 && layout.portrait ? 0 : undefined}
     >
-      <div className="interlude-ray" />
+      {theme?.definition.id === "number-quest" ? (
+        <QuestBlocks title={data.title} />
+      ) : (
+        <div className="interlude-ray" />
+      )}
       <div
         className="interlude-title"
         data-studio-element="title"

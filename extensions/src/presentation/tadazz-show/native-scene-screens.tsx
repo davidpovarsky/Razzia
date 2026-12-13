@@ -1,4 +1,5 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Native recap snapshots may have empty option arrays; preserve existing runtime guards.
+import { CatalogueOpening, QuestBlocks } from "../tadazz-v4/CatalogueStageArt"
 import { useEffect, useState, type ReactNode, type CSSProperties } from "react"
 import {
   useOptionalShowTheme,
@@ -158,6 +159,33 @@ export function TadazzMessageScreen({
     visualSlot ??
     (element === "leaderboard" ? "leaderboard" : "resultsReveal")
 
+  if (
+    slot === "interlude" &&
+    theme?.definition.id === "number-quest" &&
+    !hasAuthoredMedia
+  ) {
+    return (
+      <section
+        className="interlude-panel quest-copy"
+        data-testid="tadazz-screen-message"
+      >
+        {eyebrow && <div className="interlude-mini">{eyebrow}</div>}
+        <h2 className="interlude-title" data-studio-element="title" dir="auto">
+          {headline}
+        </h2>
+        {sub && (
+          <div
+            className="interlude-sub"
+            data-studio-element="subtitle"
+            dir="auto"
+          >
+            {sub}
+          </div>
+        )}
+        <QuestBlocks title={headline} />
+      </section>
+    )
+  }
   // Match the original School interlude in both native presentation routes.
   if (
     slot === "interlude" &&
@@ -395,6 +423,22 @@ export function TadazzSceneTitleScreen({ scene }: { scene: SceneDescriptor }) {
         })
       : undefined
 
+  if (
+    scene.kind === "opening" &&
+    (theme?.definition.id === "time-travellers" ||
+      theme?.definition.id === "around-the-world" ||
+      theme?.definition.id === "staff-party" ||
+      theme?.definition.id === "number-quest") &&
+    !scene.background &&
+    !hasAuthoredCinematicContent(scene)
+  )
+    return (
+      <CatalogueOpening
+        id={theme.definition.id}
+        title={scene.title}
+        subtitle={scene.subtitle ?? scene.description}
+      />
+    )
   if (cover) {
     return (
       <OpeningCover

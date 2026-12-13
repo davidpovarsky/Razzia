@@ -26,7 +26,7 @@ export function matchesStaffTemplateFilters(
       getOccasion(filters.occasion)?.templates?.includes(
         staffPartyTemplate.id,
       ) === true) &&
-    !filters.duration &&
+    (!filters.duration || filters.duration === "medium") &&
     (!filters.audience ||
       ["Adults", "Schools", "Organisations"].includes(filters.audience)) &&
     (!filters.format || ["Trivia", "Survey"].includes(filters.format))

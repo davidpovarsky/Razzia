@@ -5,7 +5,8 @@ import { randomUUID } from "node:crypto"
 import type { MiddlewareHandler } from "hono"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import {
-  publicDemoCatalogue,
+  staffEditableShow,
+  editableCatalogue,
   getPublicDemo,
 } from "../../core/show-library/public-demo-catalogue"
 import { CompositeStorageService } from "../storage/service"
@@ -61,12 +62,34 @@ afterEach(() => {
   }
 })
 
+import { readPublicPreviewSource } from "./public-preview-source"
 describe("public gallery installation", () => {
+  it("previews the complete Staff show and installs a single editable copy without dropping notes", () => {
+    vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
+    const source = readPublicPreviewSource("staff-party")!
+    expect(source.show.cards).toHaveLength(43)
+    expect(JSON.stringify(source.show)).not.toContain(
+      "REQUIRES CREATOR CUSTOMIZATION",
+    )
+    expect(
+      staffEditableShow().cards.filter(
+        (c) =>
+          "note" in c && c.note?.includes("REQUIRES CREATOR CUSTOMIZATION"),
+      ),
+    ).toHaveLength(18)
+    expect(source.show.defaults?.showTheme?.id).toBe("staff-party")
+    const owner = account()
+    const first = installPublicCatalogueGame(owner.injections, "staff-party")
+    expect(
+      installPublicCatalogueGame(owner.injections, "staff-party"),
+    ).toMatchObject({ quizzId: first.quizzId, created: false })
+    expect(first.editorUrl).toBe("/manager/quizz/" + first.quizzId)
+  })
   it("imports every public game with its questions and site-wide theme", () => {
     vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
     const owner = account()
     const service = new CompositeStorageService(owner.injections)
-    for (const metadata of publicDemoCatalogue) {
+    for (const metadata of editableCatalogue) {
       const installed = installPublicCatalogueGame(
         owner.injections,
         metadata.id,
@@ -93,7 +116,7 @@ describe("public gallery installation", () => {
         `/studio/prepare?quiz=${installed.quizzId}`,
       )
     }
-    expect(owner.quizzes.size).toBe(publicDemoCatalogue.length)
+    expect(owner.quizzes.size).toBe(editableCatalogue.length)
   })
 
   it("reuses only the current account's copy and preserves user edits on repeated clicks", () => {

@@ -65,7 +65,10 @@ const visibleIds = (html: string) =>
   [...html.matchAll(/data-catalogue-card="([^"]+)"/gu)]
     .map((match) => match[1])
     .sort()
-const fullCatalogueIds = galleryCatalogue.map((game) => game.id).sort()
+const fullCatalogueIds = [
+  ...galleryCatalogue.map((game) => game.id),
+  "staff-party",
+].sort()
 const searchValue = (html: string) =>
   /<input\b[^>]*type="search"[^>]*value="([^"]*)"/u.exec(html)?.[1]
 
@@ -152,6 +155,7 @@ describe("ready-made gallery re-entry", () => {
       "around-the-world",
       "classroom",
       "number-quest",
+      "staff-party",
       "story",
       "time-travellers",
     ])

@@ -9,7 +9,10 @@ import {
   celebrationGame,
   celebrationShow,
 } from "../../core/show-library/celebration-games"
-import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
+import {
+  getPublicDemo,
+  staffEditableShow,
+} from "../../core/show-library/public-demo-catalogue"
 import { CompositeStorageError } from "../storage/error"
 import { CompositeStorageService } from "../storage/service"
 import type { StorageInjections } from "../storage/sidecar"
@@ -85,9 +88,11 @@ export function installPublicCatalogueGame(
   const celebration = celebrationGame(catalogueId)
   const show =
     publication?.show ??
-    (celebration
-      ? celebrationShow(celebration, { editable: true })
-      : example.show)
+    (catalogueId === "staff-party"
+      ? staffEditableShow()
+      : celebration
+        ? celebrationShow(celebration, { editable: true })
+        : example.show)
   const templateRevision = publication
     ? publication.context.publicationDigest
     : createHash("sha256").update(JSON.stringify(show)).digest("hex")

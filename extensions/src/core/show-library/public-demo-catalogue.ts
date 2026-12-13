@@ -1,3 +1,9 @@
+import staffSource from "../../../game-templates/staff-party/staff-party.tada.json" with { type: "json" }
+import {
+  RESULT_PERCENTAGE_MS,
+  RESULT_CORRECT_EMPHASIS_MS,
+} from "../result-reveal-timing"
+import { tadaShowV1Schema } from "../show-authoring-schema"
 import type { TadaShowV1 } from "../show-authoring-schema"
 import { numberQuestCoverArt } from "../show-themes/number-quest-cover-art"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
@@ -748,7 +754,11 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
       const celebrationArtwork = celebrationCover(item.id)
-      if (item.id === numberQuestCoverArt.id) {
+      if (item.id === "around-the-world") {
+        coverUrl = "/tadazz-show/gallery/around-the-world-original.png"
+      } else if (item.id === "time-travellers") {
+        coverUrl = "/tadazz-show/gallery/time-travellers-original.webp"
+      } else if (item.id === numberQuestCoverArt.id) {
         coverUrl = numberQuestCoverArt.url
       } else if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
@@ -803,6 +813,37 @@ export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
   ),
 )
 
+// Keep customisable templates separate from ready-to-host samples.
+const staffQuestions = staffSource.cards.filter(
+  (c) => c.kind === "quiz" || c.kind === "survey",
+)
+const staffDurationMs =
+  staffSource.cards.reduce(
+    (sum, c) => sum + (c.durationMs ?? 0) + (c.timeSeconds ?? 0) * 1000,
+    0,
+  ) +
+  staffQuestions.length * RESULT_PERCENTAGE_MS +
+  staffQuestions.filter((c) => c.kind === "quiz").length *
+    RESULT_CORRECT_EMPHASIS_MS
+export const staffGame: PublicDemoMetadata = Object.freeze({
+  id: "staff-party",
+  themeId: "staff-party",
+  themeName: "Out of Office!",
+  title: "Staff Party — Out of Office!",
+  category: "Survey",
+  time: Math.ceil(staffDurationMs / 60000) + " min",
+  desc: "A fun school staff quiz with staffroom humour and school memories.",
+  audience: ["Adults", "Schools", "Organisations"],
+  accent: "#ef4935",
+  gradient: "#20282d",
+  visual: "staff-party",
+  questionCount: staffQuestions.length,
+  coverUrl: "/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp",
+})
+export const editableCatalogue = Object.freeze([
+  ...publicDemoCatalogue,
+  staffGame,
+])
 function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
   const scene = (
     preset: string,
@@ -996,7 +1037,9 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
         version:
           metadata.themeId === numberQuestCoverArt.id
             ? numberQuestCoverArt.version
-            : currentOriginalThemeVersion(metadata.themeId),
+            : ["around-the-world", "time-travellers"].includes(metadata.themeId)
+              ? "1.1.0"
+              : currentOriginalThemeVersion(metadata.themeId),
         overrides: {},
       },
     },
@@ -1011,8 +1054,26 @@ export function getAuthoredDemo(id: string): PublicDemo | undefined {
   return metadata ? { metadata, show: makeShow(metadata) } : undefined
 }
 
+/** Editor-only guidance must not be sent to spectators. */
+export function staffEditableShow(): TadaShowV1 {
+  return tadaShowV1Schema.parse({
+    ...staffSource,
+    title: staffGame.title,
+    posterUrl: staffGame.coverUrl,
+    defaults: {
+      showTheme: { id: staffGame.themeId, version: "1.0.0", overrides: {} },
+    },
+  })
+}
+
 /** Every public caller receives a fresh, explicitly admitted game. */
 export function getPublicDemo(id: string): PublicDemo | undefined {
+  if (id === staffGame.id) {
+    const show = staffEditableShow()
+    delete show.note
+    for (const card of show.cards) if ("note" in card) delete card.note
+    return { metadata: staffGame, show }
+  }
   const metadata = publicDemoCatalogue.find((item) => item.id === id)
 
   return metadata ? { metadata, show: makeShow(metadata) } : undefined

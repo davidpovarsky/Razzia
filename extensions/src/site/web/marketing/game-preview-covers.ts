@@ -28,6 +28,10 @@ const covers = new Set<string>([
 ])
 
 export function gamePreviewCover(id: string): string | undefined {
+  if (id === "around-the-world")
+    return "/tadazz-show/gallery/around-the-world-original.png"
+  if (id === "time-travellers")
+    return "/tadazz-show/gallery/time-travellers-original.webp"
   if (id === staffPartyTemplate.id) {
     return staffPartyTemplate.coverUrl
   }

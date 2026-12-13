@@ -11,6 +11,9 @@ const posterPath =
 
 const approvedPosterPaths = new Set([
   numberQuestCoverArt.url,
+  "/tadazz-show/gallery/around-the-world-original.png",
+  "/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp",
+  "/tadazz-show/gallery/time-travellers-original.webp",
   "/tadazz-show/gallery/the-big-12-poster.webp",
   ...celebrationCoverArt.map((cover) => cover.url),
   "/tadazz-show/family-mixup/poster-jewish-20261203.webp",

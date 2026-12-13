@@ -1,0 +1,26 @@
+[
+  {
+    "name": "time-travellers-original",
+    "url": "/tadazz-show/gallery/time-travellers-original.webp",
+    "sha256": "61451f9324e87d9640612c9aa833b52ed21cdae53ed3a754645c84a4ee9609fd",
+    "bytes": 262718
+  },
+  {
+    "name": "staff-party-backdrop",
+    "url": "/tadazz-show/gallery/staff-party-backdrop.webp",
+    "sha256": "ac2dd00e12d2220a572e7c7d5278f6c19bbbe1209ccb962086fbb827a868ed85",
+    "bytes": 23074
+  },
+  {
+    "name": "staff-party-poster",
+    "url": "/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp",
+    "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+    "bytes": 400318
+  },
+  {
+    "name": "around-the-world-original",
+    "url": "/tadazz-show/gallery/around-the-world-original.png",
+    "sha256": "e89c6279b1626bc1a24a52187ee5e4d65588c7f0d2009a6b3ad8097dce5871d6",
+    "bytes": 2482497
+  }
+]

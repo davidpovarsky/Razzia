@@ -57,10 +57,13 @@ describe("approved image-based theme revisions", () => {
       (key) => !(key in deployed.hashes),
     )
     expect(additions.sort()).toEqual(
-      celebrationGames.map((game) => `${game.id}@1.0.0`).sort(),
+      [
+        ...celebrationGames.map((game) => `${game.id}@1.0.0`),
+        "staff-party@1.0.0",
+      ].sort(),
     )
     expect(showThemeRegistry.list()).toHaveLength(
-      34 + 2 * celebrationGames.length,
+      37 + 2 * celebrationGames.length,
     )
     expect(
       showThemeRegistry
@@ -71,11 +74,13 @@ describe("approved image-based theme revisions", () => {
       "family-mixup@1.1.0",
       "school-files@1.1.0",
       "number-quest@1.1.0",
+      "time-travellers@1.1.0",
+      "around-the-world@1.1.0",
       ...celebrationGames.map((game) => `${game.id}@1.1.0`),
       ...families.map((id) => `${id}@1.1.0`),
     ])
     const latest = showThemeRegistry.listLatest()
-    expect(latest).toHaveLength(25 + celebrationGames.length)
+    expect(latest).toHaveLength(26 + celebrationGames.length)
     expect(new Set(latest.map((theme) => theme.id)).size).toBe(latest.length)
     expect(
       latest
@@ -85,6 +90,8 @@ describe("approved image-based theme revisions", () => {
       "family-mixup",
       "school-files",
       "number-quest",
+      "time-travellers",
+      "around-the-world",
       ...celebrationGames.map((game) => game.id),
       ...families,
     ])

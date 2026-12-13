@@ -1,4 +1,4 @@
-import { publicDemoCatalogue } from "../../core/show-library/public-demo-catalogue"
+import { editableCatalogue } from "../../core/show-library/public-demo-catalogue"
 import {
   clearToken,
   ensureSession,
@@ -131,7 +131,7 @@ export function safeReturnTo(value: string | null): string {
         url.searchParams.get("intent") === "edit")) &&
     url.searchParams.get("view") === "product" &&
     catalogueId !== null &&
-    publicDemoCatalogue.some((game) => game.id === catalogueId)
+    editableCatalogue.some((game) => game.id === catalogueId)
   ) {
     return `/?view=product&game=${encodeURIComponent(catalogueId)}${url.searchParams.get("intent") === "edit" ? "&intent=edit" : ""}`
   }
@@ -185,7 +185,7 @@ export function catalogueEditSelection(value: string | null) {
     return undefined
   }
 
-  return publicDemoCatalogue.find(
+  return editableCatalogue.find(
     (game) => game.id === target.searchParams.get("game"),
   )
 }
@@ -194,7 +194,7 @@ export function catalogueEditSelection(value: string | null) {
 export async function installCatalogueCopy(
   catalogueId: string,
 ): Promise<string> {
-  if (!publicDemoCatalogue.some((game) => game.id === catalogueId)) {
+  if (!editableCatalogue.some((game) => game.id === catalogueId)) {
     throw new Error("Invalid catalogue selection")
   }
 

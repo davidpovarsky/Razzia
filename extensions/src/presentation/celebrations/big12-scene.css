@@ -153,3 +153,113 @@
     grid-template-rows: subgrid;
   }
 }
+
+/* A physical left badge row stays outside the photo in both reading directions.
+   Keep the source crop centred and the percentage in its own result area. */
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result] {
+  position: relative;
+  box-sizing: border-box;
+  --number-row: 72px;
+  padding-top: var(--number-row);
+  align-items: stretch;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: auto;
+  right: auto;
+  margin: 0;
+  width: 102px;
+  height: calc(var(--number-row) - 6px);
+  font-size: 46px;
+  line-height: 1;
+  color: #fff5e8;
+  background: #482a54;
+  z-index: 4;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 0 0 var(--answer-results-space, 0px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-card
+  .answer-figure {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  gap: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-figure
+  .tz-photo-frame {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  max-width: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .tz-photo-frame
+  .answer-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result] {
+  grid-template-rows: minmax(0, 1fr);
+  grid-row: auto;
+  --number-row: 84px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-card {
+  min-height: 300px;
+  padding: 0;
+  row-gap: 0;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-figure
+  .tz-photo-frame {
+  min-height: 200px;
+}

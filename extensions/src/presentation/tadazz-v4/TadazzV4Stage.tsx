@@ -37,6 +37,7 @@ import {
   type NativeStageCapability,
   type RegisterNativeStageCapability,
 } from "./native-stage-layout"
+import { CatalogueArt } from "./CatalogueStageArt"
 import nativePortraitCss from "./native-portrait.css?inline"
 import big12SceneCss from "../celebrations/big12-scene.css?inline"
 import "./full-show.css"
@@ -814,6 +815,15 @@ export const TadazzV4Stage = forwardRef<
             reducedMotion={reducedMotion}
           />
           {inheritance !== "independent" && <div className="veil" />}
+          {(paletteTheme?.definition.id === "number-quest" ||
+            paletteTheme?.definition.id === "staff-party") &&
+            !data?.eventArtworkUrl && (
+              <CatalogueArt
+                theme={paletteTheme.definition.id}
+                slot={visualSlot}
+                scene={scene}
+              />
+            )}
           {underlay as ReactNode}
           {renderAtmosphere()}
           {view &&

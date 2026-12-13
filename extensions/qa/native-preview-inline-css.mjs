@@ -10,6 +10,7 @@ export function nativeThemeInlineCss(root) {
       "extensions/src/presentation/family-mixup/family-mixup.css",
       "extensions/src/presentation/tadazz-v4/celebration-stage.css",
       "extensions/src/presentation/tadazz-v4/native-portrait.css",
+      "extensions/src/presentation/tadazz-v4/catalogue-stage-art.css",
       "extensions/src/presentation/celebrations/big12-scene.css",
       "extensions/src/presentation/celebrations/big12-star-list.css",
       "extensions/src/presentation/school-files/school-files.css",

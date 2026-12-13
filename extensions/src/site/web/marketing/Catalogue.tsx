@@ -30,13 +30,14 @@ import { isOriginalThemeId } from "../../../core/show-themes/original-theme-fami
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
 import {
   publicDemoCatalogue,
+  editableCatalogue,
   type PublicDemoMetadata,
 } from "../../../core/show-library/public-demo-catalogue"
 
 export const asset = (name: string) =>
   `/tadazz-design-reference/marketing-${name}.webp`
 
-export const catalogue = publicDemoCatalogue
+export const catalogue = editableCatalogue
 
 export const galleryCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
   publicDemoCatalogue.filter((game) =>
@@ -105,6 +106,11 @@ export function Cover({ game }: { game: CoverGame }) {
         loading="lazy"
         style={composedArtwork ? { opacity: 1 } : undefined}
       />
+      {game.id === "around-the-world" && (
+        <span className="world-poster-title" dir="auto">
+          {t(game.title)}
+        </span>
+      )}
       {!composedArtwork && (
         <>
           <div className="catalogue-cover-shade" />

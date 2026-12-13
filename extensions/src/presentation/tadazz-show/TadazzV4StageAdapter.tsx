@@ -43,6 +43,7 @@ import { createRecapPager, type RecapPager } from "./recap-playback"
 import { votingPresentation } from "./voting-presentation"
 import type { TadazzV4LivePlayback } from "../tadazz-v4/types"
 import { FINALE, INTRO, confettiBit } from "./motion-spec"
+import { CatalogueOpening, QuestPrize } from "../tadazz-v4/CatalogueStageArt"
 import "./tadazz-motion-kit.css"
 import "./tadazz-show-adaptations.css"
 import "./guess-off-stage.css"
@@ -955,7 +956,21 @@ export const TadazzV4StageAdapter = forwardRef<
   })
   let introContent: ReactNode = null
 
-  if (openingCover) {
+  if (
+    (theme?.definition.id === "time-travellers" ||
+      theme?.definition.id === "around-the-world" ||
+      theme?.definition.id === "staff-party" ||
+      theme?.definition.id === "number-quest") &&
+    !authoredOpeningBackground
+  ) {
+    introContent = (
+      <CatalogueOpening
+        id={theme.definition.id}
+        title={screenText.title}
+        subtitle={screenText.subtitle}
+      />
+    )
+  } else if (openingCover) {
     introContent = (
       <OpeningCover
         cover={openingCover}
@@ -1084,6 +1099,7 @@ export const TadazzV4StageAdapter = forwardRef<
                   <span>★</span>
                 </div>
               )}
+              {theme?.definition.id === "number-quest" && <QuestPrize />}
               <div className="tz-confetti">
                 {confettiKey > 0 &&
                   Array.from(

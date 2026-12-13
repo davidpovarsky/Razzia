@@ -1,6 +1,7 @@
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import { numberQuestCoverArt } from "./number-quest-cover-art"
+import officeArt from "./office-art.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
 import galleryAssets from "./gallery-assets.json" with { type: "json" }
@@ -512,7 +513,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
   }
 
   const backdrop = style.backdrop ?? style.catalogueId
-  const extras = galleryAssets.filter(
+  const extras = [...galleryAssets, ...officeArt].filter(
     (asset) =>
       (style.useClassicArtwork
         ? asset.name === "story-builder-poster"
@@ -535,9 +536,11 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       bytes: asset.bytes,
       rights: "owner-authorized" as const,
       provenance:
-        style.id in celebrationNames
-          ? "Text-free Tadazz celebration concept artwork generated for visual review."
-          : "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+        style.id === "staff-party"
+          ? "Original Out of Office artwork from the bundled Staff Party design."
+          : style.id in celebrationNames
+            ? "Text-free Tadazz celebration concept artwork generated for visual review."
+            : "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
       preload: "slot" as const,
     })),
   )
@@ -699,10 +702,79 @@ const numberQuestCoverTheme = (() => {
   return showThemeDefinitionSchema.parse(theme)
 })()
 
+const staffTheme = makeGalleryTheme({
+  id: "staff-party",
+  catalogueId: "staff-party",
+  names: [...Array<string>(8).fill("Out of Office!"), "מסיבת צוות"],
+  descriptions: [
+    ...Array<string>(8).fill(
+      "A school staff quiz with staffroom humour and school memories.",
+    ),
+    "חידון לצוות בית הספר עם הומור מחדר המורים וזיכרונות משותפים.",
+  ],
+  background: "#182d39",
+  mid: "#26485b",
+  accent: "#ffd457",
+  secondary: "#d93728",
+})
+staffTheme.provenance =
+  "Original Out of Office! artwork and Staff Party template, adapted for the native editable stage."
+const staffPoster = officeArt.find((a) => a.name === "staff-party-poster")!
+staffTheme.assets.push({
+  id: "staff-party.poster",
+  url: staffPoster.url,
+  sha256: staffPoster.sha256,
+  bytes: staffPoster.bytes,
+  kind: "image",
+  rights: "owner-authorized",
+  provenance:
+    "Original Staff Party Out of Office! cover from the editable template.",
+  preload: "slot",
+})
+staffTheme.posterAssetId = "staff-party.poster"
+const timeTheme = structuredClone(
+  galleryThemes.find((x) => x.id === "time-travellers")!,
+)
+const timePoster = officeArt.find((x) => x.name === "time-travellers-original")!
+timeTheme.version = "1.1.0"
+timeTheme.assets.push({
+  id: "time-travellers.poster",
+  url: timePoster.url,
+  sha256: timePoster.sha256,
+  bytes: timePoster.bytes,
+  kind: "image",
+  rights: "owner-authorized",
+  provenance:
+    "Unmodified Time Travellers original time-machine poster, package 1.0.0.",
+  preload: "slot",
+})
+timeTheme.posterAssetId = "time-travellers.poster"
+const worldTheme = structuredClone(
+  galleryThemes.find((x) => x.id === "around-the-world")!,
+)
+const worldPoster = officeArt.find(
+  (x) => x.name === "around-the-world-original",
+)!
+worldTheme.version = "1.1.0"
+worldTheme.assets.push({
+  id: "around-the-world.poster",
+  url: worldPoster.url,
+  sha256: worldPoster.sha256,
+  bytes: worldPoster.bytes,
+  kind: "image",
+  rights: "owner-authorized",
+  provenance:
+    "Original full-size Around the World globe and landmarks artwork provided by Goldy on 13 December 2026.",
+  preload: "slot",
+})
+worldTheme.posterAssetId = "around-the-world.poster"
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
+  timeTheme,
+  worldTheme,
   ...legacyCelebrations,
   ...celebrationCoverThemes,
   storyBuilderTheme,
+  staffTheme,
 ])

@@ -1177,3 +1177,32 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-width: 760px) {
+  .tds-scope .ready-made-gallery .catalogue-card-description {
+    min-block-size: 4.5em;
+  }
+}
+.tds-scope .catalogue-cover[data-catalogue-cover="around-the-world"] {
+  container-type: inline-size;
+}
+.world-poster-title {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 47% 18% 25%;
+  font-family: Georgia, serif;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.05;
+  font-size: 7.2cqw;
+  color: #ffdc77;
+  text-shadow: 0 2px 3px #041334;
+  z-index: 2;
+}
+.tds-scope
+  .catalogue-cover[data-catalogue-cover="time-travellers"]
+  .catalogue-cover-art {
+  object-fit: contain;
+  background: #351909;
+}

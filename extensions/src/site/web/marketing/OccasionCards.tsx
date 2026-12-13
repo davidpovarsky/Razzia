@@ -1,18 +1,16 @@
 import { ArrowRight } from "lucide-react"
-import { useTranslation } from "react-i18next"
+
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { galleryCatalogue, Cover } from "./Catalogue"
 import { occasionHref } from "./game-occasions"
 import { featuredOccasions, occasionCover } from "./occasion-cover"
 import { staffPartyTemplate } from "./staff-party-template"
-import { staffTemplateCopy } from "./staff-party-template-copy"
+
 import staffTemplateStyles from "./staff-party-template.css?inline"
 
 export function OccasionCards() {
   const t = useSiteText()
-  const { i18n } = useTranslation()
-  const staffCopy = staffTemplateCopy(i18n.resolvedLanguage ?? i18n.language)
 
   return (
     <section className="section">
@@ -46,12 +44,11 @@ export function OccasionCards() {
                     <h3>{t(occasion.title)}</h3>
                     <p>
                       {staff
-                        ? staffCopy.summary
+                        ? t(
+                            "A fun school staff quiz with staffroom humour and school memories.",
+                          )
                         : t(occasion.description ?? "")}
                     </p>
-                    {staff && (
-                      <p className="staff-template-badge">{staffCopy.badge}</p>
-                    )}
                   </div>
                 </SiteLink>
               </article>

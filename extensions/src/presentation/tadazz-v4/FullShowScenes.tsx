@@ -327,6 +327,36 @@ export function PhoneInstructions({ data }: { data: FullShowInput }) {
   const text = useFullShowText()
   const theme = useOptionalShowTheme()
 
+  if (theme?.definition.id === "number-quest") {
+    return (
+      <section
+        className="quest-instructions"
+        data-testid="number-quest-instructions"
+      >
+        <h2>{text("fullShow.phoneTitle", "How to play")}</h2>
+        <div>
+          {[
+            ["?", "Think"],
+            ["7×8", "Solve"],
+            ["+1", "Score"],
+          ].map(([symbol, word]) => (
+            <article key={word}>
+              <b>{symbol}</b>
+              <strong>{word}</strong>
+            </article>
+          ))}
+        </div>
+        <p style={{ fontSize: 36 }}>
+          {data.dialNumber ||
+            text(
+              "fullShow.stepDialDescription",
+              "The host will display or announce the number.",
+            )}{" "}
+          · {text("fullShow.stepPressTitle", "PRESS 1, 2, 3, 4 OR 5")}
+        </p>
+      </section>
+    )
+  }
   if (theme?.definition.id === "perfect-pair") {
     return <PerfectPairInstructions data={data} />
   }
