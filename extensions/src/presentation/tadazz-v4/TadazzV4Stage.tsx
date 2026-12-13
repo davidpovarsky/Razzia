@@ -1,3 +1,5 @@
+import { StoryTurn, prepareStoryImage } from "./StoryTurn"
+import storyArt from "../../core/show-themes/story-screens.json" with { type: "json" }
 import { StoryBook, storyScreen } from "./StoryBook"
 import { SchoolFilesPlaybackProvider } from "../school-files/SchoolFilesScene"
 import {
@@ -191,6 +193,25 @@ export const TadazzV4Stage = forwardRef<
     !theme.requested.overrides.slots?.[visualSlot] &&
     !theme.scopeOverrides.slots?.[visualSlot] &&
     storyScreen(scene, data)
+  const isBook = Boolean(story)
+  useEffect(() => {
+    if (!isBook) {
+      return
+    }
+
+    let stopped = false
+    // Decode one image at a time to avoid competing with the active scene.
+    const preload = (index: number) =>
+      stopped ? undefined : prepareStoryImage(storyArt[index].url)
+    void [1, 2, 4, 5, 6, 0, 9, 3, 7, 8].reduce<Promise<void>>(
+      (queue, index) => queue.then(preload.bind(null, index)),
+      Promise.resolve(),
+    )
+
+    return () => {
+      stopped = true
+    }
+  }, [isBook])
   const nativePortraitSupported =
     !story &&
     supportsNativeStagePortrait(theme, visualSlot, {
@@ -697,11 +718,30 @@ export const TadazzV4Stage = forwardRef<
 
     const { questionKey } = view.data
 
-    return observeQuestionPresentation(element, () => {
-      if (sequence.current === view.revision) {
-        callbackRef.current.onQuestionPresented?.(questionKey)
+    let disposed = false
+    let disconnect: (() => void) | undefined = undefined
+    const observe = () => {
+      if (disposed) {
+        return
       }
-    })
+
+      disconnect = observeQuestionPresentation(element, () => {
+        if (sequence.current === view.revision) {
+          callbackRef.current.onQuestionPresented?.(questionKey)
+        }
+      })
+    }
+
+    if (story) {
+      void prepareStoryImage(storyArt[story - 1].url).then(observe)
+    } else {
+      observe()
+    }
+
+    return () => {
+      disposed = true
+      disconnect?.()
+    }
   }, [view?.revision, view?.scene])
   useEffect(
     () => () => {
@@ -900,6 +940,15 @@ export const TadazzV4Stage = forwardRef<
           >
             <EditableThemeDecorations slot={visualSlot} />
           </div>
+          {story && view ? (
+            <StoryTurn
+              screen={story}
+              scene={scene}
+              number={data.number}
+              reduced={reducedMotion}
+              paused={Boolean(livePlayback?.paused ?? data.scenePaused)}
+            />
+          ) : null}
           {overlay as ReactNode}
           <div className="tzv4-fx-root" aria-hidden="true" />
           <div className="tzv4-screen-flash" aria-hidden="true" />

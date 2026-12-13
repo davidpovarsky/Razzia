@@ -144,13 +144,13 @@ class ReviewedCaseIdentity(unittest.TestCase):
             "file": "studio-native-parity.spec.ts",
             "title": "Support deep links select native controls without discarding unsaved input",
         }
-        self.assertEqual(routing.additional_ordinary_cases(self.ledger), [addition])
+        self.assertEqual(routing.additional_ordinary_cases(self.ledger), [addition, *[{'file': 'host-live-room-overlays-phone.spec.ts', 'title': 'live overlays preserve paused question, private phone identity, redial and points'}, {'file': 'host-live-room-overlays.spec.ts', 'title': 'live host overlays tadazz-classic / en'}, {'file': 'host-live-room-overlays.spec.ts', 'title': 'live host overlays razzia-original / he'}]])
         self.assertEqual(len(self.identities), 153)
         routing.validate_reviewed_identities(self.ledger, self.identities)
         ordinary = routing.selected_lane(self.ledger, "ordinary")
         generic = routing.selected_lane(self.ledger, "generic-discovery")
-        self.assertEqual(len(ordinary["cases"]), 105)
-        self.assertEqual(len(generic["cases"]), 154)
+        self.assertEqual(len(ordinary["cases"]), 108)
+        self.assertEqual(len(generic["cases"]), 157)
         self.assertIn(addition, ordinary["cases"])
         self.assertNotIn(addition, ordinary["existingGuardedCases"])
         for lane in self.ledger["lanes"]:
@@ -183,7 +183,7 @@ class ReviewedCaseIdentity(unittest.TestCase):
             lines.append(f"Total: {len(rows)} tests in {len({row[1] for row in rows})} files")
             return "\n".join(lines)
 
-        self.assertEqual(routing.verify_list(lane, listing(expected))["sourceCases"], 154)
+        self.assertEqual(routing.verify_list(lane, listing(expected))["sourceCases"], 157)
         missing = [row for row in expected if row != addition]
         changed = [row if row != addition else (*row[:2], row[2] + " unreviewed") for row in expected]
         for actual in (missing, expected + [addition], changed):

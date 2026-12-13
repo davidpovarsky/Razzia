@@ -27,6 +27,9 @@ ADDITIONAL_ORDINARY_IDENTITIES = (
         "studio-native-parity.spec.ts",
         "Support deep links select native controls without discarding unsaved input",
     ),
+    ('host-live-room-overlays-phone.spec.ts', 'live overlays preserve paused question, private phone identity, redial and points'),
+    ('host-live-room-overlays.spec.ts', 'live host overlays tadazz-classic / en'),
+    ('host-live-room-overlays.spec.ts', 'live host overlays razzia-original / he'),
 )
 
 
@@ -100,7 +103,10 @@ def read_ledger():
     names = [lane["name"] for lane in all_lanes]
     assert len(names) == len(set(names))
     for lane in all_lanes:
-        assert set(lane["files"]) == {case["file"] for case in lane["cases"]}
+        declared = {case["file"] for case in lane["cases"]}
+        if lane["name"] == "ordinary":
+            declared.update(case["file"] for case in additional_ordinary_cases(ledger))
+        assert set(lane["files"]) == declared
         assert len(lane["files"]) == len(set(lane["files"]))
         assert all(re.fullmatch(r"[a-z0-9-]+\.(?:spec|acceptance)\.ts", name) for name in lane["files"])
         assert re.fullmatch(r"playwright(?:\.[a-z0-9-]+)?\.config\.ts", lane["config"])

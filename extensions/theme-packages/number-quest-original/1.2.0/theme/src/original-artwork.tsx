@@ -1,4 +1,4 @@
-import React, { memo } from "react"
+import { memo } from "react"
 import type { NumberQuestScene } from "./scene-model"
 
 // Byte-provenance in original-artwork.provenance.json. Geometry and SVG text are original.

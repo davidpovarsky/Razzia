@@ -207,6 +207,7 @@ export function StoryBook({
     answers = d.answers ?? [],
     count = d.answerCount ?? answers.length
   const pct = percentagesFor(d, answers.length)
+  const bestLabel = d.mode === "quiz" ? t.correctAnswer : t.audienceFavourite
   const top =
     typeof d.topIndex === "number"
       ? [d.topIndex]
@@ -265,6 +266,8 @@ export function StoryBook({
   return (
     <div
       className="sb-book"
+      data-phase={scene}
+      data-dynamic={custom}
       data-story-screen={screen}
       key={`${String(screen)}-${d.questionKey ?? scene}`}
       data-studio-element="animation"
@@ -272,7 +275,7 @@ export function StoryBook({
       <img className="sb-art" alt="" src={screens[screen - 1].url} />
       {screen === 1 && (
         <>
-          {text(d.title || t.storyBuild, 28, 35, 44, 18, 100, true)}
+          {text(d.title || t.storyBuild, 27, 35, 46, 18, 112, true)}
           {text(
             annotation || (d.title ? t.storyBuild : undefined),
             30,
@@ -353,6 +356,7 @@ export function StoryBook({
                   .filter(Boolean)
                   .join(" ")}
                 style={pos}
+                data-picture={photo}
                 data-v4-choice={i}
                 data-index={i}
                 data-testid={`tadazz-card-${i}`}
@@ -362,26 +366,27 @@ export function StoryBook({
                 aria-label={`${i + 1} ${a.title}`}
                 onClick={() => d.onSelectOption?.(i)}
               >
-                {picture(a, box(10, 2, 83, a.display === "image" ? 85 : 73))}
+                {picture(a, box(14, 3, 84, 74))}
                 {a.display !== "image" &&
                   (photo && has
                     ? text(a.title, 15, 79, 70, 21, 45, false, `answer:${i}`)
                     : text(
                         a.title,
-                        photo ? 13 : 21,
+                        photo ? 16 : 20,
                         6,
-                        photo ? 78 : 74,
+                        photo ? 79 : 76,
                         88,
-                        photo ? 57 : 63,
+                        photo ? 57 : 70,
                         !photo || custom,
                         `answer:${i}`,
                       ))}
                 <span
                   className="sb-number"
                   data-studio-element={`answer-badge:${i}`}
-                  style={photo ? box(-4, -1, 17, 34) : box(2, 10, 16, 80)}
+                  dir="ltr"
+                  style={photo ? box(-3.5, -2, 17, 34) : box(3.2, 20, 14, 57)}
                 >
-                  {i + 1}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
               </PlatformButton>
             )
@@ -413,6 +418,7 @@ export function StoryBook({
           )}
           <div
             className="sb-tracks"
+            data-four={answers.length === 4}
             style={{
               ...box(17, 38, 66, 53),
               gridTemplateRows: `repeat(${Math.max(1, answers.length)},1fr)`,
@@ -424,6 +430,7 @@ export function StoryBook({
                 key={i}
                 className="sb-track"
                 data-best={top.includes(i)}
+                aria-label={top.includes(i) ? bestLabel : undefined}
                 data-testid={`tadazz-card-${i}`}
               >
                 <div
@@ -485,12 +492,12 @@ export function StoryBook({
             64,
             screen === 9,
           )}
-          {rows.length > 4 && (
+          {rows.length !== 4 && screen === 4 && (
             <div className="sb-panel" style={box(19, 27, 62, 48)} />
           )}
           {rows.map((team, i) => {
             const podium = screen === 9,
-              wide = rows.length > 4
+              wide = rows.length !== 4 && screen === 4
             const y = wide ? 28 + (46 * i) / rows.length : 30.1 + i * 11.2
 
             return (
@@ -502,12 +509,11 @@ export function StoryBook({
                   ...(podium
                     ? box([40, 18, 62][i], 66 + (i ? 0.6 : 0), 20, 10)
                     : box(29, y, 49, wide ? 44 / rows.length : 9)),
-                  animationDelay: `${(rows.length - i - 1) * 230}ms`,
+                  animationDelay: `${((rows.length - i - 1) * 180) / Math.max(1, rows.length - 1)}ms`,
                 }}
               >
                 {text(
-                  (offset || wide ? `${String(offset + i + 1)}. ` : "") +
-                    team.name,
+                  (!podium ? `${String(offset + i + 1)}. ` : "") + team.name,
                   0,
                   0,
                   podium ? 100 : 72,
@@ -598,6 +604,7 @@ export function StoryBook({
           )}
         </>
       )}
+      {screen === 8 && <span className="sb-confetti" aria-hidden="true" />}
       {screen === 8 && (
         <>
           {text(
@@ -624,7 +631,7 @@ export function StoryBook({
       )}
       {screen === 10 && (
         <>
-          {text(d.title || t.storyTitle, 25, 31, 50, 24, 104, true)}
+          {text(d.title || t.storyTitle, 25, 31, 50, 22, 104, true)}
           {text(
             annotation || t.storyReady,
             37,
