@@ -180,12 +180,11 @@ export function AccountBilling({
   const error = mutation.error ?? query.error
 
   const returnHref = hostQuizId ? hostCheckoutHref(hostQuizId) : null
-  const hostConfirmed = Boolean(
+  const hostConfirmed =
     hostIntent?.transactionId === pendingTransactionId &&
     checkoutConfirmed &&
     hostIntent.quizId === hostQuizId &&
-    getClientId() === owner,
-  )
+    getClientId() === owner
 
   return (
     <>
