@@ -3,8 +3,7 @@ import {
   RESULT_PERCENTAGE_MS,
   RESULT_CORRECT_EMPHASIS_MS,
 } from "../result-reveal-timing"
-import { tadaShowV1Schema } from "../show-authoring-schema"
-import type { TadaShowV1 } from "../show-authoring-schema"
+import { tadaShowV1Schema, type TadaShowV1 } from "../show-authoring-schema"
 import { numberQuestCoverArt } from "../show-themes/number-quest-cover-art"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
@@ -754,6 +753,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
       const celebrationArtwork = celebrationCover(item.id)
+
       if (item.id === "around-the-world") {
         coverUrl = "/tadazz-show/gallery/around-the-world-original.png"
       } else if (item.id === "time-travellers") {
@@ -825,13 +825,14 @@ const staffDurationMs =
   staffQuestions.length * RESULT_PERCENTAGE_MS +
   staffQuestions.filter((c) => c.kind === "quiz").length *
     RESULT_CORRECT_EMPHASIS_MS
+
 export const staffGame: PublicDemoMetadata = Object.freeze({
   id: "staff-party",
   themeId: "staff-party",
   themeName: "Out of Office!",
   title: "Staff Party — Out of Office!",
   category: "Survey",
-  time: Math.ceil(staffDurationMs / 60000) + " min",
+  time: `${Math.ceil(staffDurationMs / 60000)} min`,
   desc: "A fun school staff quiz with staffroom humour and school memories.",
   audience: ["Adults", "Schools", "Organisations"],
   accent: "#ef4935",
@@ -840,10 +841,12 @@ export const staffGame: PublicDemoMetadata = Object.freeze({
   questionCount: staffQuestions.length,
   coverUrl: "/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp",
 })
+
 export const editableCatalogue = Object.freeze([
   ...publicDemoCatalogue,
   staffGame,
 ])
+
 function storyBuilderCards(
   questions: Round[],
   title: string,
@@ -908,6 +911,22 @@ function storyBuilderCards(
   cards.push(scene("grand-finale", 2))
 
   return cards
+}
+
+function catalogueThemeVersion(id: string) {
+  if (id === numberQuestCoverArt.id) {
+    return numberQuestCoverArt.version
+  }
+
+  if (id === "story-builder") {
+    return "1.2.0"
+  }
+
+  if (id === "around-the-world" || id === "time-travellers") {
+    return "1.1.0"
+  }
+
+  return currentOriginalThemeVersion(id)
 }
 
 function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
@@ -1038,16 +1057,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
     defaults: {
       showTheme: {
         id: metadata.themeId,
-        version:
-          metadata.themeId === numberQuestCoverArt.id
-            ? numberQuestCoverArt.version
-            : metadata.themeId === "story-builder"
-              ? "1.2.0"
-              : ["around-the-world", "time-travellers"].includes(
-                    metadata.themeId,
-                  )
-                ? "1.1.0"
-                : currentOriginalThemeVersion(metadata.themeId),
+        version: catalogueThemeVersion(metadata.themeId),
         overrides: {},
       },
     },
@@ -1079,9 +1089,15 @@ export function getPublicDemo(id: string): PublicDemo | undefined {
   if (id === staffGame.id) {
     const show = staffEditableShow()
     delete show.note
-    for (const card of show.cards) if ("note" in card) delete card.note
+    for (const card of show.cards) {
+      if ("note" in card) {
+        delete card.note
+      }
+    }
+
     return { metadata: staffGame, show }
   }
+
   const metadata = publicDemoCatalogue.find((item) => item.id === id)
 
   return metadata ? { metadata, show: makeShow(metadata) } : undefined

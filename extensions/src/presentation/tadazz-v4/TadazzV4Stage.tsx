@@ -743,6 +743,7 @@ export const TadazzV4Stage = forwardRef<
         : {}),
       showPercentages: data.showPercentages ?? showPercentagesRef.current,
     }
+
     if (story) {
       sceneContent = (
         <StoryBook scene={scene} screen={story} data={sceneData} motionOwned />
@@ -765,6 +766,7 @@ export const TadazzV4Stage = forwardRef<
       )
     }
   }
+
   if (originalFamily === "school-files") {
     sceneContent = (
       <SchoolFilesPlaybackProvider
@@ -848,7 +850,7 @@ export const TadazzV4Stage = forwardRef<
           {inheritance !== "independent" && <div className="veil" />}
           {(paletteTheme?.definition.id === "number-quest" ||
             paletteTheme?.definition.id === "staff-party") &&
-            !data?.eventArtworkUrl && (
+            !data.eventArtworkUrl && (
               <CatalogueArt
                 theme={paletteTheme.definition.id}
                 slot={visualSlot}
