@@ -108,6 +108,14 @@ export function supportsNativeStagePortrait(
         nativeQuestionSlot) ||
       (theme.definition.id === "the-big-12" &&
         (visualSlot === "interlude" ||
+          (theme.definition.version === "1.1.0" &&
+            [
+              "question",
+              "answerCards",
+              "voting",
+              "voteLock",
+              "resultsReveal",
+            ].includes(visualSlot)) ||
           (visualSlot === "leaderboard" &&
             data.revealFromRank === 5 &&
             Boolean(data.teams?.length)))))

@@ -107,7 +107,7 @@ describe("native portrait preserves the effective authored composition", () => {
     },
   )
 
-  it.each(["school-files", "the-big-12", "unknown-theme"])(
+  it.each(["school-files", "unknown-theme"])(
     "does not opt %s into a composition it has not implemented",
     (id) => {
       const theme = resolveShowTheme({
@@ -268,8 +268,17 @@ describe("native portrait preserves the effective authored composition", () => {
 })
 
 describe("Big12 admits only implemented native portrait scenes", () => {
+  const supportedSlots = [
+    "interlude",
+    "leaderboard",
+    "question",
+    "answerCards",
+    "voting",
+    "voteLock",
+    "resultsReveal",
+  ] as const
   function big12(
-    slot: "interlude" | "leaderboard",
+    slot: (typeof supportedSlots)[number],
     overrides: ThemeOverrides = {},
     role: ShowThemeRole = "spectator",
   ) {
@@ -296,7 +305,7 @@ describe("Big12 admits only implemented native portrait scenes", () => {
     return { theme, data }
   }
 
-  it.each(["interlude", "leaderboard"] as const)(
+  it.each(supportedSlots)(
     "admits the exact native %s background in all roles",
     (slot) => {
       for (const role of ["manager", "spectator", "player"] as const) {
@@ -312,10 +321,32 @@ describe("Big12 admits only implemented native portrait scenes", () => {
     },
   )
 
+  it("keeps the registered legacy Big12 question layout outside portrait", () => {
+    const theme = resolveShowTheme({
+      selection: { id: "the-big-12", version: "1.0.0", overrides: {} },
+      role: "spectator",
+    })
+    const backdrop = resolveThemeBackdrop(theme, "question")
+    expect(theme.definition.version).toBe("1.0.0")
+    expect(
+      supportsNativeStagePortrait(
+        theme,
+        "question",
+        { data: {
+          backgroundUrl: backdrop.url,
+          backgroundFill: backdrop.fill,
+          backgroundFit: backdrop.fit,
+          backgroundPosition: backdrop.position,
+          backgroundTreatment: backdrop.treatment,
+        },assetBaseUrl: origin },
+      ),
+    ).toBe(false)
+  })
+
   it("keeps all unimplemented Big12 visual slots outside portrait", () => {
     const { theme } = big12("interlude")
     for (const slot of SHOW_THEME_SLOTS) {
-      if (slot === "interlude" || slot === "leaderboard") {
+      if (supportedSlots.some((supported) => supported === slot)) {
         continue
       }
 
@@ -328,7 +359,7 @@ describe("Big12 admits only implemented native portrait scenes", () => {
     }
   })
 
-  it.each(["interlude", "leaderboard"] as const)(
+  it.each(supportedSlots)(
     "preserves custom media and geometry in the %s scene",
     (slot) => {
       for (const overrides of [
