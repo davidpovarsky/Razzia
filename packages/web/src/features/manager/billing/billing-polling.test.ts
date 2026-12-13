@@ -181,7 +181,11 @@ describe("account billing refresh lifecycle", () => {
   })
 
   it("restores the selected host checkout after reload", async () => {
-    rememberHostCheckout(window.sessionStorage, owner, "quiz-a", transaction)
+    rememberHostCheckout(window.sessionStorage, {
+      accountId: owner,
+      quizId: "quiz-a",
+      transactionId: transaction,
+    })
     mount("quiz-a")
     await vi.advanceTimersByTimeAsync(4000)
     expect(billingRequest).toHaveBeenCalledTimes(3)
@@ -192,7 +196,11 @@ describe("account billing refresh lifecycle", () => {
   })
 
   it("keeps another quiz's stored checkout outside this page's polling", async () => {
-    rememberHostCheckout(window.sessionStorage, owner, "quiz-a", transaction)
+    rememberHostCheckout(window.sessionStorage, {
+      accountId: owner,
+      quizId: "quiz-a",
+      transactionId: transaction,
+    })
     mount("quiz-b")
     await vi.advanceTimersByTimeAsync(6000)
     expect(billingRequest).toHaveBeenCalledTimes(1)

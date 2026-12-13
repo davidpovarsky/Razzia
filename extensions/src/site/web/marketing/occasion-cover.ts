@@ -4,9 +4,15 @@ import { gameOccasions } from "./game-occasions"
 /** Display three occasions, not six competing cards. Other occasions remain discoverable. */
 export const featuredOccasionIds = ["family", "staff", "school"] as const
 
-export const featuredOccasions = featuredOccasionIds.map((id) =>
-  gameOccasions.find((occasion) => occasion.id === id)!,
-)
+export const featuredOccasions = featuredOccasionIds.map((id) => {
+  const occasion = gameOccasions.find((occasion) => occasion.id === id)
+
+  if (!occasion) {
+    throw new Error(`Missing featured occasion: ${id}`)
+  }
+
+  return occasion
+})
 
 const preferred: Record<string, string> = {
   family: "family-mixup",

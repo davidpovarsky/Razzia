@@ -50,11 +50,15 @@ export function readHostCheckout(
   }
 }
 
+interface HostCheckoutOptions {
+  accountId: string
+  quizId: string
+  transactionId: string
+}
+
 export function rememberHostCheckout(
   store: SessionStore | undefined,
-  accountId: string,
-  quizId: string,
-  transactionId: string,
+  { accountId, quizId, transactionId }: HostCheckoutOptions,
   now = Date.now(),
 ) {
   if (

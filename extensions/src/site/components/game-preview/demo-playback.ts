@@ -4,6 +4,11 @@ import {
 } from "../../../presentation/reveal-timeline"
 import type { PreviewChapter, PreviewSource } from "./contracts"
 
+interface DemoPlaybackOptions {
+  hasMedia: boolean
+  fullPlayback?: boolean
+}
+
 /**
  * A gallery demonstration supplies a presenter for manual milestones.
  * Authored timing is preserved except that automatic results must finish both
@@ -13,8 +18,7 @@ import type { PreviewChapter, PreviewSource } from "./contracts"
 export function demoPlaybackDuration(
   source: Pick<PreviewSource, "kind">,
   chapter: Pick<PreviewChapter, "phase" | "duration">,
-  hasMedia: boolean,
-  fullPlayback = false,
+  { hasMedia, fullPlayback = false }: DemoPlaybackOptions,
 ): number | null {
   const resultDuration = RESULT_PERCENTAGE_MS + RESULT_CORRECT_EMPHASIS_MS
 

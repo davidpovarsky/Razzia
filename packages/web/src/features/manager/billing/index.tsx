@@ -133,12 +133,11 @@ export function AccountBilling({
           validCheckoutTransaction(checkout.transactionId) &&
           getClientId() === owner
         ) {
-          rememberHostCheckout(
-            hostSessionStorage(),
-            owner,
-            hostQuizId,
-            checkout.transactionId,
-          )
+          rememberHostCheckout(hostSessionStorage(), {
+            accountId: owner,
+            quizId: hostQuizId,
+            transactionId: checkout.transactionId,
+          })
           setHostIntent({
             quizId: hostQuizId,
             transactionId: checkout.transactionId,

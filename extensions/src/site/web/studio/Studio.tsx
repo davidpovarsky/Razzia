@@ -24,6 +24,8 @@ import {
 import {
   ensureSession,
   getClientId,
+  getToken,
+  isExpired,
   markExplicitLogout,
 } from "@razzia/web/lib/session"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
@@ -129,6 +131,8 @@ export function Studio() {
   const search = useRouterState({ select: (state) => state.location.searchStr })
   const hash = useRouterState({ select: (state) => state.location.hash })
   const queryClient = useQueryClient()
+  const [sessionRevision, setSessionRevision] = useState(0)
+  const [renewalFailed, setRenewalFailed] = useState(false)
   const local = hasManagerSession()
   const profile = useQuery({
     queryKey: siteKey(getClientId(), "profile"),
@@ -140,18 +144,18 @@ export function Studio() {
     refetchOnWindowFocus: "always",
   })
   useEffect(() => {
-    if (
-      !local ||
-      (profile.isError &&
-        "status" in profile.error &&
-        profile.error.status === 401)
-    ) {
+    let active = true
+    const redirectToLogin = () => {
       browserConsentLoginHandoff().capture({
         pathname: path,
         searchStr: search,
         hash,
       })
       void queryClient.cancelQueries().then(() => {
+        if (!active) {
+          return
+        }
+
         queryClient.clear()
         void router.navigate({
           to: "/login",
@@ -159,6 +163,44 @@ export function Studio() {
           replace: true,
         })
       })
+    }
+    const unauthorized =
+      profile.isError &&
+      "status" in profile.error &&
+      profile.error.status === 401
+
+    if (unauthorized || (!local && (!getToken() || !isExpired()))) {
+      redirectToLogin()
+    } else if (!local && profile.isError) {
+      // The profile request already tried renewal. Keep its failure retryable.
+      setRenewalFailed(true)
+    } else if (!local) {
+      setRenewalFailed(false)
+      // Keep account content hidden until the existing session renewal settles.
+      // A transient failure is retryable; it is not proof of a rejected owner.
+      void ensureSession()
+        .then(() => {
+          if (!active) {
+            return
+          }
+
+          if (!hasManagerSession()) {
+            redirectToLogin()
+
+            return
+          }
+
+          setSessionRevision((revision) => revision + 1)
+        })
+        .catch(() => {
+          if (active) {
+            setRenewalFailed(true)
+          }
+        })
+    }
+
+    return () => {
+      active = false
     }
   }, [
     local,
@@ -169,13 +211,14 @@ export function Studio() {
     path,
     search,
     hash,
+    sessionRevision,
   ])
 
-  if (!local || profile.isPending) {
+  if (!local && !renewalFailed) {
     return <StudioLoading />
   }
 
-  if (profile.isError) {
+  if (!local || profile.isError) {
     return (
       <ReferenceCanvas variant="studio" styles={studio}>
         <div className="empty" role="alert">
@@ -192,6 +235,10 @@ export function Studio() {
         </div>
       </ReferenceCanvas>
     )
+  }
+
+  if (profile.isPending) {
+    return <StudioLoading />
   }
 
   if (path === "/studio/legacy") {

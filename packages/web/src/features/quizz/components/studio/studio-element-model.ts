@@ -339,11 +339,18 @@ export function studioElementStyle(
   }
 }
 
+interface StudioThemeElementOptions {
+  registry: ShowThemeRegistry | undefined
+  policy: readonly ThemeEditableElement[] | undefined
+}
+
 export function studioThemeElement(
   snapshot: StudioSnapshot,
   id: string,
-  registry: ShowThemeRegistry = showThemeRegistry,
-  policy?: readonly ThemeEditableElement[],
+  { registry = showThemeRegistry, policy }: StudioThemeElementOptions = {
+    registry: undefined,
+    policy: undefined,
+  },
 ) {
   const theme = selectedSequenceTheme(snapshot)
   const definition = registry.get(theme.id, theme.version)
@@ -379,7 +386,7 @@ export function applyStudioElementStyle(
 
   const { extras, item } = selectedStudioCard(snapshot)
   const theme = selectedSequenceTheme(snapshot)
-  const declaration = studioThemeElement(snapshot, id, registry, policy)
+  const declaration = studioThemeElement(snapshot, id, { registry, policy })
 
   if (id.startsWith("theme:") && !declaration) {
     return

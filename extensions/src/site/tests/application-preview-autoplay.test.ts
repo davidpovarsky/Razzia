@@ -257,8 +257,7 @@ describe("published gallery playback through presenter-controlled milestones", (
             phase: "results",
             duration: { kind: "known", milliseconds: 1_000 },
           },
-          false,
-          true,
+          { hasMedia: false, fullPlayback: true },
         ),
       ).toBe(5_000)
       expect(
@@ -268,8 +267,7 @@ describe("published gallery playback through presenter-controlled milestones", (
             phase: "results",
             duration: { kind: "known", milliseconds: 10_000 },
           },
-          false,
-          true,
+          { hasMedia: false, fullPlayback: true },
         ),
       ).toBe(10_000)
     }
@@ -277,7 +275,7 @@ describe("published gallery playback through presenter-controlled milestones", (
       demoPlaybackDuration(
         { kind: "account-owned" },
         { phase: "results", duration: { kind: "manual" } },
-        false,
+        { hasMedia: false, fullPlayback: undefined },
       ),
     ).toBeNull()
   })
@@ -288,28 +286,28 @@ describe("published gallery playback through presenter-controlled milestones", (
       demoPlaybackDuration(
         published,
         { phase: "media", duration: { kind: "unknown" } },
-        true,
+        { hasMedia: true, fullPlayback: undefined },
       ),
     ).toBeNull()
     expect(
       demoPlaybackDuration(
         published,
         { phase: "media", duration: { kind: "unknown" } },
-        false,
+        { hasMedia: false, fullPlayback: undefined },
       ),
     ).toBe(5_000)
     expect(
       demoPlaybackDuration(
         published,
         { phase: "voting", duration: { kind: "known", milliseconds: 20_000 } },
-        false,
+        { hasMedia: false, fullPlayback: undefined },
       ),
     ).toBe(20_000)
     expect(
       demoPlaybackDuration(
         published,
         { phase: "voting", duration: { kind: "infinite" } },
-        false,
+        { hasMedia: false, fullPlayback: undefined },
       ),
     ).toBe(12_000)
   })
