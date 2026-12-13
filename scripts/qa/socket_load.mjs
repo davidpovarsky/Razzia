@@ -13,6 +13,10 @@ import {
   writeFileSync,
   createWriteStream,
   rmSync,
+  openSync,
+  closeSync,
+  renameSync,
+  unlinkSync,
 } from "node:fs"
 import { resolve, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -107,7 +111,25 @@ const stats = (values) => {
 }
 const mark = (name) => {
   phase = name
-  writeFileSync(phasePath, name)
+  const pendingPhasePath = `${phasePath}.${randomUUID()}.tmp`
+  const descriptor = openSync(pendingPhasePath, "wx", 0o600)
+  let published = false
+
+  try {
+    try {
+      writeFileSync(descriptor, name)
+    } finally {
+      closeSync(descriptor)
+    }
+
+    renameSync(pendingPhasePath, phasePath)
+    published = true
+  } finally {
+    if (!published) {
+      unlinkSync(pendingPhasePath)
+    }
+  }
+
   checkpoints.push({ phase, at: now() })
 }
 const availableMemory = () =>

@@ -202,7 +202,10 @@ def verify_operator_status(revision, pages, status_details=None):
     assert all(page["sha"] == revision for page in pages), "Status belongs to a different revision"
     statuses = [status for page in pages for status in page["statuses"] if status["context"] == OPERATOR_CONTEXT]
     # The combined-status endpoint returns the latest status for each context.
-    assert len(statuses) == 1, "OPERATOR_REQUIRED: no unique current operator status"
+    assert len(statuses) == 1, (
+        "OPERATOR_REQUIRED: no unique current operator status "
+        f"(matched={len(statuses)})"
+    )
     status = statuses[0]
     assert status["state"] == "success", "OPERATOR_REQUIRED: eight cases are not qualified"
     assert type(status["id"]) is int and status["id"] > 0

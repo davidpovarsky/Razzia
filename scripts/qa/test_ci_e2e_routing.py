@@ -34,6 +34,41 @@ class OperatorStatusAdmission(unittest.TestCase):
         self.assertEqual(result["statusId"], 17)
         self.assertFalse(result["runtimeExecutedByGate"])
 
+    def test_no_matching_status_reports_zero_without_status_bodies(self):
+        unrelated = {
+            **self.status,
+            "context": "Unrelated check",
+            "target_url": "https://example.invalid/DO_NOT_REPORT_PRIVATE_URL",
+            "description": "DO_NOT_REPORT_PRIVATE_DESCRIPTION",
+        }
+        pages = [{"sha": self.sha, "statuses": [unrelated]}]
+        with self.assertRaises(AssertionError) as caught:
+            routing.verify_operator_status(self.sha, pages, [[unrelated]])
+        self.assertEqual(
+            str(caught.exception),
+            "OPERATOR_REQUIRED: no unique current operator status (matched=0)",
+        )
+
+    def test_multiple_matching_statuses_across_pages_report_only_cardinality(self):
+        duplicate = {
+            **self.status,
+            "description": "DO_NOT_REPORT_PRIVATE_DESCRIPTION",
+        }
+        pages = [self.pages[0], {"sha": self.sha, "statuses": [duplicate]}]
+        with self.assertRaises(AssertionError) as caught:
+            routing.verify_operator_status(self.sha, pages, [[self.detail]])
+        self.assertEqual(
+            str(caught.exception),
+            "OPERATOR_REQUIRED: no unique current operator status (matched=2)",
+        )
+
+    def test_one_matching_status_among_unrelated_statuses_still_admits(self):
+        expected = routing.verify_operator_status(self.sha, self.pages, [[self.detail]])
+        unrelated = {**self.status, "id": 18, "context": "Unrelated check"}
+        pages = [{"sha": self.sha, "statuses": [unrelated, self.status]}]
+        actual = routing.verify_operator_status(self.sha, pages, [[self.detail]])
+        self.assertEqual(actual, expected)
+
     def test_wrong_creator_is_denied(self):
         self.detail["creator"] = {"login": "untrusted", "id": 999}
         with self.assertRaises(AssertionError):

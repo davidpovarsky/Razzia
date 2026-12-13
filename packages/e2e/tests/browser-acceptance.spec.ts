@@ -605,7 +605,7 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
     type ObservedRevision = number | null | "unavailable"
     type SaveRequest = import("@playwright/test").Request
     type SaveResponse = import("@playwright/test").Response
-    type SaveObservation = {
+    interface SaveObservation {
       ordinal: number
       session: "session1" | "session2"
       requestMilestone: SaveMilestone
@@ -703,11 +703,7 @@ test.describe("GATE 3: Browser Acceptance & Real-World UI Verification", () => {
       const onResponse = (response: SaveResponse) => {
         const observation = pendingPuts.get(response.request())
 
-        if (
-          observationClosed ||
-          !observation ||
-          observation.responseOrdinal !== null
-        ) {
+        if (observationClosed || observation?.responseOrdinal !== null) {
           return
         }
 

@@ -105,7 +105,7 @@ export function HowToPlay({ compact = false }: { compact?: boolean }) {
             </div>
             <h3>{t(step.title)}</h3>
             <p>{t(step.copy)}</p>
-            {"browse" in step && step.browse && (
+            {"browse" in step && (
               <SiteLink
                 className="text-btn illustrated-browse"
                 href="/?view=store"
