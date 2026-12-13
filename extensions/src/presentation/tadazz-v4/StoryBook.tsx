@@ -81,7 +81,9 @@ export function StoryBook({scene,screen,data:d,motionOwned=false}:{scene:TadazzV
  <img className="sb-art" alt="" src={screens[screen-1].url}/>
  {screen===1&&<>{text(d.title||t.storyBuild,28,35,44,18,100,true)}{text(annotation,30,57,40,9,54,false,"subtitle")}</>}
  {question&&<>
+ <div data-native-question-heading data-testid="tadazz-question-panel" style={box(0,0,100,100)}>
  {text(d.question||d.questionImageText||d.title,photo?29:13,photo?6:19,photo?42:74,photo?10:25,photo?65:90,photo)}
+ </div>
  {photo&&text(d.note,32,17,36,5,34,false,"subtitle")}
  {custom&&<div className="sb-panel" style={box(5,photo?32:58,90,41+(photo?25:0))}/>}
  {d.questionImage&&<img alt={d.photoAlt||""} src={d.questionImage} style={{...box(6,photo?34:59,25,38),objectFit:"contain"}}/>}

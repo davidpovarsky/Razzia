@@ -179,7 +179,7 @@ export const TadazzV4Stage = forwardRef<
     !data.photoLayout &&
     !customScreenActive
   const story = theme?.definition.id === "story-builder" && theme.definition.version === "1.2.0" &&
-    !customScreenActive && !data.backgroundUrl && !data.backgroundFill && !data.eventArtworkUrl &&
+    !customScreenActive && (!data.backgroundUrl || theme.definition.assets.some(asset=>asset.url===data.backgroundUrl)) && !data.backgroundFill && !data.eventArtworkUrl &&
     !theme.requested.overrides.slots?.[visualSlot] && !theme.scopeOverrides.slots?.[visualSlot] && storyScreen(scene,data)
   const nativePortraitSupported = !story &&
     supportsNativeStagePortrait(theme, visualSlot, {

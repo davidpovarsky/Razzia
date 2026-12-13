@@ -21,7 +21,7 @@
 [dir=rtl] .sb-book:after{transform-origin:right}
 .sb-book[data-story-screen="8"] .sb-copy,.sb-book[data-story-screen="10"] .sb-copy{animation:sb-rise .65s ease-out both}
 @keyframes sb-grow{from{transform:scaleX(0)}}
-@keyframes sb-turn{from{transform:perspective(2600px) rotateY(0deg)}to{transform:perspective(2600px) rotateY(-93deg);opacity:0}}
+
 @keyframes sb-rise{from{opacity:0;transform:translateY(48px) scale(.88)}to{opacity:1;transform:none}}
 [data-scene-paused=true] .sb-book :is(.sb-fill,.sb-rank,.sb-copy){animation-play-state:paused}
 [data-reduced-motion=true] .sb-book *,[data-reduced-motion=true] .sb-book:after{animation:none!important}
