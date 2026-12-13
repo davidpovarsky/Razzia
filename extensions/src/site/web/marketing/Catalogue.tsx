@@ -46,7 +46,7 @@ export const galleryCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
 
 export type Game = PublicDemoMetadata
 
-export function catalogueCountLabel(game: Game) {
+export function catalogueCountLabel(game: Pick<Game, "questionCount">) {
   return t("{{count}} questions", { count: game.questionCount })
 }
 
@@ -71,7 +71,12 @@ const coverIcons: Record<string, LucideIcon | undefined> = {
   "mystery-noir": Search,
 }
 
-export function Cover({ game }: { game: Game }) {
+export type CoverGame = Pick<
+  Game,
+  "id" | "themeId" | "title" | "coverUrl" | "gradient" | "accent"
+>
+
+export function Cover({ game }: { game: CoverGame }) {
   const Icon = coverIcons[game.id] ?? Sparkles
   const [failedPoster, setFailedPoster] = useState<string>()
   const nativePoster =

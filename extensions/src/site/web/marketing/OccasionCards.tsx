@@ -1,15 +1,22 @@
 import { ArrowRight } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { galleryCatalogue, Cover } from "./Catalogue"
 import { occasionHref } from "./game-occasions"
-import { featuredOccasions, occasionCoverGame } from "./occasion-cover"
+import { featuredOccasions, occasionCover } from "./occasion-cover"
+import { staffPartyTemplate } from "./staff-party-template"
+import { staffTemplateCopy } from "./staff-party-template-copy"
+import staffTemplateStyles from "./staff-party-template.css?inline"
 
 export function OccasionCards() {
   const t = useSiteText()
+  const { i18n } = useTranslation()
+  const staffCopy = staffTemplateCopy(i18n.resolvedLanguage ?? i18n.language)
 
   return (
     <section className="section">
+      <style>{staffTemplateStyles}</style>
       <div className="wrap">
         <div className="section-top occasion-heading">
           <div>
@@ -21,7 +28,8 @@ export function OccasionCards() {
         </div>
         <div className="featured-grid occasion-cards">
           {featuredOccasions.map((occasion) => {
-            const game = occasionCoverGame(occasion, galleryCatalogue)
+            const staff = occasion.templates?.includes(staffPartyTemplate.id)
+            const game = occasionCover(occasion, galleryCatalogue)
 
             if (!game) {
               return null
@@ -36,7 +44,14 @@ export function OccasionCards() {
                   <Cover game={game} />
                   <div className="game-card-body">
                     <h3>{t(occasion.title)}</h3>
-                    <p>{t(occasion.description ?? "")}</p>
+                    <p>
+                      {staff
+                        ? staffCopy.summary
+                        : t(occasion.description ?? "")}
+                    </p>
+                    {staff && (
+                      <p className="staff-template-badge">{staffCopy.badge}</p>
+                    )}
                   </div>
                 </SiteLink>
               </article>

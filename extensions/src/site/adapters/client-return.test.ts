@@ -50,6 +50,30 @@ describe("consent sign-in return target", () => {
     },
   )
 
+  it("preserves the exact Staff template choice across sign-in", () => {
+    const destination = "/studio/create?template=staff-party"
+    expect(safeReturnTo(destination)).toBe(destination)
+  })
+
+  it.each([
+    "/studio/create?template=staff-party&template=staff-party",
+    "/studio/create?template=staff-party&template=other",
+    "/studio/create?template=staff-party&import=1",
+    "/studio/create?template=staff-party&token=secret",
+    "/studio/create?template=staff-party&",
+    "/studio/create?template=staff-party#details",
+    "/studio/create?template=staff-party#",
+    "/studio/create?template=unknown",
+    "/studio/create?template=%73taff-party",
+    "/studio/create/?template=staff-party",
+    "/studio/../studio/create?template=staff-party",
+    "/studio/games?template=staff-party",
+    "https://external.invalid/studio/create?template=staff-party",
+    "//external.invalid/studio/create?template=staff-party",
+  ])("rejects a mixed or unsupported Staff return target %s", (value) => {
+    expect(safeReturnTo(value)).toBe("/studio")
+  })
+
   it("preserves the existing games destination", () => {
     expect(safeReturnTo("/studio/games")).toBe("/studio/games")
   })

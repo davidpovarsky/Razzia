@@ -4,6 +4,7 @@ interface GameOccasion {
   featured?: boolean
   description?: string
   games: readonly string[]
+  templates?: readonly string[]
 }
 
 export const gameOccasions: readonly GameOccasion[] = [
@@ -25,7 +26,8 @@ export const gameOccasions: readonly GameOccasion[] = [
     title: "Staff Parties",
     featured: true,
     description: "Make your staff event memorable.",
-    games: ["great-guessoff"],
+    games: [],
+    templates: ["staff-party"],
   },
   {
     id: "school",

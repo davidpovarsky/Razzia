@@ -24,7 +24,7 @@ import { SiteLoading } from "./web/shared/SiteLoading"
 import { SiteMetadata } from "./web/shared/SiteMetadata"
 import { SupportChat } from "./web/shared/SupportChat"
 import { ActivityPrivacy } from "./web/activity/ActivityPrivacy"
-import { hasManagerSession } from "./adapters/client"
+import { hasManagerSession, safeReturnTo } from "./adapters/client"
 import { ensureSession, getToken } from "@razzia/web/lib/session"
 import {
   enterManagedClientMode,
@@ -208,10 +208,19 @@ const routes = pages.map((path) =>
       if (path.includes("studio")) {
         if (!hasManagerSession()) {
           browserConsentLoginHandoff().capture(location)
+          const requestedReturn = safeReturnTo(
+            `${location.pathname}${location.searchStr}`,
+          )
 
           return redirect({
             to: location.pathname === "/studio/create" ? "/signup" : "/login",
-            search: () => ({ returnTo: location.pathname }),
+            search: () => ({
+              // Unsupported queries retain the previous query-free destination.
+              returnTo:
+                requestedReturn === "/studio"
+                  ? safeReturnTo(location.pathname)
+                  : requestedReturn,
+            }),
             replace: true,
             throw: true,
           })
