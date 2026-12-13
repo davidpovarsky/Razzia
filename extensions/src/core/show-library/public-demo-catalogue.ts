@@ -844,7 +844,10 @@ export const editableCatalogue = Object.freeze([
   ...publicDemoCatalogue,
   staffGame,
 ])
-function storyBuilderCards(questions: Round[],title:string): TadaShowV1["cards"] {
+function storyBuilderCards(
+  questions: Round[],
+  title: string,
+): TadaShowV1["cards"] {
   const scene = (
     preset: string,
     round: number,
@@ -858,7 +861,7 @@ function storyBuilderCards(questions: Round[],title:string): TadaShowV1["cards"]
       advance?: "auto" | "manual"
     } = {},
   ): TadaShowV1["cards"][number] => ({
-    ...(preset==="grand-opening"?{title}:{}),
+    ...(preset === "grand-opening" ? { title } : {}),
     key: `${preset}-${round}-${suffix}`,
     kind: "animation",
     preset,
@@ -932,7 +935,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
 
   const makeCards = (): TadaShowV1["cards"] => {
     if (metadata.id === "story") {
-      return storyBuilderCards(questions,metadata.title)
+      return storyBuilderCards(questions, metadata.title)
     }
 
     if (metadata.id === "family-mixup") {
@@ -1038,11 +1041,13 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
         version:
           metadata.themeId === numberQuestCoverArt.id
             ? numberQuestCoverArt.version
-            : metadata.themeId === "story-builder" ? "1.2.0" : ["around-the-world", "time-travellers"].includes(
-                  metadata.themeId,
-                )
-              ? "1.1.0"
-              : currentOriginalThemeVersion(metadata.themeId),
+            : metadata.themeId === "story-builder"
+              ? "1.2.0"
+              : ["around-the-world", "time-travellers"].includes(
+                    metadata.themeId,
+                  )
+                ? "1.1.0"
+                : currentOriginalThemeVersion(metadata.themeId),
         overrides: {},
       },
     },

@@ -178,10 +178,21 @@ export const TadazzV4Stage = forwardRef<
     ].includes(scene) &&
     !data.photoLayout &&
     !customScreenActive
-  const story = theme?.definition.id === "story-builder" && theme.definition.version === "1.2.0" &&
-    !customScreenActive && (!data.backgroundUrl || theme.definition.assets.some(asset=>asset.url===data.backgroundUrl)) && !data.backgroundFill && !data.eventArtworkUrl &&
-    !theme.requested.overrides.slots?.[visualSlot] && !theme.scopeOverrides.slots?.[visualSlot] && storyScreen(scene,data)
-  const nativePortraitSupported = !story &&
+  const story =
+    theme?.definition.id === "story-builder" &&
+    theme.definition.version === "1.2.0" &&
+    !customScreenActive &&
+    (!data.backgroundUrl ||
+      theme.definition.assets.some(
+        (asset) => asset.url === data.backgroundUrl,
+      )) &&
+    !data.backgroundFill &&
+    !data.eventArtworkUrl &&
+    !theme.requested.overrides.slots?.[visualSlot] &&
+    !theme.scopeOverrides.slots?.[visualSlot] &&
+    storyScreen(scene, data)
+  const nativePortraitSupported =
+    !story &&
     supportsNativeStagePortrait(theme, visualSlot, {
       data,
       assetBaseUrl:
@@ -732,23 +743,28 @@ export const TadazzV4Stage = forwardRef<
         : {}),
       showPercentages: data.showPercentages ?? showPercentagesRef.current,
     }
-    sceneContent = story ? <StoryBook scene={scene} screen={story} data={sceneData} motionOwned /> : originalFamily ? (
-      <OriginalThemeScene
-        family={originalFamily}
-        scene={view.scene}
-        data={sceneData}
-        motionOwnsCountdownText
-      />
-    ) : (
-      <StageSceneV4
-        scene={view.scene}
-        data={sceneData}
-        assetBase={assetBase}
-        motionOwnsCountdownText
-      />
-    )
+    if (story) {
+      sceneContent = (
+        <StoryBook scene={scene} screen={story} data={sceneData} motionOwned />
+      )
+    } else {
+      sceneContent = originalFamily ? (
+        <OriginalThemeScene
+          family={originalFamily}
+          scene={view.scene}
+          data={sceneData}
+          motionOwnsCountdownText
+        />
+      ) : (
+        <StageSceneV4
+          scene={view.scene}
+          data={sceneData}
+          assetBase={assetBase}
+          motionOwnsCountdownText
+        />
+      )
+    }
   }
-
   if (originalFamily === "school-files") {
     sceneContent = (
       <SchoolFilesPlaybackProvider
@@ -785,6 +801,7 @@ export const TadazzV4Stage = forwardRef<
           className={["tzv4-stage", isShow && "stage-show"]
             .filter(Boolean)
             .join(" ")}
+          data-book-stage={story ? "true" : undefined}
           data-theme-palette={paletteTheme?.definition.id}
           data-theme-inheritance={inheritance}
           data-theme-slot={visualSlot}
@@ -858,7 +875,10 @@ export const TadazzV4Stage = forwardRef<
           <NativeStageCapabilityProvider value={registerNativeCapability}>
             <NativeStageLayoutProvider value={nativeLayout}>
               <div className="tzv4-scene-root" key={view?.contentRevision}>
-                {sceneContent}
+                {sceneContent ??
+                  (story && !view ? (
+                    <StoryBook scene="interlude" screen={6} data={data} />
+                  ) : null)}
               </div>
               {customScreen ? (
                 <div className="tzv4-custom-root">
