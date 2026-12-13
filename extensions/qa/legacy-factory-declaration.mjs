@@ -47,7 +47,7 @@ export const LIMITS = Object.freeze({
 })
 
 const TYPE_CONTRACT = `type Original = typeof import("./legacy-factory-2fa.ts")
-type Facade = typeof import("./legacy-factory-2fa.d.ts")
+type Facade = typeof import("@qa/legacy-factory-generated")
 type ExpectedKeys = "celebrationGames" | "celebrationGame" | "celebrationShow"
 type Assert<T extends true> = T
 type EqualKeys<A, B> = [keyof A] extends [keyof B]
@@ -1246,10 +1246,32 @@ async function normalizeDeclaration(context, spec, raw) {
 }
 
 async function verifyTypeBinding(context, spec) {
+  const qaPaths = JSON.parse(
+    textFile(path.join(context.stage, "extensions/qa/tsconfig.json"), {
+      roots: [context.stage],
+    }).text,
+  ).compilerOptions.paths
+  requireCondition(
+    qaPaths &&
+      typeof qaPaths === "object" &&
+      !Array.isArray(qaPaths) &&
+      !Object.hasOwn(qaPaths, "@qa/legacy-factory-generated"),
+    "BINDING_PATHS_OR_ALIAS_INVALID",
+  )
   createFile(path.join(context.stage, spec.typeContractFile), TYPE_CONTRACT)
   const config = {
     extends: "./tsconfig.json",
-    compilerOptions: { noEmit: true, incremental: false },
+    compilerOptions: {
+      noEmit: true,
+      incremental: false,
+      // An explicit paths target binds the declaration before .ts substitution.
+      paths: {
+        ...qaPaths,
+        "@qa/legacy-factory-generated": [
+          `./${path.posix.relative("extensions/qa", spec.declarationPath)}`,
+        ],
+      },
+    },
     files: [
       spec.typeContractFile,
       ...spec.ambientRoots.map((row) => row.path),
