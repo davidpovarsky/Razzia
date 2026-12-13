@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import ci_studio_question_export as check
+import ci_ready_made_return as ready
 
 
 FILE = "studio-question-export.spec.ts"
@@ -260,6 +261,78 @@ class StudioQuestionExportAdmissionControls(unittest.TestCase):
             for path in (linked, foreign, empty):
                 with self.subTest(path=path), self.assertRaises(RuntimeError):
                     check.read_json(path, owned)
+
+    def test_captured_container_exit_parser_rejects_untyped_noncanonical_and_unbounded_values(self):
+        class BytesWithHook(bytes):
+            def strip(self):
+                raise AssertionError("Subclass hook must not run")
+
+        class Opaque:
+            def __getattribute__(self, name):
+                raise AssertionError("Opaque attribute hook must not run")
+
+            def __str__(self):
+                raise AssertionError("Opaque string hook must not run")
+
+            def __int__(self):
+                raise AssertionError("Opaque integer hook must not run")
+
+        valid = ((b"1\n", 1), (b"137\n", 137), (b"255\r\n", 255), (b" \t2\n", 2))
+        invalid = (
+            None, True, 137, 137.0, "137", BytesWithHook(b"137"), Opaque(),
+            b"", b"0", b"00", b"01", b"-1", b"+1", b"256", b"999",
+            b"1 2", b"137\nPRIVATE_SENTINEL", b" " * 17,
+        )
+        for module in (check, ready):
+            for raw, expected in valid:
+                with self.subTest(module=module.__name__, expected=expected):
+                    self.assertEqual(module._worker_exit_code(raw), expected)
+            for index, raw in enumerate(invalid):
+                with self.subTest(module=module.__name__, invalid=index):
+                    self.assertIsNone(module._worker_exit_code(raw))
+
+    def test_public_wait_failure_exposes_only_fixed_stage_and_finite_exit_without_private_data(self):
+        class IntWithHook(int):
+            def __le__(self, other):
+                raise AssertionError("Integer subclass comparison must not run")
+
+        class Opaque:
+            def __eq__(self, other):
+                raise AssertionError("Opaque equality hook must not run")
+
+            def __str__(self):
+                raise AssertionError("Opaque string hook must not run")
+
+        outcome = {"operation": "browser", "status": "FAIL", "browserExecuted": None,
+                   "productionAcceptance": False}
+        receipt = {"errorType": "RuntimeError", "error": "Actual worker or original command failed",
+                   "workerExitCode": 137, "privateWorkerText": "PRIVATE_SENTINEL",
+                   "privatePath": "/private/PRIVATE_SENTINEL", "privateStack": "PRIVATE_SENTINEL"}
+        legacy = {**outcome, "failureDiagnostics": [
+            {"stage": "OWNED_OPERATION", "code": "WORKER_ZERO_EXIT_REQUIRED"}]}
+        for module in (check, ready):
+            with self.subTest(module=module.__name__):
+                actual = module.public_browser_failure_diagnostics(outcome, receipt)
+                self.assertEqual(actual, {**outcome, "failureDiagnostics": [
+                    {"stage": "WORKER_COMPLETION", "code": "WORKER_ZERO_EXIT_REQUIRED",
+                     "exitCode": 137}]})
+                self.assertIsNot(actual, outcome)
+                self.assertEqual(outcome, {"operation": "browser", "status": "FAIL",
+                                           "browserExecuted": None, "productionAcceptance": False})
+                self.assertNotIn("PRIVATE_SENTINEL", json.dumps(actual))
+                self.assertEqual(module.public_browser_failure_diagnostics(
+                    outcome, {key: value for key, value in receipt.items() if key != "workerExitCode"}), legacy)
+                for value in (None, True, False, 0, -1, 256, "137", 137.0, IntWithHook(137), Opaque()):
+                    self.assertEqual(module.public_browser_failure_diagnostics(
+                        outcome, {**receipt, "workerExitCode": value}), legacy)
+                unrelated = module.public_browser_failure_diagnostics(
+                    outcome, {**receipt, "error": "PRIVATE_SENTINEL"})
+                self.assertEqual(unrelated, {**outcome, "failureDiagnostics": [
+                    {"stage": "OWNED_OPERATION", "code": "UNCLASSIFIED"}]})
+                self.assertNotIn("PRIVATE_SENTINEL", json.dumps(unrelated))
+                for changed in ({"status": "PASS"}, {"operation": "refresh"}):
+                    other = {**outcome, **changed}
+                    self.assertIs(module.public_browser_failure_diagnostics(other, receipt), other)
 
 
 if __name__ == "__main__":

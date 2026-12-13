@@ -36,10 +36,8 @@ const require = (condition, message) => {
     throw new Error(message)
   }
 }
-require(
-  process.argv.length === 5 && operation === "browser",
-  "Exact reviewed browser operation required",
-)
+require(process.argv.length === 5 &&
+  operation === "browser", "Exact reviewed browser operation required")
 require(/^[0-9a-f]{40}$/u.test(candidate) &&
   /^[0-9a-f]{32}$/u.test(nonce), "Invalid source or attempt identity")
 require(process.getuid() !== 0 &&
@@ -185,14 +183,12 @@ writeFileSync(
 require(!existsSync(browserEvidence), "Fresh owned browser evidence required")
 mkdirSync(browserEvidence, { recursive: true, mode: 0o700 })
 const browserEvidenceInfo = lstatSync(browserEvidence)
-require(
-  browserEvidenceInfo.isDirectory() &&
-    !browserEvidenceInfo.isSymbolicLink() &&
-    browserEvidenceInfo.uid === process.getuid() &&
-    (browserEvidenceInfo.mode & 0o777) === 0o700 &&
-    realpathSync(browserEvidence) === browserEvidence,
-  "Owned browser evidence directory required",
-)
+require(browserEvidenceInfo.isDirectory() &&
+  !browserEvidenceInfo.isSymbolicLink() &&
+  browserEvidenceInfo.uid === process.getuid() &&
+  (browserEvidenceInfo.mode & 0o777) === 0o700 &&
+  realpathSync(browserEvidence) ===
+    browserEvidence, "Owned browser evidence directory required")
 const env = {
   PATH: "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
   HOME: "/tmp",
@@ -316,20 +312,18 @@ run("browser", args, {
   executable: "/usr/local/bin/pnpm",
 })
 const report = readFileSync(join(workspace, reportName))
-require(
-  report.length > 0 && report.length <= 8 * 1024 ** 2,
-  "Original browser report bound",
-)
+require(report.length > 0 &&
+  report.length <= 8 * 1024 ** 2, "Original browser report bound")
 writeFileSync(join(evidence, "playwright-report.json"), report, {
   flag: "wx",
   mode: 0o600,
 })
 
 const sourceAfter = inventory(workspace, true)
-require(
-  JSON.stringify(sourceAfter.rows) === JSON.stringify(copiedSources.rows),
-  "Copied source graph changed during qualification",
-)
+require(JSON.stringify(sourceAfter.rows) ===
+  JSON.stringify(
+    copiedSources.rows,
+  ), "Copied source graph changed during qualification")
 const otherProcesses = readdirSync("/proc")
   .filter((name) => /^[0-9]+$/u.test(name))
   .map(Number)

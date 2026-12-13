@@ -316,6 +316,7 @@ def run_owned(args, revision, evidence, executor, snapshot, receipt):
         })
         waited = checked(executor.command(["docker", "wait", container_id], timeout=1800),
                          "Owned container completion unavailable")
+        receipt["workerExitCode"] = _worker_exit_code(waited)
         require(waited.strip() == b"0", "Actual worker or original command failed")
         result = read_json(evidence / "worker-result.json", evidence)
         require(result["candidate"] == revision and result["operation"] == args.operation
@@ -403,6 +404,17 @@ def run_owned(args, revision, evidence, executor, snapshot, receipt):
             receipt["status"] = "FAIL"
 
 
+def _worker_exit_code(raw):
+    """Classify only the already-captured container exit; never read worker files."""
+    if type(raw) is not bytes or not 0 < len(raw) <= 16:
+        return None
+    digits = raw.strip()
+    if re.fullmatch(rb"[1-9][0-9]{0,2}", digits) is None:
+        return None
+    value = int(digits)
+    return value if value <= 255 else None
+
+
 def public_browser_failure_diagnostics(outcome, receipt):
     """Project fixed failure labels from existing custody without new collection."""
     if type(outcome) is not dict or any(type(key) is not str for key in outcome):
@@ -443,7 +455,11 @@ def public_browser_failure_diagnostics(outcome, receipt):
             message = receipt.get("error")
             if type(message) is str and len(message) <= 256:
                 code = codes.get(message, "UNCLASSIFIED")
-        diagnostics.append({"stage": stage, "code": code})
+        exit_code = receipt.get("workerExitCode")
+        if code == "WORKER_ZERO_EXIT_REQUIRED" and type(exit_code) is int and 1 <= exit_code <= 255:
+            diagnostics.append({"stage": "WORKER_COMPLETION", "code": code, "exitCode": exit_code})
+        else:
+            diagnostics.append({"stage": stage, "code": code})
     return {**outcome, "failureDiagnostics": diagnostics or None}
 
 

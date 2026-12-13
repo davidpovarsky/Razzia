@@ -42,7 +42,7 @@ function snapshot(overrides: Record<string, unknown> = {}): Snapshot {
   }
 
   // Keep partial/malformed overrides intact at this test-only boundary.
-  return { ...base, ...overrides } as Snapshot
+  return { ...base, ...overrides }
 }
 
 test("question phases keep one presentation family through vote lock", () => {

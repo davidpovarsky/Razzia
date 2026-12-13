@@ -1156,7 +1156,7 @@ test("7. ChannelStore tier column migration, idempotency, upgrade & downgrade pr
   )
   policy.db.exec("PRAGMA user_version = 2")
 
-  const store = new ChannelStore(policy, KEY, clock)
+  const _store = new ChannelStore(policy, KEY, clock)
   const cols = new Set(
     policy.db
       .prepare("PRAGMA table_info(tas_bindings)")
