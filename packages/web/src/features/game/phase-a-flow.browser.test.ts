@@ -433,9 +433,19 @@ describe("PROTOCOL / SPEC: Synthetic DOM Event & Command Flow Simulation (Non-E2
     }
 
     let triggeredGlobalAction = false
+    let completeKey: (() => void) | undefined = undefined
 
     await managerPage.exposeFunction("onGlobalAction", () => {
       triggeredGlobalAction = true
+    })
+    await managerPage.exposeFunction("onKeyHandled", () => {
+      if (!completeKey) {
+        throw new Error("Keyboard completion was not armed")
+      }
+
+      const complete = completeKey
+      completeKey = undefined
+      complete()
     })
 
     await managerPage.setContent(`
@@ -458,12 +468,14 @@ describe("PROTOCOL / SPEC: Synthetic DOM Event & Command Flow Simulation (Non-E2
               return false;
             }
 
-            window.addEventListener('keydown', (e) => {
+            window.addEventListener('keydown', async (e) => {
               if (e.key === ' ' || e.key === 'Enter') {
                 if (shouldIgnore(e)) {
+                  await window.onKeyHandled();
                   return; // Ignored when focused on button!
                 }
-                window.onGlobalAction();
+                await window.onGlobalAction();
+                await window.onKeyHandled();
               }
             });
           </script>
@@ -473,18 +485,32 @@ describe("PROTOCOL / SPEC: Synthetic DOM Event & Command Flow Simulation (Non-E2
 
     // Focus interactive button
     await managerPage.locator("#focused-btn").focus()
+    expect(await managerPage.locator("#focused-btn:focus").isVisible()).toBe(
+      true,
+    )
 
     // Press Space on focused button
+    const ignoredKeyHandled = new Promise<void>((resolve) => {
+      completeKey = resolve
+    })
     await managerPage.keyboard.press("Space")
+    await ignoredKeyHandled
 
     // Global action must NOT have been triggered because button was focused!
     expect(triggeredGlobalAction).toBe(false)
 
     // Click outside to blur
     await managerPage.locator("body").click()
+    expect(await managerPage.locator("#focused-btn:focus").isVisible()).toBe(
+      false,
+    )
 
     // Press Space on body / non-interactive background
+    const globalKeyHandled = new Promise<void>((resolve) => {
+      completeKey = resolve
+    })
     await managerPage.keyboard.press("Space")
+    await globalKeyHandled
 
     // Now global action triggers!
     expect(triggeredGlobalAction).toBe(true)

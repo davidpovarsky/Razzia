@@ -3,13 +3,6 @@ import { poll, quiz } from "./public-demo-authoring"
 const vote = (key: string, question: string, answers: string[]) =>
   poll(key, question, { answers })
 
-const ask = (
-  key: string,
-  question: string,
-  answers: string[],
-  correct: number,
-) => quiz(key, question, { answers, correct })
-
 // Bracketed names and details are prompts for the host to replace before an event.
 export const occasionRounds = {
   "couple-quiz": [
@@ -208,242 +201,223 @@ export const occasionRounds = {
     ]),
   ],
   "team-challenge": [
-    ask(
-      "sequence",
-      "Connect the pattern: 2, 5, 11, 23, …",
-      ["34", "42", "46", "47"],
-      4,
-    ),
-    ask(
-      "anagram",
-      "Which word can be rearranged to make LISTEN?",
-      ["SILENT", "LITTLE", "LINES", "INLET"],
-      1,
-    ),
-    ask(
+    quiz("sequence", "Connect the pattern: 2, 5, 11, 23, …", {
+      answers: ["34", "42", "46", "47"],
+      correct: 4,
+    }),
+    quiz("anagram", "Which word can be rearranged to make LISTEN?", {
+      answers: ["SILENT", "LITTLE", "LINES", "INLET"],
+      correct: 1,
+    }),
+    quiz(
       "relay",
       "A team of 4 each runs 250 metres. How far do they run altogether?",
-      ["500 metres", "750 metres", "1 kilometre", "4 kilometres"],
-      3,
+      {
+        answers: ["500 metres", "750 metres", "1 kilometre", "4 kilometres"],
+        correct: 3,
+      },
     ),
-    ask(
+    quiz(
       "clock",
       "One team starts at 2:40 and has 35 minutes. When does it finish?",
-      ["3:05", "3:10", "3:15", "3:25"],
-      3,
+      {
+        answers: ["3:05", "3:10", "3:15", "3:25"],
+        correct: 3,
+      },
     ),
-    ask("cube", "How many edges does a cube have?", ["6", "8", "10", "12"], 4),
-    ask(
+    quiz("cube", "How many edges does a cube have?", {
+      answers: ["6", "8", "10", "12"],
+      correct: 4,
+    }),
+    quiz(
       "logic",
       "Every blue card is numbered. This card is blue. What must be true?",
-      [
-        "It is numbered",
-        "It has the number 2",
-        "It is the only card",
-        "It is unnumbered",
-      ],
-      1,
+      {
+        answers: [
+          "It is numbered",
+          "It has the number 2",
+          "It is the only card",
+          "It is unnumbered",
+        ],
+        correct: 1,
+      },
     ),
   ],
   "number-quest": [
-    ask("multiplication", "What is 7 × 8?", ["48", "54", "56", "64"], 3),
-    ask(
-      "fractions",
-      "Which is equal to one half?",
-      ["2/3", "2/4", "1/3", "3/8"],
-      2,
-    ),
-    ask(
-      "sequence",
-      "Which number comes next: 1, 4, 9, 16, …?",
-      ["20", "24", "25", "32"],
-      3,
-    ),
-    ask(
-      "discount",
-      "A £40 item costs 25% less. What is its new price?",
-      ["£10", "£15", "£25", "£30"],
-      4,
-    ),
-    ask(
-      "remainder",
-      "What is the remainder when 29 is divided by 5?",
-      ["1", "2", "3", "4"],
-      4,
-    ),
-    ask(
+    quiz("multiplication", "What is 7 × 8?", {
+      answers: ["48", "54", "56", "64"],
+      correct: 3,
+    }),
+    quiz("fractions", "Which is equal to one half?", {
+      answers: ["2/3", "2/4", "1/3", "3/8"],
+      correct: 2,
+    }),
+    quiz("sequence", "Which number comes next: 1, 4, 9, 16, …?", {
+      answers: ["20", "24", "25", "32"],
+      correct: 3,
+    }),
+    quiz("discount", "A £40 item costs 25% less. What is its new price?", {
+      answers: ["£10", "£15", "£25", "£30"],
+      correct: 4,
+    }),
+    quiz("remainder", "What is the remainder when 29 is divided by 5?", {
+      answers: ["1", "2", "3", "4"],
+      correct: 4,
+    }),
+    quiz(
       "shapes",
       "A rectangle is 8 cm long and 3 cm wide. What is its area?",
-      ["11 cm²", "22 cm²", "24 cm²", "48 cm²"],
-      3,
+      {
+        answers: ["11 cm²", "22 cm²", "24 cm²", "48 cm²"],
+        correct: 3,
+      },
     ),
-    ask(
-      "estimate",
-      "Which number is closest to 19 × 21?",
-      ["200", "300", "400", "500"],
-      3,
-    ),
-    ask("prime", "Which of these is prime?", ["15", "21", "27", "29"], 4),
+    quiz("estimate", "Which number is closest to 19 × 21?", {
+      answers: ["200", "300", "400", "500"],
+      correct: 3,
+    }),
+    quiz("prime", "Which of these is prime?", {
+      answers: ["15", "21", "27", "29"],
+      correct: 4,
+    }),
   ],
   "time-travellers": [
-    ask(
-      "pyramids",
-      "Which ancient civilization built the pyramids at Giza?",
-      ["Egyptians", "Vikings", "Aztecs", "Romans"],
-      1,
-    ),
-    ask(
+    quiz("pyramids", "Which ancient civilization built the pyramids at Giza?", {
+      answers: ["Egyptians", "Vikings", "Aztecs", "Romans"],
+      correct: 1,
+    }),
+    quiz(
       "movable-type",
       "Who developed a movable-type printing press in 15th-century Europe?",
-      ["Isaac Newton", "Johannes Gutenberg", "Marco Polo", "Galileo Galilei"],
-      2,
+      {
+        answers: [
+          "Isaac Newton",
+          "Johannes Gutenberg",
+          "Marco Polo",
+          "Galileo Galilei",
+        ],
+        correct: 2,
+      },
     ),
-    ask(
+    quiz(
       "radio",
       "What made it possible to send voices over long distances without a wire?",
-      ["A steam engine", "A sundial", "Radio", "A telescope"],
-      3,
+      {
+        answers: ["A steam engine", "A sundial", "Radio", "A telescope"],
+        correct: 3,
+      },
     ),
-    ask(
-      "moon",
-      "In which year did Apollo 11 land on the Moon?",
-      ["1959", "1965", "1969", "1979"],
-      3,
-    ),
-    ask(
+    quiz("moon", "In which year did Apollo 11 land on the Moon?", {
+      answers: ["1959", "1965", "1969", "1979"],
+      correct: 3,
+    }),
+    quiz(
       "organizing",
       "Which object would help a historian confirm the date of an event?",
-      [
-        "A dated letter",
-        "A modern toy",
-        "An undated blank page",
-        "A fictional map",
-      ],
-      1,
+      {
+        answers: [
+          "A dated letter",
+          "A modern toy",
+          "An undated blank page",
+          "A fictional map",
+        ],
+        correct: 1,
+      },
     ),
-    ask(
-      "materials",
-      "Which period is named for an alloy of copper and tin?",
-      ["Stone Age", "Iron Age", "Bronze Age", "Ice Age"],
-      3,
-    ),
-    ask(
-      "trade",
-      "What did the Silk Roads connect?",
-      [
+    quiz("materials", "Which period is named for an alloy of copper and tin?", {
+      answers: ["Stone Age", "Iron Age", "Bronze Age", "Ice Age"],
+      correct: 3,
+    }),
+    quiz("trade", "What did the Silk Roads connect?", {
+      answers: [
         "Trade routes across Eurasia",
         "One railway in Britain",
         "Two streets in Rome",
         "Only islands in the Pacific",
       ],
-      1,
-    ),
-    ask(
-      "steam",
-      "Which transport is associated with early steam engines?",
-      ["Jet aircraft", "Steam railway", "Electric scooter", "Solar car"],
-      2,
-    ),
+      correct: 1,
+    }),
+    quiz("steam", "Which transport is associated with early steam engines?", {
+      answers: [
+        "Jet aircraft",
+        "Steam railway",
+        "Electric scooter",
+        "Solar car",
+      ],
+      correct: 2,
+    }),
   ],
   "around-the-world": [
-    ask(
-      "continent",
-      "On which continent is Kenya?",
-      ["Asia", "Africa", "Europe", "South America"],
-      2,
-    ),
-    ask(
-      "city",
-      "Which city is home to the Colosseum?",
-      ["Athens", "Paris", "Rome", "Madrid"],
-      3,
-    ),
-    ask(
-      "ocean",
-      "What is the largest ocean on Earth?",
-      ["Pacific", "Atlantic", "Indian", "Arctic"],
-      1,
-    ),
-    ask(
-      "capital",
-      "What is the capital of Japan?",
-      ["Osaka", "Kyoto", "Seoul", "Tokyo"],
-      4,
-    ),
-    ask(
+    quiz("continent", "On which continent is Kenya?", {
+      answers: ["Asia", "Africa", "Europe", "South America"],
+      correct: 2,
+    }),
+    quiz("city", "Which city is home to the Colosseum?", {
+      answers: ["Athens", "Paris", "Rome", "Madrid"],
+      correct: 3,
+    }),
+    quiz("ocean", "What is the largest ocean on Earth?", {
+      answers: ["Pacific", "Atlantic", "Indian", "Arctic"],
+      correct: 1,
+    }),
+    quiz("capital", "What is the capital of Japan?", {
+      answers: ["Osaka", "Kyoto", "Seoul", "Tokyo"],
+      correct: 4,
+    }),
+    quiz(
       "mountains",
       "Which mountain range runs along western South America?",
-      ["Alps", "Andes", "Himalayas", "Rockies"],
-      2,
+      {
+        answers: ["Alps", "Andes", "Himalayas", "Rockies"],
+        correct: 2,
+      },
     ),
-    ask(
-      "equator",
-      "What separates the Northern and Southern Hemispheres?",
-      ["Equator", "Prime Meridian", "Arctic Circle", "Date Line"],
-      1,
-    ),
-    ask(
-      "landmark",
-      "In which country is the Taj Mahal?",
-      ["Italy", "India", "Egypt", "Peru"],
-      2,
-    ),
-    ask(
-      "river",
-      "Which river runs through London?",
-      ["Danube", "Nile", "Seine", "Thames"],
-      4,
-    ),
+    quiz("equator", "What separates the Northern and Southern Hemispheres?", {
+      answers: ["Equator", "Prime Meridian", "Arctic Circle", "Date Line"],
+      correct: 1,
+    }),
+    quiz("landmark", "In which country is the Taj Mahal?", {
+      answers: ["Italy", "India", "Egypt", "Peru"],
+      correct: 2,
+    }),
+    quiz("river", "Which river runs through London?", {
+      answers: ["Danube", "Nile", "Seine", "Thames"],
+      correct: 4,
+    }),
   ],
   "torah-quiz": [
-    ask(
-      "books",
-      "How many books are in the Chumash?",
-      ["Three", "Four", "Five", "Six"],
-      3,
-    ),
-    ask(
-      "first",
-      "Which is the first book of the Torah?",
-      ["Shemot", "Bereishit", "Devarim", "Bamidbar"],
-      2,
-    ),
-    ask(
-      "ark",
-      "Who built an ark in the story of the flood?",
-      ["Avraham", "Yitzchak", "Yaakov", "Noach"],
-      4,
-    ),
-    ask(
-      "shofar",
-      "On which holiday is the shofar traditionally blown?",
-      ["Rosh Hashanah", "Purim", "Shavuot", "Chanukah"],
-      1,
-    ),
-    ask(
-      "sukkah",
-      "Which festival is associated with eating in a sukkah?",
-      ["Pesach", "Shavuot", "Sukkot", "Purim"],
-      3,
-    ),
-    ask(
-      "pesach",
-      "Which festival commemorates the Exodus from Egypt?",
-      ["Pesach", "Chanukah", "Purim", "Rosh Hashanah"],
-      1,
-    ),
-    ask(
-      "reading",
-      "What are the weekly Torah portions called?",
-      ["Parashot", "Berachot", "Siddurim", "Piyutim"],
-      1,
-    ),
-    ask(
-      "siblings",
-      "Who was Moshe’s sister?",
-      ["Leah", "Rivkah", "Rachel", "Miriam"],
-      4,
-    ),
+    quiz("books", "How many books are in the Chumash?", {
+      answers: ["Three", "Four", "Five", "Six"],
+      correct: 3,
+    }),
+    quiz("first", "Which is the first book of the Torah?", {
+      answers: ["Shemot", "Bereishit", "Devarim", "Bamidbar"],
+      correct: 2,
+    }),
+    quiz("ark", "Who built an ark in the story of the flood?", {
+      answers: ["Avraham", "Yitzchak", "Yaakov", "Noach"],
+      correct: 4,
+    }),
+    quiz("shofar", "On which holiday is the shofar traditionally blown?", {
+      answers: ["Rosh Hashanah", "Purim", "Shavuot", "Chanukah"],
+      correct: 1,
+    }),
+    quiz("sukkah", "Which festival is associated with eating in a sukkah?", {
+      answers: ["Pesach", "Shavuot", "Sukkot", "Purim"],
+      correct: 3,
+    }),
+    quiz("pesach", "Which festival commemorates the Exodus from Egypt?", {
+      answers: ["Pesach", "Chanukah", "Purim", "Rosh Hashanah"],
+      correct: 1,
+    }),
+    quiz("reading", "What are the weekly Torah portions called?", {
+      answers: ["Parashot", "Berachot", "Siddurim", "Piyutim"],
+      correct: 1,
+    }),
+    quiz("siblings", "Who was Moshe’s sister?", {
+      answers: ["Leah", "Rivkah", "Rachel", "Miriam"],
+      correct: 4,
+    }),
   ],
 }
 

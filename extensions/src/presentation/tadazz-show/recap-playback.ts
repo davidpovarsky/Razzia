@@ -56,7 +56,7 @@ export function createRecapPager(
   let paused = initial.paused === true
   let active = true
   let page = recapPageAt(elapsed, pages, initial.durationMs, initial.repeat)
-  let timer: ReturnType<typeof setTimeout> | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined = undefined
   const cancel = () => {
     if (timer !== undefined) {
       clearTimeout(timer)

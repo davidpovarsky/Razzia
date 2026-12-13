@@ -1,4 +1,5 @@
 """Synthetic guards for the added runner; these do not execute a browser or renderer."""
+import ast
 from copy import deepcopy
 import hashlib
 import json
@@ -205,6 +206,192 @@ class ReadyMadeAdmissionControls(unittest.TestCase):
             with self.subTest(mode=mode, image=image), self.assertRaises(RuntimeError):
                 check.manifest_source_record(raw, raw, candidate, image, mode)
 
+
+
+class ReadyMadeFailureDiagnosticControls(unittest.TestCase):
+    """Use the actual public serializer; synthetic custody never qualifies a browser."""
+
+    @classmethod
+    def setUpClass(cls):
+        source = check.Path(check.__file__)
+        tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+        serializers = [
+            node for node in ast.walk(main)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name) and node.func.value.id == "json"
+            and node.func.attr == "dumps"
+        ]
+        public = [node for node in ast.walk(main) if isinstance(node, ast.DictComp)]
+        if len(serializers) != 1 or len(public) != 1:
+            raise AssertionError("Exactly one actual public serializer and legacy projection are required")
+        cls.actual_serializer = compile(ast.Expression(deepcopy(serializers[0])), str(source), "eval")
+        legacy = deepcopy(serializers[0])
+        legacy.args = [deepcopy(public[0])]
+        cls.legacy_serializer = compile(ast.Expression(legacy), str(source), "eval")
+
+    def setUp(self):
+        self.scope = {
+            "__builtins__": __builtins__, "json": json,
+            "public_browser_failure_diagnostics": check.public_browser_failure_diagnostics,
+        }
+        self.outcome = {
+            "schema": "ready-made-return-ci-v1", "candidate": "a" * 40,
+            "operation": "browser", "status": "FAIL", "browserExecuted": None,
+            "refreshAdopted": False, "productionAcceptance": False,
+        }
+
+    def serialize(self, receipt, legacy=False):
+        code = self.legacy_serializer if legacy else self.actual_serializer
+        return eval(code, {**self.scope, "receipt": receipt})
+
+    def test_actual_serializer_preserves_failure_and_projects_bounded_primary_and_cleanup_labels(self):
+        fields = (
+            ("sourceAdmissionErrorType", "OUTER_OPERATION"),
+            ("errorType", "OWNED_OPERATION"),
+            ("resourceObserverErrorType", "RESOURCE_OBSERVER_CLOSURE"),
+            ("logCaptureErrorType", "CONTAINER_LOG_CUSTODY"),
+            ("closureErrorType", "CONTAINER_CLOSURE"),
+            ("initBookendErrorType", "INIT_BOOKEND"),
+            ("sourceObserverClosureErrorType", "SOURCE_OBSERVER_CLOSURE"),
+        )
+        known = (
+            ("Fresh 4GiB plus reserve memory admission", "HOST_MEMORY_ADMISSION_REJECTED"),
+            ("Fresh owned-workspace disk envelope", "HOST_DISK_ADMISSION_REJECTED"),
+            ("Competing Tadazz container exists", "COMPETING_CONTAINER_REJECTED"),
+            ("Actual worker or original command failed", "WORKER_ZERO_EXIT_REQUIRED"),
+            ("Worker outcome identity or descendant closure failed", "WORKER_CUSTODY_REJECTED"),
+        )
+        for message, code in known:
+            with self.subTest(code=code):
+                receipt = {
+                    **self.outcome, **{key: "RuntimeError" for key, _ in fields}, "error": message,
+                    "sourceAdmissionError": "PRIVATE_READY_MADE_OUTER_TOKEN",
+                    "closureError": "/private/PRIVATE_READY_MADE_CLOSURE_TOKEN",
+                    "commands": [{"argv": ["PRIVATE_READY_MADE_ARGV_TOKEN"]}],
+                    "resourceEvidence": {"private": "PRIVATE_READY_MADE_RESOURCE_TOKEN"},
+                }
+                encoded = self.serialize(receipt)
+                actual = json.loads(encoded)
+                diagnostics = actual.pop("failureDiagnostics")
+                self.assertEqual(diagnostics, [
+                    {"stage": stage, "code": code if key == "errorType" else "UNCLASSIFIED"}
+                    for key, stage in fields
+                ])
+                self.assertEqual(len(diagnostics), 7)
+                self.assertTrue(all(set(row) == {"stage", "code"} for row in diagnostics))
+                self.assertLessEqual(len(json.dumps(diagnostics).encode("ascii")), 1024)
+                self.assertEqual(json.dumps(actual), self.serialize(receipt, legacy=True))
+                self.assertEqual(actual["status"], "FAIL")
+                self.assertIsNone(actual["browserExecuted"])
+                self.assertFalse(actual["refreshAdopted"])
+                self.assertFalse(actual["productionAcceptance"])
+                self.assertNotIn("PRIVATE_READY_MADE_", encoded)
+                self.assertNotIn(message, encoded)
+        for error_type in ("AssertionError", "CaptureError", "PRIVATE_READY_MADE_TYPE"):
+            receipt = {**self.outcome, "errorType": error_type, "error": known[3][0]}
+            self.assertEqual(json.loads(self.serialize(receipt))["failureDiagnostics"], [
+                {"stage": "OWNED_OPERATION", "code": "UNCLASSIFIED"},
+            ])
+
+    def test_hostile_or_malformed_custody_never_invokes_hooks_or_exposes_private_fields(self):
+        class PrivateValue:
+            def __str__(self):
+                raise AssertionError("Private values must not be rendered")
+
+            def __repr__(self):
+                raise AssertionError("Private repr must not be rendered")
+
+            def __hash__(self):
+                raise AssertionError("Private values must not be hashed")
+
+            def __eq__(self, _other):
+                raise AssertionError("Private values must not be compared")
+
+        class PrivateString(str):
+            def __len__(self):
+                raise AssertionError("String subclass length must not be read")
+
+            def __hash__(self):
+                raise AssertionError("String subclass must not be hashed")
+
+            def __eq__(self, _other):
+                raise AssertionError("String subclass must not be compared")
+
+        class PrivateDict(dict):
+            def get(self, *_args):
+                raise AssertionError("Dictionary subclass must not be read")
+
+            def __iter__(self):
+                raise AssertionError("Dictionary subclass must not be iterated")
+
+            def __len__(self):
+                raise AssertionError("Dictionary subclass length must not be read")
+
+        class PrivateKey:
+            def __hash__(self):
+                return hash("errorType")
+
+            def __eq__(self, _other):
+                raise AssertionError("Private keys must be checked before lookup")
+
+        invalid = [
+            None, [], PrivateValue(), PrivateDict(), {PrivateKey(): "RuntimeError"},
+            {str(index): None for index in range(65)},
+        ]
+        for value in (None, False, 1, "", "x" * 129, PrivateValue(), PrivateString("RuntimeError")):
+            invalid.append({"errorType": value})
+            invalid.append({"errorType": "RuntimeError", "closureErrorType": value})
+        for index, receipt in enumerate(invalid):
+            with self.subTest(index=index):
+                actual = check.public_browser_failure_diagnostics(self.outcome, receipt)
+                self.assertIsNone(actual["failureDiagnostics"])
+                self.assertEqual({key: value for key, value in actual.items() if key != "failureDiagnostics"},
+                                 self.outcome)
+        for message in (PrivateValue(), PrivateString("Actual worker or original command failed"),
+                        "x" * 257, "PRIVATE_READY_MADE_UNKNOWN_MESSAGE"):
+            receipt = {**self.outcome, "errorType": "RuntimeError", "error": message}
+            for key in ("sourceAdmissionError", "closureError", "commands", "resourceEvidence",
+                        "sourceObserverClosure", "image", "private"):
+                receipt[key] = PrivateValue()
+            encoded = self.serialize(receipt)
+            actual = json.loads(encoded)
+            self.assertEqual(actual["failureDiagnostics"], [
+                {"stage": "OWNED_OPERATION", "code": "UNCLASSIFIED"},
+            ])
+            self.assertNotIn("PRIVATE_READY_MADE_", encoded)
+            self.assertTrue(all(set(row) == {"stage", "code"} for row in actual["failureDiagnostics"]))
+
+    def test_legacy_serialization_is_exact_outside_browser_failure_and_missing_custody_is_null(self):
+        class PrivateDict(dict):
+            def get(self, *_args):
+                raise AssertionError("Out-of-scope custody must not be read")
+
+            def __iter__(self):
+                raise AssertionError("Out-of-scope custody must not be iterated")
+
+        rows = (
+            {"operation": "refresh", "status": "FAIL", "browserExecuted": False},
+            {"operation": "refresh", "status": "REFRESH_COMPLETE_NOT_ADOPTED", "browserExecuted": False},
+            {"status": "PASS", "browserExecuted": True},
+            {"operation": "verify-discovery"},
+            {"operation": None},
+            {"status": False},
+        )
+        for index, updates in enumerate(rows):
+            with self.subTest(index=index):
+                outcome = {**self.outcome, **updates}
+                self.assertIs(check.public_browser_failure_diagnostics(outcome, PrivateDict()), outcome)
+                receipt = {**outcome, "errorType": object(), "error": object()}
+                encoded = self.serialize(receipt)
+                self.assertEqual(encoded.encode("utf-8"), self.serialize(receipt, legacy=True).encode("utf-8"))
+                self.assertNotIn("failureDiagnostics", json.loads(encoded))
+        for receipt in (self.outcome, {**self.outcome, "commands": [{"private": "PRIVATE_READY_MADE_TOKEN"}]}):
+            actual = json.loads(self.serialize(receipt))
+            self.assertIsNone(actual.pop("failureDiagnostics"))
+            self.assertEqual(json.dumps(actual), self.serialize(receipt, legacy=True))
+            self.assertEqual(actual["status"], "FAIL")
+            self.assertIsNone(actual["browserExecuted"])
 
 
 if __name__ == "__main__":

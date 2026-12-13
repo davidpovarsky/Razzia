@@ -1585,6 +1585,53 @@ def public_python_namespace_failure_code(error):
     }.get(arguments[0], "UNCLASSIFIED")
 
 
+def public_python_namespace_projection(outcome, context):
+    """Project fixed labels from existing private custody; do not observe the host."""
+    if type(outcome) is not dict:
+        return outcome
+    for key, expected in (
+        ("phase", "host_toolchain"),
+        ("hostToolchainSubstage", "python_namespace_admission"),
+        ("pythonNamespaceFailureCode", "PYTHON_SYMLINK_OUTSIDE_ROOTS"),
+    ):
+        value = outcome.get(key)
+        if type(value) is not str or value != expected:
+            return outcome
+    unavailable = {**outcome, "pythonSymlinkRejection": None}
+    if type(context) is not dict:
+        return unavailable
+    if any(type(key) is not str for key in context):
+        return unavailable
+    for key, expected in (
+        ("schema", "hosted-python-symlink-rejection-private-v1"),
+        ("guardCode", "PYTHON_SYMLINK_OUTSIDE_ROOTS"),
+        ("lexicalType", "SYMLINK"),
+        ("targetObservation", "POST_REJECTION_LSTAT"),
+    ):
+        value = context.get(key)
+        if type(value) is not str or value != expected:
+            return unavailable
+    if context.get("targetMetadataOnly") is not True or context.get("admitted") is not False:
+        return unavailable
+    root, target_type = context.get("root"), context.get("targetType")
+    if type(root) is not str or len(root) > 128 or type(target_type) is not str or len(target_type) > 16:
+        return unavailable
+    root_classes = {
+        "/usr/lib/python3.12": "SYSTEM_STDLIB",
+        "/usr/lib/python3/dist-packages": "SYSTEM_DIST_PACKAGES",
+        "/usr/local/lib/python3.12/dist-packages": "LOCAL_DIST_PACKAGES",
+    }
+    root_class = root_classes.get(root)
+    if root_class is None or target_type not in (
+        "REGULAR", "DIRECTORY", "SYMLINK", "OTHER", "MISSING", "UNAVAILABLE",
+    ):
+        return unavailable
+    return {
+        **outcome,
+        "pythonSymlinkRejection": {"rootClass": root_class, "targetType": target_type},
+    }
+
+
 def hosted_main(args):
     global BASE
     repo = pathlib.Path(args.repository_path).resolve()
@@ -1637,7 +1684,7 @@ def hosted_main(args):
             exit_code = 1
             failure = {"type": type(error).__name__, "message": "Private evidence export failed"}
         # Do not print source paths, raw errors, keys, generated text, or test logs.
-        print(json.dumps({
+        print(json.dumps(public_python_namespace_projection({
             "schema": "hosted-service89-public-v1", "source": args.revision,
             "runId": args.run_id, "runAttempt": args.run_attempt,
             "declaredCases": 89, "observedCases": closure.get("observedNodeCases") if closure else None,
@@ -1650,7 +1697,7 @@ def hosted_main(args):
             **({"pythonNamespaceFailureCode": python_namespace_failure_code}
                if public_phase == "host_toolchain" and HOST_TOOLCHAIN_SUBSTAGE == "python_namespace_admission"
                else {}),
-        }), flush=True)
+        }, python_namespace_failure_context)), flush=True)
     return exit_code
 
 

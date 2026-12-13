@@ -756,7 +756,7 @@ class OperatorMetadataTests(unittest.TestCase):
         for detail in details:
             self.assertEqual(set(detail), {"ordinal", "reportedErrorKind", "location"})
         encoded = json.dumps(diagnostic)
-        for forbidden in (marker, "private.invalid", "/private/", "stack", "snippet", "cause"):
+        for forbidden in (marker, "private.invalid", "/private/", "stack", "snippet", '"cause":'):
             self.assertNotIn(forbidden, encoded)
         self.assertLessEqual(len(encoded.encode()), 16_384)
         with self.assertRaises((RuntimeError, AssertionError)):

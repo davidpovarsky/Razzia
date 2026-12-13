@@ -11,12 +11,17 @@ import { StudioSelect } from "./studio-select"
 import { useInstalledThemeCatalog } from "./installed-theme-catalog"
 import { PublishedCompositionSelect } from "@razzia/extensions/presentation"
 
-const identity = (choice?: SequenceThemeChoice) =>
-  choice === undefined
-    ? "inherit"
-    : choice === "default"
-      ? "default"
-      : `${choice.id}@${choice.version}`
+const identity = (choice?: SequenceThemeChoice) => {
+  if (choice === undefined) {
+    return "inherit"
+  }
+
+  if (choice === "default") {
+    return "default"
+  }
+
+  return `${choice.id}@${choice.version}`
+}
 
 export function StudioCardThemeControls() {
   const { t, i18n } = useTranslation()
@@ -115,14 +120,15 @@ export function StudioCardThemeControls() {
   }
   const update = (scope: "round" | "card", value: string) => {
     const pin = definitions.find((theme) => identity(theme) === value)
-    const choice =
-      value === "inherit"
-        ? undefined
-        : value === "default"
-          ? "default"
-          : pin
-            ? { id: pin.id, version: pin.version }
-            : undefined
+    let choice: SequenceThemeChoice | undefined = undefined
+
+    if (value !== "inherit") {
+      if (value === "default") {
+        choice = "default"
+      } else if (pin) {
+        choice = { id: pin.id, version: pin.version }
+      }
+    }
 
     if (value !== "inherit" && choice === undefined) {
       return

@@ -464,5 +464,213 @@ class PrivatePythonNamespaceContextTests(unittest.TestCase):
         self.assertEqual(context, {})
 
 
+class PublicPythonSymlinkProjectionTests(unittest.TestCase):
+    """The actual public serializer exposes only fixed classes from private custody."""
+
+    @classmethod
+    def setUpClass(cls):
+        source = Path(__file__).with_name("ci_support_service.py")
+        tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+        functions = {
+            node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)
+        }
+        names = (
+            "json_bytes", "public_python_namespace_failure_code",
+            "private_python_symlink_rejection", "public_python_namespace_projection",
+        )
+        selected = [copy.deepcopy(functions[name]) for name in names]
+        if any(node.decorator_list for node in selected):
+            raise AssertionError("Plain source functions are required")
+        cls.actual_code = compile(
+            ast.Module(body=selected, type_ignores=[]), str(source), "exec",
+        )
+        cls.roots = next(
+            ast.literal_eval(node.value) for node in tree.body
+            if isinstance(node, ast.Assign) and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "PYTHON_ROOTS"
+        )
+        main = functions["hosted_main"]
+        public = [
+            node for node in ast.walk(main)
+            if isinstance(node, ast.Dict)
+            and {key.value for key in node.keys if isinstance(key, ast.Constant)} >= ORIGINAL_PUBLIC_KEYS
+        ]
+        serializations = [
+            node for node in ast.walk(main)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name) and node.func.value.id == "json"
+            and node.func.attr == "dumps"
+        ]
+        if len(public) != 1 or len(serializations) != 1:
+            raise AssertionError("Exactly one original public dictionary and serializer are required")
+        cls.public_serialization = compile(
+            ast.Expression(copy.deepcopy(serializations[0])), str(source), "eval",
+        )
+        legacy = copy.deepcopy(serializations[0])
+        legacy.args = [copy.deepcopy(public[0])]
+        cls.legacy_serialization = compile(ast.Expression(legacy), str(source), "eval")
+
+    def setUp(self):
+        self.scope = {
+            "__builtins__": __builtins__, "json": json, "os": os, "stat": stat,
+            "pathlib": pathlib, "re": re, "PYTHON_ROOTS": self.roots,
+        }
+        exec(self.actual_code, self.scope)
+        self.values = {
+            "args": SimpleNamespace(revision="a" * 40, run_id="123", run_attempt="1"),
+            "closure": None, "exit_code": 1, "failure": {"private": "private-token-error"},
+            "public_phase": "host_toolchain",
+            "HOST_TOOLCHAIN_SUBSTAGE": "python_namespace_admission",
+            "private_evidence_exported": True,
+            "python_namespace_failure_code": "PYTHON_SYMLINK_OUTSIDE_ROOTS",
+        }
+
+    def private_record(self, root, mode):
+        binding = {
+            "path": root + "/private-token-link", "exists": True,
+            "canonical": "/outside/private-token-target",
+            "symlink": "../../../outside/private-token-target",
+            "identity": {
+                "device": 1, "inode": 2, "uid": 0, "gid": 0, "mode": 0o777,
+                "nlink": 1, "bytes": 41, "mtimeNs": "1797090000000000000",
+                "ctimeNs": "1797090000000000001",
+            },
+        }
+        result = SimpleNamespace(st_mode=mode) if type(mode) is int else None
+        error = mode if isinstance(mode, OSError) else None
+        with mock.patch.object(os, "lstat", return_value=result, side_effect=error):
+            record = self.scope["private_python_symlink_rejection"](
+                RuntimeError("Python symlink leaves the admitted roots"),
+                root, binding, binding["canonical"],
+            )
+        self.assertIsNotNone(record)
+        return record
+
+    def serialized(self, context, **updates):
+        values = {**self.values, "python_namespace_failure_context": context, **updates}
+        return eval(self.public_serialization, self.scope, values)
+
+    def test_actual_serializer_emits_only_finite_root_and_target_classes(self):
+        kinds = (
+            (stat.S_IFREG, "REGULAR"), (stat.S_IFDIR, "DIRECTORY"),
+            (stat.S_IFLNK, "SYMLINK"), (stat.S_IFIFO, "OTHER"),
+            (FileNotFoundError(), "MISSING"), (PermissionError(), "UNAVAILABLE"),
+        )
+        labels = ("SYSTEM_STDLIB", "SYSTEM_DIST_PACKAGES", "LOCAL_DIST_PACKAGES")
+        self.assertEqual(len(self.roots), len(labels))
+        for root, root_class in zip(self.roots, labels):
+            for mode, target_type in kinds:
+                with self.subTest(root_class=root_class, target_type=target_type):
+                    context = self.private_record(root, mode)
+                    with mock.patch.object(os, "lstat", side_effect=AssertionError("No new host observation")):
+                        serialized = self.serialized(context)
+                    actual = json.loads(serialized)
+                    details = actual.pop("pythonSymlinkRejection")
+                    self.assertEqual(details, {"rootClass": root_class, "targetType": target_type})
+                    self.assertLessEqual(len(json.dumps(details)), 128)
+                    expected = eval(self.legacy_serialization, self.scope, self.values)
+                    self.assertEqual(json.dumps(actual), expected)
+                    self.assertNotIn("private-token", serialized)
+                    self.assertNotIn(root, serialized)
+                    self.assertNotIn("lexicalIdentity", serialized)
+                    self.assertIs(actual["qualified"], False)
+                    self.assertIsNone(actual["observedCases"])
+                    self.assertIs(context["admitted"], False)
+
+    def test_invalid_or_hostile_context_is_unavailable_without_user_hooks(self):
+        class PrivateValue:
+            def __str__(self):
+                raise AssertionError("Private text must not be rendered")
+
+            def __repr__(self):
+                raise AssertionError("Private repr must not be rendered")
+
+            def __hash__(self):
+                raise AssertionError("Private values must not be hashed")
+
+            def __eq__(self, _other):
+                raise AssertionError("Private values must not be compared")
+
+        class PrivateString(str):
+            def __len__(self):
+                raise AssertionError("String subclass length must not be read")
+
+            def __hash__(self):
+                raise AssertionError("String subclass must not be hashed")
+
+            def __eq__(self, _other):
+                raise AssertionError("String subclass must not be compared")
+
+        class PrivateDict(dict):
+            def get(self, *_args):
+                raise AssertionError("Dictionary subclass must not be read")
+
+            def __iter__(self):
+                raise AssertionError("Dictionary subclass must not be iterated")
+
+        class PrivateKey:
+            def __hash__(self):
+                return hash("schema")
+
+            def __eq__(self, _other):
+                raise AssertionError("Dictionary keys must be checked before lookup")
+
+        valid = self.private_record(self.roots[0], stat.S_IFREG)
+        invalid = [None, {}, [], PrivateValue(), PrivateDict(valid), {PrivateKey(): "hidden"}]
+        for key in ("schema", "guardCode", "lexicalType", "targetObservation", "root", "targetType"):
+            for value in (PrivateValue(), PrivateString(str(valid[key])), "unknown-private-token"):
+                changed = copy.deepcopy(valid)
+                changed[key] = value
+                invalid.append(changed)
+        for key, value in (
+            ("targetMetadataOnly", 1), ("admitted", 0),
+            ("root", "/" + "x" * 4096), ("targetType", "x" * 4096),
+        ):
+            changed = copy.deepcopy(valid)
+            changed[key] = value
+            invalid.append(changed)
+        with mock.patch.object(os, "lstat", side_effect=AssertionError("No public host observation")):
+            for index, context in enumerate(invalid):
+                with self.subTest(index=index):
+                    actual = json.loads(self.serialized(context))
+                    self.assertIsNone(actual.pop("pythonSymlinkRejection"))
+                    self.assertEqual(json.dumps(actual), eval(self.legacy_serialization, self.scope, self.values))
+            unused = copy.deepcopy(valid)
+            for key in ("lexicalPath", "linkText", "canonicalAtBinding", "canonicalAtGuard", "lexicalIdentity"):
+                unused[key] = PrivateValue()
+            actual = json.loads(self.serialized(unused))
+        self.assertEqual(actual["pythonSymlinkRejection"], {
+            "rootClass": "SYSTEM_STDLIB", "targetType": "REGULAR",
+        })
+        self.assertNotIn("private-token", json.dumps(actual))
+
+    def test_other_original_outcomes_keep_the_exact_serialized_bytes(self):
+        class PrivateDict(dict):
+            def get(self, *_args):
+                raise AssertionError("Unrelated outcome must not inspect private context")
+
+            def __iter__(self):
+                raise AssertionError("Unrelated outcome must not iterate private context")
+
+        failed = {"observedNodeCases": 7, "allStagesPassed": False, "physicallyClosed": True}
+        passed = {"observedNodeCases": 89, "allStagesPassed": True, "physicallyClosed": True}
+        rows = (
+            {"python_namespace_failure_code": "UNCLASSIFIED"},
+            {"python_namespace_failure_code": "PYTHON_ROOT_NOT_ORDINARY"},
+            {"HOST_TOOLCHAIN_SUBSTAGE": "system_file_admission"},
+            {"public_phase": "source_binding"},
+            {"public_phase": "unknown", "closure": failed},
+            {"public_phase": "completion", "HOST_TOOLCHAIN_SUBSTAGE": "complete",
+             "closure": passed, "exit_code": 0, "failure": None},
+        )
+        for index, updates in enumerate(rows):
+            with self.subTest(index=index):
+                values = {**self.values, **updates}
+                expected = eval(self.legacy_serialization, self.scope, values)
+                actual = self.serialized(PrivateDict(), **updates)
+                self.assertEqual(actual.encode("utf-8"), expected.encode("utf-8"))
+                self.assertNotIn("pythonSymlinkRejection", json.loads(actual))
+
+
 if __name__ == "__main__":
     unittest.main()

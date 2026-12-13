@@ -403,6 +403,50 @@ def run_owned(args, revision, evidence, executor, snapshot, receipt):
             receipt["status"] = "FAIL"
 
 
+def public_browser_failure_diagnostics(outcome, receipt):
+    """Project fixed failure labels from existing custody without new collection."""
+    if type(outcome) is not dict or any(type(key) is not str for key in outcome):
+        return outcome
+    operation, status = outcome.get("operation"), outcome.get("status")
+    if type(operation) is not str or operation != "browser" or type(status) is not str or status != "FAIL":
+        return outcome
+    unavailable = {**outcome, "failureDiagnostics": None}
+    if type(receipt) is not dict or len(receipt) > 64:
+        return unavailable
+    if any(type(key) is not str for key in receipt):
+        return unavailable
+    stages = (
+        ("sourceAdmissionErrorType", "OUTER_OPERATION"),
+        ("errorType", "OWNED_OPERATION"),
+        ("resourceObserverErrorType", "RESOURCE_OBSERVER_CLOSURE"),
+        ("logCaptureErrorType", "CONTAINER_LOG_CUSTODY"),
+        ("closureErrorType", "CONTAINER_CLOSURE"),
+        ("initBookendErrorType", "INIT_BOOKEND"),
+        ("sourceObserverClosureErrorType", "SOURCE_OBSERVER_CLOSURE"),
+    )
+    codes = {
+        "Fresh 4GiB plus reserve memory admission": "HOST_MEMORY_ADMISSION_REJECTED",
+        "Fresh owned-workspace disk envelope": "HOST_DISK_ADMISSION_REJECTED",
+        "Competing Tadazz container exists": "COMPETING_CONTAINER_REJECTED",
+        "Actual worker or original command failed": "WORKER_ZERO_EXIT_REQUIRED",
+        "Worker outcome identity or descendant closure failed": "WORKER_CUSTODY_REJECTED",
+    }
+    diagnostics = []
+    for key, stage in stages:
+        if key not in receipt:
+            continue
+        error_type = receipt[key]
+        if type(error_type) is not str or not 0 < len(error_type) <= 128:
+            return unavailable
+        code = "UNCLASSIFIED"
+        if key == "errorType" and error_type == "RuntimeError":
+            message = receipt.get("error")
+            if type(message) is str and len(message) <= 256:
+                code = codes.get(message, "UNCLASSIFIED")
+        diagnostics.append({"stage": stage, "code": code})
+    return {**outcome, "failureDiagnostics": diagnostics or None}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("refresh", "browser", "verify-discovery"))
@@ -472,8 +516,8 @@ def main():
         print("BEGIN_READY_MADE_RENDERER_PUBLIC_SOURCE_V1")
         print(public_source)
         print("END_READY_MADE_RENDERER_PUBLIC_SOURCE_V1")
-    print(json.dumps({key: receipt.get(key) for key in
-                     ("schema", "candidate", "operation", "status", "browserExecuted", "refreshAdopted", "productionAcceptance")}))
+    print(json.dumps(public_browser_failure_diagnostics({key: receipt.get(key) for key in
+                     ("schema", "candidate", "operation", "status", "browserExecuted", "refreshAdopted", "productionAcceptance")}, receipt)))
     return 0 if receipt["status"] in ("PASS", "REFRESH_COMPLETE_NOT_ADOPTED") else 1
 
 

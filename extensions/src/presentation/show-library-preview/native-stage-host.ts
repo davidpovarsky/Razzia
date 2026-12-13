@@ -9,7 +9,7 @@ export function bridgeNativeStageHost(
   const owner = host.ownerDocument.defaultView
 
   if (!owner) {
-    return () => {}
+    return () => undefined
   }
 
   const previousCapability = host.getAttribute("data-native-responsive")
