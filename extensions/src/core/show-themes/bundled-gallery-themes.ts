@@ -779,7 +779,7 @@ storyCoverTheme.assets.push({
   kind: "image",
   rights: "owner-authorized",
   provenance:
-    "Creating Worlds original PNG sheets supplied by Goldy, 13 Dec 2026. Round one categories 1–4, panels 2, 4, 2, 2. Source ZIP SHA-256 fab0dc453776585446f063ff28aebeb2000146cf7a0a57145ab5105b321bc2ca.",
+    "Creating Worlds original individual answer illustrations verified against both saved rounds, revisions 14 and 15. Round 1, Q1/A2 Working Girl, Q2/A4 Mysterious Stranger, Q3/A2 Victorian Era, Q4/A2 A Shocking Confession. No category sheets or event branding.",
   preload: "slot",
 })
 storyCoverTheme.posterAssetId = "story-builder.poster"
