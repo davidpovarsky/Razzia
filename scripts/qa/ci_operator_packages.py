@@ -333,7 +333,8 @@ def fixture_identity(manifest, lane_name, revision):
 
 def zip_member(archive, name, limit):
     matches = [item for item in archive.infolist() if item.filename == name]
-    require(len(matches) == 1 and 0 < matches[0].file_size <= limit, "Missing or oversized fixture member")
+    category = name if name in ("games/export.json", "manifest.json", "theme/src/entry.tsx") else ("network" if name.endswith(".network") else "response")
+    require(len(matches) == 1 and 0 < matches[0].file_size <= limit, f"Missing or oversized fixture member class={category} count={len(matches)} sizes={[m.file_size for m in matches[:3]]} limit={limit}")
     return archive.read(matches[0])
 
 
@@ -379,6 +380,7 @@ def verify_export_lineage(evidence, project, arcade, exported):
     upload = arcade["job"].name
     imported_upload = exported["job"].name
     with zipfile.ZipFile(trace) as archive:
+        print("Network member lengths", project, [m.file_size for m in archive.infolist() if m.filename.endswith(".network")], flush=True)
         snapshots = []
         for member in archive.infolist():
             if not member.filename.endswith(".network"):
@@ -589,8 +591,8 @@ def main():
     base = [
         "docker", "run", "--init", "--name", name, "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "--pids-limit", "512",
-        "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
+        "--security-opt", "no-new-privileges", "--pids-limit", "2048",
+        "--memory", "13g", "--cpus", str(min(4,os.cpu_count() or 2)), "--shm-size", "512m",
         "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--mount", f"type=bind,src={evidence},dst=/evidence",
         "--env", "TADAZZ_REMOTE_QA=1",
