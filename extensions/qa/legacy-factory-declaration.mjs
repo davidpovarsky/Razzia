@@ -727,7 +727,7 @@ function stageSource(context, spec, projected) {
     roots.push(row.path)
   }
   const config = {
-    extends: "./extensions/qa/tsconfig.json",
+    extends: "./tsconfig.json",
     compilerOptions: {
       noEmit: false,
       declaration: true,
@@ -735,13 +735,19 @@ function stageSource(context, spec, projected) {
       noEmitOnError: true,
       incremental: false,
       declarationMap: false,
-      outDir: "../emitted",
+      rootDir: "../..",
+      outDir: "../../../emitted",
     },
-    files: [spec.projection.path, ...roots],
+    files: [spec.projection.path, ...roots].map((relative) =>
+      path.posix.relative("extensions/qa", relative),
+    ),
     include: [],
     exclude: [],
   }
-  saveJson(path.join(context.stage, "legacy-emission.tsconfig.json"), config)
+  saveJson(
+    path.join(context.stage, "extensions/qa/legacy-emission.tsconfig.json"),
+    config,
+  )
 
   return {
     copied,
@@ -1151,7 +1157,7 @@ function compilerArgs(context, config) {
     "--incremental",
     "false",
     "-p",
-    path.join(context.stage, config),
+    path.join(context.stage, "extensions/qa", config),
   ]
 }
 
@@ -1242,13 +1248,19 @@ async function normalizeDeclaration(context, spec, raw) {
 async function verifyTypeBinding(context, spec) {
   createFile(path.join(context.stage, spec.typeContractFile), TYPE_CONTRACT)
   const config = {
-    extends: "./extensions/qa/tsconfig.json",
+    extends: "./tsconfig.json",
     compilerOptions: { noEmit: true, incremental: false },
-    files: [spec.typeContractFile, ...spec.ambientRoots.map((row) => row.path)],
+    files: [
+      spec.typeContractFile,
+      ...spec.ambientRoots.map((row) => row.path),
+    ].map((relative) => path.posix.relative("extensions/qa", relative)),
     include: [],
     exclude: [],
   }
-  saveJson(path.join(context.stage, "legacy-binding.tsconfig.json"), config)
+  saveJson(
+    path.join(context.stage, "extensions/qa/legacy-binding.tsconfig.json"),
+    config,
+  )
   const base = compilerArgs(context, "legacy-binding.tsconfig.json")
   const beforeList = parseListing(
     await command(context, {
