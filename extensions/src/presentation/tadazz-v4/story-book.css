@@ -245,10 +245,22 @@
   z-index: 3;
 }
 .sb-book .sb-track[data-best="true"]:after {
-  left: 0;
+  left: 2%;
+  top: 50%;
+  transform: translateY(-50%);
   right: auto;
-  font-size: 26px;
-  width: 32px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  font-size: 32px;
+  width: 5%;
+  aspect-ratio: 1;
+}
+.sb-book .sb-track > [data-studio-element="results"] {
+  background: #fff6dc;
+  border-radius: 60px;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
 }
 .sb-book .sb-track .stage-fit-text {
   color: #102545;

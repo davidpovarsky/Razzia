@@ -445,12 +445,12 @@ export function StoryBook({
                     ][i % 4],
                   }}
                 />
-                {picture(a, box(3, 3, 10, 94))}
+                {picture(a, box(8, 5, 10, 90))}
                 {text(
                   a.title,
-                  a.imageUrl ? 14 : 4,
+                  a.imageUrl ? 19 : 8,
                   0,
-                  a.imageUrl ? 64 : 74,
+                  a.imageUrl ? 59 : 70,
                   100,
                   57,
                   false,
@@ -460,9 +460,9 @@ export function StoryBook({
                   text(
                     `${Math.round(pct[i])}%`,
                     79,
-                    0,
+                    10,
                     18,
-                    100,
+                    80,
                     58,
                     false,
                     "results",
@@ -514,9 +514,9 @@ export function StoryBook({
               >
                 {text(
                   (!podium ? `${String(offset + i + 1)}. ` : "") + team.name,
+                  podium ? 0 : 4,
                   0,
-                  0,
-                  podium ? 100 : 72,
+                  podium ? 100 : 68,
                   100,
                   56,
                   wide,
