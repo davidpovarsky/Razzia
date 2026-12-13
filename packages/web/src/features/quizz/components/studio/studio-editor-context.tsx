@@ -1494,10 +1494,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             nextDefaults: cloneApplicationCardScope(
               defaults,
               item.questionId,
-              newQId,
-              sequenceAppearanceReferences(defaults, currentTimeline).some(
-                (entry) => entry.composition,
-              ),
+              {
+                newId: newQId,
+                hasComposition: sequenceAppearanceReferences(
+                  defaults,
+                  currentTimeline,
+                ).some((entry) => entry.composition),
+              },
             ),
           })
         }
@@ -1559,14 +1562,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           nextScenes,
           nextSelectedId: newItem.id,
           nextCurrentIndex: currentIndex,
-          nextDefaults: cloneApplicationCardScope(
-            defaults,
-            item.sceneId,
-            newSceneId,
-            sequenceAppearanceReferences(defaults, currentTimeline).some(
-              (entry) => entry.composition,
-            ),
-          ),
+          nextDefaults: cloneApplicationCardScope(defaults, item.sceneId, {
+            newId: newSceneId,
+            hasComposition: sequenceAppearanceReferences(
+              defaults,
+              currentTimeline,
+            ).some((entry) => entry.composition),
+          }),
         })
       }
     },

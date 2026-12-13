@@ -186,12 +186,145 @@ describe("private immutable composition pins", () => {
       showComposition: pin,
       showCompositionScopeAliases: {} as Record<string, string>,
     }
-    const copy = cloneApplicationCardScope(original, first, second)
-    const next = cloneApplicationCardScope(copy, second, third)
+    const copy = cloneApplicationCardScope(original, first, { newId: second })
+    const next = cloneApplicationCardScope(copy, second, { newId: third })
     expect(next.showCompositionScopeAliases[third]).toBe(first)
     expect(next.showCompositionScopeAliases[second]).toBe(first)
     expect(original.showCompositionScopeAliases).toEqual({})
     expect(next.showComposition).toBe(pin)
+  })
+  it(
+    "keeps an explicit false override lazy and returns the original scope",
+    () => {
+      const defaults = {
+        get showComposition(): unknown {
+          throw new Error("The composition default must remain lazy")
+        },
+        showCompositionScopeAliases: { source: "origin" },
+      }
+      const copy = cloneApplicationCardScope(defaults, "source", {
+        newId: "copy",
+        hasComposition: false,
+      })
+
+      expect(copy).toBe(defaults)
+      expect(defaults.showCompositionScopeAliases).toEqual({ source: "origin" })
+      expect(cloneApplicationCardScope.length).toBe(3)
+    },
+  )
+  it(
+    "honors an explicit true override while preserving ordinary spread reads",
+    () => {
+      const reads: string[] = []
+      const marker = { value: "preserved" }
+      const aliases = { source: "origin" }
+      const defaults = {
+        get marker() {
+          reads.push("marker")
+
+          return marker
+        },
+        get showComposition() {
+          reads.push("composition")
+
+          return null
+        },
+        get showCompositionScopeAliases() {
+          reads.push("aliases")
+
+          return aliases
+        },
+      }
+      const copy = cloneApplicationCardScope(defaults, "source", {
+        newId: "copy",
+        hasComposition: true,
+      })
+
+      expect(reads).toEqual([
+        "marker",
+        "composition",
+        "aliases",
+        "aliases",
+        "aliases",
+      ])
+      expect(copy).not.toBe(defaults)
+      expect(copy.marker).toBe(marker)
+      expect(copy.showComposition).toBeNull()
+      expect(copy.showCompositionScopeAliases).toEqual({
+        source: "origin",
+        copy: "origin",
+      })
+      expect(copy.showCompositionScopeAliases).not.toBe(aliases)
+      expect(aliases).toEqual({ source: "origin" })
+    },
+  )
+  it.each(["omitted", "undefined"] as const)(
+    "preserves composition and alias getter order for an %s override",
+    (mode) => {
+      const reads: string[] = []
+      const marker = { value: "preserved" }
+      const aliases = {
+        get source() {
+          reads.push("source-alias")
+
+          return "origin"
+        },
+      }
+      const defaults = {
+        get marker() {
+          reads.push("marker")
+
+          return marker
+        },
+        get showComposition() {
+          reads.push("composition")
+
+          return pin
+        },
+        get showCompositionScopeAliases() {
+          reads.push("aliases")
+
+          return aliases
+        },
+      }
+      const options =
+        mode === "omitted"
+          ? { newId: "copy" }
+          : { newId: "copy", hasComposition: undefined }
+      const copy = cloneApplicationCardScope(defaults, "source", options)
+
+      expect(reads).toEqual([
+        "composition",
+        "marker",
+        "composition",
+        "aliases",
+        "aliases",
+        "source-alias",
+        "aliases",
+        "source-alias",
+      ])
+      expect(copy.marker).toBe(marker)
+      expect(copy.showComposition).toBe(pin)
+      expect(copy.showCompositionScopeAliases).toEqual({
+        source: "origin",
+        copy: "origin",
+      })
+      expect(Object.keys(aliases)).toEqual(["source"])
+    },
+  )
+  it("keeps the original scope when the inferred composition is absent", () => {
+    const defaults = { showCompositionScopeAliases: { source: "origin" } }
+
+    expect(
+      cloneApplicationCardScope(defaults, "source", { newId: "copy" }),
+    ).toBe(defaults)
+    expect(
+      cloneApplicationCardScope(defaults, "source", {
+        newId: "copy",
+        hasComposition: undefined,
+      }),
+    ).toBe(defaults)
+    expect(defaults.showCompositionScopeAliases).toEqual({ source: "origin" })
   })
   it("roundtrips an optional V2 pin without changing the original authored order", () => {
     const show = {
