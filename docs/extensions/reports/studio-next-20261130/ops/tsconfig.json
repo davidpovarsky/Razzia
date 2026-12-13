@@ -8,6 +8,7 @@
   },
   "include": [
     "../../../../../extensions/deployment/studio-review-server.ts",
-    "./studio-review-server.test.ts"
+    "./studio-review-server.test.ts",
+    "../../../../../extensions/src/presentation/tadazz-css.d.ts"
   ]
 }
