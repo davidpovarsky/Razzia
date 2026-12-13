@@ -1,0 +1,1776 @@
+{
+  "schema": "TADAZZ_HOSTED_TS7_EMISSION_INPUTS_V1",
+  "repository": "davidpovarsky/Razzia",
+  "branch": "recovery/tadazz-legacy-declaration-explicit-facade-20261213-45bfb9f5",
+  "base": "7dc93073da1ea675854fa77378069ec2b533855b",
+  "baseTree": "f19cf486789aedf39ba6a89a6eb91aa16f2fbfce",
+  "controls": {
+    "workflow": ".github/workflows/legacy-declaration-reviewed-source.yml",
+    "controller": "scripts/qa/hosted_legacy_declaration.py",
+    "manifest": "scripts/qa/hosted-legacy-declaration-inputs.json"
+  },
+  "expectedCommitChanges": [
+    {
+      "path": ".github/workflows/legacy-declaration-reviewed-source.yml",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted_legacy_declaration.py",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted-legacy-declaration-inputs.json",
+      "status": "A"
+    }
+  ],
+  "helperPath": "extensions/qa/legacy-factory-declaration.mjs",
+  "specPath": "extensions/qa/fixture-type-context/legacy-factory-2fa.source.json",
+  "helperMode": "emit",
+  "expectedProfile": "original",
+  "sources": [
+    {
+      "path": "extensions/qa/legacy-factory-declaration.mjs",
+      "mode": "100644",
+      "bytes": 46628,
+      "sha256": "61b0104b0ea97a0f9bcfa7c5f80f349c71865d8f0c5c32e873df1d072a944817",
+      "gitBlob": "9c418bef4431c75a5e614dbb9fb85645019c6e47"
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.source.json",
+      "mode": "100644",
+      "bytes": 48447,
+      "sha256": "a12bac4eb923575bf0d664a70b19e681e82074a73a5dc9d4a5e60c87f99d526c",
+      "gitBlob": "556790526a4d68c2588a97b1a365891be95a462b"
+    }
+  ],
+  "configs": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 767,
+      "sha256": "c64aad437345c2c3174f5cd7f55024c111ff603fafe7e68776b6f4199cbb4faf",
+      "gitBlob": "0a002267583df1dfa748c8bf516821ec91d7164a"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "bytes": 10325,
+      "sha256": "869902aee5c1ace530fc72724f5fd4f4f79745374b9935f6f458ea419c8ca867",
+      "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb"
+    },
+    {
+      "path": ".prettierrc.json",
+      "mode": "100644",
+      "bytes": 209,
+      "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97",
+      "gitBlob": "8152947c792c5efdcacabf83db1ab8728fba76a1"
+    },
+    {
+      "path": "extensions/.gitignore",
+      "mode": "100644",
+      "bytes": 20,
+      "sha256": "790e3169bc19b046fe55ba1da6d13b976c28363c8c00462a2195fe5faf260910",
+      "gitBlob": "b9470778764f72c5257a3361590d2994547f90e1"
+    },
+    {
+      "path": "extensions/package.json",
+      "mode": "100644",
+      "bytes": 5376,
+      "sha256": "eefda15fd09e7a429d9d37266bb0cdb67bc9f3073b42e5df33d4ac360ab84888",
+      "gitBlob": "280f9d982b53bf1c45540dfa5d8898f18acdb3a6"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "bytes": 1284,
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd",
+      "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "bytes": 498,
+      "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474",
+      "gitBlob": "a75970d4b605bf6975cae3a5f9ac0bde86b533a9"
+    },
+    {
+      "path": "extensions/tsconfig.json",
+      "mode": "100644",
+      "bytes": 391,
+      "sha256": "f6da3a03a759c4316489ae661355d4a03b5d34977358dccd62fa18da470526df",
+      "gitBlob": "15ac43883d2deba097352b6138bc6571d0fe5caa"
+    },
+    {
+      "path": "extensions/qa/tsconfig.json",
+      "mode": "100644",
+      "bytes": 1248,
+      "sha256": "c7631560fbb5a2725f313b7ee1d5d349f03f05590a5b0e808ec4a44200e77bfe",
+      "gitBlob": "dacf79b966720799ab7ef33e7d33996de26247d2"
+    },
+    {
+      "path": "oxlint.config.ts",
+      "mode": "100644",
+      "bytes": 22560,
+      "sha256": "209689b1697c9e6bda24d0929da48b4449d67de8ba199082f15cc1e90f85fc51",
+      "gitBlob": "76da1d5fe55803814ac2e69fd58293039f52ab8f"
+    }
+  ],
+  "pinnedReadonlyInputs": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "bytes": 2631,
+      "sha256": "a7b9e2f5bf2c66aadff08c731de8319559d3c0c14decf9b5843cf1343f1bfe27",
+      "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "bytes": 242460,
+      "sha256": "e09b441ab585c0785b060e63b7b722af5ac65d7542837886f4df23f1351038de",
+      "gitBlob": "51863a40725a652d4abcd6023d14bed469e44380"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "bytes": 407,
+      "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a",
+      "gitBlob": "83767511b81966538c73f4721d45d6a080e35f0c"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "mode": "100644",
+      "bytes": 4399,
+      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
+      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+      "mode": "100644",
+      "bytes": 4726,
+      "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+      "gitBlob": "75f27b344e412f8e4c5d19aea972130d25236d07"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/evidence/capture-sources/fixture-02bd35140413dcd0.tsx.txt",
+      "mode": "100644",
+      "bytes": 11819,
+      "sha256": "02bd35140413dcd0ad191767a9de28ea0165e94acb64ac1097e33fd84e160f53",
+      "gitBlob": "540758f4da7893c2315e3bcef70838051e0d33e5"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/evidence/capture-sources/fixture-71c2bfe60a22a68f.tsx.txt",
+      "mode": "100644",
+      "bytes": 11786,
+      "sha256": "71c2bfe60a22a68fb6b003746dac00c87ffcee6fef84046034a70b45942d80a3",
+      "gitBlob": "ec322c4e930910a43b3c29c6f89db91a72414d94"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/evidence/capture-sources/fixture-eedf2e65024081b2.tsx.txt",
+      "mode": "100644",
+      "bytes": 11588,
+      "sha256": "eedf2e65024081b20caa5a2c960dd2cb6bd6863831d359cce88898a59b0ded55",
+      "gitBlob": "f0cccb055897035ed8a8e8140144457498985765"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/fixture.tsx",
+      "mode": "100644",
+      "bytes": 20203,
+      "sha256": "d2c2dd741da1611a495601a84c080edadbf01285a4b338a8741c997a3ae01fd2",
+      "gitBlob": "139bfdc337a14e1f8c52629e1af0c0db543593a0"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-local-load-types.provenance.json",
+      "mode": "100644",
+      "bytes": 4323,
+      "sha256": "a63784223db8d7acb56645f1d379205dbd3cf4c74a468342f9849bef43e82ae0",
+      "gitBlob": "b6666ea9cb2611e5a9c441808acb788ead21a1bb"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-mechanical.provenance.json",
+      "mode": "100644",
+      "bytes": 5353,
+      "sha256": "8c81aa61abafc9ec89c923d6a64b49bb44a0be761c94bb9c587a8b75c18b2452",
+      "gitBlob": "8aff5d8451363f1b5c1406205d23dfe2f8c14da8"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-production-types.provenance.json",
+      "mode": "100644",
+      "bytes": 3795,
+      "sha256": "e47244b4b44a00964e5d6f7437ac367f154ac8c1c528ceaa4531af6b914113ab",
+      "gitBlob": "a3e9a29d6f213bdfa98b9b8ab79e02e206e58133"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c18-accepted-source-composition.provenance.json",
+      "mode": "100644",
+      "bytes": 9809,
+      "sha256": "1ecc81c83746e07cc59feed6444f63d01ed0b5ecac3ba5a7c30436901d596582",
+      "gitBlob": "f8796c40418f47c4cfdb58e96e50b2f6cc22ff70"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-c16-maintained.provenance.json",
+      "mode": "100644",
+      "bytes": 6701,
+      "sha256": "9faa292b74226e7ccca7bfe64948a03e3dce2a7170acccbdf756ad9f29f51152",
+      "gitBlob": "5a45b0d8369138e998f29a57b96983c9b3a1e2dc"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "mode": "100644",
+      "bytes": 3395,
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa",
+      "gitBlob": "d10147dab861b99a24628cdee34e1514ccaed099"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c19-design10-original-formatted.provenance.json",
+      "mode": "100644",
+      "bytes": 10032,
+      "sha256": "71f2aceb4e9a1f89735fc468d59fb221ca234d08877a9a9097729ddc4e06a00a",
+      "gitBlob": "5cf996655d72ed2cb194b71f08ff2ac0b2bdf8c4"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c21-residual4-original-formatted.provenance.json",
+      "mode": "100644",
+      "bytes": 12840,
+      "sha256": "5d7f16ffce1559ff14422b8deb3c90462d5ad4a105d944774fd1ca96034a4fda",
+      "gitBlob": "d6fc4d1c19d1891adc8bdb66c8b6e243fb105737"
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/native-check.mjs",
+      "mode": "100644",
+      "bytes": 30234,
+      "sha256": "12af3e14e935794a73501a7cfc09fc542d57a47d2be8260cbecf2693cd776a56",
+      "gitBlob": "1327117eba1ebb898f347521bbfe79bb59a24d66"
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.ts",
+      "mode": "100644",
+      "bytes": 5106,
+      "sha256": "3041ea7809ea594ed379aeb7897ae0e9372c71150308d29b1dbce7ea6608c5d2",
+      "gitBlob": "e22ff477fef77f3cd593790820e3a844ff6da664"
+    },
+    {
+      "path": "extensions/qa/catalog-observation.types.d.ts",
+      "mode": "100644",
+      "bytes": 1147,
+      "sha256": "bda8f0be3a8a9d84ddf7a659b43ea920db2c0b6cb3cbf48a26bad6831f4d0f6a",
+      "gitBlob": "3d64f30b70a4d44d215546b0569b76c0781252ff"
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/application-renderer.d.mts",
+      "mode": "100644",
+      "bytes": 372,
+      "sha256": "6a1b2e31cc6b2d427c5d392afd2558544b8548ce6bc7f4fbe90ee6e0564c759a",
+      "gitBlob": "5c07b6a29176e00bae37c49c2e51c954c21c3900"
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/frozen-6aea/public-preview-source.d.ts",
+      "mode": "100644",
+      "bytes": 769,
+      "sha256": "d66e10aee3ece9a8a8037bc6a31884a6ca18025151cbb16f26965e28de8845b7",
+      "gitBlob": "e638bdc5e305c6ad0b37990837b0254c4582cc97"
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/frozen-6aea/public-provider.d.ts",
+      "mode": "100644",
+      "bytes": 261,
+      "sha256": "3974a7e8741197be60166b6020f4738d18b7ae85a038069bffa110ab39c876c2",
+      "gitBlob": "2e46f4f86c07f64c3f576f9b5d2762ec0a8f1d11"
+    },
+    {
+      "path": "extensions/qa/phase3-native-consent/env.d.ts",
+      "mode": "100644",
+      "bytes": 104,
+      "sha256": "7e44195d56f2fc557aa9839f621b7407ce24e258d4c3255896793de93dbe6e48",
+      "gitBlob": "ac23f3102fe11c8fadd67c8f53a78797f1ebe063"
+    },
+    {
+      "path": "extensions/qa/tds-browser.d.ts",
+      "mode": "100644",
+      "bytes": 446,
+      "sha256": "66938082af858ca5323e19d65e61613e65d90658540097f8cdee856273c93444",
+      "gitBlob": "3da08b0638380e691a7f96fae0bb55433f50cc67"
+    },
+    {
+      "path": "extensions/qa/theme-builder/env.d.ts",
+      "mode": "100644",
+      "bytes": 38,
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "gitBlob": "11f02fe2a0061d6e6e1f271b21da95423b448b32"
+    },
+    {
+      "path": "extensions/src/mcp-app/widget/virtual.d.ts",
+      "mode": "100644",
+      "bytes": 240,
+      "sha256": "20ea334b42d2e769fc4536b395e66aa7bb6d0ebdf134b3136ed051b4ca6d7d89",
+      "gitBlob": "1946cce3f881ac3bbf02705d043241c957932be0"
+    },
+    {
+      "path": "extensions/src/presentation/show-library-preview/renderer-v2.env.d.ts",
+      "mode": "100644",
+      "bytes": 199,
+      "sha256": "47900fbb4c336579ae60cf2794270b478dc9065978d56f7f66a3c2028ca2ac36",
+      "gitBlob": "198fbc8447fb2232f19cce9beb6a50ddd68e2875"
+    },
+    {
+      "path": "extensions/src/presentation/tadazz-css.d.ts",
+      "mode": "100644",
+      "bytes": 123,
+      "sha256": "451af3492a9322a61cff95d03d524b464ee3a9c7fb9321dc7c1b7b2d188c9a8f",
+      "gitBlob": "5de9faaf857a1ebed65b5265eb1ba4dca2fed0a0"
+    },
+    {
+      "path": "extensions/src/site/env.d.ts",
+      "mode": "100644",
+      "bytes": 38,
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "gitBlob": "11f02fe2a0061d6e6e1f271b21da95423b448b32"
+    },
+    {
+      "path": "extensions/src/telephony/react.d.ts",
+      "mode": "100644",
+      "bytes": 67,
+      "sha256": "6289c69f56f230765d382bc0455382107afc8c5bc019c4fef80a0f01c064a0e2",
+      "gitBlob": "3a565b43f8d5c47b9fbf3dc4532b86d17b96125f"
+    }
+  ],
+  "exportContextPaths": [
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc.json",
+    "extensions/.gitignore",
+    "extensions/package.json",
+    "package.json",
+    "tsconfig.json",
+    "extensions/tsconfig.json",
+    "extensions/qa/tsconfig.json",
+    "oxlint.config.ts",
+    "AGENTS.md",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "scripts/qa/immutable-lint-evidence.sha256"
+  ],
+  "formatterConfigBasenames": [
+    ".editorconfig",
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "AGENTS.md",
+    "AGENTS.override.md",
+    "package.json",
+    "package.yaml",
+    "package.yml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+  ],
+  "formatterConfigAncestry": [
+    {
+      "path": ".editorconfig",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".gitignore",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "0a002267583df1dfa748c8bf516821ec91d7164a",
+        "bytes": 767
+      }
+    },
+    {
+      "path": ".prettierignore",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb",
+        "bytes": 10325
+      }
+    },
+    {
+      "path": ".prettierrc",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.json",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "8152947c792c5efdcacabf83db1ab8728fba76a1",
+        "bytes": 209
+      }
+    },
+    {
+      "path": ".prettierrc.json5",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.toml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": ".prettierrc.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "AGENTS.md",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7",
+        "bytes": 2631
+      }
+    },
+    {
+      "path": "AGENTS.override.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "package.json",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef",
+        "bytes": 1284
+      }
+    },
+    {
+      "path": "package.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "package.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "prettier.config.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "prettier.config.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "prettier.config.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "prettier.config.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "prettier.config.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "prettier.config.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.editorconfig",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.gitignore",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "b9470778764f72c5257a3361590d2994547f90e1",
+        "bytes": 20
+      }
+    },
+    {
+      "path": "extensions/.prettierignore",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.json",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.json5",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.toml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/.prettierrc.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/AGENTS.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/AGENTS.override.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/package.json",
+      "present": true,
+      "leaf": {
+        "mode": "100644",
+        "gitBlob": "280f9d982b53bf1c45540dfa5d8898f18acdb3a6",
+        "bytes": 5376
+      }
+    },
+    {
+      "path": "extensions/package.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/package.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/prettier.config.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/prettier.config.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/prettier.config.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/prettier.config.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/prettier.config.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/prettier.config.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.editorconfig",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.gitignore",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierignore",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.json",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.json5",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.toml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/.prettierrc.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/AGENTS.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/AGENTS.override.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/package.json",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/package.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/package.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/prettier.config.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/prettier.config.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/prettier.config.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/prettier.config.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/prettier.config.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/prettier.config.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.editorconfig",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.gitignore",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierignore",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.json",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.json5",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.toml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.ts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/.prettierrc.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/AGENTS.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/AGENTS.override.md",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/package.json",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/package.yaml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/package.yml",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/prettier.config.cjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/prettier.config.cts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/prettier.config.js",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/prettier.config.mjs",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/prettier.config.mts",
+      "present": false,
+      "leaf": null
+    },
+    {
+      "path": "extensions/qa/fixture-type-context/prettier.config.ts",
+      "present": false,
+      "leaf": null
+    }
+  ],
+  "expectedTreeLeafCount": 17788,
+  "expectedCopiedSourceCount": 114,
+  "toolchain": {
+    "node": {
+      "version": "26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "bytes": 152966624,
+      "sha256": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6"
+    },
+    "pnpmVersion": "11.29.1",
+    "typescriptVersion": "7.0.2",
+    "prettierVersion": "3.9.10",
+    "tailwindPluginVersion": "0.8.1",
+    "nativeExecutable": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+    "nativeExecutablePin": {
+      "bytes": 24101026,
+      "sha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4"
+    },
+    "fixedFiles": [
+      {
+        "path": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json",
+        "bytes": 3087,
+        "sha256": "3722b30210616a13a3213ded11575ba6b2dbab10c32a5ef67afca8513e27017e"
+      },
+      {
+        "path": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/bin/tsc",
+        "bytes": 44,
+        "sha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd"
+      },
+      {
+        "path": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/lib/tsc.js",
+        "bytes": 609,
+        "sha256": "cbdfbf11c26ed00dfc073155e316a42d6d6d8a387be61006b82fa9aa93ac572e"
+      },
+      {
+        "path": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/lib/getExePath.js",
+        "bytes": 3051,
+        "sha256": "96c10fd3a18e165d7323de8e314ac8d755ad96811f9fbc304a5b3ba4e05285cc"
+      },
+      {
+        "path": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/lib/version.cjs",
+        "bytes": 113,
+        "sha256": "b0a2b4a3976dad0f31325bd18eeee8e7d2a1ed674d3e486b1ad5c501207960a9"
+      },
+      {
+        "path": "node_modules/.pnpm/prettier@3.9.10/node_modules/prettier/package.json",
+        "bytes": 6425,
+        "sha256": "8cb38508278b3e618eb0fc3df5425c48db1f66202b58cfd430f84bb9dc6a9903"
+      },
+      {
+        "path": "node_modules/.pnpm/prettier@3.9.10/node_modules/prettier/bin/prettier.cjs",
+        "bytes": 2628,
+        "sha256": "6e922134a3c76fd4de202959bb6aef50bde0c994148075003a15569b7197906e"
+      },
+      {
+        "path": "node_modules/.pnpm/prettier-plugin-tailwindcss@0.8.1_prettier@3.9.10/node_modules/prettier-plugin-tailwindcss/package.json",
+        "bytes": 4817,
+        "sha256": "de487be9e9491d9c8b4e40e470c0c5d3a545eb362b56139275ac1b906e5cf811"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/tsc",
+        "bytes": 24101026,
+        "sha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/package.json",
+        "bytes": 1042,
+        "sha256": "d229521d1ab1d09e60eeb887c8be8e9454a1ea184fe801dcbfa276da3c569cf7"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.d.ts",
+        "bytes": 953,
+        "sha256": "0e6477e5049e579cc5de741a70ac91235252edc0468b2e569f22de9db3357786"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.d.ts",
+        "bytes": 13153,
+        "sha256": "1ce14b81c5cc821994aa8ec1d42b220dd41b27fcc06373bce3958af7421b77d4"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.decorators.legacy.d.ts",
+        "bytes": 1287,
+        "sha256": "b3a048b3e9302ef9a34ef4ebb9aecfb28b66abb3bce577206a79fee559c230da"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.dom.asynciterable.d.ts",
+        "bytes": 933,
+        "sha256": "7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.dom.d.ts",
+        "bytes": 2349483,
+        "sha256": "d6b1eba8496bdd0eed6fc8a685768fe01b2da4a0388b5fe7df558290bffcf32f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.dom.iterable.d.ts",
+        "bytes": 933,
+        "sha256": "7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.collection.d.ts",
+        "bytes": 5627,
+        "sha256": "f0b6b1d3624fb143656dd86a8dd3e1950b7e65f218319b47bde52f65d47e2e4b"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.core.d.ts",
+        "bytes": 22821,
+        "sha256": "770011bd32a52f929fc98fbf9976c1fa9d80b6445171c02b08627fdba9778933"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.d.ts",
+        "bytes": 1202,
+        "sha256": "3f88bedbeb09c6f5a6645cb24c7c55f1aa22d19ae96c8e6959cbd8b85a707bc6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.generator.d.ts",
+        "bytes": 2518,
+        "sha256": "00343ca5b2e3d48fa5df1db6e32ea2a59afab09590274a6cccb1dbae82e60c7c"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.iterable.d.ts",
+        "bytes": 18185,
+        "sha256": "ebd9f816d4002697cb2864bea1f0b70a103124e18a8cd9645eeccc09bdf80ab4"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.promise.d.ts",
+        "bytes": 3161,
+        "sha256": "2c1afac30a01772cd2a9a298a7ce7706b5892e447bb46bdbeef720f7b5da77ad"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.proxy.d.ts",
+        "bytes": 5212,
+        "sha256": "7b0225f483e4fa685625ebe43dd584bb7973bbd84e66a6ba7bbe175ee1048b4f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.reflect.d.ts",
+        "bytes": 6454,
+        "sha256": "c0a4b8ac6ce74679c1da2b3795296f5896e31c38e888469a8e0f99dc3305de60"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.symbol.d.ts",
+        "bytes": 1608,
+        "sha256": "83e3871cda2abd4421970fa923cca51a9ce8cdbece6f898285643ab030cb80f3"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2015.symbol.wellknown.d.ts",
+        "bytes": 10971,
+        "sha256": "c5079c53f0f141a0698faa903e76cb41cd664e3efb01cc17a5c46ec2eb0bef42"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.array.include.d.ts",
+        "bytes": 5165,
+        "sha256": "32cafbc484dea6b0ab62cf8473182bbcb23020d70845b406f80b7526f38ae862"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.d.ts",
+        "bytes": 926,
+        "sha256": "7fe93b39b810eadd916be8db880dd7f0f7012a5cc6ffb62de8f62a2117fa6f1f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.full.d.ts",
+        "bytes": 993,
+        "sha256": "19adadff5144f8f89fef0a10b299d7a96206f4913d4c17d4864171320e9edbd6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2016.intl.d.ts",
+        "bytes": 1445,
+        "sha256": "fca4cdcb6d6c5ef18a869003d02c9f0fd95df8cfaf6eb431cd3376bc034cad36"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.arraybuffer.d.ts",
+        "bytes": 876,
+        "sha256": "b93ec88115de9a9dc1b602291b85baf825c85666bf25985cc5f698073892b467"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.d.ts",
+        "bytes": 1123,
+        "sha256": "bb0074cc08b84a2374af33d8bf044b80851ccc9e719a5e202eacf40db2c31600"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.date.d.ts",
+        "bytes": 1877,
+        "sha256": "f5c06dcc3fe849fcb297c247865a161f995cc29de7aa823afdd75aaaddc1419b"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.full.d.ts",
+        "bytes": 993,
+        "sha256": "83635f912d414d0c5a855fba3e18418e9db7e73c2e0e170009c48275cc8c1a36"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.intl.d.ts",
+        "bytes": 1410,
+        "sha256": "c7b3542146734342e440a84b213384bfa188835537ddbda50d30766f0593aff9"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.object.d.ts",
+        "bytes": 2434,
+        "sha256": "b77e16112127a4b169ef0b8c3a4d730edf459c5f25fe52d5e436a6919206c4d7"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.sharedmemory.d.ts",
+        "bytes": 7170,
+        "sha256": "fbffd9337146eff822c7c00acbb78b01ea7ea23987f6c961eba689349e744f8c"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.string.d.ts",
+        "bytes": 2540,
+        "sha256": "6aaeba1e4f228fda4e9175e34d96807e2c6dc984d0b37a772b3af9365a456681"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2017.typedarrays.d.ts",
+        "bytes": 1503,
+        "sha256": "ce6180fa19b1cccd07ee7f7dbb9a367ac19c0ed160573e4686425060b6df7f57"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.asyncgenerator.d.ts",
+        "bytes": 2653,
+        "sha256": "3f02e2476bccb9dbe21280d6090f0df17d2f66b74711489415a8aa4df73c9675"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.asynciterable.d.ts",
+        "bytes": 2218,
+        "sha256": "45e3ab34c1c013c8ab2dc1ba4c80c780744b13b5676800ae2e3be27ae862c40c"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.d.ts",
+        "bytes": 1049,
+        "sha256": "1a7daebe4f45fb03d9ec53d60008fbf9ac45a697fdc89e4ce218bc94b94f94d6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.full.d.ts",
+        "bytes": 1035,
+        "sha256": "63787dbe04141f5d3ebce2e08b64bc9bba589beb0a4d22e7994d3005af1e48a6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.intl.d.ts",
+        "bytes": 2982,
+        "sha256": "805c86f6cca8d7702a62a844856dbaa2a3fd2abef0536e65d48732441dde5b5b"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.promise.d.ts",
+        "bytes": 1314,
+        "sha256": "e42e397f1a5a77994f0185fd1466520691456c772d06bf843e5084ceb879a0ad"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2018.regexp.d.ts",
+        "bytes": 1193,
+        "sha256": "f4c2b41f90c95b1c532ecc874bd3c111865793b23aebcc1c3cbbabcd5d76ffb0"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.array.d.ts",
+        "bytes": 3124,
+        "sha256": "ab26191cfad5b66afa11b8bf935ef1cd88fabfcb28d30b2dfa6fad877d050332"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.d.ts",
+        "bytes": 1032,
+        "sha256": "f94b133a3cb14a288803be545ac2683e0d0ff6661bcd37e31aaaec54fc382aed"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.full.d.ts",
+        "bytes": 1035,
+        "sha256": "e3de8409485b0c198a5a075bd4a1d06d8f42dc52b377709d33b131b97de56456"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.intl.d.ts",
+        "bytes": 919,
+        "sha256": "689da16f46e647cef0d64b0def88910e818a5877ca5379ede156ca3afb780ac3"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.object.d.ts",
+        "bytes": 1434,
+        "sha256": "2088bc26531e38fb05eedac2951480db5309f6be3fa4a08d2221abb0f5b4200d"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.string.d.ts",
+        "bytes": 1489,
+        "sha256": "cb9d366c425fea79716a8fb3af0d78e6b22ebbab3bd64d25063b42dc9f531c1e"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2019.symbol.d.ts",
+        "bytes": 967,
+        "sha256": "500934a8089c26d57ebdb688fc9757389bb6207a3c8f0674d68efa900d2abb34"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.bigint.d.ts",
+        "bytes": 38258,
+        "sha256": "bc21cc8b6fee4f4c2440d08035b7ea3c06b3511314c8bab6bef7a92de58a2593"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.d.ts",
+        "bytes": 1162,
+        "sha256": "f59d0650799f8782fd74cf73c19223730c6d1b9198671b1c5b3a38e1188b5953"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.date.d.ts",
+        "bytes": 2917,
+        "sha256": "7ca53d13d2957003abb47922a71866ba7cb2068f8d154877c596d63c359fed25"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.full.d.ts",
+        "bytes": 1035,
+        "sha256": "577cc49be1979782a5a695b46049566d123e2a75382f10bb82f2e5c87e29059a"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.intl.d.ts",
+        "bytes": 22394,
+        "sha256": "db839fa0625981ae6e20a55e079c3613184310ca246879245b294573e7cc6926"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.number.d.ts",
+        "bytes": 1548,
+        "sha256": "b7bf9377723203b5a6a4b920164df22d56a43f593269ba6ae1fdc97774b68855"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.promise.d.ts",
+        "bytes": 1764,
+        "sha256": "54725f8c4df3d900cb4dac84b64689ce29548da0b4e9b7c2de61d41c79293611"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.sharedmemory.d.ts",
+        "bytes": 5089,
+        "sha256": "e5594bc3076ac29e6c1ebda77939bc4c8833de72f654b6e376862c0473199323"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.string.d.ts",
+        "bytes": 2451,
+        "sha256": "2f3eb332c2d73e729f3364fcc0c2b375e72a121e8157d25a82d67a138c83a95c"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2020.symbol.wellknown.d.ts",
+        "bytes": 1566,
+        "sha256": "6f4427f9642ce8d500970e4e69d1397f64072ab73b97e476b4002a646ac743b1"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.d.ts",
+        "bytes": 997,
+        "sha256": "8a15b4607d9a499e2dbeed9ec0d3c0d7372c850b2d5f1fb259e8f6d41d468a84"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.full.d.ts",
+        "bytes": 1035,
+        "sha256": "e4a70ead7fea07d9abe520cc9e30c04ac035ebceaab28f9e67211610006c65de"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.intl.d.ts",
+        "bytes": 8206,
+        "sha256": "a917a49ac94cd26b754ab84e113369a75d1a47a710661d7cd25e961cc797065f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.promise.d.ts",
+        "bytes": 2223,
+        "sha256": "db9709688f82c9e5f65a119c64d835f906efe5f559d08b11642d56eb85b79357"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.string.d.ts",
+        "bytes": 1553,
+        "sha256": "4b25b8c874acd1a4cf8444c3617e037d444d19080ac9f634b405583fd10ce1f7"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2021.weakref.d.ts",
+        "bytes": 3132,
+        "sha256": "37be57d7c90cf1f8112ee2636a068d8fd181289f82b744160ec56a7dc158a9f5"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.array.d.ts",
+        "bytes": 4637,
+        "sha256": "6d3261badeb7843d157ef3e6f5d1427d0eeb0af0cf9df84a62cfd29fd47ac86e"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.d.ts",
+        "bytes": 1069,
+        "sha256": "26e0fe14baee4e127f4365d1ae0b276f400562e45e19e35fd2d4c296684715e6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.error.d.ts",
+        "bytes": 2340,
+        "sha256": "195daca651dde22f2167ac0d0a05e215308119a3100f5e6268e8317d05a92526"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.full.d.ts",
+        "bytes": 1035,
+        "sha256": "01a30f9e8582b369075c0808df71121e6855cb06fd8d3d39511d9ebb66405205"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.intl.d.ts",
+        "bytes": 7653,
+        "sha256": "8b11e4285cd2bb164a4dc09248bdec69e9842517db4ca47c1ba913011e44ff2f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.object.d.ts",
+        "bytes": 1046,
+        "sha256": "0508571a52475e245b02bc50fa1394065a0a3d05277fbf5120c3784b85651799"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.regexp.d.ts",
+        "bytes": 1304,
+        "sha256": "fc611fea8d30ea72c6bbfb599c9b4d393ce22e2f5bfef2172534781e7d138104"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2022.string.d.ts",
+        "bytes": 1116,
+        "sha256": "8f9af488f510c3015af3cc8c267a9e9d96c4dd38a1fdff0e11dc5a544711415b"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.array.d.ts",
+        "bytes": 40197,
+        "sha256": "0bd714129fca875f7d4c477a1a392200b0bcd13fb2e80928cd334b63830ea047"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.collection.d.ts",
+        "bytes": 861,
+        "sha256": "e2c9037ae6cd2c52d80ceef0b3c5ffdb488627d71529cf4f63776daf11161c9a"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.d.ts",
+        "bytes": 960,
+        "sha256": "1e9332c23e9a907175e0ffc6a49e236f97b48838cc8aec9ce7e4cec21e544b65"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.full.d.ts",
+        "bytes": 1035,
+        "sha256": "821bd6049b8f96b9d24c9fbc49b542dcf7a80d76f9efb330b5ef32c373af83d4"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2023.intl.d.ts",
+        "bytes": 2854,
+        "sha256": "135d5cf4d345f59f1a9caadfafcd858d3d9cc68290db616cc85797224448cccc"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.arraybuffer.d.ts",
+        "bytes": 2598,
+        "sha256": "bc238c3f81c2984751932b6aab223cd5b830e0ac6cad76389e5e9d2ffc03287d"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.collection.d.ts",
+        "bytes": 1185,
+        "sha256": "4a07f9b76d361f572620927e5735b77d6d2101c23cdd94383eb5b706e7b36357"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.d.ts",
+        "bytes": 1127,
+        "sha256": "3753fbc1113dc511214802a2342280a8b284ab9094f6420e7aa171e868679f91"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.full.d.ts",
+        "bytes": 1035,
+        "sha256": "b9f65879de79a7647ad2e5b8089277c215911fa99d4b858d78014df6ba2852f3"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.object.d.ts",
+        "bytes": 1220,
+        "sha256": "7c4e8dc6ab834cc6baa0227e030606d29e3e8449a9f67cdf5605ea5493c4db29"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.promise.d.ts",
+        "bytes": 1350,
+        "sha256": "de7ba0fd02e06cd9a5bd4ab441ed0e122735786e67dde1e849cced1cd8b46b78"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.regexp.d.ts",
+        "bytes": 1034,
+        "sha256": "6148e4e88d720a06855071c3db02069434142a8332cf9c182cda551adedf3156"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.sharedmemory.d.ts",
+        "bytes": 3038,
+        "sha256": "d63dba625b108316a40c95a4425f8d4294e0deeccfd6c7e59d819efa19e23409"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2024.string.d.ts",
+        "bytes": 1155,
+        "sha256": "0568d6befee03dd435bed4fc25c4e46865b24bdcb8c563fdc21f580a2c301904"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.collection.d.ts",
+        "bytes": 3839,
+        "sha256": "30d62269b05b584741f19a5369852d5d34895aa2ac4fd948956f886d15f9cc0d"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.d.ts",
+        "bytes": 1079,
+        "sha256": "999ca32883495a866aa5737fe1babc764a469e4cde6ee6b136a4b9ae68853e4b"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.float16.d.ts",
+        "bytes": 20489,
+        "sha256": "f128dae7c44d8f35ee42e0a437000a57c9f06cc04f8b4fb42eebf44954d53dc8"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.full.d.ts",
+        "bytes": 1035,
+        "sha256": "e03da518b01b46a4c99a1f88cd727ee98ddf14492c43dae1ae7a63e992971bab"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.intl.d.ts",
+        "bytes": 9390,
+        "sha256": "ffbe6d7b295306b2ba88030f65b74c107d8d99bdcf596ea99c62a02f606108b0"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.iterator.d.ts",
+        "bytes": 8637,
+        "sha256": "996fb27b15277369c68a4ba46ed138b4e9e839a02fb4ec756f7997629242fd9f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.promise.d.ts",
+        "bytes": 1619,
+        "sha256": "79b712591b270d4778c89706ca2cfc56ddb8c3f895840e477388f1710dc5eda9"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es2025.regexp.d.ts",
+        "bytes": 1255,
+        "sha256": "20884846cef428b992b9bd032e70a4ef88e349263f63aeddf04dda837a7dba26"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es5.d.ts",
+        "bytes": 218947,
+        "sha256": "6388847232654d7fcbed7fe89ea511a65ad1f5104b41e905c43f90910e1408b6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.es6.d.ts",
+        "bytes": 993,
+        "sha256": "174a0fa01bb60bcb80e09b0b7bdcdddf688891433d6030244df5b44eb9ebd210"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.array.d.ts",
+        "bytes": 1752,
+        "sha256": "5fcab789c73a97cd43828ee3cc94a61264cf24d4c44472ce64ced0e0f148bdb2"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.collection.d.ts",
+        "bytes": 2598,
+        "sha256": "db59a81f070c1880ad645b2c0275022baa6a0c4f0acdc58d29d349c6efcf0903"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.d.ts",
+        "bytes": 1244,
+        "sha256": "17f13ecb98cbc39243f2eee1f16d45cd8ec4706b03ee314f1915f1a8b42f6984"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.date.d.ts",
+        "bytes": 917,
+        "sha256": "673294292640f5722b700e7d814e17aaf7d93f83a48a2c9b38f33cbc940ad8b0"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.decorators.d.ts",
+        "bytes": 1031,
+        "sha256": "d786b48f934cbca483b3c6d0a798cb43bbb4ada283e76fb22c28e53ae05b9e69"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.disposable.d.ts",
+        "bytes": 6767,
+        "sha256": "1ecb8e347cb6b2a8927c09b86263663289418df375f5e68e11a0ae683776978f"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.error.d.ts",
+        "bytes": 990,
+        "sha256": "142efd4ce210576f777dc34df121777be89eda476942d6d6663b03dcb53be3ff"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.full.d.ts",
+        "bytes": 1035,
+        "sha256": "ef4a897cd2a3f91000c10264e400b3667c7e51e1b7365f03b62e8081dc53bde6"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.intl.d.ts",
+        "bytes": 5305,
+        "sha256": "379bc41580c2d774f82e828c70308f24a005b490c25ba34d679d84bcf05c3d9d"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.sharedmemory.d.ts",
+        "bytes": 1028,
+        "sha256": "ed484fb2aa8a1a23d0277056ec3336e0a0b52f9b8d6a961f338a642faf43235d"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.temporal.d.ts",
+        "bytes": 22011,
+        "sha256": "4ffedae1d1c2d53fdbca1c96d3c7dda544281f7d262f99b6880634f8fd8d9820"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.esnext.typedarrays.d.ts",
+        "bytes": 3350,
+        "sha256": "83a730b125d477dd264df8ba479afab27a3dae7152b005c214ab94dc7ee44fd3"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.scripthost.d.ts",
+        "bytes": 9412,
+        "sha256": "f13f4b465c99041e912db5c44129a94588e1aafee35a50eab51044833f50b4ee"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.webworker.asynciterable.d.ts",
+        "bytes": 933,
+        "sha256": "7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.webworker.d.ts",
+        "bytes": 787076,
+        "sha256": "d52ed68e7eb5881768a55713c9b5c7c443e6b46de15c04e348928b8efd20b110"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.webworker.importscripts.d.ts",
+        "bytes": 1002,
+        "sha256": "2a2de5b9459b3fc44decd9ce6100b72f1b002ef523126c1d3d8b2a4a63d74d78"
+      },
+      {
+        "path": "node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib/lib.webworker.iterable.d.ts",
+        "bytes": 933,
+        "sha256": "7f57fc4404ff020bc45b9c620aff2b40f700b95fe31164024c453a5e3c163c54"
+      }
+    ],
+    "standardLibraryPathBasis": "Exact reviewed helper uses path.dirname(executable); native package lib directory, not JS frontend lib directory."
+  },
+  "bounds": {
+    "memoryReserveBytes": 4294967296,
+    "diskReserveBytes": 4294967296,
+    "swapMax": 0,
+    "stopSeconds": 5,
+    "dependencyMemoryMax": 4294967296,
+    "dependencyCpuPercent": 200,
+    "dependencyTasksMax": 128,
+    "dependencyUnitSeconds": 300,
+    "dependencyCommandSeconds": 270,
+    "perLogBytes": 16777216,
+    "controlBytes": 134217728,
+    "publicArtifactBytes": 134217728,
+    "sourceFileMaxBytes": 1048576,
+    "dependencyEntries": 100000,
+    "dependencyTotalBytes": 4294967296,
+    "emissionMemoryMax": 4294967296,
+    "emissionCpuPercent": 200,
+    "emissionTasksMax": 128,
+    "emissionUnitSeconds": 180,
+    "emissionCommandSeconds": 165,
+    "sourceTreeBytes": 8388608,
+    "sourceMapBytes": 8388608,
+    "helperFileBytes": 16777216,
+    "helperBytes": 134217728,
+    "helperEntries": 8192,
+    "publicMembers": 2200
+  },
+  "helperPublicFiles": [
+    {
+      "path": "BINDING_INPUTS_AFTER.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "BINDING_INPUTS_BEFORE.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-01.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-01.stderr",
+      "maxBytes": 1048576,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-01.stdout",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-02.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-02.stderr",
+      "maxBytes": 1048576,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-02.stdout",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-03.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-03.stderr",
+      "maxBytes": 1048576,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-03.stdout",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-04.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-04.stderr",
+      "maxBytes": 1048576,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-04.stdout",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-05.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-05.stderr",
+      "maxBytes": 1048576,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-05.stdout",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-06.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-06.stderr",
+      "maxBytes": 1048576,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COMMAND-06.stdout",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "COPIED_SOURCE_BOOKENDS.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "EMISSION_INPUTS_AFTER.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "EMISSION_INPUTS_BEFORE.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "EMITTED_INVENTORY.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "GENERATED.d.ts",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "GENERATED.declaration.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "GENERATED.raw.d.ts",
+      "maxBytes": 4194304,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "INPUTS_AFTER.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "INPUTS_BEFORE.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "NATIVE_COMPILER_AFTER.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "NATIVE_COMPILER_BEFORE.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "RESULT.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "STAGING.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "source/extensions/qa/legacy-emission.tsconfig.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "source/extensions/qa/legacy-binding.tsconfig.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "source/extensions/qa/fixture-type-context/legacy-factory-declaration-equivalence.ts",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": true
+    },
+    {
+      "path": "INPUTS_AFTER_FAILURE.json",
+      "maxBytes": 8388608,
+      "requiredOnSuccess": false
+    }
+  ],
+  "existingSourcePolicy": {
+    "protectedManifest": "scripts/qa/immutable-lint-evidence.sha256",
+    "protectedCount": 32,
+    "failedGcpGraph": "CLOSED_NOT_REUSED",
+    "failedGraphReceipt": "7YAE7ZJF",
+    "freshDependencyImportMethod": "copy",
+    "newArtifactScope": "Public source/configuration bytes and controlled fresh formatter/dependency evidence only; no old sealed evidence is read, decrypted, or reclassified."
+  },
+  "applicationExecution": false,
+  "sourcePublicationByJob": false,
+  "automaticRetry": false,
+  "qaPrepareExecuted": false,
+  "declarationAdopted": false,
+  "fullQaQualified": false,
+  "oldGcpGraphReused": false,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "qualificationScope": "New scoped original-profile TypeScript7 declaration emission and export binding only. Full original QA/lint, native producer, application/browser and transition-profile acceptance remain separate."
+}
