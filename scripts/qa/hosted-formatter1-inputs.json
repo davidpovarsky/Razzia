@@ -1,0 +1,206 @@
+{
+  "schema": "TADAZZ_HOSTED_REVIEWED_FORMATTER1_INPUTS_V1",
+  "repository": "davidpovarsky/Razzia",
+  "branch": "recovery/tadazz-legacy-qa-relative-format1-20261213-45bfb9f5",
+  "base": "77a511e5b49072352a314cb38951afdd20d35456",
+  "baseTree": "3da480958acf7cfc5765d1f67f437981b0061137",
+  "controls": {
+    "workflow": ".github/workflows/formatter-reviewed-source.yml",
+    "controller": "scripts/qa/hosted_formatter1.py",
+    "manifest": "scripts/qa/hosted-formatter1-inputs.json"
+  },
+  "expectedCommitChanges": [
+    {
+      "path": ".github/workflows/formatter-reviewed-source.yml",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted_formatter1.py",
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa/hosted-formatter1-inputs.json",
+      "status": "A"
+    }
+  ],
+  "sources": [
+    {
+      "path": "extensions/qa/legacy-factory-declaration.mjs",
+      "mode": "100644",
+      "bytes": 45972,
+      "sha256": "7a58801d45fb0e303cfd8833041831c3ad1477e3ba16f28efc149351c9a1de61",
+      "gitBlob": "10f73b0d32946f25784f52e8da62c5604991263f",
+      "cohort": "LegacyQaRelativeConfigCorrection"
+    }
+  ],
+  "configs": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 767,
+      "sha256": "c64aad437345c2c3174f5cd7f55024c111ff603fafe7e68776b6f4199cbb4faf",
+      "gitBlob": "0a002267583df1dfa748c8bf516821ec91d7164a"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "bytes": 10325,
+      "sha256": "869902aee5c1ace530fc72724f5fd4f4f79745374b9935f6f458ea419c8ca867",
+      "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb"
+    },
+    {
+      "path": ".prettierrc.json",
+      "mode": "100644",
+      "bytes": 209,
+      "sha256": "1659852a5b2108a7aa3f898ea39e1f55455364a236cce62f81b8d50d82bc3f97",
+      "gitBlob": "8152947c792c5efdcacabf83db1ab8728fba76a1"
+    },
+    {
+      "path": "extensions/.gitignore",
+      "mode": "100644",
+      "bytes": 20,
+      "sha256": "790e3169bc19b046fe55ba1da6d13b976c28363c8c00462a2195fe5faf260910",
+      "gitBlob": "b9470778764f72c5257a3361590d2994547f90e1"
+    },
+    {
+      "path": "extensions/package.json",
+      "mode": "100644",
+      "bytes": 5376,
+      "sha256": "eefda15fd09e7a429d9d37266bb0cdb67bc9f3073b42e5df33d4ac360ab84888",
+      "gitBlob": "280f9d982b53bf1c45540dfa5d8898f18acdb3a6"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "bytes": 1284,
+      "sha256": "6657d16b6c1ca197dd95026b84f80df0cb0655697d89003af9ab23e73c7101fd",
+      "gitBlob": "a321e255775dcddf9237f6ebe4d04215341e1bef"
+    }
+  ],
+  "pinnedReadonlyInputs": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "bytes": 2631,
+      "sha256": "a7b9e2f5bf2c66aadff08c731de8319559d3c0c14decf9b5843cf1343f1bfe27",
+      "gitBlob": "d940b6a544dc08a95a5298de6a447a31daa162d7"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "bytes": 242460,
+      "sha256": "e09b441ab585c0785b060e63b7b722af5ac65d7542837886f4df23f1351038de",
+      "gitBlob": "51863a40725a652d4abcd6023d14bed469e44380"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "bytes": 407,
+      "sha256": "a7a9125e9b0bd614032e1c0df1b9dafc754788ac9bb6c6d3b84c10751626565a",
+      "gitBlob": "83767511b81966538c73f4721d45d6a080e35f0c"
+    },
+    {
+      "path": "scripts/qa/immutable-lint-evidence.sha256",
+      "mode": "100644",
+      "bytes": 4399,
+      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
+      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+    }
+  ],
+  "formatterConfigBasenames": [
+    ".editorconfig",
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc",
+    ".prettierrc.cjs",
+    ".prettierrc.cts",
+    ".prettierrc.js",
+    ".prettierrc.json",
+    ".prettierrc.json5",
+    ".prettierrc.mjs",
+    ".prettierrc.mts",
+    ".prettierrc.toml",
+    ".prettierrc.ts",
+    ".prettierrc.yaml",
+    ".prettierrc.yml",
+    "AGENTS.md",
+    "AGENTS.override.md",
+    "package.json",
+    "package.yaml",
+    "package.yml",
+    "prettier.config.cjs",
+    "prettier.config.cts",
+    "prettier.config.js",
+    "prettier.config.mjs",
+    "prettier.config.mts",
+    "prettier.config.ts"
+  ],
+  "formatterAncestorDirectories": [
+    "",
+    "extensions",
+    "extensions/qa",
+    "extensions/qa/fixture-type-context"
+  ],
+  "dependencyRoots": [
+    "node_modules",
+    "extensions/node_modules",
+    "packages/web/node_modules"
+  ],
+  "toolchain": {
+    "node": {
+      "version": "26.15.0",
+      "platform": "linux",
+      "arch": "x64",
+      "bytes": 152966624,
+      "sha256": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6"
+    },
+    "pnpmVersion": "11.29.1",
+    "prettierVersion": "3.9.10",
+    "tailwindPluginVersion": "0.8.1",
+    "prettierIntegrity": "sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==",
+    "tailwindPluginIntegrity": "sha512-iaFMYqDsE4ffdDkn5qup0j5f2aCEBFZrdrZnvu9QKTlWx/iGPeQ4HHu7b7fCPMxeo9nwQBiOAh2nSypdFYWJkw=="
+  },
+  "bounds": {
+    "memoryReserveBytes": 4294967296,
+    "diskReserveBytes": 4294967296,
+    "formatMemoryMax": 1073741824,
+    "formatCpuPercent": 100,
+    "formatTasksMax": 64,
+    "formatUnitSeconds": 90,
+    "formatStageSeconds": 20,
+    "swapMax": 0,
+    "stopSeconds": 5,
+    "dependencyMemoryMax": 4294967296,
+    "dependencyCpuPercent": 200,
+    "dependencyTasksMax": 128,
+    "dependencyUnitSeconds": 300,
+    "dependencyCommandSeconds": 270,
+    "perLogBytes": 16777216,
+    "controlBytes": 134217728,
+    "publicArtifactBytes": 134217728,
+    "sourceFileMaxBytes": 1048576,
+    "dependencyEntries": 100000,
+    "dependencyTotalBytes": 4294967296
+  },
+  "formatterStages": [
+    "--debug-check",
+    "--write",
+    "--check"
+  ],
+  "logLevel": "warn",
+  "originalIgnoreRetained": true,
+  "forceIgnored": false,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "nativeFailedGraphReused": false,
+  "automaticRetry": false,
+  "applicationTestsRun": false,
+  "sourcePublicationByJob": false,
+  "existingSourcePolicy": {
+    "protectedManifest": "scripts/qa/immutable-lint-evidence.sha256",
+    "protectedCount": 32,
+    "failedGcpGraph": "CLOSED_NOT_REUSED",
+    "failedGraphReceipt": "7YAE7ZJF",
+    "freshDependencyImportMethod": "copy",
+    "newArtifactScope": "Public source/configuration bytes and controlled fresh formatter/dependency evidence only; no old sealed evidence is read, decrypted, or reclassified."
+  }
+}

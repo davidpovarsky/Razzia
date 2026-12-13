@@ -1,0 +1,130 @@
+name: Reviewed source formatter 1
+
+on:
+  push:
+    branches:
+      - recovery/tadazz-legacy-qa-relative-format1-20261213-45bfb9f5
+    paths:
+      - .github/workflows/formatter-reviewed-source.yml
+      - scripts/qa/hosted_formatter1.py
+      - scripts/qa/hosted-formatter1-inputs.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewed-formatter1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  format:
+    name: Original formatter for 1 reviewed source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact owned preparation commit
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Verify the reviewed controls and original attempt
+        id: verify
+        timeout-minutes: 1
+        env:
+          REVIEWED_CONTROLLER_SHA256: "f01df5d341e8e69e38767eaa0f223868466253cf7d15971d83574d61504aefaa"
+          REVIEWED_INPUTS_SHA256: "0e2b21698c90b403486e506fd01e9f1d555b29c45d53e09e19d2d003665850d9"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "davidpovarsky/Razzia"
+          test "$GITHUB_EVENT_NAME" = "push"
+          test "$GITHUB_REF" = "refs/heads/recovery/tadazz-legacy-qa-relative-format1-20261213-45bfb9f5"
+          test "$GITHUB_RUN_ATTEMPT" = "1"
+          python3 -B - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+
+          for path, variable in (
+              ("scripts/qa/hosted_formatter1.py", "REVIEWED_CONTROLLER_SHA256"),
+              ("scripts/qa/hosted-formatter1-inputs.json", "REVIEWED_INPUTS_SHA256"),
+          ):
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == os.environ[variable]
+          PY
+
+      - name: Set up the exact original pnpm version
+        id: pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.29.1
+
+      - name: Set up the exact original Node version
+        id: node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "26.15.0"
+
+      - name: Admit exact source, tools and a fresh private environment
+        id: prepare
+        timeout-minutes: 3
+        run: python3 -B scripts/qa/hosted_formatter1.py prepare
+
+      - name: Install the frozen dependencies with scripts disabled
+        id: install
+        timeout-minutes: 7
+        run: python3 -B scripts/qa/hosted_formatter1.py install
+
+      - name: Run the original three formatter stages once
+        id: formatter
+        timeout-minutes: 4
+        run: python3 -B scripts/qa/hosted_formatter1.py formatter
+
+      - name: Collect the bounded public-source carrier
+        id: carrier
+        if: always() && steps.verify.outcome == 'success'
+        timeout-minutes: 3
+        env:
+          FORMATTER1_PNPM_OUTCOME: ${{ steps.pnpm.outcome }}
+          FORMATTER1_NODE_OUTCOME: ${{ steps.node.outcome }}
+          FORMATTER1_PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          FORMATTER1_INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          FORMATTER1_FORMATTER_OUTCOME: ${{ steps.formatter.outcome }}
+        run: python3 -B scripts/qa/hosted_formatter1.py export
+
+      - name: Upload only this new finite public-source artifact
+        if: always() && steps.carrier.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reviewed-formatter1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-hosted-formatter1-${{ github.run_id }}-${{ github.run_attempt }}/public/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+          overwrite: false
+          include-hidden-files: false
+
+      - name: Require complete real postimages and original formatter acceptance
+        if: always() && steps.carrier.outcome == 'success'
+        timeout-minutes: 1
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / (
+              "tadazz-hosted-formatter1-" + os.environ["GITHUB_RUN_ID"] + "-1"
+          )
+          result = json.loads((root / "public" / "RESULT.json").read_text())
+          assert result["sourceCount"] == 1
+          assert result["formatterPassed"] is True
+          assert result["carrierComplete"] is True
+          assert result["actualPostimagesComplete"] is True
+          PY
