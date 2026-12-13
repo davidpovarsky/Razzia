@@ -1,6 +1,7 @@
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import { numberQuestCoverArt } from "./number-quest-cover-art"
+import screens from "./story-screens.json" with {type:"json"}
 import officeArt from "./office-art.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
 import originalAudioAssets from "./original-audio-assets.json" with { type: "json" }
@@ -783,6 +784,12 @@ storyCoverTheme.assets.push({
   preload: "slot",
 })
 storyCoverTheme.posterAssetId = "story-builder.poster"
+const storyBookTheme = structuredClone(storyBuilderTheme)
+storyBookTheme.version="1.2.0"
+for (const [i,screen] of screens.entries()) {
+storyBookTheme.assets.push({...screen,id:"story.screen-"+(i+1),kind:"image",rights:"owner-authorized",provenance:"Owner approved Creating Worlds standalone artwork, December 13 2026",preload:"slot"})
+}
+storyBookTheme.posterAssetId="story.screen-1"
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
@@ -792,5 +799,6 @@ export const bundledGalleryThemes = Object.freeze([
   ...celebrationCoverThemes,
   storyBuilderTheme,
   storyCoverTheme,
+  storyBookTheme,
   staffTheme,
 ])

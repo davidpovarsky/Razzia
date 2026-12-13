@@ -126,11 +126,11 @@ describe("published gallery games", () => {
 
       if (metadata.id === "story") {
         expect(show.posterUrl).toBe(
-          "/tadazz-show/gallery/story-builder-original.png",
+          "/tadazz-show/story-20261213/01-opening-cover.png",
         )
         expect(show.defaults?.showTheme).toMatchObject({
           id: "story-builder",
-          version: "1.1.0",
+          version: "1.2.0",
         })
         expect(show.cards[0]).toMatchObject({
           kind: "animation",

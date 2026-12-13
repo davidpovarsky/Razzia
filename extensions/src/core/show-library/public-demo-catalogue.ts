@@ -763,7 +763,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       } else if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
       } else if (item.id === "story") {
-        coverUrl = "/tadazz-show/gallery/story-builder-original.png"
+        coverUrl = "/tadazz-show/story-20261213/01-opening-cover.png"
       } else if (item.themeId === "family-mixup") {
         coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
       } else if (item.themeId === "school-files") {
@@ -1037,7 +1037,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
         version:
           metadata.themeId === numberQuestCoverArt.id
             ? numberQuestCoverArt.version
-            : ["around-the-world", "time-travellers", "story-builder"].includes(
+            : metadata.themeId === "story-builder" ? "1.2.0" : ["around-the-world", "time-travellers"].includes(
                   metadata.themeId,
                 )
               ? "1.1.0"

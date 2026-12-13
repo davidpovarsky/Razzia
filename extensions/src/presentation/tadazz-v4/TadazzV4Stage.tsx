@@ -1,3 +1,4 @@
+import { StoryBook, storyScreen } from "./StoryBook"
 import { SchoolFilesPlaybackProvider } from "../school-files/SchoolFilesScene"
 import {
   type CSSProperties,
@@ -177,7 +178,10 @@ export const TadazzV4Stage = forwardRef<
     ].includes(scene) &&
     !data.photoLayout &&
     !customScreenActive
-  const nativePortraitSupported =
+  const story = theme?.definition.id === "story-builder" && theme.definition.version === "1.2.0" &&
+    !customScreenActive && !data.backgroundUrl && !data.backgroundFill && !data.eventArtworkUrl &&
+    !theme.requested.overrides.slots?.[visualSlot] && !theme.scopeOverrides.slots?.[visualSlot] && storyScreen(scene,data)
+  const nativePortraitSupported = !story &&
     supportsNativeStagePortrait(theme, visualSlot, {
       data,
       assetBaseUrl:
@@ -728,7 +732,7 @@ export const TadazzV4Stage = forwardRef<
         : {}),
       showPercentages: data.showPercentages ?? showPercentagesRef.current,
     }
-    sceneContent = originalFamily ? (
+    sceneContent = story ? <StoryBook scene={scene} screen={story} data={sceneData} motionOwned /> : originalFamily ? (
       <OriginalThemeScene
         family={originalFamily}
         scene={view.scene}
