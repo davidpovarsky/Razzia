@@ -52,7 +52,12 @@ export const StudioThemeThumbnail = memo(function StudioThemeThumbnail({
     () => typeof IntersectionObserver === "undefined",
   )
   const [scale, setScale] = useState(0)
-  const timing = studioThumbnailFrame(source, authoredKey, kind, phase)
+  const timing = studioThumbnailFrame({
+    source,
+    authoredKey,
+    kind,
+    phase,
+  })
   const hebrew = locale.split("-")[0] === "he"
   const admissionPending = admission?.status === "loading"
 

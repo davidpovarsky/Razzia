@@ -301,11 +301,27 @@ export function SchoolFilesWinner({
                 stroke="#a86c1e"
                 strokeWidth="3"
               />
-              <path d="M34 19h15v20c0 15 5 25 11 30-16-1-26-14-26-33Z" fill="#fff1af" />
-              <path d="M82 18h5v19c0 20-10 31-24 33 12-8 19-20 19-36Z" fill="#dc982c" />
-              <path d="m60 25 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#fff8db" />
+              <path
+                d="M34 19h15v20c0 15 5 25 11 30-16-1-26-14-26-33Z"
+                fill="#fff1af"
+              />
+              <path
+                d="M82 18h5v19c0 20-10 31-24 33 12-8 19-20 19-36Z"
+                fill="#dc982c"
+              />
+              <path
+                d="m60 25 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"
+                fill="#fff8db"
+              />
               <path d="M54 72h12v18h15v8H39v-8h15Z" fill="#d69835" />
-              <rect x="31" y="97" width="58" height="12" rx="4" fill="#8c5528" />
+              <rect
+                x="31"
+                y="97"
+                width="58"
+                height="12"
+                rx="4"
+                fill="#8c5528"
+              />
               <rect x="37" y="99" width="46" height="5" rx="2" fill="#f6cf78" />
             </svg>
           </div>
@@ -470,10 +486,8 @@ export function SchoolFilesScene({
           <span className="bms-score-kicker">✦ {copy.classCheckIn}</span>
           <h1>
             {copy.whos}
-            <br />{" "}
-            {copy.topOf}
-            <br />{" "}
-            <em>{copy.theClass}</em>
+            <br /> {copy.topOf}
+            <br /> <em>{copy.theClass}</em>
           </h1>
           <p>{copy.payingAttention}</p>
           <span className="bms-squiggle" aria-hidden="true">

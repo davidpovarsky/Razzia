@@ -13,7 +13,10 @@ export const familyMixupEditableElements = themeEditableElementsSchema.parse(
     },
     {
       id: "theme:interim-layer",
-      label: { en: "Layered interim illustration", he: "איור מעוצב למסך ביניים" },
+      label: {
+        en: "Layered interim illustration",
+        he: "איור מעוצב למסך ביניים",
+      },
     },
     { id: "theme:trophy", label: { en: "Trophy", he: "גביע" } },
   ].map((item) => ({

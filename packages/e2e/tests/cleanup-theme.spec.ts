@@ -3,6 +3,7 @@ import {
   test,
   expect,
   type Page,
+  type Locator,
   type APIRequestContext,
 } from "@playwright/test"
 import {
@@ -22,6 +23,7 @@ import { getHostRoomPin, skipPlatformOpening } from "@razzia/e2e/utils/manager"
 import {
   endRecordedVote,
   latestState,
+  liveRecord,
   observeLiveFlow,
   setManualProgression,
 } from "@razzia/e2e/utils/extension-manager"
@@ -186,6 +188,283 @@ async function seed(
   return { ...game, quizId, token, extras, quizz, hostWire }
 }
 
+async function observeCleanupVoting(
+  stage: Locator,
+  wire: ReturnType<typeof observeLiveFlow>,
+) {
+  const wireStart = wire.length
+  const handle = await Promise.resolve()
+    .then(() =>
+      stage.evaluateHandle((element) => {
+        const attributes = [
+          "data-show-scene",
+          "data-voting-open",
+          "data-voting-starts-at",
+          "data-voting-ends-at",
+          "data-game-paused",
+        ]
+        const value = (name: string, raw: string | null) => {
+          if (raw === null) {
+            return null
+          }
+
+          if (name === "data-show-scene") {
+            return [
+              "lobby",
+              "prepared",
+              "question",
+              "voting",
+              "results",
+            ].includes(raw)
+              ? raw
+              : "OTHER"
+          }
+
+          if (name === "data-voting-open" || name === "data-game-paused") {
+            if (raw === "true") {
+              return true
+            }
+
+            return raw === "false" ? false : null
+          }
+
+          if (!/^\d{1,16}$/u.test(raw)) {
+            return null
+          }
+
+          const number = Number(raw)
+
+          return Number.isSafeInteger(number) ? number : null
+        }
+        const snapshot = () => ({
+          atBrowserMs: Date.now(),
+          monotonicMs: performance.now(),
+          visible: document.visibilityState === "visible",
+          focused: document.hasFocus(),
+          connected: element.isConnected,
+          values: attributes.map((name) =>
+            value(name, element.getAttribute(name)),
+          ),
+        })
+        const rows: Array<
+          ReturnType<typeof snapshot> & {
+            kind: string
+            attribute: number | null
+            old: ReturnType<typeof value>
+          }
+        > = []
+        let dropped = 0
+        let fault = false
+        const record = (
+          kind: string,
+          attribute: number | null,
+          old: ReturnType<typeof value>,
+        ) => {
+          // Reserve the last of 32 rows for the final snapshot.
+          if (kind !== "final" && rows.length >= 31) {
+            dropped += 1
+
+            return
+          }
+
+          rows.push({ kind, attribute, old, ...snapshot() })
+        }
+        const changes = (records: MutationRecord[]) => {
+          for (const mutation of records) {
+            const attribute = attributes.findIndex(
+              (name) => name === mutation.attributeName,
+            )
+
+            if (attribute >= 0) {
+              record(
+                "change",
+                attribute,
+                value(attributes[attribute], mutation.oldValue),
+              )
+            }
+          }
+        }
+        const observer = new MutationObserver((records) => {
+          try {
+            changes(records)
+          } catch {
+            fault = true
+          }
+        })
+        record("initial", null, null)
+        observer.observe(element, {
+          attributes: true,
+          attributeFilter: attributes,
+          attributeOldValue: true,
+        })
+
+        return {
+          stop() {
+            const pending = observer.takeRecords()
+            observer.disconnect()
+
+            try {
+              changes(pending)
+              record("final", null, null)
+            } catch {
+              fault = true
+            }
+
+            return { rows, dropped, fault }
+          },
+        }
+      }),
+    )
+    .catch(() => null)
+  let dom: { rows: unknown[]; dropped: number; fault: boolean } | null = null
+  let domStatus = handle ? "NOT_COLLECTED" : "SETUP_UNAVAILABLE"
+  let wireEnd = wireStart
+
+  return {
+    collect() {
+      wireEnd = wire.length
+
+      if (!handle) {
+        return
+      }
+
+      domStatus = "PENDING"
+
+      try {
+        void handle
+          .evaluate((observer) => observer.stop())
+          .then(
+            (result) => {
+              dom = result
+              domStatus = "COLLECTED"
+            },
+            () => {
+              domStatus = "READ_UNAVAILABLE"
+            },
+          )
+      } catch {
+        domStatus = "READ_UNAVAILABLE"
+      }
+    },
+    finish(failed: boolean) {
+      // Never await diagnostics before or after the original cleanup.
+      try {
+        if (handle) {
+          void handle.dispose().catch(() => {})
+        }
+      } catch {
+        // Disposal is best effort, including closed or crashed pages.
+      }
+
+      if (!failed) {
+        return
+      }
+
+      try {
+        const number = (input: unknown) =>
+          typeof input === "number" && Number.isFinite(input) ? input : null
+        const token = (input: unknown, choices: readonly string[]) =>
+          typeof input === "string" && choices.includes(input) ? input : null
+        const wireRows: Array<
+          Record<string, string | number | boolean | null>
+        > = []
+        let wireDropped = 0
+        let wireIgnored = 0
+
+        for (const row of wire.slice(wireStart, wireEnd)) {
+          const name = token(row.name, [
+            "SHOW_ROOM",
+            "SHOW_START",
+            "SHOW_PREPARED",
+            "SHOW_QUESTION",
+            "SELECT_ANSWER",
+            "SHOW_RESPONSES",
+            "extensions:state",
+            "manager:autoAdvance",
+            "observer:transport-error",
+          ])
+
+          if (name === null) {
+            wireIgnored += 1
+
+            continue
+          }
+
+          if (wireRows.length >= 24) {
+            wireDropped += 1
+
+            continue
+          }
+
+          const pause = liveRecord(row.data.pause)
+          const extras = liveRecord(row.data.extras)
+          wireRows.push({
+            name,
+            atNodeMs: number(row.observedAt),
+            phase: token(row.data.phase, [
+              "lobby",
+              "scene",
+              "question",
+              "responses",
+              "leaderboard",
+              "finished",
+            ]),
+            epoch: number(row.data.epoch),
+            seq: number(row.data.seq),
+            startsAt: number(row.data.votingStartsAt),
+            endsAt: number(row.data.votingEndsAt),
+            duration: number(row.data.time),
+            paused: typeof pause.paused === "boolean" ? pause.paused : null,
+            completion: token(extras.voteCompletionReason, [
+              "elapsed",
+              "manual",
+              "allAnswered",
+            ]),
+          })
+        }
+
+        const evidence = {
+          schema: "cleanup-voting-v1",
+          domStatus,
+          callbackTimesAreMutationTimes: false,
+          limits: { domRows: 32, wireRows: 24, utf8Bytes: 16_384 },
+          attributes: [
+            "data-show-scene",
+            "data-voting-open",
+            "data-voting-starts-at",
+            "data-voting-ends-at",
+            "data-game-paused",
+          ],
+          dom,
+          wireRows,
+          wireDropped,
+          wireIgnored,
+          byteLimitExceeded: false,
+        }
+        const line = JSON.stringify(evidence)
+
+        if (Buffer.byteLength(line, "utf8") + 1 <= 16_384) {
+          console.log(line)
+        } else {
+          console.log(
+            JSON.stringify({
+              ...evidence,
+              dom: null,
+              wireRows: [],
+              byteLimitExceeded: true,
+              byteLimitOmittedDomRows: dom?.rows.length ?? 0,
+              byteLimitOmittedWireRows: wireRows.length,
+              domDropped: dom?.dropped ?? null,
+            }),
+          )
+        }
+      } catch {
+        // Diagnostic collection or output must not replace the original failure.
+      }
+    },
+  }
+}
+
 test("Classic host, player and display keep the current lobby and authoritative pause/roster", async ({
   page,
   browser,
@@ -211,8 +490,13 @@ test("Classic host, player and display keep the current lobby and authoritative 
   await expect(page.getByTestId("host-connected-counter")).toHaveText("1 / 1")
   // Model the audience as an independent browser/device on the ARM64 QA host.
   const displayBrowser = await browser.browserType().launch()
+  let votingObservation: Awaited<
+    ReturnType<typeof observeCleanupVoting>
+  > | null = null
+  let votingFailed = false
 
   try {
+    votingObservation = await observeCleanupVoting(hostStage, game.hostWire)
     const displayContext = await displayBrowser.newContext({
       viewport: { width: 800, height: 600 },
     })
@@ -256,9 +540,19 @@ test("Classic host, player and display keep the current lobby and authoritative 
     await display.screenshot({
       path: join(testInfo.outputDir, "classic-display.png"),
     })
+  } catch (error) {
+    votingFailed = true
+
+    throw error
   } finally {
-    await displayBrowser.close()
-    await playerContext.close()
+    votingObservation?.collect()
+
+    try {
+      await displayBrowser.close()
+      await playerContext.close()
+    } finally {
+      votingObservation?.finish(votingFailed)
+    }
   }
 })
 

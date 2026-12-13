@@ -79,19 +79,20 @@ export function celebrationShow(
         ? poll(key, question, { answers })
         : quiz(key, question, { answers, correct: knownAnswer ?? 1 })
       const visual = celebrationMedia(game.id, number)
+      const visualChoices = visual?.choices
       cards.push({
         ...card,
         ...(visual?.question
           ? { media: { type: "image" as const, url: visual.question } }
           : {}),
-        ...(visual?.choices
+        ...(visual && visualChoices
           ? {
               answers: card.answers.map((answer, index) => ({
                 ...answer,
                 display: visual.imageOnly
                   ? ("image" as const)
                   : ("both" as const),
-                imageUrl: visual.choices![index],
+                imageUrl: visualChoices[index],
                 alt: visual.imageOnly
                   ? `Example image ${index + 1}: ${answer.text}`
                   : answer.text,

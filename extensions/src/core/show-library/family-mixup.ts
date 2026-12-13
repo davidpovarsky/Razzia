@@ -112,22 +112,14 @@ const familyMixupQuestions: Round[] = [
       correctAnswer: 2,
     },
   ),
-  quiz(
-    3,
-    "What is this extremely zoomed-in object?",
-    {
-      answers: ["Carpet", "Broom", "Toothbrush", "Hairbrush"],
-      correctAnswer: 3,
-    },
-  ),
-  quiz(
-    4,
-    "Which cup position is hiding the little golden ball?",
-    {
-      answers: ["A", "B", "C", "D"],
-      correctAnswer: 3,
-    },
-  ),
+  quiz(3, "What is this extremely zoomed-in object?", {
+    answers: ["Carpet", "Broom", "Toothbrush", "Hairbrush"],
+    correctAnswer: 3,
+  }),
+  quiz(4, "Which cup position is hiding the little golden ball?", {
+    answers: ["A", "B", "C", "D"],
+    correctAnswer: 3,
+  }),
   quiz(
     5,
     "A family has four daughters. Each daughter has one brother. How many children are there?",
@@ -136,14 +128,10 @@ const familyMixupQuestions: Round[] = [
       correctAnswer: 2,
     },
   ),
-  quiz(
-    6,
-    "Which shadow belongs to this strangely dressed duck?",
-    {
-      answers: ["A", "B", "C", "D"],
-      correctAnswer: 4,
-    },
-  ),
+  quiz(6, "Which shadow belongs to this strangely dressed duck?", {
+    answers: ["A", "B", "C", "D"],
+    correctAnswer: 4,
+  }),
   quiz(
     7,
     "There are 12 cupcakes on the table. You take three. How many do you have?",
@@ -159,22 +147,14 @@ const familyMixupQuestions: Round[] = [
     "Getting everyone out of bed",
   ]),
 
-  quiz(
-    9,
-    "Which of these animals has a backward-facing pouch?",
-    {
-      answers: ["Penguin", "Rabbit", "Wombat", "Kangaroo"],
-      correctAnswer: 3,
-    },
-  ),
-  quiz(
-    10,
-    "Which animal has three hearts?",
-    {
-      answers: ["Penguin", "Octopus", "Fox", "Elephant"],
-      correctAnswer: 2,
-    },
-  ),
+  quiz(9, "Which of these animals has a backward-facing pouch?", {
+    answers: ["Penguin", "Rabbit", "Wombat", "Kangaroo"],
+    correctAnswer: 3,
+  }),
+  quiz(10, "Which animal has three hearts?", {
+    answers: ["Penguin", "Octopus", "Fox", "Elephant"],
+    correctAnswer: 2,
+  }),
   quiz(
     11,
     "On which planet does one complete rotation take longer than an entire orbit around the Sun?",
@@ -190,35 +170,23 @@ const familyMixupQuestions: Round[] = [
     "Climbing like a gecko",
     "Running like a cheetah",
   ]),
-  quiz(
-    13,
-    "What amazing thing have scientists discovered that crows can do?",
-    {
-      answers: [
-        "Breathe underwater",
-        "Remember individual human faces",
-        "See through walls",
-        "Produce electricity",
-      ],
-      correctAnswer: 2,
-    },
-  ),
-  quiz(
-    14,
-    "What colour is an adult polar bear's skin underneath its fur?",
-    {
-      answers: ["White", "Pink", "Grey", "Black"],
-      correctAnswer: 4,
-    },
-  ),
-  quiz(
-    15,
-    "Which appeared on Earth first?",
-    {
-      answers: ["Trees", "Dinosaurs", "Flowers", "Early shark relatives"],
-      correctAnswer: 4,
-    },
-  ),
+  quiz(13, "What amazing thing have scientists discovered that crows can do?", {
+    answers: [
+      "Breathe underwater",
+      "Remember individual human faces",
+      "See through walls",
+      "Produce electricity",
+    ],
+    correctAnswer: 2,
+  }),
+  quiz(14, "What colour is an adult polar bear's skin underneath its fur?", {
+    answers: ["White", "Pink", "Grey", "Black"],
+    correctAnswer: 4,
+  }),
+  quiz(15, "Which appeared on Earth first?", {
+    answers: ["Trees", "Dinosaurs", "Flowers", "Early shark relatives"],
+    correctAnswer: 4,
+  }),
   survey(16, "Which of these ridiculous pets would you choose?", [
     "A tiny elephant",
     "A talking penguin",
@@ -232,14 +200,10 @@ const familyMixupQuestions: Round[] = [
     "Why I entered a room",
     "What I was about to say",
   ]),
-  quiz(
-    18,
-    "What colour was the toaster in the breakfast scene?",
-    {
-      answers: ["Blue", "Yellow", "Red", "Green"],
-      correctAnswer: 2,
-    },
-  ),
+  quiz(18, "What colour was the toaster in the breakfast scene?", {
+    answers: ["Blue", "Yellow", "Red", "Green"],
+    correctAnswer: 2,
+  }),
   quiz(
     19,
     "How many little rubber ducks are hiding in this chaotic living room?",
@@ -249,30 +213,18 @@ const familyMixupQuestions: Round[] = [
       timeSeconds: 30,
     },
   ),
-  quiz(
-    20,
-    "Which object appeared immediately after the banana?",
-    {
-      answers: ["Umbrella", "Shoe", "Clock", "Balloon"],
-      correctAnswer: 3,
-    },
-  ),
-  quiz(
-    21,
-    "Which of these four seemingly identical suitcases is different?",
-    {
-      answers: ["A", "B", "C", "D"],
-      correctAnswer: 2,
-    },
-  ),
-  quiz(
-    22,
-    "Something disappeared from the table! What was it?",
-    {
-      answers: ["Keys", "Glasses", "A biscuit", "A spoon"],
-      correctAnswer: 3,
-    },
-  ),
+  quiz(20, "Which object appeared immediately after the banana?", {
+    answers: ["Umbrella", "Shoe", "Clock", "Balloon"],
+    correctAnswer: 3,
+  }),
+  quiz(21, "Which of these four seemingly identical suitcases is different?", {
+    answers: ["A", "B", "C", "D"],
+    correctAnswer: 2,
+  }),
+  quiz(22, "Something disappeared from the table! What was it?", {
+    answers: ["Keys", "Glasses", "A biscuit", "A spoon"],
+    correctAnswer: 3,
+  }),
   quiz(
     23,
     "Which option shows the original shape rotated, rather than flipped?",
@@ -336,20 +288,16 @@ const familyMixupQuestions: Round[] = [
       timeSeconds: 30,
     },
   ),
-  quiz(
-    30,
-    "A family has eight children. Which of these must be true?",
-    {
-      answers: [
-        "Two share a birthday",
-        "At least two were born on the same day of the week",
-        "All were born in winter",
-        "Four are twins",
-      ],
-      correctAnswer: 2,
-      timeSeconds: 25,
-    },
-  ),
+  quiz(30, "A family has eight children. Which of these must be true?", {
+    answers: [
+      "Two share a birthday",
+      "At least two were born on the same day of the week",
+      "All were born in winter",
+      "Four are twins",
+    ],
+    correctAnswer: 2,
+    timeSeconds: 25,
+  }),
   quiz(
     31,
     "Five oranges are in a basket. How can five people each get one orange while one orange stays in the basket?",
@@ -381,31 +329,19 @@ const familyMixupQuestions: Round[] = [
       "A phone that never loses battery",
     ],
   ),
-  quiz(
-    34,
-    "Which of these four routes leads the explorer to the treasure?",
-    {
-      answers: ["A", "B", "C", "D"],
-      correctAnswer: 2,
-      timeSeconds: 25,
-    },
-  ),
-  quiz(
-    35,
-    "Which door did the tiny car emerge from?",
-    {
-      answers: ["A", "B", "C", "D"],
-      correctAnswer: 4,
-    },
-  ),
-  quiz(
-    36,
-    "Which shape comes next in this colourful pattern?",
-    {
-      answers: ["Square", "Triangle", "Circle", "Star"],
-      correctAnswer: 1,
-    },
-  ),
+  quiz(34, "Which of these four routes leads the explorer to the treasure?", {
+    answers: ["A", "B", "C", "D"],
+    correctAnswer: 2,
+    timeSeconds: 25,
+  }),
+  quiz(35, "Which door did the tiny car emerge from?", {
+    answers: ["A", "B", "C", "D"],
+    correctAnswer: 4,
+  }),
+  quiz(36, "Which shape comes next in this colourful pattern?", {
+    answers: ["Square", "Triangle", "Circle", "Star"],
+    correctAnswer: 1,
+  }),
   quiz(
     37,
     "The red suitcase is heavier than the blue one. The green one is lighter than the blue one. The yellow one is heavier than the red one. Which is lightest?",
@@ -423,15 +359,11 @@ const familyMixupQuestions: Round[] = [
       correctAnswer: 3,
     },
   ),
-  quiz(
-    39,
-    "Which puzzle piece fits perfectly into the missing space?",
-    {
-      answers: ["A", "B", "C", "D"],
-      correctAnswer: 4,
-      timeSeconds: 25,
-    },
-  ),
+  quiz(39, "Which puzzle piece fits perfectly into the missing space?", {
+    answers: ["A", "B", "C", "D"],
+    correctAnswer: 4,
+    timeSeconds: 25,
+  }),
   survey(40, "Which invention should exist immediately?", [
     "A teleportation machine",
     "A bed that makes itself",
@@ -454,22 +386,19 @@ const familyMixupQuestions: Round[] = [
       timeSeconds: 25,
     },
   ),
-  quiz(
-    43,
-    "What mysterious object is being revealed?",
-    {
-      answers: ["Umbrella", "Microphone", "Paintbrush", "Kitchen whisk"],
-      correctAnswer: 4,
-    },
-  ),
-  quiz(
-    44,
-    "What expression does this picture represent?",
-    {
-      answers: ["Man overboard", "Walking on water", "Standing tall", "Lost at sea"],
-      correctAnswer: 1,
-    },
-  ),
+  quiz(43, "What mysterious object is being revealed?", {
+    answers: ["Umbrella", "Microphone", "Paintbrush", "Kitchen whisk"],
+    correctAnswer: 4,
+  }),
+  quiz(44, "What expression does this picture represent?", {
+    answers: [
+      "Man overboard",
+      "Walking on water",
+      "Standing tall",
+      "Lost at sea",
+    ],
+    correctAnswer: 1,
+  }),
   quiz(
     45,
     "A 24-hour digital clock reads 12:21. When will it next read the same forwards and backwards?",

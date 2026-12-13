@@ -1,12 +1,19 @@
 import type { TimelineItemKind } from "@razzia/extensions/core"
 
+interface StudioThumbnailFrameOptions {
+  source: unknown
+  authoredKey: string
+  kind: TimelineItemKind
+  phase?: string
+}
+
 /** Thumbnail chapters follow the same authored chapter names as the full player. */
-export function studioThumbnailFrame(
-  source: unknown,
-  authoredKey: string,
-  kind: TimelineItemKind,
-  phase?: string,
-) {
+export function studioThumbnailFrame({
+  source,
+  authoredKey,
+  kind,
+  phase,
+}: StudioThumbnailFrameOptions) {
   const isQuestion = kind === "quiz" || kind === "survey"
   const cards =
     source &&

@@ -192,7 +192,10 @@ export function planAnswerEntrance(
     const track = (
       target: Element,
       frames: Keyframe[],
-      { duration, offset = 0 }: {
+      {
+        duration,
+        offset = 0,
+      }: {
         duration: number
         offset: number | undefined
       },

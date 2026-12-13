@@ -39,6 +39,12 @@ import type { ApplicationPreviewFrame } from "../../core/show-library/applicatio
 import type { AuthoredPreviewChapter } from "../../core/show-library/full-show-preview-timeline"
 import { previewNativeLabels } from "./i18n"
 
+function isQuizOrSurveyCard(
+  card: ApplicationPreviewFrame["show"]["cards"][number] | null | undefined,
+) {
+  return card?.kind === "quiz" || card?.kind === "survey"
+}
+
 /** Layout/props adapter for the original views. No room, scoring or timer owner. */
 export function RazziaApplicationStage({
   frame,
@@ -488,7 +494,7 @@ export function RazziaApplicationStage({
             <NativeGameSurface
               theme={theme}
               answerEntrancePlayback={
-                (card?.kind === "quiz" || card?.kind === "survey") &&
+                isQuizOrSurveyCard(card) &&
                 ["answers", "voting"].includes(chapter.phase)
                   ? {
                       epoch: String(questionEpoch ?? card.key),
