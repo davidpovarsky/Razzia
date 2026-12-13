@@ -144,7 +144,7 @@ class ReviewedCaseIdentity(unittest.TestCase):
             "file": "studio-native-parity.spec.ts",
             "title": "Support deep links select native controls without discarding unsaved input",
         }
-        self.assertEqual(routing.additional_ordinary_cases(self.ledger), [addition, *[{'file': 'host-live-room-overlays-phone.spec.ts', 'title': 'live overlays preserve paused question, private phone identity, redial and points'}, {'file': 'host-live-room-overlays.spec.ts', 'title': 'live host overlays tadazz-classic / en'}, {'file': 'host-live-room-overlays.spec.ts', 'title': 'live host overlays razzia-original / he'}]])
+        self.assertEqual(routing.additional_ordinary_cases(self.ledger), [addition])
         self.assertEqual(len(self.identities), 153)
         routing.validate_reviewed_identities(self.ledger, self.identities)
         ordinary = routing.selected_lane(self.ledger, "ordinary")
@@ -156,6 +156,19 @@ class ReviewedCaseIdentity(unittest.TestCase):
         for lane in self.ledger["lanes"]:
             if lane["name"] != "ordinary":
                 self.assertNotIn(addition, routing.selected_lane(self.ledger, lane["name"])["cases"])
+
+    def test_live_room_specs_extend_ordinary_and_discovery_without_mutating_ledger(self):
+        before = copy.deepcopy(self.ledger)
+        ordinary = routing.selected_lane(self.ledger, "ordinary")
+        generic = routing.selected_lane(self.ledger, "generic-discovery")
+        self.assertEqual(len(routing.LIVE_ROOM_CASES), 3)
+        for file, title in routing.LIVE_ROOM_CASES:
+            case = {"file": file, "title": title}
+            self.assertEqual(ordinary["files"].count(file), 1)
+            self.assertEqual(ordinary["cases"].count(case), 1)
+            self.assertEqual(generic["cases"].count(case), 1)
+            self.assertNotIn(case, ordinary["existingGuardedCases"])
+        self.assertEqual(self.ledger, before)
 
     def test_missing_extra_duplicate_or_replaced_addition_is_rejected(self):
         addition = copy.deepcopy(self.ledger["additionalOrdinaryCases"][0])

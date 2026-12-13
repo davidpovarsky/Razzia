@@ -6,23 +6,11 @@
   "portableOriginalSourceCases": 145,
   "operatorOriginalSourceCases": 8,
   "additionalNormalSpeedSourceCases": 7,
-  "additionalOrdinarySourceCases": 4,
+  "additionalOrdinarySourceCases": 1,
   "additionalOrdinaryCases": [
     {
       "file": "studio-native-parity.spec.ts",
       "title": "Support deep links select native controls without discarding unsaved input"
-    },
-    {
-      "file": "host-live-room-overlays-phone.spec.ts",
-      "title": "live overlays preserve paused question, private phone identity, redial and points"
-    },
-    {
-      "file": "host-live-room-overlays.spec.ts",
-      "title": "live host overlays tadazz-classic / en"
-    },
-    {
-      "file": "host-live-room-overlays.spec.ts",
-      "title": "live host overlays razzia-original / he"
     }
   ],
   "lanes": [
@@ -44,8 +32,6 @@
         "game.spec.ts",
         "host-followup.spec.ts",
         "host-guest-join.spec.ts",
-        "host-live-room-overlays-phone.spec.ts",
-        "host-live-room-overlays.spec.ts",
         "host-presentation.spec.ts",
         "live-production-smoke.spec.ts",
         "live-production-tzila.spec.ts",
