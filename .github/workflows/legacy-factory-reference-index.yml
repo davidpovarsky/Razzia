@@ -1,0 +1,85 @@
+name: Immutable legacy-factory reference index
+
+on:
+  push:
+    branches:
+      - recovery/tadazz-legacy-factory-index-20261213-45bfb9f5
+    paths:
+      - .github/workflows/legacy-factory-reference-index.yml
+      - scripts/qa/legacy_factory_reference_index.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legacy-factory-index-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  census:
+    name: Index immutable legacy-factory references
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      REVIEWED_READER_SHA256: "bae941f5fea683744301ba9fa0a4ebfb30869e17bc02f6e1dcf9faa8f3d721ae"
+    steps:
+      - name: Check out the exact isolated controls commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Verify the fixed reader and original push attempt
+        id: verify
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "davidpovarsky/Razzia"
+          test "$GITHUB_EVENT_NAME" = "push"
+          test "$GITHUB_REF" = "refs/heads/recovery/tadazz-legacy-factory-index-20261213-45bfb9f5"
+          test "$GITHUB_RUN_ATTEMPT" = "1"
+          /usr/bin/python3 -I -B - <<'PYCODE'
+          import hashlib
+          import os
+          import stat
+
+          path = "scripts/qa/legacy_factory_reference_index.py"
+          fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+          with os.fdopen(fd, "rb") as stream:
+              metadata = os.fstat(stream.fileno())
+              assert stat.S_ISREG(metadata.st_mode) and metadata.st_size <= 1048576
+              body = stream.read(1048577)
+          assert hashlib.sha256(body).hexdigest() == os.environ["REVIEWED_READER_SHA256"]
+          PYCODE
+
+      - name: Read only the fixed base Git objects once
+        id: census
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC \
+            GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
+            GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" GITHUB_REF="$GITHUB_REF" \
+            GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+            GITHUB_SHA="$GITHUB_SHA" GITHUB_WORKSPACE="$GITHUB_WORKSPACE" \
+            RUNNER_TEMP="$RUNNER_TEMP" REVIEWED_READER_SHA256="$REVIEWED_READER_SHA256" \
+            /usr/bin/timeout --signal=TERM --kill-after=5s 120s \
+            /usr/bin/python3 -I -B scripts/qa/legacy_factory_reference_index.py
+
+      - name: Preserve this attempt's complete or explicitly partial source evidence
+        if: always() && steps.verify.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legacy-factory-index-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-legacy-factory-index-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+          overwrite: false
+          include-hidden-files: false
