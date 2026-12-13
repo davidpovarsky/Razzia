@@ -7,7 +7,6 @@ import {
 import {
   LegacyStageBackdrops,
   LegacyStageAudio,
-  HostPresenceButton,
   PlayerTeamBadge,
 } from "./tadazz-show/legacy-stage-elements"
 import { useGameExtensionConnection } from "./tadazz-show/use-game-extension-connection"
@@ -23,7 +22,6 @@ import {
   RAZZIA_THEME_ID,
   readPlatformOpening,
   isOriginalThemeId,
-  shouldShowLobbyPin,
 } from "@razzia/extensions/core"
 import { PlatformGameOpening } from "./PlatformGameOpening"
 import { PlatformGameClosing } from "./PlatformGameClosing"
@@ -48,15 +46,13 @@ import {
 import GameBackground from "@razzia/web/components/GameBackground"
 import Loader from "@razzia/web/components/Loader"
 import Tooltip from "@razzia/web/components/Tooltip"
-import GameSettingsModal from "@razzia/web/features/game/components/GameSettingsModal"
+import { HostLiveRoomControls } from "./HostLiveRoomControls"
 import {
   useHostPresentation,
   useHostPresentationCommands,
 } from "@razzia/web/features/game/components/host-presentation-controller"
-import HostPlayersModal from "@razzia/web/features/game/components/HostPlayersModal"
 import ManagerControlToolbar from "@razzia/web/features/game/components/ManagerControlToolbar"
 import RoomLockButton from "@razzia/web/features/game/components/RoomLockButton"
-import HostGuestJoinToggle from "@razzia/web/features/game/components/HostGuestJoinToggle"
 import { SHOW_THEME_ADAPTERS } from "@razzia/web/features/game/components/tadazz-show/show-theme-adapters"
 import { TadazzMotionStage } from "@razzia/web/features/game/components/TadazzMotionStage"
 import { ExtensionStateProvider } from "@razzia/web/features/game/contexts/extension-state-context"
@@ -111,15 +107,13 @@ const GameWrapperView = ({
   const effectiveRole: ViewRole = manager ? "manager" : (viewRole ?? "player")
   const { isConnected } = useSocket()
   const { player, gameMode, gameId: playerGameId } = usePlayerStore()
-  const { players, inviteCode, locked, status, hostPresence } =
-    useManagerStore()
+  const { status } = useManagerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
   const { t } = useTranslation()
   const [skippedStatus, setSkippedStatus] =
     useState<GameStatus<StatusDataMap> | null>(null)
   const [totalPlayers, setTotalPlayers] = useState<number | null>(null)
-  const [playersModalOpen, setPlayersModalOpen] = useState(false)
   const [countdown, setCountdown] = useState<{
     seconds: number
     total: number
@@ -209,13 +203,6 @@ const GameWrapperView = ({
     },
     onAdvanceFallback: onNext,
   })
-  /* oxlint-disable react/set-state-in-effect -- Synchronize external server/media/editor state without remounting this surface. */
-  useEffect(() => {
-    if (isHostPresenting) {
-      setPlayersModalOpen(false)
-    }
-  }, [isHostPresenting])
-  /* oxlint-enable react/set-state-in-effect */
   useEffect(() => {
     if (presentationError) {
       toast.error(
@@ -607,46 +594,11 @@ const GameWrapperView = ({
                           },
                         )}
                       >
-                        {inviteCode && statusName !== STATUS.SHOW_ROOM && (
-                          <div className="flex shrink-0 items-center gap-2 rounded-lg bg-black/40 px-2.5 py-1 text-sm font-bold text-white drop-shadow-md sm:gap-3 sm:px-3 sm:py-1.5 sm:text-base md:text-xl">
-                            {!locked && (
-                              <>
-                                <span className="max-w-[120px] truncate sm:max-w-none">
-                                  {window.location.host}
-                                </span>
-                                <span className="h-4 w-px bg-white/40 sm:h-5" />
-                                {(!isEnhancedQuiz ||
-                                  shouldShowLobbyPin(
-                                    extensionState?.extras.lobbyFullShow as
-                                      | {
-                                          showPin?: boolean
-                                          pinRequired?: boolean
-                                        }
-                                      | undefined,
-                                  )) && <span>{inviteCode}</span>}
-                              </>
-                            )}
-                            <RoomLockButton className="-mx-1 rounded-md p-1 hover:bg-white/20" />
-                          </div>
-                        )}
-
-                        <HostGuestJoinToggle />
-
-                        <HostPresenceButton
-                          hostPresence={hostPresence}
-                          players={players}
+                        <HostLiveRoomControls
+                          extensionState={extensionState}
                           totalPlayers={totalPlayers}
                           isConnected={isConnected}
-                          onClick={() => setPlayersModalOpen(true)}
-                        />
-
-                        <GameSettingsModal
-                          onOpenRoster={() => setPlayersModalOpen(true)}
-                        />
-
-                        <HostPlayersModal
-                          open={playersModalOpen}
-                          onOpenChange={setPlayersModalOpen}
+                          showLock={statusName !== STATUS.SHOW_ROOM}
                         />
 
                         {!isEnhancedQuiz && (

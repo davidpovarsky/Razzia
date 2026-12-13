@@ -301,12 +301,14 @@ export function HostPresenceButton({
   players,
   totalPlayers,
   isConnected,
+  open,
   onClick,
 }: {
   hostPresence: HostPresenceSnapshot | null
   players: Player[]
   totalPlayers: number | null
   isConnected: boolean
+  open?: boolean
   onClick: () => void
 }) {
   const { t } = useTranslation()
@@ -323,6 +325,8 @@ export function HostPresenceButton({
         type="button"
         onClick={onClick}
         data-testid="host-bottom-players-btn"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         className={clsx(
           "ml-auto flex shrink-0 items-center gap-1.5 rounded-lg bg-black/40 px-2.5 py-1 text-sm font-bold text-white drop-shadow-md transition-colors hover:bg-black/60 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-base md:text-xl",
           !isConnected && "opacity-60",
@@ -352,7 +356,7 @@ export function HostPresenceButton({
               return `${connectedCount} / ${registeredCount}`
             }
 
-            return String(totalPlayers ?? players.length)
+            return String(connectedCount)
           })()}
         </span>
         <span className="ml-1 hidden items-center gap-1 rounded bg-white/20 px-2 py-0.5 text-xs font-semibold sm:inline-flex">

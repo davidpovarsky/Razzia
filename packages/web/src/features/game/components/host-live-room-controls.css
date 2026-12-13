@@ -1,0 +1,55 @@
+.tds-scope .host-room-pin-trigger {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.tds-scope .host-room-pin-trigger bdi {
+  unicode-bidi: isolate;
+}
+.tds-scope .tds-overlay.host-live-overlay {
+  background: rgb(0 0 0 / 28%);
+  backdrop-filter: none;
+}
+.tds-scope .tds-dialog-surface.host-join-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: 76dvh;
+  padding: var(--tds-space-5);
+  --join-phone-size: clamp(1.4rem, 5.5vw, 2.35rem);
+  --join-pin-size: clamp(1.8rem, 7vw, 3rem);
+  --join-label-size: 0.875rem;
+  --join-website-size: 1rem;
+  --join-pin-color: var(--tds-action);
+  --join-label-color: var(--tds-muted-text);
+  --join-stack-gap: var(--tds-space-4);
+}
+.tds-scope .host-join-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--tds-space-3);
+  margin-block-end: var(--tds-space-4);
+}
+.tds-scope .host-join-header h2 {
+  margin: 0;
+  font-size: var(--tds-type-title);
+  font-weight: var(--tds-weight-heading);
+}
+.tds-scope .host-join-locked {
+  text-align: center;
+  color: var(--tds-warning);
+}
+.tds-scope .host-join-qr {
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--tds-space-4) auto 0;
+  padding: var(--tds-space-2);
+  background: white;
+  border-radius: var(--tds-radius-control);
+}
+.tds-scope .host-join-qr svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
