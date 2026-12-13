@@ -147,7 +147,7 @@ export const managedClients = apiFactory
     ),
   )
 
-const managedClientBoundary = apiFactory.createMiddleware(async (c, next) => {
+const managedClientBoundary = apiFactory.defineMiddleware(async (c, next) => {
   c.header("Cache-Control", "no-store")
 
   if (!accountsEnabled()) {
@@ -161,7 +161,7 @@ const managedClientBoundary = apiFactory.createMiddleware(async (c, next) => {
   await next()
 })
 
-const requireManagedClientSession = apiFactory.createMiddleware(
+const requireManagedClientSession = apiFactory.defineMiddleware(
   async (c, next) => {
     const claims = await readManagedClientClaims(c)
 

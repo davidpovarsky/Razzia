@@ -1,3 +1,4 @@
+import { throttle } from "@razzia/socket/utils/throttle"
 // oxlint-disable typescript/no-unnecessary-condition -- Preserve authoritative runtime guards for sparse authored data.
 import {
   EVENTS,
@@ -64,6 +65,7 @@ type SendFn = <T extends Status>(
 ) => void
 
 export interface RoundManagerOptions extends ShowRoundHooks {
+  orderedAnswerProgress?: boolean
   quizz: Quizz
   players: PlayerManager
   cooldown: CooldownTimer
@@ -110,6 +112,9 @@ export class RoundManager {
   private currentQuestion = 0
   private currentStep = -1
   private playersAnswers: Answer[] = []
+  private readonly broadcastAnswerCount = throttle(() => {
+    this.opts.io.to(this.opts.gameId).emit(EVENTS.GAME.PLAYER_ANSWER, this.playersAnswers.length)
+  })
   private startTime = 0
   private votingStartsAt: number | null = null
   private votingEndsAt: number | null = null
@@ -409,6 +414,7 @@ export class RoundManager {
     this.clearAutoAdvance()
     this.clearInterludeTimer()
     this.opts.cooldown.abort()
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     const restored = restoreCheckpointData(cp, this.opts.players.getAll())
     this.opts.players.replace(restored.players)
@@ -423,6 +429,7 @@ export class RoundManager {
       }
     }
 
+    this.broadcastAnswerCount.cancel()
     this.playersAnswers = []
     this.latestRevealDistribution = null
     this.checkpoints.pruneAfter(targetIndex)
@@ -500,6 +507,7 @@ export class RoundManager {
     }
 
     this.voteCompletion = "manual"
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     this.opts.cooldown.abortImmediately()
 
@@ -551,8 +559,10 @@ export class RoundManager {
     this.cancelPendingAsync()
     this.clearAutoAdvance()
     this.clearInterludeTimer()
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     this.opts.cooldown.abort()
+    this.broadcastAnswerCount.cancel()
     this.playersAnswers = []
     this.latestRevealDistribution = null
 
@@ -574,8 +584,10 @@ export class RoundManager {
     this.cancelPendingAsync()
     this.clearAutoAdvance()
     this.clearInterludeTimer()
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     this.opts.cooldown.abort()
+    this.broadcastAnswerCount.cancel()
     this.playersAnswers = []
     this.latestRevealDistribution = null
 
@@ -619,6 +631,7 @@ export class RoundManager {
 
     this.clearAutoAdvance()
     this.clearInterludeTimer()
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     this.currentQuestion = targetQuestionIndex
     this.currentStep = 0
@@ -744,6 +757,7 @@ export class RoundManager {
     this.cancelPendingAsync()
     this.clearAutoAdvance()
     this.clearInterludeTimer()
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     this.opts.cooldown.abort()
 
@@ -770,6 +784,7 @@ export class RoundManager {
           }
         : {}),
     }
+    this.broadcastAnswerCount.cancel()
     this.playersAnswers = []
     this.checkpointCompletedResult()
 
@@ -857,6 +872,7 @@ export class RoundManager {
 
     if (this.isAskingQuestion()) {
       this.noteManualVoteCompletion()
+      this.broadcastAnswerCount.cancel()
       this.acceptingAnswers = false
       this.opts.cooldown.abort()
 
@@ -927,7 +943,9 @@ export class RoundManager {
     this.clearAutoAdvance()
     this.clearInterludeTimer()
     this.currentStep = -1
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
+    this.broadcastAnswerCount.cancel()
     this.playersAnswers = []
     this.votingStartsAt = null
     this.votingEndsAt = null
@@ -990,6 +1008,7 @@ export class RoundManager {
       return
     }
 
+    this.broadcastAnswerCount.cancel()
     this.acceptingAnswers = false
     this.voteCompletion ??= "elapsed"
     this.runStep(0)
@@ -1074,6 +1093,7 @@ export class RoundManager {
         })
       })
       this.recordHistory(currentPlayers)
+      this.broadcastAnswerCount.cancel()
       this.playersAnswers = []
       this.checkpointCompletedResult()
 
@@ -1144,6 +1164,7 @@ export class RoundManager {
     // authoritative leaderboard and durable checkpoint before that transition.
     this.leaderboard = sortedPlayers
     this.tempOldLeaderboard ??= oldLeaderboard
+    this.broadcastAnswerCount.cancel()
     this.playersAnswers = []
     this.checkpointCompletedResult()
 
@@ -1242,6 +1263,7 @@ export class RoundManager {
   }
 
   finish(): void {
+    this.broadcastAnswerCount.cancel()
     this.started = false
     this.paused = false
     this.pausedAt = null
@@ -1373,9 +1395,12 @@ export class RoundManager {
     this.opts.send(socket.id, STATUS.WAIT, {
       text: "game:waitingForAnswers",
     })
-    socket
-      .to(this.opts.gameId)
-      .emit(EVENTS.GAME.PLAYER_ANSWER, this.playersAnswers.length)
+    if (this.opts.orderedAnswerProgress) {
+      // Native participants receive each peer update and their own direct ACK.
+      socket.to(this.opts.gameId).emit(EVENTS.GAME.PLAYER_ANSWER, this.playersAnswers.length)
+    } else {
+      this.broadcastAnswerCount()
+    }
     // Answer submission does not change room membership. PlayerManager and the
     // connection lifecycle publish TOTAL_PLAYERS when that count can change.
     this.opts.onAnswerSubmitted?.(player.id, submitted, points)
@@ -1450,6 +1475,7 @@ export class RoundManager {
       this.persistResult(this.completedResult)
     }
 
+    this.broadcastAnswerCount.cancel()
     this.started = false
     this.paused = false
     this.pausedAt = null

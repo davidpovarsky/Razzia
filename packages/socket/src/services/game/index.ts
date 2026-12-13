@@ -99,6 +99,7 @@ class Game {
 
   private _settings: GameSettings = createDefaultGameSettings()
   private _locked = false
+  private disposed = false
 
   private readonly io: Server
   private readonly _manager: {
@@ -342,6 +343,7 @@ class Game {
 
     const getRoundIndex = () => this.round.currentQuestionIndex
     this.round = new RoundManager({
+      orderedAnswerProgress: Boolean(this.extensionSession),
       quizz,
       players: this.playerManager,
       cooldown: this.cooldown,
@@ -1426,7 +1428,12 @@ class Game {
     return this.phone.disconnectPhoneCallerByRosterId(...args)
   }
 
+  isUsernameTaken(username: string): boolean {
+    return this.playerManager.isUsernameTaken(username)
+  }
+
   dispose() {
+    this.disposed = true
     this.playerManager.cancelQueuedCount()
     this.cancelFinishedPresence()
     this.cancelAnswerPresence()
@@ -1756,6 +1763,7 @@ class Game {
   }
 
   async start(socket: Socket) {
+    if (this.disposed) return
     this.flushFinishedPresence()
 
     // Product launch is host-owned, before billing or any game/theme timeline.
@@ -1797,6 +1805,7 @@ class Game {
     }
 
     await starting
+    if (this.disposed) return
     this.broadcastHostPresence()
   }
 

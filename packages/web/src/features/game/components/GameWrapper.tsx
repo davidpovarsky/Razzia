@@ -1,3 +1,5 @@
+import { useAnswersMusic } from "../hooks/useAnswersMusic"
+import { useTadazzRawStatus } from "./tadazz-show/raw-status-context"
 import { PlayerAnswerProvider } from "./player-answer-provider"
 import { NativePublicContent } from "./tadazz-show/NativePublicContent"
 import {
@@ -188,6 +190,9 @@ const GameWrapperView = ({
     }
   }, [usesTadazzCanvas, theme.definition.tokens.background])
   const isEnhancedQuiz = Boolean(extensionState?.gameId)
+  const rawPlayerStatus = useTadazzRawStatus()
+  // Enhanced rooms retain their unified AudioCuePlayer.
+  useAnswersMusic(isEnhancedQuiz ? null : manager ? status : rawPlayerStatus as GameStatus<StatusDataMap> | null)
   const {
     isPresenting: isHostPresentingConfirmed,
     isPending: isHostPresentationPending,

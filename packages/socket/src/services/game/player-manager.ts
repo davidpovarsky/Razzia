@@ -8,6 +8,12 @@ import type {
 import { usernameValidator } from "@razzia/common/validators/auth"
 import { getClientId } from "@razzia/socket/utils/socket"
 
+const usernameKey = (username: string) =>
+  username
+    .normalize("NFKC")
+    .replace(/\p{Cf}/gu, "")
+    .toLowerCase()
+
 export interface PlayerManagerOptions {
   io: Server
   gameId: string
@@ -57,7 +63,15 @@ export class PlayerManager {
       return result.error.issues[0].message
     }
 
-    return this.addPlayer(socket, username, clientId)
+    if (this.isUsernameTaken(result.data)) {
+      return "errors:auth.usernameTaken"
+    }
+    return this.addPlayer(socket, result.data, clientId)
+  }
+
+  isUsernameTaken(username: string): boolean {
+    const key = usernameKey(username)
+    return this.players.some((p) => usernameKey(p.username) === key)
   }
 
   // Internal native admission only. The phone controller resolves and rechecks

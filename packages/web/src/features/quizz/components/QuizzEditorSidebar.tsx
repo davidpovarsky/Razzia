@@ -41,6 +41,7 @@ const SortableItem = ({
   index,
   isActive,
   isInvalid,
+  issues,
   canDelete,
   onClick,
   onDelete,
@@ -83,6 +84,7 @@ const SortableItem = ({
         index={index}
         isActive={isActive}
         isInvalid={isInvalid}
+        issues={issues}
         canDelete={canDelete}
         onClick={onClick}
         onDelete={onDelete}
@@ -231,6 +233,7 @@ const QuizzEditorSidebar = () => {
                     index={index}
                     isActive={currentIndex === index}
                     isInvalid={Boolean(errors.questions?.[index])}
+                    issues={errors.questions?.[index]}
                     canDelete={questions.length > 1}
                     onClick={() => {
                       if (!isDragging.current) {

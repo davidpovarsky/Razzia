@@ -1,7 +1,11 @@
 {
   "name": "razzia",
-  "version": "4.0.1",
+  "version": "4.1.2",
   "type": "module",
+  "packageManager": "pnpm@11.28.7",
+  "engines": {
+    "node": "^26"
+  },
   "scripts": {
     "dev": "dotenv -e .env -- pnpm -r --parallel dev",
     "dev:web": "dotenv -e .env -- pnpm --filter web dev",
@@ -11,24 +15,25 @@
     "clean": "pnpm -r exec rm -rf dist node_modules",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "format": "prettier --check . --log-level warn",
-    "format:fix": "prettier --write . --log-level warn",
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm --filter @razzia/e2e test",
     "test:e2e:ui": "pnpm --filter @razzia/e2e test:ui",
+    "docker:build": "docker build -t razzia:local .",
+    "docker:scout": "pnpm docker:build && docker scout quickview razzia:local && docker scout cves razzia:local --only-severity critical,high",
     "act:release": "act release -W .github/workflows/docker-release.yml --env GITHUB_REF_NAME=v0.0.1 -P ubuntu-latest=catthehacker/ubuntu:act-latest -s DOCKERHUB_USERNAME=dry-run"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "latest",
-    "@vitest/coverage-v8": "^5.0.3",
-    "dotenv-cli": "^11.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dotenv-cli": "^11.1.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "latest",
-    "oxlint-tsgolint": "^7.0.2004",
-    "prettier": "^3.9.10",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "catalog:",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }

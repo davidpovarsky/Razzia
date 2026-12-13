@@ -99,7 +99,7 @@ export function previewNativeLabels(locale: PreviewLocale): {
       },
     },
   })
-  const t = (key: string, vars?: Record<string, unknown>) => i18n.t(key, vars)
+  const t = (key: string, vars?: Record<string, unknown>) => i18n.t(key, vars ?? {})
   const labels: TadazzStageLabels = {
     questionReady: t("questionReady"),
     votingOpen: t("votingOpen"),

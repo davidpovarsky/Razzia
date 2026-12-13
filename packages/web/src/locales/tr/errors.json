@@ -11,7 +11,8 @@
     "tokenMissing": "Oturum belirteci eksik",
     "unauthorized": "Yetkiniz yok",
     "usernameTooLong": "Kullanıcı adı 24 karakteri geçemez",
-    "usernameTooShort": "Kullanıcı adı 4 karakterden kısa olamaz"
+    "usernameTaken": "Bu kullanıcı adı zaten alınmış",
+    "usernameTooShort": "Kullanıcı adı boş olamaz"
   },
   "game": {
     "alreadyStarted": "Oyun zaten başladı",
@@ -58,7 +59,11 @@
     "estimationSolutionOutOfRange": "Doğru cevap minimum ile maksimum arasında olmalıdır",
     "estimationStepInvalid": "Adım 0'dan büyük olmalıdır",
     "estimationMarginNegative": "Tolerans negatif olamaz",
-    "estimationInvalidOptions": "Tahmin ayarları eksik veya geçersiz"
+    "estimationInvalidOptions": "Tahmin ayarları eksik veya geçersiz",
+    "tooLarge": "Test çok büyük",
+    "invalidField": "\"{{field}}\" için geçersiz değer",
+    "invalidOptions": "Bu sorunun ayarları geçersiz. Sıfırlamak için cevaplama modunu değiştirin",
+    "invalidQuestion": "Bu soru geçersiz bir değer içeriyor"
   },
   "result": {
     "notFound": "Sonuç bulunamadı"

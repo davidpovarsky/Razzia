@@ -11,7 +11,8 @@
     "tokenMissing": "Falta el token de sesión",
     "unauthorized": "No estás autorizado",
     "usernameTooLong": "El nombre de usuario no puede superar los 24 caracteres",
-    "usernameTooShort": "El nombre de usuario no puede tener menos de 4 caracteres"
+    "usernameTaken": "Este nombre de usuario ya está en uso",
+    "usernameTooShort": "El nombre de usuario no puede estar vacío"
   },
   "game": {
     "alreadyStarted": "La partida ya ha comenzado",
@@ -58,7 +59,11 @@
     "estimationSolutionOutOfRange": "La respuesta correcta debe estar entre el mínimo y el máximo",
     "estimationStepInvalid": "El paso debe ser mayor que 0",
     "estimationMarginNegative": "El margen no puede ser negativo",
-    "estimationInvalidOptions": "La configuración de la estimación falta o no es válida"
+    "estimationInvalidOptions": "La configuración de la estimación falta o no es válida",
+    "tooLarge": "El cuestionario es demasiado grande",
+    "invalidField": "Valor no válido para «{{field}}»",
+    "invalidOptions": "La configuración de esta pregunta no es válida. Cambia el modo de respuesta para restablecerla",
+    "invalidQuestion": "Esta pregunta contiene un valor no válido"
   },
   "result": {
     "notFound": "Resultado no encontrado"

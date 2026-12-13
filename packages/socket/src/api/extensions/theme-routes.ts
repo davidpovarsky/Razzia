@@ -38,7 +38,7 @@ import { getPath } from "@razzia/socket/services/config"
 const themeBodyLimit = (maxSize: number) => {
   const readLimit = bodyLimit({ maxSize })
 
-  return apiFactory.createMiddleware(async (c, next) => {
+  return apiFactory.defineMiddleware(async (c, next) => {
     const declaredLength = c.req.header("content-length")
 
     if (

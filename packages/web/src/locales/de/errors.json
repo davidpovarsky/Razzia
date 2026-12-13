@@ -11,7 +11,8 @@
     "tokenMissing": "Sitzungstoken fehlt",
     "unauthorized": "Nicht autorisiert",
     "usernameTooLong": "Der Benutzername darf nicht mehr als 24 Zeichen haben",
-    "usernameTooShort": "Der Benutzername muss mindestens 4 Zeichen haben"
+    "usernameTaken": "Dieser Benutzername ist bereits vergeben",
+    "usernameTooShort": "Der Benutzername darf nicht leer sein"
   },
   "game": {
     "alreadyStarted": "Spiel bereits gestartet",
@@ -58,7 +59,11 @@
     "estimationSolutionOutOfRange": "Die richtige Antwort muss zwischen Minimum und Maximum liegen",
     "estimationStepInvalid": "Die Schrittweite muss größer als 0 sein",
     "estimationMarginNegative": "Die Toleranz darf nicht negativ sein",
-    "estimationInvalidOptions": "Die Schätzungseinstellungen fehlen oder sind ungültig"
+    "estimationInvalidOptions": "Die Schätzungseinstellungen fehlen oder sind ungültig",
+    "tooLarge": "Das Quiz ist zu groß",
+    "invalidField": "Ungültiger Wert für „{{field}}“",
+    "invalidOptions": "Die Einstellungen dieser Frage sind ungültig. Ändere den Antwortmodus, um sie zurückzusetzen",
+    "invalidQuestion": "Diese Frage enthält einen ungültigen Wert"
   },
   "result": {
     "notFound": "Ergebnis nicht gefunden"

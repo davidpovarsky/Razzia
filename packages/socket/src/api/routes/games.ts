@@ -1,3 +1,4 @@
+import { bodyLimit } from "hono/body-limit"
 import { ThemeInstallationError } from "@razzia/extensions/server"
 import { lobbyPresentationSchema } from "@razzia/extensions/core"
 import { gameExtensionRoutes } from "@razzia/socket/api/extensions/game-routes"
@@ -33,11 +34,19 @@ import {
   activityForRequest,
 } from "../../services/activity-instrumentation"
 
+// Apply the upstream JSON budget only to the four native endpoints.
+// Nested extension routes own their admission order and payload limits.
+const nativeGameBody = bodyLimit({
+  maxSize: 64 * 1024,
+  onError: (c) => c.json({ error: "errors:invalidRequest" }, 413),
+})
+
 const routes = apiFactory
   .createApp()
   .post(
     "/",
     requireManager,
+    nativeGameBody,
     zValidator("json", createGameValidator, i18nHook),
     (c) => {
       const { quizzId, requestId, mode } = c.req.valid("json")
@@ -87,6 +96,7 @@ const routes = apiFactory
   .patch(
     "/:gameId/settings",
     requireRoomHost,
+    nativeGameBody,
     zValidator(
       "json",
       gameSettingsValidator.extend({
@@ -115,6 +125,7 @@ const routes = apiFactory
   )
   .post(
     "/check",
+    nativeGameBody,
     zValidator("json", checkGameValidator, i18nHook),
     async (c) => {
       const { inviteCode } = c.req.valid("json")
@@ -145,6 +156,7 @@ const routes = apiFactory
   .post(
     "/join",
     requireSession,
+    nativeGameBody,
     zValidator("json", joinGameValidator, i18nHook),
     async (c) => {
       const { inviteCode, username, phone, source } = c.req.valid("json")
@@ -208,6 +220,10 @@ const routes = apiFactory
         )
       }
 
+      const name = resolution.identity.username
+      if (name && !resolution.identity.rosterPlayerId && game.isUsernameTaken(name)) {
+        return c.json({ error: "errors:auth.usernameTaken" }, StatusCodes.CONFLICT)
+      }
       await grantMediaForGuest(c, game.gameId)
 
       if (!phoneAllowed()) {

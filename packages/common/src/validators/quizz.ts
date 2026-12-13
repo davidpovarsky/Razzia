@@ -63,8 +63,7 @@ const questionSchema = z.object({
   cooldown: z
     .number()
     .int()
-    .min(QUESTION_LEAD_IN_SECONDS, "errors:quizz.cooldownTooShort")
-    .max(15, "errors:quizz.cooldownTooLong"),
+    .min(QUESTION_LEAD_IN_SECONDS, "errors:quizz.cooldownTooShort"),
   time: z.number().int().min(-1),
   maxPoints: z
     .number()

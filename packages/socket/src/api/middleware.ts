@@ -4,7 +4,7 @@ import type { SessionClaims } from "@razzia/common/types/auth"
 import { type ApiEnv } from "@razzia/socket/api/factory"
 import { verifyToken } from "@razzia/socket/services/auth"
 import type { Context } from "hono"
-import { createMiddleware } from "hono/factory"
+import { defineMiddleware } from "hono/handler"
 import { StatusCodes } from "http-status-codes"
 import {
   isManagedClientRequest,
@@ -49,7 +49,7 @@ export const readClaims = async (
   }
 }
 
-export const requireSession = createMiddleware<ApiEnv>(async (c, next) => {
+export const requireSession = defineMiddleware<ApiEnv>(async (c, next) => {
   const claims = await readClaims(c)
 
   if (!claims || claims.managedClientId) {
@@ -61,7 +61,7 @@ export const requireSession = createMiddleware<ApiEnv>(async (c, next) => {
   await next()
 })
 
-export const requireManager = createMiddleware<ApiEnv>(async (c, next) => {
+export const requireManager = defineMiddleware<ApiEnv>(async (c, next) => {
   const claims = await readClaims(c)
 
   if (
@@ -78,7 +78,7 @@ export const requireManager = createMiddleware<ApiEnv>(async (c, next) => {
 })
 
 /** Only existing, assigned rooms may enter the delegated content-owner scope. */
-export const requireRoomHost = createMiddleware<ApiEnv>(async (c, next) => {
+export const requireRoomHost = defineMiddleware<ApiEnv>(async (c, next) => {
   const claims = await readClaims(c)
 
   if (!claims || claims.role !== SESSION_ROLES.MANAGER) {

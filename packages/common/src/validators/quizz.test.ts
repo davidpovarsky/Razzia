@@ -100,7 +100,7 @@ describe("quizzValidator", () => {
     )
   })
 
-  it("bounds the cooldown between the shared question lead-in and 15 seconds", () => {
+  it("requires the shared question lead-in and permits longer display times", () => {
     expect(
       issues(
         quizz([choiceQuestion({ cooldown: QUESTION_LEAD_IN_SECONDS - 1 })]),
@@ -110,9 +110,7 @@ describe("quizzValidator", () => {
       issues(quizz([choiceQuestion({ cooldown: QUESTION_LEAD_IN_SECONDS })])),
     ).toEqual([])
     expect(issues(quizz([choiceQuestion({ cooldown: 15 })]))).toEqual([])
-    expect(issues(quizz([choiceQuestion({ cooldown: 16 })]))).toContain(
-      "errors:quizz.cooldownTooLong",
-    )
+    expect(issues(quizz([choiceQuestion({ cooldown: 16 })]))).toEqual([])
   })
 
   it("rejects estimation questions without options", () => {

@@ -1,3 +1,5 @@
+import Tooltip from "@razzia/web/components/Tooltip"
+import { getErrorMessages } from "@razzia/web/features/quizz/utils/errors"
 import { Button as TadazzButton } from "@razzia/extensions/platform-ui"
 import { resolveQuestionPlayMode } from "@razzia/extensions/core"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
@@ -38,6 +40,7 @@ interface Props {
   index: number
   isActive: boolean
   isInvalid: boolean
+  issues?: unknown
   canDelete: boolean
   onClick: () => void
   onDelete: () => void
@@ -50,6 +53,7 @@ const QuizzEditorCard = ({
   index,
   isActive,
   isInvalid,
+  issues,
   canDelete,
   onClick,
   onDelete,
@@ -57,6 +61,7 @@ const QuizzEditorCard = ({
 }: Props) => {
   const { t } = useTranslation()
   const { gameMode } = useQuizzEditor()
+  const messages = isInvalid ? getErrorMessages(issues, t) : []
 
   return (
     <div
@@ -95,10 +100,16 @@ const QuizzEditorCard = ({
         </span>
 
         {isInvalid && (
+          <Tooltip side="right" content={messages.length ?
+            <ul>{messages.map((message) => <li key={message}>{message}</li>)}</ul> :
+            t("quizz:questionHasErrors")}>
+            <span tabIndex={0} className="pointer-events-auto relative z-10" onClick={onClick}>
           <CircleAlert
             aria-label={t("quizz:questionHasErrors")}
             className="size-3.5 text-red-500"
           />
+            </span>
+          </Tooltip>
         )}
       </div>
       {preview ? (

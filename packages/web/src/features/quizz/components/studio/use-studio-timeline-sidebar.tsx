@@ -52,6 +52,7 @@ export interface SortableItemProps {
   index: number
   isActive: boolean
   isInvalid: boolean
+  issues?: unknown
   canDelete: boolean
   onClick: () => void
   onDelete: () => void

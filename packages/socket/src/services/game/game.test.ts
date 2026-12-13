@@ -1,3 +1,4 @@
+import { BROADCAST_INTERVAL_MS } from "@razzia/socket/utils/throttle"
 import {
   setup,
   MANAGER,
@@ -785,5 +786,94 @@ describe("manager grace period", () => {
     await vi.advanceTimersByTimeAsync(GRACE_MS)
 
     expect(onTimeout).not.toHaveBeenCalled()
+  })
+})
+
+
+describe("upstream room lifecycle", () => {
+  it("trims usernames and refuses invisible ones", () => {
+    const { game, createSocket } = setup(createQuizz([createQuestion()]), [])
+
+    expect(game.join(createSocket("a"), "   ")).toBe(
+      "errors:auth.usernameTooShort",
+    )
+    expect(game.join(createSocket("b"), "\u200B\u200B")).toBe(
+      "errors:auth.usernameTooShort",
+    )
+    expect(game.join(createSocket("c"), "  Alice  ")).toBeNull()
+    expect(game.players.map((p) => p.username)).toEqual(["Alice"])
+  })
+
+  it.each(["Alice", "alice", "ＡＬＩＣＥ", "Al\u200Bice"])(
+    "refuses %s once Alice is taken",
+    (username) => {
+      const { game, createSocket } = setup(createQuizz([createQuestion()]), [
+        "Alice",
+      ])
+
+      expect(game.join(createSocket("other"), username)).toBe(
+        "errors:auth.usernameTaken",
+      )
+      expect(game.join(createSocket("bob"), "Bob")).toBeNull()
+    },
+  )
+
+  it("batches the answer count sent to the room", async () => {
+    const { game, sockets, start, events } = setup(
+      createQuizz([createQuestion()]),
+      ["Alice", "Bob", "Carol"],
+    )
+    const [alice, bob] = sockets
+    const counts = () =>
+      events(game.gameId, EVENTS.GAME.PLAYER_ANSWER).map((e) => e.data)
+
+    const totals = () => events(game.gameId, EVENTS.GAME.TOTAL_PLAYERS).length
+
+    await start()
+
+    const totalsBefore = totals()
+
+    game.selectAnswer(alice, [0])
+    game.selectAnswer(bob, [0])
+
+    expect(counts()).toEqual([1])
+    expect(totals()).toBe(totalsBefore)
+
+    await vi.advanceTimersByTimeAsync(BROADCAST_INTERVAL_MS)
+
+    expect(counts()).toEqual([1, 2])
+  })
+
+  it("stops the round once the game is disposed", async () => {
+    const { game, start, emitted } = setup(
+      createQuizz([createQuestion(), createQuestion()]),
+    )
+
+    game.updateSettings({
+      autoAdvance: { enable: true, responsesDelay: 3, leaderboardDelay: 3 },
+    })
+
+    await start()
+    game.dispose()
+
+    const emittedBefore = emitted.length
+
+    await vi.advanceTimersByTimeAsync(120_000)
+
+    expect(emitted.slice(emittedBefore)).toEqual([])
+    expect(getResultsMeta()).toEqual([])
+  })
+
+  it("stops the game disposed before the first question", async () => {
+    const { game, manager, emitted } = setup(createQuizz([createQuestion()]))
+
+    void game.start(manager)
+    game.dispose()
+
+    const emittedBefore = emitted.length
+
+    await vi.advanceTimersByTimeAsync(120_000)
+
+    expect(emitted.slice(emittedBefore)).toEqual([])
   })
 })

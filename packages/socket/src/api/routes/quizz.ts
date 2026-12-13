@@ -1,3 +1,4 @@
+import { bodyLimit } from "hono/body-limit"
 import { zValidator } from "@hono/zod-validator"
 import { BillingError } from "@razzia/extensions/server"
 import { quizzValidator } from "@razzia/common/validators/quizz"
@@ -16,6 +17,10 @@ import { activityForRequest } from "../../services/activity-instrumentation"
 
 const routes = apiFactory
   .createApp()
+  .use(bodyLimit({
+    maxSize: 1024 * 1024,
+    onError: (c) => c.json({ error: "errors:quizz.tooLarge" }, 413),
+  }))
   .use(requireManager)
   .get("/", (c) => c.json({ quizz: getQuizzMeta() }))
   .get("/:id", (c) => c.json(getQuizzById(c.req.param("id"))))

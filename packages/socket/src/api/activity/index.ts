@@ -1,7 +1,7 @@
 import { Hono, type Context } from "hono"
 import { streamSSE } from "hono/streaming"
 import { bodyLimit } from "hono/body-limit"
-import { createMiddleware } from "hono/factory"
+import { defineMiddleware } from "hono/handler"
 import { SESSION_ROLES } from "@razzia/common/constants"
 import type { SessionClaims } from "@razzia/common/types/auth"
 import type {
@@ -225,7 +225,7 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
   const router = new Hono<ActivityApiEnv>()
   router.use(
     "*",
-    createMiddleware<ActivityApiEnv>(async (c, next) => {
+    defineMiddleware<ActivityApiEnv>(async (c, next) => {
       c.header("Cache-Control", "no-store")
       c.header("X-Content-Type-Options", "nosniff")
       const claims = await authenticate(c)

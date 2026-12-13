@@ -14,7 +14,7 @@ const tooLarge = { error: "errors:extensions.fileTooLarge" } as const
  * Mount after requireRoomHost and before zValidator. Content-Length is only an
  * early rejection hint: the actual stream must fit even when that hint is false.
  */
-export const rosterImportBodyLimit = apiFactory.createMiddleware(
+export const rosterImportBodyLimit = apiFactory.defineMiddleware(
   async (c, next) => {
     const declared = c.req.header("content-length")
 

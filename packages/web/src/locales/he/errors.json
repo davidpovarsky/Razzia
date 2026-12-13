@@ -11,7 +11,8 @@
     "tokenMissing": "חסר אישור חיבור",
     "unauthorized": "אין לכם הרשאה לפעולה זו",
     "usernameTooLong": "שם המשתמש יכול להכיל עד 24 תווים",
-    "usernameTooShort": "שם המשתמש צריך להכיל לפחות 4 תווים"
+    "usernameTaken": "שם המשתמש כבר תפוס",
+    "usernameTooShort": "יש להזין שם משתמש גלוי"
   },
   "game": {
     "alreadyStarted": "המשחק כבר התחיל",
@@ -58,7 +59,11 @@
     "estimationSolutionOutOfRange": "התשובה הנכונה חייבת להיות בין הערך המזערי למרבי",
     "estimationStepInvalid": "גודל הצעד חייב להיות גדול מ־0",
     "estimationMarginNegative": "טווח הסטייה אינו יכול להיות שלילי",
-    "estimationInvalidOptions": "הגדרות ההערכה חסרות או אינן תקינות"
+    "estimationInvalidOptions": "הגדרות ההערכה חסרות או אינן תקינות",
+    "tooLarge": "השאלון גדול מדי",
+    "invalidField": "ערך לא תקין בשדה {{field}}",
+    "invalidOptions": "The settings of this question are invalid. Change the answer mode to reset them",
+    "invalidQuestion": "שאלה לא תקינה"
   },
   "result": {
     "notFound": "התוצאה לא נמצאה"

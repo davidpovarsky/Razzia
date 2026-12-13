@@ -1,9 +1,9 @@
 import { timingSafeEqual } from "node:crypto"
-import { createMiddleware } from "hono/factory"
+import { defineMiddleware } from "hono/handler"
 import type { ApiEnv } from "@razzia/socket/api/factory"
 
 /** The separate internal credential is optional for existing installations. */
-export const requirePilotBackendSecret = createMiddleware<ApiEnv>(
+export const requirePilotBackendSecret = defineMiddleware<ApiEnv>(
   async (c, next) => {
     const expected =
       process.env.TADA_PILOT_INTERNAL_SECRET ?? process.env.TADA_PILOT_SECRET
