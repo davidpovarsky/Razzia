@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
+import { Buffer } from "node:buffer"
 import { createHmac } from "node:crypto"
 import {
   fixture,
@@ -28,6 +29,27 @@ const reply = {
   },
 }
 afterEach(() => vi.restoreAllMocks())
+
+function requestAddress(value: Parameters<typeof globalThis.fetch>[0]) {
+  if (typeof value === "string") {
+    return value
+  }
+
+  return value instanceof URL ? value.href : value.url
+}
+
+function requestText(body: RequestInit["body"]) {
+  if (typeof body === "string") {
+    return body
+  }
+
+  if (Buffer.isBuffer(body)) {
+    return body.toString("utf8")
+  }
+
+  throw new TypeError("Expected a serialized support request body")
+}
+
 function setup() {
   vi.stubEnv("TADAZZ_SUPPORT_ENABLED", "true")
   vi.stubEnv("TADAZZ_SUPPORT_NATIVE_ENABLED", "true")
@@ -75,14 +97,16 @@ describe("mounted native conversation API", () => {
     const real = globalThis.fetch
     const calls: Array<Record<string, unknown>> = []
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
-      if (!String(url).startsWith(`${base}/`)) {
+      const address = requestAddress(url)
+
+      if (!address.startsWith(`${base}/`)) {
         return real(url, init)
       }
 
-      const raw = String(init?.body),
+      const raw = requestText(init?.body),
         body = JSON.parse(raw) as Record<string, unknown>
       const headers = new Headers(init?.headers),
-        path = new URL(String(url)).pathname
+        path = new URL(address).pathname
       const expected = createHmac("sha256", key)
         .update(
           `tadazz-support-v1\nsite\nPOST\n${path}\n${headers.get("x-tas-time")}\n${headers.get("x-tas-nonce")}\n${raw}`,
@@ -134,7 +158,9 @@ describe("mounted native conversation API", () => {
     const own = await fixture(20),
       real = globalThis.fetch
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
-      if (!String(url).startsWith(`${base}/`)) {
+      const address = requestAddress(url)
+
+      if (!address.startsWith(`${base}/`)) {
         return real(url, init)
       }
 

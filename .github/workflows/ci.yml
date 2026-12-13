@@ -122,6 +122,24 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
+      - name: Run original Studio review environment controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          review_evidence="work/quality-lab/studio-review-ops"
+          mkdir -p "$review_evidence"
+          node --version > "$review_evidence/node.txt"
+          node packages/socket/node_modules/tsx/dist/cli.mjs --tsconfig tsconfig.json --test docs/extensions/reports/studio-next-20261130/ops/studio-review-server.test.ts 2>&1 | tee "$review_evidence/unit.log"
+
+      - name: Typecheck original Studio review operations
+        shell: bash
+        run: |
+          set -euo pipefail
+          review_evidence="work/quality-lab/studio-review-ops"
+          mkdir -p "$review_evidence"
+          node_modules/.bin/tsc --version > "$review_evidence/typescript.txt"
+          node_modules/.bin/tsc -p docs/extensions/reports/studio-next-20261130/ops/tsconfig.json --pretty false 2>&1 | tee "$review_evidence/typecheck.log"
+
       - name: Run extension product regressions
         run: pnpm --dir extensions test
 

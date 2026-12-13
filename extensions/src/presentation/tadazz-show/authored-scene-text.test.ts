@@ -50,11 +50,17 @@ describe("authored native scene text", () => {
         )
       }
       const handle = {
-        showIntro: async (text?: StageSceneText) => paint(text, "intro"),
-        showFinale: async (winner: unknown, text?: StageSceneText) => {
-          receivedWinner = winner
-          paint(text, "finale")
-        },
+        showIntro: (text?: StageSceneText) =>
+          new Promise<void>((resolve) => {
+            paint(text, "intro")
+            resolve()
+          }),
+        showFinale: (winner: unknown, text?: StageSceneText) =>
+          new Promise<void>((resolve) => {
+            receivedWinner = winner
+            paint(text, "finale")
+            resolve()
+          }),
       } as unknown as TadazzStageHandle
       expect(
         await runSteps(handle, planTransition(null, scene, idle), () => true),
@@ -143,22 +149,24 @@ describe("authored native scene text", () => {
     }
     let html = ""
     const handle = {
-      showTopPick: async (input: {
+      showTopPick: (input: {
         title?: string
         subtitle?: string
         emptyMessage?: string
-      }) => {
-        html = render(
-          createElement(TopPickV4, {
-            data: {
-              title: input.title,
-              subtitle: input.subtitle,
-              emptyMessage: input.emptyMessage,
-              answers: [],
-            },
-          }),
-        )
-      },
+      }) =>
+        new Promise<void>((resolve) => {
+          html = render(
+            createElement(TopPickV4, {
+              data: {
+                title: input.title,
+                subtitle: input.subtitle,
+                emptyMessage: input.emptyMessage,
+                answers: [],
+              },
+            }),
+          )
+          resolve()
+        }),
     } as unknown as TadazzStageHandle
     expect(
       await runSteps(handle, planTransition(null, scene, idle), () => true),

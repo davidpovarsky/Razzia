@@ -128,6 +128,7 @@ test("initialization refuses unknown existing data and credential-less retained 
 test("review configuration clears inherited integrations and uses only new isolated secrets", () => {
   const f = fixture(),
     before = { ...process.env }
+  const failures: unknown[] = []
 
   try {
     const secrets = initializeReviewState(f.options)
@@ -140,16 +141,56 @@ test("review configuration clears inherited integrations and uses only new isola
     assert.equal(process.env.CONFIG_PATH, join(f.options.stateDir, "config"))
     assert.equal(process.env.JWT_SECRET, secrets.jwt)
     assert.equal(process.env.TADAZZ_BILLING_ENABLED, "false")
+  } catch (error) {
+    failures.push(error)
   } finally {
-    for (const key of Object.keys(process.env)) {
-      if (!(key in before)) {
-        if (!Reflect.deleteProperty(process.env, key)) {
-          throw new TypeError(`Cannot delete review environment key: ${key}`)
+    try {
+      for (const key of Object.keys(process.env)) {
+        if (!(key in before)) {
+          try {
+            if (!Reflect.deleteProperty(process.env, key)) {
+              failures.push(
+                new TypeError(`Cannot delete review environment key: ${key}`),
+              )
+            }
+          } catch (error) {
+            failures.push(error)
+          }
         }
       }
+    } catch (error) {
+      failures.push(error)
     }
-    Object.assign(process.env, before)
-    f.cleanup()
+
+    try {
+      for (const key of Object.keys(before)) {
+        try {
+          process.env[key] = before[key]
+        } catch (error) {
+          failures.push(error)
+        }
+      }
+    } catch (error) {
+      failures.push(error)
+    }
+
+    try {
+      f.cleanup()
+    } catch (error) {
+      failures.push(error)
+    }
+  }
+
+  if (failures.length === 1) {
+    throw failures[0]
+  }
+
+  if (failures.length > 1) {
+    throw new AggregateError(
+      failures,
+      "Review configuration and cleanup failures",
+      { cause: failures[0] },
+    )
   }
 })
 test("mail/account-enrollment/provider routes are closed while normal login/save/upload remain available", () => {

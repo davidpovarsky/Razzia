@@ -1,0 +1,481 @@
+"""One public Ready-made case, or a separate unadopted renderer refresh.
+
+This adapter reuses the original networkless container boundary, trusted init
+admission, resource observer, exact Playwright verifier and preview provenance
+verifier. It never updates the repository's committed renderer manifest.
+"""
+import argparse
+import difflib
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import uuid
+
+sys.dont_write_bytecode = True
+
+from ci_managed_previews import require, verify_container
+from ci_operator_packages import file_ref, read_json, verify_image
+from quality_managed_preview_ci import routing
+from operator_container_resources import (
+    ResourceSampler, admit_docker_init, bind_container_init, verify_docker_init,
+)
+from capture_application_preview import (
+    Executor, GitSnapshot, MANIFEST, RAW_LIMITS, RENDERERS, checked, read_regular,
+    strict_json, verify_bundle, write_json_exclusive, private_directory, exclusive_file,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+MIB = 1024 * 1024
+FLOOR = 64 * MIB
+LANE = {
+    "name": "ready-made-public-return",
+    "projects": ["edge-chromium"],
+    "cases": [{
+        "file": "ready-made-games-return.spec.ts",
+        "title": "public catalogue preserves same-visit filters on product and preview return, then clears a new visit",
+    }],
+    "existingGuardedCases": [],
+}
+WORKER = "scripts/qa/ready-made-return-ci.mjs"
+CASE = "extensions/src/site/tests/browser/ready-made-games-return.spec.ts"
+
+
+def verify_discovery(evidence):
+    raw = read_regular(evidence, "discovery-stdout.log", MIB).decode("utf-8")
+    result = routing.verify_list(LANE, raw)
+    write_json_exclusive(evidence / "discovery-verification.json", result)
+    return result
+
+
+def verify_browser(report):
+    verified = routing.verify_result(LANE, report)
+    require(type(report["config"]["workers"]) is int and report["config"]["workers"] == 1,
+            "Original one-worker configuration required")
+    for project in report["config"]["projects"]:
+        require(all(type(project[key]) is int for key in ("retries", "repeatEach", "timeout"))
+                and project["retries"] == 0 and project["repeatEach"] == 1
+                and project["timeout"] == 150000, "Original browser timing or retry contract changed")
+    rows = routing.report_cases(report)
+    require(len(rows) == 1, "Exactly the public return case is required")
+    test = rows[0][3]
+    require(len(test["results"]) == 1 and type(test["results"][0]["retry"]) is int
+            and test["results"][0]["retry"] == 0 and test["results"][0]["errors"] == [],
+            "One clean natural browser result required")
+    return {**verified, "productionAcceptance": False, "operatorStatusAccepted": False}
+
+
+def physical_probe(executor, container_id, contract):
+    listed = checked(executor.command(
+        ["docker", "ps", "-a", "--no-trunc", "--filter", "id=" + container_id, "--format", "{{.ID}}"],
+    ), "Container absence query failed").decode().splitlines()
+    require(listed == [], "Owned container remains")
+    group = Path("/sys/fs/cgroup").joinpath(*contract["cgroup"]["parts"])
+    try:
+        group.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        require(False, "Owned container cgroup remains")
+    rows = []
+    for role in ("init", "node"):
+        expected = contract[role]
+        path = Path("/proc") / str(expected["pid"]) / "stat"
+        try:
+            raw = path.read_bytes()
+        except FileNotFoundError:
+            rows.append({"role": role, "pid": expected["pid"], "absent": True})
+            continue
+        require(len(raw) <= 16384, "Process identity bound")
+        fields = raw[raw.rfind(b")") + 2:].split()
+        require(len(fields) > 19 and int(fields[19]) != expected["startTicks"],
+                "Owned process or zombie remains")
+        rows.append({"role": role, "pid": expected["pid"], "identityReused": True})
+    return {"containerAbsent": True, "cgroupAbsent": True, "knownIdentities": rows}
+
+
+def publish_admission(path, value):
+    temporary = path.with_name("admission-publish.json")
+    write_json_exclusive(temporary, value)
+    os.link(temporary, path)  # Complete bytes appear once; an existing target is an error.
+    temporary.unlink()
+
+
+def memory_available():
+    rows = {}
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        name, value = line.split(":", 1)
+        rows[name] = value.split()
+    value = rows["MemAvailable"]
+    require(len(value) == 2 and value[1] == "kB" and value[0].isdigit(), "Host memory admission unavailable")
+    return int(value[0]) * 1024
+
+
+
+def verify_refresh(generated, verified):
+    """Compare the actual second build without calling it a committed baseline."""
+    unchanged = set(RAW_LIMITS) - {"verification.json"}
+    require(all(generated[key] == verified[key] for key in unchanged),
+            "Independent renderer verification changed generated bytes")
+    first = strict_json(generated["verification.json"])
+    second = strict_json(verified["verification.json"])
+    require(set(first) == set(second), "Repeat verification shape changed")
+    require(first["mode"] == "generate-manifest" and first["verifiedManifest"] is False,
+            "Original generation record required")
+    require(second["mode"] == "verify-manifest" and second["verifiedManifest"] is True
+            and second["generatedSourceChanged"] is False, "Original strict repeat did not verify")
+    mutable = {"mode", "verifiedManifest", "generatedSourceChanged"}
+    require({key: value for key, value in first.items() if key not in mutable}
+            == {key: value for key, value in second.items() if key not in mutable},
+            "Repeat verification provenance changed")
+    return {"independentRepeatMatched": True, "matchesCommittedBaselineRequired": False,
+            "refreshAdopted": False, "browserExecuted": False}
+
+
+def verify_source_rows(rows, snapshot):
+    require(type(rows) is list and 0 < len(rows) <= 100000, "Copied source inventory bound")
+    paths = []
+    seen = set()
+    for row in rows:
+        require(type(row) is dict, "Source row must be an object")
+        regular = set(row) == {"path", "bytes", "mode", "sha256", "gitBlob"}
+        link = set(row) == {"path", "link", "mode", "gitBlob"}
+        require(regular or link, "Unknown copied source shape")
+        path = row["path"]
+        require(type(path) is str and path not in seen and path in snapshot.tree,
+                "Copied source is missing, uncommitted or duplicated")
+        require(type(row["gitBlob"]) is str and re.fullmatch(r"[0-9a-f]{40}", row["gitBlob"]),
+                "Copied Git blob identity missing")
+        expected = snapshot.tree[path]
+        require(expected == (row["mode"], "blob", row["gitBlob"]),
+                "Image source bytes or mode differ from the current commit")
+        if regular:
+            require(row["mode"] in ("100644", "100755") and type(row["bytes"]) is int
+                    and row["bytes"] >= 0 and type(row["sha256"]) is str
+                    and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]), "Regular source shape")
+        else:
+            require(row["mode"] == "120000" and type(row["link"]) is str,
+                    "Internal source link shape")
+        seen.add(path)
+        paths.append(path)
+    return paths
+
+
+
+def public_manifest_bytes(raw):
+    """Admit only the finite already-public generated source format."""
+    require(type(raw) is bytes and 0 < len(raw) <= 8192, "Public manifest byte limit")
+    text = raw.decode("ascii")
+    value = strict_json(raw)
+    require(type(value) is dict and set(value) == {"format", "available", "files", "pins"},
+            "Public manifest exact fields required")
+    require(value["format"] == "tadazz-application-preview-build" and value["available"] is True,
+            "Public manifest identity required")
+    files = value["files"]
+    require(type(files) is list and len(files) == 2, "Public renderer file count")
+    names = set()
+    for row in files:
+        require(type(row) is dict and set(row) == {"name", "bytes", "sha256"},
+                "Public renderer file fields")
+        require(type(row["name"]) is str and row["name"] in ("renderer.mjs", "renderer.css")
+                and row["name"] not in names, "Only public renderer filenames allowed")
+        require(type(row["bytes"]) is int and 0 < row["bytes"] <= 16 * MIB
+                and type(row["sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]),
+                "Public renderer scalar fields")
+        names.add(row["name"])
+    pins = value["pins"]
+    require(type(pins) is list and len(pins) == 3, "Public renderer pin count")
+    seen = set()
+    for pin in pins:
+        require(type(pin) is dict and set(pin) == {"portVersion", "identityRuleVersion", "registry",
+                "registrySha256", "renderer", "rendererBuildSha256"}, "Public pin exact fields")
+        require(type(pin["portVersion"]) is int and pin["portVersion"] == 3
+                and type(pin["identityRuleVersion"]) is int and pin["identityRuleVersion"] == 2,
+                "Public pin versions")
+        require(pin["registry"] == {"id": "tadazz-native-application", "version": "1.0.0"},
+                "Public registry identity")
+        renderer = pin["renderer"]
+        require(type(renderer) is dict and set(renderer) == {"id", "version"}
+                and type(renderer["id"]) is str and renderer["id"] in RENDERERS
+                and renderer["id"] not in seen and renderer["version"] == "1.0.0",
+                "Public renderer identity")
+        seen.add(renderer["id"])
+        require(all(type(pin[key]) is str and re.fullmatch(r"[0-9a-f]{64}", pin[key])
+                    for key in ("registrySha256", "rendererBuildSha256")), "Public pin hashes")
+    require(seen == RENDERERS, "All three public renderer identities required")
+    return text
+
+
+def manifest_source_record(old, new, candidate, image, mode):
+    old_text = public_manifest_bytes(old)
+    new_text = public_manifest_bytes(new)
+    require(re.fullmatch(r"[0-9a-f]{40}", candidate)
+            and re.fullmatch(r"sha256:[0-9a-f]{64}", image)
+            and mode in ("100644", "100755"), "Public source custody identity")
+    def pin(raw):
+        return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()}
+    patch = "".join(difflib.unified_diff(old_text.splitlines(keepends=True),
+                                        new_text.splitlines(keepends=True),
+                                        fromfile="a/" + MANIFEST, tofile="b/" + MANIFEST))
+    require(len(patch.encode("utf-8")) <= 32768, "Public manifest diff limit")
+    record = {
+        "schema": "ready-made-renderer-public-source-v1", "candidate": candidate, "image": image,
+        "path": MANIFEST, "mode": mode, "status": "GENERATION_ONLY_NOT_ADOPTED",
+        "before": pin(old), "after": pin(new), "oldManifestUtf8": old_text,
+        "newManifestUtf8": new_text, "completeForwardDiffUtf8": patch,
+        "diff": pin(patch.encode("utf-8")), "strictRepeatMatched": True,
+        "browserExecuted": False, "refreshAdopted": False, "productionAcceptance": False,
+    }
+    encoded = json.dumps(record, ensure_ascii=True, separators=(",", ":"))
+    require(len(encoded.encode("ascii")) <= 65536, "Public source carrier limit")
+    return record, encoded
+
+
+def run_owned(args, revision, evidence, executor, snapshot, receipt):
+    container_id = None
+    contract = None
+    sampler = None
+    admission = None
+    removed = False
+    nonce = uuid.uuid4().hex
+    name = "tql-ready-made-return-" + nonce
+    try:
+        snapshot.git(["diff", "--quiet", "--no-ext-diff", "--no-textconv", revision])
+        manifest = snapshot.blob(MANIFEST, retain=True)["data"]
+        worker = snapshot.blob(WORKER)
+        snapshot.confirm(WORKER, worker["sha256"])
+        snapshot.confirm(CASE, "6976c325b794cd1f1b8872f134e66ee744d2de12605463ae0af5f82535d840d3")
+        snapshot.confirm("extensions/site.playwright.config.ts",
+                         "275991cb4d654f87b464586977625f8ba7806b37b891f5c9f16847b9b0ff205f")
+        image = strict_json(checked(executor.command(["docker", "image", "inspect", args.image]),
+                                    "Image inspection failed"))[0]
+        verify_image(image, args.image, revision)
+        receipt["committedManifestSha256"] = hashlib.sha256(manifest).hexdigest()
+        receipt["manifestGitMode"] = snapshot.tree[MANIFEST][0]
+        available = memory_available()
+        free = shutil.disk_usage(ROOT).free
+        require(available >= 4 * 1024**3 + FLOOR, "Fresh 4GiB plus reserve memory admission")
+        require(free >= 4 * 1024**3 + FLOOR, "Fresh owned-workspace disk envelope")
+        receipt["freshResourceAdmission"] = {"memoryAvailable": available, "diskFree": free,
+                                             "reserve": FLOOR, "workspaceObservedLimit": 4 * 1024**3}
+        names = checked(executor.command(["docker", "ps", "-a", "--format", "{{.Names}}"]),
+                        "Container inventory unavailable").decode().splitlines()
+        require(not any(item.startswith(("tql-", "tadazz-")) for item in names),
+                "Competing Tadazz container exists")
+        write_json_exclusive(evidence / "image.json", {"id": image["Id"], "candidate": revision})
+        admission = admit_docker_init()
+        write_json_exclusive(evidence / "init-host.json", admission)
+        write_json_exclusive(evidence / "create-intent.json",
+                             {"status": "SENT_UNKNOWN_UNTIL_RECEIPT", "name": name, "nonce": nonce})
+        created = checked(executor.command([
+            "docker", "create", "--init", "--name", name, "--network", "none", "--read-only",
+            "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges", "--pids-limit", "512",
+            "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
+            "--tmpfs", "/tmp:rw,nosuid,size=512m",
+            "--mount", f"type=bind,src={evidence},dst=/evidence",
+            "--label", "org.tadazz.ready-made-attempt=" + nonce,
+            "--workdir", "/cleanup", "--entrypoint", "node", args.image,
+            WORKER, args.operation, revision, nonce,
+        ], timeout=60), "One owned container creation failed").decode().strip()
+        require(re.fullmatch(r"[0-9a-f]{64}", created), "Full created container ID required")
+        container_id = created
+        write_json_exclusive(evidence / "created.json", {"containerId": container_id, "nonce": nonce})
+        checked(executor.command(["docker", "start", container_id]), "Container start failed")
+        observed = strict_json(checked(executor.command(["docker", "inspect", container_id]),
+                                       "Running boundary unavailable"))[0]
+        verify_container(observed, evidence)
+        require(observed["Image"] == args.image and observed["Id"] == container_id,
+                "Runtime image identity mismatch")
+        host = observed["HostConfig"]
+        require(host["Memory"] == 4 * 1024**3 and host["NanoCpus"] == 2_000_000_000
+                and host["PidsLimit"] == 512 and host["ShmSize"] == 512 * MIB,
+                "Original resource caps changed")
+        require(host["RestartPolicy"]["Name"] in ("", "no"), "Container restart forbidden")
+        require(observed["Config"]["Labels"].get("org.tadazz.ready-made-attempt") == nonce,
+                "Container ownership mismatch")
+        contract = bind_container_init(container_id, observed, admission)
+        write_json_exclusive(evidence / "init-binding.json", contract)
+        write_json_exclusive(evidence / "runtime-boundary.json", {
+            "network": host["NetworkMode"], "readOnly": host["ReadonlyRootfs"],
+            "uidGid": observed["Config"]["User"], "memory": host["Memory"],
+            "nanoCpus": host["NanoCpus"], "pids": host["PidsLimit"], "shm": host["ShmSize"],
+            "ports": host.get("PortBindings"), "mounts": observed["Mounts"],
+        })
+        sampler = ResourceSampler(evidence, container_id, observed, init_contract=contract).start()
+        require(sampler.thread is not None and sampler.thread.is_alive(),
+                "Original resource observer did not start")
+        publish_admission(evidence / "admission.json", {
+            "schema": "ready-made-return-admission-v1", "operation": args.operation,
+            "candidate": revision, "nonce": nonce, "containerId": container_id,
+            "workerSha256": worker["sha256"],
+        })
+        waited = checked(executor.command(["docker", "wait", container_id], timeout=1800),
+                         "Owned container completion unavailable")
+        require(waited.strip() == b"0", "Actual worker or original command failed")
+        result = read_json(evidence / "worker-result.json", evidence)
+        require(result["candidate"] == revision and result["operation"] == args.operation
+                and result["nonce"] == nonce and result["otherProcesses"] == [],
+                "Worker outcome identity or descendant closure failed")
+        require(result["oldManifestSha256"] == hashlib.sha256(manifest).hexdigest(),
+                "Image did not contain the committed manifest")
+        source_paths = verify_source_rows(read_json(evidence / "source-before.json", evidence)["rows"], snapshot)
+        raw = {key: read_regular(evidence / ("generated" if args.operation == "refresh" else "verified"),
+                                 key, RAW_LIMITS[key]) for key in RAW_LIMITS}
+        receipt["previewProvenance"] = verify_bundle(raw, snapshot, manifest)
+        require(shutil.disk_usage(ROOT).free >= FLOOR, "Disk reserve lost")
+        require(snapshot.finish(source_paths) == revision, "Current source changed")
+        snapshot.git(["diff", "--quiet", "--no-ext-diff", "--no-textconv", revision])
+        if args.operation == "browser":
+            require(result["newManifestSha256"] == hashlib.sha256(manifest).hexdigest(),
+                    "Browser used a changed committed manifest")
+            receipt["discovery"] = routing.verify_list(
+                LANE, read_regular(evidence, "discovery-stdout.log", MIB).decode())
+            receipt["browser"] = verify_browser(read_json(evidence / "playwright-report.json", evidence))
+            receipt["browserExecuted"] = True
+            receipt["status"] = "BROWSER_PASSED_PENDING_CLOSURE"
+        else:
+            repeated = {key: read_regular(evidence / "verified", key, RAW_LIMITS[key]) for key in RAW_LIMITS}
+            receipt["repeatVerification"] = verify_refresh(raw, repeated)
+            receipt["proposedManifest"] = file_ref(evidence / "verified/application-preview-build.json", evidence)
+            receipt["status"] = "REFRESH_PRODUCED_NOT_ADOPTED_PENDING_CLOSURE"
+    except Exception as error:
+        receipt["status"] = "FAIL"
+        receipt["errorType"] = type(error).__name__
+        receipt["error"] = str(error)
+    finally:
+        if sampler is not None:
+            try:
+                receipt["resourceEvidence"] = sampler.finish()
+                require(receipt["resourceEvidence"]["observerStarted"] is True
+                        and receipt["resourceEvidence"]["observerJoined"] is True
+                        and receipt["resourceEvidence"]["shutdownIncomplete"] is False
+                        and receipt["resourceEvidence"]["observerAliveAtReturn"] is False,
+                        "Resource observer did not stop")
+            except Exception as error:
+                receipt["status"] = "FAIL"
+                receipt["resourceObserverErrorType"] = type(error).__name__
+        if container_id is not None:
+            try:
+                logs = executor.command(["docker", "logs", container_id], limit=16 * MIB, timeout=30,
+                                        target=evidence / "container.log")
+                require(type(logs.error) is bytes and len(logs.error) <= 65536,
+                        "Owned container stderr bound")
+                with exclusive_file(evidence / "container.stderr.log") as stream:
+                    require(stream.write(logs.error) == len(logs.error),
+                            "Owned container stderr write incomplete")
+                require(logs.code == 0, "Owned container logs unavailable")
+            except Exception as error:
+                receipt["status"] = "FAIL"
+                receipt["logCaptureErrorType"] = type(error).__name__
+            try:
+                final = strict_json(checked(executor.command(["docker", "inspect", container_id]),
+                                            "Owned terminal state unavailable"))[0]
+                require(final["Id"] == container_id and final["Image"] == args.image
+                        and final["Config"]["Labels"].get("org.tadazz.ready-made-attempt") == nonce,
+                        "Terminal container ownership mismatch")
+                receipt["naturalContainerExit"] = (final["State"]["Running"] is False
+                                                    and final["State"]["ExitCode"] == 0)
+                if receipt["naturalContainerExit"] is not True:
+                    receipt["status"] = "FAIL"
+                checked(executor.command(["docker", "rm", "--force", container_id], timeout=30),
+                        "Owned container removal failed")
+                removed = True
+                require(contract is not None, "Running init/cgroup identity was never admitted")
+                receipt["physicalClosure"] = [physical_probe(executor, container_id, contract),
+                                               physical_probe(executor, container_id, contract)]
+            except Exception as error:
+                receipt["status"] = "FAIL"
+                receipt["closureErrorType"] = type(error).__name__
+                receipt["closureError"] = str(error)
+        if admission is not None:
+            try:
+                receipt["initBookend"] = verify_docker_init(admission)
+            except Exception as error:
+                receipt["status"] = "FAIL"
+                receipt["initBookendErrorType"] = type(error).__name__
+        receipt["containerRemoved"] = removed
+        if not removed or len(receipt.get("physicalClosure", [])) != 2:
+            receipt["status"] = "FAIL"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=("refresh", "browser", "verify-discovery"))
+    parser.add_argument("--image")
+    args = parser.parse_args()
+    require(sys.flags.optimize == 0, "Original assertion guards must remain enabled")
+    if args.operation == "verify-discovery":
+        verify_discovery(Path("/evidence"))
+        return 0
+    require(os.environ.get("GITHUB_ACTIONS") == "true"
+            and os.environ.get("TQL_PACKAGE_CI_ISOLATED") == "1", "Disposable GitHub CI only")
+    require(os.getuid() != 0 and args.image is not None, "Ordinary CI user and exact image required")
+    require(re.fullmatch(r"sha256:[0-9a-f]{64}", args.image), "Immutable image ID required")
+    revision = os.environ.get("CANDIDATE_SHA", "")
+    require(re.fullmatch(r"[0-9a-f]{40}", revision), "Exact current event head required")
+    evidence = ROOT / "work/quality-lab/ready-made-return" / args.operation
+    private_directory(evidence)  # Its fixed parent is created by the reviewed workflow.
+    evidence = evidence.resolve(strict=True)
+    executor = Executor()
+    snapshot = None
+    receipt = {
+        "schema": "ready-made-return-ci-v1", "candidate": revision, "operation": args.operation,
+        "status": "FAIL", "image": args.image, "productionAcceptance": False,
+        "browserExecuted": False if args.operation == "refresh" else None, "refreshAdopted": False,
+    }
+    try:
+        snapshot = GitSnapshot(ROOT, revision, executor)
+        run_owned(args, revision, evidence, executor, snapshot, receipt)
+    except Exception as error:
+        receipt["status"] = "FAIL"
+        receipt["sourceAdmissionErrorType"] = type(error).__name__
+        receipt["sourceAdmissionError"] = str(error)
+    finally:
+        if snapshot is not None:
+            try:
+                snapshot.close()
+                receipt["sourceObserverClosure"] = snapshot.batch_cleanup
+            except Exception as error:
+                receipt["status"] = "FAIL"
+                receipt["sourceObserverClosureErrorType"] = type(error).__name__
+        receipt["commands"] = executor.command_receipts
+        if receipt["status"] == "BROWSER_PASSED_PENDING_CLOSURE":
+            receipt["status"] = "PASS"
+        elif receipt["status"] == "REFRESH_PRODUCED_NOT_ADOPTED_PENDING_CLOSURE":
+            receipt["status"] = "REFRESH_COMPLETE_NOT_ADOPTED"
+        public_source = None
+        if receipt["status"] == "REFRESH_COMPLETE_NOT_ADOPTED":
+            try:
+                require(receipt["previewProvenance"]["qualification"] == "generation-evidence-only"
+                        and receipt["repeatVerification"]["independentRepeatMatched"] is True,
+                        "Public source requires actual generation and repeat evidence")
+                old = read_regular(evidence, "committed-manifest.json", 8192)
+                new = read_regular(evidence, "verified/application-preview-build.json", 8192)
+                require(hashlib.sha256(old).hexdigest() == receipt["committedManifestSha256"]
+                        and hashlib.sha256(new).hexdigest() == receipt["proposedManifest"]["sha256"],
+                        "Public source readback differs from qualified custody")
+                public_record, public_source = manifest_source_record(
+                    old, new, revision, args.image, receipt["manifestGitMode"])
+                write_json_exclusive(evidence / "public-manifest-source.json", public_record)
+                receipt["publicManifestSource"] = file_ref(evidence / "public-manifest-source.json", evidence)
+            except Exception as error:
+                public_source = None
+                receipt["status"] = "FAIL"
+                receipt["publicSourceErrorType"] = type(error).__name__
+        write_json_exclusive(evidence / "receipt.json", receipt)
+    if public_source is not None and receipt["status"] == "REFRESH_COMPLETE_NOT_ADOPTED":
+        print("BEGIN_READY_MADE_RENDERER_PUBLIC_SOURCE_V1")
+        print(public_source)
+        print("END_READY_MADE_RENDERER_PUBLIC_SOURCE_V1")
+    print(json.dumps({key: receipt.get(key) for key in
+                     ("schema", "candidate", "operation", "status", "browserExecuted", "refreshAdopted", "productionAcceptance")}))
+    return 0 if receipt["status"] in ("PASS", "REFRESH_COMPLETE_NOT_ADOPTED") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

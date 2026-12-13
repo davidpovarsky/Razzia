@@ -15,6 +15,11 @@ import { prioritiseCatalogue } from "./occasion-cover"
 import { SiteButton } from "../shared/SiteButton"
 import { gameOccasions, getOccasion, matchesOccasion } from "./game-occasions"
 
+export interface ReadyMadeFilters extends ExtraFilters {
+  occasion: string
+  query: string
+}
+
 const key = "tadazz-gallery-filters-v1"
 
 /** Public and account galleries share the real catalogue, filters and cards. */
@@ -24,6 +29,8 @@ export function ReadyMadeGames({
   open,
   preview,
   useGame,
+  initialFilters,
+  rememberFilters,
   installing,
 }: {
   search?: string
@@ -31,6 +38,8 @@ export function ReadyMadeGames({
   open: (game: Game) => void
   preview: (game: Game) => void
   useGame: (game: Game) => void
+  initialFilters?: ReadyMadeFilters
+  rememberFilters?: (filters: ReadyMadeFilters) => void
   installing?: string | null
 }) {
   const t = useSiteText()
@@ -42,12 +51,15 @@ export function ReadyMadeGames({
   const [filtersOpen, setFiltersOpen] = useState(false)
   const filterPanelId = useId()
   const filterTrigger = useRef<HTMLButtonElement>(null)
-  // A new visit starts fresh unless its link explicitly selects an occasion.
-  const [filters, setFilters] = useState(() => ({
-    ...defaultExtraFilters,
-    occasion: getOccasion(occasion)?.id ?? "",
-    query: "",
-  }))
+  // Without an explicit return snapshot, a new visit starts fresh.
+  const [filters, setFilters] = useState<ReadyMadeFilters>(
+    () =>
+      initialFilters ?? {
+        ...defaultExtraFilters,
+        occasion: getOccasion(occasion)?.id ?? "",
+        query: "",
+      },
+  )
   useEffect(() => {
     try {
       const scroll = Number(sessionStorage.getItem(`${key}-scroll`) ?? 0)
@@ -59,11 +71,19 @@ export function ReadyMadeGames({
       /* A blocked store does not prevent browsing. */
     }
   }, [])
-  const leave = (action: (game: Game) => void, game: Game) => {
+  const leave = (
+    action: (game: Game) => void,
+    game: Game,
+    remember = false,
+  ) => {
     try {
       sessionStorage.setItem(`${key}-scroll`, String(window.scrollY))
     } catch {
       /* Optional. */
+    }
+
+    if (remember) {
+      rememberFilters?.(filters)
     }
 
     action(game)
@@ -239,8 +259,8 @@ export function ReadyMadeGames({
           <GameCard
             key={game.id}
             game={game}
-            open={() => leave(open, game)}
-            preview={() => leave(preview, game)}
+            open={() => leave(open, game, true)}
+            preview={() => leave(preview, game, true)}
             useGame={() => leave(useGame, game)}
             busy={installing !== null && installing !== undefined}
           />

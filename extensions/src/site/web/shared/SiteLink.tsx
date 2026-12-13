@@ -29,6 +29,7 @@ export function SiteLink({
     ...props,
     onClick: (event: MouseEvent<HTMLAnchorElement>) => {
       props.onClick?.(event)
+
       if (
         !event.defaultPrevented &&
         url.origin === window.location.origin &&

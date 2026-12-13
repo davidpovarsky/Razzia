@@ -68,6 +68,10 @@ function requireMediaString(value: unknown): string {
   return value
 }
 
+function stringContainingExpectation(value: string): unknown {
+  return expect.stringContaining(value)
+}
+
 describe("media-delete deterministic restart snapshots", () => {
   type InitializedFixtureValue = ReturnType<typeof createRecoveryFixture>
   let fixture: InitializedFixtureValue | undefined = undefined
@@ -244,7 +248,7 @@ describe("media-delete deterministic restart snapshots", () => {
 
       expect(transaction()).toMatchObject({
         allowed: false,
-        error: expect.stringContaining("Injected fsync failure"),
+        error: stringContainingExpectation("Injected fsync failure"),
       })
       expect(failedFence).toBe(true)
 
@@ -283,7 +287,7 @@ describe("media-delete deterministic restart snapshots", () => {
       )
       expect(transaction()).toMatchObject({
         allowed: false,
-        error: expect.stringContaining("requires recovery"),
+        error: stringContainingExpectation("requires recovery"),
       })
 
       expect(recoverMediaDeleteJournals(getPath)).toMatchObject({

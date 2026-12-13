@@ -178,6 +178,7 @@ def failure_diagnostic(lane, evidence):
                       "timedOut": "TEST_TIMEOUT", "interrupted": "TEST_INTERRUPTED",
                       "skipped": "SKIPPED_RESULT"}
         records = []
+        enriched_records = []
         counts = {status: 0 for status in categories}
         first = None
         for project, filename, title, test in rows:
@@ -189,6 +190,7 @@ def failure_diagnostic(lane, evidence):
                     "outcome": test["status"], "resultStatus": None,
                     "category": "NO_RECORDED_RESULT", "location": None,
                     "reportedErrorKind": None}
+            reported_errors = None
             if test["results"]:
                 result = test["results"][0]
                 require(isinstance(result, dict) and result.get("status") in categories
@@ -198,6 +200,25 @@ def failure_diagnostic(lane, evidence):
                         and all(isinstance(error, dict) for error in result["errors"])
                         and (result.get("error") is None
                              or isinstance(result["error"], dict)), "Diagnostic result fields")
+                reported_errors = []
+                for ordinal, error in enumerate(result["errors"]):
+                    detail = {"ordinal": ordinal,
+                              "reportedErrorKind": reported_error_kind(error),
+                              "location": None}
+                    error_location = error.get("location")
+                    relative_file = "packages/e2e/tests/" + filename
+                    if (isinstance(error_location, dict)
+                            and error_location.get("file") in
+                            (filename, relative_file, "/cleanup/" + relative_file,
+                             str(ROOT / relative_file))
+                            and type(error_location.get("line")) is int
+                            and type(error_location.get("column")) is int
+                            and 1 <= error_location["line"] <= 1_000_000
+                            and 1 <= error_location["column"] <= 1_000_000):
+                        detail["location"] = {"file": relative_file,
+                                              "line": error_location["line"],
+                                              "column": error_location["column"]}
+                    reported_errors.append(detail)
                 status = result["status"]
                 counts[status] += 1
                 errors = result["errors"] or ([result["error"]] if result.get("error") else [])
@@ -225,6 +246,7 @@ def failure_diagnostic(lane, evidence):
                         "TEST_FAILURE", "TEST_TIMEOUT", "TEST_INTERRUPTED", "REPORTED_ERROR"):
                     first = dict(item)
             records.append(item)
+            enriched_records.append({**item, "reportedErrors": reported_errors})
         summary = {
             "diagnosticOnly": True, "status": "COLLECTED", "report": report_ref,
             "reportedIdentities": len(records), "recordedResults": sum(counts.values()),
@@ -237,6 +259,11 @@ def failure_diagnostic(lane, evidence):
         }
         require(len(json.dumps(summary).encode("utf-8")) <= 16_384,
                 "Diagnostic public output bound")
+        # This optional field is a complete projection of result.errors only.
+        # If enrichment does not fit, absence means unavailable, never no errors.
+        enriched = {**summary, "cases": enriched_records}
+        if len(json.dumps(enriched).encode("utf-8")) <= 16_384:
+            return enriched
         return summary
     except Exception:
         return {**unavailable, "reason": reason, "report": report_ref}

@@ -37,7 +37,7 @@ import { GamePreviewSurface } from "../../components/game-preview/game-preview-s
 import { useRouter, useRouterState } from "@tanstack/react-router"
 import { siteText as t } from "../../locales"
 import { useTranslation } from "react-i18next"
-import { ReadyMadeGames } from "./ReadyMadeGames"
+import { ReadyMadeGames, type ReadyMadeFilters } from "./ReadyMadeGames"
 import { HowToPlay } from "./HowToPlay"
 import { OccasionCards } from "./OccasionCards"
 import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
@@ -80,6 +80,7 @@ export function MarketingSite() {
   const searchString = useRouterState({
     select: (state) => state.location.searchStr,
   })
+  const galleryOccasion = new URLSearchParams(searchString).get("occasion")
   const [view, setView] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get("view")
 
@@ -112,15 +113,31 @@ export function MarketingSite() {
   const [installing, setInstalling] = useState<string | null>(null)
   const [installError, setInstallError] = useState("")
   const [menu, setMenu] = useState(false)
+  const [galleryReturn, setGalleryReturn] = useState<{
+    occasion: string | null
+    filters: ReadyMadeFilters
+  }>()
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
   const currentNavView = ["product", "preview", "demo"].includes(view)
     ? "store"
     : view
   useEffect(() => {
     const onBack = () => {
-      const requested = new URLSearchParams(searchString).get("view")
+      const parameters = new URLSearchParams(searchString)
+      const requested = parameters.get("view")
+
+      if (requested === "store") {
+        setGalleryReturn((previous) =>
+          previous?.occasion === parameters.get("occasion")
+            ? previous
+            : undefined,
+        )
+      } else if (!["product", "preview", "demo"].includes(requested ?? "")) {
+        setGalleryReturn(undefined)
+      }
 
       if (isRetiredCatalogueLink(searchString)) {
+        setGalleryReturn(undefined)
         setView("store")
 
         return
@@ -149,6 +166,18 @@ export function MarketingSite() {
   }, [searchString])
 
   const go = (page: string, gameId?: string) => {
+    if (!["store", "product", "preview", "demo"].includes(page)) {
+      setGalleryReturn(undefined)
+    }
+
+    const storeSearch =
+      page === "store" &&
+      ["product", "preview", "demo"].includes(view) &&
+      galleryReturn &&
+      galleryReturn.occasion !== null
+        ? { occasion: galleryReturn.occasion }
+        : {}
+
     setView(page)
     setMenu(false)
     void router.navigate({
@@ -156,7 +185,11 @@ export function MarketingSite() {
       search:
         page === "home"
           ? {}
-          : { view: page, ...(gameId ? { game: gameId } : {}) },
+          : {
+              view: page,
+              ...(gameId ? { game: gameId } : {}),
+              ...storeSearch,
+            },
     })
     window.scrollTo(0, 0)
   }
@@ -487,7 +520,15 @@ export function MarketingSite() {
               </section>
               <ReadyMadeGames
                 key={searchString}
-                occasion={new URLSearchParams(searchString).get("occasion")}
+                occasion={galleryOccasion}
+                initialFilters={
+                  galleryReturn && galleryReturn.occasion === galleryOccasion
+                    ? galleryReturn.filters
+                    : undefined
+                }
+                rememberFilters={(filters) =>
+                  setGalleryReturn({ occasion: galleryOccasion, filters })
+                }
                 open={open}
                 preview={openPreview}
                 useGame={(game) => void useGame(game)}

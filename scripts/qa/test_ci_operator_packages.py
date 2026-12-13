@@ -668,5 +668,194 @@ class OperatorMetadataTests(unittest.TestCase):
                 operator.verify_sequence({**proof, field: value}, self.revision, self.source_run)
 
 
+    def test_failure_diagnostic_projects_flattened_aggregate_children_without_reclassifying_primary(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        test = next(test for project, filename, case, test in operator.routing.report_cases(report)
+                    if project == "webkit" and filename == "package-runtime-load.spec.ts"
+                    and case == title)
+        test["status"] = "unexpected"
+        marker = "SYNTHETIC_PRIVATE_AGGREGATE_DETAIL"
+        location = {"file": "/cleanup/packages/e2e/tests/package-runtime-load.spec.ts",
+                    "line": 255, "column": 11}
+        leaf = {"message": "page.goto: Timeout 20000ms exceeded.\n" + marker,
+                "location": {**location, "line": 77, "column": 29}}
+        closed = {"message": "browserContext.close: Target page, context or browser has been closed",
+                  "location": {**location, "line": 244, "column": 17}}
+        nested = {"message": "AggregateError: Participant setup and context cleanup failed\n" + marker,
+                  "location": {**location, "line": 200}, "cause": closed}
+        outer = {"message": "AggregateError: Runtime display failure and cleanup errors",
+                 "location": location, "cause": leaf, "stack": marker}
+        # Playwright 1.64 appends each aggregate before its recursively visited children.
+        test["results"][0].update(status="failed", error=outer,
+                                  errors=[outer, leaf, nested, closed])
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        row = next(row for row in diagnostic["cases"]
+                   if row["project"] == "webkit" and row["title"] == title)
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+        self.assertEqual(row["reportedErrorKind"], "UNCLASSIFIED")
+        self.assertEqual(row["location"], {"file": "packages/e2e/tests/package-runtime-load.spec.ts",
+                                           "line": 255, "column": 11})
+        self.assertEqual([detail["ordinal"] for detail in row["reportedErrors"]], [0, 1, 2, 3])
+        self.assertEqual([detail["reportedErrorKind"] for detail in row["reportedErrors"]],
+                         ["UNCLASSIFIED", "API_TIMEOUT", "UNCLASSIFIED", "TARGET_CLOSED"])
+        self.assertEqual(row["reportedErrors"][1]["location"],
+                         {"file": "packages/e2e/tests/package-runtime-load.spec.ts",
+                          "line": 77, "column": 29})
+        self.assertEqual(row["reportedErrors"][3]["location"],
+                         {"file": "packages/e2e/tests/package-runtime-load.spec.ts",
+                          "line": 244, "column": 17})
+        self.assertEqual(diagnostic["firstRecordedFailure"],
+                         {key: value for key, value in row.items() if key != "reportedErrors"})
+        self.assertNotIn(marker, json.dumps(diagnostic))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_redacts_untrusted_fields(self):
+        report = self.failed_report()
+        marker = "SYNTHETIC_PRIVATE_CHILD_ERROR"
+        filename = self.lane()["cases"][0]["file"]
+        locations = [
+            {"file": "/private/" + marker, "line": 1, "column": 1},
+            {"file": "https://private.invalid/" + marker, "line": 1, "column": 1},
+            {"file": filename, "line": True, "column": 1},
+            {"file": filename, "line": 1.0, "column": 1},
+            {"file": filename, "line": 1, "column": 1_000_001},
+            {"file": filename, "line": -1, "column": 1},
+            [marker],
+            None,
+        ]
+        result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        result["errors"] = [
+            {"message": {"private": marker}, "stack": marker, "snippet": marker,
+             "location": location, "ordinal": marker,
+             "cause": {"message": "page.goto: Page crashed", "value": marker}}
+            for location in locations
+        ]
+        result["errors"].append({
+            "message": "page.goto: net::ERR_CONNECTION_REFUSED at https://private.invalid/" + marker,
+            "location": {"file": "/cleanup/packages/e2e/tests/" + filename,
+                         "line": 17, "column": 3, "private": marker},
+            "value": marker,
+        })
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        details = diagnostic["cases"][0]["reportedErrors"]
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual([detail["ordinal"] for detail in details], list(range(9)))
+        self.assertEqual([detail["location"] for detail in details[:-1]], [None] * 8)
+        self.assertEqual([detail["reportedErrorKind"] for detail in details[:-1]],
+                         ["UNCLASSIFIED"] * 8)
+        self.assertEqual(details[-1]["reportedErrorKind"], "ERR_CONNECTION_REFUSED")
+        self.assertEqual(details[-1]["location"],
+                         {"file": "packages/e2e/tests/" + filename, "line": 17, "column": 3})
+        for detail in details:
+            self.assertEqual(set(detail), {"ordinal", "reportedErrorKind", "location"})
+        encoded = json.dumps(diagnostic)
+        for forbidden in (marker, "private.invalid", "/private/", "stack", "snippet", "cause"):
+            self.assertNotIn(forbidden, encoded)
+        self.assertLessEqual(len(encoded.encode()), 16_384)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_keeps_original_32_error_limit(self):
+        report = self.failed_report()
+        filename = self.lane()["cases"][0]["file"]
+        result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        result["errors"] = [
+            {"message": "page.goto: Page crashed",
+             "location": {"file": filename, "line": ordinal + 1, "column": 1}}
+            for ordinal in range(32)
+        ]
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual([detail["ordinal"] for detail in diagnostic["cases"][0]["reportedErrors"]],
+                         list(range(32)))
+        self.assertEqual(diagnostic["cases"][0]["reportedErrors"][-1]["location"]["line"], 32)
+        self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+        result["errors"].append({"message": "SYNTHETIC_EXCESS_ERROR_MUST_NOT_BE_PUBLIC"})
+        rejected = self.diagnostic(report)
+        self.assertEqual(rejected["status"], "UNAVAILABLE")
+        self.assertEqual(rejected["reason"], "MALFORMED_REPORT")
+        self.assertIsNone(rejected["reportedIdentities"])
+        self.assertNotIn("reportedErrors", json.dumps(rejected))
+        self.assertNotIn("SYNTHETIC_EXCESS_ERROR", json.dumps(rejected))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_overflow_returns_exact_legacy_summary(self):
+        report = self.report()
+        for _, filename, _, test in operator.routing.report_cases(report):
+            test["status"] = "unexpected"
+            error = {"message": "page.goto: Page crashed",
+                     "location": {"file": filename, "line": 1_000_000, "column": 1_000_000}}
+            test["results"][0].update(status="failed", error=error, errors=[error])
+        baseline = self.diagnostic(report)
+        self.assertEqual(baseline["status"], "COLLECTED")
+        self.assertTrue(all("reportedErrors" in row for row in baseline["cases"]))
+        expected = copy.deepcopy(baseline)
+        for row in expected["cases"]:
+            del row["reportedErrors"]
+        for _, _, _, test in operator.routing.report_cases(report):
+            result = test["results"][0]
+            result["errors"] = [copy.deepcopy(result["errors"][0]) for _ in range(32)]
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        raw = (self.evidence / "playwright-report.json").read_bytes()
+        expected["report"] = {"path": "playwright-report.json", "bytes": len(raw),
+                              "sha256": hashlib.sha256(raw).hexdigest()}
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic, expected)
+        self.assertEqual(json.dumps(diagnostic), json.dumps(expected))
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["recordedResults"], 12)
+        self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 12)
+        self.assertTrue(all("reportedErrors" not in row for row in diagnostic["cases"]))
+        self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_distinguishes_unrun_and_empty_arrays(self):
+        report = self.report()
+        rows = operator.routing.report_cases(report)
+        rows[0][3]["results"] = []
+        failed = rows[2][3]
+        failed["status"] = "unexpected"
+        failed["results"][0].update(status="failed", errors=[],
+                                    error={"message": "page.goto: Page crashed"})
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["recordedResults"], 11)
+        self.assertEqual(diagnostic["cases"][0]["category"], "NO_RECORDED_RESULT")
+        self.assertIsNone(diagnostic["cases"][0]["reportedErrors"])
+        self.assertEqual(diagnostic["cases"][1]["reportedErrors"], [])
+        self.assertEqual(diagnostic["cases"][2]["reportedErrors"], [])
+        self.assertEqual(diagnostic["cases"][2]["reportedErrorKind"], "PAGE_CRASHED")
+        self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+        sequence = self.report("package-sequence")
+        sequence_test = operator.routing.report_cases(sequence)[0][3]
+        sequence_test["status"] = "unexpected"
+        sequence_test["results"][0].update(
+            status="failed", errors=[{"message": "page.goto: Page crashed"}])
+        operator.write_json(self.evidence / "playwright-report.json", sequence)
+        sequence_diagnostic = operator.failure_diagnostic(self.lane("package-sequence"), self.evidence)
+        self.assertEqual(sequence_diagnostic["status"], "COLLECTED")
+        self.assertEqual(sequence_diagnostic["reportedIdentities"], 1)
+        self.assertEqual(sequence_diagnostic["recordedResults"], 1)
+        self.assertEqual(sequence_diagnostic["cases"][0]["reportedErrors"],
+                         [{"ordinal": 0, "reportedErrorKind": "PAGE_CRASHED", "location": None}])
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane("package-sequence"), sequence, self.evidence)
+
+
 if __name__ == "__main__":
     unittest.main()

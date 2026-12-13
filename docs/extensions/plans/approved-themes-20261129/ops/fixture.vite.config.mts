@@ -4,11 +4,44 @@ const root = "/mnt/development/projects/tadazz-approved-themes-20261129"
 const cache =
   "/mnt/development/projects/tadazz-explore-preview-90c839d-20261126"
 const require = createRequire(`${root}/packages/web/package.json`)
-const { default: react } = await import(require.resolve("@vitejs/plugin-react"))
-const { default: tailwindcss } = await import(
+
+function isPluginModule(value: unknown): value is { default: () => unknown } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "default" in value &&
+    typeof value.default === "function"
+  )
+}
+
+const reactModule: unknown = await import(
+  require.resolve("@vitejs/plugin-react")
+)
+
+if (!isPluginModule(reactModule)) {
+  throw new TypeError("The React Vite plugin must export a default factory")
+}
+
+const { default: react } = reactModule
+const tailwindcssModule: unknown = await import(
   require.resolve("@tailwindcss/vite")
 )
-const pkg = JSON.parse(readFileSync(`${root}/package.json`, "utf8"))
+
+if (!isPluginModule(tailwindcssModule)) {
+  throw new TypeError("The Tailwind Vite plugin must export a default factory")
+}
+
+const { default: tailwindcss } = tailwindcssModule
+const pkg: unknown = JSON.parse(readFileSync(`${root}/package.json`, "utf8"))
+
+if (
+  typeof pkg !== "object" ||
+  pkg === null ||
+  !("version" in pkg) ||
+  typeof pkg.version !== "string"
+) {
+  throw new TypeError("The application package must declare a string version")
+}
 
 export default {
   root: `${root}/packages/web`,
