@@ -153,3 +153,6 @@ For bug reports or feature requests, please [create an issue](https://github.com
 ## ⭐ Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Ralex91/Razzia&type=date&logscale=&legend=bottom-right)](https://www.star-history.com/#Ralex91/Razzia&type=date&logscale=&legend=bottom-right)
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)

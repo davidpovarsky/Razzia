@@ -1,0 +1,344 @@
+path	category	comparison	object	mode	bytes
+.dockerignore	אחר	זהה למקור	3dd5c2e042901e61807af1e584bd91eec13ee7b1	100644	349
+.env.example	אחר	נתיב משותף שהשתנה	f3a88e815b722168c495237489376e3a186608c0	100644	753
+.github/CONTRIBUTING.md	תיעוד וראיות	נתיב משותף שהשתנה	d2f0256578908338c5ffa7fff8ab0fb6154e6678	100644	2419
+.github/ISSUE_TEMPLATE/bug_report.yml	בנייה וכלים	זהה למקור	47fb98aca2dfa83b21d81337347c0c84e15c7a19	100644	996
+.github/ISSUE_TEMPLATE/feature_request.yml	בנייה וכלים	זהה למקור	ff78ca4e9d4c17ae9da401a557d86bd179e9e819	100644	667
+.github/actions/setup/action.yml	בנייה וכלים	נתיב משותף שהשתנה	80674d5f79546274bc271f285f1bec1ad3f6b774	100644	522
+.github/banner.png	משאבים ותרגום	זהה למקור	22948e54ed2f7c91761bd029cb0525a62a0b64c1	100644	24874
+.github/dependabot.yml	בנייה וכלים	נתיב משותף שהשתנה	808071018a09f73258064b5d2cb97468cff47a43	100644	1094
+.github/icon.svg	משאבים ותרגום	זהה למקור	d79ccebb381fa1c72f0e2454fe999b334f00297a	100644	988
+.github/logo.svg	משאבים ותרגום	זהה למקור	71c4d158fb7e073c6c7e53fa01ba9925fab29763	100644	6609
+.github/previews/1.png	משאבים ותרגום	זהה למקור	e1d20dbe049f75be15ef80ad22ddcd5aeae95b09	100644	64862
+.github/previews/2.png	משאבים ותרגום	זהה למקור	d7ca59dea23b586118893d5c1ddb39e71aeac2e7	100644	2122812
+.github/previews/3.png	משאבים ותרגום	זהה למקור	4398ac839fa337612db1ab06c5a21e555a90614d	100644	1745817
+.github/workflows/ci.yml	בנייה וכלים	נתיב משותף שהשתנה	90d4802eaab25030a1ac233ad9fba3c64d14eadf	100644	2579
+.github/workflows/docker-release.yml	בנייה וכלים	נתיב משותף שהשתנה	7ed7bc7b494fb37bd4b2b7d60589ab1719e358a2	100644	2981
+.github/workflows/tadazz-platform-ui.yml	בנייה וכלים	ללא התאמה במקור	fa3109137fd705671cc4deeb8a7a7217f9885f66	100644	705
+.gitignore	אחר	זהה למקור	6af84d49bc682fec89bdb68547940c6426962ba9	100644	58
+.prettierignore	אחר	ללא התאמה במקור	63c4202a5bf49336f99cfa9b20d1afdae88812ad	100644	168
+.prettierrc.json	אחר	ללא התאמה במקור	8152947c792c5efdcacabf83db1ab8728fba76a1	100644	209
+.vscode/extensions.json	אחר	נתיב משותף שהשתנה	140bf3baec7c8f98944dcd446e89adccaf3c34d2	100644	352
+.vscode/settings.json	אחר	נתיב משותף שהשתנה	562d38dac9713d681875d7941e574abeca42a2ee	100644	547
+Dockerfile	אחר	נתיב משותף שהשתנה	cb701bcf9040a9d2d22e9d66d7414f36ca01ac10	100644	888
+LICENSE	אחר	זהה למקור	4f4b8786a10f0a1946fa67fc3d7d8b203a16d4a1	100644	1062
+README.md	תיעוד וראיות	נתיב משותף שהשתנה	9151f1cbd43e629edf11632158fdb7071614045f	100644	5050
+TADAZZ_LICENSE.md	תיעוד וראיות	ללא התאמה במקור	fa0cfd88a4236d81f60fb20badadb99bd0626066	100644	3806
+compose.yml	בנייה וכלים	נתיב משותף שהשתנה	e803a3095b8dc90bf24036d4b00a5fbca7d08671	100644	316
+docker/nginx.conf	אחר	נתיב משותף שהשתנה	bd4a362b8bf3e864d719a80e5b9d02d74b8262cd	100644	1150
+docker/supervisord.conf	אחר	ללא התאמה במקור	e36ac6e38ca752a180b75457b0e6337527af99c3	100644	550
+docs/README.md	תיעוד וראיות	זהה למקור	24bdb2c8492d20f47d3cab45043e5971dec0b6af	100644	885
+docs/branding.md	תיעוד וראיות	זהה למקור	f0ea22d3e61cf56e000ece1661dea1ff3ac1cb09	100644	1223
+docs/configuration.md	תיעוד וראיות	נתיב משותף שהשתנה	faa92078824f8e637946d15f9bd6a237f084924f	100644	2736
+docs/http-api.md	תיעוד וראיות	זהה למקור	2ed7d1eb5ab24ff24a904a4f9270a80662f7fdc9	100644	9816
+docs/quiz.md	תיעוד וראיות	נתיב משותף שהשתנה	68a8d6848821602e2ffc37e636a4c80ae10c650a	100644	6890
+docs/reverse-proxy.md	תיעוד וראיות	זהה למקור	ad41a2cb69dfb6603a6415b738785e44228aa238	100644	3044
+docs/testing.md	תיעוד וראיות	זהה למקור	c04bb36f69c147948f4b48950ba1820d072b3504	100644	4314
+docs/websocket-protocol.md	תיעוד וראיות	זהה למקור	468f023df88959785700c19160b832682bd65f0c	100644	21306
+oxlint.config.ts	מימוש נוסף	זהה למקור	4cdd3493ad1f42805caaa0af6255bf81e79b5096	100644	11606
+package.json	בנייה וכלים	נתיב משותף שהשתנה	a321e255775dcddf9237f6ebe4d04215341e1bef	100644	1284
+packages/common/.gitignore	אחר	זהה למקור	b512c09d476623ff4bf8d0d63c29b784925dbdf8	100644	12
+packages/common/package.json	בנייה וכלים	זהה למקור	cd43760c7ff5cfd2b1f004f96c2dbed34db54c67	100644	215
+packages/common/src/constants.ts	מימוש נוסף	זהה למקור	6a31800339ba2449150ac59a294eb10e2676554f	100644	3901
+packages/common/src/questions/estimation.test.ts	בדיקות	ללא התאמה במקור	fa2b66e45cacb07fb39e7f49775019d49eee244d	100644	737
+packages/common/src/questions/estimation.ts	מימוש נוסף	זהה למקור	70eabb62884240c59e9a3a2c4ee446e67ce7ed32	100644	320
+packages/common/src/questions/options.ts	מימוש נוסף	זהה למקור	b4f5460797f63f4d34446ccd636e27944c13cd9b	100644	447
+packages/common/src/types/auth.ts	מודלים וחוזים	זהה למקור	b9fb950f3d1407477612bd4b5cf76483d3a0ac85	100644	469
+packages/common/src/types/game/index.ts	מודלים וחוזים	נתיב משותף שהשתנה	671d6c8e4b6e21b707ead876d2ad1ae7d9d1f6da	100644	2764
+packages/common/src/types/game/socket.ts	מודלים וחוזים	נתיב משותף שהשתנה	569af55c024d791c3e4b78784ec34356f63a70ea	100644	2971
+packages/common/src/types/game/status.ts	מודלים וחוזים	זהה למקור	6c860ee77f25f8a69a72e2165e678ebd176f8ce6	100644	1982
+packages/common/src/validators/auth.ts	מימוש נוסף	נתיב משותף שהשתנה	4b8c035ca4fde765325a85799ddfa66704a4aaec	100644	847
+packages/common/src/validators/game.test.ts	בדיקות	ללא התאמה במקור	9df3754faf5c709eb186be3d789b5509f47292f8	100644	825
+packages/common/src/validators/game.ts	מימוש נוסף	נתיב משותף שהשתנה	c38b36d422c45ba86c6273529d0c5b7bf165aa04	100644	986
+packages/common/src/validators/questions/choice.ts	מימוש נוסף	נתיב משותף שהשתנה	e45f122eb21890a8e2d1620652b1d62a063684a4	100644	788
+packages/common/src/validators/questions/estimation.ts	מימוש נוסף	נתיב משותף שהשתנה	f82d7707ca76addda290b41ee615b9374ad43c53	100644	1253
+packages/common/src/validators/questions/index.ts	מימוש נוסף	נתיב משותף שהשתנה	6783ca2ffd94f3d47edcb8d05942761c8ded467b	100644	713
+packages/common/src/validators/quizz.test.ts	בדיקות	ללא התאמה במקור	a3a3d02548a402f336157160bb4ae270d77d7458	100644	5438
+packages/common/src/validators/quizz.ts	מימוש נוסף	נתיב משותף שהשתנה	2c67e77e1ddf5744d8b439a0976a28c1f0de8341	100644	3795
+packages/common/src/validators/socket.ts	מימוש נוסף	נתיב משותף שהשתנה	5a4df0ac6b619756eb901212fc09deec945aebf1	100644	1013
+packages/common/tsconfig.json	אחר	זהה למקור	74a77b206c2a2c1992e971a20f5db0f0e6fc7889	100644	249
+packages/e2e/.gitignore	אחר	זהה למקור	88dbda8e1967f078e62d22edb8abb0876b09c05d	100644	52
+packages/e2e/fixtures/quizz/basic.json	בדיקות	זהה למקור	945eafd04b3de53778238c8cf0029bad48785d4b	100644	448
+packages/e2e/fixtures/quizz/reveal.json	בדיקות	זהה למקור	240c1b3d77f2b00a61a6efeaea6bc7cd1a245e84	100644	524
+packages/e2e/fixtures/quizz/scoring.json	בדיקות	זהה למקור	3b103d20b921c29b33fce909ad2609d75a778c2c	100644	1220
+packages/e2e/fixtures/quizz/survey.json	בדיקות	זהה למקור	863ff0103e9afb92b5931966c61aab8df88695a1	100644	260
+packages/e2e/package.json	בנייה וכלים	נתיב משותף שהשתנה	bef705c644fcadfd25ed482b4837b3591d809e97	100644	276
+packages/e2e/playwright.config.ts	מימוש נוסף	נתיב משותף שהשתנה	6f2aaac13a1d439229f7e4ec5bf0418dfbc211b7	100644	1616
+packages/e2e/tests/branding.spec.ts	בדיקות	זהה למקור	45d36172db4c52996416c4a5bb098e1d546a322c	100644	1162
+packages/e2e/tests/editor.spec.ts	בדיקות	נתיב משותף שהשתנה	93ac393e3b50b62543275455de43f82e1b4d9bc3	100644	13928
+packages/e2e/tests/extras.spec.ts	בדיקות	זהה למקור	9b86fcd9f676aa60840db265907932284833cc79	100644	3050
+packages/e2e/tests/flow.spec.ts	בדיקות	זהה למקור	98248827d3b7304bb3d9d70a4dd6b5fb6906999e	100644	5431
+packages/e2e/tests/game.spec.ts	בדיקות	זהה למקור	114faa4a41c2f0046082307b32b40bde46193b17	100644	4833
+packages/e2e/tests/manager.spec.ts	בדיקות	זהה למקור	95b7da1c38ad0ea06246c9eb78fe1a5e91c70570	100644	1687
+packages/e2e/tests/media-library.spec.ts	בדיקות	זהה למקור	028e4dcf4d753332c04836b8a6780f0cc886b56c	100644	4902
+packages/e2e/tests/quizz-types.spec.ts	בדיקות	זהה למקור	837a05c56d5b2b8ee4ac5de6cdea2240ae79ab3c	100644	2262
+packages/e2e/tests/results.spec.ts	בדיקות	זהה למקור	453181a76a31c86fb5ee2afa1dd9961a276ca78a	100644	5744
+packages/e2e/tests/reveal.spec.ts	בדיקות	זהה למקור	73383435f95f310793b2b955b933787a1ee96015	100644	2494
+packages/e2e/tests/settings.spec.ts	בדיקות	זהה למקור	3ba7b20ce3370891f423d9ffa1affb4f6b5c6811	100644	2933
+packages/e2e/tsconfig.json	אחר	זהה למקור	ad072f3a5fac8f7251b3a1474a653cfea6309cf9	100644	272
+packages/e2e/utils/constants.ts	מימוש נוסף	זהה למקור	7d92bf5b150a304f9bbc018913a435da393317c9	100644	312
+packages/e2e/utils/editor.ts	מימוש נוסף	נתיב משותף שהשתנה	8ea3f93ddad689bf197c644c51b941338d160371	100644	2691
+packages/e2e/utils/fixtures.ts	מימוש נוסף	זהה למקור	6d1e316469169b83d9ae2cf175b05e4b40748676	100644	1028
+packages/e2e/utils/i18n.ts	מימוש נוסף	נתיב משותף שהשתנה	c0c19f813617e1348f16dde7b5f847d51e8daa8f	100644	940
+packages/e2e/utils/manager.ts	מימוש נוסף	זהה למקור	768e1eb79aa27df0a7d5065b4d895a2983d3dbb7	100644	1117
+packages/e2e/utils/media.ts	מימוש נוסף	נתיב משותף שהשתנה	73b682b09e292d16b6fbb3ba8782182cb10e91b1	100644	1111
+packages/e2e/utils/player.ts	מימוש נוסף	זהה למקור	b52467f82aac87d832998f51dc0d6fa5a0e37e12	100644	1243
+packages/e2e/utils/results.ts	מימוש נוסף	נתיב משותף שהשתנה	bb69090509f100b96bc88904bf771ec3004f281d	100644	515
+packages/socket/.gitignore	אחר	זהה למקור	76add878f8dd778c3381fb3da45c8140db7db510	100644	17
+packages/socket/package.json	בנייה וכלים	נתיב משותף שהשתנה	909a6a74001c5a2068d70d0813d2aedce9dbf615	100644	712
+packages/socket/rolldown.config.js	מימוש נוסף	זהה למקור	f84f234dece79950f462c5fa30b257eb2295728b	100644	309
+packages/socket/src/api/api.test.ts	בדיקות	ללא התאמה במקור	599266799598c2fa5649d26a27e4bab4ed4d8c42	100644	12005
+packages/socket/src/api/factory.ts	שירותים וגישור	נתיב משותף שהשתנה	3f28174bad087b06469776323a9a9875e8f62e75	100644	233
+packages/socket/src/api/index.ts	שירותים וגישור	נתיב משותף שהשתנה	0f333eecb3468a0cc9b24fc28334357159d9ecb5	100644	584
+packages/socket/src/api/middleware.ts	שירותים וגישור	נתיב משותף שהשתנה	d1a9b639c05a9d9d2e789130bc6d7270a6208c02	100644	1428
+packages/socket/src/api/routes/auth.ts	ניווט ופעולות	נתיב משותף שהשתנה	cd91a5034329e09543bc34370f9317ee96a0cc9a	100644	2920
+packages/socket/src/api/routes/games.ts	ניווט ופעולות	נתיב משותף שהשתנה	a0e36e01ce8063cde7dcaa0c085f92349a086e03	100644	3834
+packages/socket/src/api/routes/media.ts	ניווט ופעולות	נתיב משותף שהשתנה	cdda51bdeefd98596c934e42526c04bd7d1a0c80	100644	1222
+packages/socket/src/api/routes/quizz.ts	ניווט ופעולות	נתיב משותף שהשתנה	a897e39ae87e78400f99c5581088c16c2d4727b0	100644	1063
+packages/socket/src/api/routes/results.ts	ניווט ופעולות	נתיב משותף שהשתנה	0fbc125116d649483d492540518fe0b0dc149414	100644	602
+packages/socket/src/api/validation.ts	שירותים וגישור	זהה למקור	6d66309b854e5f7bd8b3b7c31486f1ea047fa9ad	100644	398
+packages/socket/src/app.ts	מימוש נוסף	נתיב משותף שהשתנה	760d4b50ff4a56c9dca062c746b6675b1b1ef3aa	100644	3493
+packages/socket/src/env.ts	מימוש נוסף	זהה למקור	e08cdb04ae1b5502f5a0211b2aa2cf553d97bc86	100644	1106
+packages/socket/src/handlers/game.test.ts	בדיקות	ללא התאמה במקור	5b2ebba89954fd89a8c2715f83603f90c1006c43	100644	16641
+packages/socket/src/handlers/game.ts	מימוש נוסף	נתיב משותף שהשתנה	a5a7706c31215a52a181ba21e65b259c873865f2	100644	4225
+packages/socket/src/handlers/types.ts	מודלים וחוזים	זהה למקור	25d526d66e7522cd4485bf1b4f298542f2ee2c39	100644	200
+packages/socket/src/index.ts	מימוש נוסף	זהה למקור	fa51da9a426bfec0f8db55c64cd31fd7d4d5a5a1	100644	843
+packages/socket/src/services/auth.test.ts	בדיקות	ללא התאמה במקור	5d537e6ea2d7a4ec199ba1abb6bc52035e327718	100644	2344
+packages/socket/src/services/auth.ts	שירותים וגישור	נתיב משותף שהשתנה	c4130dad283465eb4cd50ba2188f053dffd3c67c	100644	2030
+packages/socket/src/services/config.test.ts	בדיקות	ללא התאמה במקור	12072819512e2165abb676608fccb3807ccec89b	100644	4401
+packages/socket/src/services/config.ts	שירותים וגישור	נתיב משותף שהשתנה	3d92932e64e6df88261037ce0663716aea1bfec1	100644	6895
+packages/socket/src/services/errors.ts	שירותים וגישור	זהה למקור	c30a23b72304818a8ac471ca494347c22cb892d4	100644	827
+packages/socket/src/services/game/cooldown-timer.ts	שירותים וגישור	נתיב משותף שהשתנה	801ab4509229a13c3520a58bbfa992069ef843ff	100644	1219
+packages/socket/src/services/game/game.test.ts	בדיקות	ללא התאמה במקור	56cd4347688c9da594497f6a0d1a1c33e9b7f37f	100644	19698
+packages/socket/src/services/game/index.ts	שירותים וגישור	נתיב משותף שהשתנה	eb4fea034344bf534fd322988307c2aa08f82d6f	100644	9913
+packages/socket/src/services/game/player-manager.ts	שירותים וגישור	נתיב משותף שהשתנה	3c6f652a2c006cc58466b6500e7a94aa0906973b	100644	3439
+packages/socket/src/services/game/round-manager.ts	שירותים וגישור	נתיב משותף שהשתנה	9a39887e8732a776d51aeb8965ff9e15a496fa19	100644	14735
+packages/socket/src/services/io.ts	שירותים וגישור	זהה למקור	d6e0115a1ded88971959815d75bda720b4f7aa4c	100644	298
+packages/socket/src/services/media.test.ts	בדיקות	ללא התאמה במקור	c84a5664f79e5f48a05a024d622cb34618eef8dd	100644	1967
+packages/socket/src/services/media.ts	שירותים וגישור	נתיב משותף שהשתנה	fb30914deae84587f676682c87c7a508892df05d	100644	2985
+packages/socket/src/services/registry.test.ts	בדיקות	ללא התאמה במקור	cb0c66c6a3b9a0fc6b5f0aeb8e5979df28c2c24e	100644	1566
+packages/socket/src/services/registry.ts	שירותים וגישור	נתיב משותף שהשתנה	6fd89b7f8429cc9ccc36752c5db76310a95a4913	100644	4349
+packages/socket/src/services/scoring/estimation.ts	שירותים וגישור	נתיב משותף שהשתנה	8a5408395d876f0eaf4b969317b09364fee6c157	100644	750
+packages/socket/src/services/scoring/index.ts	שירותים וגישור	זהה למקור	d01429fcebf118e8344d1be6f24fbae9b34707da	100644	437
+packages/socket/src/services/scoring/multi.ts	שירותים וגישור	נתיב משותף שהשתנה	60418b1b24b95071ec1d2d70ca631a826ec685c6	100644	1539
+packages/socket/src/services/scoring/round.test.ts	בדיקות	ללא התאמה במקור	ceadbffd4d3f212d2d3b68bbca39942fc6732853	100644	2915
+packages/socket/src/services/scoring/round.ts	שירותים וגישור	זהה למקור	1b10281f70756ef6388008b7aa436198a700da27	100644	1433
+packages/socket/src/services/scoring/scoring.test.ts	בדיקות	ללא התאמה במקור	e2ca3bc0d218908b3117b26417ce1767f27015b1	100644	2206
+packages/socket/src/services/scoring/single.ts	שירותים וגישור	נתיב משותף שהשתנה	28edd581f2d0a49e0cbecc49abeb95f81c3ab56b	100644	455
+packages/socket/src/test/fake-io.ts	בדיקות	נתיב משותף שהשתנה	4c8bf3e135c263f743f7af8d44a71b4ebf5dd8ab	100644	1440
+packages/socket/src/test/fixtures.ts	בדיקות	נתיב משותף שהשתנה	ab8061325d1e092748dfe40ca6ace7c571c87f6c	100644	1135
+packages/socket/src/test/setup.ts	בדיקות	זהה למקור	e4482ba7d886098abb5b7a8bd0e7c274fe464da4	100644	422
+packages/socket/src/utils/file.ts	מימוש נוסף	זהה למקור	6c3c7615b3dd333adcd0cd013565d810462a99b2	100644	491
+packages/socket/src/utils/game.ts	מימוש נוסף	נתיב משותף שהשתנה	433c148229fdc297919fca0757d74b910e5f4f1c	100644	2363
+packages/socket/src/utils/nickname.ts	מימוש נוסף	זהה למקור	439ffdf9aa6348ad33afbc7636ba369635a9204c	100644	1307
+packages/socket/src/utils/sleep.ts	מימוש נוסף	זהה למקור	344aa83123e0f37f6bfa7508e7414dc715c8e012	100644	209
+packages/socket/src/utils/socket.ts	מימוש נוסף	נתיב משותף שהשתנה	1ed0483aff0e59273877bb141321aabc258006e4	100644	140
+packages/socket/src/utils/utils.test.ts	בדיקות	ללא התאמה במקור	b108904da67b4a465806efd9ba614395cf7a8701	100644	2606
+packages/socket/tsconfig.json	אחר	זהה למקור	ad072f3a5fac8f7251b3a1474a653cfea6309cf9	100644	272
+packages/web/.gitignore	אחר	זהה למקור	66495b53350953b3ea00a858deea6906f0f67dc9	100644	263
+packages/web/.prettierignore	אחר	זהה למקור	cc71e294381079142d45988ce51fb1591de166d8	100644	11
+packages/web/index.html	מימוש נוסף	נתיב משותף שהשתנה	608c514365e98b99fcb62f30dcdf93c59f8fbe47	100644	400
+packages/web/package.json	בנייה וכלים	נתיב משותף שהשתנה	934a58de8583f24c26aedb67815c39a3f1c74973	100644	1559
+packages/web/public/icon.svg	משאבים ותרגום	זהה למקור	d79ccebb381fa1c72f0e2454fe999b334f00297a	100644	988
+packages/web/public/sounds/answersMusic.mp3	משאבים ותרגום	זהה למקור	c182028b7a55428da9684539c4926cd6cf6cd963	100644	1246763
+packages/web/public/sounds/answersSound.mp3	משאבים ותרגום	זהה למקור	aa01044905b14cf01fbc39e4e6412d629fe6a254	100644	28212
+packages/web/public/sounds/boump.mp3	משאבים ותרגום	זהה למקור	42862b8c3de39d9b9d38c52401b434ad8dd335dc	100644	5878
+packages/web/public/sounds/first.mp3	משאבים ותרגום	זהה למקור	a78ac4322561f287c78ab26f26c0e8150260a29d	100644	164093
+packages/web/public/sounds/results.mp3	משאבים ותרגום	זהה למקור	172af89d6eb1173db6490ddd95e5c4e53acb0a0a	100644	52845
+packages/web/public/sounds/second.mp3	משאבים ותרגום	זהה למקור	59ef123e4db69f4331b18efbdb97f5f4ea14eca9	100644	77750
+packages/web/public/sounds/show.mp3	משאבים ותרגום	זהה למקור	d11b30da8815f9df25f3eeda0d05a0108fc21edc	100644	7941
+packages/web/public/sounds/snearRoll.mp3	משאבים ותרגום	זהה למקור	0293b2d1f1592b48ade93f9a873b379746b69a6d	100644	390765
+packages/web/public/sounds/three.mp3	משאבים ותרגום	זהה למקור	23c47a3956bc5a841de6c25022ef4126d1480e8a	100644	61238
+packages/web/src/assets/background.png	משאבים ותרגום	זהה למקור	8ed76ec5013fd0e77b3cb2aabc7d259456af9ee5	100644	2777381
+packages/web/src/assets/logo.svg	משאבים ותרגום	זהה למקור	71c4d158fb7e073c6c7e53fa01ba9925fab29763	100644	6609
+packages/web/src/branding.ts	מימוש נוסף	זהה למקור	1bf5b998c857b23314f8da61a86b7d77d9c8e758	100644	2175
+packages/web/src/components/AlertDialog.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	8454872ee21c174dd29de7e80ff54140d9489e31	100644	2055
+packages/web/src/components/Background.tsx	רכיבי ממשק	נתיב משותף שהשתנה	5126f008261fbfe0e77c3a7e4b6222b00a621274	100644	1488
+packages/web/src/components/Button.tsx	רכיבי ממשק	נתיב משותף שהשתנה	0c877dd8a52aeb0b96f59e9a346cc8d9a266ae90	100644	1065
+packages/web/src/components/Card.tsx	רכיבי ממשק	נתיב משותף שהשתנה	a9582b9bb8dc3b8ee086c339c2cf37c0e5ffd19a	100644	437
+packages/web/src/components/Combobox.tsx	רכיבי ממשק	נתיב משותף שהשתנה	efe91c17e1ee23238cf4bc4a6601ff459db1ffc4	100644	3861
+packages/web/src/components/ErrorPage.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	6fccf08a78ab32522fa4e3683b22dae9a359354f	100644	1284
+packages/web/src/components/GameBackground.tsx	רכיבי ממשק	זהה למקור	44fc7b5401ae0f7c1fb3ed4f77b5f5da08ad14e2	100644	547
+packages/web/src/components/GithubIcon.tsx	רכיבי ממשק	זהה למקור	26ab84eeb29b61b634a742c1af368a8c3769651f	100644	1012
+packages/web/src/components/Input.tsx	רכיבי ממשק	נתיב משותף שהשתנה	d5727e2b315bb505b4b9dc9e747548252ed19fe8	100644	541
+packages/web/src/components/LanguageSwitcher.tsx	רכיבי ממשק	נתיב משותף שהשתנה	86a4944ffcbc9fed10d2c170fa70b047e171db02	100644	1449
+packages/web/src/components/Loader.tsx	רכיבי ממשק	זהה למקור	0733cebf25709baac4a4c4d7a588d4c8d02c4a28	100644	1006
+packages/web/src/components/NotFound.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3508443f760efd206884f30528fc4b23f8a88e3b	100644	936
+packages/web/src/components/PinInput.tsx	רכיבי ממשק	נתיב משותף שהשתנה	d1530d48b74066ed4231489eb773f7c647ac578d	100644	2508
+packages/web/src/components/QuestionMedia.tsx	רכיבי ממשק	נתיב משותף שהשתנה	c7455b32c8bae1f31a001e335f5f87515b4c8f2a	100644	992
+packages/web/src/components/Select.tsx	רכיבי ממשק	נתיב משותף שהשתנה	750b1f2db62285ac956042c5191692f925138280	100644	2292
+packages/web/src/components/Skeleton.tsx	רכיבי ממשק	נתיב משותף שהשתנה	b863d6ad0ad94a781f95a94f2cba2416d26f2575	100644	482
+packages/web/src/components/Switch.tsx	רכיבי ממשק	נתיב משותף שהשתנה	196664f9afbf927b6cee2cf544fa7410c18c395e	100644	746
+packages/web/src/components/Toaster.tsx	רכיבי ממשק	זהה למקור	325c95ab61d46328fa2171e662501bd51cb51a4b	100644	419
+packages/web/src/components/ToggleGroup.tsx	רכיבי ממשק	נתיב משותף שהשתנה	19c6bf5fc27676a9d053eab80aadda9fc14ee9e0	100644	1494
+packages/web/src/components/Tooltip.tsx	רכיבי ממשק	נתיב משותף שהשתנה	2ab6cc75a7e8a361a2dfaa562c2057decf38e731	100644	865
+packages/web/src/components/forms/FieldError.tsx	רכיבי ממשק	נתיב משותף שהשתנה	4bc5df56bdb8aac306a305b1f990601dd0487d6a	100644	748
+packages/web/src/components/forms/NumberField.tsx	רכיבי ממשק	נתיב משותף שהשתנה	62aad902b1c79bf7d3ff48fdccd2534a03cf47b1	100644	1590
+packages/web/src/features/game/components/AnswerButton.tsx	רכיבי ממשק	נתיב משותף שהשתנה	844ed7b7d77c1d10c3fa17c3e66825ff4f8ef638	100644	2213
+packages/web/src/features/game/components/AnswerNote.tsx	רכיבי ממשק	נתיב משותף שהשתנה	e5fef8f5330fe1e4b94519a2df2dafebef74074a	100644	600
+packages/web/src/features/game/components/GameSettingsModal/AnswersOnly.tsx	רכיבי ממשק	נתיב משותף שהשתנה	6f8b5f0a5d139b67c438cda44ab7d915f957f2bc	100644	907
+packages/web/src/features/game/components/GameSettingsModal/AutoAdvance.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3d1917d8fc0d0110e980fec520dddd231591365c	100644	1555
+packages/web/src/features/game/components/GameSettingsModal/GeneratedUsernames.tsx	רכיבי ממשק	נתיב משותף שהשתנה	ce1b798e722aa67097e432fbacce160c011e4aaf	100644	949
+packages/web/src/features/game/components/GameSettingsModal/SettingRow.tsx	רכיבי ממשק	נתיב משותף שהשתנה	d1ab2d7e814e0c8f67c33e986a6908f41ed38450	100644	599
+packages/web/src/features/game/components/GameSettingsModal/index.tsx	רכיבי ממשק	נתיב משותף שהשתנה	c2a085bbe6bf15b88a63833e40b319c5b6854962	100644	3873
+packages/web/src/features/game/components/GameWrapper.tsx	רכיבי ממשק	נתיב משותף שהשתנה	6bec23d2f2b7cb168852674b7a2b2a787a8a646a	100644	7815
+packages/web/src/features/game/components/PlayerConnectionStatus.tsx	רכיבי ממשק	נתיב משותף שהשתנה	fb6837a59d4fb0b90239124181b9e03aa6239f5e	100644	1574
+packages/web/src/features/game/components/PreparedAnswers.tsx	רכיבי ממשק	נתיב משותף שהשתנה	7ccfbf193cb631156031ab6982296030fd321a9b	100644	836
+packages/web/src/features/game/components/QuestionDialog.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	f5f5ee04c7fd49818e13361e80bc2d4e8fc39f05	100644	2413
+packages/web/src/features/game/components/RoomLockButton.tsx	רכיבי ממשק	נתיב משותף שהשתנה	c5c89414d9e394c1b79430ed22c21b6969e51645	100644	1186
+packages/web/src/features/game/components/icons/CricleCheck.tsx	משאבים ותרגום	זהה למקור	4caec62c41f5ca480aaff7f75ab78cf27050f28e	100644	1434
+packages/web/src/features/game/components/icons/CricleXmark.tsx	משאבים ותרגום	זהה למקור	8f7d6fa47f4c4c95a6ced8424f9db012579d0c7f	100644	1606
+packages/web/src/features/game/components/icons/Fire.tsx	משאבים ותרגום	זהה למקור	450085304de3b8d1b31989074dd288c38b647581	100644	1357
+packages/web/src/features/game/components/join/Reconnect.tsx	רכיבי ממשק	נתיב משותף שהשתנה	47c000f4d38a1a16710415412b4fc0c37207b8fb	100644	2057
+packages/web/src/features/game/components/join/Room.tsx	רכיבי ממשק	נתיב משותף שהשתנה	f5552e61f784dac2439bbdfe876cf2d214607a7c	100644	1859
+packages/web/src/features/game/components/join/Username.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3cc897b47826f2f67144b754176568478e95e664	100644	2800
+packages/web/src/features/game/components/states/Answers.tsx	מצב ובקרים	נתיב משותף שהשתנה	9478f30ea69146f2c1ab8fb99025976b9d7c657c	100644	5556
+packages/web/src/features/game/components/states/Leaderboard.tsx	מצב ובקרים	נתיב משותף שהשתנה	edefe0c538687f1f60b83a1187356dff2af0d25e	100644	3763
+packages/web/src/features/game/components/states/PlayerFinished.tsx	מצב ובקרים	נתיב משותף שהשתנה	714280d844c14419f55cc52386151de0be0bc2db	100644	1011
+packages/web/src/features/game/components/states/Podium.tsx	מצב ובקרים	נתיב משותף שהשתנה	c0a0351ee11ee3a50fd6b4e44878205acdfbc1fe	100644	6864
+packages/web/src/features/game/components/states/Prepared.tsx	מצב ובקרים	נתיב משותף שהשתנה	9cc1358700124ae30d5e7e8e9330b2f456eea098	100644	990
+packages/web/src/features/game/components/states/Question.tsx	מצב ובקרים	נתיב משותף שהשתנה	31b1a52e94e9846a8d88e0ee590729ab02c9458e	100644	1308
+packages/web/src/features/game/components/states/Responses.tsx	מצב ובקרים	נתיב משותף שהשתנה	f9af246ef2f504e38f59d35c6c98056c9983b873	100644	3623
+packages/web/src/features/game/components/states/Result.tsx	מצב ובקרים	נתיב משותף שהשתנה	9f5b2ccd31e49fb87026b8d1051a39a394fc8bcb	100644	1839
+packages/web/src/features/game/components/states/Room.tsx	מצב ובקרים	נתיב משותף שהשתנה	02990dde8d0cb4cdfee9de36c82ca5e550bb99c4	100644	6152
+packages/web/src/features/game/components/states/Start.tsx	מצב ובקרים	נתיב משותף שהשתנה	559807db77bc91d434476266bd5f8deb293403f6	100644	1612
+packages/web/src/features/game/components/states/Summary.tsx	מצב ובקרים	נתיב משותף שהשתנה	e9b472a240e7b4cfd22e9092c89f931b483d9a22	100644	2429
+packages/web/src/features/game/components/states/Wait.tsx	מצב ובקרים	נתיב משותף שהשתנה	f8f530344f35bde962e419fe77672b4a5f601774	100644	647
+packages/web/src/features/game/contexts/socket-context.tsx	מימוש נוסף	נתיב משותף שהשתנה	1a42b7f4c193070c8a65cd43c0402d01834de394	100644	3851
+packages/web/src/features/game/hooks/useSocketConnection.ts	מימוש נוסף	נתיב משותף שהשתנה	95e7f4110633dc6e0290792246d289a060b2d8cd	100644	617
+packages/web/src/features/game/queries.ts	מימוש נוסף	נתיב משותף שהשתנה	69d980ad52fce302f054116c7ca0ddb22e628687	100644	526
+packages/web/src/features/game/stores/manager.tsx	מצב ובקרים	נתיב משותף שהשתנה	d6dc7f30acab9922c264f85d57f9f23f420ceeef	100644	989
+packages/web/src/features/game/stores/player.tsx	מצב ובקרים	נתיב משותף שהשתנה	31cadcba8422014eb4f809a9fff2e43eb2d14ed0	100644	1163
+packages/web/src/features/game/stores/question.tsx	מצב ובקרים	נתיב משותף שהשתנה	eacc119ae48e915138bc574f304838373d8b0d4b	100644	398
+packages/web/src/features/game/utils/constants.ts	מימוש נוסף	נתיב משותף שהשתנה	17410a27a002f8706e15322a5fe7029e3841f8ea	100644	2838
+packages/web/src/features/game/utils/createStatus.ts	מימוש נוסף	זהה למקור	8c9dba4a62c59dc50e47046c8f46c80eb7eb8f20	100644	190
+packages/web/src/features/game/utils/score.ts	מימוש נוסף	זהה למקור	ea1b1a19834b7802e72ce45cfa8fe0720a7d7578	100644	528
+packages/web/src/features/manager/components/ManagerPassword.tsx	רכיבי ממשק	נתיב משותף שהשתנה	ebfb47c17b35cfa65eaa5a8e891b9e3e76489d7d	100644	1049
+packages/web/src/features/manager/components/ResultModal/ResultModalAnswers.tsx	רכיבי ממשק	נתיב משותף שהשתנה	43d059650febafdfbbaab7455bc8bd3f7bae83dd	100644	7396
+packages/web/src/features/manager/components/ResultModal/ResultModalHeader.tsx	רכיבי ממשק	נתיב משותף שהשתנה	1dcb3cb1799fa434e05c4638d14b84b00d4a4beb	100644	1684
+packages/web/src/features/manager/components/ResultModal/ResultModalStats.tsx	רכיבי ממשק	נתיב משותף שהשתנה	d2e6db90313133fc0e18a488b076c6c1f8416e4a	100644	2340
+packages/web/src/features/manager/components/ResultModal/ResultModalTable.tsx	רכיבי ממשק	נתיב משותף שהשתנה	fe56af689eabb8b8d4deb752d0839321ec28146b	100644	4010
+packages/web/src/features/manager/components/ResultModal/index.tsx	רכיבי ממשק	נתיב משותף שהשתנה	37c50ea22320c8abc4a8b0c5aa468e64ce1d7afd	100644	1435
+packages/web/src/features/manager/components/configurations/ConfigManageQuizz.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3f9a73961bd5e100aec95893eb29a962525e1415	100644	5656
+packages/web/src/features/manager/components/configurations/ConfigResults.tsx	רכיבי ממשק	נתיב משותף שהשתנה	8f6d9600bdbe9147e5f1c6e9bfbdaea8dbffa703	100644	3640
+packages/web/src/features/manager/components/configurations/ConfigSelectQuizz.tsx	רכיבי ממשק	נתיב משותף שהשתנה	ef4c29d4b6c98444f073ef61c379a2d7121c02a0	100644	3509
+packages/web/src/features/manager/components/configurations/ConfigTabButton.tsx	רכיבי ממשק	נתיב משותף שהשתנה	0abf8d2410a52be645fdd9978d2d0021a3030692	100644	538
+packages/web/src/features/manager/components/configurations/index.tsx	רכיבי ממשק	נתיב משותף שהשתנה	807de01d050bfdc8920298eeaf8cb51a5801c86a	100644	2969
+packages/web/src/features/manager/contexts/result-modal-context.tsx	מימוש נוסף	נתיב משותף שהשתנה	f6ea782f9701e0ffdb240cea25d327f86d341aa7	100644	2464
+packages/web/src/features/manager/queries.ts	מימוש נוסף	נתיב משותף שהשתנה	7f0423564b89c3efb5f16932fc6f1c9271e4557d	100644	1991
+packages/web/src/features/questions/estimation/components/EstimationAnswers.tsx	רכיבי ממשק	נתיב משותף שהשתנה	4c674e9c99360b1082c01e6427d2be1e0c9ad469	100644	4697
+packages/web/src/features/questions/estimation/components/EstimationConfig.tsx	רכיבי ממשק	נתיב משותף שהשתנה	a5afbd44a4c43d91312e539792295e194d0f5ebc	100644	4136
+packages/web/src/features/questions/estimation/components/EstimationEditor.tsx	רכיבי ממשק	נתיב משותף שהשתנה	dcd6cb3dba609c39fc3efed93ad0886ea0e30ce6	100644	3600
+packages/web/src/features/questions/estimation/components/EstimationPrepared.tsx	רכיבי ממשק	נתיב משותף שהשתנה	5bb6d44fe8b57b41ddc547338a567e4968ff6410	100644	471
+packages/web/src/features/questions/estimation/components/EstimationResponses.tsx	רכיבי ממשק	נתיב משותף שהשתנה	1b9465f6af0c06df52fbe52181aab54777ef81d7	100644	3380
+packages/web/src/features/questions/estimation/components/EstimationScale.tsx	רכיבי ממשק	נתיב משותף שהשתנה	370208bf8cdabb7b2adb1b9704f881be0e17532c	100644	2911
+packages/web/src/features/questions/estimation/index.ts	מימוש נוסף	זהה למקור	7407dc7e7871eac9e7df664d6ea8440770a1b1fe	100644	1109
+packages/web/src/features/questions/estimation/utils.ts	מימוש נוסף	נתיב משותף שהשתנה	4cde1525a900d8035daf0ea9862bb243eef442dc	100644	1399
+packages/web/src/features/questions/index.ts	מימוש נוסף	נתיב משותף שהשתנה	4cd093c52936c21d88a1441a3edd8ad607de8936	100644	1195
+packages/web/src/features/questions/multi/components/MultiAnswers.tsx	רכיבי ממשק	נתיב משותף שהשתנה	bd49761e7df6d083fedfdb173c8a7d96c7306f64	100644	1979
+packages/web/src/features/questions/multi/components/MultiConfig.tsx	רכיבי ממשק	זהה למקור	35d116cb84cef48607cc65e7d6c4aa5f913fdc9b	100644	180
+packages/web/src/features/questions/multi/components/MultiPicker.tsx	רכיבי ממשק	נתיב משותף שהשתנה	24996d0eef8eecca0c335f9e6a08109d5f95eaa5	100644	1395
+packages/web/src/features/questions/multi/index.ts	מימוש נוסף	נתיב משותף שהשתנה	d867a91b573a0a938313c3c1b35a56b3a0666836	100644	827
+packages/web/src/features/questions/questions.test.ts	בדיקות	ללא התאמה במקור	43e1fe7fb8f8aed4aaf8b718870c9823a7b68926	100644	2715
+packages/web/src/features/questions/single/components/SingleAnswers.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3e639ff6fb50e6422801c02731a94bfd2b904296	100644	1037
+packages/web/src/features/questions/single/components/SingleConfig.tsx	רכיבי ממשק	זהה למקור	313e7aa346e75357d7ee10fc23cf06e78ae3dbdc	100644	182
+packages/web/src/features/questions/single/components/SinglePicker.tsx	רכיבי ממשק	נתיב משותף שהשתנה	4067b4e14a119cb1a9e269253a5fc8b89fb86d89	100644	1400
+packages/web/src/features/questions/single/index.ts	מימוש נוסף	זהה למקור	cb0445efd010436676d9afb98c6db2631c6816af	100644	469
+packages/web/src/features/questions/types.ts	מודלים וחוזים	זהה למקור	0efba64aa0f6d7f7959e9aa4fcfadb45fd0a663d	100644	556
+packages/web/src/features/questions/utils.ts	מימוש נוסף	נתיב משותף שהשתנה	0cc89f4f723e4f255d6cdd954f23390fe2fae7a5	100644	970
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaCard.tsx	רכיבי ממשק	נתיב משותף שהשתנה	2093c4d2b054e3647da9b964888c56376a92942a	100644	1666
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaDeleteButton.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3e4a6812c01d52a085c15213ba9d1dcb9a27b42b	100644	972
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaDropOverlay.tsx	רכיבי ממשק	נתיב משותף שהשתנה	03ac2f8069e51078099c1bb0a6bdaa325e682430	100644	518
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryEmpty.tsx	רכיבי ממשק	נתיב משותף שהשתנה	56ad5b340b3beabab13427c0a0e7574fff392868	100644	580
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaLibraryToolbar.tsx	רכיבי ממשק	נתיב משותף שהשתנה	45f72824582f47e292fc599902b0c0d9ce4cfa3e	100644	3667
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaRow.tsx	רכיבי ממשק	נתיב משותף שהשתנה	effd208e6ed0c403b040e03cdf1bad28202963d2	100644	1428
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/MediaThumbnail.tsx	רכיבי ממשק	נתיב משותף שהשתנה	8e44d0fe81e13397d3a1456c221383ea02ac7623	100644	1367
+packages/web/src/features/quizz/components/QuestionEditor/MediaLibrary/index.tsx	רכיבי ממשק	נתיב משותף שהשתנה	e5e93b2b85f27a7b5dd65401eca573717d45f245	100644	7180
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorAnswers.tsx	רכיבי ממשק	נתיב משותף שהשתנה	e3ce3e70c19e559d57004413fea78ba4f58f2067	100644	4820
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/BaseConfig.tsx	רכיבי ממשק	נתיב משותף שהשתנה	4a46337bab13103b0f0f706fb7eb84267bee55dc	100644	6388
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/CategoryField.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3e809c69025b062648068dba5a2924d768dbbf98	100644	1376
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigField.tsx	רכיבי ממשק	נתיב משותף שהשתנה	f0e02e99090203be40847ca6af9a968d48f09e9a	100644	851
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigNumberInput.tsx	רכיבי ממשק	נתיב משותף שהשתנה	f4be709d3b82d753290fc2644162973b9b4cc8d1	100644	1920
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/ConfigSection.tsx	רכיבי ממשק	נתיב משותף שהשתנה	c29c029cbf339364edf0819e50b0be846b2c8bf7	100644	362
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorConfig/index.tsx	רכיבי ממשק	נתיב משותף שהשתנה	8b5a4a3b3a5883e4b9f27b1fe2f1b966ac195967	100644	2418
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorMedia.tsx	רכיבי ממשק	נתיב משותף שהשתנה	731d663399f6ceb158fc76d0594f16149db7ca3a	100644	6507
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorNote.tsx	רכיבי ממשק	נתיב משותף שהשתנה	414b9cbfea346dff2e5f8597add4c93f580c4d4c	100644	1345
+packages/web/src/features/quizz/components/QuestionEditor/QuestionEditorTitle.tsx	רכיבי ממשק	נתיב משותף שהשתנה	ce338682f26ec41f4216e4894109c7874afd5037	100644	1406
+packages/web/src/features/quizz/components/QuestionEditor/index.tsx	רכיבי ממשק	זהה למקור	0e238c716149821c2848423ff5b0f5e977b85e9c	100644	1443
+packages/web/src/features/quizz/components/QuizzEditorCard.tsx	רכיבי ממשק	נתיב משותף שהשתנה	6823a653aab40646c7e756fbf6d7eb7fde79fecb	100644	3613
+packages/web/src/features/quizz/components/QuizzEditorHeader.tsx	רכיבי ממשק	נתיב משותף שהשתנה	3fb8a71a87d160a45dcadc69998e3cb279e50234	100644	4153
+packages/web/src/features/quizz/components/QuizzEditorSidebar.tsx	רכיבי ממשק	נתיב משותף שהשתנה	c4976077f439632b31b9280d9a3d74a57a55453a	100644	4252
+packages/web/src/features/quizz/contexts/quizz-editor-context.tsx	מימוש נוסף	נתיב משותף שהשתנה	1922b37c14fe28a0e96445f9adb020b35ac994c0	100644	4472
+packages/web/src/features/quizz/hooks/useUploadMedia.ts	מימוש נוסף	נתיב משותף שהשתנה	7008b4175349e271c82fc615d47a9cfd74d004ae	100644	1465
+packages/web/src/features/quizz/queries.ts	מימוש נוסף	נתיב משותף שהשתנה	ba3aaaae76ca32e38860efa0b635eb743d869af0	100644	534
+packages/web/src/hooks/useFullscreen.ts	מסכים ותצוגה	זהה למקור	e7695f5cf056f52911b171d9e85cd930adfdd732	100644	766
+packages/web/src/hooks/useOnClickOutside.ts	מימוש נוסף	נתיב משותף שהשתנה	98f645565622aaea0073457f2e838f3891a3079c	100644	1416
+packages/web/src/hooks/useScreenSize.ts	מימוש נוסף	זהה למקור	b031b3fbd9f73562f4c9d2cfb5844dc9e786eb0f	100644	550
+packages/web/src/i18n.ts	מימוש נוסף	זהה למקור	d0203ca4701c0d00b4f1dccd2c39c16477b1e2df	100644	886
+packages/web/src/index.css	מימוש נוסף	זהה למקור	1c862712a0aa42f424eda06c47fcf4b7f0a49bac	100644	4718
+packages/web/src/lib/api.ts	שירותים וגישור	נתיב משותף שהשתנה	18aad94e98bb93e4c46a44a60f67d903f043aee7	100644	2125
+packages/web/src/lib/session.test.ts	בדיקות	ללא התאמה במקור	956c27c7c539071891608ea9ee1d0e367afac1da	100644	3051
+packages/web/src/lib/session.ts	מימוש נוסף	נתיב משותף שהשתנה	e9b614367a9c14b8e176576a8b514c889245e0e9	100644	2839
+packages/web/src/locales/de/common.json	משאבים ותרגום	נתיב משותף שהשתנה	ce92559b2d7693b7e7836e1fa9ed7bdcc4ae98ea	100644	732
+packages/web/src/locales/de/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	2cd3a6878e84f8d3053ed344a981fb1839a5d40d	100644	3863
+packages/web/src/locales/de/game.json	משאבים ותרגום	זהה למקור	706a7ba11ea892001055ebabe15f291b5028dbbd	100644	2072
+packages/web/src/locales/de/manager.json	משאבים ותרגום	זהה למקור	32b33ec39f4fd105d9242be6fbabd513b64ced60	100644	1729
+packages/web/src/locales/de/quizz.json	משאבים ותרגום	זהה למקור	fa2291aca38049d370d618eded2a7356e99649e1	100644	4322
+packages/web/src/locales/en/common.json	משאבים ותרגום	נתיב משותף שהשתנה	e5707057fec7261d025d79ac90b263340017708f	100644	683
+packages/web/src/locales/en/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	d5dd5d687ae99165ce6cc5aa8403444b1e4bd159	100644	3432
+packages/web/src/locales/en/game.json	משאבים ותרגום	זהה למקור	a27f61cf5612181cddf47dd069664b37f8125740	100644	2121
+packages/web/src/locales/en/manager.json	משאבים ותרגום	זהה למקור	b600ba36d674967f16e88a3823e842f4c4859f37	100644	1582
+packages/web/src/locales/en/quizz.json	משאבים ותרגום	זהה למקור	e34584b168f2779c51016f71d5403c4ef835d60f	100644	4028
+packages/web/src/locales/es/common.json	משאבים ותרגום	נתיב משותף שהשתנה	70e8af40406a18bfdeea5ba686e4c4addd0e13b9	100644	722
+packages/web/src/locales/es/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	59f13a10c2ab832f409b2b2ef94426efeee5f0ba	100644	3884
+packages/web/src/locales/es/game.json	משאבים ותרגום	זהה למקור	b41dae8b92e155e2207eeb8c1343e435ec28beba	100644	2103
+packages/web/src/locales/es/manager.json	משאבים ותרגום	זהה למקור	11a2c9457c8f290514fcbff5b9211777d054e324	100644	1838
+packages/web/src/locales/es/quizz.json	משאבים ותרגום	זהה למקור	e39171fa2834529144ec25c53670ce810622338d	100644	4454
+packages/web/src/locales/fr/common.json	משאבים ותרגום	נתיב משותף שהשתנה	18a2a07113d15a5d39df6ae2454b663c271bd4b4	100644	726
+packages/web/src/locales/fr/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	757fb9884271c21b80af29b0eb726a5ee2a5f965	100644	3837
+packages/web/src/locales/fr/game.json	משאבים ותרגום	זהה למקור	74e8892125608aed38c9a4d31d7ac3b543d9bcf7	100644	2179
+packages/web/src/locales/fr/manager.json	משאבים ותרגום	זהה למקור	121698726550e0bfb64568d4c76735763f5c45cb	100644	1697
+packages/web/src/locales/fr/quizz.json	משאבים ותרגום	זהה למקור	f616c420c379480540403f89933b36490e018467	100644	4447
+packages/web/src/locales/it/common.json	משאבים ותרגום	נתיב משותף שהשתנה	20cb75a97bac7770f4c9b4de064ab7222c09b77d	100644	711
+packages/web/src/locales/it/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	2c903c628e220917ec7bf6a28bcc8b6510d44c40	100644	3718
+packages/web/src/locales/it/game.json	משאבים ותרגום	זהה למקור	a022bf99bf58254444633f61aa12a430baf1e29b	100644	2114
+packages/web/src/locales/it/manager.json	משאבים ותרגום	זהה למקור	c1f43e9048d3a9eadaa18feda15da75ebb9b4e1d	100644	1711
+packages/web/src/locales/it/quizz.json	משאבים ותרגום	זהה למקור	71c35eebfb27ddc6c771964b7269fd969f055f48	100644	4326
+packages/web/src/locales/ja/common.json	משאבים ותרגום	נתיב משותף שהשתנה	21ff0e2af8dfd4334038add538913f92451098b3	100644	769
+packages/web/src/locales/ja/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	4ea2b2e39ea19476e69effd5b849b87145547086	100644	4540
+packages/web/src/locales/ja/game.json	משאבים ותרגום	זהה למקור	2df3308cd8409b8bd583036d6e7160e441274922	100644	2310
+packages/web/src/locales/ja/manager.json	משאבים ותרגום	זהה למקור	fe78850c17bb083d080cdbf3c0332ed099f48c1f	100644	1885
+packages/web/src/locales/ja/quizz.json	משאבים ותרגום	זהה למקור	27c0279a652191d089e97ba0aa506937847ca455	100644	4637
+packages/web/src/locales/locales.test.ts	בדיקות	ללא התאמה במקור	3a45d65c391d10236553604b09de681bcfc3e1e7	100644	3657
+packages/web/src/locales/ranks.test.ts	בדיקות	ללא התאמה במקור	195535dd38d6485313a66666380f5fb2935fa0e9	100644	1433
+packages/web/src/locales/tr/common.json	משאבים ותרגום	נתיב משותף שהשתנה	3416690fbf45b762d92a4601a8b43daea120fb4c	100644	706
+packages/web/src/locales/tr/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	4c3e445ec1f99ea9aa933536bec430ef28d329e2	100644	3549
+packages/web/src/locales/tr/game.json	משאבים ותרגום	זהה למקור	0b14edb1bd8e5de6ab2c8ca6af5151d3271fa14d	100644	2210
+packages/web/src/locales/tr/manager.json	משאבים ותרגום	זהה למקור	d35be334ae548de505c788f7582494e8b8bbc44d	100644	1681
+packages/web/src/locales/tr/quizz.json	משאבים ותרגום	זהה למקור	646c92142fc4eeadbb831accbdff068743729a85	100644	4313
+packages/web/src/locales/vi/common.json	משאבים ותרגום	נתיב משותף שהשתנה	605b152e30d7b1355e1228918386e64b0dca7580	100644	783
+packages/web/src/locales/vi/errors.json	משאבים ותרגום	נתיב משותף שהשתנה	c78e17d1c324c1bc90e8e6a48c6f6afc1ecf98b1	100644	4198
+packages/web/src/locales/vi/game.json	משאבים ותרגום	זהה למקור	468bb0749dd076aab752e294707f6126a8ead612	100644	2394
+packages/web/src/locales/vi/manager.json	משאבים ותרגום	זהה למקור	e46b4dca0bf820dda8857ab630e5650bb28271e2	100644	1862
+packages/web/src/locales/vi/quizz.json	משאבים ותרגום	זהה למקור	1226e24da775cff32de7602a8062a4fbe0e7a49f	100644	4744
+packages/web/src/main.tsx	מימוש נוסף	נתיב משותף שהשתנה	3cc984e8ec065e4f8056c80c1524d1420d3fa948	100644	939
+packages/web/src/pages/(auth)/index.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	0a4d7170b8350d39759733670f54f7e79bd41438	100644	621
+packages/web/src/pages/(auth)/layout.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	8d702741aaa5f2348091eb44b91106e57037fcbc	100644	562
+packages/web/src/pages/(auth)/manager/index.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	9d6409cbb52f8c818c28fcd61a3e7c4faab90ccc	100644	1316
+packages/web/src/pages/__root.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	0ed5e6947647380fae1aa72847e52d318a59c159	100644	1356
+packages/web/src/pages/manager/config.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	bcf01ecf68146e140f403fdba181a5d0db675d25	100644	685
+packages/web/src/pages/manager/quizz/$quizzId.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	729b6f8c18bdbb0bfdb3a0458592e1252cfa9a27	100644	2790
+packages/web/src/pages/manager/quizz/index.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	24b1cf21a5e3c77929dbd5f9868e9a3711704908	100644	810
+packages/web/src/pages/manager/quizz/layout.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	5fa735a1eb1d6fcf1c045093ab5a20c7a49fb8b0	100644	506
+packages/web/src/pages/party/$gameId.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	0d2a905735456e98eeb68b2024b5af077a3054ab	100644	3450
+packages/web/src/pages/party/manager/$gameId.tsx	מסכים ותצוגה	נתיב משותף שהשתנה	4f58a1df3e905c9ddc3657f2e39b701c7a96f31b	100644	3647
+packages/web/src/route.gen.ts	תלויות ופלט	נתיב משותף שהשתנה	47ce3224bd42ce2223c0ece035fb4c2c2d8fd4de	100644	8197
+packages/web/src/vite-env.d.ts	מימוש נוסף	זהה למקור	54eaa072227719a2d343c5a0a6d2ab54ff9405d0	100644	77
+packages/web/tsconfig.app.json	אחר	זהה למקור	ec4f29680a72e18f8619f7ca72f3ec65fbf46c52	100644	768
+packages/web/tsconfig.json	אחר	זהה למקור	1ffef600d959ec9e396d5a260bd3f5b927b2cef8	100644	119
+packages/web/tsconfig.node.json	אחר	זהה למקור	52ceaf1ffd0d9e08bda7f4663034927c36aabf3c	100644	689
+packages/web/vite.config.ts	מימוש נוסף	נתיב משותף שהשתנה	ffb22689d162c03db0748893d34308d5c8893ce8	100644	3425
+pnpm-lock.yaml	בנייה וכלים	נתיב משותף שהשתנה	88bfdcf7728c17055e67d275d78baa0c4eead63e	100644	221296
+pnpm-workspace.yaml	בנייה וכלים	נתיב משותף שהשתנה	4c9af64a08dc65a82268854f3ed9a512db828e95	100644	361
+tsconfig.json	אחר	זהה למקור	e2a99deee2b4524b4b031cb5fa865498bf173901	100644	385
+vitest.config.ts	מימוש נוסף	זהה למקור	b63c32cff454b44f7a8824d52423329f63be7450	100644	1287
