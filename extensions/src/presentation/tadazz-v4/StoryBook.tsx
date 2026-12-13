@@ -500,7 +500,7 @@ export function StoryBook({
                 data-place={i + 1 + offset}
                 style={{
                   ...(podium
-                    ? box([40, 18, 62][i], 66 + (i ? 2 : 0), 20, 10)
+                    ? box([40, 18, 62][i], 66 + (i ? 0.6 : 0), 20, 10)
                     : box(29, y, 49, wide ? 44 / rows.length : 9)),
                   animationDelay: `${(rows.length - i - 1) * 230}ms`,
                 }}

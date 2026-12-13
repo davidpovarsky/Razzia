@@ -140,7 +140,14 @@
   font-variant-numeric: tabular-nums;
 }
 .sb-book[data-story-screen="9"] .sb-score {
-  top: -112% !important;
+  top: -150% !important;
+  left: 21% !important;
+  width: 58% !important;
+  height: 80% !important;
+  background: #041c41;
+  border: 4px solid #f8ce7d;
+  border-radius: 55px;
+  box-sizing: border-box;
 }
 .sb-book:after {
   content: "";
