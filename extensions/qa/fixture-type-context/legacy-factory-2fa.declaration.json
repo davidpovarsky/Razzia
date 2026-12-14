@@ -1,14 +1,14 @@
 {
   "schema": "legacy-factory-generated-static-surface-v1",
   "sourceContract": {
-    "bytes": 48447,
-    "sha256": "a12bac4eb923575bf0d664a70b19e681e82074a73a5dc9d4a5e60c87f99d526c",
-    "gitBlob": "556790526a4d68c2588a97b1a365891be95a462b"
+    "bytes": 51145,
+    "sha256": "b16f8bc638858eb8d098984c41b2f37ea7147515729609e078d117f6d1c03726",
+    "gitBlob": "6a72f8c341b548aaac31438bbe75b8e31b2f82ec"
   },
   "helperSource": {
-    "bytes": 46628,
-    "sha256": "61b0104b0ea97a0f9bcfa7c5f80f349c71865d8f0c5c32e873df1d072a944817",
-    "gitBlob": "9c418bef4431c75a5e614dbb9fb85645019c6e47"
+    "bytes": 47507,
+    "sha256": "1d08a79db63ba633a8769831373bbdd9678acac61f49dbc7c764dde565d24169",
+    "gitBlob": "55c2c2d884674b2929bb8af20d6f51262ece02b0"
   },
   "profile": "transition",
   "original": {
@@ -22,17 +22,17 @@
     "gitBlob": "e22ff477fef77f3cd593790820e3a844ff6da664"
   },
   "declaration": {
-    "bytes": 4381,
-    "sha256": "a4cfa5fc2cb042ca1f7aaf512322fefa5ce99b295dbcb5cac0af9108f7fec034",
-    "gitBlob": "5b154d01d9b6c17a907e375ad0c3c7cb72059c6b"
+    "bytes": 4387,
+    "sha256": "45143bf6d13b52f56df0cae3550e8de684c6b074b79434c5d00572789e9bbb85",
+    "gitBlob": "720d1bade9f9cfecffdaa86f8b6a8ebf799179aa"
   },
   "compilerVersion": "Version 7.0.2",
   "exactConfiguredInputs": [
     {
       "path": "tsconfig.json",
-      "bytes": 498,
-      "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474",
-      "gitBlob": "a75970d4b605bf6975cae3a5f9ac0bde86b533a9"
+      "bytes": 600,
+      "sha256": "7e45c371266c68d14e14fb27c7ab6666d765be93419cd77a4804789de4f693f3",
+      "gitBlob": "bb53b4dc83e8c1a64c7418f6f46882432ce84b55"
     },
     {
       "path": "extensions/tsconfig.json",
@@ -48,9 +48,9 @@
     },
     {
       "path": ".prettierignore",
-      "bytes": 10325,
-      "sha256": "869902aee5c1ace530fc72724f5fd4f4f79745374b9935f6f458ea419c8ca867",
-      "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb"
+      "bytes": 10199,
+      "sha256": "a1269bdf05572ace7f9cb9f5f53177ebe1b3f6b2b316d8ff90b8210a4028be06",
+      "gitBlob": "cb88530dc8c6537353b32a6210035bbaf3f68ded"
     },
     {
       "path": "oxlint.config.ts",
@@ -156,9 +156,9 @@
     },
     {
       "path": "scripts/qa/immutable-lint-evidence.sha256",
-      "bytes": 4399,
-      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
-      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+      "bytes": 5406,
+      "sha256": "12d8e2028f612bc0ad7db13be241a4faf4f25ce95a280d9603a44a4101ee9070",
+      "gitBlob": "b39b6e8d7aeee6745142c004b0e2092e65ba5d0b"
     },
     {
       "path": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/package.json",
@@ -222,9 +222,9 @@
     },
     {
       "path": "extensions/qa/tsconfig.json",
-      "bytes": 1250,
-      "sha256": "4ee13efe65b5c2054ad989164d63a3b41280eebf95889a5d7e4356409e3beb40",
-      "gitBlob": "157c86c726a2f2ad4ac61498c85c66b07e67a152"
+      "bytes": 1326,
+      "sha256": "6b98f051133589a1d9cfe1a2f03470180e68c175e77d9a0d6b3c3015ec3510b2",
+      "gitBlob": "a7e984a1990b8713baedeae7bef46f509e2344c7"
     }
   ],
   "emissionInputs": [
@@ -626,9 +626,9 @@
     },
     {
       "path": "source/extensions/src/core/game-poster.ts",
-      "bytes": 1019,
-      "sha256": "0e8595760d0688e02dd623b044cf03883075d33936e9832e87f56aa09c2cf73c",
-      "gitBlob": "e20a3ebab6337237d61c413509a38d268d1c844d"
+      "bytes": 1406,
+      "sha256": "ed3f8198af420a99d77e2a8ac1178f550ce95fb2ac8af65b334f7f9b7de652be",
+      "gitBlob": "ad9d3bd9df6155eb6ac826ef31c3b04427ff3153"
     },
     {
       "path": "source/extensions/src/core/index.ts",
@@ -962,9 +962,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/bundled-gallery-themes.ts",
-      "bytes": 24127,
-      "sha256": "8e563edea4e396eecbeaf31034832702147c80a07fd2ffd6096020f04d4f7775",
-      "gitBlob": "06e2b3b58d5ca16777922545e87fc2e5314f2f1b"
+      "bytes": 29214,
+      "sha256": "d0cf8d90799b9347afdae08e234b5acbb6ef2f255f75ea92958886417b565907",
+      "gitBlob": "82e3af641bb93bc9bdbaad4474878a2fa0243943"
     },
     {
       "path": "source/extensions/src/core/show-themes/celebration-cover-art.json",
@@ -1031,6 +1031,24 @@
       "bytes": 3181,
       "sha256": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
       "gitBlob": "5486abcfbd29d0e9c596325a9111cf9b0a0b2d7e"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/number-quest-cover-art.json",
+      "bytes": 324,
+      "sha256": "23af7e6405db59b5115cf2d1df80b384770131990c336bc2ac433bc0bbc9692b",
+      "gitBlob": "e0ff7046d5ecae09cc4995a1d56294fbb5aa34f5"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/number-quest-cover-art.ts",
+      "bytes": 210,
+      "sha256": "e14f0333bf642d4acc295654fdc7725a17b7e2c7985b3d7dc3495fe4a4f07025",
+      "gitBlob": "68e1ce9f57d1d1d770e44aa1a782ef38ae2ff62e"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/office-art.json",
+      "bytes": 1076,
+      "sha256": "65e4893957edc475936b695951ca8e5e7aed30f8d62d29ed475a6e479140c9a9",
+      "gitBlob": "bd70a67874210ba278b16809be2070d991447823"
     },
     {
       "path": "source/extensions/src/core/show-themes/opening-cover-schema.ts",
@@ -1103,6 +1121,12 @@
       "bytes": 4792,
       "sha256": "8bab26f070970a11c131cf2a379064bfbc64ee86796b040ed647b7599093d0e6",
       "gitBlob": "7b439a3987a3d0957b85b2b301ba74529a38f6e3"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/story-screens.json",
+      "bytes": 1734,
+      "sha256": "2ae1da29e232f043757605e1914ae18d729a4a533387f71ffbc3e974ab7ce411",
+      "gitBlob": "ad8f865f626822e78b62b85434b64db4ad84a01a"
     },
     {
       "path": "source/extensions/src/core/show-themes/version.ts",
@@ -3724,9 +3748,9 @@
     },
     {
       "path": "source/extensions/src/core/game-poster.ts",
-      "bytes": 1019,
-      "sha256": "0e8595760d0688e02dd623b044cf03883075d33936e9832e87f56aa09c2cf73c",
-      "gitBlob": "e20a3ebab6337237d61c413509a38d268d1c844d"
+      "bytes": 1406,
+      "sha256": "ed3f8198af420a99d77e2a8ac1178f550ce95fb2ac8af65b334f7f9b7de652be",
+      "gitBlob": "ad9d3bd9df6155eb6ac826ef31c3b04427ff3153"
     },
     {
       "path": "source/extensions/src/core/index.ts",
@@ -4060,9 +4084,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/bundled-gallery-themes.ts",
-      "bytes": 24127,
-      "sha256": "8e563edea4e396eecbeaf31034832702147c80a07fd2ffd6096020f04d4f7775",
-      "gitBlob": "06e2b3b58d5ca16777922545e87fc2e5314f2f1b"
+      "bytes": 29214,
+      "sha256": "d0cf8d90799b9347afdae08e234b5acbb6ef2f255f75ea92958886417b565907",
+      "gitBlob": "82e3af641bb93bc9bdbaad4474878a2fa0243943"
     },
     {
       "path": "source/extensions/src/core/show-themes/celebration-cover-art.json",
@@ -4129,6 +4153,24 @@
       "bytes": 3181,
       "sha256": "02778bb781975e4eca33b0bdd20aeb6bde94deb56b9cb24496abec811fb1f930",
       "gitBlob": "5486abcfbd29d0e9c596325a9111cf9b0a0b2d7e"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/number-quest-cover-art.json",
+      "bytes": 324,
+      "sha256": "23af7e6405db59b5115cf2d1df80b384770131990c336bc2ac433bc0bbc9692b",
+      "gitBlob": "e0ff7046d5ecae09cc4995a1d56294fbb5aa34f5"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/number-quest-cover-art.ts",
+      "bytes": 210,
+      "sha256": "e14f0333bf642d4acc295654fdc7725a17b7e2c7985b3d7dc3495fe4a4f07025",
+      "gitBlob": "68e1ce9f57d1d1d770e44aa1a782ef38ae2ff62e"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/office-art.json",
+      "bytes": 1076,
+      "sha256": "65e4893957edc475936b695951ca8e5e7aed30f8d62d29ed475a6e479140c9a9",
+      "gitBlob": "bd70a67874210ba278b16809be2070d991447823"
     },
     {
       "path": "source/extensions/src/core/show-themes/opening-cover-schema.ts",
@@ -4201,6 +4243,12 @@
       "bytes": 4792,
       "sha256": "8bab26f070970a11c131cf2a379064bfbc64ee86796b040ed647b7599093d0e6",
       "gitBlob": "7b439a3987a3d0957b85b2b301ba74529a38f6e3"
+    },
+    {
+      "path": "source/extensions/src/core/show-themes/story-screens.json",
+      "bytes": 1734,
+      "sha256": "2ae1da29e232f043757605e1914ae18d729a4a533387f71ffbc3e974ab7ce411",
+      "gitBlob": "ad8f865f626822e78b62b85434b64db4ad84a01a"
     },
     {
       "path": "source/extensions/src/core/show-themes/version.ts",
@@ -5854,9 +5902,9 @@
     },
     {
       "path": "stage/extensions/qa/fixture-type-context/legacy-factory-2fa.d.ts",
-      "bytes": 4381,
-      "sha256": "a4cfa5fc2cb042ca1f7aaf512322fefa5ce99b295dbcb5cac0af9108f7fec034",
-      "gitBlob": "5b154d01d9b6c17a907e375ad0c3c7cb72059c6b"
+      "bytes": 4387,
+      "sha256": "45143bf6d13b52f56df0cae3550e8de684c6b074b79434c5d00572789e9bbb85",
+      "gitBlob": "720d1bade9f9cfecffdaa86f8b6a8ebf799179aa"
     },
     {
       "path": "stage/extensions/qa/fixture-type-context/legacy-factory-2fa.ts",
@@ -6446,9 +6494,9 @@
     "gitBlob": "6bc6f8df71e792c9d354860bd7db335485e7e131"
   },
   "scopedBindingConfig": {
-    "bytes": 1993,
-    "sha256": "972c458108f9c36ad9c6dfb47588e8181d2cff2b47bead02433b1df64b7b045a",
-    "gitBlob": "3f5cb5ed07dd522f0c546191ee98f8accbccb23b"
+    "bytes": 2085,
+    "sha256": "4f82b6cf2f3447c8f2ac0bde9c7e3147fa2ed1cb2d7f452301a26658326ea93e",
+    "gitBlob": "cb777ee20c0e0d416780729cf31e05c1b012923d"
   },
   "declarationOnly": true,
   "unchangedNativeProducer": true,

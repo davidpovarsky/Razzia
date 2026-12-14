@@ -449,7 +449,7 @@ function inputSnapshot(files, context) {
 }
 
 function portableInputs(rows) {
-  return rows.map(({ physical, ...row }) => row)
+  return rows.map(({ physical: _physical, ...row }) => row)
 }
 
 function snapshotMatches(before, after) {
@@ -1217,6 +1217,22 @@ async function emitDeclaration(context, spec) {
 }
 
 async function normalizeDeclaration(context, spec, raw) {
+  // The native emit remains archived unchanged. Normalize only the known
+  // declaration spelling and export spacing; the strict two-way type binding
+  // below still compares the resulting facade to the original source.
+  const original = raw.toString("utf8").replace(/\r\n/gu, "\n")
+  const unionStart = "export declare const celebrationGames: ("
+  const unionEnd = ")[];\nexport declare function celebrationGame"
+  requireCondition(
+    original.split(unionStart).length === 2 &&
+      original.split(unionEnd).length === 2 &&
+      original.split("\nexport declare ").length === 4,
+    "UNEXPECTED_NATIVE_DECLARATION_SHAPE",
+  )
+  const styled = original
+    .replace(unionStart, "export declare const celebrationGames: Array<")
+    .replace(unionEnd, ">;\nexport declare function celebrationGame")
+    .replaceAll("\nexport declare ", "\n\nexport declare ")
   const argv = [
     path.join(context.root, spec.toolchain.prettierCli),
     "--config",
@@ -1230,7 +1246,7 @@ async function normalizeDeclaration(context, spec, raw) {
     await command(context, {
       name: "original-prettier-normalization",
       argv,
-      input: raw,
+      input: styled,
       timeoutMs: 20000,
     }),
     "utf8",

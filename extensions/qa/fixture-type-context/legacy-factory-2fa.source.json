@@ -79,18 +79,18 @@
         "gitBlob": "e97d48a36ff3382be294de17c223e5888c286d2c"
       },
       "extensions/qa/tsconfig.json": {
-        "bytes": 1250,
-        "sha256": "4ee13efe65b5c2054ad989164d63a3b41280eebf95889a5d7e4356409e3beb40",
-        "gitBlob": "157c86c726a2f2ad4ac61498c85c66b07e67a152"
+        "bytes": 1326,
+        "sha256": "6b98f051133589a1d9cfe1a2f03470180e68c175e77d9a0d6b3c3015ec3510b2",
+        "gitBlob": "a7e984a1990b8713baedeae7bef46f509e2344c7"
       }
     }
   },
   "fixedInputs": [
     {
       "path": "tsconfig.json",
-      "bytes": 498,
-      "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474",
-      "gitBlob": "a75970d4b605bf6975cae3a5f9ac0bde86b533a9"
+      "bytes": 600,
+      "sha256": "7e45c371266c68d14e14fb27c7ab6666d765be93419cd77a4804789de4f693f3",
+      "gitBlob": "bb53b4dc83e8c1a64c7418f6f46882432ce84b55"
     },
     {
       "path": "extensions/tsconfig.json",
@@ -106,9 +106,9 @@
     },
     {
       "path": ".prettierignore",
-      "bytes": 10325,
-      "sha256": "869902aee5c1ace530fc72724f5fd4f4f79745374b9935f6f458ea419c8ca867",
-      "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb"
+      "bytes": 10199,
+      "sha256": "a1269bdf05572ace7f9cb9f5f53177ebe1b3f6b2b316d8ff90b8210a4028be06",
+      "gitBlob": "cb88530dc8c6537353b32a6210035bbaf3f68ded"
     },
     {
       "path": "oxlint.config.ts",
@@ -214,9 +214,9 @@
     },
     {
       "path": "scripts/qa/immutable-lint-evidence.sha256",
-      "bytes": 4399,
-      "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
-      "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+      "bytes": 5406,
+      "sha256": "12d8e2028f612bc0ad7db13be241a4faf4f25ce95a280d9603a44a4101ee9070",
+      "gitBlob": "b39b6e8d7aeee6745142c004b0e2092e65ba5d0b"
     }
   ],
   "ambientRoots": [
@@ -1317,5 +1317,69 @@
     "originalReadRevision": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
     "physicalProjectionRead": false
   },
-  "ambientRootScope": "QA *.d.ts/*.d.mts/*.d.cts roots included by **/*.ts/**/*.mts/**/*.cts, plus extensions/src/**/*.d.ts only. An outside-QA .d.mts is not added as a root; actual transitive resolution remains compiler-observed."
+  "ambientRootScope": "QA *.d.ts/*.d.mts/*.d.cts roots included by **/*.ts/**/*.mts/**/*.cts, plus extensions/src/**/*.d.ts only. An outside-QA .d.mts is not added as a root; actual transitive resolution remains compiler-observed.",
+  "mergedRebinding": {
+    "sourceParent": "9f291163dabf732f23bb2b83d8c42f3a1df69d3b",
+    "originalSourceContract": "556790526a4d68c2588a97b1a365891be95a462b",
+    "fixedInputUpdates": [
+      {
+        "path": "tsconfig.json",
+        "originalFixedPin": {
+          "bytes": 498,
+          "sha256": "d56ba48424503b6b02f99f8eb319e9ec7c1036c5cc0d31cc8a0795391937c474",
+          "gitBlob": "a75970d4b605bf6975cae3a5f9ac0bde86b533a9"
+        },
+        "integratedFixedPin": {
+          "bytes": 600,
+          "sha256": "7e45c371266c68d14e14fb27c7ab6666d765be93419cd77a4804789de4f693f3",
+          "gitBlob": "bb53b4dc83e8c1a64c7418f6f46882432ce84b55"
+        },
+        "reason": "Preserve the merged @tadazz/theme-sdk source alias."
+      },
+      {
+        "path": ".prettierignore",
+        "originalFixedPin": {
+          "bytes": 10325,
+          "sha256": "869902aee5c1ace530fc72724f5fd4f4f79745374b9935f6f458ea419c8ca867",
+          "gitBlob": "1c06d3dece5a161b99cb2e3edfb458d1c76e6ceb"
+        },
+        "integratedFixedPin": {
+          "bytes": 10199,
+          "sha256": "a1269bdf05572ace7f9cb9f5f53177ebe1b3f6b2b316d8ff90b8210a4028be06",
+          "gitBlob": "cb88530dc8c6537353b32a6210035bbaf3f68ded"
+        },
+        "reason": "Preserve current maintained formatter scope."
+      },
+      {
+        "path": "scripts/qa/immutable-lint-evidence.sha256",
+        "originalFixedPin": {
+          "bytes": 4399,
+          "sha256": "79ee8c06bd3c285ad7d0e40c8934aaa3a8bf5f11b23149668b3633e7c96012d9",
+          "gitBlob": "b6dd8244641d0be93eed8e2b670adf09e8a470b1"
+        },
+        "integratedFixedPin": {
+          "bytes": 5406,
+          "sha256": "12d8e2028f612bc0ad7db13be241a4faf4f25ce95a280d9603a44a4101ee9070",
+          "gitBlob": "b39b6e8d7aeee6745142c004b0e2092e65ba5d0b"
+        },
+        "reason": "Preserve current 39-file immutable evidence inventory (seven additional exact paths)."
+      }
+    ],
+    "historicalOriginalAndProjectionPinsUnchanged": true,
+    "requiresActualEmissionAndCheck": true,
+    "transitionProfileUpdate": {
+      "path": "extensions/qa/tsconfig.json",
+      "original": {
+        "bytes": 1250,
+        "sha256": "4ee13efe65b5c2054ad989164d63a3b41280eebf95889a5d7e4356409e3beb40",
+        "gitBlob": "157c86c726a2f2ad4ac61498c85c66b07e67a152"
+      },
+      "integrated": {
+        "bytes": 1326,
+        "sha256": "6b98f051133589a1d9cfe1a2f03470180e68c175e77d9a0d6b3c3015ec3510b2",
+        "gitBlob": "a7e984a1990b8713baedeae7bef46f509e2344c7"
+      },
+      "reason": "Preserve the root theme SDK alias when QA compiler paths override the inherited mapping; actual theme scene model imports resolve against the original SDK."
+    }
+  }
 }

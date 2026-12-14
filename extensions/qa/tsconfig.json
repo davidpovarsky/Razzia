@@ -5,6 +5,7 @@
     "checkJs": false,
     "types": ["node", "vite/client"],
     "paths": {
+      "@tadazz/theme-sdk": ["../src/presentation/package-runtime/sdk.tsx"],
       "@qa/source/*": ["../../*"],
       "@razzia/common/*": ["../../packages/common/src/*"],
       "@razzia/e2e/*": ["../../packages/e2e/*"],

@@ -1,5 +1,6 @@
 import type { TadaShowV1 } from "../../src/core/show-authoring-schema"
-export declare const celebrationGames: (
+
+export declare const celebrationGames: Array<
   | {
       id: string
       title: string
@@ -95,7 +96,8 @@ export declare const celebrationGames: (
         "13": number
       }
     }
-)[]
+>
+
 export declare function celebrationGame(id: string):
   | {
       id: string
@@ -193,6 +195,7 @@ export declare function celebrationGame(id: string):
       }
     }
   | undefined
+
 export declare function celebrationShow(
   game: (typeof celebrationGames)[number],
   {
