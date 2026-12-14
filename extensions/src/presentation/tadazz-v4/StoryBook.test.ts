@@ -56,7 +56,7 @@ describe("Creating Worlds native scene contract", () => {
       durationMs: 4000,
       title: show?.title,
     })
-    expect(show?.defaults?.showTheme).toMatchObject({
+    expect(show?.defaults.showTheme).toMatchObject({
       id: "story-builder",
       version: "1.2.0",
     })

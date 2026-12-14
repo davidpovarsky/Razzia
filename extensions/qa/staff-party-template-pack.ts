@@ -12,13 +12,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const directory = path.join(root, "extensions/game-templates/staff-party")
 const source = JSON.parse(
   fs.readFileSync(path.join(directory, "SOURCE.json"), "utf8"),
-)
+) as {
+  base: string
+  sourceFiles: Record<string, { bytes: number; sha256: string }>
+  runtimeCoverWebpSha256: string
+  theme: { path: string; commit: string; manifestSha256: string }
+}
 const digest = (bytes: Buffer) =>
   createHash("sha256").update(bytes).digest("hex")
-const sourceFiles = source.sourceFiles as Record<
-  string,
-  { bytes: number; sha256: string }
->
+const { sourceFiles } = source
 
 for (const [name, expected] of Object.entries(sourceFiles)) {
   const bytes = fs.readFileSync(
@@ -33,9 +35,12 @@ const original = JSON.parse(
     path.join(directory, "source/original-staff-party.tada.json"),
     "utf8",
   ),
-)
+) as { cards: unknown[] }
 const gameBytes = fs.readFileSync(path.join(directory, "staff-party.tada.json"))
-const game = JSON.parse(gameBytes.toString("utf8"))
+const game = JSON.parse(gameBytes.toString("utf8")) as {
+  cards: Array<{ kind: string }>
+  posterUrl: string
+}
 const questions = game.cards.filter((card: { kind: string }) =>
   ["quiz", "survey"].includes(card.kind),
 )
@@ -55,15 +60,16 @@ assert.equal(
 )
 assert.equal(game.posterUrl, "../shared/art/poster.webp")
 
-const themePrefix = source.theme.path as string
-const themeCommit = source.theme.commit as string
+const themePrefix = source.theme.path
+const themeCommit = source.theme.commit
 assert.match(themeCommit, /^[0-9a-f]{40}$/u)
 const readTheme = (name: string) => {
   const relative = packagePath(name)
+
   try {
     return execFileSync(
       "git",
-      ["-C", root, "show", themeCommit + ":" + themePrefix + "/" + relative],
+      ["-C", root, "show", `${themeCommit}:${themePrefix}/${relative}`],
       { maxBuffer: 5_000_000 },
     )
   } catch {
@@ -84,10 +90,9 @@ for (const item of themeManifest.files) {
   assert.equal(digest(bytes), item.sha256, item.path)
   files.set(item.path, bytes)
 }
-assert.equal(
-  digest(files.get("shared/art/poster.webp")!),
-  source.runtimeCoverWebpSha256,
-)
+const poster = files.get("shared/art/poster.webp")
+assert.ok(poster)
+assert.equal(digest(poster), source.runtimeCoverWebpSha256)
 files.set("games/staff-party.tada.json", gameBytes)
 
 const manifest = packageManifestSchema.parse({
@@ -135,6 +140,7 @@ const output = path.join(
 )
 const coverPath = path.join(path.dirname(output), "cover-aa2c6b6b.webp")
 assert.equal(digest(fs.readFileSync(coverPath)), source.runtimeCoverWebpSha256)
+
 if (process.argv.includes("--check")) {
   assert.equal(
     digest(fs.readFileSync(output)),
@@ -145,6 +151,7 @@ if (process.argv.includes("--check")) {
   fs.mkdirSync(path.dirname(output), { recursive: true })
   fs.writeFileSync(output, archive)
 }
+
 const receipt = {
   format: "tadazz-staff-template-pack",
   sourceBase: source.base,
@@ -158,8 +165,8 @@ const receipt = {
     sha256: digest(archive),
   },
   coverSha256: source.runtimeCoverWebpSha256,
-  themeInputs: themeManifest.files.map(({ path, bytes, sha256 }) => ({
-    path,
+  themeInputs: themeManifest.files.map(({ path: filePath, bytes, sha256 }) => ({
+    path: filePath,
     bytes,
     sha256,
   })),
@@ -172,10 +179,12 @@ const receipt = {
   nativeCompilation: "NOT_RUN_BY_THIS_COMMAND",
   browserAndInstallation: "NOT_RUN_BY_THIS_COMMAND",
 }
+
 if (!process.argv.includes("--check")) {
   fs.writeFileSync(
     path.join(directory, "PACK_RECEIPT.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
 }
+
 console.log(JSON.stringify(receipt, null, 2))

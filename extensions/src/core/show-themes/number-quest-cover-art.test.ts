@@ -28,7 +28,7 @@ describe("original Number Quest cover identity", () => {
     expect(poster.sha256).toBe(artwork.sha256)
     expect(gamePosterUrlSchema.safeParse(artwork.url).success).toBe(true)
     expect(
-      gamePosterUrlSchema.safeParse(artwork.url + "?bad=true").success,
+      gamePosterUrlSchema.safeParse(`${artwork.url}?bad=true`).success,
     ).toBe(false)
     const png = readFileSync(
       join(import.meta.dirname, "../../../../packages/web/public", artwork.url),

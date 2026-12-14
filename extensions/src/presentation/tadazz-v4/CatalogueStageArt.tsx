@@ -1,8 +1,4 @@
-import {
-  OriginalArtwork as MathsArt,
-  OriginalTrophy,
-} from "../../../theme-packages/number-quest-original/1.2.0/theme/src/original-artwork"
-import { OriginalArtwork as OfficeArt } from "../../../theme-packages/staff-party-original/1.0.0/theme/src/original-artwork"
+import { MathsArt, OfficeArt, OriginalTrophy } from "./catalogue-artwork.js"
 import { numberQuestCoverArt } from "../../core/show-themes/number-quest-cover-art"
 import officeArt from "../../core/show-themes/office-art.json" with { type: "json" }
 import styles from "./catalogue-stage-art.css?inline"
@@ -16,21 +12,8 @@ export function CatalogueArt({
   slot: string
   scene: string
 }) {
-  const phase =
-    scene === "winner" || scene === "grand-finale"
-      ? "winner"
-      : slot === "firstPaint"
-        ? "opening"
-        : slot === "resultsReveal"
-          ? "results"
-          : slot === "question" || slot === "voting"
-            ? "question"
-            : slot === "opening" ||
-                slot === "leaderboard" ||
-                slot === "lobby" ||
-                slot === "closing"
-              ? slot
-              : "round"
+  const phase = cataloguePhase(scene, slot)
+
   return (
     <>
       <style>{styles}</style>
@@ -60,11 +43,12 @@ export function CatalogueOpening({
 }) {
   if (id === "around-the-world" || id === "time-travellers") {
     const globe = id === "around-the-world"
+
     return (
       <div className="catalogue-native-opening" data-identity={id}>
         <style>{styles}</style>
         <img
-          src={officeArt.find((a) => a.name === id + "-original")?.url}
+          src={officeArt.find((a) => a.name === `${id}-original`)?.url}
           alt={globe ? "" : "Time Travellers"}
         />
         {(globe || (title && title !== "Time Travellers")) && (
@@ -80,6 +64,7 @@ export function CatalogueOpening({
       </div>
     )
   }
+
   const quest = id === "number-quest"
   const label = title?.trim()
   const original = quest
@@ -87,6 +72,7 @@ export function CatalogueOpening({
     : /^(staff party|staff party — out of office!|out of office — staff party)$/i.test(
         label ?? "",
       )
+
   return (
     <div className="catalogue-native-opening" data-identity={id}>
       <style>{styles}</style>
@@ -121,15 +107,8 @@ export function CatalogueOpening({
 }
 
 export function QuestBlocks({ title }: { title?: string }) {
-  const tiles = /shape/i.test(title ?? "")
-    ? ["△", "○", "□"]
-    : /whole|fraction/i.test(title ?? "")
-      ? ["¼", "½", "¾"]
-      : /code/i.test(title ?? "")
-        ? ["?", "=", "7"]
-        : /power/i.test(title ?? "")
-          ? ["2", "4", "8"]
-          : ["1", "2", "3"]
+  const tiles = questTiles(title ?? "")
+
   return (
     <div className="quest-blocks" aria-hidden="true" dir="ltr">
       {tiles.map((tile) => (
@@ -140,10 +119,61 @@ export function QuestBlocks({ title }: { title?: string }) {
     </div>
   )
 }
+
 export function QuestPrize() {
   return (
     <div className="quest-prize" aria-hidden="true">
       <OriginalTrophy />
     </div>
   )
+}
+
+function cataloguePhase(scene: string, slot: string) {
+  if (scene === "winner" || scene === "grand-finale") {
+    return "winner"
+  }
+
+  switch (slot) {
+    case "firstPaint":
+      return "opening"
+
+    case "resultsReveal":
+      return "results"
+
+    case "question":
+
+    case "voting":
+      return "question"
+
+    case "opening":
+
+    case "leaderboard":
+
+    case "lobby":
+
+    case "closing":
+      return slot
+
+    default:
+      return "round"
+  }
+}
+function questTiles(title: string) {
+  if (/shape/i.test(title)) {
+    return ["△", "○", "□"]
+  }
+
+  if (/whole|fraction/i.test(title)) {
+    return ["¼", "½", "¾"]
+  }
+
+  if (/code/i.test(title)) {
+    return ["?", "=", "7"]
+  }
+
+  if (/power/i.test(title)) {
+    return ["2", "4", "8"]
+  }
+
+  return ["1", "2", "3"]
 }

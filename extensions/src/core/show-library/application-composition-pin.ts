@@ -38,9 +38,11 @@ export function cloneApplicationCardScope<
   },
 >(
   defaults: T,
-  sourceId: string,
-  newId: string,
-  hasComposition = Boolean(defaults.showComposition),
+  ...[sourceId, newId, hasComposition = Boolean(defaults.showComposition)]: [
+    sourceId: string,
+    newId: string,
+    hasComposition?: boolean,
+  ]
 ): T {
   return hasComposition
     ? {

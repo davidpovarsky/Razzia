@@ -12,19 +12,19 @@ The source commit changes exactly three runtime files and adds one native regres
 
 ## Actual native evidence
 
-| Original invocation | Observed result | Scope |
-| --- | --- | --- |
-| Principal test against old runtime | One expected failure: two public frames instead of one | Establishes the specific behavior change, not a prior product requirement violation |
-| Fixed new native group | 12 PASS, zero failed or skipped | Includes active lobby/question/results, SUMMARY/direct callers, separate turns, absent manager, replacement/privacy/bootstrap, replay, phase/epoch/sequence invalidation, disposal and registration |
-| Active-guard fault and restoration | Specific failure, then PASS | Active changing counts and frames must remain immediate |
-| Durable-fact fault and restoration | Specific failure, then PASS | A real disconnect fact cannot be omitted |
-| Registration fault | Actual specific failure; original controller remained INCOMPLETE | The reporter printed positive zero. Separate raw-evidence review admitted the counterexample; later assertions were not counted as executed |
-| Registration restoration | PASS | Original registration guard restored exactly |
-| Same-epoch/later-sequence fault and restoration | Specific failure, then PASS | Sequence guard is independently exercised without an epoch change or ordinary publication |
-| Existing audience group | 7 PASS | Original cases and assertions retained |
-| First existing lifecycle group | 0 PASS / 2 FAIL | Exact example PNG was missing before readiness; those failures remain |
-| Existing lifecycle group after exact prerequisite restoration | 2 PASS | Original 30-second cases and 5,000ms shutdown guards retained |
-| Final principal on delivered source | 1 PASS; other 11 identities filter-excluded | Validates the final shared observer helper. It is not a final twelve-case rerun |
+| Original invocation                                           | Observed result                                                  | Scope                                                                                                                                                                                               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Principal test against old runtime                            | One expected failure: two public frames instead of one           | Establishes the specific behavior change, not a prior product requirement violation                                                                                                                 |
+| Fixed new native group                                        | 12 PASS, zero failed or skipped                                  | Includes active lobby/question/results, SUMMARY/direct callers, separate turns, absent manager, replacement/privacy/bootstrap, replay, phase/epoch/sequence invalidation, disposal and registration |
+| Active-guard fault and restoration                            | Specific failure, then PASS                                      | Active changing counts and frames must remain immediate                                                                                                                                             |
+| Durable-fact fault and restoration                            | Specific failure, then PASS                                      | A real disconnect fact cannot be omitted                                                                                                                                                            |
+| Registration fault                                            | Actual specific failure; original controller remained INCOMPLETE | The reporter printed positive zero. Separate raw-evidence review admitted the counterexample; later assertions were not counted as executed                                                         |
+| Registration restoration                                      | PASS                                                             | Original registration guard restored exactly                                                                                                                                                        |
+| Same-epoch/later-sequence fault and restoration               | Specific failure, then PASS                                      | Sequence guard is independently exercised without an epoch change or ordinary publication                                                                                                           |
+| Existing audience group                                       | 7 PASS                                                           | Original cases and assertions retained                                                                                                                                                              |
+| First existing lifecycle group                                | 0 PASS / 2 FAIL                                                  | Exact example PNG was missing before readiness; those failures remain                                                                                                                               |
+| Existing lifecycle group after exact prerequisite restoration | 2 PASS                                                           | Original 30-second cases and 5,000ms shutdown guards retained                                                                                                                                       |
+| Final principal on delivered source                           | 1 PASS; other 11 identities filter-excluded                      | Validates the final shared observer helper. It is not a final twelve-case rerun                                                                                                                     |
 
 The local tests use real loopback Socket.IO with the actual Game, native extension session and Activity implementations, plus owned seeded game/participant inputs. They do not establish provider, paid-commerce, PSTN or browser acceptance.
 
@@ -55,9 +55,9 @@ The original5×250 measurement ran once on 2026-12-08 from OWN commit `5b997cc36
 The original driver completed gameplay: all1,250 participants reached FINISHED; both rounds each recorded1,250 accepted answers and1,250 duplicate rejections;125 reconnects and all5 durable two-question ledgers passed their original assertions. The driver subprocess exited0 after recording the server's SIGKILL. The original Python matrix then exited1 on its separate normal-shutdown assertion. The controller did not time out.
 
 | Original round | Accepted | Duplicate rejected | ACK plus duplicate p95 | Burst plus result fan-out |
-| --- | ---: | ---: | ---: | ---: |
-|1|1,250|1,250|9,367.607ms|10,524.799ms|
-|2|1,250|1,250|8,865.704ms|10,067.449ms|
+| -------------- | -------: | -----------------: | ---------------------: | ------------------------: |
+| 1              |    1,250 |              1,250 |            9,367.607ms |              10,524.799ms |
+| 2              |    1,250 |              1,250 |            8,865.704ms |              10,067.449ms |
 
 Those latency samples include the accepted ACK followed by duplicate rejection and their queueing. They are not single accepted-ACK measurements, a qualified latency SLO, or a production-capacity result.
 
