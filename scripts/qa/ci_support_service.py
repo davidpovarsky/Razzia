@@ -443,6 +443,30 @@ def report_summary(log):
          "unrecognizedOrIncompleteRemainsFailure":not exact,"logSha256":sha(log),"logBytes":size}
 
 
+SYSTEMD_LIBDIR = "/usr/lib/x86_64-linux-gnu/systemd"
+SYSTEMD_HELPERS = {"/usr/bin/systemctl", "/usr/bin/systemd-run", "/usr/bin/journalctl"}
+SYSTEMD_PRIVATE = {"libsystemd-shared-255.so", "libsystemd-core-255.so"}
+
+
+def check_runpath(path, tags, paths):
+    if paths:
+        require(str(path) in SYSTEMD_HELPERS and tags == [29] and paths == [SYSTEMD_LIBDIR],
+                "ELF RPATH/RUNPATH requires a separately reviewed resolver")
+
+
+def systemd_directory():
+    directory = pathlib.Path(SYSTEMD_LIBDIR)
+    require(directory.resolve(strict=True) == directory and directory.is_dir(),
+            "Unexpected systemd resolver directory")
+    binding = path_binding(directory)
+    # No hwcaps subtrees, aliases, or extra providers ahead of the cache.
+    names = sorted(entry.name for entry in directory.iterdir())
+    require(set(names) == SYSTEMD_PRIVATE, "Unexpected systemd provider set")
+    for name in names:
+        ordinary(directory / name, 0)
+    return {"binding": binding, "members": names}
+
+
 def elf_metadata(path):
     """Read ELF64/x86-64 metadata only; never invoke a loader or ldd."""
     path = pathlib.Path(path)
@@ -470,6 +494,7 @@ def elf_metadata(path):
                 require(interpreter is None, "Duplicate ELF interpreter")
                 interpreter = read_at(row[2], row[5]).rstrip(b"\0").decode("ascii")
         needed, soname, search_paths, requirements, definitions = [], None, [], {}, set()
+        path_tags = []
         for section in sections:
             kind, offset, size, link = section[1], section[4], section[5], section[6]
             if kind not in (6, 0x6FFFFFFD, 0x6FFFFFFE):
@@ -492,6 +517,7 @@ def elf_metadata(path):
                     elif tag == 14:
                         soname = word(value)
                     elif tag in (15, 29):
+                        path_tags.append(tag)
                         search_paths.append(word(value))
             elif kind == 0x6FFFFFFE:
                 index, seen = 0, set()
@@ -524,7 +550,7 @@ def elf_metadata(path):
                     if following == 0:
                         break
                     index += following
-    require(not search_paths, "ELF RPATH/RUNPATH requires a separately reviewed resolver")
+    check_runpath(path, path_tags, search_paths)
     require(all("/" not in name for name in needed), "Path-dependent ELF library requirement")
     return {"path": str(path), "interpreter": interpreter, "needed": needed, "soname": soname,
             "versionRequirements": {key: sorted(value) for key, value in requirements.items()},
@@ -725,7 +751,17 @@ def host_toolchain(node, setup_uid, failure_context=None):
     root_files["/etc/os-release"] = pin_file(pathlib.Path("/etc/os-release").resolve(), 0)
     apport = pin_file("/etc/default/apport", 0)
     HOST_TOOLCHAIN_SUBSTAGE = "loader_provider_index"
-    cache_text = metadata_command([resolved["ldconfig"], "-p"]).decode()
+    # Ubuntu ships a dpkg trigger shell wrapper. Pin both files and use the
+    # canonical ELF directly for the read-only cache query.
+    ldconfig = resolved["ldconfig"]
+    if ldconfig == "/usr/sbin/ldconfig" and root_files[ldconfig]["sha256"] == (
+            "bfd5df90c7f070feab584435f106f254ffffaa268a04de5b5c3bd61d59c092f3"):
+        ldconfig = "/usr/sbin/ldconfig.real"
+        bindings.append(path_binding(ldconfig))
+        root_files[ldconfig] = pin_file(ldconfig, 0)
+    else:
+        elf_metadata(ldconfig)
+    cache_text = metadata_command([ldconfig, "-p"]).decode()
     providers = {}
     for line in cache_text.splitlines():
         match = re.fullmatch(r"\s*(\S+) \(([^()]*)\) => (\S+)", line)
@@ -733,7 +769,8 @@ def host_toolchain(node, setup_uid, failure_context=None):
             providers.setdefault(match.group(1), set()).add(str(pathlib.Path(match.group(3)).resolve()))
     require(pin_file("/etc/ld.so.cache", 0) == cache_before, "Loader cache changed during collection")
     HOST_TOOLCHAIN_SUBSTAGE = "elf_dependency_closure"
-    queue = [str(node), *resolved.values()]
+    systemd = systemd_directory()
+    queue = [str(node), ldconfig, *(v for k, v in resolved.items() if k != "ldconfig")]
     queue += [row["path"] for row in python["files"] if row["path"].endswith(".so")]
     elf_rows, requirements = {}, []
     while queue:
@@ -754,6 +791,10 @@ def host_toolchain(node, setup_uid, failure_context=None):
             queue.append(str(interp.resolve()))
         for library in row["needed"]:
             candidates = providers.get(library, set())
+            if row["rpathRunpath"] and library in SYSTEMD_PRIVATE:
+                private_path = str(pathlib.Path(SYSTEMD_LIBDIR) / library)
+                bindings.append(path_binding(private_path))
+                candidates = candidates | {private_path}
             require(len(candidates) == 1, "Missing or ambiguous default ELF provider: " + library)
             provider = next(iter(candidates))
             require(pathlib.Path(provider).is_relative_to(pathlib.Path("/usr/lib")),
@@ -786,6 +827,7 @@ def host_toolchain(node, setup_uid, failure_context=None):
         "files": sorted(root_files.values(), key=lambda row: row["path"]),
         "pathBindings": sorted(unique.values(), key=lambda row: row["path"]),
         "pythonMembership": {key: value for key, value in python.items() if key != "files"},
+        "systemdDirectory": systemd,
         "originalApportConfig": apport, "node": node_pin, "license": license_pin,
         "staticElf": {"files": list(elf_rows.values()), "requirements": requirements,
                       "allRequirementsSatisfied": True, "loaderWasNotExecuted": True},
@@ -805,6 +847,7 @@ def check_host_toolchain(toolchain, private):
         require(pin_file(row["path"], row["identity"]["uid"]) == row, "Host dependency changed")
     for row in toolchain["pathBindings"]:
         require(path_binding(row["path"]) == row, "Host resolver binding changed")
+    require(systemd_directory() == toolchain["systemdDirectory"], "Systemd provider directory changed")
     membership = toolchain["pythonMembership"]
     for row in membership["directories"]:
         path = pathlib.Path(row["path"])
@@ -1164,13 +1207,15 @@ def launch_original():
                                       "planSha256": sha(BASE / "PLAN.json"), "oneAttempt": True})
     identity = invocation = launched = None
     stop_sent, errors, samples, effective = False, [], [], False
+    mismatch = {}
+    checkpoint = "STAGING"
     try:
         staged = stage_source()
         save(OUT / "STAGING.json", {"at": now(), "source": staged, "originalInput": before_inputs,
                                   "tools": before_tools, "namespace": before_namespace, "initialAdmission": fresh})
         save(OUT / "ADMISSION.json", guard("pre-launch"))
         properties = [
-            "MemoryMax=1073741824", "MemorySwapMax=0", "CPUQuota=100%", "TasksMax=64",
+            "Type=exec", "MemoryMax=1073741824", "MemorySwapMax=0", "CPUQuota=100%", "TasksMax=64",
             "RuntimeMaxSec=90", "TimeoutStopSec=5", "PrivateNetwork=yes", "PrivateMounts=yes",
             "RestrictAddressFamilies=AF_UNIX AF_INET", "ProtectHome=yes",
             "BindReadOnlyPaths=" + str(SOURCE / "qualification-context/apport-disabled.conf") + ":/etc/default/apport",
@@ -1188,15 +1233,18 @@ def launch_original():
                    "/usr/bin/python3", "-B", str(BASE / "ci_support_service.py"),
                    "--worker", "--plan", str(BASE / "PLAN.json")]
         launched = time.monotonic()
+        checkpoint = "LAUNCH"
         completed = subprocess.run(command, env={"PATH": HOST_PATH, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"},
                                    capture_output=True, text=True, timeout=10)
         save(OUT / "SYSTEMD_LAUNCH.json", {"at": now(), "command": command, "returncode": completed.returncode,
                                          "stdout": completed.stdout, "stderr": completed.stderr})
         require(completed.returncode == 0, "Original bounded unit launch failed")
+        checkpoint = "IDENTITY"
         state = show()
         identity, invocation = process(int(state.get("MainPID", "0"))), state.get("InvocationID")
         require(identity and invocation and str(BASE / "ci_support_service.py") in state.get("ExecStart", ""),
                 "Missing actual owned process/invocation")
+        checkpoint = "READBACK"
         expected = {
             "MemoryMax": "1073741824", "MemorySwapMax": "0", "TasksMax": "64", "CPUQuotaPerSecUSec": "1s",
             "TimeoutStopUSec": "5s", "PrivateNetwork": "yes", "PrivateMounts": "yes",
@@ -1226,7 +1274,9 @@ def launch_original():
         expected_bind = str(SOURCE / "qualification-context/apport-disabled.conf") + ":/etc/default/apport"
         if state.get("BindReadOnlyPaths") not in (expected_bind, expected_bind + ":rbind"):
             mismatch["BindReadOnlyPaths"] = state.get("BindReadOnlyPaths")
+        checkpoint = "NETWORK"
         network = loopback_network_check(identity["pid"], os.readlink("/proc/self/ns/net"))
+        checkpoint = "APPORT"
         private_apport = pathlib.Path("/proc") / str(identity["pid"]) / "root/etc/default/apport"
         original_apport = SOURCE / "qualification-context/apport-disabled.conf"
         require(sha(private_apport) == digest_bytes(APPORT)
@@ -1237,7 +1287,9 @@ def launch_original():
         save(OUT / "START.json", {"at": now(), "unit": UNIT, "state": state, "process": identity,
                                  "invocationId": invocation, "readbackMismatches": mismatch,
                                  "networkIsolation": network})
+        checkpoint = "PROPERTIES"
         require(not mismatch, "Effective original resource/isolation readback mismatch")
+        checkpoint = "WORKER"
         effective = True
         save(OUT / "RELEASE.json", {"at": now(), "runnerPid": identity["pid"], "invocationId": invocation,
                                    "planSha256": sha(BASE / "PLAN.json")})
@@ -1322,6 +1374,7 @@ def launch_original():
         closure = {
             "at": now(), "unit": UNIT, "invocationId": invocation, "originalProcess": identity,
             "probes": probes, "physicallyClosed": len(probes) == 2 and all(row.get("closed") for row in probes),
+            "checkpoint": checkpoint, "propertyNames": sorted(set(mismatch) & set(PROPS)),
             "errors": errors, "supervisorStopSent": stop_sent, "effectiveReadbackPassed": effective,
             "naturalSuccessfulDeactivation": natural, "systemdTerminalEvents": terminal, "journal": journal,
             "stages": result.get("stages", []) if result else [],
@@ -1692,6 +1745,13 @@ def hosted_main(args):
             "physicallyClosed": bool(closure and closure.get("physicallyClosed")),
             "qualified": bool(exit_code == 0 and failure is None),
             "phase": public_phase,
+            **({"checkpoint": closure["checkpoint"],
+                "propertyNames": closure["propertyNames"],
+                "effectiveReadbackPassed": bool(closure["effectiveReadbackPassed"]),
+                "workerReceiptPresent": closure["resultSha256"] is not None,
+                "naturalDeactivation": bool(closure["naturalSuccessfulDeactivation"])}
+               if closure and exit_code and closure.get("checkpoint") in
+               ("STAGING", "LAUNCH", "IDENTITY", "READBACK", "NETWORK", "APPORT", "PROPERTIES", "WORKER") else {}),
             "hostToolchainSubstage": HOST_TOOLCHAIN_SUBSTAGE if public_phase == "host_toolchain" else None,
             "sourceAccepted": False, "privateEvidenceExported": private_evidence_exported,
             **({"pythonNamespaceFailureCode": python_namespace_failure_code}
