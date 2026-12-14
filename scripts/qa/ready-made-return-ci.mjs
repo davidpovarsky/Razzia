@@ -222,16 +222,19 @@ function run(name, args, { cwd, seconds, executable = process.execPath }) {
     `${JSON.stringify(row, null, 2)}\n`,
     { flag: "wx", mode: 0o600 },
   )
+
   // Fixed stage codes only. Command output stays in the sealed evidence.
   if (result.error || result.signal !== null || result.status !== 0) {
-    process.exitCode = {
-      "renderer-generate": 70,
-      "renderer-verify": 71,
-      discovery: 72,
-      "discovery-verify": 73,
-      browser: 74,
-    }[name] ?? 75
+    process.exitCode =
+      {
+        "renderer-generate": 70,
+        "renderer-verify": 71,
+        discovery: 72,
+        "discovery-verify": 73,
+        browser: 74,
+      }[name] ?? 75
   }
+
   require(!result.error &&
     result.signal === null &&
     result.status === 0, `Original command failed: ${name}`)
