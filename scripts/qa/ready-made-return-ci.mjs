@@ -29,6 +29,13 @@ const [operation, candidate, nonce] = process.argv.slice(2)
 const hash = (value) => createHash("sha256").update(value).digest("hex")
 const require = (condition, message) => {
   if (!condition) {
+    if (message === "Application or browser descendants remain") process.exit(76)
+    if (
+      message === "Copied source graph changed during qualification" ||
+      message === "Non-manifest source changed"
+    ) {
+      process.exit(77)
+    }
     throw new Error(message)
   }
 }
@@ -225,16 +232,17 @@ function run(name, args, { cwd, seconds, executable = process.execPath }) {
 
   // Fixed stage codes only. Command output stays in the sealed evidence.
   if (result.error || result.signal !== null || result.status !== 0) {
-    process.exitCode =
-      {
-        "renderer-generate": 70,
-        "renderer-verify": 71,
-        discovery: 72,
-        "discovery-verify": 73,
-        browser: 74,
-      }[name] ?? 75
+    const code = {
+      "renderer-generate": 70,
+      "renderer-verify": 71,
+      discovery: 72,
+      "discovery-verify": 73,
+      browser: 74,
+    }[name]
+    // All command output and the command record have been flushed synchronously.
+    // An uncaught exception would replace the phase-specific status with 1.
+    process.exit(code ?? 75)
   }
-
   require(!result.error &&
     result.signal === null &&
     result.status === 0, `Original command failed: ${name}`)
