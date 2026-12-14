@@ -400,6 +400,12 @@ class OperatorMetadataTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             operator.operator_lane("package-runtime", changed)
 
+    def test_only_browser_fanout_gets_larger_finite_limits(self):
+        self.assertEqual(operator.browser_limits("package-runtime"), ("2048", "6g"))
+        self.assertEqual(operator.browser_limits("package-sequence"), ("512", "4g"))
+        with self.assertRaises(KeyError):
+            operator.browser_limits("unknown")
+
     def test_runner_refuses_non_ci_before_any_docker_call(self):
         with patch.dict(operator.os.environ, {"GITHUB_ACTIONS": "false", "TQL_PACKAGE_CI_ISOLATED": "1"}), \
                 patch.object(operator.sys, "argv", ["runner", "--lane", "package-runtime",

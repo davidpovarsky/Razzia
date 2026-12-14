@@ -49,6 +49,15 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
+def browser_limits(name):
+    # Linux counts browser threads against pids.max. Only the full fanout
+    # launches 40 Chromium or 20 WebKit displays in the same cgroup.
+    return {
+        "package-runtime": ("2048", "6g"),
+        "package-sequence": ("512", "4g"),
+    }[name]
+
+
 def operator_lane(name, ledger=None):
     require(name in LANES, "Only the two reviewed synthetic package lanes are admitted")
     ledger = routing.read_ledger() if ledger is None else ledger
@@ -682,11 +691,12 @@ def main():
     }
     (evidence / "revision.txt").write_text(revision + "\n")
     write_json(evidence / "toolchain.json", {"id": image["Id"], "revision": revision})
+    tasks, memory = browser_limits(args.lane)
     base = [
         "docker", "run", "--init", "--name", name, "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "--pids-limit", "512",
-        "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
+        "--security-opt", "no-new-privileges", "--pids-limit", tasks,
+        "--memory", memory, "--cpus", "2", "--shm-size", "512m",
         "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--mount", f"type=bind,src={evidence},dst=/evidence",
         "--env", "TADAZZ_REMOTE_QA=1",
