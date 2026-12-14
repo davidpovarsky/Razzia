@@ -443,6 +443,30 @@ def report_summary(log):
          "unrecognizedOrIncompleteRemainsFailure":not exact,"logSha256":sha(log),"logBytes":size}
 
 
+SYSTEMD_LIBDIR = "/usr/lib/x86_64-linux-gnu/systemd"
+SYSTEMD_HELPERS = {"/usr/bin/systemctl", "/usr/bin/systemd-run", "/usr/bin/journalctl"}
+SYSTEMD_PRIVATE = {"libsystemd-shared-255.so", "libsystemd-core-255.so"}
+
+
+def check_runpath(path, tags, paths):
+    if paths:
+        require(str(path) in SYSTEMD_HELPERS and tags == [29] and paths == [SYSTEMD_LIBDIR],
+                "ELF RPATH/RUNPATH requires a separately reviewed resolver")
+
+
+def systemd_directory():
+    directory = pathlib.Path(SYSTEMD_LIBDIR)
+    require(directory.resolve(strict=True) == directory and directory.is_dir(),
+            "Unexpected systemd resolver directory")
+    binding = path_binding(directory)
+    # No hwcaps subtrees, aliases, or extra providers ahead of the cache.
+    names = sorted(entry.name for entry in directory.iterdir())
+    require(set(names) == SYSTEMD_PRIVATE, "Unexpected systemd provider set")
+    for name in names:
+        ordinary(directory / name, 0)
+    return {"binding": binding, "members": names}
+
+
 def elf_metadata(path):
     """Read ELF64/x86-64 metadata only; never invoke a loader or ldd."""
     path = pathlib.Path(path)
@@ -470,6 +494,7 @@ def elf_metadata(path):
                 require(interpreter is None, "Duplicate ELF interpreter")
                 interpreter = read_at(row[2], row[5]).rstrip(b"\0").decode("ascii")
         needed, soname, search_paths, requirements, definitions = [], None, [], {}, set()
+        path_tags = []
         for section in sections:
             kind, offset, size, link = section[1], section[4], section[5], section[6]
             if kind not in (6, 0x6FFFFFFD, 0x6FFFFFFE):
@@ -492,6 +517,7 @@ def elf_metadata(path):
                     elif tag == 14:
                         soname = word(value)
                     elif tag in (15, 29):
+                        path_tags.append(tag)
                         search_paths.append(word(value))
             elif kind == 0x6FFFFFFE:
                 index, seen = 0, set()
@@ -524,7 +550,7 @@ def elf_metadata(path):
                     if following == 0:
                         break
                     index += following
-    require(not search_paths, "ELF RPATH/RUNPATH requires a separately reviewed resolver")
+    check_runpath(path, path_tags, search_paths)
     require(all("/" not in name for name in needed), "Path-dependent ELF library requirement")
     return {"path": str(path), "interpreter": interpreter, "needed": needed, "soname": soname,
             "versionRequirements": {key: sorted(value) for key, value in requirements.items()},
@@ -725,7 +751,17 @@ def host_toolchain(node, setup_uid, failure_context=None):
     root_files["/etc/os-release"] = pin_file(pathlib.Path("/etc/os-release").resolve(), 0)
     apport = pin_file("/etc/default/apport", 0)
     HOST_TOOLCHAIN_SUBSTAGE = "loader_provider_index"
-    cache_text = metadata_command([resolved["ldconfig"], "-p"]).decode()
+    # Ubuntu ships a dpkg trigger shell wrapper. Pin both files and use the
+    # canonical ELF directly for the read-only cache query.
+    ldconfig = resolved["ldconfig"]
+    if ldconfig == "/usr/sbin/ldconfig" and root_files[ldconfig]["sha256"] == (
+            "bfd5df90c7f070feab584435f106f254ffffaa268a04de5b5c3bd61d59c092f3"):
+        ldconfig = "/usr/sbin/ldconfig.real"
+        bindings.append(path_binding(ldconfig))
+        root_files[ldconfig] = pin_file(ldconfig, 0)
+    else:
+        elf_metadata(ldconfig)
+    cache_text = metadata_command([ldconfig, "-p"]).decode()
     providers = {}
     for line in cache_text.splitlines():
         match = re.fullmatch(r"\s*(\S+) \(([^()]*)\) => (\S+)", line)
@@ -733,7 +769,8 @@ def host_toolchain(node, setup_uid, failure_context=None):
             providers.setdefault(match.group(1), set()).add(str(pathlib.Path(match.group(3)).resolve()))
     require(pin_file("/etc/ld.so.cache", 0) == cache_before, "Loader cache changed during collection")
     HOST_TOOLCHAIN_SUBSTAGE = "elf_dependency_closure"
-    queue = [str(node), *resolved.values()]
+    systemd = systemd_directory()
+    queue = [str(node), ldconfig, *(v for k, v in resolved.items() if k != "ldconfig")]
     queue += [row["path"] for row in python["files"] if row["path"].endswith(".so")]
     elf_rows, requirements = {}, []
     while queue:
@@ -754,6 +791,10 @@ def host_toolchain(node, setup_uid, failure_context=None):
             queue.append(str(interp.resolve()))
         for library in row["needed"]:
             candidates = providers.get(library, set())
+            if row["rpathRunpath"] and library in SYSTEMD_PRIVATE:
+                private_path = str(pathlib.Path(SYSTEMD_LIBDIR) / library)
+                bindings.append(path_binding(private_path))
+                candidates = candidates | {private_path}
             require(len(candidates) == 1, "Missing or ambiguous default ELF provider: " + library)
             provider = next(iter(candidates))
             require(pathlib.Path(provider).is_relative_to(pathlib.Path("/usr/lib")),
@@ -786,6 +827,7 @@ def host_toolchain(node, setup_uid, failure_context=None):
         "files": sorted(root_files.values(), key=lambda row: row["path"]),
         "pathBindings": sorted(unique.values(), key=lambda row: row["path"]),
         "pythonMembership": {key: value for key, value in python.items() if key != "files"},
+        "systemdDirectory": systemd,
         "originalApportConfig": apport, "node": node_pin, "license": license_pin,
         "staticElf": {"files": list(elf_rows.values()), "requirements": requirements,
                       "allRequirementsSatisfied": True, "loaderWasNotExecuted": True},
@@ -805,6 +847,7 @@ def check_host_toolchain(toolchain, private):
         require(pin_file(row["path"], row["identity"]["uid"]) == row, "Host dependency changed")
     for row in toolchain["pathBindings"]:
         require(path_binding(row["path"]) == row, "Host resolver binding changed")
+    require(systemd_directory() == toolchain["systemdDirectory"], "Systemd provider directory changed")
     membership = toolchain["pythonMembership"]
     for row in membership["directories"]:
         path = pathlib.Path(row["path"])
