@@ -963,6 +963,61 @@ describe("P0 authoritative scene pause", () => {
     vi.advanceTimersByTime(1)
     expect(finished).toBe(true)
   })
+  it("preserves the results floor when clock reads cross a millisecond boundary", () => {
+    const sceneId = "71111111-1111-4111-8111-111111111112"
+    const onFinish = vi.fn()
+    const coordinator = new StudioShowCoordinator({
+      timeline: [{ id: "results", kind: "interimResults", sceneId }],
+      scenes: {
+        [sceneId]: {
+          id: sceneId,
+          kind: "interimResults",
+          title: "Results",
+          durationMs: 500,
+          advance: "auto",
+        },
+      },
+      questionIds: [],
+      defaults: createDefaultQuizExtrasV2("quiz", [], "0".repeat(64)).defaults,
+      callbacks: {
+        onStartQuestion: () => undefined,
+        onFinish,
+        onBroadcastState: () => undefined,
+        minimumSceneHoldMs: () => 3000,
+      },
+    })
+    coordinator.start()
+    vi.advanceTimersByTime(100)
+    const pausedAt = Date.now()
+    const pauseClock = vi
+      .spyOn(Date, "now")
+      .mockReturnValueOnce(pausedAt)
+      .mockReturnValueOnce(pausedAt + 1)
+
+    try {
+      expect(coordinator.pauseGame()).toBe(true)
+    } finally {
+      pauseClock.mockRestore()
+    }
+
+    expect(coordinator.getPauseSnapshot().remainingMs).toBe(2900)
+    vi.advanceTimersByTime(900)
+    expect(coordinator.resumeGame()).toBe(true)
+    vi.advanceTimersByTime(2899)
+    expect(onFinish).not.toHaveBeenCalled()
+
+    const earlyClock = vi.spyOn(Date, "now").mockReturnValueOnce(Date.now())
+
+    try {
+      vi.advanceTimersByTime(1)
+    } finally {
+      earlyClock.mockRestore()
+    }
+
+    expect(onFinish).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(onFinish).toHaveBeenCalledTimes(1)
+  })
 })
 it("keeps both five-position round boundaries when all ten questions are skipped", () => {
   const ids = Array.from(

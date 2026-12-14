@@ -104,7 +104,9 @@ try {
           null,
           { timeout: 120_000 },
         )
-        for (const item of cases.filter((candidateCase) => candidateCase.game === game)) {
+        for (const item of cases.filter(
+          (candidateCase) => candidateCase.game === game,
+        )) {
           await page.evaluate(
             (index) => window.fullPreviewQA.seek(index),
             item.index,

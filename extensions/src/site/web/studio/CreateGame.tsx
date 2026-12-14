@@ -20,14 +20,28 @@ export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
   })
 
   const staffTemplate = useRouterState({
-    select: (state) => state.location.search.template === "staff-party",
+    select: (state) => {
+      const search: unknown = state.location.search
+
+      return (
+        typeof search === "object" &&
+        search !== null &&
+        "template" in search &&
+        search.template === "staff-party"
+      )
+    },
   })
 
   useEffect(() => {
-    if (staffTemplate)
+    if (staffTemplate) {
       window.location.replace("/?view=product&game=staff-party&intent=edit")
+    }
   }, [staffTemplate])
-  if (staffTemplate) return <Loader />
+
+  if (staffTemplate) {
+    return <Loader />
+  }
+
   if (importing) {
     return (
       <>

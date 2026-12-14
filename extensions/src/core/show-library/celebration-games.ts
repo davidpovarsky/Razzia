@@ -7,6 +7,12 @@ import {
   celebrationCover,
 } from "../show-themes/celebration-cover-art"
 
+type CelebrationShow = TadaShowV1 & {
+  defaults: {
+    showTheme: NonNullable<NonNullable<TadaShowV1["defaults"]>["showTheme"]>
+  }
+}
+
 export const celebrationGames = content
 
 export function celebrationGame(id: string) {
@@ -16,7 +22,7 @@ export function celebrationGame(id: string) {
 export function celebrationShow(
   game: (typeof celebrationGames)[number],
   { editable = false }: { editable?: boolean } = {},
-): TadaShowV1 {
+): CelebrationShow {
   const pause = { durationMs: 5000, advance: "manual" } as const
   const cards: TadaShowV1["cards"] = [
     {

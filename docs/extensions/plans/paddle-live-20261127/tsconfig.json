@@ -1,6 +1,7 @@
 {
   "extends": "../../../../extensions/tsconfig.json",
   "compilerOptions": {
+    "typeRoots": ["../../../../extensions/node_modules/@types"],
     "skipLibCheck": false
   },
   "include": ["*.ts"]

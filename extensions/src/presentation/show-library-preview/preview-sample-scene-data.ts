@@ -1,11 +1,15 @@
 import type { ActiveSceneData } from "../../core/studio-timeline-schema"
 
+interface PreviewSampleSceneOptions {
+  locale: string
+  celebration?: "leaderboard" | "podium" | "winner" | "closing"
+}
+
 /** This data is only used by the readonly renderer, never by the game engine. */
 export function previewSampleSceneData(
   kind: string | undefined,
   supplied: ActiveSceneData | null | undefined,
-  locale: string,
-  celebration?: "leaderboard" | "podium" | "winner" | "closing",
+  { locale, celebration }: PreviewSampleSceneOptions,
 ): ActiveSceneData | null | undefined {
   if (supplied?.leaderboard?.entries.length) {
     return supplied

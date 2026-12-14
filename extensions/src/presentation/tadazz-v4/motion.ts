@@ -561,12 +561,10 @@ export class TadazzV4Motion {
     for (const card of cards) {
       this.enteredAnswerCards.add(card)
     }
-    for (const track of planAnswerEntrance(
-      preset,
-      cards,
-      this.stage,
+    for (const track of planAnswerEntrance(preset, cards, {
+      stage: this.stage,
       baseDelay,
-    )) {
+    })) {
       const animation = this.animate(track.target, track.frames, {
         duration: track.duration,
         delay: track.delay,
