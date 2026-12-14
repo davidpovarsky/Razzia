@@ -308,10 +308,12 @@ export const TadazzV4Stage = forwardRef<
       })
     }
     fit()
+    // Story Builder uses a fixed canvas. Fit it in the same resize delivery
+    // so WebKit cannot paint the sidebar thumbnail scale in the full editor.
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(scheduleFit)
+        : new ResizeObserver(story ? fit : scheduleFit)
     observer?.observe(viewport)
     window.addEventListener("resize", fit)
 
@@ -323,7 +325,7 @@ export const TadazzV4Stage = forwardRef<
       observer?.disconnect()
       window.removeEventListener("resize", fit)
     }
-  }, [fitRevision, originalFamily, nativePortraitSupported])
+  }, [fitRevision, originalFamily, nativePortraitSupported, story])
   const start = useCallback(
     (
       requestedScene: TadazzV4Scene,

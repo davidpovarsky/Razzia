@@ -338,19 +338,16 @@ const verified = captureBundle("verified")
 const newManifest = readFileSync(join(workspace, manifestName))
 require(newManifest.equals(oldManifest), "Committed manifest changed")
 
+// Use the frozen local CLI. The offline worker cannot resolve packages.
 const args = [
-  "--dir",
-  "extensions",
-  "exec",
-  "playwright",
+  "node_modules/@playwright/test/cli.js",
   "test",
   "--config=studio-question-export-ci.playwright.config.ts",
   caseName,
 ]
 run("discovery", [...args, "--list"], {
-  cwd: workspace,
+  cwd: join(workspace, "extensions"),
   seconds: 60,
-  executable: "/usr/local/bin/pnpm",
 })
 run(
   "discovery-verify",
@@ -358,9 +355,8 @@ run(
   { cwd: workspace, seconds: 30, executable: "/usr/bin/python3" },
 )
 run("browser", args, {
-  cwd: workspace,
+  cwd: join(workspace, "extensions"),
   seconds: 420,
-  executable: "/usr/local/bin/pnpm",
 })
 const report = readFileSync(join(workspace, reportName))
 require(report.length > 0 &&
