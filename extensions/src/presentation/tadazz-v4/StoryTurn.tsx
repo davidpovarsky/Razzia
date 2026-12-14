@@ -30,7 +30,10 @@ export function prepareStoryImage(url: string) {
   return ready
 }
 
-// Outside the keyed scene root so that swapping a question preserves its outgoing page.
+// The preview remounts the keyed stage between authored cards. Keep the outgoing
+// page on the persistent preview surface, isolated from other open previews.
+const pages = new WeakMap<Element, { url: string; number?: number }>()
+
 export function StoryTurn({
   screen,
   scene,
@@ -45,18 +48,20 @@ export function StoryTurn({
   paused: boolean
 }) {
   const leaf = useRef<HTMLDivElement>(null)
-  const previous = useRef<{ url: string; number?: number }>(undefined)
+  const pausedRef = useRef(paused)
   const running = useRef<Animation | undefined>(undefined)
   const { url } = screens[screen - 1]
   const mayTurn = scene === "question" || [1, 6, 7, 8, 9, 10].includes(screen)
   useLayoutEffect(() => {
     const page = leaf.current
-    const outgoing = previous.current
-    previous.current = { url, number }
 
     if (!page) {
       return
     }
+
+    const surface = page.closest("[data-native-application-preview]") ?? page
+    const outgoing = pages.get(surface)
+    pages.set(surface, { url, number })
 
     const cancelled = () => {
       running.current?.cancel()
@@ -65,7 +70,14 @@ export function StoryTurn({
     }
     cancelled()
 
-    if (reduced || paused || !mayTurn || !outgoing || document.hidden) {
+    if (
+      reduced ||
+      paused ||
+      !mayTurn ||
+      !outgoing ||
+      document.hidden ||
+      (outgoing.url === url && outgoing.number === number)
+    ) {
       return
     }
 
@@ -76,7 +88,6 @@ export function StoryTurn({
     const reverse = (getComputedStyle(page).direction === "rtl") !== backward
     page.style.transformOrigin = reverse ? "right center" : "left center"
     page.style.setProperty("--old-page", `url("${outgoing.url}")`)
-    page.hidden = false
     let disposed = false
     const stop = () => {
       disposed = true
@@ -93,6 +104,11 @@ export function StoryTurn({
         return
       }
 
+      if (pausedRef.current || document.hidden) {
+        return
+      }
+
+      page.hidden = false
       const animation = page.animate(
         [
           { transform: "perspective(3000px) rotateY(0deg)" },
@@ -121,6 +137,8 @@ export function StoryTurn({
     }
   }, [url, number, mayTurn, reduced])
   useLayoutEffect(() => {
+    pausedRef.current = paused
+
     if (paused) {
       running.current?.finish()
     }
