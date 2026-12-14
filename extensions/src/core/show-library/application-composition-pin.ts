@@ -31,6 +31,10 @@ export function applicationCardScopeId(
   return z.uuid().safeParse(alias).success ? (alias as string) : nativeId
 }
 
+/**
+ * Internal workspace API: group the destination ID and composition override.
+ * An omitted or undefined override keeps the composition-based default.
+ */
 export function cloneApplicationCardScope<
   T extends {
     showComposition?: unknown
@@ -38,11 +42,14 @@ export function cloneApplicationCardScope<
   },
 >(
   defaults: T,
-  ...[sourceId, newId, hasComposition = Boolean(defaults.showComposition)]: [
-    sourceId: string,
-    newId: string,
-    hasComposition?: boolean,
-  ]
+  sourceId: string,
+  {
+    newId,
+    hasComposition = Boolean(defaults.showComposition),
+  }: {
+    newId: string
+    hasComposition?: boolean | undefined
+  },
 ): T {
   return hasComposition
     ? {
