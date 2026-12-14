@@ -29,6 +29,23 @@ jobs:
         with:
           node-version: "24.22.0"
           check-latest: false
+      - name: Prepare the Ubuntu runtime-only Python namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The Ubuntu linker alias is for compiling extensions, not for running
+          # the suite. Divert only this package-owned alias on the ephemeral VM.
+          # Unexpected paths, owners and targets must still fail admission.
+          alias_path=/usr/lib/python3.12/config-3.12-x86_64-linux-gnu/libpython3.12.so
+          if [[ -L "$alias_path" ]]; then
+            [[ "$(dpkg-query -S "$alias_path")" == "libpython3.12t64:amd64: $alias_path" ]]
+            [[ "$(stat -c %u "$alias_path")" == 0 ]]
+            [[ "$(readlink "$alias_path")" == ../../x86_64-linux-gnu/libpython3.12.so.1 ]]
+            [[ "$(realpath -e "$alias_path")" == /usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0 ]]
+            sudo -n /usr/bin/dpkg-divert --local --add --rename \
+              --divert /usr/lib/x86_64-linux-gnu/libpython3.12.so.service89-link "$alias_path"
+            [[ ! -L "$alias_path" && ! -e "$alias_path" ]]
+          fi
       - name: Admit the current host and run the original ten-file selection once
         env:
           CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
