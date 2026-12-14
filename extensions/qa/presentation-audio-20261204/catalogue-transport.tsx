@@ -12,7 +12,9 @@ function Fixture() {
     const { soundtrack } = value
 
     if (!soundtrack) {
-      throw new Error("Missing soundtrack defaults for catalogue transport fixture")
+      throw new Error(
+        "Missing soundtrack defaults for catalogue transport fixture",
+      )
     }
 
     soundtrack.voting = {

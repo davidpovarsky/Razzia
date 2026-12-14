@@ -86,13 +86,17 @@ export function installPublicCatalogueGame(
   }
 
   const celebration = celebrationGame(catalogueId)
-  const show =
-    publication?.show ??
-    (catalogueId === "staff-party"
-      ? staffEditableShow()
-      : celebration
-        ? celebrationShow(celebration, { editable: true })
-        : example.show)
+  const editableExample = () => {
+    if (catalogueId === "staff-party") {
+      return staffEditableShow()
+    }
+
+    return celebration
+      ? celebrationShow(celebration, { editable: true })
+      : example.show
+  }
+
+  const show = publication?.show ?? editableExample()
   const templateRevision = publication
     ? publication.context.publicationDigest
     : createHash("sha256").update(JSON.stringify(show)).digest("hex")

@@ -92,7 +92,8 @@ try {
 
     const account = pathname.includes(workspaces.a) ? "a" : "b"
     const receipt = await page.evaluate(
-      (workspaceAccount) => window.themeSelectionQA.publications[workspaceAccount],
+      (workspaceAccount) =>
+        window.themeSelectionQA.publications[workspaceAccount],
       account,
     )
 

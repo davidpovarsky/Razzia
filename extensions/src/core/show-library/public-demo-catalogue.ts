@@ -49,7 +49,7 @@ export interface PublicDemoMetadata {
 
 export interface PublicDemo {
   metadata: PublicDemoMetadata
-  show: TadaShowV1
+  show: ReturnType<typeof celebrationShow>
 }
 
 const rounds: Record<string, Round[]> = {
@@ -929,7 +929,7 @@ function catalogueThemeVersion(id: string) {
   return currentOriginalThemeVersion(id)
 }
 
-function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
+function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
   const celebration = celebrationGame(metadata.id)
 
   if (celebration) {
@@ -1073,8 +1073,8 @@ export function getAuthoredDemo(id: string): PublicDemo | undefined {
 }
 
 /** Editor-only guidance must not be sent to spectators. */
-export function staffEditableShow(): TadaShowV1 {
-  return tadaShowV1Schema.parse({
+export function staffEditableShow(): PublicDemo["show"] {
+  const show = tadaShowV1Schema.parse({
     ...staffSource,
     title: staffGame.title,
     posterUrl: staffGame.coverUrl,
@@ -1082,6 +1082,14 @@ export function staffEditableShow(): TadaShowV1 {
       showTheme: { id: staffGame.themeId, version: "1.0.0", overrides: {} },
     },
   })
+
+  const theme = show.defaults?.showTheme
+
+  if (!theme) {
+    throw new Error("Staff Party requires a validated show theme")
+  }
+
+  return { ...show, defaults: { ...show.defaults, showTheme: theme } }
 }
 
 /** Every public caller receives a fresh, explicitly admitted game. */
