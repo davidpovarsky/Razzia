@@ -33,7 +33,9 @@ const [operation, candidate, nonce] = process.argv.slice(2)
 const hash = (value) => createHash("sha256").update(value).digest("hex")
 const require = (condition, message) => {
   if (!condition) {
-    if (message === "Application or browser descendants remain") process.exit(76)
+    if (message === "Application or browser descendants remain") {
+      process.exit(76)
+    }
 
     if (
       message === "Copied source graph changed during qualification" ||
@@ -247,6 +249,31 @@ function run(name, args, { cwd, seconds, executable = process.execPath }) {
 
   // Fixed stage codes only. Command output stays in the sealed evidence.
   if (result.error || result.signal !== null || result.status !== 0) {
+    if (name === "discovery") {
+      // Publish only a fixed category. Never forward worker output to CI.
+      const reason = [result.error?.code, result.stderr, result.stdout].join(
+        "\n",
+      )
+      const categories = [
+        [/EACCES|permission denied/iu, 80],
+        [/EROFS|read-only file system/iu, 81],
+        [/userInfo|getpwuid|uv_os_get_passwd/iu, 82],
+        [/MODULE_NOT_FOUND|Cannot find (?:package|module)/iu, 83],
+        [/ENOENT|no such file/iu, 84],
+        [/EAI_AGAIN|ENETUNREACH|ENOTFOUND/iu, 85],
+        [/ERR_PNPM/iu, 86],
+        [/No tests found/iu, 87],
+        [/ETIMEDOUT/iu, 88],
+        [/not permitted|EPERM/iu, 89],
+      ]
+
+      for (const [pattern, status] of categories) {
+        if (pattern.test(reason)) {
+          process.exit(status)
+        }
+      }
+    }
+
     const code = {
       "renderer-generate": 70,
       "renderer-verify": 71,

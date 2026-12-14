@@ -242,8 +242,34 @@ jobs:
                   try:
                       if directory.stat().st_uid != os.getuid():
                           continue
+                      try:
+                          info = (directory / "exe").stat()
+                          matches = str(info.st_dev) == expected["device"] and str(info.st_ino) == expected["inode"]
+                      except PermissionError:
+                          # Keep the same inode/device test for non-dumpable runner processes.
+                          row = proc_row(int(directory.name))
+                          probe = """
+                      import os, sys
+                      from pathlib import Path
+                      pid, uid, ticks, device, inode = sys.argv[1:]
+                      directory = Path("/proc") / str(int(pid))
+                      def verify():
+                          if directory.stat().st_uid != int(uid):
+                              raise RuntimeError("owner changed")
+                          if (directory / "stat").read_text().rsplit(") ", 1)[1].split()[19] != ticks:
+                              raise RuntimeError("identity changed")
+                      verify()
                       info = (directory / "exe").stat()
-                      if str(info.st_dev) == expected["device"] and str(info.st_ino) == expected["inode"]:
+                      verify()
+                      print(int(info.st_dev == int(device) and info.st_ino == int(inode)))
+                      """
+                          flag = subprocess.check_output(
+                              ["/usr/bin/sudo", "-n", "/usr/bin/python3", "-I", "-S", "-c",
+                               __import__("textwrap").dedent(probe), str(row["pid"]), str(os.getuid()),
+                               row["startTicks"], expected["device"], expected["inode"]], text=True, timeout=4).strip()
+                          require(flag in ("0", "1"), "EDGE_OBSERVATION")
+                          matches = flag == "1"
+                      if matches:
                           observed.append(proc_row(int(directory.name)))
                   except FileNotFoundError:
                       continue
