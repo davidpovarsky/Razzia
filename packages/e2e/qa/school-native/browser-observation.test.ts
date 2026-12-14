@@ -331,6 +331,25 @@ const partial = {
   maximum: 67,
 }
 
+test("School question capture requires the painted matching card before voting", () =>
+  withDOM((f) => {
+    const query = { questionKey: "What is 8 × 6?#1" }
+    assert.equal(inspectSchoolSurface(query), false)
+    f.stage.attrs["data-v4-scene"] = "question"
+    assert.equal(inspectSchoolSurface(query), false)
+    f.stage.matches.set('[data-v4="answer-cards"] [data-v4-choice]', [])
+    f.stage.style.opacity = "0"
+    assert.equal(inspectSchoolSurface(query), false)
+    f.stage.style.opacity = "1"
+    assert.equal(inspectSchoolSurface({ questionKey: "Other#1" }), false)
+    const captured = inspectSchoolSurface(query)
+    assert(captured)
+    f.stage.attrs["data-v4-scene"] = "countdown"
+    assert.equal(inspectSchoolSurface(query), false)
+    assert.equal(captured.scene, "question")
+    assert.equal(captured.headingPaint.presented, true)
+  }))
+
 test("School intro records all original painted content after the genuine button event", () =>
   withDOM((f) => {
     inspectSchoolSurface(f.button as unknown as Element, { kind: "intro" })
