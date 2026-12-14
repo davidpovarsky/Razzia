@@ -10,7 +10,7 @@
       "@razzia/extensions/*": ["../../../../extensions/src/*"],
       "@razzia/socket/*": ["../../../../packages/socket/src/*"],
       "@razzia/web/*": ["../../../../packages/web/src/*"],
-      "vite": ["../../../../extensions/node_modules/vite"]
+      "vite": ["../../../../extensions/node_modules/vite/dist/node/index.d.ts"]
     }
   },
   "include": ["*.ts"]
