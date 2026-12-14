@@ -242,7 +242,7 @@ describe("School Files original archive revision", () => {
     expect(demo.metadata.title).toBe("School Files")
     expect(demo.metadata.questionCount).toBe(8)
     expect(demo.metadata.coverUrl).toBe("/tadazz-show/school-files/poster.png")
-    expect(demo.show.defaults?.showTheme).toEqual({
+    expect(demo.show.defaults.showTheme).toEqual({
       id: "school-files",
       version: "1.1.0",
       overrides: {},

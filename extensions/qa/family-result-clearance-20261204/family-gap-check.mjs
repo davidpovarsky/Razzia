@@ -218,7 +218,9 @@ try {
         }
 
         if (
-          JSON.stringify(before.numbers.map((answerNumber) => answerNumber.text)) !==
+          JSON.stringify(
+            before.numbers.map((answerNumber) => answerNumber.text),
+          ) !==
           JSON.stringify(after.numbers.map((answerNumber) => answerNumber.text))
         ) {
           errors.push("Answer numbering changed")

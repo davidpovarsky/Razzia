@@ -382,11 +382,13 @@ export function createBrowserActivity(deps: Dependencies) {
       }
     },
     initialize() {
-      initialization ??= deps
-        .fetch("/api/activity/collect", {
-          credentials: "same-origin",
-          cache: "no-store",
-        })
+      initialization ??= Promise.resolve()
+        .then(() =>
+          deps.fetch("/api/activity/collect", {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+        )
         .then(async (response) => {
           if (!response.ok) {
             throw new Error("configuration-unavailable")

@@ -1,3 +1,4 @@
+import { TZILA_PILOT_SECRET } from "./utils/constants"
 import { defineConfig, devices } from "@playwright/test"
 import fs from "node:fs"
 import { join } from "node:path"
@@ -17,7 +18,7 @@ const env = {
   GAME_SPEED: "1",
   TADAZZ_ACCOUNTS_ENABLED: "false",
   SOCKET_HOST: "127.0.0.1",
-  TADA_PILOT_SECRET: "host-overlay-loopback-only",
+  TADA_PILOT_SECRET: TZILA_PILOT_SECRET,
 }
 
 export default defineConfig({

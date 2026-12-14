@@ -432,6 +432,23 @@ class ClassicCoverRevisionControls(unittest.TestCase):
                         "actualRasterPaintClaim": False,
                     })
 
+    def test_published_native_first_question_identity(self):
+        for identifier, version, key, question in (
+            ("story", "1.2.0", "hero", "Our story needs a hero. Who will it be?"),
+            ("time-travellers", "1.1.0", "pyramids", "Which ancient civilization built the pyramids at Giza?"),
+            ("around-the-world", "1.1.0", "continent", "On which continent is Kenya?"),
+            ("number-quest", "1.1.0", "multiplication", "What is 7 × 8?"),
+        ):
+            row = {"id": identifier, "firstQuestion": question}
+            paint = row["firstQuestionPaint"] = paint_receipt(row)
+            paint["expected"].update(themeVersion=version, cardKey=key, answerCount=4)
+            for stage in ("initial", "final"):
+                paint[stage]["nativeQuestionKey"] = key
+            quality.verify_first_question_paint(row)
+            paint["expected"]["cardKey"] = "other"
+            with self.assertRaisesRegex(ValueError, "no reviewed native paint contract"):
+                quality.verify_first_question_paint(row)
+
     def test_reviewed_covers_reject_other_versions(self):
         for identifier in self.identifiers:
             for version in ("0.9.0", "1.1.1", "1.2.0", "2.0.0", "1.1.0 "):
