@@ -1,4 +1,4 @@
-import React, { memo } from "react"
+import { memo } from "react"
 import type { StaffPartyScene } from "./scene-model"
 
 // Approved concept geometry, recoloured to the original Out of Office cover. See provenance.
