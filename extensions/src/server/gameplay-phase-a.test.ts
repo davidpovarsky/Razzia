@@ -1248,7 +1248,9 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
   })
   describe("P0 authoritative pause/resume", () => {
     it("records current-question history and gateway verdicts after an earlier-question revote", async () => {
-      let scoreQuestion: RoundManagerOptions["onQuestionScored"]
+      const scoringHook: {
+        onQuestionScored?: RoundManagerOptions["onQuestionScored"]
+      } = {}
       const callbackPersonalCounts: number[] = []
       const quizz = createSampleQuiz()
       const {
@@ -1263,11 +1265,11 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
         start,
       } = setupGame(quizz, {
         onQuestionScored: (scoredPlayers) => {
-          if (!scoreQuestion) {
+          if (!scoringHook.onQuestionScored) {
             throw new Error("Missing real score hook")
           }
 
-          scoreQuestion(scoredPlayers)
+          scoringHook.onQuestionScored(scoredPlayers)
           callbackPersonalCounts.push(playerResults.length)
         },
       })
@@ -1315,7 +1317,7 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
         entry.clientId = player.clientId
         roster.clientIndex.set(player.clientId, rosterPlayerId)
       }
-      scoreQuestion = createShowRoundHooks({
+      scoringHook.onQuestionScored = createShowRoundHooks({
         extensionSession: session,
         showCoordinator: null,
         isCreatingWorldsShow: false,
