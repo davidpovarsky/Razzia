@@ -1,0 +1,133 @@
+name: Reviewed native TypeScript declaration emission
+
+on:
+  push:
+    branches:
+      - recovery/tadazz-legacy-declaration-transition-20261213-45bfb9f5
+    paths:
+      - .github/workflows/legacy-declaration-reviewed-source.yml
+      - scripts/qa/hosted_legacy_declaration.py
+      - scripts/qa/hosted-legacy-declaration-inputs.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewed-ts7-emission-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  emit:
+    name: Native TS7 declaration emission and strict type binding
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact owned preparation commit
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Verify the reviewed controls and original attempt
+        id: verify
+        timeout-minutes: 1
+        env:
+          REVIEWED_CONTROLLER_SHA256: "d5a768a8c3990f28b7a76368279bfa83034f17974de71806495e86157c8b1bb1"
+          REVIEWED_INPUTS_SHA256: "dd10e6c23360c64a4281ae220d9b18236c516f22b144cafa5a58d145094dc2f2"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "davidpovarsky/Razzia"
+          test "$GITHUB_EVENT_NAME" = "push"
+          test "$GITHUB_REF" = "refs/heads/recovery/tadazz-legacy-declaration-transition-20261213-45bfb9f5"
+          test "$GITHUB_RUN_ATTEMPT" = "1"
+          python3 -B - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+
+          for path, variable in (
+              ("scripts/qa/hosted_legacy_declaration.py", "REVIEWED_CONTROLLER_SHA256"),
+              ("scripts/qa/hosted-legacy-declaration-inputs.json", "REVIEWED_INPUTS_SHA256"),
+          ):
+              assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == os.environ[variable]
+          PY
+
+      - name: Set up the exact original pnpm version
+        id: pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.29.1
+
+      - name: Set up the exact original Node version
+        id: node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "26.15.0"
+
+      - name: Admit exact source, tools and a fresh private environment
+        id: prepare
+        timeout-minutes: 3
+        run: python3 -B scripts/qa/hosted_legacy_declaration.py prepare
+
+      - name: Install the frozen dependencies with scripts disabled
+        id: install
+        timeout-minutes: 7
+        run: python3 -B scripts/qa/hosted_legacy_declaration.py install
+
+      - name: Run the reviewed native declaration helper once
+        id: emission
+        timeout-minutes: 4
+        run: python3 -B scripts/qa/hosted_legacy_declaration.py emission
+
+      - name: Collect the bounded public-source carrier
+        id: carrier
+        if: always() && steps.verify.outcome == 'success'
+        timeout-minutes: 3
+        env:
+          TS7_EMISSION_PNPM_OUTCOME: ${{ steps.pnpm.outcome }}
+          TS7_EMISSION_NODE_OUTCOME: ${{ steps.node.outcome }}
+          TS7_EMISSION_PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          TS7_EMISSION_INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          TS7_EMISSION_EMISSION_OUTCOME: ${{ steps.emission.outcome }}
+        run: python3 -B scripts/qa/hosted_legacy_declaration.py export
+
+      - name: Upload only this new finite public-source artifact
+        if: always() && steps.carrier.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reviewed-ts7-emission-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tadazz-hosted-ts7-emission-${{ github.run_id }}-${{ github.run_attempt }}/public/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+          overwrite: false
+          include-hidden-files: false
+
+      - name: Require real declaration output and complete original helper evidence
+        if: always() && steps.carrier.outcome == 'success'
+        timeout-minutes: 1
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / (
+              "tadazz-hosted-ts7-emission-" + os.environ["GITHUB_RUN_ID"] + "-1"
+          )
+          result = json.loads((root / "public" / "RESULT.json").read_text())
+          assert result["emissionPassed"] is True
+          assert result["helperPassed"] is True
+          assert result["carrierComplete"] is True
+          assert result["requiredHelperEvidenceComplete"] is True
+          assert result["declarationAdopted"] is False
+          assert result["fullQaQualified"] is False
+          assert result["nativeProducerExecuted"] is False
+          PY
