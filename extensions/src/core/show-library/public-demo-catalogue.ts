@@ -43,7 +43,7 @@ export interface PublicDemoMetadata {
 
 export interface PublicDemo {
   metadata: PublicDemoMetadata
-  show: TadaShowV1
+  show: ReturnType<typeof celebrationShow>
 }
 
 const rounds: Record<string, Round[]> = {
@@ -863,7 +863,7 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
   return cards
 }
 
-function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
+function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
   const celebration = celebrationGame(metadata.id)
 
   if (celebration) {
