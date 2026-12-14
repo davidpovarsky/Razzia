@@ -53,6 +53,24 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Service89 uses only the standard library. Give the supervisor and
+          # its systemd workers the same empty, read-only third-party trees for
+          # the entire command. No host package contents are edited or loaded.
+          mounted=()
+          restore_packages() {
+            for directory in "${mounted[@]}"; do
+              sudo -n /usr/bin/umount "$directory" || exit 1
+            done
+          }
+          trap restore_packages EXIT
+          for directory in /usr/lib/python3/dist-packages /usr/local/lib/python3.12/dist-packages; do
+            [[ ! -L "$directory" ]]
+            if [[ -d "$directory" ]]; then
+              [[ "$(realpath -e "$directory")" == "$directory" ]]
+              sudo -n /usr/bin/mount -t tmpfs -o ro,nodev,nosuid,noexec,mode=0555,size=1m service89-runtime "$directory"
+              mounted+=("$directory")
+            fi
+          done
           sudo -n /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
             /usr/bin/python3 -B "$GITHUB_WORKSPACE/scripts/qa/ci_support_service.py" \
             --revision "$CANDIDATE_SHA" --repository "$GITHUB_REPOSITORY" \
