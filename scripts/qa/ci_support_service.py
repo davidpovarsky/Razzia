@@ -1207,6 +1207,7 @@ def launch_original():
                                       "planSha256": sha(BASE / "PLAN.json"), "oneAttempt": True})
     identity = invocation = launched = None
     stop_sent, errors, samples, effective = False, [], [], False
+    checkpoint = "STAGING"
     try:
         staged = stage_source()
         save(OUT / "STAGING.json", {"at": now(), "source": staged, "originalInput": before_inputs,
@@ -1231,15 +1232,18 @@ def launch_original():
                    "/usr/bin/python3", "-B", str(BASE / "ci_support_service.py"),
                    "--worker", "--plan", str(BASE / "PLAN.json")]
         launched = time.monotonic()
+        checkpoint = "LAUNCH"
         completed = subprocess.run(command, env={"PATH": HOST_PATH, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"},
                                    capture_output=True, text=True, timeout=10)
         save(OUT / "SYSTEMD_LAUNCH.json", {"at": now(), "command": command, "returncode": completed.returncode,
                                          "stdout": completed.stdout, "stderr": completed.stderr})
         require(completed.returncode == 0, "Original bounded unit launch failed")
+        checkpoint = "IDENTITY"
         state = show()
         identity, invocation = process(int(state.get("MainPID", "0"))), state.get("InvocationID")
         require(identity and invocation and str(BASE / "ci_support_service.py") in state.get("ExecStart", ""),
                 "Missing actual owned process/invocation")
+        checkpoint = "READBACK"
         expected = {
             "MemoryMax": "1073741824", "MemorySwapMax": "0", "TasksMax": "64", "CPUQuotaPerSecUSec": "1s",
             "TimeoutStopUSec": "5s", "PrivateNetwork": "yes", "PrivateMounts": "yes",
@@ -1281,6 +1285,7 @@ def launch_original():
                                  "invocationId": invocation, "readbackMismatches": mismatch,
                                  "networkIsolation": network})
         require(not mismatch, "Effective original resource/isolation readback mismatch")
+        checkpoint = "WORKER"
         effective = True
         save(OUT / "RELEASE.json", {"at": now(), "runnerPid": identity["pid"], "invocationId": invocation,
                                    "planSha256": sha(BASE / "PLAN.json")})
@@ -1365,6 +1370,7 @@ def launch_original():
         closure = {
             "at": now(), "unit": UNIT, "invocationId": invocation, "originalProcess": identity,
             "probes": probes, "physicallyClosed": len(probes) == 2 and all(row.get("closed") for row in probes),
+            "checkpoint": checkpoint,
             "errors": errors, "supervisorStopSent": stop_sent, "effectiveReadbackPassed": effective,
             "naturalSuccessfulDeactivation": natural, "systemdTerminalEvents": terminal, "journal": journal,
             "stages": result.get("stages", []) if result else [],
@@ -1735,6 +1741,12 @@ def hosted_main(args):
             "physicallyClosed": bool(closure and closure.get("physicallyClosed")),
             "qualified": bool(exit_code == 0 and failure is None),
             "phase": public_phase,
+            **({"checkpoint": closure["checkpoint"],
+                "effectiveReadbackPassed": bool(closure["effectiveReadbackPassed"]),
+                "workerReceiptPresent": closure["resultSha256"] is not None,
+                "naturalDeactivation": bool(closure["naturalSuccessfulDeactivation"])}
+               if closure and exit_code and closure.get("checkpoint") in
+               ("STAGING", "LAUNCH", "IDENTITY", "READBACK", "WORKER") else {}),
             "hostToolchainSubstage": HOST_TOOLCHAIN_SUBSTAGE if public_phase == "host_toolchain" else None,
             "sourceAccepted": False, "privateEvidenceExported": private_evidence_exported,
             **({"pythonNamespaceFailureCode": python_namespace_failure_code}
