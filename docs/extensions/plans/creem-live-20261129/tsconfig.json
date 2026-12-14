@@ -1,6 +1,7 @@
 {
   "extends": "../../../../extensions/tsconfig.json",
   "compilerOptions": {
+    "typeRoots": ["../../../../extensions/node_modules/@types"],
     "skipLibCheck": false,
     "paths": {
       "@razzia/common/*": ["../../../../packages/common/src/*"],

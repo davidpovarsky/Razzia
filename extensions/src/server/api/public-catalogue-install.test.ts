@@ -105,7 +105,7 @@ describe("public gallery installation", () => {
 
       expect(saved.extras.defaults.showTheme?.id).toBe(metadata.themeId)
       expect(saved.extras.defaults.showTheme?.version).toBe(
-        getPublicDemo(metadata.id)?.show.defaults?.showTheme?.version,
+        getPublicDemo(metadata.id)?.show.defaults.showTheme.version,
       )
       expect(saved.extras.authoring?.posterUrl).toBe(
         getPublicDemo(metadata.id)?.show.posterUrl,
