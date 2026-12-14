@@ -11,6 +11,8 @@ export interface NativeAnswerEntrancePlayback {
   reducedMotion?: boolean
   /** Existing scene/transport clock, never an independent timer. */
   elapsedMs?: number
+  /** Absolute transport origin, resolved against the clock in the layout effect. */
+  startedAt?: number
 }
 
 // Razzia's native DOM uses the same tracks as the V4 stage. Only the display
@@ -25,7 +27,8 @@ export function useSharedAnswerEntrance(
   const epoch = playback?.epoch
   const reduced = playback?.reducedMotion === true
   const paused = playback?.paused === true
-  const elapsed = playback?.elapsedMs
+  const elapsedMs = playback?.elapsedMs
+  const startedAt = playback?.startedAt
   useLayoutEffect(
     () => () => {
       for (const animation of active.current) {
@@ -42,6 +45,12 @@ export function useSharedAnswerEntrance(
       return
     }
 
+    const elapsed =
+      elapsedMs !== undefined
+        ? elapsedMs
+        : startedAt === undefined
+          ? undefined
+          : Math.max(0, Date.now() - startedAt)
     const stage = root.current
     const cards = sharedAnswerCards(stage).filter((card, index) => {
       const identity =

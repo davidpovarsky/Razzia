@@ -95,7 +95,7 @@ describe("published gallery games", () => {
       )
       expect(restored.metadata.title).toBe(title)
       expect(restored.show).toEqual(original.show)
-      expect(restored.show.defaults?.showTheme).toEqual({
+      expect(restored.show.defaults.showTheme).toEqual({
         id,
         version: "1.1.0",
         overrides: {},

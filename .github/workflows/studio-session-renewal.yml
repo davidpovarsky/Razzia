@@ -173,6 +173,38 @@ jobs:
                   "closed": not remaining and not errors and all(row["bindAvailable"] for row in ports),
               }
 
+          def public_namespace(stage, value):
+              process_counts = {
+                  name: sum(row["class"] == name for row in value["remaining"])
+                  for name in ("checkout-process", "msedge")
+              }
+              permission_errors = sum(
+                  row["errno"] in (1, 13) for row in value["inspectionErrors"]
+              )
+
+              def port_state(port):
+                  available = next(
+                      (row["bindAvailable"] for row in value["ports"] if row["port"] == port),
+                      None,
+                  )
+                  return "available" if available is True else (
+                      "unavailable" if available is False else "unobserved"
+                  )
+
+              print(json.dumps({
+                  "schema": "studio-renewal-namespace-public-v1",
+                  "stage": stage,
+                  "namespaceClosed": value["closed"] is True,
+                  "checkoutProcesses": process_counts["checkout-process"],
+                  "edgeProcesses": process_counts["msedge"],
+                  "unclassifiedProcesses": len(value["remaining"]) - sum(process_counts.values()),
+                  "inspectionErrors": len(value["inspectionErrors"]),
+                  "permissionErrors": permission_errors,
+                  "otherInspectionErrors": len(value["inspectionErrors"]) - permission_errors,
+                  "port4310": port_state(4310),
+                  "port4311": port_state(4311),
+              }, ensure_ascii=True, separators=(",", ":")), flush=True)
+
           def report(name, executed):
               value = read(name)
               require(value.get("errors") == [], "REPORT_ERRORS")
@@ -491,6 +523,7 @@ jobs:
               require(output(["pnpm", "--dir", "extensions", "exec", "playwright", "--version"]) == "Version 1.64.0", "LOCKED_PLAYWRIGHT_IDENTITY")
               initial = closure()
               save("initial-closure.json", initial)
+              public_namespace("admit", initial)
               require(initial["closed"], "FRESH_FIXTURE_NAMESPACE")
               save("admission.json", {
                   "candidate": os.environ["CANDIDATE_SHA"], "runId": os.environ["GITHUB_RUN_ID"],
@@ -521,6 +554,7 @@ jobs:
               require(output(["dpkg-query", "-S", str(EDGE)]) == "microsoft-edge-stable: " + str(EDGE), "EDGE_PACKAGE_FILE")
               initial = closure()
               save("pre-browser-closure.json", initial)
+              public_namespace("pre-browser", initial)
               require(initial["closed"], "FRESH_BROWSER_NAMESPACE")
               save("edge-admission.json", {"registered": str(EDGE), "version": edge_version,
                                           "package": package, "file": pin(EDGE)})

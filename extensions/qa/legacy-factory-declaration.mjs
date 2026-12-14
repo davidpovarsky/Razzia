@@ -409,8 +409,20 @@ function portablePath(filename, context) {
   throw new Error("RESOLVED_INPUT_OUTSIDE_SCOPE")
 }
 
+function compareStrings(left, right) {
+  if (left < right) {
+    return -1
+  }
+
+  if (left > right) {
+    return 1
+  }
+
+  return 0
+}
+
 function inputSnapshot(files, context) {
-  const unique = [...new Set(files)].sort()
+  const unique = [...new Set(files)].sort(compareStrings)
   requireCondition(
     unique.length > 0 && unique.length <= LIMITS.inputFiles,
     "RESOLVED_INPUT_COUNT_LIMIT",
@@ -449,7 +461,7 @@ function inputSnapshot(files, context) {
 }
 
 function portableInputs(rows) {
-  return rows.map(({ physical, ...row }) => row)
+  return rows.map(({ physical: _physical, ...row }) => row)
 }
 
 function snapshotMatches(before, after) {
@@ -1194,7 +1206,10 @@ async function emitDeclaration(context, spec) {
   saveJson(path.join(context.work, "EMISSION_INPUTS_AFTER.json"), after)
   const outputs = outputInventory(path.join(context.work, "emitted"))
   requireCondition(
-    same(outputs.map((row) => row.absolute).sort(), observed.outputs),
+    same(
+      outputs.map((row) => row.absolute).sort(compareStrings),
+      observed.outputs,
+    ),
     "EMITTED_INVENTORY_MISMATCH",
   )
   const chosen = outputs.filter(
@@ -1216,7 +1231,65 @@ async function emitDeclaration(context, spec) {
   return { raw, before, after, outputs }
 }
 
+function styleDeclaration(raw, spec) {
+  const text = raw.toString("utf8")
+  const arrayStart = "\nexport declare const celebrationGames: ("
+  const arrayEnd = ")[];\nexport declare function celebrationGame("
+  const genericStart = "\nexport declare const celebrationGames: Array<"
+  const genericEnd = ">;\nexport declare function celebrationGame("
+  const valueExports = [
+    ...text.matchAll(
+      /^export declare (?:const|function) ([A-Za-z_$][\w$]*)/gmu,
+    ),
+  ].map((match) => match[1])
+  requireCondition(
+    Buffer.from(text, "utf8").equals(raw) &&
+      same(valueExports, [
+        "celebrationGames",
+        "celebrationGame",
+        "celebrationShow",
+      ]) &&
+      same([...valueExports].sort(compareStrings), spec.requiredValueExports) &&
+      text.split("\nexport declare ").length === 4 &&
+      !text.includes("\n\nexport declare ") &&
+      !/\bArray\b/u.test(text),
+    "DECLARATION_STYLE_EXPORT_SHAPE",
+  )
+  requireCondition(
+    text.split(arrayStart).length === 2 && text.split(arrayEnd).length === 2,
+    "DECLARATION_STYLE_ARRAY_SHAPE",
+  )
+  const arrayStyled = text
+    .replace(arrayStart, genericStart)
+    .replace(arrayEnd, genericEnd)
+  const styledText = arrayStyled.replaceAll(
+    "\nexport declare ",
+    "\n\nexport declare ",
+  )
+  const restored = styledText
+    .replaceAll("\n\nexport declare ", "\nexport declare ")
+    .replace(genericStart, arrayStart)
+    .replace(genericEnd, arrayEnd)
+  requireCondition(restored === text, "DECLARATION_STYLE_ROUNDTRIP")
+  const body = Buffer.from(styledText, "utf8")
+
+  return {
+    body,
+    proof: {
+      recipe: "native-declaration-array-simple-export-padding-v1",
+      raw: bytePin(raw),
+      styledInput: bytePin(body),
+      valueExports,
+      compoundArrayExport: "celebrationGames",
+      compoundArrayRewrites: 1,
+      exportBlankLines: 3,
+      rawRoundTripMatched: true,
+    },
+  }
+}
+
 async function normalizeDeclaration(context, spec, raw) {
+  const styled = styleDeclaration(raw, spec)
   const argv = [
     path.join(context.root, spec.toolchain.prettierCli),
     "--config",
@@ -1230,7 +1303,7 @@ async function normalizeDeclaration(context, spec, raw) {
     await command(context, {
       name: "original-prettier-normalization",
       argv,
-      input: raw,
+      input: styled.body,
       timeoutMs: 20000,
     }),
     "utf8",
@@ -1242,7 +1315,10 @@ async function normalizeDeclaration(context, spec, raw) {
   createFile(path.join(context.work, "GENERATED.d.ts"), normalized)
   createFile(path.join(context.stage, spec.declarationPath), normalized)
 
-  return normalized
+  return {
+    body: normalized,
+    normalization: { ...styled.proof, normalized: bytePin(normalized) },
+  }
 }
 
 async function verifyTypeBinding(context, spec) {
@@ -1492,7 +1568,8 @@ async function runHelper(options) {
       profile: inputBefore.profile,
       original: spec.original.pin,
       projection: spec.projection.pin,
-      declaration: bytePin(normalized),
+      declaration: bytePin(normalized.body),
+      declarationNormalization: normalized.normalization,
       compilerVersion: version.trim(),
       exactConfiguredInputs: portableInputs(inputBefore.rows),
       emissionInputs: portableInputs(emission.before),
@@ -1516,7 +1593,7 @@ async function runHelper(options) {
         maximum: LIMITS.facadeBytes,
       })
       requireCondition(
-        committed.body.equals(normalized),
+        committed.body.equals(normalized.body),
         "COMMITTED_DECLARATION_DRIFT",
       )
       const committedReceipt = JSON.parse(

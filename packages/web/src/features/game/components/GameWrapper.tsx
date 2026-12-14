@@ -533,10 +533,7 @@ const GameWrapperView = ({
                           paused: extensionState?.pause?.paused,
                           ...(extensionState?.startedAt
                             ? {
-                                elapsedMs: Math.max(
-                                  0,
-                                  Date.now() - extensionState.startedAt,
-                                ),
+                                startedAt: extensionState.startedAt,
                               }
                             : {}),
                         }

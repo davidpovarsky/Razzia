@@ -60,6 +60,7 @@ export type StudioTab =
 
 interface StudioEditorContextType extends StudioDraftState {
   timelineScroll: { current: number }
+  setTimelineScroll: (position: number) => void
   canUndo: boolean
   canRedo: boolean
   undo: () => void
@@ -153,6 +154,9 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
   )
   // This ref outlives question/scene workspace switches.
   const timelineScroll = useRef(0)
+  const setTimelineScroll = useCallback((position: number) => {
+    timelineScroll.current = position
+  }, [])
   const [history, setHistory] = useState(createStudioHistory)
   const historyRef = useRef(history)
   const lastHistoryContent = useRef("")
@@ -1768,6 +1772,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     () => ({
       ...draft,
       timelineScroll,
+      setTimelineScroll,
       canUndo: history.past.length > 0,
       canRedo: history.future.length > 0,
       undo,
@@ -1807,6 +1812,7 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
     }),
     [
       draft,
+      setTimelineScroll,
       history,
       undo,
       redo,

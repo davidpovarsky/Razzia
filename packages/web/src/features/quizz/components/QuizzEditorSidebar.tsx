@@ -108,7 +108,7 @@ const QuizzEditorSidebar = () => {
     formState: { errors },
   } = useFormContext<QuizzFormValues>()
 
-  const { timelineScroll } = useStudioEditor()
+  const { timelineScroll, setTimelineScroll } = useStudioEditor()
   const timelineScroller = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const element = timelineScroller.current
@@ -172,7 +172,7 @@ const QuizzEditorSidebar = () => {
         ref={timelineScroller}
         onScroll={(event) => {
           if (event.currentTarget.clientHeight > 0) {
-            timelineScroll.current = event.currentTarget.scrollTop
+            setTimelineScroll(event.currentTarget.scrollTop)
           }
         }}
         className="studio-next-timeline-scroll flex min-h-0 flex-1 flex-col"

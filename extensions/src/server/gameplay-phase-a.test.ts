@@ -1248,7 +1248,7 @@ describe("WAVE 2 / PHASE A - Authoritative Game Control, Interludes & Reveal Dat
   })
   describe("P0 authoritative pause/resume", () => {
     it("records current-question history and gateway verdicts after an earlier-question revote", async () => {
-      let scoreQuestion: RoundManagerOptions["onQuestionScored"]
+      let scoreQuestion: RoundManagerOptions["onQuestionScored"] = undefined
       const callbackPersonalCounts: number[] = []
       const quizz = createSampleQuiz()
       const {
