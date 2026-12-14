@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/local/bin/node",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/harness-v4-after/native-check.mjs",
+    "capture",
+    "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f",
+    "afcacc73de143f04f189e5549a06bf134d3d870d",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/build-02",
+    "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/AFTER_RUNTIME_LOCATOR.json"
+  ],
+  "initialAvailableBytes": 7068905472,
+  "initialFreeDiskBytes": 4419538944,
+  "finalFreeDiskBytes": 4413861888,
+  "elapsedSeconds": 12.314,
+  "peakOwnedRssBytes": 849141760,
+  "budgetStop": null,
+  "returncode": 0,
+  "remainingOwnedPids": [],
+  "log": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after.log",
+  "output": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after"
+}

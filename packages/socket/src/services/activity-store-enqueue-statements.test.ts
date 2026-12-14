@@ -18,6 +18,7 @@ const ENQUEUE_SQL = [
         UNION ALL SELECT 1 FROM activity_outbox WHERE event_id=? OR (name=? AND coalesce(tenant_id,'')=? AND dedup_key=?) LIMIT 1`,
   "SELECT count(*) AS n FROM activity_outbox",
   "INSERT INTO activity_outbox(event_id,name,tenant_id,dedup_key,accepted_at,next_attempt_at,payload) VALUES(?,?,?,?,?,?,?)",
+  "INSERT INTO activity_metrics(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=value+excluded.value",
 ] as const
 
 function event(patch: Partial<PendingEvent> = {}): PendingEvent {
@@ -90,7 +91,7 @@ afterEach(() => {
 })
 
 describe("ActivityStore enqueue statement lifetime", () => {
-  it("prepares four enqueue statements once while every accepted event is independently committed", () => {
+  it("prepares five enqueue statements once while every accepted event is independently committed", () => {
     const store = open()
     const independent = reader(store)
     const prepare = vi.spyOn(store.db, "prepare")
@@ -122,7 +123,7 @@ describe("ActivityStore enqueue statement lifetime", () => {
       ENQUEUE_SQL.map(
         (sql) => prepare.mock.calls.filter(([actual]) => actual === sql).length,
       ),
-    ).toEqual([1, 1, 1, 1])
+    ).toEqual([1, 1, 1, 1, 1])
 
     expect(exec.mock.calls.map(([sql]) => sql)).toEqual(
       Array.from({ length: 32 }, () => ["BEGIN IMMEDIATE", "COMMIT"]).flat(),
@@ -207,7 +208,7 @@ describe("ActivityStore enqueue statement lifetime", () => {
       ENQUEUE_SQL.map(
         (sql) => prepare.mock.calls.filter(([actual]) => actual === sql).length,
       ),
-    ).toEqual([1, 1, 1, 1])
+    ).toEqual([1, 1, 1, 1, 1])
 
     const independent = reader(reopened)
     expect(
@@ -302,6 +303,60 @@ describe("ActivityStore enqueue statement lifetime", () => {
       accepted: true,
       duplicate: true,
     })
+    expect(
+      independent.prepare("SELECT count(*) AS n FROM activity_outbox").get(),
+    ).toEqual({ n: 2 })
+  })
+
+  it("rolls back a warm metric failure and retries with fresh counters", () => {
+    const store = open()
+    const independent = reader(store)
+    expect(store.enqueue(event()).accepted).toBe(true)
+    store.db.exec(
+      "CREATE TRIGGER reject_activity_metric BEFORE UPDATE OF value ON activity_metrics WHEN OLD.key='accepted' BEGIN SELECT RAISE(ABORT,'isolated metric failure'); END",
+    )
+    const input = event()
+
+    expect(store.enqueue(input)).toMatchObject({
+      accepted: false,
+      retryable: true,
+      reason: "storage_unavailable",
+    })
+    expect(
+      independent
+        .prepare("SELECT payload FROM activity_outbox WHERE event_id=?")
+        .get(input.eventId),
+    ).toBeUndefined()
+    expect(
+      independent
+        .prepare("SELECT value FROM activity_metrics WHERE key='accepted'")
+        .get(),
+    ).toEqual({ value: 1 })
+
+    store.db.exec("DROP TRIGGER reject_activity_metric")
+    expect(store.enqueue(input)).toMatchObject({
+      accepted: true,
+      duplicate: false,
+    })
+    expect(
+      independent
+        .prepare("SELECT payload FROM activity_outbox WHERE event_id=?")
+        .get(input.eventId),
+    ).toEqual({ payload: JSON.stringify(input) })
+    expect(store.enqueue(input)).toMatchObject({
+      accepted: true,
+      duplicate: true,
+    })
+    expect(
+      independent
+        .prepare("SELECT value FROM activity_metrics WHERE key='accepted'")
+        .get(),
+    ).toEqual({ value: 2 })
+    expect(
+      independent
+        .prepare("SELECT value FROM activity_metrics WHERE key='duplicate'")
+        .get(),
+    ).toEqual({ value: 1 })
     expect(
       independent.prepare("SELECT count(*) AS n FROM activity_outbox").get(),
     ).toEqual({ n: 2 })

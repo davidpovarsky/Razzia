@@ -35,7 +35,7 @@ const report = {
 const save = () =>
   writeFile(
     path.join(here, "catalog-browser-results.json"),
-    JSON.stringify(report, null, 2) + "\n",
+    `${JSON.stringify(report, null, 2)}\n`,
   )
 const mark = (name) => {
   report.checks.push({ name, passed: true })
@@ -50,7 +50,7 @@ const server = createServer(async (req, res) => {
       return
     }
 
-    const pathname = new URL(req.url, "http://127.0.0.1").pathname
+    const { pathname } = new URL(req.url, "http://127.0.0.1")
 
     if (pathname === "/favicon.ico") {
       res.writeHead(204)
@@ -66,7 +66,7 @@ const server = createServer(async (req, res) => {
       return
     }
 
-    const file = path.resolve(publicRoot, "." + pathname)
+    const file = path.resolve(publicRoot, `.${pathname}`)
 
     if (!file.startsWith(publicRoot + path.sep)) {
       res.writeHead(403)
@@ -88,7 +88,7 @@ const server = createServer(async (req, res) => {
       const match = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range)
 
       if (!match) {
-        res.writeHead(416, { "Content-Range": "bytes */" + bytes.length })
+        res.writeHead(416, { "Content-Range": `bytes */${bytes.length}` })
         res.end()
 
         return
@@ -102,15 +102,14 @@ const server = createServer(async (req, res) => {
       }
 
       if (start > end || start >= bytes.length) {
-        res.writeHead(416, { "Content-Range": "bytes */" + bytes.length })
+        res.writeHead(416, { "Content-Range": `bytes */${bytes.length}` })
         res.end()
 
         return
       }
 
       status = 206
-      headers["Content-Range"] =
-        "bytes " + start + "-" + end + "/" + bytes.length
+      headers["Content-Range"] = `bytes ${start}-${end}/${bytes.length}`
     }
 
     headers["Content-Length"] = end - start + 1
@@ -121,8 +120,10 @@ const server = createServer(async (req, res) => {
     res.end(String(error))
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-const origin = "http://127.0.0.1:" + server.address().port
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await chromium.launch({
   executablePath: "/opt/credit-monitor/browser/chrome",
   headless: true,
@@ -142,7 +143,7 @@ try {
       : route.abort(),
   )
   page.on("pageerror", (error) => report.errors.push(String(error)))
-  await page.goto(origin + prefix + "audition.html")
+  await page.goto(`${origin + prefix}audition.html`)
   await expect(page.locator("[data-play]")).toHaveCount(15)
   assert.equal(
     await page.locator("audio").evaluate((a) => a.getAttribute("src")),
@@ -157,12 +158,12 @@ try {
     )
   })
   for (const category of ["music", "sfx"]) {
-    await page.locator('[data-category="' + category + '"]').click()
+    await page.locator(`[data-category="${category}"]`).click()
     for (const item of catalogue.items.filter(
-      (item) => item.category === category,
+      (entry) => entry.category === category,
     )) {
       try {
-        await page.locator('[data-play="' + item.id + '"]').click()
+        await page.locator(`[data-play="${item.id}"]`).click()
         await page.waitForFunction(
           (url) => {
             const a = document.querySelector("audio")
@@ -189,11 +190,9 @@ try {
         assert.equal(state.error, null)
         assert(
           Math.abs(state.duration - item.durationSeconds) < 0.15,
-          item.id +
-            " duration mismatch " +
-            state.duration +
-            " vs " +
-            item.durationSeconds,
+          `${item.id} duration mismatch ${state.duration} vs ${
+            item.durationSeconds
+          }`,
         )
         const record = {
           id: item.id,
@@ -255,7 +254,7 @@ try {
           await page.locator("audio").evaluate((a) => a.getAttribute("src")),
           null,
         )
-        mark(item.id + " native metadata, playback and cleanup")
+        mark(`${item.id} native metadata, playback and cleanup`)
         await save()
       } catch (error) {
         report.audio.push({
@@ -271,7 +270,7 @@ try {
   }
   await page.locator('[data-category="music"]').click()
   const first = catalogue.items.find((item) => item.category === "music")
-  await page.locator('[data-play="' + first.id + '"]').click()
+  await page.locator(`[data-play="${first.id}"]`).click()
   await page.waitForFunction(
     () => document.querySelector("audio").currentTime > 0.03,
   )
@@ -307,7 +306,7 @@ try {
       canvas.height = 360
       const c = canvas.getContext("2d")
       c.drawImage(img, 0, 0, 640, 360)
-      const data = c.getImageData(0, 0, 640, 360).data
+      const { data } = c.getImageData(0, 0, 640, 360)
       const linear = (value) => {
         const s = value / 255
 
@@ -336,10 +335,11 @@ try {
   for (const item of report.backgrounds) {
     assert.equal(item.width, 1600)
     assert.equal(item.height, 900)
-    assert(item.minimumWhiteContrast >= 4.5, item.url + " white text contrast")
+    assert(item.minimumWhiteContrast >= 4.5, `${item.url} white text contrast`)
     mark(
-      item.url +
-        " decodes at prepared aspect and measured white-text contrast >=4.5",
+      `${
+        item.url
+      } decodes at prepared aspect and measured white-text contrast >=4.5`,
     )
   }
   await page.screenshot({
@@ -375,5 +375,7 @@ try {
   throw error
 } finally {
   await browser.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }

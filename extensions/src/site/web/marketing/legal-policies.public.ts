@@ -1,7 +1,7 @@
 import { validateLegalPolicies } from "./legal-policies"
 
-/** Factual Activity notice in the two supported interface languages. The full
- * English policy and the localized consent panel share these same disclosures. */
+// Factual Activity notice in the two supported interface languages. The full
+// English policy and the localized consent panel share these same disclosures.
 export const activityPrivacyNotice = {
   en: {
     heading: "Activity measurement and your choices — 4 December 2026",
@@ -27,9 +27,9 @@ export const activityPrivacyNotice = {
   },
 }
 
-/** Original seller/terms/refunds copy was approved on 2026-11-26T22:42:28Z in
- * the payment setup chat. The factual Activity amendment is separately covered
- * by the owner's implementation authorization for task 1221154715625729. */
+// Original seller/terms/refunds copy was approved on 2026-11-26T22:42:28Z in
+// the payment setup chat. The factual Activity amendment is separately covered
+// by the owner's implementation authorization for task 1221154715625729.
 const approvedPolicyBundle: unknown = {
   status: "approved",
   version: "2026-12-04-activity-1",

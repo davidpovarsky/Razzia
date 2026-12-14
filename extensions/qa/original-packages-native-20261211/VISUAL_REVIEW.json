@@ -1,0 +1,430 @@
+{
+  "reviewer": "Delegated Design original-packages lane",
+  "parentConversation": "conv-a98c060f78bc45e493ccdc3459195418",
+  "baselineCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "candidateCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "status": "FOOTER_FIX_VISUALLY_ACCEPTED_FOR_TESTED_LOCAL_NATIVE_SCENES; INDEPENDENT_QUALITY_AND_PRIVATE_INSTALL_PENDING",
+  "captures": {
+    "baselineCases": 42,
+    "baselinePngs": 51,
+    "focusedScrollCases": 12,
+    "focusedScrollPngs": 26,
+    "afterCases": 8,
+    "afterPngs": 15,
+    "personallyOpenedPngs": 80,
+    "committedGalleryPngs": 41
+  },
+  "openedPngs": [
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-closing.png",
+      "sha256": "b7dc4f392542518cc5490d8be06b354e9ec8f6ab0b06e70ca5823d99709babdf"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-leaderboard.png",
+      "sha256": "215e2792d317b61530db1bb9408928dc688708c35569e8d617e813a3416812f2"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-lobby.png",
+      "sha256": "5016ca3e9ae7466bc79c7427ebb54f115f501f6685b91e04553119c01df99421"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-opening.png",
+      "sha256": "9284b6ab8c8fe07a95e57ea0738d2c5d1b39bdb56d3eae4cdcf47f386484d281"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-question.png",
+      "sha256": "5e337ee1526138506618a49d1c8715bba9aa70773ee9485b86de4e7d5ef753c9"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-results.png",
+      "sha256": "e65d44e3777752ccc92b4b5a1407f9929e7014afee4adef5c6aedb35d43c0c66"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-round.png",
+      "sha256": "cc2056c49afdc937b31d2f7cb5c651817e860ea97819a84242930acc771bb69e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-winner-motion.png",
+      "sha256": "924fe02fb43251eb5de1b45f450737d7e1ebfbca154a91f15e42bdd73688ab78"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-winner-paused.png",
+      "sha256": "427c40a328df0697ef09e8c25aed87d4bdb4335edfbf82112b7e0d987eb38b52"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-en-desktop-winner.png",
+      "sha256": "2377170b2fb9ccc85ebb470834a3f411f27b419d8ff060cb0e4563e7c8e2a62e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-ipad-lobby.png",
+      "sha256": "221b6c18326c3c3fdb9fde60acd3df96dee7ff9243ef22cc1730d342b0a32ad5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-ipad-results.png",
+      "sha256": "574624003ab9d304a7feb26ba2ecc646b1852af074470202e11f5f7bb58f0478"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-phone-leaderboard.png",
+      "sha256": "6e958afb125e4e4c9c1605f582c800f476012fe722f04b681db562438ebca9a5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-phone-opening.png",
+      "sha256": "7ad5d469b36d7e33487e28fc2fa6218cf439718b12eebcd53da7bdcb8f08970d"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-phone-results-bottom.png",
+      "sha256": "1f140ab7b312425ca4c3c273e5e9e752ca6b7cd290150ad45278fcb2dd70181c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-phone-results.png",
+      "sha256": "f4dc45824e7fdff65f9b828b9bd4574ccde00ace6ce1120e991b8954aa0aaa4c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/number-quest-he-phone-winner.png",
+      "sha256": "4f0a6433ad28bbebe8c99bd5d1fd853d64e7276c67bc57c8222c87c917b6b31d"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-closing.png",
+      "sha256": "9dc7bfa5a7168bfbb50f9929eb24a54291e9de93b032a4b67a154298c14eca32"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-leaderboard.png",
+      "sha256": "8bc89762b5211b53b9a30e592685e4d14e25dec3234d20222fb4b17c0238fbe1"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-lobby.png",
+      "sha256": "339e486355df185d152f9e6f7e3c0514deef567128ec62b1a2cab53c59f4957a"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-opening.png",
+      "sha256": "6e4ad48d39cc6079774d5b8de69391fc498b05a3ebdaf59edf3a40505e2fddfe"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-question.png",
+      "sha256": "b2ae71b4f030c993762c6cefd55b8ad30d253b8f84488c55f4ac94d2aa609e22"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-results.png",
+      "sha256": "993e90dccafd51805b93d5e5f7b36b06c191ba9be854cf37f5905d620dfd9e21"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-round.png",
+      "sha256": "c537505d186db4ed3f37674e91d62d05767dcbd7a9586b550b0e3ed9a349b91c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-winner-motion.png",
+      "sha256": "7271f516db9141194a8ba24f18064de6122e092e05934303f4bbafbbdb7a4d15"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-winner-paused.png",
+      "sha256": "35e3fabac814396cea090271a6f0297946bc6811f1c606a262efbb7778c93b9a"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-en-desktop-winner.png",
+      "sha256": "2220c6a42085a7e429e2fdfdb1fc3cea65ceefa55823588d59b0d633dc852b58"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-ipad-lobby.png",
+      "sha256": "711cc4039712b9af1b5effb665e96284f8171200e32a79efba130d8a92738311"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-ipad-results.png",
+      "sha256": "1b24584af8ae6278f0581dd7710f08ad5f62ca3580832e6cf92be86d3e872463"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-phone-leaderboard.png",
+      "sha256": "0888fa20275bdc678882742a3774618ee98fe3ca50c0260484158f564d6020f8"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-phone-opening.png",
+      "sha256": "6b26aa32d76d9175f52b4b0895684db6af761f28e9cbe0a8c716a31c9e4ba5a6"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-phone-results-bottom.png",
+      "sha256": "e332c338e1a82da4f8af5628f414799e62a1cfd1b37636e126df1d3765867085"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-phone-results.png",
+      "sha256": "cd0253bc0f2b96285aa76e6e371cba4fb07efc14f0b2011cd979296d15641bc9"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/staff-party-he-phone-winner.png",
+      "sha256": "c609647b47763f2618c8f245db1200e17ee605067f1af7ed47bb9ad139674bf6"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-closing.png",
+      "sha256": "53d238bab9323ea0758046532f27774229c7d2f3b1d17a92ca49e3076f25a970"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-leaderboard.png",
+      "sha256": "3a7b966572c91cafbe70935dc681156b810b0fbdc0cef859e93733ff06e2dd72"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-lobby.png",
+      "sha256": "7a9544bac298c291059279e3125947bd95806bed4a20cabaa8c4f002fce2e6a6"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-opening.png",
+      "sha256": "3a7072ee9dd017fadc423eccc02b25bf54e914483a42eea8d5299fd0bd2a9079"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-question.png",
+      "sha256": "cc4fad3541c78c2ec5b8907e82caaf6ee8d48021e66f27a482c88c9bfa84fdfd"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-results.png",
+      "sha256": "247a8312ece400a3559ced9077882949be2bf3c92a263272caa354ba68b769d3"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-round.png",
+      "sha256": "17e853ec81e7fcd0c76732e1af85fe5960bdcf4e145f672f9f393fd15f436b70"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-winner-motion.png",
+      "sha256": "6467ae566cfe46d59b609b7244c3ab977c4c43acb3dd1c8c04e223f56d685609"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-winner-paused.png",
+      "sha256": "1dea3a6c8406634018fc8a4d6bc580e59d312ba716dc707177f8c9e3d6254969"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-en-desktop-winner.png",
+      "sha256": "b60a4791802cf3919e6cfae1a87284f62d44c2a7eb8f022fe1a5fb9db99e95b5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-ipad-lobby.png",
+      "sha256": "39f0277f69a6b7a329fe376488a89a83f37aed682dc9e0f62d8cd54ab10091e5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-ipad-results.png",
+      "sha256": "3ec529a24a880d3c604e87ad70fba28a291814cde3c169f32d73f5ecf69eaaf5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-phone-leaderboard.png",
+      "sha256": "f4b7d781b4354c219f5e70c98f903ecdb62d5708c6e50eae628038c5d80e2f37"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-phone-opening.png",
+      "sha256": "fd88b1b19c2c42839bb5303bc97b45a810439948e1a016e40b1377747d561b1a"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-phone-results-bottom.png",
+      "sha256": "b1b1cf9f2f070e8e2973b31631ad7e8ff1b16d6a7c975d5816144c6c6f701f01"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-phone-results.png",
+      "sha256": "e94944cf909315c5cbfc73ee1b4822f002af4b2a8fb73c2169f73d20b729f19c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-02/time-travellers-he-phone-winner.png",
+      "sha256": "fdc7f754717378791fd9afd22202eeccb5d9a808e701693cc4656d9501ee9835"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-en-desktop-leaderboard-document-scrolled.png",
+      "sha256": "7be6a804ac2dd5f9064ceee59e2268e1997f2bd3e8c4fe80f850893d91b5bdf1"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-en-desktop-leaderboard-inner-list-scrolled.png",
+      "sha256": "43e130c902892bdadb87ae6afde395ac484b607a56cacc28149a872a50e90e2f"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-en-desktop-question-document-scrolled.png",
+      "sha256": "5f8e7c5ffea84391309b127b0cdc61e6ee70ebc4fe893a39846815ec5048f881"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-he-ipad-lobby-inner-list-scrolled.png",
+      "sha256": "e10c8ad605045e88be615e2a1cc81d7e3fea4e9548efc2100bba1f85fba02a48"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-he-ipad-results-document-scrolled.png",
+      "sha256": "0aad93465dd4baa4d1b229fd97ccd9a66f86cc695e7e986c7343b8c47a6045a3"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/number-quest-he-phone-leaderboard-inner-list-scrolled.png",
+      "sha256": "ca56ce8f47c892e88b2ac179ff542df6734091073a0b36532458912b1728340c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/staff-party-he-ipad-lobby-inner-list-scrolled.png",
+      "sha256": "375233a6f5dc67992b20da792d31273c9902c752dab6027c1888083e48486d1e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/staff-party-he-phone-leaderboard-inner-list-scrolled.png",
+      "sha256": "b33432c60a56b7b740407a4d3a1b3d807408ef0310540f93c803dc6fbcd36b2e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-en-desktop-leaderboard-document-scrolled.png",
+      "sha256": "d9174c5668670f83b42397e91ff78a401fe90a76713f4ac93cfc9b8ea167ee52"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-en-desktop-leaderboard-inner-list-scrolled.png",
+      "sha256": "371ccf05ea2564cc78a5419cf7103a9b5cbb52e3bcfe97e7e5d3936272c3e91c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-en-desktop-question-document-scrolled.png",
+      "sha256": "b52cdb456426e0c8d60bf792c0d13e025c34c91ba25f645e964bb229a4c07a9b"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-he-ipad-lobby-inner-list-scrolled.png",
+      "sha256": "384073edc82df944d6bf84815edf027661d3cc24f637afd7eae3c71452eb31c9"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-he-ipad-results-document-scrolled.png",
+      "sha256": "0655efd417413c98e719d2e9fcb66d4cbda9e35cb55e1923d1fd7ec23db27822"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-03-scroll/time-travellers-he-phone-leaderboard-inner-list-scrolled.png",
+      "sha256": "d349afb5d85eee5e0e80d8105cdd695739da1ad08f764bed5a7b36cf57236d47"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-en-desktop-question-document-scrolled.png",
+      "sha256": "ac8f006840a848941adefdcb0827224271bfccd3c48c9031446e3b5f6766186a"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-en-desktop-question.png",
+      "sha256": "222fb480b1394c18645efefd04614b7953accd0dbaebf8a540812394f1e5d8e6"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-en-desktop-results.png",
+      "sha256": "5b36c55acc5b1a60c5a1ee8ff9a32f4c7ab3d3f27532e5d74dfdd23d705b648f"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-he-ipad-results-document-scrolled.png",
+      "sha256": "b5930859a9d96c91d95be412c637b2afb78700734fd236f6ff4399eaccb8b58c"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-he-ipad-results.png",
+      "sha256": "9a457e1811f6ac3c5988dcf5802b10ec742ee5c491cf732607304d382048af7b"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-he-phone-results-document-scrolled.png",
+      "sha256": "1a05da32db7c9b8374ef8ea467d0a21b0b6631d18216cab0581e3cfa2ce7c76e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/number-quest-he-phone-results.png",
+      "sha256": "b116f194cf8dff03f1a2e459f17a1aa7fab00bb4ab68e25afa5ee7d17ff40254"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-en-desktop-question-document-scrolled.png",
+      "sha256": "548cadac475e439361fc95a2997e455ba0fdfcaba8a99b29171f8259142d4d9b"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-en-desktop-question.png",
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-en-desktop-results-document-scrolled.png",
+      "sha256": "571026fb8b939f794c9cb422fb7297dbe71f8e8cf9b82dcd509f8e2feed8b0ee"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-en-desktop-results.png",
+      "sha256": "ce00abf8f2d948ffe077a5ef521efcdef8f1be8f48e738a86d4328d507bab37f"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-ipad-results-document-scrolled.png",
+      "sha256": "d6fef08ca32acfed687ae341d110ae9ac17086b2384946e80a86409d5c93358e"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-ipad-results.png",
+      "sha256": "e822d98b84d87b3113988ba235fd860d814dc52dd7b21efda48db014e2f251cf"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-phone-results-document-scrolled.png",
+      "sha256": "230cb6f97dc08dcebfd984463c71191390fac8e49136ccb78152e407855b61da"
+    },
+    {
+      "path": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/pass-04-after/time-travellers-he-phone-results.png",
+      "sha256": "905a4a89e8d4e6847bbec5b6c7081e0e1a0a07829c1be4d77a9fc4e4d41f08ba"
+    }
+  ],
+  "footerComparison": [
+    {
+      "theme": "number-quest-original",
+      "scene": "question",
+      "locale": "en",
+      "viewport": [
+        1365,
+        768
+      ],
+      "beforeBottom": 766.453125,
+      "afterBottom": 750.203125,
+      "afterBottomInset": 17.796875
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "locale": "en",
+      "viewport": [
+        1365,
+        768
+      ],
+      "beforeBottom": 740.53125,
+      "afterBottom": 724.28125,
+      "afterBottomInset": 43.71875
+    },
+    {
+      "theme": "number-quest-original",
+      "scene": "results",
+      "locale": "he",
+      "viewport": [
+        1024,
+        768
+      ],
+      "beforeBottom": 768.109375,
+      "afterBottom": 751.859375,
+      "afterBottomInset": 16.140625
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "question",
+      "locale": "en",
+      "viewport": [
+        1365,
+        768
+      ],
+      "beforeBottom": 719.03125,
+      "afterBottom": 702.78125,
+      "afterBottomInset": 65.21875
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "locale": "en",
+      "viewport": [
+        1365,
+        768
+      ],
+      "beforeBottom": 693.109375,
+      "afterBottom": 676.859375,
+      "afterBottomInset": 91.140625
+    },
+    {
+      "theme": "time-travellers-original",
+      "scene": "results",
+      "locale": "he",
+      "viewport": [
+        1024,
+        768
+      ],
+      "beforeBottom": 771.671875,
+      "afterBottom": 755.421875,
+      "afterBottomInset": 12.578125
+    }
+  ],
+  "visualFindings": [
+    "Desktop and iPad question/results copy, answer numbers, percentage labels and correct-answer labels remain distinct and readable in reviewed captures.",
+    "Initial iPad result footer clipping is repaired; NQ and Time tested desktop/iPad footer bounds all have at least 8 pixels of lower viewport inset.",
+    "Long Hebrew phone results use existing vertical document scrolling. Actual pointer-wheel captures expose the final answer and footer; no claim that all long phone content fits simultaneously.",
+    "Existing bounded native roster and leaderboard scrolling was exercised with pointer-wheel input. Fifth rows and long names/scores are accessible; no package CSS or frame-size substitution was used.",
+    "All three original opening/round/question/results/leaderboard/winner/closing/lobby families were opened and inspected. Original cover art and package fonts were kept; edited Hebrew opening text remains live.",
+    "Compiled NQ and Time JS and embedded assets are byte-identical to baseline. Each entire compiled CSS differs only by the intended question-footer margin block."
+  ],
+  "knownRemaining": [
+    "Hebrew lobby connected count still uses singular מחובר for multiple participants in all three original packages; this is a separately identified existing copy issue, not fixed here.",
+    "No private install/select/save/reopen or authenticated editor acceptance is claimed; local native SDK/sandbox fixture uses labelled synthetic RuntimeSnapshots.",
+    "Staff public content/mapping remains gated: original 34-question draft has unfilled school-specific Q7–24 and four missing photos; no customer data or public binding was changed.",
+    "Animations were inspected at native sampled running/paused/reduced-motion states; this is not a smoothness/FPS or live backend clock certification.",
+    "Native child-frame full-content CDP screenshot was unsupported for its shared process. Actual top and pointer-scrolled viewport PNGs are the evidence; no stitched or resized-frame image is claimed."
+  ],
+  "sourceUnchangedAfterCapture": true,
+  "nativeHostInputHashesReverified": true
+}

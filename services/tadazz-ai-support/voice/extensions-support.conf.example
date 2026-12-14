@@ -1,8 +1,17 @@
 ; Install ONLY in a dedicated inbound support DID context after real acceptance.
 ; Do not include this context in the game telephony dialplan.
+;
+; Preferred: Loopback FastAGI server (voice/support-fastagi.py on 127.0.0.1:4574).
+; Compatible with strict TADA_AA_SIP_OUT firewall, ProtectSystem=strict, and
+; Asterisk builds where func_cdr.so is not loaded (elapsed seconds are tracked
+; internally by support-fastagi.py without relying on ${CDR(billsec)}).
 [tadazz-support-inbound]
-exten => s,1,NoOp(Tadazz separate support)
+exten => s,1,NoOp(Tadazz separate support FastAGI)
  same => n,Set(TIMEOUT(absolute)=720)
- same => n,AGI(/opt/tadazz-ai-support/voice/support-agi.py)
+ same => n,AGI(agi://127.0.0.1:4574/support)
  same => n,Hangup()
-exten => h,1,AGI(/opt/tadazz-ai-support/voice/support-agi.py,end,${CDR(billsec)})
+exten => h,1,AGI(agi://127.0.0.1:4574/end)
+
+; Legacy process-per-call fallback (requires func_cdr.so for billsec):
+; exten => s,1,AGI(/opt/tadazz-ai-support/voice/support-agi.py)
+; exten => h,1,AGI(/opt/tadazz-ai-support/voice/support-agi.py,end,${CDR(billsec)})

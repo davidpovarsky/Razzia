@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "cf35d5f5880f0b003b022b1a77e2f10513f3f3ec",
+  "backend": "actual existing extensions/qa/site-fixture-server.ts",
+  "fixture": "actual MarketingSite + global ActivityPrivacy with real session module and no injected state",
+  "nativeBuildReceipt": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/native-build-resource-after.json",
+  "availableMemoryBefore": 7130710016,
+  "browserReturncode": 1,
+  "status": "FAILED",
+  "seconds": 91.53,
+  "peakOwnedRssBytes": 1059229696,
+  "budgetStop": null,
+  "portsAfter": {
+    "45420": false,
+    "45421": false
+  },
+  "sourceHeadAfter": "cf35d5f5880f0b003b022b1a77e2f10513f3f3ec",
+  "trackedChangesAfter": [
+    "extensions/src/core/show-library/application-preview-build.json"
+  ]
+}

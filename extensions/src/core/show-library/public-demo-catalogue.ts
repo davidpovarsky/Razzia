@@ -43,7 +43,7 @@ export interface PublicDemoMetadata {
 
 export interface PublicDemo {
   metadata: PublicDemoMetadata
-  show: TadaShowV1
+  show: ReturnType<typeof celebrationShow>
 }
 
 const rounds: Record<string, Round[]> = {
@@ -747,6 +747,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
       const celebrationArtwork = celebrationCover(item.id)
+
       if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
       } else if (item.id === "story") {
@@ -804,9 +805,15 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
   const scene = (
     preset: string,
     round: number,
-    suffix: string | number = "main",
-    durationMs = 10000,
-    advance: "auto" | "manual" = "manual",
+    {
+      suffix = "main",
+      durationMs = 10000,
+      advance = "manual",
+    }: {
+      suffix?: string | number
+      durationMs?: number
+      advance?: "auto" | "manual"
+    } = {},
   ): TadaShowV1["cards"][number] => ({
     key: `${preset}-${round}-${suffix}`,
     kind: "animation",
@@ -816,25 +823,39 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
     advance,
   })
   const cards: TadaShowV1["cards"] = [
-    scene("grand-opening", 1, "intro", 4000, "auto"),
+    scene("grand-opening", 1, {
+      suffix: "intro",
+      durationMs: 4000,
+      advance: "auto",
+    }),
   ]
   for (const round of [1, 2]) {
     cards.push(scene(round === 1 ? "round-one" : "round-two", round))
     questions.slice((round - 1) * 5, round * 5).forEach((question, index) => {
       cards.push(
         question,
-        scene("tie-break", round, index),
-        scene("top-pick", round, index),
+        scene("tie-break", round, { suffix: index }),
+        scene("top-pick", round, { suffix: index }),
       )
     })
     cards.push(
       scene("round-recap", round),
-      scene("story-assembly", round, "main", 60000, "auto"),
+      scene("story-assembly", round, {
+        suffix: "main",
+        durationMs: 60000,
+        advance: "auto",
+      }),
       scene("story-live", round),
     )
 
     if (round === 1) {
-      cards.push(scene("z-wipe", 2, "main", 1800, "auto"))
+      cards.push(
+        scene("z-wipe", 2, {
+          suffix: "main",
+          durationMs: 1800,
+          advance: "auto",
+        }),
+      )
     }
   }
   cards.push(scene("grand-finale", 2))
@@ -842,7 +863,7 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
   return cards
 }
 
-function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
+function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
   const celebration = celebrationGame(metadata.id)
 
   if (celebration) {
@@ -865,6 +886,101 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
     transitionTitle = "Round 2"
   }
 
+  const makeCards = (): TadaShowV1["cards"] => {
+    if (metadata.id === "story") {
+      return storyBuilderCards(questions)
+    }
+
+    if (metadata.id === "family-mixup") {
+      return makeFamilyMixupCards(metadata, questions)
+    }
+
+    if (
+      isOriginalThemeId(metadata.themeId) &&
+      metadata.themeId !== "school-files"
+    ) {
+      return makeOriginalThemeCards(metadata, questions)
+    }
+
+    return [
+      {
+        key: "welcome",
+        kind: "opening",
+        title: metadata.id === "classroom" ? "Class Files" : metadata.title,
+        ...(metadata.id === "great-guessoff"
+          ? {}
+          : {
+              subtitle:
+                metadata.id === "story"
+                  ? "One room. Eight choices. A story made together."
+                  : "Choose your answer. Share the moment.",
+            }),
+        durationMs: 4000,
+        advance: "auto",
+      },
+      ...questions.slice(0, 4),
+      {
+        key: "halfway",
+        kind: "transition",
+        title: transitionTitle,
+        ...(metadata.id === "great-guessoff"
+          ? {}
+          : {
+              description:
+                metadata.id === "story"
+                  ? "Our hero needs your imagination for the next chapter."
+                  : "There is still time for a surprise.",
+            }),
+        durationMs: 2500,
+        advance: "auto",
+      },
+      ...questions.slice(4),
+      ...(allSurvey
+        ? [
+            {
+              key: "our-choices",
+              kind: "answerRecap" as const,
+              title:
+                metadata.id === "story"
+                  ? "Our story choices"
+                  : "The room has spoken",
+              mode: "mostSelected" as const,
+              maxItemsPerPage: 4,
+              showCounts: true,
+              showPercentages: true,
+              durationMs: 10000,
+              advance: "manual" as const,
+            },
+          ]
+        : [
+            {
+              key: "final-scores",
+              kind: "leaderboard" as const,
+              title:
+                metadata.id === "great-guessoff"
+                  ? "Final scores"
+                  : "Your moment to shine",
+              durationMs: 6000,
+              advance: "manual" as const,
+            },
+          ]),
+      {
+        key: "thank-you",
+        kind: "closing",
+        title:
+          metadata.id === "story"
+            ? "Every great story starts together"
+            : "Thanks for playing together!",
+        ...(metadata.id === "great-guessoff" ||
+        metadata.themeId === "school-files"
+          ? {}
+          : { subtitle: "Keep the laughter. Take the memories." }),
+        durationMs: 5000,
+        advance: "manual",
+      },
+    ]
+  }
+
   return {
     format: "tada-show",
     version: 1,
@@ -879,94 +995,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
         overrides: {},
       },
     },
-    cards:
-      metadata.id === "story"
-        ? storyBuilderCards(questions)
-        : metadata.id === "family-mixup"
-          ? makeFamilyMixupCards(metadata, questions)
-          : isOriginalThemeId(metadata.themeId) &&
-              metadata.themeId !== "school-files"
-            ? makeOriginalThemeCards(metadata, questions)
-            : [
-                {
-                  key: "welcome",
-                  kind: "opening",
-                  title:
-                    metadata.id === "classroom"
-                      ? "Class Files"
-                      : metadata.title,
-                  ...(metadata.id === "great-guessoff"
-                    ? {}
-                    : {
-                        subtitle:
-                          metadata.id === "story"
-                            ? "One room. Eight choices. A story made together."
-                            : "Choose your answer. Share the moment.",
-                      }),
-                  durationMs: 4000,
-                  advance: "auto",
-                },
-                ...questions.slice(0, 4),
-                {
-                  key: "halfway",
-                  kind: "transition",
-                  title: transitionTitle,
-                  ...(metadata.id === "great-guessoff"
-                    ? {}
-                    : {
-                        description:
-                          metadata.id === "story"
-                            ? "Our hero needs your imagination for the next chapter."
-                            : "There is still time for a surprise.",
-                      }),
-                  durationMs: 2500,
-                  advance: "auto",
-                },
-                ...questions.slice(4),
-                ...(allSurvey
-                  ? [
-                      {
-                        key: "our-choices",
-                        kind: "answerRecap" as const,
-                        title:
-                          metadata.id === "story"
-                            ? "Our story choices"
-                            : "The room has spoken",
-                        mode: "mostSelected" as const,
-                        maxItemsPerPage: 4,
-                        showCounts: true,
-                        showPercentages: true,
-                        durationMs: 10000,
-                        advance: "manual" as const,
-                      },
-                    ]
-                  : [
-                      {
-                        key: "final-scores",
-                        kind: "leaderboard" as const,
-                        title:
-                          metadata.id === "great-guessoff"
-                            ? "Final scores"
-                            : "Your moment to shine",
-                        durationMs: 6000,
-                        advance: "manual" as const,
-                      },
-                    ]),
-                {
-                  key: "thank-you",
-                  kind: "closing",
-                  title:
-                    metadata.id === "story"
-                      ? "Every great story starts together"
-                      : "Thanks for playing together!",
-                  ...(metadata.id === "great-guessoff" ||
-                  metadata.themeId === "school-files"
-                    ? {}
-                    : { subtitle: "Keep the laughter. Take the memories." }),
-                  durationMs: 5000,
-                  advance: "manual",
-                },
-              ],
+    cards: makeCards(),
   }
 }
 

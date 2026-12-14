@@ -22,6 +22,7 @@ import { ShowThemeScope } from "../../../presentation/show-themes/context"
 import {
   AudioCuePlayer,
   type AudioControlState,
+  type AudioCuePlayerProps,
 } from "../../../presentation/audio-cue-player"
 
 /** Adapt existing gallery controls/events to the shared presentation audio owner. */
@@ -129,14 +130,16 @@ export function useCatalogueAudio({
     [events, ownerId, screenKey],
   )
 
-  const cueId =
-    slot === "question"
-      ? "showQuestion"
-      : slot === "results"
-        ? "revealResults"
-        : slot === "voting"
-          ? "answersMusic"
-          : undefined
+  let cueId: AudioCuePlayerProps["cueId"] = undefined
+
+  if (slot === "question") {
+    cueId = "showQuestion"
+  } else if (slot === "results") {
+    cueId = "revealResults"
+  } else if (slot === "voting") {
+    cueId = "answersMusic"
+  }
+
   const audioPlayer = createElement(
     "div",
     { hidden: true, "data-testid": "catalogue-shared-audio" },

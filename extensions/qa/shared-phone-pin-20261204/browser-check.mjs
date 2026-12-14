@@ -34,11 +34,11 @@ const server = await createServer({
 })
 const results = [],
   errors = []
-let browser
+let browser = undefined
 
 try {
   await server.listen()
-  const port = server.httpServer.address().port
+  const { port } = server.httpServer.address()
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
     headless: true,
@@ -48,7 +48,7 @@ try {
     viewport: { width: 1440, height: 900 },
   })
   page.on("pageerror", (error) => errors.push(String(error)))
-  await page.route("**/*", async (route) => {
+  await page.route("**/*", (route) => {
     const url = new URL(route.request().url())
 
     if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
@@ -58,9 +58,7 @@ try {
     return route.continue()
   })
   await page.goto(
-    "http://127.0.0.1:" +
-      port +
-      "/extensions/qa/shared-phone-pin-20261204/fixture.html",
+    `http://127.0.0.1:${port}/extensions/qa/shared-phone-pin-20261204/fixture.html`,
     { waitUntil: "domcontentloaded", timeout: 30000 },
   )
   await page.waitForFunction(
@@ -70,7 +68,7 @@ try {
   const themes = await page.evaluate(() => window.pinThemes)
   const inspect = async (config) => {
     const projected = await page.evaluate(
-      (config) => window.renderPinFixture(config),
+      (qaConfig) => window.renderPinFixture(qaConfig),
       config,
     )
     await page.waitForTimeout(40)
@@ -181,7 +179,7 @@ try {
         })
 
         if (mode === "phone-only") {
-          const file = "pin-" + theme.id + "-" + viewport.width + ".jpg"
+          const file = `pin-${theme.id}-${viewport.width}.jpg`
           await page.screenshot({
             path: path.join(evidence, file),
             type: "jpeg",
@@ -204,9 +202,9 @@ try {
     locked: true,
   })
   await page.evaluate(
-    (theme) =>
+    (qaTheme) =>
       window.renderPinFixture({
-        ...theme,
+        ...qaTheme,
         role: "manager",
         mode: "phone-only",
         settings: true,
@@ -239,7 +237,7 @@ try {
   }
   fs.writeFileSync(
     path.join(evidence, "browser-results.json"),
-    JSON.stringify(receipt, null, 2) + "\n",
+    `${JSON.stringify(receipt, null, 2)}\n`,
   )
   console.log(
     JSON.stringify({
@@ -257,11 +255,11 @@ try {
 } catch (error) {
   fs.writeFileSync(
     path.join(evidence, "browser-error.json"),
-    JSON.stringify(
+    `${JSON.stringify(
       { error: String(error), stack: error.stack, pageErrors: errors, results },
       null,
       2,
-    ) + "\n",
+    )}\n`,
   )
   console.error(error)
   process.exitCode = 1

@@ -15,11 +15,12 @@ describe("live Studio thumbnail chapters", () => {
     "opening",
     "closing",
   ] as const)("uses the real authored chapter for %s", (kind) => {
-    const frame = studioThumbnailFrame(
-      { cards: [{ key: "one", kind, timeSeconds: 30 }] },
-      "one",
+    const frame = studioThumbnailFrame({
+      source: { cards: [{ key: "one", kind, timeSeconds: 30 }] },
+      authoredKey: "one",
       kind,
-    )
+      phase: undefined,
+    })
     expect(frame.phase).toBe(
       kind === "quiz" || kind === "survey" ? "voting" : kind,
     )
@@ -35,11 +36,30 @@ describe("live Studio thumbnail chapters", () => {
         { key: "one", timeSeconds: -1 },
       ],
     }
-    expect(studioThumbnailFrame(source, "one", "quiz").deadlineMs).toBeNull()
     expect(
-      studioThumbnailFrame(source, "missing", "quiz").deadlineMs,
+      studioThumbnailFrame({
+        source,
+        authoredKey: "one",
+        kind: "quiz",
+        phase: undefined,
+      }).deadlineMs,
     ).toBeNull()
-    expect(studioThumbnailFrame(source, "other", "survey", "results")).toEqual({
+    expect(
+      studioThumbnailFrame({
+        source,
+        authoredKey: "missing",
+        kind: "quiz",
+        phase: undefined,
+      }).deadlineMs,
+    ).toBeNull()
+    expect(
+      studioThumbnailFrame({
+        source,
+        authoredKey: "other",
+        kind: "survey",
+        phase: "results",
+      }),
+    ).toEqual({
       phase: "results",
       deadlineMs: 60_000,
     })

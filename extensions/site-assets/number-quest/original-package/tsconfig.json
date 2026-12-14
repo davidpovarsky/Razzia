@@ -1,0 +1,8 @@
+{
+  "extends": "../../../theme-packages/tsconfig.json",
+  "include": [
+    "audience-favorites.test.mts",
+    "scene-model.test.mts",
+    "../../../src/presentation/tadazz-css.d.ts"
+  ]
+}

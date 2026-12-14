@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { Direction } from "radix-ui"
 import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
 import { ThemeAudioOptions } from "@razzia/web/features/quizz/components/studio/theme-audio-options"
+import type { ShowThemeAudioEvent, ThemeOverrides } from "../../src/core"
 import {
   resolveShowTheme,
   themeSlotAsset,
@@ -19,13 +20,15 @@ import resources from "./fixture-locales.json"
 const locale = new URLSearchParams(location.search).get("locale") ?? "en"
 document.documentElement.lang = locale
 document.documentElement.dir = locale === "he" ? "rtl" : "ltr"
-window.__pickerQA = window.__catalogQA = {
+const observation: Window["__catalogQA"] = {
   observed: [],
   plays: [],
   progress: [],
   associations: [],
   selected: null,
 }
+window.__catalogQA = observation
+window.__pickerQA = observation
 const qa = window.__catalogQA,
   OriginalAudio = window.Audio
 window.Audio = new Proxy(OriginalAudio, {
@@ -57,7 +60,14 @@ window.Audio = new Proxy(OriginalAudio, {
 const originalFetch = window.fetch.bind(window)
 window.fetch = (input, init) => {
   if (input === "/api/extensions/media/associate") {
-    qa.associations.push(JSON.parse(String(init?.body)))
+    const body = init?.body
+
+    if (typeof body !== "string") {
+      throw new Error("Expected JSON text for fixture media association")
+    }
+
+    const association: unknown = JSON.parse(body)
+    qa.associations.push(association)
 
     return Promise.resolve(
       new Response(JSON.stringify({ ok: true }), {
@@ -80,7 +90,7 @@ const query = new QueryClient({
   defaultOptions: { queries: { retry: false, staleTime: Infinity } },
 })
 function Fixture() {
-  const [overrides, setOverrides] = useState<any>({}),
+  const [overrides, setOverrides] = useState<ThemeOverrides>({}),
     [picking, setPicking] = useState(false),
     [enabled, setEnabled] = useState(false),
     [mounted, setMounted] = useState(true)
@@ -116,8 +126,11 @@ function Fixture() {
   qa.selection = selection
   qa.theme = theme
   qa.normalized = normalized
-  const change = (event: string, value: unknown) =>
-    setOverrides((old: any) => ({
+  const change = (
+    event: ShowThemeAudioEvent,
+    value: NonNullable<ThemeOverrides["audio"]>[ShowThemeAudioEvent],
+  ) =>
+    setOverrides((old) => ({
       ...old,
       audio: { ...old.audio, [event]: value },
     }))
@@ -158,7 +171,7 @@ function Fixture() {
         onOpenChange={setPicking}
         acceptType="image"
         onSelect={(item) => {
-          setOverrides((old: any) => ({
+          setOverrides((old) => ({
             ...old,
             slots: {
               question: {
@@ -215,7 +228,13 @@ function Fixture() {
     </main>
   )
 }
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Missing catalogue fixture root")
+}
+
+createRoot(root).render(
   <StrictMode>
     <I18nextProvider i18n={i18next}>
       <Direction.Provider dir={locale === "he" ? "rtl" : "ltr"}>

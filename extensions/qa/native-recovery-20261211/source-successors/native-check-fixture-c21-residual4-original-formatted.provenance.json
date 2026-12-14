@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "kind": "NATIVE_FIXTURE_DRIVER_ACTUAL_FORMATTER_LINEAGE",
+  "status": "SOURCE_ACCEPTED_ACTUAL_FORMATTER_CLOSED_APPLICATION_QUALIFICATION_PENDING",
+  "preparedAtUtc": "2026-12-12T07:45:16.883913+00:00",
+  "sourceBase": "0add0737647cdbef533791b1986eaaebf93be169",
+  "sourceTree": "a35dc33ab841b5d63feb21fbfc935cdb87808004",
+  "compositionParent": "0add0737647cdbef533791b1986eaaebf93be169",
+  "repositoryPath": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c21-residual4-original-formatted.provenance.json",
+  "writePolicy": "ADD_ONLY_FAIL_IF_DESTINATION_EXISTS",
+  "publicationState": "PROPOSED_C21_ADDITIVE_RECORD_NOT_COMMITTED",
+  "previousActualPair": {
+    "repositoryPath": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c19-design10-original-formatted.provenance.json",
+    "bytes": 10032,
+    "sha256": "71f2aceb4e9a1f89735fc468d59fb221ca234d08877a9a9097729ddc4e06a00a",
+    "gitBlob": "5cf996655d72ed2cb194b71f08ff2ac0b2bdf8c4",
+    "recordPreservedByteForByte": true
+  },
+  "acceptedSemanticSource": {
+    "sourceAcceptance": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-c20-selected-residual-four-recovery-45bfb9f5/root-source-review-v1/ROOT_C20_SELECTED_FOUR_RESIDUAL_SOURCE_ACCEPTANCE_v1.json",
+      "bytes": 12059,
+      "sha256": "5a86a522e0ab4d7d77f72c7ebffcacd7d289cf3c119e0e393b42d40337955864"
+    },
+    "immutableOriginalProvenance": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-c20-selected-residual-four-recovery-45bfb9f5/source-proposal-v1/ADDITIVE_SOURCE_SUCCESSOR_PROVENANCE_v1.json",
+      "bytes": 3436,
+      "sha256": "a51daf4ac7a33f88af9e8fb25957bbca391fd56f852e53e54fff567099af5750"
+    },
+    "readOnlySourceVerification": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-c20-selected-residual-four-recovery-45bfb9f5/source-proposal-v1/READ_ONLY_SOURCE_VERIFICATION_v1.json",
+      "bytes": 10620,
+      "sha256": "ab6dbb21d2e0ec704d33c6601a5fd47178070ee3e97f6f9f68706a0bac739fb8"
+    },
+    "formatterInput": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/admitted-preimages/extensions/qa/native-recovery-20261211/fixture.tsx",
+      "bytes": 20203,
+      "sha256": "d2c2dd741da1611a495601a84c080edadbf01285a4b338a8741c997a3ae01fd2"
+    }
+  },
+  "actualSourceAcceptance": {
+    "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/root-actual-review-v1/ROOT_C21_RESIDUAL4_ACTUAL_FORMATTER_SOURCE_ACCEPTANCE_v1.json",
+    "bytes": 3990,
+    "sha256": "308b2800281a2246126dc4c2f08bbbbcb6fd83181b57b476f55ad6e6adedba76"
+  },
+  "selectedPair": {
+    "driver": {
+      "repositoryPath": "extensions/qa/native-recovery-20261211/native-check.mjs",
+      "bytes": 30234,
+      "sha256": "12af3e14e935794a73501a7cfc09fc542d57a47d2be8260cbecf2693cd776a56",
+      "gitBlob": "1327117eba1ebb898f347521bbfe79bb59a24d66",
+      "changedFromSourceBase": false,
+      "inResidual4FormatterScope": false
+    },
+    "fixture": {
+      "repositoryPath": "extensions/qa/native-recovery-20261211/fixture.tsx",
+      "currentC20Preimage": {
+        "exists": true,
+        "mode": "100644",
+        "kind": "blob",
+        "gitBlob": "1867c3e904b21ad210e4e1b12cacbd8ce97671cc",
+        "bytes": 20112,
+        "sha256": "8d4427adc7b1ebfffbdf37a20664f2ce1976a1c2bfee82b87eed2617f178cac4"
+      },
+      "actualPostimage": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/postimages/extensions/qa/native-recovery-20261211/fixture.tsx",
+        "bytes": 20203,
+        "sha256": "d2c2dd741da1611a495601a84c080edadbf01285a4b338a8741c997a3ae01fd2",
+        "gitBlob": "139bfdc337a14e1f8c52629e1af0c0db543593a0"
+      },
+      "formatterInput": {
+        "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/admitted-preimages/extensions/qa/native-recovery-20261211/fixture.tsx",
+        "bytes": 20203,
+        "sha256": "d2c2dd741da1611a495601a84c080edadbf01285a4b338a8741c997a3ae01fd2"
+      },
+      "formatterChangedBytes": false
+    }
+  },
+  "originalFormatter": {
+    "job": "job_f1da38c37290",
+    "scopeCount": 4,
+    "actualMap": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/ACTUAL_C21_RESIDUAL4_FORMATTED_SOURCE_MAP_v1.json",
+      "bytes": 16059,
+      "sha256": "8a44074591820c79521cfaa37a9ed7da1b4737d144f59711047c3300c2da6ed3"
+    },
+    "result": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/controller/run01/RESULT.json",
+      "bytes": 11561,
+      "sha256": "5e8dc20e328cf6c98d58fab333cc2d14b6980a855b43c9fd37bc26c79871ddef"
+    },
+    "physicalClosure": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/controller/run01/CLOSURE.json",
+      "bytes": 9550,
+      "sha256": "d1fef2c243b74da2e53fb20dbe5330bcd48a4249c047de935f2a4d636eec19d1"
+    },
+    "commands": [
+      {
+        "name": "formatter-debug-check",
+        "returncode": 0,
+        "naturalExit": true,
+        "boundSeconds": 20
+      },
+      {
+        "name": "formatter-write",
+        "returncode": 0,
+        "naturalExit": true,
+        "boundSeconds": 20
+      },
+      {
+        "name": "formatter-check",
+        "returncode": 0,
+        "naturalExit": true,
+        "boundSeconds": 20
+      }
+    ],
+    "fixtureFormatDelta": "EMPTY_ACTUAL_PATCH",
+    "fixturePatch": {
+      "path": "/mnt/development/projects/agent-evidence/tadazz-residual4-original-formatter-45bfb9f5/actual-result-v1/controller/run01/formatter-01.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "applicationCasesExecuted": 0
+  },
+  "sourcePolicyBoundary": {
+    "missingRoot": "The accepted explicit missing-root rejection remains; its phase/message/stack may differ from the former ReactDOM rejection. No missing-root success or fallback is introduced.",
+    "backgroundFields": "The accepted fixture now reads the existing validated converter output fields. Current factory routes preserve their values; arbitrary mutated/future authored input equivalence is not claimed.",
+    "typeNotation": "The accepted Array<T> type-only correction is retained.",
+    "historicalMeaning": "Earlier remaining-source-boundary statements retain their historical input meaning. This record does not rewrite or relabel those earlier records."
+  },
+  "historicalSixPreserved": [
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "75f27b344e412f8e4c5d19aea972130d25236d07",
+      "bytes": 4726,
+      "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-local-load-types.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "b6666ea9cb2611e5a9c441808acb788ead21a1bb",
+      "bytes": 4323,
+      "sha256": "a63784223db8d7acb56645f1d379205dbd3cf4c74a468342f9849bef43e82ae0",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-mechanical.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "8aff5d8451363f1b5c1406205d23dfe2f8c14da8",
+      "bytes": 5353,
+      "sha256": "8c81aa61abafc9ec89c923d6a64b49bb44a0be761c94bb9c587a8b75c18b2452",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-production-types.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "a3e9a29d6f213bdfa98b9b8ab79e02e206e58133",
+      "bytes": 3795,
+      "sha256": "e47244b4b44a00964e5d6f7437ac367f154ac8c1c528ceaa4531af6b914113ab",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-c16-maintained.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "5a45b0d8369138e998f29a57b96983c9b3a1e2dc",
+      "bytes": 6701,
+      "sha256": "9faa292b74226e7ccca7bfe64948a03e3dce2a7170acccbdf756ad9f29f51152",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "d10147dab861b99a24628cdee34e1514ccaed099",
+      "bytes": 3395,
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa",
+      "historicalSixMember": true
+    }
+  ],
+  "allEightExistingLineageRecordsPreserved": [
+    {
+      "path": "extensions/qa/fixture-type-context/legacy-factory-2fa.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "75f27b344e412f8e4c5d19aea972130d25236d07",
+      "bytes": 4726,
+      "sha256": "be90e5395df5c65746bff95ce37322794f29b965caed84f53c745d14d0845668",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-local-load-types.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "b6666ea9cb2611e5a9c441808acb788ead21a1bb",
+      "bytes": 4323,
+      "sha256": "a63784223db8d7acb56645f1d379205dbd3cf4c74a468342f9849bef43e82ae0",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-mechanical.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "8aff5d8451363f1b5c1406205d23dfe2f8c14da8",
+      "bytes": 5353,
+      "sha256": "8c81aa61abafc9ec89c923d6a64b49bb44a0be761c94bb9c587a8b75c18b2452",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c16-production-types.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "a3e9a29d6f213bdfa98b9b8ab79e02e206e58133",
+      "bytes": 3795,
+      "sha256": "e47244b4b44a00964e5d6f7437ac367f154ac8c1c528ceaa4531af6b914113ab",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/fixture-c18-accepted-source-composition.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "f8796c40418f47c4cfdb58e96e50b2f6cc22ff70",
+      "bytes": 9809,
+      "sha256": "1ecc81c83746e07cc59feed6444f63d01ed0b5ecac3ba5a7c30436901d596582",
+      "historicalSixMember": false
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-c16-maintained.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "5a45b0d8369138e998f29a57b96983c9b3a1e2dc",
+      "bytes": 6701,
+      "sha256": "9faa292b74226e7ccca7bfe64948a03e3dce2a7170acccbdf756ad9f29f51152",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c17-original-formatted.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "d10147dab861b99a24628cdee34e1514ccaed099",
+      "bytes": 3395,
+      "sha256": "29c43183b73912dc5084184e532350996238b49c341f89bffc9aa0a323fbceaa",
+      "historicalSixMember": true
+    },
+    {
+      "path": "extensions/qa/native-recovery-20261211/source-successors/native-check-fixture-c19-design10-original-formatted.provenance.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitBlob": "5cf996655d72ed2cb194b71f08ff2ac0b2bdf8c4",
+      "bytes": 10032,
+      "sha256": "71f2aceb4e9a1f89735fc468d59fb221ca234d08877a9a9097729ddc4e06a00a",
+      "historicalSixMember": false
+    }
+  ],
+  "qualification": {
+    "originalFormatter": "PASS_ACTUAL_THREE_COMMANDS",
+    "physicalClosure": "PASS_ACTUAL_TWO_PROBES",
+    "rootActualSourceAccepted": true,
+    "typedLint": "NOT_RUN_ON_THIS_PROPOSED_COMPOSITION",
+    "typecheck": "NOT_RUN_ON_THIS_PROPOSED_COMPOSITION",
+    "nativeFixtureBrowser": "NOT_RUN_ON_THIS_CHANGED_PAIR",
+    "serviceNode89": "PENDING_SEPARATE_ORIGINAL_QUALIFICATION; does not qualify this fixture",
+    "applicationCasesExecutedByFormatter": 0,
+    "visualAcceptance": false,
+    "productionAcceptance": false
+  },
+  "preservation": "All original captured source, snapshots, failure records, six historical lineages and both later additive records retain their exact bytes. The unchanged driver is not newly qualified by the Residual4 formatter."
+}

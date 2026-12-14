@@ -1,0 +1,74 @@
+{
+  "en": {
+    "brand": "The Perfect Pair",
+    "title": "How to play",
+    "listen": "Listen to the question",
+    "answer": "Press your answer number",
+    "score": "Correct answers earn points",
+    "polls": "Opinion polls are just for fun."
+  },
+  "he": {
+    "brand": "הזוג המושלם",
+    "title": "איך משחקים?",
+    "listen": "מקשיבים לשאלה",
+    "answer": "מקישים את מספר התשובה",
+    "score": "עונים נכון וצוברים נקודות",
+    "polls": "שאלות סקר הן להנאה בלבד."
+  },
+  "de": {
+    "brand": "Das perfekte Paar",
+    "title": "So wird gespielt",
+    "listen": "Hört euch die Frage an",
+    "answer": "Drückt die Nummer eurer Antwort",
+    "score": "Richtige Antworten bringen Punkte",
+    "polls": "Umfragen sind nur zum Spaß."
+  },
+  "es": {
+    "brand": "La pareja perfecta",
+    "title": "Cómo jugar",
+    "listen": "Escucha la pregunta",
+    "answer": "Pulsa el número de tu respuesta",
+    "score": "Las respuestas correctas suman puntos",
+    "polls": "Las encuestas son solo por diversión."
+  },
+  "fr": {
+    "brand": "Le couple parfait",
+    "title": "Comment jouer",
+    "listen": "Écoutez la question",
+    "answer": "Tapez le numéro de votre réponse",
+    "score": "Les bonnes réponses rapportent des points",
+    "polls": "Les sondages sont juste pour le plaisir."
+  },
+  "it": {
+    "brand": "La coppia perfetta",
+    "title": "Come si gioca",
+    "listen": "Ascolta la domanda",
+    "answer": "Premi il numero della tua risposta",
+    "score": "Le risposte corrette danno punti",
+    "polls": "I sondaggi sono solo per divertirsi."
+  },
+  "ja": {
+    "brand": "パーフェクトペア",
+    "title": "遊び方",
+    "listen": "質問を聞きましょう",
+    "answer": "答えの番号を押しましょう",
+    "score": "正解するとポイント獲得",
+    "polls": "アンケートはお楽しみ用です。"
+  },
+  "tr": {
+    "brand": "Mükemmel Çift",
+    "title": "Nasıl oynanır?",
+    "listen": "Soruyu dinleyin",
+    "answer": "Yanıtınızın numarasına basın",
+    "score": "Doğru yanıtlar puan kazandırır",
+    "polls": "Anketler yalnızca eğlence içindir."
+  },
+  "vi": {
+    "brand": "Cặp đôi hoàn hảo",
+    "title": "Cách chơi",
+    "listen": "Lắng nghe câu hỏi",
+    "answer": "Bấm số của câu trả lời",
+    "score": "Trả lời đúng để nhận điểm",
+    "polls": "Các cuộc bình chọn chỉ để giải trí."
+  }
+}

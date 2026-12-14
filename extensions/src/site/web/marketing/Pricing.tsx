@@ -73,7 +73,7 @@ export function Pricing({ custom }: { custom: () => void }) {
   const number = (value: number) => new Intl.NumberFormat(locale).format(value)
 
   return (
-    <div className="wrap">
+    <div className="wrap pricing-page">
       <section className="page-intro">
         <h1 className="h1">{t("Pricing")}</h1>
       </section>

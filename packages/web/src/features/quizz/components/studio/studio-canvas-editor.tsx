@@ -355,7 +355,10 @@ export function StudioCanvasEditor({
       id,
       he,
       snapshot
-        ? studioThemeElement(snapshot, id, registry, editableElements)
+        ? studioThemeElement(snapshot, id, {
+            registry,
+            policy: editableElements,
+          })
         : undefined,
     )
   const label = selectedElement ? elementLabel(selectedElement) : ""

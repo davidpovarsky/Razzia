@@ -1864,7 +1864,7 @@
 .tzv4-stage[data-theme-palette] .interlude-title,
 .tzv4-stage[data-theme-palette] .countdown-value {
   color: var(--cream);
-  text-shadow: 0 5px 20px color-mix(in srgb, var(--night) 70%, transparent);
+  text-shadow: none;
 }
 .tzv4-stage[data-theme-palette] .q-frame::before,
 .tzv4-stage[data-theme-palette] .answer-card::before {

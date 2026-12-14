@@ -102,7 +102,11 @@ export async function openWorkspacePanel(page, id) {
 export async function verifyStudioChromeContract(child) {
   const observed = await child.evaluate(async () => {
     const scope = document.querySelector(".studio-embedded")
-    if (!scope) throw new Error("Shared Studio chrome scope is missing")
+
+    if (!scope) {
+      throw new Error("Shared Studio chrome scope is missing")
+    }
+
     const fontFaces = await document.fonts.load(
       '450 13px "Rubik Variable"',
       "Tadazz",
@@ -131,8 +135,10 @@ export async function verifyStudioChromeContract(child) {
     ]
     const sample = (element) => {
       const style = getComputedStyle(element)
+
       return Object.fromEntries(properties.map((key) => [key, style[key]]))
     }
+
     try {
       const fields = [
         "full-show-title",
@@ -141,15 +147,21 @@ export async function verifyStudioChromeContract(child) {
       ]
       const controls = Object.fromEntries(
         fields.map((id) => {
-          const actual = scope.querySelector('[data-testid="' + id + '"]')
-          if (!actual) throw new Error("Missing control: " + id)
+          const actual = scope.querySelector(`[data-testid="${id}"]`)
+
+          if (!actual) {
+            throw new Error(`Missing control: ${id}`)
+          }
+
           const reference = actual.cloneNode(true)
           reference.removeAttribute("data-testid")
           reference.removeAttribute("id")
           panel.append(reference)
+
           return [id, { actual: sample(actual), reference: sample(reference) }]
         }),
       )
+
       return {
         controls,
         palette: getComputedStyle(scope).getPropertyValue("--sn-violet").trim(),
@@ -169,7 +181,7 @@ export async function verifyStudioChromeContract(child) {
     assert.deepEqual(
       result.actual,
       result.reference,
-      id + " shared Studio CSS parity",
+      `${id} shared Studio CSS parity`,
     )
   }
   assert.equal(
@@ -180,6 +192,7 @@ export async function verifyStudioChromeContract(child) {
     observed.controls["full-show-title"].actual.fontSize,
     observed.touchTypography ? "16px" : "13px",
   )
+
   return observed
 }
 
@@ -290,6 +303,7 @@ export async function verifyWorkspaceControls({
   let studioChrome = null
   const awaitDrawerFocus = async (id) => {
     const target = `editor-panel-toggle-${id}`
+
     try {
       await child.waitForFunction(
         (testId) =>
@@ -435,6 +449,7 @@ export async function verifyWorkspaceControls({
 
       if (id === "edit") {
         studioChrome = await verifyStudioChromeContract(child)
+
         if (width === 390) {
           await page.screenshot({
             path: path.join(
@@ -443,6 +458,7 @@ export async function verifyWorkspaceControls({
             ),
           })
         }
+
         const title = iframe.getByTestId("full-show-title")
         const originalTitle = await title.inputValue()
         await title.fill(`${originalTitle} unsaved`)

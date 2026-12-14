@@ -13,7 +13,7 @@ export function playerResultSnapshotReady(
   gameId: string | null,
   state: ExtensionStateEnvelope | null,
 ) {
-  return mode === "legacy" || Boolean(state && state.gameId === gameId)
+  return mode === "legacy" || state?.gameId === gameId
 }
 
 /** Do not disclose a result delta in the player header before its reveal clock. */

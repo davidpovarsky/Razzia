@@ -218,12 +218,10 @@ export function createApplicationPreviewSession(options: {
       return policy.durationMs
     }
 
-    return demoPlaybackDuration(
-      options.source,
-      chapters[chapterIndex],
-      Boolean(activeMedia()),
-      options.fullPlayback,
-    )
+    return demoPlaybackDuration(options.source, chapters[chapterIndex], {
+      hasMedia: Boolean(activeMedia()),
+      fullPlayback: options.fullPlayback,
+    })
   }
   let lastMediaProgressAt = performance.now()
   let lastMediaPosition = 0
@@ -312,12 +310,10 @@ export function createApplicationPreviewSession(options: {
     resetMediaProgress()
     const chapter = chapters[chapterIndex]
 
-    const duration = demoPlaybackDuration(
-      options.source,
-      chapter,
-      false,
-      options.fullPlayback,
-    )
+    const duration = demoPlaybackDuration(options.source, chapter, {
+      hasMedia: false,
+      fullPlayback: options.fullPlayback,
+    })
 
     if (chapter.phase === "voting" && duration !== null) {
       clock.startVoting(duration / 1000)

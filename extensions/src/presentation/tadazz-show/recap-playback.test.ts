@@ -41,9 +41,9 @@ describe("recap page lifetime", () => {
   })
 
   it("fits every page within even a short authored lifetime", () => {
-    expect([0, 167, 334, 499].map((t) => recapPageAt(t, 3, 500))).toEqual([
-      0, 1, 2, 2,
-    ])
+    expect(
+      [0, 167, 334, 499].map((t) => recapPageAt(t, 3, { durationMs: 500 })),
+    ).toEqual([0, 1, 2, 2])
   })
 
   it("freezes on pause, then resumes from the frozen elapsed time", () => {
@@ -161,18 +161,18 @@ function recapScene(preset = false): Extract<ShowScene, { kind: "scene" }> {
         totalQuestionsInRange: 7,
         completedQuestionsCount: 7,
         items: Array.from({ length: 7 }, (_, index) => ({
-          questionId: "question-" + (index + 1),
+          questionId: `question-${index + 1}`,
           questionNumber: index + 1,
-          questionText: "Question " + (index + 1),
+          questionText: `Question ${index + 1}`,
           playMode: "survey" as const,
           totalResponders: 10,
           winningOptions: [
             {
               answerIndex: 0,
-              label: "Winner " + (index + 1),
+              label: `Winner ${index + 1}`,
               count: 10,
               percentage: 100,
-              imageUrl: "/winner-" + (index + 1) + ".png",
+              imageUrl: `/winner-${index + 1}.png`,
             },
           ],
         })),
@@ -191,7 +191,7 @@ describe("real director recap contract", () => {
         questionKey: null,
       })
       expect(steps).toHaveLength(1)
-      const step = steps[0]
+      const [step] = steps
       expect(step.op).toBe("showRoundRecap")
 
       if (step.op !== "showRoundRecap") {

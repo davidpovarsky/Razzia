@@ -77,7 +77,15 @@ export function verify(
   return consume(`${role}:${nonce}`, now) === true
 }
 
-export async function signedPost({ url, role, key, body, fetcher = fetch }) {
+export async function signedPost({
+  url,
+  role,
+  key,
+  body,
+  fetcher = fetch,
+  signal,
+}) {
+  signal?.throwIfAborted()
   const target = new URL(url)
 
   if (
@@ -102,7 +110,9 @@ export async function signedPost({ url, role, key, body, fetcher = fetch }) {
       raw,
     }),
     body: raw,
-    signal: AbortSignal.timeout(5000),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(5000)])
+      : AbortSignal.timeout(5000),
     redirect: "error",
   })
 

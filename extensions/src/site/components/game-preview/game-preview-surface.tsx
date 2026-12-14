@@ -6,7 +6,11 @@ import { Play, VolumeX } from "lucide-react"
 import { PresentationControls } from "../../../platform-ui"
 import { GameViewer } from "../game-viewer/GameViewer"
 import { SiteButton } from "../../web/shared/SiteButton"
-import { canSeekChapter, type PreviewSelection } from "./contracts"
+import {
+  canSeekChapter,
+  type PreviewSelection,
+  type PreviewSnapshot,
+} from "./contracts"
 import { useGamePreview } from "./use-game-preview"
 import { usePreviewActivation } from "./use-preview-activation"
 import { quickPreviewChapters, setPreviewSound } from "./quick-preview"
@@ -20,6 +24,18 @@ import {
   activityPageKey,
   observeActivity,
 } from "../../web/activity/browser-telemetry"
+
+function previewPlaybackState(
+  quickRunning: boolean,
+  snapshot: PreviewSnapshot,
+  pausedState: "start" | "paused",
+): "playing" | "start" | "paused" {
+  if (quickRunning) {
+    return "playing"
+  }
+
+  return snapshot.clock.paused ? pausedState : "playing"
+}
 
 /** Consumer only. A missing publisher, tenant source or admitted renderer is visible. */
 export function GamePreviewSurface({
@@ -409,13 +425,14 @@ export function GamePreviewSurface({
   const phaseIndex = selectedChapter
     ? stops.findIndex((chapter) => chapter.id === selectedChapter.id)
     : -1
-  const previous = accountRehearsal
-    ? phaseIndex > 0
-      ? stops[phaseIndex - 1]
-      : undefined
-    : cardIndex > 0
-      ? cardChapters[cardIndex - 1]
-      : undefined
+  let previous: (typeof stops)[number] | undefined = undefined
+
+  if (accountRehearsal) {
+    previous = phaseIndex > 0 ? stops[phaseIndex - 1] : undefined
+  } else {
+    previous = cardIndex > 0 ? cardChapters[cardIndex - 1] : undefined
+  }
+
   const timedVote =
     publishedDemo &&
     selectedChapter?.phase === "voting" &&
@@ -427,12 +444,15 @@ export function GamePreviewSurface({
           chapter.phase === "results",
       )
     : undefined
-  const next = accountRehearsal
-    ? phaseIndex >= 0
-      ? stops[phaseIndex + 1]
-      : undefined
-    : (votingResult ??
-      (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined))
+  let next: (typeof stops)[number] | undefined = undefined
+
+  if (accountRehearsal) {
+    next = phaseIndex >= 0 ? stops[phaseIndex + 1] : undefined
+  } else {
+    next =
+      votingResult ?? (cardIndex >= 0 ? cardChapters[cardIndex + 1] : undefined)
+  }
+
   const pausedState =
     publishedDemo &&
     selectedChapter === stops[0] &&
@@ -545,11 +565,11 @@ export function GamePreviewSurface({
                     snapshot.ended
                       ? undefined
                       : {
-                          state: quickRunning
-                            ? "playing"
-                            : snapshot.clock.paused
-                              ? pausedState
-                              : "playing",
+                          state: previewPlaybackState(
+                            quickRunning,
+                            snapshot,
+                            pausedState,
+                          ),
                           disabled:
                             controller.pending ||
                             snapshot.screenPhase === "lobby",

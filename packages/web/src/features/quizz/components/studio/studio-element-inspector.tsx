@@ -246,7 +246,10 @@ export function StudioElementInspector({
   const { question, scene } = selectedStudioCard(snapshot)
   const field = id ? studioElementField(snapshot, id) : null
   const declaration = id
-    ? studioThemeElement(snapshot, id, registry, editableElements)
+    ? studioThemeElement(snapshot, id, {
+        registry,
+        policy: editableElements,
+      })
     : undefined
   const style = id ? studioElementStyle(snapshot, id, declaration) : {}
   const dynamic = Boolean(declaration)
@@ -276,7 +279,10 @@ export function StudioElementInspector({
       ...canvasElements.filter(
         (element) =>
           !element.startsWith("theme:") ||
-          studioThemeElement(snapshot, element, registry, editableElements),
+          studioThemeElement(snapshot, element, {
+            registry,
+            policy: editableElements,
+          }),
       ),
     ]),
   )
@@ -616,8 +622,7 @@ export function StudioElementInspector({
                       aria-label={say("אפקט", "Effect")}
                       onChange={(event) =>
                         appearance({
-                          effect: event.target
-                            .value as ThemeElementStyle["effect"],
+                          effect: event.target.value,
                         })
                       }
                     >
@@ -843,12 +848,10 @@ export function StudioElementInspector({
               {studioElementLabel(
                 element,
                 he,
-                studioThemeElement(
-                  snapshot,
-                  element,
+                studioThemeElement(snapshot, element, {
                   registry,
-                  editableElements,
-                ),
+                  policy: editableElements,
+                }),
               )}
             </TadazzButton>
           ))}

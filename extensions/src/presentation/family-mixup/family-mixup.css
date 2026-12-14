@@ -89,6 +89,11 @@
   font-size: 24px;
   color: #dde5ff;
 }
+.tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-question-count {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
 .tzv4-stage[data-original-family="family-mixup"] .fm-world .fm-question {
   position: absolute;
   inset: 205px 235px auto;
@@ -207,7 +212,7 @@
   transform: skew(-7deg);
   font-size: 56px;
   font-weight: 800;
-  color: #fff;
+  color: var(--fm-choice-number-ink, #fff);
   text-shadow: none;
   filter: none;
   box-shadow: 0 4px 0 #173a9b;
@@ -224,6 +229,7 @@
   .fm-world
   .fm-choice[data-index="2"]
   .fm-choice-number {
+  --fm-choice-number-ink: #173269;
   background: linear-gradient(145deg, #f9ae59, #ed8229);
   box-shadow: 0 4px 0 #bd611f;
 }
@@ -231,6 +237,7 @@
   .fm-world
   .fm-choice[data-index="3"]
   .fm-choice-number {
+  --fm-choice-number-ink: #173269;
   background: linear-gradient(145deg, #ffdf83, #efb83f);
   box-shadow: 0 4px 0 #bd8b23;
 }
@@ -1330,7 +1337,7 @@
   .fm-world
   .fm-choice:is(.is-favourite, .is-selected, .is-correct, .is-incorrect)
   .fm-choice-number {
-  color: #fff;
+  color: var(--fm-choice-number-ink, #fff);
   border-color: #fff9e9;
   text-shadow: none;
   filter: none;
@@ -1623,6 +1630,17 @@
     0 6px #193bb8,
     0 10px #102778,
     0 17px 18px #412d752b;
+}
+/* Dark Family finale titles keep the approved cream without a blue glow. */
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-dark.fm-feature-board
+  .fm-board-heading
+  h2,
+.tzv4-stage[data-original-family="family-mixup"]
+  .fm-world.fm-dark.fm-feature-winner
+  .fm-winner-heading {
+  color: var(--fm-blue);
+  text-shadow: none;
 }
 .tzv4-stage[data-original-family="family-mixup"] .fm-feature-board .fm-board {
   top: 325px;

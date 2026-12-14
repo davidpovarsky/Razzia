@@ -418,10 +418,11 @@ export const activityText = (
 
 export function useActivityText() {
   const { i18n: instance } = useTranslation("tadazzActivity")
+  const languageState: { language?: string } = instance
 
   return {
     t: activityText,
-    locale: instance.resolvedLanguage ?? instance.language ?? "en",
+    locale: instance.resolvedLanguage ?? languageState.language ?? "en",
     dir: instance.dir(),
   }
 }
@@ -438,6 +439,10 @@ const eventLabels: Record<ActivityEventName, [string, string]> = {
     "נצפתה פעולת לקוח",
   ],
   "auth.signup": ["Account created", "חשבון נוצר"],
+  "auth.signup.abandoned": [
+    "Registration explicitly exited",
+    "יציאה מפורשת מההרשמה",
+  ],
   "auth.login": ["Signed in", "התחברות"],
   "auth.logout": ["Signed out", "התנתקות"],
   "auth.failure": ["Sign-in failed", "התחברות נכשלה"],
@@ -446,6 +451,7 @@ const eventLabels: Record<ActivityEventName, [string, string]> = {
   "client.game.assigned": ["Game assigned", "משחק שויך"],
   "client.game.opened": ["Client game opened", "משחק לקוח נפתח"],
   "editor.created": ["Game created", "משחק נוצר"],
+  "editor.create.requested": ["Create game clicked", "לחיצה על יצירת משחק"],
   "editor.imported": ["Game imported", "משחק יובא"],
   "editor.saved": ["Game saved", "משחק נשמר"],
   "editor.theme.changed": ["Theme changed", "ערכת נושא הוחלפה"],

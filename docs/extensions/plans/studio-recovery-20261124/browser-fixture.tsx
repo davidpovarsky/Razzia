@@ -9,7 +9,6 @@ import {
   createRouter,
   RouterProvider,
   Outlet,
-  useParams,
 } from "@tanstack/react-router"
 import { Controller, useFormContext } from "react-hook-form"
 import {
@@ -225,7 +224,7 @@ function Controls() {
 }
 
 function EditorFixture() {
-  const { quizzId } = useParams({ strict: false }) as { quizzId: string }
+  const { quizzId } = editorRoute.useParams<typeof router>()
   const [base, setBase] = useState<QuizzWithId | null>(null)
   useEffect(() => {
     let active = true

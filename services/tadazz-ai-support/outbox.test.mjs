@@ -24,7 +24,7 @@ function f(t, transports = {}) {
   return {
     policy,
     incidentId,
-    worker: new AlertWorker(policy, transports, () => now),
+    worker: new AlertWorker(policy, transports, { clock: () => now }),
     advance: (n) => {
       now += n
 

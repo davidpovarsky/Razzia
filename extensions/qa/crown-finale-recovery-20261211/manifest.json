@@ -1,0 +1,471 @@
+{
+  "source": {
+    "before": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+    "after": "45ce63709d9be0591b1b885317ccf5dc0d62646a"
+  },
+  "sourcesTreeEquivalentToFocusedHead": true,
+  "focusedProductHead": "cfdbbd3dcf2f619f671d0112a14efb69f836ceb5",
+  "sourceTree": "ea2b60e5e05a845aa28e33967790655d0f1fbf94",
+  "captureSource": "45ce63709d9be0591b1b885317ccf5dc0d62646a",
+  "compilerInvocations": 0,
+  "builds": [
+    {
+      "event": "compiled",
+      "mode": "after",
+      "source": "45ce63709d9be0591b1b885317ccf5dc0d62646a",
+      "inputs": 3202,
+      "scriptBytes": 7532380,
+      "scriptSha256": "e209af5130867e23d2e97ef1329a3aa4b61926cc2be2d14e5be20730a2314a32",
+      "cssBytes": 625912,
+      "cssSha256": "da052750c550324e554d8e27f7aa1ce3e98635698a9caac36ec786f0365c8d1d",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45,
+      "reused": true,
+      "verifiedInputs": 3202
+    }
+  ],
+  "resource": {
+    "command": [
+      "/usr/local/bin/node",
+      "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-check-v04-sealed.mjs",
+      "/mnt/development/incoming/tadazz-shuffle-fix-20261211/source",
+      "/mnt/development/projects/tadazz-design-master-recovery-20261211-a98c060f",
+      "45ce63709d9be0591b1b885317ccf5dc0d62646a",
+      "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04",
+      "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/fixture.tsx"
+    ],
+    "elapsedSeconds": 29.805,
+    "peakOwnedRssBytes": 212328448,
+    "budgetStop": null,
+    "returncode": 0,
+    "log": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04.log",
+    "output": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04"
+  },
+  "cases": [
+    {
+      "label": "after-crown-projector-en",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-projector-en.png",
+        "bytes": 1891699,
+        "sha256": "ce8f42ce92cf36e3c5ec46d78ab659d4c6e055b29bdf147258b8c892c017ea6a"
+      }
+    },
+    {
+      "label": "after-crown-desktop-he",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-desktop-he.png",
+        "bytes": 1052918,
+        "sha256": "a523130d9a32fe912cdfdca3b16c1413f73765601218ed0f0a40c82034220aec"
+      }
+    },
+    {
+      "label": "after-crown-phone-he",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-phone-he.png",
+        "bytes": 141204,
+        "sha256": "f1205b109f8bc45daafa97612f2024b7978f2a912aa94ffc00644446a82a59fb"
+      }
+    },
+    {
+      "label": "after-crown-projector-long-en",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": true,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-projector-long-en.png",
+        "bytes": 1902987,
+        "sha256": "daf356f83d7806e9cdfeb48fced9c05c0ab2f61b250a86d4be43062589891126"
+      }
+    },
+    {
+      "label": "after-crown-projector-long-he",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": true,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-projector-long-he.png",
+        "bytes": 1902525,
+        "sha256": "a96f3b8fc35eaa14521ee94a2423227a9c8a3865b45989811c2abb73fbfe9b65"
+      }
+    },
+    {
+      "label": "after-crown-ipad-long-he",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": true,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-ipad-long-he.png",
+        "bytes": 729803,
+        "sha256": "bae4c8393137c93ca0d9941bc8894c5c531b805c7304939f556fcfb4ead3f612"
+      }
+    },
+    {
+      "label": "after-crown-phone-long-en",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": true,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-phone-long-en.png",
+        "bytes": 144304,
+        "sha256": "9e306f30702024cd2f2f92790c46c3c6c235c1952671d1eab4a7d41b88c126f9"
+      }
+    },
+    {
+      "label": "after-crown-phone-long-he",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": true,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-phone-long-he.png",
+        "bytes": 144090,
+        "sha256": "a6a2cdd4490c64cc1ffeab1aff2182a09134b663048481c544dd26a4ee24dd71"
+      }
+    },
+    {
+      "label": "after-crown-landscape-he",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "royal-quiz",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "he",
+        "syntheticLongWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": [
+        {
+          "className": "royal-winning-name",
+          "overflow": "false"
+        },
+        {
+          "className": "royal-winning-score",
+          "overflow": "false"
+        }
+      ],
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-crown-landscape-he.png",
+        "bytes": 364658,
+        "sha256": "01bc87684a95abadb51b123f9b8f0d2259f226c9d161b3e77f7fa49a751c0ae6"
+      }
+    },
+    {
+      "label": "after-mystery-control-en",
+      "route": {
+        "kind": "actual-ApplicationPreviewStage",
+        "family": "mystery-noir",
+        "chapter": 98,
+        "chapters": 98,
+        "cardKey": "thank-you",
+        "cardKind": "closing",
+        "authoredTitle": "Thanks for playing together!",
+        "locale": "en",
+        "syntheticLongWinner": false,
+        "sourceFactory": "getPublicDemo",
+        "publicDigestLoader": false,
+        "publicModal": false
+      },
+      "fitResults": null,
+      "failures": [],
+      "screenshot": {
+        "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/after-mystery-control-en.png",
+        "bytes": 1916821,
+        "sha256": "aeda9922a91769d1df1c439e53696fd0699870d3d25e44074e4904b708834d9e"
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Actual ApplicationPreviewStage closing component with getPublicDemo data. Outer public digest loader and modal are not exercised.",
+  "review": "Score/crest and long-name/podium separation ready for independent QA. Long English phone text remains small in the original landscape composition; no full phone readability acceptance.",
+  "livePublicRepro": {
+    "url": "https://tadazz.com/?view=preview&game=royal-quiz",
+    "chapter": "62/62",
+    "separatelyObservedBy": "Root CUA and independent Quality"
+  },
+  "nativeFixtureChapter": "98/98 from exact getPublicDemo source; selected final thank-you closing card, not asserted identical to the deployed 62-chapter package.",
+  "mysteryControlSha256": "aeda9922a91769d1df1c439e53696fd0699870d3d25e44074e4904b708834d9e",
+  "mysteryControlByteIdenticalTo2fa": true,
+  "rawEvidence": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1",
+  "rawRecords": [
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-02/NATIVE_REPORT.json",
+      "sha256": "006f1c22712404b388efd374327bb9014ef151b561b03c09a9778722464f7dff",
+      "bytes": 165356
+    },
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04/NATIVE_REPORT.json",
+      "sha256": "8d5313cb8c94b0c1739bfd3e544e11dd3c7fc45448ea1fbbeedc468c6bd56a8d",
+      "bytes": 124474
+    },
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/native-pass-04-RESOURCE_REPORT.json",
+      "sha256": "fb1d39cfe5806c8d0880c12cd5e2a3fceb0a2adc634625cdc39a618401a47807",
+      "bytes": 966
+    },
+    {
+      "file": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/crown-finale-native-v1/visual-review-pass-02.json",
+      "sha256": "834d8a35510d93438b5ccdb928e1f45caafd272392d6638736575182bb4ecca1",
+      "bytes": 663
+    }
+  ],
+  "images": [
+    {
+      "file": "images/before-crown-desktop-he.png",
+      "capture": "native-pass-02/before-crown-desktop-he.png",
+      "sha256": "a9887644eb32da9315ab860f5658d73027c29e130c9be87799cb927d04635398",
+      "bytes": 1056569,
+      "width": 1363,
+      "height": 936,
+      "opened": true,
+      "unedited": true
+    },
+    {
+      "file": "images/after-crown-desktop-he.png",
+      "capture": "native-pass-04/after-crown-desktop-he.png",
+      "sha256": "a523130d9a32fe912cdfdca3b16c1413f73765601218ed0f0a40c82034220aec",
+      "bytes": 1052918,
+      "width": 1363,
+      "height": 936,
+      "opened": true,
+      "unedited": true
+    },
+    {
+      "file": "images/after-crown-projector-long-en.png",
+      "capture": "native-pass-04/after-crown-projector-long-en.png",
+      "sha256": "daf356f83d7806e9cdfeb48fced9c05c0ab2f61b250a86d4be43062589891126",
+      "bytes": 1902987,
+      "width": 1920,
+      "height": 1080,
+      "opened": true,
+      "unedited": true
+    },
+    {
+      "file": "images/after-crown-ipad-long-he.png",
+      "capture": "native-pass-04/after-crown-ipad-long-he.png",
+      "sha256": "bae4c8393137c93ca0d9941bc8894c5c531b805c7304939f556fcfb4ead3f612",
+      "bytes": 729803,
+      "width": 1024,
+      "height": 768,
+      "opened": true,
+      "unedited": true
+    },
+    {
+      "file": "images/after-crown-phone-he.png",
+      "capture": "native-pass-04/after-crown-phone-he.png",
+      "sha256": "f1205b109f8bc45daafa97612f2024b7978f2a912aa94ffc00644446a82a59fb",
+      "bytes": 141204,
+      "width": 390,
+      "height": 844,
+      "opened": true,
+      "unedited": true
+    },
+    {
+      "file": "images/after-crown-phone-long-en.png",
+      "capture": "native-pass-04/after-crown-phone-long-en.png",
+      "sha256": "9e306f30702024cd2f2f92790c46c3c6c235c1952671d1eab4a7d41b88c126f9",
+      "bytes": 144304,
+      "width": 390,
+      "height": 844,
+      "opened": true,
+      "unedited": true
+    }
+  ],
+  "all10FinalImagesOpened": true,
+  "twoOpenedViaByteIdenticalPass03": [
+    "after-crown-projector-long-en.png",
+    "after-crown-phone-long-en.png"
+  ],
+  "physicalDevice": false,
+  "independentAcceptance": false,
+  "deployed": false
+}

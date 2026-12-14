@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Frozen QA-only gallery for independent visual acceptance",
+  "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+  "routeCommit": "07f7f3ae6e8bc01c24efee5ed54147d4b5653e39",
+  "assetCommit": "e4d545c46b313ecb1f60eaff848b299779a50de1",
+  "productAssetProvenance": "packages/web/public/tadazz-show/stern-interims/asset-provenance.json",
+  "evidenceRoot": "/mnt/development/projects/agent-evidence/tadazz-design-recovery-a98c060f/stern-native-capture-v1",
+  "sourceFixtureSha256": "8d36bcdc1d3f08cb6f0405d22893f1b98eda2dff537779af101fd067865c27ff",
+  "sealedBundle": {
+    "scriptSha256": "c6f6960c0bb497ee7734254947d897a1f973e0e748fcf092a9aa80ddbb8e2d3e",
+    "cssSha256": "4f3e6f1c28f99ca3713235e2eff4f03d949ed2a8eec59c992e6978dbe835ff9a",
+    "inputs": 2658,
+    "localeFiles": 45
+  },
+  "round2CompilerInvocations": 0,
+  "images": [
+    {
+      "file": "images/round-01-projector.png",
+      "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+      "capture": "native-pass-03",
+      "captureFile": "after-stern-family-round-1-he-projector.png",
+      "sha256": "0d07af4fbef7c469cea191812a2e2b84a64c50fb9f731a37da02b08220aebde0",
+      "bytes": 1798448,
+      "width": 1920,
+      "height": 1080,
+      "bytesUnchanged": true,
+      "visuallyOpened": true
+    },
+    {
+      "file": "images/round-02-projector.png",
+      "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+      "capture": "native-pass-04-r2",
+      "captureFile": "after-stern-family-round-2-he-projector.png",
+      "sha256": "1f229c2c6a1f1cbf0f389ab084d70addb58edd269cf70fbaa0f6d9699db99dae",
+      "bytes": 1982975,
+      "width": 1920,
+      "height": 1080,
+      "bytesUnchanged": true,
+      "visuallyOpened": true
+    },
+    {
+      "file": "images/round-03-projector.png",
+      "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+      "capture": "native-pass-03",
+      "captureFile": "after-stern-years-round-3-he-projector.png",
+      "sha256": "dc1f8bd15f8144be2515c05213e07a56024e37d2724b0d2e5a20f108286005b2",
+      "bytes": 2132064,
+      "width": 1920,
+      "height": 1080,
+      "bytesUnchanged": true,
+      "visuallyOpened": true
+    },
+    {
+      "file": "images/round-04-projector.png",
+      "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+      "capture": "native-pass-03",
+      "captureFile": "after-stern-classic-round-4-he-projector.png",
+      "sha256": "fedd96ceabaf0745483cce397ec765525815e7b29a0ae0eb7d997c00a61990cb",
+      "bytes": 1762919,
+      "width": 1920,
+      "height": 1080,
+      "bytesUnchanged": true,
+      "visuallyOpened": true
+    },
+    {
+      "file": "images/round-01-phone.png",
+      "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+      "capture": "native-pass-03",
+      "captureFile": "after-stern-family-round-1-he-phone.png",
+      "sha256": "47baf5e334775b9cf96d4aa9e0a7f888c2da147c7698263d69359f32bb6a14e9",
+      "bytes": 124303,
+      "width": 390,
+      "height": 844,
+      "bytesUnchanged": true,
+      "visuallyOpened": true
+    },
+    {
+      "file": "images/round-04-phone.png",
+      "source": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+      "capture": "native-pass-03",
+      "captureFile": "after-stern-family-round-4-he-phone.png",
+      "sha256": "96aee2705393236c682bb2ea1ceecc0bed46479c8402eb74263165bb3113f020",
+      "bytes": 128168,
+      "width": 390,
+      "height": 844,
+      "bytesUnchanged": true,
+      "visuallyOpened": true
+    }
+  ],
+  "totalImageBytes": 7928877,
+  "reports": [
+    {
+      "file": "native-pass-02/NATIVE_REPORT.json",
+      "sha256": "39edbe78e6eaacd90cc21d2cabc79df7ab48f2c2a6a2edede3b54d8418d3b4a7",
+      "bytes": 362063
+    },
+    {
+      "file": "native-pass-03/NATIVE_REPORT.json",
+      "sha256": "4142bd6bfc8f72485b89a8627acb30a624699702a0aaaba2c0c13233e527f33f",
+      "bytes": 235247
+    },
+    {
+      "file": "native-pass-03-RESOURCE_REPORT.json",
+      "sha256": "a70a4356f9f3cd0a812be3c9a7d865beccc5da7f6f73db480b34c1a80a54f229",
+      "bytes": 983
+    },
+    {
+      "file": "native-pass-04-r2/NATIVE_REPORT.json",
+      "sha256": "e58dab9690b024e01ea6cf17a4588c1b038ee211481ca3f2446ff0a3dc3c289c",
+      "bytes": 25526
+    },
+    {
+      "file": "native-pass-04-r2-RESOURCE_REPORT.json",
+      "sha256": "132ed1a27e38252eff36bff9cb2fcbe8e9d7d22d86d66825439c8f3b23e9fd70",
+      "bytes": 995
+    },
+    {
+      "file": "visual-review-pass-03.json",
+      "sha256": "1227a1055a73af999b234807e603d51da29e50cbcfceb6e1af6540b248222135",
+      "bytes": 3888
+    }
+  ],
+  "browser": {
+    "name": "chromium",
+    "version": "156.0.8078.4",
+    "executable": "/mnt/development/tooling/tadazz/ms-playwright/chromium-1248/chrome-linux64/chrome"
+  },
+  "customerDataWrites": false,
+  "physicalDevice": false,
+  "independentAcceptance": false,
+  "deployed": false,
+  "limitations": [
+    "Controlled QA scene content rendered through actual production components; not a customer game.",
+    "Phone captures preserve the original complete 16:9 composition with a centered wide band.",
+    "Originals remain unchanged; the eight separated production PNG layers are derived edits.",
+    "Physical iPad/Safari and full authenticated Show Preparation are not covered."
+  ],
+  "packagingGuard": {
+    "diskFreeBytes": 3413958656,
+    "memAvailableBytes": 7260319744
+  }
+}

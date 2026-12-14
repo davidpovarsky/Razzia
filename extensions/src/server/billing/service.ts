@@ -1,3 +1,4 @@
+import { checkoutRequestProvider } from "./checkout-identity"
 import {
   billingCurrencies,
   isEventLicence,
@@ -171,6 +172,25 @@ export class BillingService {
       return existing
     }
 
+    // A retained purchase identity precedes today's provider routing.
+    const prior = checkoutRequestProvider(
+      this.database,
+      tenantId,
+      request.requestId,
+    )
+
+    if (prior) {
+      if (
+        (prior === "stripe" && !this.stripe) ||
+        (prior === "creem" && !this.creem) ||
+        (prior === "paddle" && this.config.provider === "creem")
+      ) {
+        throw new BillingError("checkoutPending")
+      }
+
+      return prior
+    }
+
     if (
       this.stripe &&
       (this.stripe.ownsRequest(tenantId, request) ||
@@ -189,18 +209,22 @@ export class BillingService {
 
     return "paddle"
   }
-  async createCheckout(tenantId: string, request: CheckoutRequest) {
+  async createCheckout(
+    tenantId: string,
+    request: CheckoutRequest,
+    validateSourceQuiz?: () => void,
+  ) {
     const provider = this.checkoutProvider(tenantId, request)
 
     if (provider === "stripe" && this.stripe) {
-      return this.stripe.create(tenantId, request)
+      return this.stripe.create(tenantId, request, validateSourceQuiz)
     }
 
     if (provider === "creem" && this.creem) {
-      return this.creem.create(tenantId, request)
+      return this.creem.create(tenantId, request, validateSourceQuiz)
     }
 
-    return this.checkout.create(tenantId, request)
+    return this.checkout.create(tenantId, request, validateSourceQuiz)
   }
   close() {
     this.database.close()

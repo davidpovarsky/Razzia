@@ -1,0 +1,130 @@
+{
+  "status": "BOUNDED_ACTUAL_ENTRY_VISUAL_PASS",
+  "reviewer": "design agent /root/visual_surface_audit",
+  "source": "19714c98b413c41858447f8d2077eec4293b6abd",
+  "productSource": "5a3a4c0f8e29ae80a13fa10c2d1f5f0bc91fb8f4",
+  "allCapturedPngsOpened": true,
+  "openedCount": 9,
+  "independentQualityAcceptance": false,
+  "cases": [
+    {
+      "round": 1,
+      "entry": "preview",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 1,
+      "entry": "live",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 2,
+      "entry": "preview",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 2,
+      "entry": "live",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 3,
+      "entry": "preview",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 3,
+      "entry": "live",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 4,
+      "entry": "preview",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    },
+    {
+      "round": 4,
+      "entry": "live",
+      "result": "bounded visual pass",
+      "checks": [
+        "Original-derived full-frame geometry retained",
+        "Single editable native Hebrew title/subtitle",
+        "Clear contrast and readable Rubik typography",
+        "No copy clipping or text/art overlap",
+        "No generic dimming veil or text glow"
+      ]
+    }
+  ],
+  "motion": {
+    "advanceMs": 183.438,
+    "pausedAdvanceMs": 0,
+    "resumedAdvanceMs": 183.364,
+    "pausedPlayState": "paused",
+    "stagePausedAttribute": "true"
+  },
+  "observations": [
+    "Live route includes its normal small lower-left participation indicator; it does not overlap main content.",
+    "Derived artwork is unchanged from the previous captured source; it is not pixel-identical to the original flat approvals."
+  ],
+  "notRun": [
+    "authenticated room transport",
+    "public digest loader",
+    "Show Preparation",
+    "editor persistence",
+    "physical devices",
+    "Safari/WebKit",
+    "deployment"
+  ],
+  "sourceEdits": [],
+  "artEdits": [],
+  "existingRendererGallery": "extensions/qa/stern-native-recovery-20261211/"
+}

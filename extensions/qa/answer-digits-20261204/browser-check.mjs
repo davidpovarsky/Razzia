@@ -89,7 +89,7 @@ const server = createServer(async (req, res) => {
 
   const filename = path.resolve(
     publicRoot,
-    "." + decodeURIComponent(url.pathname),
+    `.${decodeURIComponent(url.pathname)}`,
   )
 
   if (!filename.startsWith(publicRoot + path.sep)) {
@@ -112,8 +112,11 @@ const server = createServer(async (req, res) => {
     res.end()
   }
 })
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
-let browser, failure
+await new Promise((resolve) => {
+  server.listen(0, "127.0.0.1", resolve)
+})
+let browser = undefined,
+  failure = undefined
 const checks = [],
   screenshots = [],
   errors = []
@@ -132,15 +135,16 @@ try {
   })
   page.setDefaultTimeout(10000)
   page.on("pageerror", (e) => errors.push(String(e)))
-  await page.goto("http://127.0.0.1:" + server.address().port)
+  await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.answerDigits))
   const load = (mode, result = false, count = 4) =>
     page.evaluate(
-      ([mode, result, count]) => window.answerDigits.load(mode, result, count),
+      ([qaMode, qaResult, qaCount]) =>
+        window.answerDigits.load(qaMode, qaResult, qaCount),
       [mode, result, count],
     )
   const capture = async (name) => {
-    const filename = name + ".png"
+    const filename = `${name}.png`
     await page.screenshot({ path: path.join(evidence, filename) })
     const bytes = await readFile(path.join(evidence, filename))
     screenshots.push({
@@ -156,19 +160,19 @@ try {
     "razzia",
     "razzia-photo",
   ]) {
-    const { answers } = await load(mode)
+    void (await load(mode)).answers
     const cards = mode.startsWith("razzia")
       ? page.locator("#root button")
       : page.locator("#root [data-index]")
     assert.equal(await cards.count(), 4)
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 4; i += 1) {
       const card = cards.nth(i)
       await card.waitFor({ state: "visible" })
 
       if (mode !== "razzia") {
         assert.match(
           await card.getAttribute("aria-label"),
-          new RegExp("^" + (i + 1) + "(?: |:)"),
+          new RegExp(`^${i + 1}(?: |:)`),
         )
       } else {
         assert.match(await card.innerText(), new RegExp(String(i + 1)))
@@ -188,20 +192,19 @@ try {
       assert.deepEqual(sent, { mode, indices: [i] })
     }
     record(
-      mode +
-        ": four numeric answer controls retain zero-based click payloads 0–3",
+      `${mode}: four numeric answer controls retain zero-based click payloads 0–3`,
     )
-    await capture(mode + "-voting")
+    await capture(`${mode}-voting`)
     await load(mode, true)
     const resultCards = mode.startsWith("razzia")
       ? page.locator("#root button")
       : page.locator("#root [data-index]")
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 4; i += 1) {
       assert.equal(await resultCards.nth(i).isDisabled(), true)
     }
 
     if (mode === "v4-photo") {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 4; i += 1) {
         assert.equal(
           await resultCards.nth(i).locator(".photo-choice-label").innerText(),
           String(i + 1),
@@ -210,8 +213,7 @@ try {
     }
 
     record(
-      mode +
-        ": locked/result view does not gain voting authority; photo labels remain numeric",
+      `${mode}: locked/result view does not gain voting authority; photo labels remain numeric`,
     )
   }
   await load("razzia-prepared")
@@ -220,14 +222,13 @@ try {
     ["1", "2", "3", "4"],
   )
   const expectedColors = [1, 2, 3, 4, 5].map(
-    (n) =>
-      "bg-[var(--color-answer-" + n + ")] text-answer-" + n + "-foreground",
+    (n) => `bg-[var(--color-answer-${n})] text-answer-${n}-foreground`,
   )
   assert.deepEqual(await page.evaluate(() => window.answerDigits.styles()), {
     colors: expectedColors,
     labels: ["1", "2", "3", "4", "5"],
   })
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 4; i += 1) {
     assert.equal(
       await page
         .locator("#root span")
@@ -235,7 +236,7 @@ try {
         .evaluate(
           (el, n) =>
             el.parentElement.classList.contains(
-              "bg-[var(--color-answer-" + n + ")]",
+              `bg-[var(--color-answer-${n})]`,
             ),
           i + 1,
         ),
@@ -251,7 +252,7 @@ try {
     await page.locator(".photo-choice-label").allTextContents(),
     ["1", "2", "3", "4", "5"],
   )
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 5; i += 1) {
     const card = page.locator("#root [data-index]").nth(i)
     const box = await card.boundingBox()
     assert.ok(
@@ -272,7 +273,9 @@ try {
   failure = String(error?.stack ?? error)
 } finally {
   await browser?.close()
-  await new Promise((resolve) => server.close(resolve))
+  await new Promise((resolve) => {
+    server.close(resolve)
+  })
 }
 
 const sourcePaths = [
@@ -311,7 +314,7 @@ const receipt = {
 }
 await writeFile(
   path.join(here, "browser-results.json"),
-  JSON.stringify(receipt, null, 2) + "\n",
+  `${JSON.stringify(receipt, null, 2)}\n`,
 )
 console.log(JSON.stringify(receipt, null, 2))
 

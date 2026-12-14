@@ -498,9 +498,11 @@ test("one-file complete React installation without review, independent layouts, 
       "data-phase",
       "personalResult",
     )
-    await expect(frame.locator(".answers article strong")).toHaveText(
-      /^[1-9]\d*$/u,
-    )
+    await expect(
+      frame
+        .getByRole("article", { name: "Results", exact: true })
+        .locator("strong"),
+    ).toHaveText(/^[1-9]\d*$/u)
     // No private state, host DOM or cookies can be read in the opaque-origin child.
     const child = player.frames().find((f) => f.url().includes("/render?"))!
     expect(

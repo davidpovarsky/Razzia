@@ -1,0 +1,61 @@
+{
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "currentPackageDirectory": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/number-quest-original/1.2.0",
+      "retainedArchive": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/number-quest-original-1.2.0.tadazz",
+      "archiveSha256": "5a8a41778c2dc2eb090bd0ee1e77ad9664811a250641cfdbcacdea9d3f0e795b",
+      "retainedNativeBundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/4b324fcf-43df-485b-8621-561140328302/bundle.json",
+      "nativeBundleSha256": "dc3e13ad729c5bc3fdd129afc99c6e6187df155684ba641bdcae929d5a902fc7",
+      "nativeBundleBytes": 3773852,
+      "sandboxProof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/4b324fcf-43df-485b-8621-561140328302/qa-sandbox-proof.json",
+      "sandboxProofSha256": "a87a7fa29245fe17cef01e5100f530d916f94b72073d7b972e0d69deef49cbe6",
+      "poster": {
+        "path": "shared/art/poster.png",
+        "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+        "bytes": 662759
+      },
+      "archiveContentsMatchCurrentPackage": true,
+      "nativeOutputDigestRechecked": true
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "currentPackageDirectory": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/time-travellers-original/1.0.0",
+      "retainedArchive": "/mnt/development/projects/tadazz-original-packages-native-evidence-a98c060f/canonical-afcacc73/time-travellers-original-1.0.0.tadazz",
+      "archiveSha256": "16c23fa7ffc211dac6518f34cd3862ad4160f10c99413e3d5c2aa24b66eb9227",
+      "retainedNativeBundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/e5cc4e00-ad22-4873-861d-83cbed5babfb/bundle.json",
+      "nativeBundleSha256": "0306415a26d17d1b8e1e48c50d68b01e44b73dc23f9b765198d14493e9a5eb9d",
+      "nativeBundleBytes": 2902814,
+      "sandboxProof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/4f2902f5173a97d4a31c3696e5b70155ce66cb5d00c5b3b22ea41a6999448c50/jobs/e5cc4e00-ad22-4873-861d-83cbed5babfb/qa-sandbox-proof.json",
+      "sandboxProofSha256": "f180b8a09c8560ba5057e244f2a5e990ca208f0d9a3f25a28d3cbf74ddf012f6",
+      "poster": {
+        "path": "shared/art/poster.webp",
+        "sha256": "61451f9324e87d9640612c9aa833b52ed21cdae53ed3a754645c84a4ee9609fd",
+        "bytes": 262718
+      },
+      "archiveContentsMatchCurrentPackage": true,
+      "nativeOutputDigestRechecked": true
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "currentPackageDirectory": "/mnt/development/projects/tadazz-design-staff-recovery-20261211-a98c060f/extensions/theme-packages/staff-party-original/1.0.0",
+      "retainedArchive": "/mnt/development/projects/tadazz-staff-design-evidence-494bee86-20261210/pack-b3892532-v1/staff-party-original-1.0.0.tadazz",
+      "archiveSha256": "60595e7053f177e0a4fe268bbc24a8d4cd54110408edc0f8c6bb9422ed7962b3",
+      "retainedNativeBundle": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/792bf185-6f1f-4c94-8440-2ba8ebd88bff/bundle.json",
+      "nativeBundleSha256": "4a25480f9e43722a2fa03f083662d5c49940017a2f9dda44f1a46c7355f80fe2",
+      "nativeBundleBytes": 2756279,
+      "sandboxProof": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/792bf185-6f1f-4c94-8440-2ba8ebd88bff/qa-sandbox-proof.json",
+      "sandboxProofSha256": "a772d4045565011d8daac837781f6ba02ddfeae1c94550df9431f768ef10e5f9",
+      "poster": {
+        "path": "shared/art/poster.webp",
+        "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+        "bytes": 400318
+      },
+      "archiveContentsMatchCurrentPackage": true,
+      "nativeOutputDigestRechecked": true
+    }
+  ]
+}

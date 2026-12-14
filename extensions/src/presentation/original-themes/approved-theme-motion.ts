@@ -5,7 +5,10 @@ import {
   type ApprovedThemeId,
 } from "./approved-theme-contract"
 
-type MotionResult = { frames: Keyframe[]; easing?: string }
+interface MotionResult {
+  frames: Keyframe[]
+  easing?: string
+}
 type Admission = "question" | "answer"
 
 const profiles: Record<ApprovedThemeId, { bounce: number; duration: number }> =
@@ -25,8 +28,7 @@ const fixed = (value: number) => Math.round(value * 10000) / 10000
 function transformFor(
   family: ApprovedThemeId,
   admission: Admission,
-  remaining: number,
-  side: number,
+  { remaining, side }: { remaining: number; side: number },
 ) {
   const r = fixed(remaining)
   const answer = admission === "answer"
@@ -96,7 +98,10 @@ export function approvedAdmissionFrames(
       transform:
         index === 24
           ? "none"
-          : transformFor(family, admission, 1 - progress, side),
+          : transformFor(family, admission, {
+              remaining: 1 - progress,
+              side,
+            }),
     }
   })
 

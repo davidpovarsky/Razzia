@@ -1,0 +1,351 @@
+{
+  "sourceCommit": "afcacc73de143f04f189e5549a06bf134d3d870d",
+  "baselineCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "files": [
+    {
+      "path": "GALLERY_MANIFEST.json",
+      "sha256": "795907170e14866d517ddb4f3f9eed4f57be172814219f8d03f6c3b994f9c450",
+      "bytes": 21637
+    },
+    {
+      "path": "README.md",
+      "sha256": "a5e7412f9874f2feacacdafd25053173b86ed5e7c691ee59a112578a47ed5f02",
+      "bytes": 8045
+    },
+    {
+      "path": "VISUAL_REVIEW.json",
+      "sha256": "a653a38e73822fe75e8e0dedee4c000cf5aeee88dd4cd188afec557366c804e2",
+      "bytes": 23657
+    },
+    {
+      "path": "gallery.html",
+      "sha256": "e339ab3d1e2c971bba793e097cf4f1a26730f2e74660ef6d93196165d7f19efb",
+      "bytes": 17301
+    },
+    {
+      "path": "harness/after/fixture.tsx",
+      "sha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+      "bytes": 7585
+    },
+    {
+      "path": "harness/after/native-check.mjs",
+      "sha256": "455a100a950ec14678c7e0007d76a010aa6b77da349fd8a9686f82f218af94c0",
+      "bytes": 17584
+    },
+    {
+      "path": "harness/after/run-bounded.py",
+      "sha256": "9b488105bdfdb74bd25ed46b24160a6e855090e20ec09d5e6a141dc54ffa8681",
+      "bytes": 3425
+    },
+    {
+      "path": "harness/baseline/fixture.tsx",
+      "sha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+      "bytes": 7585
+    },
+    {
+      "path": "harness/baseline/native-check.mjs",
+      "sha256": "5a2e5de7bbeb2224d1cb83dedd1da5d20f71700fd4197b48052dd141f470f746",
+      "bytes": 16752
+    },
+    {
+      "path": "harness/baseline/run-bounded.py",
+      "sha256": "9b488105bdfdb74bd25ed46b24160a6e855090e20ec09d5e6a141dc54ffa8681",
+      "bytes": 3425
+    },
+    {
+      "path": "harness/scroll/fixture.tsx",
+      "sha256": "a135f71e0738619c8c1dc09bf589d7d608a3bdff41b0df34a379d323c4f31aff",
+      "bytes": 7585
+    },
+    {
+      "path": "harness/scroll/native-check.mjs",
+      "sha256": "ae0d2cf841c34b55152b89b46feab56e3441839629a11168cf434abcb5191b8d",
+      "bytes": 18208
+    },
+    {
+      "path": "harness/scroll/run-bounded.py",
+      "sha256": "9b488105bdfdb74bd25ed46b24160a6e855090e20ec09d5e6a141dc54ffa8681",
+      "bytes": 3425
+    },
+    {
+      "path": "receipts/AFTER_REPORT.json",
+      "sha256": "07809680a062a9df9692e724cb30a098e25a0a00e9cf61a7e5d6c34e7431a7d5",
+      "bytes": 70300
+    },
+    {
+      "path": "receipts/AFTER_RESOURCE_REPORT.json",
+      "sha256": "857a11c122c3e03b0727182f9b89146396868233bcaf6dbc3e76f733119908d6",
+      "bytes": 1082
+    },
+    {
+      "path": "receipts/AFTER_RUNTIME_LOCATOR.json",
+      "sha256": "d7ea9d054f36a231a6d515767318b1455dd1adf4c723c0b4400b7af5ab66e1ac",
+      "bytes": 5724
+    },
+    {
+      "path": "receipts/BASELINE_REPORT.json",
+      "sha256": "0081cdbf99e3dc147532547a710bca3502a93a5a5cf080812a4be44f691f797d",
+      "bytes": 360155
+    },
+    {
+      "path": "receipts/BASELINE_RESOURCE_REPORT.json",
+      "sha256": "a49a7a463200bdd66fcdb3ecaa5dc9e5ec8b982486cda3596bfc0267e62e4476",
+      "bytes": 929
+    },
+    {
+      "path": "receipts/CLOSURE_OBSERVATION.json",
+      "sha256": "9bfb3b44ca626ad7567d7c4aff2fddd39035ab889bcc9c23b77c851758cc470b",
+      "bytes": 482
+    },
+    {
+      "path": "receipts/COMPILE_RECEIPT.json",
+      "sha256": "ed2a653549ede7906b07fbaf65e47419987e4a4e66e94fa363a8d42777b8ad9c",
+      "bytes": 6563
+    },
+    {
+      "path": "receipts/DEPENDENCY_PREFLIGHT.json",
+      "sha256": "1a6a8c0efd7904ac2c8e8b338efa29ae05c235e9b1becda9bcdd2ff6dc73edd0",
+      "bytes": 38433
+    },
+    {
+      "path": "receipts/ENGINEERING_NOTICE.json",
+      "sha256": "f2314464192f0a2087e91e6c629e8958971a5a51e8648c8efdfb537d8e1102cd",
+      "bytes": 2583
+    },
+    {
+      "path": "receipts/HOST_BUILD_MANIFEST.json",
+      "sha256": "82dcf862dda110093a1505e17373ec111bd8b0e4723eb6d0b7ed3f5a3698b416",
+      "bytes": 65340
+    },
+    {
+      "path": "receipts/INPUT_VERIFICATION.json",
+      "sha256": "61fb90d62aa8f4de2e456161b49d43f86d8c47ca7149a561160cd0d4da028ed9",
+      "bytes": 17806
+    },
+    {
+      "path": "receipts/OUTPUT_DELTA.json",
+      "sha256": "424e3b766a86d1b2a7c259a190bc3103029224168d2854e6d14598712dda158c",
+      "bytes": 866
+    },
+    {
+      "path": "receipts/PACK_RECEIPT.json",
+      "sha256": "9d934e0e7d599b099bbb83f6aae6bfdaafce7cb6758d88b20c350f882b2c4cd2",
+      "bytes": 2778
+    },
+    {
+      "path": "receipts/SCROLL_REPORT.json",
+      "sha256": "fd813e9df09c920368026c93b4410d0b830f56baba599068444f0d1fe5aba677",
+      "bytes": 136431
+    },
+    {
+      "path": "receipts/SCROLL_RESOURCE_REPORT.json",
+      "sha256": "1b54f8354b7fbcdae98fb201f0893ef55a05a8ee75ee9df63f653e62962c211f",
+      "bytes": 957
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-closing.png",
+      "sha256": "b7dc4f392542518cc5490d8be06b354e9ec8f6ab0b06e70ca5823d99709babdf",
+      "bytes": 501823
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-leaderboard.png",
+      "sha256": "215e2792d317b61530db1bb9408928dc688708c35569e8d617e813a3416812f2",
+      "bytes": 307152
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-lobby.png",
+      "sha256": "5016ca3e9ae7466bc79c7427ebb54f115f501f6685b91e04553119c01df99421",
+      "bytes": 479638
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-opening.png",
+      "sha256": "9284b6ab8c8fe07a95e57ea0738d2c5d1b39bdb56d3eae4cdcf47f386484d281",
+      "bytes": 538081
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-question.png",
+      "sha256": "5e337ee1526138506618a49d1c8715bba9aa70773ee9485b86de4e7d5ef753c9",
+      "bytes": 379590
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-results.png",
+      "sha256": "e65d44e3777752ccc92b4b5a1407f9929e7014afee4adef5c6aedb35d43c0c66",
+      "bytes": 377508
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-round.png",
+      "sha256": "cc2056c49afdc937b31d2f7cb5c651817e860ea97819a84242930acc771bb69e",
+      "bytes": 476170
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-en-desktop-winner.png",
+      "sha256": "2377170b2fb9ccc85ebb470834a3f411f27b419d8ff060cb0e4563e7c8e2a62e",
+      "bytes": 553628
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-he-ipad-results.png",
+      "sha256": "574624003ab9d304a7feb26ba2ecc646b1852af074470202e11f5f7bb58f0478",
+      "bytes": 312908
+    },
+    {
+      "path": "screenshots/pass-02/number-quest-he-phone-opening.png",
+      "sha256": "7ad5d469b36d7e33487e28fc2fa6218cf439718b12eebcd53da7bdcb8f08970d",
+      "bytes": 151246
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-closing.png",
+      "sha256": "9dc7bfa5a7168bfbb50f9929eb24a54291e9de93b032a4b67a154298c14eca32",
+      "bytes": 565312
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-leaderboard.png",
+      "sha256": "8bc89762b5211b53b9a30e592685e4d14e25dec3234d20222fb4b17c0238fbe1",
+      "bytes": 368714
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-lobby.png",
+      "sha256": "339e486355df185d152f9e6f7e3c0514deef567128ec62b1a2cab53c59f4957a",
+      "bytes": 411599
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-opening.png",
+      "sha256": "6e4ad48d39cc6079774d5b8de69391fc498b05a3ebdaf59edf3a40505e2fddfe",
+      "bytes": 1263832
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-question.png",
+      "sha256": "b2ae71b4f030c993762c6cefd55b8ad30d253b8f84488c55f4ac94d2aa609e22",
+      "bytes": 398673
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-results.png",
+      "sha256": "993e90dccafd51805b93d5e5f7b36b06c191ba9be854cf37f5905d620dfd9e21",
+      "bytes": 408142
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-round.png",
+      "sha256": "c537505d186db4ed3f37674e91d62d05767dcbd7a9586b550b0e3ed9a349b91c",
+      "bytes": 547700
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-en-desktop-winner.png",
+      "sha256": "2220c6a42085a7e429e2fdfdb1fc3cea65ceefa55823588d59b0d633dc852b58",
+      "bytes": 601269
+    },
+    {
+      "path": "screenshots/pass-02/staff-party-he-phone-opening.png",
+      "sha256": "6b26aa32d76d9175f52b4b0895684db6af761f28e9cbe0a8c716a31c9e4ba5a6",
+      "bytes": 277181
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-closing.png",
+      "sha256": "53d238bab9323ea0758046532f27774229c7d2f3b1d17a92ca49e3076f25a970",
+      "bytes": 705935
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-leaderboard.png",
+      "sha256": "3a7b966572c91cafbe70935dc681156b810b0fbdc0cef859e93733ff06e2dd72",
+      "bytes": 419202
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-lobby.png",
+      "sha256": "7a9544bac298c291059279e3125947bd95806bed4a20cabaa8c4f002fce2e6a6",
+      "bytes": 670308
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-opening.png",
+      "sha256": "3a7072ee9dd017fadc423eccc02b25bf54e914483a42eea8d5299fd0bd2a9079",
+      "bytes": 1231687
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-question.png",
+      "sha256": "cc4fad3541c78c2ec5b8907e82caaf6ee8d48021e66f27a482c88c9bfa84fdfd",
+      "bytes": 567004
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-results.png",
+      "sha256": "247a8312ece400a3559ced9077882949be2bf3c92a263272caa354ba68b769d3",
+      "bytes": 572383
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-round.png",
+      "sha256": "17e853ec81e7fcd0c76732e1af85fe5960bdcf4e145f672f9f393fd15f436b70",
+      "bytes": 706546
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-en-desktop-winner.png",
+      "sha256": "b60a4791802cf3919e6cfae1a87284f62d44c2a7eb8f022fe1a5fb9db99e95b5",
+      "bytes": 718632
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-he-ipad-results.png",
+      "sha256": "3ec529a24a880d3c604e87ad70fba28a291814cde3c169f32d73f5ecf69eaaf5",
+      "bytes": 434602
+    },
+    {
+      "path": "screenshots/pass-02/time-travellers-he-phone-opening.png",
+      "sha256": "fd88b1b19c2c42839bb5303bc97b45a810439948e1a016e40b1377747d561b1a",
+      "bytes": 254458
+    },
+    {
+      "path": "screenshots/pass-03-scroll/number-quest-he-ipad-lobby-inner-list-scrolled.png",
+      "sha256": "e10c8ad605045e88be615e2a1cc81d7e3fea4e9548efc2100bba1f85fba02a48",
+      "bytes": 360500
+    },
+    {
+      "path": "screenshots/pass-03-scroll/number-quest-he-phone-leaderboard-inner-list-scrolled.png",
+      "sha256": "ca56ce8f47c892e88b2ac179ff542df6734091073a0b36532458912b1728340c",
+      "bytes": 108673
+    },
+    {
+      "path": "screenshots/pass-03-scroll/staff-party-he-ipad-lobby-inner-list-scrolled.png",
+      "sha256": "375233a6f5dc67992b20da792d31273c9902c752dab6027c1888083e48486d1e",
+      "bytes": 314927
+    },
+    {
+      "path": "screenshots/pass-03-scroll/staff-party-he-phone-leaderboard-inner-list-scrolled.png",
+      "sha256": "b33432c60a56b7b740407a4d3a1b3d807408ef0310540f93c803dc6fbcd36b2e",
+      "bytes": 127708
+    },
+    {
+      "path": "screenshots/pass-03-scroll/time-travellers-he-ipad-lobby-inner-list-scrolled.png",
+      "sha256": "384073edc82df944d6bf84815edf027661d3cc24f637afd7eae3c71452eb31c9",
+      "bytes": 517381
+    },
+    {
+      "path": "screenshots/pass-03-scroll/time-travellers-he-phone-leaderboard-inner-list-scrolled.png",
+      "sha256": "d349afb5d85eee5e0e80d8105cdd695739da1ad08f764bed5a7b36cf57236d47",
+      "bytes": 137275
+    },
+    {
+      "path": "screenshots/pass-04-after/number-quest-en-desktop-question.png",
+      "sha256": "222fb480b1394c18645efefd04614b7953accd0dbaebf8a540812394f1e5d8e6",
+      "bytes": 375127
+    },
+    {
+      "path": "screenshots/pass-04-after/number-quest-he-ipad-results.png",
+      "sha256": "9a457e1811f6ac3c5988dcf5802b10ec742ee5c491cf732607304d382048af7b",
+      "bytes": 309902
+    },
+    {
+      "path": "screenshots/pass-04-after/number-quest-he-phone-results-document-scrolled.png",
+      "sha256": "1a05da32db7c9b8374ef8ea467d0a21b0b6631d18216cab0581e3cfa2ce7c76e",
+      "bytes": 133642
+    },
+    {
+      "path": "screenshots/pass-04-after/time-travellers-en-desktop-question.png",
+      "sha256": "e95aa40022e04dca74ca30eea1031ab037923c4fd11f9d1dfde4f297b35d7fa5",
+      "bytes": 563160
+    },
+    {
+      "path": "screenshots/pass-04-after/time-travellers-he-ipad-results.png",
+      "sha256": "e822d98b84d87b3113988ba235fd860d814dc52dd7b21efda48db014e2f251cf",
+      "bytes": 433182
+    },
+    {
+      "path": "screenshots/pass-04-after/time-travellers-he-phone-results-document-scrolled.png",
+      "sha256": "230cb6f97dc08dcebfd984463c71191390fac8e49136ccb78152e407855b61da",
+      "bytes": 150104
+    }
+  ]
+}

@@ -68,8 +68,8 @@ const aliases = {
 }
 async function moduleFile(base) {
   for (const candidate of [
-    base + ".ts",
-    base + ".tsx",
+    `${base}.ts`,
+    `${base}.tsx`,
     join(base, "index.ts"),
     join(base, "index.tsx"),
   ]) {
@@ -77,9 +77,11 @@ async function moduleFile(base) {
       await access(candidate)
 
       return candidate
-    } catch {}
+    } catch {
+      // Continue with the next candidate after a failed access.
+    }
   }
-  throw new Error("Missing module " + base)
+  throw new Error(`Missing module ${base}`)
 }
 const plugin = {
   name: "synthetic-editor-context-only",
@@ -121,7 +123,9 @@ const plugin = {
         if (args.importer.startsWith("/")) {
           try {
             return { path: createRequire(args.importer).resolve(args.path) }
-          } catch {}
+          } catch {
+            // Continue to the original dependency fallback after resolution fails.
+          }
         }
 
         return { path: dependenciesRequire.resolve(args.path) }
@@ -160,7 +164,8 @@ await build({
 })
 const bundle = await readFile(join(evidence, "fixture.js"))
 const html = `<!doctype html><meta charset="utf-8"><style>html{font:16px system-ui;color:#132033;background:#fff}body{margin:20px}#root{max-width:540px}button{font:inherit;color:inherit;background:#fff;border:1px solid #a2aabb;padding:8px;margin:4px 0;min-width:100px}button:focus-visible,[role=option]:focus-visible{outline:3px solid #3859ba}[role=listbox]{color:#132033;background:#fff;border:2px solid #3859ba;padding:8px}[role=option]{padding:8px;cursor:pointer}[role=option][data-highlighted]{background:#e5eaff}svg{width:16px;height:16px}label{display:block;margin-top:16px}p{line-height:1.5}</style><main id="root"></main><script src="/fixture.js"></script>`
-let server, browser
+let server = undefined,
+  browser = undefined
 const errors = [],
   blocked = [],
   checks = []
@@ -179,7 +184,9 @@ try {
     )
     response.end(request.url === "/fixture.js" ? bundle : html)
   })
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+  await new Promise((resolveListening) => {
+    server.listen(0, "127.0.0.1", resolveListening)
+  })
   const origin = `http://127.0.0.1:${server.address().port}`
   browser = await chromium.launch({
     executablePath: "/opt/credit-monitor/browser/chrome",
@@ -189,12 +196,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 720, height: 900 } })
   page.on("pageerror", (error) => errors.push(String(error)))
   await page.route("**/*", (route) => {
-    if (
-      route
-        .request()
-        .url()
-        .startsWith(origin + "/")
-    ) {
+    if (route.request().url().startsWith(`${origin}/`)) {
       return route.continue()
     }
 
@@ -203,7 +205,7 @@ try {
     return route.abort()
   })
   for (const locale of locales) {
-    await page.goto(origin + "/?locale=" + locale, {
+    await page.goto(`${origin}/?locale=${locale}`, {
       waitUntil: "networkidle",
     })
     const expected = dictionaries[locale].themes.designInheritance
@@ -211,24 +213,24 @@ try {
     await trigger.waitFor({ state: "visible" })
     assert(
       (await trigger.getAttribute("aria-label")) === expected.label,
-      locale + " accessible name",
+      `${locale} accessible name`,
     )
     assert(
       (await trigger.innerText()).trim() === expected.themeDefault,
-      locale + " initial label",
+      `${locale} initial label`,
     )
     assert(
       (await page
         .locator("label")
         .filter({ hasText: expected.label })
         .count()) === 1,
-      locale + " visible label",
+      `${locale} visible label`,
     )
 
     if (locale !== "en") {
       assert(
         expected.label !== dictionaries.en.themes.designInheritance.label,
-        locale + " English fallback",
+        `${locale} English fallback`,
       )
     }
 
@@ -245,23 +247,23 @@ try {
           expected.extended,
           expected.independent,
         ]),
-      locale + " options",
+      `${locale} options`,
     )
     const direction = await list.evaluate(
       (element) => getComputedStyle(element).direction,
     )
     assert(
       direction === (locale === "he" ? "rtl" : "ltr"),
-      locale + " direction",
+      `${locale} direction`,
     )
     await page.keyboard.press("End")
     await page.keyboard.press("Enter")
     await list.waitFor({ state: "hidden" })
     await page.waitForFunction(
-      (expected) =>
+      (expectedLabel) =>
         document
           .querySelector('[data-testid="studio-card-inheritance"]')
-          .textContent.trim() === expected,
+          .textContent.trim() === expectedLabel,
       expected.independent,
     )
     await page
@@ -270,14 +272,14 @@ try {
     const state = await page.evaluate(() => window.__extras)
     assert(
       JSON.stringify(state).includes('"inheritance":"independent"'),
-      locale + " keyboard mutation",
+      `${locale} keyboard mutation`,
     )
     assert(
       await trigger.evaluate((element) => document.activeElement === element),
-      locale + " focus restoration",
+      `${locale} focus restoration`,
     )
     await page.screenshot({
-      path: join(evidence, locale + "-independent.png"),
+      path: join(evidence, `${locale}-independent.png`),
     })
     await trigger.press("Enter")
     await list.waitFor()
@@ -285,23 +287,23 @@ try {
     await page.keyboard.press("Enter")
     await list.waitFor({ state: "hidden" })
     await page.waitForFunction(
-      (expected) =>
+      (expectedLabel) =>
         document
           .querySelector('[data-testid="studio-card-inheritance"]')
-          .textContent.trim() === expected,
+          .textContent.trim() === expectedLabel,
       expected.themeDefault,
     )
     assert(
       (await page
         .getByText(expected.independentHelp, { exact: true })
         .count()) === 0,
-      locale + " reset description",
+      `${locale} reset description`,
     )
     assert(
       !(await page.evaluate(() => JSON.stringify(window.__extras))).includes(
         '"inheritance":"independent"',
       ),
-      locale + " reset mutation",
+      `${locale} reset mutation`,
     )
     checks.push({
       locale,
@@ -325,16 +327,18 @@ try {
   await browser?.close()
 
   if (server) {
-    await new Promise((resolve) => server.close(resolve))
+    await new Promise((resolveClosed) => {
+      server.close(resolveClosed)
+    })
   }
 
   const checkedFiles = await Promise.all(
-    hashes.map(async (entry) => ({
-      ...entry,
+    hashes.map(async (fileRecord) => ({
+      ...fileRecord,
       unchanged:
-        entry.sha256 ===
+        fileRecord.sha256 ===
         createHash("sha256")
-          .update(await readFile(join(source, entry.path)))
+          .update(await readFile(join(source, fileRecord.path)))
           .digest("hex"),
     })),
   )

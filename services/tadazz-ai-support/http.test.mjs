@@ -43,7 +43,7 @@ test("real loopback HTTP: signed issue, Crisp pairing, verified incident, four d
   const alerts = new AlertWorker(
       policy,
       { email: transport, whatsapp: transport },
-      clock,
+      { clock },
     ),
     crisp = {
       enabled: true,

@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 from ci_managed_previews import require, verify_container
 from quality_managed_preview_ci import routing
-from operator_container_resources import ResourceSampler
+from operator_container_resources import ResourceSampler, admit_docker_init, bind_container_init, verify_docker_init
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLCHAIN = "esbuild@0.28.2;react@19.3.0;ffmpeg@5.1.9"
@@ -90,6 +90,272 @@ def file_ref(path, root, limit=None):
 
 def read_json(path, root):
     return json.loads(checked_file(path, root, 8_000_000).read_text(encoding="utf-8"))
+
+
+def reported_error_kind(error):
+    """Fixed message matches only; never raw error text or a root-cause claim."""
+    message = error.get("message")
+    if not isinstance(message, str) or not 0 < len(message) <= 32_768:
+        return "UNCLASSIFIED"
+    first = re.sub(r"\x1b\[[0-9;]*m", "", message.split("\n", 1)[0])
+    first = first.removeprefix("Error: ").removeprefix("TimeoutError: ")
+    if re.fullmatch(r"Test timeout of [0-9]{1,9}ms exceeded\.", first):
+        return "TEST_TIMEOUT"
+    api = re.fullmatch(
+        r"(?:page|frame|browser|browserContext|locator)\.[A-Za-z][A-Za-z0-9]*: (.*)",
+        first,
+    )
+    detail = api[1] if api else first
+    if detail == "Target page, context or browser has been closed":
+        return "TARGET_CLOSED"
+    if detail in ("Page crashed", "Page crashed."):
+        return "PAGE_CRASHED"
+    if api and re.fullmatch(r"Timeout [0-9]{1,9}ms exceeded\.", detail):
+        return "API_TIMEOUT"
+    if api and first.startswith(("page.goto: ", "page.reload: ", "frame.goto: ")):
+        for code in ("ERR_CONNECTION_REFUSED", "ERR_CONNECTION_RESET",
+                     "ERR_NAME_NOT_RESOLVED", "ERR_TIMED_OUT", "ERR_ABORTED"):
+            prefix = "net::" + code
+            if detail == prefix or detail.startswith(prefix + " at "):
+                return code
+        if re.fullmatch(
+                r'Navigation to "[^"\r\n]*" is interrupted by another navigation to "[^"\r\n]*"',
+                detail):
+            return "NAVIGATION_INTERRUPTED"
+    return "UNCLASSIFIED"
+
+
+def reported_error_context(error, filename):
+    """Finite context labels only; never inspect cause, stack, or captured data."""
+    detail = {"messageState": "ABSENT", "wrapper": None,
+              "locationState": "ABSENT", "location": None}
+    if "message" in error:
+        message = error["message"]
+        if not isinstance(message, str):
+            detail["messageState"] = "NON_STRING"
+        elif not message:
+            detail["messageState"] = "EMPTY"
+        elif len(message) > 32_768:
+            detail["messageState"] = "OVER_BOUND"
+        else:
+            detail["messageState"] = "BOUNDED"
+            first = re.sub(r"\x1b\[[0-9;]*m", "", message.split("\n", 1)[0])
+            first = first.removeprefix("Error: ").removeprefix("AggregateError: ")
+            detail["wrapper"] = {
+                "Runtime display failure and cleanup errors": "DISPLAY_FAILURE_AGGREGATE",
+                "Runtime participant setup and cleanup failed": "PARTICIPANT_SETUP_AGGREGATE",
+            }.get(first)
+    location = error.get("location")
+    if location is None:
+        return detail
+    if not isinstance(location, dict):
+        detail["locationState"] = "NON_OBJECT"
+        return detail
+    sources = (
+        ("CURRENT_CASE", "packages/e2e/tests/" + filename),
+        ("PACKAGE_INSTALL_HELPER", "packages/e2e/utils/package-install.ts"),
+        ("PACKAGE_LOBBY_HELPER", "packages/e2e/utils/package-lobby.ts"),
+    )
+    detail["locationState"] = "OUTSIDE_KNOWN_SOURCES"
+    for source, relative in sources:
+        admitted = (relative, "/cleanup/" + relative, str(ROOT / relative))
+        if source == "CURRENT_CASE":
+            admitted += (filename,)
+        if location.get("file") not in admitted:
+            continue
+        line, column = location.get("line"), location.get("column")
+        if (type(line) is not int or type(column) is not int
+                or not 1 <= line <= 1_000_000 or not 1 <= column <= 1_000_000):
+            detail["locationState"] = "INVALID_COORDINATES"
+            return detail
+        detail["locationState"] = source
+        detail["location"] = {"source": source, "line": line, "column": column}
+        return detail
+    return detail
+
+
+def concurrent_error_context(summary, rows):
+    """Optional post-run context for the two original concurrent-display identities."""
+    try:
+        cases = []
+        for case_ordinal, (project, filename, title, test) in enumerate(rows):
+            if (project not in ("chromium", "webkit")
+                    or filename != "package-runtime-load.spec.ts"
+                    or title != "concurrent package displays keep authoritative pause, results and reconnect"
+                    or not test["results"]):
+                continue
+            result = test["results"][0]
+            if (result["status"] == "passed" and not result["errors"]
+                    and result.get("error") is None):
+                continue
+            primary = result.get("error")
+            primary_source = "RESULT_ERROR" if primary is not None else "NONE"
+            if primary is None and result["errors"]:
+                primary, primary_source = result["errors"][0], "ERRORS_FIRST"
+            cases.append({
+                "caseOrdinal": case_ordinal, "project": project,
+                "primarySource": primary_source,
+                "primary": reported_error_context(primary, filename) if primary is not None else None,
+                "errors": [
+                    {"ordinal": ordinal, **reported_error_context(error, filename)}
+                    for ordinal, error in enumerate(result["errors"])
+                ],
+            })
+        if not cases:
+            return summary
+        enriched = {**summary, "concurrentErrorContext": {
+            "diagnosticOnly": True, "basis": "bounded-fields-not-root-cause", "cases": cases,
+        }}
+        if len(json.dumps(enriched).encode("utf-8")) <= 16_384:
+            return enriched
+    except Exception:
+        # Optional context must never replace the original bounded projection.
+        pass
+    return summary
+
+
+def failure_diagnostic(lane, evidence, *, include_context=False):
+    """Public failure metadata only; never a browser or operator acceptance."""
+    unavailable = {
+        "diagnosticOnly": True, "status": "UNAVAILABLE",
+        "reportedIdentities": None, "recordedResults": None,
+        "firstRecordedFailure": None,
+    }
+    reason = "REPORT_UNAVAILABLE"
+    report_ref = None
+    try:
+        path = checked_file(evidence / "playwright-report.json", evidence, 8_000_000)
+        with path.open("rb") as stream:
+            raw = stream.read(8_000_001)
+        require(0 < len(raw) <= 8_000_000, "Diagnostic report size limit")
+        report_ref = {"path": "playwright-report.json", "bytes": len(raw),
+                      "sha256": hashlib.sha256(raw).hexdigest()}
+        reason = "MALFORMED_REPORT"
+        report = json.loads(raw)
+        require(isinstance(report, dict) and isinstance(report.get("suites"), list)
+                and isinstance(report.get("errors"), list), "Diagnostic report shape")
+        require(len(report["errors"]) <= 32
+                and all(isinstance(error, dict) for error in report["errors"]),
+                "Diagnostic global error bound")
+        expected = set(routing.expected_identities(lane))
+        require(0 < len(expected) <= 12, "Diagnostic original identity bound")
+        pending = [(suite, 0) for suite in report["suites"]]
+        nodes = 0
+        while pending:
+            require(nodes + len(pending) <= 64, "Diagnostic suite bound")
+            suite, depth = pending.pop()
+            nodes += 1
+            require(isinstance(suite, dict) and depth <= 8
+                    and isinstance(suite.get("title"), str), "Diagnostic suite shape")
+            specs, children = suite.get("specs", []), suite.get("suites", [])
+            require(isinstance(specs, list) and len(specs) <= 12
+                    and isinstance(children, list) and len(children) <= 64,
+                    "Diagnostic suite members")
+            for spec in specs:
+                require(isinstance(spec, dict) and isinstance(spec.get("file"), str)
+                        and isinstance(spec.get("title"), str)
+                        and isinstance(spec.get("tests"), list)
+                        and len(spec["tests"]) <= 12, "Diagnostic case shape")
+            pending.extend((child, depth + 1) for child in children)
+        rows = routing.report_cases(report)
+        reason = "UNRECOGNIZED_REPORT_IDENTITY"
+        identities = [row[:3] for row in rows]
+        require(len(rows) <= len(expected) and len(set(identities)) == len(rows)
+                and set(identities) <= expected, "Diagnostic identity mismatch")
+        reason = "MALFORMED_REPORT"
+        categories = {"passed": None, "failed": "TEST_FAILURE",
+                      "timedOut": "TEST_TIMEOUT", "interrupted": "TEST_INTERRUPTED",
+                      "skipped": "SKIPPED_RESULT"}
+        records = []
+        enriched_records = []
+        counts = {status: 0 for status in categories}
+        first = None
+        for project, filename, title, test in rows:
+            require(isinstance(test, dict)
+                    and test.get("status") in ("expected", "unexpected", "flaky", "skipped")
+                    and isinstance(test.get("results"), list)
+                    and len(test["results"]) <= 1, "Diagnostic result shape")
+            item = {"project": project, "file": filename, "title": title,
+                    "outcome": test["status"], "resultStatus": None,
+                    "category": "NO_RECORDED_RESULT", "location": None,
+                    "reportedErrorKind": None}
+            reported_errors = None
+            if test["results"]:
+                result = test["results"][0]
+                require(isinstance(result, dict) and result.get("status") in categories
+                        and type(result.get("retry")) is int and result["retry"] == 0
+                        and isinstance(result.get("errors"), list)
+                        and len(result["errors"]) <= 32
+                        and all(isinstance(error, dict) for error in result["errors"])
+                        and (result.get("error") is None
+                             or isinstance(result["error"], dict)), "Diagnostic result fields")
+                reported_errors = []
+                for ordinal, error in enumerate(result["errors"]):
+                    detail = {"ordinal": ordinal,
+                              "reportedErrorKind": reported_error_kind(error),
+                              "location": None}
+                    error_location = error.get("location")
+                    relative_file = "packages/e2e/tests/" + filename
+                    if (isinstance(error_location, dict)
+                            and error_location.get("file") in
+                            (filename, relative_file, "/cleanup/" + relative_file,
+                             str(ROOT / relative_file))
+                            and type(error_location.get("line")) is int
+                            and type(error_location.get("column")) is int
+                            and 1 <= error_location["line"] <= 1_000_000
+                            and 1 <= error_location["column"] <= 1_000_000):
+                        detail["location"] = {"file": relative_file,
+                                              "line": error_location["line"],
+                                              "column": error_location["column"]}
+                    reported_errors.append(detail)
+                status = result["status"]
+                counts[status] += 1
+                errors = result["errors"] or ([result["error"]] if result.get("error") else [])
+                category = categories[status] or ("REPORTED_ERROR" if errors else None)
+                primary_error = result.get("error")
+                if primary_error is None and errors:
+                    primary_error = errors[0]
+                item.update(
+                    resultStatus=status, category=category,
+                    reportedErrorKind=(reported_error_kind(primary_error)
+                                       if primary_error is not None else None),
+                )
+                location = errors[0].get("location") if errors else None
+                relative = "packages/e2e/tests/" + filename
+                if (isinstance(location, dict)
+                        and location.get("file") in
+                        (filename, relative, "/cleanup/" + relative, str(ROOT / relative))
+                        and type(location.get("line")) is int
+                        and type(location.get("column")) is int
+                        and 1 <= location["line"] <= 1_000_000
+                        and 1 <= location["column"] <= 1_000_000):
+                    item["location"] = {"file": relative, "line": location["line"],
+                                        "column": location["column"]}
+                if first is None and category in (
+                        "TEST_FAILURE", "TEST_TIMEOUT", "TEST_INTERRUPTED", "REPORTED_ERROR"):
+                    first = dict(item)
+            records.append(item)
+            enriched_records.append({**item, "reportedErrors": reported_errors})
+        summary = {
+            "diagnosticOnly": True, "status": "COLLECTED", "report": report_ref,
+            "reportedIdentities": len(records), "recordedResults": sum(counts.values()),
+            "identitiesComplete": set(identities) == expected,
+            "resultStatusCounts": counts, "globalErrorCount": len(report["errors"]),
+            "globalErrorCategory": "PLAYWRIGHT_GLOBAL_ERROR" if report["errors"] else None,
+            "firstRecordedFailure": first, "selectionOrder": "report-order-not-time-order",
+            "reportedErrorKindBasis": "fixed-message-match-not-root-cause",
+            "cases": records,
+        }
+        require(len(json.dumps(summary).encode("utf-8")) <= 16_384,
+                "Diagnostic public output bound")
+        # This optional field is a complete projection of result.errors only.
+        # If enrichment does not fit, absence means unavailable, never no errors.
+        enriched = {**summary, "cases": enriched_records}
+        if len(json.dumps(enriched).encode("utf-8")) <= 16_384:
+            return concurrent_error_context(enriched, rows) if include_context else enriched
+        return summary
+    except Exception:
+        return {**unavailable, "reason": reason, "report": report_ref}
 
 
 def verify_image(image, image_id, revision):
@@ -362,6 +628,8 @@ def source_refs(lane):
         "packages/e2e/ci-case-routing.json",
         "extensions/qa/package-builder.ts", "extensions/qa/package-runtime-server.ts",
         "extensions/qa/package-runtime-tls-server.ts", "extensions/src/testkit/package-fixtures.ts",
+        "extensions/src/testkit/package-theme-source.ts",
+        "extensions/src/testkit/package-heavy-workload.ts",
         "packages/e2e/utils/package-install.ts", "packages/e2e/utils/package-auth.ts",
         "packages/e2e/utils/package-lobby.ts",
         "packages/e2e/" + lane["config"],
@@ -408,7 +676,7 @@ def main():
     (evidence / "revision.txt").write_text(revision + "\n")
     write_json(evidence / "toolchain.json", {"id": image["Id"], "revision": revision})
     base = [
-        "docker", "run", "--name", name, "--network", "none", "--read-only",
+        "docker", "run", "--init", "--name", name, "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
         "--security-opt", "no-new-privileges", "--pids-limit", "512",
         "--memory", "4g", "--cpus", "2", "--shm-size", "512m",
@@ -447,14 +715,22 @@ def main():
 
     thread = threading.Thread(target=broker)
     resource_sampler = None
+    init_admission = None
+    init_contract = None
     receipt["resourceEvidence"] = {"diagnosticOnly": True, "status": "NOT_STARTED"}
     try:
+        init_admission = admit_docker_init()
+        require(len((json.dumps(init_admission, indent=2) + "\n").encode()) <= 65536,
+                "Init host metadata bound")
+        write_json(evidence / "container-init-host.json", init_admission)
+        receipt["initHostEvidence"] = file_ref(evidence / "container-init-host.json", evidence)
         listing = subprocess.run([*base, "--rm", args.image, *test, "--list"],
                                  cwd=ROOT, capture_output=True, text=True, timeout=60)
         (evidence / "discovery.txt").write_text(listing.stdout)
         (evidence / "discovery-stderr.log").write_text(listing.stderr)
         require(listing.returncode == 0, "Original operator discovery failed")
         write_json(evidence / "discovery-verification.json", routing.verify_list(lane, listing.stdout))
+        verify_docker_init(init_admission)
         launched = subprocess.run([*base, "--detach", args.image, *test, "--output=/evidence/artifacts",
                         "--trace=on", "--reporter=list,json"], cwd=ROOT, check=True,
                        capture_output=True, text=True, timeout=60)
@@ -468,8 +744,14 @@ def main():
             "mountDestinations": [mount["Destination"] for mount in observed["Mounts"]],
             "memoryBytes": observed["HostConfig"]["Memory"], "nanoCpus": observed["HostConfig"]["NanoCpus"],
         })
+        init_contract = bind_container_init(launched.stdout.strip(), observed, init_admission)
+        require(len((json.dumps(init_contract, indent=2) + "\n").encode()) <= 65536,
+                "Init process binding metadata bound")
+        write_json(evidence / "container-init-binding.json", init_contract)
+        receipt["initBindingEvidence"] = file_ref(evidence / "container-init-binding.json", evidence)
         try:
-            resource_sampler = ResourceSampler(evidence, launched.stdout.strip(), observed).start()
+            resource_sampler = ResourceSampler(evidence, launched.stdout.strip(), observed,
+                                               init_contract=init_contract).start()
         except Exception as error:
             receipt["resourceEvidence"] = {
                 "diagnosticOnly": True, "status": "ERROR", "errorType": type(error).__name__,
@@ -527,9 +809,18 @@ def main():
         except Exception as error:
             receipt["status"] = "FAIL"
             receipt["cleanupError"] = str(error)
+        if init_admission is not None:
+            try:
+                receipt["initHostBookend"] = verify_docker_init(init_admission)
+            except Exception:
+                receipt["status"] = "FAIL"
+                receipt["initHostBookend"] = {"unchanged": False}
+                receipt.setdefault("error", "Admitted container init dependency changed or became unavailable")
         receipt["completedAt"] = utc()
         receipt["brokerCalls"] = calls
         receipt["brokerErrors"] = errors
+        if receipt["status"] == "FAIL":
+            receipt["failureDiagnostic"] = failure_diagnostic(lane, evidence, include_context=True)
         write_json(evidence / "receipt.json", receipt)
     print(json.dumps({key: value for key, value in receipt.items()
                       if key not in ("sourceArtifacts", "brokerCalls", "buildVerification")}))

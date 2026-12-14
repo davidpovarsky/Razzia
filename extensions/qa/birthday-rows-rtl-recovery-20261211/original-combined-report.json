@@ -1,0 +1,2042 @@
+{
+  "sourceRoot": "/mnt/development/projects/tadazz-design-big12-phone-recovery-20261211-a98c060f",
+  "sourceSha": "cf35d5f5880f0b003b022b1a77e2f10513f3f3ec",
+  "fixtureSha256": "fe56e78ecddf84eef068cb071222c2149277a251a94bd9d229c1cf77fddf68b4",
+  "scope": "Actual public MarketingSite and digest-verified native runtime; real isolated source API; no consent injection",
+  "builds": [
+    {
+      "mode": "after",
+      "source": "cf35d5f5880f0b003b022b1a77e2f10513f3f3ec",
+      "inputs": 3055,
+      "scriptBytes": 7505766,
+      "scriptSha256": "6ca91bd7f8841b8b9afea8c73187f5d57abecdf4e539fcd01eef4cf14eadd5de",
+      "cssBytes": 583638,
+      "cssSha256": "efe69652eb76ba90d3f3ecdcad862cac59a3189cacae13851f49c2f4629ec321",
+      "i18nSourceSha256": "30a3cb31a6eb85fb2f170c88f0c220204af5606633040e32b7eb112f3fd359a2",
+      "localeFiles": 45
+    }
+  ],
+  "cases": [
+    {
+      "family": "birthday-spotlight",
+      "engine": "chromium",
+      "locale": "he",
+      "stop": 17,
+      "chapter": 27,
+      "range": "05 / 20",
+      "name": "after-birthday-spotlight-chromium-he",
+      "states": [
+        {
+          "label": "phone-results",
+          "file": "after-birthday-spotlight-chromium-he-phone-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.89492797851562,
+                "y": 91.7251205444336,
+                "width": 40.04179382324219,
+                "height": 13.316665649414062,
+                "right": 133.9367218017578,
+                "bottom": 105.04178619384766
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "real-wheel",
+          "file": "after-birthday-spotlight-chromium-he-real-wheel.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.89492797851562,
+                "y": 91.7251205444336,
+                "width": 40.04179382324219,
+                "height": 13.316665649414062,
+                "right": 133.9367218017578,
+                "bottom": 105.04178619384766
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "closed-vote",
+          "file": "after-birthday-spotlight-chromium-he-closed-vote.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.89492797851562,
+                "y": 91.7251205444336,
+                "width": 40.04179382324219,
+                "height": 13.316665649414062,
+                "right": 133.9367218017578,
+                "bottom": 105.04178619384766
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "expanded-results",
+          "file": "after-birthday-spotlight-chromium-he-expanded-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 95.0777359008789,
+                "y": 96.71405029296875,
+                "width": 40.037620544433594,
+                "height": 13.270835876464844,
+                "right": 135.1153564453125,
+                "bottom": 109.9848861694336
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "31.6484px",
+              "lineHeight": "39.5604px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "landscape-control",
+          "file": "after-birthday-spotlight-chromium-he-landscape-control.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 382.9261779785156,
+                "y": 87.15103912353516,
+                "width": 24.3380126953125,
+                "height": 8.231483459472656,
+                "right": 407.2641906738281,
+                "bottom": 95.38252258300781
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "31px",
+              "lineHeight": "normal",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "opening-control",
+          "file": "after-birthday-spotlight-chromium-he-opening-control.png",
+          "native": [
+            {
+              "classes": "tzv4-stage stage-show"
+            }
+          ],
+          "ranges": []
+        }
+      ],
+      "failures": [],
+      "immutableRevision": "a0ab98a6cf65b179e3be9175db9c2a10e46db5dc180b6825924c2e063bf7a680",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "questionPhysicalPx": 21.999995000000002,
+      "rows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "scroll": {
+        "before": 0,
+        "after": 103,
+        "extent": 103
+      },
+      "scrolledRows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "family": "birthday-spotlight",
+      "engine": "webkit",
+      "locale": "he",
+      "stop": 17,
+      "chapter": 27,
+      "range": "05 / 20",
+      "name": "after-birthday-spotlight-webkit-he",
+      "states": [
+        {
+          "label": "phone-results",
+          "file": "after-birthday-spotlight-webkit-he-phone-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.90422058105469,
+                "y": 91.68840789794922,
+                "width": 40.039520263671875,
+                "height": 13.316673278808594,
+                "right": 133.94374084472656,
+                "bottom": 105.00508117675781
+              },
+              "font": "Georgia, Times New Roman, serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "real-wheel",
+          "file": "after-birthday-spotlight-webkit-he-real-wheel.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.90422058105469,
+                "y": 91.68840789794922,
+                "width": 40.039520263671875,
+                "height": 13.316673278808594,
+                "right": 133.94374084472656,
+                "bottom": 105.00508117675781
+              },
+              "font": "Georgia, Times New Roman, serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "closed-vote",
+          "file": "after-birthday-spotlight-webkit-he-closed-vote.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "05 / 20",
+              "rect": {
+                "x": 93.90422058105469,
+                "y": 91.68840789794922,
+                "width": 40.039520263671875,
+                "height": 13.316673278808594,
+                "right": 133.94374084472656,
+                "bottom": 105.00508117675781
+              },
+              "font": "Georgia, Times New Roman, serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(18, 35, 67)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        }
+      ],
+      "failures": [],
+      "immutableRevision": "a0ab98a6cf65b179e3be9175db9c2a10e46db5dc180b6825924c2e063bf7a680",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "questionPhysicalPx": 21.9999997,
+      "rows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "scroll": {
+        "before": 0,
+        "after": 103,
+        "extent": 103
+      },
+      "scrolledRows": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "cardBottomDelta": 0,
+          "numberBottomDelta": 0,
+          "percentageBottomDelta": 0
+        }
+      ],
+      "status": "SOURCE_BOUND_CAPTURE_PENDING_VISUAL_REVIEW"
+    },
+    {
+      "family": "the-big-12",
+      "engine": "webkit",
+      "locale": "he",
+      "stop": 5,
+      "chapter": 7,
+      "range": "01 / 20",
+      "name": "after-the-big-12-webkit-he",
+      "states": [
+        {
+          "label": "phone-results",
+          "file": "after-the-big-12-webkit-he-phone-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "01 / 20",
+              "rect": {
+                "x": 121.2209243774414,
+                "y": 90.70924377441406,
+                "width": 52.836692810058594,
+                "height": 13.708335876464844,
+                "right": 174.0576171875,
+                "bottom": 104.4175796508789
+              },
+              "font": "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(255, 249, 239)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "failure",
+          "file": "after-the-big-12-webkit-he-failure.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "01 / 20",
+              "rect": {
+                "x": 121.2209243774414,
+                "y": 90.70924377441406,
+                "width": 52.836692810058594,
+                "height": 13.708335876464844,
+                "right": 174.0576171875,
+                "bottom": 104.4175796508789
+              },
+              "font": "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif",
+              "fontSize": "30.638298px",
+              "lineHeight": "38.297874px",
+              "color": "rgb(255, 249, 239)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        }
+      ],
+      "failures": [
+        "AssertionError [ERR_ASSERTION]: Big12 number contrast/shadow regression\n    at runQuestion (file:///mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/harness-public-v1/native-check.mjs:291:210)\n    at async file:///mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/harness-public-v1/native-check.mjs:343:28"
+      ],
+      "immutableRevision": "6f29401b047cf8f4704ec41231726b9d05b45b7fd8d8ad740f444e1bb96cd741",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "questionPhysicalPx": 21.9999997,
+      "badges": [
+        {
+          "text": "01",
+          "physicalPx": 18.000000075000003,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        },
+        {
+          "text": "02",
+          "physicalPx": 18.000000075000003,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        },
+        {
+          "text": "03",
+          "physicalPx": 18.000000075000003,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        },
+        {
+          "text": "04",
+          "physicalPx": 18.000000075000003,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "family": "the-big-12",
+      "engine": "chromium",
+      "locale": "en",
+      "stop": 5,
+      "chapter": 7,
+      "range": "01 / 20",
+      "name": "after-the-big-12-chromium-en",
+      "states": [
+        {
+          "label": "phone-results",
+          "file": "after-the-big-12-chromium-en-phone-results.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "01 / 20",
+              "rect": {
+                "x": 210.79519653320312,
+                "y": 90.55012512207031,
+                "width": 52.844390869140625,
+                "height": 13.708328247070312,
+                "right": 263.63958740234375,
+                "bottom": 104.25845336914062
+              },
+              "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(255, 249, 239)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        },
+        {
+          "label": "failure",
+          "file": "after-the-big-12-chromium-en-failure.png",
+          "native": [
+            {
+              "classes": "game-preview-stage",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tz-viewport tzv4-viewport",
+              "responsive": "portrait"
+            },
+            {
+              "classes": "tzv4-stage",
+              "layout": "portrait"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "01 / 20",
+              "rect": {
+                "x": 210.79519653320312,
+                "y": 90.55012512207031,
+                "width": 52.844390869140625,
+                "height": 13.708328247070312,
+                "right": 263.63958740234375,
+                "bottom": 104.25845336914062
+              },
+              "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+              "fontSize": "30.6383px",
+              "lineHeight": "38.2979px",
+              "color": "rgb(255, 249, 239)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        }
+      ],
+      "failures": [
+        "AssertionError [ERR_ASSERTION]: Big12 number contrast/shadow regression\n    at runQuestion (file:///mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/harness-public-v1/native-check.mjs:291:210)\n    at async file:///mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/harness-public-v1/native-check.mjs:343:28"
+      ],
+      "immutableRevision": "6f29401b047cf8f4704ec41231726b9d05b45b7fd8d8ad740f444e1bb96cd741",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "questionPhysicalPx": 21.999995000000002,
+      "badges": [
+        {
+          "text": "01",
+          "physicalPx": 17.999981666666667,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        },
+        {
+          "text": "02",
+          "physicalPx": 17.999981666666667,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        },
+        {
+          "text": "03",
+          "physicalPx": 17.999981666666667,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        },
+        {
+          "text": "04",
+          "physicalPx": 17.999981666666667,
+          "contrast": 1,
+          "textShadow": "none",
+          "boxShadow": "none"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "family": "through-the-years",
+      "engine": "chromium",
+      "locale": "he",
+      "stop": 3,
+      "chapter": 5,
+      "range": "01 / 20",
+      "control": true,
+      "name": "after-through-the-years-chromium-he",
+      "states": [
+        {
+          "label": "phone-baseline-control",
+          "file": "after-through-the-years-chromium-he-phone-baseline-control.png",
+          "native": [
+            {
+              "classes": "tzv4-stage"
+            }
+          ],
+          "ranges": [
+            {
+              "tag": "BDI",
+              "classes": "",
+              "text": "01 / 20",
+              "rect": {
+                "x": 162.46412658691406,
+                "y": 305.875,
+                "width": 20.26568603515625,
+                "height": 6.854156494140625,
+                "right": 182.7298126220703,
+                "bottom": 312.7291564941406
+              },
+              "font": "Georgia, \"Times New Roman\", serif",
+              "fontSize": "31px",
+              "lineHeight": "normal",
+              "color": "rgb(57, 33, 42)",
+              "background": "rgba(0, 0, 0, 0)",
+              "transform": "none",
+              "scrollWidth": 0,
+              "clientWidth": 0,
+              "scrollHeight": 0,
+              "clientHeight": 0,
+              "scrollTop": 0,
+              "pointerEvents": "none",
+              "aspectRatio": "auto",
+              "flexBasis": "auto",
+              "textShadow": "none",
+              "boxShadow": "none",
+              "direction": "ltr",
+              "unicodeBidi": "isolate"
+            }
+          ]
+        }
+      ],
+      "failures": [],
+      "immutableRevision": "5163a7b6acee007a34fb79ee891f418c1fad14e27e642df78141fe04f6a44d39",
+      "choice": {
+        "method": "ordinary click",
+        "status": 200
+      },
+      "status": "SOURCE_BOUND_CONTROL_PENDING_VISUAL_REVIEW"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "case": "after-birthday-spotlight-chromium-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "case": "after-birthday-spotlight-chromium-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "case": "after-birthday-spotlight-webkit-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "case": "after-birthday-spotlight-webkit-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/birthday-spotlight",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "c55a1da0ed8d7e42ef60948761009df0ea6e5b06522b33d7ce8d175d7ad609ec",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "case": "after-the-big-12-webkit-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "case": "after-the-big-12-webkit-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "case": "after-the-big-12-chromium-en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "valid": true
+    },
+    {
+      "case": "after-the-big-12-chromium-en",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/the-big-12",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15041,
+      "sha256": "1b11125437e26e152c8d27235b372e05062aa101aedfa0e3bfa6ba82fe1a26bd",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "GET",
+      "status": 200,
+      "bytes": 91,
+      "sha256": "6ff88c0ea4147490437e186b26d976181d5d115b75bb3dbed878eb43875cce51",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/through-the-years",
+      "method": "GET",
+      "status": 200,
+      "bytes": 14602,
+      "sha256": "4b945004eb82032668f3cca30eb7b0693a9e8d85fee8b5783fb20ae6d110ffaa",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "case": "after-through-the-years-chromium-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938/renderer.css",
+      "status": 200,
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938",
+      "valid": true
+    },
+    {
+      "case": "after-through-the-years-chromium-he",
+      "type": "native-runtime",
+      "url": "http://127.0.0.1:45420/api/extensions/preview/public-runtime/38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0/renderer.mjs",
+      "status": 200,
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0",
+      "valid": true
+    },
+    {
+      "type": "source-api",
+      "path": "/api/activity/collect",
+      "method": "DELETE",
+      "status": 200,
+      "bytes": 16,
+      "sha256": "f19205261252f6ceef0671065135fa0d139802204c88c96673fc02860352d1bc",
+      "host": "127.0.0.1:45420",
+      "origin": "http://127.0.0.1:45420"
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/through-the-years",
+      "method": "GET",
+      "status": 200,
+      "bytes": 14602,
+      "sha256": "4b945004eb82032668f3cca30eb7b0693a9e8d85fee8b5783fb20ae6d110ffaa",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/through-the-years",
+      "method": "GET",
+      "status": 200,
+      "bytes": 14602,
+      "sha256": "4b945004eb82032668f3cca30eb7b0693a9e8d85fee8b5783fb20ae6d110ffaa",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    },
+    {
+      "type": "source-api",
+      "path": "/api/extensions/preview/public/through-the-years",
+      "method": "GET",
+      "status": 200,
+      "bytes": 14602,
+      "sha256": "4b945004eb82032668f3cca30eb7b0693a9e8d85fee8b5783fb20ae6d110ffaa",
+      "host": "127.0.0.1:45420",
+      "origin": null
+    }
+  ],
+  "blocked": [],
+  "screenshots": [
+    {
+      "label": "after-birthday-spotlight-chromium-he-phone-results",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-phone-results.png",
+      "bytes": 143624,
+      "sha256": "efa679b692809d1e74927cae8d25d7db9c182862c5ead8b82a4c02c8079ca87d"
+    },
+    {
+      "label": "after-birthday-spotlight-chromium-he-real-wheel",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-real-wheel.png",
+      "bytes": 150501,
+      "sha256": "1b1e58db2b86600b82c6a02b89266775c7884f6cde92903e7bdbe74ac00d2d21"
+    },
+    {
+      "label": "after-birthday-spotlight-chromium-he-closed-vote",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-closed-vote.png",
+      "bytes": 140781,
+      "sha256": "311037b3f385708e269c23fe204ab460a4ab13a06ba8a019fafcada919cd0b9d"
+    },
+    {
+      "label": "after-birthday-spotlight-chromium-he-expanded-results",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-expanded-results.png",
+      "bytes": 146450,
+      "sha256": "748f9835fe8e43215c33f9ba035ba35ec9aa02d4a72f2d61cc7a30a9a0957c8d"
+    },
+    {
+      "label": "after-birthday-spotlight-chromium-he-landscape-control",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-landscape-control.png",
+      "bytes": 111097,
+      "sha256": "172ec1fbe21d5fb7757eb7beb7489bea92b319abff586e235b53002f681966ca"
+    },
+    {
+      "label": "after-birthday-spotlight-chromium-he-opening-control",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-chromium-he-opening-control.png",
+      "bytes": 174212,
+      "sha256": "2f104f7dda20e16fec2bbfe296c843f59f8cc0698829934ff0ce3971b0180fc5"
+    },
+    {
+      "label": "after-birthday-spotlight-webkit-he-phone-results",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-webkit-he-phone-results.png",
+      "bytes": 123424,
+      "sha256": "a9dbcc37094e2719cdb571ae6bc5ea63f4dae54f1756e28e4844cf20ac60d722"
+    },
+    {
+      "label": "after-birthday-spotlight-webkit-he-real-wheel",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-webkit-he-real-wheel.png",
+      "bytes": 125759,
+      "sha256": "3c9e94f0fcd3d18f43acefb2bcfb866f3fb7a811df268f9bead609c6793208c9"
+    },
+    {
+      "label": "after-birthday-spotlight-webkit-he-closed-vote",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-birthday-spotlight-webkit-he-closed-vote.png",
+      "bytes": 124380,
+      "sha256": "8b8d5a8ab3e2bb97180ad3ee168072f419d7f2d7415d80d5ccee3ee7a9c4333d"
+    },
+    {
+      "label": "after-the-big-12-webkit-he-phone-results",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-the-big-12-webkit-he-phone-results.png",
+      "bytes": 299078,
+      "sha256": "4721b00b27ef9df38f0f539c92816bf5286a7f96b488bc35ae85b0b3ecb51adf"
+    },
+    {
+      "label": "after-the-big-12-webkit-he-failure",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-the-big-12-webkit-he-failure.png",
+      "bytes": 299078,
+      "sha256": "4721b00b27ef9df38f0f539c92816bf5286a7f96b488bc35ae85b0b3ecb51adf"
+    },
+    {
+      "label": "after-the-big-12-chromium-en-phone-results",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-the-big-12-chromium-en-phone-results.png",
+      "bytes": 298598,
+      "sha256": "3b6b77933eef244dc7261b9871b73af1bed89a63e818bfe669e734218c44cb9a"
+    },
+    {
+      "label": "after-the-big-12-chromium-en-failure",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-the-big-12-chromium-en-failure.png",
+      "bytes": 298598,
+      "sha256": "3b6b77933eef244dc7261b9871b73af1bed89a63e818bfe669e734218c44cb9a"
+    },
+    {
+      "label": "after-through-the-years-chromium-he-phone-baseline-control",
+      "file": "/mnt/development/projects/tadazz-design-phone-answers-evidence-a98c060f/public-pass-01/capture/after-through-the-years-chromium-he-phone-baseline-control.png",
+      "bytes": 89864,
+      "sha256": "ffe7a9476d271990b1a1386d660685a9b81afa5446562021d940a56d82a3760b"
+    }
+  ],
+  "assetRequests": [
+    {
+      "url": "/tadazz-design-reference/marketing-logo.webp",
+      "sourcePath": "extensions/site-assets/marketing-logo.webp",
+      "bytes": 187692,
+      "sha256": "4815ad04e3d56b0c5d81d9f5651473036230aa69af732fae185f88d02ad30c03"
+    },
+    {
+      "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/poster.webp",
+      "bytes": 107834,
+      "sha256": "d77bf800f084bf30b053fa567e36837da94ced99eaf81f2cd4d0f1e1bd8311f6"
+    },
+    {
+      "url": "/tadazz-show/celebrations/birthday-spotlight/1.1.0/opening.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/birthday-spotlight/1.1.0/opening.webp",
+      "bytes": 201356,
+      "sha256": "e1f41fc7a096462b0eda2422c030f539e3caf615895f0f53648d9705895d055d"
+    },
+    {
+      "url": "/tadazz-show/v4/tadazz-brand-logo.png",
+      "sourcePath": "packages/web/public/tadazz-show/v4/tadazz-brand-logo.png",
+      "bytes": 1976726,
+      "sha256": "e50aaf5f62f60a83b5a84ea1d55a8068c2e754df5c917681da553771756ebabd"
+    },
+    {
+      "url": "/sounds/tadazz-reveal-bright-20261108.mp3",
+      "sourcePath": "packages/web/public/sounds/tadazz-reveal-bright-20261108.mp3",
+      "bytes": 28255,
+      "sha256": "f264ded0b6135806df49240840de23054d936c0bf0c3c0b26c6efb2d4d234823"
+    },
+    {
+      "url": "/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "sourcePath": "packages/web/public/sounds/tadazz-timer-end-368edc1d9522.mp3",
+      "bytes": 25974,
+      "sha256": "368edc1d95220e8255c853850f02b447a128c06b59e1a8756fb02b6b9f4ab8e4"
+    },
+    {
+      "url": "/sounds/tadazz-confirm-20261108.mp3",
+      "sourcePath": "packages/web/public/sounds/tadazz-confirm-20261108.mp3",
+      "bytes": 8193,
+      "sha256": "2d9152323b9061b99512b8876da2d26dac250ce17c3c7f132c62a6fbcba7da94"
+    },
+    {
+      "url": "/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "sourcePath": "packages/web/public/tadazz-show/music/platform/tadazz-production-intro-20261106.wav",
+      "bytes": 2116310,
+      "sha256": "65aca17e6c1b0ff067aeda6251c900e3a4eff3033c018598002f2a6432b05c07"
+    },
+    {
+      "url": "/tadazz-show/gallery/birthday-spotlight-backdrop.png",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/birthday-spotlight-backdrop.png",
+      "bytes": 1829401,
+      "sha256": "11f9c99a236bf10e3eb123cae5a3c01609da865833b51a4dac19e2454bb10167"
+    },
+    {
+      "url": "/tadazz-show/gallery/birthday-spotlight-example-q5-1.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-1.webp",
+      "bytes": 3936,
+      "sha256": "1316a31c667f04e5ff9c68683b6c55d1b7183e60b61c39b5d83e1944af8ebb8e"
+    },
+    {
+      "url": "/tadazz-show/gallery/birthday-spotlight-example-q5-2.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-2.webp",
+      "bytes": 3004,
+      "sha256": "9f394bdd00894fe9310c02a450544ef86cd40e30fc8e23b2f6161a545cac2410"
+    },
+    {
+      "url": "/tadazz-show/gallery/birthday-spotlight-example-q5-3.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-3.webp",
+      "bytes": 3650,
+      "sha256": "384ac6c9c82e4e47b3befb47b5d469dd85dac781bfcc9a1802623e0480d7b827"
+    },
+    {
+      "url": "/tadazz-show/gallery/birthday-spotlight-example-q5-4.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/birthday-spotlight-example-q5-4.webp",
+      "bytes": 3896,
+      "sha256": "376da091263e52693031942e68bac702ff5f0fdc1d22f3f9dc71f3c6697f169c"
+    },
+    {
+      "url": "/tadazz-show/music/cutie-patootie.mp3",
+      "sourcePath": "packages/web/public/tadazz-show/music/cutie-patootie.mp3",
+      "bytes": 784914,
+      "sha256": "1c3cafcf431726d25105ed8346271a9e69e35bdb09d40e418c55d46b6272f80c"
+    },
+    {
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/poster.webp",
+      "bytes": 137080,
+      "sha256": "0c23e10d4faa8fc958ad55af7a40aee03dca2997601cd0de5205ed0c55bfdae8"
+    },
+    {
+      "url": "/tadazz-show/celebrations/the-big-12/1.1.0/opening.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/the-big-12/1.1.0/opening.webp",
+      "bytes": 160244,
+      "sha256": "294e8c499922c4a32b4849530f097ffda18610cac13bbb1d030da9b042cb2d0c"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-backdrop.png",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-backdrop.png",
+      "bytes": 385907,
+      "sha256": "cfa592ffabb32de05cbedb28c3c341923b83099da50d756cf696d3c90b474c72"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-1.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-1.webp",
+      "bytes": 30490,
+      "sha256": "e219b0b6624c0cab3347497e575393a25fdd8ff7e4d3d882c57b0c38d2d0b5c4"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-2.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-2.webp",
+      "bytes": 31040,
+      "sha256": "2797dbe90a2f2b9a816545295003d3615955931f04a6df10375796d2803cc389"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-3.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-3.webp",
+      "bytes": 30498,
+      "sha256": "606f13369265b67b1f17da8dbad31b16c6001a1dfac05839d618e8da81de1602"
+    },
+    {
+      "url": "/tadazz-show/gallery/the-big-12-example-child-4.webp",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/the-big-12-example-child-4.webp",
+      "bytes": 29864,
+      "sha256": "2848030733bf38b8c469ae08dac28a42c971661d5f1cf548ff58e0f25c115cf4"
+    },
+    {
+      "url": "/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/through-the-years/1.1.0/poster.webp",
+      "bytes": 139204,
+      "sha256": "22114b7fc3adbc19c24c095123ceef3440a894c6d528e38896145ef906da99c6"
+    },
+    {
+      "url": "/tadazz-show/celebrations/through-the-years/1.1.0/opening.webp",
+      "sourcePath": "packages/web/public/tadazz-show/celebrations/through-the-years/1.1.0/opening.webp",
+      "bytes": 406968,
+      "sha256": "570301455f1c23b44910e7608d0437ed0b75f2a4cdf6c6b041f3da69a479d9c0"
+    },
+    {
+      "url": "/tadazz-show/gallery/through-the-years-backdrop.png",
+      "sourcePath": "packages/web/public/tadazz-show/gallery/through-the-years-backdrop.png",
+      "bytes": 1951530,
+      "sha256": "1edba8615564174ab075c956847d2dd0754a851fc429b0b2c802dab6c737503c"
+    },
+    {
+      "url": "/tadazz-show/originals/mystery-noir/voting-bed.wav",
+      "sourcePath": "packages/web/public/tadazz-show/originals/mystery-noir/voting-bed.wav",
+      "bytes": 4838444,
+      "sha256": "5ee3f05bab720a670bed53a2d5c0d88994314cf7891fc237f52c4f0f27efc00a"
+    }
+  ],
+  "nativeManifestSha256": "6f3770b9d576641bd272b693fadd80dee5310aaffaf8729e86974650486d336e",
+  "nativeFiles": {
+    "renderer.mjs": {
+      "name": "renderer.mjs",
+      "bytes": 3652424,
+      "sha256": "38939b6a9d2027b769c7a9691761995eca6a6b7c7f310969f634a246916f55c0"
+    },
+    "renderer.css": {
+      "name": "renderer.css",
+      "bytes": 516950,
+      "sha256": "f3f1c43fc264f8af391733a8542cde06da84b54faad9551155eab5da8706f938"
+    }
+  },
+  "nativeArtifactSha256": "8b190529002c9909c15f10ec875baf49234d4d4ae3e201167b88706cfaf8e3e2",
+  "nativeSourceInputsVerified": 4211,
+  "frontendProductInputsVerified": true,
+  "status": "FAILED_OR_BLOCKED"
+}

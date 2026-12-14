@@ -2,7 +2,7 @@ export const mediaKeys = { all: ["media"] as const }
 
 export const mediaListQuery = () => ({
   queryKey: mediaKeys.all,
-  queryFn: async () => ({ media: [] }),
+  queryFn: () => Promise.resolve({ media: [] }),
 })
 
-export const deleteMedia = async () => undefined
+export const deleteMedia = () => Promise.resolve(undefined)

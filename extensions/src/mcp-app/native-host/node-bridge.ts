@@ -10,8 +10,8 @@ const MAX_NATIVE_MEDIA_BODY_BYTES = MAX_MEDIA_SIZE + 64 * 1024
 const mediaRequests = new WeakMap<Set<Promise<void>>, number>()
 const nativeRequests = new WeakMap<Request, IncomingMessage>()
 
-/** Transport facts come only from the accepted Node socket, never headers.
- * A direct fetch fixture has no peer and therefore cannot claim proxy trust. */
+// Transport facts come only from the accepted Node socket, never headers.
+// A direct fetch fixture has no peer and therefore cannot claim proxy trust.
 export function nativeRequestEnvironment(request: Request) {
   const incoming = nativeRequests.get(request)
 

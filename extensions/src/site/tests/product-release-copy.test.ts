@@ -61,8 +61,9 @@ describe("owner-approved public catalogue copy", () => {
         schoolCopy,
         "School Files",
         ...latestApprovedCopy.map(({ description }) => description),
-      ])
+      ]) {
         expect(dictionary[key], `${locale}: ${key}`).toBeTruthy()
+      }
       expect(dictionary[birthdayCopy]).not.toMatch(
         /television|télévis|TV|טלוויז|テレビ|truyền hình/iu,
       )

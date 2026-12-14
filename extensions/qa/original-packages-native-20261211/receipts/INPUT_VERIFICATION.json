@@ -1,0 +1,425 @@
+{
+  "checkedUtc": "2026-12-11T03:17:30.528575+00:00",
+  "sourceCommit": "41fd7c88dfb0a18e67bea2947a2defacf3225181",
+  "locatorSha256": "6cb24aec413a8602f89931db2765c9b7e3239725312fbdeba72a04d4460fc56a",
+  "pins": [
+    {
+      "path": "extensions/qa/package-builder.ts",
+      "sha256": "0e79ba225e80a9cf12dbd5c95ae40c6b2a86a51d3fb98ef1b837f2df5cd88d18"
+    },
+    {
+      "path": "extensions/qa/package-media-probe.ts",
+      "sha256": "a72c916e9d8c12f1fa05f08fbbb9ab560da2898ff1ffc231e48b687426a0a100"
+    },
+    {
+      "path": "extensions/src/core/packages/capture-protocol.test.ts",
+      "sha256": "103335f0cb0e543934dc231d3fcd15721630ad29c70684962310423293d88afe"
+    },
+    {
+      "path": "extensions/src/core/packages/capture-protocol.ts",
+      "sha256": "96b460e0c442a1209ca00813b546ac4ea2fa89fc28e8e74d6e1366bc8bed5fff"
+    },
+    {
+      "path": "extensions/src/core/packages/index.ts",
+      "sha256": "6e90c15cda228986114fb73c3397b5b0a3425c31b9a8b8cd3071966381a472b5"
+    },
+    {
+      "path": "extensions/src/core/packages/manifest.ts",
+      "sha256": "02a15ebb8bc1e60cddb0df9a8a0361e10a985368e7ec73d4cb40b76fd0c1f019"
+    },
+    {
+      "path": "extensions/src/core/packages/paths.ts",
+      "sha256": "6edd30a1b784db72be98cf760a557b1a55b6eda895e20e4fac25a984c6ab8508"
+    },
+    {
+      "path": "extensions/src/core/packages/protocol.ts",
+      "sha256": "2d404ee2ce19bbf620b293e0001cf5e4b4665659598eaa77fc99cc1a87b83367"
+    },
+    {
+      "path": "extensions/src/core/packages/zip-detection.ts",
+      "sha256": "4b954b8c577538d11a43271afc340f1f032ad00312df8aba2f6693ec25f7756e"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/ThemeSandboxHost.tsx",
+      "sha256": "3a4ddbc75d609dd4a6e67b21a6cbe6d82e0f7bd2b58381766d48eb6edc714cf8"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.test.ts",
+      "sha256": "132257491204f6d83d9c14b4cede7b40a61a7cf27a55fffe0995bdb242bdeb5d"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/background-fill-image.ts",
+      "sha256": "0703b73b943e57af529d83a3e4251d27598c3377e632dd86b06ae03532c658aa"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/capability-parity.test.ts",
+      "sha256": "2848cca6442d920d053b638d6dbf637ccd19a45be0eb506d9ee138d34ecf78db"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/capture-bridge-entry.ts",
+      "sha256": "d15291e9d722e7ac5eef16ca20ed74ed0abe5ec1fe0b7725782dd4753f01b691"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/capture-bridge.ts",
+      "sha256": "8c175d79a29a68ca8d6a56e7d58a5710f0dacf1dd041658b3d079285c4bd52e3"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/capture-csp-admission.ts",
+      "sha256": "f05eb7256d2f7b8e433f345be3b8f8c6d86c87b7802d95250f814545d8cb1fd9"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/capture-raster.ts",
+      "sha256": "f88f57ac799bc0be1568865394494be95983b9ef38ce2fa1bab051bd6b5c42e6"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/lobby-access.test.ts",
+      "sha256": "218e0c54c257448a321d53828a1c7448ed9409758b7b543fd03ddf893294be3c"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/lobby-access.ts",
+      "sha256": "5e49dd2d31d827043b803ebbed7e2d910e81f54d0abb291ed65451b4fada9bfc"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/media-descriptors.ts",
+      "sha256": "65d2c32769559a4e873ee2be090f557db05fd68e492177cc02453828d11c01f6"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/media-slots.tsx",
+      "sha256": "50f24904b719c6d0741c572e1bf9917c42e5f26afa7842fcc9968a78d0b0a0d3"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/native-scene-media.tsx",
+      "sha256": "a6daa4d87b17775c530b11d1c33dacdef5d8231bda9b108c878dd0a01e6be60e"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/projection.test.ts",
+      "sha256": "4263265f6273add758b05388e1fa89570ed1fa4d91bb85d9f0fabb4093683294"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/projection.ts",
+      "sha256": "91da36d8d37f5b19932c27d7b5b645e9fccbd00ccccdd275a5b9123e81beefc9"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/question-family.test.ts",
+      "sha256": "52a7502c22e0e5ab1c4d9374c41fd2557737ab65fb1c3721974f22925eef77b0"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/question-family.ts",
+      "sha256": "5e956398cde25aa6dfce218882320370e3a3583de034be07f1cb893ae8847dd2"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/reveal-clock.test.ts",
+      "sha256": "45084facb52a88598fb39b00a29b0acbdab03744057de49c260e1baf29034729"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/reveal-clock.ts",
+      "sha256": "624eef74bd5a0e436838d57d460c4d03248d41670ad9e8dd8158f1b6967523e3"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/runtime-capture.test.ts",
+      "sha256": "4016b18d93e0c33c57359b73052a691cee4441807984cbda8d5d4d0eaa6e7436"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/runtime-capture.ts",
+      "sha256": "973e897f1aef91b1b6e7afc613b24e6460d56f36b2664edc09970384ed403a74"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/scene-continuity.test.ts",
+      "sha256": "cb6bf12a1d4850316506291e62a42d601588800cca9d143edf3bc6cd1cd06905"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/scene-continuity.ts",
+      "sha256": "4e37ecffeb377793913ff0b3da5f24af86ebaffb4fbc6a29ad231194831edf31"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-components.test.ts",
+      "sha256": "341275b8b1b5c05337e6494e33ba4d6927d43900942700afe1371af0def14d87"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-components.tsx",
+      "sha256": "4d6c00116d2b2052714f668c7cce4b820a4608bce221ffb69f1d24729748c1bf"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-context.tsx",
+      "sha256": "acc2a98fa9cd2f7f0bb03d4a3c1bf787193134970158c9ad53b59569558bb867"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-labels.ts",
+      "sha256": "db0a387ca4cbe68830085f75646e77f98c4f13b92b5dabe0e49dd337caab420f"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-motion.ts",
+      "sha256": "5583582be2ce483dd6d971535ccc6c5ddc258d1a6d750f0cb1ac5a40f0013bb9"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk-public.ts",
+      "sha256": "989228c937ce7cea2b9362d74f99c499f102c1143041de251d6a30512c8d13ba"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/sdk.tsx",
+      "sha256": "cd3efb7227f4293c522acbfb72dd8d95e91dd6b244d094e3ebb21ddb305d98b6"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/use-package-background-fill.ts",
+      "sha256": "2e59574157fb4159b5d281649f0d42760ef354bfbf65e00515773e75dcf791e6"
+    },
+    {
+      "path": "extensions/src/presentation/package-runtime/use-package-reveal.ts",
+      "sha256": "e9037667d3ec9c2392df06fe973a291f43718de223df3e7a5509e7e7657226b4"
+    },
+    {
+      "path": "scripts/qa/package-build-worker-systemd.py",
+      "sha256": "e66826f04cf9796b1bb0b0ceeeaba646836f4555380642e0b39e711808bc9df1"
+    }
+  ],
+  "packages": [
+    {
+      "id": "number-quest-original",
+      "version": "1.2.0",
+      "artifacts": [
+        {
+          "path": "/mnt/development/projects/tadazz-quality-private-20261207/number-quest-design-494bee86-20261210/pack-f4c4f4f9-v1/number-quest-original-1.2.0.tadazz",
+          "sha256": "c51aa833cda07faa0e5f7d98b17a96e32598505df38a6fa13724a8d9529c047c",
+          "bytes": 1151251
+        },
+        {
+          "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/0213a7f9-307f-4e54-bb65-cb4f2fea638a/bundle.json",
+          "sha256": "19bdd3bfc15c4ae31feec087a6cc0fc774865d7768178db66d3d5b63c6d8c731",
+          "bytes": 3773854
+        },
+        {
+          "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/0213a7f9-307f-4e54-bb65-cb4f2fea638a/qa-sandbox-proof.json",
+          "sha256": "f059f0b545879eed41a9e14538723e9622911e1bba59421f7a8bd11eee26faa2",
+          "bytes": 544
+        }
+      ],
+      "payloads": [
+        {
+          "path": "original-artwork.provenance.json",
+          "sha256": "902a5ba20f0d22a4c207406b70cb6f4dc1fea180387e3468473807ba84524055",
+          "bytes": 3177
+        },
+        {
+          "path": "shared/art/backdrop.png",
+          "sha256": "e40c18f9a3078acc3cf31a961e49a1142b21e37efda36e47372deb614bd4d1a2",
+          "bytes": 137677
+        },
+        {
+          "path": "shared/art/poster.png",
+          "sha256": "dbb5ce4ec07beb3a7e0e7b3fd7b3db787b1c4b7f4892ae84e501779e73f8de1a",
+          "bytes": 662759
+        },
+        {
+          "path": "shared/art/tadazz-logo.webp",
+          "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+          "bytes": 151654
+        },
+        {
+          "path": "theme/src/entry.tsx",
+          "sha256": "7ed93b7fc5f2d01bd54be3d47e7d2248e4384c8f10b94683f2e64ab73a668326",
+          "bytes": 23254
+        },
+        {
+          "path": "theme/src/messages.ts",
+          "sha256": "e92f4e7a8247f365b8c18c113a0ea9497d2b69735269441b54c936ac57a394c4",
+          "bytes": 9863
+        },
+        {
+          "path": "theme/src/original-artwork.tsx",
+          "sha256": "ab3f70a78913f1791b8abac6ed62042da58a9ab7c4927af16866e0e891481aa2",
+          "bytes": 93930
+        },
+        {
+          "path": "theme/src/scene-model.ts",
+          "sha256": "242b5ccd84dbdefe2fceaba8dcd1595b6c2379dc37fcc7a9965637c7e10d9978",
+          "bytes": 3517
+        },
+        {
+          "path": "theme/src/style.css",
+          "sha256": "0da4fc33805eb0a7187b9d1e90a04b0b010a32e488ef2a5e076ca1b2e11405aa",
+          "bytes": 25067
+        },
+        {
+          "path": "theme/theme.json",
+          "sha256": "fe67f5a09e233e8ce46cee3aa941f9e38216e9d322a31f140d64c606d4963e6a",
+          "bytes": 35235
+        }
+      ],
+      "manifest": {
+        "semanticEqual": true,
+        "byteEqual": false,
+        "archiveSha256": "d437dcd86f4f2a30de58b61d7a1d84e5d068cf9b3ed290bbc0d0bc1d05871f0f",
+        "sourceSha256": "ad58459d19b904653b87e54679e9b8bfacd9dbe51a24df176c107830828e191a",
+        "note": "JSON formatting only; decoded values match."
+      }
+    },
+    {
+      "id": "staff-party-original",
+      "version": "1.0.0",
+      "artifacts": [
+        {
+          "path": "/mnt/development/projects/tadazz-staff-design-evidence-494bee86-20261210/pack-b3892532-v1/staff-party-original-1.0.0.tadazz",
+          "sha256": "60595e7053f177e0a4fe268bbc24a8d4cd54110408edc0f8c6bb9422ed7962b3",
+          "bytes": 755576
+        },
+        {
+          "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/792bf185-6f1f-4c94-8440-2ba8ebd88bff/bundle.json",
+          "sha256": "4a25480f9e43722a2fa03f083662d5c49940017a2f9dda44f1a46c7355f80fe2",
+          "bytes": 2756279
+        },
+        {
+          "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/792bf185-6f1f-4c94-8440-2ba8ebd88bff/qa-sandbox-proof.json",
+          "sha256": "a772d4045565011d8daac837781f6ba02ddfeae1c94550df9431f768ef10e5f9",
+          "bytes": 4159
+        }
+      ],
+      "payloads": [
+        {
+          "path": "shared/art/backdrop.webp",
+          "sha256": "ac2dd00e12d2220a572e7c7d5278f6c19bbbe1209ccb962086fbb827a868ed85",
+          "bytes": 23074
+        },
+        {
+          "path": "shared/art/poster.webp",
+          "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409",
+          "bytes": 400318
+        },
+        {
+          "path": "shared/art/tadazz-logo.webp",
+          "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+          "bytes": 151654
+        },
+        {
+          "path": "theme/src/entry.tsx",
+          "sha256": "a26f7398bc992473805087c6b8cee9735d3955a713c22df8b88313dec15c9a9d",
+          "bytes": 22943
+        },
+        {
+          "path": "theme/src/messages.ts",
+          "sha256": "3d5951f4cb23e3545b56b16b9168232d2d71cc4034baa6e95ded1de1c1a47389",
+          "bytes": 9344
+        },
+        {
+          "path": "theme/src/original-artwork.provenance.json",
+          "sha256": "e0a1364d9a1808c61c99d3e34333de0573bbe5c82421836f14714d71538aab2e",
+          "bytes": 2801
+        },
+        {
+          "path": "theme/src/original-artwork.tsx",
+          "sha256": "2692aa5bca1ee389bd72ac5cbc2e6afa0a4e2e0e11f5877db42f4b0c26657e55",
+          "bytes": 80590
+        },
+        {
+          "path": "theme/src/scene-model.ts",
+          "sha256": "4486794f00cf0f4ec8dfed5825d14597d31ebce9038627526a4aeea2956b5630",
+          "bytes": 3501
+        },
+        {
+          "path": "theme/src/style.css",
+          "sha256": "2e6e24bd8baad785624b221bf4cdba8899b27ae6043750e0aeb550db432a8746",
+          "bytes": 22189
+        },
+        {
+          "path": "theme/theme.json",
+          "sha256": "0842e8909f86a3f414ed0beddcc9569db7e7f1ded7d11bd014d6e1c4133e5280",
+          "bytes": 34246
+        }
+      ],
+      "manifest": {
+        "semanticEqual": true,
+        "byteEqual": false,
+        "archiveSha256": "adbf0f52427f8ed6e35e22da696aa44c2999956ba6450f2d2d7be4b520695ead",
+        "sourceSha256": "0a22285af2cf3af3e839c95461b068fe53968d3e34658b12f40bb1c972a51e29",
+        "note": "JSON formatting only; decoded values match."
+      }
+    },
+    {
+      "id": "time-travellers-original",
+      "version": "1.0.0",
+      "artifacts": [
+        {
+          "path": "/mnt/development/projects/tadazz-quality-private-20261207/travel-design-494bee86-20261210/pack-0af7c5d7-v1/time-travellers-original-1.0.0.tadazz",
+          "sha256": "8f4d9610165d5a4f4409ea25c06e1cd30c0691376276fdee861326bb717fee10",
+          "bytes": 860853
+        },
+        {
+          "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/49a5c2b5-4199-46b9-afd7-8e11892121f8/bundle.json",
+          "sha256": "f52ee0ce8fdffa88aa591b8a23cff433afa5b8a571f618972216a093cdea96e9",
+          "bytes": 2902816
+        },
+        {
+          "path": "/mnt/development/projects/tadazz-external-parity-compile-494bee86-20261210/.parity-evidence/config/extensions/packages/0763e2626ab9aa306d1e1a322a4714a173ff01782026ca4a0d016e6ee0696688/jobs/49a5c2b5-4199-46b9-afd7-8e11892121f8/qa-sandbox-proof.json",
+          "sha256": "de01eb31617a3c2ac03e6cb8fb5538ad8c79ed18b70808e8e6be40c985516f3f",
+          "bytes": 544
+        }
+      ],
+      "payloads": [
+        {
+          "path": "original-artwork.provenance.json",
+          "sha256": "2d5f36f833cb77887b54c106d7b70d27069d3a7bdebbe8a0eb00a78672686116",
+          "bytes": 5043
+        },
+        {
+          "path": "shared/art/backdrop.png",
+          "sha256": "c954f440dc33a396b12ab9d11689855cef77a112b63e0f437917fa931809f675",
+          "bytes": 165761
+        },
+        {
+          "path": "shared/art/poster.webp",
+          "sha256": "61451f9324e87d9640612c9aa833b52ed21cdae53ed3a754645c84a4ee9609fd",
+          "bytes": 262718
+        },
+        {
+          "path": "shared/art/tadazz-logo.webp",
+          "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672",
+          "bytes": 151654
+        },
+        {
+          "path": "theme/src/entry.tsx",
+          "sha256": "63c9a57930e881aeb0de487375854f58f9c9768657626ff5451a081ee7fbcf88",
+          "bytes": 21679
+        },
+        {
+          "path": "theme/src/messages.ts",
+          "sha256": "0f7679e1b1a0a8d04ac67f977c1aad853a499034157b71e225972eb923925dab",
+          "bytes": 9315
+        },
+        {
+          "path": "theme/src/original-artwork.tsx",
+          "sha256": "3ca69847e611fcbb0a4dc9d7870d2c410a93d16fb6fcbdf342075bd63613b5ee",
+          "bytes": 164585
+        },
+        {
+          "path": "theme/src/original-cover.tsx",
+          "sha256": "c1dd603d1fab24935cf52c403fe203a9533ee7103ecba65437a654df6e2e649a",
+          "bytes": 3739
+        },
+        {
+          "path": "theme/src/scene-model.ts",
+          "sha256": "57a43e39562cd86b5d25ab606502a1e7ba6ed63f922a647bd6aafe76897dca52",
+          "bytes": 4626
+        },
+        {
+          "path": "theme/src/style.css",
+          "sha256": "a822a3c678cc0b83b5573cb5a754c21bf3dcad4c06536c79cd8bebf4b6658967",
+          "bytes": 28966
+        },
+        {
+          "path": "theme/theme.json",
+          "sha256": "33fb44dada02b142e0e75c8aff159cd6fa7fab01dce4676df30f18a703a9febc",
+          "bytes": 36605
+        }
+      ],
+      "manifest": {
+        "semanticEqual": true,
+        "byteEqual": false,
+        "archiveSha256": "0bea067619196d6423336cb6ee2c62594ee7fe3b19425d9aeb76c45fb514396b",
+        "sourceSha256": "81671109e59af925ad5ce3d49704d7b0ed9b52b1042918a73e22662ea7ca3bde",
+        "note": "JSON formatting only; decoded values match."
+      }
+    }
+  ],
+  "packageCompilationRepeated": false,
+  "allPinsMatch": true,
+  "nonManifestPayloadFiles": 31
+}

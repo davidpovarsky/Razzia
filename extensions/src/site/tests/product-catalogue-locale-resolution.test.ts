@@ -58,8 +58,9 @@ describe("public catalogue rendered locale resolution", () => {
       "utf8",
     )
     expect(marketing).toContain(`t("${heading}")`)
-    for (const key of literalFilterKeys)
+    for (const key of literalFilterKeys) {
       expect(filters, key).toContain(JSON.stringify(key))
+    }
     expect([...siteLanguages]).toEqual(Object.keys(expectedVisibleHeading))
   })
 

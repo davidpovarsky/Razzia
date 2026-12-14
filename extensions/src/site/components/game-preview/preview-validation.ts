@@ -14,19 +14,35 @@ export async function retryPreviewValidation<T>(
   read: (signal: AbortSignal) => Promise<T>,
   signal: AbortSignal,
 ): Promise<T> {
-  for (let attempt = 0; ; attempt += 1) {
+  signal.throwIfAborted()
+
+  try {
+    const value = await read(
+      AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+    )
     signal.throwIfAborted()
-    try {
-      const value = await read(
-        AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
-      )
-      signal.throwIfAborted()
-      return value
-    } catch (error) {
-      signal.throwIfAborted()
-      if (attempt > 0 || !isTransient(error)) {
-        throw error
-      }
+
+    return value
+  } catch (error) {
+    signal.throwIfAborted()
+
+    if (!isTransient(error)) {
+      throw error
     }
+  }
+
+  signal.throwIfAborted()
+
+  try {
+    const value = await read(
+      AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+    )
+    signal.throwIfAborted()
+
+    return value
+  } catch (error) {
+    signal.throwIfAborted()
+
+    throw error
   }
 }

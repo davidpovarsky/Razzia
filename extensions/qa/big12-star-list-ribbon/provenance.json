@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1221199798869966",
+  "status": "ASSET_CANDIDATE_SOURCE_REVIEW_ONLY",
+  "baseCommit": "a4b56c79841fed41bcdc7e281f494e14dec019f9",
+  "sourceComponentGateUnchanged": true,
+  "asset": {
+    "path": "packages/web/public/tadazz-show/celebrations/the-big-12/1.3.0/star-list-ribbon.png",
+    "sha256": "cb0d3108fa0ad25e291949d4a4b2987ce71cbb039bfc5188b3043f03cdd21b8b",
+    "bytes": 1161139,
+    "width": 2163,
+    "height": 727,
+    "mode": "RGBA",
+    "alphaBoundsAt8": [40, 135, 2119, 571],
+    "meaning": "Decorative blank ribbon only. Title stays live native editable text; no label, number, fake player or score is rasterized.",
+    "registeredThemeVersion": false
+  },
+  "originalSources": [
+    {
+      "role": "exact Star List curved ribbon composition",
+      "driveZipId": "1I-gSxYhLmzcKq1U9ugqAQF9QJcxsyQbE",
+      "zipSha256": "cb67270a48f7d18297905dc74b9b13434f26bf0c9935cccab6fcbf484477b4d7",
+      "zipMember": "17_The_star_list_leaderboard_storyboard_crop.png",
+      "path": "extensions/qa/big12-star-list-ribbon/source/17_The_star_list_leaderboard_storyboard_crop.png",
+      "sha256": "a1a47827b5569755dd2c6f0487252da17fe7e8a544d5452aa844ab08456a4eb9",
+      "bytes": 157111,
+      "width": 380,
+      "height": 270,
+      "usage": "Imagegen reference and source review at 1:1 only. Never shipped as scene art or enlarged."
+    },
+    {
+      "role": "original Big12 rose satin/material/light reference",
+      "commit": "a4b56c79841fed41bcdc7e281f494e14dec019f9",
+      "path": "extensions/qa/big12-star-list/source/04_How_to_play.png",
+      "sha256": "49fe5e4ac32251405aebca63eb7b9ef83c75b1779dd91d97142e7bc02d42d026",
+      "bytes": 1997599,
+      "width": 1672,
+      "height": 941,
+      "usage": "Full original remained unchanged in the parent branch; not cropped or replaced."
+    }
+  ],
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "transparentBackground": true,
+    "method": "High-resolution original-derived reconstruction followed by one targeted edge-cleanup edit; selected PNG copied byte-for-byte. No manual resizing, upscaling, pixel retouch or background replacement of the asset.",
+    "attempts": [
+      {
+        "attempt": 1,
+        "localOutput": "generated_images/exec-40d52af9-c3a3-4f46-a7e0-81f5eec06373.png",
+        "sha256": "cb7c5487fb27dc6d4e313e57036c828e8034e5c1f1c9dbd898c17a25e466de27",
+        "bytes": 1209245,
+        "width": 2163,
+        "height": 727,
+        "selected": false,
+        "prompt": "Create a faithful high-resolution, transparent-background production cutout of ONLY the blank pink title ribbon at the top of reference image 1 (the tiny original The Big 12 'THE STAR LIST' storyboard). Reference image 2 is the full original Big12 artwork and should guide the rose-pink satin material, polished 3D highlights and warm soft shading, but do NOT copy its cream How to Play plaque or its tall flowing border ribbons. Reconstruct the small reference at high resolution; do not enlarge or resample its pixels. This is a carefully matched derivative, not a new redesign. Ribbon geometry: a very wide, shallow banner, approximately 4.7 to 1 visible width-to-height; slightly arched upper and lower edges bowing gently upward at the middle; a broad uninterrupted front writing face; short matching folded fish-tail ends at BOTH left and right, with the same small inward notches and angled tips as reference 1. Pale luminous rose-pink front, richer fuchsia folds/undersides, subtle thin highlights along the edges, softly rounded realistic 3D thickness and refined satin finish. Keep the ribbon mostly front-facing, almost symmetrical, with only the gentle shallow perspective in the original. It must be COMPLETELY BLANK: remove all lettering including THE STAR LIST; no symbols, stars, numbers, labels, logos, trophies, players, other props or scene background. Do not add bows, dramatic loops, long hanging tails, cream panels or extra decoration. The central area must remain broad and quiet for a real editable live title to be layered by the application. Isolate the entire ribbon with clean alpha transparency; any tiny contact shading stays confined to its folded edges. Use a wide landscape image, the ribbon large across the canvas with modest transparent margins. Preserve both tips fully, crisp high-quality edges, no checkerboard painted into the image.",
+        "references": [
+          "17_The_star_list_leaderboard_storyboard_crop.png",
+          "04_How_to_play.png"
+        ],
+        "reason": "Matched shape and pink satin; apparent peripheral white/red matte led to targeted edge-cleanup request."
+      },
+      {
+        "attempt": 2,
+        "localOutput": "generated_images/exec-a3f21b2d-10fa-42f4-af42-a59389873383.png",
+        "sha256": "cb0d3108fa0ad25e291949d4a4b2987ce71cbb039bfc5188b3043f03cdd21b8b",
+        "selected": true,
+        "prompt": "Edit reference image 1, the newly reconstructed blank pink ribbon. Preserve its exact overall shallow arched ribbon geometry, wide broad blank front, approximately 4.7:1 visible silhouette, short folded fish-tail ends, pale rose satin face and fuchsia folded undersides. Reference images 2 and 3 remain the original Star List composition and full original Big12 material reference; do not add any objects or lettering from them. Make ONLY a production cutout edge cleanup: remove every stray white halo, white speck, bright red fringe, dark matte, semi-transparent haze and disconnected pixel outside the actual ribbon, especially above the upper curve and beneath the lower edge. Give it a single continuous, smooth, crisp, naturally anti-aliased alpha silhouette with proper opaque satin material inside, transparent pixels outside, and no outline stroke. Preserve the subtle intrinsic edge highlights on the ribbon itself, not an external white border. The image must contain this one completely BLANK ribbon and nothing else: no text, stars, symbols, shadows on a background, checkerboard or scene. Keep both tips fully visible, with comparable size and modest transparent margins. Transparent background.",
+        "references": [
+          "attempt1",
+          "17_The_star_list_leaderboard_storyboard_crop.png",
+          "04_How_to_play.png"
+        ],
+        "reason": "Selected after visual inspection of exact alpha compositing over lilac and the retained native backdrop. Blank face, shallow curved silhouette, both fish-tail folds and material correspond to the original reference."
+      }
+    ]
+  },
+  "review": {
+    "reviewer": "agent-c988363d51594eb4b8f23c2cde0d1b63",
+    "originalsOpened": true,
+    "derivativeOpened": true,
+    "exactAlphaCompositionOpened": true,
+    "inspectionPath": "extensions/qa/big12-star-list-ribbon/evidence/ribbon-alpha-review-v2.png",
+    "inspectionSha256": "2513c9e4db01ca5f0026b87f08cccff6e85392feddaec41dda8ef243a40d99b7",
+    "inspectionBytes": 1372041,
+    "inspectionRenderer": "SVG document with the unchanged PNG as an image layer, rasterized locally by Sharp; not a browser or app screenshot.",
+    "retainedBackdropSha256": "cfa592ffabb32de05cbedb28c3c341923b83099da50d756cf696d3c90b474c72",
+    "sourceOnlySuggestedTextAreaPx": {
+      "x": 330,
+      "y": 225,
+      "width": 1500,
+      "height": 190
+    },
+    "nativePlacementVerified": false,
+    "independentAcceptance": false
+  },
+  "limitations": [
+    "Faithful original-derived reconstruction, not pixel-identical original artwork.",
+    "The small reference is insufficient to prove every subtle fold or texture pixel; high-resolution satin details are reconstructed.",
+    "This commit contains only the decorative asset, source reference, provenance and inspection evidence. No renderer, Stage, Leaderboard, CSS, theme registry or live catalogue integration changed.",
+    "Native editable title layout, typography, phone/RTL fit, pause/replay and original-before/current-after acceptance remain pending on a separately reviewed successor.",
+    "The original a4b56c7 component gate remains frozen and does not include this ribbon. The previous missing-ribbon gap is not yet closed in the native UI."
+  ],
+  "nativeRuntime": "NOT_RUN",
+  "deployment": "NOT_DEPLOYED",
+  "preparedAtUtc": "2026-12-10T05:42:56.748600+00:00"
+}

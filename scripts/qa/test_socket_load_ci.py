@@ -8,6 +8,7 @@ import gzip
 import importlib.util
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,6 +23,147 @@ BASE = (
     Path(__file__).resolve().parents[2]
     / "docs/quality-lab/evidence/answer-progress-20261207/before"
 )
+
+
+PHASE_PUBLICATION_CONTROL = r"""
+import assert from "node:assert/strict"
+import fs from "node:fs"
+import { join } from "node:path"
+import vm from "node:vm"
+
+const [mode, directory, source, phaseJson] = process.argv.slice(1)
+const phases = JSON.parse(phaseJson)
+const phasePath = join(directory, "phase.txt")
+const pendingPath = phasePath + ".owned-control.tmp"
+const previous = "join-ramp"
+const next = "start-rooms"
+fs.writeFileSync(phasePath, previous, { flag: "wx", mode: 0o600 })
+const checkpoints = []
+let observations = []
+let opened = undefined
+let closeCount = 0
+let unlinkCount = 0
+const controlledWrite = (file, value) => {
+  // The old path form opens with its original default "w". The current
+  // producer supplies the already exclusively opened temporary descriptor.
+  const ownsDescriptor = typeof file === "string"
+  const descriptor = ownsDescriptor ? fs.openSync(file, "w") : file
+  try {
+    observations.push(fs.readFileSync(phasePath, "utf8").trim())
+    fs.writeSync(descriptor, value.slice(0, 1))
+    observations.push(fs.readFileSync(phasePath, "utf8").trim())
+    if (mode === "write-failure") {
+      throw new Error("Synthetic write failure")
+    }
+    fs.writeFileSync(descriptor, value.slice(1))
+  } finally {
+    if (ownsDescriptor) {
+      fs.closeSync(descriptor)
+    }
+  }
+}
+const context = {
+  phase: previous,
+  phasePath,
+  checkpoints,
+  now: () => "controlled-publication-time",
+  randomUUID: () => "owned-control",
+  openSync: (path, flags, permissions) => {
+    assert.equal(path, pendingPath)
+    assert.equal(flags, "wx")
+    assert.equal(permissions, 0o600)
+    opened = fs.openSync(path, flags, permissions)
+    return opened
+  },
+  writeFileSync: controlledWrite,
+  closeSync: (descriptor) => {
+    assert.equal(descriptor, opened)
+    fs.closeSync(descriptor)
+    closeCount += 1
+  },
+  renameSync: (from, to) => {
+    assert.equal(from, pendingPath)
+    assert.equal(to, phasePath)
+    assert.equal(fs.readFileSync(from, "utf8"), next)
+    if (mode === "rename-failure") {
+      throw new Error("Synthetic rename failure")
+    }
+    fs.renameSync(from, to)
+  },
+  unlinkSync: (path) => {
+    assert.equal(path, pendingPath)
+    unlinkCount += 1
+    fs.unlinkSync(path)
+  },
+}
+const mark = vm.runInNewContext('"use strict";\n' + source + "\nmark", context)
+
+if (mode === "window") {
+  mark(next)
+  assert.deepEqual(observations, [previous, previous])
+  assert(observations.every((phase) => phases.includes(phase)))
+  assert.equal(fs.readFileSync(phasePath, "utf8"), next)
+  assert.equal(fs.statSync(phasePath).mode & 0o777, 0o600)
+  assert.deepEqual(fs.readdirSync(directory), ["phase.txt"])
+  assert.equal(closeCount, 1)
+  assert.equal(unlinkCount, 0)
+  assert.throws(() => fs.fstatSync(opened), { code: "EBADF" })
+  assert.equal(checkpoints.length, 1)
+  assert.equal(checkpoints[0].phase, next)
+  assert.equal(checkpoints[0].at, "controlled-publication-time")
+  const atomicObservations = [...observations]
+
+  // Original direct-write statement, deliberately retained as a negative
+  // control under the same deterministic empty/partial write observation.
+  fs.writeFileSync(phasePath, previous)
+  observations = []
+  const directWrite = vm.runInNewContext(
+    '"use strict";\n(name) => writeFileSync(phasePath, name)',
+    context,
+  )
+  directWrite(next)
+  assert.deepEqual(observations, ["", next.slice(0, 1)])
+  assert(observations.every((phase) => !phases.includes(phase)))
+  assert.equal(fs.readFileSync(phasePath, "utf8"), next)
+  console.log(JSON.stringify({
+    mode,
+    atomicObservations,
+    oldDirectWriteObservations: observations,
+    finalPhase: next,
+    checkpointCount: 1,
+  }))
+} else if (mode === "collision") {
+  fs.writeFileSync(pendingPath, "unowned-for-this-publication", {
+    flag: "wx",
+    mode: 0o600,
+  })
+  assert.throws(() => mark(next), { code: "EEXIST" })
+  assert.equal(fs.readFileSync(phasePath, "utf8"), previous)
+  assert.equal(fs.readFileSync(pendingPath, "utf8"), "unowned-for-this-publication")
+  assert.equal(opened, undefined)
+  assert.equal(closeCount, 0)
+  assert.equal(unlinkCount, 0)
+  assert.equal(checkpoints.length, 0)
+  console.log(JSON.stringify({ mode, previousPreserved: true, unownedPreserved: true }))
+} else {
+  assert(["write-failure", "rename-failure"].includes(mode))
+  assert.throws(() => mark(next), /Synthetic (write|rename) failure/u)
+  assert.equal(fs.readFileSync(phasePath, "utf8"), previous)
+  assert.deepEqual(observations, [previous, previous])
+  assert.deepEqual(fs.readdirSync(directory), ["phase.txt"])
+  assert.equal(closeCount, 1)
+  assert.equal(unlinkCount, 1)
+  assert.throws(() => fs.fstatSync(opened), { code: "EBADF" })
+  assert.equal(checkpoints.length, 0)
+  console.log(JSON.stringify({
+    mode,
+    previousPreserved: true,
+    descriptorClosed: true,
+    ownedTemporaryRemoved: true,
+    checkpointCount: 0,
+  }))
+}
+"""
 
 
 class SocketLoadEvidenceTests(unittest.TestCase):
@@ -324,6 +466,49 @@ class SocketLoadEvidenceTests(unittest.TestCase):
         receipt["startupBinding"]["receivedChallengeSha256"] = "c" * 64
         with self.assertRaisesRegex(lab.GateError, "Readiness challenge differs"):
             lab.verify_score_fault(receipt, 1, self.candidate, sources, self.harness)
+
+
+    def phase_publication_control(self, mode):
+        """Execute only the current private publisher, not the load driver."""
+        source = Path(__file__).with_name("socket_load.mjs").read_text()
+        start = "const mark = (name) => {"
+        end = "\nconst availableMemory ="
+        self.assertEqual(source.count(start), 1)
+        self.assertEqual(source.count(end), 1)
+        body = start + source.split(start, 1)[1].split(end, 1)[0]
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [
+                    "node", "--input-type=module", "--eval",
+                    PHASE_PUBLICATION_CONTROL, mode, directory, body,
+                    json.dumps(lab.PHASES),
+                ],
+                cwd=Path(__file__).resolve().parents[2],
+                text=True, capture_output=True, timeout=10,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_phase_publication_preserves_complete_labels_and_exposes_old_write_window(self):
+        result = self.phase_publication_control("window")
+        self.assertEqual(result["atomicObservations"], ["join-ramp", "join-ramp"])
+        self.assertEqual(result["oldDirectWriteObservations"], ["", "s"])
+        self.assertEqual(result["finalPhase"], "start-rooms")
+        self.assertEqual(result["checkpointCount"], 1)
+
+    def test_phase_publication_does_not_overwrite_or_remove_unowned_temporary(self):
+        result = self.phase_publication_control("collision")
+        self.assertIs(result["previousPreserved"], True)
+        self.assertIs(result["unownedPreserved"], True)
+
+    def test_phase_publication_failures_close_and_remove_only_owned_temporary(self):
+        for mode in ("write-failure", "rename-failure"):
+            with self.subTest(mode=mode):
+                result = self.phase_publication_control(mode)
+                self.assertIs(result["previousPreserved"], True)
+                self.assertIs(result["descriptorClosed"], True)
+                self.assertIs(result["ownedTemporaryRemoved"], True)
+                self.assertEqual(result["checkpointCount"], 0)
 
 
 if __name__ == "__main__":

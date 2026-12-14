@@ -5,10 +5,10 @@ export interface Faq {
   link?: { label: string; href: string }
 }
 
-export const faqGroups: readonly {
+export const faqGroups: ReadonlyArray<{
   title: string
   questions: readonly Faq[]
-}[] = [
+}> = [
   {
     title: "Getting started",
     questions: [

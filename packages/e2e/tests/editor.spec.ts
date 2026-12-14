@@ -548,7 +548,7 @@ test("uses original Studio controls for every card kind, keyboard navigation and
   const originalSelect = await kindSelect.elementHandle()
   const expectOriginalSelectFocused = async () => {
     expect(
-      await originalSelect?.evaluate((select) => ({
+      await originalSelect.evaluate((select) => ({
         connected: select.isConnected,
         active: document.activeElement === select,
       })),

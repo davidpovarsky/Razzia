@@ -1,0 +1,33 @@
+{
+  "productSource": "45dbbadda66f394edccdc1a7b8ce010b8cc7bedb",
+  "baseSource": "2fa1fb9c2d8cf66725f99c16f7c1d42d4dd712a7",
+  "status": "BOUNDED_VISUAL_REVIEW_PASSED_AWAITING_INDEPENDENT_ACCEPTANCE",
+  "reviewer": "agent-staff-a98c060f",
+  "openedFinalCases": [
+    "royal-long-ranking-en",
+    "magic-long-ranking-he",
+    "sports-long-ranking-he",
+    "retro-long-ranking-en",
+    "sports-countdown-long-scores-en",
+    "school-ranking-control-before",
+    "school-ranking-control-after",
+    "royal-countdown-long-scores-he"
+  ],
+  "observations": [
+    "All four final leaderboards keep the full names and scores inside their frames with visible inline gutters.",
+    "The longest Sports score is about 40.7 px; Royal and Magic preserve the full 53 px score size even at ten digits.",
+    "Royal bottom cards keep full team names at 23 px and scores at 36 px, with the original emblem and materials.",
+    "Sports panels have an explicit gap between full names and scores; the large numbers remain about 47 px.",
+    "Current School 1.1 is visibly unchanged, with exact PNG equality against 2fa.",
+    "Original artwork, approved fonts, Royal #041025 numeral and game content were not replaced."
+  ],
+  "limitations": [
+    "Controlled Chromium projector renderer scope",
+    "No physical device, WebKit, authenticated product-route, persistence or deployment acceptance"
+  ],
+  "portsReleased": [
+    45420,
+    45430
+  ],
+  "rawReportsPreserved": true
+}

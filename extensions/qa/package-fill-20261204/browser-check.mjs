@@ -19,7 +19,8 @@ await mkdir(evidence, { recursive: true })
 const receipts = []
 const errors = []
 const blocked = []
-let server, browser
+let server = undefined,
+  browser = undefined
 const assert = (value, message) => {
   if (!value) {
     throw new Error(message)
@@ -115,10 +116,10 @@ try {
     const projected = await page
       .locator('[data-testid="package-box"]')
       .screenshot({ animations: "disabled" })
-    await writeFile(resolve(evidence, name + "-css.png"), css)
-    await writeFile(resolve(evidence, name + "-package.png"), projected)
+    await writeFile(resolve(evidence, `${name}-css.png`), css)
+    await writeFile(resolve(evidence, `${name}-package.png`), projected)
     const result = await page.evaluate(
-      async ({ css, projected }) => {
+      async ({ css: cssSource, projected: projectedSource }) => {
         async function pixels(source) {
           const image = new Image()
           image.src = source
@@ -135,8 +136,8 @@ try {
             data: ctx.getImageData(0, 0, image.width, image.height).data,
           }
         }
-        const a = await pixels(css),
-          b = await pixels(projected)
+        const a = await pixels(cssSource),
+          b = await pixels(projectedSource)
 
         if (a.width !== b.width || a.height !== b.height) {
           throw new Error("Screenshot geometry differs")
@@ -165,13 +166,13 @@ try {
         }
       },
       {
-        css: "data:image/png;base64," + css.toString("base64"),
-        projected: "data:image/png;base64," + projected.toString("base64"),
+        css: `data:image/png;base64,${css.toString("base64")}`,
+        projected: `data:image/png;base64,${projected.toString("base64")}`,
       },
     )
     assert(
       result.maximumChannelDifference <= 3 && result.meanChannelDifference <= 1,
-      "CSS/PNG gradient differs: " + JSON.stringify(result),
+      `CSS/PNG gradient differs: ${JSON.stringify(result)}`,
     )
 
     return result
@@ -243,21 +244,21 @@ try {
   })
   for (const angle of [0, 90, 135]) {
     await check(
-      "landscape native CSS and package PNG agree at " + angle + " degrees",
+      `landscape native CSS and package PNG agree at ${angle} degrees`,
       async () => {
         await page.evaluate(
-          (angle) =>
+          (gradientAngle) =>
             window.packageFillQa.fill({
               kind: "linear-gradient",
               from: "#112233",
               to: "#abcdef",
-              angle,
+              angle: gradientAngle,
             }),
           angle,
         )
         await ready()
 
-        return compare("landscape-" + angle)
+        return compare(`landscape-${angle}`)
       },
     )
   }
@@ -344,7 +345,7 @@ try {
     "encoder failure is recorded and a later explicit valid selection recovers",
     async () => {
       await page.evaluate(() => {
-        HTMLCanvasElement.prototype.toDataURL = function () {
+        HTMLCanvasElement.prototype.toDataURL = function toDataURL() {
           throw new Error("Synthetic encoding denial")
         }
         window.packageFillQa.fill({ kind: "solid", color: "#908070" })

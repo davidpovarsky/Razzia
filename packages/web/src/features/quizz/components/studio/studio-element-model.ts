@@ -296,6 +296,7 @@ export function removeStudioAnswer(
 
 function selectedSequenceTheme(snapshot: StudioSnapshot) {
   const { extras, item } = selectedStudioCard(snapshot)
+
   return (
     resolveSequenceTheme(
       extras.defaults,
@@ -338,11 +339,18 @@ export function studioElementStyle(
   }
 }
 
+interface StudioThemeElementOptions {
+  registry: ShowThemeRegistry | undefined
+  policy: readonly ThemeEditableElement[] | undefined
+}
+
 export function studioThemeElement(
   snapshot: StudioSnapshot,
   id: string,
-  registry: ShowThemeRegistry = showThemeRegistry,
-  policy?: readonly ThemeEditableElement[],
+  { registry = showThemeRegistry, policy }: StudioThemeElementOptions = {
+    registry: undefined,
+    policy: undefined,
+  },
 ) {
   const theme = selectedSequenceTheme(snapshot)
   const definition = registry.get(theme.id, theme.version)
@@ -378,7 +386,7 @@ export function applyStudioElementStyle(
 
   const { extras, item } = selectedStudioCard(snapshot)
   const theme = selectedSequenceTheme(snapshot)
-  const declaration = studioThemeElement(snapshot, id, registry, policy)
+  const declaration = studioThemeElement(snapshot, id, { registry, policy })
 
   if (id.startsWith("theme:") && !declaration) {
     return
@@ -415,6 +423,7 @@ export function applyStudioElementStyle(
   }
 
   const base = extras.defaults.showTheme ?? createDefaultShowTheme()
+
   if (
     scope === "game" &&
     base.id === theme.id &&
@@ -441,8 +450,11 @@ export function applyStudioElementStyle(
     const effective =
       resolveSequenceTheme(extras.defaults, extras.timeline, index) ??
       createDefaultShowTheme()
-    if (effective.id !== theme.id || effective.version !== theme.version)
+
+    if (effective.id !== theme.id || effective.version !== theme.version) {
       continue
+    }
+
     if (scope === "card" && entry.id !== item?.id) {
       continue
     }

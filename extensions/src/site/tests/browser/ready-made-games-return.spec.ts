@@ -1,0 +1,77 @@
+import { expect, test, type Page } from "@playwright/test"
+
+async function expectReturnedFilters(page: Page) {
+  const gallery = page.getByRole("region", { name: "Ready-made games" })
+  await expect(gallery).toBeVisible()
+  await expect(gallery.getByLabel("Occasion")).toHaveValue("family")
+  await expect(
+    gallery.getByRole("searchbox", { name: "Search games" }),
+  ).toHaveValue("Guess")
+  const trigger = gallery.locator(".catalogue-filter-trigger")
+  await expect(trigger).toHaveAttribute("aria-expanded", "false")
+  await trigger.click()
+  await expect(gallery.getByLabel("Duration", { exact: true })).toHaveValue(
+    "short",
+  )
+  await expect(gallery.getByLabel("Who is playing?")).toHaveValue("Families")
+  await expect(gallery.getByLabel("Game format")).toHaveValue("Trivia")
+  await expect(gallery.locator("[data-catalogue-card]")).toHaveCount(1)
+  await expect(
+    gallery.locator('[data-catalogue-card="great-guessoff"]'),
+  ).toBeVisible()
+}
+
+test("public catalogue preserves same-visit filters on product and preview return, then clears a new visit", async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => {
+    errors.push(error.message)
+  })
+  await page.setViewportSize({ width: 1363, height: 936 })
+  await page.goto("/?view=store&occasion=family&lng=en")
+  const gallery = page.getByRole("region", { name: "Ready-made games" })
+  await expect(gallery).toBeVisible()
+  await gallery.getByRole("searchbox", { name: "Search games" }).fill("Guess")
+  await gallery.locator(".catalogue-filter-trigger").click()
+  await gallery.getByLabel("Duration", { exact: true }).selectOption("short")
+  await gallery.getByLabel("Who is playing?").selectOption("Families")
+  await gallery.getByLabel("Game format").selectOption("Trivia")
+  const card = gallery.locator('[data-catalogue-card="great-guessoff"]')
+  await expect(gallery.locator("[data-catalogue-card]")).toHaveCount(1)
+  await expect(card).toBeVisible()
+  await card.locator(".catalogue-title-link").click()
+  await expect(page).toHaveURL(/\?view=product&game=great-guessoff$/u)
+  await page.getByRole("button", { name: "Games", exact: true }).click()
+  await expect(page).toHaveURL(/\?view=store&occasion=family$/u)
+  await expectReturnedFilters(page)
+
+  await gallery.locator('[data-catalogue-preview="great-guessoff"]').click()
+  await expect(page).toHaveURL(/\?view=preview&game=great-guessoff$/u)
+  await expect(page.getByTestId("marketing-native-demo")).toBeVisible()
+  await page.goBack()
+  await expect(page).toHaveURL(/\?view=store&occasion=family$/u)
+  await expectReturnedFilters(page)
+
+  await page
+    .locator(".site-header")
+    .getByRole("button", { name: "How it works", exact: true })
+    .click()
+  await expect(page).toHaveURL(/\?view=how$/u)
+  await page
+    .locator(".site-header")
+    .getByRole("button", { name: "Ready-made games", exact: true })
+    .click()
+  await expect(page).toHaveURL(/\?view=store$/u)
+  await expect(gallery).toBeVisible()
+  await expect(gallery.getByLabel("Occasion")).toHaveValue("")
+  await expect(
+    gallery.getByRole("searchbox", { name: "Search games" }),
+  ).toHaveValue("")
+  await expect(gallery.locator(".filter-count")).toHaveCount(0)
+  await gallery.locator(".catalogue-filter-trigger").click()
+  await expect(gallery.getByLabel("Duration", { exact: true })).toHaveValue("")
+  await expect(gallery.getByLabel("Who is playing?")).toHaveValue("")
+  await expect(gallery.getByLabel("Game format")).toHaveValue("")
+  expect(errors).toEqual([])
+})

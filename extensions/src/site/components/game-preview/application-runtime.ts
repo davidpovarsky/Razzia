@@ -58,14 +58,13 @@ export async function loadApplicationPreviewRuntime(
       throw new Error("Preview unavailable")
     }
 
-    return readRuntimeArtifact(
-      file,
-      signal,
+    return readRuntimeArtifact(file, signal, {
       publicExample,
       token,
-      fetch,
-      publicExample === "managed-client" ? managedClientHeaders() : {},
-    )
+      request: fetch,
+      managedHeaders:
+        publicExample === "managed-client" ? managedClientHeaders() : {},
+    })
   }
   const [module, cssBytes] = await Promise.all([
     read("renderer.mjs"),

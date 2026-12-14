@@ -594,9 +594,11 @@ function Status({
 function OriginalLeaderboard({
   data,
   approved = false,
+  fitSchoolNames = false,
 }: {
   data: TadazzV4Data
   approved?: boolean
+  fitSchoolNames?: boolean
 }) {
   const labels = labelsFor(data)
   const entries = data.teams ?? []
@@ -631,7 +633,16 @@ function OriginalLeaderboard({
               {pad(offset + index + 1)}
             </span>
             <strong className="team-name tz-team-name" dir="auto">
-              {entry.name}
+              {fitSchoolNames ? (
+                <StageFitText
+                  as="span"
+                  className="sf-leader-name-fit"
+                  text={entry.name}
+                  minFontSize={24}
+                />
+              ) : (
+                entry.name
+              )}
             </strong>
             <span className="team-score tz-team-score">
               {entry.score}
@@ -835,7 +846,9 @@ export function OriginalThemeScene({
 
     switch (scene) {
       case "leaderboard":
-        schoolEvent = <OriginalLeaderboard data={data} approved />
+        schoolEvent = (
+          <OriginalLeaderboard data={data} approved fitSchoolNames />
+        )
 
         break
 

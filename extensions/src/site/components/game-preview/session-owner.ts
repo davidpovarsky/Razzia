@@ -119,8 +119,13 @@ export function createPreviewSessionOwner({
   function reportFailure(
     activation: Activation,
     stage: PreviewFailureStage,
-    error?: unknown,
-    reason?: PreviewUnavailableReason,
+    {
+      error,
+      reason,
+    }: {
+      error?: unknown
+      reason?: PreviewUnavailableReason
+    },
   ) {
     if (!owns(activation) || activation.failureReported) {
       return
@@ -140,7 +145,10 @@ export function createPreviewSessionOwner({
     stage: PreviewFailureStage = "interaction",
     error?: unknown,
   ) {
-    reportFailure(activation, stage, error, "playback-unavailable")
+    reportFailure(activation, stage, {
+      error,
+      reason: "playback-unavailable",
+    })
     await release(activation).catch(() => undefined)
 
     if (owns(activation)) {
@@ -182,12 +190,10 @@ export function createPreviewSessionOwner({
 
       if (!(await activation.lease.ready())) {
         if (owns(activation)) {
-          reportFailure(
-            activation,
-            "cleanup",
-            undefined,
-            "playback-unavailable",
-          )
+          reportFailure(activation, "cleanup", {
+            error: undefined,
+            reason: "playback-unavailable",
+          })
           emit({ status: "unavailable", reason: "playback-unavailable" })
         }
 
@@ -230,7 +236,10 @@ export function createPreviewSessionOwner({
               reason.data === "playback-unavailable" ||
               reason.data === "stale-revision")
           ) {
-            reportFailure(activation, "admission", undefined, reason.data)
+            reportFailure(activation, "admission", {
+              error: undefined,
+              reason: reason.data,
+            })
           }
 
           emit({
@@ -244,12 +253,10 @@ export function createPreviewSessionOwner({
         activation.session = result.session
 
         if (!sessionMatchesSelection(result.session, selected)) {
-          reportFailure(
-            activation,
-            "admission",
-            undefined,
-            "renderer-unavailable",
-          )
+          reportFailure(activation, "admission", {
+            error: undefined,
+            reason: "renderer-unavailable",
+          })
           await release(activation)
 
           if (owns(activation)) {

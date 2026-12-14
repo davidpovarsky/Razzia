@@ -1,3 +1,4 @@
+import { PackageError } from "../packages/error"
 import fs from "node:fs"
 import path from "node:path"
 import { createHash, randomUUID } from "node:crypto"
@@ -13,6 +14,10 @@ import { CompositeStorageError } from "../storage/error"
 import { CompositeStorageService } from "../storage/service"
 import type { StorageInjections } from "../storage/sidecar"
 import { publicGameCatalogueEnabled } from "./public-preview-source"
+import {
+  publicPackageConfigured,
+  readConfiguredPublicPackage,
+} from "../packages/public-configuration"
 
 const receiptFields = {
   catalogueId: z.string().regex(/^[a-z0-9-]{1,80}$/u),
@@ -46,13 +51,46 @@ export function installPublicCatalogueGame(
 
   // Identity is taken from the approved, editable authored template, not
   // from the customer's subsequently edited copy.
+  const packageConfigured = publicPackageConfigured(catalogueId)
+  const publication = packageConfigured
+    ? readConfiguredPublicPackage(catalogueId)
+    : null
+
+  if (packageConfigured && !publication) {
+    throw new CompositeStorageError(
+      "Public package unavailable",
+      StatusCodes.NOT_FOUND,
+    )
+  }
+
+  if (publication) {
+    if (!injections.installPublicPackage) {
+      throw new CompositeStorageError(
+        "Package installation unavailable",
+        StatusCodes.SERVICE_UNAVAILABLE,
+      )
+    }
+
+    try {
+      injections.installPublicPackage(publication)
+    } catch (error) {
+      if (error instanceof PackageError) {
+        throw new CompositeStorageError(error.code, error.status)
+      }
+
+      throw error
+    }
+  }
+
   const celebration = celebrationGame(catalogueId)
-  const show = celebration
-    ? celebrationShow(celebration, { editable: true })
-    : example.show
-  const templateRevision = createHash("sha256")
-    .update(JSON.stringify(show))
-    .digest("hex")
+  const show =
+    publication?.show ??
+    (celebration
+      ? celebrationShow(celebration, { editable: true })
+      : example.show)
+  const templateRevision = publication
+    ? publication.context.publicationDigest
+    : createHash("sha256").update(JSON.stringify(show)).digest("hex")
   const service = new CompositeStorageService(injections)
   const receiptPath = injections.getPath(
     `extensions/gallery-installs/${example.metadata.id}.json`,

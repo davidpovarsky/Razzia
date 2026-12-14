@@ -26,11 +26,15 @@ export function recapElapsedMs(playback: RecapPlayback, now = Date.now()) {
   )
 }
 
+interface RecapPageOptions {
+  durationMs: number
+  repeat?: boolean
+}
+
 export function recapPageAt(
   elapsedMs: number,
   pages: number,
-  durationMs: number,
-  repeat = false,
+  { durationMs, repeat = false }: RecapPageOptions,
 ) {
   const count = Math.max(1, Math.floor(pages))
   const page = Math.floor(
@@ -55,8 +59,11 @@ export function createRecapPager(
   let elapsed = recapElapsedMs(initial, anchor)
   let paused = initial.paused === true
   let active = true
-  let page = recapPageAt(elapsed, pages, initial.durationMs, initial.repeat)
-  let timer: ReturnType<typeof setTimeout> | undefined
+  let page = recapPageAt(elapsed, pages, {
+    durationMs: initial.durationMs,
+    repeat: initial.repeat,
+  })
+  let timer: ReturnType<typeof setTimeout> | undefined = undefined
   const cancel = () => {
     if (timer !== undefined) {
       clearTimeout(timer)
@@ -72,12 +79,10 @@ export function createRecapPager(
     }
 
     const current = currentElapsed()
-    const nextPage = recapPageAt(
-      current,
-      pages,
-      playback.durationMs,
-      playback.repeat,
-    )
+    const nextPage = recapPageAt(current, pages, {
+      durationMs: playback.durationMs,
+      repeat: playback.repeat,
+    })
 
     if (page !== nextPage) {
       page = nextPage

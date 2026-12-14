@@ -218,6 +218,17 @@ export class RoundManager {
   getAnsweredPlayerIds(): Set<string> {
     return new Set(this.playersAnswers.map((a) => a.playerId))
   }
+  getHostAnsweredPlayerIds(): Set<string> {
+    // Reveal clears the live vote buffer, but the host still needs the scored
+    // question's answers. Its ledger also follows socket identity on reconnect.
+    // A new question, replay or cancelled vote clears the reveal snapshot.
+    const answers = this.latestRevealDistribution
+      ? (this.questionLedger.get(this.currentQuestion)?.answers ??
+        this.playersAnswers)
+      : this.playersAnswers
+
+    return new Set(answers.map((answer) => answer.playerId))
+  }
   hasPlayerAnswered(playerId: string): boolean {
     return this.playersAnswers.some((a) => a.playerId === playerId)
   }
@@ -1101,12 +1112,10 @@ export class RoundManager {
       QUESTION_SCORING,
     )
     this.opts.players.replace(sortedPlayers)
-    this.opts.onQuestionScored?.(sortedPlayers)
     const scoring = QUESTION_SCORING[this.question.type]
 
-    // Immediate personal result to each player based on THIS question's contribution
-    sortedPlayers.forEach((player, index) => {
-      const aheadPlayer = sortedPlayers[index - 1]
+    // Reveal consumers need this question's verdict, not the last ledger entry.
+    const questionScores = sortedPlayers.map((player) => {
       const playerAnswer = this.playersAnswers.find(
         (a) => a.playerId === player.id,
       )
@@ -1119,6 +1128,15 @@ export class RoundManager {
       const penalty =
         !correct && playerAnswer ? (this.question.penalty ?? 0) : 0
       const delta = correct ? earned : -penalty
+
+      return { ...player, lastCorrect: correct, lastPoints: delta }
+    })
+    this.opts.onQuestionScored?.(questionScores)
+
+    // Immediate personal result to each player based on THIS question's contribution
+    questionScores.forEach((player, index) => {
+      const aheadPlayer = questionScores[index - 1]
+      const { lastCorrect: correct, lastPoints: delta } = player
       this.opts.send(player.id, STATUS.SHOW_RESULT, {
         correct,
         message: correct ? "game:correct" : "game:wrong",
@@ -1128,7 +1146,7 @@ export class RoundManager {
         aheadOfMe: aheadPlayer ? aheadPlayer.username : null,
       })
     })
-    this.recordHistory(currentPlayers, sortedPlayers)
+    this.recordHistory(currentPlayers, questionScores)
     // The coordinator can synchronously enter closing or finish. Publish the
     // authoritative leaderboard and durable checkpoint before that transition.
     this.leaderboard = sortedPlayers
@@ -1424,8 +1442,9 @@ export class RoundManager {
     }
 
     const connected = this.opts.players.getAll().filter((p) => p.connected)
+    const answeredIds = this.getAnsweredPlayerIds()
     const everyoneAnswered = connected.every((player) =>
-      this.playersAnswers.some((a) => a.playerId === player.id),
+      answeredIds.has(player.id),
     )
 
     if (connected.length > 0 && everyoneAnswered) {

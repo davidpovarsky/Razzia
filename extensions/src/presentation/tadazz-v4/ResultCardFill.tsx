@@ -1,6 +1,6 @@
-/** Full-card, non-interactive result layer. The native result clock owns
- * the transform and verdict classes no second animation or timer lives here.
- * Keep the existing hooks for the editor, preview and authoritative reveal. */
+// Full-card, non-interactive result layer. The native result clock owns
+// the transform and verdict classes no second animation or timer lives here.
+// Keep the existing hooks for the editor, preview and authoritative reveal.
 export function ResultCardFill({
   result,
   percentage,

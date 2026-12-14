@@ -7,7 +7,11 @@ export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
   const t = useSiteText()
   const importing = useRouterState({
     select: (state) => {
-      const { import: importMode } = state.location.search
+      const search: unknown = state.location.search
+      const importMode =
+        typeof search === "object" && search !== null && "import" in search
+          ? search.import
+          : undefined
 
       return importMode === 1 || importMode === "1"
     },

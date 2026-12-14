@@ -176,6 +176,217 @@ class OperatorMetadataTests(unittest.TestCase):
         value.update(changes)
         operator.write_json(path, value)
 
+
+    def diagnostic(self, report):
+        operator.write_json(self.evidence / "playwright-report.json", report)
+        return operator.failure_diagnostic(self.lane(), self.evidence)
+
+    def failed_report(self):
+        report = self.report()
+        test = report["suites"][0]["specs"][0]["tests"][0]
+        test["status"] = "unexpected"
+        test["results"][0].update(status="failed", errors=[{"message": "offline failure"}])
+        return report
+
+    def test_failure_diagnostic_redacts_raw_errors_and_publishes_only_known_identity(self):
+        report = self.failed_report()
+        marker = "SYNTHETIC_PRIVATE_TOKEN_MUST_NEVER_BE_PUBLIC"
+        case = self.lane()["cases"][0]
+        error = {
+            "message": marker + " https://private.invalid/account?token=" + marker,
+            "stack": marker, "snippet": marker,
+            "location": {"file": "/cleanup/packages/e2e/tests/" + case["file"],
+                         "line": 47, "column": 9, "private": marker},
+        }
+        result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        result.update(errors=[error], error=error, stdout=[{"text": marker}],
+                      stderr=[{"text": marker}], attachments=[{"path": marker}])
+        report["config"]["privateEnvironment"] = marker
+        report["errors"] = [{"message": marker, "stack": marker}]
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertTrue(diagnostic["diagnosticOnly"])
+        self.assertEqual(diagnostic["recordedResults"], 12)
+        self.assertEqual(diagnostic["globalErrorCategory"], "PLAYWRIGHT_GLOBAL_ERROR")
+        failure = diagnostic["firstRecordedFailure"]
+        self.assertEqual((failure["project"], failure["file"], failure["title"]),
+                         ("chromium", case["file"], case["title"]))
+        self.assertEqual(failure["category"], "TEST_FAILURE")
+        self.assertEqual(failure["location"],
+                         {"file": "packages/e2e/tests/" + case["file"], "line": 47, "column": 9})
+        encoded = json.dumps(diagnostic)
+        for forbidden in (marker, "private.invalid", "stack", "snippet", "stdout",
+                          "stderr", "attachments", "privateEnvironment"):
+            self.assertNotIn(forbidden, encoded)
+        self.assertLessEqual(len(encoded.encode()), 16_384)
+        self.assertEqual(diagnostic["report"]["sha256"],
+                         hashlib.sha256((self.evidence / "playwright-report.json").read_bytes()).hexdigest())
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_unknown_or_duplicate_identity_is_unknown_without_echo(self):
+        original = self.failed_report()
+        marker = "SYNTHETIC_UNKNOWN_IDENTITY_PRIVATE_MARKER"
+        for field in ("project", "file", "title", "duplicate"):
+            report = copy.deepcopy(original)
+            spec = report["suites"][0]["specs"][0]
+            if field == "project":
+                spec["tests"][0]["projectName"] = marker
+            elif field == "duplicate":
+                report["suites"].append(copy.deepcopy(report["suites"][0]))
+            else:
+                spec[field] = marker
+            with self.subTest(field=field):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(diagnostic["status"], "UNAVAILABLE")
+                self.assertEqual(diagnostic["reason"], "UNRECOGNIZED_REPORT_IDENTITY")
+                self.assertIsNone(diagnostic["reportedIdentities"])
+                self.assertIsNone(diagnostic["recordedResults"])
+                self.assertIsNone(diagnostic["firstRecordedFailure"])
+                self.assertNotIn(marker, json.dumps(diagnostic))
+
+    def test_failure_diagnostic_missing_malformed_and_oversized_report_stay_unknown(self):
+        path = self.evidence / "playwright-report.json"
+        absent = operator.failure_diagnostic(self.lane(), self.evidence)
+        self.assertEqual(absent["reason"], "REPORT_UNAVAILABLE")
+        for raw in (b'{"suites":', b'{"suites":"PRIVATE_MARKER","errors":[]}'):
+            path.write_bytes(raw)
+            diagnostic = operator.failure_diagnostic(self.lane(), self.evidence)
+            self.assertEqual(diagnostic["status"], "UNAVAILABLE")
+            self.assertEqual(diagnostic["reason"], "MALFORMED_REPORT")
+            self.assertIsNone(diagnostic["recordedResults"])
+            self.assertNotIn("PRIVATE_MARKER", json.dumps(diagnostic))
+        with path.open("wb") as stream:
+            stream.truncate(8_000_001)
+        oversized = operator.failure_diagnostic(self.lane(), self.evidence)
+        self.assertEqual(oversized["reason"], "REPORT_UNAVAILABLE")
+        self.assertIsNone(oversized["report"])
+        self.assertIsNone(oversized["reportedIdentities"])
+
+    def test_failure_diagnostic_global_error_does_not_invent_a_failed_case(self):
+        diagnostic = self.diagnostic({
+            "suites": [], "errors": [{"message": "SYNTHETIC_PRIVATE_STARTUP_FAILURE"}],
+        })
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["globalErrorCategory"], "PLAYWRIGHT_GLOBAL_ERROR")
+        self.assertEqual(diagnostic["globalErrorCount"], 1)
+        self.assertEqual(diagnostic["reportedIdentities"], 0)
+        self.assertEqual(diagnostic["recordedResults"], 0)
+        self.assertFalse(diagnostic["identitiesComplete"])
+        self.assertIsNone(diagnostic["firstRecordedFailure"])
+        self.assertNotIn("SYNTHETIC_PRIVATE_STARTUP_FAILURE", json.dumps(diagnostic))
+
+    def test_failure_diagnostic_locations_reject_foreign_paths_and_invalid_numbers(self):
+        original = self.failed_report()
+        for location in (
+                {"file": "/private/credentials", "line": 1, "column": 1},
+                {"file": "https://private.invalid/token", "line": 1, "column": 1},
+                {"file": self.lane()["cases"][0]["file"], "line": True, "column": 1},
+                {"file": self.lane()["cases"][0]["file"], "line": -1, "column": 1},
+                {"file": self.lane()["cases"][0]["file"], "line": 1, "column": 1_000_001}):
+            report = copy.deepcopy(original)
+            report["suites"][0]["specs"][0]["tests"][0]["results"][0]["errors"][0]["location"] = location
+            with self.subTest(location=location):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(diagnostic["status"], "COLLECTED")
+                self.assertIsNone(diagnostic["firstRecordedFailure"]["location"])
+                self.assertNotIn("private.invalid", json.dumps(diagnostic))
+                self.assertNotIn("/private", json.dumps(diagnostic))
+
+    def test_failure_diagnostic_uses_fixed_status_categories_and_keeps_unrun_results_distinct(self):
+        for status, category in (("failed", "TEST_FAILURE"), ("timedOut", "TEST_TIMEOUT"),
+                                 ("interrupted", "TEST_INTERRUPTED")):
+            report = self.failed_report()
+            report["suites"][0]["specs"][0]["tests"][0]["results"][0]["status"] = status
+            with self.subTest(status=status):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(diagnostic["firstRecordedFailure"]["category"], category)
+                self.assertEqual(diagnostic["resultStatusCounts"][status], 1)
+        report = self.report()
+        report["suites"][0]["specs"][0]["tests"][0]["results"] = []
+        report["suites"][0]["specs"][0]["tests"][1]["results"][0]["status"] = "skipped"
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["recordedResults"], 11)
+        self.assertEqual(diagnostic["cases"][0]["category"], "NO_RECORDED_RESULT")
+        self.assertEqual(diagnostic["resultStatusCounts"]["skipped"], 1)
+        self.assertIsNone(diagnostic["firstRecordedFailure"])
+
+        marker = "SYNTHETIC_PRIVATE_ERROR_DETAIL_MUST_NOT_BE_PUBLIC"
+        examples = [
+            ("page.goto: net::ERR_CONNECTION_REFUSED at https://private.invalid/" + marker,
+             "ERR_CONNECTION_REFUSED"),
+            ("page.reload: net::ERR_CONNECTION_RESET", "ERR_CONNECTION_RESET"),
+            ("frame.goto: net::ERR_NAME_NOT_RESOLVED", "ERR_NAME_NOT_RESOLVED"),
+            ("page.goto: net::ERR_TIMED_OUT", "ERR_TIMED_OUT"),
+            ("page.goto: net::ERR_ABORTED", "ERR_ABORTED"),
+            ("\x1b[31mTest timeout of 420000ms exceeded.\x1b[39m\n" + marker,
+             "TEST_TIMEOUT"),
+            ("TimeoutError: page.goto: Timeout 20000ms exceeded.\n" + marker, "API_TIMEOUT"),
+            ("page.goto: Target page, context or browser has been closed\n" + marker,
+             "TARGET_CLOSED"),
+            ("page.goto: Page crashed\n" + marker, "PAGE_CRASHED"),
+            ('page.goto: Navigation to "' + marker
+             + '" is interrupted by another navigation to "private"', "NAVIGATION_INTERRUPTED"),
+            (marker + " page.goto: net::ERR_CONNECTION_REFUSED", "UNCLASSIFIED"),
+            ("page.goto: net::ERR_CONNECTION_REFUSED_PRIVATE", "UNCLASSIFIED"),
+            ("page.goto: net::PRIVATE_" + marker, "UNCLASSIFIED"),
+            ("ordinary failure\npage.goto: Page crashed", "UNCLASSIFIED"),
+            ("page.goto: Page crashed\n" + marker * 1000, "UNCLASSIFIED"),
+            (None, "UNCLASSIFIED"),
+            ({"private": marker}, "UNCLASSIFIED"),
+        ]
+        for message, kind in examples:
+            report = self.failed_report()
+            result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+            result.update(error={"message": message, "stack": marker, "value": marker},
+                          errors=[{"message": "page.goto: Page crashed\n" + marker}])
+            before = copy.deepcopy(report)
+            with self.subTest(kind=kind, messageType=type(message).__name__):
+                diagnostic = self.diagnostic(report)
+                self.assertEqual(report, before)
+                self.assertEqual(diagnostic["status"], "COLLECTED")
+                self.assertEqual(diagnostic["firstRecordedFailure"]["category"], "TEST_FAILURE")
+                self.assertEqual(diagnostic["firstRecordedFailure"]["reportedErrorKind"], kind)
+                self.assertEqual(diagnostic["recordedResults"], 12)
+                self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+                self.assertIsNone(diagnostic["cases"][1]["reportedErrorKind"])
+                self.assertNotIn(marker, json.dumps(diagnostic))
+                self.assertNotIn("private.invalid", json.dumps(diagnostic))
+                self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+                with self.assertRaises((RuntimeError, AssertionError)):
+                    operator.verify_report(self.lane(), report, self.evidence)
+        report = self.failed_report()
+        report["suites"][0]["specs"][0]["tests"][0]["results"][0]["errors"][0] = {
+            "message": "Error: page.goto: Timeout 20000ms exceeded.\n" + marker,
+        }
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["firstRecordedFailure"]["reportedErrorKind"], "API_TIMEOUT")
+        self.assertEqual(diagnostic["reportedErrorKindBasis"], "fixed-message-match-not-root-cause")
+        self.assertNotIn(marker, json.dumps(diagnostic))
+
+    def test_failure_diagnostic_rejects_excessive_tree_or_result_shape_without_raw_output(self):
+        original = self.failed_report()
+        variants = []
+        deep = copy.deepcopy(original)
+        for _ in range(10):
+            deep["suites"] = [{"title": "PRIVATE_DEEP_MARKER", "suites": deep["suites"]}]
+        variants.append(deep)
+        malformed = copy.deepcopy(original)
+        malformed["suites"][0]["specs"][0]["tests"][0]["results"][0]["status"] = "PRIVATE_STATUS_MARKER"
+        variants.append(malformed)
+        repeated = copy.deepcopy(original)
+        result = repeated["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        repeated["suites"][0]["specs"][0]["tests"][0]["results"].append(copy.deepcopy(result))
+        variants.append(repeated)
+        for report in variants:
+            diagnostic = self.diagnostic(report)
+            self.assertEqual(diagnostic["status"], "UNAVAILABLE")
+            self.assertEqual(diagnostic["reason"], "MALFORMED_REPORT")
+            self.assertIsNone(diagnostic["recordedResults"])
+            self.assertNotIn("PRIVATE_", json.dumps(diagnostic))
+
     def test_original_identity_contract_is_seven_cases_thirteen_executions(self):
         ledger = operator.routing.read_ledger()
         lanes = [operator.operator_lane(name, ledger) for name in ("package-runtime", "package-sequence")]
@@ -455,6 +666,379 @@ class OperatorMetadataTests(unittest.TestCase):
                              ("failure", "retained failure"), ("failure", ""), ("failureState", {})):
             with self.subTest(field=field), self.assertRaises(RuntimeError):
                 operator.verify_sequence({**proof, field: value}, self.revision, self.source_run)
+
+
+    def test_failure_diagnostic_projects_flattened_aggregate_children_without_reclassifying_primary(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        test = next(test for project, filename, case, test in operator.routing.report_cases(report)
+                    if project == "webkit" and filename == "package-runtime-load.spec.ts"
+                    and case == title)
+        test["status"] = "unexpected"
+        marker = "SYNTHETIC_PRIVATE_AGGREGATE_DETAIL"
+        location = {"file": "/cleanup/packages/e2e/tests/package-runtime-load.spec.ts",
+                    "line": 255, "column": 11}
+        leaf = {"message": "page.goto: Timeout 20000ms exceeded.\n" + marker,
+                "location": {**location, "line": 77, "column": 29}}
+        closed = {"message": "browserContext.close: Target page, context or browser has been closed",
+                  "location": {**location, "line": 244, "column": 17}}
+        nested = {"message": "AggregateError: Participant setup and context cleanup failed\n" + marker,
+                  "location": {**location, "line": 200}, "cause": closed}
+        outer = {"message": "AggregateError: Runtime display failure and cleanup errors",
+                 "location": location, "cause": leaf, "stack": marker}
+        # Playwright 1.64 appends each aggregate before its recursively visited children.
+        test["results"][0].update(status="failed", error=outer,
+                                  errors=[outer, leaf, nested, closed])
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        row = next(row for row in diagnostic["cases"]
+                   if row["project"] == "webkit" and row["title"] == title)
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+        self.assertEqual(row["reportedErrorKind"], "UNCLASSIFIED")
+        self.assertEqual(row["location"], {"file": "packages/e2e/tests/package-runtime-load.spec.ts",
+                                           "line": 255, "column": 11})
+        self.assertEqual([detail["ordinal"] for detail in row["reportedErrors"]], [0, 1, 2, 3])
+        self.assertEqual([detail["reportedErrorKind"] for detail in row["reportedErrors"]],
+                         ["UNCLASSIFIED", "API_TIMEOUT", "UNCLASSIFIED", "TARGET_CLOSED"])
+        self.assertEqual(row["reportedErrors"][1]["location"],
+                         {"file": "packages/e2e/tests/package-runtime-load.spec.ts",
+                          "line": 77, "column": 29})
+        self.assertEqual(row["reportedErrors"][3]["location"],
+                         {"file": "packages/e2e/tests/package-runtime-load.spec.ts",
+                          "line": 244, "column": 17})
+        self.assertEqual(diagnostic["firstRecordedFailure"],
+                         {key: value for key, value in row.items() if key != "reportedErrors"})
+        self.assertNotIn(marker, json.dumps(diagnostic))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_redacts_untrusted_fields(self):
+        report = self.failed_report()
+        marker = "SYNTHETIC_PRIVATE_CHILD_ERROR"
+        filename = self.lane()["cases"][0]["file"]
+        locations = [
+            {"file": "/private/" + marker, "line": 1, "column": 1},
+            {"file": "https://private.invalid/" + marker, "line": 1, "column": 1},
+            {"file": filename, "line": True, "column": 1},
+            {"file": filename, "line": 1.0, "column": 1},
+            {"file": filename, "line": 1, "column": 1_000_001},
+            {"file": filename, "line": -1, "column": 1},
+            [marker],
+            None,
+        ]
+        result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        result["errors"] = [
+            {"message": {"private": marker}, "stack": marker, "snippet": marker,
+             "location": location, "ordinal": marker,
+             "cause": {"message": "page.goto: Page crashed", "value": marker}}
+            for location in locations
+        ]
+        result["errors"].append({
+            "message": "page.goto: net::ERR_CONNECTION_REFUSED at https://private.invalid/" + marker,
+            "location": {"file": "/cleanup/packages/e2e/tests/" + filename,
+                         "line": 17, "column": 3, "private": marker},
+            "value": marker,
+        })
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        details = diagnostic["cases"][0]["reportedErrors"]
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual([detail["ordinal"] for detail in details], list(range(9)))
+        self.assertEqual([detail["location"] for detail in details[:-1]], [None] * 8)
+        self.assertEqual([detail["reportedErrorKind"] for detail in details[:-1]],
+                         ["UNCLASSIFIED"] * 8)
+        self.assertEqual(details[-1]["reportedErrorKind"], "ERR_CONNECTION_REFUSED")
+        self.assertEqual(details[-1]["location"],
+                         {"file": "packages/e2e/tests/" + filename, "line": 17, "column": 3})
+        for detail in details:
+            self.assertEqual(set(detail), {"ordinal", "reportedErrorKind", "location"})
+        encoded = json.dumps(diagnostic)
+        for forbidden in (marker, "private.invalid", "/private/", "stack", "snippet", '"cause":'):
+            self.assertNotIn(forbidden, encoded)
+        self.assertLessEqual(len(encoded.encode()), 16_384)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_keeps_original_32_error_limit(self):
+        report = self.failed_report()
+        filename = self.lane()["cases"][0]["file"]
+        result = report["suites"][0]["specs"][0]["tests"][0]["results"][0]
+        result["errors"] = [
+            {"message": "page.goto: Page crashed",
+             "location": {"file": filename, "line": ordinal + 1, "column": 1}}
+            for ordinal in range(32)
+        ]
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual([detail["ordinal"] for detail in diagnostic["cases"][0]["reportedErrors"]],
+                         list(range(32)))
+        self.assertEqual(diagnostic["cases"][0]["reportedErrors"][-1]["location"]["line"], 32)
+        self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+        result["errors"].append({"message": "SYNTHETIC_EXCESS_ERROR_MUST_NOT_BE_PUBLIC"})
+        rejected = self.diagnostic(report)
+        self.assertEqual(rejected["status"], "UNAVAILABLE")
+        self.assertEqual(rejected["reason"], "MALFORMED_REPORT")
+        self.assertIsNone(rejected["reportedIdentities"])
+        self.assertNotIn("reportedErrors", json.dumps(rejected))
+        self.assertNotIn("SYNTHETIC_EXCESS_ERROR", json.dumps(rejected))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_overflow_returns_exact_legacy_summary(self):
+        report = self.report()
+        for _, filename, _, test in operator.routing.report_cases(report):
+            test["status"] = "unexpected"
+            error = {"message": "page.goto: Page crashed",
+                     "location": {"file": filename, "line": 1_000_000, "column": 1_000_000}}
+            test["results"][0].update(status="failed", error=error, errors=[error])
+        baseline = self.diagnostic(report)
+        self.assertEqual(baseline["status"], "COLLECTED")
+        self.assertTrue(all("reportedErrors" in row for row in baseline["cases"]))
+        expected = copy.deepcopy(baseline)
+        for row in expected["cases"]:
+            del row["reportedErrors"]
+        for _, _, _, test in operator.routing.report_cases(report):
+            result = test["results"][0]
+            result["errors"] = [copy.deepcopy(result["errors"][0]) for _ in range(32)]
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        raw = (self.evidence / "playwright-report.json").read_bytes()
+        expected["report"] = {"path": "playwright-report.json", "bytes": len(raw),
+                              "sha256": hashlib.sha256(raw).hexdigest()}
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic, expected)
+        self.assertEqual(json.dumps(diagnostic), json.dumps(expected))
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["recordedResults"], 12)
+        self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 12)
+        self.assertTrue(all("reportedErrors" not in row for row in diagnostic["cases"]))
+        self.assertLessEqual(len(json.dumps(diagnostic).encode()), 16_384)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_failure_diagnostic_child_error_projection_distinguishes_unrun_and_empty_arrays(self):
+        report = self.report()
+        rows = operator.routing.report_cases(report)
+        rows[0][3]["results"] = []
+        failed = rows[2][3]
+        failed["status"] = "unexpected"
+        failed["results"][0].update(status="failed", errors=[],
+                                    error={"message": "page.goto: Page crashed"})
+        before = copy.deepcopy(report)
+        diagnostic = self.diagnostic(report)
+        self.assertEqual(report, before)
+        self.assertEqual(diagnostic["status"], "COLLECTED")
+        self.assertEqual(diagnostic["recordedResults"], 11)
+        self.assertEqual(diagnostic["cases"][0]["category"], "NO_RECORDED_RESULT")
+        self.assertIsNone(diagnostic["cases"][0]["reportedErrors"])
+        self.assertEqual(diagnostic["cases"][1]["reportedErrors"], [])
+        self.assertEqual(diagnostic["cases"][2]["reportedErrors"], [])
+        self.assertEqual(diagnostic["cases"][2]["reportedErrorKind"], "PAGE_CRASHED")
+        self.assertEqual(diagnostic["resultStatusCounts"]["failed"], 1)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+        sequence = self.report("package-sequence")
+        sequence_test = operator.routing.report_cases(sequence)[0][3]
+        sequence_test["status"] = "unexpected"
+        sequence_test["results"][0].update(
+            status="failed", errors=[{"message": "page.goto: Page crashed"}])
+        operator.write_json(self.evidence / "playwright-report.json", sequence)
+        sequence_diagnostic = operator.failure_diagnostic(self.lane("package-sequence"), self.evidence)
+        self.assertEqual(sequence_diagnostic["status"], "COLLECTED")
+        self.assertEqual(sequence_diagnostic["reportedIdentities"], 1)
+        self.assertEqual(sequence_diagnostic["recordedResults"], 1)
+        self.assertEqual(sequence_diagnostic["cases"][0]["reportedErrors"],
+                         [{"ordinal": 0, "reportedErrorKind": "PAGE_CRASHED", "location": None}])
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane("package-sequence"), sequence, self.evidence)
+
+
+    def test_concurrent_context_is_additive_redacted_and_keeps_aggregate_primary(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        test = next(test for project, filename, case, test in operator.routing.report_cases(report)
+                    if project == "webkit" and filename == "package-runtime-load.spec.ts"
+                    and case == title)
+        marker = "SYNTHETIC_CONCURRENT_CONTEXT_PRIVATE"
+        outer = {
+            "message": "AggregateError: Runtime display failure and cleanup errors",
+            "location": {"file": "/cleanup/packages/e2e/tests/package-runtime-load.spec.ts",
+                         "line": 255, "column": 11},
+            "cause": {"message": marker}, "stack": marker,
+        }
+        leaf = {
+            "message": "page.goto: Page crashed\n" + marker,
+            "location": {"file": "/cleanup/packages/e2e/tests/package-runtime-load.spec.ts",
+                         "line": 77, "column": 27},
+            "snippet": marker,
+        }
+        test["status"] = "unexpected"
+        test["results"][0].update(status="failed", error=outer, errors=[outer, leaf])
+        before = copy.deepcopy(report)
+        legacy = self.diagnostic(report)
+        actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        self.assertEqual(report, before)
+        self.assertEqual({key: value for key, value in actual.items()
+                          if key != "concurrentErrorContext"}, legacy)
+        context = actual["concurrentErrorContext"]
+        self.assertTrue(context["diagnosticOnly"])
+        self.assertEqual(context["basis"], "bounded-fields-not-root-cause")
+        self.assertEqual(len(context["cases"]), 1)
+        row = context["cases"][0]
+        self.assertEqual(actual["cases"][row["caseOrdinal"]]["title"], title)
+        self.assertEqual(row["project"], "webkit")
+        self.assertEqual(row["primarySource"], "RESULT_ERROR")
+        self.assertEqual(row["primary"]["wrapper"], "DISPLAY_FAILURE_AGGREGATE")
+        self.assertEqual(row["primary"]["location"],
+                         {"source": "CURRENT_CASE", "line": 255, "column": 11})
+        self.assertEqual([item["ordinal"] for item in row["errors"]], [0, 1])
+        self.assertEqual(row["errors"][1]["location"],
+                         {"source": "CURRENT_CASE", "line": 77, "column": 27})
+        self.assertIsNone(row["errors"][1]["wrapper"])
+        self.assertEqual(legacy["firstRecordedFailure"]["reportedErrorKind"], "UNCLASSIFIED")
+        for private in (marker, "stack", "snippet", '"cause":'):
+            self.assertNotIn(private, json.dumps(actual))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_concurrent_context_distinguishes_known_helper_locations_without_path_echo(self):
+        original = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        filename = "package-runtime-load.spec.ts"
+        marker = "SYNTHETIC_PRIVATE_LOCATION"
+        examples = [
+            (None, "ABSENT", None),
+            ([marker], "NON_OBJECT", None),
+            ({"file": filename, "line": 7, "column": 3}, "CURRENT_CASE", "CURRENT_CASE"),
+            ({"file": "packages/e2e/utils/package-install.ts", "line": 7, "column": 3},
+             "PACKAGE_INSTALL_HELPER", "PACKAGE_INSTALL_HELPER"),
+            ({"file": "/cleanup/packages/e2e/utils/package-lobby.ts", "line": 7, "column": 3},
+             "PACKAGE_LOBBY_HELPER", "PACKAGE_LOBBY_HELPER"),
+            ({"file": str(operator.ROOT / "packages/e2e/utils/package-lobby.ts"),
+              "line": 7, "column": 3}, "PACKAGE_LOBBY_HELPER", "PACKAGE_LOBBY_HELPER"),
+            ({"file": "package-lobby.ts", "line": 7, "column": 3}, "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": "/private/" + marker, "line": 7, "column": 3}, "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": "https://private.invalid/" + marker, "line": 7, "column": 3},
+             "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": "packages/e2e/utils/../utils/package-lobby.ts", "line": 7, "column": 3},
+             "OUTSIDE_KNOWN_SOURCES", None),
+            ({"file": filename, "line": True, "column": 3}, "INVALID_COORDINATES", None),
+            ({"file": filename, "line": 7.0, "column": 3}, "INVALID_COORDINATES", None),
+            ({"file": filename, "line": 7, "column": 1_000_001}, "INVALID_COORDINATES", None),
+        ]
+        for location, state, source in examples:
+            report = copy.deepcopy(original)
+            test = next(test for project, file, case, test in operator.routing.report_cases(report)
+                        if project == "chromium" and file == filename and case == title)
+            test["status"] = "unexpected"
+            test["results"][0].update(status="failed", errors=[{
+                "message": marker, "location": location,
+                "cause": {"message": "page.goto: Page crashed"},
+            }])
+            legacy = self.diagnostic(report)
+            with self.subTest(state=state, source=source):
+                actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+                self.assertEqual({key: value for key, value in actual.items()
+                                  if key != "concurrentErrorContext"}, legacy)
+                row = actual["concurrentErrorContext"]["cases"][0]
+                self.assertEqual(row["primarySource"], "ERRORS_FIRST")
+                detail = row["primary"]
+                self.assertEqual(detail["locationState"], state)
+                expected = {"source": source, "line": 7, "column": 3} if source else None
+                self.assertEqual(detail["location"], expected)
+                self.assertEqual(row["errors"][0]["location"], expected)
+                for private in (marker, "private.invalid", "/private/", '"cause":'):
+                    self.assertNotIn(private, json.dumps(actual))
+                with self.assertRaises((RuntimeError, AssertionError)):
+                    operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_concurrent_context_keeps_message_bounds_primary_selection_and_original_rejection(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        test = next(test for project, filename, case, test in operator.routing.report_cases(report)
+                    if project == "chromium" and filename == "package-runtime-load.spec.ts"
+                    and case == title)
+        marker = "SYNTHETIC_PRIVATE_MESSAGE_VALUE"
+        errors = [
+            {"value": marker},
+            {"message": None},
+            {"message": {"private": marker}},
+            {"message": ""},
+            {"message": marker * 1500},
+            {"message": "Runtime display failure and cleanup errors " + marker},
+            {"message": "Error: AggregateError: Runtime participant setup and cleanup failed\n" + marker},
+        ]
+        test["status"] = "unexpected"
+        test["results"][0].update(
+            status="failed", error={"value": marker, "cause": errors[-1]}, errors=errors,
+        )
+        legacy = self.diagnostic(report)
+        actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        row = actual["concurrentErrorContext"]["cases"][0]
+        self.assertEqual(row["primarySource"], "RESULT_ERROR")
+        self.assertEqual(row["primary"]["messageState"], "ABSENT")
+        self.assertIsNone(row["primary"]["wrapper"])
+        self.assertEqual([item["messageState"] for item in row["errors"]],
+                         ["ABSENT", "NON_STRING", "NON_STRING", "EMPTY", "OVER_BOUND",
+                          "BOUNDED", "BOUNDED"])
+        self.assertEqual([item["wrapper"] for item in row["errors"]],
+                         [None] * 6 + ["PARTICIPANT_SETUP_AGGREGATE"])
+        self.assertEqual({key: value for key, value in actual.items()
+                          if key != "concurrentErrorContext"}, legacy)
+        self.assertNotIn(marker, json.dumps(actual))
+        self.assertLessEqual(len(json.dumps(actual).encode()), 16_384)
+        test["results"][0]["errors"] = [{"message": marker}] * 33
+        self.diagnostic(report)
+        rejected = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        self.assertEqual(rejected["status"], "UNAVAILABLE")
+        self.assertEqual(rejected["reason"], "MALFORMED_REPORT")
+        self.assertNotIn("concurrentErrorContext", rejected)
+        self.assertNotIn(marker, json.dumps(rejected))
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+
+    def test_concurrent_context_overflow_and_irrelevant_cases_keep_exact_original_projection(self):
+        report = self.report()
+        title = "concurrent package displays keep authoritative pause, results and reconnect"
+        for _, filename, case, test in operator.routing.report_cases(report):
+            if filename == "package-runtime-load.spec.ts" and case == title:
+                error = {"message": "page.goto: Page crashed",
+                         "location": {"file": filename, "line": 1_000_000, "column": 1_000_000}}
+                test["status"] = "unexpected"
+                test["results"][0].update(
+                    status="failed", error=error, errors=[copy.deepcopy(error) for _ in range(32)],
+                )
+        before = copy.deepcopy(report)
+        legacy = self.diagnostic(report)
+        self.assertTrue(all("reportedErrors" in row for row in legacy["cases"]))
+        self.assertLessEqual(len(json.dumps(legacy).encode()), 16_384)
+        actual = operator.failure_diagnostic(self.lane(), self.evidence, include_context=True)
+        self.assertEqual(actual, legacy)
+        self.assertEqual(report, before)
+        self.assertNotIn("concurrentErrorContext", actual)
+        with self.assertRaises((RuntimeError, AssertionError)):
+            operator.verify_report(self.lane(), report, self.evidence)
+        passed = self.report()
+        passed_legacy = self.diagnostic(passed)
+        self.assertEqual(operator.failure_diagnostic(self.lane(), self.evidence, include_context=True),
+                         passed_legacy)
+        unrelated = self.failed_report()
+        unrelated_legacy = self.diagnostic(unrelated)
+        self.assertEqual(operator.failure_diagnostic(self.lane(), self.evidence, include_context=True),
+                         unrelated_legacy)
+        sequence = self.report("package-sequence")
+        sequence["suites"][0]["specs"][0]["tests"][0]["status"] = "unexpected"
+        sequence["suites"][0]["specs"][0]["tests"][0]["results"][0].update(
+            status="failed", errors=[{"message": "page.goto: Page crashed"}],
+        )
+        operator.write_json(self.evidence / "playwright-report.json", sequence)
+        sequence_legacy = operator.failure_diagnostic(self.lane("package-sequence"), self.evidence)
+        self.assertEqual(operator.failure_diagnostic(self.lane("package-sequence"), self.evidence,
+                                                    include_context=True), sequence_legacy)
 
 
 if __name__ == "__main__":
