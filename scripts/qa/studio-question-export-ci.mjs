@@ -34,12 +34,14 @@ const hash = (value) => createHash("sha256").update(value).digest("hex")
 const require = (condition, message) => {
   if (!condition) {
     if (message === "Application or browser descendants remain") process.exit(76)
+
     if (
       message === "Copied source graph changed during qualification" ||
       message === "Non-manifest source changed"
     ) {
       process.exit(77)
     }
+
     throw new Error(message)
   }
 }
@@ -256,6 +258,7 @@ function run(name, args, { cwd, seconds, executable = process.execPath }) {
     // An uncaught exception would replace the phase-specific status with 1.
     process.exit(code ?? 75)
   }
+
   require(!result.error &&
     result.signal === null &&
     result.status === 0, `Original command failed: ${name}`)

@@ -22,15 +22,11 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       STUDIO_RENEWAL_EVIDENCE: ${{ github.workspace }}/work/quality-lab/studio-session-renewal/${{ github.run_id }}-${{ github.run_attempt }}
-    defaults:
-      run:
-        working-directory: candidate
     steps:
       - name: Checkout candidate head
         id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: candidate
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       # Same actions and install command as .github/actions/setup, with both
@@ -39,14 +35,12 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           version: 11.29.1
-          package_json_file: candidate/package.json
 
       - name: Setup exact Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "26.15.0"
           cache: pnpm
-          cache-dependency-path: candidate/pnpm-lock.yaml
 
       - name: Install frozen original dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
@@ -72,7 +66,7 @@ jobs:
           import time
           from pathlib import Path
 
-          ROOT = (Path(os.environ["GITHUB_WORKSPACE"]) / "candidate").resolve()
+          ROOT = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
           OUT = Path(os.environ["STUDIO_RENEWAL_EVIDENCE"])
           EDGE = Path("/opt/microsoft/msedge/msedge")
           SPEC = "src/site/tests/browser/studio-session-renewal.spec.ts"
@@ -137,6 +131,40 @@ jobs:
               return {"pid": pid, "state": parts[0], "ppid": int(parts[1]),
                       "startTicks": parts[19]}
 
+          def fixture_class(directory, row):
+              try:
+                  cwd = Path(os.readlink(directory / "cwd"))
+                  executable = os.readlink(directory / "exe")
+              except PermissionError:
+                  # A same-UID runner process can be non-dumpable. Classify
+                  # only the two original predicates, without returning paths.
+                  probe = """
+          import os, sys
+          from pathlib import Path
+          pid, uid, ticks, root, edge = sys.argv[1:]
+          directory = Path("/proc") / str(int(pid))
+          def verify():
+              if directory.stat().st_uid != int(uid):
+                  raise RuntimeError("owner changed")
+              if (directory / "stat").read_text().rsplit(") ", 1)[1].split()[19] != ticks:
+                  raise RuntimeError("identity changed")
+          verify()
+          cwd = Path(os.readlink(directory / "cwd"))
+          exe = os.readlink(directory / "exe")
+          verify()
+          print("msedge" if exe.startswith(edge + "/") else
+                "checkout-process" if Path(root) in (cwd, *cwd.parents) else "outside")
+          """
+                  kind = subprocess.check_output(
+                      ["/usr/bin/sudo", "-n", "/usr/bin/python3", "-I", "-S", "-c", probe,
+                       str(row["pid"]), str(os.getuid()), row["startTicks"], str(ROOT), str(EDGE.parent)],
+                      text=True, timeout=4).strip()
+                  require(kind in ("msedge", "checkout-process", "outside"), "PROCESS_CLASS")
+                  return kind
+              if executable.startswith(str(EDGE.parent) + "/"):
+                  return "msedge"
+              return "checkout-process" if ROOT in (cwd, *cwd.parents) else "outside"
+
           def closure():
               ancestors = set()
               pid = os.getpid()
@@ -152,12 +180,9 @@ jobs:
                       if directory.stat().st_uid != os.getuid():
                           continue
                       row = proc_row(int(directory.name))
-                      cwd = Path(os.readlink(directory / "cwd"))
-                      executable = os.readlink(directory / "exe")
-                      in_checkout = cwd == ROOT or ROOT in cwd.parents
-                      is_edge = executable.startswith(str(EDGE.parent) + "/")
-                      if in_checkout or is_edge:
-                          row["class"] = "msedge" if is_edge else "checkout-process"
+                      kind = fixture_class(directory, row)
+                      if kind != "outside":
+                          row["class"] = kind
                           remaining.append(row)
                   except FileNotFoundError:
                       continue
@@ -178,20 +203,6 @@ jobs:
                   "inspectionErrors": errors, "ports": ports,
                   "closed": not remaining and not errors and all(row["bindAvailable"] for row in ports),
               }
-
-          def fresh_namespace():
-              # Allow tooling to finish shutting down before admission. Never
-              # exclude a workspace process, an inspection error or a busy port.
-              deadline = time.monotonic() + 10
-              while True:
-                  probe = closure()
-                  if probe["closed"] or time.monotonic() >= deadline:
-                      if not probe["closed"]:
-                          print(json.dumps({"remainingCount": len(probe["remaining"]),
-                                            "inspectionErrorCount": len(probe["inspectionErrors"]),
-                                            "portsAvailable": all(p["bindAvailable"] for p in probe["ports"])}), flush=True)
-                      return probe
-                  time.sleep(0.25)
 
           def report(name, executed):
               value = read(name)
@@ -509,7 +520,7 @@ jobs:
               child_node = output(["pnpm", "--dir", "extensions", "exec", "node", "-p", "process.execPath"])
               require(Path(child_node).resolve() == Path(node["execPath"]).resolve(), "PNPM_NODE_IDENTITY")
               require(output(["pnpm", "--dir", "extensions", "exec", "playwright", "--version"]) == "Version 1.64.0", "LOCKED_PLAYWRIGHT_IDENTITY")
-              initial = fresh_namespace()
+              initial = closure()
               save("initial-closure.json", initial)
               require(initial["closed"], "FRESH_FIXTURE_NAMESPACE")
               save("admission.json", {
@@ -539,7 +550,7 @@ jobs:
               require(len(package) == 3 and package[1:] == ["amd64", "install ok installed"], "ORIGINAL_EDGE_PACKAGE")
               require(package[0].split("-")[0] == edge_version.removeprefix("Microsoft Edge ").split(" ")[0], "EDGE_PACKAGE_VERSION")
               require(output(["dpkg-query", "-S", str(EDGE)]) == "microsoft-edge-stable: " + str(EDGE), "EDGE_PACKAGE_FILE")
-              initial = fresh_namespace()
+              initial = closure()
               save("pre-browser-closure.json", initial)
               require(initial["closed"], "FRESH_BROWSER_NAMESPACE")
               save("edge-admission.json", {"registered": str(EDGE), "version": edge_version,
@@ -674,7 +685,7 @@ jobs:
 
       - name: Seal all job-owned original evidence
         if: always() && steps.checkout.outcome == 'success'
-        uses: ./candidate/.github/actions/seal-artifact
+        uses: ./.github/actions/seal-artifact
         with:
           name: studio-session-renewal-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ env.STUDIO_RENEWAL_EVIDENCE }}
