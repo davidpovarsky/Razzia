@@ -1,0 +1,84 @@
+name: Reviewed source renderer refresh
+
+on:
+  push:
+    branches:
+      - recovery/tadazz-renderer-refresh-type2-20261214-45bfb9f5
+    paths:
+      - .github/workflows/renderer-refresh-reviewed-source.yml
+      - scripts/qa/hosted_renderer_refresh.py
+      - scripts/qa/renderer-refresh-ci.Dockerfile
+      - scripts/qa/renderer-refresh-ci.Dockerfile.dockerignore
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviewed-renderer-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  renderer_refresh:
+    name: Original renderer generation and strict repeat
+    if: github.repository == 'davidpovarsky/Razzia' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      TQL_PACKAGE_CI_ISOLATED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout the exact new control commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Admit source and build the exact refresh-only tool image
+        id: prepare
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s\n' '6bd8f65c379e3a9adf869d9a594880fe14c66946df62a66cd3c019c9c6b70654  scripts/qa/hosted_renderer_refresh.py' | sha256sum --check --strict -
+          python3 -B scripts/qa/hosted_renderer_refresh.py prepare
+
+      - name: Execute the unchanged original refresh operation once
+        id: refresh
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B scripts/qa/ci_ready_made_return.py refresh --image "$(cat work/quality-lab/renderer-refresh-reviewed-source/image.id)"
+
+      - name: Collect only fixed public renderer and closure evidence
+        id: collect
+        if: always()
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s\n' '6bd8f65c379e3a9adf869d9a594880fe14c66946df62a66cd3c019c9c6b70654  scripts/qa/hosted_renderer_refresh.py' | sha256sum --check --strict -
+          python3 -B scripts/qa/hosted_renderer_refresh.py collect
+
+      - name: Preserve the new public renderer artifact
+        if: always() && steps.collect.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reviewed-renderer-refresh-${{ github.run_id }}-${{ github.sha }}
+          path: work/quality-lab/renderer-refresh-reviewed-source/public/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+          overwrite: false
+          include-hidden-files: false
+
+      - name: Require complete generation-only evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          printf '%s\n' '6bd8f65c379e3a9adf869d9a594880fe14c66946df62a66cd3c019c9c6b70654  scripts/qa/hosted_renderer_refresh.py' | sha256sum --check --strict -
+          python3 -B scripts/qa/hosted_renderer_refresh.py gate
