@@ -31,7 +31,7 @@ LANES = {
 # Size its trusted browser harness independently of the unchanged nested
 # package compiler's sandbox limits. Other lanes retain the original budget.
 BROWSER_RESOURCES = {
-    "package-runtime": {"memoryGiB": 6, "pids": 1024, "shmMiB": 1024, "cpus": 2},
+    "package-runtime": {"memoryGiB": 10, "pids": 1536, "shmMiB": 1024, "cpus": 2},
     "package-sequence": {"memoryGiB": 4, "pids": 512, "shmMiB": 512, "cpus": 2},
 }
 

@@ -401,7 +401,7 @@ class OperatorMetadataTests(unittest.TestCase):
             operator.operator_lane("package-runtime", changed)
 
     def test_browser_budget_is_bounded_per_lane_and_read_back(self):
-        for lane, memory, pids, shm in (("package-runtime", 6, 1024, 1024),
+        for lane, memory, pids, shm in (("package-runtime", 10, 1536, 1024),
                                         ("package-sequence", 4, 512, 512)):
             with self.subTest(lane=lane):
                 self.assertEqual(operator.browser_resource_args(lane),
