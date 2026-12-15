@@ -1136,7 +1136,10 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
             image = {"Id": image_id, "Config": {"Labels": {"org.opencontainers.image.revision": revision}}}
             observed = {
                 "Id": container, "Image": image_id, "State": {"Pid": 12345},
-                "HostConfig": {"NetworkMode": "none", "ReadonlyRootfs": True, "Memory": 4294967296,
+                "HostConfig": {"NetworkMode": "none", "ReadonlyRootfs": True,
+                               "Memory": (6 if lane_name == "package-runtime" else 4) * 1024**3,
+                               "PidsLimit": 1024 if lane_name == "package-runtime" else 512,
+                               "ShmSize": (1024 if lane_name == "package-runtime" else 512) * 1024**2,
                                "NanoCpus": 2000000000},
                 "Config": {"User": "1001:1001"}, "Mounts": [{"Destination": "/evidence"}],
             }
@@ -1269,8 +1272,11 @@ class RunnerDiagnosticIsolationTests(unittest.TestCase):
             self.assertFalse(any(command[:2] == ["docker", "exec"] for command in commands))
             for command in commands:
                 if command[:2] == ["docker", "run"]:
-                    for name, value in (("--pids-limit", "512"), ("--memory", "4g"),
-                                        ("--cpus", "2"), ("--shm-size", "512m")):
+                    expected = (("--pids-limit", "1024"), ("--memory", "6g"),
+                                ("--cpus", "2"), ("--shm-size", "1024m")) if lane == "package-runtime" else (
+                                ("--pids-limit", "512"), ("--memory", "4g"),
+                                ("--cpus", "2"), ("--shm-size", "512m"))
+                    for name, value in expected:
                         self.assertEqual(command[command.index(name) + 1], value)
 
     def test_diagnostic_start_or_finish_error_never_changes_original_success(self):
