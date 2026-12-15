@@ -527,6 +527,17 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
           (style.id === "birthday-spotlight" &&
             asset.name.startsWith("the-big-12-example-child-")))),
   )
+  let provenance =
+    "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork."
+
+  if (style.id === "staff-party") {
+    provenance =
+      "Original Out of Office artwork from the bundled Staff Party design."
+  } else if (style.id in celebrationNames) {
+    provenance =
+      "Text-free Tadazz celebration concept artwork generated for visual review."
+  }
+
   theme.assets.push(
     ...extras.map((asset) => ({
       id: `gallery-${asset.name}`,
@@ -535,12 +546,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       sha256: asset.sha256,
       bytes: asset.bytes,
       rights: "owner-authorized" as const,
-      provenance:
-        style.id === "staff-party"
-          ? "Original Out of Office artwork from the bundled Staff Party design."
-          : style.id in celebrationNames
-            ? "Text-free Tadazz celebration concept artwork generated for visual review."
-            : "Original vector geometry authored for Tadazz and rendered with Chromium on the Linux server on 19 November 2026. SVG sources and renderer are in extensions/site-assets/gallery. No external artwork.",
+      provenance,
       preload: "slot" as const,
     })),
   )
@@ -682,7 +688,11 @@ const numberQuestCoverTheme = (() => {
   const previous = galleryThemes.find(
     (theme) => theme.id === numberQuestCoverArt.id,
   )
-  if (!previous) throw new Error("Missing original Number Quest theme")
+
+  if (!previous) {
+    throw new Error("Missing original Number Quest theme")
+  }
+
   const theme = structuredClone(previous)
   const assetId = "number-quest.original.cover"
   theme.version = numberQuestCoverArt.version
@@ -693,12 +703,13 @@ const numberQuestCoverTheme = (() => {
     sha256: numberQuestCoverArt.sha256,
     bytes: numberQuestCoverArt.bytes,
     rights: "owner-authorized",
-    provenance:
-      "Goldy's original Number Quest cover composition with native Tadazz branding. Source SHA-256: " +
-      numberQuestCoverArt.source_sha256,
+    provenance: `Goldy's original Number Quest cover composition with native Tadazz branding. Source SHA-256: ${
+      numberQuestCoverArt.source_sha256
+    }`,
     preload: "slot",
   })
   theme.posterAssetId = assetId
+
   return showThemeDefinitionSchema.parse(theme)
 })()
 
@@ -719,7 +730,17 @@ const staffTheme = makeGalleryTheme({
 })
 staffTheme.provenance =
   "Original Out of Office! artwork and Staff Party template, adapted for the native editable stage."
-const staffPoster = officeArt.find((a) => a.name === "staff-party-poster")!
+function requireGalleryAsset<T>(asset: T | undefined): T {
+  if (!asset) {
+    throw new Error("Missing registered gallery artwork or theme")
+  }
+
+  return asset
+}
+
+const staffPoster = requireGalleryAsset(
+  officeArt.find((a) => a.name === "staff-party-poster"),
+)
 staffTheme.assets.push({
   id: "staff-party.poster",
   url: staffPoster.url,
@@ -733,9 +754,11 @@ staffTheme.assets.push({
 })
 staffTheme.posterAssetId = "staff-party.poster"
 const timeTheme = structuredClone(
-  galleryThemes.find((x) => x.id === "time-travellers")!,
+  requireGalleryAsset(galleryThemes.find((x) => x.id === "time-travellers")),
 )
-const timePoster = officeArt.find((x) => x.name === "time-travellers-original")!
+const timePoster = requireGalleryAsset(
+  officeArt.find((x) => x.name === "time-travellers-original"),
+)
 timeTheme.version = "1.1.0"
 timeTheme.assets.push({
   id: "time-travellers.poster",
@@ -750,11 +773,11 @@ timeTheme.assets.push({
 })
 timeTheme.posterAssetId = "time-travellers.poster"
 const worldTheme = structuredClone(
-  galleryThemes.find((x) => x.id === "around-the-world")!,
+  requireGalleryAsset(galleryThemes.find((x) => x.id === "around-the-world")),
 )
-const worldPoster = officeArt.find(
-  (x) => x.name === "around-the-world-original",
-)!
+const worldPoster = requireGalleryAsset(
+  officeArt.find((x) => x.name === "around-the-world-original"),
+)
 worldTheme.version = "1.1.0"
 worldTheme.assets.push({
   id: "around-the-world.poster",
@@ -770,7 +793,9 @@ worldTheme.assets.push({
 worldTheme.posterAssetId = "around-the-world.poster"
 const storyCoverTheme = structuredClone(storyBuilderTheme)
 storyCoverTheme.version = "1.1.0"
-const storyPoster = officeArt.find((a) => a.name === "story-builder-original")!
+const storyPoster = requireGalleryAsset(
+  officeArt.find((a) => a.name === "story-builder-original"),
+)
 storyCoverTheme.assets.push({
   id: "story-builder.poster",
   url: storyPoster.url,
@@ -783,6 +808,7 @@ storyCoverTheme.assets.push({
   preload: "slot",
 })
 storyCoverTheme.posterAssetId = "story-builder.poster"
+
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
