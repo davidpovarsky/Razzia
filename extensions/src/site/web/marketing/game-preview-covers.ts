@@ -28,16 +28,25 @@ const covers = new Set<string>([
 ])
 
 export function gamePreviewCover(id: string): string | undefined {
-  if (id === "story") return "/tadazz-show/gallery/story-builder-original.png"
-  if (id === "around-the-world")
+  if (id === "story") {
+    return "/tadazz-show/gallery/story-builder-original.png"
+  }
+
+  if (id === "around-the-world") {
     return "/tadazz-show/gallery/around-the-world-original.png"
-  if (id === "time-travellers")
+  }
+
+  if (id === "time-travellers") {
     return "/tadazz-show/gallery/time-travellers-original.webp"
+  }
+
   if (id === staffPartyTemplate.id) {
     return staffPartyTemplate.coverUrl
   }
 
-  if (id === numberQuestCoverArt.id) return numberQuestCoverArt.url
+  if (id === numberQuestCoverArt.id) {
+    return numberQuestCoverArt.url
+  }
 
   const celebrationArtwork = celebrationCover(id)
 
