@@ -260,6 +260,14 @@
     display: inline;
   }
 }
+@media (max-width: 48rem) and (max-height: 46rem) {
+  .tds-scope .host-roster-dialog {
+    height: calc(100dvh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    gap: var(--tds-space-2);
+    padding: var(--tds-space-3);
+  }
+}
 @media (max-width: 24rem) {
   .tds-scope .host-roster-toolbar {
     grid-template-columns: minmax(0, 1fr) auto;
