@@ -641,6 +641,22 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       prePointerPercentage !== null &&
       prePointerPercentage > 0 &&
       prePointerPercentage < 75
+    // Send the real pointer input before serializing or writing diagnostics.
+    // The reveal clock continues while the test runner writes attachments.
+    const pauseTarget = prePointer.pauseButton.layout
+    assert(pauseTarget?.visible && !prePointer.pauseButton.disabled)
+    expect(prePointer.paused).toBe("false")
+    const pausePointerStartedAt = Date.now()
+    await managerPage.mouse.click(
+      pauseTarget.x + pauseTarget.width / 2,
+      pauseTarget.y + pauseTarget.height / 2,
+    )
+    const pausePointerCompletedAt = Date.now()
+    await expect(managerPage.getByTestId("tadazz-show")).toHaveAttribute(
+      "data-game-paused",
+      "true",
+    )
+    const pausedScene = latestState(hostWire)
     await testInfo.attach("authored-result-before-pointer", {
       body: Buffer.from(
         JSON.stringify({
@@ -659,10 +675,6 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       ),
       contentType: "application/json",
     })
-    const pausePointerStartedAt = Date.now()
-    await setTzilaPaused(managerPage, true)
-    const pausePointerCompletedAt = Date.now()
-    const pausedScene = latestState(hostWire)
     await testInfo.attach("authored-result-pointer-pause", {
       body: Buffer.from(
         JSON.stringify({
