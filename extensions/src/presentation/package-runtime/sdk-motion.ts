@@ -305,7 +305,7 @@ export function useSDKMotion(
         run("answers", `${key}:${entrance}`, {
           targets: cards,
           tracks: (nodes) =>
-            planAnswerEntrance(entrance, cards, stage).filter((track) =>
+            planAnswerEntrance(entrance, cards, { stage }).filter((track) =>
               nodes.some(
                 (card) => card === track.target || card.contains(track.target),
               ),

@@ -128,11 +128,9 @@ describe("package preview matches native scene sources", () => {
     const timeline = compileFullShowPreviewTimeline(preview.show)
     const result = packagePreviewScene(preview, timeline[0])
     expect(result).toMatchObject({
-      activeSceneData: previewSampleSceneData(
-        "leaderboard",
-        undefined,
-        value.locale,
-      ),
+      activeSceneData: previewSampleSceneData("leaderboard", undefined, {
+        locale: value.locale,
+      }),
     })
     const supplied = {
       leaderboard: {

@@ -264,12 +264,10 @@ function NativeApplicationPreviewStage({
 
   const activeSceneData = useMemo(
     () =>
-      previewSampleSceneData(
-        card?.kind,
-        suppliedSceneData,
-        frame.locale,
-        celebrationResult,
-      ),
+      previewSampleSceneData(card?.kind, suppliedSceneData, {
+        locale: frame.locale,
+        celebration: celebrationResult,
+      }),
     [card?.kind, suppliedSceneData, frame.locale, celebrationResult],
   )
   const labels = useMemo(

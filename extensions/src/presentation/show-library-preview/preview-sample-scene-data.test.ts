@@ -3,24 +3,18 @@ import { previewSampleSceneData } from "./preview-sample-scene-data"
 
 describe("readonly sample scores", () => {
   it("keeps the celebration scoreboard, podium, winner and closing distinct", () => {
-    const board = previewSampleSceneData(
-      "leaderboard",
-      undefined,
-      "en",
-      "leaderboard",
-    )
-    const podium = previewSampleSceneData(
-      "leaderboard",
-      undefined,
-      "en",
-      "podium",
-    )
-    const winner = previewSampleSceneData(
-      "animation",
-      undefined,
-      "en",
-      "winner",
-    )
+    const board = previewSampleSceneData("leaderboard", undefined, {
+      locale: "en",
+      celebration: "leaderboard",
+    })
+    const podium = previewSampleSceneData("leaderboard", undefined, {
+      locale: "en",
+      celebration: "podium",
+    })
+    const winner = previewSampleSceneData("animation", undefined, {
+      locale: "en",
+      celebration: "winner",
+    })
 
     expect(board?.leaderboard).toMatchObject({
       isFinal: false,
@@ -39,16 +33,23 @@ describe("readonly sample scores", () => {
       entries: [{ rank: 1, points: 1480 }, {}, {}, {}],
     })
     expect(
-      previewSampleSceneData("closing", undefined, "en", "closing"),
+      previewSampleSceneData("closing", undefined, {
+        locale: "en",
+        celebration: "closing",
+      }),
     ).toBeUndefined()
-    expect(previewSampleSceneData("animation", podium, "en", "winner")).toBe(
-      podium,
-    )
+    expect(
+      previewSampleSceneData("animation", podium, {
+        locale: "en",
+        celebration: "winner",
+      }),
+    ).toBe(podium)
   })
 
   it("shows ranked sample players on an empty leaderboard and final winner scene", () => {
     expect(
-      previewSampleSceneData("leaderboard", undefined, "en")?.leaderboard,
+      previewSampleSceneData("leaderboard", undefined, { locale: "en" })
+        ?.leaderboard,
     ).toMatchObject({
       isFinal: false,
       entries: [
@@ -59,7 +60,8 @@ describe("readonly sample scores", () => {
       ],
     })
     expect(
-      previewSampleSceneData("closing", undefined, "he")?.leaderboard,
+      previewSampleSceneData("closing", undefined, { locale: "he" })
+        ?.leaderboard,
     ).toMatchObject({
       isFinal: true,
       entries: [{ displayName: "שחקן לדוגמה 1" }, {}, {}, {}],
@@ -71,7 +73,11 @@ describe("readonly sample scores", () => {
         entries: [{ rank: 1, displayName: "Actual player", points: 25 }],
       },
     }
-    expect(previewSampleSceneData("leaderboard", data, "en")).toBe(data)
-    expect(previewSampleSceneData("question", undefined, "en")).toBeUndefined()
+    expect(previewSampleSceneData("leaderboard", data, { locale: "en" })).toBe(
+      data,
+    )
+    expect(
+      previewSampleSceneData("question", undefined, { locale: "en" }),
+    ).toBeUndefined()
   })
 })

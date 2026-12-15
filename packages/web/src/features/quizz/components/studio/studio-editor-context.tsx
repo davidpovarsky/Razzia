@@ -1491,14 +1491,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
             nextSelectedId: newItem.id,
             nextCurrentIndex: qIndex + 1,
             nextPerQuestion,
-            nextDefaults: cloneApplicationCardScope(
-              defaults,
-              item.questionId,
-              newQId,
-              sequenceAppearanceReferences(defaults, currentTimeline).some(
-                (entry) => entry.composition,
-              ),
-            ),
+            nextDefaults: cloneApplicationCardScope(defaults, item.questionId, {
+              newId: newQId,
+              hasComposition: sequenceAppearanceReferences(
+                defaults,
+                currentTimeline,
+              ).some((entry) => entry.composition),
+            }),
           })
         }
       } else if ("sceneId" in item) {
@@ -1559,14 +1558,13 @@ export const StudioEditorProvider = ({ children }: PropsWithChildren) => {
           nextScenes,
           nextSelectedId: newItem.id,
           nextCurrentIndex: currentIndex,
-          nextDefaults: cloneApplicationCardScope(
-            defaults,
-            item.sceneId,
-            newSceneId,
-            sequenceAppearanceReferences(defaults, currentTimeline).some(
-              (entry) => entry.composition,
-            ),
-          ),
+          nextDefaults: cloneApplicationCardScope(defaults, item.sceneId, {
+            newId: newSceneId,
+            hasComposition: sequenceAppearanceReferences(
+              defaults,
+              currentTimeline,
+            ).some((entry) => entry.composition),
+          }),
         })
       }
     },
