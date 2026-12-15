@@ -175,9 +175,7 @@ function publicFrames(game: Game) {
   })
 }
 
-function disconnectFacts(
-  game: Game,
-): Array<Fact & { receivedAt: string }> {
+function disconnectFacts(game: Game): Array<Fact & { receivedAt: string }> {
   const config = process.env.CONFIG_PATH
 
   if (!config) {
@@ -1156,8 +1154,6 @@ describe("FINISHED participant-only COUNT snapshots", () => {
   )
 
   it("flushes a pending terminal count before replay and publishes no stale finished state", async () => {
-
-
     const value = await finished()
     await leaveObservers(value)
     const epoch = sessions.get(value.game.gameId)?.currentEpoch
