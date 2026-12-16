@@ -962,9 +962,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/bundled-gallery-themes.ts",
-      "bytes": 29214,
-      "sha256": "d0cf8d90799b9347afdae08e234b5acbb6ef2f255f75ea92958886417b565907",
-      "gitBlob": "82e3af641bb93bc9bdbaad4474878a2fa0243943"
+      "bytes": 29926,
+      "sha256": "9cfbb7d41f4d152ea19222b88c57307e70936add552c99dbf6a3d5b7f93de2cc",
+      "gitBlob": "e54528e3e7482bf44c19b1eaa3d4e84c3dc3e156"
     },
     {
       "path": "source/extensions/src/core/show-themes/celebration-cover-art.json",
@@ -1016,9 +1016,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/gallery-assets.json",
-      "bytes": 24753,
-      "sha256": "602e49c53417795e08ff9a576165f4eae927a163d544c7f6030548573bf3c7d0",
-      "gitBlob": "395e751f7205a092a6d81d2a8cf8d1500258ab18"
+      "bytes": 25565,
+      "sha256": "714ee713691b18beed46854c4d2f06689779ff63f592440dcb6db410e63f785a",
+      "gitBlob": "903c99f34600656fa5f91f48ca473217428cbfcb"
     },
     {
       "path": "source/extensions/src/core/show-themes/index.ts",
@@ -1040,9 +1040,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/number-quest-cover-art.ts",
-      "bytes": 210,
-      "sha256": "e14f0333bf642d4acc295654fdc7725a17b7e2c7985b3d7dc3495fe4a4f07025",
-      "gitBlob": "68e1ce9f57d1d1d770e44aa1a782ef38ae2ff62e"
+      "bytes": 266,
+      "sha256": "6e3ef22ea4d193c047874e0df0e3084b5b625eb82350dccac960cef7cf867a82",
+      "gitBlob": "c74ebc268b19a08ee8e2e2eadc035b5135196086"
     },
     {
       "path": "source/extensions/src/core/show-themes/office-art.json",
@@ -4084,9 +4084,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/bundled-gallery-themes.ts",
-      "bytes": 29214,
-      "sha256": "d0cf8d90799b9347afdae08e234b5acbb6ef2f255f75ea92958886417b565907",
-      "gitBlob": "82e3af641bb93bc9bdbaad4474878a2fa0243943"
+      "bytes": 29926,
+      "sha256": "9cfbb7d41f4d152ea19222b88c57307e70936add552c99dbf6a3d5b7f93de2cc",
+      "gitBlob": "e54528e3e7482bf44c19b1eaa3d4e84c3dc3e156"
     },
     {
       "path": "source/extensions/src/core/show-themes/celebration-cover-art.json",
@@ -4138,9 +4138,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/gallery-assets.json",
-      "bytes": 24753,
-      "sha256": "602e49c53417795e08ff9a576165f4eae927a163d544c7f6030548573bf3c7d0",
-      "gitBlob": "395e751f7205a092a6d81d2a8cf8d1500258ab18"
+      "bytes": 25565,
+      "sha256": "714ee713691b18beed46854c4d2f06689779ff63f592440dcb6db410e63f785a",
+      "gitBlob": "903c99f34600656fa5f91f48ca473217428cbfcb"
     },
     {
       "path": "source/extensions/src/core/show-themes/index.ts",
@@ -4162,9 +4162,9 @@
     },
     {
       "path": "source/extensions/src/core/show-themes/number-quest-cover-art.ts",
-      "bytes": 210,
-      "sha256": "e14f0333bf642d4acc295654fdc7725a17b7e2c7985b3d7dc3495fe4a4f07025",
-      "gitBlob": "68e1ce9f57d1d1d770e44aa1a782ef38ae2ff62e"
+      "bytes": 266,
+      "sha256": "6e3ef22ea4d193c047874e0df0e3084b5b625eb82350dccac960cef7cf867a82",
+      "gitBlob": "c74ebc268b19a08ee8e2e2eadc035b5135196086"
     },
     {
       "path": "source/extensions/src/core/show-themes/office-art.json",

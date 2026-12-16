@@ -28,7 +28,7 @@ describe("public preview loading", () => {
       show,
       assets: [],
     }
-    const request = vi.fn(async () => Response.json(payload))
+    const request = vi.fn(() => Promise.resolve(Response.json(payload)))
     const renderer = vi.mocked(loadApplicationPreviewRuntime)
     // This test stops at the renderer handoff and leaves browser rendering to
     // the opening-cover acceptance suite.
@@ -36,7 +36,7 @@ describe("public preview loading", () => {
     vi.stubGlobal("fetch", request)
 
     try {
-      const signal = new AbortController().signal
+      const { signal } = new AbortController()
       const provider = createPublicPreviewProvider()
       const selection = { kind: "published-demo", catalogueId } as const
       await provider.open(selection, signal)

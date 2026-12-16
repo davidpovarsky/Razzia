@@ -30,7 +30,8 @@ export function socialReturnTo(value: unknown): string {
     return "/studio"
   }
 
-  let url: URL
+  let url: URL | undefined = undefined
+
   try {
     url = new URL(value, "https://tadazz.invalid")
   } catch {

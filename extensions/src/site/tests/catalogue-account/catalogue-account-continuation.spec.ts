@@ -24,7 +24,11 @@ async function selectGame(page: Page, catalogueId: string, title: string) {
 
 async function expectEditableCopy(
   page: Page,
-  { title, question, theme }: { title: string; question: string; theme: string },
+  {
+    title,
+    question,
+    theme,
+  }: { title: string; question: string; theme: string },
 ) {
   await expect(page).toHaveURL(/\/manager\/quizz\/[A-Za-z0-9_-]+$/u)
   const id = new URL(page.url()).pathname.split("/").at(-1)

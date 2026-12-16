@@ -133,6 +133,7 @@ describe("site security boundaries", () => {
   it("does not send a resumed catalogue installation under another account", async () => {
     const fetch = vi.fn()
     vi.stubGlobal("fetch", fetch)
+
     try {
       await expect(installCatalogueCopy("family-mixup", "bob")).rejects.toThrow(
         "account-session-changed",

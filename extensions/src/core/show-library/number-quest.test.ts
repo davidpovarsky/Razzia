@@ -15,9 +15,9 @@ describe("Number Quest’s approved public bank", () => {
     expect(questions.map((card) => card.correctAnswers[0])).toEqual([
       3, 2, 1, 4, 3, 3, 1, 4, 2, 2, 3, 2, 4, 1, 3, 4, 2, 1, 3, 2,
     ])
-    const introductions = show.cards.filter(
-      (card) => card.kind === "transition" && /^round-[1-4]$/u.test(card.key),
-    )
+    const introductions = show.cards
+      .filter((card) => card.kind === "transition")
+      .filter((card) => /^round-[1-4]$/u.test(card.key))
     expect(introductions.map(({ title }) => title)).toEqual([
       "Number Power",
       "Shape Shift",
@@ -56,9 +56,9 @@ describe("Number Quest’s approved public bank", () => {
     expect(question.answers.map(({ display, alt }) => [display, alt])).toEqual(
       cubeNets.map(({ description }) => ["image", description]),
     )
-    const { id, version } = show.defaults!.showTheme!
+    const { id, version } = show.defaults.showTheme
     expect(version).toBe("1.1.1")
-    const assets = showThemeRegistry.get(id, version)!.assets
+    const { assets } = showThemeRegistry.get(id, version)!
     for (const prior of ["1.0.0", "1.1.0"]) {
       expect(
         showThemeRegistry

@@ -57,6 +57,7 @@ export async function siteRequest<T>(
   }
 
   const managed = isManagedClientMode()
+
   if (
     expectedAccountId !== undefined &&
     (managed ||

@@ -186,6 +186,7 @@ function authoredQuestion(
   [key, prompt, answers, correct]: Question,
 ) {
   const card = quiz(`number-quest-${key}`, prompt, { answers, correct })
+
   if (key === "cube-net") {
     card.answers = card.answers.map((answer, index) => ({
       ...answer,
@@ -194,6 +195,7 @@ function authoredQuestion(
       alt: cubeNets[index].description,
     }))
   }
+
   return { ...card, category: title }
 }
 
@@ -203,6 +205,7 @@ export const numberQuestRounds = rounds.flatMap(({ title, questions }) =>
 
 export function makeNumberQuestCards(title: string): AuthoredCard[] {
   const manual = { durationMs: 5000, advance: "manual" } as const
+
   return [
     {
       ...manual,
@@ -230,6 +233,7 @@ export function makeNumberQuestCards(title: string): AuthoredCard[] {
         },
         ...questions.flatMap((question): AuthoredCard[] => {
           const [key, , , , explanation] = question
+
           return [
             ...(key === "balance"
               ? [

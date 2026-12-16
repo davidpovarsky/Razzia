@@ -140,7 +140,8 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
           return { status: "unavailable", reason: "renderer-unavailable" }
         }
 
-        const first = draft.show.cards[0]
+        const first = draft.show.cards.at(0)
+
         // Only a first-party opening with no authored background can use this
         // early hint. The renderer still owns image loading and its fallback.
         if (
