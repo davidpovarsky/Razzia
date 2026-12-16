@@ -1,5 +1,6 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Keep runtime guards for sparse legacy maps, optional browser APIs, and asynchronous snapshots; indexed types are optimistic without noUncheckedIndexedAccess.
 import { PlatformButton } from "../platform-controls"
+import type { PublicFullShowData } from "../../core/studio-timeline-schema"
 import { answerImageTreatmentStyle } from "../../media/answer-image-treatment"
 import { usePlatformClosingOwner } from "../platform-closing"
 import { ReferenceStoryScene } from "./reference-story/ReferenceStoryScene"
@@ -39,6 +40,7 @@ export interface FullShowPerson {
 }
 
 export interface FullShowInput extends TadazzV4Data {
+  joinMode?: PublicFullShowData["joinMode"]
   representatives?: FullShowPerson[]
   dialNumber?: string
   connectedTables?: number[]
@@ -338,7 +340,12 @@ export function PhoneInstructions({ data }: { data: FullShowInput }) {
   }
 
   if (theme?.definition.id === "perfect-pair") {
-    return <PerfectPairInstructions data={data} />
+    return (
+      <PerfectPairInstructions
+        data={data}
+        webOnly={data.joinMode === "web-only"}
+      />
+    )
   }
 
   return (

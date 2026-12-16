@@ -307,27 +307,16 @@
   background: var(--metal);
   border-radius: 50% 50% 0 0;
 }
-.game-guide[data-game="the-big-12"] .guide-cup span {
+.game-guide .guide-original-cup {
   position: absolute;
-  z-index: 2;
-  inset: 46em -10em 6em;
-  background: linear-gradient(#9e0943, #ff719f, #b10949 42%, #f64a85);
-  clip-path: polygon(
-    7% 0,
-    50% 23%,
-    93% 0,
-    100% 41%,
-    72% 39%,
-    98% 84%,
-    79% 84%,
-    75% 100%,
-    50% 38%,
-    25% 100%,
-    21% 84%,
-    2% 84%,
-    28% 39%,
-    0 41%
-  );
+  top: -6%;
+  width: 100%;
+  height: 130%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.game-guide[data-game="the-big-12"] li:last-child::before {
+  display: none;
 }
 .guide-bulb {
   width: 60em;

@@ -10,6 +10,7 @@ import {
 import { resolveShowTheme } from "../../core/show-themes/resolve"
 import { previewNativeLabels } from "../show-library-preview/i18n"
 import { ShowThemeScope } from "../show-themes/context"
+import { planTransition } from "../tadazz-show/show-director"
 import {
   FullShowSceneView,
   type FullShowInput,
@@ -44,6 +45,60 @@ function render(
 }
 
 describe("Native catalogue instruction cards", () => {
+  it("uses the existing text-free Big 12 trophy at its original aspect ratio", () => {
+    const html = render("the-big-12")
+    expect(html).toContain("the-big-12/1.2.0/star-list-trophy.png")
+    expect(html).toContain('alt="" width="1180" height="1333"')
+    expect(render("birthday-spotlight")).not.toContain("star-list-trophy")
+  })
+
+  it.each([
+    "perfect-pair",
+    "the-big-12",
+    "birthday-spotlight",
+    "through-the-years",
+    "number-quest",
+  ])("uses web voting in an explicitly web-only %s room", (id) => {
+    const scene = {
+      id: "instructions",
+      kind: "animation" as const,
+      preset: "phone-instructions",
+      dialNumber: "STALE",
+    }
+    const [step] = planTransition(
+      null,
+      {
+        kind: "scene",
+        key: "instructions",
+        scene,
+        activeSceneData: { fullShow: { joinMode: "web-only", isLive: true } },
+      },
+      { mode: "idle", questionKey: null },
+    )
+
+    if (step.op !== "showFullShowScene") {
+      throw new Error("Expected native instructions")
+    }
+
+    expect(step.data.joinMode).toBe("web-only")
+    expect(step.data.dialNumber).toBeUndefined()
+    const html = render(id, step.data)
+    expect(html).toContain("Choose your answer on your device")
+    expect(html).not.toMatch(
+      /STALE|guide-phone|pp-instructions__phone|phone keypad/u,
+    )
+    expect(render(id, step.data, "he")).toContain("בחרו את התשובה במכשיר שלכם")
+  })
+
+  it.each(["both", "phone-only", undefined] as const)(
+    "retains keypad guidance even without a dial number in %s mode",
+    (joinMode) => {
+      const html = render("birthday-spotlight", { joinMode })
+      expect(html).toContain("Press the number of your answer on your phone")
+      expect(html).toContain("guide-phone")
+    },
+  )
+
   it("keeps the existing Perfect Pair instructions translated in public preview", () => {
     const html = render("perfect-pair", {}, "he")
     expect(html).toContain("איך משחקים?")

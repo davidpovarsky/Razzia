@@ -1,3 +1,4 @@
+import { BIG12_STAR_LIST_ART } from "../celebrations/big12-star-list"
 import { OriginalTrophy } from "../tadazz-v4/catalogue-artwork.js"
 import { useTranslation } from "react-i18next"
 import {
@@ -11,6 +12,7 @@ import {
   useNativeStageCapability,
 } from "../tadazz-v4/native-stage-layout"
 import { questSteps } from "./quest-steps"
+import { AnswerDevice } from "./AnswerDevice"
 import "./game-instructions.css"
 
 const games = [
@@ -43,6 +45,20 @@ function Keypad() {
 
 function Illustration({ object }: { object: string }) {
   switch (object) {
+    case "big12-cup":
+      return (
+        <img
+          className="guide-original-cup"
+          src={BIG12_STAR_LIST_ART.url}
+          alt=""
+          width={BIG12_STAR_LIST_ART.width}
+          height={BIG12_STAR_LIST_ART.height}
+        />
+      )
+
+    case "web":
+      return <AnswerDevice />
+
     case "quest-cup":
       return <OriginalTrophy />
 
@@ -101,6 +117,8 @@ export function GameInstructions({
   const [lang] = (i18n.resolvedLanguage || i18n.language || "en").split("-")
   const quest = game === "number-quest"
   const big = game === "the-big-12"
+  const webOnly = data.joinMode === "web-only"
+  const webAnswer = t("perfectPairInstructions.webAnswer")
   const math = questSteps(lang)
   const labels = () => {
     if (quest) {
@@ -110,27 +128,37 @@ export function GameInstructions({
     if (lang !== "en") {
       return [
         t("perfectPairInstructions.listen"),
-        t("perfectPairInstructions.answer"),
+        webOnly ? webAnswer : t("perfectPairInstructions.answer"),
         t("perfectPairInstructions.score"),
       ]
     }
 
     if (big) {
-      return ["Listen", "Press your answer number", "Earn points"]
+      return [
+        "Listen",
+        webOnly ? webAnswer : "Press your answer number",
+        "Earn points",
+      ]
     }
 
     return [
       "Listen to the question",
-      "Press the number of your answer on your phone",
+      webOnly ? webAnswer : "Press the number of your answer on your phone",
       "Earn points for correct answers",
     ]
   }
   const stepLabels = labels()
+  const trophy = big ? "big12-cup" : "cup"
   const objects = quest
     ? ["bulb", "tiles", "quest-cup"]
-    : ["microphone", "phone", "cup"]
+    : ["microphone", webOnly ? "web" : "phone", trophy]
   const deviceNote = data.teamMode ? math.team : math.classroom
-  const note = data.dialNumber ? math.phone : deviceNote
+  const phoneEnabled =
+    data.joinMode === "phone-only" ||
+    data.joinMode === "both" ||
+    Boolean(data.dialNumber)
+  const defaultNote = phoneEnabled ? math.phone : deviceNote
+  const note = webOnly ? webAnswer : defaultNote
 
   return (
     <section
@@ -171,7 +199,7 @@ export function GameInstructions({
           className="guide-note-text"
           text={quest ? note : t("perfectPairInstructions.polls")}
         />
-        {data.dialNumber && <bdi dir="ltr">{data.dialNumber}</bdi>}
+        {!webOnly && data.dialNumber && <bdi dir="ltr">{data.dialNumber}</bdi>}
       </div>
     </section>
   )
