@@ -73,6 +73,35 @@ const question: TadazzV4Data = {
 }
 const visible = (html: string) => html.replace(/<style[\s\S]*?<\/style>/gu, "")
 
+it("keeps the animated School verdict label available while its badge is hidden", () => {
+  const html = visible(
+    render(
+      createElement(OriginalThemeScene, {
+        family: "school-files",
+        scene: "survey-results",
+        data: {
+          ...question,
+          mode: "quiz",
+          solutions: [2],
+          counts: [1, 0, 2, 0],
+        },
+        motionOwnsResultVerdict: true,
+      }),
+      "resultsReveal",
+    ),
+  )
+  expect(html).not.toMatch(/\bis-(?:correct|incorrect|favourite)\b/u)
+  expect([
+    ...html.matchAll(/class="answer-result-badge"[^>]*aria-hidden="true"/gu),
+  ]).toHaveLength(4)
+  expect([
+    ...html.matchAll(
+      /class="answer-result-label"[^>]*><span class="stage-fit-text"[^>]*>Correct answer</gu,
+    ),
+  ]).toHaveLength(1)
+  expect(html).toContain('data-result-aria-label="48, Correct answer, 67%"')
+})
+
 describe("original School Files composition on native controls", () => {
   it("does not add the generic memories tagline to the public school closing", () => {
     const demo = getPublicDemo("classroom")

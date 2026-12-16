@@ -484,7 +484,11 @@ function Answers({
               result={results}
               percentage={motionOwnsResultVerdict ? 0 : percentages[index]}
             />
-            <AnswerResultBadge label={tag} visible={verdictVisible} />
+            <AnswerResultBadge
+              label={tag}
+              visible={verdictVisible}
+              retainLabel={motionOwnsResultVerdict && winner}
+            />
           </PlatformButton>
         )
       })}
