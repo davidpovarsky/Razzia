@@ -4,7 +4,10 @@ import {
   RESULT_CORRECT_EMPHASIS_MS,
 } from "../result-reveal-timing"
 import { tadaShowV1Schema, type TadaShowV1 } from "../show-authoring-schema"
-import { numberQuestCoverArt } from "../show-themes/number-quest-cover-art"
+import {
+  numberQuestCoverArt,
+  numberQuestTemplateThemeVersion,
+} from "../show-themes/number-quest-cover-art"
 import { makeNumberQuestCards } from "./number-quest"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
@@ -916,7 +919,7 @@ function storyBuilderCards(
 
 function catalogueThemeVersion(id: string) {
   if (id === numberQuestCoverArt.id) {
-    return numberQuestCoverArt.version
+    return numberQuestTemplateThemeVersion
   }
 
   if (id === "story-builder") {

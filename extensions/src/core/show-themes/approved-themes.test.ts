@@ -63,7 +63,7 @@ describe("approved image-based theme revisions", () => {
       ].sort(),
     )
     expect(showThemeRegistry.list()).toHaveLength(
-      39 + 2 * celebrationGames.length,
+      40 + 2 * celebrationGames.length,
     )
     expect(
       showThemeRegistry
@@ -74,6 +74,7 @@ describe("approved image-based theme revisions", () => {
       "family-mixup@1.1.0",
       "school-files@1.1.0",
       "number-quest@1.1.0",
+      "number-quest@1.1.1",
       "time-travellers@1.1.0",
       "around-the-world@1.1.0",
       ...celebrationGames.map((game) => `${game.id}@1.1.0`),
@@ -91,7 +92,6 @@ describe("approved image-based theme revisions", () => {
     ).toEqual([
       "family-mixup",
       "school-files",
-      "number-quest",
       "time-travellers",
       "around-the-world",
       ...celebrationGames.map((game) => game.id),

@@ -57,7 +57,15 @@ describe("Number Quest’s approved public bank", () => {
       cubeNets.map(({ description }) => ["image", description]),
     )
     const { id, version } = show.defaults!.showTheme!
+    expect(version).toBe("1.1.1")
     const assets = showThemeRegistry.get(id, version)!.assets
+    for (const prior of ["1.0.0", "1.1.0"]) {
+      expect(
+        showThemeRegistry
+          .get(id, prior)!
+          .assets.some(({ url }) => url.includes("/cube-net-")),
+      ).toBe(false)
+    }
     question.answers.forEach(({ imageUrl }, index) => {
       expect(imageUrl).toBe(
         `/tadazz-show/number-quest/cube-net-${index + 1}.webp`,

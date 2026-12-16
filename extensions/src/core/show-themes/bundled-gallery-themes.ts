@@ -1,6 +1,9 @@
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
-import { numberQuestCoverArt } from "./number-quest-cover-art"
+import {
+  numberQuestCoverArt,
+  numberQuestTemplateThemeVersion,
+} from "./number-quest-cover-art"
 import screens from "./story-screens.json" with { type: "json" }
 import officeArt from "./office-art.json" with { type: "json" }
 import classicManifest from "./classic.manifest.json" with { type: "json" }
@@ -520,8 +523,6 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
         ? asset.name === "story-builder-poster"
         : asset.name === `${backdrop}-backdrop`) ||
       (style.id === "the-big-12" && asset.name === "the-big-12-poster") ||
-      (style.id === "number-quest" &&
-        asset.name.startsWith("number-quest-cube-net-")) ||
       (style.catalogueId === "picture" &&
         asset.name.startsWith("picture-") &&
         asset.name !== "picture-backdrop") ||
@@ -549,9 +550,7 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       sha256: asset.sha256,
       bytes: asset.bytes,
       rights: "owner-authorized" as const,
-      provenance: asset.name.startsWith("number-quest-cube-net-")
-        ? "Owner-approved square coordinates from Tadazz task 1221203054241892. Source: number-quest-cube-nets.json."
-        : provenance,
+      provenance,
       preload: "slot" as const,
     })),
   )
@@ -718,6 +717,27 @@ const numberQuestCoverTheme = (() => {
   return showThemeDefinitionSchema.parse(theme)
 })()
 
+const numberQuestTemplateTheme = showThemeDefinitionSchema.parse({
+  ...numberQuestCoverTheme,
+  version: numberQuestTemplateThemeVersion,
+  assets: [
+    ...numberQuestCoverTheme.assets,
+    ...galleryAssets
+      .filter(({ name }) => name.startsWith("number-quest-cube-net-"))
+      .map(({ name, url, sha256, bytes }) => ({
+        id: `gallery-${name}`,
+        url,
+        sha256,
+        bytes,
+        kind: "image",
+        rights: "owner-authorized",
+        provenance:
+          "Owner-approved square coordinates from Tadazz task 1221203054241892. Source: number-quest-cube-nets.json.",
+        preload: "slot",
+      })),
+  ],
+})
+
 const staffTheme = makeGalleryTheme({
   id: "staff-party",
   catalogueId: "staff-party",
@@ -834,6 +854,7 @@ storyBookTheme.posterAssetId = "story.screen-1"
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
+  numberQuestTemplateTheme,
   timeTheme,
   worldTheme,
   ...legacyCelebrations,
