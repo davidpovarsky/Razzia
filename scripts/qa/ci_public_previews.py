@@ -405,6 +405,22 @@ def main():
     save(evidence / "run.json", run, replace=True)
     if run["exit"] == 0 and qualification is not None:
         save(evidence / "qualification.json", qualification)
+    if run["exit"] != 0:
+        # Fixed labels only. Keep raw errors, paths and browser evidence private.
+        labels = {
+            "Original native preview build failed": "PREVIEW_BUILD",
+            "Original native preview custody failed": "PREVIEW_CUSTODY",
+            "Original public site build failed": "SITE_BUILD",
+            "Original public browser group incomplete": "BROWSER_GROUP",
+            "Original browser group recorded a failure": "BROWSER_EXIT",
+            "Original command failed or did not complete": "COMMAND_EXIT",
+            "Original screenshots missing, duplicated or mixed with failed/reused output": "SCREENSHOTS",
+            "Original API server did not stop normally": "API_SHUTDOWN",
+            "Owned server cleanup incomplete": "SERVER_CLEANUP",
+        }
+        fields = ("error", "admissionError", "finalSourceError", "manifestRestoreError")
+        print(json.dumps({"failureChecks": {k: labels.get(run[k], "UNCLASSIFIED")
+                                           for k in fields if type(run.get(k)) is str}}))
     print(json.dumps({key: run.get(key) for key in
                       ("schema", "candidate", "state", "exit", "finishedAt",
                        "verifierControlsExit", "manifestRestored")}))
