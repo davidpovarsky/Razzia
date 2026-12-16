@@ -852,15 +852,38 @@ async function verifyNative({ browser, options, inspect, record }) {
         timeout: 30000,
       })
       await page.getByTestId("studio-tab-launch").click()
-      const launched = page.waitForResponse(
-        (response) =>
-          new URL(response.url()).pathname === "/api/games" &&
-          response.request().method() === "POST",
-      )
       await page.getByTestId("studio-launch-btn").click()
-      const response = await launched
-      assert([200, 201].includes(response.status()))
-      const room = await response.json()
+      await expect(page).toHaveURL(
+        `${options.origin}/studio/prepare?quiz=${encodeURIComponent(fixture.quizId)}`,
+      )
+      const openRoom = page.getByRole("button", {
+        name: "Open waiting room",
+        exact: true,
+      })
+      await expect(openRoom).toBeEnabled()
+      let room = undefined
+      const launchUrl = `${options.origin}/api/games`
+      const captureRoom = async (route) => {
+        if (route.request().method() !== "POST") {
+          return route.continue()
+        }
+
+        assert.equal(route.request().postDataJSON().quizzId, fixture.quizId)
+        const response = await route.fetch({ maxRedirects: 0 })
+
+        assert([200, 201].includes(response.status()))
+        room = await response.json()
+        await route.fulfill({ response })
+      }
+      await page.route(launchUrl, captureRoom)
+      await openRoom.click()
+      await expect
+        .poll(() => Boolean(room?.gameId && room?.inviteCode))
+        .toBe(true)
+      await page.unroute(launchUrl, captureRoom)
+      await expect(page).toHaveURL(
+        `${options.origin}/party/manager/${room.gameId}`,
+      )
       await expect(page.getByTestId("platform-opening-start")).toBeEnabled({
         timeout: 30000,
       })

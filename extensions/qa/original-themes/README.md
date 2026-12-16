@@ -7,6 +7,21 @@ API, native editor, native room/player clients and the shared public viewer.
 The existing engine, full-show, transport and legacy gallery gates remain
 required; this suite does not replace them.
 
+## Isolated historical catalogue
+
+Run `node extensions/qa/original-themes/prepare-legacy-overlay.mjs` at the
+candidate root with Git history available. It extracts only authored fixture
+data from the original eight-theme revision and verifies the 18 IDs, 125
+questions and eight six-question shows at version 1.0.0. The printed temporary
+directory contains three QA-only source inputs and a SHA-256 manifest.
+
+Mount those files read-only at their matching relative paths in a disposable
+networkless build of the candidate, for both the site build and native host.
+Keep its outputs and manifest separate from the release build. Never copy these
+files into the release checkout or deploy the fixture build. Verify the current
+public catalogue independently on the unmodified application. A fixture run
+does not qualify the release image or replace any operator acceptance case.
+
 ## Invocation
 
 Run the focused unit file inside the existing isolated Linux source/dependency

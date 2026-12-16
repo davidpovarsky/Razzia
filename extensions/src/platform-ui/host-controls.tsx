@@ -123,14 +123,17 @@ export function HostControlBar({
 /** Share the lower row between the audio and room controls on host surfaces. */
 export function HostFooter({
   active,
+  stable = false,
   children,
-}: PropsWithChildren<{ active?: boolean }>) {
+}: PropsWithChildren<{ active?: boolean; stable?: boolean }>) {
   return (
     <div
       className={
-        active
-          ? "flex w-full min-w-0 shrink-0 flex-wrap items-center justify-between"
-          : "contents"
+        !active
+          ? "contents"
+          : stable
+            ? "flex w-full min-w-0 shrink-0 flex-nowrap items-center justify-between overflow-x-auto [&>*]:shrink-0 [&>*]:flex-nowrap"
+            : "flex w-full min-w-0 shrink-0 flex-wrap items-center justify-between"
       }
       data-testid={active ? "host-footer-row" : undefined}
     >
