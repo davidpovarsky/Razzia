@@ -329,6 +329,9 @@ class OperatorMetadataTests(unittest.TestCase):
             ("page.goto: Page crashed\n" + marker, "PAGE_CRASHED"),
             ('page.goto: Navigation to "' + marker
              + '" is interrupted by another navigation to "private"', "NAVIGATION_INTERRUPTED"),
+            ("Error: Package presentation failed at root-platform-opening: " + marker,
+             "PACKAGE_SEQUENCE_ROOT_PLATFORM_OPENING"),
+            ("Package presentation failed at unreviewed-phase: " + marker, "UNCLASSIFIED"),
             (marker + " page.goto: net::ERR_CONNECTION_REFUSED", "UNCLASSIFIED"),
             ("page.goto: net::ERR_CONNECTION_REFUSED_PRIVATE", "UNCLASSIFIED"),
             ("page.goto: net::PRIVATE_" + marker, "UNCLASSIFIED"),
