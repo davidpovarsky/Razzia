@@ -1076,13 +1076,26 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       body: JSON.stringify(ledger, null, 2),
       contentType: "application/json",
     })
+    // The finale and ledger are already verified. Capture the winner and read
+    // the two independent frame counts without extra browser round trips.
+    const [winnerCapture, ...frameChecks] = await Promise.allSettled([
+      manager.screenshot(),
+      expect(manager.locator("iframe")).toHaveCount(0),
+      expect(spectator.locator("iframe")).toHaveCount(0),
+    ])
+    if (winnerCapture.status === "rejected") {
+      throw winnerCapture.reason
+    }
     await testInfo.attach("school-real-winner", {
-      body: await manager.screenshot(),
+      body: winnerCapture.value,
       contentType: "image/png",
     })
     expect(errors).toEqual([])
-    await expect(manager.locator("iframe")).toHaveCount(0)
-    await expect(spectator.locator("iframe")).toHaveCount(0)
+    for (const check of frameChecks) {
+      if (check.status === "rejected") {
+        throw check.reason
+      }
+    }
     bodyAssertionsCompleted = true
   } finally {
     await testInfo.attach("school-native-observations", {
