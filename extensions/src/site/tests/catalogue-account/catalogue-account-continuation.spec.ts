@@ -24,9 +24,7 @@ async function selectGame(page: Page, catalogueId: string, title: string) {
 
 async function expectEditableCopy(
   page: Page,
-  title: string,
-  question: string,
-  theme: string,
+  { title, question, theme }: { title: string; question: string; theme: string },
 ) {
   await expect(page).toHaveURL(/\/manager\/quizz\/[A-Za-z0-9_-]+$/u)
   const id = new URL(page.url()).pathname.split("/").at(-1)
@@ -49,6 +47,7 @@ async function expectEditableCopy(
     },
   })
   expect(authoredShowJson).toContain(question)
+
   return id
 }
 
@@ -74,18 +73,21 @@ test("an existing account resumes the selected game after a refresh interrupts t
 
   const title = "The Great Family Mix-Up!"
   const copies: Array<{ quizzId: string; created: boolean }> = []
-  const paused = Promise.withResolvers<void>()
+  const paused = Promise.withResolvers<undefined>()
   await page.route(
     "**/api/extensions/catalogue/family-mixup/install",
     async (route) => {
       const response = await route.fetch()
       expect(response.ok()).toBe(true)
-      copies.push(await response.json())
+      const copy = (await response.json()) as (typeof copies)[number]
+      copies.push(copy)
+
       if (copies.length === 1) {
         // The server saved the game, but the browser has not received its receipt.
         // End the original request only after the user refreshes.
         await paused.promise
         await route.abort().catch(() => undefined)
+
         return
       }
 
@@ -100,19 +102,19 @@ test("an existing account resumes the selected game after a refresh interrupts t
   await page
     .getByRole("button", { name: "Log in and continue", exact: true })
     .click()
+
   try {
     await expect.poll(() => copies.length).toBe(1)
     await page.reload({ waitUntil: "domcontentloaded" })
   } finally {
-    paused.resolve()
+    paused.resolve(undefined)
   }
 
-  const id = await expectEditableCopy(
-    page,
+  const id = await expectEditableCopy(page, {
     title,
-    "What is this extremely zoomed-in object?",
-    "family-mixup",
-  )
+    question: "What is this extremely zoomed-in object?",
+    theme: "family-mixup",
+  })
   expect(copies).toEqual([
     expect.objectContaining({ quizzId: id, created: true }),
     expect.objectContaining({ quizzId: id, created: false }),
@@ -135,10 +137,9 @@ test("verification opens the exact game selected by a new account", async ({
   ).toBeVisible()
   await page.getByLabel("Six-digit code").fill(verificationCode(email))
   await page.getByRole("button", { name: "Verify email", exact: true }).click()
-  await expectEditableCopy(
-    page,
+  await expectEditableCopy(page, {
     title,
-    "Which of these is actually a berry?",
-    "tadazz-classic",
-  )
+    question: "Which of these is actually a berry?",
+    theme: "tadazz-classic",
+  })
 })

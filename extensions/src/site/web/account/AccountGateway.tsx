@@ -60,6 +60,7 @@ function continuingCatalogueAccount(destination: string): string | undefined {
       window.sessionStorage.getItem(catalogueContinuationKey) ?? "null",
     ) as { destination: string; accountId: string; startedAt: number } | null
     const elapsed = Date.now() - (pending?.startedAt ?? 0)
+
     if (
       pending?.destination === destination &&
       elapsed >= 0 &&
@@ -74,6 +75,7 @@ function continuingCatalogueAccount(destination: string): string | undefined {
   }
 
   clearCatalogueContinuation()
+
   return undefined
 }
 
@@ -255,6 +257,7 @@ export function AccountGateway() {
     const social = new URLSearchParams(window.location.search).get("social")
 
     const catalogueAccount = continuingCatalogueAccount(returnTo)
+
     if (selectedGame && catalogueAccount) {
       setBusy(true)
       catalogueCompletion.current ??= finishCatalogueLogin(
@@ -356,12 +359,12 @@ export function AccountGateway() {
     destination: string,
   ) => {
     const authPage = window.location.href
-    let leaving = false
-    const onPageExit = () => {
-      leaving = true
-    }
+    const pageExit = new AbortController()
+    const onPageExit = () => pageExit.abort()
+
     window.addEventListener("beforeunload", onPageExit)
     window.addEventListener("pagehide", onPageExit)
+
     try {
       const editor = await installCatalogueCopy(catalogueId, accountId).catch(
         () => undefined,
@@ -369,7 +372,7 @@ export function AccountGateway() {
 
       // Reload can interrupt the browser after the server saved the copy.
       // Only a receipt in the active document consumes this pending action.
-      if (leaving || window.location.href !== authPage) {
+      if (pageExit.signal.aborted || window.location.href !== authPage) {
         return
       }
 
