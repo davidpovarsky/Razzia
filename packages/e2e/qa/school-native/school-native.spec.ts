@@ -1083,10 +1083,12 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       expect(manager.locator("iframe")).toHaveCount(0),
       expect(spectator.locator("iframe")).toHaveCount(0),
     ])
+
     if (winnerCapture.status === "rejected") {
       const reason: unknown = winnerCapture.reason
       throw reason instanceof Error ? reason : new Error(String(reason))
     }
+
     await testInfo.attach("school-real-winner", {
       body: winnerCapture.value,
       contentType: "image/png",

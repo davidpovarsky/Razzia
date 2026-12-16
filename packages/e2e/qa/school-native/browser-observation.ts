@@ -226,21 +226,24 @@ export function inspectSchoolSurface(
       const timeout = new Error(
         "The real School result observation exceeded its bounded evidence window",
       )
+
       if (
         !Number.isFinite(frameWaitMs) ||
         frameWaitMs <= 0 ||
         frameWaitMs > 20_000
       ) {
         reject(timeout)
+
         return
       }
 
       const expiresAt = performance.now() + frameWaitMs
-      let scheduled: number | undefined
+      let scheduled: number | undefined = undefined
       const deadline = setTimeout(() => {
         if (scheduled !== undefined) {
           cancelAnimationFrame(scheduled)
         }
+
         reject(timeout)
       }, frameWaitMs)
 
@@ -249,15 +252,18 @@ export function inspectSchoolSurface(
         // pairing them with the browser's native clock from the same frame.
         scheduled = requestAnimationFrame(() => {
           clearTimeout(deadline)
+
           try {
             if (performance.now() >= expiresAt) {
               throw timeout
             }
 
             const observed = readFrame()
+
             if (performance.now() >= expiresAt) {
               throw timeout
             }
+
             resolve(observed)
           } catch (error) {
             reject(error instanceof Error ? error : new Error(String(error)))
@@ -594,9 +600,11 @@ export async function observeReveal(
     const frame = await page.evaluate(inspectSchoolSurface, {
       frameWaitMs: 20_000 - (Date.now() - start),
     })
+
     if (!frame) {
       throw new Error("School result frame unavailable")
     }
+
     samples.push(frame)
     const clock = frame.clocks.at(0)
 

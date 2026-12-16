@@ -424,6 +424,7 @@ export const TadazzV4Stage = forwardRef<
       viewRef.current?.scene,
       livePlaybackRef.current,
     )
+
     if (settleVoteLock) {
       engineRef.current?.finishAll()
     }
