@@ -180,7 +180,10 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}`)
   await page.waitForFunction(() => Boolean(window.goldyFinale))
   const load = (config) =>
-    page.evaluate((fixtureConfig) => window.goldyFinale.load(fixtureConfig), config)
+    page.evaluate(
+      (fixtureConfig) => window.goldyFinale.load(fixtureConfig),
+      config,
+    )
   const capture = async (name) => {
     const file = `${name}.png`
     await page.screenshot({ path: path.join(evidence, file) })
