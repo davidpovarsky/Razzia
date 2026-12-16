@@ -1084,7 +1084,8 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       expect(spectator.locator("iframe")).toHaveCount(0),
     ])
     if (winnerCapture.status === "rejected") {
-      throw winnerCapture.reason
+      const reason: unknown = winnerCapture.reason
+      throw reason instanceof Error ? reason : new Error(String(reason))
     }
     await testInfo.attach("school-real-winner", {
       body: winnerCapture.value,
@@ -1093,7 +1094,8 @@ test("School Files 1.1: eight original public questions with real votes, paused 
     expect(errors).toEqual([])
     for (const check of frameChecks) {
       if (check.status === "rejected") {
-        throw check.reason
+        const reason: unknown = check.reason
+        throw reason instanceof Error ? reason : new Error(String(reason))
       }
     }
     bodyAssertionsCompleted = true
