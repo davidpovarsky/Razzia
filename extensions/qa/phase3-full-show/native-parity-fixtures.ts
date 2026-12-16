@@ -9,6 +9,7 @@ import { hashJson } from "../../src/mcp-app/contracts/canonical.ts"
 import { nativePreviewFrameV1Schema } from "../../src/core/show-library/native-preview-frame-schema.ts"
 import { nativePreviewVisualSettingsV2Schema } from "../../src/core/show-library/native-preview-renderer-v2-schema.ts"
 import { sceneConfigSchema } from "../../src/core/studio-timeline-schema.ts"
+import { RESULT_PERCENTAGE_MS } from "../../src/core/result-reveal-timing.ts"
 import { computePollRanking } from "../../src/presentation/poll-ranking.ts"
 
 const sources = [
@@ -127,7 +128,13 @@ function resultBase(source: FullShowFrameV3): FullShowFrameV3 {
         phase: "results",
         epoch: results.index + 1,
         question: { ...source.content.frame.question, mode: "survey" },
-        clock: { elapsedMs: 0, deadlineMs: null, paused: true },
+        // This fixture asserts the completed verdict. Reduced motion still
+        // preserves the platform's reveal delay, even on a paused snapshot.
+        clock: {
+          elapsedMs: RESULT_PERCENTAGE_MS,
+          deadlineMs: null,
+          paused: true,
+        },
         results: source.content.frame.choices.map((choice) => ({
           answerId: choice.id,
           count: 0,
