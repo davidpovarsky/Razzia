@@ -1,6 +1,68 @@
 import { describe, expect, it, vi } from "vitest"
-import { readPublicPreviewResponse } from "../components/game-preview/public-provider"
+import { preload } from "react-dom"
+import { getPublicDemo } from "../../core/show-library/public-demo-catalogue"
+import { loadApplicationPreviewRuntime } from "../components/game-preview/application-runtime"
+import {
+  createPublicPreviewProvider,
+  readPublicPreviewResponse,
+} from "../components/game-preview/public-provider"
+
+vi.mock("react-dom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-dom")>()),
+  preload: vi.fn(),
+}))
+vi.mock("../components/game-preview/application-runtime", () => ({
+  loadApplicationPreviewRuntime: vi.fn(),
+}))
+
 describe("public preview loading", () => {
+  it("hints the admitted opening image before renderer download and skips an authored fill", async () => {
+    const catalogueId = "through-the-years"
+    const show = structuredClone(getPublicDemo(catalogueId)!.show)
+    const payload = {
+      source: {
+        kind: "published-demo",
+        catalogueId,
+        immutableRevision: "a".repeat(64),
+      },
+      show,
+      assets: [],
+    }
+    const request = vi.fn(async () => Response.json(payload))
+    const renderer = vi.mocked(loadApplicationPreviewRuntime)
+    // This test stops at the renderer handoff and leaves browser rendering to
+    // the opening-cover acceptance suite.
+    renderer.mockRejectedValue(new Error("End at renderer handoff"))
+    vi.stubGlobal("fetch", request)
+
+    try {
+      const signal = new AbortController().signal
+      const provider = createPublicPreviewProvider()
+      const selection = { kind: "published-demo", catalogueId } as const
+      await provider.open(selection, signal)
+      expect(preload).toHaveBeenCalledExactlyOnceWith(
+        "/tadazz-show/celebrations/through-the-years/1.1.0/opening.webp",
+        { as: "image" },
+      )
+      expect(vi.mocked(preload).mock.invocationCallOrder[0]).toBeLessThan(
+        renderer.mock.invocationCallOrder[0],
+      )
+
+      vi.mocked(preload).mockClear()
+      show.cards[0].background = {
+        fit: "cover",
+        position: "center",
+        overlayOpacity: 0,
+        fill: { kind: "solid", color: "#123456" },
+      }
+      await provider.open(selection, signal)
+      expect(renderer).toHaveBeenCalledTimes(2)
+      expect(preload).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it("retries a transient network or service failure once", async () => {
     for (const failure of [
       new TypeError("network"),
