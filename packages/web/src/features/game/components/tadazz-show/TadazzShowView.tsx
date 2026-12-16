@@ -1931,7 +1931,15 @@ function TadazzShowContent(props: TadazzShowViewProps) {
 
           {/* Audio controls change width at the voting boundary. Keep the
               room controls on the same row so the stage cannot recenter. */}
-          <HostFooter active={manager && !isHostPresenting} stable>
+          <HostFooter
+            active={manager && !isHostPresenting}
+            stable={
+              !isMobilePhone &&
+              (scene.kind === "question" ||
+                scene.kind === "voting" ||
+                scene.kind === "results")
+            }
+          >
             {extensionState && (
               <AudioCuePlayer
                 extensionState={extensionState}

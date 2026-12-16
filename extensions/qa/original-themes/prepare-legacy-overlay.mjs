@@ -6,6 +6,7 @@ import { createHash } from "node:crypto"
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
+import { ids } from "./contract.mjs"
 import { legacyCatalogue } from "./legacy-catalogue.mjs"
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim()
@@ -81,6 +82,26 @@ overlay(`${marketing}ReadyMadeGames.tsx`, (source) => {
     )
     .replace("  matchesStaffTemplateFilters,", "")
 })
+// Only the isolated editor may offer these archived versions for new selections.
+overlay(
+  "packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx",
+  (source) => {
+    const start = source.indexOf("export const standardDesigns =")
+    const end = source.indexOf("const latestBundledPins", start)
+    assert(start > 0 && end > start)
+
+    return `${source.slice(0, start)}export const standardDesigns = ${JSON.stringify(ids)}
+const bundled: Catalog = {
+  registry: showThemeRegistry,
+  available: standardDesigns.map(id => {
+    const theme = showThemeRegistry.get(id, "1.0.0")
+    if (!theme) throw Error("Legacy theme unavailable: " + id)
+    return theme
+  }),
+}
+${source.slice(end)}`
+  },
+)
 writeFileSync(
   join(root, "QA-ONLY.json"),
   JSON.stringify(

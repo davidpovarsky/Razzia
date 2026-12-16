@@ -433,8 +433,9 @@ async function verifyEditor({ page, options, record }) {
     await expect(page.getByTestId("editor-save-btn")).toBeEnabled({
       timeout: 30000,
     })
-    await page.getByTestId("editor-panel-toggle-themes").click()
-    await expect(page.getByTestId("editor-panel-themes")).toBeVisible()
+    await page.getByTestId("studio-navigation-menu").click()
+    await page.getByTestId("studio-tab-design").click()
+    await expect(page.getByTestId("show-theme-settings")).toBeVisible()
   }
   await open()
   for (const id of ids) {
@@ -452,11 +453,18 @@ async function verifyEditor({ page, options, record }) {
       .getByRole("alertdialog")
       .getByRole("button", { name: "Use this theme", exact: true })
       .click()
-    await expect(page.getByTestId("editor-game-backdrop")).toHaveAttribute(
-      "data-editor-theme",
-      id,
+    await expect(page.getByTestId("editor-workspace-canvas")).toBeVisible()
+    await page.getByTestId("studio-navigation-menu").click()
+    await page.getByTestId("studio-tab-design").click()
+    await expect(page.getByTestId(`show-theme-${id}`)).toHaveAttribute(
+      "data-theme-version",
+      "1.0.0",
     )
-    await page.getByTestId("editor-panel-close-themes").click()
+    await expect(
+      page.getByTestId(`show-theme-${id}`).getByRole("button"),
+    ).toBeDisabled()
+    await page.getByTestId("studio-navigation-menu").click()
+    await page.getByTestId("studio-tab-questions").click()
     const saved = page.waitForResponse(
       (response) =>
         new URL(response.url()).pathname ===
@@ -465,7 +473,7 @@ async function verifyEditor({ page, options, record }) {
     )
     await page.getByTestId("editor-save-btn").click()
     assert.equal((await saved).status(), 200)
-    await page.waitForURL(`${options.origin}/studio/games`, { timeout: 30000 })
+    await expect(page).toHaveURL(options.origin + path)
     const actual = await options.read(`/api/quizz/${copy.quizzId}`)
     const { extras } = await options.read(
       `/api/extensions/quizzes/${copy.quizzId}`,
@@ -501,7 +509,8 @@ async function verifyEditor({ page, options, record }) {
       page.getByTestId(`show-theme-${id}`).getByRole("button"),
     ).toBeDisabled()
   }
-  await page.getByTestId("editor-panel-close-themes").click()
+  await page.getByTestId("studio-navigation-menu").click()
+  await page.getByTestId("studio-tab-questions").click()
   record("native-editor-eight-theme-round-trip-save-reload-and-history", {
     switches: 8,
     preservedQuestionCount: beforeQuiz.questions.length,

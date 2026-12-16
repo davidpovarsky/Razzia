@@ -13,7 +13,7 @@ Run `node extensions/qa/original-themes/prepare-legacy-overlay.mjs` at the
 candidate root with Git history available. It extracts only authored fixture
 data from the original eight-theme revision and verifies the 18 IDs, 125
 questions and eight six-question shows at version 1.0.0. The printed temporary
-directory contains three QA-only source inputs and a SHA-256 manifest.
+directory contains four QA-only source inputs and a SHA-256 manifest.
 
 Mount those files read-only at their matching relative paths in a disposable
 networkless build of the candidate, for both the site build and native host.
