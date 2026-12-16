@@ -790,6 +790,13 @@ test("native first questions require the published version, key, copy, choices a
       "Our story needs a hero. Who will it be?",
     ],
     [
+      "number-quest",
+      "number-quest",
+      "1.1.1",
+      "number-quest-addition",
+      "What is 48 + 27?",
+    ],
+    [
       "time-travellers",
       "time-travellers",
       "1.1.0",

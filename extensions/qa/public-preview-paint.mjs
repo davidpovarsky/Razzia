@@ -32,6 +32,7 @@ const classicCoverRevisions = Object.freeze({
 // New native layouts are qualified only for these authored first questions.
 const nativeQuestions = new Map([
   ["story", ["1.2.0", "hero", "Our story needs a hero. Who will it be?"]],
+  ["number-quest", ["1.1.1", "number-quest-addition", "What is 48 + 27?"]],
   [
     "time-travellers",
     [

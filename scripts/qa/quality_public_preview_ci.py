@@ -329,7 +329,7 @@ def verify_first_question_paint(row):
         "story": ("1.2.0", "hero", "Our story needs a hero. Who will it be?"),
         "time-travellers": ("1.1.0", "pyramids", "Which ancient civilization built the pyramids at Giza?"),
         "around-the-world": ("1.1.0", "continent", "On which continent is Kenya?"),
-        "number-quest": ("1.1.0", "multiplication", "What is 7 × 8?"),
+        "number-quest": ("1.1.1", "number-quest-addition", "What is 48 + 27?"),
     }
     current_question = (
         current_questions.get(row["id"]) == (
