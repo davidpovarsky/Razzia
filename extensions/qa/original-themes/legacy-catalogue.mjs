@@ -10,10 +10,11 @@ import { ids, legacyIds } from "./contract.mjs"
 
 const revision = "f151c26a646ee811f15380b39f9d27ed0b0fb454"
 const read = (name) =>
-  execFileSync("git", ["show", revision + ":" + name], { encoding: "utf8" })
+  execFileSync("git", ["show", `${revision}:${name}`], { encoding: "utf8" })
 
 export async function legacyCatalogue() {
   const root = mkdtempSync(join(tmpdir(), "tadazz-originals-"))
+
   try {
     const constants = read("packages/common/src/constants.ts")
     const lead = constants.match(
@@ -27,7 +28,7 @@ export async function legacyCatalogue() {
       "show-themes/original-theme-families",
     ]
     for (const name of modules) {
-      const source = read("extensions/src/core/" + name + ".ts")
+      const source = read(`extensions/src/core/${name}.ts`)
       const code = stripTypeScriptTypes(source)
         .replace(
           'import { QUESTION_LEAD_IN_SECONDS } from "@razzia/common/constants"',
@@ -37,7 +38,7 @@ export async function legacyCatalogue() {
           /from "(?:\.\/|\.\.\/show-themes\/)([\w-]+)"/g,
           'from "./$1.mjs"',
         )
-      writeFileSync(join(root, name.split("/")[1] + ".mjs"), code)
+      writeFileSync(join(root, `${name.split("/")[1]}.mjs`), code)
     }
     const { publicDemoCatalogue, getPublicDemo } = await import(
       pathToFileURL(join(root, "public-demo-catalogue.mjs")).href
@@ -53,14 +54,17 @@ export async function legacyCatalogue() {
         ["quiz", "survey"].includes(c.kind),
       ).length
       assert.equal(count, metadata.questionCount)
+
       if (ids.includes(metadata.id)) {
         assert.equal(count, 6)
         assert.equal(show.defaults.showTheme.id, metadata.id)
         assert.equal(show.defaults.showTheme.version, "1.0.0")
       }
+
       total += count
     }
     assert.equal(total, 125)
+
     return { revision, demos }
   } finally {
     rmSync(root, { recursive: true, force: true })

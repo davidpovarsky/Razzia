@@ -126,15 +126,13 @@ export function HostFooter({
   stable = false,
   children,
 }: PropsWithChildren<{ active?: boolean; stable?: boolean }>) {
+  const row = stable
+    ? "flex w-full min-w-0 shrink-0 flex-nowrap items-center justify-between overflow-x-auto [&>*]:shrink-0 [&>*]:flex-nowrap"
+    : "flex w-full min-w-0 shrink-0 flex-wrap items-center justify-between"
+
   return (
     <div
-      className={
-        !active
-          ? "contents"
-          : stable
-            ? "flex w-full min-w-0 shrink-0 flex-nowrap items-center justify-between overflow-x-auto [&>*]:shrink-0 [&>*]:flex-nowrap"
-            : "flex w-full min-w-0 shrink-0 flex-wrap items-center justify-between"
-      }
+      className={active ? row : "contents"}
       data-testid={active ? "host-footer-row" : undefined}
     >
       {children}
