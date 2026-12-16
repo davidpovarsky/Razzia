@@ -142,7 +142,14 @@ class ReleaseCompatibilityTests(unittest.TestCase):
         self.assertEqual(list(DEPLOY.PUBLIC_CATALOGUE_IDS), published)
         self.assertEqual(len(published), len(set(published)))
         self.assertEqual(STAGE.ORIGINAL_THEME_IDS, DEPLOY.ORIGINAL_THEME_IDS)
-        self.assertFalse(set(STAGE.ORIGINAL_THEME_IDS) & set(published))
+        # The two approved 1.1.0 games reuse original family IDs. The other
+        # six IDs remain historical only, never public catalogue entries.
+        restored = {"royal-quiz", "mystery-noir"}
+        historical_only = {"neon-arcade", "retro-tv", "magic-storybook",
+                           "crystal-future", "carnival-pop", "sports-arena"}
+        self.assertEqual(set(STAGE.ORIGINAL_THEME_IDS), historical_only | restored)
+        self.assertEqual(set(STAGE.ORIGINAL_THEME_IDS) & set(published), restored)
+        self.assertFalse(historical_only & set(published))
 
     def test_public_catalogue_private_extra_omission_and_reordering_still_rejected(self):
         self.assertTrue(STAGE.self_test_public_preview_gate())

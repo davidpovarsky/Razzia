@@ -40,6 +40,7 @@ HASH = re.compile(r"[a-f0-9]{64}")
 PUBLIC_CATALOGUE_IDS = (
     "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
     "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
+    "royal-quiz", "mystery-noir",
 )
 NATIVE_APPLICATION_RENDERERS = ("tadazz-classic-stage", "razzia-native-stage", "tadazz-original-stage")
 ORIGINAL_THEME_IDS = (
@@ -1652,7 +1653,8 @@ def self_test_public_preview_gate():
             rejected.append("public-preview-missing-" + field)
         else:
             raise AssertionError("Incomplete public preview proof accepted")
-    for ids in ([], list(PUBLIC_CATALOGUE_IDS[:10]), list(PUBLIC_CATALOGUE_IDS[:-1]),
+    for ids in ([], list(PUBLIC_CATALOGUE_IDS[:10]),
+                list(PUBLIC_CATALOGUE_IDS[:11]), list(PUBLIC_CATALOGUE_IDS[:-1]),
                 list(reversed(PUBLIC_CATALOGUE_IDS)),
                 [*PUBLIC_CATALOGUE_IDS[:-1], PUBLIC_CATALOGUE_IDS[0]],
                 [*PUBLIC_CATALOGUE_IDS[:-1], "unreviewed-example"],

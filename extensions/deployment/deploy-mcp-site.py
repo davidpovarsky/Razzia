@@ -59,6 +59,7 @@ ENV_OVERRIDES = {
 PUBLIC_CATALOGUE_IDS = (
     "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
     "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
+    "royal-quiz", "mystery-noir",
 )
 ORIGINAL_THEME_IDS = (
     "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
@@ -2256,6 +2257,7 @@ def public_preview_self_tests():
             checks.append("public-preview-rejects-unpinned-digest-name-and-private-runtime-access")
 
             for catalogue in ({"games": []}, {"games": [{"id": value} for value in PUBLIC_CATALOGUE_IDS[:10]]},
+                              {"games": [{"id": value} for value in PUBLIC_CATALOGUE_IDS[:11]]},
                               {"games": [{"id": value} for value in PUBLIC_CATALOGUE_IDS[:-1]]},
                               {"games": [{"id": value} for value in reversed(PUBLIC_CATALOGUE_IDS)]},
                               {"games": [{"id": value} for value in (*PUBLIC_CATALOGUE_IDS[:-1], PUBLIC_CATALOGUE_IDS[0])]},

@@ -2747,6 +2747,23 @@ try {
                   expected.imageAlts,
                 )
 
+                // The host starts its own phase clock when a chapter mounts.
+                // Read verdicts only after playback reaches the fixture's reveal
+                // point, including zero votes and reduced motion.
+                const resultChapter = await stage.elementHandle()
+                const resultFrame = await resultChapter.ownerFrame()
+                assert(resultFrame)
+                await resultFrame.waitForFunction(
+                  ({ node, elapsed }) =>
+                    node.isConnected &&
+                    Number(node.dataset.playbackElapsed) >= elapsed,
+                  {
+                    node: resultChapter,
+                    elapsed: fixture.frame.content.frame.clock.elapsedMs,
+                  },
+                  { timeout: 10000 },
+                )
+
                 if (theme === "tadazz-classic") {
                   const numbers = stage.locator(".tz-result-number")
                   await numbers.nth(4).waitFor()
@@ -2758,13 +2775,23 @@ try {
                     ),
                     expected.percentages,
                   )
-                  const winners = await stage
-                    .locator("[data-v4-choice].is-favourite")
-                    .evaluateAll((nodes) =>
-                      nodes.map((node) =>
-                        Number(node.getAttribute("data-v4-choice")),
-                      ),
-                    )
+                  const favourites = stage.locator(
+                    "[data-v4-choice].is-favourite",
+                  )
+
+                  // The native animation samples its clock on a subsequent
+                  // paint. Keep the exact winner comparison independent.
+                  if (!expected.isZeroVotes) {
+                    await favourites
+                      .first()
+                      .waitFor({ state: "attached", timeout: 5000 })
+                  }
+
+                  const winners = await favourites.evaluateAll((nodes) =>
+                    nodes.map((node) =>
+                      Number(node.getAttribute("data-v4-choice")),
+                    ),
+                  )
                   assert.deepEqual(winners, expected.winnerIndices)
 
                   if (expected.imageOnly) {

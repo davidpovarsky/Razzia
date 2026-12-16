@@ -503,12 +503,15 @@ export async function verifyWorkspaceControls({
       // Measure after drawer and aspect changes, including the fit observer.
       await child.waitForFunction(
         () => {
-          const answerNodes = document.querySelectorAll(
+          const surface = document.querySelector(
+            '[data-testid="full-show-native-surface"]',
+          )
+          const answerNodes = surface?.shadowRoot?.querySelectorAll(
             '[data-full-show-chapter] [data-testid^="native-razzia-answer-"]',
           )
 
           return (
-            answerNodes.length === 5 &&
+            answerNodes?.length === 5 &&
             Array.from(answerNodes).every((card) => {
               const chapterNode = card.closest("[data-full-show-chapter]")
               const bounds = chapterNode.getBoundingClientRect()
