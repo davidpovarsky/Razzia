@@ -1142,8 +1142,10 @@ export class TadazzV4Motion {
     const initialElapsedMs = Number.isFinite(data.resultElapsedMs)
       ? Math.max(0, data.resultElapsedMs ?? 0)
       : 0
-    const accessibleLabels = cards.map((slot) =>
-      slot.getAttribute("aria-label"),
+    const accessibleLabels = cards.map(
+      (slot) =>
+        slot.getAttribute("data-result-aria-label") ??
+        slot.getAttribute("aria-label"),
     )
     const reveal = () => {
       for (const [i, slot] of cards.entries()) {
@@ -1296,11 +1298,11 @@ export class TadazzV4Motion {
         return
       }
 
-      const progress = ease(
-        Number(clock.currentTime ?? initialElapsedMs) / RESULT_PERCENTAGE_MS,
-      )
+      const elapsedMs = Number(clock.currentTime ?? initialElapsedMs)
+      const progress = ease(elapsedMs / RESULT_PERCENTAGE_MS)
+      const verdictElapsedMs = this.pausedResultDisplayElapsedMs ?? elapsedMs
 
-      if (progress >= 1) {
+      if (verdictElapsedMs >= RESULT_PERCENTAGE_MS) {
         paint(1)
         reveal()
 
@@ -1314,13 +1316,17 @@ export class TadazzV4Motion {
           cueConsumed = true
         }
       } else {
-        if (didReveal) {
+        if (
+          didReveal ||
+          (!emitCue && this.pausedResultDisplayElapsedMs !== undefined)
+        ) {
           conceal()
         }
 
         didReveal = false
         // A native hold can land either side of an integer rounding boundary.
-        // Only paused labels use server authority; choreography stays native.
+        // Paused labels and verdict use server authority. The fill keeps its
+        // native clock position.
         const labelProgress =
           this.pausedResultDisplayElapsedMs === undefined
             ? progress

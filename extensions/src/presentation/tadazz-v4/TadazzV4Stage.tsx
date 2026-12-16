@@ -799,6 +799,7 @@ export const TadazzV4Stage = forwardRef<
           scene={view.scene}
           data={sceneData}
           motionOwnsCountdownText
+          motionOwnsResultVerdict={originalFamily === "school-files"}
         />
       ) : (
         <StageSceneV4
