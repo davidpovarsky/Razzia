@@ -39,6 +39,7 @@ export const siteKey = (account: string, ...parts: string[]) =>
 export async function siteRequest<T>(
   path: string,
   options: RequestInit = {},
+  expectedAccountId?: string,
 ): Promise<T> {
   if (!path.startsWith("/api/") || path.startsWith("//")) {
     throw new Error("Invalid API path")
@@ -56,6 +57,15 @@ export async function siteRequest<T>(
   }
 
   const managed = isManagedClientMode()
+  if (
+    expectedAccountId !== undefined &&
+    (managed ||
+      getRole() !== SESSION_ROLES.MANAGER ||
+      getClientId() !== expectedAccountId)
+  ) {
+    throw new SiteApiError(401, "account-session-changed")
+  }
+
   const headers = managed
     ? managedClientHeaders(options.headers)
     : new Headers(options.headers)
@@ -193,6 +203,7 @@ export function catalogueEditSelection(value: string | null) {
 /** The account-scoped installation receipt prevents duplicate copies. */
 export async function installCatalogueCopy(
   catalogueId: string,
+  expectedAccountId?: string,
 ): Promise<string> {
   if (!editableCatalogue.some((game) => game.id === catalogueId)) {
     throw new Error("Invalid catalogue selection")
@@ -201,6 +212,7 @@ export async function installCatalogueCopy(
   const result = await siteRequest<{ quizzId: string }>(
     `/api/extensions/catalogue/${encodeURIComponent(catalogueId)}/install`,
     { method: "POST", body: "{}", signal: AbortSignal.timeout(30_000) },
+    expectedAccountId,
   )
 
   if (!/^[A-Za-z0-9_-]{1,160}$/u.test(result.quizzId)) {
