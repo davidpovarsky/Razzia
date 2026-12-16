@@ -1,5 +1,8 @@
 import { buildStudioScenePreviewContext } from "./studio-scene-preview-model"
-import { overlayOpacityFromPercent } from "./studio-overlay-settings"
+import {
+  overlayOpacityFromPercent,
+  studioOverlayPatch,
+} from "./studio-overlay-settings"
 import {
   StudioCanvasEditor,
   StudioPreviewAdmission,
@@ -927,15 +930,13 @@ export const StudioSceneEditor = () => {
     overlayId: string,
     patch: Partial<CinematicOverlayAnimation>,
   ) => {
-    const next = resolvedOverlays.map((ov) =>
-      ov.id === overlayId
-        ? {
-            ...ov,
-            ...patch,
-          }
-        : ov,
+    if (!sceneId) {
+      return
+    }
+
+    updateSceneConfig(sceneId, (current) =>
+      studioOverlayPatch(current, overlayId, patch),
     )
-    commitOverlays(next)
   }
   const handleMoveOverlay = (overlayId: string, delta: -1 | 1) => {
     const idx = resolvedOverlays.findIndex((ov) => ov.id === overlayId)

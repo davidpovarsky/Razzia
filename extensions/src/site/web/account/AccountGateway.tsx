@@ -5,13 +5,14 @@ import { SiteButton } from "../shared/SiteButton"
 import { useEffect, useRef, useState, type SubmitEvent } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import { setToken } from "@razzia/web/lib/session"
+import { getClientId, setToken } from "@razzia/web/lib/session"
 import { leaveManagedClientMode } from "@razzia/web/lib/managed-client-session"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
 import { ReferenceCanvas } from "../shared/ReferenceCanvas"
 import { accountStyle } from "../../themes/account"
 import {
   catalogueEditSelection,
+  hasManagerSession,
   installCatalogueCopy,
   safeReturnTo,
   SiteApiError,
@@ -31,6 +32,53 @@ import "./social-provider-fonts.css"
 import { browserActivity, observeActivity } from "../activity/browser-telemetry"
 
 type Step = "login" | "register" | "verify" | "forgot" | "reset"
+const catalogueContinuationKey = "tadazz.catalogue-continuation"
+const catalogueContinuationLifetime = 10 * 60 * 1000
+
+function rememberCatalogueContinuation(destination: string, accountId: string) {
+  try {
+    window.sessionStorage.setItem(
+      catalogueContinuationKey,
+      JSON.stringify({ destination, accountId, startedAt: Date.now() }),
+    )
+  } catch {
+    // A blocked session store does not prevent completing the current request.
+  }
+}
+
+function clearCatalogueContinuation() {
+  try {
+    window.sessionStorage.removeItem(catalogueContinuationKey)
+  } catch {
+    // Session storage is optional when the auth page stays open.
+  }
+}
+
+function continuingCatalogueAccount(destination: string): string | undefined {
+  try {
+    const pending = JSON.parse(
+      window.sessionStorage.getItem(catalogueContinuationKey) ?? "null",
+    ) as { destination: string; accountId: string; startedAt: number } | null
+    const elapsed = Date.now() - (pending?.startedAt ?? 0)
+
+    if (
+      pending?.destination === destination &&
+      elapsed >= 0 &&
+      elapsed < catalogueContinuationLifetime &&
+      hasManagerSession() &&
+      pending.accountId === getClientId()
+    ) {
+      return pending.accountId
+    }
+  } catch {
+    // Discard an unreadable or stale handoff.
+  }
+
+  clearCatalogueContinuation()
+
+  return undefined
+}
+
 const routeStep = (): Step => {
   const part = window.location.pathname.split("/").at(-1)
 
@@ -101,6 +149,7 @@ export function AccountGateway() {
   const [providers, setProviders] = useState<SocialProvider[]>([])
   const [linkProvider, setLinkProvider] = useState<SocialProvider | null>(null)
   const completion = useRef<Promise<SocialLoginResult> | null>(null)
+  const catalogueCompletion = useRef<Promise<void> | null>(null)
   const returnTo = safeReturnTo(
     new URLSearchParams(window.location.search).get("returnTo"),
   )
@@ -207,7 +256,16 @@ export function AccountGateway() {
       })
     const social = new URLSearchParams(window.location.search).get("social")
 
-    if (social === "complete") {
+    const catalogueAccount = continuingCatalogueAccount(returnTo)
+
+    if (selectedGame && catalogueAccount) {
+      setBusy(true)
+      catalogueCompletion.current ??= finishCatalogueLogin(
+        selectedGame.id,
+        catalogueAccount,
+        returnTo,
+      )
+    } else if (social === "complete") {
       setBusy(true)
       // StrictMode replays effects. Reuse this one exchange; never consume the
       // one-time completion cookie twice or abort an already accepted exchange.
@@ -295,6 +353,41 @@ export function AccountGateway() {
     )
     window.dispatchEvent(new Event("tadazz:activity-route-changed"))
   }
+  const finishCatalogueLogin = async (
+    catalogueId: string,
+    accountId: string,
+    destination: string,
+  ) => {
+    const authPage = window.location.href
+    const pageExit = new AbortController()
+    const onPageExit = () => pageExit.abort()
+
+    window.addEventListener("beforeunload", onPageExit)
+    window.addEventListener("pagehide", onPageExit)
+
+    try {
+      const editor = await installCatalogueCopy(catalogueId, accountId).catch(
+        () => undefined,
+      )
+
+      // Reload can interrupt the browser after the server saved the copy.
+      // Only a receipt in the active document consumes this pending action.
+      if (pageExit.signal.aborted || window.location.href !== authPage) {
+        return
+      }
+
+      if (editor && hasManagerSession() && getClientId() === accountId) {
+        clearCatalogueContinuation()
+        window.location.replace(editor)
+      } else {
+        window.location.replace(destination)
+      }
+    } finally {
+      window.removeEventListener("beforeunload", onPageExit)
+      window.removeEventListener("pagehide", onPageExit)
+    }
+  }
+
   const finishLogin = async (token: string, destination = returnTo) => {
     await queryClient.cancelQueries()
     queryClient.clear()
@@ -316,11 +409,14 @@ export function AccountGateway() {
     const selection = catalogueEditSelection(destination)
 
     if (selection) {
-      try {
-        window.location.assign(await installCatalogueCopy(selection.id))
-      } catch {
-        window.location.assign(destination)
-      }
+      const accountId = getClientId()
+      rememberCatalogueContinuation(destination, accountId)
+      catalogueCompletion.current ??= finishCatalogueLogin(
+        selection.id,
+        accountId,
+        destination,
+      )
+      await catalogueCompletion.current
 
       return
     }

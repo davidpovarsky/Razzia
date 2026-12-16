@@ -113,18 +113,35 @@ def read_ledger():
     return ledger
 
 
+# Keep the qualified School routing file byte-identical. These specs extend
+# discovery and ordinary execution only, never the eight operator cases.
+LIVE_ROOM_CASES = (
+    ("host-live-room-overlays-phone.spec.ts", "live overlays preserve paused question, private phone identity, redial and points"),
+    ("host-live-room-overlays.spec.ts", "live host overlays tadazz-classic / en"),
+    ("host-live-room-overlays.spec.ts", "live host overlays razzia-original / he"),
+)
+
+
+def ordinary_extensions(ledger):
+    return additional_ordinary_cases(ledger) + [
+        {"file": file, "title": title} for file, title in LIVE_ROOM_CASES
+    ]
+
+
 def selected_lane(ledger, name):
     if name == "generic-discovery":
         return {
             "name": name,
             "projects": ["chromium"],
-            "cases": [case for lane in [*ledger["lanes"], *ledger["operatorLanes"]] for case in lane["cases"]] + additional_ordinary_cases(ledger),
+            "cases": [case for lane in [*ledger["lanes"], *ledger["operatorLanes"]] for case in lane["cases"]] + ordinary_extensions(ledger),
         }
     matches = [lane for lane in [*ledger["lanes"], ledger["normalSpeedAcceptance"], ledger["nativeFamilyAcceptance"]] if lane["name"] == name]
     assert len(matches) == 1, "Unknown or operator-only lane"
     lane = matches[0]
     if name == "ordinary":
-        return {**lane, "cases": [*lane["cases"], *additional_ordinary_cases(ledger)]}
+        cases = [*lane["cases"], *ordinary_extensions(ledger)]
+        files = list(dict.fromkeys([*lane["files"], *(file for file, _ in LIVE_ROOM_CASES)]))
+        return {**lane, "cases": cases, "files": files}
     return lane
 
 

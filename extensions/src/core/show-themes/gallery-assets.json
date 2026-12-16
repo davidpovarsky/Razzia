@@ -682,5 +682,29 @@
     "url": "/tadazz-show/gallery/the-big-12-poster.webp",
     "bytes": 202898,
     "sha256": "be5a08d0473a1ccf98ac95d0a521bb4a23395604beb88c69e8d698689c1f3bf3"
+  },
+  {
+    "name": "number-quest-cube-net-1",
+    "url": "/tadazz-show/number-quest/cube-net-1.webp",
+    "sha256": "61c02614b44d2e3cd8314f658dcc1482656f886232fe6b2b7df49bc0ec907f1b",
+    "bytes": 124
+  },
+  {
+    "name": "number-quest-cube-net-2",
+    "url": "/tadazz-show/number-quest/cube-net-2.webp",
+    "sha256": "4417bcc7938212e34f3724432621cd6af9a2e4041e511d1468e7602851a7d86a",
+    "bytes": 148
+  },
+  {
+    "name": "number-quest-cube-net-3",
+    "url": "/tadazz-show/number-quest/cube-net-3.webp",
+    "sha256": "0da37eae155b94e9862dbb0de8b425ddeee5039b3d5d2f863b7257f02b8aa7db",
+    "bytes": 128
+  },
+  {
+    "name": "number-quest-cube-net-4",
+    "url": "/tadazz-show/number-quest/cube-net-4.webp",
+    "sha256": "94650344513351ef4e4b4ae3e671162976cd8e9d236c5827ac9bfde9288ef446",
+    "bytes": 146
   }
 ]

@@ -331,6 +331,46 @@ const partial = {
   maximum: 67,
 }
 
+test("School question capture requires the painted matching card before voting", () =>
+  withDOM((f) => {
+    const query = { questionKey: "What is 8 × 6?#1" }
+    assert.equal(inspectSchoolSurface(query), false)
+    f.stage.attrs["data-v4-scene"] = "question"
+    assert.equal(inspectSchoolSurface(query), false)
+    f.stage.matches.set('[data-v4="answer-cards"] [data-v4-choice]', [])
+    f.stage.style.opacity = "0"
+    assert.equal(inspectSchoolSurface(query), false)
+    f.stage.style.opacity = "1"
+    assert.equal(inspectSchoolSurface({ questionKey: "Other#1" }), false)
+    const captured = inspectSchoolSurface(query)
+    assert(captured && !(captured instanceof Promise))
+    f.stage.attrs["data-v4-scene"] = "countdown"
+    assert.equal(inspectSchoolSurface(query), false)
+    assert.equal(captured.scene, "question")
+    assert.equal(captured.headingPaint.presented, true)
+  }))
+
+test("School result history captures the native clock and the renderer's queued labels together", async () => {
+  const f = setupDOM()
+
+  try {
+    f.results(2999, 61)
+    requestAnimationFrame(() => f.results(3000, 67))
+    const captured = inspectSchoolSurface({ frameWaitMs: 100 })
+    assert(captured instanceof Promise)
+    f.tick()
+    assert.equal((await captured).clocks[0].currentTime, 3000)
+    assert.equal((await captured).cards[0].percentage, "67%")
+
+    const missed = inspectSchoolSurface({ frameWaitMs: 10 })
+    assert(missed instanceof Promise)
+    f.tick(10)
+    await assert.rejects(missed, /exceeded its bounded evidence window/)
+  } finally {
+    f.restore()
+  }
+})
+
 test("School intro records all original painted content after the genuine button event", () =>
   withDOM((f) => {
     inspectSchoolSurface(f.button as unknown as Element, { kind: "intro" })

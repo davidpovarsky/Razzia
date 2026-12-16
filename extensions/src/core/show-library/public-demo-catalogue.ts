@@ -3,9 +3,12 @@ import {
   RESULT_PERCENTAGE_MS,
   RESULT_CORRECT_EMPHASIS_MS,
 } from "../result-reveal-timing"
-import { tadaShowV1Schema } from "../show-authoring-schema"
-import type { TadaShowV1 } from "../show-authoring-schema"
-import { numberQuestCoverArt } from "../show-themes/number-quest-cover-art"
+import { tadaShowV1Schema, type TadaShowV1 } from "../show-authoring-schema"
+import {
+  numberQuestCoverArt,
+  numberQuestTemplateThemeVersion,
+} from "../show-themes/number-quest-cover-art"
+import { makeNumberQuestCards } from "./number-quest"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
@@ -50,7 +53,7 @@ export interface PublicDemoMetadata {
 
 export interface PublicDemo {
   metadata: PublicDemoMetadata
-  show: TadaShowV1
+  show: ReturnType<typeof celebrationShow>
 }
 
 const rounds: Record<string, Round[]> = {
@@ -754,6 +757,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       let coverUrl = `/tadazz-show/gallery/${illustration ?? item.id}-backdrop.png`
 
       const celebrationArtwork = celebrationCover(item.id)
+
       if (item.id === "around-the-world") {
         coverUrl = "/tadazz-show/gallery/around-the-world-original.png"
       } else if (item.id === "time-travellers") {
@@ -763,7 +767,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       } else if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
       } else if (item.id === "story") {
-        coverUrl = "/tadazz-show/gallery/story-builder-original.png"
+        coverUrl = "/tadazz-show/story-20261213/01-opening-cover.png"
       } else if (item.themeId === "family-mixup") {
         coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
       } else if (item.themeId === "school-files") {
@@ -825,13 +829,14 @@ const staffDurationMs =
   staffQuestions.length * RESULT_PERCENTAGE_MS +
   staffQuestions.filter((c) => c.kind === "quiz").length *
     RESULT_CORRECT_EMPHASIS_MS
+
 export const staffGame: PublicDemoMetadata = Object.freeze({
   id: "staff-party",
   themeId: "staff-party",
   themeName: "Out of Office!",
   title: "Staff Party — Out of Office!",
   category: "Survey",
-  time: Math.ceil(staffDurationMs / 60000) + " min",
+  time: `${Math.ceil(staffDurationMs / 60000)} min`,
   desc: "A fun school staff quiz with staffroom humour and school memories.",
   audience: ["Adults", "Schools", "Organisations"],
   accent: "#ef4935",
@@ -840,11 +845,16 @@ export const staffGame: PublicDemoMetadata = Object.freeze({
   questionCount: staffQuestions.length,
   coverUrl: "/tadazz-show/templates/staff-party/1.0.0/cover-aa2c6b6b.webp",
 })
+
 export const editableCatalogue = Object.freeze([
   ...publicDemoCatalogue,
   staffGame,
 ])
-function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
+
+function storyBuilderCards(
+  questions: Round[],
+  title: string,
+): TadaShowV1["cards"] {
   const scene = (
     preset: string,
     round: number,
@@ -858,6 +868,7 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
       advance?: "auto" | "manual"
     } = {},
   ): TadaShowV1["cards"][number] => ({
+    ...(preset === "grand-opening" ? { title } : {}),
     key: `${preset}-${round}-${suffix}`,
     kind: "animation",
     preset,
@@ -906,7 +917,23 @@ function storyBuilderCards(questions: Round[]): TadaShowV1["cards"] {
   return cards
 }
 
-function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
+function catalogueThemeVersion(id: string) {
+  if (id === numberQuestCoverArt.id) {
+    return numberQuestTemplateThemeVersion
+  }
+
+  if (id === "story-builder") {
+    return "1.2.0"
+  }
+
+  if (id === "around-the-world" || id === "time-travellers") {
+    return "1.1.0"
+  }
+
+  return currentOriginalThemeVersion(id)
+}
+
+function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
   const celebration = celebrationGame(metadata.id)
 
   if (celebration) {
@@ -930,8 +957,12 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
   }
 
   const makeCards = (): TadaShowV1["cards"] => {
+    if (metadata.id === "number-quest") {
+      return makeNumberQuestCards(metadata.title)
+    }
+
     if (metadata.id === "story") {
-      return storyBuilderCards(questions)
+      return storyBuilderCards(questions, metadata.title)
     }
 
     if (metadata.id === "family-mixup") {
@@ -1034,14 +1065,7 @@ function makeShow(metadata: PublicDemoMetadata): TadaShowV1 {
     defaults: {
       showTheme: {
         id: metadata.themeId,
-        version:
-          metadata.themeId === numberQuestCoverArt.id
-            ? numberQuestCoverArt.version
-            : ["around-the-world", "time-travellers", "story-builder"].includes(
-                  metadata.themeId,
-                )
-              ? "1.1.0"
-              : currentOriginalThemeVersion(metadata.themeId),
+        version: catalogueThemeVersion(metadata.themeId),
         overrides: {},
       },
     },
@@ -1057,8 +1081,8 @@ export function getAuthoredDemo(id: string): PublicDemo | undefined {
 }
 
 /** Editor-only guidance must not be sent to spectators. */
-export function staffEditableShow(): TadaShowV1 {
-  return tadaShowV1Schema.parse({
+export function staffEditableShow(): PublicDemo["show"] {
+  const show = tadaShowV1Schema.parse({
     ...staffSource,
     title: staffGame.title,
     posterUrl: staffGame.coverUrl,
@@ -1066,6 +1090,14 @@ export function staffEditableShow(): TadaShowV1 {
       showTheme: { id: staffGame.themeId, version: "1.0.0", overrides: {} },
     },
   })
+
+  const theme = show.defaults?.showTheme
+
+  if (!theme) {
+    throw new Error("Staff Party requires a validated show theme")
+  }
+
+  return { ...show, defaults: { ...show.defaults, showTheme: theme } }
 }
 
 /** Every public caller receives a fresh, explicitly admitted game. */
@@ -1073,9 +1105,15 @@ export function getPublicDemo(id: string): PublicDemo | undefined {
   if (id === staffGame.id) {
     const show = staffEditableShow()
     delete show.note
-    for (const card of show.cards) if ("note" in card) delete card.note
+    for (const card of show.cards) {
+      if ("note" in card) {
+        delete card.note
+      }
+    }
+
     return { metadata: staffGame, show }
   }
+
   const metadata = publicDemoCatalogue.find((item) => item.id === id)
 
   return metadata ? { metadata, show: makeShow(metadata) } : undefined

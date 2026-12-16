@@ -114,7 +114,7 @@ export function themePreviewModel(
     : undefined
   const example = metadata ? getPublicDemo(metadata.id)?.show : undefined
   const exact =
-    example?.defaults?.showTheme?.id === definition.id &&
+    example?.defaults.showTheme.id === definition.id &&
     example.defaults.showTheme.version === definition.version
   const show = tadaShowV1Schema.parse(exact ? example : neutral)
   const fallback = tadaShowV1Schema.parse(neutral)

@@ -317,11 +317,13 @@ function Answers({
   scene,
   recap = false,
   approved = false,
+  motionOwnsResultVerdict = false,
 }: {
   data: TadazzV4Data
   scene: TadazzV4Scene
   recap?: boolean
   approved?: boolean
+  motionOwnsResultVerdict?: boolean
 }) {
   const source = recap ? (data.winners ?? []) : (data.answers ?? [])
   const page = Math.max(0, data.page ?? 0)
@@ -378,11 +380,17 @@ function Answers({
     >
       {answers.map((answer, index) => {
         const winner = winners.includes(index)
+        const verdictVisible = winner && !motionOwnsResultVerdict
         const label =
           answer.title || answer.alt || `${labels.choiceLabel} ${index + 1}`
-        const accessibleLabel = [
+        const neutralLabel = [
           label,
           selected.has(index) ? labels.choiceSelected : "",
+        ]
+          .filter(Boolean)
+          .join(", ")
+        const accessibleLabel = [
+          neutralLabel,
           winner ? tag : "",
           results && data.showPercentages !== false
             ? `${Math.round(percentages[index])}%`
@@ -401,9 +409,9 @@ function Answers({
             className={[
               "og-choice choice-slot tz-card",
               data.questionImage && "photo-option",
-              winner && "is-favourite",
-              winner && isQuiz && "is-correct",
-              !winner && isQuiz && "is-incorrect",
+              verdictVisible && "is-favourite",
+              verdictVisible && isQuiz && "is-correct",
+              !motionOwnsResultVerdict && !winner && isQuiz && "is-incorrect",
               selected.has(index) && "is-selected",
               interactive && "is-selectable",
             ]
@@ -414,7 +422,12 @@ function Answers({
             data-index={index}
             data-testid={`tadazz-card-${index}`}
             data-multi={data.multiSelect ? "true" : undefined}
-            aria-label={accessibleLabel}
+            aria-label={
+              motionOwnsResultVerdict ? neutralLabel : accessibleLabel
+            }
+            data-result-aria-label={
+              motionOwnsResultVerdict ? accessibleLabel : undefined
+            }
             aria-pressed={interactive ? selected.has(index) : undefined}
             onClick={
               interactive ? () => data.onSelectOption?.(index) : undefined
@@ -462,13 +475,20 @@ function Answers({
                   }}
                 >
                   {results && data.showPercentages !== false
-                    ? `${Math.round(percentages[index])}%`
+                    ? `${motionOwnsResultVerdict ? 0 : Math.round(percentages[index])}%`
                     : ""}
                 </span>
               </span>
             </span>
-            <ResultCardFill result={results} percentage={percentages[index]} />
-            <AnswerResultBadge label={tag} visible={winner} />
+            <ResultCardFill
+              result={results}
+              percentage={motionOwnsResultVerdict ? 0 : percentages[index]}
+            />
+            <AnswerResultBadge
+              label={tag}
+              visible={verdictVisible}
+              retainLabel={motionOwnsResultVerdict && winner}
+            />
           </PlatformButton>
         )
       })}
@@ -833,11 +853,13 @@ export function OriginalThemeScene({
   scene,
   data,
   motionOwnsCountdownText = false,
+  motionOwnsResultVerdict = false,
 }: {
   family: OriginalThemeId
   scene: TadazzV4Scene
   data: TadazzV4Data
   motionOwnsCountdownText?: boolean
+  motionOwnsResultVerdict?: boolean
 }) {
   const theme = useOptionalShowTheme()
 
@@ -885,7 +907,14 @@ export function OriginalThemeScene({
         question={<Question data={data} />}
         answers={
           scene === "question" ? null : (
-            <Answers data={data} scene={scene} approved />
+            <Answers
+              data={data}
+              scene={scene}
+              approved
+              motionOwnsResultVerdict={
+                motionOwnsResultVerdict && scene === "survey-results"
+              }
+            />
           )
         }
         clock={

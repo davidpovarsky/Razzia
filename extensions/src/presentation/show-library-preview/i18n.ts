@@ -9,6 +9,7 @@ import commonVi from "../../../../packages/web/src/locales/vi/common.json"
 import commonHe from "../../../../packages/web/src/locales/he/common.json"
 import { requireLibraryValue } from "../../core/show-library/required"
 import { createInstance } from "i18next"
+import perfectPairInstructions from "../../locales/perfect-pair-instructions.json" with { type: "json" }
 import en from "../../locales/en/extensions.json"
 import fr from "../../locales/fr/extensions.json"
 import de from "../../locales/de/extensions.json"
@@ -93,7 +94,10 @@ export function previewNativeLabels(locale: PreviewLocale): {
     resources: {
       [locale]: {
         translation: data.tadazzShow,
-        extensions: data,
+        extensions: {
+          ...data,
+          perfectPairInstructions: perfectPairInstructions[locale],
+        },
         game: gameData[locale],
         common: commonData[locale],
       },

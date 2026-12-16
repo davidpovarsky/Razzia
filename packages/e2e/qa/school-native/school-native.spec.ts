@@ -23,6 +23,7 @@ import {
 import {
   observeReveal,
   schoolFrame,
+  schoolQuestionFrame,
   armSchoolObservation,
   type SchoolObservationRecord,
   type SchoolFrame,
@@ -639,31 +640,21 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       const stepIndex = index < 4 ? index + 1 : index + 2
       const step = imported.extras.timeline.at(stepIndex)
       assert(step?.kind === "question" && step.questionId === questionId)
-      await expect
-        .poll(() => activeStep(hostWire))
-        .toMatchObject({
-          id: step.id,
-          kind: "question",
-          questionId,
-          stepIndex,
-          totalSteps: 12,
-        })
-      await expect(
-        manager.getByTestId("tadazz-question-panel").locator(".q-text"),
-      ).toHaveText(expected.question)
-      await expect
-        .poll(async () => {
-          const frame = await schoolFrame(manager)
-
-          return (
-            frame.nativeQuestionKey === `${expected.question}#${index + 1}` &&
-            frame.scene === "question" &&
-            frame.cards.length === 0 &&
-            frame.headingPaint.presented
-          )
-        })
-        .toBe(true)
-      const questionOnly = await schoolFrame(manager)
+      const [questionOnly] = await Promise.all([
+        schoolQuestionFrame(manager, `${expected.question}#${index + 1}`),
+        expect
+          .poll(() => activeStep(hostWire))
+          .toMatchObject({
+            id: step.id,
+            kind: "question",
+            questionId,
+            stepIndex,
+            totalSteps: 12,
+          }),
+        expect(
+          manager.getByTestId("tadazz-question-panel").locator(".q-text"),
+        ).toHaveText(expected.question),
+      ])
       assertQuestionPaint(questionOnly, index)
       expect(questionOnly.timer.frames).toBe(0)
       await waitForRecordedVoting(hostWire, questionId)
@@ -1085,13 +1076,30 @@ test("School Files 1.1: eight original public questions with real votes, paused 
       body: JSON.stringify(ledger, null, 2),
       contentType: "application/json",
     })
+    // The finale and ledger are already verified. Capture the winner and read
+    // the two independent frame counts without extra browser round trips.
+    const [winnerCapture, ...frameChecks] = await Promise.allSettled([
+      manager.screenshot(),
+      expect(manager.locator("iframe")).toHaveCount(0),
+      expect(spectator.locator("iframe")).toHaveCount(0),
+    ])
+
+    if (winnerCapture.status === "rejected") {
+      const reason: unknown = winnerCapture.reason
+      throw reason instanceof Error ? reason : new Error(String(reason))
+    }
+
     await testInfo.attach("school-real-winner", {
-      body: await manager.screenshot(),
+      body: winnerCapture.value,
       contentType: "image/png",
     })
     expect(errors).toEqual([])
-    await expect(manager.locator("iframe")).toHaveCount(0)
-    await expect(spectator.locator("iframe")).toHaveCount(0)
+    for (const check of frameChecks) {
+      if (check.status === "rejected") {
+        const reason: unknown = check.reason
+        throw reason instanceof Error ? reason : new Error(String(reason))
+      }
+    }
     bodyAssertionsCompleted = true
   } finally {
     await testInfo.attach("school-native-observations", {

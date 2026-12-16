@@ -64,7 +64,9 @@ and browser share one fresh container with:
 - no published ports, privileges, added capabilities, or privilege escalation;
 - exactly one writable bind mount, /evidence, and a bounded /tmp tmpfs;
 - no Docker socket or production/customer directory mount;
-- 4 GiB memory, 2 CPUs, 512 PIDs, and 512 MiB shared memory.
+- 2 CPUs and 512 MiB shared memory in both lanes
+- 4 GiB memory and 512 tasks for package-sequence
+- 6 GiB memory and 2,048 tasks for package-runtime only.
 
 The host runs the original package-build-worker.py broker. Every compiler job
 uses that worker's separate networkless, nonroot, resource-bounded sandbox.
@@ -75,8 +77,9 @@ Original per-case timeouts remain unchanged, including the 420-second load case.
 The original fanout remains forty Chromium displays and twenty WebKit displays.
 The process-level wait budgets are 65 minutes for package-runtime and 10 minutes
 for package-sequence, allowing the original tests to enforce their own limits.
-The workflow timeout must also allow image construction. Capacity failures remain
-failures; the four-GiB runtime has not yet qualified this fanout.
+The workflow timeout must also allow image construction. The full display load
+hit the previous limit of 512 tasks in job 151932821101. Linux counts browser
+threads toward this limit. A new run must still pass every original case.
 
 ## Actual package build admission
 

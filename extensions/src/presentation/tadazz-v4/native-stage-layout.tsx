@@ -173,6 +173,7 @@ export function supportsNativeStagePortrait(
 }
 
 export type NativeStageCapability =
+  | "game-instructions"
   | "perfect-pair-instructions"
   | "big12-interlude"
   | "big12-star-list"

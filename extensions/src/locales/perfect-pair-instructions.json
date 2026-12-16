@@ -5,7 +5,8 @@
     "listen": "Listen to the question",
     "answer": "Press your answer number",
     "score": "Correct answers earn points",
-    "polls": "Opinion polls are just for fun."
+    "polls": "Opinion polls are just for fun.",
+    "webAnswer": "Choose your answer on your device"
   },
   "he": {
     "brand": "הזוג המושלם",
@@ -13,7 +14,8 @@
     "listen": "מקשיבים לשאלה",
     "answer": "מקישים את מספר התשובה",
     "score": "עונים נכון וצוברים נקודות",
-    "polls": "שאלות סקר הן להנאה בלבד."
+    "polls": "שאלות סקר הן להנאה בלבד.",
+    "webAnswer": "בחרו את התשובה במכשיר שלכם"
   },
   "de": {
     "brand": "Das perfekte Paar",
@@ -21,7 +23,8 @@
     "listen": "Hört euch die Frage an",
     "answer": "Drückt die Nummer eurer Antwort",
     "score": "Richtige Antworten bringen Punkte",
-    "polls": "Umfragen sind nur zum Spaß."
+    "polls": "Umfragen sind nur zum Spaß.",
+    "webAnswer": "Wählt die Antwort auf eurem Gerät"
   },
   "es": {
     "brand": "La pareja perfecta",
@@ -29,7 +32,8 @@
     "listen": "Escucha la pregunta",
     "answer": "Pulsa el número de tu respuesta",
     "score": "Las respuestas correctas suman puntos",
-    "polls": "Las encuestas son solo por diversión."
+    "polls": "Las encuestas son solo por diversión.",
+    "webAnswer": "Elige tu respuesta en tu dispositivo"
   },
   "fr": {
     "brand": "Le couple parfait",
@@ -37,7 +41,8 @@
     "listen": "Écoutez la question",
     "answer": "Tapez le numéro de votre réponse",
     "score": "Les bonnes réponses rapportent des points",
-    "polls": "Les sondages sont juste pour le plaisir."
+    "polls": "Les sondages sont juste pour le plaisir.",
+    "webAnswer": "Choisissez votre réponse sur votre appareil"
   },
   "it": {
     "brand": "La coppia perfetta",
@@ -45,7 +50,8 @@
     "listen": "Ascolta la domanda",
     "answer": "Premi il numero della tua risposta",
     "score": "Le risposte corrette danno punti",
-    "polls": "I sondaggi sono solo per divertirsi."
+    "polls": "I sondaggi sono solo per divertirsi.",
+    "webAnswer": "Scegli la risposta sul tuo dispositivo"
   },
   "ja": {
     "brand": "パーフェクトペア",
@@ -53,7 +59,8 @@
     "listen": "質問を聞きましょう",
     "answer": "答えの番号を押しましょう",
     "score": "正解するとポイント獲得",
-    "polls": "アンケートはお楽しみ用です。"
+    "polls": "アンケートはお楽しみ用です。",
+    "webAnswer": "端末で答えを選びましょう"
   },
   "tr": {
     "brand": "Mükemmel Çift",
@@ -61,7 +68,8 @@
     "listen": "Soruyu dinleyin",
     "answer": "Yanıtınızın numarasına basın",
     "score": "Doğru yanıtlar puan kazandırır",
-    "polls": "Anketler yalnızca eğlence içindir."
+    "polls": "Anketler yalnızca eğlence içindir.",
+    "webAnswer": "Cihazınızda yanıtınızı seçin"
   },
   "vi": {
     "brand": "Cặp đôi hoàn hảo",
@@ -69,6 +77,7 @@
     "listen": "Lắng nghe câu hỏi",
     "answer": "Bấm số của câu trả lời",
     "score": "Trả lời đúng để nhận điểm",
-    "polls": "Các cuộc bình chọn chỉ để giải trí."
+    "polls": "Các cuộc bình chọn chỉ để giải trí.",
+    "webAnswer": "Chọn đáp án trên thiết bị của bạn"
   }
 }
