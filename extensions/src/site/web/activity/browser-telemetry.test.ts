@@ -136,6 +136,24 @@ describe("consent boundary", () => {
     expect(f.uuid).not.toHaveBeenCalled()
     f.client.discard()
   })
+  it("stays disabled when navigation interrupts the configuration response", async () => {
+    const f = fixture("granted")
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.error(new DOMException("Document unloaded", "AbortError"))
+      },
+    })
+    f.fetcher.mockResolvedValueOnce(new Response(body))
+    await f.client.initialize()
+    expect(f.client.snapshot()).toMatchObject({
+      configured: true,
+      enabled: false,
+    })
+    expect(f.client.observe("page.viewed")).toBe(false)
+    expect(f.fetcher).toHaveBeenCalledTimes(1)
+    expect(f.uuid).not.toHaveBeenCalled()
+    f.client.discard()
+  })
   it("does not replay pre-consent activity and sends only strict browser fields", async () => {
     const f = fixture()
     await f.client.initialize()

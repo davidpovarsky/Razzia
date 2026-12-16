@@ -82,7 +82,13 @@ export function ActivityPrivacy() {
     page !== "editor"
 
   useEffect(() => {
-    void controller.initialize()
+    // A redirect can replace this document before its first paint. Only
+    // request optional activity settings if the document is still visible.
+    const frame = window.requestAnimationFrame(() => {
+      void controller.initialize()
+    })
+
+    return () => window.cancelAnimationFrame(frame)
   }, [controller])
   useEffect(() => {
     const show = () => setOpen(true)
