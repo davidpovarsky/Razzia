@@ -420,17 +420,16 @@ export const TadazzV4Stage = forwardRef<
       engineRef.current?.syncResults(resultElapsedMs, resultStartTime)
     }
 
+    const settleVoteLock = shouldSettleLockedResultTransition(
+      viewRef.current?.scene,
+      livePlaybackRef.current,
+    )
+    if (settleVoteLock) {
+      engineRef.current?.finishAll()
+    }
+
     if (livePaused) {
-      if (
-        shouldSettleLockedResultTransition(
-          viewRef.current?.scene,
-          livePlaybackRef.current,
-        )
-      ) {
-        // Let the director enter the already-authorized frozen results scene.
-        // Finishing a result or countdown here would reveal future information.
-        engineRef.current?.finishAll()
-      } else {
+      if (!settleVoteLock) {
         engineRef.current?.pause(liveCountdownRemainingMs, resultElapsedMs)
       }
 
@@ -669,7 +668,10 @@ export const TadazzV4Stage = forwardRef<
 
     // Decorative scenes may settle immediately. Countdown and result snapshots
     // retain the authoritative frozen time, without exposing future information.
-    if (playback.settleScene) {
+    if (
+      playback.settleScene ||
+      shouldSettleLockedResultTransition(view.scene, livePlaybackRef.current)
+    ) {
       engine.finishAll()
     } else if (playback.pauseAfterCommit) {
       engine.pause(playback.countdownRemainingMs, resultElapsedMs)
