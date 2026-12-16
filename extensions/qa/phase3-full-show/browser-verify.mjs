@@ -2936,9 +2936,12 @@ try {
                 } else if (classic && fixture.id === "animation-spotlight") {
                   surface = stage.locator('[data-v4-scene="top-pick"]')
                   title = surface.locator(".spotlight-top")
-                  expectedNativeTitle = labels.v4Labels.mostChosenAnswer
+                  expectedNativeTitle =
+                    expected.sceneTitle || labels.v4Labels.mostChosenAnswer
                   nativeScene = "top-pick"
-                  titleContract = "native-family-heading"
+                  titleContract = expected.sceneTitle
+                    ? "authored-scene-title"
+                    : "native-family-heading"
                   const empty = surface.getByTestId("tadazz-top-pick-name")
                   await empty.waitFor({ state: "visible" })
                   emptyText = (await empty.innerText()).trim()
@@ -3070,9 +3073,8 @@ try {
                   }
                 }
 
-                // Await the actual native component's title, not only the outer
-                // chapter wrapper. Classic preserves authored leaderboard titles;
-                // its spotlight fixture retains the localized native heading.
+                // Classic uses the authored title for both leaderboard and
+                // spotlight scenes, falling back to the localized heading.
                 await title.waitFor({ state: "visible" })
                 const visibleTitle = (await title.innerText()).trim()
                 assert.equal(visibleTitle, expectedNativeTitle)

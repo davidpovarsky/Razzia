@@ -331,6 +331,8 @@ class OperatorMetadataTests(unittest.TestCase):
              + '" is interrupted by another navigation to "private"', "NAVIGATION_INTERRUPTED"),
             ("Error: Package presentation failed at root-platform-opening: " + marker,
              "PACKAGE_SEQUENCE_ROOT_PLATFORM_OPENING"),
+            ("Package presentation failed at answers-not-late: " + marker,
+             "PACKAGE_SEQUENCE_ANSWERS_NOT_LATE"),
             ("Package presentation failed at unreviewed-phase: " + marker, "UNCLASSIFIED"),
             (marker + " page.goto: net::ERR_CONNECTION_REFUSED", "UNCLASSIFIED"),
             ("page.goto: net::ERR_CONNECTION_REFUSED_PRIVATE", "UNCLASSIFIED"),
