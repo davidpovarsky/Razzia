@@ -110,9 +110,11 @@ try:
     assert before==c["manifest"],"Fresh browser source differs from committed input"
     web_before=web_hashes()
     widget_before=widget_hashes()
-    argv=["docker","exec","-w","/source","-e","TMPDIR=/tmp","-e","HOME=/tmp","-e","PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright","-e","TSX_DISABLE_CACHE=1","-e","NODE_OPTIONS=--max-old-space-size=1024","-e","TADAZZ_SITE_DIST_DIR=/source/packages/web/dist","-e","TADAZZ_QA_RUN_DIR=/evidence/browser-server","-e","TADAZZ_QA_OWNED_RUN_DIR=1",container,"nice","-n","19","taskset","-c","0","timeout","-k","5","360","node","/cleanup/extensions/node_modules/@playwright/test/cli.js","test","--config","extensions/qa/phase3-native-consent/native-consent.playwright.config.ts","--output=/evidence/test-results","--reporter=list"]
+    # One serial worker runs six cases (5 x 120s + 135s) after up to 120s
+    # of server startup. Keep individual action and case limits unchanged.
+    argv=["docker","exec","-w","/source","-e","TMPDIR=/tmp","-e","HOME=/tmp","-e","PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright","-e","TSX_DISABLE_CACHE=1","-e","NODE_OPTIONS=--max-old-space-size=1024","-e","TADAZZ_SITE_DIST_DIR=/source/packages/web/dist","-e","TADAZZ_QA_RUN_DIR=/evidence/browser-server","-e","TADAZZ_QA_OWNED_RUN_DIR=1",container,"nice","-n","19","taskset","-c","0","timeout","-k","5","900","node","/cleanup/extensions/node_modules/@playwright/test/cli.js","test","--config","extensions/qa/phase3-native-consent/native-consent.playwright.config.ts","--output=/evidence/test-results","--reporter=list"]
     started=time.time()
-    result=subprocess.run(argv,capture_output=True,text=True,timeout=375)
+    result=subprocess.run(argv,capture_output=True,text=True,timeout=915)
     after=hashes()
     web_after=web_hashes()
     widget_after=widget_hashes()
@@ -124,7 +126,7 @@ finally:
     subprocess.run(["docker","stop","--time","10",container],capture_output=True,check=True)
 '''
 remote = render_cache_remote(REMOTE, config)
-result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=420)
+result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod", "sudo -n python3 -"], input=remote, capture_output=True, text=True, encoding="utf8", timeout=960)
 (evidence / "controller.stdout.log").write_text(result.stdout, encoding="utf8", newline="\n")
 (evidence / "controller.stderr.log").write_text(result.stderr, encoding="utf8", newline="\n")
 if result.returncode:
