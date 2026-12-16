@@ -126,6 +126,19 @@ def reported_error_kind(error):
         return "UNCLASSIFIED"
     first = re.sub(r"\x1b\[[0-9;]*m", "", message.split("\n", 1)[0])
     first = first.removeprefix("Error: ").removeprefix("TimeoutError: ")
+    sequence = re.match(r"Package presentation failed at ([a-z-]+): ", first)
+    if sequence and sequence[1] in (
+        "install-isolated-fixture",
+        "root-platform-opening",
+        "root-lobby-and-player-join",
+        "root-start-leaves-ready-lobby",
+        "visible-question-two-second-sequence",
+        "actual-vote-and-question-identity-through-results",
+        "real-sdk-error-native-fallback",
+        "new-question-sandbox-retry",
+        "complete",
+    ):
+        return "PACKAGE_SEQUENCE_" + sequence[1].upper().replace("-", "_")
     if re.fullmatch(r"Test timeout of [0-9]{1,9}ms exceeded\.", first):
         return "TEST_TIMEOUT"
     api = re.fullmatch(

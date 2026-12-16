@@ -557,10 +557,19 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
           durationMs: 10000,
         },
       })
-    // Arrange the same real pointer action from the authoritative scene. The
-    // prior animation-availability poll consumed time before the pointer action.
+    // The loopback server and this runner share a clock. Transport and
+    // rendering time already count towards the original 3s reveal.
     const phaseObservedAt = Date.now()
-    await managerPage.waitForTimeout(500)
+    const sceneStartedAt = latestState(hostWire)?.startedAt
+    assert(
+      typeof sceneStartedAt === "number" && Number.isFinite(sceneStartedAt),
+    )
+    const waitMs = Math.max(0, sceneStartedAt + 500 - phaseObservedAt)
+
+    if (waitMs > 0) {
+      await managerPage.waitForTimeout(waitMs)
+    }
+
     const prePointerState = latestState(hostWire)
     const prePointer = await managerPage
       .getByTestId("tadazz-show")
@@ -604,6 +613,14 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
           '[data-testid="host-pause-resume-btn"]',
         )
 
+        const rect = pause?.getBoundingClientRect()
+        const center = rect
+          ? { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }
+          : null
+        const hit = center
+          ? document.elementFromPoint(center.x, center.y)
+          : null
+
         return {
           sampledAt: Date.now(),
           documentVisibility: document.visibilityState,
@@ -623,6 +640,7 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
             layout: inspect(percentage),
           },
           pauseButton: {
+            center: hit && pause?.contains(hit) ? center : null,
             disabled: pause?.disabled ?? null,
             layout: inspect(pause),
           },
@@ -641,27 +659,27 @@ test.describe("TADAZZ Full Show 1:1 Native Port â€” Acceptance Gates A01â�
       prePointerPercentage !== null &&
       prePointerPercentage > 0 &&
       prePointerPercentage < 75
-    // Send the real pointer input before serializing or writing diagnostics.
-    // The reveal clock continues while the test runner writes attachments.
-    const pauseTarget = prePointer.pauseButton.layout
-    assert(pauseTarget?.visible && !prePointer.pauseButton.disabled)
-    expect(prePointer.paused).toBe("false")
     const pausePointerStartedAt = Date.now()
-    await managerPage.mouse.click(
-      pauseTarget.x + pauseTarget.width / 2,
-      pauseTarget.y + pauseTarget.height / 2,
-    )
-    const pausePointerCompletedAt = Date.now()
+    expect(prePointer.paused).toBe("false")
+    expect(prePointer.pauseButton.disabled).toBe(false)
+    expect(prePointer.pauseButton.layout?.visible).toBe(true)
+    // Hit-test the current frame and send a real pointer at its measured
+    // center. A moved or covered button must still fail the server checks.
+    const { center } = prePointer.pauseButton
+    assert(center)
+    await managerPage.mouse.click(center.x, center.y)
     await expect(managerPage.getByTestId("tadazz-show")).toHaveAttribute(
       "data-game-paused",
       "true",
     )
+    const pausePointerCompletedAt = Date.now()
     const pausedScene = latestState(hostWire)
     await testInfo.attach("authored-result-before-pointer", {
       body: Buffer.from(
         JSON.stringify({
           phaseObservedAt,
-          intendedWaitMs: 500,
+          targetElapsedMs: 500,
+          intendedWaitMs: waitMs,
           state: {
             phase: prePointerState?.phase,
             epoch: prePointerState?.epoch,

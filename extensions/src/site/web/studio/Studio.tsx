@@ -146,6 +146,11 @@ export function Studio() {
   useEffect(() => {
     let active = true
     const redirectToLogin = () => {
+      // The previous route can still be mounted during the login transition.
+      if (path === "/login" || window.location.pathname === "/login") {
+        return
+      }
+
       browserConsentLoginHandoff().capture({
         pathname: path,
         searchStr: search,
@@ -441,6 +446,10 @@ function StudioWorkspace({ account }: { account: Account }) {
       void ensureSession()
         .then(() => {
           if (!active) {
+            return
+          }
+
+          if (window.location.pathname === "/login") {
             return
           }
 

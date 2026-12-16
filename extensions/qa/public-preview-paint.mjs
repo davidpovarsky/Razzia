@@ -29,6 +29,21 @@ const classicCoverRevisions = Object.freeze({
   "number-quest": "1.1.0",
 })
 
+// New native layouts are qualified only for these authored first questions.
+const nativeQuestions = new Map([
+  ["story", ["1.2.0", "hero", "Our story needs a hero. Who will it be?"]],
+  ["number-quest", ["1.1.1", "number-quest-addition", "What is 48 + 27?"]],
+  [
+    "time-travellers",
+    [
+      "1.1.0",
+      "pyramids",
+      "Which ancient civilization built the pyramids at Giza?",
+    ],
+  ],
+  ["around-the-world", ["1.1.0", "continent", "On which continent is Kenya?"]],
+])
+
 const normalize = (value) => value.replace(/\s+/gu, " ").trim()
 
 function requireCondition(value, message) {
@@ -44,8 +59,17 @@ export function authoredPaintExpectation(id, card, theme) {
   // Its previous1.0 revision remains the distinct classic contract.
   const originalFamily =
     id === "family-mixup" || (id === "classroom" && theme.version === "1.1.0")
+  const revision = nativeQuestions.get(id)
+  const matchesNative =
+    revision !== undefined &&
+    theme.version === revision[0] &&
+    card?.key === revision[1] &&
+    card.question === revision[2] &&
+    card.answers?.length === 4 &&
+    card.timeSeconds === 25
   requireCondition(
-    theme.version === "1.0.0" ||
+    matchesNative ||
+      theme.version === "1.0.0" ||
       (["family-mixup", "classroom"].includes(id) &&
         theme.version === "1.1.0") ||
       (Object.hasOwn(classicCoverRevisions, id) &&
@@ -169,9 +193,11 @@ export function samplePublicPreviewPaint(root, expected) {
     }
   }
   const native = [...root.querySelectorAll('[data-testid="tadazz-stage"]')]
-  const headings = [
-    ...root.querySelectorAll('[data-testid="tadazz-question-panel"] .q-text'),
-  ]
+  const headingSelector =
+    expected.themeId === "story-builder" && expected.themeVersion === "1.2.0"
+      ? '.sb-book[data-story-screen="2"] [data-testid="tadazz-question-panel"] .sb-copy'
+      : '[data-testid="tadazz-question-panel"] .q-text'
+  const headings = [...root.querySelectorAll(headingSelector)]
   const cards = [...root.querySelectorAll("[data-v4-choice]")]
   const frames = [...root.querySelectorAll('[data-v4="countdown-floater"]')]
   const digits = [...root.querySelectorAll('[data-testid="tadazz-timer"]')]

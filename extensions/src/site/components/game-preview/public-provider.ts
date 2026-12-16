@@ -1,5 +1,10 @@
+import { preload } from "react-dom"
 import { normalizeApplicationPreviewDraft } from "../../../core/show-library/application-preview-input"
 import { resolveApplicationPreviewPlan } from "../../../core/show-library/application-preview-resolve"
+import { resolveOpeningCover } from "../../../core/show-themes/opening-cover"
+import { resolveShowTheme } from "../../../core/show-themes/resolve"
+import { resolveSequenceTheme } from "../../../core/show-themes/sequence"
+import { hasAuthoredCinematicContent } from "../../../presentation/tadazz-show/show-director"
 import type { GamePreviewProvider } from "./contracts"
 import { createApplicationPreviewSession } from "./application-session"
 import { loadApplicationPreviewRuntime } from "./application-runtime"
@@ -133,6 +138,35 @@ export function createPublicPreviewProvider(): GamePreviewProvider {
 
         if (plan.resolution.kind !== "exact") {
           return { status: "unavailable", reason: "renderer-unavailable" }
+        }
+
+        const first = draft.show.cards.at(0)
+
+        // Only a first-party opening with no authored background can use this
+        // early hint. The renderer still owns image loading and its fallback.
+        if (
+          !draft.packageContext &&
+          first?.kind === "opening" &&
+          !first.background &&
+          (!draft.show.defaults?.tadazzBackground ||
+            draft.show.defaults.tadazzBackground.mode === "original") &&
+          !hasAuthoredCinematicContent(first)
+        ) {
+          const cover = resolveOpeningCover(
+            resolveShowTheme({
+              selection: resolveSequenceTheme(
+                draft.show.defaults,
+                draft.show.cards,
+                0,
+              ),
+              scope: first.themeOverrides,
+              role: draft.context.role,
+            }),
+          )
+
+          if (cover) {
+            preload(cover.url, { as: "image" })
+          }
         }
 
         const runtime = await loadApplicationPreviewRuntime(signal, true)
