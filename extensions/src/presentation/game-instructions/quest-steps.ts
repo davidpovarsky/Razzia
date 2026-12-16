@@ -1,0 +1,111 @@
+// An unset dial number does not imply a device-free classroom.
+const languages = {
+  en: [
+    "Think",
+    "Solve",
+    "Score",
+    "Read the challenge carefully",
+    "Work out your answer",
+    "Submit your answer and collect points",
+    "Press your answer number on the phone keypad.",
+    "Agree on an answer and have one team member submit it.",
+    "Choose on your device. Without devices, discuss before the teacher reveals the answer.",
+  ],
+  he: [
+    "חושבים",
+    "פותרים",
+    "צוברים נקודות",
+    "קראו את האתגר בעיון",
+    "מצאו את התשובה",
+    "שלחו את התשובה וצברו נקודות",
+    "הקישו את מספר התשובה בטלפון.",
+    "בחרו תשובה יחד ושלחו אותה פעם אחת בשם הקבוצה.",
+    "בחרו במכשיר שלכם. ללא מכשירים, דונו בתשובה לפני שהמורה מגלה אותה.",
+  ],
+  de: [
+    "Denken",
+    "Lösen",
+    "Punkten",
+    "Lies die Aufgabe genau",
+    "Finde die Lösung",
+    "Sende deine Antwort und sammle Punkte",
+    "Drücke die Antwortnummer auf der Telefontastatur.",
+    "Einigt euch und gebt eine Antwort pro Team ab.",
+    "Wähle auf deinem Gerät. Ohne Geräte besprecht ihr die Aufgabe vor der Auflösung.",
+  ],
+  es: [
+    "Piensa",
+    "Resuelve",
+    "Puntúa",
+    "Lee el reto con atención",
+    "Calcula la respuesta",
+    "Envía tu respuesta y suma puntos",
+    "Pulsa el número de tu respuesta en el teléfono.",
+    "Poneos de acuerdo y enviad una respuesta por equipo.",
+    "Elige en tu dispositivo. Sin dispositivos, debatid antes de que el docente revele la respuesta.",
+  ],
+  fr: [
+    "Réfléchis",
+    "Résous",
+    "Marque",
+    "Lis attentivement le défi",
+    "Trouve la réponse",
+    "Envoie ta réponse et gagne des points",
+    "Tape le numéro de ta réponse sur le téléphone.",
+    "Mettez-vous d’accord et envoyez une réponse par équipe.",
+    "Choisis sur ton appareil. Sans appareil, discutez avant que le professeur ne révèle la réponse.",
+  ],
+  it: [
+    "Pensa",
+    "Risolvi",
+    "Fai punti",
+    "Leggi la sfida con attenzione",
+    "Trova la soluzione",
+    "Invia la risposta e guadagna punti",
+    "Premi il numero della risposta sul telefono.",
+    "Scegliete insieme e inviate una risposta per squadra.",
+    "Scegli sul dispositivo. Senza dispositivi, discutete prima che il docente riveli la risposta.",
+  ],
+  ja: [
+    "考える",
+    "解く",
+    "得点する",
+    "問題をよく読みましょう",
+    "答えを求めましょう",
+    "答えを送って得点しましょう",
+    "電話のキーで答えの番号を押してください。",
+    "相談してチームで一つの答えを送ってください。",
+    "端末で答えを選びましょう。端末がない場合は先生が答えを示す前に話し合いましょう。",
+  ],
+  tr: [
+    "Düşün",
+    "Çöz",
+    "Puan kazan",
+    "Soruyu dikkatle oku",
+    "Cevabı bul",
+    "Cevabını gönder ve puan kazan",
+    "Telefonun tuşlarından cevap numarasına bas.",
+    "Birlikte karar verip takım adına tek cevap gönderin.",
+    "Cihazında seç. Cihaz yoksa öğretmen cevabı açıklamadan önce tartışın.",
+  ],
+  vi: [
+    "Suy nghĩ",
+    "Giải",
+    "Ghi điểm",
+    "Đọc kỹ thử thách",
+    "Tìm đáp án",
+    "Gửi đáp án và ghi điểm",
+    "Bấm số của đáp án trên điện thoại.",
+    "Thống nhất rồi gửi một đáp án cho cả đội.",
+    "Chọn trên thiết bị. Nếu không có thiết bị, hãy thảo luận trước khi giáo viên công bố đáp án.",
+  ],
+} as const
+
+export function questSteps(language: string) {
+  const key = Object.keys(languages).find((value) => value === language)
+  const [think, solve, score, read, work, submit, phone, team, classroom] = key
+    ? languages[key as keyof typeof languages]
+    : languages.en
+
+  return { think, solve, score, read, work, submit, phone, team, classroom }
+}

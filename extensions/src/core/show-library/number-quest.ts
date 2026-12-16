@@ -217,10 +217,8 @@ export function makeNumberQuestCards(title: string): AuthoredCard[] {
     {
       ...manual,
       key: "how-to-play",
-      kind: "transition",
-      title: "How to Play",
-      description:
-        "Think about the challenge, solve it, then submit your answer when voting is open.",
+      kind: "animation",
+      preset: "phone-instructions",
     },
     ...rounds.flatMap(
       ({ title: roundTitle, subtitle, questions }, round): AuthoredCard[] => [

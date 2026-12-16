@@ -1,0 +1,397 @@
+:where(.tzv4-stage .full-show-root) .game-guide {
+  --ink: #441638;
+  --accent: #b51254;
+  --edge: #c194d4;
+  --paper: #fff2dd;
+  --metal: linear-gradient(
+    90deg,
+    #8c470b,
+    #ffd266 13%,
+    #fff7b0 25%,
+    #b0660e 48%,
+    #ffcc41 71%,
+    #fff2bd 84%,
+    #9b4807
+  );
+  position: absolute;
+  inset: 4% 7% 3%;
+  display: grid;
+  grid-template-rows: 18% 70% 9%;
+  gap: 1.5%;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: normal;
+  text-shadow: none;
+  font-family: var(--show-theme-font, "Rubik Variable", sans-serif);
+}
+.game-guide[data-game="birthday-spotlight"] {
+  --ink: #102955;
+  --edge: #f98d22;
+  --accent: #184aaa;
+  --paper: #fff6de;
+}
+.game-guide[data-game="through-the-years"] {
+  --ink: #461b19;
+  --edge: #a17234;
+  --accent: #771c37;
+  --paper: #fff1d0;
+}
+.game-guide[data-game="number-quest"] {
+  --ink: #102d53;
+  --edge: #29bcb3;
+  --accent: #1c4586;
+  --paper: #fffdf0;
+}
+.game-guide :is(.guide-title, .guide-label, .guide-caption, .guide-note-text) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  line-height: 1.08;
+  font-weight: 800;
+}
+.game-guide .guide-title,
+.game-guide .guide-plaque,
+.game-guide .guide-note {
+  background: linear-gradient(165deg, white, var(--paper) 65%);
+  border: 10px solid var(--accent);
+  border-radius: 90px;
+  box-shadow:
+    inset 0 3px 4px #fff,
+    0 7px 0 var(--edge),
+    0 16px 20px #24081e38;
+}
+.game-guide .guide-title {
+  margin: 0 17%;
+  padding: 0 45px;
+  font-size: 104px;
+}
+.game-guide .guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.game-guide li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 60% 40%;
+  min-height: 0;
+}
+.game-guide li::before {
+  content: "";
+  position: absolute;
+  inset: 50% 6% 8%;
+  border-radius: 50% / 12%;
+  background:
+    linear-gradient(90deg, #29093877, transparent 35%, #fff6 72%, #280d3744),
+    var(--edge);
+  box-shadow: inset 0 9px 8px #fff8;
+}
+.game-guide li:nth-child(2)::before {
+  background-color: var(--accent);
+}
+.game-guide .guide-plaque {
+  position: relative;
+  display: grid;
+  padding: 18px 30px;
+  border-color: var(--edge);
+  font-size: 54px;
+}
+.game-guide li:nth-child(2) .guide-plaque {
+  border-color: var(--accent);
+}
+.game-guide .guide-label {
+  font-size: inherit;
+  color: var(--ink);
+}
+.game-guide .guide-note {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 95%;
+  gap: 26px;
+  padding: 4px 38px;
+  font-size: 39px;
+  border-width: 4px;
+}
+.game-guide .guide-note-text {
+  height: 100%;
+  font-size: inherit;
+  font-weight: 650;
+}
+.game-guide[data-game="the-big-12"] :is(.guide-title, .guide-label) {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.game-guide[data-game="the-big-12"] .guide-label {
+  font-size: 76px;
+  color: var(--accent);
+}
+.game-guide[data-game="birthday-spotlight"] .guide-plaque {
+  border-radius: 30px 80px;
+}
+.game-guide[data-game="birthday-spotlight"] li:nth-child(2) .guide-object {
+  transform: rotate(5deg);
+}
+.game-guide[data-game="through-the-years"] :is(.guide-title, .guide-plaque) {
+  font-family: Georgia, serif;
+  border: 14px double var(--edge);
+  border-radius: 26px;
+}
+.game-guide[data-game="through-the-years"] li::before {
+  background-color: var(--accent);
+  border-top: 10px solid var(--edge);
+}
+.game-guide[data-game="number-quest"] .guide-plaque {
+  grid-template-rows: 43% 57%;
+  border-radius: 40px;
+}
+.game-guide[data-game="number-quest"] .guide-label {
+  font-size: 68px;
+  color: var(--accent);
+}
+.game-guide .guide-caption {
+  font-size: 42px;
+  font-weight: 650;
+}
+.game-guide .guide-object {
+  display: grid;
+  place-items: center;
+  position: relative;
+  filter: drop-shadow(0 10px 7px #32133050);
+  font-size: 4px;
+}
+.guide-phone {
+  width: 47em;
+  height: 91em;
+  padding: 5em 3em 3em;
+  background: linear-gradient(135deg, #5c5557, #151315 40%, #343236);
+  border: 1.6em ridge #969192;
+  border-radius: 10em;
+  box-shadow: inset 0 0 3em #000;
+}
+.guide-screen {
+  height: 32%;
+  border: 1em solid #161112;
+  border-radius: 3em;
+  background: linear-gradient(137deg, #261f28, #68636a 57%, #342e37 58%);
+}
+.guide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 19%;
+}
+.guide-controls i {
+  width: 11em;
+  height: 10em;
+  border: 1em ridge #b4ac9f;
+  border-radius: 3em;
+}
+.guide-controls::before,
+.guide-controls::after {
+  content: "";
+  width: 7em;
+  height: 3em;
+  border-top: 2em solid #79c94e;
+  border-radius: 100%;
+}
+.guide-controls::after {
+  border-color: #f04c33;
+}
+.guide-keys {
+  display: grid;
+  height: 49%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2em;
+}
+.guide-keys span {
+  display: grid;
+  place-items: center;
+  font: bold 6.2em/1 sans-serif;
+  color: white;
+  border-radius: 0.35em;
+  background: linear-gradient(#555153, #141214);
+  box-shadow:
+    inset 0 2px #fff7,
+    0 3px 3px black;
+}
+.guide-mic {
+  height: 88em;
+  width: 52em;
+  position: relative;
+  border-bottom: 8em ridge var(--edge);
+  border-radius: 10%;
+}
+.guide-mic i {
+  position: absolute;
+  inset: 1em 4em 20em;
+  border: 2em solid var(--edge);
+  border-radius: 20em;
+  background:
+    linear-gradient(110deg, white, transparent 43%, #2d103e42), var(--edge);
+  box-shadow: inset -4em -2em 5em #32103866;
+  transform: rotate(-12deg);
+}
+.guide-mic i::before {
+  content: "";
+  position: absolute;
+  inset: 8em 4em;
+  border-radius: 14em;
+  background: repeating-linear-gradient(
+    #241231 0 3em,
+    #fff9 3em 3.5em,
+    transparent 3.5em 7em
+  );
+}
+.guide-mic::before {
+  content: "";
+  position: absolute;
+  inset: 34em 0 12em;
+  border: 3em ridge #cbb9b8;
+  border-top: 0;
+  border-radius: 0 0 24em 24em;
+}
+.guide-mic::after {
+  content: "";
+  position: absolute;
+  inset: 68em 21em 0;
+  background: linear-gradient(90deg, #5f4859, white, #544452);
+}
+.guide-cup {
+  width: 54em;
+  height: 87em;
+  position: relative;
+  background: var(--metal);
+  border-bottom: 6em ridge #fdb843;
+  background-size: 12em 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.guide-cup::before,
+.guide-cup::after {
+  content: "";
+  position: absolute;
+  top: 6em;
+  left: -17em;
+  width: 40em;
+  height: 34em;
+  border: 5em ridge #ffbd38;
+  border-radius: 50%;
+  transform: skewY(24deg);
+}
+.guide-cup::after {
+  left: auto;
+  right: -17em;
+  transform: skewY(-24deg);
+}
+.guide-cup i {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 27em;
+  background: var(--metal);
+  border-top: 4em ridge #ffc448;
+  border-radius: 6% 6% 50% 50% / 4% 4% 90% 90%;
+}
+.guide-cup i::after {
+  content: "";
+  position: absolute;
+  inset: auto 11% -27em;
+  height: 13em;
+  background: var(--metal);
+  border-radius: 50% 50% 0 0;
+}
+.game-guide[data-game="the-big-12"] .guide-cup span {
+  position: absolute;
+  z-index: 2;
+  inset: 46em -10em 6em;
+  background: linear-gradient(#9e0943, #ff719f, #b10949 42%, #f64a85);
+  clip-path: polygon(
+    7% 0,
+    50% 23%,
+    93% 0,
+    100% 41%,
+    72% 39%,
+    98% 84%,
+    79% 84%,
+    75% 100%,
+    50% 38%,
+    25% 100%,
+    21% 84%,
+    2% 84%,
+    28% 39%,
+    0 41%
+  );
+}
+.guide-bulb {
+  width: 60em;
+  height: 64em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 25%,
+    white,
+    #ffe677 26%,
+    #ffab00 68%,
+    #bf5800
+  );
+  position: relative;
+  margin-bottom: 16em;
+}
+.guide-bulb i {
+  position: absolute;
+  inset: 90% 27% -27%;
+  background: repeating-linear-gradient(#768393, #fff 18%, #334158 32%);
+  border-radius: 0 0 12em 12em;
+}
+.guide-tiles {
+  display: flex;
+  align-items: center;
+  transform: rotate(-9deg);
+}
+.guide-tiles span {
+  font: bold 22em/1.6 sans-serif;
+  width: 1.4em;
+  background: var(--accent);
+  color: white;
+  border-radius: 0.24em;
+  box-shadow:
+    inset 0 5px 7px #fff9,
+    0 12px 0 #0a244e;
+}
+.guide-tiles span:nth-child(2) {
+  background: #ffe36a;
+  color: var(--ink);
+  transform: translateY(-30%) rotate(14deg);
+}
+.tzv4-stage[data-native-layout="portrait"] .game-guide {
+  inset: 4%;
+  grid-template-rows: 14% 72% 11%;
+}
+.tzv4-stage[data-native-layout="portrait"] .game-guide .guide-title {
+  margin: 0;
+}
+.tzv4-stage[data-native-layout="portrait"] .guide-steps {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.tzv4-stage[data-native-layout="portrait"] .guide-steps li {
+  grid-template-columns: 35% 65%;
+  grid-template-rows: 100%;
+}
+.tzv4-stage[data-native-layout="portrait"] .guide-steps li::before {
+  inset: 70% 4% 0;
+}
+.tzv4-stage[data-native-layout="portrait"] .guide-steps .guide-object {
+  font-size: 2px;
+}
+
+.game-guide .guide-object .trophy {
+  width: 90em;
+  height: 88em;
+}

@@ -7,6 +7,10 @@ import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import type { TadazzV4Data, TadazzV4Answer } from "./types"
 import { themeAdapterAsset, useOptionalShowTheme } from "../show-themes/context"
+import {
+  GameInstructions,
+  isInstructionGame,
+} from "../game-instructions/GameInstructions"
 import { PerfectPairInstructions } from "../perfect-pair-instructions/PerfectPairInstructions"
 
 export const FULL_SHOW_SCENES = [
@@ -327,35 +331,10 @@ export function PhoneInstructions({ data }: { data: FullShowInput }) {
   const text = useFullShowText()
   const theme = useOptionalShowTheme()
 
-  if (theme?.definition.id === "number-quest") {
-    return (
-      <section
-        className="quest-instructions"
-        data-testid="number-quest-instructions"
-      >
-        <h2>{text("fullShow.phoneTitle", "How to play")}</h2>
-        <div>
-          {[
-            ["?", "Think"],
-            ["7×8", "Solve"],
-            ["+1", "Score"],
-          ].map(([symbol, word]) => (
-            <article key={word}>
-              <b>{symbol}</b>
-              <strong>{word}</strong>
-            </article>
-          ))}
-        </div>
-        <p style={{ fontSize: 36 }}>
-          {data.dialNumber ||
-            text(
-              "fullShow.stepDialDescription",
-              "The host will display or announce the number.",
-            )}{" "}
-          · {text("fullShow.stepPressTitle", "PRESS 1, 2, 3, 4 OR 5")}
-        </p>
-      </section>
-    )
+  const game = theme?.definition.id
+
+  if (isInstructionGame(game)) {
+    return <GameInstructions game={game} data={data} />
   }
 
   if (theme?.definition.id === "perfect-pair") {
