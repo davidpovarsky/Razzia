@@ -356,23 +356,33 @@ export function AccountGateway() {
     destination: string,
   ) => {
     const authPage = window.location.href
-    let next = destination
+    let leaving = false
+    const onPageExit = () => {
+      leaving = true
+    }
+    window.addEventListener("beforeunload", onPageExit)
+    window.addEventListener("pagehide", onPageExit)
     try {
-      next = await installCatalogueCopy(catalogueId, accountId)
-    } catch {
-      // Keep the selected product available for an explicit retry.
-    }
+      const editor = await installCatalogueCopy(catalogueId, accountId).catch(
+        () => undefined,
+      )
 
-    clearCatalogueContinuation()
-    if (window.location.href !== authPage) {
-      return
-    }
+      // Reload can interrupt the browser after the server saved the copy.
+      // Only a receipt in the active document consumes this pending action.
+      if (leaving || window.location.href !== authPage) {
+        return
+      }
 
-    if (!hasManagerSession() || getClientId() !== accountId) {
-      next = destination
+      if (editor && hasManagerSession() && getClientId() === accountId) {
+        clearCatalogueContinuation()
+        window.location.replace(editor)
+      } else {
+        window.location.replace(destination)
+      }
+    } finally {
+      window.removeEventListener("beforeunload", onPageExit)
+      window.removeEventListener("pagehide", onPageExit)
     }
-
-    window.location.replace(next)
   }
 
   const finishLogin = async (token: string, destination = returnTo) => {
