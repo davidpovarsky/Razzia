@@ -5,6 +5,7 @@ import {
 } from "../result-reveal-timing"
 import { tadaShowV1Schema, type TadaShowV1 } from "../show-authoring-schema"
 import { numberQuestCoverArt } from "../show-themes/number-quest-cover-art"
+import { makeNumberQuestCards } from "./number-quest"
 import { celebrationCover } from "../show-themes/celebration-cover-art"
 import { quiz, poll, type Round } from "./public-demo-authoring"
 import { occasionExamples, occasionRounds } from "./occasion-games"
@@ -953,6 +954,10 @@ function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
   }
 
   const makeCards = (): TadaShowV1["cards"] => {
+    if (metadata.id === "number-quest") {
+      return makeNumberQuestCards(metadata.title)
+    }
+
     if (metadata.id === "story") {
       return storyBuilderCards(questions, metadata.title)
     }

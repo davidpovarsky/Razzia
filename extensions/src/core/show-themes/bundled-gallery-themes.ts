@@ -520,6 +520,8 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
         ? asset.name === "story-builder-poster"
         : asset.name === `${backdrop}-backdrop`) ||
       (style.id === "the-big-12" && asset.name === "the-big-12-poster") ||
+      (style.id === "number-quest" &&
+        asset.name.startsWith("number-quest-cube-net-")) ||
       (style.catalogueId === "picture" &&
         asset.name.startsWith("picture-") &&
         asset.name !== "picture-backdrop") ||
@@ -547,7 +549,9 @@ function makeGalleryTheme(style: GalleryThemeStyle): ShowThemeDefinition {
       sha256: asset.sha256,
       bytes: asset.bytes,
       rights: "owner-authorized" as const,
-      provenance,
+      provenance: asset.name.startsWith("number-quest-cube-net-")
+        ? "Owner-approved square coordinates from Tadazz task 1221203054241892. Source: number-quest-cube-nets.json."
+        : provenance,
       preload: "slot" as const,
     })),
   )

@@ -1,3 +1,4 @@
+import { numberQuestRounds } from "./number-quest"
 import { poll, quiz } from "./public-demo-authoring"
 
 const vote = (key: string, question: string, answers: string[]) =>
@@ -243,44 +244,7 @@ export const occasionRounds = {
       },
     ),
   ],
-  "number-quest": [
-    quiz("multiplication", "What is 7 × 8?", {
-      answers: ["48", "54", "56", "64"],
-      correct: 3,
-    }),
-    quiz("fractions", "Which is equal to one half?", {
-      answers: ["2/3", "2/4", "1/3", "3/8"],
-      correct: 2,
-    }),
-    quiz("sequence", "Which number comes next: 1, 4, 9, 16, …?", {
-      answers: ["20", "24", "25", "32"],
-      correct: 3,
-    }),
-    quiz("discount", "A £40 item costs 25% less. What is its new price?", {
-      answers: ["£10", "£15", "£25", "£30"],
-      correct: 4,
-    }),
-    quiz("remainder", "What is the remainder when 29 is divided by 5?", {
-      answers: ["1", "2", "3", "4"],
-      correct: 4,
-    }),
-    quiz(
-      "shapes",
-      "A rectangle is 8 cm long and 3 cm wide. What is its area?",
-      {
-        answers: ["11 cm²", "22 cm²", "24 cm²", "48 cm²"],
-        correct: 3,
-      },
-    ),
-    quiz("estimate", "Which number is closest to 19 × 21?", {
-      answers: ["200", "300", "400", "500"],
-      correct: 3,
-    }),
-    quiz("prime", "Which of these is prime?", {
-      answers: ["15", "21", "27", "29"],
-      correct: 4,
-    }),
-  ],
+  "number-quest": numberQuestRounds,
   "time-travellers": [
     quiz("pyramids", "Which ancient civilization built the pyramids at Giza?", {
       answers: ["Egyptians", "Vikings", "Aztecs", "Romans"],
