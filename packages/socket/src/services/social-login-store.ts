@@ -30,22 +30,29 @@ export function socialReturnTo(value: unknown): string {
     return "/studio"
   }
 
-  const url = new URL(value, "https://tadazz.invalid")
+  let url: URL
+  try {
+    url = new URL(value, "https://tadazz.invalid")
+  } catch {
+    return "/studio"
+  }
 
   if (url.origin !== "https://tadazz.invalid" || url.hash) {
     return "/studio"
   }
 
   const game = url.searchParams.get("game")
+  const edit =
+    url.searchParams.size === 3 && url.searchParams.get("intent") === "edit"
 
   if (
     url.pathname === "/" &&
-    url.searchParams.size === 2 &&
+    (url.searchParams.size === 2 || edit) &&
     url.searchParams.get("view") === "product" &&
     game !== null &&
     /^[A-Za-z0-9_-]{1,160}$/u.test(game)
   ) {
-    return `/?view=product&game=${encodeURIComponent(game)}`
+    return `/?view=product&game=${encodeURIComponent(game)}${edit ? "&intent=edit" : ""}`
   }
 
   if (url.search) {

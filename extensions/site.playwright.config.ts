@@ -46,6 +46,7 @@ export default defineConfig({
         TADAZZ_ACCOUNTS_ENABLED: "true",
         TADAZZ_PACKAGE_INSTALLER_ENABLED: "true",
         TADAZZ_PACKAGE_RUNTIME_ENABLED: "true",
+        TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED: "true",
         JWT_SECRET: "isolated-site-test-secret-at-least-32-characters",
         RESEND_API_KEY: "local-test-mail-only",
         TADAZZ_AUTH_EMAIL_FROM: "test@example.invalid",
