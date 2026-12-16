@@ -1293,8 +1293,9 @@ export class TadazzV4Motion {
     let didReveal = false
     let cueConsumed = initialElapsedMs >= RESULT_PERCENTAGE_MS
     let tickQueued = false
+    let explicitlyFinished = false
     const sample = (emitCue = true) => {
-      if (token !== this.token) {
+      if (token !== this.token || explicitlyFinished) {
         return
       }
 
@@ -1347,6 +1348,7 @@ export class TadazzV4Motion {
     }
     this.resultRepaint = () => sample(false)
     this.finalizers.push(() => {
+      explicitlyFinished = true
       paint(1)
       reveal()
       didReveal = true
