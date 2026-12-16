@@ -400,11 +400,20 @@ class OperatorMetadataTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             operator.operator_lane("package-runtime", changed)
 
-    def test_only_browser_fanout_gets_larger_finite_limits(self):
-        self.assertEqual(operator.browser_limits("package-runtime"), ("2048", "6g"))
-        self.assertEqual(operator.browser_limits("package-sequence"), ("512", "4g"))
-        with self.assertRaises(KeyError):
-            operator.browser_limits("unknown")
+    def test_browser_budget_is_bounded_per_lane_and_read_back(self):
+        for lane, memory, pids, shm, cpus in (("package-runtime", 11, 1536, 1024, 3),
+                                        ("package-sequence", 4, 512, 512, 2)):
+            with self.subTest(lane=lane):
+                self.assertEqual(operator.browser_resource_args(lane),
+                                 ["--pids-limit", str(pids), "--memory", f"{memory}g",
+                                  "--cpus", str(cpus), "--shm-size", f"{shm}m"])
+                observed = {"Memory": memory * 1024**3, "PidsLimit": pids,
+                            "ShmSize": shm * 1024**2, "NanoCpus": cpus * 10**9}
+                self.assertEqual(operator.verify_browser_resources(lane, observed), observed)
+                for field in observed:
+                    changed = {**observed, field: 0}
+                    with self.assertRaises(RuntimeError):
+                        operator.verify_browser_resources(lane, changed)
 
     def test_runner_refuses_non_ci_before_any_docker_call(self):
         with patch.dict(operator.os.environ, {"GITHUB_ACTIONS": "false", "TQL_PACKAGE_CI_ISOLATED": "1"}), \

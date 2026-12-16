@@ -27,6 +27,33 @@ LANES = {
     "package-runtime": (6, ["chromium", "webkit"], 3900),
     "package-sequence": (1, ["chromium"], 600),
 }
+# The browser fanout lane keeps 40 Chromium or 20 WebKit displays open.
+# Size its trusted browser harness independently of the unchanged nested
+# package compiler's sandbox limits. Other lanes retain the original budget.
+BROWSER_RESOURCES = {
+    "package-runtime": {"memoryGiB": 11, "pids": 1536, "shmMiB": 1024, "cpus": 3},
+    "package-sequence": {"memoryGiB": 4, "pids": 512, "shmMiB": 512, "cpus": 2},
+}
+
+
+def browser_resource_args(lane_name):
+    budget = BROWSER_RESOURCES[lane_name]
+    return ["--pids-limit", str(budget["pids"]),
+            "--memory", f'{budget["memoryGiB"]}g', "--cpus", str(budget["cpus"]),
+            "--shm-size", f'{budget["shmMiB"]}m']
+
+
+def verify_browser_resources(lane_name, host):
+    budget = BROWSER_RESOURCES[lane_name]
+    expected = {"Memory": budget["memoryGiB"] * 1024**3,
+                "PidsLimit": budget["pids"],
+                "ShmSize": budget["shmMiB"] * 1024**2,
+                "NanoCpus": budget["cpus"] * 10**9}
+    require(all(host.get(key) == value for key, value in expected.items()),
+            "Exact bounded browser harness resource profile required")
+    return expected
+
+
 # Exact existing fixture input, compared as data only; never evaluated here.
 REJECTIONS = {
     "node": 'import fs from "node:fs"; export default function Stage(){return <p>{fs.readFileSync("/etc/passwd","utf8")}</p>}',
@@ -47,15 +74,6 @@ def utc():
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
-
-
-def browser_limits(name):
-    # Linux counts browser threads against pids.max. Only the full fanout
-    # launches 40 Chromium or 20 WebKit displays in the same cgroup.
-    return {
-        "package-runtime": ("2048", "6g"),
-        "package-sequence": ("512", "4g"),
-    }[name]
 
 
 def operator_lane(name, ledger=None):
@@ -691,12 +709,10 @@ def main():
     }
     (evidence / "revision.txt").write_text(revision + "\n")
     write_json(evidence / "toolchain.json", {"id": image["Id"], "revision": revision})
-    tasks, memory = browser_limits(args.lane)
     base = [
         "docker", "run", "--init", "--name", name, "--network", "none", "--read-only",
         "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "--pids-limit", tasks,
-        "--memory", memory, "--cpus", "2", "--shm-size", "512m",
+        "--security-opt", "no-new-privileges", *browser_resource_args(args.lane),
         "--tmpfs", "/tmp:rw,nosuid,size=512m",
         "--mount", f"type=bind,src={evidence},dst=/evidence",
         "--env", "TADAZZ_REMOTE_QA=1",
@@ -753,6 +769,7 @@ def main():
                        capture_output=True, text=True, timeout=60)
         observed = json.loads(subprocess.check_output(["docker", "inspect", name], text=True))[0]
         verify_container(observed, evidence)
+        verified_budget = verify_browser_resources(args.lane, observed["HostConfig"])
         require(observed["Image"] == args.image, "Runtime does not use the verified immutable image")
         write_json(evidence / "runtime-boundary.json", {
             "network": observed["HostConfig"]["NetworkMode"],
@@ -760,6 +777,7 @@ def main():
             "ports": observed["HostConfig"].get("PortBindings"),
             "mountDestinations": [mount["Destination"] for mount in observed["Mounts"]],
             "memoryBytes": observed["HostConfig"]["Memory"], "nanoCpus": observed["HostConfig"]["NanoCpus"],
+            "pidsLimit": verified_budget["PidsLimit"], "shmBytes": verified_budget["ShmSize"],
         })
         init_contract = bind_container_init(launched.stdout.strip(), observed, init_admission)
         require(len((json.dumps(init_contract, indent=2) + "\n").encode()) <= 65536,
