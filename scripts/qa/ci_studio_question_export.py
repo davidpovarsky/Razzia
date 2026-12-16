@@ -126,7 +126,8 @@ def verify_worker_result(result, revision, nonce, manifest_sha256):
         require(type(row["name"]) is str and row["name"] == name
                 and type(row["argv"]) is list and row["argv"]
                 and all(type(part) is str for part in row["argv"])
-                and type(row["cwd"]) is str and row["cwd"] == ""
+                and type(row["cwd"]) is str and row["cwd"] == (
+                    "extensions" if name in ("discovery", "browser") else "")
                 and type(row["exit"]) is int and row["exit"] == 0
                 and row["signal"] is None and row["errorCode"] is None,
                 "All original commands must exit naturally once")

@@ -112,7 +112,7 @@ async function signupVerifyAndLoginUi(options: {
   await page.getByLabel("Email address", { exact: true }).fill(email)
   await page.getByLabel("Password", { exact: true }).fill(password)
   await page
-    .getByRole("button", { name: "Create account", exact: true })
+    .getByRole("button", { name: "Create free account", exact: true })
     .click()
   await expect(
     page.getByRole("heading", { name: "Check your inbox." }),
@@ -898,7 +898,7 @@ test.describe("phase 3 authenticated direct save Studio integration", () => {
         )
         await page.getByTestId("editor-question-card-2").click()
         await expect(
-          page.locator('input[name="questions.2.question"]'),
+          page.locator('textarea[name="questions.2.question"]'),
         ).toHaveValue(editedSnapshot.questionText)
         for (const [index, asset] of editedSnapshot.pictures.entries()) {
           const picture = page.getByTestId(`answer-image-preview-${index}`)
@@ -921,6 +921,7 @@ test.describe("phase 3 authenticated direct save Studio integration", () => {
           body: await page.screenshot({ fullPage: true }),
           contentType: "image/png",
         })
+        await page.getByTestId("studio-navigation-menu").click()
         await page.getByTestId("studio-tab-settings").click()
         const themeSettings = page.getByTestId("show-theme-settings")
         const votingAudio = themeSettings.getByTestId(

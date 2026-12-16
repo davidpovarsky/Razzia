@@ -19,7 +19,7 @@ from ci_native_auth import (
 from quality_native_auth_ci import regular_file, require
 from quality_public_preview_ci import (
     ENGINES, IDS, ORIGIN, ORIGINAL_RUNNER_SHA256, RUNNER, SCHEMA,
-    build_inventory, candidate_bytes, source_hashes, verify_all,
+    build_inventory, candidate_bytes, load_json, result_directory, source_hashes, verify_all,
 )
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -418,6 +418,26 @@ def main():
             "Original API server did not stop normally": "API_SHUTDOWN",
             "Owned server cleanup incomplete": "SERVER_CLEANUP",
         }
+        for engine in ENGINES:
+            try:
+                report = load_json(result_directory(evidence, engine) / "public-preview-results.json", evidence)
+                stages = []
+                for expected, row in zip(IDS, report["scenarios"]):
+                    if row.get("id") != expected:
+                        break
+                    if row.get("status") == "PASS":
+                        stages.append("PASS")
+                        continue
+                    error = str(row.get("error", ""))
+                    stages.append(next((label for fragment, label in (
+                        ("name: 'Pause'", "PAUSE"), ("name: 'Next'", "NEXT"),
+                        ("name: 'Close'", "CLOSE"), ("locator.waitFor", "OPEN"),
+                        ("failed runtime resource", "RESOURCE"), ("page error", "PAGE"),
+                        ("Timeout", "TIMEOUT"), ("paint", "PAINT"),
+                    ) if fragment in error), "OTHER"))
+                print(json.dumps({"previewChecks": engine, "orderedStages": stages}))
+            except Exception:
+                print(json.dumps({"previewChecks": engine, "orderedStages": "UNAVAILABLE"}))
         fields = ("error", "admissionError", "finalSourceError", "manifestRestoreError")
         print(json.dumps({"failureChecks": {k: labels.get(run[k], "UNCLASSIFIED")
                                            for k in fields if type(run.get(k)) is str}}))
