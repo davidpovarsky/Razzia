@@ -173,7 +173,21 @@ test("concurrent package displays keep authoritative pause, results and reconnec
     }
 
     await first.reload()
+    // A document load does not establish that the socket has rejoined the room.
+    await expect(first.getByTestId("tadazz-show")).toHaveAttribute(
+      "data-show-scene",
+      "results",
+    )
+    await expect(first.getByTestId("package-runtime-frame")).toBeVisible()
     await waitForPhase(first, "results")
+    await expect(first.getByTestId("package-runtime-fallback")).toHaveCount(0)
+    await expect(first.frameLocator("iframe").getByRole("meter")).toHaveText([
+      "0%",
+      "0%",
+      "0%",
+      "0%",
+      "0%",
+    ])
     await first.screenshot({
       path: info.outputPath("concurrent-live-displays.png"),
     })
