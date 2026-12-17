@@ -134,6 +134,7 @@ export function PackageStage({
     pin?.buildDigest,
   ])
   const directQuestions = theme.definition.id === "yhs-atelier"
+  const atelier = directQuestions && role !== "player"
   const preparing = directQuestions && incomingScene.kind === "prepared"
   const children = preparing ? <AtelierBrush /> : nativeStage
   const { presentation, holding } = continuity.select(
@@ -151,7 +152,7 @@ export function PackageStage({
       phaseElapsedMs: incomingPhaseElapsedMs,
       revealStage: incomingRevealStage,
     },
-    directQuestions,
+    { holdPrepared: directQuestions, holdQuestionWait: atelier },
   )
   const {
     scene,
@@ -206,7 +207,14 @@ export function PackageStage({
     setSelectedFrame(frame)
   }
 
-  const frameKey = JSON.stringify([frame.scope, frame.generation])
+  // A new question still renews admission and checks ticket age. Keep the
+  // read-only display document alive within the same authenticated scope so
+  // loading new portraits cannot tear down the painted canvas.
+  const lifetimeKey = JSON.stringify([frame.scope, frame.generation])
+  const frameKey = JSON.stringify([
+    frame.scope,
+    atelier && questionFamily ? "questions" : frame.generation,
+  ])
   // Project newly arriving images into the prepared document in place.
   // Unmounting it while media loads spends the root-owned reading interval
   // on another bootstrap and replaces the visible question. Cold admission
@@ -220,7 +228,8 @@ export function PackageStage({
     [observeViewport, frameKey],
   )
   // Keep the already loaded document and ticket through preparation and reading.
-  const capabilityLifetime = frame.scene.kind === "other" ? scene.key : frameKey
+  const capabilityLifetime =
+    frame.scene.kind === "other" ? scene.key : lifetimeKey
   const capabilityKey = `${roomId}/${sourceDigest}/${theme.definition.id}@${theme.definition.version}/${theme.definition.runtime?.buildDigest ?? ""}`
   const [capabilityState, setCapability] = useState<CapabilityState>(() => ({
     key: capabilityKey,
@@ -469,7 +478,6 @@ export function PackageStage({
         pending,
       })
     : available
-  const atelier = directQuestions && role !== "player"
   const awaitingSandbox =
     (atelier && !questionFamily && pending) ||
     (questionFamily &&
@@ -711,7 +719,11 @@ export function PackageStage({
       <ThemeSandboxHost
         key={frameKey}
         atelierScene={
-          atelier ? (questionFamily ? questionIdentity : scene.key) : undefined
+          atelier
+            ? questionFamily
+              ? "atelier-questions"
+              : scene.key
+            : undefined
         }
         url={url}
         snapshot={snapshot}

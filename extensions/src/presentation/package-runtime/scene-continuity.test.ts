@@ -34,6 +34,33 @@ const pending = (id: string): PackageScenePresentation => ({
 })
 
 describe("package presentation across independent socket messages", () => {
+  it("keeps the display on its question through a transient wait, but releases it for a room change", () => {
+    const display = createPackageSceneContinuity()
+    const first = question("q1")
+    const wait: PackageScenePresentation = {
+      ...pending("q2"),
+      scene: { kind: "wait", key: "wait::2", text: "" },
+    }
+    display.select("host", first)
+    expect(
+      display.select("host", wait, {
+        holdPrepared: true,
+        holdQuestionWait: true,
+      }),
+    ).toEqual({ presentation: first, holding: true })
+    expect(
+      display.select(
+        "host",
+        { ...wait, scene: { kind: "wait", key: "wait:room", text: "" } },
+        { holdPrepared: true, holdQuestionWait: true },
+      ).holding,
+    ).toBe(false)
+    display.select("player", first)
+    expect(display.select("player", wait, { holdPrepared: true }).holding).toBe(
+      false,
+    )
+  })
+
   it("holds through numbered preparation only when requested and never crosses rooms", () => {
     const owner = createPackageSceneContinuity()
     const first = question("q1")
@@ -48,16 +75,20 @@ describe("package presentation across independent socket messages", () => {
       },
     }
     owner.select("host", first)
-    expect(owner.select("host", prepared, true)).toEqual({
+    expect(owner.select("host", prepared, { holdPrepared: true })).toEqual({
       presentation: first,
       holding: true,
     })
-    expect(owner.select("host", pending("q2"), true).presentation).toBe(first)
-    expect(owner.select("host", next, true)).toEqual({
+    expect(
+      owner.select("host", pending("q2"), { holdPrepared: true }).presentation,
+    ).toBe(first)
+    expect(owner.select("host", next, { holdPrepared: true })).toEqual({
       presentation: next,
       holding: false,
     })
-    expect(owner.select("other", prepared, true).presentation).toBe(prepared)
+    expect(
+      owner.select("other", prepared, { holdPrepared: true }).presentation,
+    ).toBe(prepared)
     expect(owner.select("host", prepared)).toEqual({
       presentation: prepared,
       holding: false,

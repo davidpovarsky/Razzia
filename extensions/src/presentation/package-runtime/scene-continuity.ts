@@ -32,7 +32,10 @@ export function createPackageSceneContinuity() {
     select(
       identity: string,
       next: PackageScenePresentation,
-      holdPrepared = false,
+      {
+        holdPrepared = false,
+        holdQuestionWait = false,
+      }: { holdPrepared?: boolean; holdQuestionWait?: boolean } = {},
     ) {
       if (identity !== context) {
         context = identity
@@ -59,7 +62,18 @@ export function createPackageSceneContinuity() {
         return { presentation: current, holding: true }
       }
 
+      // A transient WAIT in the handoff must not map back to the lobby.
+      // Only the display opts in. A player still receives their own WAIT.
+      const betweenQuestions =
+        holdQuestionWait &&
+        next.scene.kind === "wait" &&
+        (current?.scene.kind === "results" ||
+          current?.scene.kind === "question" ||
+          current?.scene.kind === "voting") &&
+        next.scene.key !== "wait:room" &&
+        next.scene.key !== "wait:finale-content"
       const holding =
+        betweenQuestions ||
         (holdPrepared && next.scene.kind === "prepared") ||
         (next.scene.kind === "wait" &&
           next.scene.key === "wait:question-content")

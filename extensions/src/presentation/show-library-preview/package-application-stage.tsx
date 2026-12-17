@@ -405,9 +405,20 @@ export function PackageApplicationPreviewStage({
   const atelier =
     theme.definition.id === "yhs-atelier" && frame.role !== "player"
 
+  // The reading phase has no answer cards. Keep the authenticated display
+  // mounted while the next portraits are verified, never reusing old pixels.
+  const atelierQuestion =
+    atelier && (card.kind === "survey" || card.kind === "quiz")
+  const transitionKey = atelierQuestion
+    ? "atelier-questions"
+    : String(chapter.cardIndex)
+  const reading =
+    atelierQuestion && phase === "question" && readyUrl === runtimeUrl
+  const waitingForImages = images.key !== imagesKey && !reading
+
   if (
     fillImage.status === "pending" ||
-    (atelier && runtimeUrl && images.key !== imagesKey)
+    (atelier && runtimeUrl && waitingForImages)
   ) {
     return (
       <div
@@ -424,7 +435,7 @@ export function PackageApplicationPreviewStage({
     )
   }
 
-  if (!runtimeUrl || images.key !== imagesKey) {
+  if (!runtimeUrl || waitingForImages) {
     return null
   }
 
@@ -457,7 +468,7 @@ export function PackageApplicationPreviewStage({
     serverTime: now,
     paused: frame.clock.paused,
     voteLocked: phase === "voteLocked",
-    images: images.urls,
+    images: images.key === imagesKey ? images.urls : {},
     backgroundUrl: backdrop?.url,
     backgroundFillImage:
       fillImage.status === "ready" ? fillImage.image : undefined,
@@ -498,7 +509,7 @@ export function PackageApplicationPreviewStage({
       scene,
       background: backdrop,
       slot: themeSlotForScene(scene),
-      images: images.urls,
+      images: images.key === imagesKey ? images.urls : {},
       answerEntranceKey: `${card.key}:${stageIdentity}`,
       answerEntranceElapsedMs: frame.clock.elapsedMs,
       stageAnimations: resolveCardStageAnimations({
@@ -579,7 +590,9 @@ export function PackageApplicationPreviewStage({
           data-native-application-preview
           data-preview-engine="tadazz-sandbox-stage"
           data-preview-phase={phase}
-          data-preview-ready={readyUrl === runtimeUrl}
+          data-preview-ready={
+            readyUrl === runtimeUrl && images.key === imagesKey
+          }
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}
           data-preview-question-total={count}
@@ -599,7 +612,7 @@ export function PackageApplicationPreviewStage({
           }}
         >
           <ThemeSandboxHost
-            atelierScene={atelier ? String(chapter.cardIndex) : undefined}
+            atelierScene={atelier ? transitionKey : undefined}
             allowPosterCapture
             url={runtimeUrl}
             snapshot={snapshot}
