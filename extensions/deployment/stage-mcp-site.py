@@ -29,8 +29,8 @@ EVIDENCE_ROOT = Path("/home/ubuntu/tadazz-phase2-20261116/evidence")
 ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
 MCP_SCOPES = (
-    "tadazz.catalog.read", "tadazz.drafts.write", "tadazz.drafts.read",
-    "tadazz.library.write", "tadazz.exports.read",
+    "tadazz.catalog.read", "tadazz.drafts.read", "tadazz.library.write",
+    "tadazz.drafts.write", "tadazz.exports.read",
 )
 MCP_CHALLENGE = ('Bearer resource_metadata="' + ORIGIN +
                  '/.well-known/oauth-protected-resource", scope="' + " ".join(MCP_SCOPES) + '"')
