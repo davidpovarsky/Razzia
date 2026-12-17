@@ -29,7 +29,11 @@ export function createPackageSceneContinuity() {
   let current: PackageScenePresentation | null = null
 
   return {
-    select(identity: string, next: PackageScenePresentation) {
+    select(
+      identity: string,
+      next: PackageScenePresentation,
+      holdPrepared = false,
+    ) {
       if (identity !== context) {
         context = identity
         current = null
@@ -56,7 +60,9 @@ export function createPackageSceneContinuity() {
       }
 
       const holding =
-        next.scene.kind === "wait" && next.scene.key === "wait:question-content"
+        (holdPrepared && next.scene.kind === "prepared") ||
+        (next.scene.kind === "wait" &&
+          next.scene.key === "wait:question-content")
 
       if (!holding) {
         current = next

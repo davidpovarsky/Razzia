@@ -34,6 +34,36 @@ const pending = (id: string): PackageScenePresentation => ({
 })
 
 describe("package presentation across independent socket messages", () => {
+  it("holds through numbered preparation only when requested and never crosses rooms", () => {
+    const owner = createPackageSceneContinuity()
+    const first = question("q1")
+    const next = question("q2")
+    const prepared: PackageScenePresentation = {
+      ...next,
+      scene: {
+        kind: "prepared",
+        key: "prepared:2",
+        questionNumber: 2,
+        totalAnswers: 4,
+      },
+    }
+    owner.select("host", first)
+    expect(owner.select("host", prepared, true)).toEqual({
+      presentation: first,
+      holding: true,
+    })
+    expect(owner.select("host", pending("q2"), true).presentation).toBe(first)
+    expect(owner.select("host", next, true)).toEqual({
+      presentation: next,
+      holding: false,
+    })
+    expect(owner.select("other", prepared, true).presentation).toBe(prepared)
+    expect(owner.select("host", prepared)).toEqual({
+      presentation: prepared,
+      holding: false,
+    })
+  })
+
   it("keeps the complete previous frame during a counter/envelope/status race", () => {
     const owner = createPackageSceneContinuity()
     const first = {

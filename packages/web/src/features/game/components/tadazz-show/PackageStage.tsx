@@ -85,7 +85,7 @@ export function PackageStage({
   invitation,
   phaseElapsedMs: incomingPhaseElapsedMs,
   revealStage: incomingRevealStage,
-  children,
+  children: nativeStage,
 }: {
   scene: ShowScene
   roomId: string
@@ -133,19 +133,26 @@ export function PackageStage({
     sourceDigest,
     pin?.buildDigest,
   ])
-  const { presentation, holding } = continuity.select(frameScope, {
-    scene: incomingScene,
-    questionId: incomingQuestionId,
-    epoch: incomingEpoch,
-    sequence: incomingSequence,
-    remainingMs: incomingRemainingMs,
-    deadline: incomingDeadline,
-    backgroundUrl: incomingBackgroundUrl,
-    backgroundFill: incomingBackgroundFill,
-    backgroundPresentation: incomingBackgroundPresentation,
-    phaseElapsedMs: incomingPhaseElapsedMs,
-    revealStage: incomingRevealStage,
-  })
+  const directQuestions = theme.definition.id === "yhs-atelier"
+  const preparing = directQuestions && incomingScene.kind === "prepared"
+  const children = preparing ? <AtelierBrush /> : nativeStage
+  const { presentation, holding } = continuity.select(
+    frameScope,
+    {
+      scene: incomingScene,
+      questionId: incomingQuestionId,
+      epoch: incomingEpoch,
+      sequence: incomingSequence,
+      remainingMs: incomingRemainingMs,
+      deadline: incomingDeadline,
+      backgroundUrl: incomingBackgroundUrl,
+      backgroundFill: incomingBackgroundFill,
+      backgroundPresentation: incomingBackgroundPresentation,
+      phaseElapsedMs: incomingPhaseElapsedMs,
+      revealStage: incomingRevealStage,
+    },
+    directQuestions,
+  )
   const {
     scene,
     questionId,
@@ -462,7 +469,7 @@ export function PackageStage({
         pending,
       })
     : available
-  const atelier = theme.definition.id === "yhs-atelier" && role !== "player"
+  const atelier = directQuestions && role !== "player"
   const awaitingSandbox =
     (atelier && !questionFamily && pending) ||
     (questionFamily &&
@@ -641,6 +648,21 @@ export function PackageStage({
       t,
     ],
   )
+
+  // Reconnecting during the server's preparation interval has no previous
+  // frame to retain. Never mount the numbered native card or an empty title.
+  if (preparing && scene.kind === "prepared") {
+    return (
+      <div
+        ref={observeViewport}
+        className="relative h-full w-full"
+        data-atelier-preparing=""
+        aria-busy="true"
+      >
+        <AtelierBrush />
+      </div>
+    )
+  }
 
   // Explicit unsupported slots/roles always use the existing compiled stage.
   if (!usingSandbox && !retainingRuntimeFallback) {

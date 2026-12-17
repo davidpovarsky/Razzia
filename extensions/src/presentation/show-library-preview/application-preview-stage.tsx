@@ -80,6 +80,7 @@ import { observeQuestionPresentation } from "../question-lead-in"
 import { isOriginalThemeId } from "../../core/show-themes/original-theme-families"
 import { previewCountdownRemainingMs } from "./preview-clock"
 import { previewSampleSceneData } from "./preview-sample-scene-data"
+import { AtelierBrush } from "../package-runtime/AtelierBrush"
 import { TadazzQuestionTransition } from "../tadazz-show/question-transition"
 
 // First-party native stage only. The host admits exact built bytes and account assets
@@ -1024,7 +1025,11 @@ function NativeApplicationPreviewStage({
           {!frame.stagePhase &&
             phase === "question" &&
             questionPosition &&
-            committedStage !== stageIdentity && (
+            committedStage !== stageIdentity &&
+            (activeSelection?.id === "yhs-atelier" ||
+            theme.definition.id === "yhs-atelier" ? (
+              <AtelierBrush />
+            ) : (
               <TadazzQuestionTransition
                 key={stageIdentity}
                 label={labels.i18n.t("tadazzShow.questionNumber", {
@@ -1035,7 +1040,7 @@ function NativeApplicationPreviewStage({
                 paused={frame.reducedMotion || frame.clock.paused}
                 backdrop={backdrop}
               />
-            )}
+            ))}
           {!original && questionMedia?.type === "audio" ? nativeMedia : null}
           <AudioCuePlayer
             audioContext={frame.audioContext}
