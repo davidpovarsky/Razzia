@@ -512,6 +512,20 @@ export function ThemeSandboxHost({
     }
   }, [allowPosterCapture, captures, failed, ready, send])
 
+  // Older themes may implement the interlude with no ThemeMedia node.
+  // Keep the same keyed native video when a measured SDK slot arrives.
+  const video = snapshot.media
+  const visibleLayouts =
+    ready &&
+    metadataVersion === 3 &&
+    trustedMedia &&
+    snapshot.scene &&
+    video?.type === "video" &&
+    ["opening", "interlude", "closing"].includes(snapshot.phase) &&
+    !Object.hasOwn(mediaLayouts, video.key)
+      ? { ...mediaLayouts, [video.key]: { x: 0, y: 0, width: 1, height: 1 } }
+      : mediaLayouts
+
   if (failed) {
     return (
       <div
@@ -550,7 +564,7 @@ export function ThemeSandboxHost({
         className="h-full w-full border-0"
       />
       {ready &&
-        Object.entries(mediaLayouts).map(([key, rect]) => {
+        Object.entries(visibleLayouts).map(([key, rect]) => {
           const active =
             snapshot.media?.key === key ||
             snapshot.mediaSlots?.some((slot) => slot.key === key)

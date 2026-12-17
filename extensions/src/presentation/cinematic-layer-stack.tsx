@@ -221,7 +221,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       }
 
       vid.volume = Math.max(0, Math.min(1, volume))
-      vid.muted = muted
+      vid.muted = muted || autoplayAudioBlocked
 
       if (Math.abs(vid.currentTime - targetSec) > 0.08) {
         try {
@@ -241,18 +241,40 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
         }
 
         setIsVideoPaused(true)
-      } else {
-        setIsVideoPaused(false)
-        const playPromise = vid.play() as Promise<void> | undefined
+      } else if (vid.paused && !vid.ended) {
+        const attempt = vid.play()
+        void attempt?.catch((error: unknown) => {
+          if (
+            videoRef.current !== vid ||
+            (error instanceof DOMException && error.name === "AbortError")
+          ) {
+            return
+          }
 
-        if (typeof playPromise?.catch === "function") {
-          playPromise.catch(() => {
+          if (
+            !vid.muted &&
+            error instanceof DOMException &&
+            error.name === "NotAllowedError"
+          ) {
+            // A controlled live scene still needs the native audio unlock.
+            vid.muted = true
+            setAutoplayAudioBlocked(true)
+            void vid.play()?.catch(() => setIsVideoPaused(true))
+          } else {
             setIsVideoPaused(true)
-          })
-        }
+          }
+        })
       }
     }
-  }, [controlledTimeMs, controlledPaused, hasVideoBackdrop, volume, muted])
+  }, [
+    controlledTimeMs,
+    controlledPaused,
+    hasVideoBackdrop,
+    volume,
+    muted,
+    autoplayAudioBlocked,
+    stageIdentityKey,
+  ])
 
   // Attempt live video playback and handle browser autoplay-with-sound policies gracefully
   useEffect(() => {

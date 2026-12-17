@@ -321,6 +321,29 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     scene.kind === "wait" && scene.key === "wait:finale-content"
   const showGameId =
     managerState.gameId ?? extensionState?.gameId ?? playerGameId ?? "show"
+  // Projectors can receive the public PIN in SHOW_ROOM before the film.
+  // Never carry an invitation into another room or another role.
+  const [lobbyInvite, setLobbyInvite] = useState<{
+    room: string
+    role: string
+    code: string
+  }>()
+  const lobbyCode = scene.kind === "lobby" ? scene.inviteCode : undefined
+  useEffect(() => {
+    if (lobbyCode) {
+      setLobbyInvite({ room: showGameId, role, code: lobbyCode })
+    }
+  }, [lobbyCode, role, showGameId])
+  const rememberedInvite =
+    lobbyInvite?.room === showGameId && lobbyInvite.role === role
+      ? lobbyInvite.code
+      : undefined
+  const invitation =
+    extensionState?.gameId &&
+    managerState.gameId === extensionState.gameId &&
+    managerState.inviteCode
+      ? managerState.inviteCode
+      : rememberedInvite
   const composition = useNativeCompositionResolution(
     extensionState,
     role,
@@ -1665,6 +1688,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             >
               <PackageStage
                 scene={scene}
+                invitation={invitation}
                 lobbyData={readPublicLobbyDirectory(
                   extensionState?.extras.lobbyFullShow,
                 )}

@@ -293,7 +293,10 @@ export function LiveEditorStagePreview({
     chapterIndex,
     role: "manager",
     locale: selectedLocale,
-    reducedMotion: staticPreview || Boolean(reducedMotion),
+    // A stopped editor is a poster, not a freeze of the first (transparent)
+    // entrance keyframe. A pause during playback must keep its actual frame.
+    reducedMotion:
+      staticPreview || Boolean(reducedMotion) || (paused && elapsedMs === 0),
     soundEnabled: false,
     mediaRevealed,
     appearanceRevision: replay,
