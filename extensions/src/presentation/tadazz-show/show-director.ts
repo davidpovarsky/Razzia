@@ -711,9 +711,9 @@ function planScene(
         const fullShowAuth = activeSceneData?.fullShow
         const joinMode =
           preset === "phone-instructions" ? fullShowAuth?.joinMode : undefined
-        const dialNumber = fullShowAuth
-          ? (displayLobbyDialNumbers(fullShowAuth) ?? authored.dialNumber)
-          : authored.dialNumber
+        const dialNumber =
+          displayLobbyDialNumbers(fullShowAuth ?? undefined) ??
+          displayLobbyDialNumbers({ dialNumber: authored.dialNumber })
         const isLive =
           fullShowAuth?.isLive ??
           Boolean(activeSceneData?.interimResults ?? recap)

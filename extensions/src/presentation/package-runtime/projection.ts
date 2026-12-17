@@ -1,3 +1,7 @@
+import {
+  displayLobbyDialNumbers,
+  formatLobbyDialNumber,
+} from "../room-join/contract"
 import { packageDecorationKey } from "./media-descriptors"
 import {
   runtimeEstimationSchema,
@@ -394,6 +398,10 @@ export function projectPackageScene(
       }
     : undefined
 
+  const joinPhoneNumber =
+    scene.kind === "lobby" && input.lobby?.joinMode !== "web-only"
+      ? displayLobbyDialNumbers(input.lobby)
+      : undefined
   const publicScenes = projectPublicSceneData(scene, images, input.lobby)
 
   return {
@@ -441,9 +449,7 @@ export function projectPackageScene(
       : {}),
     ...(scene.kind === "lobby" && input.lobby
       ? {
-          ...(input.lobby.dialNumber
-            ? { joinPhoneNumber: input.lobby.dialNumber }
-            : {}),
+          ...(joinPhoneNumber ? { joinPhoneNumber } : {}),
           ...(input.lobby.instructions
             ? { lobbyInstructions: input.lobby.instructions.slice(0, 8) }
             : {}),
@@ -786,9 +792,16 @@ function projectPublicSceneData(
       showQr: lobby.showQr,
       playerDisplay: lobby.playerDisplay,
       animateConnections: lobby.animateConnections,
-      ...(lobby.dialNumbers
+      ...(lobby.joinMode !== "web-only" && lobby.dialNumbers
         ? {
-            dialNumbers: { il: lobby.dialNumbers.il, uk: lobby.dialNumbers.uk },
+            dialNumbers: {
+              il:
+                lobby.dialNumbers.il &&
+                formatLobbyDialNumber(lobby.dialNumbers.il, "il"),
+              uk:
+                lobby.dialNumbers.uk &&
+                formatLobbyDialNumber(lobby.dialNumbers.uk, "uk"),
+            },
           }
         : {}),
     }

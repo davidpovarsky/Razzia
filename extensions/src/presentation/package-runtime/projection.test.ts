@@ -421,6 +421,25 @@ describe("public package scene projection", () => {
     ).toBe(false)
   })
 
+  it("projects local lines for themed lobbies and hides them in web-only mode", () => {
+    const projectLobby = (joinMode: "phone-only" | "web-only") =>
+      projectPackageScene({
+        scene: { kind: "lobby", key: "lobby" },
+        serverTime: 0,
+        paused: false,
+        lobby: {
+          joinMode,
+          dialNumbers: { uk: "+443306131984", il: "+972772263533" },
+        },
+      })
+    const phone = projectLobby("phone-only")
+    expect(phone.joinPhoneNumber).toBe("077 226 3533 / 0330 613 1984")
+    expect(phone.lobby?.dialNumbers?.uk).toBe("0330 613 1984")
+    const web = projectLobby("web-only")
+    expect(web.joinPhoneNumber).toBeUndefined()
+    expect(web.lobby?.dialNumbers).toBeUndefined()
+  })
+
   it("negotiates phone/register fields only with a v2 SDK and never spreads private roster data", () => {
     const lobby = projectPackageScene({
       scene: { kind: "lobby", key: "lobby" },
@@ -440,7 +459,7 @@ describe("public package scene projection", () => {
       },
     })
     expect(lobby).toMatchObject({
-      joinPhoneNumber: "+44 20 0000 0000",
+      joinPhoneNumber: "020 0000 0000",
       lobbyInstructions: ["Stay on the line."],
       roster: [{ id: "attendee-1", label: "Alex", connected: true }],
     })

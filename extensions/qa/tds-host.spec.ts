@@ -134,8 +134,8 @@ test("phone-only lobby defaults and host overrides reach the audience live", asy
     await expect(surface.getByTestId("tadazz-lobby-qr")).toHaveCount(0)
   }
 
-  await assertPhone(page, "+972 79 555 0000")
-  await assertPhone(audience, "+972 79 555 0000")
+  await assertPhone(page, "079 555 0000")
+  await assertPhone(audience, "079 555 0000")
   await expect(page.getByTestId("tadazz-lobby-url")).toHaveCount(0)
   await expect(audience.getByTestId("tadazz-lobby-pin")).toHaveCount(0)
   await expect(
@@ -152,7 +152,7 @@ test("phone-only lobby defaults and host overrides reach the audience live", asy
   await dialog.getByRole("button", { name: "Save", exact: true }).click()
 
   for (const surface of [page, audience]) {
-    await assertPhone(surface, "+44 20 7946 0000")
+    await assertPhone(surface, "020 7946 0000")
     await expect(surface.getByTestId("tadazz-lobby-url")).toBeVisible()
     await expect(surface.getByTestId("tadazz-lobby-pin")).toHaveText(/^\d{6}$/u)
     await expect(

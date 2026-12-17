@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next"
 /* oxlint-disable eslint/no-nested-ternary -- A finite scene union is projected into public phase/result fields, never arbitrary server extras. */
 import {
   ThemeSandboxHost,
+  displayLobbyDialNumbers,
   createPackageQuestionAdmission,
   createPackageSceneContinuity,
   packageQuestionContentSupported,
@@ -556,7 +557,10 @@ export function PackageStage({
               pinRequired: lobbyData.pinRequired,
               origin: window.location.origin,
             }),
-            joinPhoneNumber: lobbyData.dialNumber,
+            joinPhoneNumber:
+              lobbyData.joinMode === "web-only"
+                ? undefined
+                : displayLobbyDialNumbers(lobbyData),
             ...(lobbyData.roster
               ? {
                   summary: {
@@ -637,9 +641,9 @@ export function PackageStage({
 
   // Explicit unsupported slots/roles always use the existing compiled stage.
   if (!usingSandbox && !retainingRuntimeFallback) {
-    // Do not paint a native question while its chosen renderer is still loading:
-    // replacing that visible fallback with the sandbox repeats the question.
-    if (awaitingSandbox) {
+    // A temporary native lobby would flash a second join screen before
+    // the package is ready. Keep the fallback for actual loading failures.
+    if (awaitingSandbox || (scene.kind === "lobby" && pending)) {
       return (
         <div
           ref={observeViewport}
