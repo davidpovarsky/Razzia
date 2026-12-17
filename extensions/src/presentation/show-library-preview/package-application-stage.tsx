@@ -40,6 +40,7 @@ import type { CueId } from "../../core/constants"
 import { resolveSequenceTheme } from "../../core/show-themes/sequence"
 import { previewRuntimeUrl } from "../../core/show-library/application-package-preview"
 import { createDefaultShowTheme } from "../../core/show-themes/selection"
+import { AtelierBrush } from "../package-runtime/AtelierBrush"
 import { ThemeSandboxHost } from "../package-runtime/ThemeSandboxHost"
 import {
   projectPackageClock,
@@ -401,15 +402,25 @@ export function PackageApplicationPreviewStage({
     )
   }
 
-  if (fillImage.status === "pending") {
+  const atelier =
+    theme.definition.id === "yhs-atelier" && frame.role !== "player"
+
+  if (
+    fillImage.status === "pending" ||
+    (atelier && runtimeUrl && images.key !== imagesKey)
+  ) {
     return (
       <div
         ref={observeContainer}
         data-preview-ready="false"
-        data-background-fill-pending
+        data-background-fill-pending={
+          fillImage.status === "pending" || undefined
+        }
         aria-busy="true"
-        style={{ width: "100%", height: "100%" }}
-      />
+        style={{ width: "100%", height: "100%", position: "relative" }}
+      >
+        {atelier && <AtelierBrush />}
+      </div>
     )
   }
 
@@ -588,6 +599,7 @@ export function PackageApplicationPreviewStage({
           }}
         >
           <ThemeSandboxHost
+            atelierScene={atelier ? String(chapter.cardIndex) : undefined}
             allowPosterCapture
             url={runtimeUrl}
             snapshot={snapshot}

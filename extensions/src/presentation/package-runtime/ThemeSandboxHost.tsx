@@ -21,8 +21,11 @@ import {
   type RuntimeSnapshot,
 } from "../../core/packages/protocol"
 
+import { AtelierBrush } from "./AtelierBrush"
+
 export function ThemeSandboxHost({
   url,
+  atelierScene,
   snapshot,
   onAnswer,
   onEstimation,
@@ -39,6 +42,7 @@ export function ThemeSandboxHost({
   overlay,
   title,
 }: {
+  atelierScene?: string
   url: string
   snapshot: RuntimeSnapshot
   onAnswer: (ids: string[]) => void
@@ -607,6 +611,13 @@ export function ThemeSandboxHost({
         >
           {new URL(joinFallbackHref).host}/game
         </a>
+      )}
+      {atelierScene !== undefined && (
+        <AtelierBrush
+          key={atelierScene}
+          ready={ready}
+          reducedMotion={snapshot.reducedMotion}
+        />
       )}
       {overlay}
     </>

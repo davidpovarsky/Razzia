@@ -91,6 +91,8 @@ export * from "./tadazz-show/native-question-media"
 
 export { TadazzQuestionTransition } from "./tadazz-show/question-transition"
 
+export { AtelierBrush } from "./package-runtime/AtelierBrush"
+
 export { ThemeSandboxHost } from "./package-runtime/ThemeSandboxHost"
 
 export { createPackageSceneContinuity } from "./package-runtime/scene-continuity"

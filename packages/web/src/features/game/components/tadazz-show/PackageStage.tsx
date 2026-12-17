@@ -14,6 +14,7 @@ import {
 import { useTranslation } from "react-i18next"
 /* oxlint-disable eslint/no-nested-ternary -- A finite scene union is projected into public phase/result fields, never arbitrary server extras. */
 import {
+  AtelierBrush,
   ThemeSandboxHost,
   displayLobbyDialNumbers,
   createPackageQuestionAdmission,
@@ -461,11 +462,13 @@ export function PackageStage({
         pending,
       })
     : available
+  const atelier = theme.definition.id === "yhs-atelier" && role !== "player"
   const awaitingSandbox =
-    questionFamily &&
-    packageQuestionContentSupported(content) === true &&
-    pending &&
-    !usingSandbox
+    (atelier && !questionFamily && pending) ||
+    (questionFamily &&
+      packageQuestionContentSupported(content) === true &&
+      pending &&
+      !usingSandbox)
   const runtimeStateCallback = useRef(onRuntimeStateChange)
   useLayoutEffect(() => {
     runtimeStateCallback.current = onRuntimeStateChange
@@ -641,28 +644,17 @@ export function PackageStage({
 
   // Explicit unsupported slots/roles always use the existing compiled stage.
   if (!usingSandbox && !retainingRuntimeFallback) {
-    // A temporary native lobby would flash a second join screen before
-    // the package is ready. Keep the fallback for actual loading failures.
-    const startingAtelier =
-      theme.definition.id === "yhs-atelier" &&
-      (phase === "opening" || phase === "lobby")
-
-    if (
-      awaitingSandbox ||
-      ((scene.kind === "lobby" || startingAtelier) && pending)
-    ) {
+    if (awaitingSandbox || (scene.kind === "lobby" && pending)) {
       return (
         <div
           ref={observeViewport}
           className="h-full w-full"
           data-testid="package-runtime-loading"
-          style={
-            startingAtelier
-              ? { background: theme.definition.tokens.background }
-              : undefined
-          }
+          style={atelier ? { position: "relative" } : undefined}
           aria-busy="true"
-        />
+        >
+          {atelier && <AtelierBrush />}
+        </div>
       )
     }
 
@@ -696,6 +688,9 @@ export function PackageStage({
     <div ref={observeRuntimeViewport} className="relative h-full w-full">
       <ThemeSandboxHost
         key={frameKey}
+        atelierScene={
+          atelier ? (questionFamily ? questionIdentity : scene.key) : undefined
+        }
         url={url}
         snapshot={snapshot}
         title={t("extensions:packages.theme")}
