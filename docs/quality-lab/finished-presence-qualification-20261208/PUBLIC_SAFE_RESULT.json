@@ -228,20 +228,8 @@
       "FINISHED": 1250
     },
     "durableLedgers": 5,
-    "durablePlayersPerRoom": [
-      250,
-      250,
-      250,
-      250,
-      250
-    ],
-    "durableQuestionsPerRoom": [
-      2,
-      2,
-      2,
-      2,
-      2
-    ],
+    "durablePlayersPerRoom": [250, 250, 250, 250, 250],
+    "durableQuestionsPerRoom": [2, 2, 2, 2, 2],
     "latencyScope": "Each ackIncludingDuplicateMs sample spans the accepted answer ACK followed by its duplicate-rejection ACK, including queueing. BurstAndResultFanoutMs includes the original fan-out completion. Neither is a single-ACK latency or an admitted SLO/capacity threshold.",
     "sourceCustody": {
       "presentTrackedFiles": 1418,

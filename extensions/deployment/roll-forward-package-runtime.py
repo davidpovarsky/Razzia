@@ -97,7 +97,11 @@ def policy(container):
 
 
 def policy_digest(container):
-    return guard.canonical_digest(policy(container))
+    # Match the site deployer's Docker create semantics without changing the
+    # recorded rollback policy or the payload sent to Docker.
+    view = policy(container)
+    view["HostConfig"] = guard.canonical_host_config(view["HostConfig"])
+    return guard.canonical_digest(view)
 
 
 def stable(container):

@@ -4,9 +4,11 @@ import { StageFitText } from "../stage-fit-text"
 export function AnswerResultBadge({
   label,
   visible,
+  retainLabel = false,
 }: {
   label: string
   visible: boolean
+  retainLabel?: boolean
 }) {
   return (
     <span
@@ -21,7 +23,7 @@ export function AnswerResultBadge({
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="m5 12 4.5 4.5L19 7" />
       </svg>
-      {visible && (
+      {(visible || retainLabel) && (
         <StageFitText
           as="span"
           className="answer-result-label"

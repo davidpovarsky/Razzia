@@ -126,7 +126,8 @@ def verify_worker_result(result, revision, nonce, manifest_sha256):
         require(type(row["name"]) is str and row["name"] == name
                 and type(row["argv"]) is list and row["argv"]
                 and all(type(part) is str for part in row["argv"])
-                and type(row["cwd"]) is str and row["cwd"] == ""
+                and type(row["cwd"]) is str and row["cwd"] == (
+                    "extensions" if name in ("discovery", "browser") else "")
                 and type(row["exit"]) is int and row["exit"] == 0
                 and row["signal"] is None and row["errorCode"] is None,
                 "All original commands must exit naturally once")
@@ -413,6 +414,14 @@ def public_browser_failure_diagnostics(outcome, receipt):
         "Competing Tadazz container exists": "COMPETING_CONTAINER_REJECTED",
         "Actual worker or original command failed": "WORKER_ZERO_EXIT_REQUIRED",
         "Worker outcome identity or descendant closure failed": "WORKER_CUSTODY_REJECTED",
+        "Copied source is missing, uncommitted or duplicated": "SOURCE_INVENTORY_REJECTED",
+        "Image source bytes or mode differ from the current commit": "SOURCE_BLOB_MISMATCH",
+        "Worker source inventory count mismatch": "SOURCE_COUNT_MISMATCH",
+        "Original strict committed renderer verification required": "PREVIEW_MANIFEST_MISMATCH",
+        "Current source changed": "SOURCE_CHANGED",
+        "Original browser timing or retry contract changed": "BROWSER_CONFIG_MISMATCH",
+        "One clean natural result per original case required": "BROWSER_RESULT_REJECTED",
+        "Original three-case totals required": "BROWSER_TOTALS_MISMATCH",
     }
     diagnostics = []
     for key, stage in stages:
@@ -478,6 +487,11 @@ def main():
         if receipt["status"] == "BROWSER_PASSED_PENDING_CLOSURE":
             receipt["status"] = "PASS"
         write_json_exclusive(evidence / "receipt.json", receipt)
+    if receipt["status"] == "FAIL":
+        # Expose completed steps only. All values stay in the sealed receipt.
+        checkpoints = ("freshResourceAdmission", "workerExitCode", "workerCustody",
+                       "previewProvenance", "discovery", "browser")
+        print(json.dumps({"completedChecks": [key for key in checkpoints if key in receipt]}))
     print(json.dumps(public_browser_failure_diagnostics({key: receipt.get(key) for key in
                      ("schema", "candidate", "operation", "status", "browserExecuted",
                       "expectedCaseExecutions", "refreshAdopted", "productionAcceptance")}, receipt)))

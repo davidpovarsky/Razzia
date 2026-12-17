@@ -779,3 +779,57 @@ test("a deliberate cover-version equality bypass is rejected by the unknown-vers
     )
   }
 })
+
+test("native first questions require the published version, key, copy, choices and time", () => {
+  for (const [id, themeId, version, key, question] of [
+    [
+      "story",
+      "story-builder",
+      "1.2.0",
+      "hero",
+      "Our story needs a hero. Who will it be?",
+    ],
+    [
+      "number-quest",
+      "number-quest",
+      "1.1.1",
+      "number-quest-addition",
+      "What is 48 + 27?",
+    ],
+    [
+      "time-travellers",
+      "time-travellers",
+      "1.1.0",
+      "pyramids",
+      "Which ancient civilization built the pyramids at Giza?",
+    ],
+    [
+      "around-the-world",
+      "around-the-world",
+      "1.1.0",
+      "continent",
+      "On which continent is Kenya?",
+    ],
+  ]) {
+    const card = {
+      ...fixture().card,
+      key,
+      question,
+      timeSeconds: 25,
+      answers: [1, 2, 3, 4],
+    }
+    const theme = { id: themeId, version }
+    assert.equal(authoredPaintExpectation(id, card, theme).cardKey, key)
+    for (const change of [
+      { key: "other" },
+      { question: "other" },
+      { answers: [1] },
+      { timeSeconds: 20 },
+    ]) {
+      assert.throws(
+        () => authoredPaintExpectation(id, { ...card, ...change }, theme),
+        /no reviewed native paint contract/u,
+      )
+    }
+  }
+})

@@ -181,6 +181,12 @@
 .studio-import-rules li {
   margin-block: 6px;
 }
+/* WebKit can retain the portrait visualViewport height after rotation.
+   Cap the editor behind the open review until its resize listener catches up.
+   A shorter editor height (for example with the keyboard up) still wins. */
+body:has(.show-import-review[data-state="open"]) .studio-next {
+  max-height: 100dvh;
+}
 .show-import-error-location {
   display: inline-block;
   unicode-bidi: isolate;

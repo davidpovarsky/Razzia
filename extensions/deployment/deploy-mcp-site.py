@@ -42,8 +42,8 @@ CONFIG_ROOT = Path("/var/lib/tadazz-release-5312660/config")
 PUBLIC_ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
 MCP_SCOPES = (
-    "tadazz.catalog.read", "tadazz.drafts.write", "tadazz.drafts.read",
-    "tadazz.library.write", "tadazz.exports.read",
+    "tadazz.catalog.read", "tadazz.drafts.read", "tadazz.library.write",
+    "tadazz.drafts.write", "tadazz.exports.read",
 )
 MCP_CHALLENGE = ('Bearer resource_metadata="' + PUBLIC_ORIGIN +
                  '/.well-known/oauth-protected-resource", scope="' + " ".join(MCP_SCOPES) + '"')
@@ -59,13 +59,14 @@ ENV_OVERRIDES = {
 PUBLIC_CATALOGUE_IDS = (
     "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
     "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
+    "royal-quiz", "mystery-noir",
 )
 ORIGINAL_THEME_IDS = (
     "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",
     "crystal-future", "carnival-pop", "sports-arena", "mystery-noir",
 )
 ORIGINAL_QA_FILES = {"extensions/qa/original-themes/" + name for name in
-                     ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "linux-browser-verify.py")}
+                     ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "legacy-catalogue.mjs", "prepare-legacy-overlay.mjs", "linux-browser-verify.py")}
 MAX_TREE_BYTES = 16 * 1024**3
 MAX_FILES = 200000
 MAX_LOG_BYTES = 16 * 1024**2
@@ -705,11 +706,35 @@ def billing_disabled_probe(origin):
     return value, response
 
 
-def base_probes(origin, package_policy):
+def live_service_contract(container):
+    """Match the existing Google + Creem deployment from its pinned Docker environment."""
+    environment = env_map(container["Config"].get("Env")) if container else {}
+    if environment.get("TADAZZ_BILLING_ENABLED") != "true":
+        return None
+    require(environment.get("TADAZZ_ACCOUNTS_ENABLED") == "true" and
+            environment.get("TADAZZ_BILLING_PROVIDER") == "creem" and
+            environment.get("CREEM_ENVIRONMENT") == "live" and
+            all(environment.get(key, "").strip() for key in (
+                "TADAZZ_GOOGLE_CLIENT_ID", "TADAZZ_GOOGLE_CLIENT_SECRET",
+                "CREEM_API_KEY", "CREEM_WEBHOOK_SECRET")), "LIVE_SERVICE_POLICY_MISMATCH")
+    return {"auth": {"accountsEnabled": True, "socialProviders": ["google"]},
+            "billing": {"enabled": True, "configured": True, "environment": "live", "catalogAvailable": True}}
+
+
+def base_probes(origin, package_policy, container=None):
     package_proof = package_probe_proof(package_policy)
     json_probe(origin, "/api/health", expected={"status": "ok"})
-    json_probe(origin, "/api/auth/mode", expected={"accountsEnabled": True})
-    billing_disabled_probe(origin)
+    contract = live_service_contract(container)
+    if contract is None:
+        json_probe(origin, "/api/auth/mode", expected={"accountsEnabled": True})
+        billing_disabled_probe(origin)
+    else:
+        for path, key in (("/api/auth/mode", "auth"), ("/api/billing/config", "billing")):
+            actual, response = json_probe(origin, path)
+            if canonical_digest(actual) != canonical_digest(contract[key]):
+                error = GateError("PROBE_JSON_VALUE")
+                error.probe = response["diagnostic"]
+                raise error
     for path in ("/api/billing", "/api/quizz", "/api/results", "/api/accounts/me"):
         request(origin, path, 401)
     expected_error = "errors:auth.unauthorized" if package_policy["installerEnabled"] else "not-found"
@@ -986,6 +1011,25 @@ def private_backup(config, work):
     return receipt
 
 
+def validate_client_shape(client):
+    # Mirror native-host/production-config.ts and the protocol's method/digest pairing.
+    required = {"clientId", "redirectUris", "scopes"}
+    optional = {"tokenEndpointAuthMethod", "clientSecretSha256"}
+    require(isinstance(client, dict) and required <= set(client) <= required | optional,
+            "PRIVATE_CONFIG_CLIENT_SCHEMA")
+    require(isinstance(client["clientId"], str) and 1 <= len(client["clientId"]) <= 256 and
+            isinstance(client["scopes"], list) and 1 <= len(client["scopes"]) <= 5 and
+            all(isinstance(scope, str) and 1 <= len(scope) <= 128 for scope in client["scopes"]),
+            "PRIVATE_CONFIG_CLIENT_SCHEMA")
+    method = client.get("tokenEndpointAuthMethod", "none")
+    if method == "none":
+        require("clientSecretSha256" not in client, "PRIVATE_CONFIG_CLIENT_SCHEMA")
+    else:
+        require(method in ("client_secret_basic", "client_secret_post") and
+                isinstance(client.get("clientSecretSha256"), str) and HEX_RE.fullmatch(client["clientSecretSha256"]),
+                "PRIVATE_CONFIG_CLIENT_SCHEMA")
+
+
 def validate_config(args, config_root=CONFIG_ROOT):
     require(args.expected_config_sha256 and args.client_id and args.redirect_uri and args.expected_jwk_x, "OAUTH_RUNTIME_PINS_REQUIRED")
     require(HEX_RE.fullmatch(args.expected_config_sha256) and re.fullmatch(r"[A-Za-z0-9_-]{43}", args.expected_jwk_x), "OAUTH_RUNTIME_PIN_FORMAT")
@@ -1008,7 +1052,7 @@ def validate_config(args, config_root=CONFIG_ROOT):
     require(isinstance(clients, list) and 1 <= len(clients) <= 20, "PRIVATE_CONFIG_CLIENTS")
     matching = []
     for client in clients:
-        require(isinstance(client, dict) and set(client) == {"clientId", "redirectUris", "scopes"}, "PRIVATE_CONFIG_CLIENT_SCHEMA")
+        validate_client_shape(client)
         uris = client["redirectUris"]
         require(isinstance(uris, list) and 1 <= len(uris) <= 4, "PRIVATE_CONFIG_REDIRECTS")
         for uri in uris:
@@ -1150,8 +1194,15 @@ function req(path, status=200, limit=1048576) {
   while(Date.now()<end){try{if((await (await req("/api/health")).json()).status==="ok"){healthy=true;break;}}catch{}
     await new Promise(r=>setTimeout(r,250));}
   if(!healthy)fail();
-  if((await (await req("/api/auth/mode")).json()).accountsEnabled!==true)fail();
-  if((await (await req("/api/billing/config")).json()).enabled!==false)fail();
+  const contract=LIVE_SERVICE_CONTRACT;
+  const auth=await (await req("/api/auth/mode")).json();
+  const billing=await (await req("/api/billing/config")).json();
+  if(contract===null){
+    if(auth.accountsEnabled!==true||billing.enabled!==false)fail();
+  }else{
+    const {isDeepStrictEqual}=require("node:util");
+    if(!isDeepStrictEqual(auth,contract.auth)||!isDeepStrictEqual(billing,contract.billing))fail("RESTORED_SERVICE_CONTRACT");
+  }
   if(contactRecipient!==null){
     if(process.env.TADAZZ_CONTACT_EMAIL_TO!==contactRecipient)fail();
     const contact=await req("/api/contact/config");
@@ -1213,7 +1264,7 @@ function req(path, status=200, limit=1048576) {
     ...(packageRuntimePolicy===null?{}:{packageRuntimePolicy}),
     ...(contactRecipient===null?{}:{contactMail:{recipient:contactRecipient,available:true}})}));
 })().catch(()=>{process.stdout.write(JSON.stringify({ok:false,routes,failureCode}));process.exitCode=1;});
-'''.replace("EXPECTED_PUBLIC_X", json.dumps(args.expected_jwk_x)).replace("NATIVE_PREVIEW_FILES", json.dumps(native_files)).replace("PUBLIC_PREVIEW_ENABLED", json.dumps(public_enabled)).replace("PUBLIC_CATALOGUE_IDS", json.dumps(PUBLIC_CATALOGUE_IDS)).replace("PACKAGE_PROBE_POLICY", json.dumps(package_policy)).replace("PACKAGE_RUNTIME_POLICY", json.dumps(runtime_policy)).replace("CONTACT_RECIPIENT", json.dumps(contact_email_to(args))).replace("EXPECTED_MCP_SCOPES", json.dumps(MCP_SCOPES)).replace("EXPECTED_MCP_CHALLENGE", json.dumps(MCP_CHALLENGE))
+'''.replace("EXPECTED_PUBLIC_X", json.dumps(args.expected_jwk_x)).replace("NATIVE_PREVIEW_FILES", json.dumps(native_files)).replace("PUBLIC_PREVIEW_ENABLED", json.dumps(public_enabled)).replace("PUBLIC_CATALOGUE_IDS", json.dumps(PUBLIC_CATALOGUE_IDS)).replace("LIVE_SERVICE_CONTRACT", json.dumps(live_service_contract(original))).replace("PACKAGE_PROBE_POLICY", json.dumps(package_policy)).replace("PACKAGE_RUNTIME_POLICY", json.dumps(runtime_policy)).replace("CONTACT_RECIPIENT", json.dumps(contact_email_to(args))).replace("EXPECTED_MCP_SCOPES", json.dumps(MCP_SCOPES)).replace("EXPECTED_MCP_CHALLENGE", json.dumps(MCP_CHALLENGE))
         execution = docker_api("POST", "/containers/" + container_id + "/exec", {
             "AttachStdout": True, "AttachStderr": True, "Tty": False, "Cmd": ["node", "-e", program],
         })
@@ -1331,7 +1382,7 @@ def qualify_backup(args, stage, original, image, others):
         wait_health()
         report["oldApplicationResumed"] = True
         report["stopToHealthySeconds"] = round(time.monotonic() - stopped_at, 3)
-        report["oldApplicationBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(inspect(original["Id"])))
+        report["oldApplicationBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(inspect(original["Id"])), original)
         report["phase"] = "offline-restore-check"
         qualify_private_archive(work, expected, report["backup"])
         if args.qualify_candidate:
@@ -1400,6 +1451,16 @@ def original_theme_checks():
     return {name: {"name": name, "passed": True, **detail} for name, detail in checks.items()}
 
 
+HISTORICAL_INPUTS = {'revision': 'f151c26a646ee811f15380b39f9d27ed0b0fb454',
+ 'files': {'extensions/src/core/show-library/public-demo-catalogue.ts': 'deb5ddc1f24832c2219bea8ee1eca28f567c42686b7428b87b6fcd804971e258',
+           'extensions/src/site/web/marketing/Catalogue.tsx': 'd4612465f8f4cbb00553a2f245c0b4e3e2e1479eefb1047fb68382216f80c7d0',
+           'extensions/src/site/web/marketing/ReadyMadeGames.tsx': 'b0ad60a3cc93188281eb21661e89b4b6a2e59500f4b9000987e70e89c6ca3766',
+           'packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx': '791a66a44c85a976c23b34632f09b532fcd5c435d69326b983f34625dd889a3d'},
+ 'deployable': False,
+ 'count': 18,
+ 'questions': 125}
+
+
 def validate_originals_evidence(manifest, receipt_bytes):
     pins = manifest.get("receiptSha256")
     require(isinstance(pins, dict) and isinstance(pins.get("originals"), str) and
@@ -1447,6 +1508,10 @@ def validate_originals_evidence(manifest, receipt_bytes):
     web = {name.removeprefix("web/"): {"sha256": pin, "bytes": manifest.get("artifactBytes", {}).get(name)}
            for name, pin in manifest.get("artifacts", {}).items() if name.startswith("web/")}
     require(web and artifacts["web"] == web, "STAGE_ORIGINALS_BUILT_ARTIFACT_MISMATCH")
+    require(receipt.get("historicalInputs") == {**HISTORICAL_INPUTS, "candidate": revision} and
+            receipt.get("historicalWebReadOnly") is True and
+            isinstance(receipt.get("historicalWebSha256"), str) and HEX_RE.fullmatch(receipt["historicalWebSha256"]) and
+            receipt["historicalWebSha256"] != canonical_digest(web), "STAGE_ORIGINALS_FIXTURE_MISMATCH")
     for group, name, pin, size in (
             ("backend", "index.cjs", manifest.get("backendSha256"), manifest.get("artifactBytes", {}).get("socket/index.cjs")),
             ("widget", "full-show.html", manifest.get("widgetHtmlSha256"), manifest.get("artifactBytes", {}).get("mcp/full-show.html")),
@@ -1471,7 +1536,7 @@ def validate_originals_evidence(manifest, receipt_bytes):
                       "sourceSha": revision, "sourceRun": source_run, "run": receipt["run"],
                       "familyIds": list(ORIGINAL_THEME_IDS), "requiredChecks": sorted(expected),
                       "sourceManifestSha256": receipt["sourceManifestSha256"], "qaSourceSha256": qa_pins,
-                      "builtArtifactsSha256": canonical_digest(artifacts)}
+                      "historicalWebSha256": receipt["historicalWebSha256"], "builtArtifactsSha256": canonical_digest(artifacts)}
     require(canonical(manifest.get("originalThemes")) == canonical(expected_proof), "STAGE_ORIGINALS_PROOF_MISMATCH")
 
 
@@ -1595,7 +1660,7 @@ def rollback_container(original, replacement_id, failed_name, report):
     wait_health()
     resumed = inspect("tadazz")
     require(resumed["Id"] == original["Id"], "ROLLBACK_IDENTITY_MISMATCH")
-    report["rollbackBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(resumed))
+    report["rollbackBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(resumed), resumed)
     report.update(rolledBack=True, rollbackDataRestored=False, currentCustomerWritesPreserved=True)
 
 
@@ -1664,7 +1729,7 @@ def deploy(args, stage, config, original, image, others):
         package_policy = package_probe_policy(candidate)
         public_enabled = native_public_preview_enabled(env_map(candidate["Config"].get("Env")))
         for origin, label in ((LOCAL_ORIGIN, "loopback"), (PUBLIC_ORIGIN, "publicHttps")):
-            report[label] = {"baseProbes": base_probes(origin, package_policy)}
+            report[label] = {"baseProbes": base_probes(origin, package_policy, candidate)}
             report[label].update(mcp_probes(origin, stage, config, args.expected_jwk_x, public_enabled))
             if contact_email_to(args) is not None:
                 report[label]["contactMail"] = contact_mail_probe(origin)
@@ -2085,6 +2150,29 @@ def billing_probe_self_tests():
                                            "/api/quizz", "/api/results", "/api/accounts/me",
                                            "/api/packages/capabilities"], "SELFTEST_BILLING_BASE_PROBES")
         checks.append("billing-legacy-and-current-sandbox-live-disabled-contracts-pass-both-package-modes")
+        live = {"Config": {"Env": ["TADAZZ_BILLING_ENABLED=true", "TADAZZ_ACCOUNTS_ENABLED=true",
+                "TADAZZ_BILLING_PROVIDER=creem", "CREEM_ENVIRONMENT=live",
+                "CREEM_API_KEY=fixture", "CREEM_WEBHOOK_SECRET=fixture",
+                "TADAZZ_GOOGLE_CLIENT_ID=fixture", "TADAZZ_GOOGLE_CLIENT_SECRET=fixture"]}}
+        contract = live_service_contract(live)
+        routes["/api/auth/mode"] = response(contract["auth"])
+        routes[path] = response(contract["billing"])
+        base_probes(origin, policy, live)
+        for endpoint, bad in (("/api/auth/mode", {"accountsEnabled": True}),
+                              (path, {**contract["billing"], "configured": False}),
+                              (path, {**contract["billing"], "enabled": 1}),
+                              (path, {**contract["billing"], "environment": "sandbox"})):
+            saved_route = routes[endpoint]
+            routes[endpoint] = response(bad)
+            try:
+                base_probes(origin, policy, live)
+            except GateError as exc:
+                require(str(exc) == "PROBE_JSON_VALUE", "SELFTEST_LIVE_SERVICE_REJECTION")
+            else:
+                raise GateError("SELFTEST_LIVE_SERVICE_DRIFT_ACCEPTED")
+            finally:
+                routes[endpoint] = saved_route
+        checks.append("preserves-live-google-creem-contract-and-rejects-drift")
 
         invalid = [None, False, 0, [], "false", {}, {**legacy, "extra": False},
                    {**current, "apiKey": "synthetic-body-secret"}]
@@ -2256,6 +2344,7 @@ def public_preview_self_tests():
             checks.append("public-preview-rejects-unpinned-digest-name-and-private-runtime-access")
 
             for catalogue in ({"games": []}, {"games": [{"id": value} for value in PUBLIC_CATALOGUE_IDS[:10]]},
+                              {"games": [{"id": value} for value in PUBLIC_CATALOGUE_IDS[:11]]},
                               {"games": [{"id": value} for value in PUBLIC_CATALOGUE_IDS[:-1]]},
                               {"games": [{"id": value} for value in reversed(PUBLIC_CATALOGUE_IDS)]},
                               {"games": [{"id": value} for value in (*PUBLIC_CATALOGUE_IDS[:-1], PUBLIC_CATALOGUE_IDS[0])]},
@@ -2304,11 +2393,13 @@ def originals_evidence_self_tests():
                "browserReceipt": {"passed": True, "platform": "linux", "sourceSha": revision,
                                   "isolatedNativeHost": True, "customerMountUsed": False,
                                   "realEmailSent": False, "manualListeningPerformed": False, "results": results}}
+    receipt.update(historicalInputs={**HISTORICAL_INPUTS, "candidate": revision},
+                   historicalWebSha256="a"*64, historicalWebReadOnly=True)
     proof = {"format": "tadazz-original-themes-release-proof", "version": 1, "passed": True,
              "sourceSha": revision, "sourceRun": source_run, "run": receipt["run"],
              "familyIds": list(ORIGINAL_THEME_IDS), "requiredChecks": sorted(original_theme_checks()),
              "sourceManifestSha256": receipt["sourceManifestSha256"], "qaSourceSha256": qa_pins,
-             "builtArtifactsSha256": canonical_digest(artifacts)}
+             "historicalWebSha256": receipt["historicalWebSha256"], "builtArtifactsSha256": canonical_digest(artifacts)}
     raw = canonical(receipt)
     manifest = {"sourceSha": revision, "sourceRun": source_run, "receiptSha256": {"originals": hashlib.sha256(raw).hexdigest()},
                 "originalThemes": proof, "artifacts": {name: item["sha256"] for name, item in payload.items()},
@@ -2340,6 +2431,9 @@ def originals_evidence_self_tests():
         ("revision", ("sha",), "c" * 40, "STAGE_ORIGINALS_IDENTITY_MISMATCH"),
         ("source-run", ("sourceRun",), source_run[:-8] + "00000000", "STAGE_ORIGINALS_IDENTITY_MISMATCH"),
         ("oom", ("oomKilled",), True, "STAGE_ORIGINALS_NOT_QUALIFIED"),
+        ("mutable-fixture", ("historicalWebReadOnly",), False, "STAGE_ORIGINALS_FIXTURE_MISMATCH"),
+        ("production-reuse", ("historicalWebSha256",), canonical_digest(artifacts["web"]), "STAGE_ORIGINALS_FIXTURE_MISMATCH"),
+        ("published-fixture", ("historicalInputs", "deployable"), True, "STAGE_ORIGINALS_FIXTURE_MISMATCH"),
         ("qa-overlay", ("runtimeQaSourceEqualsCandidate",), False, "STAGE_ORIGINALS_NOT_QUALIFIED"),
         ("live-data", ("customerMountUsed",), True, "STAGE_ORIGINALS_NOT_QUALIFIED"),
         ("non-linux", ("browserReceipt", "platform"), "win32", "STAGE_ORIGINALS_BROWSER_NOT_QUALIFIED"),
@@ -2372,9 +2466,39 @@ def originals_evidence_self_tests():
     return checks
 
 
+def client_shape_self_tests():
+    sample = {"clientId": "fixture", "redirectUris": ["https://example.invalid/cb"], "scopes": ["openid"]}
+    checks = []
+    for method in (None, "none", "client_secret_basic", "client_secret_post"):
+        candidate = dict(sample)
+        if method:
+            candidate["tokenEndpointAuthMethod"] = method
+        if method in ("client_secret_basic", "client_secret_post"):
+            candidate["clientSecretSha256"] = "a" * 64
+        validate_client_shape(candidate)
+        checks.append("client-valid-" + (method or "implicit"))
+    for label, patch in (
+        ("unknown-field", {"unknown": True}),
+        ("unknown-method", {"tokenEndpointAuthMethod": "unknown"}),
+        ("unpaired", {"clientSecretSha256": "a" * 64}),
+        ("unexpected-digest", {"tokenEndpointAuthMethod": "none", "clientSecretSha256": "a" * 64}),
+        ("missing-digest", {"tokenEndpointAuthMethod": "client_secret_basic"}),
+        ("invalid-digest", {"tokenEndpointAuthMethod": "client_secret_post", "clientSecretSha256": "x" * 64}),
+        ("bad-scopes", {"scopes": []}),
+    ):
+        try:
+            validate_client_shape({**sample, **patch})
+        except GateError as exc:
+            require(str(exc) == "PRIVATE_CONFIG_CLIENT_SCHEMA", "SELFTEST_CLIENT_WRONG_FAILURE")
+            checks.append("client-reject-" + label)
+        else:
+            raise AssertionError("invalid client shape accepted")
+    return checks
+
+
 def self_test():
     """Synthetic, no Docker/network/customer access; retained only in temp dir."""
-    checks = (game_count_self_tests() + deployment_identity_self_tests() +
+    checks = (client_shape_self_tests() + game_count_self_tests() + deployment_identity_self_tests() +
               host_config_self_tests() + billing_probe_self_tests() + public_preview_self_tests() + originals_evidence_self_tests())
     original = {"Config": {"Env": ["SECRET=private-value", "SOCKET_PORT=9999", "PATH=/bin"], "Labels": {"existing": "yes"}}, "HostConfig": {"NetworkMode": "bridge"}}
     payload = replacement_payload(original, {"Id": "sha256:" + "a" * 64}, "b" * 40, "test")
@@ -2456,7 +2580,7 @@ def self_test():
                     state[container_id]["Name"] = "/" + path.split("name=", 1)[1]
                 else:
                     raise GateError("SELFTEST_UNEXPECTED_DOCKER_MUTATION")
-            globals().update(inspect=fake_inspect, docker_api=fake_docker, wait_health=lambda: None, base_probes=lambda origin, policy: None)
+            globals().update(inspect=fake_inspect, docker_api=fake_docker, wait_health=lambda: None, base_probes=lambda origin, policy, container=None: None)
             report = {}
             rollback_container({"Id": "old", "Image": "old-image"}, replacement, "failed-retained", report)
             require(state["old"]["State"]["Running"] and state["old"]["Name"] == "/tadazz" and report["rolledBack"] and not report["rollbackDataRestored"], "SELFTEST_ROLLBACK_FAILED")
@@ -2515,8 +2639,8 @@ def main():
     desired = replacement_payload(original, image, args.revision, "preflight", runtime_origin, managed_client_proxy_options(args), contact_email_to(args))
     room = game_count_evidence(original)
     package_policy = package_probe_policy(original)
-    base_results = {"loopback": base_probes(LOCAL_ORIGIN, package_policy),
-                    "publicHttps": base_probes(PUBLIC_ORIGIN, package_policy)}
+    base_results = {"loopback": base_probes(LOCAL_ORIGIN, package_policy, original),
+                    "publicHttps": base_probes(PUBLIC_ORIGIN, package_policy, original)}
     runtime_proof = package_runtime_probes(args) if runtime_options else None
     if args.action == "qualify-backup":
         return qualify_backup(args, stage, original, image, others)

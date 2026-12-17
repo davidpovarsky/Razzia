@@ -209,7 +209,7 @@ test.beforeEach(({ baseURL }) => {
   }
 })
 
-const failures: ("503" | "network")[] = ["503", "network"]
+const failures: Array<"503" | "network"> = ["503", "network"]
 
 for (const failure of failures) {
   test(`Studio hides expired account content after transient ${failure} renewal failure and recovers through Retry`, async ({
@@ -301,6 +301,23 @@ test("Studio redirects after real fixture revocation makes renewal return a non-
 }) => {
   const access = await register(page, true)
   await revoke(page, access)
+  // The redirect destroys the previous document before Chromium can read its
+  // response body. Inspect the real loopback response before delivering it
+  // unchanged. Keep the browser's own URL, method and status checks below.
+  let returnedRole: unknown = undefined
+  await page.route(
+    sessionUrl,
+    async (route) => {
+      const original = await route.fetch({ maxRedirects: 0 })
+      const body: unknown = await original.json()
+      returnedRole =
+        typeof body === "object" && body !== null && "role" in body
+          ? body.role
+          : undefined
+      await route.fulfill({ response: original })
+    },
+    { times: 1 },
+  )
   const response = page.waitForResponse(
     (value) =>
       value.url() === sessionUrl &&
@@ -308,13 +325,8 @@ test("Studio redirects after real fixture revocation makes renewal return a non-
       value.status() === 200,
   )
   await reachRenewalBoundary(page, access)
-  const body: unknown = await (await response).json()
-  expect(
-    typeof body === "object" &&
-      body !== null &&
-      "role" in body &&
-      body.role === "player",
-  ).toBe(true)
+  await response
+  expect(returnedRole).toBe("player")
   await expect.poll(() => new URL(page.url()).pathname).toBe("/login")
   expect(new URL(page.url()).searchParams.get("returnTo")).toBe("/studio")
   await expect(page.locator(".workspace")).toHaveCount(0)

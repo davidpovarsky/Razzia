@@ -42,7 +42,8 @@ for (const name of Object.keys(manifest.files).sort()) {
   let info;
   try { info = fs.lstatSync(path); }
   catch (error) { if (['ENOENT', 'ENOTDIR'].includes(error.code)) { files[name] = null; continue; } throw error; }
-  if (!info.isFile() || info.isSymbolicLink()) { files[name] = null; continue; }
+  // A byte match is insufficient if the unprivileged compiler cannot read it.
+  if (!info.isFile() || info.isSymbolicLink() || !(info.mode & 0o004)) { files[name] = null; continue; }
   const hash = crypto.createHash('sha256'), buffer = Buffer.alloc(1024 * 1024), fd = fs.openSync(path, 'r');
   try { for (;;) { const size = fs.readSync(fd, buffer, 0, buffer.length, null); if (!size) break; hash.update(buffer.subarray(0, size)); } }
   finally { fs.closeSync(fd); }
@@ -397,6 +398,7 @@ def main():
                         assert sha(file) == expected, relative_name
                         header = archive.gettarinfo(str(file), arcname="source/" + relative_name)
                         assert header.isfile()
+                        header.mode = 0o644  # Verified source only, inside the isolated image.
                         with file.open("rb") as stream:
                             archive.addfile(header, stream)
                 process.stdin.close()

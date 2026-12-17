@@ -50,7 +50,8 @@ def worker_result():
         "status": "BROWSER_COMPLETED_PENDING_HOST_VERIFICATION",
         "oldManifestSha256": MANIFEST, "newManifestSha256": MANIFEST,
         "sourceRows": 20, "sourceAfterRows": 20,
-        "commands": [{"name": name, "argv": ["synthetic-owned-tool", name], "cwd": "",
+        "commands": [{"name": name, "argv": ["synthetic-owned-tool", name],
+                      "cwd": "extensions" if name in ("discovery", "browser") else "",
                       "exit": 0, "signal": None, "errorCode": None}
                      for name in ("renderer-verify", "discovery", "discovery-verify", "browser")],
         "verified": {}, "otherProcesses": [], "workerPid": 2, "productionAcceptance": False,
@@ -161,6 +162,10 @@ class StudioQuestionExportAdmissionControls(unittest.TestCase):
         value = worker_result()
         value["commands"][3] = deepcopy(value["commands"][2])
         variants.append(value)
+        for index, wrong in enumerate(("extensions", "", "extensions", "")):
+            value = worker_result()
+            value["commands"][index]["cwd"] = wrong
+            variants.append(value)
         for key, changed in (("exit", 1), ("exit", False), ("signal", "SIGKILL"),
                              ("errorCode", "ETIMEDOUT"), ("cwd", "foreign")):
             value = worker_result()

@@ -10,7 +10,9 @@ const audio = createPlatformAudioExtras()
 const { soundtrack } = audio
 
 if (!soundtrack) {
-  throw new Error("Missing soundtrack defaults for catalogue transition fixture")
+  throw new Error(
+    "Missing soundtrack defaults for catalogue transition fixture",
+  )
 }
 
 soundtrack.question = {

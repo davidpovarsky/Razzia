@@ -482,6 +482,13 @@ export async function verifyWorkspaceControls({
           return Math.abs(surface.width / surface.height - 4 / 3) < 0.02
         })
         await iframe.getByTestId("full-show-aspect").selectOption("16 / 9")
+        await child.waitForFunction(() => {
+          const surface = document
+            .querySelector('[data-testid="full-show-native-surface"]')
+            .getBoundingClientRect()
+
+          return Math.abs(surface.width / surface.height - 16 / 9) < 0.02
+        })
       }
 
       await iframe.getByTestId(`editor-panel-close-${id}`).press("Escape")
@@ -493,6 +500,37 @@ export async function verifyWorkspaceControls({
       await iframe
         .locator('[data-testid="native-stage-viewport"][data-fit-ready="true"]')
         .waitFor()
+      // Measure after drawer and aspect changes, including the fit observer.
+      await child.waitForFunction(
+        () => {
+          const surface = document.querySelector(
+            '[data-testid="full-show-native-surface"]',
+          )
+          const answerNodes = surface?.shadowRoot?.querySelectorAll(
+            '[data-full-show-chapter] [data-testid^="native-razzia-answer-"]',
+          )
+
+          return (
+            answerNodes?.length === 5 &&
+            Array.from(answerNodes).every((card) => {
+              const chapterNode = card.closest("[data-full-show-chapter]")
+              const bounds = chapterNode.getBoundingClientRect()
+              const rect = card.getBoundingClientRect()
+
+              return (
+                rect.width > 0 &&
+                rect.height > 0 &&
+                rect.left >= bounds.left - 1 &&
+                rect.top >= bounds.top - 1 &&
+                rect.right <= bounds.right + 1 &&
+                rect.bottom <= bounds.bottom + 1
+              )
+            })
+          )
+        },
+        undefined,
+        { timeout: 5000 },
+      )
       const nativeCards = await iframe
         .locator(
           '[data-full-show-chapter] [data-testid^="native-razzia-answer-"]',

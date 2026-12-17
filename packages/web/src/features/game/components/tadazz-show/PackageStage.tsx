@@ -80,6 +80,7 @@ export function PackageStage({
   answerEntranceKey,
   answerEntranceElapsedMs,
   lobbyData,
+  invitation,
   phaseElapsedMs: incomingPhaseElapsedMs,
   revealStage: incomingRevealStage,
   children,
@@ -113,6 +114,7 @@ export function PackageStage({
   questionDecoration?: QuestionDecoration
   answerEntranceKey?: string
   answerEntranceElapsedMs?: number
+  invitation?: string
   lobbyData?: PublicLobbyDirectory
   phaseElapsedMs?: number
   revealStage?: "pending" | "audience" | "correct"
@@ -505,6 +507,14 @@ export function PackageStage({
     wasSandbox.current = usingSandbox
     wasAwaitingSandbox.current = awaitingSandbox
   }, [usingSandbox, awaitingSandbox])
+  // An authored joining card can follow the opening film. Apply the same
+  // public PIN policy as the lobby and pass only an aggregate attendance count.
+  const joining =
+    scene.kind === "scene" &&
+    scene.scene.kind === "animation" &&
+    scene.scene.preset === "phone-instructions" &&
+    role !== "player" &&
+    lobbyData?.joinMode !== undefined
   const snapshot = useMemo<RuntimeSnapshot>(
     () => ({
       roomId,
@@ -535,6 +545,28 @@ export function PackageStage({
               pinRequired: lobbyData?.pinRequired,
               origin: window.location.origin,
             }),
+          }
+        : {}),
+      ...(joining
+        ? {
+            ...projectPackageLobbyAccess({
+              inviteCode: invitation,
+              joinMode: lobbyData.joinMode,
+              showPin: lobbyData.showPin,
+              pinRequired: lobbyData.pinRequired,
+              origin: window.location.origin,
+            }),
+            joinPhoneNumber: lobbyData.dialNumber,
+            ...(lobbyData.roster
+              ? {
+                  summary: {
+                    totalPlayers: lobbyData.roster.filter(
+                      (row) => row.connected,
+                    ).length,
+                    totalQuestions: 0,
+                  },
+                }
+              : {}),
           }
         : {}),
       presentation: projectPackagePresentation({
@@ -582,6 +614,8 @@ export function PackageStage({
       backgroundPresentation,
       fillImage,
       lobbyData,
+      invitation,
+      joining,
       phaseElapsedMs,
       revealStage,
       images,

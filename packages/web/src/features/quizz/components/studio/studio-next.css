@@ -2438,3 +2438,13 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
 .studio-question-library-dialog {
   width: min(640px, calc(100vw - 24px));
 }
+
+/* Reserve space for export actions when a tablet rotates into portrait. */
+@media (min-height: 48rem) and (orientation: portrait) {
+  .studio-question-library-dialog:has(
+      [data-testid="studio-question-export-review"]
+    )
+    .studio-question-library-list {
+    max-height: 22dvh;
+  }
+}

@@ -7,6 +7,21 @@ API, native editor, native room/player clients and the shared public viewer.
 The existing engine, full-show, transport and legacy gallery gates remain
 required; this suite does not replace them.
 
+## Isolated historical catalogue
+
+The Linux controller runs `prepare-legacy-overlay.mjs` from the pinned Git
+checkout. The controller needs Node with TypeScript stripping and the historical
+objects from `f151c26a646ee811f15380b39f9d27ed0b0fb454`. It verifies the 18 IDs,
+125 questions, eight 1.0.0 theme versions, and four generated file hashes.
+
+The networkless build mounts the unchanged release tree at `/source` and its
+historical test view at `/historical`. Only the latter gets the four read-only
+fixture files. Vite writes to a separate `/qa-dist`. The browser run mounts
+that directory read-only, and the controller verifies both artifact trees
+before and after the run. Staging and deployment reject modified inputs or
+reuse of the production web tree as the historical build. Keep the signed
+production catalogue and browser checks independent of this fixture.
+
 ## Invocation
 
 Run the focused unit file inside the existing isolated Linux source/dependency

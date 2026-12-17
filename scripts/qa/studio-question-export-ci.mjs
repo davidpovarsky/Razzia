@@ -33,6 +33,17 @@ const [operation, candidate, nonce] = process.argv.slice(2)
 const hash = (value) => createHash("sha256").update(value).digest("hex")
 const require = (condition, message) => {
   if (!condition) {
+    if (message === "Application or browser descendants remain") {
+      process.exit(76)
+    }
+
+    if (
+      message === "Copied source graph changed during qualification" ||
+      message === "Non-manifest source changed"
+    ) {
+      process.exit(77)
+    }
+
     throw new Error(message)
   }
 }
@@ -235,6 +246,46 @@ function run(name, args, { cwd, seconds, executable = process.execPath }) {
     `${JSON.stringify(row, null, 2)}\n`,
     { flag: "wx", mode: 0o600 },
   )
+
+  // Fixed stage codes only. Command output stays in the sealed evidence.
+  if (result.error || result.signal !== null || result.status !== 0) {
+    if (name === "discovery") {
+      // Publish only a fixed category. Never forward worker output to CI.
+      const reason = [result.error?.code, result.stderr, result.stdout].join(
+        "\n",
+      )
+      const categories = [
+        [/EACCES|permission denied/iu, 80],
+        [/EROFS|read-only file system/iu, 81],
+        [/userInfo|getpwuid|uv_os_get_passwd/iu, 82],
+        [/MODULE_NOT_FOUND|Cannot find (?:package|module)/iu, 83],
+        [/ENOENT|no such file/iu, 84],
+        [/EAI_AGAIN|ENETUNREACH|ENOTFOUND/iu, 85],
+        [/ERR_PNPM/iu, 86],
+        [/No tests found/iu, 87],
+        [/ETIMEDOUT/iu, 88],
+        [/not permitted|EPERM/iu, 89],
+      ]
+
+      for (const [pattern, status] of categories) {
+        if (pattern.test(reason)) {
+          process.exit(status)
+        }
+      }
+    }
+
+    const code = {
+      "renderer-generate": 70,
+      "renderer-verify": 71,
+      discovery: 72,
+      "discovery-verify": 73,
+      browser: 74,
+    }[name]
+    // All command output and the command record have been flushed synchronously.
+    // An uncaught exception would replace the phase-specific status with 1.
+    process.exit(code ?? 75)
+  }
+
   require(!result.error &&
     result.signal === null &&
     result.status === 0, `Original command failed: ${name}`)
@@ -287,19 +338,16 @@ const verified = captureBundle("verified")
 const newManifest = readFileSync(join(workspace, manifestName))
 require(newManifest.equals(oldManifest), "Committed manifest changed")
 
+// Use the frozen local CLI. The offline worker cannot resolve packages.
 const args = [
-  "--dir",
-  "extensions",
-  "exec",
-  "playwright",
+  "node_modules/@playwright/test/cli.js",
   "test",
   "--config=studio-question-export-ci.playwright.config.ts",
   caseName,
 ]
 run("discovery", [...args, "--list"], {
-  cwd: workspace,
+  cwd: join(workspace, "extensions"),
   seconds: 60,
-  executable: "/usr/local/bin/pnpm",
 })
 run(
   "discovery-verify",
@@ -307,9 +355,8 @@ run(
   { cwd: workspace, seconds: 30, executable: "/usr/bin/python3" },
 )
 run("browser", args, {
-  cwd: workspace,
+  cwd: join(workspace, "extensions"),
   seconds: 420,
-  executable: "/usr/local/bin/pnpm",
 })
 const report = readFileSync(join(workspace, reportName))
 require(report.length > 0 &&

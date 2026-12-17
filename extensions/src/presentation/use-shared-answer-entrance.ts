@@ -83,7 +83,7 @@ export function useSharedAnswerEntrance(
         }
       }
     }
-    for (const track of planAnswerEntrance(preset, cards, stage)) {
+    for (const track of planAnswerEntrance(preset, cards, { stage })) {
       if (elapsed !== undefined && elapsed >= track.delay + track.duration) {
         continue
       }

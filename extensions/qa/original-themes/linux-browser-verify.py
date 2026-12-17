@@ -4,6 +4,8 @@ Usage: python extensions/qa/original-themes/linux-browser-verify.py SOURCE_RUN
 This controller executes no app or browser on the calling workstation.
 """
 import argparse
+import base64
+import tempfile
 import hashlib
 import io
 import json
@@ -35,10 +37,19 @@ assert source["sha"] == sha and build["sha"] == sha and build["allHashesVerified
 assert all(check["exit"] == 0 for check in build["checks"])
 assert {"native-site-build", "native-application-preview-build"}.issubset({check["label"] for check in build["checks"]})
 qa_files = ["extensions/qa/original-themes/" + name for name in
-            ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "linux-browser-verify.py")]
+            ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "legacy-catalogue.mjs", "prepare-legacy-overlay.mjs", "linux-browser-verify.py")]
 for relative in qa_files:
     assert relative in source["files"], "The committed candidate must contain the exact QA implementation"
     assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == source["files"][relative], "QA controller and modules must match the immutable candidate"
+# Never write generated files into the checkout or the native artifact tree.
+HISTORICAL = {'revision': 'f151c26a646ee811f15380b39f9d27ed0b0fb454',
+ 'files': {'extensions/src/core/show-library/public-demo-catalogue.ts': 'deb5ddc1f24832c2219bea8ee1eca28f567c42686b7428b87b6fcd804971e258',
+           'extensions/src/site/web/marketing/Catalogue.tsx': 'd4612465f8f4cbb00553a2f245c0b4e3e2e1479eefb1047fb68382216f80c7d0',
+           'extensions/src/site/web/marketing/ReadyMadeGames.tsx': 'b0ad60a3cc93188281eb21661e89b4b6a2e59500f4b9000987e70e89c6ca3766',
+           'packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx': '791a66a44c85a976c23b34632f09b532fcd5c435d69326b983f34625dd889a3d'},
+ 'deployable': False,
+ 'count': 18,
+ 'questions': 125}
 preflight_cache(CACHE_CONFIG)
 run = "tadazz-originals-" + sha[:12] + "-" + uuid.uuid4().hex[:8]
 evidence = ROOT / "docs/extensions/plans/original-themes-20261122" / run
@@ -47,6 +58,21 @@ config = {"sha": sha, "sourceRun": args.source_run, "manifest": source["files"],
 if CACHE_CONFIG is not None:
     config["sdkCache"] = CACHE_CONFIG
 (evidence / "input-manifest.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf8")
+with tempfile.TemporaryDirectory() as temporary:
+    import os
+    fixture_dir = pathlib.Path(subprocess.check_output(
+        ["node", "extensions/qa/original-themes/prepare-legacy-overlay.mjs"], cwd=ROOT,
+        env={**os.environ, "TMPDIR": temporary, "TEMP": temporary, "TMP": temporary},
+        text=True, timeout=60).strip()).resolve(strict=True)
+    assert fixture_dir.parent == pathlib.Path(temporary).resolve()
+    expected = {**HISTORICAL, "candidate": sha}
+    assert json.loads((fixture_dir / "QA-ONLY.json").read_text()) == expected
+    config["historical"] = expected
+    config["fixtures"] = {}
+    for relative, pin in HISTORICAL["files"].items():
+        data = (fixture_dir / relative).read_bytes()
+        assert relative in source["files"] and hashlib.sha256(data).hexdigest() == pin
+        config["fixtures"][relative] = base64.b64encode(data).decode("ascii")
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", "tadazz-prod"]
 remote = render_cache_remote(r'''
 import pathlib,json,hashlib,subprocess,time,atexit,stat
@@ -87,9 +113,38 @@ if c.get('sdkCache'):
  assert entries==c['sdkCache']['manifest']['entries']
 else:
  assert len(entries)==2042 and hashlib.sha256(json.dumps(entries,sort_keys=True).encode()).hexdigest()=='0d1e3e9c089b66a75ff0e6b284f58b94ddb4e4b47b55129d82865980f62d67de'
+# Two distinct mount trees: unchanged release inputs and non-deployable QA inputs.
+import base64
 name=c['run']
+scratch=base/(name+'-fixtures')
+scratch.mkdir(mode=0o700,exist_ok=False)
+site=scratch/'web'
+site.mkdir()
+fixture_mounts=[]
+for relative,pin in c['historical']['files'].items():
+ assert relative in c['manifest'] and '..' not in pathlib.PurePosixPath(relative).parts and not relative.startswith('/')
+ data=base64.b64decode(c['fixtures'][relative],validate=True)
+ assert hashlib.sha256(data).hexdigest()==pin
+ path=scratch/pin
+ path.write_bytes(data)
+ path.chmod(0o444)
+ fixture_mounts.append((path,'/historical/'+relative,True))
 mounts=[(source,'/source',True),(owned,'/evidence',False),(rootfs/'cleanup','/cleanup',True),(rootfs/'root/.cache/ms-playwright','/root/.cache/ms-playwright',True),(deps,'/tmp/phase3-999ed90c/deps',True)]
 argv=['docker','run','--detach','--pull=never','--init','--read-only','--name',name,'--network','none','--cpus','1','--memory','2g','--memory-swap','2g','--pids-limit','384','--shm-size','256m','--tmpfs','/tmp:rw,nosuid,nodev,size=536870912','--label','com.tadazz.qa=original-themes']
+shared=[mounts[0],*mounts[2:],(source,'/historical',True),*fixture_mounts]
+# Only the disposable build container can write its isolated web output.
+build=[item for item in argv if item!='--detach']
+build[build.index(name)]=name+'-build'
+build[build.index('2g')]='3g'
+build[build.index('2g')]='3g'
+for origin,target,readonly in [*shared,(site,'/qa-dist',False)]:
+ build+=['--mount','type=bind,source='+str(origin)+',target='+target+(',readonly' if readonly else '')]
+build+=['--rm','-w','/historical','-e','TADAZZ_SITE_ENABLED=true','--entrypoint','node',facts['Image'],'/cleanup/packages/web/node_modules/vite/bin/vite.js','build','--config','extensions/site.vite.config.ts','--configLoader','runner','--outDir','/qa-dist']
+with (owned/'historical-build.log').open('wb') as log:
+ subprocess.run(build,stdout=log,stderr=subprocess.STDOUT,timeout=300,check=True)
+fixture_tree=artifact_tree(site)
+assert 'index.html' in fixture_tree and fixture_tree!=artifacts_before['web']
+mounts=[*shared,(site,'/qa-dist',True),mounts[1]]
 for origin,target,readonly in mounts:argv+=['--mount','type=bind,source='+str(origin)+',target='+target+(',readonly' if readonly else '')]
 argv+=['--entrypoint','/bin/sleep',facts['Image'],'infinity']
 subprocess.run(argv,check=True,stdout=subprocess.DEVNULL)
@@ -98,8 +153,8 @@ created=json.loads(subprocess.check_output(['docker','inspect',name]))[0]
 for origin,target,readonly in mounts:
  matching=[item for item in created['Mounts'] if item['Destination']==target]
  assert len(matching)==1 and matching[0]['Source']==str(origin) and matching[0]['Type']=='bind' and matching[0]['RW'] is not readonly,'QA mount differs from the bounded read-only plan'
-env={'TMPDIR':'/tmp','TSX_DISABLE_CACHE':'1','NODE_OPTIONS':'--max-old-space-size=1400','TADAZZ_ORIGINALS_SOURCE_SHA':c['sha'],'TADAZZ_ORIGINALS_EVIDENCE':'/evidence/browser','TADAZZ_SITE_DIST_DIR':'/source/packages/web/dist','TADAZZ_INLINE_GAME_PREVIEW_ENABLED':'true','TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED':'true','TADAZZ_SITE_ENABLED':'true','TADAZZ_REMOTE_QA':'1'}
-prefix=['docker','exec','-w','/source']
+env={'TMPDIR':'/tmp','TSX_DISABLE_CACHE':'1','NODE_OPTIONS':'--max-old-space-size=1400','TADAZZ_ORIGINALS_SOURCE_SHA':c['sha'],'TADAZZ_ORIGINALS_EVIDENCE':'/evidence/browser','TADAZZ_SITE_DIST_DIR':'/qa-dist','TADAZZ_INLINE_GAME_PREVIEW_ENABLED':'true','TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED':'true','TADAZZ_SITE_ENABLED':'true','TADAZZ_REMOTE_QA':'1'}
+prefix=['docker','exec','-w','/historical']
 for key,value in env.items():prefix+=['-e',key+'='+value]
 prefix += [name,'nice','-n','19','timeout','-k','5','1800']
 command=['node','/cleanup/extensions/node_modules/tsx/dist/cli.mjs','--tsconfig','tsconfig.json','extensions/qa/original-themes/account-verify.mjs']
@@ -115,11 +170,15 @@ inner=json.loads(receipt_path.read_text()) if receipt_path.exists() else None
 state=json.loads(subprocess.check_output(['docker','inspect',name]))[0]['State']
 report={'sha':c['sha'],'sourceRun':c['sourceRun'],'run':c['run'],'exit':result.returncode,'seconds':round(time.time()-start,2),'passed':result.returncode==0 and inner is not None and inner.get('passed') is True,'allSourceHashesVerified':True,'candidateSourceHashesVerifiedBeforeAfter':True,'sdkCacheHashesVerifiedBeforeAfter':True,'applicationSourcesEqualCandidate':True,'runtimeQaSourceEqualsCandidate':True,'sourceReadOnly':True,'customerMountUsed':False,'productionChanged':False,'manualListeningPerformed':False,'network':'none','oomKilled':state.get('OOMKilled',False),'browserReceipt':inner}
 report.update(format='tadazz-original-themes-acceptance',version=1,sourceManifestSha256=canonical_digest(c['manifest']),qaSourceSha256={relative:c['manifest'][relative] for relative in c['qaFiles']},builtArtifactHashesVerifiedBeforeAfter=True,builtArtifactsBefore=artifacts_before,builtArtifactsAfter=artifacts_after,readOnlyMountsVerified=True)
+assert artifact_tree(site)==fixture_tree
+for path,target,_ in fixture_mounts:
+ assert hashlib.sha256(path.read_bytes()).hexdigest()==path.name
+report.update(historicalInputs=c['historical'],historicalWebSha256=canonical_digest(fixture_tree),historicalWebReadOnly=True)
 report=sdk_cache_receipt(report)
 (owned/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report),flush=True)
 ''', config)
-result = subprocess.run([*SSH, "sudo -n python3 -"], input=remote.encode(), capture_output=True, timeout=1900)
+result = subprocess.run([*SSH, "sudo -n python3 -"], input=remote.encode(), capture_output=True, timeout=2250)
 (evidence / "controller.stdout.log").write_bytes(result.stdout)
 (evidence / "controller.stderr.log").write_bytes(result.stderr)
 if result.returncode:

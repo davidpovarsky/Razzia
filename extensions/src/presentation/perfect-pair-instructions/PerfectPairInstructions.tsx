@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react"
+import { AnswerDevice } from "../game-instructions/AnswerDevice"
 import { useTranslation } from "react-i18next"
 import type { TadazzV4Data } from "../tadazz-v4/types"
 import {
@@ -53,7 +54,13 @@ function InstructionPhone() {
   )
 }
 
-export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
+export function PerfectPairInstructions({
+  data,
+  webOnly = false,
+}: {
+  data: TadazzV4Data
+  webOnly?: boolean
+}) {
   const { t, i18n } = useTranslation("extensions")
   const theme = useOptionalShowTheme()
   const visualSlot = useThemeVisualSlot()
@@ -86,9 +93,17 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
       text: t("perfectPairInstructions.listen"),
       asset: "microphone",
     },
-    { id: "answer", text: t("perfectPairInstructions.answer"), asset: null },
+    {
+      id: "answer",
+      text: webOnly
+        ? t("perfectPairInstructions.webAnswer")
+        : t("perfectPairInstructions.answer"),
+      asset: null,
+    },
     { id: "score", text: t("perfectPairInstructions.score"), asset: "trophy" },
   ] as const
+
+  const answerDevice = webOnly ? <AnswerDevice /> : <InstructionPhone />
 
   return (
     <section
@@ -175,7 +190,7 @@ export function PerfectPairInstructions({ data }: { data: TadazzV4Data }) {
               {step.asset ? (
                 <img src={`${assetBase}/${step.asset}.webp`} alt="" />
               ) : (
-                <InstructionPhone />
+                answerDevice
               )}
             </div>
             <p className="pp-instructions__caption" dir="auto">
