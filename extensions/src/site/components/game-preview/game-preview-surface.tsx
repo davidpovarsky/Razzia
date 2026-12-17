@@ -90,9 +90,15 @@ export function GamePreviewSurface({
   quick?: boolean
   primaryAction?: { label: string; onClick: () => void }
 }) {
-  const controller = useGamePreview(selection, disabled, dismissOnOutside)
   const root = useRef<HTMLDivElement>(null)
   const [mode, setMode] = useState<"teaser" | "modal">("modal")
+  // Only a hover teaser is transient. A rehearsal owns its playback position
+  // across tab changes, even when a click outside the dialog can dismiss it.
+  const controller = useGamePreview(
+    selection,
+    disabled,
+    mode === "teaser" && dismissOnOutside,
+  )
   const modeRef = useRef(mode)
   const playbackIntent = useRef<"muted" | "sound" | null>(null)
   const soundStarted = useRef(false)
