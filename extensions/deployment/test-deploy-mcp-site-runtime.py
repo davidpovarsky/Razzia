@@ -333,7 +333,7 @@ class RuntimeOperatorTests(unittest.TestCase):
             elif "/rename?name=" in path: state["Name"] = "/" + path.split("name=", 1)[1]
             elif path.endswith("/start"): state["State"]["Running"] = True
             else: self.fail("Unexpected Docker mutation")
-        with patch.object(OP, "inspect", side_effect=inspect), patch.object(OP, "docker_api", side_effect=docker), patch.object(OP, "wait_health"), patch.object(OP, "base_probes", side_effect=lambda origin, policy: seen.append((origin, policy, OP.package_runtime_policy(inspect("tadazz"))))):
+        with patch.object(OP, "inspect", side_effect=inspect), patch.object(OP, "docker_api", side_effect=docker), patch.object(OP, "wait_health"), patch.object(OP, "base_probes", side_effect=lambda origin, policy, resumed: seen.append((origin, policy, OP.package_runtime_policy(resumed)))):
             report = {}
             OP.rollback_container(old, "replacement", "retained-failed", report)
         self.assertTrue(report["rolledBack"])
