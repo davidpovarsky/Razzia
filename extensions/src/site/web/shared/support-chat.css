@@ -89,6 +89,20 @@
   }
 }
 
+/* Leave the host's PIN and Settings row clear, including in RTL layouts. */
+.tadazz-support[data-docked] {
+  left: auto;
+  right: 0;
+  bottom: calc(clamp(7rem, 24dvh, 10rem) + env(safe-area-inset-bottom, 0px));
+}
+.tadazz-support[data-docked] .tadazz-support-launcher {
+  justify-content: center;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 10px calc(10px + env(safe-area-inset-right, 0px)) 10px 12px;
+  border-radius: 999px 0 0 999px;
+}
+
 .tadazz-support-access {
   flex: 0 0 auto;
   border-bottom: 1px solid #e5e5e5;

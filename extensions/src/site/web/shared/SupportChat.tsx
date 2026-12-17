@@ -33,7 +33,13 @@ const nativeEnabled =
   import.meta.env.VITE_TADAZZ_AI_SUPPORT_ENABLED === "true" &&
   import.meta.env.VITE_TADAZZ_NATIVE_SUPPORT_ENABLED === "true"
 
-function SupportPanel({ url }: { url: string | null }) {
+function SupportPanel({
+  url,
+  docked,
+}: {
+  url: string | null
+  docked: boolean
+}) {
   const t = useSiteText()
   const [open, setOpen] = useState(false)
   const [nativeGame, setNativeGame] = useState<string | null>(null)
@@ -85,7 +91,11 @@ function SupportPanel({ url }: { url: string | null }) {
   }
 
   return (
-    <aside className="tadazz-support" aria-label={t("Tadazz Support")}>
+    <aside
+      className="tadazz-support"
+      data-docked={docked && !open ? "" : undefined}
+      aria-label={t("Tadazz Support")}
+    >
       {open && (
         <section
           className="tadazz-support-panel"
@@ -147,7 +157,7 @@ function SupportPanel({ url }: { url: string | null }) {
         ) : (
           <MessageCircle size={24} aria-hidden="true" />
         )}
-        <span>{t("Support")}</span>
+        {!docked && <span>{t("Support")}</span>}
       </TadazzButton>
     </aside>
   )
@@ -182,7 +192,16 @@ export function SupportChat() {
 
   const url = crispChatUrl(websiteId, i18n.resolvedLanguage ?? i18n.language)
 
+  const docked =
+    /^\/(?:studio\/(?:prepare|create)|manager\/quizz|party\/manager)(?:\/|$)/u.test(
+      location.pathname,
+    )
+
   return url || nativeEnabled ? (
-    <SupportPanel key={location.pathname + location.searchStr} url={url} />
+    <SupportPanel
+      key={location.pathname + location.searchStr}
+      url={url}
+      docked={docked}
+    />
   ) : null
 }
