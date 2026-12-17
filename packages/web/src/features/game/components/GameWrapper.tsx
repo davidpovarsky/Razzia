@@ -21,6 +21,7 @@ import {
   EXTENSION_EVENTS,
   RAZZIA_THEME_ID,
   readPlatformOpening,
+  usesAtelierLaunch,
   isOriginalThemeId,
 } from "@razzia/extensions/core"
 import { PlatformGameOpening } from "./PlatformGameOpening"
@@ -406,7 +407,12 @@ const GameWrapperView = ({
     </PlayerAnswerProvider>
   )
 
-  // Product opening lives outside both the native and cinematic theme renderers.
+  const atelierLaunch = usesAtelierLaunch(
+    theme.definition.id,
+    Boolean(theme.definition.runtime),
+    usesCinematicStage,
+  )
+
   // Once the server reaches lobby/running, reconnecting never replays the ident.
   const platformOpening = readPlatformOpening(
     extensionState?.extras.presentationLaunch,
@@ -416,13 +422,15 @@ const GameWrapperView = ({
     extensionState &&
     platformOpening &&
     effectiveRole !== "player" &&
-    (platformOpening.stage === "standby" || platformOpening.stage === "opening")
+    (platformOpening.stage === "standby" ||
+      (platformOpening.stage === "opening" && !atelierLaunch))
   ) {
     return withPlayerAnswerOwner(
       <ExtensionStateProvider value={extensionState}>
         <ViewRoleContext.Provider value={effectiveRole}>
           <PlatformGameOpening
             launch={platformOpening}
+            atelierStandby={atelierLaunch}
             extensionState={extensionState}
             manager={Boolean(manager)}
             isHostPresenting={isHostPresenting}

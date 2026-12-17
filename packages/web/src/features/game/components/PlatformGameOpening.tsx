@@ -38,12 +38,14 @@ const holdFinalFrame = () => undefined
 /** Application chrome owns the product ident; a show theme starts at its lobby. */
 export function PlatformGameOpening({
   launch,
+  atelierStandby = false,
   extensionState,
   manager,
   isHostPresenting,
   onPresent,
   onExit,
 }: {
+  atelierStandby?: boolean
   launch: PlatformOpeningSnapshot
   extensionState: ExtensionStateEnvelope
   manager: boolean
@@ -76,9 +78,17 @@ export function PlatformGameOpening({
   )
   const openingTrack = audio.soundtrack?.openingIntro
 
+  const cover = atelierStandby
+    ? theme.definition.assets.find(
+        (asset) => asset.id === "last-frame" && asset.kind === "image",
+      )?.url
+    : undefined
+
   useEffect(() => {
-    preloadOpeningAssets()
-  }, [])
+    if (!atelierStandby) {
+      preloadOpeningAssets()
+    }
+  }, [atelierStandby])
 
   const frame = platformOpeningFrame(
     launch,
@@ -124,6 +134,7 @@ export function PlatformGameOpening({
       context="platform.host"
       className="platform-game-opening"
       data-testid="platform-game-opening"
+      data-atelier-standby={atelierStandby || undefined}
       data-platform-opening-stage={launch.stage}
       data-game-paused={paused ? "true" : "false"}
       data-host-presenting={isHostPresenting ? "true" : "false"}
@@ -138,6 +149,7 @@ export function PlatformGameOpening({
         />
       )}
       <div className="platform-game-opening__stage">
+        {cover && <img className="atelier-standby-cover" src={cover} alt="" />}
         {launch.stage === "opening" && !reducedMotion && (
           <TadazzOpening
             elapsedMs={frame.videoElapsedMs}
@@ -157,20 +169,28 @@ export function PlatformGameOpening({
             />
           </div>
         )}
-        <div
-          className="platform-game-opening__curtain platform-game-opening__curtain--left"
-          style={{ transform: `translateX(-${frame.curtainProgress * 104}%)` }}
-          aria-hidden="true"
-        >
-          <img src={PLATFORM_CURTAIN_LEFT_URL} alt="" />
-        </div>
-        <div
-          className="platform-game-opening__curtain platform-game-opening__curtain--right"
-          style={{ transform: `translateX(${frame.curtainProgress * 104}%)` }}
-          aria-hidden="true"
-        >
-          <img src={PLATFORM_CURTAIN_RIGHT_URL} alt="" />
-        </div>
+        {!atelierStandby && (
+          <>
+            <div
+              className="platform-game-opening__curtain platform-game-opening__curtain--left"
+              style={{
+                transform: `translateX(-${frame.curtainProgress * 104}%)`,
+              }}
+              aria-hidden="true"
+            >
+              <img src={PLATFORM_CURTAIN_LEFT_URL} alt="" />
+            </div>
+            <div
+              className="platform-game-opening__curtain platform-game-opening__curtain--right"
+              style={{
+                transform: `translateX(${frame.curtainProgress * 104}%)`,
+              }}
+              aria-hidden="true"
+            >
+              <img src={PLATFORM_CURTAIN_RIGHT_URL} alt="" />
+            </div>
+          </>
+        )}
         <div
           className="platform-game-opening__welcome"
           style={{
@@ -178,12 +198,14 @@ export function PlatformGameOpening({
             visibility: frame.curtainProgress >= 1 ? "hidden" : "visible",
           }}
         >
-          <img
-            className="platform-game-opening__logo"
-            src={TADAZZ_PRODUCT_LOGO_URL}
-            alt="TADAZZ!"
-            data-testid="platform-opening-logo"
-          />
+          {!atelierStandby && (
+            <img
+              className="platform-game-opening__logo"
+              src={TADAZZ_PRODUCT_LOGO_URL}
+              alt="TADAZZ!"
+              data-testid="platform-opening-logo"
+            />
+          )}
           {manager && !isHostPresenting && launch.stage === "standby" && (
             <Button
               variant="primary"

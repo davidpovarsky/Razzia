@@ -643,12 +643,24 @@ export function PackageStage({
   if (!usingSandbox && !retainingRuntimeFallback) {
     // A temporary native lobby would flash a second join screen before
     // the package is ready. Keep the fallback for actual loading failures.
-    if (awaitingSandbox || (scene.kind === "lobby" && pending)) {
+    const startingAtelier =
+      theme.definition.id === "yhs-atelier" &&
+      (phase === "opening" || phase === "lobby")
+
+    if (
+      awaitingSandbox ||
+      ((scene.kind === "lobby" || startingAtelier) && pending)
+    ) {
       return (
         <div
           ref={observeViewport}
           className="h-full w-full"
           data-testid="package-runtime-loading"
+          style={
+            startingAtelier
+              ? { background: theme.definition.tokens.background }
+              : undefined
+          }
           aria-busy="true"
         />
       )

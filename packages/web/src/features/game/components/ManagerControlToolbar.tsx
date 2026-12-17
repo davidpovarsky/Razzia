@@ -475,7 +475,7 @@ export const ManagerControlToolbar = ({
   const resolveNextAction = (): PresentationControlsProps["next"] => {
     if (isLobby && onStartGame) {
       return {
-        state: "start",
+        state: launch?.stage === "opening" ? "next" : "start",
         // Enhanced rooms use the same authoritative route as the keyboard;
         // retain the native callback only for a genuinely legacy surface.
         onClick: gameId ? handleNextScreen : onStartGame,

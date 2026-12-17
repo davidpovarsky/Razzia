@@ -105,3 +105,17 @@
     visibility: hidden !important;
   }
 }
+
+.platform-game-opening[data-atelier-standby],
+.platform-game-opening[data-atelier-standby] .platform-game-opening__stage {
+  background: #dcc6c5;
+}
+.atelier-standby-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.platform-game-opening[data-atelier-standby] .platform-game-opening__welcome {
+  justify-content: flex-end;
+  padding-bottom: 8vh;
+}
