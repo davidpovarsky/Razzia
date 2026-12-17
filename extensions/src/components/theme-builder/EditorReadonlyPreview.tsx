@@ -76,9 +76,12 @@ export function EditorReadonlyPreview({
   const provider = useMemo(
     () =>
       accountId
-        ? createAuthoredPreviewProvider(accountId, id, () => latest.current)
+        ? createAuthoredPreviewProvider(accountId, id, () => ({
+            ...latest.current,
+            savedId: quizzId,
+          }))
         : undefined,
-    [accountId, id],
+    [accountId, id, quizzId],
   )
   const preceding = timeline.slice(0, selectedTimelineIndex + 1)
   const question = selectedTimelineItem?.kind === "question"

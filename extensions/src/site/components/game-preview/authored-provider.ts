@@ -1,3 +1,8 @@
+import {
+  privateSelection,
+  previewBinding,
+  mergePreviewMedia,
+} from "./installed-preview"
 import { requireLibraryValue } from "../../../core/show-library/required"
 // oxlint-disable typescript/no-unnecessary-condition -- Optional draft fields are checked before admitting a runtime appearance.
 import type { GamePreviewProvider, PreviewPreferences } from "./contracts"
@@ -18,6 +23,7 @@ export function createAuthoredPreviewProvider(
   accountId: string,
   id: string,
   getSource: () => {
+    savedId?: string | null
     version: object
     show: () => unknown
     timeline?: readonly TimelineItem[]
@@ -58,13 +64,40 @@ export function createAuthoredPreviewProvider(
         const assets = urls.size
           ? await access.authorizeMedia([...urls].sort(), signal)
           : []
+        const { savedId } = snapshot
+        const installed = privateSelection(show)
+        const readReceipt = async (next: AbortSignal) => {
+          if (!installed || !savedId) {
+            return undefined
+          }
+
+          const base = show.defaults?.showTheme
+          const result =
+            base?.id === installed.id && base.version === installed.version
+              ? await access.readThemeSource(
+                  savedId,
+                  { id: installed.id, version: installed.version },
+                  next,
+                )
+              : await access.readSource(savedId, next)
+          next.throwIfAborted()
+
+          return result
+        }
+        const receipt = await readReceipt(signal)
+        let packageContext = receipt?.packageContext
         const source = {
           kind: "account-owned" as const,
           quizId: id,
           immutableRevision: sha256(canonicalJson(show)),
         }
         const draft = normalizeApplicationPreviewDraft(
-          { source, show, assets },
+          {
+            source,
+            show,
+            assets: mergePreviewMedia(assets, packageContext),
+            ...(packageContext ? { packageContext } : {}),
+          },
           { role: "spectator", ...preferences },
         )
         const plan = resolveApplicationPreviewPlan(draft)
@@ -96,6 +129,9 @@ export function createAuthoredPreviewProvider(
           plan,
           preferences,
           runtime,
+          ...(packageContext
+            ? { getPackageContext: () => packageContext }
+            : {}),
           authorizeMedia: (requestedUrls, nextSignal) =>
             access.authorizeMedia(requestedUrls, nextSignal),
           revalidate: async (nextSignal) => {
@@ -115,6 +151,21 @@ export function createAuthoredPreviewProvider(
               ) !== JSON.stringify(assets)
             ) {
               throw new SiteApiError(409, "preview-assets-changed")
+            }
+
+            if (receipt) {
+              const latest = await readReceipt(nextSignal)
+
+              if (
+                latest?.source.immutableRevision !==
+                  receipt.source.immutableRevision ||
+                previewBinding(latest.packageContext) !==
+                  previewBinding(receipt.packageContext)
+              ) {
+                throw new SiteApiError(409, "preview-theme-changed")
+              }
+
+              ;({ packageContext } = latest)
             }
 
             if (pin) {

@@ -1,4 +1,8 @@
 import {
+  previewBinding as packageBinding,
+  readStoredPreview,
+} from "./installed-preview"
+import {
   compositionSelectionKey,
   sequenceAppearanceReferences,
   hasThemeSequence,
@@ -248,7 +252,9 @@ export function createStoredGamePreviewProvider(
       }
 
       const access = createAccess(selection.quizId)
-      const { readSource: read, readComposition } = access
+      const { readComposition } = access
+      const read = (quizId: string, next: AbortSignal) =>
+        readStoredPreview(access, quizId, next)
 
       try {
         const selectionQuizId = selection.quizId
@@ -259,15 +265,6 @@ export function createStoredGamePreviewProvider(
           Pick<ShowThemeSelection, "id" | "version"> | undefined = undefined
         let authoredThemeBinding: string | undefined = undefined
         let themeRequest = 0
-        const packageBinding = (context: typeof packageContext) => {
-          if (!context) {
-            return undefined
-          }
-
-          const { runtimeUrls: _tickets, ...immutable } = context
-
-          return JSON.stringify(immutable)
-        }
         const draft = normalizeApplicationPreviewDraft(
           {
             source: source.source,
