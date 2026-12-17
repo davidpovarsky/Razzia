@@ -66,7 +66,7 @@ ORIGINAL_THEME_IDS = (
     "crystal-future", "carnival-pop", "sports-arena", "mystery-noir",
 )
 ORIGINAL_QA_FILES = {"extensions/qa/original-themes/" + name for name in
-                     ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "linux-browser-verify.py")}
+                     ("account-verify.mjs", "browser-verify.mjs", "audio-observer.mjs", "contract.mjs", "legacy-catalogue.mjs", "prepare-legacy-overlay.mjs", "linux-browser-verify.py")}
 MAX_TREE_BYTES = 16 * 1024**3
 MAX_FILES = 200000
 MAX_LOG_BYTES = 16 * 1024**2
@@ -1401,6 +1401,16 @@ def original_theme_checks():
     return {name: {"name": name, "passed": True, **detail} for name, detail in checks.items()}
 
 
+HISTORICAL_INPUTS = {'revision': 'f151c26a646ee811f15380b39f9d27ed0b0fb454',
+ 'files': {'extensions/src/core/show-library/public-demo-catalogue.ts': 'deb5ddc1f24832c2219bea8ee1eca28f567c42686b7428b87b6fcd804971e258',
+           'extensions/src/site/web/marketing/Catalogue.tsx': 'd4612465f8f4cbb00553a2f245c0b4e3e2e1479eefb1047fb68382216f80c7d0',
+           'extensions/src/site/web/marketing/ReadyMadeGames.tsx': 'b0ad60a3cc93188281eb21661e89b4b6a2e59500f4b9000987e70e89c6ca3766',
+           'packages/web/src/features/quizz/components/studio/installed-theme-catalog.tsx': '791a66a44c85a976c23b34632f09b532fcd5c435d69326b983f34625dd889a3d'},
+ 'deployable': False,
+ 'count': 18,
+ 'questions': 125}
+
+
 def validate_originals_evidence(manifest, receipt_bytes):
     pins = manifest.get("receiptSha256")
     require(isinstance(pins, dict) and isinstance(pins.get("originals"), str) and
@@ -1448,6 +1458,10 @@ def validate_originals_evidence(manifest, receipt_bytes):
     web = {name.removeprefix("web/"): {"sha256": pin, "bytes": manifest.get("artifactBytes", {}).get(name)}
            for name, pin in manifest.get("artifacts", {}).items() if name.startswith("web/")}
     require(web and artifacts["web"] == web, "STAGE_ORIGINALS_BUILT_ARTIFACT_MISMATCH")
+    require(receipt.get("historicalInputs") == {**HISTORICAL_INPUTS, "candidate": revision} and
+            receipt.get("historicalWebReadOnly") is True and
+            isinstance(receipt.get("historicalWebSha256"), str) and HEX_RE.fullmatch(receipt["historicalWebSha256"]) and
+            receipt["historicalWebSha256"] != canonical_digest(web), "STAGE_ORIGINALS_FIXTURE_MISMATCH")
     for group, name, pin, size in (
             ("backend", "index.cjs", manifest.get("backendSha256"), manifest.get("artifactBytes", {}).get("socket/index.cjs")),
             ("widget", "full-show.html", manifest.get("widgetHtmlSha256"), manifest.get("artifactBytes", {}).get("mcp/full-show.html")),
@@ -1472,7 +1486,7 @@ def validate_originals_evidence(manifest, receipt_bytes):
                       "sourceSha": revision, "sourceRun": source_run, "run": receipt["run"],
                       "familyIds": list(ORIGINAL_THEME_IDS), "requiredChecks": sorted(expected),
                       "sourceManifestSha256": receipt["sourceManifestSha256"], "qaSourceSha256": qa_pins,
-                      "builtArtifactsSha256": canonical_digest(artifacts)}
+                      "historicalWebSha256": receipt["historicalWebSha256"], "builtArtifactsSha256": canonical_digest(artifacts)}
     require(canonical(manifest.get("originalThemes")) == canonical(expected_proof), "STAGE_ORIGINALS_PROOF_MISMATCH")
 
 
@@ -2306,11 +2320,13 @@ def originals_evidence_self_tests():
                "browserReceipt": {"passed": True, "platform": "linux", "sourceSha": revision,
                                   "isolatedNativeHost": True, "customerMountUsed": False,
                                   "realEmailSent": False, "manualListeningPerformed": False, "results": results}}
+    receipt.update(historicalInputs={**HISTORICAL_INPUTS, "candidate": revision},
+                   historicalWebSha256="a"*64, historicalWebReadOnly=True)
     proof = {"format": "tadazz-original-themes-release-proof", "version": 1, "passed": True,
              "sourceSha": revision, "sourceRun": source_run, "run": receipt["run"],
              "familyIds": list(ORIGINAL_THEME_IDS), "requiredChecks": sorted(original_theme_checks()),
              "sourceManifestSha256": receipt["sourceManifestSha256"], "qaSourceSha256": qa_pins,
-             "builtArtifactsSha256": canonical_digest(artifacts)}
+             "historicalWebSha256": receipt["historicalWebSha256"], "builtArtifactsSha256": canonical_digest(artifacts)}
     raw = canonical(receipt)
     manifest = {"sourceSha": revision, "sourceRun": source_run, "receiptSha256": {"originals": hashlib.sha256(raw).hexdigest()},
                 "originalThemes": proof, "artifacts": {name: item["sha256"] for name, item in payload.items()},
@@ -2342,6 +2358,9 @@ def originals_evidence_self_tests():
         ("revision", ("sha",), "c" * 40, "STAGE_ORIGINALS_IDENTITY_MISMATCH"),
         ("source-run", ("sourceRun",), source_run[:-8] + "00000000", "STAGE_ORIGINALS_IDENTITY_MISMATCH"),
         ("oom", ("oomKilled",), True, "STAGE_ORIGINALS_NOT_QUALIFIED"),
+        ("mutable-fixture", ("historicalWebReadOnly",), False, "STAGE_ORIGINALS_FIXTURE_MISMATCH"),
+        ("production-reuse", ("historicalWebSha256",), canonical_digest(artifacts["web"]), "STAGE_ORIGINALS_FIXTURE_MISMATCH"),
+        ("published-fixture", ("historicalInputs", "deployable"), True, "STAGE_ORIGINALS_FIXTURE_MISMATCH"),
         ("qa-overlay", ("runtimeQaSourceEqualsCandidate",), False, "STAGE_ORIGINALS_NOT_QUALIFIED"),
         ("live-data", ("customerMountUsed",), True, "STAGE_ORIGINALS_NOT_QUALIFIED"),
         ("non-linux", ("browserReceipt", "platform"), "win32", "STAGE_ORIGINALS_BROWSER_NOT_QUALIFIED"),

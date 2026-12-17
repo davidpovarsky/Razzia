@@ -9,18 +9,18 @@ required; this suite does not replace them.
 
 ## Isolated historical catalogue
 
-Run `node extensions/qa/original-themes/prepare-legacy-overlay.mjs` at the
-candidate root with Git history available. It extracts only authored fixture
-data from the original eight-theme revision and verifies the 18 IDs, 125
-questions and eight six-question shows at version 1.0.0. The printed temporary
-directory contains four QA-only source inputs and a SHA-256 manifest.
+The Linux controller runs `prepare-legacy-overlay.mjs` from the pinned Git
+checkout. The controller needs Node with TypeScript stripping and the historical
+objects from `f151c26a646ee811f15380b39f9d27ed0b0fb454`. It verifies the 18 IDs,
+125 questions, eight 1.0.0 theme versions, and four generated file hashes.
 
-Mount those files read-only at their matching relative paths in a disposable
-networkless build of the candidate, for both the site build and native host.
-Keep its outputs and manifest separate from the release build. Never copy these
-files into the release checkout or deploy the fixture build. Verify the current
-public catalogue independently on the unmodified application. A fixture run
-does not qualify the release image or replace any operator acceptance case.
+The networkless build mounts the unchanged release tree at `/source` and its
+historical test view at `/historical`. Only the latter gets the four read-only
+fixture files. Vite writes to a separate `/qa-dist`. The browser run mounts
+that directory read-only, and the controller verifies both artifact trees
+before and after the run. Staging and deployment reject modified inputs or
+reuse of the production web tree as the historical build. Keep the signed
+production catalogue and browser checks independent of this fixture.
 
 ## Invocation
 
