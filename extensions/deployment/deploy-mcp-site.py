@@ -987,6 +987,25 @@ def private_backup(config, work):
     return receipt
 
 
+def validate_client_shape(client):
+    # Mirror native-host/production-config.ts and the protocol's method/digest pairing.
+    required = {"clientId", "redirectUris", "scopes"}
+    optional = {"tokenEndpointAuthMethod", "clientSecretSha256"}
+    require(isinstance(client, dict) and required <= set(client) <= required | optional,
+            "PRIVATE_CONFIG_CLIENT_SCHEMA")
+    require(isinstance(client["clientId"], str) and 1 <= len(client["clientId"]) <= 256 and
+            isinstance(client["scopes"], list) and 1 <= len(client["scopes"]) <= 5 and
+            all(isinstance(scope, str) and 1 <= len(scope) <= 128 for scope in client["scopes"]),
+            "PRIVATE_CONFIG_CLIENT_SCHEMA")
+    method = client.get("tokenEndpointAuthMethod", "none")
+    if method == "none":
+        require("clientSecretSha256" not in client, "PRIVATE_CONFIG_CLIENT_SCHEMA")
+    else:
+        require(method in ("client_secret_basic", "client_secret_post") and
+                isinstance(client.get("clientSecretSha256"), str) and HEX_RE.fullmatch(client["clientSecretSha256"]),
+                "PRIVATE_CONFIG_CLIENT_SCHEMA")
+
+
 def validate_config(args, config_root=CONFIG_ROOT):
     require(args.expected_config_sha256 and args.client_id and args.redirect_uri and args.expected_jwk_x, "OAUTH_RUNTIME_PINS_REQUIRED")
     require(HEX_RE.fullmatch(args.expected_config_sha256) and re.fullmatch(r"[A-Za-z0-9_-]{43}", args.expected_jwk_x), "OAUTH_RUNTIME_PIN_FORMAT")
@@ -1009,7 +1028,7 @@ def validate_config(args, config_root=CONFIG_ROOT):
     require(isinstance(clients, list) and 1 <= len(clients) <= 20, "PRIVATE_CONFIG_CLIENTS")
     matching = []
     for client in clients:
-        require(isinstance(client, dict) and set(client) == {"clientId", "redirectUris", "scopes"}, "PRIVATE_CONFIG_CLIENT_SCHEMA")
+        validate_client_shape(client)
         uris = client["redirectUris"]
         require(isinstance(uris, list) and 1 <= len(uris) <= 4, "PRIVATE_CONFIG_REDIRECTS")
         for uri in uris:
@@ -2393,9 +2412,39 @@ def originals_evidence_self_tests():
     return checks
 
 
+def client_shape_self_tests():
+    sample = {"clientId": "fixture", "redirectUris": ["https://example.invalid/cb"], "scopes": ["openid"]}
+    checks = []
+    for method in (None, "none", "client_secret_basic", "client_secret_post"):
+        candidate = dict(sample)
+        if method:
+            candidate["tokenEndpointAuthMethod"] = method
+        if method in ("client_secret_basic", "client_secret_post"):
+            candidate["clientSecretSha256"] = "a" * 64
+        validate_client_shape(candidate)
+        checks.append("client-valid-" + (method or "implicit"))
+    for label, patch in (
+        ("unknown-field", {"unknown": True}),
+        ("unknown-method", {"tokenEndpointAuthMethod": "unknown"}),
+        ("unpaired", {"clientSecretSha256": "a" * 64}),
+        ("unexpected-digest", {"tokenEndpointAuthMethod": "none", "clientSecretSha256": "a" * 64}),
+        ("missing-digest", {"tokenEndpointAuthMethod": "client_secret_basic"}),
+        ("invalid-digest", {"tokenEndpointAuthMethod": "client_secret_post", "clientSecretSha256": "x" * 64}),
+        ("bad-scopes", {"scopes": []}),
+    ):
+        try:
+            validate_client_shape({**sample, **patch})
+        except GateError as exc:
+            require(str(exc) == "PRIVATE_CONFIG_CLIENT_SCHEMA", "SELFTEST_CLIENT_WRONG_FAILURE")
+            checks.append("client-reject-" + label)
+        else:
+            raise AssertionError("invalid client shape accepted")
+    return checks
+
+
 def self_test():
     """Synthetic, no Docker/network/customer access; retained only in temp dir."""
-    checks = (game_count_self_tests() + deployment_identity_self_tests() +
+    checks = (client_shape_self_tests() + game_count_self_tests() + deployment_identity_self_tests() +
               host_config_self_tests() + billing_probe_self_tests() + public_preview_self_tests() + originals_evidence_self_tests())
     original = {"Config": {"Env": ["SECRET=private-value", "SOCKET_PORT=9999", "PATH=/bin"], "Labels": {"existing": "yes"}}, "HostConfig": {"NetworkMode": "bridge"}}
     payload = replacement_payload(original, {"Id": "sha256:" + "a" * 64}, "b" * 40, "test")
