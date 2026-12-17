@@ -706,11 +706,35 @@ def billing_disabled_probe(origin):
     return value, response
 
 
-def base_probes(origin, package_policy):
+def live_service_contract(container):
+    """Match the existing Google + Creem deployment from its pinned Docker environment."""
+    environment = env_map(container["Config"].get("Env")) if container else {}
+    if environment.get("TADAZZ_BILLING_ENABLED") != "true":
+        return None
+    require(environment.get("TADAZZ_ACCOUNTS_ENABLED") == "true" and
+            environment.get("TADAZZ_BILLING_PROVIDER") == "creem" and
+            environment.get("CREEM_ENVIRONMENT") == "live" and
+            all(environment.get(key, "").strip() for key in (
+                "TADAZZ_GOOGLE_CLIENT_ID", "TADAZZ_GOOGLE_CLIENT_SECRET",
+                "CREEM_API_KEY", "CREEM_WEBHOOK_SECRET")), "LIVE_SERVICE_POLICY_MISMATCH")
+    return {"auth": {"accountsEnabled": True, "socialProviders": ["google"]},
+            "billing": {"enabled": True, "configured": True, "environment": "live", "catalogAvailable": True}}
+
+
+def base_probes(origin, package_policy, container=None):
     package_proof = package_probe_proof(package_policy)
     json_probe(origin, "/api/health", expected={"status": "ok"})
-    json_probe(origin, "/api/auth/mode", expected={"accountsEnabled": True})
-    billing_disabled_probe(origin)
+    contract = live_service_contract(container)
+    if contract is None:
+        json_probe(origin, "/api/auth/mode", expected={"accountsEnabled": True})
+        billing_disabled_probe(origin)
+    else:
+        for path, key in (("/api/auth/mode", "auth"), ("/api/billing/config", "billing")):
+            actual, response = json_probe(origin, path)
+            if canonical_digest(actual) != canonical_digest(contract[key]):
+                error = GateError("PROBE_JSON_VALUE")
+                error.probe = response["diagnostic"]
+                raise error
     for path in ("/api/billing", "/api/quizz", "/api/results", "/api/accounts/me"):
         request(origin, path, 401)
     expected_error = "errors:auth.unauthorized" if package_policy["installerEnabled"] else "not-found"
@@ -1170,8 +1194,15 @@ function req(path, status=200, limit=1048576) {
   while(Date.now()<end){try{if((await (await req("/api/health")).json()).status==="ok"){healthy=true;break;}}catch{}
     await new Promise(r=>setTimeout(r,250));}
   if(!healthy)fail();
-  if((await (await req("/api/auth/mode")).json()).accountsEnabled!==true)fail();
-  if((await (await req("/api/billing/config")).json()).enabled!==false)fail();
+  const contract=LIVE_SERVICE_CONTRACT;
+  const auth=await (await req("/api/auth/mode")).json();
+  const billing=await (await req("/api/billing/config")).json();
+  if(contract===null){
+    if(auth.accountsEnabled!==true||billing.enabled!==false)fail();
+  }else{
+    const {isDeepStrictEqual}=require("node:util");
+    if(!isDeepStrictEqual(auth,contract.auth)||!isDeepStrictEqual(billing,contract.billing))fail("RESTORED_SERVICE_CONTRACT");
+  }
   if(contactRecipient!==null){
     if(process.env.TADAZZ_CONTACT_EMAIL_TO!==contactRecipient)fail();
     const contact=await req("/api/contact/config");
@@ -1233,7 +1264,7 @@ function req(path, status=200, limit=1048576) {
     ...(packageRuntimePolicy===null?{}:{packageRuntimePolicy}),
     ...(contactRecipient===null?{}:{contactMail:{recipient:contactRecipient,available:true}})}));
 })().catch(()=>{process.stdout.write(JSON.stringify({ok:false,routes,failureCode}));process.exitCode=1;});
-'''.replace("EXPECTED_PUBLIC_X", json.dumps(args.expected_jwk_x)).replace("NATIVE_PREVIEW_FILES", json.dumps(native_files)).replace("PUBLIC_PREVIEW_ENABLED", json.dumps(public_enabled)).replace("PUBLIC_CATALOGUE_IDS", json.dumps(PUBLIC_CATALOGUE_IDS)).replace("PACKAGE_PROBE_POLICY", json.dumps(package_policy)).replace("PACKAGE_RUNTIME_POLICY", json.dumps(runtime_policy)).replace("CONTACT_RECIPIENT", json.dumps(contact_email_to(args))).replace("EXPECTED_MCP_SCOPES", json.dumps(MCP_SCOPES)).replace("EXPECTED_MCP_CHALLENGE", json.dumps(MCP_CHALLENGE))
+'''.replace("EXPECTED_PUBLIC_X", json.dumps(args.expected_jwk_x)).replace("NATIVE_PREVIEW_FILES", json.dumps(native_files)).replace("PUBLIC_PREVIEW_ENABLED", json.dumps(public_enabled)).replace("PUBLIC_CATALOGUE_IDS", json.dumps(PUBLIC_CATALOGUE_IDS)).replace("LIVE_SERVICE_CONTRACT", json.dumps(live_service_contract(original))).replace("PACKAGE_PROBE_POLICY", json.dumps(package_policy)).replace("PACKAGE_RUNTIME_POLICY", json.dumps(runtime_policy)).replace("CONTACT_RECIPIENT", json.dumps(contact_email_to(args))).replace("EXPECTED_MCP_SCOPES", json.dumps(MCP_SCOPES)).replace("EXPECTED_MCP_CHALLENGE", json.dumps(MCP_CHALLENGE))
         execution = docker_api("POST", "/containers/" + container_id + "/exec", {
             "AttachStdout": True, "AttachStderr": True, "Tty": False, "Cmd": ["node", "-e", program],
         })
@@ -1351,7 +1382,7 @@ def qualify_backup(args, stage, original, image, others):
         wait_health()
         report["oldApplicationResumed"] = True
         report["stopToHealthySeconds"] = round(time.monotonic() - stopped_at, 3)
-        report["oldApplicationBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(inspect(original["Id"])))
+        report["oldApplicationBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(inspect(original["Id"])), original)
         report["phase"] = "offline-restore-check"
         qualify_private_archive(work, expected, report["backup"])
         if args.qualify_candidate:
@@ -1629,7 +1660,7 @@ def rollback_container(original, replacement_id, failed_name, report):
     wait_health()
     resumed = inspect("tadazz")
     require(resumed["Id"] == original["Id"], "ROLLBACK_IDENTITY_MISMATCH")
-    report["rollbackBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(resumed))
+    report["rollbackBaseProbes"] = base_probes(PUBLIC_ORIGIN, package_probe_policy(resumed), resumed)
     report.update(rolledBack=True, rollbackDataRestored=False, currentCustomerWritesPreserved=True)
 
 
@@ -1698,7 +1729,7 @@ def deploy(args, stage, config, original, image, others):
         package_policy = package_probe_policy(candidate)
         public_enabled = native_public_preview_enabled(env_map(candidate["Config"].get("Env")))
         for origin, label in ((LOCAL_ORIGIN, "loopback"), (PUBLIC_ORIGIN, "publicHttps")):
-            report[label] = {"baseProbes": base_probes(origin, package_policy)}
+            report[label] = {"baseProbes": base_probes(origin, package_policy, candidate)}
             report[label].update(mcp_probes(origin, stage, config, args.expected_jwk_x, public_enabled))
             if contact_email_to(args) is not None:
                 report[label]["contactMail"] = contact_mail_probe(origin)
@@ -2119,6 +2150,29 @@ def billing_probe_self_tests():
                                            "/api/quizz", "/api/results", "/api/accounts/me",
                                            "/api/packages/capabilities"], "SELFTEST_BILLING_BASE_PROBES")
         checks.append("billing-legacy-and-current-sandbox-live-disabled-contracts-pass-both-package-modes")
+        live = {"Config": {"Env": ["TADAZZ_BILLING_ENABLED=true", "TADAZZ_ACCOUNTS_ENABLED=true",
+                "TADAZZ_BILLING_PROVIDER=creem", "CREEM_ENVIRONMENT=live",
+                "CREEM_API_KEY=fixture", "CREEM_WEBHOOK_SECRET=fixture",
+                "TADAZZ_GOOGLE_CLIENT_ID=fixture", "TADAZZ_GOOGLE_CLIENT_SECRET=fixture"]}}
+        contract = live_service_contract(live)
+        routes["/api/auth/mode"] = response(contract["auth"])
+        routes[path] = response(contract["billing"])
+        base_probes(origin, policy, live)
+        for endpoint, bad in (("/api/auth/mode", {"accountsEnabled": True}),
+                              (path, {**contract["billing"], "configured": False}),
+                              (path, {**contract["billing"], "enabled": 1}),
+                              (path, {**contract["billing"], "environment": "sandbox"})):
+            saved_route = routes[endpoint]
+            routes[endpoint] = response(bad)
+            try:
+                base_probes(origin, policy, live)
+            except GateError as exc:
+                require(str(exc) == "PROBE_JSON_VALUE", "SELFTEST_LIVE_SERVICE_REJECTION")
+            else:
+                raise GateError("SELFTEST_LIVE_SERVICE_DRIFT_ACCEPTED")
+            finally:
+                routes[endpoint] = saved_route
+        checks.append("preserves-live-google-creem-contract-and-rejects-drift")
 
         invalid = [None, False, 0, [], "false", {}, {**legacy, "extra": False},
                    {**current, "apiKey": "synthetic-body-secret"}]
@@ -2526,7 +2580,7 @@ def self_test():
                     state[container_id]["Name"] = "/" + path.split("name=", 1)[1]
                 else:
                     raise GateError("SELFTEST_UNEXPECTED_DOCKER_MUTATION")
-            globals().update(inspect=fake_inspect, docker_api=fake_docker, wait_health=lambda: None, base_probes=lambda origin, policy: None)
+            globals().update(inspect=fake_inspect, docker_api=fake_docker, wait_health=lambda: None, base_probes=lambda origin, policy, container=None: None)
             report = {}
             rollback_container({"Id": "old", "Image": "old-image"}, replacement, "failed-retained", report)
             require(state["old"]["State"]["Running"] and state["old"]["Name"] == "/tadazz" and report["rolledBack"] and not report["rollbackDataRestored"], "SELFTEST_ROLLBACK_FAILED")
@@ -2585,8 +2639,8 @@ def main():
     desired = replacement_payload(original, image, args.revision, "preflight", runtime_origin, managed_client_proxy_options(args), contact_email_to(args))
     room = game_count_evidence(original)
     package_policy = package_probe_policy(original)
-    base_results = {"loopback": base_probes(LOCAL_ORIGIN, package_policy),
-                    "publicHttps": base_probes(PUBLIC_ORIGIN, package_policy)}
+    base_results = {"loopback": base_probes(LOCAL_ORIGIN, package_policy, original),
+                    "publicHttps": base_probes(PUBLIC_ORIGIN, package_policy, original)}
     runtime_proof = package_runtime_probes(args) if runtime_options else None
     if args.action == "qualify-backup":
         return qualify_backup(args, stage, original, image, others)
