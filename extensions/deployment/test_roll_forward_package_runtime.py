@@ -293,6 +293,22 @@ class RuntimeRollForwardTest(unittest.TestCase):
         self.assertFalse(self.lock.exists())
         self.assert_boundaries()
 
+    def test_policy_digest_matches_docker_create_oom_default_only(self):
+        original = copy.deepcopy(self.old)
+        original["HostConfig"]["OomKillDisable"] = None
+        created = copy.deepcopy(original)
+        created["HostConfig"]["OomKillDisable"] = False
+        digest = RUNTIME.policy_digest(original)
+        self.assertEqual(digest, RUNTIME.policy_digest(created))
+        self.assertIsNone(original["HostConfig"]["OomKillDisable"])
+        created["HostConfig"]["OomKillDisable"] = True
+        self.assertNotEqual(digest, RUNTIME.policy_digest(created))
+        del created["HostConfig"]["OomKillDisable"]
+        self.assertNotEqual(digest, RUNTIME.policy_digest(created))
+        created["HostConfig"]["OomKillDisable"] = 0
+        with self.assertRaises(RUNTIME.GuardFailure):
+            RUNTIME.policy_digest(created)
+
     def test_success_preserves_all_runtime_policy_and_retains_previous_container(self):
         result = self.run_deploy()
         self.assertTrue(result["success"])
