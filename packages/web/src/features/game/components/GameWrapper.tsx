@@ -1,3 +1,6 @@
+import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
+import { RoomFooter } from "./tadazz-show/RoomJoinLine"
+import { useTadazzRawStatus } from "./tadazz-show/raw-status-context"
 import { PlayerAnswerProvider } from "./player-answer-provider"
 import { NativePublicContent } from "./tadazz-show/NativePublicContent"
 import {
@@ -108,7 +111,7 @@ const GameWrapperView = ({
   const effectiveRole: ViewRole = manager ? "manager" : (viewRole ?? "player")
   const { isConnected } = useSocket()
   const { player, gameMode, gameId: playerGameId } = usePlayerStore()
-  const { status } = useManagerStore()
+  const { status, gameId, inviteCode, locked } = useManagerStore()
   const { questionStates, setQuestionStates } = useQuestionStore()
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen()
   const { t } = useTranslation()
@@ -162,6 +165,45 @@ const GameWrapperView = ({
     (forcedRenderer !== "razzia-native-stage" &&
       isTadazzShowActive(extensionState))
   const usesCinematicStage = cinematicSurface && usesTadazzCanvas
+
+  const nativeAudience = !usesCinematicStage && effectiveRole !== "player"
+  const nativeFooter =
+    nativeAudience &&
+    Boolean(statusName) &&
+    statusName !== STATUS.SHOW_ROOM &&
+    statusName !== STATUS.FINISHED
+  const raw = useTadazzRawStatus()
+  const publicCode =
+    raw?.name === STATUS.SHOW_ROOM && typeof raw.data.inviteCode === "string"
+      ? raw.data.inviteCode
+      : undefined
+  const [invite, setInvite] = useState<{ room: string; code: string }>()
+  useEffect(() => {
+    if (nativeAudience && !manager && roomId && publicCode) {
+      setInvite({ room: roomId, code: publicCode })
+    } else if (!nativeAudience || manager || statusName === STATUS.SHOW_ROOM) {
+      setInvite(undefined)
+    }
+  }, [nativeAudience, manager, roomId, publicCode, statusName])
+  const ownRoom = manager && gameId === roomId
+  const projectorCode =
+    !manager && invite?.room === roomId ? invite?.code : undefined
+  const nativeCode = ownRoom ? inviteCode : projectorCode
+  const nativeJoin = useRoomJoin({
+    inviteCode: nativeFooter ? nativeCode : undefined,
+    managerLocked: ownRoom ? locked : undefined,
+    role: manager ? "manager" : "spectator",
+    envelope:
+      nativeFooter && extensionState?.gameId === roomId
+        ? extensionState
+        : undefined,
+    directory: !extensionState ? { joinMode: "web-only" } : undefined,
+  })
+  const counts =
+    extensionState?.gameId === roomId
+      ? (extensionState?.extras.participation as
+          { connected: number; answered: number } | undefined)
+      : undefined
 
   // The game route owns its canvas across the separate product opening and
   // theme stage. A child renderer leaving must not clear the active canvas.
@@ -568,6 +610,16 @@ const GameWrapperView = ({
                 </NativeGameSurface>
               </NativeCompositionBoundary>
 
+              {nativeFooter && (
+                <RoomFooter
+                  stageJoin={nativeJoin}
+                  connected={counts?.connected ?? totalPlayers ?? 0}
+                  answered={counts?.answered ?? 0}
+                  voting={
+                    Boolean(counts) && statusName === STATUS.SELECT_ANSWER
+                  }
+                />
+              )}
               <HostFooter active={manager && !isHostPresenting}>
                 <HostAudioControls
                   component={LegacyStageAudio}
@@ -603,6 +655,7 @@ const GameWrapperView = ({
                         )}
                       >
                         <HostLiveRoomControls
+                          joinOnStage={nativeFooter}
                           extensionState={extensionState}
                           totalPlayers={totalPlayers}
                           isConnected={isConnected}

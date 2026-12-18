@@ -1,0 +1,80 @@
+import type { useRoomJoin } from "@razzia/extensions/presentation/room-join"
+import { Hash, Phone } from "lucide-react"
+import { useTranslation } from "react-i18next"
+
+import { LiveParticipation } from "./LiveParticipation"
+
+function RoomJoinLine({ join }: { join: ReturnType<typeof useRoomJoin> }) {
+  const { t } = useTranslation()
+  const phones = join.showPhone ? join.dialNumber?.split(" / ") : undefined
+  const pin = !join.pending && join.showPin && join.displayPin
+
+  if (!phones?.length && !pin) {
+    return null
+  }
+
+  return (
+    <div
+      data-testid="tadazz-room-join-line"
+      dir="ltr"
+      className="ms-auto flex max-w-full flex-wrap items-center justify-end gap-x-4 gap-y-1"
+    >
+      {phones?.map((phone) => (
+        <bdi key={phone} dir="ltr" className="flex items-center gap-2">
+          <Phone aria-hidden="true" style={{ width: "1em", height: "1em" }} />
+          {phone}
+        </bdi>
+      ))}
+      {pin && (
+        <bdi dir="ltr" className="flex items-center gap-2">
+          <Hash aria-hidden="true" style={{ width: "1em", height: "1em" }} />
+          <span className="sr-only">{t("game:gamePinLabel")}</span>
+          {pin}
+        </bdi>
+      )}
+    </div>
+  )
+}
+
+export function RoomFooter({
+  atelier = false,
+  connected,
+  answered,
+  voting,
+  stageJoin,
+}: {
+  atelier?: boolean
+  connected: number
+  answered: number
+  voting: boolean
+  stageJoin: ReturnType<typeof useRoomJoin>
+}) {
+  return (
+    <div
+      data-testid="tadazz-stage-footer"
+      className="font-display font-semibold text-white"
+      dir="ltr"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 8,
+        flexWrap: "wrap",
+        flexShrink: 0,
+        background: atelier ? "#491633" : "#180e2e",
+        color: "#fff",
+        padding: "0.16em 1.2vw",
+        fontSize: "clamp(12px, min(1.48vw, 2.38vh), 36px)",
+        lineHeight: 1.2,
+      }}
+    >
+      <LiveParticipation
+        inline
+        connected={connected}
+        answered={answered}
+        voting={voting}
+      />
+      <RoomJoinLine join={stageJoin} />
+    </div>
+  )
+}

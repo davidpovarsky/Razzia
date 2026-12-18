@@ -105,7 +105,7 @@ import { useTadazzRawStatus } from "./raw-status-context"
 import { TadazzAnswerPad } from "./TadazzAnswerPad"
 import { usePlayerAnswer } from "../use-player-answer"
 import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
-import { AtelierJoinLine } from "./AtelierJoinLine"
+import { RoomFooter } from "./RoomJoinLine"
 import { LiveParticipation } from "./LiveParticipation"
 import {
   TadazzConnectingScreen,
@@ -1459,14 +1459,15 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     theme.definition.id === "yhs-atelier" &&
     packageHasCustomControls &&
     role !== "player"
+  const showRoomFooter = role !== "player" && scene.kind !== "lobby"
   const stageJoin = useRoomJoin({
-    inviteCode: atelier ? (lobbyCode ?? invitation) : undefined,
+    inviteCode: showRoomFooter ? (lobbyCode ?? invitation) : undefined,
     managerLocked:
       manager && managerState.gameId === showGameId
         ? managerState.locked
         : undefined,
     role: manager ? "manager" : "spectator",
-    envelope: atelier ? extensionState : undefined,
+    envelope: showRoomFooter ? extensionState : undefined,
   })
   const showPad =
     isPlayer &&
@@ -1656,7 +1657,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             !isHostPresenting &&
             (isEnhanced ? (
               <ManagerControlToolbar
-                joinOnStage={atelier}
+                joinOnStage={showRoomFooter || atelier}
                 statusName={props.statusName ?? null}
                 extensionState={extensionState}
                 questionStates={questionStates}
@@ -1917,11 +1918,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 )}
               </PackageStage>
             </NativeCompositionBoundary>
-            {role !== "player" && !atelier && (
+            {role !== "player" && !atelier && scene.kind === "lobby" && (
               <LiveParticipation
                 connected={publicConnected}
                 answered={publicAnswered}
-                voting={scene.kind === "voting" && votingOpen}
+                voting={false}
               />
             )}
             {playerAnswersOnly && scene.kind === "voting" && (
@@ -1995,32 +1996,14 @@ function TadazzShowContent(props: TadazzShowViewProps) {
 
           {/* Audio controls change width at the voting boundary. Keep the
               room controls on the same row so the stage cannot recenter. */}
-          {atelier && scene.kind !== "lobby" && (
-            <div
-              data-testid="atelier-stage-footer"
-              dir="ltr"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 8,
-                flexWrap: "wrap",
-                flexShrink: 0,
-                background: "#491633",
-                color: "#fff0f3",
-                padding: "0.16em 1.2vw",
-                fontSize: "clamp(12px, min(1.48vw, 2.38vh), 36px)",
-                lineHeight: 1.2,
-              }}
-            >
-              <LiveParticipation
-                inline
-                connected={publicConnected}
-                answered={publicAnswered}
-                voting={scene.kind === "voting" && votingOpen}
-              />
-              <AtelierJoinLine join={stageJoin} />
-            </div>
+          {showRoomFooter && (
+            <RoomFooter
+              atelier={atelier}
+              connected={publicConnected}
+              answered={publicAnswered}
+              voting={scene.kind === "voting" && votingOpen}
+              stageJoin={stageJoin}
+            />
           )}
           <HostFooter
             active={manager && !isHostPresenting}
@@ -2125,7 +2108,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     data-testid="tadazz-host-controls"
                   >
                     <HostLiveRoomControls
-                      joinOnStage={atelier}
+                      joinOnStage={showRoomFooter || atelier}
                       extensionState={extensionState}
                       totalPlayers={totalPlayers}
                       isConnected={isConnected}

@@ -23,7 +23,7 @@ export function LiveParticipation({
       data-testid="tadazz-live-participation"
       className={
         inline
-          ? "font-display flex items-center gap-3 font-semibold"
+          ? "flex flex-wrap items-center gap-x-3 gap-y-1"
           : "font-display pointer-events-none absolute bottom-3 left-3 z-40 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-black/40 px-3 py-1.5 text-sm font-semibold text-white"
       }
     >
