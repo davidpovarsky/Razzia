@@ -1,3 +1,4 @@
+import { useFinaleMix, type FinaleMix } from "./atelier-finale"
 import { PlatformButton } from "./platform-controls"
 import type { AudioPlaybackContext } from "../core/audio-playback-context"
 import type { ResolvedShowTheme } from "../core/show-themes/resolve"
@@ -212,6 +213,7 @@ export interface AudioControlState {
 }
 
 export interface AudioCuePlayerProps {
+  atelierFinale?: FinaleMix
   /** Local presentation policy; never modifies the saved pack or game. */
   audioContext?: AudioPlaybackContext
   /** Optional local event bus for embedded players, isolated from other surfaces. */
@@ -336,6 +338,7 @@ function resolveSoundtrack(
  * survive phase renders; only their sources and gain change.
  */
 export const AudioCuePlayer = ({
+  atelierFinale,
   audioContext = "gameplay",
   eventTarget,
   interactionTheme,
@@ -973,12 +976,14 @@ export const AudioCuePlayer = ({
     scenePlayback,
     stageKey,
   ])
+  const finaleGain = useRef(1)
   const effectiveVolume = useCallback(
     (track: DesiredTrack) =>
       muted
         ? 0
         : calibratedMusicVolume(track.url, track.volume) *
           masterVolume *
+          finaleGain.current *
           (hasCompetingMedia ? 0.22 : 1) *
           (() => {
             if (timerEnding) {
@@ -993,6 +998,27 @@ export const AudioCuePlayer = ({
           })(),
     [hasCompetingMedia, masterVolume, muted, ducked, timerEnding],
   )
+  useFinaleMix(
+    atelierFinale,
+    { paused: paused || userPaused, level: muted ? 0 : masterVolume },
+    (gain) => {
+      finaleGain.current = gain
+      const active = backgroundsRef.current?.[activeIndexRef.current]
+
+      if (active && currentRef.current && !rampRef.current) {
+        active.volume = effectiveVolume(currentRef.current)
+
+        if (gain === 0) {
+          active.pause()
+        }
+      }
+    },
+  )
+  useLayoutEffect(() => {
+    if (!atelierFinale) {
+      finaleGain.current = 1
+    }
+  }, [atelierFinale])
   useEffect(() => {
     if (typeof Audio === "undefined") {
       return

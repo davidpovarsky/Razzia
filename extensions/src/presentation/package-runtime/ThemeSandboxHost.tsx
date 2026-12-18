@@ -21,6 +21,7 @@ import {
   type RuntimeSnapshot,
 } from "../../core/packages/protocol"
 
+import { blend, dissolveMs } from "../atelier-finale"
 import { AtelierBrush } from "./AtelierBrush"
 
 export function ThemeSandboxHost({
@@ -32,6 +33,7 @@ export function ThemeSandboxHost({
   onSelectElement,
   onResolveStoryTie,
   allowPosterCapture = false,
+  outroFilm,
   trustedMedia,
   trustedMediaSlots,
   minimumSnapshotMetadataVersion,
@@ -56,6 +58,7 @@ export function ThemeSandboxHost({
     action?: RuntimeElementSelectionAction,
   ) => void
   /** Trusted native media rendered in the SDK's declared viewport slot. */
+  outroFilm?: boolean
   trustedMedia?: ReactNode
   trustedMediaSlots?: Readonly<Record<string, ReactNode>>
   minimumSnapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
@@ -68,6 +71,35 @@ export function ThemeSandboxHost({
   onFallback?: () => void
 }) {
   const frame = useRef<HTMLIFrameElement>(null)
+  const lastFrame = useRef<HTMLCanvasElement>(null)
+  const revealed = useRef(false)
+  useLayoutEffect(() => {
+    if (outroFilm) {
+      return
+    }
+
+    revealed.current = false
+    const canvas = lastFrame.current
+
+    if (!canvas) {
+      return
+    }
+
+    if (
+      snapshot.phase === "closing" &&
+      canvas.width > 0 &&
+      !snapshot.reducedMotion
+    ) {
+      canvas.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 720,
+        easing: "ease-in-out",
+      })
+    } else {
+      canvas.width = 0
+    }
+
+    canvas.style.opacity = "0"
+  }, [outroFilm, snapshot.phase, snapshot.reducedMotion])
   const current = useRef({
     snapshot,
     onAnswer,
@@ -470,10 +502,16 @@ export function ThemeSandboxHost({
   }, [url, send, fail, captures])
   // Deliver the new Atelier frame before the host paints the outgoing scene.
   useLayoutEffect(() => {
+    // Keep the last painted story in the sandbox while the trusted
+    // full-stage movie buffers and dissolves over it.
+    if (outroFilm && !revealed.current) {
+      return
+    }
+
     if (atelierScene !== undefined && connection.current?.ready) {
       send()
     }
-  }, [atelierScene, snapshot, send])
+  }, [atelierScene, snapshot, send, outroFilm])
   useEffect(() => {
     if (atelierScene === undefined && connection.current?.ready) {
       send()
@@ -573,6 +611,23 @@ export function ThemeSandboxHost({
         }}
         className="h-full w-full border-0"
       />
+      {atelierScene !== undefined && (
+        <canvas
+          ref={lastFrame}
+          aria-hidden="true"
+          width={0}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            pointerEvents: "none",
+            opacity: 0,
+            zIndex: 3,
+          }}
+        />
+      )}
       {ready &&
         Object.entries(visibleLayouts).map(([key, rect]) => {
           const active =
@@ -592,11 +647,73 @@ export function ThemeSandboxHost({
               key={key}
               data-testid="package-runtime-media"
               data-runtime-media-key={key}
+              data-atelier-film={outroFilm || undefined}
+              onPlayingCapture={(event) => {
+                const movie = event.target
+                const layer = event.currentTarget
+
+                if (!outroFilm || !(movie instanceof HTMLVideoElement)) {
+                  return
+                }
+
+                function paint() {
+                  if (
+                    !layer.isConnected ||
+                    !(movie instanceof HTMLVideoElement)
+                  ) {
+                    return
+                  }
+
+                  const progress = (movie.currentTime * 1000) / dissolveMs
+                  layer.style.opacity = snapshot.reducedMotion
+                    ? "1"
+                    : String(blend(progress))
+
+                  if (progress >= 1) {
+                    if (!revealed.current) {
+                      revealed.current = true
+                      send()
+                    }
+                  } else if (
+                    !movie.paused &&
+                    !movie.ended &&
+                    movie.readyState >= 3
+                  ) {
+                    requestAnimationFrame(paint)
+                  }
+                }
+                paint()
+              }}
+              onErrorCapture={() => {
+                if (outroFilm) {
+                  revealed.current = true
+                  send()
+                }
+              }}
+              onEndedCapture={(event) => {
+                const canvas = lastFrame.current
+                const film = event.target
+
+                if (
+                  !outroFilm ||
+                  !canvas ||
+                  !(film instanceof HTMLVideoElement) ||
+                  !film.videoWidth
+                ) {
+                  return
+                }
+
+                canvas.width = film.videoWidth
+                canvas.height = film.videoHeight
+                canvas.getContext("2d")?.drawImage(film, 0, 0)
+                canvas.style.opacity = "1"
+              }}
               onLoadStartCapture={(event) => {
                 const filmElement = event.target
 
                 if (
                   atelierScene &&
+                  !outroFilm &&
                   filmElement instanceof HTMLVideoElement &&
                   filmElement.readyState < 2
                 ) {
@@ -606,7 +723,11 @@ export function ThemeSandboxHost({
               onLoadedDataCapture={(event) => {
                 const filmElement = event.target
 
-                if (atelierScene && filmElement instanceof HTMLVideoElement) {
+                if (
+                  atelierScene &&
+                  !outroFilm &&
+                  filmElement instanceof HTMLVideoElement
+                ) {
                   filmElement.style.transition = snapshot.reducedMotion
                     ? "none"
                     : "opacity 200ms ease-out"
@@ -615,6 +736,7 @@ export function ThemeSandboxHost({
               }}
               style={{
                 position: "absolute",
+                opacity: outroFilm ? 0 : undefined,
                 left: `${String(rect.x * 100)}%`,
                 top: `${String(rect.y * 100)}%`,
                 width: `${String(rect.width * 100)}%`,

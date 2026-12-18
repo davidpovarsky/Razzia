@@ -1602,8 +1602,36 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const publicConnected =
     participation?.connected ?? (manager ? connectedCount : 0)
   const publicAnswered = participation?.answered ?? 0
+  const outroUrl = "/media/atelier-curtain-ff0da62a.mp4"
+  const film =
+    atelier &&
+    scene.kind === "scene" &&
+    scene.scene.kind === "media" &&
+    scene.scene.mediaUrl === outroUrl
+  const curtain =
+    atelier && scene.kind === "scene" && scene.scene.kind === "closing"
+  const finale = film || curtain
   const isStoryReading =
     scene.kind === "scene" && scene.scene.preset === "story-live"
+
+  const warmFilm = atelier && isStoryReading && scene.scene.round === 3
+  useEffect(() => {
+    if (!warmFilm) {
+      return
+    }
+
+    const movie = document.createElement("video")
+    movie.preload = "auto"
+    movie.muted = true
+    movie.playsInline = true
+    movie.src = outroUrl
+    movie.load()
+
+    return () => {
+      movie.removeAttribute("src")
+      movie.load()
+    }
+  }, [warmFilm])
 
   return (
     <ExtensionStateProvider value={extensionState}>
@@ -1738,6 +1766,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 backgroundPresentation={backdrop}
                 onRuntimeStateChange={setPackageRuntimeState}
                 advancePending={advancing}
+                outroFilm={film}
                 trustedOverlay={undefined}
                 trustedMedia={
                   questionMedia && !playerAnswersOnly ? (
@@ -2026,10 +2055,19 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                   role === "player" ||
                   (scene.kind === "wait" && !waitingForFinale)
                 }
+                atelierFinale={
+                  finale
+                    ? {
+                        stage: film ? "film" : "curtain",
+                        root: showRootRef,
+                        volume: film ? (scene.scene.volume ?? 0.8) : 0.8,
+                      }
+                    : undefined
+                }
                 showTrack={referenceStoryTrack}
                 stageOwnsReveal={useV4 || Boolean(theme.definition.sandbox)}
                 cueId={
-                  waitingForFinale
+                  waitingForFinale || finale
                     ? undefined
                     : resolveNativePhaseAudioCue(scene.kind, props.audioCueId)
                 }
@@ -2042,7 +2080,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     CardAudioOverrides | undefined
                 }
                 sceneAudio={
-                  (isStoryReading || waitingForFinale
+                  (isStoryReading || waitingForFinale || finale
                     ? undefined
                     : props.sceneAudio) as never
                 }
@@ -2057,8 +2095,10 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     : (props.statusName ?? extensionState.phase)
                 }
                 epoch={extensionState.epoch}
-                soundtrackSlot={audioPolicy.slot}
-                continuityKey={audioPolicy.continuityKey}
+                soundtrackSlot={finale ? "recap" : audioPolicy.slot}
+                continuityKey={
+                  finale ? "round-story" : audioPolicy.continuityKey
+                }
                 paused={isPaused}
                 autoPlay={!manager || roomMediaReady}
                 showControls={manager && !isHostPresenting}
@@ -2092,7 +2132,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                   recap: t("extensions:audio.slotRecap", "Recap"),
                   finale: t("extensions:audio.slotFinale", "Finale"),
                 }}
-                hasCompetingMedia={props.hasCompetingMediaAudio}
+                hasCompetingMedia={!finale && props.hasCompetingMediaAudio}
               />
             )}
 

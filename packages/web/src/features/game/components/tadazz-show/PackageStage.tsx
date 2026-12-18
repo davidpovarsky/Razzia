@@ -97,6 +97,7 @@ export function PackageStage({
   backgroundUrl: incomingBackgroundUrl,
   backgroundFill: incomingBackgroundFill,
   trustedOverlay,
+  outroFilm,
   trustedMedia,
   stageAnimations,
   questionDecoration,
@@ -133,6 +134,7 @@ export function PackageStage({
   backgroundUrl?: string
   backgroundFill?: BackgroundFill
   trustedOverlay?: ReactNode
+  outroFilm?: boolean
   trustedMedia?: ReactNode
   stageAnimations?: CardStageAnimations
   questionDecoration?: QuestionDecoration
@@ -779,6 +781,7 @@ export function PackageStage({
             ? 3
             : undefined
         }
+        outroFilm={outroFilm}
         trustedMedia={trustedMedia}
         trustedMediaSlots={packageMediaLayers({
           theme,
