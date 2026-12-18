@@ -105,6 +105,7 @@ interface Props {
   onExit: () => void
   onStartGame?: () => void
   onAdvanceFallback?: () => void
+  onAdvanceRequest?: () => void
   onPresent?: () => void
   countdown?: { seconds: number; total: number } | null
 }
@@ -116,6 +117,7 @@ export const ManagerControlToolbar = ({
   onExit,
   onStartGame,
   onAdvanceFallback,
+  onAdvanceRequest,
   onPresent,
   countdown,
 }: Props) => {
@@ -260,6 +262,8 @@ export const ManagerControlToolbar = ({
   }, [epoch, gameId, isPaused, sendCommand])
 
   const handleNextScreen = useCallback(() => {
+    onAdvanceRequest?.()
+
     if (!gameId) {
       onAdvanceFallback?.()
 
@@ -283,7 +287,15 @@ export const ManagerControlToolbar = ({
         },
       })
     }
-  }, [gameId, onAdvanceFallback, isInterlude, epoch, phase, sendCommand])
+  }, [
+    gameId,
+    onAdvanceFallback,
+    onAdvanceRequest,
+    isInterlude,
+    epoch,
+    phase,
+    sendCommand,
+  ])
 
   // 2b. Previous Screen action (authoritative one-step back)
   const [reopenConfirmOpen, setReopenConfirmOpen] = useState(false)

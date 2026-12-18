@@ -468,11 +468,17 @@ export function ThemeSandboxHost({
       connection.current = null
     }
   }, [url, send, fail, captures])
-  useEffect(() => {
-    if (connection.current?.ready) {
+  // Deliver the new Atelier frame before the host paints the outgoing scene.
+  useLayoutEffect(() => {
+    if (atelierScene !== undefined && connection.current?.ready) {
       send()
     }
-  }, [snapshot, send])
+  }, [atelierScene, snapshot, send])
+  useEffect(() => {
+    if (atelierScene === undefined && connection.current?.ready) {
+      send()
+    }
+  }, [atelierScene, snapshot, send])
   useLayoutEffect(() => {
     captures.reset()
   }, [captures, snapshot])

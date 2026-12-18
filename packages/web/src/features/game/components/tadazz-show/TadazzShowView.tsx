@@ -317,6 +317,23 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     () => showSceneTransitionIdentity(scene),
     [scene],
   )
+  const [advanceFrom, setAdvanceFrom] = useState<string | null>(null)
+  const requestAdvance = useCallback(() => {
+    setAdvanceFrom(sceneIdentity)
+  }, [sceneIdentity])
+  const advancing = advanceFrom === sceneIdentity
+
+  useEffect(() => {
+    if (advanceFrom === null) {
+      return
+    }
+
+    // Recover on a rejected or lost command. Never retry the command here.
+    const timeout = setTimeout(() => setAdvanceFrom(null), advancing ? 1800 : 0)
+
+    return () => clearTimeout(timeout)
+  }, [advanceFrom, advancing])
+
   const waitingForFinale =
     scene.kind === "wait" && scene.key === "wait:finale-content"
   const showGameId =
@@ -1632,6 +1649,12 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                   props.statusName === STATUS.SHOW_ROOM ? onNext : undefined
                 }
                 onAdvanceFallback={onNext}
+                onAdvanceRequest={
+                  theme.definition.id === "yhs-atelier" &&
+                  scene.kind !== "lobby"
+                    ? requestAdvance
+                    : undefined
+                }
                 onPresent={onPresent}
                 countdown={countdown}
               />
@@ -1697,6 +1720,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 backgroundFill={backdrop?.fill}
                 backgroundPresentation={backdrop}
                 onRuntimeStateChange={setPackageRuntimeState}
+                advancePending={advancing}
                 trustedOverlay={undefined}
                 trustedMedia={
                   questionMedia && !playerAnswersOnly ? (

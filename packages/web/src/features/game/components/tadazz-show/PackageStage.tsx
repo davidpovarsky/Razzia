@@ -1,3 +1,4 @@
+import { AtelierAdvance } from "./AtelierAdvance"
 import {
   packageMediaLayers,
   packageMediaSlots,
@@ -72,6 +73,7 @@ export function PackageStage({
   onResolveStoryTie,
   onFallback,
   onRuntimeStateChange,
+  advancePending = false,
   backgroundPresentation: incomingBackgroundPresentation,
   backgroundUrl: incomingBackgroundUrl,
   backgroundFill: incomingBackgroundFill,
@@ -104,6 +106,7 @@ export function PackageStage({
   onResolveStoryTie?: (candidateIndex: number) => void
   children: ReactNode
   onFallback: () => void
+  advancePending?: boolean
   onRuntimeStateChange?: (state: "loading" | "active" | "fallback") => void
   backgroundPresentation?: NonNullable<
     RuntimeSnapshot["presentation"]
@@ -791,6 +794,12 @@ export function PackageStage({
         fallback={children}
         overlay={trustedOverlay}
       />
+      {atelier && (
+        <AtelierAdvance
+          active={advancePending || (holding && questionFamily && !voteLocked)}
+          reducedMotion={snapshot.reducedMotion}
+        />
+      )}
     </div>
   )
 }
