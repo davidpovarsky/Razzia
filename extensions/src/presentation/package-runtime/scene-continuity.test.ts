@@ -34,6 +34,47 @@ const pending = (id: string): PackageScenePresentation => ({
 })
 
 describe("package presentation across independent socket messages", () => {
+  it.each(["Round 1", "Round 2", "Round 3", "How to play", "Masterpiece 1"])(
+    "keeps a single outgoing frame from %s until the question is complete",
+    (title) => {
+      const display = createPackageSceneContinuity()
+      const opts = { holdPrepared: true, holdQuestionWait: true }
+      const previous: PackageScenePresentation = {
+        ...question("old"),
+        scene: {
+          kind: "scene",
+          key: title,
+          scene: { kind: "transition", title },
+        },
+      }
+      display.select("host", previous, opts)
+      const steps: Array<PackageScenePresentation["scene"]> = [
+        { kind: "start", key: "start", subject: "", time: 1 },
+        { kind: "wait", key: "wait::1", text: "" },
+        {
+          kind: "prepared",
+          key: "prepared:1",
+          questionNumber: 1,
+          totalAnswers: 4,
+        },
+        pending("next").scene,
+      ]
+      for (const scene of steps) {
+        expect(
+          display.select("host", { ...pending("next"), scene }, opts),
+        ).toEqual({
+          presentation: previous,
+          holding: true,
+        })
+      }
+      const next = question("next")
+      expect(display.select("host", next, opts)).toEqual({
+        presentation: next,
+        holding: false,
+      })
+    },
+  )
+
   it("keeps the display on its question through a transient wait, but releases it for a room change", () => {
     const display = createPackageSceneContinuity()
     const first = question("q1")

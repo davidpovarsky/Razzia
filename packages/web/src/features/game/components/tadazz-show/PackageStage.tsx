@@ -796,7 +796,9 @@ export function PackageStage({
       />
       {atelier && (
         <AtelierAdvance
-          active={advancePending || (holding && questionFamily && !voteLocked)}
+          // During preparation the selected scene is still the old one,
+          // including round cards, recaps and films. Never uncover it.
+          active={advancePending || (holding && !voteLocked)}
           reducedMotion={snapshot.reducedMotion}
         />
       )}

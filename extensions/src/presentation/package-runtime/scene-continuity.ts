@@ -64,16 +64,20 @@ export function createPackageSceneContinuity() {
 
       // A transient WAIT in the handoff must not map back to the lobby.
       // Only the display opts in. A player still receives their own WAIT.
-      const betweenQuestions =
+      const betweenScreens =
         holdQuestionWait &&
         next.scene.kind === "wait" &&
         (current?.scene.kind === "results" ||
           current?.scene.kind === "question" ||
-          current?.scene.kind === "voting") &&
+          current?.scene.kind === "voting" ||
+          current?.scene.kind === "scene") &&
         next.scene.key !== "wait:room" &&
         next.scene.key !== "wait:finale-content"
       const holding =
-        betweenQuestions ||
+        betweenScreens ||
+        (holdQuestionWait &&
+          next.scene.kind === "start" &&
+          current?.scene.kind === "scene") ||
         (holdPrepared && next.scene.kind === "prepared") ||
         (next.scene.kind === "wait" &&
           next.scene.key === "wait:question-content")
