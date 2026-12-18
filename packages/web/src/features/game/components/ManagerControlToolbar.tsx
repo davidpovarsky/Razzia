@@ -105,6 +105,7 @@ interface Props {
   onExit: () => void
   onStartGame?: () => void
   onAdvanceFallback?: () => void
+  joinOnStage?: boolean
   onAdvanceRequest?: () => void
   onPresent?: () => void
   countdown?: { seconds: number; total: number } | null
@@ -118,6 +119,7 @@ export const ManagerControlToolbar = ({
   onStartGame,
   onAdvanceFallback,
   onAdvanceRequest,
+  joinOnStage,
   onPresent,
   countdown,
 }: Props) => {
@@ -606,7 +608,7 @@ export const ManagerControlToolbar = ({
             <RoomLockButton className="hover:bg-accent shrink-0 rounded-lg bg-white px-3 py-2 font-semibold text-black shadow-md" />
           )}
 
-          {isWaitingRoom && !isPreLobby && !join.pending && (
+          {!joinOnStage && isWaitingRoom && !isPreLobby && !join.pending && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-sm font-semibold text-white">
               {join.dialNumber && (
                 <span>

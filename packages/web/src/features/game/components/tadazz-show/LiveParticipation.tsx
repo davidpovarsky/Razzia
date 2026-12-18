@@ -6,10 +6,12 @@ export function LiveParticipation({
   connected,
   answered,
   voting,
+  inline = false,
 }: {
   connected: number
   answered: number
   voting: boolean
+  inline?: boolean
 }) {
   const { t } = useTranslation()
 
@@ -19,7 +21,11 @@ export function LiveParticipation({
       aria-live="polite"
       aria-atomic="true"
       data-testid="tadazz-live-participation"
-      className="font-display pointer-events-none absolute bottom-3 left-3 z-40 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-black/40 px-3 py-1.5 text-sm font-semibold text-white"
+      className={
+        inline
+          ? "font-display flex items-center gap-3 font-semibold"
+          : "font-display pointer-events-none absolute bottom-3 left-3 z-40 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-black/40 px-3 py-1.5 text-sm font-semibold text-white"
+      }
     >
       <span
         className="flex items-center gap-2"

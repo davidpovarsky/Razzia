@@ -297,6 +297,7 @@ export function LegacyStageAudio({
 }
 
 export function HostPresenceButton({
+  hideCount,
   hostPresence,
   players,
   totalPlayers,
@@ -304,6 +305,7 @@ export function HostPresenceButton({
   open,
   onClick,
 }: {
+  hideCount?: boolean
   hostPresence: HostPresenceSnapshot | null
   players: Player[]
   totalPlayers: number | null
@@ -325,6 +327,11 @@ export function HostPresenceButton({
         type="button"
         onClick={onClick}
         data-testid="host-bottom-players-btn"
+        aria-label={
+          hideCount
+            ? t("extensions:roster.playersButton", "Players")
+            : undefined
+        }
         aria-haspopup="dialog"
         aria-expanded={open}
         className={clsx(
@@ -341,24 +348,26 @@ export function HostPresenceButton({
             {t("extensions:billing.practiceRoom")}
           </span>
         )}
-        <span data-testid="host-connected-counter">
-          {(() => {
-            const connectedCount =
-              hostPresence?.connectedNow ??
-              players.filter((p) => p.connected).length
-            const registeredCount =
-              hostPresence?.registeredTotal ?? totalPlayers ?? players.length
+        {!hideCount && (
+          <span data-testid="host-connected-counter">
+            {(() => {
+              const connectedCount =
+                hostPresence?.connectedNow ??
+                players.filter((p) => p.connected).length
+              const registeredCount =
+                hostPresence?.registeredTotal ?? totalPlayers ?? players.length
 
-            if (
-              (registeredCount > 0 && registeredCount !== connectedCount) ||
-              hostPresence
-            ) {
-              return `${connectedCount} / ${registeredCount}`
-            }
+              if (
+                (registeredCount > 0 && registeredCount !== connectedCount) ||
+                hostPresence
+              ) {
+                return `${connectedCount} / ${registeredCount}`
+              }
 
-            return String(connectedCount)
-          })()}
-        </span>
+              return String(connectedCount)
+            })()}
+          </span>
+        )}
         <span className="ml-1 hidden items-center gap-1 rounded bg-white/20 px-2 py-0.5 text-xs font-semibold sm:inline-flex">
           <PhoneCall className="size-3" />
           {t("extensions:roster.playersButton", "Players")}

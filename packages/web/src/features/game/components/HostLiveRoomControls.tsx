@@ -26,6 +26,7 @@ interface Props {
   extensionState: ExtensionStateEnvelope | null
   isConnected: boolean
   totalPlayers: number | null
+  joinOnStage?: boolean
   showLock?: boolean
 }
 
@@ -35,6 +36,7 @@ export function HostLiveRoomControls({
   extensionState,
   isConnected,
   totalPlayers,
+  joinOnStage,
   showLock = true,
 }: Props) {
   const { t } = useTranslation()
@@ -57,6 +59,7 @@ export function HostLiveRoomControls({
     <>
       <HostGuestJoinToggle />
       <HostPresenceButton
+        hideCount={joinOnStage}
         hostPresence={presence}
         players={players}
         totalPlayers={totalPlayers}
@@ -77,9 +80,11 @@ export function HostLiveRoomControls({
               className="host-room-pin-trigger"
             >
               <Hash className="size-4" aria-hidden="true" />
-              <bdi dir="ltr" data-testid="host-room-footer-pin">
-                {pin}
-              </bdi>
+              {!joinOnStage && (
+                <bdi dir="ltr" data-testid="host-room-footer-pin">
+                  {pin}
+                </bdi>
+              )}
             </Button>
           </Dialog.Trigger>
           <DialogPortal legacy>

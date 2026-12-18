@@ -104,6 +104,8 @@ import { useTimerBeeps } from "./use-timer-beeps"
 import { useTadazzRawStatus } from "./raw-status-context"
 import { TadazzAnswerPad } from "./TadazzAnswerPad"
 import { usePlayerAnswer } from "../use-player-answer"
+import { useRoomJoin } from "@razzia/extensions/presentation/room-join"
+import { AtelierJoinLine } from "./AtelierJoinLine"
 import { LiveParticipation } from "./LiveParticipation"
 import {
   TadazzConnectingScreen,
@@ -1453,6 +1455,19 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const packageHasCustomControls = Boolean(
     theme.definition.sandbox && packageRuntimeState !== "fallback",
   )
+  const atelier =
+    theme.definition.id === "yhs-atelier" &&
+    packageHasCustomControls &&
+    role !== "player"
+  const stageJoin = useRoomJoin({
+    inviteCode: atelier ? (lobbyCode ?? invitation) : undefined,
+    managerLocked:
+      manager && managerState.gameId === showGameId
+        ? managerState.locked
+        : undefined,
+    role: manager ? "manager" : "spectator",
+    envelope: atelier ? extensionState : undefined,
+  })
   const showPad =
     isPlayer &&
     scene.kind === "voting" &&
@@ -1641,6 +1656,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
             !isHostPresenting &&
             (isEnhanced ? (
               <ManagerControlToolbar
+                joinOnStage={atelier}
                 statusName={props.statusName ?? null}
                 extensionState={extensionState}
                 questionStates={questionStates}
@@ -1901,7 +1917,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 )}
               </PackageStage>
             </NativeCompositionBoundary>
-            {role !== "player" && (
+            {role !== "player" && !atelier && (
               <LiveParticipation
                 connected={publicConnected}
                 answered={publicAnswered}
@@ -1979,6 +1995,33 @@ function TadazzShowContent(props: TadazzShowViewProps) {
 
           {/* Audio controls change width at the voting boundary. Keep the
               room controls on the same row so the stage cannot recenter. */}
+          {atelier && scene.kind !== "lobby" && (
+            <div
+              data-testid="atelier-stage-footer"
+              dir="ltr"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 8,
+                flexWrap: "wrap",
+                flexShrink: 0,
+                background: "#491633",
+                color: "#fff0f3",
+                padding: "0.16em 1.2vw",
+                fontSize: "clamp(12px, min(1.48vw, 2.38vh), 36px)",
+                lineHeight: 1.2,
+              }}
+            >
+              <LiveParticipation
+                inline
+                connected={publicConnected}
+                answered={publicAnswered}
+                voting={scene.kind === "voting" && votingOpen}
+              />
+              <AtelierJoinLine join={stageJoin} />
+            </div>
+          )}
           <HostFooter
             active={manager && !isHostPresenting}
             stable={
@@ -2082,6 +2125,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                     data-testid="tadazz-host-controls"
                   >
                     <HostLiveRoomControls
+                      joinOnStage={atelier}
                       extensionState={extensionState}
                       totalPlayers={totalPlayers}
                       isConnected={isConnected}
