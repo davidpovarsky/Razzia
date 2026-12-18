@@ -104,23 +104,49 @@ export function formatLobbyDialNumber(number: string, country?: "il" | "uk") {
   return `0${grouped}`
 }
 
+/** A second join method (web) does not imply a second phone line. */
+export function displayRegionalDialNumbers(regional: unknown) {
+  const lines: Partial<Record<"il" | "uk", string>> = {}
+
+  if (!regional || typeof regional !== "object" || Array.isArray(regional)) {
+    return lines
+  }
+
+  for (const country of ["il", "uk"] as const) {
+    const value = (regional as Record<string, unknown>)[country]
+
+    if (
+      typeof value !== "string" ||
+      !/^[+0-9 ()-]{5,32}$/u.test(value) ||
+      !/\d/u.test(value)
+    ) {
+      continue
+    }
+
+    lines[country] = formatLobbyDialNumber(value.trim(), country)
+  }
+  const { il, uk } = lines
+
+  if (
+    il &&
+    uk &&
+    regionalDialParts(il)?.country === "il" &&
+    regionalDialParts(uk)?.country === "uk"
+  ) {
+    return { il: `+972 ${il.slice(1)}`, uk: `+44 ${uk.slice(1)}` }
+  }
+
+  return lines
+}
+
 /** Format only explicit public dial-in numbers, never private roster contacts. */
 export function displayLobbyDialNumbers(directory?: {
   dialNumber?: unknown
   dialNumbers?: unknown
 }): string | undefined {
-  const regional = directory?.dialNumbers
-  const numbers =
-    regional && typeof regional === "object" && !Array.isArray(regional)
-      ? (["il", "uk"] as const).flatMap((country) => {
-          const value = (regional as Record<string, unknown>)[country]
-
-          return typeof value === "string" && /^[+0-9 ()-]{5,32}$/u.test(value)
-            ? [formatLobbyDialNumber(value.trim(), country)]
-            : []
-        })
-      : []
-  // A regional map means both regions were selected, even if one line is unavailable.
+  const numbers = Object.values(
+    displayRegionalDialNumbers(directory?.dialNumbers),
+  )
 
   if (numbers.length) {
     return [...new Set(numbers)].join(" / ")

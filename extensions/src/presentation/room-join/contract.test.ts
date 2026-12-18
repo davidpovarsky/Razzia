@@ -201,7 +201,7 @@ it("displays both selected regional lines with the current room QR, respecting l
     pinRequired: true,
   }
   const join = resolveRoomJoin({ ...room, directory })
-  expect(join.dialNumber).toBe("079 555 0000 / 020 7946 0000")
+  expect(join.dialNumber).toBe("+972 79 555 0000 / +44 20 7946 0000")
   expect(join.qrUrl).toBe("https://show.example.invalid/game?pin=246810")
   expect(join.displayPin).toBe("246810")
   expect(
@@ -246,14 +246,29 @@ describe("single-country public dial-in display", () => {
     },
   )
 
-  it("uses local formats for the explicit dual-region selection", () => {
+  it("adds country codes only when both regional lines are displayed", () => {
     expect(
       displayLobbyDialNumbers({
         dialNumbers: { il: "079-555-0000", uk: "020 7946 0000" },
       }),
-    ).toBe("079 555 0000 / 020 7946 0000")
+    ).toBe("+972 79 555 0000 / +44 20 7946 0000")
     expect(
       displayLobbyDialNumbers({ dialNumbers: { uk: "+442079460000" } }),
     ).toBe("020 7946 0000")
+    expect(
+      displayLobbyDialNumbers({
+        dialNumbers: { il: "+97235550000", uk: "     " },
+      }),
+    ).toBe("03 555 0000")
+    expect(
+      displayLobbyDialNumbers({
+        dialNumbers: { il: "+442079460000", uk: "02079460000" },
+      }),
+    ).toBe("020 7946 0000")
+    expect(
+      displayLobbyDialNumbers({
+        dialNumbers: { il: "00972 (0)50 123 4567", uk: "0044 (0)330 6131984" },
+      }),
+    ).toBe("+972 50 123 4567 / +44 330 613 1984")
   })
 })

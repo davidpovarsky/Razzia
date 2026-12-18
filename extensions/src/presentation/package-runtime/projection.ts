@@ -1,6 +1,6 @@
 import {
   displayLobbyDialNumbers,
-  formatLobbyDialNumber,
+  displayRegionalDialNumbers,
 } from "../room-join/contract"
 import { packageDecorationKey } from "./media-descriptors"
 import {
@@ -794,14 +794,7 @@ function projectPublicSceneData(
       animateConnections: lobby.animateConnections,
       ...(lobby.joinMode !== "web-only" && lobby.dialNumbers
         ? {
-            dialNumbers: {
-              il:
-                lobby.dialNumbers.il &&
-                formatLobbyDialNumber(lobby.dialNumbers.il, "il"),
-              uk:
-                lobby.dialNumbers.uk &&
-                formatLobbyDialNumber(lobby.dialNumbers.uk, "uk"),
-            },
+            dialNumbers: displayRegionalDialNumbers(lobby.dialNumbers),
           }
         : {}),
     }

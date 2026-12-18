@@ -421,7 +421,7 @@ describe("public package scene projection", () => {
     ).toBe(false)
   })
 
-  it("projects local lines for themed lobbies and hides them in web-only mode", () => {
+  it("projects both country codes for themed lobbies and hides them in web-only mode", () => {
     const projectLobby = (joinMode: "phone-only" | "web-only") =>
       projectPackageScene({
         scene: { kind: "lobby", key: "lobby" },
@@ -433,8 +433,19 @@ describe("public package scene projection", () => {
         },
       })
     const phone = projectLobby("phone-only")
-    expect(phone.joinPhoneNumber).toBe("077 226 3533 / 0330 613 1984")
-    expect(phone.lobby?.dialNumbers?.uk).toBe("0330 613 1984")
+    expect(phone.joinPhoneNumber).toBe("+972 77 226 3533 / +44 330 613 1984")
+    expect(phone.lobby?.dialNumbers).toEqual({
+      uk: "+44 330 613 1984",
+      il: "+972 77 226 3533",
+    })
+    const single = projectPackageScene({
+      scene: { kind: "lobby", key: "lobby" },
+      serverTime: 0,
+      paused: false,
+      lobby: { joinMode: "both", dialNumbers: { uk: "+443306131984" } },
+    })
+    expect(single.joinPhoneNumber).toBe("0330 613 1984")
+    expect(single.lobby?.dialNumbers).toEqual({ uk: "0330 613 1984" })
     const web = projectLobby("web-only")
     expect(web.joinPhoneNumber).toBeUndefined()
     expect(web.lobby?.dialNumbers).toBeUndefined()
