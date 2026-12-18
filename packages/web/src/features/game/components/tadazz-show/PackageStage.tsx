@@ -4,6 +4,8 @@ import {
   packageMediaSlots,
 } from "@razzia/extensions/presentation/package-runtime/media-slots"
 import {
+  memo,
+  type ComponentProps,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -42,6 +44,23 @@ import type { BackgroundFill } from "@razzia/extensions/core/background-fill"
 import { usePackageBackgroundFill } from "@razzia/extensions/presentation/package-runtime/use-package-background-fill"
 import { requestAuthHeaders } from "@razzia/web/lib/request-auth"
 import type { PublicLobbyDirectory } from "./lobby-directory"
+
+// Freeze only the read-only Atelier presentation during an incomplete
+// handoff. A new URL, role, room or theme always starts fresh admission.
+const StageDocument = memo(
+  function StageDocument(
+    props: ComponentProps<typeof ThemeSandboxHost> & { holdDisplay: boolean },
+  ) {
+    return <ThemeSandboxHost {...props} />
+  },
+  (previous, next) =>
+    next.holdDisplay &&
+    previous.url === next.url &&
+    previous.snapshot.roomId === next.snapshot.roomId &&
+    previous.snapshot.role === next.snapshot.role &&
+    !previous.snapshot.canResolveStoryTie &&
+    !previous.snapshot.canAnswer,
+)
 
 interface CapabilityIdentity {
   key: string
@@ -216,7 +235,7 @@ export function PackageStage({
   const lifetimeKey = JSON.stringify([frame.scope, frame.generation])
   const frameKey = JSON.stringify([
     frame.scope,
-    atelier && questionFamily ? "questions" : frame.generation,
+    atelier ? "atelier-display" : frame.generation,
   ])
   // Project newly arriving images into the prepared document in place.
   // Unmounting it while media loads spends the root-owned reading interval
@@ -310,7 +329,7 @@ export function PackageStage({
     () => [...new Set(imageKey.split("|").filter(Boolean))],
     [imageKey],
   )
-  const assetKey = JSON.stringify([sourceDigest, imageKey])
+  const assetKey = JSON.stringify([frameScope, imageKey])
   useEffect(() => {
     if (!sourceDigest || capability.status !== "pending") {
       return
@@ -394,7 +413,7 @@ export function PackageStage({
           return null
         }
 
-        return new Promise<[string, string]>((resolve) => {
+        const item = await new Promise<[string, string]>((resolve) => {
           const reader = new FileReader()
           reader.onload = () =>
             resolve([
@@ -404,6 +423,16 @@ export function PackageStage({
           reader.onerror = () => resolve([image, ""])
           reader.readAsDataURL(blob)
         })
+
+        const [, imageData] = item
+
+        if (atelier && imageData) {
+          const photo = new Image()
+          photo.src = imageData
+          await photo.decode()
+        }
+
+        return item
       }),
     )
       .then((items) => {
@@ -429,7 +458,7 @@ export function PackageStage({
       alive = false
       controller.abort()
     }
-  }, [sourceDigest, imageUrls, assetKey])
+  }, [sourceDigest, imageUrls, assetKey, atelier])
   const [questionAdmission] = useState(() => createPackageQuestionAdmission())
   const capabilityPending = capability.status === "pending"
   const capabilityUnavailable = capability.status === "unavailable"
@@ -719,8 +748,14 @@ export function PackageStage({
 
   return (
     <div ref={observeRuntimeViewport} className="relative h-full w-full">
-      <ThemeSandboxHost
+      <StageDocument
         key={frameKey}
+        holdDisplay={
+          atelier &&
+          !retainingRuntimeFallback &&
+          (holding || assetsPending) &&
+          mountedFrameKey === frameKey
+        }
         atelierScene={
           atelier
             ? questionFamily
@@ -796,8 +831,6 @@ export function PackageStage({
       />
       {atelier && (
         <AtelierAdvance
-          // During preparation the selected scene is still the old one,
-          // including round cards, recaps and films. Never uncover it.
           active={advancePending || (holding && !voteLocked)}
           reducedMotion={snapshot.reducedMotion}
         />

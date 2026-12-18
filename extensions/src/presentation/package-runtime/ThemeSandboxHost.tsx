@@ -592,6 +592,27 @@ export function ThemeSandboxHost({
               key={key}
               data-testid="package-runtime-media"
               data-runtime-media-key={key}
+              onLoadStartCapture={(event) => {
+                const filmElement = event.target
+
+                if (
+                  atelierScene &&
+                  filmElement instanceof HTMLVideoElement &&
+                  filmElement.readyState < 2
+                ) {
+                  filmElement.style.opacity = "0"
+                }
+              }}
+              onLoadedDataCapture={(event) => {
+                const filmElement = event.target
+
+                if (atelierScene && filmElement instanceof HTMLVideoElement) {
+                  filmElement.style.transition = snapshot.reducedMotion
+                    ? "none"
+                    : "opacity 200ms ease-out"
+                  filmElement.style.opacity = "1"
+                }
+              }}
               style={{
                 position: "absolute",
                 left: `${String(rect.x * 100)}%`,
