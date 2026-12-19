@@ -16,15 +16,18 @@ export function registerGameExtensionHandlers(
   })
 
   socket.on(EVENTS.EXTENSIONS.COMMAND, (command, ack) =>
-    withManagerGame(command.gameId, socket, (game) => {
-      try {
-        const result = game.handleExtensionCommand(command)
-        ack?.(result)
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err)
-        ack?.({ success: false, error: message })
-        socket.emit(EVENTS.GAME.ERROR_MESSAGE, message)
-      }
+    withManagerGame(command.gameId, socket, {
+      allow: (game) => {
+        try {
+          const result = game.handleExtensionCommand(command)
+          ack?.(result)
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err)
+          ack?.({ success: false, error: message })
+          socket.emit(EVENTS.GAME.ERROR_MESSAGE, message)
+        }
+      },
+      deny: (error) => ack?.({ success: false, error }),
     }),
   )
 

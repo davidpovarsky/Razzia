@@ -16,17 +16,24 @@ const resolveGame = (gameId: string | undefined): Game | undefined =>
 export const withManagerGame = (
   gameId: string | undefined,
   socket: Socket,
-  callback: GameCallback,
+  handler:
+    GameCallback | { allow: GameCallback; deny: (error: string) => void },
 ): void => {
+  const { allow: callback, deny } =
+    typeof handler === "function"
+      ? { allow: handler, deny: undefined }
+      : handler
   const game = resolveGame(gameId)
 
   if (!game) {
+    deny?.("errors:game.notFound")
     socket.emit("game:errorMessage", "errors:game.notFound")
 
     return
   }
 
   if (!canSocketHostGame(socket, game)) {
+    deny?.("errors:auth.unauthorized")
     socket.emit("game:errorMessage", "errors:auth.unauthorized")
 
     return

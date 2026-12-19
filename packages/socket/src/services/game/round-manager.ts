@@ -65,6 +65,7 @@ type SendFn = <T extends Status>(
 
 export interface RoundManagerOptions extends ShowRoundHooks {
   directQuestionHandoff?: boolean
+  atelierEntrance?: boolean
   quizz: Quizz
   players: PlayerManager
   cooldown: CooldownTimer
@@ -980,6 +981,16 @@ export class RoundManager {
       return
     }
 
+    // Keep the native entrance outside the phone acceptance interval.
+    if (this.opts.atelierEntrance) {
+      this.broadcastVotingQuestion(Date.now() + 2 * SECOND_MS)
+      const presented = await this.cancellableSleep(2, gen)
+
+      if (!presented || this.generation !== gen || !this.started) {
+        return
+      }
+    }
+
     this.startTime = Date.now()
     this.acceptingAnswers = true
     this.votingStartsAt = this.startTime
@@ -999,7 +1010,7 @@ export class RoundManager {
     this.voteCompletion ??= "elapsed"
     this.runStep(0)
   }
-  private broadcastVotingQuestion(): void {
+  private broadcastVotingQuestion(presentUntil?: number): void {
     this.opts.broadcast(STATUS.SELECT_ANSWER, {
       questionNumber: this.currentQuestion + 1,
       questionId: this.opts.getQuestionId?.(this.currentQuestion),
@@ -1010,7 +1021,9 @@ export class RoundManager {
       totalPlayer: this.opts.players.count(),
       questionType: this.question.type,
       options: this.question.options,
-      answersOnly: this.opts.getSettings().answersOnly,
+      answersOnly:
+        presentUntil !== undefined || this.opts.getSettings().answersOnly,
+      ...(presentUntil !== undefined ? { votingStartsAt: presentUntil } : {}),
       playMode: this.isSurvey() ? "survey" : "quiz",
       ...(this.votingStartsAt !== null
         ? {
