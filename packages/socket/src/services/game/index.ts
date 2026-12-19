@@ -342,6 +342,12 @@ class Game {
 
     const getRoundIndex = () => this.round.currentQuestionIndex
     this.round = new RoundManager({
+      directQuestionHandoff: Boolean(
+        !this.hasMixedThemes &&
+        runtimeExtras &&
+        "defaults" in runtimeExtras &&
+        runtimeExtras.defaults.showTheme?.id === "yhs-atelier",
+      ),
       quizz,
       players: this.playerManager,
       cooldown: this.cooldown,

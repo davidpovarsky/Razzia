@@ -755,7 +755,10 @@ export function PackageStage({
         holdDisplay={
           atelier &&
           !retainingRuntimeFallback &&
-          (holding || assetsPending) &&
+          (holding ||
+            (advancePending && scene.kind === "results") ||
+            (assetsPending &&
+              (scene.kind !== "question" || Boolean(questionImage)))) &&
           mountedFrameKey === frameKey
         }
         atelierScene={

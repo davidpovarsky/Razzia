@@ -25,7 +25,12 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-function fixture(cooldown = 15, time = 20, overrides: Partial<Question> = {}) {
+function fixture(
+  cooldown = 15,
+  time = 20,
+  options: Partial<Question> & { directQuestionHandoff?: boolean } = {},
+) {
+  const { directQuestionHandoff = false, ...overrides } = options
   const fake = createFakeIo()
   const players = new PlayerManager({
     io: fake.io,
@@ -44,6 +49,7 @@ function fixture(cooldown = 15, time = 20, overrides: Partial<Question> = {}) {
   const round = new RoundManager({
     io: fake.io,
     gameId: "sequence",
+    directQuestionHandoff,
     players,
     quizz: createQuizz([
       createQuestion({ cooldown, time, ...overrides }),
@@ -66,6 +72,28 @@ function fixture(cooldown = 15, time = 20, overrides: Partial<Question> = {}) {
 }
 
 describe("system question-to-voting authority", () => {
+  it("sends the next Atelier question immediately without replaying the preparation cue", async () => {
+    const { round, events, player } = fixture(15, 25, {
+      directQuestionHandoff: true,
+    })
+    expect(events.at(-1)?.name).toBe(STATUS.SHOW_PREPARED)
+    await vi.advanceTimersByTimeAsync(2000)
+    const previous = events.length
+    const clicked = Date.now()
+    round.startQuestionAtIndex(1)
+    expect(events.slice(previous).map((event) => event.name)).toEqual([
+      STATUS.SHOW_QUESTION,
+    ])
+    expect(events.at(-1)?.data.questionNumber).toBe(2)
+    expect(events.at(-1)?.at).toBe(clicked)
+    expect(events.at(-1)?.data).not.toHaveProperty("answers")
+    await vi.advanceTimersByTimeAsync(QUESTION_LEAD_IN_MS - 1)
+    expect(round.selectAnswer(player, [0]).accepted).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(events.at(-1)?.name).toBe(STATUS.SELECT_ANSWER)
+    expect(round.getRemainingSeconds()).toBe(25)
+  })
+
   it.each([
     { type: "estimation" },
     {

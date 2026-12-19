@@ -64,6 +64,7 @@ type SendFn = <T extends Status>(
 ) => void
 
 export interface RoundManagerOptions extends ShowRoundHooks {
+  directQuestionHandoff?: boolean
   quizz: Quizz
   players: PlayerManager
   cooldown: CooldownTimer
@@ -942,15 +943,19 @@ export class RoundManager {
       total: this.opts.quizz.questions.length,
     })
 
-    this.opts.broadcast(STATUS.SHOW_PREPARED, {
-      totalAnswers: this.question.answers.length,
-      questionNumber: this.currentQuestion + 1,
-      questionType: this.question.type,
-    })
-    const prepared = await this.cancellableSleep(2, gen)
+    // Atelier has its own question entrance. Between questions, publish
+    // the new title and its music phase in the same turn as the counter.
+    if (!this.opts.directQuestionHandoff || this.currentQuestion === 0) {
+      this.opts.broadcast(STATUS.SHOW_PREPARED, {
+        totalAnswers: this.question.answers.length,
+        questionNumber: this.currentQuestion + 1,
+        questionType: this.question.type,
+      })
+      const prepared = await this.cancellableSleep(2, gen)
 
-    if (!prepared || this.generation !== gen || !this.started) {
-      return
+      if (!prepared || this.generation !== gen || !this.started) {
+        return
+      }
     }
 
     // The reading interval belongs to the platform, never to a theme or an
