@@ -160,6 +160,36 @@ describe("room creation retry identity", () => {
     expect(Registry.getInstance().getGameCount()).toBe(0)
   })
 
+  it("resumes a live room only for an opted-in launch by its owner", async () => {
+    const first = await create({ quizzId: quizA, requestId: randomUUID() })
+    expect(first.status).toBe(201)
+    const room = (await first.json()) as { gameId: string; inviteCode: string }
+
+    const secondDevice = await create({
+      quizzId: quizA,
+      requestId: randomUUID(),
+      resumeActive: true,
+    })
+    expect(secondDevice.ok).toBe(true)
+    expect(await secondDevice.json()).toMatchObject({
+      ...room,
+      resumed: true,
+    })
+    expect(
+      (await create({ quizzId: quizA, resumeActive: true }, tokenB)).status,
+    ).toBe(404)
+    expect(Registry.getInstance().getGameCount()).toBe(1)
+
+    const deliberateNewRoom = await create({
+      quizzId: quizA,
+      requestId: randomUUID(),
+    })
+    expect(deliberateNewRoom.status).toBe(201)
+    const newRoom = (await deliberateNewRoom.json()) as { gameId: string }
+    expect(newRoom.gameId).not.toBe(room.gameId)
+    expect(Registry.getInstance().getGameCount()).toBe(2)
+  })
+
   it("allows a fresh room once the original volatile room has been removed", async () => {
     const body = { quizzId: quizA, requestId: randomUUID() }
     const first = (await (await create(body)).json()) as { gameId: string }
