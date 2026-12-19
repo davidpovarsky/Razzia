@@ -347,7 +347,8 @@ class Game {
         runtimeExtras &&
         "defaults" in runtimeExtras &&
         runtimeExtras.defaults.showTheme?.id === "yhs-atelier" &&
-        runtimeExtras.defaults.showTheme.version === "1.0.45",
+        (runtimeExtras.defaults.showTheme.version === "1.0.45" ||
+          runtimeExtras.defaults.showTheme.version === "1.0.46"),
       ),
       directQuestionHandoff: Boolean(
         !this.hasMixedThemes &&
@@ -1030,7 +1031,7 @@ class Game {
     this.io.to(this._manager.id).emit(EVENTS.MANAGER.LOCK_UPDATED, locked)
   }
 
-  // ── Spectator / Audience Projector ──────────────────────────────────────────
+  // â”€â”€ Spectator / Audience Projector â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   hasSpectatorSocket(socketId: string): boolean {
     return this.spectatorSocketIds.has(socketId)
@@ -1083,7 +1084,7 @@ class Game {
     return sanitizeAudienceStatus(statusData, this.round.isSurvey())
   }
 
-  // ── Status broadcasting ──────────────────────────────────────────────────
+  // â”€â”€ Status broadcasting â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   private broadcastStatus<T extends Status>(status: T, data: StatusDataMap[T]) {
     const statusData = { name: status, data }
