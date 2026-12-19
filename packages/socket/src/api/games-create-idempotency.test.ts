@@ -36,8 +36,8 @@ let quizA = "",
   anotherQuizA = "",
   quizB = ""
 
-const create = (body: unknown, token = tokenA) =>
-  app.request("/api/games", {
+const create = (body: unknown, token = tokenA, path = "/api/games") =>
+  app.request(path, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -188,6 +188,58 @@ describe("room creation retry identity", () => {
     const newRoom = (await deliberateNewRoom.json()) as { gameId: string }
     expect(newRoom.gameId).not.toBe(room.gameId)
     expect(Registry.getInstance().getGameCount()).toBe(2)
+  })
+
+  it("routes native resume and request retries to the retained generation", async () => {
+    const shared = mkdtempSync(join(root, "launch-affinity-"))
+    vi.stubEnv("TADAZZ_RELEASE_ROOM_RESERVATIONS_DIR", shared)
+    vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-a")
+
+    try {
+      const body = { quizzId: quizA, requestId: randomUUID() }
+      const first = await create(body)
+      expect(first.status).toBe(201)
+      const original = (await first.json()) as {
+        gameId: string
+        inviteCode: string
+      }
+      const location = `/api/games?gameId=${original.gameId}`
+      vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-b")
+
+      const retry = await create(body)
+      expect(retry.status).toBe(307)
+      expect(retry.headers.get("Location")).toBe(location)
+      const resumeBody = {
+        quizzId: quizA,
+        requestId: randomUUID(),
+        resumeActive: true,
+      }
+      const resume = await create(resumeBody)
+      expect(resume.status).toBe(307)
+      expect(resume.headers.get("Location")).toBe(location)
+      expect((await create(body, tokenB)).status).toBe(404)
+      expect(Registry.getInstance().getGameCount()).toBe(1)
+
+      vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-a")
+      expect(await (await create(body, tokenA, location)).json()).toEqual(
+        original,
+      )
+      expect(await (await create(resumeBody, tokenA, location)).json()).toEqual(
+        {
+          ...original,
+          resumed: true,
+        },
+      )
+
+      vi.stubEnv("TADAZZ_RELEASE_GENERATION", "template-b")
+      const fresh = await create({ quizzId: quizA, requestId: randomUUID() })
+      expect(fresh.status).toBe(201)
+      expect(await fresh.json()).not.toMatchObject({ gameId: original.gameId })
+      expect(Registry.getInstance().getGameCount()).toBe(2)
+    } finally {
+      vi.stubEnv("TADAZZ_RELEASE_ROOM_RESERVATIONS_DIR", "")
+      vi.stubEnv("TADAZZ_RELEASE_GENERATION", "")
+    }
   })
 
   it("allows a fresh room once the original volatile room has been removed", async () => {

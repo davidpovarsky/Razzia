@@ -28,6 +28,8 @@ import { Server as ServerIO } from "socket.io"
 import type { z } from "zod"
 import { observeActivityHttp } from "./services/activity-http"
 import { ReleaseDrainingError } from "./services/release-admission"
+import { RoomInviteRoutingUnavailable } from "./services/room-invite-reservation"
+import { RoomLaunchRedirect } from "./services/room-launch-affinity"
 
 const eventValidators: Partial<Record<string, z.ZodType>> =
   clientEventValidators
@@ -55,6 +57,39 @@ app.onError((error, c) => {
     return c.json(
       { error: "errors:api.serverError", reason: "release_draining" },
       503,
+    )
+  }
+
+  if (error instanceof RoomLaunchRedirect) {
+    const target = new URL(c.req.url)
+    const launchPath =
+      target.pathname === "/api/games" ||
+      /^\/api\/client-access\/games\/[^/]+\/launch$/u.test(target.pathname)
+
+    if (
+      c.req.method !== "POST" ||
+      !launchPath ||
+      target.searchParams.get("gameId") === error.gameId
+    ) {
+      return c.json(
+        {
+          error: "errors:api.serverError",
+          reason: "room_affinity_unavailable",
+        },
+        StatusCodes.SERVICE_UNAVAILABLE,
+      )
+    }
+
+    target.searchParams.set("gameId", error.gameId)
+    c.header("Cache-Control", "no-store")
+    return c.redirect(target.pathname + target.search, 307)
+  }
+
+  if (error instanceof RoomInviteRoutingUnavailable) {
+    c.header("Retry-After", "1")
+    return c.json(
+      { error: "errors:api.serverError", reason: "room_affinity_unavailable" },
+      StatusCodes.SERVICE_UNAVAILABLE,
     )
   }
 

@@ -1,4 +1,6 @@
 import { DatabaseSync } from "node:sqlite"
+import { resolveSiteMaintenance } from "./site-maintenance"
+import { verifySharedSiteSchema } from "./site-schema"
 import fs, { chmodSync, mkdirSync } from "node:fs"
 import { basename, dirname, resolve, sep } from "node:path"
 import { accountsEnabled } from "./account-scope"
@@ -496,38 +498,7 @@ function captureStartupOwners(): StartupOwnerSnapshot {
   }
 }
 
-let db: DatabaseSync | undefined = undefined
-
-export function getAccountDb(): DatabaseSync {
-  if (!accountsEnabled()) {
-    throw new Error("Accounts are disabled")
-  }
-
-  if (db) {
-    return db
-  }
-
-  const base = process.env.CONFIG_PATH ?? resolve(process.cwd(), "config")
-  const path = resolve(base, "tadazz-accounts.sqlite")
-  mkdirSync(dirname(path), { recursive: true })
-  // Restrict SQLite sidecar creation without changing uploaded media permissions.
-  const priorUmask = process.platform === "win32" ? null : process.umask(0o077)
-
-  try {
-    db = new DatabaseSync(path, { timeout: 3000 })
-    db.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;")
-
-    if (process.platform !== "win32") {
-      for (const filename of [path, `${path}-wal`, `${path}-shm`]) {
-        try {
-          chmodSync(filename, 0o600)
-        } catch {
-          /* Sidecar may not yet exist */
-        }
-      }
-    }
-
-    db.exec(`
+const accountSchema = `
     CREATE TABLE IF NOT EXISTS accounts (
       id TEXT PRIMARY KEY,
       email TEXT UNIQUE NOT NULL,
@@ -624,27 +595,83 @@ export function getAccountDb(): DatabaseSync {
       support_phone_e164 TEXT UNIQUE NOT NULL,
       updated_at INTEGER NOT NULL
     );
-  `)
-    // Existing short-lived handoffs have no proof of provider mailbox authority.
-    // An additive default keeps them fail-closed without changing account data.
+  `
 
-    if (
-      !db
-        .prepare("PRAGMA table_info(social_login_handoffs)")
-        .all()
-        .some((column) => column.name === "email_authoritative")
-    ) {
-      db.exec(
-        "ALTER TABLE social_login_handoffs ADD COLUMN email_authoritative INTEGER NOT NULL DEFAULT 0 CHECK(email_authoritative IN (0,1))",
-      )
-    }
-  } finally {
-    if (priorUmask !== null) {
-      process.umask(priorUmask)
-    }
+let db: DatabaseSync | undefined = undefined
+
+export function getAccountDb(): DatabaseSync {
+  if (!accountsEnabled()) {
+    throw new Error("Accounts are disabled")
   }
 
-  if (process.platform !== "win32") {
+  if (db) return db
+
+  const base = process.env.CONFIG_PATH ?? resolve(process.cwd(), "config")
+  const path = resolve(base, "tadazz-accounts.sqlite")
+  const follower = resolveSiteMaintenance().kind === "follower"
+
+  if (follower) {
+    if (fs.realpathSync(path) !== path || !fs.lstatSync(path).isFile()) {
+      throw new Error(
+        "A serving generation requires the initialized account database",
+      )
+    }
+  } else {
+    mkdirSync(dirname(path), { recursive: true })
+  }
+
+  // Restrict SQLite sidecar creation without changing uploaded media permissions.
+  const priorUmask = process.platform === "win32" ? null : process.umask(0o077)
+  let connection: DatabaseSync | undefined
+
+  try {
+    connection = new DatabaseSync(path, { timeout: 3000 })
+    connection.exec("PRAGMA foreign_keys=ON;")
+
+    if (follower) {
+      if (
+        connection.prepare("PRAGMA journal_mode").get()?.journal_mode !== "wal"
+      ) {
+        throw new Error(
+          "A serving generation requires an initialized WAL account database",
+        )
+      }
+      verifySharedSiteSchema(connection, accountSchema)
+    } else {
+      connection.exec("PRAGMA journal_mode=WAL;")
+
+      if (process.platform !== "win32") {
+        for (const filename of [path, path + "-wal", path + "-shm"]) {
+          try {
+            chmodSync(filename, 0o600)
+          } catch {
+            /* Sidecar may not yet exist */
+          }
+        }
+      }
+
+      connection.exec(accountSchema)
+      // Older handoffs have no proof of provider mailbox authority.
+      if (
+        !connection
+          .prepare("PRAGMA table_info(social_login_handoffs)")
+          .all()
+          .some((column) => column.name === "email_authoritative")
+      ) {
+        connection.exec(
+          "ALTER TABLE social_login_handoffs ADD COLUMN email_authoritative INTEGER NOT NULL DEFAULT 0 CHECK(email_authoritative IN (0,1))",
+        )
+      }
+    }
+    db = connection
+  } catch (error) {
+    connection?.close()
+    throw error
+  } finally {
+    if (priorUmask !== null) process.umask(priorUmask)
+  }
+
+  if (!follower && process.platform !== "win32") {
     try {
       chmodSync(path, 0o600)
     } catch {

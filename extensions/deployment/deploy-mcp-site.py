@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Guarded, explicit Tadazz MCP cutover on the inspected Oracle Linux host.
 
-Default --action preflight is read-only. --action qualify-backup stops only long
-enough to archive, restarts the old application, then checks the private restore.
-With --qualify-candidate it boots the pinned image on that clone, without network
-or ports. --action deploy requires this proof, takes a fresh consistent archive,
-then replaces only that container and checks the fresh restore after startup.
+Default --action preflight is read-only. On Tadazz production use
+deploy/continuous for releases and an off-host verified backup.
+The legacy --action qualify-backup and --action deploy modes retain their
+historical stop-and-archive behavior for isolated development fixtures.
 Deployment NEVER restores over live data,
 deletes a container/image/file, generates keys, edits a proxy, or prints secrets.
 Run --self-test locally for bounded failure-path/backup tests using synthetic data.
@@ -39,6 +38,7 @@ import uuid
 
 
 CONFIG_ROOT = Path("/var/lib/tadazz-release-5312660/config")
+PRODUCTION_HOST = "tadazz-quiz-server"
 PUBLIC_ORIGIN = "https://tadazz.com"
 # Initial consent advertises the ordered tool-scope union (server/http.ts).
 MCP_SCOPES = (
@@ -105,6 +105,12 @@ def canonical(value):
 
 def canonical_digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def require_continuous_release_on_production(action):
+    if action in ("deploy", "qualify-backup"):
+        hostname = socket.gethostname().split(".", 1)[0].lower()
+        require(hostname != PRODUCTION_HOST, "PRODUCTION_LEGACY_MUTATION_FORBIDDEN_USE_DEPLOY_CONTINUOUS")
 
 
 def plain_path(path, directory=True, root_owned=False):
@@ -1352,6 +1358,7 @@ def validate_qualification(args, original, image):
 
 
 def qualify_backup(args, stage, original, image, others):
+    require_continuous_release_on_production("qualify-backup")
     lock_fd = acquire_deploy_lock(getattr(args, "release_lock_fd", None))
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     work = stage / ("backup-qualification-" + run_id)
@@ -1665,6 +1672,7 @@ def rollback_container(original, replacement_id, failed_name, report):
 
 
 def deploy(args, stage, config, original, image, others):
+    require_continuous_release_on_production("deploy")
     lock_fd = acquire_deploy_lock(getattr(args, "release_lock_fd", None))
     qualification = validate_qualification(args, original, image)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
@@ -2624,6 +2632,7 @@ def main():
     parser.add_argument("--contact-email-to", help="Explicit contact-form recipient; preserves existing sender and mail credentials, and requires matching restored-candidate proof")
     parser.add_argument("--managed-client-proxy-config-sha256", help="Explicit opt-in for the exact active Caddy config that overwrites the client IP header on tadazz.com")
     args = parser.parse_args()
+    require_continuous_release_on_production(args.action)
     contact_email_to(args)
     runtime_options = package_runtime_options(args)
     runtime_origin = runtime_options["origin"] if runtime_options else None

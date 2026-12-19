@@ -35,6 +35,22 @@ export const activityRelease = new Hono()
       revision: process.env.TADAZZ_RELEASE_REVISION ?? "unknown",
     }),
   )
+  .get("/rooms", (c) => {
+    const rooms = Registry.getInstance()
+      .getAllGames()
+      .map((game) => {
+        game.syncRoomLaunchOwnership()
+        return { gameId: game.gameId, inviteCode: game.inviteCode }
+      })
+
+    return c.json({
+      generation: process.env.TADAZZ_RELEASE_GENERATION ?? null,
+      revision: process.env.TADAZZ_RELEASE_REVISION ?? "unknown",
+      activeRooms: rooms.length,
+      launchAffinity: Boolean(process.env.TADAZZ_RELEASE_ROOM_RESERVATIONS_DIR),
+      rooms,
+    })
+  })
   .post("/drain", (c) => {
     try {
       // Creation admission reads this at the synchronous native launch boundary.

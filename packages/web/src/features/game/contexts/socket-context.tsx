@@ -27,12 +27,13 @@ interface SocketContextValue {
   socket: TypedSocket
   isConnected: boolean
   clientId: string
-  connect: () => void
+  connect: (gameId: string) => void
   disconnect: () => void
   reconnect: () => void
 }
 
 const MAX_AUTH_RETRIES = 2
+let socketGameId: string | undefined
 
 export const socketClient: TypedSocket = io("/", {
   path: "/ws",
@@ -204,16 +205,21 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [t])
 
-  const connect = useCallback(() => {
+  const connect = useCallback((gameId: string) => {
+    if (socketGameId !== gameId) {
+      // Engine.IO chooses the backend before Socket.IO auth or room events run.
+      socketClient.disconnect()
+      socketGameId = gameId
+      socketClient.io.opts.query = { gameId }
+    }
+
     if (!socketClient.connected) {
       socketClient.connect()
     }
   }, [])
 
   const disconnect = useCallback(() => {
-    if (socketClient.connected) {
-      socketClient.disconnect()
-    }
+    socketClient.disconnect()
   }, [])
 
   const reconnect = useCallback(() => {
