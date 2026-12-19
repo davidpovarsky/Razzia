@@ -1,3 +1,4 @@
+import { atelierOutroUrl, isAtelierOutro } from "./atelier-outro"
 import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
 import { usesAuthoredNativeInterim } from "@razzia/extensions/core/show-themes/native-interim"
 import { useServerClockOffset } from "./use-server-clock-offset"
@@ -1613,12 +1614,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const publicConnected =
     participation?.connected ?? (manager ? connectedCount : 0)
   const publicAnswered = participation?.answered ?? 0
-  const outroUrl = "/media/atelier-curtain-ff0da62a.mp4"
-  const film =
-    atelier &&
-    scene.kind === "scene" &&
-    scene.scene.kind === "media" &&
-    scene.scene.mediaUrl === outroUrl
+  const film = atelier && scene.kind === "scene" && isAtelierOutro(scene.scene)
   const curtain =
     atelier && scene.kind === "scene" && scene.scene.kind === "closing"
   const finale = film || curtain
@@ -1635,7 +1631,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     movie.preload = "auto"
     movie.muted = true
     movie.playsInline = true
-    movie.src = outroUrl
+    movie.src = atelierOutroUrl
     movie.load()
 
     return () => {
