@@ -1,4 +1,5 @@
 import {
+  answerTimerSnapshotSchema,
   lobbyPresentationSchema,
   type LobbyPresentation,
 } from "@razzia/extensions/core"
@@ -10,9 +11,17 @@ import {
   RosterGameSettings,
 } from "./ExtensionSettings"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { ANSWER_TIMER_SECONDS } from "@razzia/common/constants"
 import type { GameSettings } from "@razzia/common/types/game"
+import { STATUS } from "@razzia/common/types/game/status"
 import { gameSettingsSchema } from "@razzia/common/validators/game"
-import { Button, DialogPortal, hostRules } from "@razzia/extensions/platform-ui"
+import {
+  AlertDialog,
+  Button,
+  DialogPortal,
+  hostRules,
+} from "@razzia/extensions/platform-ui"
+import Input from "@razzia/web/components/Input"
 import Tooltip from "@razzia/web/components/Tooltip"
 import AutoAdvance from "@razzia/web/features/game/components/GameSettingsModal/AutoAdvance"
 import GeneratedUsernames from "@razzia/web/features/game/components/GameSettingsModal/GeneratedUsernames"
@@ -23,10 +32,14 @@ import { ApiError } from "@razzia/web/lib/api"
 import { useMutation } from "@tanstack/react-query"
 import { Settings, X } from "lucide-react"
 import { Dialog } from "radix-ui"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 import toast from "react-hot-toast"
 import { useTranslation } from "react-i18next"
+import { CurrentQuestionTimer, parseTimerSeconds } from "./AnswerTimerSettings"
+import SettingRow from "./SettingRow"
+
+type SettingsUpdate = Parameters<typeof updateGameSettings>[0]
 
 interface Props {
   onOpenRoster?: () => void
@@ -38,7 +51,22 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
   const settings = hostRules(manager)
   const [open, setOpen] = useState(false)
   const [lobbyDraft, setLobbyDraft] = useState<LobbyPresentation>()
+  const [timerDraft, setTimerDraft] = useState("")
+  const [pendingSettings, setPendingSettings] = useState<SettingsUpdate>()
+  const saveButton = useRef<HTMLButtonElement>(null)
   const extensionState = useExtensionState()
+  const answerTimer =
+    manager.status?.name === STATUS.SELECT_ANSWER &&
+    gameId &&
+    extensionState?.gameId === gameId
+      ? answerTimerSnapshotSchema.safeParse(extensionState.extras.answerTimer)
+          .data
+      : undefined
+  const bulkTimer = parseTimerSeconds(
+    timerDraft,
+    ANSWER_TIMER_SECONDS.MIN_CONFIGURED,
+  )
+  const invalidBulkTimer = timerDraft !== "" && bulkTimer === undefined
   const lobbyPolicy = lobbyPresentationSchema.safeParse(
     extensionState?.extras.hostLobbyPresentation,
   ).data
@@ -55,7 +83,10 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: updateGameSettings,
-    onSuccess: ({ settings: saved }) => {
+    onSuccess: ({ settings: saved }, request) => {
+      if (useManagerStore.getState().gameId !== request.gameId) {
+        return
+      }
       updateManager({ settings: saved })
       form.reset(saved)
       setOpen(false)
@@ -70,17 +101,20 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
     if (next) {
       form.reset(settings)
       setLobbyDraft(lobbyPolicy)
+      setTimerDraft(settings.answerTimerSeconds?.toString() ?? "")
+    } else {
+      setPendingSettings(undefined)
     }
 
     setOpen(next)
   }
 
   const onSubmit = (values: GameSettings) => {
-    if (!gameId) {
+    if (!gameId || invalidBulkTimer) {
       return
     }
 
-    const changed = Object.fromEntries(
+    const changed: SettingsUpdate["json"] = Object.fromEntries(
       Object.entries(values).filter(
         ([key, value]) =>
           JSON.stringify(value) !==
@@ -100,8 +134,14 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
         return
       }
 
-      save({ gameId, json: { ...changed, lobbyPresentation: lobby.data } })
+      changed.lobbyPresentation = lobby.data
+    }
 
+    if (bulkTimer !== undefined && bulkTimer !== settings.answerTimerSeconds) {
+      setPendingSettings({
+        gameId,
+        json: { ...changed, answerTimerSeconds: bulkTimer },
+      })
       return
     }
 
@@ -113,6 +153,7 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
       <Tooltip content={t("game:settings.title")}>
         <Dialog.Trigger
           aria-label={t("game:settings.title")}
+          data-testid="host-settings-open"
           className="flex items-center justify-center rounded-lg bg-black/40 px-2.5 text-white drop-shadow-md hover:bg-black/60"
         >
           <Settings className="size-5" />
@@ -146,6 +187,30 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
                 <GeneratedUsernames />
                 <AnswersOnly />
                 <EndOnAllAnsweredSetting />
+                <SettingRow label="extensions:answerTimer.bulkSeconds">
+                  <Input
+                    type="number"
+                    variant="sm"
+                    inputMode="numeric"
+                    min={ANSWER_TIMER_SECONDS.MIN_CONFIGURED}
+                    max={ANSWER_TIMER_SECONDS.MAX}
+                    step={1}
+                    value={timerDraft}
+                    aria-label={t("extensions:answerTimer.bulkSeconds")}
+                    aria-invalid={invalidBulkTimer || undefined}
+                    className="w-24"
+                    data-testid="host-bulk-answer-timer"
+                    onChange={(event) => setTimerDraft(event.currentTarget.value)}
+                  />
+                </SettingRow>
+                {gameId && extensionState && answerTimer && (
+                  <CurrentQuestionTimer
+                    key={`${gameId}:${extensionState.epoch}:${answerTimer.questionIndex}`}
+                    gameId={gameId}
+                    epoch={extensionState.epoch}
+                    questionIndex={answerTimer.questionIndex}
+                  />
+                )}
                 <AutoAdvance />
                 {lobbyDraft && (
                   <LobbyPresentationSettings
@@ -162,13 +227,35 @@ const GameSettingsModal = ({ onOpenRoster }: Props) => {
 
               <Button
                 type="submit"
+                ref={saveButton}
                 className="mt-6 shrink-0"
-                disabled={isPending}
+                disabled={!gameId || isPending || invalidBulkTimer}
               >
                 {t("common:save")}
               </Button>
             </form>
           </FormProvider>
+          <AlertDialog
+            open={Boolean(pendingSettings)}
+            onOpenChange={(next) => {
+              if (!next) setPendingSettings(undefined)
+            }}
+            title={t("extensions:answerTimer.bulkConfirmTitle")}
+            description={t("extensions:answerTimer.bulkConfirmDescription", {
+              seconds: pendingSettings?.json.answerTimerSeconds,
+            })}
+            confirmLabel={t("extensions:answerTimer.applyToAllQuestions")}
+            confirmTestId="host-confirm-bulk-answer-timer"
+            returnFocusRef={saveButton}
+            onConfirm={() => {
+              if (
+                pendingSettings &&
+                pendingSettings.gameId === useManagerStore.getState().gameId
+              ) {
+                save(pendingSettings)
+              }
+            }}
+          />
         </Dialog.Content>
       </DialogPortal>
     </Dialog.Root>

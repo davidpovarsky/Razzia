@@ -26,6 +26,7 @@ import { AudioCuesSection } from "@razzia/extensions/editor"
 import { useQuizzEditor } from "@razzia/web/features/quizz/contexts/quizz-editor-context"
 import AlertDialog from "@razzia/web/components/AlertDialog"
 import Button from "@razzia/web/components/Button"
+import Switch from "@razzia/web/components/Switch"
 import ToggleGroup from "@razzia/web/components/ToggleGroup"
 import Card from "@razzia/web/components/Card"
 import MediaLibrary from "@razzia/web/features/quizz/components/QuestionEditor/MediaLibrary"
@@ -46,6 +47,7 @@ import { useId, useState } from "react"
 import { useStudioEditor } from "./studio-editor-context"
 import { StudioSelect } from "./studio-select"
 import LobbyPresentationSettings from "@razzia/web/features/game/components/GameSettingsModal/LobbyPresentationSettings"
+import SettingRow from "@razzia/web/features/game/components/GameSettingsModal/SettingRow"
 
 export const StudioSettingsPage = () => {
   const { t } = useTranslation()
@@ -433,6 +435,17 @@ export const StudioSettingsPage = () => {
               items={advanceModeItems}
             />
           </ConfigField>
+
+          <SettingRow label="extensions:answerTimer.endOnAllConnectedAnswered">
+            <Switch
+              aria-label={t("extensions:answerTimer.endOnAllConnectedAnswered")}
+              checked={defaults.endOnAllAnswered ?? true}
+              onCheckedChange={(endOnAllAnswered) =>
+                updateDefaults({ endOnAllAnswered })
+              }
+              data-testid="studio-end-on-all-answered"
+            />
+          </SettingRow>
 
           <hr className="border-accent" />
 

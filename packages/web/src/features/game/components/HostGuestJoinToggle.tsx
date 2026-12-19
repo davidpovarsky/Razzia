@@ -9,7 +9,11 @@ import { useTranslation } from "react-i18next"
 type SaveStatus = "idle" | "pending" | "saved" | "error"
 
 /** Live owner control. The roster response, not optimistic local state, is authoritative. */
-export default function HostGuestJoinToggle() {
+export default function HostGuestJoinToggle({
+  inJoinDialog = false,
+}: {
+  inJoinDialog?: boolean
+}) {
   const { gameId, hostPresence } = useManagerStore()
   const { isConnected } = useSocket()
   const { t } = useTranslation()
@@ -91,7 +95,9 @@ export default function HostGuestJoinToggle() {
 
   return (
     <section
-      className="max-w-full min-w-0 rounded-lg bg-black/40 px-2.5 py-1.5 text-sm text-white [&_.tds-switch-row]:min-w-0 [&_.tds-switch-row]:text-sm"
+      className={`max-w-full min-w-0 rounded-lg px-2.5 py-1.5 text-sm [&_.tds-switch-row]:min-w-0 [&_.tds-switch-row]:text-sm ${
+        inJoinDialog ? "bg-muted text-foreground mt-4" : "bg-black/40 text-white"
+      }`}
       aria-busy={status === "pending"}
       data-testid="host-guest-join-control"
     >

@@ -57,7 +57,7 @@ export function HostLiveRoomControls({
 
   return (
     <>
-      <HostGuestJoinToggle />
+      {(!gameId || !pin) && <HostGuestJoinToggle />}
       <HostPresenceButton
         hideCount={joinOnStage}
         hostPresence={presence}
@@ -117,6 +117,7 @@ export function HostLiveRoomControls({
                   <RoomQrCode value={join.qrUrl} size={144} />
                 </div>
               )}
+              <HostGuestJoinToggle inJoinDialog />
             </Dialog.Content>
           </DialogPortal>
         </Dialog.Root>
