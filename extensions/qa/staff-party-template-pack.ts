@@ -105,7 +105,7 @@ const manifest = packageManifestSchema.parse({
       id: "staff-party",
       path: "games/staff-party.tada.json",
       posterPath: "shared/art/poster.webp",
-      themeRef: "staff-party-original@1.0.0",
+      themeRef: "staff-party-original@1.1.0",
       demo: false,
     },
     ...themeManifest.contents,
@@ -126,19 +126,26 @@ const manifest = packageManifestSchema.parse({
 })
 
 const archive = packPackage(manifest, files)
+assert.ok(
+  archive.length <= 5_000_000,
+  "Staff template exceeds the Studio import limit",
+)
 const inspected = inspectPackage(archive)
 assert.equal(inspected.report.type, "complete")
 assert.equal(inspected.report.manifest.id, manifest.id)
 assert.equal(
   inspected.report.manifest.contents.find((item) => item.kind === "game")
     ?.themeRef,
-  "staff-party-original@1.0.0",
+  "staff-party-original@1.1.0",
 )
 const output = path.join(
   root,
-  "packages/web/public/tadazz-show/templates/staff-party/1.0.0/staff-party-template.tadazz",
+  "packages/web/public/tadazz-show/templates/staff-party/1.1.0/staff-party-template.tadazz",
 )
-const coverPath = path.join(path.dirname(output), "cover-aa2c6b6b.webp")
+const coverPath = path.join(
+  path.dirname(output),
+  "../1.0.0/cover-aa2c6b6b.webp",
+)
 assert.equal(digest(fs.readFileSync(coverPath)), source.runtimeCoverWebpSha256)
 
 if (process.argv.includes("--check")) {

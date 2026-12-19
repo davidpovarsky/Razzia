@@ -24,14 +24,29 @@
     }
   },
   "theme": {
-    "commit": "e1776bfeaf3ee37c8155ad5c0ad3465ffda782e2",
-    "path": "extensions/theme-packages/staff-party-original/1.0.0",
-    "manifestSha256": "982d87cb1d45f9bfa2247c64f1398baa0476896f75aa1096a05f605884f31a7b",
+    "commit": "e9820c1ecd4bd28ab0fc1515b9488ea6b838f0e0",
+    "path": "extensions/theme-packages/staff-party-original/1.1.0",
+    "manifestSha256": "2a2f3bcc3a2dbd3a3a15fcc1a66de3f7bf785d57dbba897a71dc35cde5b9cc18",
     "files": [
       {
         "path": "shared/art/backdrop.webp",
-        "bytes": 23074,
-        "sha256": "ac2dd00e12d2220a572e7c7d5278f6c19bbbe1209ccb962086fbb827a868ed85"
+        "bytes": 90882,
+        "sha256": "a135d2eb7f8e395546ff536067af40540693cfcd6acf1d32a70233f0bdecbf26"
+      },
+      {
+        "path": "shared/art/desk-timer.webp",
+        "bytes": 33252,
+        "sha256": "6765c330e15524fe0ec43d2f73acabd160e6bdc75b11745ff05ae11321ea3894"
+      },
+      {
+        "path": "shared/art/folder-blue.webp",
+        "bytes": 31586,
+        "sha256": "bc0ef261d68b2113d9827847e45f6aabc00f594d9626ca053fbf4a9cf8061c89"
+      },
+      {
+        "path": "shared/art/folder-red.webp",
+        "bytes": 24014,
+        "sha256": "91a26169bf1ec40e1630626d7338a1ed1275396481b57b223968d3978e08cd63"
       },
       {
         "path": "shared/art/poster.webp",
@@ -39,44 +54,44 @@
         "sha256": "aa2c6b6bb8ee9c653b2a3515892552fabd21603b76bd7df442a110dd62d7d409"
       },
       {
-        "path": "theme/src/entry.tsx",
-        "bytes": 23004,
-        "sha256": "5c4ab8ad32f1e986b1885550c2bfa1e471a9da6fa1b537442f6fede3656c4abd"
-      },
-      {
-        "path": "theme/src/messages.ts",
-        "bytes": 9571,
-        "sha256": "59f8565d8ae292c61be5fcba498e9e7c58b5c3c2d4cd8f2b86cfc77f426cc62d"
-      },
-      {
-        "path": "theme/src/original-artwork.provenance.json",
-        "bytes": 2801,
-        "sha256": "e0a1364d9a1808c61c99d3e34333de0573bbe5c82421836f14714d71538aab2e"
-      },
-      {
-        "path": "theme/src/original-artwork.tsx",
-        "bytes": 80365,
-        "sha256": "dae164f721a6b4db63ef2a822d8d08f8986a7617fe7ae51a436b01a5d91823b6"
-      },
-      {
-        "path": "theme/src/scene-model.ts",
-        "bytes": 3501,
-        "sha256": "4486794f00cf0f4ec8dfed5825d14597d31ebce9038627526a4aeea2956b5630"
-      },
-      {
-        "path": "theme/src/style.css",
-        "bytes": 22321,
-        "sha256": "e422293768f2702ca8e2999be14b8064961d39841a2e85283ac328aa15166fea"
-      },
-      {
-        "path": "theme/theme.json",
-        "bytes": 34246,
-        "sha256": "0842e8909f86a3f414ed0beddcc9569db7e7f1ded7d11bd014d6e1c4133e5280"
-      },
-      {
         "path": "shared/art/tadazz-logo.webp",
         "bytes": 151654,
         "sha256": "4a925b8950ac3ba4ba878b849b88d1ce8dd44cf91d4e444547826251b1b1b672"
+      },
+      {
+        "path": "theme/src/entry.tsx",
+        "bytes": 24867,
+        "sha256": "442141a6dd6a34bd0825358094ba06da54e30ed39a9178d17cddfc499629e516"
+      },
+      {
+        "path": "theme/src/messages.ts",
+        "bytes": 10495,
+        "sha256": "08dc9db64bca56c85a68e05c5577b43e57bb4e3d2c537b291ba565e35689430c"
+      },
+      {
+        "path": "theme/src/original-artwork.provenance.json",
+        "bytes": 2203,
+        "sha256": "97b6104b221665aba25b92c9dc27d6e3f91cf0549949323df6ab618bcfefa6c1"
+      },
+      {
+        "path": "theme/src/original-artwork.tsx",
+        "bytes": 16359,
+        "sha256": "38e6f5930dc9fa87431509f2f6c0e8737eea810819cc0a1439156f385a0c36e3"
+      },
+      {
+        "path": "theme/src/scene-model.ts",
+        "bytes": 3529,
+        "sha256": "9271d9474c1148416a77df0f8a740be3a5e0042863ad9265babf03577964b66b"
+      },
+      {
+        "path": "theme/src/style.css",
+        "bytes": 27223,
+        "sha256": "e281ebe94379bd1c33901e9892a9b1623492d4c9ae8c8ba79525bee9c36059ff"
+      },
+      {
+        "path": "theme/theme.json",
+        "bytes": 35867,
+        "sha256": "35fb06215e51616c06ec3681ff6625ca080ed673b258e914a8dbba95615f1a00"
       }
     ]
   },
@@ -90,9 +105,31 @@
     "requiresCreatorMedia": 4
   },
   "personalizationQuestionNumbers": [
-    7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
   ],
-  "creatorImageQuestionNumbers": [17, 19, 21, 24],
+  "creatorImageQuestionNumbers": [
+    17,
+    19,
+    21,
+    24
+  ],
   "questionContentPreserved": true,
   "addedScenes": {
     "opening": "Native editable title Staff Party; original approved cover supplied by the bundled theme.",
