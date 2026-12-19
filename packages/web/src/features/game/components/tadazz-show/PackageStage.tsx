@@ -598,11 +598,9 @@ export function PackageStage({
       })
     : available
   const awaitingSandbox =
-    (atelier && !questionFamily && pending) ||
-    (questionFamily &&
-      packageQuestionContentSupported(content) === true &&
-      pending &&
-      !usingSandbox)
+    pending &&
+    !usingSandbox &&
+    (!questionFamily || packageQuestionContentSupported(content) === true)
   const runtimeStateCallback = useRef(onRuntimeStateChange)
   useLayoutEffect(() => {
     runtimeStateCallback.current = onRuntimeStateChange
@@ -802,7 +800,7 @@ export function PackageStage({
 
   // Explicit unsupported slots/roles always use the existing compiled stage.
   if (!usingSandbox && !retainingRuntimeFallback) {
-    if (awaitingSandbox || (scene.kind === "lobby" && pending)) {
+    if (awaitingSandbox) {
       return (
         <div
           ref={observeViewport}
