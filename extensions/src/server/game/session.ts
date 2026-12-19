@@ -606,6 +606,17 @@ export class ExtensionGameSession {
     )
 
     if (forRole === "manager") {
+      if (studio && activeTheme?.id === "yhs-atelier") {
+        extrasPayload.hostPortraits = studio.timeline
+          .flatMap((step) =>
+            step.kind === "question"
+              ? (studio.perQuestion[step.questionId]?.answerVisuals ?? [])
+                  .filter((v) => v.display !== "text")
+                  .map((v) => v.url)
+              : [],
+          )
+          .slice(0, 60)
+      }
       extrasPayload.hostLobbyPresentation = lobbyPolicy
       // Only the host may browse saved audio references during the current room.
       extrasPayload.hostAudioLibrary =

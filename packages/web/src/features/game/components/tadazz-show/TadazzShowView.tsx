@@ -1843,6 +1843,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                       { questionDecoration?: QuestionDecoration } | undefined
                   )?.questionDecoration,
                 })}
+                hostPortraits={extensionState?.extras.hostPortraits}
                 readingVisuals={extensionState?.extras.answerVisuals}
                 answerEntranceKey={`${showGameId}:${
                   extensionState?.questionId ?? questionKey ?? ""

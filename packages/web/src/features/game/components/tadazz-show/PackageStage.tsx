@@ -1,3 +1,4 @@
+import { atelierPhotos } from "./atelier-photos"
 import { AtelierAdvance } from "./AtelierAdvance"
 import {
   packageMediaLayers,
@@ -76,6 +77,7 @@ type CapabilityState = CapabilityIdentity &
 /** Public fields are copied explicitly; never post raw status/envelope/extras. */
 export function PackageStage({
   scene: incomingScene,
+  hostPortraits,
   readingVisuals,
   roomId,
   questionId: incomingQuestionId,
@@ -111,6 +113,7 @@ export function PackageStage({
   children: nativeStage,
 }: {
   scene: ShowScene
+  hostPortraits?: unknown
   readingVisuals?: unknown
   roomId: string
   questionId: string
@@ -309,6 +312,26 @@ export function PackageStage({
           .sort((a, b) => a.answerIndex - b.answerIndex)
           .map((v) => v.url as string)
       : []
+  const portraits = useRef<ReturnType<typeof atelierPhotos> | null>(null)
+  const portraitList =
+    atelier && Array.isArray(hostPortraits)
+      ? hostPortraits
+          .filter((v): v is string => typeof v === "string")
+          .slice(0, 60)
+          .join("|")
+      : ""
+  useEffect(() => {
+    if (!atelier) return
+    const pool = atelierPhotos()
+    portraits.current = pool
+    return () => {
+      pool.close()
+      portraits.current = null
+    }
+  }, [frameScope, atelier])
+  useEffect(() => {
+    if (portraitList) void portraits.current?.warm(portraitList.split("|"))
+  }, [frameScope, portraitList])
   const imageKey = [
     ...new Set(
       [
@@ -414,6 +437,13 @@ export function PackageStage({
           return null
         }
 
+        if (
+          portraits.current &&
+          /^\/media\/[a-zA-Z0-9_.-]+\.(webp|png|jpg|jpeg)$/iu.test(image)
+        ) {
+          const data = await portraits.current.get(image)
+          return [image, data] as [string, string]
+        }
         const response = await fetch(image, {
           signal: controller.signal,
           cache: "force-cache",
@@ -451,9 +481,6 @@ export function PackageStage({
           const photo = new Image()
           photo.src = imageData
           await photo.decode()
-          if (alive) {
-            setImages((old) => ({ ...old, [image]: imageData }))
-          }
         }
 
         return item
@@ -491,7 +518,9 @@ export function PackageStage({
     (imageUrls.length > 0 && assetState?.key !== assetKey) ||
     fillImage.status === "pending"
   const assetsUnavailable =
-    (!warming && assetState?.key === assetKey && assetState.unavailable) ||
+    (!(atelier && questionFamily) &&
+      assetState?.key === assetKey &&
+      assetState.unavailable) ||
     fillImage.status === "unavailable"
   const pending =
     sandboxSupported &&
@@ -599,7 +628,8 @@ export function PackageStage({
       role,
       ...projectPackageScene({
         scene,
-        textWhileLoading: presenting,
+        textWhileLoading:
+          presenting && assetState?.key === assetKey && assetState.unavailable,
         voteLocked,
         serverTime,
         paused,
@@ -693,6 +723,8 @@ export function PackageStage({
       phase,
       directQuestions,
       presenting,
+      assetKey,
+      assetState,
       voteLocked,
       backgroundUrl,
       backgroundPresentation,
