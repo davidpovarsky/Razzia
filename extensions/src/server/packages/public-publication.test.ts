@@ -223,7 +223,7 @@ function nativeStore(root: string) {
 }
 
 describe("explicit reviewed public SDK publication", () => {
-  it.each(["number-quest", "time-travellers"] as const)(
+  it.each(["number-quest", "time-travellers", "office-plot-twist"] as const)(
     "binds %s to the exact source, compiled theme, authored show and public inventory",
     (catalogueId) => {
       const { input, output, value } = published(catalogueId)

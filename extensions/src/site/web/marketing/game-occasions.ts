@@ -26,7 +26,7 @@ export const gameOccasions: readonly GameOccasion[] = [
     title: "Staff Parties",
     featured: true,
     description: "Make your staff event memorable.",
-    games: [],
+    games: ["office-plot-twist"],
     templates: ["staff-party"],
   },
   {
@@ -54,7 +54,11 @@ export const gameOccasions: readonly GameOccasion[] = [
     title: "General Knowledge",
     games: ["great-guessoff", "family-mixup", "royal-quiz", "mystery-noir"],
   },
-  { id: "storytelling", title: "Storytelling", games: ["story"] },
+  {
+    id: "storytelling",
+    title: "Storytelling",
+    games: ["story", "office-plot-twist"],
+  },
   { id: "maths", title: "Maths", games: ["number-quest"] },
   { id: "history", title: "History", games: ["time-travellers"] },
   { id: "geography", title: "Geography", games: ["around-the-world"] },

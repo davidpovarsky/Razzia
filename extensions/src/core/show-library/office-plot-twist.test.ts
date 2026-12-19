@@ -2,9 +2,9 @@ import { expect, it } from "vitest"
 import { getAuthoredDemo, getPublicDemo } from "./public-demo-catalogue"
 import { usesAtelierLaunch } from "../platform-opening"
 
-it("keeps Office Plot Twist in author review with a distinct native theme", () => {
+it("publishes Office Plot Twist with its editable native theme", () => {
   const id = "office-plot-twist"
-  expect(getPublicDemo(id)).toBeUndefined()
+  expect(getPublicDemo(id)).toEqual(getAuthoredDemo(id))
   const draft = getAuthoredDemo(id)!
   const { cards, defaults } = draft.show
   expect(defaults.showTheme.id).toBe("office-plot-twist-atelier")

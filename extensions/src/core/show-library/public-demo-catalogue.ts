@@ -828,6 +828,7 @@ export const publishedGameIds = [
   "around-the-world",
   "royal-quiz",
   "mystery-noir",
+  "office-plot-twist",
 ] as const
 
 export const publicDemoCatalogue: readonly PublicDemoMetadata[] = Object.freeze(
@@ -955,6 +956,7 @@ function catalogueThemeVersion(id: string) {
 function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
   if (metadata.id === "office-plot-twist") {
     const show = tadaShowV1Schema.parse(officeSource)
+    delete show.note
     const theme = show.defaults?.showTheme
     if (!theme) throw new Error("Office Plot Twist requires its native theme")
     return { ...show, defaults: { ...show.defaults, showTheme: theme } }

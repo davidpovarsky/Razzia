@@ -74,6 +74,7 @@ describe("published gallery games", () => {
       "around-the-world",
       "royal-quiz",
       "mystery-noir",
+      "office-plot-twist",
     ])
     for (const game of authoredDemoCatalogue) {
       if (!(publishedGameIds as readonly string[]).includes(game.id)) {
