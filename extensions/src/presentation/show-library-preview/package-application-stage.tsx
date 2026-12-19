@@ -521,11 +521,16 @@ export function PackageApplicationPreviewStage({
     }),
     mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
     serverTime: now,
-    ...projectPackageClock({
-      phase,
-      deadline: frame.clock.deadlineMs === null ? null : now + remainingMs,
-      remainingMs,
-    }),
+    ...projectPackageClock(
+      {
+        phase,
+        deadline: frame.clock.deadlineMs === null ? null : now + remainingMs,
+        remainingMs,
+      },
+      theme.definition.id === "yhs-atelier" && scene.kind === "voting"
+        ? scene.seconds
+        : null,
+    ),
     paused: frame.clock.paused,
     canAnswer: false,
     canResolveStoryTie: false,

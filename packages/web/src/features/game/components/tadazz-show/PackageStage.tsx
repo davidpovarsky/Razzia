@@ -648,7 +648,10 @@ export function PackageStage({
       locale: i18n.language,
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
       serverTime,
-      ...projectPackageClock({ phase, deadline, remainingMs }),
+      ...projectPackageClock(
+        { phase, deadline, remainingMs },
+        directQuestions && scene.kind === "voting" ? scene.seconds : null,
+      ),
       paused,
       canAnswer,
       labels: {
@@ -665,6 +668,7 @@ export function PackageStage({
       role,
       scene,
       phase,
+      directQuestions,
       voteLocked,
       backgroundUrl,
       backgroundPresentation,

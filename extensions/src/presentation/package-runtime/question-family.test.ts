@@ -408,6 +408,25 @@ describe("package question content and lifetime", () => {
 })
 
 describe("package public question clock", () => {
+  it.each([25, 37])(
+    "holds %i seconds before voting without a deadline",
+    (n) => {
+      const entrance = {
+        phase: "answerCards" as const,
+        deadline: null,
+        remainingMs: 0,
+      }
+      expect(projectPackageClock(entrance, n)).toEqual({
+        deadline: null,
+        remainingMs: n * 1000,
+      })
+      expect(projectPackageClock(entrance).remainingMs).toBe(0)
+      expect(
+        projectPackageClock({ ...entrance, phase: "voting" }, n).remainingMs,
+      ).toBe(0)
+    },
+  )
+
   it.each([
     { deadline: 102_000, remainingMs: 2000 },
     { deadline: null, remainingMs: 750 },

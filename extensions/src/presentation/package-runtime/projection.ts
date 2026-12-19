@@ -81,7 +81,13 @@ export type PackageSceneProjection = Pick<
 /** Reading time is root-owned and must not appear as a voting countdown. */
 export function projectPackageClock(
   clock: Pick<RuntimeSnapshot, "phase" | "deadline" | "remainingMs">,
+  entranceSeconds?: number | null,
 ): Pick<RuntimeSnapshot, "deadline" | "remainingMs"> {
+  // A card entrance has no running vote deadline. Hold the configured time.
+  if (clock.phase === "answerCards" && entranceSeconds && entranceSeconds > 0) {
+    return { deadline: null, remainingMs: entranceSeconds * 1000 }
+  }
+
   return clock.phase === "question"
     ? { deadline: null, remainingMs: 0 }
     : { deadline: clock.deadline, remainingMs: clock.remainingMs }
