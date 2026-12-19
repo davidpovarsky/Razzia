@@ -1,3 +1,4 @@
+import { atelierOutroUrl, isAtelierOutro } from "./atelier-outro"
 import { PackageNativeSceneMedia } from "@razzia/extensions/presentation/package-runtime/native-scene-media"
 import { usesAuthoredNativeInterim } from "@razzia/extensions/core/show-themes/native-interim"
 import { useServerClockOffset } from "./use-server-clock-offset"
@@ -871,19 +872,30 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     isPaused,
     votingEndsAt,
   ])
+  // The 9.6s continuation contains the last 5.6s of narration and a
+  // four-second book close. startedAt is already server-clock adjusted.
+  const storyTail =
+    theme.definition.id === "yhs-atelier" &&
+    scene.kind === "scene" &&
+    scene.scene.preset === "story-live" &&
+    scene.scene.durationMs === 9600 &&
+    scene.startedAt !== undefined
+      ? { key: scene.key, zero: scene.startedAt + 5600 }
+      : undefined
   useTimerBeeps({
     enabled:
-      (useV4 || Boolean(theme.definition.sandbox)) &&
       role !== "player" &&
-      scene.kind === "voting" &&
-      (votingStartsAt === undefined ||
-        extensionState?.startedAt === undefined ||
-        votingStartsAt >= extensionState.startedAt - serverClockOffset),
+      (Boolean(storyTail) ||
+        ((useV4 || Boolean(theme.definition.sandbox)) &&
+          scene.kind === "voting" &&
+          (votingStartsAt === undefined ||
+            extensionState?.startedAt === undefined ||
+            votingStartsAt >= extensionState.startedAt - serverClockOffset))),
     gameId: showGameId,
-    questionKey,
+    questionKey: storyTail?.key ?? questionKey,
     epoch: extensionState?.epoch ?? 0,
-    startsAt: votingStartsAt,
-    endsAt: votingEndsAt,
+    startsAt: storyTail ? storyTail.zero - 5000 : votingStartsAt,
+    endsAt: storyTail?.zero ?? votingEndsAt,
     paused: isPaused,
   })
   useEffect(() => {
@@ -1602,12 +1614,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const publicConnected =
     participation?.connected ?? (manager ? connectedCount : 0)
   const publicAnswered = participation?.answered ?? 0
-  const outroUrl = "/media/atelier-curtain-ff0da62a.mp4"
-  const film =
-    atelier &&
-    scene.kind === "scene" &&
-    scene.scene.kind === "media" &&
-    scene.scene.mediaUrl === outroUrl
+  const film = atelier && scene.kind === "scene" && isAtelierOutro(scene.scene)
   const curtain =
     atelier && scene.kind === "scene" && scene.scene.kind === "closing"
   const finale = film || curtain
@@ -1624,7 +1631,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     movie.preload = "auto"
     movie.muted = true
     movie.playsInline = true
-    movie.src = outroUrl
+    movie.src = atelierOutroUrl
     movie.load()
 
     return () => {
@@ -1836,6 +1843,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                       { questionDecoration?: QuestionDecoration } | undefined
                   )?.questionDecoration,
                 })}
+                readingVisuals={extensionState?.extras.answerVisuals}
                 answerEntranceKey={`${showGameId}:${
                   extensionState?.questionId ?? questionKey ?? ""
                 }:${revealAttemptRef.current}`}

@@ -21,6 +21,7 @@ import { storyElapsedSeconds } from "../tadazz-v4/reference-story/story-clock"
 import { isPackageBackgroundFillImage } from "./background-fill-image"
 
 export interface PackageSceneProjectionInput {
+  textWhileLoading?: boolean
   scene: ShowScene
   voteLocked?: boolean
   /** Synchronized server time, never a customer-owned game clock. */
@@ -81,7 +82,13 @@ export type PackageSceneProjection = Pick<
 /** Reading time is root-owned and must not appear as a voting countdown. */
 export function projectPackageClock(
   clock: Pick<RuntimeSnapshot, "phase" | "deadline" | "remainingMs">,
+  entranceSeconds?: number | null,
 ): Pick<RuntimeSnapshot, "deadline" | "remainingMs"> {
+  // A card entrance has no running vote deadline. Hold the configured time.
+  if (clock.phase === "answerCards" && entranceSeconds && entranceSeconds > 0) {
+    return { deadline: null, remainingMs: entranceSeconds * 1000 }
+  }
+
   return clock.phase === "question"
     ? { deadline: null, remainingMs: 0 }
     : { deadline: clock.deadline, remainingMs: clock.remainingMs }
@@ -240,7 +247,14 @@ export function projectPackageScene(
         id: String(index),
         label: answer.label,
         ...(answer.alt ? { alt: answer.alt } : {}),
-        ...(answer.display ? { display: answer.display } : {}),
+        ...(input.textWhileLoading &&
+        answer.image &&
+        !images[answer.image] &&
+        answer.label
+          ? { display: "text" as const }
+          : answer.display
+            ? { display: answer.display }
+            : {}),
         ...(answer.imageTreatment
           ? { imageTreatment: answer.imageTreatment }
           : {}),

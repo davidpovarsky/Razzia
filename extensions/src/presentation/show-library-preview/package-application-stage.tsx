@@ -338,7 +338,8 @@ export function PackageApplicationPreviewStage({
     } else if (
       fillImage.status !== "pending" &&
       readyUrl === runtimeUrl &&
-      images.key === imagesKey
+      (images.key === imagesKey ||
+        (theme.definition.id === "yhs-atelier" && scene?.kind === "voting"))
     ) {
       callbacks.current.onCommitted()
     }
@@ -354,6 +355,7 @@ export function PackageApplicationPreviewStage({
     readyUrl,
     images.key,
     imagesKey,
+    scene?.kind,
     frame.role,
     frame.clock.epoch,
     fillImage.status,
@@ -413,7 +415,9 @@ export function PackageApplicationPreviewStage({
     ? "atelier-questions"
     : String(chapter.cardIndex)
   const reading =
-    atelierQuestion && phase === "question" && readyUrl === runtimeUrl
+    atelierQuestion &&
+    ["question", "answerCards", "voting"].includes(phase) &&
+    readyUrl === runtimeUrl
   const waitingForImages = images.key !== imagesKey && !reading
 
   if (
@@ -465,6 +469,7 @@ export function PackageApplicationPreviewStage({
       : undefined
   const projection = projectPackageScene({
     scene,
+    textWhileLoading: atelierQuestion,
     serverTime: now,
     paused: frame.clock.paused,
     voteLocked: phase === "voteLocked",
@@ -521,11 +526,16 @@ export function PackageApplicationPreviewStage({
     }),
     mediaSlots: packageMediaSlots({ theme, scene, questionDecoration }),
     serverTime: now,
-    ...projectPackageClock({
-      phase,
-      deadline: frame.clock.deadlineMs === null ? null : now + remainingMs,
-      remainingMs,
-    }),
+    ...projectPackageClock(
+      {
+        phase,
+        deadline: frame.clock.deadlineMs === null ? null : now + remainingMs,
+        remainingMs,
+      },
+      theme.definition.id === "yhs-atelier" && scene.kind === "voting"
+        ? scene.seconds
+        : null,
+    ),
     paused: frame.clock.paused,
     canAnswer: false,
     canResolveStoryTie: false,
@@ -535,6 +545,11 @@ export function PackageApplicationPreviewStage({
       results: labels.i18n.t("extensions:packages.phases.results"),
     },
   }
+  const storyTail =
+    theme.definition.id === "yhs-atelier" &&
+    scene.kind === "scene" &&
+    scene.scene.preset === "story-live" &&
+    scene.scene.durationMs === 9600
   const audition = frame.audioAudition
   const selectedAudio = audition ? theme.audio[audition.event] : undefined
   const sceneAudio =
@@ -591,7 +606,7 @@ export function PackageApplicationPreviewStage({
           data-preview-engine="tadazz-sandbox-stage"
           data-preview-phase={phase}
           data-preview-ready={
-            readyUrl === runtimeUrl && images.key === imagesKey
+            readyUrl === runtimeUrl && (images.key === imagesKey || reading)
           }
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}
@@ -751,8 +766,12 @@ export function PackageApplicationPreviewStage({
           <PackagePreviewAudioEffects
             cardKey={card.key}
             epoch={frame.clock.epoch}
-            phase={phase}
-            remainingMs={remainingMs}
+            phase={storyTail ? "story-countdown" : phase}
+            remainingMs={
+              storyTail
+                ? Math.max(0, 5600 - frame.clock.elapsedMs)
+                : remainingMs
+            }
             elapsedMs={frame.clock.elapsedMs}
             stage={revealStage}
             enabled={
