@@ -137,6 +137,12 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
     }, [trimmedMediaUrl, mediaType])
   const hasVideoBackdrop =
     effectiveMediaType === "video" && trimmedMediaUrl.length > 0
+  const atelierFilm =
+    hasVideoBackdrop &&
+    !interactiveEditorMode &&
+    /^\/media\/(?:atelier-intro-bc8883c2|brush-with-chaos-outro-thank-you-x07TCxtL)\.mp4(?:[?#]|$)/u.test(
+      trimmedMediaUrl,
+    )
   const [videoTimeMs, setVideoTimeMs] = useState(0)
   const [isVideoPaused, setIsVideoPaused] = useState(
     interactiveEditorMode && (controlledPaused ?? true),
@@ -146,6 +152,38 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
   const [mediaError, setMediaError] = useState(false)
   const [autoplayAudioBlocked, setAutoplayAudioBlocked] = useState(false)
   const stageIdentityKey = `${sceneId}::${epoch}::${trimmedMediaUrl}`
+
+  // Recover a stalled Atelier film at its current frame, never from the start.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!atelierFilm || !video || controlledPaused || autoplayAudioBlocked)
+      return
+    let last = video.currentTime
+    let moved = performance.now()
+    let retried = false
+    const check = setInterval(() => {
+      if (
+        video !== videoRef.current ||
+        video.ended ||
+        video.error ||
+        video.seeking ||
+        video.readyState < 1 ||
+        video.currentTime !== last
+      ) {
+        last = video.currentTime
+        moved = performance.now()
+        retried = false
+        return
+      }
+      if (retried || performance.now() - moved < 2200 || video.controls) return
+      retried = true
+      if (last > 0 && !video.paused) {
+        video.currentTime = last
+      }
+      void video.play().catch(() => setIsVideoPaused(true))
+    }, 500)
+    return () => clearInterval(check)
+  }, [atelierFilm, controlledPaused, autoplayAudioBlocked, stageIdentityKey])
 
   // Reset per-entry state when sceneId, epoch, or mediaUrl changes
   useEffect(() => {
@@ -223,7 +261,11 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
       vid.volume = Math.max(0, Math.min(1, volume))
       vid.muted = muted || autoplayAudioBlocked
 
-      if (Math.abs(vid.currentTime - targetSec) > 0.08) {
+      const playingFilm = atelierFilm && !controlledPaused && !vid.paused
+      if (
+        (!playingFilm || (!vid.seeking && vid.readyState >= 3)) &&
+        Math.abs(vid.currentTime - targetSec) > (playingFilm ? 0.65 : 0.08)
+      ) {
         try {
           vid.currentTime = targetSec
         } catch {
@@ -269,6 +311,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
   }, [
     controlledTimeMs,
     controlledPaused,
+    atelierFilm,
     hasVideoBackdrop,
     volume,
     muted,
@@ -626,6 +669,7 @@ export const CinematicLayerStack: React.FC<CinematicLayerStackProps> = ({
                 data-testid="scene-video"
                 data-scene-video-kind={sceneKind}
                 src={trimmedMediaUrl}
+                preload={atelierFilm ? "auto" : undefined}
                 autoPlay={
                   !interactiveEditorMode && !(controlledPaused ?? false)
                 }

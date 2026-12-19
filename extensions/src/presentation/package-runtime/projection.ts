@@ -21,6 +21,7 @@ import { storyElapsedSeconds } from "../tadazz-v4/reference-story/story-clock"
 import { isPackageBackgroundFillImage } from "./background-fill-image"
 
 export interface PackageSceneProjectionInput {
+  textWhileLoading?: boolean
   scene: ShowScene
   voteLocked?: boolean
   /** Synchronized server time, never a customer-owned game clock. */
@@ -246,7 +247,14 @@ export function projectPackageScene(
         id: String(index),
         label: answer.label,
         ...(answer.alt ? { alt: answer.alt } : {}),
-        ...(answer.display ? { display: answer.display } : {}),
+        ...(input.textWhileLoading &&
+        answer.image &&
+        !images[answer.image] &&
+        answer.label
+          ? { display: "text" as const }
+          : answer.display
+            ? { display: answer.display }
+            : {}),
         ...(answer.imageTreatment
           ? { imageTreatment: answer.imageTreatment }
           : {}),

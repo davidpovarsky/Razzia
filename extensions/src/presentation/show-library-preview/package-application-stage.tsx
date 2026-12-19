@@ -338,7 +338,8 @@ export function PackageApplicationPreviewStage({
     } else if (
       fillImage.status !== "pending" &&
       readyUrl === runtimeUrl &&
-      images.key === imagesKey
+      (images.key === imagesKey ||
+        (theme.definition.id === "yhs-atelier" && scene?.kind === "voting"))
     ) {
       callbacks.current.onCommitted()
     }
@@ -354,6 +355,7 @@ export function PackageApplicationPreviewStage({
     readyUrl,
     images.key,
     imagesKey,
+    scene?.kind,
     frame.role,
     frame.clock.epoch,
     fillImage.status,
@@ -413,7 +415,9 @@ export function PackageApplicationPreviewStage({
     ? "atelier-questions"
     : String(chapter.cardIndex)
   const reading =
-    atelierQuestion && phase === "question" && readyUrl === runtimeUrl
+    atelierQuestion &&
+    ["question", "answerCards", "voting"].includes(phase) &&
+    readyUrl === runtimeUrl
   const waitingForImages = images.key !== imagesKey && !reading
 
   if (
@@ -465,6 +469,7 @@ export function PackageApplicationPreviewStage({
       : undefined
   const projection = projectPackageScene({
     scene,
+    textWhileLoading: atelierQuestion,
     serverTime: now,
     paused: frame.clock.paused,
     voteLocked: phase === "voteLocked",
@@ -601,7 +606,7 @@ export function PackageApplicationPreviewStage({
           data-preview-engine="tadazz-sandbox-stage"
           data-preview-phase={phase}
           data-preview-ready={
-            readyUrl === runtimeUrl && images.key === imagesKey
+            readyUrl === runtimeUrl && (images.key === imagesKey || reading)
           }
           data-preview-theme={theme.definition.id}
           data-preview-question-number={questionNumber}

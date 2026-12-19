@@ -11,7 +11,7 @@ import {
 } from "./question-family"
 import { STATUS } from "@razzia/common/types/game/status"
 import { computeShowScene } from "../tadazz-show/presentation-scene"
-import { projectPackageClock } from "./projection"
+import { projectPackageClock, projectPackageScene } from "./projection"
 
 const questionPhases: Array<RuntimeSnapshot["phase"]> = [
   "question",
@@ -408,6 +408,46 @@ describe("package question content and lifetime", () => {
 })
 
 describe("package public question clock", () => {
+  it("keeps all labels available before the final Atelier photo loads", () => {
+    const scene = computeShowScene({
+      role: "manager",
+      isConnected: true,
+      status: {
+        name: STATUS.SELECT_ANSWER,
+        data: {
+          question: "Q",
+          answers: ["A", "B", "C", "D"],
+          time: 25,
+          questionType: "single",
+          answersOnly: true,
+        },
+      },
+      envelope: {
+        questionId: "q1",
+        extras: {
+          answerVisuals: [
+            { answerIndex: 0, display: "both", url: "/media/a.webp" },
+          ],
+        },
+      },
+      questionStates: { current: 1, total: 1 },
+    })
+    const input = {
+      scene,
+      serverTime: 1,
+      paused: false,
+      textWhileLoading: true,
+    }
+    const early = projectPackageScene(input)
+    expect(early.answers.map((a) => a.label)).toEqual(["A", "B", "C", "D"])
+    expect(early.answers[0].display).toBe("text")
+    const ready = projectPackageScene({
+      ...input,
+      images: { "/media/a.webp": "data:image/webp;base64,YQ==" },
+    })
+    expect(ready.answers[0].display).toBe("both")
+    expect(ready.answers[0].image).toBeTruthy()
+  })
   it.each([25, 37])(
     "holds %i seconds before voting without a deadline",
     (n) => {

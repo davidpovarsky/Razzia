@@ -76,6 +76,7 @@ type CapabilityState = CapabilityIdentity &
 /** Public fields are copied explicitly; never post raw status/envelope/extras. */
 export function PackageStage({
   scene: incomingScene,
+  readingVisuals,
   roomId,
   questionId: incomingQuestionId,
   epoch: incomingEpoch,
@@ -110,6 +111,7 @@ export function PackageStage({
   children: nativeStage,
 }: {
   scene: ShowScene
+  readingVisuals?: unknown
   roomId: string
   questionId: string
   epoch: number
@@ -295,37 +297,54 @@ export function PackageStage({
       ? scene.media.url
       : undefined)
   const options = question?.options ?? []
+  // The reading scene deliberately has no answer strings. Its public
+  // portraits are already admitted and can load before the entrance.
+  const warming = atelier && scene.kind === "question"
+  const presenting = atelier && scene.kind === "voting"
+  const earlyPhotos =
+    warming && Array.isArray(readingVisuals)
+      ? readingVisuals
+          .filter((v) => v && typeof v.url === "string" && v.display !== "text")
+          .slice(0, 4)
+          .sort((a, b) => a.answerIndex - b.answerIndex)
+          .map((v) => v.url as string)
+      : []
   const imageKey = [
-    ...options.map((a) => a.image ?? ""),
-    ...(scene.kind === "scene" && scene.scene.kind === "interimResults"
-      ? (scene.activeSceneData?.interimResults?.options ?? []).map(
-          (option) => option.imageUrl ?? "",
-        )
-      : []),
-    ...packageSceneImageUrls(scene),
-    ...[
-      theme.slots[themeSlotForScene(scene)].logoAssetId,
-      theme.slots[themeSlotForScene(scene)].mediaAssetId,
-      theme.slots[themeSlotForScene(scene)].overlayAssetId,
-    ].map(
-      (id) =>
-        theme.definition.assets.find(
-          (asset) => asset.id === id && asset.kind === "image",
-        )?.url ?? "",
+    ...new Set(
+      [
+        ...earlyPhotos,
+        ...options.map((a) => a.image ?? ""),
+        ...(scene.kind === "scene" && scene.scene.kind === "interimResults"
+          ? (scene.activeSceneData?.interimResults?.options ?? []).map(
+              (option) => option.imageUrl ?? "",
+            )
+          : []),
+        ...packageSceneImageUrls(scene),
+        ...[
+          theme.slots[themeSlotForScene(scene)].logoAssetId,
+          theme.slots[themeSlotForScene(scene)].mediaAssetId,
+          theme.slots[themeSlotForScene(scene)].overlayAssetId,
+        ].map(
+          (id) =>
+            theme.definition.assets.find(
+              (asset) => asset.id === id && asset.kind === "image",
+            )?.url ?? "",
+        ),
+        ...(theme.editableElements ?? []).map(
+          (element) =>
+            element.placement?.imageUrl ??
+            theme.definition.assets.find(
+              (asset) => asset.id === element.placement?.assetId,
+            )?.url ??
+            "",
+        ),
+        ...Object.values(theme.elements ?? {}).map(
+          (element) => element.imageUrl ?? "",
+        ),
+        questionImage ?? "",
+        backgroundFill ? "" : (backgroundUrl ?? ""),
+      ].filter(Boolean),
     ),
-    ...(theme.editableElements ?? []).map(
-      (element) =>
-        element.placement?.imageUrl ??
-        theme.definition.assets.find(
-          (asset) => asset.id === element.placement?.assetId,
-        )?.url ??
-        "",
-    ),
-    ...Object.values(theme.elements ?? {}).map(
-      (element) => element.imageUrl ?? "",
-    ),
-    questionImage ?? "",
-    backgroundFill ? "" : (backgroundUrl ?? ""),
   ].join("|")
   const imageUrls = useMemo(
     () => [...new Set(imageKey.split("|").filter(Boolean))],
@@ -432,6 +451,9 @@ export function PackageStage({
           const photo = new Image()
           photo.src = imageData
           await photo.decode()
+          if (alive) {
+            setImages((old) => ({ ...old, [image]: imageData }))
+          }
         }
 
         return item
@@ -469,7 +491,7 @@ export function PackageStage({
     (imageUrls.length > 0 && assetState?.key !== assetKey) ||
     fillImage.status === "pending"
   const assetsUnavailable =
-    (assetState?.key === assetKey && assetState.unavailable) ||
+    (!warming && assetState?.key === assetKey && assetState.unavailable) ||
     fillImage.status === "unavailable"
   const pending =
     sandboxSupported &&
@@ -577,6 +599,7 @@ export function PackageStage({
       role,
       ...projectPackageScene({
         scene,
+        textWhileLoading: presenting,
         voteLocked,
         serverTime,
         paused,
@@ -669,6 +692,7 @@ export function PackageStage({
       scene,
       phase,
       directQuestions,
+      presenting,
       voteLocked,
       backgroundUrl,
       backgroundPresentation,
@@ -762,6 +786,7 @@ export function PackageStage({
           (holding ||
             (advancePending && scene.kind === "results") ||
             (assetsPending &&
+              !presenting &&
               (scene.kind !== "question" || Boolean(questionImage)))) &&
           mountedFrameKey === frameKey
         }
