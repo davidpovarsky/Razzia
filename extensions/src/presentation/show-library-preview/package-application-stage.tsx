@@ -1,3 +1,4 @@
+import officePortraits from "./office-portraits.json" with { type: "json" }
 import {
   packageMediaSlots,
   packageMediaLayers,
@@ -193,6 +194,7 @@ export function PackageApplicationPreviewStage({
     [observeViewport],
   )
   const [readyUrl, setReadyUrl] = useState("")
+  const office = theme.definition.id === "office-plot-twist-atelier"
   const imagesKey = JSON.stringify([
     ...(card && (card.kind === "quiz" || card.kind === "survey")
       ? [
@@ -258,7 +260,9 @@ export function PackageApplicationPreviewStage({
     const urls = [...new Set(JSON.parse(imagesKey) as string[])]
     void Promise.all(
       urls.map(async (url) => {
-        const asset = context.assets.find((entry) => entry.url === url)
+        const asset =
+          context.assets.find((entry) => entry.url === url) ??
+          (office ? officePortraits.find((entry) => entry.url === url) : undefined)
 
         if (!asset || asset.bytes > 5_000_000) {
           throw new Error("Preview image is not admitted")
@@ -320,7 +324,7 @@ export function PackageApplicationPreviewStage({
       })
 
     return () => abort.abort()
-  }, [context?.assets, imagesKey, sandbox, platformSlot, publicPackage])
+  }, [context?.assets, imagesKey, sandbox, platformSlot, publicPackage, office])
   useLayoutEffect(() => {
     if (
       !context ||
