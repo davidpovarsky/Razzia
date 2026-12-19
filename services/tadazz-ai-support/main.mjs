@@ -15,7 +15,8 @@ import { transcriber } from "./model.mjs"
 import { groundedResponder } from "./answers.mjs"
 import { voiceSynthesizer } from "./voice-synthesis.mjs"
 import { signedPost } from "./protocol.mjs"
-import { crispReply, metaReply } from "./ingress.mjs"
+import { crispOwnership, crispReply, metaReply } from "./ingress.mjs"
+import { validPublicCrispModel } from "./public-crisp.mjs"
 import { createSupportServer } from "./server.mjs"
 
 const META_KEYS = [
@@ -64,13 +65,19 @@ function parseIntEnv(env, key, { fallback, min = 0, max = 3650 }) {
 export function resolveSupportConfig(env = process.env) {
   const flag = (k) => env[k] === "true"
   const active = flag("TAS_ENABLED") && flag("TAS_APPROVED_PILOT")
+  const verifiedCrispEnabled = env.TAS_CRISP_VERIFIED_ENABLED !== "false"
+  const publicCrispEnabled = active && flag("TAS_CRISP_ENABLED") && flag("TAS_PUBLIC_CRISP_ENABLED")
   const flags = {
-    web: active && flag("TAS_CRISP_ENABLED"),
+    web: (active && flag("TAS_CRISP_ENABLED") && verifiedCrispEnabled) || publicCrispEnabled,
     native: active && flag("TAS_NATIVE_ENABLED"),
     whatsapp: active && flag("TAS_WHATSAPP_ENABLED"),
     voice: active && flag("TAS_VOICE_ENABLED"),
   }
-  const any = Object.values(flags).some(Boolean)
+  const privateChannels = (flags.web && verifiedCrispEnabled) || flags.native || flags.voice || flags.whatsapp
+  const any = privateChannels || publicCrispEnabled
+  if (publicCrispEnabled && (!flag("TAS_MODEL_ENABLED") || !validPublicCrispModel(env.TAS_OPENAI_MODEL))) {
+    throw Error("Public Crisp requires an approved low-cost model")
+  }
   const need = (k) => {
     const v = env[k]
 
@@ -109,10 +116,10 @@ export function resolveSupportConfig(env = process.env) {
   ].some((k) => Boolean(env[k]))
 
   const metaAlertsActive =
-    any && (flags.whatsapp || flag("TAS_WHATSAPP_ALERTS_ENABLED") || anyMetaSet)
-  const emailAlertsActive = any && env.TAS_RESEND_ENABLED !== "false"
+    privateChannels && (flags.whatsapp || flag("TAS_WHATSAPP_ALERTS_ENABLED") || anyMetaSet)
+  const emailAlertsActive = privateChannels && env.TAS_RESEND_ENABLED !== "false"
 
-  if (any) {
+  if (privateChannels) {
     need("TAS_AUTHORITY_URL")
 
     if (!emailAlertsActive && !metaAlertsActive) {
@@ -133,12 +140,15 @@ export function resolveSupportConfig(env = process.env) {
       }
     }
 
-    if (flags.web) {
-      for (const k of CRISP_KEYS) {
-        need(k)
-      }
-    }
+  }
 
+  if (flags.web) {
+    for (const k of CRISP_KEYS) {
+      need(k)
+    }
+  }
+
+  if (any) {
     if (flags.voice || flag("TAS_MODEL_ENABLED")) {
       need("TAS_OPENAI_KEY")
     }
@@ -186,6 +196,8 @@ export function resolveSupportConfig(env = process.env) {
     active,
     any,
     flags,
+    publicCrispEnabled,
+    verifiedCrispEnabled,
     emailAlertsActive,
     metaAlertsActive,
     data,
@@ -276,14 +288,16 @@ export function startSupportService(env = process.env) {
     chmodSync(join(cfg.data, f), 0o600)
   }
 
-  const authority = (p, { signal } = {}) =>
-    signedPost({
-      url: cfg.authorityUrl,
-      role: "authority",
-      key: cfg.secrets.bridge,
-      body: { accountId: p.accountId, gameId: p.gameId },
-      signal,
-    })
+  const authority = cfg.authorityUrl
+    ? (p, { signal } = {}) =>
+        signedPost({
+          url: cfg.authorityUrl,
+          role: "authority",
+          key: cfg.secrets.bridge,
+          body: { accountId: p.accountId, gameId: p.gameId },
+          signal,
+        })
+    : undefined
 
   const phoneLookup = cfg.phoneLookupUrl
     ? (body) =>
@@ -317,6 +331,9 @@ export function startSupportService(env = process.env) {
         })
       : undefined,
     flags: cfg.flags,
+    publicCrispEnabled: cfg.publicCrispEnabled,
+    verifiedCrispEnabled: cfg.verifiedCrispEnabled,
+    crispOwnership: cfg.publicCrispEnabled ? crispOwnership(cfg.crisp) : undefined,
   })
 
   const unconfiguredChannels = []
