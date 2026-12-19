@@ -379,26 +379,38 @@ test("multiselect buffer holds one epoch and rejects incomplete or expired confi
       isSupportedOnPstn: true, acceptingAnswers: true,
       answeredCurrentQuestion: false, answersCount: 4 }
     const press = (digit) => mod.prepareMultiAnswer(s, state, digit)
-    assert.equal(press("0"), null)
+    assert.equal(press("#"), null)
     assert.equal(press("5"), null)
     assert.equal(press("2"), null)
     assert.equal(press("2"), null)
     assert.equal(press("4"), null)
-    assert.deepEqual(press("0"), { answerIndexes: [1, 3] })
     assert.equal(press("0"), null)
+    assert.equal(press("None"), null)
+    assert.deepEqual(press("#"), { answerIndexes: [1, 3] })
+    assert.equal(press("#"), null)
     press("1")
     state.epoch++
     assert.equal(press("#"), null)
     press("3")
     state.acceptingAnswers = false
-    assert.equal(press("0"), null)
+    assert.equal(press("#"), null)
     state.acceptingAnswers = true
-    assert.equal(press("0"), null)
+    assert.equal(press("#"), null)
     press("3")
     press("*")
-    assert.equal(press("0"), null)
+    assert.equal(press("#"), null)
     press("1")
     state.gameId = "new-room"
-    assert.equal(press("0"), null)
+    assert.equal(press("#"), null)
   }
+})
+
+test("Yemot allows literal hash while keeping idle timeout separate", () => {
+  const read = AUDIO_READ("005", "td88", 30, true).split(",")
+  assert.equal(read.length, 15)
+  assert.equal(read[9], "12345*#")
+  assert.equal(read[12], "None")
+  const single = AUDIO_READ("005", "td88").split(",")
+  assert.equal(single[9], "")
+  assert.equal(single[12], "None")
 })

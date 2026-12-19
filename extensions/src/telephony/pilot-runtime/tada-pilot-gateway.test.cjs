@@ -439,7 +439,7 @@ test("Yemot shared-line: anonymous, unrecognized, expired, and support-down call
   )
 })
 
-test("Yemot multiselect confirms only on 0 and uses the newest question epoch", async (t) => {
+test("Yemot multiselect confirms only on hash and uses the newest question epoch", async (t) => {
   let epoch = 1
   let answered = false
   const { post, razziaCalls } = await createSharedYemotFixture(t, {
@@ -473,22 +473,26 @@ test("Yemot multiselect confirms only on 0 and uses the newest question epoch", 
   }
   const answers = () => razziaCalls.filter((call) => call.action === "answer")
   await press("1")
+  assert.equal(response.split(",")[9], "12345*#")
+  assert.equal(response.split(",")[12], "None")
   await press("3")
-  assert.equal(answers().length, 0)
   await press("0")
+  await press("None")
+  assert.equal(answers().length, 0)
+  await press("#")
   assert.equal(answers().length, 1)
   assert.deepEqual(answers()[0].answerIndexes, [0, 2])
   assert.equal(answers()[0].answerIndex, undefined)
-  await press("0")
+  await press("#")
   assert.equal(answers().length, 1)
   epoch = 2
   answered = false
   await press("2")
   epoch = 3
-  await press("0")
+  await press("#")
   assert.equal(answers().length, 1)
   await press("4")
-  await press("0")
+  await press("#")
   assert.deepEqual(answers()[1].answerIndexes, [3])
   assert.equal(answers()[1].epoch, 3)
 })

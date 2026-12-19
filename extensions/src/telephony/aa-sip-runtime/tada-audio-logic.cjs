@@ -181,7 +181,7 @@ function event(s, keyValue, ...[current, options = {}]) {
     (isDigit(value) &&
       /^[1-5]$/.test(value) &&
       Number.parseInt(value, 10) <= maxAnswers) ||
-    ((value === "0" || value === "#") && typeof keyValue === "function")
+    (value === "#" && typeof keyValue === "function")
 
   if (!valid) {
     return {
@@ -261,8 +261,8 @@ function event(s, keyValue, ...[current, options = {}]) {
 }
 
 // Multi-answer digits are accumulated only within the authoritative question
-// epoch. Zero works across providers; hash is an alias when delivered by the
-// telephone provider. Duplicate digits are idempotent; star clears the buffer.
+// epoch. Only an explicit hash confirms; zero and idle timeouts never submit.
+// Duplicate digits are idempotent; star clears the buffer.
 function prepareMultiAnswer(session, state, digit) {
   const active =
     state?.isMultipleSelection === true &&
@@ -295,7 +295,7 @@ function prepareMultiAnswer(session, state, digit) {
     if (!session.multiSelected.includes(index)) session.multiSelected.push(index)
     return null
   }
-  if ((digit === "0" || digit === "#") && session.multiSelected.length) {
+  if (digit === "#" && session.multiSelected.length) {
     const answerIndexes = [...session.multiSelected].sort((a, b) => a - b)
     session.multiSelected = []
     return { answerIndexes }
