@@ -94,6 +94,7 @@ export function createSupportServer({
               whatsapp: runtime.enabled("whatsapp"),
               voice: runtime.enabled("voice"),
             },
+            ...(runtime.publicCrisp ? { publicCrisp: true } : {}),
             alerts: {
               email: Boolean(resend.enabled),
               whatsapp: Boolean(meta.enabled),
@@ -174,10 +175,15 @@ export function createSupportServer({
             } else if (!runtime.enabled(e.channel)) {
               continue
             } else if (e.kind === "takeover") {
+              if (e.channel === "web") {
+                runtime.publicCrisp?.markOperator(e.actor)
+              }
               store.takeover(e.channel, e.actor)
             } else if (e.kind === "unsupported") {
-              store.saveContact(e.channel, e.actor)
-              store.intake(e.channel, e.actor, "unsupported_attachment")
+              if (!runtime.usesPublicCrisp?.(e.channel, e.actor)) {
+                store.saveContact(e.channel, e.actor)
+                store.intake(e.channel, e.actor, "unsupported_attachment")
+              }
               store.enqueue({
                 kind: "unsupported",
                 channel: e.channel,
@@ -515,7 +521,10 @@ export function createSupportServer({
       await Promise.all(
         jobs.map(async (j) => {
           try {
-            if (j.event?.kind === "unsupported") {
+            if (
+              j.event?.kind === "unsupported" &&
+              !runtime.usesPublicCrisp?.(j.event.channel, j.event.actor)
+            ) {
               const binding = store.binding(j.event.channel, j.event.actor)
 
               if (binding?.human) {
@@ -548,7 +557,11 @@ export function createSupportServer({
             // except its final handoff message.
             const binding = store.binding(j.event.channel, j.event.actor)
 
-            if (binding?.human && !answer.handoff) {
+            if (
+              (binding?.human && !answer.handoff) ||
+              (answer.publicCrisp &&
+                !(await runtime.publicCrisp.canSend(j.event.actor, j.event.eventId)))
+            ) {
               store.finish(j, "human")
 
               return

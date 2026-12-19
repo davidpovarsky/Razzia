@@ -333,6 +333,94 @@ async function post(fetcher, url, { headers, body } = {}) {
 
 // Primary: Crisp Marketplace Plugin Hooks (X-Crisp-Tier: plugin + HMAC-SHA256).
 // Fallback: Website-Hook / user-tier token (config.tier === "website", still strictly HMAC-SHA256).
+async function readCrispMetadata(fetcher, url, headers, signal) {
+  const response = await fetcher(url, { headers, signal, redirect: "error" })
+  if (!response.ok || !response.body) {
+    return null
+  }
+  const chunks = []
+  let bytes = 0
+  for await (const chunk of response.body) {
+    bytes += chunk.length
+    if (bytes > 131_072) {
+      return null
+    }
+    chunks.push(chunk)
+  }
+  const body = parse(Buffer.concat(chunks, bytes))
+  return body?.error === false ? body.data : null
+}
+
+// Conversation state prevents a new worker from taking over an existing human
+// conversation. The latest message batch is used only for sender and origin;
+// no Crisp history, contact details or other metadata reach the model.
+export function crispOwnership(config, fetcher = fetch) {
+  return async (actor) => {
+    if (
+      config?.enabled !== true ||
+      !crispSession(actor) ||
+      !config.identifier ||
+      !config.key ||
+      !/^[a-f0-9-]{36}$/i.test(config.websiteId ?? "")
+    ) {
+      return null
+    }
+
+    const url = `https://api.crisp.chat/v1/website/${config.websiteId}/conversation/${actor}`
+    const headers = {
+      Authorization: `Basic ${Buffer.from(`${config.identifier}:${config.key}`).toString("base64")}`,
+      "X-Crisp-Tier": config.tier === "website" ? "website" : "plugin",
+    }
+    try {
+      const signal = AbortSignal.timeout(2500)
+      const [conversation, recent] = await Promise.all([
+        readCrispMetadata(fetcher, url, headers, signal),
+        readCrispMetadata(fetcher, `${url}/messages`, headers, signal),
+      ])
+      if (
+        conversation?.session_id !== actor ||
+        conversation.website_id !== config.websiteId ||
+        !["pending", "unresolved", "resolved"].includes(conversation.state) ||
+        !Object.hasOwn(conversation, "assigned") ||
+        !Array.isArray(recent) ||
+        recent.length === 0 ||
+        recent.length > 100 ||
+        recent.some((message) =>
+          !["user", "operator"].includes(message?.from) ||
+          typeof message.type !== "string" ||
+          typeof message.origin !== "string"
+        )
+      ) {
+        return null
+      }
+
+      const compose = conversation.compose?.operator
+      if (
+        conversation.state === "resolved" ||
+        conversation.is_locked === true ||
+        conversation.is_blocked === true ||
+        Boolean(conversation.assigned?.user_id) ||
+        (
+          compose?.type === "start" &&
+          compose.automated !== true &&
+          Number.isFinite(compose.timestamp) &&
+          Math.abs(Date.now() - compose.timestamp) < 30_000
+        ) ||
+        recent.some((message) =>
+          message.from === "operator" &&
+          message.origin !== "urn:tadazz:support-ai" &&
+          message.type !== "event"
+        )
+      ) {
+        return "human"
+      }
+      return "bot"
+    } catch {
+      return null
+    }
+  }
+}
+
 export function crispReply(config, fetcher = fetch) {
   const tier = config?.tier === "website" ? "website" : "plugin"
 
