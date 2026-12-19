@@ -6,9 +6,7 @@ import { Select } from "@razzia/extensions/platform-ui"
 import { useQuery } from "@tanstack/react-query"
 import type { AnyQuizExtras } from "@razzia/extensions/core"
 import type { GameResult } from "@razzia/common/types/game"
-import { STATUS } from "@razzia/common/types/game/status"
-import { useManagerStore } from "@razzia/web/features/game/stores/manager"
-import { createStatus } from "@razzia/web/features/game/utils/createStatus"
+import { prepareManagerRoom } from "@razzia/web/features/game/stores/manager"
 import ResultModal from "@razzia/web/features/manager/components/ResultModal"
 import { siteKey, siteRequest, SiteApiError } from "../../adapters/client"
 import { AccountBilling } from "@razzia/web/features/manager/billing"
@@ -212,7 +210,6 @@ export function Prepare({
   } | null>(null)
   const [openedQuizId, setOpenedQuizId] = useState("")
   const [openedMode, setOpenedMode] = useState<"live" | "practice">("live")
-  const { updateManager } = useManagerStore()
   const requestedGame = games.find((game) => game.id === requestedId)
   const direct = Boolean(requestedGame && selected === requestedId)
 
@@ -279,15 +276,16 @@ export function Prepare({
           }
         }
 
-        const { gameId, inviteCode } = await siteRequest<{
+        const { gameId, inviteCode, resumed } = await siteRequest<{
           gameId: string
           inviteCode: string
+          resumed?: boolean
         }>("/api/games", {
           method: "POST",
           body: JSON.stringify({
             quizzId: selected,
             requestId: launchRequest.current.requestId,
-            ...(mode === "practice" ? { mode } : {}),
+            ...(mode === "practice" ? { mode } : { resumeActive: true }),
           }),
           signal: controller.signal,
         })
@@ -304,14 +302,7 @@ export function Prepare({
         opened.current = { quizId: selected, gameId, mode }
         setOpenedQuizId(selected)
         setOpenedMode(mode)
-        updateManager({
-          gameId,
-          inviteCode,
-          status: createStatus(STATUS.SHOW_ROOM, {
-            text: "game:waitingForPlayers",
-            inviteCode,
-          }),
-        })
+        prepareManagerRoom({ gameId, inviteCode, resumed })
         // The intermediate launch page should never become a Back-button stop
         // that silently creates another room for the same selection.
         window.location.replace(`/party/manager/${encodeURIComponent(gameId)}`)
@@ -336,7 +327,7 @@ export function Prepare({
         }
       }
     },
-    [accountId, selected, updateManager],
+    [accountId, selected],
   )
 
   let openLabel = t("Open waiting room")

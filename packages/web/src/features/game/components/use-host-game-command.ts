@@ -1,15 +1,18 @@
-import { useMemo, useSyncExternalStore } from "react"
+import { useCallback, useMemo, useSyncExternalStore } from "react"
 import {
   EXTENSION_EVENTS,
   type ExtensionStateEnvelope,
 } from "@razzia/extensions/core"
+import { useExtensionState } from "@razzia/web/features/game/contexts/extension-state-context"
 import {
   useEvent,
   useSocket,
 } from "@razzia/web/features/game/contexts/socket-context"
+import { readHostControlRevision } from "@razzia/web/features/game/stores/manager"
 import {
   createHostCommandChannel,
   type HostCommandChannel,
+  type HostCommandInput,
   type HostCommandTransport,
 } from "./host-command-channel"
 
@@ -61,5 +64,20 @@ export function useHostGameCommand(gameId?: string) {
     channel.getSnapshot,
   )
 
-  return { ...snapshot, sendCommand: channel.sendCommand }
+  const state = useExtensionState()
+  const hostControlRevision =
+    state && state.gameId === gameId
+      ? readHostControlRevision(state.extras.hostControlRevision)
+      : undefined
+  const sendCommand = useCallback(
+    (command: HostCommandInput) =>
+      channel.sendCommand(
+        hostControlRevision === undefined
+          ? command
+          : { ...command, hostControlRevision },
+      ),
+    [channel, hostControlRevision],
+  )
+
+  return { ...snapshot, sendCommand }
 }
