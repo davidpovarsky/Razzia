@@ -76,7 +76,11 @@ const publicationIndexSchema = z
     entries: z
       .array(
         z.strictObject({
-          catalogueId: z.enum(["number-quest", "time-travellers"]),
+          catalogueId: z.enum([
+            "number-quest",
+            "time-travellers",
+            "office-plot-twist",
+          ]),
           publicationDigest: packageDigestSchema,
           enabled: z.boolean(),
         }),

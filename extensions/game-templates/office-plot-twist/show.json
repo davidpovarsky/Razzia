@@ -1,0 +1,802 @@
+{
+  "format": "tada-show",
+  "version": 1,
+  "title": "The Office Plot Twist",
+  "note": "One office. Three hilarious mishaps. YOU choose what happens next. Vote for the funniest characters, crises and surprise solutions, then watch your team turn them into unforgettable improvised stories.",
+  "posterUrl": "/tadazz-show/office-plot-twist/poster.webp",
+  "baseGameMode": "survey",
+  "defaults": {
+    "presentationLocale": "en",
+    "newQuestionMode": "survey",
+    "leaderboardPolicy": "disabled",
+    "advanceMode": "manual",
+    "stageLook": "theme",
+    "lobby": {
+      "joinMode": "phone-only",
+      "joinPrimary": "phone",
+      "phoneRegion": "uk",
+      "showPin": true,
+      "showQr": false,
+      "playerDisplay": "connected",
+      "showRoster": false
+    },
+    "showTheme": {
+      "id": "office-plot-twist-atelier",
+      "version": "1.0.0",
+      "overrides": {}
+    }
+  },
+  "cards": [
+    {
+      "key": "opening",
+      "kind": "opening",
+      "title": "The Office Plot Twist",
+      "subtitle": "One team. Three disasters. Endless possibilities.",
+      "advance": "onMediaEnd",
+      "durationMs": 10000,
+      "mediaType": "video",
+      "mediaUrl": "/tadazz-show/office-plot-twist/opening.mp4",
+      "stageLayout": "cinema",
+      "mediaFit": "cover",
+      "logoPosition": "hidden",
+      "textOverlay": true,
+      "endBehavior": "advanceNext",
+      "audio": {
+        "mode": "custom",
+        "url": "/tadazz-show/office-plot-twist/canvas.mp3",
+        "volume": 0.8,
+        "loop": false,
+        "fadeMs": 0
+      }
+    },
+    {
+      "kind": "animation",
+      "key": "how-to-join",
+      "preset": "phone-instructions",
+      "title": "How to join",
+      "durationMs": 30000,
+      "advance": "manual"
+    },
+    {
+      "key": "how-to-play",
+      "kind": "transition",
+      "title": "How to play",
+      "description": "Choose, vote and create your story together.",
+      "advance": "manual",
+      "durationMs": 12000
+    },
+    {
+      "key": "r1-intro",
+      "kind": "transition",
+      "title": "Round 1",
+      "advance": "manual",
+      "durationMs": 900,
+      "description": "The Big Pitch"
+    },
+    {
+      "key": "r1-q1",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who will lead the presentation?",
+      "category": "Character",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Super-Planner",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q1-A1.webp",
+          "alt": "The Super-Planner"
+        },
+        {
+          "text": "The Idea Machine",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q1-A2.webp",
+          "alt": "The Idea Machine"
+        },
+        {
+          "text": "The Calm One",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q1-A3.webp",
+          "alt": "The Calm One"
+        },
+        {
+          "text": "The Multitasker",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q1-A4.webp",
+          "alt": "The Multitasker"
+        }
+      ]
+    },
+    {
+      "key": "r1-q2",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What goes spectacularly wrong?",
+      "category": "Crisis",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Wi-Fi goes down",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q2-A1.webp",
+          "alt": "The Wi-Fi goes down"
+        },
+        {
+          "text": "The slides are upside down",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q2-A2.webp",
+          "alt": "The slides are upside down"
+        },
+        {
+          "text": "The client arrives early",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q2-A3.webp",
+          "alt": "The client arrives early"
+        },
+        {
+          "text": "A robot vacuum runs wild",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q2-A4.webp",
+          "alt": "A robot vacuum runs wild"
+        }
+      ]
+    },
+    {
+      "key": "r1-q3",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who comes to the rescue?",
+      "category": "Helper",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Receptionist",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q3-A1.webp",
+          "alt": "The Receptionist"
+        },
+        {
+          "text": "The IT Intern",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q3-A2.webp",
+          "alt": "The IT Intern"
+        },
+        {
+          "text": "The Delivery Driver",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q3-A3.webp",
+          "alt": "The Delivery Driver"
+        },
+        {
+          "text": "The Window Cleaner",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q3-A4.webp",
+          "alt": "The Window Cleaner"
+        }
+      ]
+    },
+    {
+      "key": "r1-q4",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which unlikely tool saves the day?",
+      "category": "Tool",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "A Roll of Duct Tape",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q4-A1.webp",
+          "alt": "A Roll of Duct Tape"
+        },
+        {
+          "text": "A Whiteboard Marker",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q4-A2.webp",
+          "alt": "A Whiteboard Marker"
+        },
+        {
+          "text": "A Giant Sticky Note",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q4-A3.webp",
+          "alt": "A Giant Sticky Note"
+        },
+        {
+          "text": "A Kitchen Timer",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q4-A4.webp",
+          "alt": "A Kitchen Timer"
+        }
+      ]
+    },
+    {
+      "key": "r1-q5",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How does the pitch end?",
+      "category": "Ending",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The client requests a sequel",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q5-A1.webp",
+          "alt": "The client requests a sequel"
+        },
+        {
+          "text": "The team gets a day off",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q5-A2.webp",
+          "alt": "The team gets a day off"
+        },
+        {
+          "text": "The mishap becomes a viral hit",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q5-A3.webp",
+          "alt": "The mishap becomes a viral hit"
+        },
+        {
+          "text": "The team wins the deal",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R1-Q5-A4.webp",
+          "alt": "The team wins the deal"
+        }
+      ]
+    },
+    {
+      "key": "r1-recap5",
+      "kind": "answerRecap",
+      "title": "Masterpiece 1",
+      "subtitle": "Five choices. One story.",
+      "startQuestionKey": "r1-q1",
+      "mode": "mostSelected",
+      "maxItemsPerPage": 5,
+      "showCounts": false,
+      "showPercentages": false,
+      "durationMs": 8000,
+      "advance": "manual"
+    },
+    {
+      "key": "r1-story-mixer",
+      "kind": "animation",
+      "preset": "story-assembly",
+      "round": 1,
+      "advance": "auto",
+      "durationMs": 30000
+    },
+    {
+      "key": "r1-story-reveal",
+      "kind": "animation",
+      "preset": "story-live",
+      "round": 1,
+      "advance": "auto",
+      "durationMs": 60000
+    },
+    {
+      "key": "r1-story-reveal-close",
+      "kind": "animation",
+      "preset": "story-live",
+      "round": 1,
+      "advance": "auto",
+      "durationMs": 9600
+    },
+    {
+      "key": "r2-intro",
+      "kind": "transition",
+      "title": "Round 2",
+      "advance": "manual",
+      "durationMs": 900,
+      "description": "Snack Attack"
+    },
+    {
+      "key": "r2-q1",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who is in charge of lunch?",
+      "category": "Character",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Snack Detective",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q1-A1.webp",
+          "alt": "The Snack Detective"
+        },
+        {
+          "text": "The Office DJ",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q1-A2.webp",
+          "alt": "The Office DJ"
+        },
+        {
+          "text": "The Budget Boss",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q1-A3.webp",
+          "alt": "The Budget Boss"
+        },
+        {
+          "text": "The Last-Minute Hero",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q1-A4.webp",
+          "alt": "The Last-Minute Hero"
+        }
+      ]
+    },
+    {
+      "key": "r2-q2",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What ruins the lunch plans?",
+      "category": "Crisis",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "A mountain of mystery boxes",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q2-A1.webp",
+          "alt": "A mountain of mystery boxes"
+        },
+        {
+          "text": "The food never arrives",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q2-A2.webp",
+          "alt": "The food never arrives"
+        },
+        {
+          "text": "The fridge freezes solid",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q2-A3.webp",
+          "alt": "The fridge freezes solid"
+        },
+        {
+          "text": "The cake arrives upside down",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q2-A4.webp",
+          "alt": "The cake arrives upside down"
+        }
+      ]
+    },
+    {
+      "key": "r2-q3",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who steps in to help?",
+      "category": "Helper",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Security Guard",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q3-A1.webp",
+          "alt": "The Security Guard"
+        },
+        {
+          "text": "The Catering Chef",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q3-A2.webp",
+          "alt": "The Catering Chef"
+        },
+        {
+          "text": "The Building Manager",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q3-A3.webp",
+          "alt": "The Building Manager"
+        },
+        {
+          "text": "The New Starter",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q3-A4.webp",
+          "alt": "The New Starter"
+        }
+      ]
+    },
+    {
+      "key": "r2-q4",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Which bizarre item saves lunch?",
+      "category": "Tool",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "A Giant Serving Spoon",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q4-A1.webp",
+          "alt": "A Giant Serving Spoon"
+        },
+        {
+          "text": "A Mini Shopping Cart",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q4-A2.webp",
+          "alt": "A Mini Shopping Cart"
+        },
+        {
+          "text": "A Magnifying Glass",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q4-A3.webp",
+          "alt": "A Magnifying Glass"
+        },
+        {
+          "text": "A Label Maker",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q4-A4.webp",
+          "alt": "A Label Maker"
+        }
+      ]
+    },
+    {
+      "key": "r2-q5",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What becomes of the celebration?",
+      "category": "Ending",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "A surprise picnic",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q5-A1.webp",
+          "alt": "A surprise picnic"
+        },
+        {
+          "text": "A five-star potluck",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q5-A2.webp",
+          "alt": "A five-star potluck"
+        },
+        {
+          "text": "Pizza saves the day",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q5-A3.webp",
+          "alt": "Pizza saves the day"
+        },
+        {
+          "text": "A cake-decorating contest",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R2-Q5-A4.webp",
+          "alt": "A cake-decorating contest"
+        }
+      ]
+    },
+    {
+      "key": "r2-recap5",
+      "kind": "answerRecap",
+      "title": "Masterpiece 2",
+      "subtitle": "Five choices. One story.",
+      "startQuestionKey": "r2-q1",
+      "mode": "mostSelected",
+      "maxItemsPerPage": 5,
+      "showCounts": false,
+      "showPercentages": false,
+      "durationMs": 8000,
+      "advance": "manual"
+    },
+    {
+      "key": "r2-story-mixer",
+      "kind": "animation",
+      "preset": "story-assembly",
+      "round": 2,
+      "advance": "auto",
+      "durationMs": 30000
+    },
+    {
+      "key": "r2-story-reveal",
+      "kind": "animation",
+      "preset": "story-live",
+      "round": 2,
+      "advance": "auto",
+      "durationMs": 60000
+    },
+    {
+      "key": "r2-story-reveal-close",
+      "kind": "animation",
+      "preset": "story-live",
+      "round": 2,
+      "advance": "auto",
+      "durationMs": 9600
+    },
+    {
+      "key": "r3-intro",
+      "kind": "transition",
+      "title": "Round 3",
+      "advance": "manual",
+      "durationMs": 900,
+      "description": "The Big Reveal"
+    },
+    {
+      "key": "r3-q1",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who takes charge of the finale?",
+      "category": "Character",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Deadline Sprinter",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q1-A1.webp",
+          "alt": "The Deadline Sprinter"
+        },
+        {
+          "text": "The Unofficial Comedian",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q1-A2.webp",
+          "alt": "The Unofficial Comedian"
+        },
+        {
+          "text": "The Quiet Genius",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q1-A3.webp",
+          "alt": "The Quiet Genius"
+        },
+        {
+          "text": "The Hype Captain",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q1-A4.webp",
+          "alt": "The Hype Captain"
+        }
+      ]
+    },
+    {
+      "key": "r3-q2",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What threatens the grand reveal?",
+      "category": "Crisis",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The curtain gets stuck",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q2-A1.webp",
+          "alt": "The curtain gets stuck"
+        },
+        {
+          "text": "The mascot vanishes",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q2-A2.webp",
+          "alt": "The mascot vanishes"
+        },
+        {
+          "text": "The lights go out",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q2-A3.webp",
+          "alt": "The lights go out"
+        },
+        {
+          "text": "The trophy goes missing",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q2-A4.webp",
+          "alt": "The trophy goes missing"
+        }
+      ]
+    },
+    {
+      "key": "r3-q3",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "Who saves the final act?",
+      "category": "Helper",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The Facilities Technician",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q3-A1.webp",
+          "alt": "The Facilities Technician"
+        },
+        {
+          "text": "The Swift Courier",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q3-A2.webp",
+          "alt": "The Swift Courier"
+        },
+        {
+          "text": "The Visiting Client",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q3-A3.webp",
+          "alt": "The Visiting Client"
+        },
+        {
+          "text": "The Event Photographer",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q3-A4.webp",
+          "alt": "The Event Photographer"
+        }
+      ]
+    },
+    {
+      "key": "r3-q4",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "What unexpected prop saves the show?",
+      "category": "Tool",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "A Bubble Machine",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q4-A1.webp",
+          "alt": "A Bubble Machine"
+        },
+        {
+          "text": "A Long Ribbon",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q4-A2.webp",
+          "alt": "A Long Ribbon"
+        },
+        {
+          "text": "A Portable Fan",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q4-A3.webp",
+          "alt": "A Portable Fan"
+        },
+        {
+          "text": "A Megaphone",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q4-A4.webp",
+          "alt": "A Megaphone"
+        }
+      ]
+    },
+    {
+      "key": "r3-q5",
+      "kind": "survey",
+      "questionType": "single",
+      "question": "How does the big event end?",
+      "category": "Ending",
+      "timeSeconds": 25,
+      "maxPoints": 0,
+      "penalty": 0,
+      "correctAnswers": [],
+      "answers": [
+        {
+          "text": "The audience joins the show",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q5-A1.webp",
+          "alt": "The audience joins the show"
+        },
+        {
+          "text": "The team wins a giant trophy",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q5-A2.webp",
+          "alt": "The team wins a giant trophy"
+        },
+        {
+          "text": "The event makes headlines",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q5-A3.webp",
+          "alt": "The event makes headlines"
+        },
+        {
+          "text": "A surprise confetti finale",
+          "display": "both",
+          "imageUrl": "/tadazz-show/office-plot-twist/R3-Q5-A4.webp",
+          "alt": "A surprise confetti finale"
+        }
+      ]
+    },
+    {
+      "key": "r3-recap5",
+      "kind": "answerRecap",
+      "title": "Masterpiece 3",
+      "subtitle": "Five choices. One story.",
+      "startQuestionKey": "r3-q1",
+      "mode": "mostSelected",
+      "maxItemsPerPage": 5,
+      "showCounts": false,
+      "showPercentages": false,
+      "durationMs": 8000,
+      "advance": "manual"
+    },
+    {
+      "key": "r3-story-mixer",
+      "kind": "animation",
+      "preset": "story-assembly",
+      "round": 3,
+      "advance": "auto",
+      "durationMs": 30000
+    },
+    {
+      "key": "r3-story-reveal",
+      "kind": "animation",
+      "preset": "story-live",
+      "round": 3,
+      "advance": "auto",
+      "durationMs": 60000
+    },
+    {
+      "key": "r3-story-reveal-close",
+      "kind": "animation",
+      "preset": "story-live",
+      "round": 3,
+      "advance": "auto",
+      "durationMs": 9600
+    },
+    {
+      "key": "grand-finale",
+      "kind": "answerRecap",
+      "title": "Gallery of masterpieces",
+      "subtitle": "The stories we created together",
+      "startQuestionKey": "r1-q1",
+      "mode": "mostSelected",
+      "maxItemsPerPage": 8,
+      "showCounts": false,
+      "showPercentages": false,
+      "durationMs": 18000,
+      "advance": "manual"
+    },
+    {
+      "key": "office-curtain",
+      "kind": "media",
+      "title": "The Office Plot Twist",
+      "subtitle": "One team. Three disasters. Endless possibilities.",
+      "advance": "onMediaEnd",
+      "durationMs": 10000,
+      "mediaType": "video",
+      "mediaUrl": "/tadazz-show/office-plot-twist/atelier-curtain-clean.mp4",
+      "stageLayout": "cinema",
+      "mediaFit": "cover",
+      "textOverlay": true,
+      "endBehavior": "advanceNext",
+      "audio": {
+        "mode": "custom",
+        "url": "/tadazz-show/office-plot-twist/canvas.mp3",
+        "volume": 0.8,
+        "loop": false,
+        "fadeMs": 0
+      }
+    },
+    {
+      "key": "closing",
+      "kind": "closing",
+      "title": "THAT'S A WRAP!",
+      "subtitle": "Three adventures. One brilliantly unpredictable team.",
+      "advance": "manual",
+      "durationMs": 5000
+    }
+  ],
+  "settings": []
+}

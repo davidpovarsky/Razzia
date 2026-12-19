@@ -1,3 +1,4 @@
+import officeSource from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
 import staffSource from "../../../game-templates/staff-party/staff-party.tada.json" with { type: "json" }
 import {
   RESULT_PERCENTAGE_MS,
@@ -746,6 +747,19 @@ const definitions: Definition[] = [
     }),
   ),
   familyMixupDemoDefinition,
+  {
+    id: "office-plot-twist",
+    title: officeSource.title,
+    themeId: "office-plot-twist-atelier",
+    themeName: "The Office Plot Twist",
+    category: "Story",
+    desc: officeSource.note,
+    time: "12–18 min",
+    audience: ["Adults", "Organisations"],
+    visual: "office-plot-twist",
+    accent: "#ab1456",
+    gradient: "#492d43",
+  },
   ...originalThemeDemoDefinitions,
 ]
 
@@ -758,7 +772,9 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
 
       const celebrationArtwork = celebrationCover(item.id)
 
-      if (item.id === "around-the-world") {
+      if (item.id === "office-plot-twist") {
+        coverUrl = officeSource.posterUrl
+      } else if (item.id === "around-the-world") {
         coverUrl = "/tadazz-show/gallery/around-the-world-original.png"
       } else if (item.id === "time-travellers") {
         coverUrl = "/tadazz-show/gallery/time-travellers-original.webp"
@@ -786,7 +802,10 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
         ...item,
         audience: Object.freeze([...item.audience]),
         questionCount:
-          celebrationGame(item.id)?.questions.length ?? rounds[item.id].length,
+          item.id === "office-plot-twist"
+            ? officeSource.cards.filter((card) => card.kind === "survey").length
+            : (celebrationGame(item.id)?.questions.length ??
+              rounds[item.id].length),
         coverUrl,
       })
     }),
@@ -934,6 +953,12 @@ function catalogueThemeVersion(id: string) {
 }
 
 function makeShow(metadata: PublicDemoMetadata): PublicDemo["show"] {
+  if (metadata.id === "office-plot-twist") {
+    const show = tadaShowV1Schema.parse(officeSource)
+    const theme = show.defaults?.showTheme
+    if (!theme) throw new Error("Office Plot Twist requires its native theme")
+    return { ...show, defaults: { ...show.defaults, showTheme: theme } }
+  }
   const celebration = celebrationGame(metadata.id)
 
   if (celebration) {

@@ -1027,7 +1027,9 @@ function NativeApplicationPreviewStage({
             questionPosition &&
             committedStage !== stageIdentity &&
             (activeSelection?.id === "yhs-atelier" ||
-            theme.definition.id === "yhs-atelier" ? (
+            activeSelection?.id === "office-plot-twist-atelier" ||
+            theme.definition.id === "yhs-atelier" ||
+            theme.definition.id === "office-plot-twist-atelier" ? (
               <AtelierBrush />
             ) : (
               <TadazzQuestionTransition

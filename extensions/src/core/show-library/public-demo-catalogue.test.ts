@@ -54,6 +54,7 @@ describe("published gallery games", () => {
       ...celebrationGames.map(({ id }) => id),
       ...occasionExamples.map(([id]) => id),
       "family-mixup",
+      "office-plot-twist",
       ...originalDemoIds,
     ])
     expect(publicDemoCatalogue.map((game) => game.id)).toEqual([

@@ -172,5 +172,9 @@ export function usesAtelierLaunch(
   installed: boolean,
   cinematic: boolean,
 ) {
-  return themeId === "yhs-atelier" && installed && cinematic
+  return (
+    (themeId === "yhs-atelier" || themeId === "office-plot-twist-atelier") &&
+    installed &&
+    cinematic
+  )
 }

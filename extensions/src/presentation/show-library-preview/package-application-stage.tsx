@@ -339,7 +339,9 @@ export function PackageApplicationPreviewStage({
       fillImage.status !== "pending" &&
       readyUrl === runtimeUrl &&
       (images.key === imagesKey ||
-        (theme.definition.id === "yhs-atelier" && scene?.kind === "voting"))
+        ((theme.definition.id === "yhs-atelier" ||
+          theme.definition.id === "office-plot-twist-atelier") &&
+          scene?.kind === "voting"))
     ) {
       callbacks.current.onCommitted()
     }
@@ -405,7 +407,9 @@ export function PackageApplicationPreviewStage({
   }
 
   const atelier =
-    theme.definition.id === "yhs-atelier" && frame.role !== "player"
+    (theme.definition.id === "yhs-atelier" ||
+      theme.definition.id === "office-plot-twist-atelier") &&
+    frame.role !== "player"
 
   // The reading phase has no answer cards. Keep the authenticated display
   // mounted while the next portraits are verified, never reusing old pixels.
@@ -532,7 +536,9 @@ export function PackageApplicationPreviewStage({
         deadline: frame.clock.deadlineMs === null ? null : now + remainingMs,
         remainingMs,
       },
-      theme.definition.id === "yhs-atelier" && scene.kind === "voting"
+      (theme.definition.id === "yhs-atelier" ||
+        theme.definition.id === "office-plot-twist-atelier") &&
+        scene.kind === "voting"
         ? scene.seconds
         : null,
     ),
@@ -546,7 +552,8 @@ export function PackageApplicationPreviewStage({
     },
   }
   const storyTail =
-    theme.definition.id === "yhs-atelier" &&
+    (theme.definition.id === "yhs-atelier" ||
+      theme.definition.id === "office-plot-twist-atelier") &&
     scene.kind === "scene" &&
     scene.scene.preset === "story-live" &&
     scene.scene.durationMs === 9600
@@ -627,6 +634,7 @@ export function PackageApplicationPreviewStage({
           }}
         >
           <ThemeSandboxHost
+            officeCanvas={theme.definition.id === "office-plot-twist-atelier"}
             atelierScene={atelier ? transitionKey : undefined}
             allowPosterCapture
             url={runtimeUrl}

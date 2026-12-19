@@ -45,7 +45,7 @@ function required(name: string): string {
 const result = publishReviewedPublicPackage({
   root: required("--root"),
   catalogueId: z
-    .enum(["number-quest", "time-travellers"])
+    .enum(["number-quest", "time-travellers", "office-plot-twist"])
     .parse(required("--catalogue")),
   runtimeOrigin: required("--runtime-origin"),
   source: readPublicationFile(

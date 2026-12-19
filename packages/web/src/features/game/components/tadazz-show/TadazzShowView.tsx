@@ -875,7 +875,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   // The 9.6s continuation contains the last 5.6s of narration and a
   // four-second book close. startedAt is already server-clock adjusted.
   const storyTail =
-    theme.definition.id === "yhs-atelier" &&
+    (theme.definition.id === "yhs-atelier" ||
+      theme.definition.id === "office-plot-twist-atelier") &&
     scene.kind === "scene" &&
     scene.scene.preset === "story-live" &&
     scene.scene.durationMs === 9600 &&
@@ -1468,7 +1469,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     theme.definition.sandbox && packageRuntimeState !== "fallback",
   )
   const atelier =
-    theme.definition.id === "yhs-atelier" &&
+    (theme.definition.id === "yhs-atelier" ||
+      theme.definition.id === "office-plot-twist-atelier") &&
     packageHasCustomControls &&
     role !== "player"
   const showRoomFooter = role !== "player" && scene.kind !== "lobby"
@@ -1614,14 +1616,23 @@ function TadazzShowContent(props: TadazzShowViewProps) {
   const publicConnected =
     participation?.connected ?? (manager ? connectedCount : 0)
   const publicAnswered = participation?.answered ?? 0
-  const film = atelier && scene.kind === "scene" && isAtelierOutro(scene.scene)
+  const film =
+    atelier &&
+    scene.kind === "scene" &&
+    (theme.definition.id === "office-plot-twist-atelier"
+      ? scene.scene.kind === "media" && scene.scene.mediaType === "video"
+      : isAtelierOutro(scene.scene))
   const curtain =
     atelier && scene.kind === "scene" && scene.scene.kind === "closing"
   const finale = film || curtain
   const isStoryReading =
     scene.kind === "scene" && scene.scene.preset === "story-live"
 
-  const warmFilm = atelier && isStoryReading && scene.scene.round === 3
+  const warmFilm =
+    theme.definition.id === "yhs-atelier" &&
+    atelier &&
+    isStoryReading &&
+    scene.scene.round === 3
   useEffect(() => {
     if (!warmFilm) {
       return
@@ -1702,7 +1713,8 @@ function TadazzShowContent(props: TadazzShowViewProps) {
                 }
                 onAdvanceFallback={onNext}
                 onAdvanceRequest={
-                  theme.definition.id === "yhs-atelier" &&
+                  (theme.definition.id === "yhs-atelier" ||
+                    theme.definition.id === "office-plot-twist-atelier") &&
                   scene.kind !== "lobby"
                     ? requestAdvance
                     : undefined

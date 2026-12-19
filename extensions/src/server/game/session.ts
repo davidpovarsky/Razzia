@@ -606,7 +606,11 @@ export class ExtensionGameSession {
     )
 
     if (forRole === "manager") {
-      if (studio && activeTheme?.id === "yhs-atelier") {
+      if (
+        studio &&
+        (activeTheme?.id === "yhs-atelier" ||
+          activeTheme?.id === "office-plot-twist-atelier")
+      ) {
         extrasPayload.hostPortraits = studio.timeline
           .flatMap((step) =>
             step.kind === "question"
