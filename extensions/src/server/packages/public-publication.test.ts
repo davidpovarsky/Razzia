@@ -544,9 +544,12 @@ describe("explicit reviewed public SDK publication", () => {
       owner.injections,
     ).getCompositeQuiz(quizzId)
     expect(saved.quizz.questions).toHaveLength(34)
-    if (saved.extras?.schemaVersion !== 2)
+
+    if (saved.extras?.schemaVersion !== 2) {
       throw new Error("Missing Staff Party settings")
-    expect(saved.extras?.defaults.showTheme?.id).toBe("staff-party-original")
+    }
+
+    expect(saved.extras.defaults.showTheme?.id).toBe("staff-party-original")
     expect(JSON.stringify(saved)).toContain("REQUIRES CREATOR CUSTOMIZATION")
     expect(installPublicCatalogueGame(owner.injections, id)).toMatchObject({
       quizzId,
@@ -563,22 +566,29 @@ describe("explicit reviewed public SDK publication", () => {
     const { quizzId } = installPublicCatalogueGame(owner.injections, id)
     const service = new CompositeStorageService(owner.injections)
     const original = service.getCompositeQuiz(quizzId)
-    if (original.extras?.schemaVersion !== 2)
+
+    if (original.extras?.schemaVersion !== 2) {
       throw new Error("Expected native Office settings")
-    const extras = original.extras
+    }
+
+    const { extras } = original
     expect(extras.defaults.showTheme?.id).toBe(
       value.context.publication.themeId,
     )
     const opening = Object.values(extras.scenes).find(
       (card) => card.kind === "opening",
     )
-    if (!opening || opening.kind !== "opening") throw new Error("No opening")
+
+    if (!opening) {
+      throw new Error("No opening")
+    }
+
     opening.title = "Revised office title"
     opening.subtitle = "Edited ribbon copy"
-    const questions = original.quizz.questions as {
+    const questions = original.quizz.questions as Array<{
       question: string
       answers: string[]
-    }[]
+    }>
     expect(questions).toHaveLength(15)
     questions[0].question = "Edited question?"
     questions[0].answers[1] = "Edited answer"

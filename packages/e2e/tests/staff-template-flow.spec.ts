@@ -600,9 +600,7 @@ test("Staff template: real review, cancellation, native build, private install a
     }
 
     await page.getByTestId("studio-mode-simple").click()
-    const questionCard = page.locator(
-      '[data-screen-id="' + firstQuestion.id + '"]',
-    )
+    const questionCard = page.locator(`[data-screen-id="${firstQuestion.id}"]`)
     const selectQuestion = async () => {
       const openQuestion = questionCard.getByTestId("simple-card-open")
 
@@ -614,7 +612,7 @@ test("Staff template: real review, cancellation, native build, private install a
     }
     await selectQuestion()
     const answerMode = (index: number, mode: "text" | "image" | "both") =>
-      questionCard.getByTestId("answer-mode-" + index + "-" + mode)
+      questionCard.getByTestId(`answer-mode-${index}-${mode}`)
     for (const [index, mode] of (
       ["text", "image", "both"] as const
     ).entries()) {
@@ -622,7 +620,7 @@ test("Staff template: real review, cancellation, native build, private install a
     }
     const library = page.getByRole("dialog", { name: copy.mediaLibrary })
     const openPicker = async (index: number) => {
-      await questionCard.getByTestId("answer-pick-image-" + index).click()
+      await questionCard.getByTestId(`answer-pick-image-${index}`).click()
       await expect(library).toBeVisible()
     }
     const selectPhoto = async (photo: { name: string }) => {
@@ -657,7 +655,7 @@ test("Staff template: real review, cancellation, native build, private install a
 
     await answerMode(0, "both").click()
     await openPicker(0)
-    const photo = await uploadPhoto("staff-answer-" + browserName + ".png")
+    const photo = await uploadPhoto(`staff-answer-${browserName}.png`)
     await selectPhoto(photo)
     await questionCard.getByTestId("answer-text-0").fill(copy.caption)
     await questionCard.getByTestId("answer-alt-input-0").fill(copy.alt)
@@ -667,7 +665,7 @@ test("Staff template: real review, cancellation, native build, private install a
 
     await openPicker(0)
     const replacement = await uploadPhoto(
-      "staff-replacement-" + browserName + ".png",
+      `staff-replacement-${browserName}.png`,
     )
     await selectPhoto(replacement)
     expect(replacement.url).not.toBe(photo.url)
@@ -719,8 +717,8 @@ test("Staff template: real review, cancellation, native build, private install a
     await expect(liveAnswers.nth(1)).not.toContainText(question.answers[1].text)
     await expect(liveAnswers.nth(2)).toHaveAttribute("data-display", "text")
     const caption = questionCard.getByTestId("answer-text-0")
-    await caption.fill(copy.caption + "!")
-    await expect(liveAnswers.nth(0)).toContainText(copy.caption + "!")
+    await caption.fill(`${copy.caption}!`)
+    await expect(liveAnswers.nth(0)).toContainText(`${copy.caption}!`)
     await caption.fill(copy.caption)
     await expect(liveAnswers.nth(0)).toContainText(copy.caption)
     await expectImagesDecoded(liveTheme.locator("img"))
@@ -729,7 +727,7 @@ test("Staff template: real review, cancellation, native build, private install a
     const visualsSave = page.waitForResponse(
       (response) =>
         new URL(response.url()).pathname ===
-          "/api/extensions/quizzes/" + encodeURIComponent(gameId) &&
+          `/api/extensions/quizzes/${encodeURIComponent(gameId)}` &&
         response.request().method() === "PUT",
     )
     await page.getByTestId("editor-save-btn").click()

@@ -627,19 +627,19 @@ describe("portable package trust boundary", () => {
     const installed = store.install(author, upload.uploadId, upload.revision, [
       "demo-game-1",
     ])
-    const gameId = installed.installedGames[0]
+    const [gameId] = installed.installedGames
     const ownerDir = path.join(dir, author.tenantId)
     const read = (file: string): unknown =>
       JSON.parse(fs.readFileSync(path.join(ownerDir, file), "utf8"))
 
     const quizz = {
-      ...quizzValidator.parse(read("quizz/" + gameId + ".json")),
+      ...quizzValidator.parse(read(`quizz/${gameId}.json`)),
       id: gameId,
     }
     const extras = quizExtrasV2Schema.parse(
-      read("extensions/quizzes/" + gameId + ".json"),
+      read(`extensions/quizzes/${gameId}.json`),
     )
-    const questionId = extras.questionIds[0]
+    const [questionId] = extras.questionIds
     const photoName = "staff-photo.png"
     const photo = fixture.files.get("shared/backdrop.png")!
     fs.mkdirSync(path.join(ownerDir, "media"))
@@ -649,7 +649,7 @@ describe("portable package trust boundary", () => {
     const both = {
       answerIndex: 0,
       display: "both" as const,
-      url: "/media/" + photoName,
+      url: `/media/${photoName}`,
       alt: "Alt text",
     }
     const image = { ...both, answerIndex: 1, display: "image" as const }
@@ -675,12 +675,10 @@ describe("portable package trust boundary", () => {
       uploadedAgain.revision,
       ["exported-game"],
     )
-    const copiedId = reinstalled.installedGames[0]
-    const copiedQuizz = quizzValidator.parse(
-      read("quizz/" + copiedId + ".json"),
-    )
+    const [copiedId] = reinstalled.installedGames
+    const copiedQuizz = quizzValidator.parse(read(`quizz/${copiedId}.json`))
     const copiedExtras = quizExtrasV2Schema.parse(
-      read("extensions/quizzes/" + copiedId + ".json"),
+      read(`extensions/quizzes/${copiedId}.json`),
     )
     expect(copiedId).not.toBe(gameId)
     const expectedQuestions = structuredClone(quizz.questions)
@@ -694,12 +692,10 @@ describe("portable package trust boundary", () => {
     }
     expect(copiedQuizz.questions).toEqual(expectedQuestions)
     expect(copiedExtras.defaults.showTheme).toEqual(extras.defaults.showTheme)
-    const importedUrl =
-      "/media/pkg_" +
-      uploadedAgain.sourceDigest.slice(0, 24) +
-      "_" +
-      newMedia[0].sha256 +
-      ".png"
+    const importedUrl = `/media/pkg_${uploadedAgain.sourceDigest.slice(
+      0,
+      24,
+    )}_${newMedia[0].sha256}.png`
     expect(
       copiedExtras.perQuestion[copiedExtras.questionIds[0]].answerVisuals,
     ).toEqual([

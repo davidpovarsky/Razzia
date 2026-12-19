@@ -891,7 +891,7 @@ export class PackageStore {
       }
 
       const sha256 = packageSha(owned)
-      const mediaPath = "assets/account-media/" + sha256 + ext
+      const mediaPath = `assets/account-media/${sha256}${ext}`
 
       if (!files.has(mediaPath)) {
         if (assets.length + 2 >= PACKAGE_LIMITS.files) {
