@@ -73,7 +73,20 @@ export function createPackageSceneContinuity() {
           current?.scene.kind === "scene") &&
         next.scene.key !== "wait:room" &&
         next.scene.key !== "wait:finale-content"
+      // SHOW_ROOM can briefly resurface after a round introduction while
+      // the first question is loading. Keep the committed transition in
+      // this display only. A fresh room has no previous presentation.
+      const staleJoin =
+        holdQuestionWait &&
+        current?.scene.kind === "scene" &&
+        current.scene.scene.kind === "transition" &&
+        (next.scene.kind === "lobby" ||
+          next.scene.kind === "connecting" ||
+          (next.scene.kind === "wait" && next.scene.key === "wait:room") ||
+          (next.scene.kind === "scene" &&
+            next.scene.scene.preset === "phone-instructions"))
       const holding =
+        staleJoin ||
         betweenScreens ||
         (holdQuestionWait &&
           next.scene.kind === "start" &&

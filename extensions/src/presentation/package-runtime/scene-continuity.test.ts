@@ -34,6 +34,63 @@ const pending = (id: string): PackageScenePresentation => ({
 })
 
 describe("package presentation across independent socket messages", () => {
+  it("keeps the Atelier round card through stale join snapshots before question one", () => {
+    const display = createPackageSceneContinuity()
+    const opts = { holdPrepared: true, holdQuestionWait: true }
+    const lobby: PackageScenePresentation = {
+      ...question(""),
+      scene: { kind: "lobby", key: "lobby", inviteCode: "123456" },
+    }
+    const round: PackageScenePresentation = {
+      ...question(""),
+      scene: {
+        kind: "scene",
+        key: "round-one",
+        scene: { kind: "transition", title: "Round 1 — The First Brushstroke" },
+      },
+    }
+
+    expect(display.select("room", lobby, opts).holding).toBe(false)
+    display.select("room", round, opts)
+
+    const steps: Array<PackageScenePresentation["scene"]> = [
+      lobby.scene,
+      { kind: "connecting", key: "connecting" },
+      { kind: "wait", key: "wait:room", text: "" },
+      {
+        kind: "scene",
+        key: "phone",
+        scene: { kind: "animation", preset: "phone-instructions" },
+      },
+      {
+        kind: "prepared",
+        key: "prepared:1",
+        questionNumber: 1,
+        totalAnswers: 4,
+      },
+      lobby.scene,
+      pending("q1").scene,
+    ]
+
+    for (const scene of steps) {
+      expect(display.select("room", { ...pending("q1"), scene }, opts)).toEqual(
+        {
+          presentation: round,
+          holding: true,
+        },
+      )
+    }
+
+    expect(display.select("room", question("q1"), opts)).toEqual({
+      presentation: question("q1"),
+      holding: false,
+    })
+    display.select("room", round, opts)
+    expect(display.select("other-room", lobby, opts).holding).toBe(false)
+    display.select("room", round)
+    expect(display.select("room", lobby).holding).toBe(false)
+  })
+
   it.each(["Round 1", "Round 2", "Round 3", "How to play", "Masterpiece 1"])(
     "keeps a single outgoing frame from %s until the question is complete",
     (title) => {
