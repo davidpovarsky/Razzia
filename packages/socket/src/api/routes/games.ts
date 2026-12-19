@@ -71,7 +71,7 @@ const routes = apiFactory
           {
             gameId: game.gameId,
             inviteCode: game.inviteCode,
-            ...(resumed ? { resumed } : {}),
+            ...(resumed && resumeActive ? { resumed } : {}),
           },
           StatusCodes.CREATED,
         )

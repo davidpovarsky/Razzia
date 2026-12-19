@@ -294,14 +294,14 @@ export const clientAccess = apiFactory
     ),
   )
   .post("/games/:quizId/launch", smallBody, async (c) => {
-    const result = await launchManagedClientGame(
+    const { response: result, resumed } = await launchManagedClientGame(
       c.get("claims"),
       c.req.param("quizId"),
       await readJson(c),
     )
     await grantMediaForGuest(c, result.gameId)
     requireManagedClientPrincipal(c.get("claims"))
-    if (!result.resumed) {
+    if (!resumed) {
       Registry.getInstance()
         .getGameById(result.gameId)
         ?.bindActivityContext(activityContextForClaims(c.get("claims"), c))

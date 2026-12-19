@@ -68,7 +68,7 @@ export async function launchManagedClientGame(
   claims: SessionClaims,
   quizId: string,
   input: unknown,
-): Promise<ManagedClientLaunchResponse> {
+): Promise<{ response: ManagedClientLaunchResponse; resumed: boolean }> {
   const request = managedClientLaunchValidator.safeParse(input)
 
   if (!request.success || !managedClientGameId.safeParse(quizId).success) {
@@ -107,10 +107,13 @@ export async function launchManagedClientGame(
       })
 
       return {
-        gameId: game.gameId,
-        inviteCode: game.inviteCode,
-        hostUrl: `/party/manager/${game.gameId}`,
-        ...(resumed ? { resumed } : {}),
+        response: {
+          gameId: game.gameId,
+          inviteCode: game.inviteCode,
+          hostUrl: `/party/manager/${game.gameId}`,
+          ...(resumed && request.data.resumeActive ? { resumed } : {}),
+        },
+        resumed,
       }
     } catch (error) {
       if (error instanceof ThemeInstallationError) {
