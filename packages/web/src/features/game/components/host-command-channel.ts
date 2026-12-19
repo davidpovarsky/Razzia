@@ -4,7 +4,7 @@ import {
   type ExtensionCommand,
 } from "@razzia/extensions/core"
 
-export const HOST_COMMAND_TIMEOUT_MS = 3000
+export const HOST_COMMAND_TIMEOUT_MS = 10000
 
 // Distribute over the protocol union so each action keeps its own payload contract.
 type WithoutEnvelope<Command> = Command extends ExtensionCommand
@@ -27,6 +27,7 @@ export interface HostCommandTransport {
 }
 
 interface PendingCommand {
+  confirm: () => void
   requestId: string
   timer: ReturnType<typeof setTimeout>
 }
@@ -67,6 +68,7 @@ export function createHostCommandChannel(
       listener()
     })
   }
+  let nextAllowedAt = 0
   const clearPending = () => {
     for (const kind of ["mutation", "history"] as const) {
       const request = pending[kind]
@@ -131,7 +133,14 @@ export function createHostCommandChannel(
 
     const kind = command.action === "VIEW_HISTORY" ? "history" : "mutation"
 
-    if (kind === "mutation" && pending.mutation) {
+    const advance =
+      command.action === "NEXT_SCREEN" ||
+      command.action === "END_OR_SKIP_INTERLUDE"
+
+    if (
+      kind === "mutation" &&
+      (pending.mutation || (advance && Date.now() < nextAllowedAt))
+    ) {
       return false
     }
 
@@ -153,7 +162,13 @@ export function createHostCommandChannel(
       }
 
       clearTimeout(pending[kind].timer)
-      pending[kind] = null
+
+      // Keep ownership while uncertain. A late callback or a matching
+      // private snapshot can settle it, without retransmitting the action.
+      if (error !== "timeout") {
+        pending[kind] = null
+      }
+
       failures[kind] = error
       publish({
         ...snapshot,
@@ -166,6 +181,7 @@ export function createHostCommandChannel(
     // Install before emit: an immediate ACK must not leave a stray timeout behind.
     pending[kind] = {
       requestId,
+      confirm: () => finish(null),
       timer: setTimeout(() => finish("timeout"), HOST_COMMAND_TIMEOUT_MS),
     }
     publish({
@@ -174,6 +190,10 @@ export function createHostCommandChannel(
       isPending: Boolean(pending.mutation),
       error: failures.mutation ?? failures.history,
     })
+
+    if (advance) {
+      nextAllowedAt = Date.now() + 400
+    }
 
     try {
       transport.emit(
@@ -184,7 +204,15 @@ export function createHostCommandChannel(
           gameId,
           requestId,
         },
-        (result) => finish(result.success ? null : "rejected"),
+        (result: ExtensionCommandAck | null | undefined) => {
+          if (
+            result &&
+            typeof result.success === "boolean" &&
+            (!result.action || result.action === command.action)
+          ) {
+            finish(result.success ? null : "rejected")
+          }
+        },
       )
 
       return true
@@ -197,6 +225,21 @@ export function createHostCommandChannel(
 
   return {
     subscribe,
+    confirmState(room: string, extras: Record<string, unknown>) {
+      if (room !== gameId || !transport.connected) {
+        return
+      }
+
+      const { mutation, history } = pending
+
+      if (mutation && extras.hostMutationReceipt === mutation.requestId) {
+        mutation.confirm()
+      }
+
+      if (history && extras.hostHistoryReceipt === history.requestId) {
+        history.confirm()
+      }
+    },
     sendCommand,
     getSnapshot: () => snapshot,
     hasSubscribers: () => listeners.size > 0,
