@@ -167,14 +167,16 @@ function Lobby({ sdk }: SceneProps) {
     <section className="sp-scene" data-staff-party-scene="lobby">
       <div className="sp-lobby-grid">
         <ThemeElement elementId="theme:brand" className="sp-lobby-mark">
-          <p className="sp-eyebrow">Staff Party</p>
+          {s.title && /staff party|מסיבת צוות/iu.test(s.title) ? null : (
+            <p className="sp-eyebrow">{copy.staffParty}</p>
+          )}
           <QuestionTitle className="sp-lobby-title">
             {s.title || copy.themeName}
           </QuestionTitle>
           <SceneSubtitle snapshot={s} />
         </ThemeElement>
         <div className="sp-join-block">
-          <h2 className="sp-section-title">{labels.join}</h2>
+          <h2 className="sp-section-title">{copy.howToJoin}</h2>
           <RoomJoin
             className="sp-room-join"
             showQR={s.lobby?.showQr !== false && s.lobby?.joinMode !== "phone-only"}
@@ -756,6 +758,7 @@ export default function StaffParty(sdk: ThemeSDK) {
           alt=""
           aria-hidden="true"
           className="sp-room-background"
+          data-studio-element="background"
           src={sdk.asset("shared/art/backdrop.webp")}
           fetchPriority="high"
         />

@@ -1,6 +1,8 @@
 /** Theme copy only. Native controls retain themeControlLabels and host labels. */
 const en = {
   themeName: "Out of Office",
+  staffParty: "Staff Party",
+  howToJoin: "How to join",
   adventure: "The staff room showdown",
   tagline: "The people. The stories. The laughs.",
   kicker: "A show for the whole team",
@@ -35,6 +37,8 @@ const messages: Record<string, Copy> = {
   en,
   he: {
     themeName: "מחוץ למשרד",
+    staffParty: "מסיבת צוות",
+    howToJoin: "איך מצטרפים",
     adventure: "הצוות עולה לבמה",
     tagline: "האנשים. הסיפורים. הצחוקים.",
     kicker: "מופע לכל הצוות",
@@ -64,6 +68,8 @@ const messages: Record<string, Copy> = {
   },
   fr: {
     themeName: "Out of Office",
+    staffParty: "Fête de l’équipe",
+    howToJoin: "Comment rejoindre",
     adventure: "Le grand jeu de l’équipe",
     tagline: "Les collègues. Les histoires. Les fous rires.",
     kicker: "Un spectacle pour toute l’équipe",
@@ -93,6 +99,8 @@ const messages: Record<string, Copy> = {
   },
   de: {
     themeName: "Out of Office",
+    staffParty: "Teamfeier",
+    howToJoin: "So machst du mit",
     adventure: "Die große Teamshow",
     tagline: "Die Menschen. Die Geschichten. Das Lachen.",
     kicker: "Eine Show für das ganze Team",
@@ -122,6 +130,8 @@ const messages: Record<string, Copy> = {
   },
   es: {
     themeName: "Out of Office",
+    staffParty: "Fiesta del equipo",
+    howToJoin: "Cómo unirse",
     adventure: "El gran concurso del equipo",
     tagline: "Las personas. Las historias. Las risas.",
     kicker: "Un espectáculo para todo el equipo",
@@ -151,6 +161,8 @@ const messages: Record<string, Copy> = {
   },
   it: {
     themeName: "Out of Office",
+    staffParty: "Festa del team",
+    howToJoin: "Come partecipare",
     adventure: "La grande sfida del team",
     tagline: "Le persone. Le storie. Le risate.",
     kicker: "Uno spettacolo per tutta la squadra",
@@ -180,6 +192,8 @@ const messages: Record<string, Copy> = {
   },
   ja: {
     themeName: "Out of Office",
+    staffParty: "スタッフパーティー",
+    howToJoin: "参加方法",
     adventure: "チームのゲームショー",
     tagline: "仲間と、思い出と、笑いを。",
     kicker: "チームみんなで楽しむショー",
@@ -209,6 +223,8 @@ const messages: Record<string, Copy> = {
   },
   tr: {
     themeName: "Out of Office",
+    staffParty: "Ekip partisi",
+    howToJoin: "Nasıl katılınır",
     adventure: "Ekibin büyük yarışması",
     tagline: "İnsanlar. Hikâyeler. Kahkahalar.",
     kicker: "Bütün ekip için bir gösteri",
@@ -238,6 +254,8 @@ const messages: Record<string, Copy> = {
   },
   vi: {
     themeName: "Out of Office",
+    staffParty: "Tiệc nhân viên",
+    howToJoin: "Cách tham gia",
     adventure: "Cuộc thi của cả đội",
     tagline: "Đồng nghiệp. Câu chuyện. Tiếng cười.",
     kicker: "Một chương trình dành cho cả đội",

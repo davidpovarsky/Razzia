@@ -10,7 +10,7 @@ import {
   responseCount,
   secondaryJoinNumbers,
   type Snapshot,
-} from "../1.0.0/theme/src/scene-model.ts"
+} from "../1.1.0/theme/src/scene-model.ts"
 
 // Unit-level public snapshots only. These controls are not native product acceptance.
 function snapshot(changes: Partial<Snapshot> = {}): Snapshot {
