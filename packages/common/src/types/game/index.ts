@@ -106,6 +106,8 @@ export interface GameSettings {
   /** Optional live event-roster override; absent preserves legacy admission. */
   allowUnregisteredPlayers?: boolean
   endOnAllAnswered?: boolean
+  /** Optional host override for every answerable question in this game. */
+  answerTimerSeconds?: number
   autoAdvance: AutoAdvanceSettings
 }
 

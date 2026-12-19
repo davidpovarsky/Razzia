@@ -1,8 +1,6 @@
-import { STATUS } from "@razzia/common/types/game/status"
 import Button from "@razzia/web/components/Button"
 import Skeleton, { SkeletonRows } from "@razzia/web/components/Skeleton"
-import { useManagerStore } from "@razzia/web/features/game/stores/manager"
-import { createStatus } from "@razzia/web/features/game/utils/createStatus"
+import { prepareManagerRoom } from "@razzia/web/features/game/stores/manager"
 import {
   createGame,
   quizzListQuery,
@@ -18,23 +16,18 @@ import { useTranslation } from "react-i18next"
 
 const ConfigSelectQuizz = () => {
   const { data, isPending } = useQuery(quizzListQuery())
-  const { updateManager } = useManagerStore()
   const [selected, setSelected] = useState<string | null>(null)
   const navigate = useNavigate()
   const { t } = useTranslation()
 
   const { mutate: start } = useMutation({
     mutationFn: createGame,
-    onSuccess: ({ gameId, inviteCode }) => {
-      updateManager({
-        gameId,
-        inviteCode,
-        status: createStatus(STATUS.SHOW_ROOM, {
-          text: "game:waitingForPlayers",
-          inviteCode,
-        }),
+    onSuccess: (room) => {
+      prepareManagerRoom(room)
+      navigate({
+        to: "/party/manager/$gameId",
+        params: { gameId: room.gameId },
       })
-      navigate({ to: "/party/manager/$gameId", params: { gameId } })
     },
     onError: (error) => {
       toast.error(

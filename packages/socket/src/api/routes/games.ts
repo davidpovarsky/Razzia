@@ -22,7 +22,7 @@ import { grantMediaForGuest } from "@razzia/socket/services/media-access"
 import { getQuizz } from "@razzia/socket/services/config"
 import {
   GameCreationRequestConflict,
-  launchNativeGame,
+  resolveNativeGameLaunch,
 } from "@razzia/socket/services/game-launch"
 import Registry from "@razzia/socket/services/registry"
 import { isManagedClientRequest } from "@razzia/socket/services/managed-client-session"
@@ -40,7 +40,7 @@ const routes = apiFactory
     requireManager,
     zValidator("json", createGameValidator, i18nHook),
     (c) => {
-      const { quizzId, requestId, mode } = c.req.valid("json")
+      const { quizzId, requestId, mode, resumeActive } = c.req.valid("json")
       const quizz = getQuizz().find((q) => q.id === quizzId)
 
       if (!quizz) {
@@ -48,24 +48,31 @@ const routes = apiFactory
       }
 
       try {
-        const game = launchNativeGame({
+        const { game, resumed } = resolveNativeGameLaunch({
           managerId: c.get("claims").sub,
           quiz: quizz,
           requestId,
           mode,
+          resumeActive,
         })
-        game.bindActivityContext(activityContextForClaims(c.get("claims"), c))
-        activityForRequest("game.launched", c, {
-          quizId: quizzId,
-          roomId: game.gameId,
-          mode: mode === "practice" ? "preview" : "live",
-          outcome: "success",
-          dedupKey: `launched:${game.gameId}`,
-          metadata: { status: "lobby" },
-        })
+        if (!resumed) {
+          game.bindActivityContext(activityContextForClaims(c.get("claims"), c))
+          activityForRequest("game.launched", c, {
+            quizId: quizzId,
+            roomId: game.gameId,
+            mode: mode === "practice" ? "preview" : "live",
+            outcome: "success",
+            dedupKey: `launched:${game.gameId}`,
+            metadata: { status: "lobby" },
+          })
+        }
 
         return c.json(
-          { gameId: game.gameId, inviteCode: game.inviteCode },
+          {
+            gameId: game.gameId,
+            inviteCode: game.inviteCode,
+            ...(resumed && resumeActive ? { resumed } : {}),
+          },
           StatusCodes.CREATED,
         )
       } catch (error) {

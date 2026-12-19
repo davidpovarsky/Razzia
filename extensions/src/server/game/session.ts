@@ -17,6 +17,7 @@ import {
   compositionSelectionKey,
   themeSelectionKey,
   type ActiveSceneData,
+  type AnswerTimerSnapshot,
   type AnyQuizExtras,
   type ExtensionCommand,
   type ExtensionPhase,
@@ -51,6 +52,11 @@ export interface ExtensionSessionDelegate {
   getVoteCompletionReason?: () => "elapsed" | "manual" | "allAnswered" | null
   getFullShowData?: (projection?: DirectoryProjection) => PublicFullShowData
   endAnswerTimer?: () => boolean
+  adjustAnswerTimer?: (
+    questionIndex: number,
+    remainingSeconds: number,
+  ) => boolean
+  getAnswerTimerSnapshot?: () => AnswerTimerSnapshot | null
   nextScreen?: () => boolean
   previousScreen?: () => boolean
   cancelActiveVote?: () => boolean
@@ -964,6 +970,14 @@ export class ExtensionGameSession {
           deadline: null,
         })
 
+    const answerTimer =
+      effectivePhase === "question"
+        ? this.delegate?.getAnswerTimerSnapshot?.()
+        : null
+    if (answerTimer) {
+      extrasPayload.answerTimer = answerTimer
+    }
+
     if (effectivePhase === "responses") {
       extrasPayload.resultPlayback = this.sampleResultPlayback()
     }
@@ -985,6 +999,10 @@ export class ExtensionGameSession {
       },
       extras: extrasPayload,
     }
+  }
+
+  hasProcessedHostRequest(requestId: string): boolean {
+    return this.processedRequestIds.has(requestId)
   }
 
   /**
@@ -1037,7 +1055,11 @@ export class ExtensionGameSession {
       ? this.showCoordinator.getPauseSnapshot()
       : this.delegate?.getPauseSnapshot?.()
 
-    if (pauseState?.paused && command.action !== "RESUME_GAME") {
+    if (
+      pauseState?.paused &&
+      command.action !== "RESUME_GAME" &&
+      command.action !== "ADJUST_ANSWER_TIMER"
+    ) {
       throw new Error("errors:extensions.gamePaused")
     }
 
@@ -1199,6 +1221,25 @@ export class ExtensionGameSession {
         this.completedInterludeId = interludeId
         this.seq += 1
 
+        break
+      }
+
+      case "ADJUST_ANSWER_TIMER": {
+        if (
+          this.phase !== "question" ||
+          this.showCoordinator?.isSceneActive()
+        ) {
+          throw new Error("errors:extensions.cannotEndTimerOutsideAnswerPhase")
+        }
+
+        const { questionIndex, remainingSeconds } = command.payload
+        if (
+          !this.delegate?.adjustAnswerTimer?.(questionIndex, remainingSeconds)
+        ) {
+          throw new Error("errors:extensions.endTimerFailed")
+        }
+
+        this.seq += 1
         break
       }
 

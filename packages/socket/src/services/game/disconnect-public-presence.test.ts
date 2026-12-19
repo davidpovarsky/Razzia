@@ -739,27 +739,31 @@ describe("FINISHED native public presence over real Socket.IO", () => {
     ).toEqual(["player", "player"])
   }, 40_000)
 
-  it("flushes before real manager replacement and spectator bootstrap without overwriting private state", async () => {
+  it("flushes before attaching an additional manager and spectator bootstrap without overwriting private state", async () => {
     const value = await finished()
-    const replacement = await member(SESSION_ROLES.MANAGER, value.manager)
+    const additionalHost = await member(SESSION_ROLES.MANAGER, value.manager)
     const display = await member(SESSION_ROLES.SPECTATOR)
     const returningPlayer = await member(SESSION_ROLES.PLAYER, value.players[0])
     clearObservations()
     native(value.players[0]).disconnect(true)
-    value.game.reconnect(native(replacement))
+    value.game.reconnect(native(additionalHost))
     native(value.players[1]).disconnect(true)
     value.game.joinSpectator(native(display))
     value.game.reconnect(native(returningPlayer))
     await settle()
-    expect(value.game.manager.id).toBe(replacement.socket.id)
-    expect(value.manager.socket.connected).toBe(false)
-    expect(replacement.states.length).toBeGreaterThan(0)
+    expect(value.game.manager.id).toBe(value.manager.socket.id)
+    expect(value.manager.socket.connected).toBe(true)
+    expect(additionalHost.socket.connected).toBe(true)
+    expect(value.manager.states.at(-1)?.extras.participation).toMatchObject({
+      connected: 2,
+    })
+    expect(additionalHost.states.length).toBeGreaterThan(0)
     expect(
-      replacement.states.every((state) =>
+      additionalHost.states.every((state) =>
         Object.hasOwn(state.extras, "hostLobbyPresentation"),
       ),
     ).toBe(true)
-    expect(replacement.states.at(-1)?.extras.participation).toMatchObject({
+    expect(additionalHost.states.at(-1)?.extras.participation).toMatchObject({
       connected: 2,
     })
     expect(display.states.at(-1)?.extras.participation).toMatchObject({
@@ -770,7 +774,8 @@ describe("FINISHED native public presence over real Socket.IO", () => {
     })
 
     for (const observer of [
-      replacement,
+      value.manager,
+      additionalHost,
       display,
       returningPlayer,
       value.display,
@@ -786,9 +791,9 @@ describe("FINISHED native public presence over real Socket.IO", () => {
         (state) => !Object.hasOwn(state.extras, "hostLobbyPresentation"),
       ),
     ).toBe(true)
-    const statesAfterBootstrap = replacement.states.length
+    const statesAfterBootstrap = additionalHost.states.length
     await settle()
-    expect(replacement.states).toHaveLength(statesAfterBootstrap)
+    expect(additionalHost.states).toHaveLength(statesAfterBootstrap)
   }, 40_000)
 
   it("never sends a pending finished frame after a genuine host replay command", async () => {

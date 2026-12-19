@@ -1,3 +1,4 @@
+import type { GameSettings } from "@razzia/common/types/game"
 // oxlint-disable typescript/no-unnecessary-condition -- Preserve runtime guards for sparse legacy/authored snapshots at the extension boundary.
 import { EVENTS, SESSION_ROLES } from "@razzia/common/constants"
 import type {
@@ -151,17 +152,52 @@ export function syncSessionStatus({
   }
 }
 
+interface HostSnapshotContext {
+  settings: GameSettings
+  controlRevision: number
+  mutationSocketId?: string
+  historySocketId?: string
+}
+
+function hostSnapshotForSocket(
+  snapshot: ExtensionStateEnvelope,
+  context: HostSnapshotContext,
+  socketId?: string,
+): ExtensionStateEnvelope {
+  const { hostMutationReceipt, hostHistoryReceipt, ...rest } = snapshot.extras
+  return {
+    ...snapshot,
+    extras: {
+      ...rest,
+      hostSettings: context.settings,
+      hostControlRevision: context.controlRevision,
+      ...(socketId &&
+      socketId === context.mutationSocketId &&
+      hostMutationReceipt
+        ? { hostMutationReceipt }
+        : {}),
+      ...(socketId && socketId === context.historySocketId && hostHistoryReceipt
+        ? { hostHistoryReceipt }
+        : {}),
+    },
+  }
+}
+
 export function broadcastSessionSnapshot({
   session,
   io,
   managerId,
+  managerSocketIds,
+  hostContext,
   players,
   spectatorIds,
   publishPublic,
 }: {
   session: ExtensionGameSession | null
   io: Server
-  managerId: string
+  managerId?: string
+  managerSocketIds?: string[]
+  hostContext?: HostSnapshotContext
   players: Player[]
   spectatorIds: Iterable<string>
   publishPublic?: (
@@ -184,11 +220,35 @@ export function broadcastSessionSnapshot({
     return playerScores
   }
 
-  if (managerId && io.sockets.sockets.get(managerId)?.connected) {
-    io.to(managerId).emit(
-      EVENTS.EXTENSIONS.STATE,
-      session.getStateSnapshot("manager", getPlayerScores()),
-    )
+  const managers = (managerSocketIds ?? (managerId ? [managerId] : [])).filter(
+    (id) => io.sockets.sockets.get(id)?.connected,
+  )
+  if (managers.length > 0) {
+    const snapshot = session.getStateSnapshot("manager", getPlayerScores())
+    if (hostContext) {
+      const regular: string[] = []
+      for (const socketId of new Set(managers)) {
+        if (
+          socketId === hostContext.mutationSocketId ||
+          socketId === hostContext.historySocketId
+        ) {
+          io.to(socketId).emit(
+            EVENTS.EXTENSIONS.STATE,
+            hostSnapshotForSocket(snapshot, hostContext, socketId),
+          )
+        } else {
+          regular.push(socketId)
+        }
+      }
+      if (regular.length > 0) {
+        io.to(regular).emit(
+          EVENTS.EXTENSIONS.STATE,
+          hostSnapshotForSocket(snapshot, hostContext),
+        )
+      }
+    } else {
+      io.to(managers).emit(EVENTS.EXTENSIONS.STATE, snapshot)
+    }
   }
 
   // Finished native presence may discard earlier public envelopes in this turn.
@@ -283,10 +343,12 @@ export function sendSessionSnapshot(
     session,
     role,
     players,
+    hostContext,
   }: {
     session: ExtensionGameSession | null
     role: "manager" | "player"
     players: Player[]
+    hostContext?: HostSnapshotContext
   },
 ): void {
   if (!session) {
@@ -298,5 +360,11 @@ export function sendSessionSnapshot(
     score: player.points,
     isConnected: player.connected,
   }))
-  socket.emit(EVENTS.EXTENSIONS.STATE, session.getStateSnapshot(role, scores))
+  const snapshot = session.getStateSnapshot(role, scores)
+  socket.emit(
+    EVENTS.EXTENSIONS.STATE,
+    role === "manager" && hostContext
+      ? hostSnapshotForSocket(snapshot, hostContext, socket.id)
+      : snapshot,
+  )
 }

@@ -117,6 +117,10 @@ for (const variant of [
       language: variant.language,
     })
     const toggle = page.getByTestId("host-guest-join-toggle")
+    const join = page.getByTestId("host-room-pin-btn")
+    await expect(toggle).toHaveCount(0)
+    await join.click()
+    await expect(page.getByTestId("host-room-join-overlay")).toBeVisible()
     await expect(toggle).toBeVisible()
     await expect(toggle).toBeEnabled()
     await expect(toggle).toHaveAccessibleName(variant.label)
@@ -190,6 +194,8 @@ for (const variant of [
     expect(admitted.ok(), await admitted.text()).toBe(true)
 
     await page.reload()
+    await skipPlatformOpening(page)
+    await join.click()
     await expect(toggle).toBeVisible()
     await expect(toggle).toBeEnabled()
     await expect(toggle).toHaveAttribute("aria-checked", "true")

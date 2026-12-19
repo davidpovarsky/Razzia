@@ -126,8 +126,8 @@ it("waits for other connected players but excludes a disconnected player", async
   round.dispose()
 })
 
-it("keeps the full timer by default even when every connected player answers", async () => {
-  expect(createDefaultGameSettings().endOnAllAnswered).toBe(false)
+it("keeps the full timer when the host explicitly opts out", async () => {
+  expect(createDefaultGameSettings().endOnAllAnswered).toBe(true)
   const { round, player, statuses } = timerFixture()
   await vi.advanceTimersByTimeAsync(4000)
   expect(round.selectAnswer(player, [0]).accepted).toBe(true)

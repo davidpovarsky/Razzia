@@ -1,8 +1,6 @@
-import { EVENTS } from "@razzia/common/constants"
 import {
   EXTENSION_EVENTS,
   type ExtensionStateEnvelope,
-  type HostPresenceSnapshot,
 } from "@razzia/extensions/core"
 import {
   getAuthoritativeEnvelope,
@@ -18,7 +16,7 @@ export function useGameExtensionConnection(
   gameId: string | undefined,
 ) {
   const isManager = Boolean(manager)
-  const { hostPresence, updateManager } = useManagerStore()
+  const { hostPresence, updateHostPresence } = useManagerStore()
   const storeExtensionState = useManagerStore((s) => s.extensionState)
   const [localExtensionState, setLocalExtensionState] = useState<{
     manager: boolean
@@ -35,7 +33,7 @@ export function useGameExtensionConnection(
     void fetchGameRoster(gameId)
       .then(({ presence }) => {
         if (alive && presence.gameId === gameId) {
-          updateManager({ hostPresence: presence })
+          updateHostPresence(presence)
         }
       })
       .catch(() => undefined)
@@ -43,7 +41,7 @@ export function useGameExtensionConnection(
     return () => {
       alive = false
     }
-  }, [isManager, gameId, hostPresence, updateManager])
+  }, [isManager, gameId, hostPresence, updateHostPresence])
 
   // Browser <img>/<audio> elements cannot attach the manager's Bearer token.
   // Refresh the short-lived room media cookie whenever a host opens a room.
@@ -109,12 +107,6 @@ export function useGameExtensionConnection(
 
       return prev
     })
-  })
-
-  useEvent(EVENTS.MANAGER.HOST_PRESENCE, (snapshot: HostPresenceSnapshot) => {
-    if (isManager && gameId && snapshot.gameId === gameId) {
-      updateManager({ hostPresence: snapshot })
-    }
   })
 
   return { extensionState, roomMediaReady }

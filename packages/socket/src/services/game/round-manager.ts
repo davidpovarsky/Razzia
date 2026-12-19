@@ -1,5 +1,6 @@
 // oxlint-disable typescript/no-unnecessary-condition -- Preserve authoritative runtime guards for sparse authored data.
 import {
+  ANSWER_TIMER_SECONDS,
   EVENTS,
   MAX_POINTS,
   MEDIA_TYPES,
@@ -27,6 +28,7 @@ import {
 } from "@razzia/common/types/game/status"
 import {
   resolveQuestionPlayMode,
+  type AnswerTimerSnapshot,
   type RevealDistributionSnapshot,
 } from "@razzia/extensions/core"
 import { evaluatePreviousScreen } from "@razzia/extensions/gameplay"
@@ -72,7 +74,9 @@ export interface RoundManagerOptions extends ShowRoundHooks {
   io: Server
   gameId: string
   getManagerId: () => string
+  getManagerRecipients?: () => string[]
   broadcast: BroadcastFn
+  onAnswerTimerChanged?(timer: AnswerTimerSnapshot): void
   send: SendFn
   onNewQuestion: () => void
   /** Durable results are independent of presentation completion. */
@@ -115,6 +119,7 @@ export class RoundManager {
   private startTime = 0
   private votingStartsAt: number | null = null
   private votingEndsAt: number | null = null
+  private votingDurationSeconds = NO_TIME_LIMIT
   private acceptingAnswers = false
   private voteCompletion: "elapsed" | "manual" | "allAnswered" | null = null
   private leaderboard: Player[] = []
@@ -140,10 +145,13 @@ export class RoundManager {
       generation: () => this.generation,
       isInterlude: () => this.currentStep === this.getInterludeStepIndex(),
       autoAdvanceEnabled: () => this.opts.getSettings().autoAdvance.enable,
-      emitAutoAdvance: (state) =>
-        this.opts.io
-          .to(this.opts.getManagerId())
-          .emit(EVENTS.MANAGER.AUTO_ADVANCE, state),
+      emitAutoAdvance: (state) => {
+        const managers =
+          this.opts.getManagerRecipients?.() ?? this.opts.getManagerId()
+        if (managers.length > 0) {
+          this.opts.io.to(managers).emit(EVENTS.MANAGER.AUTO_ADVANCE, state)
+        }
+      },
       advance: () => this.advance(),
     })
     const steps: RoundStep[] = [
@@ -267,19 +275,35 @@ export class RoundManager {
     }
   }
   getRemainingSeconds(): number {
-    if (!this.acceptingAnswers || this.question.time === NO_TIME_LIMIT) {
-      return 0
+    const timer = this.getAnswerTimerSnapshot()
+    return timer ? Math.ceil(timer.remainingMs / SECOND_MS) : 0
+  }
+  getAnswerTimerSnapshot(): AnswerTimerSnapshot | null {
+    const { cooldown } = this.opts
+    const remainingMs = cooldown.remainingMs
+    const startsAt = this.votingStartsAt
+
+    if (
+      !this.acceptingAnswers ||
+      startsAt === null ||
+      this.votingEndsAt === null ||
+      remainingMs === null ||
+      remainingMs <= 0
+    ) {
+      return null
     }
 
-    const timerRemaining = this.opts.cooldown.remaining
-
-    if (timerRemaining !== null) {
-      return timerRemaining
+    return {
+      questionIndex: this.currentQuestion,
+      startsAt,
+      durationSeconds: Math.max(
+        1,
+        Math.round((this.votingEndsAt - startsAt) / SECOND_MS),
+      ),
+      remainingMs,
+      deadline: cooldown.deadlineAt,
+      paused: this.paused,
     }
-
-    const elapsed = (Date.now() - this.startTime) / 1000
-
-    return Math.max(0, Math.ceil(this.question.time - elapsed))
   }
   get currentLeaderboard(): readonly Player[] {
     return this.leaderboard
@@ -318,7 +342,7 @@ export class RoundManager {
     return this.steps.findIndex((s) => s.name === "interlude")
   }
 
-  // â”€â”€ Generation & Async Cancellation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Generation & Async Cancellation ─────────────────────────────────────
 
   private cancellableSleep(seconds: number, generation: number) {
     return this.scheduling.cancellableSleep(seconds, generation)
@@ -452,7 +476,7 @@ export class RoundManager {
     return this.latestRevealDistribution
   }
 
-  // â”€â”€ Authoritative Controls â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Authoritative Controls ──────────────────────────────────────────────
 
   pauseGame(): boolean {
     if (!this.started || this.paused) {
@@ -485,14 +509,40 @@ export class RoundManager {
     if (this.votingStartsAt !== null && this.currentStep < 0) {
       this.votingStartsAt += pausedFor
 
-      if (this.votingEndsAt !== null) {
-        this.votingEndsAt += pausedFor
-      }
+      this.votingEndsAt = this.opts.cooldown.deadlineAt
+      const timer = this.getAnswerTimerSnapshot()
 
-      this.broadcastVotingQuestion()
+      if (timer && this.opts.onAnswerTimerChanged) {
+        this.opts.onAnswerTimerChanged(timer)
+      } else {
+        this.broadcastVotingQuestion()
+      }
     }
 
     this.endIfEveryoneAnswered()
+
+    return true
+  }
+  adjustAnswerTimer(questionIndex: number, remainingSeconds: number): boolean {
+    if (
+      !this.acceptingAnswers ||
+      questionIndex !== this.currentQuestion ||
+      this.votingDurationSeconds === NO_TIME_LIMIT ||
+      !Number.isSafeInteger(remainingSeconds) ||
+      remainingSeconds < ANSWER_TIMER_SECONDS.MIN_REMAINING ||
+      remainingSeconds > ANSWER_TIMER_SECONDS.MAX ||
+      !this.opts.cooldown.adjustRemaining(remainingSeconds)
+    ) {
+      return false
+    }
+
+    this.votingEndsAt =
+      this.opts.cooldown.deadlineAt ??
+      (this.pausedAt ?? Date.now()) + remainingSeconds * SECOND_MS
+    const timer = this.getAnswerTimerSnapshot()
+    if (timer) {
+      this.opts.onAnswerTimerChanged?.(timer)
+    }
 
     return true
   }
@@ -784,7 +834,7 @@ export class RoundManager {
     return true
   }
 
-  // â”€â”€ Flow â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Flow ─────────────────────────────────────────────────────────────────
 
   getReconnectInfo(): GameUpdateQuestion | null {
     if (!this.started) {
@@ -933,6 +983,7 @@ export class RoundManager {
     this.playersAnswers = []
     this.votingStartsAt = null
     this.votingEndsAt = null
+    this.votingDurationSeconds = NO_TIME_LIMIT
     this.latestRevealDistribution = null
 
     // Capture pre-question checkpoint
@@ -993,14 +1044,17 @@ export class RoundManager {
 
     this.startTime = Date.now()
     this.acceptingAnswers = true
-    this.votingStartsAt = this.startTime
-    this.votingEndsAt =
-      this.question.time === NO_TIME_LIMIT
-        ? null
-        : this.startTime + this.question.time * SECOND_MS
+    this.votingDurationSeconds =
+      this.opts.getSettings().answerTimerSeconds ?? this.question.time
+    const completion = this.opts.cooldown.start(this.votingDurationSeconds)
+    this.votingEndsAt = this.opts.cooldown.deadlineAt
+    this.votingStartsAt =
+      this.votingEndsAt === null
+        ? this.startTime
+        : this.votingEndsAt - this.votingDurationSeconds * SECOND_MS
 
     this.broadcastVotingQuestion()
-    await this.opts.cooldown.start(this.question.time)
+    await completion
 
     if (this.generation !== gen || !this.started) {
       return
@@ -1017,7 +1071,11 @@ export class RoundManager {
       question: this.question.question,
       answers: this.question.answers,
       media: this.question.media,
-      time: this.question.time,
+      time:
+        presentUntil === undefined
+          ? (this.getAnswerTimerSnapshot()?.durationSeconds ??
+            this.votingDurationSeconds)
+          : (this.opts.getSettings().answerTimerSeconds ?? this.question.time),
       totalPlayer: this.opts.players.count(),
       questionType: this.question.type,
       options: this.question.options,
@@ -1038,7 +1096,7 @@ export class RoundManager {
     })
   }
 
-  // â”€â”€ Steps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Steps ────────────────────────────────────────────────────────────────
 
   private recordHistory(players: Player[], scored: ScoredPlayer[] = []): void {
     const historyItem: QuestionResult = {
@@ -1314,7 +1372,7 @@ export class RoundManager {
     void this.newQuestion()
   }
 
-  // â”€â”€ Player actions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Player actions ───────────────────────────────────────────────────────
 
   private normalizeAnswer(answerIds: number[]): number[] | null {
     const { options } = this.question
@@ -1338,7 +1396,7 @@ export class RoundManager {
   selectAnswer(socket: Socket, answerIds: number[]): AnswerSubmissionResult {
     const player = this.opts.players.findById(socket.id)
 
-    if (!player) {
+    if (!player?.connected) {
       return {
         accepted: false,
         reason: "player_not_found",
@@ -1352,17 +1410,25 @@ export class RoundManager {
       }
     }
 
-    if (!this.acceptingAnswers) {
-      return {
-        accepted: false,
-        reason: "not_accepting_answers",
-      }
-    }
-
-    if (this.playersAnswers.find((a) => a.playerId === socket.id)) {
+    const duplicate = this.playersAnswers.some((a) => a.playerId === socket.id)
+    if (
+      duplicate &&
+      (this.acceptingAnswers ||
+        (this.currentStep < 0 && this.voteCompletion === "allAnswered"))
+    ) {
       return {
         accepted: false,
         reason: "duplicate_answer",
+      }
+    }
+
+    if (
+      !this.acceptingAnswers ||
+      (this.votingEndsAt !== null && this.votingEndsAt <= Date.now())
+    ) {
+      return {
+        accepted: false,
+        reason: "not_accepting_answers",
       }
     }
 
@@ -1380,7 +1446,7 @@ export class RoundManager {
         return this.question.maxPoints ?? MAX_POINTS
       }
 
-      if (this.question.time === NO_TIME_LIMIT) {
+      if (this.votingDurationSeconds === NO_TIME_LIMIT) {
         return orderToPoint(
           this.playersAnswers.length,
           this.opts.players.count(),
@@ -1388,7 +1454,12 @@ export class RoundManager {
         )
       }
 
-      return timeToPoint(this.startTime, this.question)
+      // Keep one scoring scale for the entire vote, even if a host changes
+      // the remaining time after some participants have answered.
+      return timeToPoint(this.startTime, {
+        ...this.question,
+        time: this.votingDurationSeconds,
+      })
     })()
     this.playersAnswers.push({
       playerId: player.id,
@@ -1450,11 +1521,12 @@ export class RoundManager {
       return
     }
 
-    // Unlimited questions still need their existing completion path. Timed
-    // questions keep the full countdown unless the host explicitly opts in.
+    // Untimed votes keep their existing way to complete. The setting only
+    // opts out of ending a running countdown when everyone responds.
     if (
-      this.question.time !== NO_TIME_LIMIT &&
-      !this.opts.getSettings().endOnAllAnswered
+      this.votingDurationSeconds !== NO_TIME_LIMIT &&
+      (this.opts.getSettings().endOnAllAnswered === false ||
+        (this.votingEndsAt !== null && this.votingEndsAt <= Date.now()))
     ) {
       return
     }
@@ -1467,7 +1539,8 @@ export class RoundManager {
 
     if (connected.length > 0 && everyoneAnswered) {
       this.voteCompletion = "allAnswered"
-      this.opts.cooldown.abort()
+      this.acceptingAnswers = false
+      this.opts.cooldown.abortImmediately()
     }
   }
   dispose(): void {

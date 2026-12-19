@@ -15,14 +15,11 @@ export function EndOnAllAnsweredSetting() {
       control={control}
       name="endOnAllAnswered"
       render={({ field }) => (
-        <SettingRow
-          label="extensions:host.endOnAllAnswered"
-          hint="extensions:host.endOnAllAnsweredDesc"
-        >
+        <SettingRow label="extensions:answerTimer.endOnAllConnectedAnswered">
           <Switch
-            aria-label={t("extensions:host.endOnAllAnswered")}
+            aria-label={t("extensions:answerTimer.endOnAllConnectedAnswered")}
             data-testid="settings-end-on-all-answered"
-            checked={Boolean(field.value)}
+            checked={field.value ?? true}
             onCheckedChange={field.onChange}
           />
         </SettingRow>

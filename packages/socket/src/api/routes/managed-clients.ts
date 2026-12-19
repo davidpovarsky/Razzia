@@ -294,24 +294,26 @@ export const clientAccess = apiFactory
     ),
   )
   .post("/games/:quizId/launch", smallBody, async (c) => {
-    const result = await launchManagedClientGame(
+    const { response: result, resumed } = await launchManagedClientGame(
       c.get("claims"),
       c.req.param("quizId"),
       await readJson(c),
     )
     await grantMediaForGuest(c, result.gameId)
     requireManagedClientPrincipal(c.get("claims"))
-    Registry.getInstance()
-      .getGameById(result.gameId)
-      ?.bindActivityContext(activityContextForClaims(c.get("claims"), c))
-    activityForRequest("game.launched", c, {
-      quizId: c.req.param("quizId"),
-      roomId: result.gameId,
-      mode: "live",
-      outcome: "success",
-      dedupKey: `launched:${result.gameId}`,
-      metadata: { status: "lobby" },
-    })
+    if (!resumed) {
+      Registry.getInstance()
+        .getGameById(result.gameId)
+        ?.bindActivityContext(activityContextForClaims(c.get("claims"), c))
+      activityForRequest("game.launched", c, {
+        quizId: c.req.param("quizId"),
+        roomId: result.gameId,
+        mode: "live",
+        outcome: "success",
+        dedupKey: `launched:${result.gameId}`,
+        metadata: { status: "lobby" },
+      })
+    }
     activityForRequest("client.game.opened", c, {
       quizId: c.req.param("quizId"),
       roomId: result.gameId,
