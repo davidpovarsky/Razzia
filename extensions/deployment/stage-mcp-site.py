@@ -40,7 +40,7 @@ HASH = re.compile(r"[a-f0-9]{64}")
 PUBLIC_CATALOGUE_IDS = (
     "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
     "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
-    "royal-quiz", "mystery-noir",
+    "royal-quiz", "mystery-noir", "office-plot-twist",
 )
 NATIVE_APPLICATION_RENDERERS = ("tadazz-classic-stage", "razzia-native-stage", "tadazz-original-stage")
 ORIGINAL_THEME_IDS = (
