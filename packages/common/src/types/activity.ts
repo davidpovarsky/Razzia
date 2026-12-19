@@ -250,6 +250,30 @@ export interface ActivityCustomer {
   countryCodes: string[]
 }
 
+/** Scoped, admin-only summary. Saved metadata is a current snapshot, not historical analytics. */
+export interface ActivityGameInsight {
+  quizId: string
+  lastActivityAt: string
+  created: number
+  saves: number
+  previews: number
+  liveRooms: number
+  liveStarted: number
+  liveEnded: number
+  liveCompleted: number
+  peakParticipants: number | null
+  maxRecordedItems: number | null
+  templateId: string | null
+  saved: {
+    title: string
+    questionCount: number
+    questionTypes: Array<{ type: string; count: number }>
+    sceneCount: number | null
+    themeId: string | null
+    customComposition: boolean
+  } | null
+}
+
 export interface ActivityFunnelStage {
   name: string
   eventNames: ActivityEventName[]

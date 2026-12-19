@@ -386,7 +386,7 @@ export const createExtensionRoutes = (
             quizId: result.quizzId,
             outcome: "success",
             dedupKey: `created:${result.quizzId}`,
-            metadata: {},
+            metadata: { templateId: c.req.param("id") },
           },
           c,
         )

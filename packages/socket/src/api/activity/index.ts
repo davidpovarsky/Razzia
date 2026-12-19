@@ -25,6 +25,7 @@ import {
 } from "../../services/activity-runtime"
 import { safeActivityCsvCell } from "../../services/activity-privacy"
 import { ActivityCustomerDirectory } from "../../services/activity-directory"
+import { enrichActivityGames } from "../../services/activity-games"
 
 export interface ActivityAdmin {
   accountId: string
@@ -408,6 +409,51 @@ export function createActivityRouter(options: ActivityRouterOptions = {}) {
       count: value.items.length,
     })
 
+    return c.json(value)
+  })
+  router.get("/customers/:id/games", (c) => {
+    const ctx = context(c)
+    if (!ctx) {
+      return c.json({ error: "activity-disabled" }, 503)
+    }
+    if (ctx.forbidden) {
+      return c.json({ error: "tenant-forbidden" }, 403)
+    }
+    const id = c.req.param("id")
+    const kind = c.req.query("subject") ?? "client"
+    const tenantId = ctx.filters.tenantId
+    // Even platform-wide admins must explicitly select the content-owner tenant.
+    if (
+      !ID.test(id) ||
+      !tenantId ||
+      (kind !== "account" && kind !== "client") ||
+      (kind === "account" && id !== tenantId)
+    ) {
+      return c.json({ error: "invalid-subject" }, 400)
+    }
+
+    if (kind === "client") {
+      ctx.filters.clientId = id
+    }
+    const value = ctx.store.customerGames(ctx.filters, ctx.admin.scope, {
+      kind,
+      id,
+      tenantId,
+    })
+    // Use the current content store only after scope and subject validation.
+    // Isolated API tests with an injected store never read actual customer data.
+    if (!options.store) {
+      value.items = enrichActivityGames(
+        value.items,
+        { kind, id, tenantId },
+        ctx.admin.scope,
+      )
+    }
+    audit(ctx.store, ctx.admin, {
+      filters: ctx.filters,
+      view: "customer-games",
+      count: value.items.length,
+    })
     return c.json(value)
   })
   router.get("/customers/:id/timeline", (c) => {

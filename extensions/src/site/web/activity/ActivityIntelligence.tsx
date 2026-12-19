@@ -48,6 +48,7 @@ import {
   ACTIVITY_ACTOR_CLASSES,
   ACTIVITY_EVENT_NAMES,
   type ActivityCustomer,
+  type ActivityGameInsight,
   type ActivityEvent,
   type ActivityEventName,
   type ActivityFilters,
@@ -1298,6 +1299,165 @@ function EventDetail({
   )
 }
 
+function CustomerGames({
+  context,
+  customer,
+}: {
+  context: QueryContext
+  customer: ActivityCustomer
+}) {
+  const { t, locale } = useActivityText()
+  const [cursors, setCursors] = useState<Array<string | undefined>>([undefined])
+  const id = customer.clientId ?? customer.accountId ?? customer.tenantId
+  const query = useActivityData<ActivityPage<ActivityGameInsight>>(
+    `customers/${encodeURIComponent(id)}/games`,
+    {
+      ...context,
+      filters: {
+        ...context.filters,
+        tenantId: customer.tenantId,
+        q: undefined,
+      },
+    },
+    {
+      extra: {
+        subject: customer.clientId ? "client" : "account",
+        cursor: cursors.at(-1),
+      },
+    },
+  )
+  const fmt = (value: number | null) => number(value, locale, t("unknownCount"))
+  return (
+    <section className="activity-game-insights">
+      <h3>{t("gameInsights")}</h3>
+      <p className="activity-muted">{t("gameInsightsNote")}</p>
+      {query.isPending ? (
+        <StatusState kind="loading" title={t("loading")} />
+      ) : query.isError ? (
+        <Failure error={query.error} retry={() => void query.refetch()} />
+      ) : !query.data.items.length ? (
+        <StatusState kind="empty" title={t("noGameActivity")} />
+      ) : (
+        <>
+          <div className="activity-customers">
+            {query.data.items.map((game) => (
+              <Card
+                key={game.quizId}
+                className="activity-customer activity-game"
+              >
+                <div className="activity-customer-heading">
+                  <Gamepad2 size={22} aria-hidden="true" />
+                  <div>
+                    <h3>{game.saved?.title || t("gameUnavailable")}</h3>
+                    <code dir="ltr">{game.quizId}</code>
+                  </div>
+                </div>
+                <dl>
+                  <div>
+                    <dt>{t("gameTemplate")}</dt>
+                    <dd>{game.templateId ?? t("unknown")}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameDesign")}</dt>
+                    <dd>
+                      {game.saved?.customComposition
+                        ? t("customComposition")
+                        : (game.saved?.themeId ?? t("unknown"))}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameQuestions")}</dt>
+                    <dd>{fmt(game.saved?.questionCount ?? null)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameScenes")}</dt>
+                    <dd>{fmt(game.saved?.sceneCount ?? null)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameCreated")}</dt>
+                    <dd>{fmt(game.created)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameSaves")}</dt>
+                    <dd>{fmt(game.saves)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gamePreviewRooms")}</dt>
+                    <dd>{fmt(game.previews)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameLiveRooms")}</dt>
+                    <dd>{fmt(game.liveRooms)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameLiveStarted")}</dt>
+                    <dd>{fmt(game.liveStarted)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameLiveEnded")}</dt>
+                    <dd>{fmt(game.liveEnded)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gameCompleted")}</dt>
+                    <dd>{fmt(game.liveCompleted)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("gamePeak")}</dt>
+                    <dd>{fmt(game.peakParticipants)}</dd>
+                  </div>
+                </dl>
+                {game.saved && game.saved.questionTypes.length > 0 && (
+                  <p className="activity-muted">
+                    {t("gameQuestionTypes")}:{" "}
+                    {game.saved.questionTypes
+                      .map((entry) => `${entry.type}: ${fmt(entry.count)}`)
+                      .join(" · ")}
+                  </p>
+                )}
+                {game.maxRecordedItems !== null && (
+                  <p className="activity-muted">
+                    {t("gameRecordedItems")}: {fmt(game.maxRecordedItems)}
+                  </p>
+                )}
+                <p className="activity-muted">
+                  {t("gameLastActivity")}:{" "}
+                  {activityDate(
+                    game.lastActivityAt,
+                    context.filters.timezone,
+                    locale,
+                  )}
+                </p>
+              </Card>
+            ))}
+          </div>
+          <div className="activity-pagination">
+            <span>{t("page", { page: cursors.length })}</span>
+            <div>
+              <SiteButton
+                variant="secondary"
+                disabled={cursors.length === 1}
+                onClick={() => setCursors((previous) => previous.slice(0, -1))}
+              >
+                {t("previous")}
+              </SiteButton>
+              <SiteButton
+                variant="secondary"
+                disabled={!query.data.nextCursor}
+                onClick={() => {
+                  const next = query.data.nextCursor
+                  if (next) setCursors((previous) => [...previous, next])
+                }}
+              >
+                {t("next")}
+              </SiteButton>
+            </div>
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
 function Customers({
   context,
   select,
@@ -1339,6 +1499,7 @@ function Customers({
           <Badge>{t(customer.actorClass)}</Badge>
         </div>
         <p className="activity-muted">{t("identityNote")}</p>
+        <CustomerGames context={context} customer={customer} />
         <ActivityEvents
           context={{
             ...context,

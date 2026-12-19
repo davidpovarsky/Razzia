@@ -82,6 +82,107 @@ afterEach(() => {
     s.close()
   }
 })
+describe("customer game insights", () => {
+  it("uses scoped customer activity, distinguishes room modes, and omits content", async () => {
+    const s = store()
+    const quizId = "game-a"
+    seed(s, "tenant-a", {
+      quizId,
+      name: "editor.created",
+      metadata: { templateId: "staff-party" },
+    })
+    seed(s, "tenant-a", {
+      quizId,
+      name: "editor.saved",
+      metadata: { itemCount: 22 },
+    })
+    seed(s, "tenant-a", {
+      quizId,
+      name: "room.created",
+      mode: "preview",
+      roomId: "preview-1",
+    })
+    seed(s, "tenant-a", {
+      quizId,
+      name: "room.created",
+      mode: "live",
+      roomId: "live-1",
+    })
+    seed(s, "tenant-a", {
+      quizId,
+      name: "room.started",
+      mode: "live",
+      roomId: "live-1",
+    })
+    seed(s, "tenant-a", {
+      quizId,
+      name: "room.ended",
+      mode: "live",
+      roomId: "live-1",
+      metadata: { reasonCode: "none", peakParticipants: 9 },
+    })
+    seed(s, "tenant-a", {
+      quizId: "test-game",
+      actorClass: "automated_test",
+      name: "editor.created",
+    })
+    seed(s, "tenant-a", {
+      quizId: "client-game",
+      clientId: "client-a",
+      name: "editor.created",
+    })
+    seed(s, "tenant-b", { quizId: "foreign-game", name: "editor.created" })
+    const app = router(s)
+    const result = await app.request(
+      "/customers/tenant-a/games?tenantId=tenant-a&subject=account&environment=test",
+    )
+    expect(result.status).toBe(200)
+    expect(result.headers.get("cache-control")).toBe("no-store")
+    expect(await result.json()).toMatchObject({
+      items: [
+        {
+          quizId,
+          created: 1,
+          saves: 1,
+          previews: 1,
+          liveRooms: 1,
+          liveStarted: 1,
+          liveEnded: 1,
+          liveCompleted: 1,
+          peakParticipants: 9,
+          maxRecordedItems: 22,
+          templateId: "staff-party",
+          saved: null,
+        },
+      ],
+      nextCursor: null,
+    })
+    expect(
+      (
+        await app.request(
+          "/customers/tenant-b/games?tenantId=tenant-b&subject=account",
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (await app.request("/customers/tenant-a/games?subject=account")).status,
+    ).toBe(400)
+    expect(
+      (
+        await router(s, { env: {} }).request(
+          "/customers/tenant-a/games?tenantId=tenant-a&subject=account",
+        )
+      ).status,
+    ).toBe(403)
+    const client = await app.request(
+      "/customers/client-a/games?tenantId=tenant-a&subject=client&environment=test",
+    )
+    expect(await client.json()).toMatchObject({
+      items: [{ quizId: "client-game" }],
+    })
+  })
+})
+
 describe("activity administration trust boundary", () => {
   it("fails closed without server membership, never equates ordinary managers with admins", () => {
     expect(resolveActivityAdmin(claims(), {})).toBeNull()
