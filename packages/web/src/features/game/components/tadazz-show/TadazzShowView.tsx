@@ -2040,6 +2040,7 @@ function TadazzShowContent(props: TadazzShowViewProps) {
               connected={publicConnected}
               answered={publicAnswered}
               voting={scene.kind === "voting" && votingOpen}
+              phoneMultiSelect={scene.kind === "voting" && votingOpen && scene.questionType === "multi" && scene.options.length >= 2 && scene.options.length <= 5}
               stageJoin={stageJoin}
             />
           )}

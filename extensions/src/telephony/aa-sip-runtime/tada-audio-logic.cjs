@@ -27,6 +27,10 @@ function createSession(meta = {}) {
     phoneRaw: meta.phoneRaw || null,
     answered: false,
     questionEpoch: null,
+    isMultipleSelection: false,
+    multiEpoch: null,
+    multiGame: null,
+    multiSelected: [],
     acceptingAnswers: false,
     answersCount: 5,
     lastDeliveredVerdictEpoch: 0,
@@ -58,6 +62,7 @@ function syncServerState(s, serverState) {
   }
 
   const st = serverState.state || serverState
+  s.isMultipleSelection = st.isMultipleSelection === true
 
   if (typeof st.epoch === "number" && st.epoch >= 1) {
     if (s.questionEpoch !== st.epoch) {
@@ -173,9 +178,10 @@ function event(s, keyValue, ...[current, options = {}]) {
 
   const maxAnswers = s.answersCount || 5
   const valid =
-    isDigit(value) &&
-    /^[1-5]$/.test(value) &&
-    Number.parseInt(value, 10) <= maxAnswers
+    (isDigit(value) &&
+      /^[1-5]$/.test(value) &&
+      Number.parseInt(value, 10) <= maxAnswers) ||
+    (value === "#" && typeof keyValue === "function")
 
   if (!valid) {
     return {
@@ -254,6 +260,49 @@ function event(s, keyValue, ...[current, options = {}]) {
   }
 }
 
+// Multi-answer digits are accumulated only within the authoritative question
+// epoch. Only an explicit hash confirms; zero and idle timeouts never submit.
+// Duplicate digits are idempotent; star clears the buffer.
+function prepareMultiAnswer(session, state, digit) {
+  const active =
+    state?.isMultipleSelection === true &&
+    state?.isSupportedOnPstn === true &&
+    state?.acceptingAnswers === true &&
+    state?.answeredCurrentQuestion === false &&
+    Number.isSafeInteger(state.epoch) &&
+    state.epoch > 0 &&
+    Number.isSafeInteger(state.answersCount) &&
+    state.answersCount >= 2 &&
+    state.answersCount <= 5
+
+  if (
+    !active ||
+    session.multiEpoch !== state?.epoch ||
+    session.multiGame !== state?.gameId
+  ) {
+    session.multiEpoch = active ? state.epoch : null
+    session.multiGame = active ? state.gameId : null
+    session.multiSelected = []
+  }
+
+  if (!active || typeof digit !== "string") return null
+  if (digit === "*") {
+    session.multiSelected = []
+    return null
+  }
+  if (/^[1-5]$/.test(digit) && Number(digit) <= state.answersCount) {
+    const index = Number(digit) - 1
+    if (!session.multiSelected.includes(index)) session.multiSelected.push(index)
+    return null
+  }
+  if (digit === "#" && session.multiSelected.length) {
+    const answerIndexes = [...session.multiSelected].sort((a, b) => a - b)
+    session.multiSelected = []
+    return { answerIndexes }
+  }
+  return null
+}
+
 function newQuestion(s, epoch) {
   if (!Number.isSafeInteger(epoch) || epoch < 1) {
     throw new Error("bad epoch")
@@ -276,6 +325,7 @@ module.exports = {
   introRead,
   createSession,
   syncServerState,
+  prepareMultiAnswer,
   event,
   newQuestion,
   live,

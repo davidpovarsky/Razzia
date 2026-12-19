@@ -115,7 +115,7 @@ test("three persistent calls vote once on each question without an intervening t
 
 async function createSharedYemotFixture(
   t,
-  { supportEnabled = "1", supportHandler } = {},
+  { supportEnabled = "1", supportHandler, questionState, answerHandler } = {},
 ) {
   const supportKey = "yemot-support-gateway-hmac-secret-0123456789"
   const supportCalls = []
@@ -140,7 +140,9 @@ async function createSharedYemotFixture(
             acceptingAnswers: true,
             answeredCurrentQuestion: false,
             answersCount: 4,
+            ...(questionState?.() ?? {}),
           },
+          ...(body.action === "answer" ? answerHandler?.(body) ?? {} : {}),
         }),
       )
     })
@@ -435,4 +437,62 @@ test("Yemot shared-line: anonymous, unrecognized, expired, and support-down call
     Date.now() - t0 < 750,
     "fail-open eligibility check must be bounded",
   )
+})
+
+test("Yemot multiselect confirms only on hash and uses the newest question epoch", async (t) => {
+  let epoch = 1
+  let answered = false
+  const { post, razziaCalls } = await createSharedYemotFixture(t, {
+    supportEnabled: "0",
+    questionState: () => ({
+      gameId: "room-123456",
+      inviteCode: "123456",
+      epoch,
+      isMultipleSelection: true,
+      isSupportedOnPstn: true,
+      answeredCurrentQuestion: answered,
+    }),
+    answerHandler: () => {
+      answered = true
+      return { accepted: true, verdictPending: true }
+    },
+  })
+  const base = {
+    ApiCallId: "multi-select-call",
+    ApiPhone: "+972501234567",
+    ApiDID: "443306131984",
+  }
+  let response = await post(base)
+  let key = response.match(/=(gameCode\d+),/)?.[1]
+  assert.ok(key)
+  response = await post({ ...base, [key]: "123456" })
+  const press = async (digit) => {
+    key = response.match(/=(td\d+),/)?.[1]
+    assert.ok(key)
+    response = await post({ ...base, [key]: digit })
+  }
+  const answers = () => razziaCalls.filter((call) => call.action === "answer")
+  await press("1")
+  assert.equal(response.split(",")[9], "12345*#")
+  assert.equal(response.split(",")[12], "None")
+  await press("3")
+  await press("0")
+  await press("None")
+  assert.equal(answers().length, 0)
+  await press("#")
+  assert.equal(answers().length, 1)
+  assert.deepEqual(answers()[0].answerIndexes, [0, 2])
+  assert.equal(answers()[0].answerIndex, undefined)
+  await press("#")
+  assert.equal(answers().length, 1)
+  epoch = 2
+  answered = false
+  await press("2")
+  epoch = 3
+  await press("#")
+  assert.equal(answers().length, 1)
+  await press("4")
+  await press("#")
+  assert.deepEqual(answers()[1].answerIndexes, [3])
+  assert.equal(answers()[1].epoch, 3)
 })

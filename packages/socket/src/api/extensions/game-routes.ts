@@ -73,6 +73,7 @@ const pilotPhoneBodySchema = z.object({
   gameId: z.string().max(64).optional(),
   rosterPlayerId: z.string().max(64).optional(),
   answerIndex: z.number().int().min(0).max(9).optional(),
+  answerIndexes: z.array(z.number().int().min(0).max(4)).min(1).max(5).optional(),
   epoch: z.number().int().nonnegative().optional(),
   dialedNumber: z
     .string()
@@ -666,12 +667,22 @@ export const gameExtensionRoutes = apiFactory
           })
         }
 
-        if (
-          typeof body.answerIndex !== "number" ||
-          !Number.isInteger(body.answerIndex) ||
-          body.answerIndex < 0 ||
-          body.answerIndex > pstn.maxAnswerIndex
-        ) {
+        const answer = body.answerIndexes ?? body.answerIndex
+        const invalidMultiple =
+          pstn.isMultipleSelection &&
+          (body.answerIndex !== undefined ||
+            !body.answerIndexes ||
+            typeof body.epoch !== "number" ||
+            new Set(body.answerIndexes).size !== body.answerIndexes.length ||
+            body.answerIndexes.some((index) => index > pstn.maxAnswerIndex))
+        const invalidSingle =
+          !pstn.isMultipleSelection &&
+          (body.answerIndexes !== undefined ||
+            typeof body.answerIndex !== "number" ||
+            body.answerIndex < 0 ||
+            body.answerIndex > pstn.maxAnswerIndex)
+
+        if (answer === undefined || invalidMultiple || invalidSingle) {
           return c.json({
             ok: true,
             accepted: false,
@@ -683,7 +694,7 @@ export const gameExtensionRoutes = apiFactory
 
         const outcome = game.submitPhoneAnswerByRosterId(
           rosterId,
-          body.answerIndex,
+          answer,
           body.callId,
         )
 

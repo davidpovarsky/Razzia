@@ -248,7 +248,8 @@ export function mapDtmfToAnswerIndex(digit: string): number | null {
 /**
  * Checks if a game question is supported over telephone keypad.
  * Telephone PSTN supports single-choice questions (quiz or survey) with <= 5 options.
- * Multi-choice, estimation, or >5 options are explicitly unsupported.
+ * Multi-choice is supported only by callers using the explicit multi-answer protocol.
+ * Estimation and >5 options remain unsupported.
  */
 export /* oxlint-disable max-params -- Preserve the existing positional protocol/animation API; changing callers is outside this lint repair. */
 function isQuestionSupportedOnPstn(
@@ -256,6 +257,7 @@ function isQuestionSupportedOnPstn(
   questionType: string,
   answersCount: number,
   playMode?: string | null,
+  supportsMultiSelect = false,
 ): {
   supported: boolean
   reason?: string
@@ -272,7 +274,7 @@ function isQuestionSupportedOnPstn(
       }
     }
   } else {
-    if (questionType === QUESTION_TYPES.MULTI) {
+    if (questionType === QUESTION_TYPES.MULTI && !supportsMultiSelect) {
       return {
         supported: false,
         reason:

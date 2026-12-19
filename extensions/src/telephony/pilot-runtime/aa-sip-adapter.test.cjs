@@ -460,3 +460,74 @@ test("plays a terminal cue after the last rejected room code", async () => {
   assert.deepEqual(await adapter.handle(frame("hangup")), hangup)
   assert.equal(requests.length, 3)
 })
+
+for (const [name, factory] of [
+  ["pilot", createCallAdapter],
+  ["deployed A&A", require("../aa-sip-runtime/aa-sip-adapter.cjs").createCallAdapter],
+]) {
+  test(name + " multiselect collects digits, confirms once, clears on epoch and preserves single voting", async () => {
+    const answers = []
+    let epoch = 7
+    let answered = false
+    let multi = true
+    const current = () => ({
+      epoch,
+      isMultipleSelection: multi,
+      answeredCurrentQuestion: answered,
+    })
+    const adapter = factory({
+      backend: async (payload) => {
+        if (payload.action === "answer") {
+          answers.push(payload)
+          answered = true
+          return success({
+            accepted: true,
+            correct: true,
+            rosterPlayerId,
+            state: state(current()),
+          })
+        }
+        if (payload.action === "hangup") return success({})
+        return joined(current())
+      },
+    })
+    const frame = makeFrameFactory()
+    const press = (digit) => adapter.handle(frame("digit", { digit }))
+    await adapter.handle(frame("start"))
+    await enterCode(adapter, frame)
+    await press("1")
+    await press("3")
+    await press("3")
+    assert.equal(answers.length, 0)
+    await press("0")
+    assert.equal(answers.length, 0)
+    const confirm = frame("digit", { digit: "#" })
+    await adapter.handle(confirm)
+    await adapter.handle(confirm)
+    assert.equal(answers.length, 1)
+    assert.deepEqual(answers[0].answerIndexes, [0, 2])
+    assert.equal(answers[0].epoch, 7)
+    assert.equal(answers[0].answerIndex, undefined)
+    epoch = 8
+    answered = false
+    await press("4")
+    epoch = 9
+    await press("#")
+    assert.equal(answers.length, 1)
+    await press("2")
+    await press("*")
+    await press("#")
+    assert.equal(answers.length, 1)
+    await press("5")
+    await press("#")
+    assert.deepEqual(answers[1].answerIndexes, [4])
+    assert.equal(answers[1].epoch, 9)
+    epoch = 10
+    answered = false
+    multi = false
+    await press("2")
+    assert.equal(answers[2].answerIndex, 1)
+    assert.equal(answers[2].answerIndexes, undefined)
+    await adapter.handle(frame("hangup"))
+  })
+}
