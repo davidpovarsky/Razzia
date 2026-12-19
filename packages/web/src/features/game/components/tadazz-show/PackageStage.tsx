@@ -162,7 +162,9 @@ export function PackageStage({
     sourceDigest,
     pin?.buildDigest,
   ])
-  const directQuestions = theme.definition.id === "yhs-atelier"
+  const directQuestions =
+    theme.definition.id === "yhs-atelier" ||
+    theme.definition.id === "office-plot-twist-atelier"
   const atelier = directQuestions && role !== "player"
   const preparing = directQuestions && incomingScene.kind === "prepared"
   const children = preparing ? <AtelierBrush /> : nativeStage
@@ -919,6 +921,7 @@ export function PackageStage({
               (scene.kind !== "question" || Boolean(questionImage)))) &&
           mountedFrameKey === frameKey
         }
+        officeCanvas={theme.definition.id === "office-plot-twist-atelier"}
         atelierScene={
           atelier
             ? questionFamily

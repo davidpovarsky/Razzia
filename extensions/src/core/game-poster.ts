@@ -11,6 +11,7 @@ const posterPath =
 
 const approvedPosterPaths = new Set([
   numberQuestCoverArt.url,
+  "/tadazz-show/office-plot-twist/poster.webp",
   "/tadazz-show/gallery/story-builder-original.png",
   "/tadazz-show/story-20261213/01-opening-cover.png",
   "/tadazz-show/gallery/around-the-world-original.png",

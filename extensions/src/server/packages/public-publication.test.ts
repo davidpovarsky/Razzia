@@ -1,3 +1,4 @@
+import { computeCanonicalBaseDigest } from "../../core/index"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -223,7 +224,7 @@ function nativeStore(root: string) {
 }
 
 describe("explicit reviewed public SDK publication", () => {
-  it.each(["number-quest", "time-travellers"] as const)(
+  it.each(["number-quest", "time-travellers", "office-plot-twist"] as const)(
     "binds %s to the exact source, compiled theme, authored show and public inventory",
     (catalogueId) => {
       const { input, output, value } = published(catalogueId)
@@ -521,6 +522,56 @@ describe("explicit reviewed public SDK publication", () => {
       "PUBLIC_PACKAGE_VERSION_COLLISION",
     )
     expect(store.details(owner.principal, first.uploadId)).toEqual(before)
+  })
+
+  it("saves and reopens the Office edition with its native renderer and editable media", () => {
+    const id = "office-plot-twist"
+    const { input, value } = published(id)
+    enable(input.root)
+    const store = nativeStore(input.parent)
+    const owner = account(input.parent, store, "office")
+    const { quizzId } = installPublicCatalogueGame(owner.injections, id)
+    const service = new CompositeStorageService(owner.injections)
+    const original = service.getCompositeQuiz(quizzId)
+    if (original.extras?.schemaVersion !== 2)
+      throw new Error("Expected native Office settings")
+    const extras = original.extras
+    expect(extras.defaults.showTheme?.id).toBe(
+      value.context.publication.themeId,
+    )
+    const opening = Object.values(extras.scenes).find(
+      (card) => card.kind === "opening",
+    )
+    if (!opening || opening.kind !== "opening") throw new Error("No opening")
+    opening.title = "Revised office title"
+    opening.subtitle = "Edited ribbon copy"
+    const questions = original.quizz.questions as {
+      question: string
+      answers: string[]
+    }[]
+    expect(questions).toHaveLength(15)
+    questions[0].question = "Edited question?"
+    questions[0].answers[1] = "Edited answer"
+    extras.baseDigest = computeCanonicalBaseDigest(original.quizz)
+    service.saveCompositeQuiz({
+      quizId: quizzId,
+      expectedRevision: extras.revision,
+      quizz: original.quizz,
+      extras,
+    })
+    expect(installPublicCatalogueGame(owner.injections, id)).toMatchObject({
+      quizzId,
+      created: false,
+    })
+    const reopened = new CompositeStorageService(
+      owner.injections,
+    ).getCompositeQuiz(quizzId)
+    expect(reopened.extras).toMatchObject({
+      scenes: {
+        [opening.id]: { title: opening.title, subtitle: opening.subtitle },
+      },
+    })
+    expect(reopened.quizz.questions).toEqual(questions)
   })
 
   it("keeps each account's edited game and revision on repeated gallery installation", () => {

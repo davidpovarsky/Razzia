@@ -59,7 +59,7 @@ ENV_OVERRIDES = {
 PUBLIC_CATALOGUE_IDS = (
     "great-guessoff", "story", "family-mixup", "perfect-pair", "birthday-spotlight",
     "through-the-years", "the-big-12", "classroom", "number-quest", "time-travellers", "around-the-world",
-    "royal-quiz", "mystery-noir",
+    "royal-quiz", "mystery-noir", "office-plot-twist",
 )
 ORIGINAL_THEME_IDS = (
     "royal-quiz", "neon-arcade", "retro-tv", "magic-storybook",

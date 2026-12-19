@@ -1,3 +1,4 @@
+import { OfficeCanvas } from "./OfficeCanvas"
 import { RuntimePosterCapture, registerRuntimeCapture } from "./runtime-capture"
 import {
   useEffect,
@@ -26,6 +27,7 @@ import { AtelierBrush } from "./AtelierBrush"
 
 export function ThemeSandboxHost({
   url,
+  officeCanvas,
   atelierScene,
   snapshot,
   onAnswer,
@@ -44,6 +46,7 @@ export function ThemeSandboxHost({
   overlay,
   title,
 }: {
+  officeCanvas?: boolean
   atelierScene?: string
   url: string
   snapshot: RuntimeSnapshot
@@ -752,6 +755,20 @@ export function ThemeSandboxHost({
               }}
             >
               {media}
+              {officeCanvas &&
+                snapshot.media?.key === key &&
+                snapshot.media.type === "video" &&
+                snapshot.scene?.textOverlay !== false &&
+                (snapshot.cardKind === "opening" ||
+                  snapshot.cardKind === "media" ||
+                  snapshot.phase === "opening") && (
+                  <OfficeCanvas
+                    title={snapshot.cardTitle ?? snapshot.title}
+                    subtitle={snapshot.scene?.subtitle ?? ""}
+                    reverse={snapshot.cardKind === "media"}
+                    reducedMotion={snapshot.reducedMotion}
+                  />
+                )}
             </div>
           )
         })}

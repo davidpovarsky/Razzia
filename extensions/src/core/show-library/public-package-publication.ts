@@ -31,7 +31,11 @@ export function readPublicPackageRuntimeOrigin(value: string): string | null {
 export const publicPackagePublicationSchema = z
   .strictObject({
     formatVersion: z.literal(1),
-    catalogueId: z.enum(["number-quest", "time-travellers"]),
+    catalogueId: z.enum([
+      "number-quest",
+      "time-travellers",
+      "office-plot-twist",
+    ]),
     packageId: z.string().min(1).max(80),
     packageVersion: z.string().min(1).max(80),
     themeId: z.string().min(1).max(80),

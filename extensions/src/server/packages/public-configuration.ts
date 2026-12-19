@@ -34,6 +34,9 @@ function publicConfiguration() {
 }
 
 export function publicPackageConfigured(catalogueId: string) {
+  // A deployment can enable a single reviewed package while legacy previews remain in service.
+  const enabled = process.env.TADAZZ_PUBLIC_PACKAGE_IDS?.split(",")
+  if (enabled && !enabled.includes(catalogueId)) return false
   return Boolean(
     publicPackageTarget(catalogueId) && process.env.TADAZZ_PUBLIC_PACKAGE_ROOT,
   )

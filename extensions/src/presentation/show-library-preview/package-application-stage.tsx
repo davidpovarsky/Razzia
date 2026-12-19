@@ -1,3 +1,4 @@
+import officePortraits from "./office-portraits.json" with { type: "json" }
 import {
   packageMediaSlots,
   packageMediaLayers,
@@ -193,6 +194,7 @@ export function PackageApplicationPreviewStage({
     [observeViewport],
   )
   const [readyUrl, setReadyUrl] = useState("")
+  const office = theme.definition.id === "office-plot-twist-atelier"
   const imagesKey = JSON.stringify([
     ...(card && (card.kind === "quiz" || card.kind === "survey")
       ? [
@@ -258,7 +260,9 @@ export function PackageApplicationPreviewStage({
     const urls = [...new Set(JSON.parse(imagesKey) as string[])]
     void Promise.all(
       urls.map(async (url) => {
-        const asset = context.assets.find((entry) => entry.url === url)
+        const asset =
+          context.assets.find((entry) => entry.url === url) ??
+          (office ? officePortraits.find((entry) => entry.url === url) : undefined)
 
         if (!asset || asset.bytes > 5_000_000) {
           throw new Error("Preview image is not admitted")
@@ -320,7 +324,7 @@ export function PackageApplicationPreviewStage({
       })
 
     return () => abort.abort()
-  }, [context?.assets, imagesKey, sandbox, platformSlot, publicPackage])
+  }, [context?.assets, imagesKey, sandbox, platformSlot, publicPackage, office])
   useLayoutEffect(() => {
     if (
       !context ||
@@ -339,7 +343,9 @@ export function PackageApplicationPreviewStage({
       fillImage.status !== "pending" &&
       readyUrl === runtimeUrl &&
       (images.key === imagesKey ||
-        (theme.definition.id === "yhs-atelier" && scene?.kind === "voting"))
+        ((theme.definition.id === "yhs-atelier" ||
+          theme.definition.id === "office-plot-twist-atelier") &&
+          scene?.kind === "voting"))
     ) {
       callbacks.current.onCommitted()
     }
@@ -405,7 +411,9 @@ export function PackageApplicationPreviewStage({
   }
 
   const atelier =
-    theme.definition.id === "yhs-atelier" && frame.role !== "player"
+    (theme.definition.id === "yhs-atelier" ||
+      theme.definition.id === "office-plot-twist-atelier") &&
+    frame.role !== "player"
 
   // The reading phase has no answer cards. Keep the authenticated display
   // mounted while the next portraits are verified, never reusing old pixels.
@@ -532,7 +540,9 @@ export function PackageApplicationPreviewStage({
         deadline: frame.clock.deadlineMs === null ? null : now + remainingMs,
         remainingMs,
       },
-      theme.definition.id === "yhs-atelier" && scene.kind === "voting"
+      (theme.definition.id === "yhs-atelier" ||
+        theme.definition.id === "office-plot-twist-atelier") &&
+        scene.kind === "voting"
         ? scene.seconds
         : null,
     ),
@@ -546,7 +556,8 @@ export function PackageApplicationPreviewStage({
     },
   }
   const storyTail =
-    theme.definition.id === "yhs-atelier" &&
+    (theme.definition.id === "yhs-atelier" ||
+      theme.definition.id === "office-plot-twist-atelier") &&
     scene.kind === "scene" &&
     scene.scene.preset === "story-live" &&
     scene.scene.durationMs === 9600
@@ -627,6 +638,7 @@ export function PackageApplicationPreviewStage({
           }}
         >
           <ThemeSandboxHost
+            officeCanvas={theme.definition.id === "office-plot-twist-atelier"}
             atelierScene={atelier ? transitionKey : undefined}
             allowPosterCapture
             url={runtimeUrl}

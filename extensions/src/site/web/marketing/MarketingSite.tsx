@@ -619,20 +619,30 @@ export function MarketingSite() {
                 className={`catalogue-demo-shell ${view === "preview" ? "catalogue-full-preview" : ""}`}
                 data-testid="marketing-native-demo"
               >
-                {view === "preview" && (
+                {(view === "preview" ||
+                  selected.id === "office-plot-twist") && (
                   <GamePreviewSurface
-                    key={selected.id}
+                    key={view + selected.id}
                     selection={{
                       kind: "published-demo",
                       catalogueId: selected.id,
                     }}
                     label={t(selected.title)}
                     initiallyOpen
-                    primaryAction={{
-                      label: t("Play demo"),
-                      onClick: () => openDemo(selected),
-                    }}
-                    quick
+                    primaryAction={
+                      view === "preview"
+                        ? {
+                            label: t("Play demo"),
+                            onClick: () => openDemo(selected),
+                          }
+                        : {
+                            label: t(useGameLabel),
+                            onClick: () => void useGame(selected),
+                          }
+                    }
+                    quick={
+                      view === "preview" && selected.id !== "office-plot-twist"
+                    }
                     dismissOnOutside={false}
                   >
                     <Cover game={selected} />
@@ -641,13 +651,15 @@ export function MarketingSite() {
                 {view === "demo" && selected.id === "great-guessoff" && (
                   <GreatGuessOffDemo onClose={() => open(selected)} />
                 )}
-                {view === "demo" && selected.id !== "great-guessoff" && (
-                  <CatalogueGameDemo
-                    key={selected.id}
-                    catalogueId={selected.id}
-                    onClose={() => open(selected)}
-                  />
-                )}
+                {view === "demo" &&
+                  selected.id !== "great-guessoff" &&
+                  selected.id !== "office-plot-twist" && (
+                    <CatalogueGameDemo
+                      key={selected.id}
+                      catalogueId={selected.id}
+                      onClose={() => open(selected)}
+                    />
+                  )}
               </div>
               <div className="catalogue-viewer-details">
                 <div className="button-row">

@@ -407,15 +407,19 @@ class Game {
         !this.hasMixedThemes &&
         runtimeExtras &&
         "defaults" in runtimeExtras &&
-        runtimeExtras.defaults.showTheme?.id === "yhs-atelier" &&
-        (runtimeExtras.defaults.showTheme.version === "1.0.45" ||
+        (runtimeExtras.defaults.showTheme?.id === "yhs-atelier" ||
+          runtimeExtras.defaults.showTheme?.id ===
+            "office-plot-twist-atelier") &&
+        (runtimeExtras.defaults.showTheme.id === "office-plot-twist-atelier" ||
+          runtimeExtras.defaults.showTheme.version === "1.0.45" ||
           runtimeExtras.defaults.showTheme.version === "1.0.46"),
       ),
       directQuestionHandoff: Boolean(
         !this.hasMixedThemes &&
         runtimeExtras &&
         "defaults" in runtimeExtras &&
-        runtimeExtras.defaults.showTheme?.id === "yhs-atelier",
+        (runtimeExtras.defaults.showTheme?.id === "yhs-atelier" ||
+          runtimeExtras.defaults.showTheme?.id === "office-plot-twist-atelier"),
       ),
       quizz,
       players: this.playerManager,

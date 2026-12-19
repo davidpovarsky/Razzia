@@ -24,8 +24,10 @@ describe("occasion-first website", () => {
   })
   it("keeps the Staff customization template distinct from ready-to-play demos", () => {
     const staff = featuredOccasions.find((occasion) => occasion.id === "staff")!
-    expect(staff.games).toEqual([])
-    expect(occasionCoverGame(staff, publicDemoCatalogue)).toBeUndefined()
+    expect(staff.games).toEqual(["office-plot-twist"])
+    expect(occasionCoverGame(staff, publicDemoCatalogue)?.id).toBe(
+      "office-plot-twist",
+    )
     expect(publicDemoCatalogue.some((game) => game.id === "staff-party")).toBe(
       false,
     )
