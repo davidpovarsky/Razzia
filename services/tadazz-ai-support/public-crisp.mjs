@@ -9,9 +9,7 @@ import { redact } from "./model.mjs"
 
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
-const PUBLIC_USAGE_BUCKET = "@public-crisp"
 const MODEL_RESERVATION_MICRO_USD = 10_000
-const MODEL_TURN = "allowed"
 const publicModels = new Set(["gpt-5.4-nano", "gpt-4.1-mini", "gpt-4o-mini"])
 
 // The reservation estimates up to $1/M input and $4/M output tokens.
@@ -279,16 +277,29 @@ export class PublicCrisp {
     Object.assign(this, { policy, store, respond, ownership, clock })
     this.context = new Map()
     this.nextMaintenance = 0
-    policy.db.exec(`
-      CREATE TABLE IF NOT EXISTS tas_public_crisp_state (
-        actor TEXT PRIMARY KEY, kind TEXT NOT NULL, event TEXT NOT NULL, updated INTEGER NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS tas_public_crisp_state_updated ON tas_public_crisp_state(updated);
-      CREATE TABLE IF NOT EXISTS tas_public_crisp_turns (
-        actor TEXT NOT NULL, event TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(actor,event)
-      );
-      CREATE INDEX IF NOT EXISTS tas_public_crisp_turns_created ON tas_public_crisp_turns(created);
-    `)
+    policy.tx(() => {
+      policy.db.exec(`
+        CREATE TABLE IF NOT EXISTS tas_public_crisp_state (
+          actor TEXT PRIMARY KEY, kind TEXT NOT NULL, event TEXT NOT NULL, updated INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS tas_public_crisp_state_updated ON tas_public_crisp_state(updated);
+        CREATE TABLE IF NOT EXISTS tas_public_crisp_turns (
+          actor TEXT NOT NULL, event TEXT NOT NULL, created INTEGER NOT NULL,
+          micro_usd INTEGER NOT NULL, settled INTEGER NOT NULL DEFAULT 0,
+          PRIMARY KEY(actor,event)
+        );
+        CREATE INDEX IF NOT EXISTS tas_public_crisp_turns_created ON tas_public_crisp_turns(created);
+      `)
+      const columns = new Set(
+        policy.db.prepare("PRAGMA table_info(tas_public_crisp_turns)").all().map(({ name }) => name),
+      )
+      if (!columns.has("micro_usd")) {
+        policy.db.exec(`ALTER TABLE tas_public_crisp_turns ADD COLUMN micro_usd INTEGER NOT NULL DEFAULT ${MODEL_RESERVATION_MICRO_USD}`)
+      }
+      if (!columns.has("settled")) {
+        policy.db.exec("ALTER TABLE tas_public_crisp_turns ADD COLUMN settled INTEGER NOT NULL DEFAULT 0")
+      }
+    })
   }
 
   identity(actor, eventId) {
@@ -385,35 +396,33 @@ export class PublicCrisp {
       const db = this.policy.db
       const code = this.state(actorKey)?.kind
       if ((code && code !== "hint") || db.prepare("SELECT 1 FROM tas_public_crisp_turns WHERE actor=? AND event=?").get(actorKey, eventKey)) {
-        return { code: "stop" }
+        return "stop"
       }
 
       const actorTurns = db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns WHERE actor=? AND created>?")
       if (actorTurns.get(actorKey, now - DAY).n >= 6) {
-        return { code: "public_session_limit" }
+        return "public_session_limit"
       }
-      if (
-        actorTurns.get(actorKey, now - MINUTE).n >= 3 ||
-        db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns WHERE created>?").get(now - MINUTE).n >= 12
-      ) {
-        return { code: "public_burst_limit" }
+      if (actorTurns.get(actorKey, now - MINUTE).n >= 3) {
+        return "public_burst_limit"
       }
-      if (
-        this.policy.rollingUsage(DAY, now, PUBLIC_USAGE_BUCKET).turns >= 40 ||
-        this.policy.rollingUsage(30 * DAY, now, PUBLIC_USAGE_BUCKET).turns >= 150
-      ) {
-        return { code: "public_turn_budget" }
-      }
-
-      const reservation = this.policy.reserveEntry(PUBLIC_USAGE_BUCKET, now, {
-        turns: 1,
-        cost: MODEL_RESERVATION_MICRO_USD,
-      })
-      if (reservation.code === MODEL_TURN) {
-        db.prepare("INSERT INTO tas_public_crisp_turns VALUES(?,?,?)").run(actorKey, eventKey, now)
-      }
-      return reservation
+      // A reservation is charged only to this anonymous actor. The separate
+      // paid-channel spend ceiling does not admit or deny public visitors.
+      db.prepare("INSERT INTO tas_public_crisp_turns(actor,event,created,micro_usd) VALUES(?,?,?,?)")
+        .run(actorKey, eventKey, now, MODEL_RESERVATION_MICRO_USD)
+      return "allowed"
     })
+  }
+
+  settle({ actorKey, eventKey }, actualMicroUsd) {
+    if (!Number.isSafeInteger(actualMicroUsd) || actualMicroUsd <= 0) {
+      return
+    }
+    this.policy.tx(() =>
+      this.policy.db.prepare(
+        "UPDATE tas_public_crisp_turns SET micro_usd=?,settled=1 WHERE actor=? AND event=? AND settled=0",
+      ).run(actualMicroUsd, actorKey, eventKey),
+    )
   }
 
   async handle({ actor, eventId, text, lang, signal, kind }) {
@@ -466,11 +475,9 @@ export class PublicCrisp {
     if (signal?.aborted || !(await this.owns(actor))) {
       return null
     }
-    const reservation = this.reserve(ids)
-    if (reservation.code !== MODEL_TURN) {
-      return reservation.code === "stop"
-        ? null
-        : this.handoff(actor, ids, lang, reservation.code)
+    const admission = this.reserve(ids)
+    if (admission !== "allowed") {
+      return admission === "stop" ? null : this.handoff(actor, ids, lang, admission)
     }
 
     const question = publicText(subject)
@@ -486,9 +493,7 @@ export class PublicCrisp {
         signal,
         publicCrisp: true,
         maxCostMicroUsd: MODEL_RESERVATION_MICRO_USD,
-        onUsage: (actualMicroUsd) => {
-          this.policy.settleUsage({ reservationId: reservation.reservationId, actualMicroUsd })
-        },
+        onUsage: (actualMicroUsd) => this.settle(ids, actualMicroUsd),
       })
     } catch {
       // An uncertain provider charge keeps its reservation.

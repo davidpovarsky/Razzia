@@ -26,12 +26,25 @@ function modelAnswer(entry, text) {
   }
 }
 
-function fixture(t, { respond, ownership = async () => "bot" } = {}) {
+function fixture(t, { respond, ownership = async () => "bot", migrate = false } = {}) {
   let now = Date.now()
   const clock = () => now
   const policy = new SupportPolicy(":memory:", { enabled: true }, clock)
   const identity = new SupportIdentity(":memory:", randomBytes(32), clock)
   const store = new ChannelStore(policy, key, clock)
+  if (migrate) {
+    policy.db.exec(`
+      CREATE TABLE tas_public_crisp_turns (
+        actor TEXT NOT NULL, event TEXT NOT NULL, created INTEGER NOT NULL,
+        PRIMARY KEY(actor,event)
+      )
+    `)
+    policy.db.prepare("INSERT INTO tas_public_crisp_turns VALUES(?,?,?)").run(
+      store.actor("public-crisp", actor),
+      store.actor("public-crisp-event", "old-event"),
+      clock(),
+    )
+  }
   const calls = []
   let authorityReads = 0
   const runtime = new SupportRuntime({
@@ -190,7 +203,47 @@ test("public topic selection covers both languages and only sends reviewed facts
   assert.equal(f.calls.length, 6)
   f.advance(61_000)
   assert.equal(await f.handle("Can guests play as teams?", "later"), null)
-  assert.equal(f.policy.rollingUsage(86_400_000, f.clock()).turns, 6)
+  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns").get().n, 6)
+  assert.equal(f.policy.rollingUsage(86_400_000, f.clock()).turns, 0)
+})
+
+test("visitor rate and spend accounting never couples independent anonymous visitors", async (t) => {
+  const f = fixture(t)
+  assert.equal(
+    f.policy.reserveEntry("unrelated-private-account", f.clock(), { cost: 3_999_999 }).code,
+    "allowed",
+  )
+  const first = []
+  for (let index = 0; index < 4; index += 1) {
+    first.push(await f.handle("Import Excel questions", `hot-${index}`))
+  }
+  assert.equal(first.filter((reply) => reply?.topic === "knowledge").length, 3)
+  assert.equal(first.filter((reply) => reply?.handoff).length, 1)
+
+  const independent = await Promise.all(
+    Array.from({ length: 45 }, (_, n) => f.runtime.handle({
+      channel: "web",
+      actor: `session_22222222-1234-1234-1234-${String(n).padStart(12, "0")}`,
+      eventId: `independent-${n}`,
+      text: "Can I import Excel questions?",
+    })),
+  )
+  assert.ok(independent.every((reply) => reply?.topic === "knowledge"))
+  assert.equal(f.calls.length, 48)
+  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns").get().n, 48)
+  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM usage_reservations").get().n, 1)
+})
+
+test("startup adds actor cost fields to the original public schema without resetting a visitor", async (t) => {
+  const f = fixture(t, { migrate: true })
+  assert.deepEqual(
+    { ...f.policy.db.prepare("SELECT micro_usd,settled FROM tas_public_crisp_turns").get() },
+    { micro_usd: 10_000, settled: 0 },
+  )
+  assert.equal(await f.handle("Can I import Excel questions?", "old-event"), null)
+  assert.equal(f.calls.length, 0)
+  assert.equal((await f.handle("Can I import Excel questions?", "new-event")).topic, "knowledge")
+  assert.equal(f.calls.length, 1)
 })
 
 test("off-topic, prompt override, sensitive requests and oversized input never call the model", async (t) => {
@@ -257,7 +310,11 @@ test("public provider payload has an actual 300-token cap and no tools, and inje
   assert.equal(sent[0].max_output_tokens, 300)
   assert.deepEqual(sent[0].reasoning, { effort: "none" })
   assert.equal(JSON.parse(sent[0].input).verificationTier, "public")
-  assert.equal(f.policy.rollingUsage(86_400_000, f.clock()).cost, 180)
+  assert.deepEqual(
+    { ...f.policy.db.prepare("SELECT micro_usd,settled FROM tas_public_crisp_turns").get() },
+    { micro_usd: 180, settled: 1 },
+  )
+  assert.equal(f.policy.rollingUsage(86_400_000, f.clock()).cost, 0)
 })
 
 test("Crisp ownership projects only conversation state and recognizes explicit human replies", async () => {
