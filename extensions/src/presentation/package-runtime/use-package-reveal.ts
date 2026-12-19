@@ -204,7 +204,11 @@ export function PackagePreviewAudioEffects(input: {
     })
     previous.current = transition.state
 
-    if (phase !== "voting" || paused || !enabled) {
+    if (
+      (phase !== "voting" && phase !== "story-countdown") ||
+      paused ||
+      !enabled
+    ) {
       window.dispatchEvent(new Event("tadazz:timer-stop"))
     }
 

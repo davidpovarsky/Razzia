@@ -493,3 +493,33 @@ describe("authoritative package clock reconciliation", () => {
     expect(reconnect.cue).toBeUndefined()
   })
 })
+
+it("plays only the five question warning cues before the Atelier book closes", () => {
+  let previous: ReturnType<typeof packageTimerAudioTransition>["state"] | null =
+    null
+  const cues: string[] = []
+  for (const remainingMs of [
+    5600, 5001, 5000, 4999, 4000, 3000, 2000, 1000, 0, 0,
+  ]) {
+    const result = packageTimerAudioTransition(previous, {
+      cardKey: "book",
+      epoch: 1,
+      phase: "story-countdown",
+      remainingMs,
+      enabled: true,
+      paused: false,
+    })
+    previous = result.state
+
+    if (result.cue) {
+      cues.push(result.cue)
+    }
+  }
+  expect(cues).toEqual([
+    "timer-urgent",
+    "timer-urgent",
+    "timer-final",
+    "timer-final",
+    "timer-final",
+  ])
+})

@@ -187,7 +187,8 @@ export function packageTimerAudioTransition(
   }
 
   if (
-    input.phase !== "voting" ||
+    (input.phase !== "voting" &&
+      !(input.phase === "story-countdown" && seconds <= 5)) ||
     seconds === 0 ||
     (previous?.cardKey === input.cardKey &&
       previous.epoch === input.epoch &&

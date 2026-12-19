@@ -871,19 +871,30 @@ function TadazzShowContent(props: TadazzShowViewProps) {
     isPaused,
     votingEndsAt,
   ])
+  // The 9.6s continuation contains the last 5.6s of narration and a
+  // four-second book close. startedAt is already server-clock adjusted.
+  const storyTail =
+    theme.definition.id === "yhs-atelier" &&
+    scene.kind === "scene" &&
+    scene.scene.preset === "story-live" &&
+    scene.scene.durationMs === 9600 &&
+    scene.startedAt !== undefined
+      ? { key: scene.key, zero: scene.startedAt + 5600 }
+      : undefined
   useTimerBeeps({
     enabled:
-      (useV4 || Boolean(theme.definition.sandbox)) &&
       role !== "player" &&
-      scene.kind === "voting" &&
-      (votingStartsAt === undefined ||
-        extensionState?.startedAt === undefined ||
-        votingStartsAt >= extensionState.startedAt - serverClockOffset),
+      (Boolean(storyTail) ||
+        ((useV4 || Boolean(theme.definition.sandbox)) &&
+          scene.kind === "voting" &&
+          (votingStartsAt === undefined ||
+            extensionState?.startedAt === undefined ||
+            votingStartsAt >= extensionState.startedAt - serverClockOffset))),
     gameId: showGameId,
-    questionKey,
+    questionKey: storyTail?.key ?? questionKey,
     epoch: extensionState?.epoch ?? 0,
-    startsAt: votingStartsAt,
-    endsAt: votingEndsAt,
+    startsAt: storyTail ? storyTail.zero - 5000 : votingStartsAt,
+    endsAt: storyTail?.zero ?? votingEndsAt,
     paused: isPaused,
   })
   useEffect(() => {

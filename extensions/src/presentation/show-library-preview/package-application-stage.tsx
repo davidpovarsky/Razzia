@@ -535,6 +535,11 @@ export function PackageApplicationPreviewStage({
       results: labels.i18n.t("extensions:packages.phases.results"),
     },
   }
+  const storyTail =
+    theme.definition.id === "yhs-atelier" &&
+    scene.kind === "scene" &&
+    scene.scene.preset === "story-live" &&
+    scene.scene.durationMs === 9600
   const audition = frame.audioAudition
   const selectedAudio = audition ? theme.audio[audition.event] : undefined
   const sceneAudio =
@@ -751,8 +756,12 @@ export function PackageApplicationPreviewStage({
           <PackagePreviewAudioEffects
             cardKey={card.key}
             epoch={frame.clock.epoch}
-            phase={phase}
-            remainingMs={remainingMs}
+            phase={storyTail ? "story-countdown" : phase}
+            remainingMs={
+              storyTail
+                ? Math.max(0, 5600 - frame.clock.elapsedMs)
+                : remainingMs
+            }
             elapsedMs={frame.clock.elapsedMs}
             stage={revealStage}
             enabled={
