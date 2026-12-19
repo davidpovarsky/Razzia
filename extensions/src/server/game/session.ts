@@ -125,6 +125,8 @@ export class ExtensionGameSession {
   private startedAt = Date.now()
   private teamAssignments = new Map<string, string>()
   private readonly revealedMedia = new Set<string>()
+  private lastHostMutation?: string
+  private lastHostHistory?: string
   private readonly processedRequestIds = new Set<string>()
   private manualLeaderboardRequested = false
   private interludeAttempt = 0
@@ -895,6 +897,16 @@ export class ExtensionGameSession {
 
     // Manager-only reveal distribution and history snapshot
     if (forRole === "manager") {
+      // Private receipts survive a missed callback. Votes and ordinary sequence
+      // changes are never evidence that a particular host command succeeded.
+      if (this.lastHostMutation) {
+        extrasPayload.hostMutationReceipt = this.lastHostMutation
+      }
+
+      if (this.lastHostHistory) {
+        extrasPayload.hostHistoryReceipt = this.lastHostHistory
+      }
+
       if (this.latestRevealDistribution) {
         extrasPayload.revealDistribution = this.latestRevealDistribution
       }
@@ -1370,6 +1382,7 @@ export class ExtensionGameSession {
         )
 
         this.processedRequestIds.add(command.requestId)
+        this.lastHostHistory = command.requestId
 
         return {
           success: true,
@@ -1395,6 +1408,7 @@ export class ExtensionGameSession {
     }
 
     this.processedRequestIds.add(command.requestId)
+    this.lastHostMutation = command.requestId
 
     return { success: true, action: command.action }
   }

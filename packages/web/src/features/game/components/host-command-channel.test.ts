@@ -104,25 +104,53 @@ describe("shared host command acknowledgements", () => {
     f.unsubscribe()
   })
 
-  it("times out without retry, then ignores a stale ACK while the next command is pending", () => {
+  it("waits for slow responses, then accepts a late acknowledgement without a replay", () => {
     const f = fixture()
     f.channel.sendCommand(f.command)
-    vi.advanceTimersByTime(HOST_COMMAND_TIMEOUT_MS)
-    expect(f.channel.getSnapshot()).toMatchObject({
-      isPending: false,
-      error: "timeout",
-    })
-    expect(f.sent).toHaveLength(1)
-    f.channel.sendCommand(f.command)
-    f.sent[0].ack({ success: false, error: "old failure" })
+    vi.advanceTimersByTime(4500)
     expect(f.channel.getSnapshot()).toMatchObject({
       isPending: true,
       error: null,
     })
+    vi.advanceTimersByTime(HOST_COMMAND_TIMEOUT_MS)
+    expect(f.channel.getSnapshot()).toMatchObject({
+      isPending: true,
+      error: "timeout",
+    })
     expect(f.channel.sendCommand(f.command)).toBe(false)
-    expect(f.sent[0].command.requestId).not.toBe(f.sent[1].command.requestId)
+    expect(f.sent).toHaveLength(1)
+    f.sent[0].ack({ success: true })
+    expect(f.channel.getSnapshot()).toMatchObject({
+      isPending: false,
+      error: null,
+    })
+    f.unsubscribe()
+  })
+
+  it("only a matching manager state can settle an unacknowledged transition", () => {
+    const f = fixture()
+    const next = {
+      action: "NEXT_SCREEN" as const,
+      payload: { epoch: 7, phase: "scene" as const },
+    }
+    f.channel.sendCommand(next)
+    const receipt = { hostMutationReceipt: f.sent[0].command.requestId }
+    f.channel.confirmState("other", receipt)
+    f.channel.confirmState("owned-qa-room", { hostMutationReceipt: "older" })
+    expect(f.channel.getSnapshot().isPending).toBe(true)
+    vi.advanceTimersByTime(HOST_COMMAND_TIMEOUT_MS)
+    f.channel.confirmState("owned-qa-room", receipt)
+    expect(f.channel.getSnapshot()).toMatchObject({
+      isPending: false,
+      error: null,
+    })
+    f.channel.sendCommand(next)
+    f.sent[0].ack({ success: false })
+    f.channel.confirmState("owned-qa-room", receipt)
+    expect(f.channel.getSnapshot().isPending).toBe(true)
     f.sent[1].ack({ success: true })
-    expect(f.channel.getSnapshot().isPending).toBe(false)
+    expect(f.channel.sendCommand(next)).toBe(false)
+    expect(f.sent).toHaveLength(2)
     f.unsubscribe()
   })
 

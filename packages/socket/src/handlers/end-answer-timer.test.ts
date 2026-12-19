@@ -188,11 +188,27 @@ it("authorizes End Timer over real Socket.IO and delivers one reveal before a ti
   const alice = await join(game, "Timer Alice")
   const bob = await join(game, "Timer Bob")
   const otherManager = await connectAs("different-manager", true)
+  const receipts: string[] = []
+  const publicReceipts: string[] = []
+  alice.on(EVENTS.EXTENSIONS.STATE, (state: unknown) => {
+    const receipt =
+      extensionStateEnvelopeSchema.parse(state).extras.hostMutationReceipt
+
+    if (typeof receipt === "string") {
+      publicReceipts.push(receipt)
+    }
+  })
   const statuses: WireStatus[] = []
   const states: Array<{ epoch: number; seq: number; phase: string }> = []
   manager.on(EVENTS.GAME.STATUS, (status) => statuses.push(status))
   manager.on(EVENTS.EXTENSIONS.STATE, (state: unknown) => {
-    states.push(extensionStateEnvelopeSchema.parse(state))
+    const envelope = extensionStateEnvelopeSchema.parse(state)
+    states.push(envelope)
+    const receipt = envelope.extras.hostMutationReceipt
+
+    if (typeof receipt === "string") {
+      receipts.push(receipt)
+    }
   })
 
   expect(
@@ -203,13 +219,9 @@ it("authorizes End Timer over real Socket.IO and delivers one reveal before a ti
   })
   for (const unauthorized of [alice, otherManager]) {
     const rejected = waitFor(unauthorized, EVENTS.GAME.ERROR_MESSAGE)
-    unauthorized.emit(EVENTS.EXTENSIONS.COMMAND, {
-      v: 1,
-      gameId: game.gameId,
-      requestId: "unauthorized",
-      action: "END_ANSWER_TIMER",
-      payload: {},
-    })
+    expect(
+      await command(unauthorized, game.gameId, { requestId: "unauthorized" }),
+    ).toMatchObject({ success: false, error: "errors:auth.unauthorized" })
     expect(await rejected).toBe("errors:auth.unauthorized")
   }
 
@@ -258,6 +270,10 @@ it("authorizes End Timer over real Socket.IO and delivers one reveal before a ti
     }),
   ).toMatchObject({ success: true })
 
+  expect(receipts).toContain("pause")
+  expect(receipts).toContain("resume")
+  expect(receipts).not.toContain("paused")
+  expect(publicReceipts).toHaveLength(0)
   const accepted = await new Promise<AnswerSubmissionAck>(
     (resolve) =>
       void alice.emit(

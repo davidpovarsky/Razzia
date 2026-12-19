@@ -1,5 +1,12 @@
 import { useMemo, useSyncExternalStore } from "react"
-import { useSocket } from "@razzia/web/features/game/contexts/socket-context"
+import {
+  EXTENSION_EVENTS,
+  type ExtensionStateEnvelope,
+} from "@razzia/extensions/core"
+import {
+  useEvent,
+  useSocket,
+} from "@razzia/web/features/game/contexts/socket-context"
 import {
   createHostCommandChannel,
   type HostCommandChannel,
@@ -45,6 +52,9 @@ export function useHostGameCommand(gameId?: string) {
     () => roomChannel(socket, gameId ?? ""),
     [socket, gameId],
   )
+  useEvent(EXTENSION_EVENTS.STATE, (state: ExtensionStateEnvelope) => {
+    channel.confirmState(state.gameId, state.extras)
+  })
   const snapshot = useSyncExternalStore(
     channel.subscribe,
     channel.getSnapshot,

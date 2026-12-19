@@ -231,13 +231,28 @@ export const createSocketServer = (server: ServerType): Server => {
         }
       }
 
+      const rejectPacket = (error: string) => {
+        const reply: unknown = packet[2]
+
+        if (
+          packet[0] === EVENTS.EXTENSIONS.COMMAND &&
+          typeof reply === "function"
+        ) {
+          ;(reply as (value: { success: false; error: string }) => void)({
+            success: false,
+            error,
+          })
+        }
+
+        socket.emit(EVENTS.GAME.ERROR_MESSAGE, error)
+      }
       const validator = eventValidators[packet[0]]
 
       if (validator) {
         const result = validator.safeParse(packet[1])
 
         if (!result.success) {
-          socket.emit(EVENTS.GAME.ERROR_MESSAGE, "errors:invalidRequest")
+          rejectPacket("errors:invalidRequest")
 
           return
         }
@@ -266,7 +281,7 @@ export const createSocketServer = (server: ServerType): Server => {
           !game ||
           !canHostGame(socket.data.claims, game)
         ) {
-          socket.emit(EVENTS.GAME.ERROR_MESSAGE, "errors:auth.unauthorized")
+          rejectPacket("errors:auth.unauthorized")
 
           return
         }
