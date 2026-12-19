@@ -214,7 +214,7 @@ export const receiptSchema = z.object({
   installedGames: z.array(z.string()),
   manifest: z.object({
     id: z.literal("staff-party-template"),
-    version: z.literal("1.0.0"),
+    version: z.literal("1.1.0"),
     contents: z.array(
       z.object({
         id: z.string(),

@@ -71,10 +71,10 @@ export function normalizePackageDocument(pkg: PortablePackage, path: string) {
 export function relativizeDocument(
   input: unknown,
   documentPath: string,
-  urls: Map<string, string>,
+  resolve: (url: string) => string,
 ): unknown {
   if (Array.isArray(input)) {
-    return input.map((v) => relativizeDocument(v, documentPath, urls))
+    return input.map((v) => relativizeDocument(v, documentPath, resolve))
   }
 
   if (!input || typeof input !== "object") {
@@ -84,16 +84,10 @@ export function relativizeDocument(
   return Object.fromEntries(
     Object.entries(input).map(([key, value]) => {
       if (mediaKeys.has(key) && typeof value === "string" && value) {
-        const path = urls.get(value)
-
-        if (!path) {
-          throw new Error(`PACKAGE_EXPORT_UNOWNED_ASSET:${value}`)
-        }
-
-        return [key, portableRelativePath(documentPath, path)]
+        return [key, portableRelativePath(documentPath, resolve(value))]
       }
 
-      return [key, relativizeDocument(value, documentPath, urls)]
+      return [key, relativizeDocument(value, documentPath, resolve)]
     }),
   )
 }

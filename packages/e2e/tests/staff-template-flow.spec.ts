@@ -18,6 +18,10 @@ import {
 } from "../utils/staff-template-acceptance"
 
 const root = join(import.meta.dirname, "../../..")
+const png = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=",
+  "base64",
+)
 const scenarios = {
   chromium: {
     locale: "en",
@@ -33,6 +37,11 @@ const scenarios = {
     chapters: "Chapters",
     installed: "Installed privately",
     remove: "Delete",
+    modes: ["Text only", "Photo only", "Photo + text"],
+    caption: "Coffee for the entire staff",
+    alt: "A coffee maker",
+    mediaLibrary: "Media library",
+    mediaSearch: "Search media...",
     details:
       "Includes 16 complete questions and 18 school-specific questions to personalize.",
     media:
@@ -54,13 +63,18 @@ const scenarios = {
     chapters: "שלבים",
     installed: "מותקן באופן פרטי",
     remove: "מחיקה",
+    modes: ["טקסט בלבד", "תמונה בלבד", "תמונה וטקסט"],
+    caption: "קפה לכל הצוות",
+    alt: "מכונת קפה",
+    mediaLibrary: "ספריית המדיה",
+    mediaSearch: "חיפוש מדיה…",
     details: "כולל 16 שאלות מוכנות ו־18 שאלות על בית הספר להתאמה אישית.",
     media: "ארבע שאלות דורשות תמונות או צילומי כתב יד משלכם ובאישורכם.",
     editedTitle: "הצוות שלנו — חוגגים יחד את האנשים שמאחורי כל יום בבית הספר",
   },
 }
 
-test("Staff template: real review, cancellation, native build, private install and saved opening title", async ({
+test("Staff template: real review, cancellation, native build, private install and saved opening title and mixed answer photos", async ({
   page,
   request,
   browserName,
@@ -191,7 +205,7 @@ test("Staff template: real review, cancellation, native build, private install a
         true,
       )
       expect(receipt.manifest.contents.at(0)?.themeRef).toBe(
-        "staff-party-original@1.0.0",
+        "staff-party-original@1.1.0",
       )
       await expect(load).toBeEnabled()
       await expect(load).toHaveText(copy.again)
@@ -302,7 +316,7 @@ test("Staff template: real review, cancellation, native build, private install a
     const theme = context.definitions.find(
       (definition) =>
         definition.id === "staff-party-original" &&
-        definition.version === "1.0.0",
+        definition.version === "1.1.0",
     )
     expect(theme?.kind).toBe("sandboxed-react")
     const runtimeUrl = context.runtimeUrls["staff-party-original"]
@@ -354,7 +368,7 @@ test("Staff template: real review, cancellation, native build, private install a
     await seekChapter(slider, votingIndex)
     const runtime = preview.frameLocator("iframe")
     await expect(
-      runtime.locator('[data-staff-party-version="1.0.0"]'),
+      runtime.locator('[data-staff-party-version="1.1.0"]'),
     ).toBeVisible()
     await expect(
       runtime.locator('[data-staff-party-scene="question"]'),
@@ -457,7 +471,7 @@ test("Staff template: real review, cancellation, native build, private install a
       .parse(await themesHttp.json())
     expect(themes.available).toContainEqual({
       id: "staff-party-original",
-      version: "1.0.0",
+      version: "1.1.0",
     })
     await expect(page.getByTestId("package-open-games")).toHaveAttribute(
       "href",
@@ -475,6 +489,7 @@ test("Staff template: real review, cancellation, native build, private install a
       .click()
 
     journal.step("editor-original-state")
+    await page.getByTestId("studio-mode-advanced").click()
     await expect(page.locator("#game-title")).toHaveValue(original.title)
     const before = await readInstalledState(page, gameId, author.token)
     expectOriginalQuestions(before.show, original, true)
@@ -482,7 +497,7 @@ test("Staff template: real review, cancellation, native build, private install a
     expect(before.extras.authoring?.showNote).toBe(original.note)
     expect(before.extras.defaults.showTheme).toEqual({
       id: "staff-party-original",
-      version: "1.0.0",
+      version: "1.1.0",
       overrides: {},
     })
     const opening = Object.entries(before.extras.scenes).find(
@@ -575,6 +590,192 @@ test("Staff template: real review, cancellation, native build, private install a
     expect(uploadsObserved).toBe(2)
     expect(archiveGetsObserved).toBe(2)
     await journal.screenshot("06-reopened-title.png")
+    journal.step("native-answer-photo-modes")
+    const firstQuestion = after.extras.timeline.find(
+      (item) => item.kind === "question",
+    )
+
+    if (firstQuestion?.kind !== "question") {
+      throw new Error("The imported Staff question is missing")
+    }
+
+    await page.getByTestId("studio-mode-simple").click()
+    const questionCard = page.locator(
+      '[data-screen-id="' + firstQuestion.id + '"]',
+    )
+    const selectQuestion = async () => {
+      const openQuestion = questionCard.getByTestId("simple-card-open")
+
+      if ((await openQuestion.getAttribute("aria-expanded")) !== "true") {
+        await openQuestion.click()
+      }
+
+      await expect(questionCard.getByTestId("answer-text-0")).toBeVisible()
+    }
+    await selectQuestion()
+    const answerMode = (index: number, mode: "text" | "image" | "both") =>
+      questionCard.getByTestId("answer-mode-" + index + "-" + mode)
+    for (const [index, mode] of (
+      ["text", "image", "both"] as const
+    ).entries()) {
+      await expect(answerMode(0, mode)).toHaveAccessibleName(copy.modes[index])
+    }
+    const library = page.getByRole("dialog", { name: copy.mediaLibrary })
+    const openPicker = async (index: number) => {
+      await questionCard.getByTestId("answer-pick-image-" + index).click()
+      await expect(library).toBeVisible()
+    }
+    const selectPhoto = async (photo: { name: string }) => {
+      await library.getByPlaceholder(copy.mediaSearch).fill(photo.name)
+      await library.getByTitle(photo.name, { exact: true }).click()
+      await expect(library).toBeHidden()
+    }
+    const uploadPhoto = async (name: string) => {
+      const uploaded = page.waitForResponse(
+        (response) =>
+          /^\/api\/media\/?$/u.test(new URL(response.url()).pathname) &&
+          response.request().method() === "POST",
+      )
+      await library.locator("input[type=file][multiple]").setInputFiles({
+        name,
+        mimeType: "image/png",
+        buffer: png,
+      })
+      const response = await uploaded
+      expect(response.status()).toBe(201)
+
+      return z
+        .object({ name: z.string(), url: z.string(), type: z.literal("image") })
+        .parse(await response.json())
+    }
+
+    await answerMode(0, "both").click()
+    await openPicker(0)
+    await page.keyboard.press("Escape")
+    await expect(library).toBeHidden()
+    await expect(answerMode(0, "text")).toHaveAttribute("data-state", "on")
+
+    await answerMode(0, "both").click()
+    await openPicker(0)
+    const photo = await uploadPhoto("staff-answer-" + browserName + ".png")
+    await selectPhoto(photo)
+    await questionCard.getByTestId("answer-text-0").fill(copy.caption)
+    await questionCard.getByTestId("answer-alt-input-0").fill(copy.alt)
+    await answerMode(1, "image").click()
+    await openPicker(1)
+    await selectPhoto(photo)
+
+    await openPicker(0)
+    const replacement = await uploadPhoto(
+      "staff-replacement-" + browserName + ".png",
+    )
+    await selectPhoto(replacement)
+    expect(replacement.url).not.toBe(photo.url)
+    await expect(
+      questionCard.getByTestId("answer-image-preview-0"),
+    ).toHaveAttribute("src", replacement.url)
+    await expect(questionCard.getByTestId("answer-text-0")).toHaveValue(
+      copy.caption,
+    )
+
+    await answerMode(0, "text").click()
+    await expect(questionCard.getByTestId("answer-text-0")).toHaveValue(
+      copy.caption,
+    )
+    await expect(
+      questionCard.getByTestId("answer-remove-image-0"),
+    ).toBeVisible()
+    await answerMode(0, "both").click()
+    await questionCard.getByTestId("answer-remove-image-0").click()
+    await expect(answerMode(0, "text")).toHaveAttribute("data-state", "on")
+    await expect(
+      questionCard.getByTestId("answer-image-preview-0"),
+    ).toHaveCount(0)
+    await expect(questionCard.getByTestId("answer-text-0")).toHaveValue(
+      copy.caption,
+    )
+
+    await page.keyboard.press("Control+z")
+    await expect(answerMode(0, "both")).toHaveAttribute("data-state", "on")
+    await page.keyboard.press("Control+Shift+z")
+    await expect(answerMode(0, "text")).toHaveAttribute("data-state", "on")
+    await page.keyboard.press("Control+z")
+    await expect(answerMode(0, "both")).toHaveAttribute("data-state", "on")
+    await expect(
+      questionCard.getByTestId("answer-image-preview-0"),
+    ).toHaveAttribute("src", replacement.url)
+
+    const live = questionCard.getByTestId("simple-card-preview")
+    await live.locator("summary").click()
+    await live.scrollIntoViewIfNeeded()
+    const liveTheme = live.frameLocator("iframe")
+    const liveAnswers = liveTheme.locator(".sp-answer-content")
+    await expect(liveAnswers.nth(0)).toHaveAttribute("data-display", "both")
+    await expect(liveAnswers.nth(0)).toContainText(copy.caption)
+    await expect(
+      liveAnswers.nth(0).getByRole("img", { name: copy.alt }),
+    ).toBeVisible()
+    await expect(liveAnswers.nth(1)).toHaveAttribute("data-display", "image")
+    await expect(liveAnswers.nth(1)).not.toContainText(question.answers[1].text)
+    await expect(liveAnswers.nth(2)).toHaveAttribute("data-display", "text")
+    const caption = questionCard.getByTestId("answer-text-0")
+    await caption.fill(copy.caption + "!")
+    await expect(liveAnswers.nth(0)).toContainText(copy.caption + "!")
+    await caption.fill(copy.caption)
+    await expect(liveAnswers.nth(0)).toContainText(copy.caption)
+    await expectImagesDecoded(liveTheme.locator("img"))
+    await journal.screenshot("07-editor-live-mixed-answers.png")
+
+    const visualsSave = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname ===
+          "/api/extensions/quizzes/" + encodeURIComponent(gameId) &&
+        response.request().method() === "PUT",
+    )
+    await page.getByTestId("editor-save-btn").click()
+    const visualsSaved = await visualsSave
+    expect(visualsSaved.ok(), await visualsSaved.text()).toBe(true)
+    await expect(page.getByTestId("editor-save-btn")).toHaveAttribute(
+      "aria-busy",
+      "false",
+    )
+    await page.reload()
+    await selectQuestion()
+    await expect(answerMode(0, "both")).toHaveAttribute("data-state", "on")
+    await expect(answerMode(1, "image")).toHaveAttribute("data-state", "on")
+    await expect(answerMode(2, "text")).toHaveAttribute("data-state", "on")
+    await expect(caption).toHaveValue(copy.caption)
+    await expect(questionCard.getByTestId("answer-alt-input-0")).toHaveValue(
+      copy.alt,
+    )
+    await expect(
+      questionCard.getByTestId("answer-image-preview-0"),
+    ).toHaveAttribute("src", replacement.url)
+    const edited = await readInstalledState(page, gameId, author.token)
+    expect(edited.extras.timeline).toEqual(after.extras.timeline)
+    expect(edited.extras.questionIds).toEqual(after.extras.questionIds)
+    const expectedQuestions = structuredClone(after.quizz.questions)
+    expectedQuestions[0].answers[0] = copy.caption
+    expect(edited.quizz.questions).toEqual(expectedQuestions)
+    expect(
+      edited.extras.perQuestion[firstQuestion.questionId].answerVisuals,
+    ).toEqual([
+      {
+        answerIndex: 0,
+        display: "both",
+        url: replacement.url,
+        alt: copy.alt,
+      },
+      {
+        answerIndex: 1,
+        display: "image",
+        url: photo.url,
+        alt: question.answers[1].text,
+      },
+    ])
+    journal.note({ persistedAnswerModes: ["both", "image", "text"] })
+    await journal.screenshot("08-editor-reopened-mixed-answers.png")
+
     journal.assertClean()
     completed = true
   } catch (error) {

@@ -620,6 +620,114 @@ describe("portable package trust boundary", () => {
     expect(exported.report.manifest.contents[0].posterPath).toBe(posterPath)
     expect(exported.report.games[0].summary?.answerImageCount).toBe(50)
   })
+  it("round-trips mixed answer modes and new account photos in a native game export", () => {
+    const { store, dir } = setup()
+    const fixture = createPackageFixture("game")
+    const upload = preparedUpload(store, author, fixture.bytes)
+    const installed = store.install(author, upload.uploadId, upload.revision, [
+      "demo-game-1",
+    ])
+    const gameId = installed.installedGames[0]
+    const ownerDir = path.join(dir, author.tenantId)
+    const read = (file: string): unknown =>
+      JSON.parse(fs.readFileSync(path.join(ownerDir, file), "utf8"))
+
+    const quizz = {
+      ...quizzValidator.parse(read("quizz/" + gameId + ".json")),
+      id: gameId,
+    }
+    const extras = quizExtrasV2Schema.parse(
+      read("extensions/quizzes/" + gameId + ".json"),
+    )
+    const questionId = extras.questionIds[0]
+    const photoName = "staff-photo.png"
+    const photo = fixture.files.get("shared/backdrop.png")!
+    fs.mkdirSync(path.join(ownerDir, "media"))
+    fs.writeFileSync(path.join(ownerDir, "media", photoName), photo)
+
+    quizz.questions[0].answers[0] = "Independent caption"
+    const both = {
+      answerIndex: 0,
+      display: "both" as const,
+      url: "/media/" + photoName,
+      alt: "Alt text",
+    }
+    const image = { ...both, answerIndex: 1, display: "image" as const }
+    extras.perQuestion[questionId].answerVisuals = [both, image]
+    const bundle = { bundleVersion: 1 as const, quizz, extras }
+    const fromOtherAccount = { ...author, tenantId: "tenant-b" }
+    expect(() =>
+      store.exportGame(fromOtherAccount, upload.uploadId, bundle),
+    ).toThrow("PACKAGE_NOT_FOUND")
+
+    const bytes = store.exportGame(author, upload.uploadId, bundle)
+    const exported = unpackPackage(bytes)
+    const newMedia = exported.manifest.files.filter((file) =>
+      file.path.startsWith("assets/account-media/"),
+    )
+    expect(newMedia).toHaveLength(1)
+    expect(exported.files.get(newMedia[0].path)).toEqual(photo)
+
+    const uploadedAgain = preparedUpload(store, author, bytes)
+    const reinstalled = store.install(
+      author,
+      uploadedAgain.uploadId,
+      uploadedAgain.revision,
+      ["exported-game"],
+    )
+    const copiedId = reinstalled.installedGames[0]
+    const copiedQuizz = quizzValidator.parse(
+      read("quizz/" + copiedId + ".json"),
+    )
+    const copiedExtras = quizExtrasV2Schema.parse(
+      read("extensions/quizzes/" + copiedId + ".json"),
+    )
+    expect(copiedId).not.toBe(gameId)
+    const expectedQuestions = structuredClone(quizz.questions)
+    for (const question of expectedQuestions) {
+      if (question.media) {
+        question.media.url = question.media.url.replace(
+          upload.sourceDigest.slice(0, 24),
+          uploadedAgain.sourceDigest.slice(0, 24),
+        )
+      }
+    }
+    expect(copiedQuizz.questions).toEqual(expectedQuestions)
+    expect(copiedExtras.defaults.showTheme).toEqual(extras.defaults.showTheme)
+    const importedUrl =
+      "/media/pkg_" +
+      uploadedAgain.sourceDigest.slice(0, 24) +
+      "_" +
+      newMedia[0].sha256 +
+      ".png"
+    expect(
+      copiedExtras.perQuestion[copiedExtras.questionIds[0]].answerVisuals,
+    ).toEqual([
+      { ...both, url: importedUrl },
+      { ...image, url: importedUrl },
+    ])
+    expect(
+      store.readMedia(author.tenantId, importedUrl.slice(7))?.bytes,
+    ).toEqual(photo)
+    expect(
+      store.readMedia(fromOtherAccount.tenantId, importedUrl.slice(7)),
+    ).toBeNull()
+
+    extras.perQuestion[questionId].answerVisuals = [
+      { ...both, url: "/media/other-account.png" },
+    ]
+    fs.mkdirSync(path.join(dir, fromOtherAccount.tenantId, "media"), {
+      recursive: true,
+    })
+    fs.writeFileSync(
+      path.join(dir, fromOtherAccount.tenantId, "media", "other-account.png"),
+      photo,
+    )
+    expect(() => store.exportGame(author, upload.uploadId, bundle)).toThrow(
+      "PACKAGE_EXPORT_UNOWNED_ASSET",
+    )
+  })
+
   it.each(["authored", "enhanced"] as const)(
     "preserves the matching %s theme selection and effective custom soundtracks",
     (format) => {

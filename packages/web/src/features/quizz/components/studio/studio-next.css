@@ -1411,7 +1411,8 @@ body:has(.studio-next) .tds-dialog-surface:not(.game-viewer-dialog) {
   min-height: 32px;
   padding: 5px 3px;
   font-size: 13px;
-  white-space: nowrap;
+  line-height: 1.2;
+  white-space: normal;
 }
 .studio-next
   .native-editor-fields

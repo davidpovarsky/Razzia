@@ -5,6 +5,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { createHmac, randomUUID } from "node:crypto"
 import { z } from "zod"
+import {
+  ACCEPTED_MEDIA_TYPES,
+  MEDIA_URL_PREFIX,
+} from "@razzia/common/constants"
 import type { ShowThemeDefinition } from "../../core/show-themes/definition"
 import { showThemeSelectionSchema } from "../../core/show-themes/selection"
 import type { ThemePrincipal } from "../show-themes/review"
@@ -27,7 +31,12 @@ import {
 import { stagePackageGame } from "./game-stage"
 import { nativeBundleToAuthoredShow } from "../../core/show-authoring-convert"
 import type { EnhancedBundle } from "../../core/bundle"
-import { packageManifestSchema } from "../../core/packages/manifest"
+import {
+  PACKAGE_LIMITS,
+  packageManifestSchema,
+  type PackageFile,
+} from "../../core/packages/manifest"
+import { readRegularFile } from "../storage/regular-file"
 import { PackageError } from "./error"
 import { enforcePackageStorageBudget } from "./storage-budget"
 import {
@@ -821,6 +830,7 @@ export class PackageStore {
     return fs.readFileSync(this.archivePath(row))
   }
   exportGame(p: ThemePrincipal, upload: string, bundle: EnhancedBundle) {
+    PackageStore.require(p, "author")
     const row = this.own(p, upload),
       source = this.readPackage(row)
 
@@ -830,7 +840,7 @@ export class PackageStore {
 
     const files = new Map<string, Buffer>(),
       urls = new Map<string, string>()
-    const assets = source.manifest.files.filter(
+    const assets: PackageFile[] = source.manifest.files.filter(
       (f) => !["descriptor", "source", "style"].includes(f.kind),
     )
     for (const file of assets) {
@@ -845,10 +855,69 @@ export class PackageStore {
     const authored = nativeBundleToAuthoredShow(bundle, {
       includePrivateRoster: false,
     })
+    const mediaDir = path.join(this.tenantConfig(p.tenantId), "media")
+    let remainingBytes =
+      PACKAGE_LIMITS.expandedBytes -
+      assets.reduce((total, file) => total + file.bytes, 0)
+    const portable = relativizeDocument(authored, documentPath, (url) => {
+      const existing = urls.get(url)
+
+      if (existing) {
+        return existing
+      }
+
+      const name = url.slice(MEDIA_URL_PREFIX.length)
+      const ext = path.extname(name)
+      const media = Object.values(ACCEPTED_MEDIA_TYPES).find(
+        (type) => type.ext === ext,
+      )
+
+      if (
+        !url.startsWith(MEDIA_URL_PREFIX) ||
+        !/^[A-Za-z0-9_-]+\.[a-z0-9]+$/u.test(name) ||
+        name.startsWith("pkg_") ||
+        !media
+      ) {
+        throw new PackageError("PACKAGE_EXPORT_UNOWNED_ASSET", 403)
+      }
+
+      const owned = readRegularFile(
+        path.join(mediaDir, name),
+        Math.min(PACKAGE_LIMITS.fileBytes, remainingBytes),
+      )
+
+      if (!owned) {
+        throw new PackageError("PACKAGE_EXPORT_UNOWNED_ASSET", 403)
+      }
+
+      const sha256 = packageSha(owned)
+      const mediaPath = "assets/account-media/" + sha256 + ext
+
+      if (!files.has(mediaPath)) {
+        if (assets.length + 2 >= PACKAGE_LIMITS.files) {
+          throw new PackageError("PACKAGE_EXPORT_FILE_BUDGET", 413)
+        }
+
+        assets.push({
+          path: mediaPath,
+          kind: media.type,
+          bytes: owned.length,
+          sha256,
+          rights: "owner-authorized",
+          provenance: "Media from the authenticated game owner's library",
+          exportable: true,
+        })
+        files.set(mediaPath, owned)
+        remainingBytes -= owned.length
+      }
+
+      urls.set(url, mediaPath)
+
+      return mediaPath
+    })
     const posterPath = authored.posterUrl
       ? urls.get(authored.posterUrl)
       : undefined
-    const portable = relativizeDocument(authored, documentPath, urls)
     const bytes = Buffer.from(JSON.stringify(portable))
     files.set(documentPath, bytes)
     const manifest = packageManifestSchema.parse({
