@@ -224,7 +224,12 @@ function nativeStore(root: string) {
 }
 
 describe("explicit reviewed public SDK publication", () => {
-  it.each(["number-quest", "time-travellers", "office-plot-twist"] as const)(
+  it.each([
+    "number-quest",
+    "time-travellers",
+    "office-plot-twist",
+    "staff-party",
+  ] as const)(
     "binds %s to the exact source, compiled theme, authored show and public inventory",
     (catalogueId) => {
       const { input, output, value } = published(catalogueId)
@@ -522,6 +527,31 @@ describe("explicit reviewed public SDK publication", () => {
       "PUBLIC_PACKAGE_VERSION_COLLISION",
     )
     expect(store.details(owner.principal, first.uploadId)).toEqual(before)
+  })
+
+  it("keeps Staff Party guidance private and installs the reviewed editable theme", () => {
+    const id = "staff-party"
+    const { input, value } = published(id)
+    enable(input.root)
+    vi.stubEnv("TADAZZ_PUBLIC_PACKAGE_IDS", id)
+    expect(JSON.stringify(value.show)).not.toContain(
+      "REQUIRES CREATOR CUSTOMIZATION",
+    )
+    const store = nativeStore(input.parent)
+    const owner = account(input.parent, store, "staff")
+    const { quizzId } = installPublicCatalogueGame(owner.injections, id)
+    const saved = new CompositeStorageService(
+      owner.injections,
+    ).getCompositeQuiz(quizzId)
+    expect(saved.quizz.questions).toHaveLength(34)
+    if (saved.extras?.schemaVersion !== 2)
+      throw new Error("Missing Staff Party settings")
+    expect(saved.extras?.defaults.showTheme?.id).toBe("staff-party-original")
+    expect(JSON.stringify(saved)).toContain("REQUIRES CREATOR CUSTOMIZATION")
+    expect(installPublicCatalogueGame(owner.injections, id)).toMatchObject({
+      quizzId,
+      created: false,
+    })
   })
 
   it("saves and reopens the Office edition with its native renderer and editable media", () => {

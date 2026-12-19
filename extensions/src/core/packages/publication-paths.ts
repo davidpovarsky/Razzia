@@ -1,5 +1,10 @@
 /** Only these reviewed catalogue identities can acquire a public SDK publication. */
 export const PUBLIC_PACKAGE_TARGETS = {
+  "staff-party": {
+    packageId: "staff-party-original",
+    version: "1.1.0",
+    themeId: "staff-party-original",
+  },
   "office-plot-twist": {
     packageId: "office-plot-twist-original",
     version: "1.0.0",
@@ -26,7 +31,7 @@ export function publicPackageTarget(catalogueId: string) {
 }
 
 const publicMediaPattern =
-  /^\/api\/extensions\/preview\/public-media\/(number-quest|time-travellers|office-plot-twist)\/([a-f0-9]{64})\/([a-f0-9]{64})\.(png|jpg|jpeg|webp|gif|mp4|webm|mp3|ogg|wav|m4a|json|lottie|woff2)$/u
+  /^\/api\/extensions\/preview\/public-media\/(number-quest|time-travellers|office-plot-twist|staff-party)\/([a-f0-9]{64})\/([a-f0-9]{64})\.(png|jpg|jpeg|webp|gif|mp4|webm|mp3|ogg|wav|m4a|json|lottie|woff2)$/u
 
 /** Public publication syntax only; the reader must still verify the exact inventory. */
 export function readPublicPackageMediaPath(value: string) {

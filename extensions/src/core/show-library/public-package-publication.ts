@@ -35,6 +35,7 @@ export const publicPackagePublicationSchema = z
       "number-quest",
       "time-travellers",
       "office-plot-twist",
+      "staff-party",
     ]),
     packageId: z.string().min(1).max(80),
     packageVersion: z.string().min(1).max(80),
