@@ -292,7 +292,10 @@ export class RoundManager {
     return {
       questionIndex: this.currentQuestion,
       startsAt,
-      durationSeconds: Math.ceil((this.votingEndsAt - startsAt) / SECOND_MS),
+      durationSeconds: Math.max(
+        1,
+        Math.round((this.votingEndsAt - startsAt) / SECOND_MS),
+      ),
       remainingMs,
       deadline: cooldown.deadlineAt,
       paused: this.paused,
@@ -1037,11 +1040,14 @@ export class RoundManager {
 
     this.startTime = Date.now()
     this.acceptingAnswers = true
-    this.votingStartsAt = this.startTime
     this.votingDurationSeconds =
       this.opts.getSettings().answerTimerSeconds ?? this.question.time
     const completion = this.opts.cooldown.start(this.votingDurationSeconds)
     this.votingEndsAt = this.opts.cooldown.deadlineAt
+    this.votingStartsAt =
+      this.votingEndsAt === null
+        ? this.startTime
+        : this.votingEndsAt - this.votingDurationSeconds * SECOND_MS
 
     this.broadcastVotingQuestion()
     await completion

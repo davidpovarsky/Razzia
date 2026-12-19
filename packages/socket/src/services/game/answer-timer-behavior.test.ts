@@ -46,13 +46,14 @@ function roundFixture({
   players.join(first, "First")
   players.join(second, "Second")
   const config = { ...createDefaultGameSettings(), ...settings }
+  const cooldown = new CooldownTimer(fake.io, "room")
   const round = new RoundManager({
     atelierEntrance,
     io: fake.io,
     gameId: "room",
     players,
     quizz: createQuizz(questions),
-    cooldown: new CooldownTimer(fake.io, "room"),
+    cooldown,
     getManagerId: () => manager.id,
     getSettings: () => config,
     broadcast: (name) => {
@@ -71,7 +72,7 @@ function roundFixture({
   })
   void round.start(manager)
 
-  return { round, config, players, statuses, timingChange, first, second }
+  return { round, config, players, statuses, timingChange, first, second, cooldown }
 }
 
 it("ends a default timed vote as soon as the last connected participant answers", async () => {
@@ -85,6 +86,24 @@ it("ends a default timed vote as soon as the last connected participant answers"
   await vi.advanceTimersByTimeAsync(0)
   expect(statuses.at(-1)).toBe(STATUS.SHOW_RESPONSES)
   expect(round.currentQuestionIndex).toBe(0)
+  round.dispose()
+})
+
+it("reports the configured duration despite a sub-second timer startup delay", async () => {
+  const { round, cooldown } = roundFixture({
+    questions: [createQuestion({ time: 600 })],
+  })
+  const start = cooldown.start.bind(cooldown)
+  vi.spyOn(cooldown, "start").mockImplementationOnce((seconds) => {
+    vi.setSystemTime(Date.now() + 17)
+    return start(seconds)
+  })
+
+  await vi.advanceTimersByTimeAsync(4000)
+
+  const timer = round.getAnswerTimerSnapshot()
+  expect(timer?.durationSeconds).toBe(600)
+  expect(timer?.deadline).toBe((timer?.startsAt ?? 0) + 600_000)
   round.dispose()
 })
 
