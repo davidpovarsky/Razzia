@@ -34,6 +34,55 @@ const pending = (id: string): PackageScenePresentation => ({
 })
 
 describe("package presentation across independent socket messages", () => {
+  it("holds the new Atelier question through late previous statuses and allows a deliberate jump back", () => {
+    const display = createPackageSceneContinuity()
+    const opts = { holdQuestionWait: true }
+    const first = question("q1")
+    const second = question("q2")
+    if (second.scene.kind !== "question") throw new Error("fixture")
+    second.scene.question.number = 2
+    second.sequence = 7
+    second.epoch = 2
+    display.select("room", first, opts)
+    display.select("room", second, opts)
+    for (const late of [first, { ...second, scene: first.scene }]) {
+      expect(display.select("room", late, opts)).toEqual({
+        presentation: second,
+        holding: true,
+      })
+    }
+    const jump = { ...first, sequence: 8, epoch: 3 }
+    expect(display.select("room", jump, opts)).toEqual({
+      presentation: jump,
+      holding: false,
+    })
+  })
+
+  it("does not restart the reading phase when a late status follows the cards", () => {
+    const display = createPackageSceneContinuity()
+    const opts = { holdQuestionWait: true }
+    const first = question("q1")
+    if (first.scene.kind !== "question") throw new Error("fixture")
+    const cards: PackageScenePresentation = {
+      ...first,
+      scene: {
+        ...first.scene,
+        kind: "voting",
+        questionType: "single",
+        seconds: 25,
+        remainingSeconds: 25,
+        totalPlayers: 1,
+        answers: ["A", "B"],
+      },
+    }
+    display.select("room", cards, opts)
+    expect(display.select("room", first, opts)).toEqual({
+      presentation: cards,
+      holding: true,
+    })
+    expect(display.select("room", first).holding).toBe(false)
+  })
+
   it("keeps the Atelier round card through stale join snapshots before question one", () => {
     const display = createPackageSceneContinuity()
     const opts = { holdPrepared: true, holdQuestionWait: true }

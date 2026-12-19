@@ -247,7 +247,7 @@ export function PackageStage({
   // Project newly arriving images into the prepared document in place.
   // Unmounting it while media loads spends the root-owned reading interval
   // on another bootstrap and replaces the visible question. Cold admission
-  // still waits for all initial assets; failed media still uses native fallback.
+  // waits for initial assets. A missing portrait alone keeps Atelier active.
   const [mountedFrameKey, setMountedFrameKey] = useState<string | null>(null)
   const observeRuntimeViewport = useCallback(
     (element: HTMLDivElement | null) => {
@@ -332,6 +332,40 @@ export function PackageStage({
   useEffect(() => {
     if (portraitList) void portraits.current?.warm(portraitList.split("|"))
   }, [frameScope, portraitList])
+  // Publish the entire set together. Unrelated overlays must not delay
+  // the card entrance, and a broken connection must not freeze the clock.
+  const requiredKey = presenting
+    ? options
+        .map((o) => o.image)
+        .filter(
+          (url) =>
+            url &&
+            /^\/media\/[a-zA-Z0-9_.-]+\.(webp|png|jpg|jpeg)$/iu.test(url),
+        )
+        .join("|")
+    : ""
+  const [expiredSet, setExpiredSet] = useState("")
+  const groupKey = JSON.stringify([questionIdentity, requiredKey])
+  const groupMissing =
+    !!requiredKey && requiredKey.split("|").some((url) => !images[url])
+  useEffect(() => {
+    const pool = portraits.current
+    if (!requiredKey || !pool || !groupMissing) return
+    let active = true
+    const timer = setTimeout(() => setExpiredSet(groupKey), 1000)
+    void Promise.all(
+      requiredKey
+        .split("|")
+        .map(async (url) => [url, await pool.get(url)] as const),
+    ).then((items) => {
+      if (!active) return
+      setImages((old) => ({ ...old, ...Object.fromEntries(items) }))
+    })
+    return () => {
+      active = false
+      clearTimeout(timer)
+    }
+  }, [requiredKey, groupKey, groupMissing])
   const imageKey = [
     ...new Set(
       [
@@ -816,6 +850,7 @@ export function PackageStage({
           atelier &&
           !retainingRuntimeFallback &&
           (holding ||
+            (groupMissing && expiredSet !== groupKey) ||
             (advancePending && scene.kind === "results") ||
             (assetsPending &&
               !presenting &&

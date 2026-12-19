@@ -42,6 +42,32 @@ export function createPackageSceneContinuity() {
         current = null
       }
 
+      // A stale status can arrive after Next, even alongside the latest
+      // envelope. Never rewind an Atelier display within the same attempt.
+      // Explicit jumps and replays carry a fresh timeline epoch.
+      if (holdQuestionWait && current) {
+        const from = current.scene
+        const to = next.scene
+        const staleEnvelope = next.sequence < current.sequence
+        const staleQuestion =
+          next.epoch === current.epoch &&
+          (from.kind === "question" ||
+            from.kind === "voting" ||
+            from.kind === "results") &&
+          (to.kind === "question" ||
+            to.kind === "voting" ||
+            to.kind === "results") &&
+          (to.question.number < from.question.number ||
+            (current.questionId !== "" &&
+              next.questionId === current.questionId &&
+              ((from.kind === "results" && to.kind !== "results") ||
+                (from.kind === "voting" && to.kind === "question"))))
+
+        if (staleEnvelope || staleQuestion) {
+          return { presentation: current, holding: true }
+        }
+      }
+
       // A player's native WAIT acknowledgement does not erase the question
       // they just answered. Keep its public choices in the same renderer while
       // the caller locks answer intents; accept the newest authoritative clock.
