@@ -1,6 +1,17 @@
 import { z } from "zod"
 import { EXTENSION_PHASES } from "./constants"
 
+export const answerTimerSnapshotSchema = z.strictObject({
+  questionIndex: z.number().int().nonnegative(),
+  startsAt: z.number().int().positive(),
+  durationSeconds: z.number().int().positive(),
+  remainingMs: z.number().int().nonnegative(),
+  deadline: z.number().int().positive().nullable(),
+  paused: z.boolean(),
+})
+
+export type AnswerTimerSnapshot = z.infer<typeof answerTimerSnapshotSchema>
+
 /**
  * Server-to-clients state envelope emitted under 'extensions:state'.
  * Contains monotonically increasing sequence number (seq) and question epoch.

@@ -322,6 +322,15 @@
     "description": "Preview how the current question and answers render with visuals.",
     "interludeTitle": "Interlude Slide Preview"
   },
+  "answerTimer": {
+    "endOnAllConnectedAnswered": "End answer time when all connected players have answered",
+    "bulkSeconds": "Answer time for all questions (seconds)",
+    "bulkConfirmTitle": "Change the timer for all questions?",
+    "bulkConfirmDescription": "This replaces the answer time on every question with {{seconds}} seconds, including questions that previously had no timer. Any vote already in progress keeps its current timer.",
+    "applyToAllQuestions": "Apply to all questions",
+    "currentSeconds": "Time left on this question (seconds)",
+    "applyCurrent": "Apply"
+  },
   "roster": {
     "allowUnregisteredPlayers": "Allow unregistered participants",
     "allowUnregisteredPlayersDescription": "Control new web and phone participants who are not in this game’s roster. Registered participants and players already admitted can reconnect. Room locking still applies.",

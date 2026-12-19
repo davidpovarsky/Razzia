@@ -5,10 +5,7 @@ import Registry from "./registry"
 import { assertRoomAdmission } from "./release-admission"
 
 // Retry keys are scoped to a host principal and live only with their native room.
-const creationRequests = new WeakMap<
-  Game,
-  { requestId: string; quizId: string; mode: "live" | "practice" }
->()
+const creationRequests = new WeakMap<Game, Set<string>>()
 
 export class GameCreationRequestConflict extends Error {
   constructor() {
@@ -16,42 +13,71 @@ export class GameCreationRequestConflict extends Error {
   }
 }
 
-/** The same synchronous native creation path serves owner and delegated hosts. */
-export function launchNativeGame(input: {
+interface NativeGameLaunchInput {
   managerId: string
   quiz: QuizzWithId
   requestId?: string
   mode?: "live" | "practice"
+  resumeActive?: boolean
   delegation?: {
     contentOwnerId: string
     managedClientId: string
     sourceQuizId: string
   }
-}): Game {
+}
+
+/** Retain the original direct creation interface for non-host callers. */
+export function launchNativeGame(input: NativeGameLaunchInput): Game {
+  return resolveNativeGameLaunch(input).game
+}
+
+/** The same synchronous creation/resume transaction serves owner and delegated hosts. */
+export function resolveNativeGameLaunch(input: NativeGameLaunchInput) {
   const registry = Registry.getInstance()
   const mode = input.mode ?? "live"
+  const scope = (game: Game) =>
+    game.manager.clientId === input.managerId &&
+    game.contentOwnerId ===
+      (input.delegation?.contentOwnerId ?? input.managerId) &&
+    game.managedClientId === input.delegation?.managedClientId &&
+    game.sourceQuizId === input.quiz.id &&
+    game.billingMode === mode
+  const rememberRequest = (game: Game) => {
+    if (input.requestId) {
+      const requests = creationRequests.get(game) ?? new Set<string>()
+      requests.add(input.requestId)
+      creationRequests.set(game, requests)
+    }
+    return game
+  }
 
+  const games = registry.getAllGames()
   if (input.requestId) {
-    const existing = registry
-      .getAllGames()
-      .find(
-        (game) =>
-          game.manager.clientId === input.managerId &&
-          creationRequests.get(game)?.requestId === input.requestId,
-      )
+    const requestId = input.requestId
+    const existing = games.find(
+      (game) =>
+        game.manager.clientId === input.managerId &&
+        creationRequests.get(game)?.has(requestId),
+    )
 
     if (existing) {
-      if (
-        creationRequests.get(existing)?.quizId !== input.quiz.id ||
-        creationRequests.get(existing)?.mode !== mode ||
-        existing.contentOwnerId !==
-          (input.delegation?.contentOwnerId ?? input.managerId) ||
-        existing.managedClientId !== input.delegation?.managedClientId
-      ) {
+      if (!scope(existing)) {
         throw new GameCreationRequestConflict()
       }
+      return { game: existing, resumed: true as const }
+    }
+  }
 
-      return existing
+  if (input.resumeActive) {
+    const active = games.filter(
+      (game) => scope(game) && game.canResumeFromLibrary,
+    )
+    if (active.length > 1) {
+      // Keep the exact live link authoritative when an older caller launched several rooms.
+      throw new GameCreationRequestConflict()
+    }
+    if (active.length === 1) {
+      return { game: rememberRequest(active[0]), resumed: true as const }
     }
   }
 
@@ -67,13 +93,5 @@ export function launchNativeGame(input: {
   registry.markGameAsEmpty(game)
   game.recordActivityCreated()
 
-  if (input.requestId) {
-    creationRequests.set(game, {
-      requestId: input.requestId,
-      quizId: input.quiz.id,
-      mode,
-    })
-  }
-
-  return game
+  return { game: rememberRequest(game), resumed: false as const }
 }

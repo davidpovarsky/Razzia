@@ -1,8 +1,10 @@
 import { EVENTS } from "@razzia/common/constants"
 import { STATUS } from "@razzia/common/types/game/status"
+import { gameSettingsSchema } from "@razzia/common/validators/game"
 import {
   EXTENSION_EVENTS,
   type ExtensionStateEnvelope,
+  type HostPresenceSnapshot,
 } from "@razzia/extensions/core"
 import GameWrapper from "@razzia/web/features/game/components/GameWrapper"
 import { isNewerEnvelope } from "@razzia/web/features/game/contexts/extension-state-context"
@@ -12,7 +14,10 @@ import {
   useSocket,
 } from "@razzia/web/features/game/contexts/socket-context"
 import { useSocketConnection } from "@razzia/web/features/game/hooks/useSocketConnection"
-import { useManagerStore } from "@razzia/web/features/game/stores/manager"
+import {
+  readHostControlRevision,
+  useManagerStore,
+} from "@razzia/web/features/game/stores/manager"
 import { useQuestionStore } from "@razzia/web/features/game/stores/question"
 import { createStatus } from "@razzia/web/features/game/utils/createStatus"
 import {
@@ -29,7 +34,14 @@ const ManagerGamePage = () => {
   const navigate = useNavigate()
   const { gameId: gameIdParam } = useParams({ from: "/party/manager/$gameId" })
   const { socket, isConnected } = useSocket()
-  const { gameId, status, updateManager, resetManager } = useManagerStore()
+  const {
+    gameId,
+    status,
+    hostControlRevision,
+    updateManager,
+    resetManager,
+    updateHostPresence,
+  } = useManagerStore()
   const { setQuestionStates } = useQuestionStore()
   const { t } = useTranslation()
   const returnToLibrary = () => {
@@ -47,7 +59,10 @@ const ManagerGamePage = () => {
   useSocketConnection()
 
   useEvent(EVENTS.GAME.STATUS, ({ name, data }) => {
-    if (name in GAME_STATE_COMPONENTS_MANAGER) {
+    if (
+      useManagerStore.getState().gameId === gameIdParam &&
+      name in GAME_STATE_COMPONENTS_MANAGER
+    ) {
       updateManager({ status: createStatus(name, data) })
     }
   })
@@ -61,7 +76,13 @@ const ManagerGamePage = () => {
     const current = stored?.gameId === gameIdParam ? stored : null
 
     if (isNewerEnvelope(payload, current)) {
-      updateManager({ extensionState: payload })
+      const settings = gameSettingsSchema.safeParse(
+        payload.extras.hostSettings,
+      ).data
+      updateManager({
+        extensionState: payload,
+        ...(settings ? { settings } : {}),
+      })
     }
   })
 
@@ -81,6 +102,7 @@ const ManagerGamePage = () => {
       status: reconnectStatus,
       players,
       currentQuestion,
+      hostControlRevision: revision,
     }) => {
       if (reconnectGameId !== gameIdParam) {
         return
@@ -93,13 +115,35 @@ const ManagerGamePage = () => {
         locked,
         status: createStatus(reconnectStatus.name, reconnectStatus.data),
         players,
+        hostControlRevision: readHostControlRevision(revision),
       })
       setQuestionStates(currentQuestion)
     },
   )
 
   useEvent(EVENTS.MANAGER.LOCK_UPDATED, (locked) => {
-    updateManager({ locked })
+    if (useManagerStore.getState().gameId === gameIdParam) {
+      updateManager({ locked })
+    }
+  })
+
+  useEvent(EVENTS.MANAGER.CONTROL_REVISION, (update) => {
+    const revision = readHostControlRevision(update.hostControlRevision)
+    const current = useManagerStore.getState()
+    if (
+      update.gameId === gameIdParam &&
+      current.gameId === gameIdParam &&
+      revision !== undefined &&
+      revision > (current.hostControlRevision ?? -1)
+    ) {
+      updateManager({ hostControlRevision: revision })
+    }
+  })
+
+  useEvent(EVENTS.MANAGER.HOST_PRESENCE, (snapshot: HostPresenceSnapshot) => {
+    if (snapshot.gameId === gameIdParam) {
+      updateHostPresence(snapshot)
+    }
   })
 
   useEvent(EVENTS.GAME.RESET, (message) => {
@@ -132,12 +176,12 @@ const ManagerGamePage = () => {
     }
 
     if (status.name === STATUS.SHOW_ROOM) {
-      socket.emit(EVENTS.MANAGER.START_GAME, { gameId })
+      socket.emit(EVENTS.MANAGER.START_GAME, { gameId, hostControlRevision })
 
       return
     }
 
-    socket.emit(EVENTS.MANAGER.ADVANCE, { gameId })
+    socket.emit(EVENTS.MANAGER.ADVANCE, { gameId, hostControlRevision })
   }
 
   const CurrentComponent =

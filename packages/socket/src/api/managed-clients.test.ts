@@ -506,6 +506,56 @@ describe("managed-client HTTP/native boundaries", () => {
       ).status,
     ).toBe(401)
   })
+  it("resumes a live room across sessions of the same managed client only", async () => {
+    const created = await createClient()
+    const { cookie: firstCookie } = await exchange(created.code)
+    const first = await launch(firstCookie)
+    expect(first.status).toBe(201)
+    const room = (await first.json()) as ManagedClientLaunchResponse
+
+    const { cookie: secondCookie } = await exchange(created.code)
+    expect(secondCookie === firstCookie).toBe(false)
+    const resume = (cookie: string) =>
+      request(`/client-access/games/${encodeURIComponent(quizId)}/launch`, {
+        method: "POST",
+        managed: true,
+        cookie,
+        body: { requestId: randomUUID(), resumeActive: true },
+      })
+    const sameClient = await resume(secondCookie)
+    expect(sameClient.ok).toBe(true)
+    expect(await sameClient.json()).toMatchObject({
+      gameId: room.gameId,
+      inviteCode: room.inviteCode,
+      resumed: true,
+    })
+    const firstDeviceStillAuthorized = await resume(firstCookie)
+    expect(await firstDeviceStillAuthorized.json()).toMatchObject({
+      gameId: room.gameId,
+      resumed: true,
+    })
+    expect(Registry.getInstance().getGameCount()).toBe(1)
+
+    const other = await request("/managed-clients", {
+      method: "POST",
+      bearer: token,
+      body: {
+        name: "Other synthetic event",
+        gameIds: [quizId],
+        requestId: randomUUID(),
+      },
+    })
+    expect(other.status).toBe(201)
+    const { code } = (await other.json()) as ManagedClientCodeResponse
+    const { cookie: otherCookie } = await exchange(code)
+    const differentClient = await resume(otherCookie)
+    expect(differentClient.status).toBe(201)
+    expect((await differentClient.json()) as { gameId: string }).not.toMatchObject({
+      gameId: room.gameId,
+    })
+    expect(Registry.getInstance().getGameCount()).toBe(2)
+  })
+
   it("routes an assigned native room only through its content owner's explicit shared phone line", async () => {
     const created = await createClient()
     const { cookie } = await exchange(created.code)
@@ -1171,10 +1221,11 @@ it.each(["websocket", "polling"] as const)(
       origin: string | undefined,
       mode: "managed" | "bearer" | "invalid" = "managed",
       metadata: Record<string, string> = {},
+      sessionCookie = cookie,
     ) => {
       const authentication = {
         managed: { managedClient: true, token },
-        bearer: { token: cookie.slice("tdz_client_auth=".length) },
+        bearer: { token: sessionCookie.slice("tdz_client_auth=".length) },
         invalid: { managedClient: "invalid", token },
       }
       const auth = authentication[mode]
@@ -1185,7 +1236,7 @@ it.each(["websocket", "polling"] as const)(
         reconnection: false,
         auth,
         extraHeaders: {
-          Cookie: cookie,
+          Cookie: sessionCookie,
           ...(origin === undefined ? {} : { Origin: origin }),
           ...metadata,
         },
@@ -1216,10 +1267,10 @@ it.each(["websocket", "polling"] as const)(
 
       return socket
     }
-    const makeAllowedSocket = () =>
+    const makeAllowedSocket = (sessionCookie = cookie) =>
       transport === "polling"
-        ? makeSocket(undefined, "managed", pollingMetadata)
-        : makeSocket(url)
+        ? makeSocket(undefined, "managed", pollingMetadata, sessionCookie)
+        : makeSocket(url, "managed", {}, sessionCookie)
     const event = <T = unknown>(
       socket: ClientSocket,
       name: string,
@@ -1293,8 +1344,21 @@ it.each(["websocket", "polling"] as const)(
       const reconnect = event(client, EVENTS.MANAGER.SUCCESS_RECONNECT)
       client.emit(EVENTS.MANAGER.RECONNECT, { gameId: room.gameId })
       expect(await reconnect).toMatchObject({ gameId: room.gameId })
+      const secondSession = await exchange(created.code)
+      const concurrentHost = makeAllowedSocket(secondSession.cookie)
+      await event(concurrentHost, "connect")
+      const concurrentReconnect = event(
+        concurrentHost,
+        EVENTS.MANAGER.SUCCESS_RECONNECT,
+      )
+      concurrentHost.emit(EVENTS.MANAGER.RECONNECT, { gameId: room.gameId })
+      expect(await concurrentReconnect).toMatchObject({ gameId: room.gameId })
+      expect(client.connected).toBe(true)
       expect(
         await client.timeout(5000).emitWithAck("extensions:clock"),
+      ).toEqual(expect.any(Number))
+      expect(
+        await concurrentHost.timeout(5000).emitWithAck("extensions:clock"),
       ).toEqual(expect.any(Number))
       const unknownDenied = event(client, EVENTS.GAME.ERROR_MESSAGE)
       client.emit("unregistered:managed-event", { gameId: room.gameId })
@@ -1318,10 +1382,12 @@ it.each(["websocket", "polling"] as const)(
       ).toBe(0)
       const disconnected = Promise.all([
         event(client, "disconnect"),
+        event(concurrentHost, "disconnect"),
         event(display, "disconnect"),
       ])
       new ManagedClientStore().assign(owner, created.client.id, [])
       expect(await disconnected).toEqual([
+        "io server disconnect",
         "io server disconnect",
         "io server disconnect",
       ])

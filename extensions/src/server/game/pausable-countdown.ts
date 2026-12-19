@@ -41,6 +41,10 @@ export class PausableCountdown {
     return this.remainingMilliseconds
   }
 
+  get deadlineAt(): number | null {
+    return this.active && !this.paused ? this.deadline : null
+  }
+
   get isPaused(): boolean {
     return this.active && this.paused
   }
@@ -104,6 +108,30 @@ export class PausableCountdown {
 
     this.arm()
 
+    return true
+  }
+
+  adjustRemaining(seconds: number): boolean {
+    const remainingMs = this.remainingMs
+
+    if (
+      remainingMs === null ||
+      remainingMs <= 0 ||
+      !Number.isSafeInteger(seconds) ||
+      seconds <= 0
+    ) {
+      return false
+    }
+
+    this.currentRemaining = seconds
+    this.remainingMilliseconds = seconds * this.ports.tickMs
+
+    if (!this.paused) {
+      this.deadline = Date.now() + this.remainingMilliseconds
+      this.arm()
+    }
+
+    this.ports.onTick(seconds)
     return true
   }
 

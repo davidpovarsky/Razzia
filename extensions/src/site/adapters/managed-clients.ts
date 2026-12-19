@@ -79,5 +79,9 @@ export const launchManagedClientGame = (
 ) =>
   clientRequest<ManagedClientLaunchResponse>(
     `/games/${encodeURIComponent(quizId)}/launch`,
-    { method: "POST", body: JSON.stringify({ requestId }), signal },
+    {
+      method: "POST",
+      body: JSON.stringify({ requestId, resumeActive: true }),
+      signal,
+    },
   )

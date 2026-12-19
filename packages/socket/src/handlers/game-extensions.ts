@@ -19,7 +19,7 @@ export function registerGameExtensionHandlers(
     withManagerGame(command.gameId, socket, {
       allow: (game) => {
         try {
-          const result = game.handleExtensionCommand(command)
+          const result = game.handleExtensionCommand(command, socket.id)
           ack?.(result)
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err)

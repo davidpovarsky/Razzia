@@ -35,6 +35,8 @@ export interface SessionRoundPort extends Required<
   readonly currentLeaderboard: readonly Player[]
   readonly isCurrentlyAcceptingAnswers: boolean
   endTimer(): boolean
+  adjustAnswerTimer?: ExtensionSessionDelegate["adjustAnswerTimer"]
+  getAnswerTimerSnapshot?: ExtensionSessionDelegate["getAnswerTimerSnapshot"]
   getAnswerCount(): number
   getAnsweredPlayerIds(): ReadonlySet<string>
   getRevealDistribution(): RevealDistributionSnapshot | null
@@ -72,6 +74,9 @@ export function createSessionDelegate(
   return {
     getVoteCompletionReason: () => ctx.getVoteCompletionReason(),
     endAnswerTimer: () => ctx.round.endTimer(),
+    adjustAnswerTimer: (index, seconds) =>
+      ctx.round.adjustAnswerTimer?.(index, seconds) ?? false,
+    getAnswerTimerSnapshot: () => ctx.round.getAnswerTimerSnapshot?.() ?? null,
     nextScreen: () => {
       if (!ctx.started() && ctx.presentationLaunch?.advance()) {
         return true

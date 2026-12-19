@@ -297,21 +297,55 @@ describe("game socket handlers", () => {
     expect(playerReset).toBe(false)
   })
 
-  it("hands the game over to a new manager tab", async () => {
+  it("keeps both manager devices in the same room and promotes the remaining host", async () => {
     const { game, manager } = await createGame()
-    const oldTabReset = waitFor(manager, EVENTS.GAME.RESET)
-    const oldTabClosed = new Promise<void>((resolve) => {
-      manager.once("disconnect", () => resolve())
+    const newDevice = await connectAs("manager", SESSION_ROLES.MANAGER)
+    const reconnect = waitFor(newDevice, EVENTS.MANAGER.SUCCESS_RECONNECT)
+    newDevice.emit(EVENTS.MANAGER.RECONNECT, { gameId: game.gameId })
+    const snapshot = await reconnect
+    expect(snapshot).toMatchObject({
+      gameId: game.gameId,
+      hostControlRevision: expect.any(Number),
     })
-    const newTab = await connectAs("manager", SESSION_ROLES.MANAGER)
-    const success = waitFor(newTab, EVENTS.MANAGER.SUCCESS_RECONNECT)
+    expect(manager.connected).toBe(true)
+    expect(game.manager.id).toBe(manager.id)
+    expect(game.hasManagerSocket(newDevice.id!)).toBe(true)
 
-    newTab.emit(EVENTS.MANAGER.RECONNECT, { gameId: game.gameId })
+    const firstJoin = waitFor(manager, EVENTS.MANAGER.NEW_PLAYER)
+    const secondJoin = waitFor(newDevice, EVENTS.MANAGER.NEW_PLAYER)
+    const player = await joinGame(game, "alice", "Alice")
+    expect(await firstJoin).toMatchObject({ username: "Alice" })
+    expect(await secondJoin).toMatchObject({ username: "Alice" })
 
-    await success
-    expect(await oldTabReset).toBe("errors:game.managerAlreadyConnected")
-    await oldTabClosed
-    expect(game.manager).toMatchObject({ id: newTab.id, connected: true })
+    const firstLock = waitFor(manager, EVENTS.MANAGER.LOCK_UPDATED)
+    const secondLock = waitFor(newDevice, EVENTS.MANAGER.LOCK_UPDATED)
+    newDevice.emit(EVENTS.MANAGER.SET_LOCK, {
+      gameId: game.gameId,
+      locked: true,
+    })
+    expect(await firstLock).toBe(true)
+    expect(await secondLock).toBe(true)
+
+    const versionChanged = waitFor(manager, EVENTS.MANAGER.CONTROL_REVISION)
+    manager.emit(EVENTS.MANAGER.START_GAME, {
+      gameId: game.gameId,
+      hostControlRevision: snapshot.hostControlRevision,
+    })
+    expect((await versionChanged).hostControlRevision).toBeGreaterThan(
+      snapshot.hostControlRevision!,
+    )
+    const stale = waitFor(newDevice, EVENTS.GAME.ERROR_MESSAGE)
+    newDevice.emit(EVENTS.MANAGER.START_GAME, {
+      gameId: game.gameId,
+      hostControlRevision: snapshot.hostControlRevision,
+    })
+    expect(await stale).toBe("errors:extensions.staleHostControl")
+
+    manager.disconnect()
+    await expect.poll(() => game.manager.id).toBe(newDevice.id)
+    expect(game.manager.connected).toBe(true)
+    expect(newDevice.connected).toBe(true)
+    expect(player.connected).toBe(true)
     expect(Registry.getInstance().getGameById(game.gameId)).toBe(game)
   })
 

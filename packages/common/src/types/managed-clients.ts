@@ -66,12 +66,14 @@ export interface ManagedClientGamesResponse {
 
 export interface ManagedClientLaunchRequest {
   requestId: string
+  resumeActive?: boolean
 }
 
 export interface ManagedClientLaunchResponse {
   gameId: string
   inviteCode: string
   hostUrl: string
+  resumed?: true
 }
 
 export type ManagedClientError =

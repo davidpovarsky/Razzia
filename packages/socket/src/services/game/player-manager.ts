@@ -13,7 +13,7 @@ export interface PlayerManagerOptions {
   gameId: string
   gameMode: QuizzMode
   presentationMode?: GamePresentationMode
-  getManagerId: () => string
+  getManagerId: () => string | string[]
   isStarted: () => boolean
 }
 
@@ -22,7 +22,7 @@ export class PlayerManager {
   private readonly gameId: string
   private readonly gameMode: QuizzMode
   private readonly presentationMode: GamePresentationMode
-  private readonly getManagerId: () => string
+  private readonly getManagerId: () => string | string[]
   private readonly isStarted: () => boolean
   private players: Player[] = []
   private countTask: ReturnType<typeof setImmediate> | null = null
@@ -99,7 +99,10 @@ export class PlayerManager {
     }
 
     this.players.push(player)
-    this.io.to(this.getManagerId()).emit(EVENTS.MANAGER.NEW_PLAYER, player)
+    const managers = this.getManagerId()
+    if (managers.length > 0) {
+      this.io.to(managers).emit(EVENTS.MANAGER.NEW_PLAYER, player)
+    }
     this.broadcastCount()
     socket.emit(EVENTS.GAME.SUCCESS_JOIN, {
       gameId: this.gameId,
@@ -122,9 +125,10 @@ export class PlayerManager {
 
     this.io.in(playerId).socketsLeave(this.gameId)
     this.io.to(player.id).emit(EVENTS.GAME.RESET, "errors:game.kickedByManager")
-    this.io
-      .to(this.getManagerId())
-      .emit(EVENTS.MANAGER.PLAYER_KICKED, player.id)
+    const managers = this.getManagerId()
+    if (managers.length > 0) {
+      this.io.to(managers).emit(EVENTS.MANAGER.PLAYER_KICKED, player.id)
+    }
     this.broadcastCount()
 
     return true
