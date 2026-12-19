@@ -302,16 +302,19 @@ function safeReceiptDirectory(injections: StorageInjections) {
 }
 function writeReceipt(file: string, value: unknown) {
   const temp = `${file}.tmp-${randomUUID()}`
-  fs.writeFileSync(temp, canonicalJson(value), { mode: 0o600, flag: "wx" })
-  const fd = fs.openSync(temp, "r")
+  fs.writeFileSync(temp, canonicalJson(value), {
+    mode: 0o600,
+    flag: "wx",
+    flush: true,
+  })
+  fs.renameSync(temp, file)
 
-  try {
-    fs.fsyncSync(fd)
-  } finally {
-    fs.closeSync(fd)
+  // Node cannot flush a directory handle on Windows. The receipt data was
+  // flushed on its writable handle before the rename.
+  if (process.platform === "win32") {
+    return
   }
 
-  fs.renameSync(temp, file)
   const parent = fs.openSync(path.dirname(file), "r")
 
   try {
