@@ -326,7 +326,7 @@ def verify_first_question_paint(row):
     family = (row["id"] == "family-mixup"
               or (row["id"] == "classroom" and expected.get("themeVersion") == "1.1.0"))
     current_questions = {
-        "story": ("1.2.0", "hero", "Our story needs a hero. Who will it be?"),
+        "story": ("1.3.0", "r1-q1", "Who is our main character?"),
         "time-travellers": ("1.1.0", "pyramids", "Which ancient civilization built the pyramids at Giza?"),
         "around-the-world": ("1.1.0", "continent", "On which continent is Kenya?"),
         "number-quest": ("1.1.1", "number-quest-addition", "What is 48 + 27?"),

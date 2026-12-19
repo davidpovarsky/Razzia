@@ -166,6 +166,7 @@ export interface TadazzStageHandle {
   showCustomScreen(): Promise<void>
   /** V4 extensions: spotlight single top-pick winner, round story recap, and round interlude. */
   showTopPick?(data: {
+    authoredRound?: number
     question?: StageQuestion
     counts?: number[]
     topIndex?: number | null

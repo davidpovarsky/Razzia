@@ -279,6 +279,8 @@ export const authoredAnimationCardSchema = z
     kind: z.literal("animation"),
     round: z.number().int().min(1).max(10).optional(),
     preset: z.string().max(64).default("spotlight"),
+    subtitle: z.string().max(200).optional(),
+    storyRoles: z.array(z.string()).optional(),
     title: z.string().max(120).optional(),
     durationMs: z.number().int().min(500).max(60000).default(3000),
     advance: z.enum(SCENE_ADVANCE_MODES).default("auto"),

@@ -170,6 +170,11 @@ export function GameCard({
               </SiteButton>
             </h3>
             <p className="catalogue-card-description" dir="auto">
+              {game.subtitle && (
+                <>
+                  <strong>{t(game.subtitle)}</strong>{" "}
+                </>
+              )}
               {t(game.desc)}
             </p>
           </div>

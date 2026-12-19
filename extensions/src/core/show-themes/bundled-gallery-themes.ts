@@ -1,3 +1,4 @@
+import storyMedia from "./story-media.json" with { type: "json" }
 import { openingCoverLayoutSchema } from "./opening-cover-schema"
 import celebrationContent from "../show-library/celebration-game-content.json" with { type: "json" }
 import {
@@ -851,6 +852,19 @@ for (const [i, screen] of screens.entries()) {
 
 storyBookTheme.posterAssetId = "story.screen-1"
 
+const photoStory = structuredClone(storyBookTheme)
+photoStory.version = "1.3.0"
+for (const asset of storyMedia) {
+  photoStory.assets.push({
+    ...asset,
+    kind: asset.url.endsWith(".mp4") ? "video" : "image",
+    rights: "owner-authorized",
+    provenance: "Story Builder supplied handover, December 19 2026",
+    preload: "slot",
+  })
+}
+photoStory.posterAssetId = "story.cover"
+
 export const bundledGalleryThemes = Object.freeze([
   ...galleryThemes,
   numberQuestCoverTheme,
@@ -862,5 +876,6 @@ export const bundledGalleryThemes = Object.freeze([
   storyBuilderTheme,
   storyCoverTheme,
   storyBookTheme,
+  photoStory,
   staffTheme,
 ])

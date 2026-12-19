@@ -500,6 +500,11 @@ export const StudioSceneEditor = () => {
     registry,
   })
   const maxRecapItems = recapPageLimit(activeTheme.definition.rendererId)
+  const photoStory =
+    activeTheme.definition.id === "story-builder" &&
+    activeTheme.definition.version === "1.3.0" &&
+    scene.kind === "animation"
+  const bookOpening = photoStory && scene.preset === "grand-opening"
   const usesNativeOpeningPreset =
     !defaults.showComposition &&
     activeTheme.definition.rendererId === "tadazz-classic-stage" &&
@@ -1153,18 +1158,44 @@ export const StudioSceneEditor = () => {
       {/* Title Field */}
       <div className="flex flex-col gap-1.5">
         <label className="text-foreground text-xs font-bold">
-          {usesNativeOpeningPreset
-            ? t("extensions:studio.scene.cardNameLabel", "Card name")
-            : t("extensions:studio.scene.titleLabel", "Title")}
+          {bookOpening
+            ? t("extensions:studio.scene.storyHeader", "Opening header")
+            : photoStory && scene.preset === "top-pick"
+              ? t("extensions:studio.scene.storyRole", "Story role")
+              : usesNativeOpeningPreset
+                ? t("extensions:studio.scene.cardNameLabel", "Card name")
+                : t("extensions:studio.scene.titleLabel", "Title")}
         </label>
         <Input
           data-testid="scene-title-input"
           value={scene.title ?? ""}
-          onChange={(e) =>
+          onChange={(e) => {
             updateSceneConfig(sceneId, {
               title: e.target.value,
             })
-          }
+            if (photoStory && scene.preset === "top-pick") {
+              const group = timeline
+                .flatMap((item) =>
+                  item.kind === "question" ? [] : [scenes[item.sceneId]],
+                )
+                .filter(
+                  (s) => s?.kind === "animation" && s.round === scene.round,
+                )
+              const slot = group
+                .filter(
+                  (s) => s.kind === "animation" && s.preset === "top-pick",
+                )
+                .findIndex((s) => s.id === sceneId)
+              for (const part of group) {
+                if (part.kind === "animation" && part.storyRoles && slot >= 0)
+                  updateSceneConfig(part.id, {
+                    storyRoles: part.storyRoles.map((role, i) =>
+                      i === slot ? e.target.value : role,
+                    ),
+                  })
+              }
+            }
+          }}
           placeholder={t(
             "extensions:studio.scene.titlePlaceholder",
             "Card title...",
@@ -1178,9 +1209,17 @@ export const StudioSceneEditor = () => {
         ("subtitle" in scene || "description" in scene) && (
           <div className="flex flex-col gap-1.5">
             <label className="text-foreground text-xs font-bold">
-              {"subtitle" in scene
-                ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
-                : t("extensions:studio.scene.descriptionLabel", "Description")}
+              {bookOpening
+                ? t(
+                    "extensions:studio.scene.storyRibbon",
+                    "Opening ribbon subtitle",
+                  )
+                : "subtitle" in scene
+                  ? t("extensions:studio.scene.subtitleLabel", "Subtitle")
+                  : t(
+                      "extensions:studio.scene.descriptionLabel",
+                      "Description",
+                    )}
             </label>
             <Input
               value={subtitleOrDesc}

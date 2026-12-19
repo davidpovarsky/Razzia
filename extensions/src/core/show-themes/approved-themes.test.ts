@@ -63,7 +63,7 @@ describe("approved image-based theme revisions", () => {
       ].sort(),
     )
     expect(showThemeRegistry.list()).toHaveLength(
-      40 + 2 * celebrationGames.length,
+      41 + 2 * celebrationGames.length,
     )
     expect(
       showThemeRegistry
@@ -80,6 +80,7 @@ describe("approved image-based theme revisions", () => {
       ...celebrationGames.map((game) => `${game.id}@1.1.0`),
       "story-builder@1.1.0",
       "story-builder@1.2.0",
+      "story-builder@1.3.0",
       ...families.map((id) => `${id}@1.1.0`),
     ])
     const latest = showThemeRegistry.listLatest()
