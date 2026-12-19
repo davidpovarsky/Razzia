@@ -82,12 +82,17 @@ export interface ServerToClientEvents {
   // Manager events
   [EVENTS.MANAGER.SUCCESS_RECONNECT]: (_data: {
     gameId: string
+    hostControlRevision?: number
     inviteCode: string
     settings: GameSettings
     locked: boolean
     status: { name: Status; data: StatusDataMap[Status] }
     players: Player[]
     currentQuestion: GameUpdateQuestion | null
+  }) => void
+  [EVENTS.MANAGER.CONTROL_REVISION]: (_data: {
+    gameId: string
+    hostControlRevision: number
   }) => void
   [EVENTS.MANAGER.STATUS_UPDATE]: (_data: {
     status: Status

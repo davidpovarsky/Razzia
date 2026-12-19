@@ -10,7 +10,10 @@ import {
 } from "@razzia/common/validators/managed-clients"
 import { withAccount } from "./account-scope"
 import { getQuizz } from "./config"
-import { GameCreationRequestConflict, launchNativeGame } from "./game-launch"
+import {
+  GameCreationRequestConflict,
+  resolveNativeGameLaunch,
+} from "./game-launch"
 import { describeManagedClientGame } from "./managed-client-owner"
 import { ManagedClientFailure, ManagedClientStore } from "./managed-clients"
 
@@ -65,7 +68,7 @@ export async function launchManagedClientGame(
   claims: SessionClaims,
   quizId: string,
   input: unknown,
-): Promise<ManagedClientLaunchResponse> {
+): Promise<{ response: ManagedClientLaunchResponse; resumed: boolean }> {
   const request = managedClientLaunchValidator.safeParse(input)
 
   if (!request.success || !managedClientGameId.safeParse(quizId).success) {
@@ -91,10 +94,11 @@ export async function launchManagedClientGame(
     }
 
     try {
-      const game = launchNativeGame({
+      const { game, resumed } = resolveNativeGameLaunch({
         managerId: principal.id,
         quiz,
         requestId: request.data.requestId,
+        resumeActive: request.data.resumeActive,
         delegation: {
           contentOwnerId: principal.ownerId,
           managedClientId: principal.id,
@@ -103,9 +107,13 @@ export async function launchManagedClientGame(
       })
 
       return {
-        gameId: game.gameId,
-        inviteCode: game.inviteCode,
-        hostUrl: `/party/manager/${game.gameId}`,
+        response: {
+          gameId: game.gameId,
+          inviteCode: game.inviteCode,
+          hostUrl: `/party/manager/${game.gameId}`,
+          ...(resumed && request.data.resumeActive ? { resumed } : {}),
+        },
+        resumed,
       }
     } catch (error) {
       if (error instanceof ThemeInstallationError) {

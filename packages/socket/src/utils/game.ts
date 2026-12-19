@@ -32,7 +32,7 @@ export const withManagerGame = (
     return
   }
 
-  if (!canSocketHostGame(socket, game)) {
+  if (!game.hasManagerSocket(socket.id) || !canSocketHostGame(socket, game)) {
     deny?.("errors:auth.unauthorized")
     socket.emit("game:errorMessage", "errors:auth.unauthorized")
 

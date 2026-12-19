@@ -8,7 +8,7 @@ import {
 } from "../src/core"
 import { joinGame, answer } from "../../packages/e2e/utils/player"
 
-async function openHost(page: Page, phone = false) {
+async function openHost(page: Page, phone = false, endOnAllAnswered?: boolean) {
   const headers = await registerSynthetic(page)
   const quizz = {
     subject: "Host controls QA",
@@ -31,6 +31,9 @@ async function openHost(page: Page, phone = false) {
     quizz.questions.map(() => crypto.randomUUID()),
     computeCanonicalBaseDigest(quizz),
   )
+  if (endOnAllAnswered !== undefined) {
+    extras.defaults.endOnAllAnswered = endOnAllAnswered
+  }
   extras.defaults.lobby = {
     ...lobbyPresentationSchema.parse(
       phone
@@ -343,7 +346,7 @@ test("real game pause/audio/half-second shortcuts remain separate; end timer kee
   page,
   browser,
 }, testInfo) => {
-  const room = await openHost(page)
+  const room = await openHost(page, false, false)
   const playerContext = await browser.newContext({
     baseURL: "http://127.0.0.1:4310",
   })
@@ -514,7 +517,7 @@ test("touch host controls and compact landscape dialogs keep named reachable clo
   await context.close()
 })
 
-test("legacy settings switches use visible token thumbs and preserve a real confirmed server save", async ({
+test("host settings default to auto-end and only save an all-questions timer after confirmation", async ({
   page,
 }) => {
   const room = await openHost(page)
@@ -525,10 +528,10 @@ test("legacy settings switches use visible token thumbs and preserve a real conf
   await trigger.click()
   const dialog = page.getByRole("dialog"),
     toggle = dialog.getByRole("switch", {
-      name: "End timer when everyone has answered",
+      name: "End answer time when all connected players have answered",
       exact: true,
     })
-  await expect(toggle).not.toBeChecked()
+  await expect(toggle).toBeChecked()
   const skin = await toggle.evaluate((node) => ({
     track: getComputedStyle(node).backgroundColor,
     thumb: getComputedStyle(node.querySelector("span")!).backgroundColor,
@@ -537,7 +540,7 @@ test("legacy settings switches use visible token thumbs and preserve a real conf
   expect(skin.track).not.toBe(skin.thumb)
   expect(skin.height).toBe(28)
   await toggle.click()
-  await expect(toggle).toBeChecked()
+  await expect(toggle).not.toBeChecked()
   const patches: string[] = []
   page.on("request", (request) => {
     if (
@@ -547,22 +550,39 @@ test("legacy settings switches use visible token thumbs and preserve a real conf
       patches.push(request.postData()!)
     }
   })
+  await dialog.getByTestId("host-bulk-answer-timer").fill("25")
+  const save = dialog.getByRole("button", { name: "Save", exact: true })
+  const confirmation = page.getByRole("alertdialog", {
+    name: "Change the timer for all questions?",
+    exact: true,
+  })
+  await save.click()
+  await expect(confirmation).toContainText("25 seconds")
+  await confirmation.getByRole("button", { name: "Cancel", exact: true }).click()
+  await expect(confirmation).toHaveCount(0)
+  expect(patches).toHaveLength(0)
+
   const saved = page.waitForResponse(
     (response) =>
       response.url().endsWith(`/api/games/${room.gameId}/settings`) &&
       response.request().method() === "PATCH",
   )
-  await dialog.getByRole("button", { name: "Save", exact: true }).click()
+  await save.click()
+  await confirmation.getByTestId("host-confirm-bulk-answer-timer").click()
   const response = await saved
   expect(response.ok()).toBe(true)
   const body = (await response.json()) as {
-    settings: { endOnAllAnswered: boolean }
+    settings: { endOnAllAnswered: boolean; answerTimerSeconds: number }
   }
-  expect(body.settings.endOnAllAnswered).toBe(true)
+  expect(body.settings).toMatchObject({
+    endOnAllAnswered: false,
+    answerTimerSeconds: 25,
+  })
   expect(patches).toHaveLength(1)
   await expect(dialog).toHaveCount(0)
   await trigger.click()
-  await expect(toggle).toBeChecked()
+  await expect(toggle).not.toBeChecked()
+  await expect(dialog.getByTestId("host-bulk-answer-timer")).toHaveValue("25")
   await page.screenshot({
     path: "/evidence/phase-08-settings-saved.png",
     animations: "disabled",

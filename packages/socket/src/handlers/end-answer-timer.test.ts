@@ -16,6 +16,7 @@ import {
   computeCanonicalBaseDigest,
   createDefaultQuizExtras,
   generateQuestionIds,
+  answerTimerSnapshotSchema,
   extensionStateEnvelopeSchema,
   readPlatformOpening,
   type PlatformOpeningSnapshot,
@@ -263,6 +264,50 @@ it("authorizes End Timer over real Socket.IO and delivers one reveal before a ti
     success: false,
     error: "errors:extensions.gamePaused",
   })
+
+  const adjust = (client: Client, requestId: string, questionIndex = 0) =>
+    new Promise<ExtensionCommandAck>((resolve) =>
+      client.emit(
+        EVENTS.EXTENSIONS.COMMAND,
+        {
+          v: 1,
+          gameId: game.gameId,
+          requestId,
+          action: "ADJUST_ANSWER_TIMER",
+          payload: { epoch, questionIndex, remainingSeconds: 12 },
+        },
+        resolve,
+      ),
+    )
+  expect(await adjust(alice, "adjust-unauthorized")).toMatchObject({
+    success: false,
+    error: "errors:auth.unauthorized",
+  })
+  expect(await adjust(manager, "adjust-wrong-question", 1)).toMatchObject({
+    success: false,
+  })
+  const timerUpdated = new Promise<unknown>((resolve) => {
+    const listener = (update: unknown) => {
+      const envelope = extensionStateEnvelopeSchema.parse(update)
+      const timer = answerTimerSnapshotSchema.safeParse(
+        envelope.extras.answerTimer,
+      )
+      if (timer.success && timer.data.remainingMs === 12000) {
+        manager.off(EVENTS.EXTENSIONS.STATE, listener)
+        resolve(timer.data)
+      }
+    }
+    manager.on(EVENTS.EXTENSIONS.STATE, listener)
+  })
+  expect(await adjust(manager, "adjust-paused")).toMatchObject({
+    success: true,
+  })
+  expect(await timerUpdated).toMatchObject({
+    questionIndex: 0,
+    remainingMs: 12000,
+    deadline: null,
+    paused: true,
+  })
   expect(
     await command(manager, game.gameId, {
       requestId: "resume",
@@ -272,6 +317,7 @@ it("authorizes End Timer over real Socket.IO and delivers one reveal before a ti
 
   expect(receipts).toContain("pause")
   expect(receipts).toContain("resume")
+  expect(receipts).toContain("adjust-paused")
   expect(receipts).not.toContain("paused")
   expect(publicReceipts).toHaveLength(0)
   const accepted = await new Promise<AnswerSubmissionAck>(

@@ -30,12 +30,12 @@ function fixture(
   time = 20,
   options: Partial<Question> & {
     directQuestionHandoff?: boolean
-    atelierEntrance?: boolean
+    endOnAllAnswered?: boolean
   } = {},
 ) {
   const {
     directQuestionHandoff = false,
-    atelierEntrance = false,
+    endOnAllAnswered,
     ...overrides
   } = options
   const fake = createFakeIo()
@@ -57,7 +57,6 @@ function fixture(
     io: fake.io,
     gameId: "sequence",
     directQuestionHandoff,
-    atelierEntrance,
     players,
     quizz: createQuizz([
       createQuestion({ cooldown, time, ...overrides }),
@@ -65,7 +64,7 @@ function fixture(
     ]),
     cooldown: new CooldownTimer(fake.io, "sequence"),
     getManagerId: () => "manager",
-    getSettings: createDefaultGameSettings,
+    getSettings: () => ({ ...createDefaultGameSettings(), endOnAllAnswered }),
     broadcast: (name, data) => {
       events.push({ name, data, at: Date.now() })
     },
@@ -80,30 +79,6 @@ function fixture(
 }
 
 describe("system question-to-voting authority", () => {
-  it("holds Atelier phone votes until the frames settle, including a pause", async () => {
-    const { round, events, player } = fixture(2, 25, {
-      directQuestionHandoff: true,
-      atelierEntrance: true,
-    })
-    await vi.advanceTimersByTimeAsync(2000 + QUESTION_LEAD_IN_MS)
-    expect(events.at(-1)?.data.answersOnly).toBe(true)
-    expect(round.selectAnswer(player, [0]).accepted).toBe(false)
-    await vi.advanceTimersByTimeAsync(1000)
-    expect(round.pauseGame()).toBe(true)
-    await vi.advanceTimersByTimeAsync(3000)
-    expect(round.isCurrentlyAcceptingAnswers).toBe(false)
-    expect(round.resumeGame()).toBe(true)
-    await vi.advanceTimersByTimeAsync(999)
-    expect(round.selectAnswer(player, [0]).accepted).toBe(false)
-    await vi.advanceTimersByTimeAsync(1)
-    expect(round.isCurrentlyAcceptingAnswers).toBe(true)
-    expect(round.getRemainingSeconds()).toBe(25)
-    await vi.advanceTimersByTimeAsync(24999)
-    expect(round.isCurrentlyAcceptingAnswers).toBe(true)
-    await vi.advanceTimersByTimeAsync(1)
-    expect(round.isCurrentlyAcceptingAnswers).toBe(false)
-  })
-
   it("sends the next Atelier question immediately without replaying the preparation cue", async () => {
     const { round, events, player } = fixture(15, 25, {
       directQuestionHandoff: true,
@@ -215,7 +190,9 @@ describe("system question-to-voting authority", () => {
   })
 
   it("rebroadcasts the shifted authoritative deadline after a voting pause", async () => {
-    const { round, player, events } = fixture()
+    const { round, player, events } = fixture(15, 20, {
+      endOnAllAnswered: false,
+    })
     await vi.advanceTimersByTimeAsync(4000)
     const initial = events.at(-1)!.data
     await vi.advanceTimersByTimeAsync(500)

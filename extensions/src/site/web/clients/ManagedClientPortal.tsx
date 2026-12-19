@@ -24,10 +24,11 @@ import type {
   ManagedClientGameSummary,
   ManagedClientSessionResponse,
 } from "@razzia/common/types/managed-clients"
-import { STATUS } from "@razzia/common/types/game/status"
 import { socketClient } from "@razzia/web/features/game/contexts/socket-context"
-import { useManagerStore } from "@razzia/web/features/game/stores/manager"
-import { createStatus } from "@razzia/web/features/game/utils/createStatus"
+import {
+  prepareManagerRoom,
+  useManagerStore,
+} from "@razzia/web/features/game/stores/manager"
 import {
   enterManagedClientMode,
   MANAGED_CLIENT_EXPIRED_EVENT,
@@ -387,14 +388,7 @@ function ClientGameLibrary({
         response.hostUrl,
       )
       noteEditorProgress()
-      useManagerStore.getState().updateManager({
-        gameId: response.gameId,
-        inviteCode: response.inviteCode,
-        status: createStatus(STATUS.SHOW_ROOM, {
-          text: "game:waitingForPlayers",
-          inviteCode: response.inviteCode,
-        }),
-      })
+      prepareManagerRoom(response)
       window.location.replace(destination)
     } catch (failure) {
       if (pending.current !== controller) {
