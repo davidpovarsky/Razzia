@@ -775,6 +775,7 @@ export const TadazzV4StageAdapter = forwardRef<
         v4Ref.current?.patchData(patch)
       },
       async showTopPick({
+        authoredRound,
         question,
         counts,
         topIndex,
@@ -796,6 +797,7 @@ export const TadazzV4StageAdapter = forwardRef<
           title,
           subtitle,
           round: q?.round ?? 1,
+          storyWinnerRound: authoredRound,
           number: q?.number ?? 1,
           totalQuestions: q?.totalQuestions ?? null,
           backgroundUrl: p.backdropUrl,

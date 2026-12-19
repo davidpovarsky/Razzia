@@ -1519,11 +1519,13 @@ describe("planTransition — the ten reference methods are driven by real events
         scene: {
           kind: "animation",
           preset: "top-pick",
+          round: 2,
           title: "Top Pick Title",
         },
       },
       { questionKey: null, mode: "idle" },
     )
     expect(ops(topPickStep)).toEqual(["showTopPick"])
+    expect(topPickStep[0]).toMatchObject({ authoredRound: 2 })
   })
 })

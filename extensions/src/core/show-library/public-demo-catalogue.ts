@@ -1,4 +1,5 @@
 import officeSource from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
+import story from "./story.json" with { type: "json" }
 import staffSource from "../../../game-templates/staff-party/staff-party.tada.json" with { type: "json" }
 import {
   RESULT_PERCENTAGE_MS,
@@ -42,6 +43,7 @@ export interface PublicDemoMetadata {
   category: "Trivia" | "Survey" | "Story"
   time: string
   desc: string
+  subtitle?: string
   audience: readonly string[]
   themeId: string
   themeName: string
@@ -223,88 +225,18 @@ const rounds: Record<string, Round[]> = {
       correct: 2,
     }),
   ],
-  story: [
-    poll("hero", "Our story needs a hero. Who will it be?", {
-      answers: [
-        "A curious inventor",
-        "A brave little fox",
-        "A friendly cloud",
-        "A very polite dragon",
-      ],
-    }),
-    poll("world", "Where does our adventure begin?", {
-      answers: [
-        "A library in the trees",
-        "A village made of boats",
-        "A garden on the moon",
-        "A castle inside a teapot",
-      ],
-    }),
-    poll("mission", "What important thing has gone missing?", {
-      answers: [
-        "The town's laughter",
-        "A map of secret doors",
-        "The colours of the rainbow",
-        "A tiny silver bell",
-      ],
-    }),
-    poll("tool", "Our hero can bring one extraordinary tool. Which one?", {
-      answers: [
-        "A pencil that draws doors",
-        "Boots that bounce over rivers",
-        "A compass that finds friends",
-        "A lantern that tells jokes",
-      ],
-    }),
-    poll("obstacle", "What surprising obstacle appears?", {
-      answers: [
-        "A bridge that only likes rhymes",
-        "A maze of giant flowers",
-        "A sleepy mountain",
-        "A storm of flying socks",
-      ],
-    }),
-    poll("helper", "Who arrives to help our hero?", {
-      answers: [
-        "A wise old tortoise",
-        "A team of tiny robots",
-        "A singing squirrel",
-        "A child with a brilliant idea",
-      ],
-    }),
-    poll("solution", "How does everyone solve the problem together?", {
-      answers: [
-        "They listen carefully",
-        "They build something new",
-        "They share their best ideas",
-        "They try again as a team",
-      ],
-    }),
-    poll("surprise", "Who is waiting when our hero gets home?", {
-      answers: [
-        "An old friend",
-        "A curious neighbour",
-        "A tiny dragon",
-        "The whole village",
-      ],
-    }),
-    poll("discovery", "What did everyone learn on the adventure?", {
-      answers: [
-        "How to work together",
-        "How to share ideas",
-        "How to try again",
-        "How to ask for help",
-      ],
-    }),
-    poll("ending", "How should our story end?", {
-      answers: [
-        "A feast under the stars",
-        "A new adventure begins",
-        "A surprise thank-you party",
-        "Everyone gets a special gift",
-      ],
-    }),
-  ],
+  story: story.rounds.flatMap((round) =>
+    round.questions.map((q) => ({
+      ...poll(q.id, q.prompt, { answers: q.options.map((a) => a.label) }),
+      timeSeconds: q.seconds,
+      answers: q.options.map((a) => ({
+        text: a.label,
+        display: "both" as const,
+        imageUrl: "/tadazz-show/story-20261219/" + a.image,
+        alt: a.alt,
+      })),
+    })),
+  ),
   picture: [
     quiz("three-sides", "Which picture has exactly three sides?", {
       answers: ["Triangle", "Circle", "Square", "Star"],
@@ -621,7 +553,8 @@ const definitions: Definition[] = [
     title: "Story Builder",
     category: "Story",
     time: "10–20 min",
-    desc: "Choose characters and adventures to create a story together.",
+    desc: story.description,
+    subtitle: story.subtitle,
     audience: ["Children", "Families", "Schools"],
     themeId: "story-builder",
     themeName: "Story Builder",
@@ -783,7 +716,7 @@ export const authoredDemoCatalogue: readonly PublicDemoMetadata[] =
       } else if (celebrationArtwork) {
         coverUrl = celebrationArtwork.url
       } else if (item.id === "story") {
-        coverUrl = "/tadazz-show/story-20261213/01-opening-cover.png"
+        coverUrl = "/tadazz-show/story-20261219/cover.jpg"
       } else if (item.themeId === "family-mixup") {
         coverUrl = "/tadazz-show/family-mixup/poster-jewish-20261203.webp"
       } else if (item.themeId === "school-files") {
@@ -875,6 +808,44 @@ function storyBuilderCards(
   questions: Round[],
   title: string,
 ): TadaShowV1["cards"] {
+  function storySceneCopy(
+    preset: string,
+    round: number,
+    current: string | number,
+  ) {
+    const part = story.rounds[round - 1]
+    switch (preset) {
+      case "grand-opening":
+        return { title, subtitle: "Let the story begin" }
+      case "interlude":
+        return {
+          title: "How to play",
+          subtitle: story.copy.howToPlay.join(" "),
+        }
+      case "round-one":
+      case "round-two":
+        return { title: part.title, subtitle: part.setup }
+      case "top-pick":
+        return { title: part.questions[Number(current)].storyRole }
+      case "story-assembly":
+      case "story-live":
+        return {
+          title:
+            preset === "story-live"
+              ? "Story time"
+              : "Time to create your story",
+          subtitle: part.storyPrompt,
+          storyRoles: part.questions.map((q) => q.storyRole),
+        }
+      case "grand-finale":
+        return {
+          title: story.copy.finaleTitle,
+          subtitle: story.copy.finaleSubtitle,
+        }
+      default:
+        return {}
+    }
+  }
   const scene = (
     preset: string,
     round: number,
@@ -888,7 +859,7 @@ function storyBuilderCards(
       advance?: "auto" | "manual"
     } = {},
   ): TadaShowV1["cards"][number] => ({
-    ...(preset === "grand-opening" ? { title } : {}),
+    ...storySceneCopy(preset, round, suffix),
     key: `${preset}-${round}-${suffix}`,
     kind: "animation",
     preset,
@@ -899,9 +870,9 @@ function storyBuilderCards(
   const cards: TadaShowV1["cards"] = [
     scene("grand-opening", 1, {
       suffix: "intro",
-      durationMs: 4000,
-      advance: "auto",
+      durationMs: 8000,
     }),
+    scene("interlude", 1),
   ]
   for (const round of [1, 2]) {
     cards.push(scene(round === 1 ? "round-one" : "round-two", round))
@@ -913,24 +884,9 @@ function storyBuilderCards(
       )
     })
     cards.push(
-      scene("round-recap", round),
-      scene("story-assembly", round, {
-        suffix: "main",
-        durationMs: 60000,
-        advance: "auto",
-      }),
-      scene("story-live", round),
+      scene("story-assembly", round, { durationMs: 31000 }),
+      scene("story-live", round, { durationMs: 60000 }),
     )
-
-    if (round === 1) {
-      cards.push(
-        scene("z-wipe", 2, {
-          suffix: "main",
-          durationMs: 1800,
-          advance: "auto",
-        }),
-      )
-    }
   }
   cards.push(scene("grand-finale", 2))
 
@@ -943,7 +899,7 @@ function catalogueThemeVersion(id: string) {
   }
 
   if (id === "story-builder") {
-    return "1.2.0"
+    return "1.3.0"
   }
 
   if (id === "around-the-world" || id === "time-travellers") {

@@ -224,6 +224,8 @@ export function authoredShowToNativeBundleDraft(
             id: sceneId,
             kind: "animation",
             preset: card.preset,
+            ...(card.subtitle !== undefined ? { subtitle: card.subtitle } : {}),
+            ...(card.storyRoles ? { storyRoles: card.storyRoles } : {}),
             round: card.round,
             title: card.title,
             durationMs: card.durationMs,
@@ -983,6 +985,10 @@ export function nativeBundleToAuthoredShow(
             key: sKey,
             kind: "animation",
             preset: scene.preset,
+            ...(scene.subtitle !== undefined
+              ? { subtitle: scene.subtitle }
+              : {}),
+            ...(scene.storyRoles ? { storyRoles: scene.storyRoles } : {}),
             round: scene.round,
             title: scene.title,
             durationMs: scene.durationMs,

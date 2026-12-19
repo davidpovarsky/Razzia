@@ -1,4 +1,6 @@
-import { useEffect, useState, type CSSProperties } from "react"
+import { StoryOpening, StoryPreviewClock } from "./StoryOpening"
+import { StoryPhotos } from "./StoryPhotos"
+import { useContext, useEffect, useState, type CSSProperties } from "react"
 import screens from "../../core/show-themes/story-screens.json" with { type: "json" }
 import { StageFitText } from "../stage-fit-text"
 import { PlatformButton } from "../platform-controls"
@@ -195,14 +197,57 @@ function Score({ value }: { value: number }) {
 export function StoryBook({
   scene,
   screen,
-  data: d,
+  data: original,
+  photoEdition = false,
   motionOwned = false,
 }: {
   scene: TadazzV4Scene
   screen: number
   data: FullShowInput
+  photoEdition?: boolean
   motionOwned?: boolean
 }) {
+  const preview = useContext(StoryPreviewClock)
+  const d =
+    photoEdition && preview
+      ? {
+          ...original,
+          sceneStartedAt: undefined,
+          scenePaused: preview.paused,
+          sceneElapsedMs: preview.elapsedMs,
+        }
+      : original
+  if (photoEdition && screen === 1) {
+    return (
+      <div
+        className="sb-book"
+        data-photo-edition={photoEdition}
+        data-phase={scene}
+        data-story-screen={screen}
+        data-studio-element="animation"
+      >
+        <StoryOpening data={d} />
+      </div>
+    )
+  }
+  if (
+    photoEdition &&
+    !d.questionImage &&
+    ([2, 3, 5].includes(screen) ||
+      ["tie-break", "top-pick", "story-assembly", "story-live"].includes(scene))
+  ) {
+    return (
+      <div
+        className="sb-book"
+        data-photo-edition={photoEdition}
+        data-phase={scene}
+        data-story-screen={screen}
+        data-studio-element="animation"
+      >
+        <StoryPhotos scene={scene} data={d} />
+      </div>
+    )
+  }
   const t = labelsFor(d),
     answers = d.answers ?? [],
     count = d.answerCount ?? answers.length
@@ -266,6 +311,7 @@ export function StoryBook({
   return (
     <div
       className="sb-book"
+      data-photo-edition={photoEdition}
       data-phase={scene}
       data-dynamic={custom}
       data-story-screen={screen}
@@ -533,59 +579,68 @@ export function StoryBook({
           })}
         </div>
       )}
-      {screen === 6 && (
+      {photoEdition && scene === "interlude" ? (
         <>
-          {text(
-            noPick ? d.emptyMessage || t.noVotes : heading,
-            21,
-            23,
-            58,
-            picks?.length ? 10 : 31,
-            picks?.length ? 54 : 83,
-          )}
-          {picks?.length ? (
-            <div className="sb-picks" style={box(21, 34, 58, 21)}>
-              {picks.map((a, i) => (
-                <PlatformButton
-                  key={i}
-                  className="sb-answer"
-                  classNameContent="contents"
-                  size="sm"
-                  type="button"
-                  disabled={
-                    !tie ||
-                    !d.onResolveTie ||
-                    d.scenePaused ||
-                    typeof d.resolvedIndex === "number"
-                  }
-                  onClick={() => d.onResolveTie?.(i)}
-                  data-testid={tie ? `host-tie-picture-${i}` : undefined}
-                  aria-pressed={tie && d.resolvedIndex === i}
-                >
-                  {a && picture(a, box(2, 0, 96, 61))}
-                  {text(
-                    a?.title || t.noVotes,
-                    2,
-                    a?.imageUrl ? 62 : 0,
-                    96,
-                    a?.imageUrl ? 38 : 100,
-                    48,
-                    false,
-                    "results",
-                  )}
-                </PlatformButton>
-              ))}
-            </div>
-          ) : null}
-          {text(annotation || footer, 31, 61, 38, 10, 55, true, "subtitle")}
-          {scene === "story-live" && <Clock data={d} />}
+          {text(d.title, 25, 24, 50, 11, 66)}
+          {text(d.subtitle, 21, 36, 58, 20, 41)}
         </>
+      ) : (
+        screen === 6 && (
+          <>
+            {text(
+              noPick ? d.emptyMessage || t.noVotes : heading,
+              21,
+              23,
+              58,
+              picks?.length ? 10 : 31,
+              picks?.length ? 54 : 83,
+            )}
+            {picks?.length ? (
+              <div className="sb-picks" style={box(21, 34, 58, 21)}>
+                {picks.map((a, i) => (
+                  <PlatformButton
+                    key={i}
+                    className="sb-answer"
+                    classNameContent="contents"
+                    size="sm"
+                    type="button"
+                    disabled={
+                      !tie ||
+                      !d.onResolveTie ||
+                      d.scenePaused ||
+                      typeof d.resolvedIndex === "number"
+                    }
+                    onClick={() => d.onResolveTie?.(i)}
+                    data-testid={tie ? `host-tie-picture-${i}` : undefined}
+                    aria-pressed={tie && d.resolvedIndex === i}
+                  >
+                    {a && picture(a, box(2, 0, 96, 61))}
+                    {text(
+                      a?.title || t.noVotes,
+                      2,
+                      a?.imageUrl ? 62 : 0,
+                      96,
+                      a?.imageUrl ? 38 : 100,
+                      48,
+                      false,
+                      "results",
+                    )}
+                  </PlatformButton>
+                ))}
+              </div>
+            ) : null}
+            {text(annotation || footer, 31, 61, 38, 10, 55, true, "subtitle")}
+            {scene === "story-live" && <Clock data={d} />}
+          </>
+        )
       )}
       {screen === 7 && (
         <>
           {text(
-            d.title ||
-              `${t.storyRound} ${d.round ?? (scene === "round-one" ? 1 : 2)}`,
+            photoEdition
+              ? `${t.storyRound} ${d.round ?? 1} · ${d.title ?? ""}`
+              : d.title ||
+                  `${t.storyRound} ${d.round ?? (scene === "round-one" ? 1 : 2)}`,
             22,
             27,
             56,

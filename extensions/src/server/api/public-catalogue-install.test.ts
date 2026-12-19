@@ -252,6 +252,52 @@ describe("public gallery installation", () => {
     )
   })
 
+  it("recovers a saved Story edit if updating the operation receipt fails", () => {
+    vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
+    const owner = account()
+    const installed = installPublicCatalogueGame(owner.injections, "story")
+    const studio = createStudioNativeAuthoring(owner.injections)
+    const { revision } = studio.get(installed.quizzId)
+    const request = {
+      expectedRevision: revision,
+      idempotencyKey: "story-receipt-recovery-test",
+      patch: {
+        kind: "select-theme" as const,
+        theme: { id: "royal-quiz", version: "1.1.0" },
+      },
+    }
+    const receipts = owner.injections.getPath(
+      "extensions/studio-authoring-operations",
+    )
+    const rename = fs.renameSync.bind(fs)
+    const interrupt = vi
+      .spyOn(fs, "renameSync")
+      .mockImplementation((from, to) => {
+        if (path.dirname(String(to)) === receipts && fs.existsSync(to)) {
+          throw new Error("Interrupted final operation receipt")
+        }
+
+        rename(from, to)
+      })
+
+    try {
+      expect(() =>
+        studio.edit(installed.quizzId, request, "test-owner"),
+      ).toThrow("Interrupted final operation receipt")
+    } finally {
+      interrupt.mockRestore()
+    }
+
+    const reopened = createStudioNativeAuthoring(owner.injections)
+    expect(reopened.get(installed.quizzId).revision).toBe(revision + 1)
+    const result = reopened.edit(installed.quizzId, request, "test-owner")
+    expect(result.revision).toBe(revision + 1)
+    expect(reopened.edit(installed.quizzId, request, "test-owner")).toEqual(
+      result,
+    )
+    expect(reopened.get(installed.quizzId).revision).toBe(revision + 1)
+  })
+
   it("treats a changed catalogue revision as a new copy without overwriting the previous game", () => {
     vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
     const owner = account()

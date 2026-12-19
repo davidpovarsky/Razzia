@@ -107,6 +107,7 @@ export type StageStep =
     }
   | {
       op: "showTopPick"
+      authoredRound?: number
       question?: StageQuestion
       counts?: number[]
       topIndex?: number | null
@@ -877,6 +878,7 @@ function planScene(
         return [
           {
             op: "showTopPick",
+            ...(scene.round ? { authoredRound: scene.round } : {}),
             question,
             counts,
             topIndex,

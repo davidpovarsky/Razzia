@@ -31,7 +31,7 @@ export function gamePreviewCover(id: string): string | undefined {
   if (id === "office-plot-twist")
     return "/tadazz-show/office-plot-twist/poster.webp"
   if (id === "story") {
-    return "/tadazz-show/story-20261213/01-opening-cover.png"
+    return "/tadazz-show/story-20261219/cover.jpg"
   }
 
   if (id === "around-the-world") {
