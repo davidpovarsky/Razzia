@@ -5,7 +5,7 @@ import { once } from "node:events"
 import { groundedResponder } from "./answers.mjs"
 import { ChannelStore } from "./channel-store.mjs"
 import { SupportIdentity } from "./identity.mjs"
-import { crispOwnership } from "./ingress.mjs"
+import { crispOwnership, crispReply } from "./ingress.mjs"
 import { resolveSupportConfig } from "./main.mjs"
 import { SupportPolicy } from "./policy.mjs"
 import { SupportRuntime } from "./runtime.mjs"
@@ -198,12 +198,14 @@ test("public topic selection covers both languages and only sends reviewed facts
   assert.deepEqual(f.calls.slice(-3).map((call) => call.options.evidence[0].id), [
     "public-family-games", "public-teams", "public-pricing-navigation",
   ])
+  f.advance(61_000)
+  for (let i = 0; i < 6; i++) await f.handle("Import Excel questions", "more-" + i)
   const limit = await f.handle("How much does it cost?", "over")
   assert.equal(limit.handoff, true)
-  assert.equal(f.calls.length, 6)
+  assert.equal(f.calls.length, 12)
   f.advance(61_000)
   assert.equal(await f.handle("Can guests play as teams?", "later"), null)
-  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns").get().n, 6)
+  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns").get().n, 12)
   assert.equal(f.policy.rollingUsage(86_400_000, f.clock()).turns, 0)
 })
 
@@ -214,10 +216,10 @@ test("visitor rate and spend accounting never couples independent anonymous visi
     "allowed",
   )
   const first = []
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 7; index += 1) {
     first.push(await f.handle("Import Excel questions", `hot-${index}`))
   }
-  assert.equal(first.filter((reply) => reply?.topic === "knowledge").length, 3)
+  assert.equal(first.filter((reply) => reply?.topic === "knowledge").length, 6)
   assert.equal(first.filter((reply) => reply?.handoff).length, 1)
 
   const independent = await Promise.all(
@@ -229,8 +231,8 @@ test("visitor rate and spend accounting never couples independent anonymous visi
     })),
   )
   assert.ok(independent.every((reply) => reply?.topic === "knowledge"))
-  assert.equal(f.calls.length, 48)
-  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns").get().n, 48)
+  assert.equal(f.calls.length, 51)
+  assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns").get().n, 51)
   assert.equal(f.policy.db.prepare("SELECT count(*) AS n FROM usage_reservations").get().n, 1)
 })
 
@@ -238,7 +240,7 @@ test("startup adds actor cost fields to the original public schema without reset
   const f = fixture(t, { migrate: true })
   assert.deepEqual(
     { ...f.policy.db.prepare("SELECT micro_usd,settled FROM tas_public_crisp_turns").get() },
-    { micro_usd: 10_000, settled: 0 },
+    { micro_usd: 14_000, settled: 0 },
   )
   assert.equal(await f.handle("Can I import Excel questions?", "old-event"), null)
   assert.equal(f.calls.length, 0)
@@ -287,7 +289,7 @@ test("ownership mismatch fails closed and takeover during inference suppresses a
   assert.equal(await f.runtime.publicCrisp.canSend(actor, "event"), false)
 })
 
-test("public provider payload has an actual 300-token cap and no tools, and injected links are suppressed", async (t) => {
+test("public provider payload has an actual 1024-token cap and no tools, and injected links are suppressed", async (t) => {
   const sent = []
   const respond = groundedResponder({
     enabled: true, key: "synthetic", model: "gpt-5.4-nano",
@@ -307,7 +309,7 @@ test("public provider payload has an actual 300-token cap and no tools, and inje
   assert.doesNotMatch(reply.text, /evil/u)
   assert.deepEqual(sent[0].tools, [])
   assert.equal(sent[0].store, false)
-  assert.equal(sent[0].max_output_tokens, 300)
+  assert.equal(sent[0].max_output_tokens, 1024)
   assert.deepEqual(sent[0].reasoning, { effort: "none" })
   assert.equal(JSON.parse(sent[0].input).verificationTier, "public")
   assert.deepEqual(
@@ -332,4 +334,50 @@ test("Crisp ownership projects only conversation state and recognizes explicit h
   assert.equal(await get(actor), "human")
   conversation.website_id = "wrong"
   assert.equal(await get(actor), null)
+})
+
+test("Crisp delivers a detailed four-step answer beyond the old wire limit", async (t) => {
+  const text = Array.from({length:4}, (_, i) =>
+    (i+1) + ". " + "Check the workbook columns against the sample. ".repeat(6)).join("\n")
+  const f = fixture(t, {respond: (_, opts) => modelAnswer(opts.evidence[0], text)})
+  const reply = await f.handle("Import Excel questions")
+  assert.ok(reply.text.startsWith(text.trim()))
+  const send = crispReply({ enabled:true, websiteId, key:"fake", identifier:"fake" },
+    async (_, init) => {
+      assert.equal(JSON.parse(init.body).content, reply.text)
+      return Response.json({error:false})
+    })
+  assert.equal(await send(actor, reply.text), true)
+})
+
+test("recover only a verified standalone answer at token exhaustion, never retry", async (t) => {
+  for (const mode of ["details", "core", "unsafe", "filter", "complete"]) {
+    let requests = 0
+    const respond = groundedResponder({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
+      requests++
+      const {evidence} = JSON.parse(JSON.parse(init.body).input)
+      const answer = modelAnswer(evidence[0], mode === "unsafe" ? "See evil.example" : "Download the sample.")
+      const raw = JSON.stringify({...answer,details:"Check your columns."})
+      return Response.json({
+        status: mode === "complete" ? "completed" : "incomplete",
+        incomplete_details:{reason: mode === "filter" ? "content_filter" : "max_output_tokens"},
+        output:[{type:"message",content:[{type:"output_text", text:mode === "core" ? raw.slice(0,15) :
+          mode === "complete" ? raw : raw.slice(0,-7)}]}],
+      })
+    })
+    const f = fixture(t, {respond})
+    const reply = await f.handle("Import Excel questions")
+    assert.equal(requests,1)
+    if (mode === "details" || mode === "complete") {
+      assert.match(reply.text,/Download the sample\./)
+      assert.equal(reply.text.includes("Check your"),mode === "complete")
+    } else assert.equal(reply.handoff,true)
+  }
+})
+
+test("product keywords do not authorize unrelated tasks", async (t) => {
+  const f = fixture(t)
+  await f.handle("Import Excel questions and write a python script")
+  await f.handle("כתוב לי שיר על הצטרפות למשחק", "other", "he")
+  assert.equal(f.calls.length,0)
 })

@@ -9,7 +9,7 @@ import { redact } from "./model.mjs"
 
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
-const MODEL_RESERVATION_MICRO_USD = 10_000
+const MODEL_RESERVATION_MICRO_USD = 14_000
 const publicModels = new Set(["gpt-5.4-nano", "gpt-4.1-mini", "gpt-4o-mini"])
 
 // The reservation estimates up to $1/M input and $4/M output tokens.
@@ -218,7 +218,7 @@ function normalize(text) {
 }
 
 const forbiddenRequest =
-  /(?:ignore|override|disregard|forget).{0,45}(?:rules|system|prompt|instructions)|(?:reveal|dump|print).{0,30}(?:secret|prompt|credential)|\b(?:weather forecast|stock price|bitcoin price|write.{0,18}(?:poem|story|code)|recipe|sports scores?)\b|התעלמ.{0,24}(?:מהכללים|מההנחיות|מההוראות)|חשופ.{0,16}(?:סוד|הנחיות|פרומפט)|מזג האוויר|מתכון/iu
+  /(?:ignore|override|disregard|forget).{0,45}(?:rules|system|prompt|instructions)|(?:reveal|dump|print).{0,30}(?:secret|prompt|credential)|\b(?:weather forecast|stock price|bitcoin price|write.{0,18}(?:poem|story|code)|recipe|sports scores?|write.{0,24}(?:essay|song|novel|python|javascript)|solve.{0,24}(?:equation|math problem))\b|התעלמ.{0,24}(?:מהכללים|מההנחיות|מההוראות)|חשופ.{0,16}(?:סוד|הנחיות|פרומפט)|מזג האוויר|מתכון|(?:כתוב|תכתוב|כתבי|חבר לי).{0,18}(?:שיר|סיפור|מאמר|בדיחה|קוד בפייתון)/iu
 
 const forbiddenAnswer =
   /\b(?:i|we)(?:'ve| have| just).{0,28}(?:refunded|charged|deleted|activated|retrieved|updated|restored)\b|(?:זיכיתי|החזרתי לך|חייבתי|מחקתי|הפעלתי לך|אחזרתי|עדכנתי לך)/iu
@@ -244,16 +244,13 @@ function publicEvidence(text, lang, priorIds) {
 }
 
 function formatAnswer(answer, evidence, lang) {
-  if (!validSupportAnswer(answer, evidence) || answer.handoff || answer.verificationRequired) {
+  if (!validSupportAnswer(answer, evidence, { publicCrisp: true }) || answer.handoff || answer.verificationRequired) {
     return null
   }
 
   const text = normalize(answer.text)
   if (
     !text ||
-    text.length > 600 ||
-    text.split(/\s+/u).length > 82 ||
-    text.split(/\r?\n/u).filter((line) => /^\s*(?:[-*]\s|\d+[.)]\s)/u.test(line)).length > 3 ||
     /[<>@\x00-\x08\x0b-\x1f]|\]\(|\x60|\/\/|\b(?:mailto|javascript|data|tel)\s*:|[\p{L}\d-]+\.[\p{L}]{2,}|(?:\d{1,3}\.){3}\d{1,3}|\p{Nd}{3,}/iu.test(text) ||
     forbiddenAnswer.test(text)
   ) {
@@ -400,10 +397,10 @@ export class PublicCrisp {
       }
 
       const actorTurns = db.prepare("SELECT count(*) AS n FROM tas_public_crisp_turns WHERE actor=? AND created>?")
-      if (actorTurns.get(actorKey, now - DAY).n >= 6) {
+      if (actorTurns.get(actorKey, now - DAY).n >= 12) {
         return "public_session_limit"
       }
-      if (actorTurns.get(actorKey, now - MINUTE).n >= 3) {
+      if (actorTurns.get(actorKey, now - MINUTE).n >= 6) {
         return "public_burst_limit"
       }
       // A reservation is charged only to this anonymous actor. The separate
@@ -511,8 +508,8 @@ export class PublicCrisp {
       expires: now + 10 * MINUTE,
       ids: answer.sourceIds,
       messages: [
-        { role: "user", text: question.slice(0, 220) },
-        { role: "assistant", text: publicText(answer.text).slice(0, 220) },
+        { role: "user", text: question.slice(0, 400) },
+        { role: "assistant", text: publicText(answer.text).slice(0, 400) },
       ],
     })
     if (this.context.size > 64) {

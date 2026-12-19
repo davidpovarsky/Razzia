@@ -432,7 +432,7 @@ export function crispReply(config, fetcher = fetch) {
       !config.key ||
       !/^[a-f0-9-]{36}$/i.test(config.websiteId ?? "") ||
       typeof text !== "string" ||
-      text.length > 1000
+      text.length > 2000
     ) {
       return false
     }
