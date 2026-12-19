@@ -1,3 +1,4 @@
+import office from "../../../game-templates/office-plot-twist/show.json" with { type: "json" }
 import { findBuiltinMediaCatalogItem } from "../media-library-catalog"
 import { z } from "zod"
 import { tadaShowV1Schema } from "../show-authoring-schema"
@@ -161,6 +162,15 @@ export function normalizeApplicationPreviewDraft(
       .list()
       .flatMap((theme) => theme.assets.map((asset) => asset.url)),
   ])
+  // Only the exact reviewed Office media may travel with this native theme.
+  if (source.show.defaults?.showTheme?.id === office.defaults.showTheme.id) {
+    permitted.add(office.posterUrl)
+    for (const card of office.cards) {
+      if (card.mediaUrl) permitted.add(card.mediaUrl)
+      if (card.audio) permitted.add(card.audio.url)
+      for (const answer of card.answers ?? []) permitted.add(answer.imageUrl)
+    }
+  }
   const visit = (value: unknown, key = "") => {
     if (
       typeof value === "string" &&
