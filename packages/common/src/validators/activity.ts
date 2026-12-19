@@ -218,7 +218,13 @@ export const activityMetadataSchemas = {
     ...provenance,
     pageKey: activityPageKeySchema.optional(),
   }),
-  "editor.created": z.strictObject(editor),
+  "editor.created": z.strictObject({
+    ...editor,
+    templateId: z
+      .string()
+      .regex(/^[a-z0-9-]{1,80}$/u)
+      .optional(),
+  }),
   "editor.create.requested": z.strictObject({
     pageKey: activityPageKeySchema,
   }),
