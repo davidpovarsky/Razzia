@@ -1,4 +1,7 @@
-import { AUTO_ADVANCE_DELAY } from "@razzia/common/constants"
+import {
+  ANSWER_TIMER_SECONDS,
+  AUTO_ADVANCE_DELAY,
+} from "@razzia/common/constants"
 import {
   inviteCodeValidator,
   usernameValidator,
@@ -34,6 +37,12 @@ export const gameSettingsSchema = z.object({
   phoneInviteOnly: z.boolean().optional(),
   allowUnregisteredPlayers: z.boolean().optional(),
   endOnAllAnswered: z.boolean().optional(),
+  answerTimerSeconds: z
+    .number()
+    .int()
+    .min(ANSWER_TIMER_SECONDS.MIN_CONFIGURED)
+    .max(ANSWER_TIMER_SECONDS.MAX)
+    .optional(),
   autoAdvance: z.object({
     enable: z.boolean(),
     responsesDelay: delayValidator,

@@ -726,6 +726,7 @@ export const studioDefaultsSchema = z.strictObject({
     .enum(["upstream", "everyN", "cardOnly", "disabled"])
     .default("cardOnly"),
   advanceMode: z.enum(["auto", "manual"]).default("auto"),
+  endOnAllAnswered: z.boolean().optional(),
   stageAnimations: cardStageAnimationsSchema.optional(),
   questionDecoration: questionDecorationSchema.optional(),
   tadazzBackground: tadazzShowBackgroundSchema.optional(),

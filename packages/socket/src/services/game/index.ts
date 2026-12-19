@@ -26,6 +26,7 @@ import {
   RAZZIA_THEME_ID,
   hasThemeSequence,
   isQuizExtrasV2,
+  type AnswerTimerSnapshot,
   type HostPresenceSnapshot,
   type ExtensionStateEnvelope,
   type LobbyPresentation,
@@ -59,6 +60,11 @@ import {
   withAccountSync,
 } from "@razzia/socket/services/account-scope"
 import { getPath, saveResult } from "@razzia/socket/services/config"
+import {
+  readHostTimerSettings,
+  writeHostTimerSettings,
+  type HostTimerIdentity,
+} from "./host-timer-settings"
 import {
   admitRoomThemeSequence,
   installedThemeForSelection,
@@ -98,6 +104,7 @@ class Game {
   readonly gameMode: QuizzMode
 
   private _settings: GameSettings = createDefaultGameSettings()
+  private readonly authoredEndOnAllAnswered: boolean | undefined
   private _locked = false
 
   private readonly io: Server
@@ -235,6 +242,25 @@ class Game {
           )
         : null)
 
+    this.authoredEndOnAllAnswered =
+      runtimeExtras && isQuizExtrasV2(runtimeExtras)
+        ? runtimeExtras.defaults.endOnAllAnswered
+        : undefined
+    const timerIdentity = this.hostTimerIdentity
+    const timerSettings = timerIdentity
+      ? readHostTimerSettings(timerIdentity)
+      : {}
+    const preferredEndOnAllAnswered =
+      timerSettings.authoredEndOnAllAnswered === this.authoredEndOnAllAnswered
+        ? timerSettings.endOnAllAnswered
+        : undefined
+    this._settings = {
+      ...this._settings,
+      endOnAllAnswered:
+        preferredEndOnAllAnswered ?? this.authoredEndOnAllAnswered ?? true,
+      answerTimerSeconds: timerSettings.answerTimerSeconds,
+    }
+
     if (!sidecar && runtimeExtras && "defaults" in runtimeExtras) {
       runtimeExtras.defaults.showTheme = {
         id: RAZZIA_THEME_ID,
@@ -362,6 +388,7 @@ class Game {
       gameId: this.gameId,
       getManagerId: () => this._manager.id,
       broadcast: this.broadcastStatus.bind(this),
+      onAnswerTimerChanged: (timer) => this.refreshAnswerTimerStatus(timer),
       send: this.sendStatus.bind(this),
       onNewQuestion: () => {
         this.presentationLaunch?.resumeRunning()
@@ -680,6 +707,16 @@ class Game {
     })
   }
 
+  private get hostTimerIdentity(): HostTimerIdentity | undefined {
+    if (this.sourceQuizId) {
+      return {
+        accountId: this.contentOwnerId,
+        hostId: this._manager.clientId,
+        quizId: this.sourceQuizId,
+      }
+    }
+  }
+
   get settings(): GameSettings {
     return this._settings
   }
@@ -693,6 +730,24 @@ class Game {
     lobbyPresentation?: LobbyPresentation,
   ): boolean {
     const previousAutoAdvance = this._settings.autoAdvance
+    const timerIdentity = this.hostTimerIdentity
+    if (
+      timerIdentity &&
+      (settings.endOnAllAnswered !== undefined ||
+        settings.answerTimerSeconds !== undefined)
+    ) {
+      writeHostTimerSettings(timerIdentity, {
+        ...(settings.endOnAllAnswered !== undefined
+          ? {
+              endOnAllAnswered: settings.endOnAllAnswered,
+              authoredEndOnAllAnswered: this.authoredEndOnAllAnswered,
+            }
+          : {}),
+        ...(settings.answerTimerSeconds !== undefined
+          ? { answerTimerSeconds: settings.answerTimerSeconds }
+          : {}),
+      })
+    }
 
     this._settings = {
       ...this._settings,
@@ -1111,6 +1166,43 @@ class Game {
     }
   }
 
+  private refreshAnswerTimerStatus(timer: AnswerTimerSnapshot) {
+    const current = this.lastBroadcastStatus
+    if (current?.name !== STATUS.SELECT_ANSWER) {
+      return
+    }
+
+    const data = current.data as StatusDataMap[typeof STATUS.SELECT_ANSWER]
+    const next = {
+      name: STATUS.SELECT_ANSWER,
+      data: {
+        ...data,
+        time: timer.durationSeconds,
+        votingStartsAt: timer.startsAt,
+        votingEndsAt: timer.deadline ?? undefined,
+      },
+    }
+    this.lastBroadcastStatus = next
+    if (this.managerStatus?.name === STATUS.SELECT_ANSWER) {
+      this.managerStatus = next
+    }
+
+    // Do not send a voting status to a participant who is already waiting
+    // for results. Their accepted answer is authoritative across clock edits.
+    const answered = this.round.getAnsweredPlayerIds()
+    const recipients = [
+      this._manager.id,
+      ...this.spectatorSocketIds,
+      ...this.players
+        .filter((player) => player.connected && !answered.has(player.id))
+        .map((player) => player.id),
+    ].filter(Boolean)
+    const publicStatus = this.sanitizeStatusForAudience(next)
+    for (const recipient of new Set(recipients)) {
+      this.io.to(recipient).emit(EVENTS.GAME.STATUS, publicStatus)
+    }
+  }
+
   private syncExtensionStatus(status: Status) {
     if (!this.extensionSession) {
       return
@@ -1472,6 +1564,7 @@ class Game {
     const player = this.playerManager.findById(playerId)
 
     if (this.playerManager.kick(playerId)) {
+      this.round.endIfEveryoneAnswered()
       this.playerStatus.delete(playerId)
 
       if (player) {
@@ -1675,6 +1768,7 @@ class Game {
     const player = this.playerManager.remove(socketId)
 
     if (player) {
+      this.round.endIfEveryoneAnswered()
       this.io.to(this._manager.id).emit(EVENTS.MANAGER.REMOVE_PLAYER, player.id)
       this.playerManager.broadcastCount()
       this.broadcastHostPresence()

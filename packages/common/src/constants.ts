@@ -56,6 +56,13 @@ export const SESSION_ROLES = {
 
 export const NO_TIME_LIMIT = -1
 
+// The duration must fit the browser and Node signed millisecond timeout range.
+export const ANSWER_TIMER_SECONDS = {
+  MIN_CONFIGURED: 5,
+  MIN_REMAINING: 1,
+  MAX: 2_147_483,
+} as const
+
 /** System-owned question reading time before answers and voting open together. */
 export const QUESTION_LEAD_IN_SECONDS = 2
 
@@ -67,7 +74,7 @@ export const createDefaultGameSettings = (): GameSettings => ({
   generatedUsernames: false,
   answersOnly: false,
   phoneInviteOnly: false,
-  endOnAllAnswered: false,
+  endOnAllAnswered: true,
   autoAdvance: {
     enable: false,
     responsesDelay: 10,

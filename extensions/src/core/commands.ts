@@ -1,3 +1,4 @@
+import { ANSWER_TIMER_SECONDS } from "@razzia/common/constants"
 import { z } from "zod"
 
 export const showLeaderboardCommandSchema = z.strictObject({
@@ -78,6 +79,22 @@ export const endAnswerTimerCommandSchema = z.strictObject({
 })
 
 export type EndAnswerTimerCommand = z.infer<typeof endAnswerTimerCommandSchema>
+
+export const adjustAnswerTimerCommandSchema = z.strictObject({
+  v: z.literal(1),
+  gameId: z.string().min(1),
+  action: z.literal("ADJUST_ANSWER_TIMER"),
+  payload: z.strictObject({
+    questionIndex: z.number().int().nonnegative(),
+    epoch: z.number().int().nonnegative(),
+    remainingSeconds: z
+      .number()
+      .int()
+      .min(ANSWER_TIMER_SECONDS.MIN_REMAINING)
+      .max(ANSWER_TIMER_SECONDS.MAX),
+  }),
+  requestId: z.string().min(1),
+})
 
 const pauseResumePayloadSchema = z
   .strictObject({
@@ -281,6 +298,7 @@ export const extensionCommandSchema = z.discriminatedUnion("action", [
   revealMediaCommandSchema,
   assignTeamCommandSchema,
   endAnswerTimerCommandSchema,
+  adjustAnswerTimerCommandSchema,
   pauseGameCommandSchema,
   resumeGameCommandSchema,
   nextScreenCommandSchema,

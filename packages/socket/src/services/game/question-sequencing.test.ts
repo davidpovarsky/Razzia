@@ -28,9 +28,16 @@ afterEach(() => {
 function fixture(
   cooldown = 15,
   time = 20,
-  options: Partial<Question> & { directQuestionHandoff?: boolean } = {},
+  options: Partial<Question> & {
+    directQuestionHandoff?: boolean
+    endOnAllAnswered?: boolean
+  } = {},
 ) {
-  const { directQuestionHandoff = false, ...overrides } = options
+  const {
+    directQuestionHandoff = false,
+    endOnAllAnswered,
+    ...overrides
+  } = options
   const fake = createFakeIo()
   const players = new PlayerManager({
     io: fake.io,
@@ -57,7 +64,7 @@ function fixture(
     ]),
     cooldown: new CooldownTimer(fake.io, "sequence"),
     getManagerId: () => "manager",
-    getSettings: createDefaultGameSettings,
+    getSettings: () => ({ ...createDefaultGameSettings(), endOnAllAnswered }),
     broadcast: (name, data) => {
       events.push({ name, data, at: Date.now() })
     },
@@ -183,7 +190,9 @@ describe("system question-to-voting authority", () => {
   })
 
   it("rebroadcasts the shifted authoritative deadline after a voting pause", async () => {
-    const { round, player, events } = fixture()
+    const { round, player, events } = fixture(15, 20, {
+      endOnAllAnswered: false,
+    })
     await vi.advanceTimersByTimeAsync(4000)
     const initial = events.at(-1)!.data
     await vi.advanceTimersByTimeAsync(500)
