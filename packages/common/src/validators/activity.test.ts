@@ -45,6 +45,26 @@ describe("Activity Intelligence event contract", () => {
     )
   })
 
+  it("accepts only a bounded catalogue ID on creation events", () => {
+    expect(
+      activityEventInputSchema.safeParse({
+        name: "editor.created",
+        metadata: { templateId: "staff-party" },
+      }).success,
+    ).toBe(true)
+    expect(
+      activityEventInputSchema.safeParse({
+        name: "editor.created",
+        metadata: { templateId: "private title!" },
+      }).success,
+    ).toBe(false)
+    expect(
+      activityEventInputSchema.safeParse({
+        name: "editor.saved",
+        metadata: { templateId: "staff-party" },
+      }).success,
+    ).toBe(false)
+  })
   it("accepts a normalized server fact and preserves unknown country", () => {
     expect(activityEventSchema.parse(event()).countryCode).toBeNull()
     expect(
