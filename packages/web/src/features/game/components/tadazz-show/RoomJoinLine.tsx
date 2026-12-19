@@ -41,14 +41,17 @@ export function RoomFooter({
   connected,
   answered,
   voting,
+  phoneMultiSelect = false,
   stageJoin,
 }: {
   atelier?: boolean
   connected: number
   answered: number
   voting: boolean
+  phoneMultiSelect?: boolean
   stageJoin: ReturnType<typeof useRoomJoin>
 }) {
+  const { t } = useTranslation()
   return (
     <div
       data-testid="tadazz-stage-footer"
@@ -74,6 +77,11 @@ export function RoomFooter({
         answered={answered}
         voting={voting}
       />
+      {phoneMultiSelect && stageJoin.showPhone && stageJoin.dialNumber && (
+        <span dir="auto" data-testid="phone-multi-select-instruction">
+          {t("game:phoneMultiSelectInstruction")}
+        </span>
+      )}
       <RoomJoinLine join={stageJoin} />
     </div>
   )

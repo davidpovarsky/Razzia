@@ -368,3 +368,37 @@ test("4-option question rejects key 5 as invalid_key and does not call judge", (
   assert.equal(r.cue, "004")
   assert.equal(s.answered, false)
 })
+
+test("multiselect buffer holds one epoch and rejects incomplete or expired confirmations", () => {
+  for (const mod of [
+    require("./tada-audio-logic.cjs"),
+    require("../aa-sip-runtime/tada-audio-logic.cjs"),
+  ]) {
+    const s = mod.createSession()
+    const state = { gameId: "room", epoch: 1, isMultipleSelection: true,
+      isSupportedOnPstn: true, acceptingAnswers: true,
+      answeredCurrentQuestion: false, answersCount: 4 }
+    const press = (digit) => mod.prepareMultiAnswer(s, state, digit)
+    assert.equal(press("0"), null)
+    assert.equal(press("5"), null)
+    assert.equal(press("2"), null)
+    assert.equal(press("2"), null)
+    assert.equal(press("4"), null)
+    assert.deepEqual(press("0"), { answerIndexes: [1, 3] })
+    assert.equal(press("0"), null)
+    press("1")
+    state.epoch++
+    assert.equal(press("#"), null)
+    press("3")
+    state.acceptingAnswers = false
+    assert.equal(press("0"), null)
+    state.acceptingAnswers = true
+    assert.equal(press("0"), null)
+    press("3")
+    press("*")
+    assert.equal(press("0"), null)
+    press("1")
+    state.gameId = "new-room"
+    assert.equal(press("0"), null)
+  }
+})

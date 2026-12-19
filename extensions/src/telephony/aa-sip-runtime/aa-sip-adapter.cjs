@@ -6,6 +6,7 @@ const {
   createSession,
   event,
   syncServerState,
+  prepareMultiAnswer,
 } = require("./tada-audio-logic.cjs")
 
 const HANGUP = Object.freeze({ action: "hangup" })
@@ -332,12 +333,19 @@ function createCallAdapter({ backend, now = Date.now }) {
 
     let outcome = null
     const digits = new Map()
+    const multiAnswer = prepareMultiAnswer(
+      audio,
+      state,
+      frame.event === "digit" ? frame.digit : undefined,
+    )
 
     if (frame.event === "digit") {
       digits.set(`td${audio.seq}`, frame.digit)
       const answerIndex = Number(frame.digit) - 1
 
       if (
+        multiAnswer || (
+        state.isMultipleSelection !== true &&
         /^[1-5]$/.test(frame.digit) &&
         state.acceptingAnswers === true &&
         state.isSupportedOnPstn === true &&
@@ -347,12 +355,12 @@ function createCallAdapter({ backend, now = Date.now }) {
         Number.isSafeInteger(state.answersCount) &&
         answerIndex < state.answersCount &&
         state.answersCount >= 2 &&
-        state.answersCount <= 5
+        state.answersCount <= 5)
       ) {
         const res = await backend({
           action: "answer",
           ...payload,
-          answerIndex,
+          ...(multiAnswer ?? { answerIndex }),
           epoch: state.epoch,
         })
 

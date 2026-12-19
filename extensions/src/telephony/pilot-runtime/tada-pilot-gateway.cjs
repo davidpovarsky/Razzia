@@ -6,6 +6,7 @@ const {
   createSession,
   event,
   syncServerState,
+  prepareMultiAnswer,
 } = require("./tada-audio-logic.cjs")
 
 const secret = process.env.TADA_PILOT_SECRET
@@ -809,6 +810,10 @@ const server = http.createServer((req, res) => {
       const enteredDigit =
         prevKey && params.has(prevKey) ? params.get(prevKey) : undefined
       let answerOutcome = null
+      const canProcessKey = joinedConfirmed && !joining && !targetChanged &&
+        prevKey && !s.handled.has(prevKey)
+      const multiAnswer = prepareMultiAnswer(s, serverData?.state,
+        canProcessKey ? enteredDigit : undefined)
 
       const allowedAnswersCount =
         serverData &&
@@ -818,14 +823,11 @@ const server = http.createServer((req, res) => {
           : 5
 
       if (
-        joinedConfirmed &&
-        !joining &&
-        !targetChanged &&
-        prevKey &&
-        !s.handled.has(prevKey) &&
-        enteredDigit &&
-        /^[1-5]$/.test(enteredDigit) &&
-        Number.parseInt(enteredDigit, 10) <= allowedAnswersCount
+        canProcessKey &&
+        (multiAnswer || (serverData?.state?.isMultipleSelection !== true &&
+          enteredDigit &&
+          /^[1-5]$/.test(enteredDigit) &&
+          Number.parseInt(enteredDigit, 10) <= allowedAnswersCount))
       ) {
         const zeroIdx = Number.parseInt(enteredDigit, 10) - 1
         const ansRes = await callRazziaBackend({
@@ -837,7 +839,7 @@ const server = http.createServer((req, res) => {
             (serverData && serverData.rosterPlayerId) ||
             s.rosterPlayerId ||
             undefined,
-          answerIndex: zeroIdx,
+          ...(multiAnswer ?? { answerIndex: zeroIdx }),
           epoch: serverData?.state?.epoch,
         })
         if (gate.closed) {
