@@ -165,12 +165,3 @@ export function platformClosingFrame(elapsed: number) {
     closed: elapsedMs >= PLATFORM_CLOSING_DURATION_MS,
   }
 }
-
-// Keep the shared clock and host commands while Atelier shows its lobby.
-export function usesAtelierLaunch(
-  themeId: string,
-  installed: boolean,
-  cinematic: boolean,
-) {
-  return themeId === "yhs-atelier" && installed && cinematic
-}
