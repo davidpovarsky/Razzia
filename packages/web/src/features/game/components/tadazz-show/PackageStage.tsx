@@ -242,9 +242,22 @@ export function PackageStage({
   // read-only display document alive within the same authenticated scope so
   // loading new portraits cannot tear down the painted canvas.
   const lifetimeKey = JSON.stringify([frame.scope, frame.generation])
+  // Keep healthy Atelier frames across scenes. A failed iframe has been
+  // removed by ThemeSandboxHost and cannot recover on a snapshot alone.
+  // Recreate it once at the next scene, never during votes or results.
+  const boundary = questionFamily ? questionIdentity : scene.key
+  const [recovery, setRecovery] = useState({
+    failedAt: null as string | null,
+    generation: 0,
+  })
+
+  if (recovery.failedAt !== null && recovery.failedAt !== boundary) {
+    setRecovery({ failedAt: null, generation: recovery.generation + 1 })
+  }
+
   const frameKey = JSON.stringify([
     frame.scope,
-    atelier ? "atelier-display" : frame.generation,
+    atelier ? recovery.generation : frame.generation,
   ])
   // Project newly arriving images into the prepared document in place.
   // Unmounting it while media loads spends the root-owned reading interval
@@ -309,10 +322,19 @@ export function PackageStage({
   const earlyPhotos =
     warming && Array.isArray(readingVisuals)
       ? readingVisuals
-          .filter((v) => v && typeof v.url === "string" && v.display !== "text")
+          .filter(
+            (v: unknown): v is { url: string; answerIndex: number } =>
+              v !== null &&
+              typeof v === "object" &&
+              "url" in v &&
+              typeof v.url === "string" &&
+              "answerIndex" in v &&
+              typeof v.answerIndex === "number" &&
+              (!("display" in v) || v.display !== "text"),
+          )
           .slice(0, 4)
           .sort((a, b) => a.answerIndex - b.answerIndex)
-          .map((v) => v.url as string)
+          .map((v) => v.url)
       : []
   const portraits = useRef<ReturnType<typeof atelierPhotos> | null>(null)
   const portraitList =
@@ -323,16 +345,22 @@ export function PackageStage({
           .join("|")
       : ""
   useEffect(() => {
-    if (!atelier) return
+    if (!atelier) {
+      return
+    }
+
     const pool = atelierPhotos()
     portraits.current = pool
+
     return () => {
       pool.close()
       portraits.current = null
     }
   }, [frameScope, atelier])
   useEffect(() => {
-    if (portraitList) void portraits.current?.warm(portraitList.split("|"))
+    if (portraitList) {
+      void portraits.current?.warm(portraitList.split("|"))
+    }
   }, [frameScope, portraitList])
   // Publish the entire set together. Unrelated overlays must not delay
   // the card entrance, and a broken connection must not freeze the clock.
@@ -349,10 +377,14 @@ export function PackageStage({
   const [expiredSet, setExpiredSet] = useState("")
   const groupKey = JSON.stringify([questionIdentity, requiredKey])
   const groupMissing =
-    !!requiredKey && requiredKey.split("|").some((url) => !images[url])
+    Boolean(requiredKey) && requiredKey.split("|").some((url) => !images[url])
   useEffect(() => {
     const pool = portraits.current
-    if (!requiredKey || !pool || !groupMissing) return
+
+    if (!requiredKey || !pool || !groupMissing) {
+      return
+    }
+
     let active = true
     const timer = setTimeout(() => setExpiredSet(groupKey), 1000)
     void Promise.all(
@@ -360,9 +392,13 @@ export function PackageStage({
         .split("|")
         .map(async (url) => [url, await pool.get(url)] as const),
     ).then((items) => {
-      if (!active) return
+      if (!active) {
+        return
+      }
+
       setImages((old) => ({ ...old, ...Object.fromEntries(items) }))
     })
+
     return () => {
       active = false
       clearTimeout(timer)
@@ -419,17 +455,43 @@ export function PackageStage({
     void requestAuthHeaders()
       .then(async (headers) => {
         controller.signal.throwIfAborted()
-        const response = await fetch(
-          `/api/packages/runtime/${sourceDigest}/${theme.definition.id}?roomId=${encodeURIComponent(roomId)}`,
-          {
-            headers,
-            signal: controller.signal,
-            redirect: "error",
-            cache: "no-store",
-          },
-        )
+        const request = () =>
+          fetch(
+            `/api/packages/runtime/${sourceDigest}/${theme.definition.id}?roomId=${encodeURIComponent(roomId)}`,
+            {
+              headers,
+              signal: controller.signal,
+              redirect: "error",
+              cache: "no-store",
+            },
+          )
 
-        if (!response.ok) {
+        // Retry one dropped read or temporary gateway failure. Never retry
+        // denied access, mutations, or a request for a departed scene.
+        let response = await request().catch((error: unknown) => {
+          if (
+            !atelier ||
+            controller.signal.aborted ||
+            !(error instanceof TypeError)
+          ) {
+            throw error
+          }
+
+          return null
+        })
+
+        if (
+          atelier &&
+          (!response || [502, 503, 504].includes(response.status))
+        ) {
+          await new Promise<void>((resolve) => {
+            setTimeout(resolve, 350)
+          })
+          controller.signal.throwIfAborted()
+          response = await request()
+        }
+
+        if (!response?.ok) {
           throw new Error("Runtime unavailable")
         }
 
@@ -458,7 +520,7 @@ export function PackageStage({
       })
 
     return () => controller.abort()
-  }, [sourceDigest, theme.definition.id, roomId, capability])
+  }, [sourceDigest, theme.definition.id, roomId, capability, atelier])
   useEffect(() => {
     if (!sourceDigest) {
       return
@@ -478,8 +540,10 @@ export function PackageStage({
           /^\/media\/[a-zA-Z0-9_.-]+\.(webp|png|jpg|jpeg)$/iu.test(image)
         ) {
           const data = await portraits.current.get(image)
+
           return [image, data] as [string, string]
         }
+
         const response = await fetch(image, {
           signal: controller.signal,
           cache: "force-cache",
@@ -600,11 +664,9 @@ export function PackageStage({
       })
     : available
   const awaitingSandbox =
-    (atelier && !questionFamily && pending) ||
-    (questionFamily &&
-      packageQuestionContentSupported(content) === true &&
-      pending &&
-      !usingSandbox)
+    pending &&
+    !usingSandbox &&
+    (!questionFamily || packageQuestionContentSupported(content) === true)
   const runtimeStateCallback = useRef(onRuntimeStateChange)
   useLayoutEffect(() => {
     runtimeStateCallback.current = onRuntimeStateChange
@@ -804,7 +866,7 @@ export function PackageStage({
 
   // Explicit unsupported slots/roles always use the existing compiled stage.
   if (!usingSandbox && !retainingRuntimeFallback) {
-    if (awaitingSandbox || (scene.kind === "lobby" && pending)) {
+    if (awaitingSandbox) {
       return (
         <div
           ref={observeViewport}
@@ -915,6 +977,10 @@ export function PackageStage({
           )
         }}
         onFallback={() => {
+          if (atelier) {
+            setRecovery((previous) => ({ ...previous, failedAt: boundary }))
+          }
+
           runtimeStateCallback.current?.("fallback")
 
           if (questionFamily) {

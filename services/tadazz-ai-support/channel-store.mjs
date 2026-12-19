@@ -404,7 +404,7 @@ export class ChannelStore {
       return true
     })
   }
-  addIntake(a, { channel, reason, now } = {}) {
+  addIntake(a, { channel, reason, now, anonymous = false } = {}) {
     if (
       this.db
         .prepare(
@@ -423,11 +423,13 @@ export class ChannelStore {
       return
     }
 
-    const b = this.db
-      .prepare(
-        "SELECT account,game FROM tas_bindings WHERE actor=? AND expires>?",
-      )
-      .get(a, now)
+    const b = anonymous
+      ? null
+      : this.db
+          .prepare(
+            "SELECT account,game FROM tas_bindings WHERE actor=? AND expires>?",
+          )
+          .get(a, now)
     this.db
       .prepare(
         "INSERT INTO tas_intake(id,actor,channel,reason,account,game,created) VALUES(?,?,?,?,?,?,?)",
@@ -442,12 +444,13 @@ export class ChannelStore {
         now,
       )
   }
-  intake(channel, actor, reason) {
+  intake(channel, actor, reason, { anonymous = false } = {}) {
     return this.policy.tx(() =>
       this.addIntake(this.actor(channel, actor), {
         channel,
         reason,
         now: this.clock(),
+        anonymous,
       }),
     )
   }

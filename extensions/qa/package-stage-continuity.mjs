@@ -63,7 +63,7 @@ new MutationObserver(()=>{if(document.querySelector('[data-native-fixture]')) wi
 let props;
 window.__render=(phase,id='q1',extra={})=>{
  const question={key:id,question:extra.hideMedia?'hide-media':'Who was the last speaker that we had in sem?',number:id==='q1'?1:2,totalQuestions:2,answerCount:3,options:phase==='question'?[]:[{label:'Answer one'},{label:'Answer two'},{label:'Answer three'}]};
- window.__theme=extra.native?nativeTheme:sandboxTheme;
+ window.__theme=extra.native?nativeTheme:extra.atelier?{...sandboxTheme,definition:{...sandboxTheme.definition,id:'yhs-atelier'}}:sandboxTheme;
  const media=extra.media?{type:'audio',url:'/media/continuity.wav'}:undefined;
  const base={key:phase+':'+id,question,questionType:'single',...(media?{media,questionMediaType:'audio'}:{})};
  let scene=phase==='wait'?{kind:'wait',key:'wait:question-content',text:''}:phase==='results'?{...base,kind:'results',reveal:{mode:'quiz',counts:[1,2,0],percentages:[33,67,0],solutions:[1]}}:phase==='question'?{...base,kind:'question'}:{...base,kind:'voting',answers:question.options.map(x=>x.label),seconds:25,remainingSeconds:25,totalPlayers:3};
@@ -74,6 +74,8 @@ window.__unmount=()=>flushSync(()=>root.unmount());
 window.__render('question');
 `
 const presentationStub = `
+export {AtelierBrush} from ${js(path.join(runtime, "AtelierBrush.tsx"))};
+export {displayLobbyDialNumbers} from ${js(path.join(runtime, "../room-join/contract.ts"))};
 export {ThemeSandboxHost} from ${js(path.join(runtime, "ThemeSandboxHost.tsx"))};
 export {createPackageQuestionAdmission,packageQuestionContentSupported,packageUsesSandboxForPhase,selectPackageFrame} from ${js(path.join(runtime, "question-family.ts"))};
 export {createPackageSceneContinuity} from ${js(path.join(runtime, "scene-continuity.ts"))};
@@ -94,7 +96,7 @@ const plugin = {
     builder.onResolve(
       {
         filter:
-          /^@razzia\/extensions\/presentation\/(?:package-runtime\/media-slots|show-themes\/scene)$/,
+          /^@razzia\/extensions\/presentation\/(?:package-runtime\/(?:media-slots|use-package-background-fill)|show-themes\/scene)$/,
       },
       (args) => ({
         path: path.join(
@@ -176,6 +178,7 @@ audio.writeUInt32LE(audio.length - 44, 40)
 const bundle = await fs.readFile(path.join(evidence, "host.js"))
 const theme = await fs.readFile(path.join(evidence, "theme.js"))
 const themeCss = await fs.readFile(path.join(evidence, "theme.css"))
+let dropNext = false
 let capabilityRequests = 0
 let childPort = undefined
 
@@ -216,6 +219,12 @@ const parent = http.createServer((request, response) => {
 
   if (request.url.startsWith("/api/packages/runtime/")) {
     capabilityRequests += 1
+    if (dropNext) {
+      dropNext = false
+      response.writeHead(503)
+      response.end()
+      return
+    }
 
     setTimeout(() => {
       response.writeHead(200, { "Content-Type": "application/json" })
@@ -471,6 +480,38 @@ try {
   })
   check("no unexpected browser errors", errors.length === 0, { errors })
   await page.screenshot({ path: path.join(evidence, "fallback.png") })
+  const beforeDrop = capabilityRequests
+  dropNext = true
+  await page.evaluate(() =>
+    window.__render("question", "a1", { atelier: true }),
+  )
+  const atelierFrame = await frame()
+  check(
+    "Atelier retries a temporary gateway failure exactly once",
+    capabilityRequests === beforeDrop + 2,
+    { capabilityRequests, beforeDrop },
+  )
+  await atelierFrame.evaluate(() => {
+    const broken = document.createElement("script")
+    broken.textContent = 'throw new Error("intentional-fixture-failure")'
+    document.head.append(broken)
+  })
+  await page.locator("[data-native-fixture]").waitFor({ state: "visible" })
+  await page.evaluate(() => window.__render("voting", "a1", { atelier: true }))
+  check(
+    "Atelier retains a safe fallback within the failed question",
+    await page.locator("[data-native-fixture]").isVisible(),
+    {},
+  )
+  await page.evaluate(() =>
+    window.__render("question", "a2", { atelier: true }),
+  )
+  await frame()
+  check(
+    "Atelier recovers its painted renderer on the next question",
+    !(await page.locator("[data-native-fixture]").count()),
+    {},
+  )
   await checkClockCalibration({
     name: "forward calibration does not renew a fresh launch capability",
     offset: 600_000,
@@ -679,7 +720,7 @@ try {
   result.passed =
     result.lifecycleChecks.length === (themeSource ? 2 : 9) &&
     result.lifecycleChecks.every((item) => item.passed) &&
-    result.checks.length === 10 &&
+    result.checks.length === 13 &&
     result.checks.every((item) => item.passed) &&
     result.clockChecks.length === result.expectedClockChecks &&
     result.clockChecks.every((item) => item.passed)

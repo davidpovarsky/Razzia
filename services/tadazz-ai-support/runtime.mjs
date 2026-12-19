@@ -13,6 +13,7 @@ import { validWav, redact } from "./model.mjs"
 import { retrieveSupportFacts, validSupportAnswer } from "./answers.mjs"
 import { validReplyWav } from "./voice-synthesis.mjs"
 import { validNativeUi } from "./native-ui.mjs"
+import { PublicCrisp } from "./public-crisp.mjs"
 const nativeClientCancelled = (native, signal) =>
   Boolean(native && signal?.aborted && signal.reason?.name !== "TimeoutError")
 const blocks = new Set(["phone", "join", "billing", "save", "audio", "launch"])
@@ -64,6 +65,9 @@ export class SupportRuntime {
     synthesize,
     transcribe,
     flags = {},
+    publicCrispEnabled = false,
+    verifiedCrispEnabled = true,
+    crispOwnership,
     clock = Date.now,
   }) {
     Object.assign(this, {
@@ -76,8 +80,13 @@ export class SupportRuntime {
       synthesize,
       transcribe,
       flags,
+      verifiedCrispEnabled,
       clock,
     })
+    this.publicCrisp =
+      publicCrispEnabled && this.enabled("web")
+        ? new PublicCrisp({ policy, store, respond, ownership: crispOwnership, clock })
+        : null
     this.contexts = new Map()
     this.policy.db.exec(
       "CREATE TABLE IF NOT EXISTS tas_voice_turns(session TEXT NOT NULL,event TEXT NOT NULL,PRIMARY KEY(session,event));",
@@ -99,6 +108,7 @@ export class SupportRuntime {
     }
   }
   pruneContexts() {
+    this.publicCrisp?.maintain()
     for (const [key, value] of this.contexts) {
       const current =
         value.expires > this.clock() &&
@@ -214,6 +224,13 @@ export class SupportRuntime {
   enabled(channel) {
     return this.flags[channel] === true
   }
+  usesPublicCrisp(channel, actor) {
+    return Boolean(
+      channel === "web" &&
+      this.publicCrisp &&
+      (!this.verifiedCrispEnabled || !this.store.binding(channel, actor)),
+    )
+  }
   async auth(principal, signal) {
     try {
       signal?.throwIfAborted()
@@ -232,7 +249,12 @@ export class SupportRuntime {
     }
   }
   async issue({ accountId, gameId, channel }) {
-    if (!this.enabled(channel) || !safeId(accountId) || !safeId(gameId)) {
+    if (
+      !this.enabled(channel) ||
+      (channel === "web" && !this.verifiedCrispEnabled) ||
+      !safeId(accountId) ||
+      !safeId(gameId)
+    ) {
       return { ok: false }
     }
 
@@ -327,6 +349,7 @@ export class SupportRuntime {
     preReservedId = null,
     signal,
     native = null,
+    kind = "message",
   }) {
     const lang =
       preferred === "he" || preferred === "en"
@@ -344,28 +367,38 @@ export class SupportRuntime {
     if (
       !safeId(actor) ||
       !safeId(eventId) ||
-      typeof text !== "string" ||
-      text.length > 2000
+      (kind !== "unsupported" && (typeof text !== "string" || text.length > 2000))
     ) {
       return null
     }
 
-    const pairing = /^TADAZZ SUPPORT ([A-Za-z0-9_-]{43})$/i.exec(text.trim())
+    if (kind === "unsupported") {
+      return !native && this.usesPublicCrisp(channel, actor)
+        ? this.publicCrisp.handle({ actor, eventId, lang, signal, kind })
+        : null
+    }
 
-    if (pairing && channel !== "voice" && !native) {
+    const pairing = /^TADAZZ SUPPORT ([A-Za-z0-9_-]{43})$/i.exec(text.trim())
+    const mayPair = channel !== "web" || this.verifiedCrispEnabled
+
+    if (pairing && mayPair && channel !== "voice" && !native) {
       if (await this.link(channel, actor, pairing[1])) {
         this.store.setLang?.(channel, actor, lang)
 
         return result("linked", lang)
       }
 
-      // A public/anonymous Crisp conversation stays in the human inbox.
+      // An invalid pairing code never enters the public knowledge model.
       this.store.intake(channel, actor, "link_failed")
 
       return result("denied", lang)
     }
 
-    let b = this.store.binding(channel, actor)
+    if (!native && this.usesPublicCrisp(channel, actor)) {
+      return this.publicCrisp.handle({ actor, eventId, text, lang, signal, kind })
+    }
+
+    let b = !native && !mayPair ? null : this.store.binding(channel, actor)
 
     if (!b && channel === "whatsapp" && this.phoneLookup) {
       const normalizedPhone = actor.startsWith("+") ? actor : `+${actor}`

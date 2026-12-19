@@ -30,11 +30,13 @@ function fixture(
   time = 20,
   options: Partial<Question> & {
     directQuestionHandoff?: boolean
+    atelierEntrance?: boolean
     endOnAllAnswered?: boolean
   } = {},
 ) {
   const {
     directQuestionHandoff = false,
+    atelierEntrance = false,
     endOnAllAnswered,
     ...overrides
   } = options
@@ -57,6 +59,7 @@ function fixture(
     io: fake.io,
     gameId: "sequence",
     directQuestionHandoff,
+    atelierEntrance,
     players,
     quizz: createQuizz([
       createQuestion({ cooldown, time, ...overrides }),
@@ -79,6 +82,30 @@ function fixture(
 }
 
 describe("system question-to-voting authority", () => {
+  it("holds Atelier phone votes until the frames settle, including a pause", async () => {
+    const { round, events, player } = fixture(2, 25, {
+      directQuestionHandoff: true,
+      atelierEntrance: true,
+    })
+    await vi.advanceTimersByTimeAsync(2000 + QUESTION_LEAD_IN_MS)
+    expect(events.at(-1)?.data.answersOnly).toBe(true)
+    expect(round.selectAnswer(player, [0]).accepted).toBe(false)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(round.pauseGame()).toBe(true)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(round.isCurrentlyAcceptingAnswers).toBe(false)
+    expect(round.resumeGame()).toBe(true)
+    await vi.advanceTimersByTimeAsync(999)
+    expect(round.selectAnswer(player, [0]).accepted).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(round.isCurrentlyAcceptingAnswers).toBe(true)
+    expect(round.getRemainingSeconds()).toBe(25)
+    await vi.advanceTimersByTimeAsync(24999)
+    expect(round.isCurrentlyAcceptingAnswers).toBe(true)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(round.isCurrentlyAcceptingAnswers).toBe(false)
+  })
+
   it("sends the next Atelier question immediately without replaying the preparation cue", async () => {
     const { round, events, player } = fixture(15, 25, {
       directQuestionHandoff: true,

@@ -160,6 +160,7 @@ export function ThemeSandboxHost({
     channel: string
     sequence: number
     ready: boolean
+    documentLoadedAt?: number
     lastHealth: number
     snapshotMetadataVersion?: RuntimeSnapshotMetadataVersion
     notified: boolean
@@ -267,7 +268,6 @@ export function ThemeSandboxHost({
       notified: false,
     }
     connection.current = connectionState
-    const createdAt = Date.now()
     const notifyReady = () => {
       if (!connectionState.ready || connectionState.notified) {
         return
@@ -470,21 +470,25 @@ export function ThemeSandboxHost({
         send(true)
       }
 
-      // A load event alone cannot acknowledge the current question. Bound the
-      // entire cold handshake from mount, then require health every five seconds.
+      // A pending browser request cannot answer the bootstrap. Start the
+      // handshake deadline once the document loads; a load is not a READY.
       const timeout = connectionState.ready ? 5000 : 15000
       const since = connectionState.ready
         ? connectionState.lastHealth
-        : createdAt
+        : connectionState.documentLoadedAt
 
-      if (Date.now() - since > timeout && pendingFailure === undefined) {
+      if (
+        since !== undefined &&
+        Date.now() - since > timeout &&
+        pendingFailure === undefined
+      ) {
         // WebKit may suspend both windows during a busy task. Let queued health
         // messages run before removing the frame. Never renew a stale deadline.
         pendingFailure = setTimeout(() => {
           pendingFailure = undefined
           const latest = connectionState.ready
             ? connectionState.lastHealth
-            : createdAt
+            : connectionState.documentLoadedAt
 
           if (latest === since && Date.now() - latest > timeout) {
             fail("HANDSHAKE_OR_HEARTBEAT_TIMEOUT")
@@ -602,16 +606,18 @@ export function ThemeSandboxHost({
         allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-read 'none'; clipboard-write 'none'"
         title={title}
         onLoad={() => {
-          send(true)
+          const state = connection.current
+
+          if (state) {
+            state.documentLoadedAt ??= Date.now()
+            send(true)
+          }
         }}
         onError={() => fail("FRAME_LOAD_FAILED")}
         data-testid="package-runtime-frame"
         data-runtime-metadata={metadataVersion}
         aria-busy={!ready}
-        style={{
-          visibility:
-            minimumSnapshotMetadataVersion && !ready ? "hidden" : "visible",
-        }}
+        style={{ visibility: ready ? "visible" : "hidden" }}
         className="h-full w-full border-0"
       />
       {atelierScene !== undefined && (
