@@ -990,6 +990,10 @@ export class ExtensionGameSession {
     }
   }
 
+  hasProcessedHostRequest(requestId: string): boolean {
+    return this.processedRequestIds.has(requestId)
+  }
+
   /**
    * Processes manager command with authentication, deduplication, and phase validation.
    */

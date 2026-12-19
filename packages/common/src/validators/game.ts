@@ -12,6 +12,7 @@ export const createGameValidator = z.object({
   quizzId: z.string().min(1, "errors:quizz.notFound"),
   requestId: z.uuid().optional(),
   mode: z.enum(["live", "practice"]).optional(),
+  resumeActive: z.boolean().optional(),
 })
 
 export const checkGameValidator = z.object({

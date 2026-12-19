@@ -1,8 +1,10 @@
 import { ANSWER_TIMER_SECONDS } from "@razzia/common/constants"
 import { z } from "zod"
+import { hostControlRevisionValidator } from "@razzia/common/validators/socket"
 
 export const showLeaderboardCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("SHOW_LEADERBOARD"),
   payload: z
@@ -20,6 +22,7 @@ export type ShowLeaderboardCommand = z.infer<
 
 export const skipInterludeCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("SKIP_INTERLUDE"),
   payload: z
@@ -36,6 +39,7 @@ export type SkipInterludeCommand = z.infer<typeof skipInterludeCommandSchema>
 
 export const revealMediaCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("REVEAL_MEDIA"),
   payload: z
@@ -52,6 +56,7 @@ export type RevealMediaCommand = z.infer<typeof revealMediaCommandSchema>
 
 export const assignTeamCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("ASSIGN_TEAM"),
   payload: z.strictObject({
@@ -66,6 +71,7 @@ export type AssignTeamCommand = z.infer<typeof assignTeamCommandSchema>
 
 export const endAnswerTimerCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("END_ANSWER_TIMER"),
   payload: z
@@ -82,6 +88,7 @@ export type EndAnswerTimerCommand = z.infer<typeof endAnswerTimerCommandSchema>
 
 export const adjustAnswerTimerCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("ADJUST_ANSWER_TIMER"),
   payload: z.strictObject({
@@ -105,6 +112,7 @@ const pauseResumePayloadSchema = z
 
 export const pauseGameCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("PAUSE_GAME"),
   payload: pauseResumePayloadSchema,
@@ -113,6 +121,7 @@ export const pauseGameCommandSchema = z.strictObject({
 
 export const resumeGameCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("RESUME_GAME"),
   payload: pauseResumePayloadSchema,
@@ -125,6 +134,7 @@ export type ResumeGameCommand = z.infer<typeof resumeGameCommandSchema>
 
 export const nextScreenCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("NEXT_SCREEN"),
   payload: z
@@ -141,6 +151,7 @@ export type NextScreenCommand = z.infer<typeof nextScreenCommandSchema>
 
 export const previousScreenCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("PREVIOUS_SCREEN"),
   payload: z
@@ -158,6 +169,7 @@ export type PreviousScreenCommand = z.infer<typeof previousScreenCommandSchema>
 
 export const skipQuestionCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("SKIP_QUESTION"),
   payload: z
@@ -175,6 +187,7 @@ export type SkipQuestionCommand = z.infer<typeof skipQuestionCommandSchema>
 
 export const jumpTimelineCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("JUMP_TIMELINE"),
   payload: z.strictObject({
@@ -187,6 +200,7 @@ export const jumpTimelineCommandSchema = z.strictObject({
 
 export const viewHistoryCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("VIEW_HISTORY"),
   payload: z
@@ -203,6 +217,7 @@ export type ViewHistoryCommand = z.infer<typeof viewHistoryCommandSchema>
 
 export const replayFromCheckpointCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("REPLAY_FROM_CHECKPOINT"),
   payload: z.strictObject({
@@ -219,6 +234,7 @@ export type ReplayFromCheckpointCommand = z.infer<
 
 export const endOrSkipInterludeCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("END_OR_SKIP_INTERLUDE"),
   payload: z
@@ -239,6 +255,7 @@ export type EndOrSkipInterludeCommand = z.infer<
 
 export const advanceTimelineSceneCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("ADVANCE_TIMELINE_SCENE"),
   payload: z
@@ -261,6 +278,7 @@ export type AdvanceTimelineSceneCommand = z.infer<
 
 export const skipTimelineSceneCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("SKIP_TIMELINE_SCENE"),
   payload: z
@@ -282,6 +300,7 @@ export type SkipTimelineSceneCommand = z.infer<
 
 export const resolveStoryTieCommandSchema = z.strictObject({
   v: z.literal(1),
+  hostControlRevision: hostControlRevisionValidator,
   gameId: z.string().min(1),
   action: z.literal("RESOLVE_STORY_TIE"),
   payload: z.strictObject({

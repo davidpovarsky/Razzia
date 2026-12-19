@@ -301,17 +301,19 @@ export const clientAccess = apiFactory
     )
     await grantMediaForGuest(c, result.gameId)
     requireManagedClientPrincipal(c.get("claims"))
-    Registry.getInstance()
-      .getGameById(result.gameId)
-      ?.bindActivityContext(activityContextForClaims(c.get("claims"), c))
-    activityForRequest("game.launched", c, {
-      quizId: c.req.param("quizId"),
-      roomId: result.gameId,
-      mode: "live",
-      outcome: "success",
-      dedupKey: `launched:${result.gameId}`,
-      metadata: { status: "lobby" },
-    })
+    if (!result.resumed) {
+      Registry.getInstance()
+        .getGameById(result.gameId)
+        ?.bindActivityContext(activityContextForClaims(c.get("claims"), c))
+      activityForRequest("game.launched", c, {
+        quizId: c.req.param("quizId"),
+        roomId: result.gameId,
+        mode: "live",
+        outcome: "success",
+        dedupKey: `launched:${result.gameId}`,
+        metadata: { status: "lobby" },
+      })
+    }
     activityForRequest("client.game.opened", c, {
       quizId: c.req.param("quizId"),
       roomId: result.gameId,

@@ -51,7 +51,7 @@ class Registry {
   }
 
   getGameByManagerSocketId(socketId: string): Game | undefined {
-    return this.games.find((g) => g.manager.id === socketId)
+    return this.games.find((g) => g.hasManagerSocket(socketId))
   }
 
   getGameByPlayerSocketId(socketId: string): Game | undefined {

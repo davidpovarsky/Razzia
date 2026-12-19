@@ -28,4 +28,5 @@ export const managedClientLoginValidator = z.strictObject({
 
 export const managedClientLaunchValidator = z.strictObject({
   requestId: z.uuid(),
+  resumeActive: z.boolean().optional(),
 })

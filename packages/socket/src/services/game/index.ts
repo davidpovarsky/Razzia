@@ -6,7 +6,11 @@ import {
   admitBilledPhone,
   finishBilledPhone,
 } from "@razzia/socket/services/billing"
-import { createDefaultGameSettings, EVENTS } from "@razzia/common/constants"
+import {
+  createDefaultGameSettings,
+  EVENTS,
+  SESSION_ROLES,
+} from "@razzia/common/constants"
 import {
   type GameSettings,
   type Player,
@@ -98,6 +102,31 @@ const registry = Registry.getInstance()
 
 const MANAGER_GRACE_SECONDS = 30
 
+const fencedHostActions = new Set([
+  "NEXT_SCREEN",
+  "PREVIOUS_SCREEN",
+  "SKIP_QUESTION",
+  "JUMP_TIMELINE",
+  "REPLAY_FROM_CHECKPOINT",
+  "SKIP_TIMELINE_SCENE",
+  "SKIP_INTERLUDE",
+  "END_ANSWER_TIMER",
+  "ADJUST_ANSWER_TIMER",
+  "PAUSE_GAME",
+  "RESUME_GAME",
+])
+
+function mustFenceHostAction(action: string, payload: unknown) {
+  // Media-completion callbacks already require a matching scene/interlude
+  // identity and epoch at the engine. Neither projector nor host callback may
+  // accidentally complete a successor scene.
+  return (
+    fencedHostActions.has(action) ||
+    (action === "END_OR_SKIP_INTERLUDE" &&
+      (payload as { reason?: unknown } | null)?.reason !== "ended")
+  )
+}
+
 class Game {
   readonly gameId: string
   readonly inviteCode: string
@@ -113,6 +142,12 @@ class Game {
     clientId: string
     connected: boolean
   }
+  private readonly managerSockets = new Set<string>()
+  private controlRevision = 0
+  private controlSignature: string | undefined
+  private publishedControlRevision: number | undefined
+  private mutationReceiptSocketId: string | undefined
+  private historyReceiptSocketId: string | undefined
   private readonly playerManager: PlayerManager
   private readonly round: RoundManager
   private readonly quizz: Quizz
@@ -362,7 +397,7 @@ class Game {
       gameId: this.gameId,
       gameMode: quizz.gameMode,
       presentationMode: this.extensionSession ? "extensions" : "legacy",
-      getManagerId: () => this._manager.id,
+      getManagerId: () => this.connectedManagerSockets,
       isStarted: () => this.started,
     })
 
@@ -388,6 +423,7 @@ class Game {
       io,
       gameId: this.gameId,
       getManagerId: () => this._manager.id,
+      getManagerRecipients: () => this.connectedManagerSockets,
       broadcast: this.broadcastStatus.bind(this),
       onAnswerTimerChanged: (timer) => this.refreshAnswerTimerStatus(timer),
       send: this.sendStatus.bind(this),
@@ -539,6 +575,84 @@ class Game {
 
   get manager() {
     return this._manager
+  }
+
+  hasManagerSocket(socketId: string): boolean {
+    return this.managerSockets.has(socketId)
+  }
+
+  private get connectedManagerSockets(): string[] {
+    return [...this.managerSockets].filter(
+      (id) => this.io.sockets.sockets.get(id)?.connected,
+    )
+  }
+
+  get canResumeFromLibrary(): boolean {
+    const stage = this.presentationLaunch?.snapshot(this.started).stage
+    if (stage === "closed") {
+      return false
+    }
+    if (stage === "closing") {
+      return true
+    }
+    const status = this.managerStatus?.name ?? this.lastBroadcastStatus?.name
+    return status !== STATUS.FINISHED && status !== STATUS.SUMMARY
+  }
+
+  get hostControlRevision(): number {
+    const signature = JSON.stringify([
+      this.lastBroadcastStatus?.name,
+      this.managerStatus?.name,
+      this.round.currentEpoch,
+      this.round.currentStepName,
+      this.round.currentQuestionIndex,
+      this.round.isCurrentlyAcceptingAnswers,
+      this.round.isPaused,
+      this.presentationLaunch?.snapshot(this.started).stage,
+      this.showCoordinator?.currentEpoch,
+      this.showCoordinator?.currentIndex,
+      this.showCoordinator?.currentPhase,
+      this.extensionSession?.currentPhase,
+    ])
+    if (this.controlSignature !== signature) {
+      this.controlSignature = signature
+      this.controlRevision += 1
+    }
+    return this.controlRevision
+  }
+
+  private publishHostControlRevision() {
+    const hostControlRevision = this.hostControlRevision
+    const managers = this.connectedManagerSockets
+    if (
+      managers.length > 0 &&
+      hostControlRevision !== this.publishedControlRevision
+    ) {
+      this.publishedControlRevision = hostControlRevision
+      this.io.to(managers).emit(EVENTS.MANAGER.CONTROL_REVISION, {
+        gameId: this.gameId,
+        hostControlRevision,
+      })
+    }
+  }
+
+  private acceptsHostControlRevision(expected?: number): boolean {
+    return expected === undefined
+      ? this.connectedManagerSockets.length <= 1
+      : this.hostControlRevision === expected
+  }
+
+  runHostProgress(
+    expected: number | undefined,
+    operation: () => void | Promise<void>,
+  ): boolean {
+    if (!this.acceptsHostControlRevision(expected)) {
+      return false
+    }
+    this.controlRevision += 1
+    void operation()
+    this.publishHostControlRevision()
+    return true
   }
 
   /** The immutable theme pin selected when this room was created is public. */
@@ -1060,20 +1174,17 @@ class Game {
     this.extensionSession?.onPresenceChanged()
     this.broadcastExtensionState(deferFinishedPublicPresence)
 
-    if (!this._manager.id) {
-      return
-    }
-
-    if (!this.io.sockets.sockets.get(this._manager.id)?.connected) {
+    const managers = this.connectedManagerSockets
+    if (managers.length === 0) {
       // Identity and score maintenance remains authoritative without a receiver.
-      this.roster.reconcilePresence()
-
+      if (this._manager.id) {
+        this.roster.reconcilePresence()
+      }
       return
     }
 
     const snapshot = this.getHostPresenceSnapshot()
-
-    this.io.to(this._manager.id).emit(EVENTS.MANAGER.HOST_PRESENCE, snapshot)
+    this.io.to(managers).emit(EVENTS.MANAGER.HOST_PRESENCE, snapshot)
   }
 
   get locked(): boolean {
@@ -1083,7 +1194,10 @@ class Game {
   setLocked(locked: boolean) {
     this.flushFinishedPresence()
     this._locked = locked
-    this.io.to(this._manager.id).emit(EVENTS.MANAGER.LOCK_UPDATED, locked)
+    const managers = this.connectedManagerSockets
+    if (managers.length > 0) {
+      this.io.to(managers).emit(EVENTS.MANAGER.LOCK_UPDATED, locked)
+    }
   }
 
   // ── Spectator / Audience Projector ──────────────────────────────────────────
@@ -1097,6 +1211,9 @@ class Game {
   }
 
   joinSpectator(socket: Socket) {
+    if (this.hasManagerSocket(socket.id)) {
+      return
+    }
     this.flushFinishedPresence()
     socket.join(this.gameId)
     this.spectatorSocketIds.add(socket.id)
@@ -1165,6 +1282,7 @@ class Game {
     ) {
       this.syncExtensionStatus(status)
     }
+    this.publishHostControlRevision()
   }
 
   private refreshAnswerTimerStatus(timer: AnswerTimerSnapshot) {
@@ -1192,7 +1310,7 @@ class Game {
     // for results. Their accepted answer is authoritative across clock edits.
     const answered = this.round.getAnsweredPlayerIds()
     const recipients = [
-      this._manager.id,
+      ...this.connectedManagerSockets,
       ...this.spectatorSocketIds,
       ...this.players
         .filter((player) => player.connected && !answered.has(player.id))
@@ -1231,7 +1349,13 @@ class Game {
     broadcastSessionSnapshot({
       session: this.extensionSession,
       io: this.io,
-      managerId: this._manager.id,
+      managerSocketIds: this.connectedManagerSockets,
+      hostContext: {
+        settings: this._settings,
+        controlRevision: this.hostControlRevision,
+        mutationSocketId: this.mutationReceiptSocketId,
+        historySocketId: this.historyReceiptSocketId,
+      },
       players: this.players,
       spectatorIds: this.spectatorSocketIds,
       ...(deferPublic
@@ -1245,15 +1369,49 @@ class Game {
     })
   }
 
-  handleExtensionCommand(command: unknown) {
+  handleExtensionCommand(command: unknown, originSocketId?: string) {
     this.flushFinishedPresence()
 
     if (!this.extensionSession) {
       return { success: false }
     }
 
+    const envelope = command as {
+      action?: unknown
+      payload?: unknown
+      requestId?: unknown
+      hostControlRevision?: number
+    } | null
+    const fenced =
+      typeof envelope?.action === "string" &&
+      mustFenceHostAction(envelope.action, envelope.payload)
+    if (
+      originSocketId &&
+      fenced &&
+      !this.acceptsHostControlRevision(envelope?.hostControlRevision)
+    ) {
+      const requestId = envelope?.requestId
+      if (
+        typeof requestId !== "string" ||
+        !this.extensionSession.hasProcessedHostRequest(requestId)
+      ) {
+        throw new Error("errors:extensions.staleHostControl")
+      }
+    }
+
     const result = this.extensionSession.handleCommand(command, true)
+    if (result.success && !result.deduplicated) {
+      if (result.action === "VIEW_HISTORY") {
+        this.historyReceiptSocketId = originSocketId
+      } else {
+        this.mutationReceiptSocketId = originSocketId
+        if (fenced) {
+          this.controlRevision += 1
+        }
+      }
+    }
     this.broadcastExtensionState()
+    this.publishHostControlRevision()
 
     return result
   }
@@ -1277,10 +1435,15 @@ class Game {
       for (const specId of this.spectatorSocketIds) {
         this.io.to(specId).emit(EVENTS.GAME.STATUS, publicStatus)
       }
-    } else {
-      this.playerStatus.set(target, statusData)
+      const managers = this.connectedManagerSockets
+      if (managers.length > 0) {
+        this.io.to(managers).emit(EVENTS.GAME.STATUS, statusData)
+      }
+      this.publishHostControlRevision()
+      return
     }
 
+    this.playerStatus.set(target, statusData)
     this.io.to(target).emit(EVENTS.GAME.STATUS, statusData)
   }
 
@@ -1594,7 +1757,10 @@ class Game {
     this.flushFinishedPresence()
     const clientId = getClientId(socket)
 
-    if (this._manager.clientId === clientId) {
+    if (
+      this._manager.clientId === clientId &&
+      (!socket.data.claims || socket.data.claims.role === SESSION_ROLES.MANAGER)
+    ) {
       this.reconnectManager(socket)
 
       return
@@ -1604,19 +1770,17 @@ class Game {
   }
 
   private reconnectManager(socket: Socket) {
-    const previousSocketId = this._manager.connected ? this._manager.id : null
-
     socket.join(this.gameId)
-    this._manager.id = socket.id
+    this.spectatorSocketIds.delete(socket.id)
+    this.managerSockets.add(socket.id)
+    if (
+      !this._manager.connected ||
+      !this.io.sockets.sockets.get(this._manager.id)?.connected
+    ) {
+      this._manager.id = socket.id
+    }
     this._manager.connected = true
     this.cancelManagerGrace()
-
-    if (previousSocketId && previousSocketId !== socket.id) {
-      this.io
-        .to(previousSocketId)
-        .emit(EVENTS.GAME.RESET, "errors:game.managerAlreadyConnected")
-      this.io.in(previousSocketId).disconnectSockets(true)
-    }
 
     const status = (() => {
       if (this.managerStatus) {
@@ -1638,6 +1802,7 @@ class Game {
 
     socket.emit(EVENTS.MANAGER.SUCCESS_RECONNECT, {
       gameId: this.gameId,
+      hostControlRevision: this.hostControlRevision,
       inviteCode: this.inviteCode,
       settings: this._settings,
       locked: this._locked,
@@ -1656,6 +1821,12 @@ class Game {
       session: this.extensionSession,
       role: "manager",
       players: this.players,
+      hostContext: {
+        settings: this._settings,
+        controlRevision: this.hostControlRevision,
+        mutationSocketId: this.mutationReceiptSocketId,
+        historySocketId: this.historyReceiptSocketId,
+      },
     })
 
     registry.reactivateGame(this.gameId)
@@ -1749,8 +1920,27 @@ class Game {
 
   // Disconnect helpers
 
-  setManagerDisconnected() {
+  /** Returns true only when this disconnection leaves the room without any host. */
+  setManagerDisconnected(socketId = this._manager.id): boolean {
+    if (!this.managerSockets.delete(socketId)) {
+      return false
+    }
+
+    if (this.mutationReceiptSocketId === socketId) {
+      this.mutationReceiptSocketId = undefined
+    }
+    if (this.historyReceiptSocketId === socketId) {
+      this.historyReceiptSocketId = undefined
+    }
+    const replacement = this.connectedManagerSockets[0]
+    if (replacement) {
+      if (this._manager.id === socketId) {
+        this._manager.id = replacement
+      }
+      return false
+    }
     this._manager.connected = false
+    return true
   }
 
   removePlayer(socketId: string): Player | undefined {
@@ -1770,7 +1960,10 @@ class Game {
 
     if (player) {
       this.round.endIfEveryoneAnswered()
-      this.io.to(this._manager.id).emit(EVENTS.MANAGER.REMOVE_PLAYER, player.id)
+      const managers = this.connectedManagerSockets
+      if (managers.length > 0) {
+        this.io.to(managers).emit(EVENTS.MANAGER.REMOVE_PLAYER, player.id)
+      }
       this.playerManager.broadcastCount()
       this.broadcastHostPresence()
 
@@ -1842,13 +2035,12 @@ class Game {
     player: Player,
     timedOut = false,
   ) {
-    if (!this.io.sockets.sockets.get(this._manager.id)?.connected) {
-      return
+    const managers = this.connectedManagerSockets
+    if (managers.length > 0) {
+      this.io
+        .to(managers)
+        .emit(EVENTS.MANAGER.PLAYER_UPDATED, { previousId, player, timedOut })
     }
-
-    this.io
-      .to(this._manager.id)
-      .emit(EVENTS.MANAGER.PLAYER_UPDATED, { previousId, player, timedOut })
   }
 
   // Game flow
@@ -1868,7 +2060,10 @@ class Game {
 
     // Product launch is host-owned, before billing or any game/theme timeline.
     if (!this.started && this.presentationLaunch) {
-      if (socket.id !== this._manager.id || this.presentationLaunch.advance()) {
+      if (
+        !this.hasManagerSocket(socket.id) ||
+        this.presentationLaunch.advance()
+      ) {
         return
       }
     }
@@ -1886,7 +2081,7 @@ class Game {
     if (
       !this.started &&
       this.playerManager.count() > 0 &&
-      socket.id === this._manager.id
+      this.hasManagerSocket(socket.id)
     ) {
       const error = startBilledGame(this.contentOwnerId, this.gameId)
 

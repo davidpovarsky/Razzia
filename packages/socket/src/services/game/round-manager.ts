@@ -74,6 +74,7 @@ export interface RoundManagerOptions extends ShowRoundHooks {
   io: Server
   gameId: string
   getManagerId: () => string
+  getManagerRecipients?: () => string[]
   broadcast: BroadcastFn
   onAnswerTimerChanged?(timer: AnswerTimerSnapshot): void
   send: SendFn
@@ -144,10 +145,13 @@ export class RoundManager {
       generation: () => this.generation,
       isInterlude: () => this.currentStep === this.getInterludeStepIndex(),
       autoAdvanceEnabled: () => this.opts.getSettings().autoAdvance.enable,
-      emitAutoAdvance: (state) =>
-        this.opts.io
-          .to(this.opts.getManagerId())
-          .emit(EVENTS.MANAGER.AUTO_ADVANCE, state),
+      emitAutoAdvance: (state) => {
+        const managers =
+          this.opts.getManagerRecipients?.() ?? this.opts.getManagerId()
+        if (managers.length > 0) {
+          this.opts.io.to(managers).emit(EVENTS.MANAGER.AUTO_ADVANCE, state)
+        }
+      },
       advance: () => this.advance(),
     })
     const steps: RoundStep[] = [

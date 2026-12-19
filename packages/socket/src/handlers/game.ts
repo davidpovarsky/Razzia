@@ -23,7 +23,10 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
   }
 
   const handleManagerLeave = (game: Game) => {
-    game.setManagerDisconnected()
+    void socket.leave(game.gameId)
+    if (!game.setManagerDisconnected(socket.id)) {
+      return
+    }
     registry.markGameAsEmpty(game)
 
     if (!game.started) {
@@ -32,7 +35,9 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
   }
 
   const handleManagerDisconnect = (game: Game) => {
-    game.setManagerDisconnected()
+    if (!game.setManagerDisconnected(socket.id)) {
+      return
+    }
     registry.markGameAsEmpty(game)
 
     if (!game.started) {
@@ -118,8 +123,17 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
     withManagerGame(gameId, socket, (game) => game.setLocked(locked)),
   )
 
-  socket.on(EVENTS.MANAGER.START_GAME, ({ gameId }) =>
-    withManagerGame(gameId, socket, (game) => game.start(socket)),
+  socket.on(EVENTS.MANAGER.START_GAME, ({ gameId, hostControlRevision }) =>
+    withManagerGame(gameId, socket, (game) => {
+      if (
+        !game.runHostProgress(hostControlRevision, () => game.start(socket))
+      ) {
+        socket.emit(
+          EVENTS.GAME.ERROR_MESSAGE,
+          "errors:extensions.staleHostControl",
+        )
+      }
+    }),
   )
 
   socket.on(EVENTS.PLAYER.SELECTED_ANSWER, ({ gameId, data }, ack) => {
@@ -133,14 +147,25 @@ export const gameSocketHandlers = ({ io, socket }: SocketContext) => {
     ack?.(result)
   })
 
-  socket.on(EVENTS.MANAGER.ADVANCE, ({ gameId }) =>
-    withManagerGame(gameId, socket, (game) => game.advance()),
+  socket.on(EVENTS.MANAGER.ADVANCE, ({ gameId, hostControlRevision }) =>
+    withManagerGame(gameId, socket, (game) => {
+      if (!game.runHostProgress(hostControlRevision, () => game.advance())) {
+        socket.emit(
+          EVENTS.GAME.ERROR_MESSAGE,
+          "errors:extensions.staleHostControl",
+        )
+      }
+    }),
   )
 
   socket.on(EVENTS.MANAGER.LEAVE, ({ gameId }) => {
     const game = registry.getManagerGame(gameId, clientId)
 
-    if (game && canSocketHostGame(socket, game)) {
+    if (
+      game &&
+      game.hasManagerSocket(socket.id) &&
+      canSocketHostGame(socket, game)
+    ) {
       console.log(`Manager left game ${game.inviteCode}`)
       handleManagerLeave(game)
     }

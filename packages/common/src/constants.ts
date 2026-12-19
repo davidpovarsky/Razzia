@@ -22,6 +22,7 @@ export const EVENTS = {
   },
   MANAGER: {
     SUCCESS_RECONNECT: "manager:successReconnect",
+    CONTROL_REVISION: "manager:controlRevision",
     STATUS_UPDATE: "manager:statusUpdate",
     NEW_PLAYER: "manager:newPlayer",
     REMOVE_PLAYER: "manager:removePlayer",
