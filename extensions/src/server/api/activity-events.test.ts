@@ -111,6 +111,33 @@ async function create() {
 }
 
 describe("editor activity follows native transaction boundaries", () => {
+  it("records only canonical catalogue provenance on successful new installs", async () => {
+    vi.stubEnv("TADAZZ_PUBLIC_GAME_PREVIEW_ENABLED", "true")
+    const denied = await app.request("/catalogue/private-user-game/install", {
+      method: "POST",
+    })
+    expect(denied.status).toBe(404)
+    expect(observed).toHaveLength(0)
+    const created = await app.request("/catalogue/staff-party/install", {
+      method: "POST",
+    })
+    expect(created.status).toBe(201)
+    const body = (await created.json()) as { quizzId: string }
+    expect(observed).toEqual([
+      {
+        name: "editor.created",
+        quizId: body.quizzId,
+        outcome: "success",
+        dedupKey: `created:${body.quizzId}`,
+        metadata: { templateId: "staff-party" },
+      },
+    ])
+    const again = await app.request("/catalogue/staff-party/install", {
+      method: "POST",
+    })
+    expect(again.status).toBe(200)
+    expect(observed).toHaveLength(1)
+  })
   it("records successful create, revision save and theme transition without private content", async () => {
     const { result, extras } = await create()
     expect(observed.map((event) => event.name)).toEqual(["editor.created"])

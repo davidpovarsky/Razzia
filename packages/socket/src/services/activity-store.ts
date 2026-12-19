@@ -16,6 +16,7 @@ import type {
   ActivityPage,
   ActivityOverview,
   ActivityCustomer,
+  ActivityGameInsight,
   ActivityFunnel,
   ActivityHealth,
   ActivityCoverage,
@@ -656,6 +657,70 @@ export class ActivityStore {
       })),
       events: num(row, "events"),
       errors: num(row, "errors"),
+    }
+  }
+  /** Quiz IDs come from scoped, retained activity, never an unrestricted catalogue. */
+  customerGames(
+    filters: ActivityFilters,
+    scope: ActivityScope,
+    subject: { kind: "account" | "client"; id: string; tenantId: string },
+  ): ActivityPage<ActivityGameInsight> {
+    const { sql, values } = ActivityStore.where(
+      { ...filters, tenantId: subject.tenantId },
+      scope,
+    )
+    const offset = filters.cursor ? Number(filters.cursor) : 0
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset > 1000000) {
+      throw new Error("Invalid game insight cursor")
+    }
+
+    const identity =
+      subject.kind === "account"
+        ? "account_id=? AND client_id IS NULL"
+        : "client_id=?"
+    const rows = this.db
+      .prepare(
+        `
+      SELECT quiz_id, max(occurred_at) last,
+        sum(CASE WHEN name='editor.created' AND source='server' AND outcome='success' THEN 1 ELSE 0 END) created,
+        sum(CASE WHEN name='editor.saved' AND source='server' AND outcome='success' THEN 1 ELSE 0 END) saves,
+        count(DISTINCT CASE WHEN name='room.created' AND mode='preview' AND source='server' AND outcome='success' THEN room_id END) previews,
+        count(DISTINCT CASE WHEN name='room.created' AND mode='live' AND source='server' AND outcome='success' THEN room_id END) live_rooms,
+        count(DISTINCT CASE WHEN name='room.started' AND mode='live' AND source='server' AND outcome='success' THEN room_id END) live_started,
+        count(DISTINCT CASE WHEN name='room.ended' AND mode='live' AND source='server' AND outcome='success' THEN room_id END) live_ended,
+        count(DISTINCT CASE WHEN name='room.ended' AND mode='live' AND source='server' AND outcome='success' AND json_extract(payload,'$.metadata.reasonCode')='none' THEN room_id END) live_completed,
+        max(CASE WHEN mode='live' AND source='server' AND room_id IS NOT NULL
+          THEN coalesce(json_extract(payload,'$.metadata.peakParticipants'),json_extract(payload,'$.metadata.participantCount')) END) peak,
+        max(CASE WHEN name IN ('editor.created','editor.saved','editor.imported') AND source='server' AND outcome='success'
+          THEN json_extract(payload,'$.metadata.itemCount') END) max_items,
+        max(CASE WHEN name='editor.created' AND source='server' AND outcome='success'
+          THEN json_extract(payload,'$.metadata.templateId') END) template_id
+      FROM activity_events WHERE ${sql} AND ${identity} AND quiz_id IS NOT NULL
+      GROUP BY quiz_id ORDER BY last DESC,quiz_id LIMIT ? OFFSET ?
+    `,
+      )
+      .all(...values, subject.id, filters.limit + 1, offset) as Row[]
+
+    return {
+      generatedAt: iso(this.now()),
+      nextCursor:
+        rows.length > filters.limit ? String(offset + filters.limit) : null,
+      items: rows.slice(0, filters.limit).map((row) => ({
+        quizId: String(row.quiz_id),
+        lastActivityAt: iso(num(row, "last")),
+        created: num(row, "created"),
+        saves: num(row, "saves"),
+        previews: num(row, "previews"),
+        liveRooms: num(row, "live_rooms"),
+        liveStarted: num(row, "live_started"),
+        liveEnded: num(row, "live_ended"),
+        liveCompleted: num(row, "live_completed"),
+        peakParticipants: row.peak === null ? null : num(row, "peak"),
+        maxRecordedItems: row.max_items === null ? null : num(row, "max_items"),
+        templateId:
+          typeof row.template_id === "string" ? row.template_id : null,
+        saved: null,
+      })),
     }
   }
   customers(
