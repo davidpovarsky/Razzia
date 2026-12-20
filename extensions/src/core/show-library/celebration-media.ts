@@ -1,3 +1,5 @@
+import { throughTheYearsVintageAnswerPhotos } from "../show-themes/through-the-years"
+
 /** Public, first-party demonstration media. Never resolve account/customer files. */
 interface Media {
   choices?: string[]
@@ -33,7 +35,7 @@ const byGame: Record<string, Record<number, Media>> = {
   },
   "through-the-years": {
     2: photos(examples("through-the-years", "")),
-    4: illustrated("through-the-years", 4),
+    4: { choices: throughTheYearsVintageAnswerPhotos },
     6: illustrated("through-the-years", 6),
     8: reference(examples("through-the-years", "object", 1)[0]),
     9: photos(examples("through-the-years", "archive")),

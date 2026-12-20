@@ -5,6 +5,26 @@ export const THROUGH_THE_YEARS_THEME_VERSION = "1.1.0"
 export const THROUGH_THE_YEARS_ART_ROOT =
   "/tadazz-show/celebrations/through-the-years/1.2.0"
 
+const vintageAnswerPhotos = [
+  "vintage-sewing-machine",
+  "vintage-rotary-telephone",
+  "vintage-radio",
+  "vintage-washing-machine",
+] as const
+
+export const throughTheYearsVintageAnswerPhotos = vintageAnswerPhotos.map(
+  (name) => `${THROUGH_THE_YEARS_ART_ROOT}/art/${name}.webp`,
+)
+
+/** Upgrade only the exact original stock art, never an organizer's photo. */
+export function throughTheYearsAnswerPhoto(url: string | undefined) {
+  const stock = /^\/tadazz-show\/gallery\/through-the-years-example-q4-([1-4])\.webp$/u
+    .exec(url ?? "")
+  return stock
+    ? throughTheYearsVintageAnswerPhotos[Number(stock[1]) - 1]
+    : url
+}
+
 export const throughTheYearsTransitionRoleSchema = z.enum(["round", "tribute"])
 export type ThroughTheYearsTransitionRole = z.infer<
   typeof throughTheYearsTransitionRoleSchema

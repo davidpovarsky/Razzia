@@ -3,6 +3,7 @@ import { isPerfectPairTheme } from "../../core/show-themes/perfect-pair-theme"
 import {
   isThroughTheYearsTheme,
   THROUGH_THE_YEARS_ART_ROOT,
+  throughTheYearsAnswerPhoto,
 } from "../../core/show-themes/through-the-years"
 import { BirthdayMotionLayer } from "../celebrations/BirthdayMotion"
 import { BackgroundTreatmentLayers } from "../background/BackgroundTreatmentLayers"
@@ -243,9 +244,12 @@ export function AnswerSlotV4({
       }
     ).label ||
     `${tx.choiceLabel} ${index + 1}`
+  const imageUrl = throughYears
+    ? throughTheYearsAnswerPhoto(answer.imageUrl ?? undefined)
+    : answer.imageUrl
   const [failedImage, setFailedImage] = useState<string | null>(null)
   const hasImage =
-    !textOnly && Boolean(answer.imageUrl && failedImage !== answer.imageUrl)
+    !textOnly && Boolean(imageUrl && failedImage !== imageUrl)
   const slotClasses = [
     "choice-slot",
     "tz-card",
@@ -302,13 +306,13 @@ export function AnswerSlotV4({
             <div className="tz-photo-frame">
               <img
                 className="answer-image"
-                src={answer.imageUrl ?? undefined}
+                src={imageUrl ?? undefined}
                 style={answerImageTreatmentStyle(answer.imageTreatment)}
                 alt={answer.alt ?? displayTitle}
                 loading="eager"
                 decoding="async"
                 onError={() => {
-                  setFailedImage(answer.imageUrl ?? null)
+                  setFailedImage(imageUrl ?? null)
 
                   if (answer.imageUrl) {
                     onImageError?.(answer.imageUrl)
