@@ -5,6 +5,8 @@ export const sandboxAnswerTypography = `(function (largestSharedFont) {
   "use strict";
   const root = document.getElementById("root");
   const selector = "[data-tadazz-answer-content] > span";
+  const titleSelector = "[data-tadazz-question]";
+  const layoutMarkers = "[data-tadazz-answer], " + titleSelector;
   const labels = new Map();
   const watched = new Set();
   let frameId = 0;
@@ -42,6 +44,7 @@ export const sandboxAnswerTypography = `(function (largestSharedFont) {
   };
   const update = () => {
     frameId = 0;
+    for (const title of root.querySelectorAll(titleSelector + ":not([dir])")) title.dir = "auto";
     const groups = new Map();
     const visible = new Set();
     const activeFrames = new Set();
@@ -112,11 +115,11 @@ export const sandboxAnswerTypography = `(function (largestSharedFont) {
   observer.observe(root);
   const changes = new MutationObserver((records) => {
     if (records.some(({ target, type, addedNodes, removedNodes }) =>
-      (target instanceof Element && target.matches("[data-tadazz-answer]")) ||
-      (target.parentElement && target.parentElement.closest(selector)) ||
+      (target instanceof Element && target.matches(layoutMarkers)) ||
+      (target.parentElement && target.parentElement.closest(selector + ", " + titleSelector)) ||
       (type === "childList" && [...addedNodes, ...removedNodes].some((node) =>
         node instanceof Element &&
-        (node.matches("[data-tadazz-answer]") || node.querySelector("[data-tadazz-answer]"))
+        (node.matches(layoutMarkers) || node.querySelector(layoutMarkers))
       ))
     )) schedule();
   });
