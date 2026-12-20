@@ -4,13 +4,13 @@
   "files": [
     {
       "name": "renderer.mjs",
-      "bytes": 4029652,
-      "sha256": "70ba0102db443e81b9e5db7f03b55f7ea3607183390bea1e64172175eb722c35"
+      "bytes": 4042069,
+      "sha256": "4e6bffc7b798d75d549efff9638a20bbba3446e6e845ba7d37d86dfb23afc009"
     },
     {
       "name": "renderer.css",
-      "bytes": 576547,
-      "sha256": "a62a2c8cb2ebf9a4356fea2694bb3a01e1daad71b019a66545d4e790b7a4913c"
+      "bytes": 585836,
+      "sha256": "5b753b1dfcdeba89173c6984c88a355758fd24982ded008f47647b78ac7d7a1f"
     }
   ],
   "pins": [
@@ -21,12 +21,12 @@
         "id": "tadazz-native-application",
         "version": "1.0.0"
       },
-      "registrySha256": "a8c685fbb0657caac12a4219151f1e41b7f04e79d9f966ee605654c43582d0fb",
+      "registrySha256": "941499bf471763e4018d22e99e14fc4e66d87fee8307e14a73445585b7556c7f",
       "renderer": {
         "id": "tadazz-classic-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "22978d3e6175c124c805bf21a121321afc23ce6936fbea883520d97cebdd6bdc"
+      "rendererBuildSha256": "edb17fb0247d2bc806bbf71a229ef42139ade06b3e24726bfcbfb0540a9bdf09"
     },
     {
       "portVersion": 3,
@@ -35,12 +35,12 @@
         "id": "tadazz-native-application",
         "version": "1.0.0"
       },
-      "registrySha256": "a8c685fbb0657caac12a4219151f1e41b7f04e79d9f966ee605654c43582d0fb",
+      "registrySha256": "941499bf471763e4018d22e99e14fc4e66d87fee8307e14a73445585b7556c7f",
       "renderer": {
         "id": "razzia-native-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "22978d3e6175c124c805bf21a121321afc23ce6936fbea883520d97cebdd6bdc"
+      "rendererBuildSha256": "edb17fb0247d2bc806bbf71a229ef42139ade06b3e24726bfcbfb0540a9bdf09"
     },
     {
       "portVersion": 3,
@@ -49,12 +49,12 @@
         "id": "tadazz-native-application",
         "version": "1.0.0"
       },
-      "registrySha256": "a8c685fbb0657caac12a4219151f1e41b7f04e79d9f966ee605654c43582d0fb",
+      "registrySha256": "941499bf471763e4018d22e99e14fc4e66d87fee8307e14a73445585b7556c7f",
       "renderer": {
         "id": "tadazz-original-stage",
         "version": "1.0.0"
       },
-      "rendererBuildSha256": "22978d3e6175c124c805bf21a121321afc23ce6936fbea883520d97cebdd6bdc"
+      "rendererBuildSha256": "edb17fb0247d2bc806bbf71a229ef42139ade06b3e24726bfcbfb0540a9bdf09"
     }
   ]
 }
