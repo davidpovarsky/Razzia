@@ -30,6 +30,9 @@ RUN mkdir -p /app/runtime && \
 FROM alpine:3.24.2 AS runner
 
 RUN apk add --no-cache nginx nodejs supervisor
+RUN --mount=type=bind,source=docker/nginx-buffer-permissions.sh,target=/tmp/nginx-buffer-permissions.sh \
+    sh /tmp/nginx-buffer-permissions.sh && \
+    su -s /bin/sh -c 'test -x /var/lib/nginx && test -x /var/lib/nginx/tmp' nginx
 
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY extensions/deployment/nginx-server.conf /etc/nginx/tadazz/server.conf
