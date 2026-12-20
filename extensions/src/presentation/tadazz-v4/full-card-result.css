@@ -12,18 +12,24 @@
     var(--og-accent, var(--fm-blue, var(--lime, #7b62d8)))
   );
   --result-card-strength: 42%;
+  --result-label-surface: #21122f;
+  --result-label-ink: #fff8ec;
   --result-card-verdict-strength: 78%;
 }
 
 .tzv4-stage[data-original-family="family-mixup"] [data-v4-choice] {
   --result-card-strength: 30%;
   --result-card-verdict-strength: 38%;
+  --result-label-surface: #fff8ec;
+  --result-label-ink: #21122f;
 }
 
 /* These original light-paper skins use dark foreground ink. */
 .tzv4-stage .og-book [data-v4-choice],
 .tzv4-stage .ap-retro-tv [data-v4-choice] {
   --result-card-verdict-strength: 36%;
+  --result-label-surface: #fff8ec;
+  --result-label-ink: #21122f;
 }
 
 .tzv4-stage [data-v4-choice].is-correct {
@@ -71,7 +77,8 @@
   box-shadow: none !important;
   background: color-mix(
     in srgb,
-    var(--result-card-accent) var(--result-card-strength),
+    color-mix(in srgb, var(--result-card-accent) 52%, var(--result-label-surface))
+      var(--result-card-strength),
     transparent
   ) !important;
   transition: none !important;
@@ -82,6 +89,14 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   direction: ltr;
+  color: var(--result-label-ink);
+  background-color: var(--result-label-surface);
+}
+
+.tzv4-stage [data-v4-choice]
+  :is([data-stage-answer-copy], .result-percentage, .photo-choice-result) {
+  text-shadow: none !important;
+  -webkit-text-stroke-width: 0 !important;
 }
 
 /* Royal's pointed text rails use two negative-z pseudo-element backgrounds,

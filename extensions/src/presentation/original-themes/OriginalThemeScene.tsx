@@ -375,6 +375,7 @@ function Answers({
       data-images={hasImages ? "true" : "false"}
       data-results={results ? "true" : "false"}
       data-v4="answer-cards"
+      data-stage-answer-group=""
       data-studio-element={recap ? "results" : "answers"}
       role={interactive ? "group" : undefined}
     >
@@ -459,6 +460,7 @@ function Answers({
                   as="span"
                   className="og-choice-title answer-title"
                   text={label}
+                  sharedAnswer
                   minFontSize={approved ? 24 : 12}
                 />
               )}

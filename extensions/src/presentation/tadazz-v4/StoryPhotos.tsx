@@ -152,6 +152,7 @@ export function StoryPhotos({
       )}
       <div
         className="sb-photos"
+        data-stage-answer-group=""
         dir="ltr"
         data-winner={winner && options.length === 1}
         data-enter={
@@ -230,14 +231,19 @@ export function StoryPhotos({
                   <StageFitText
                     className="sb-copy"
                     minFontSize={14}
-                    style={{ fontSize: limit || result ? 37 : 40 }}
+                    style={{ fontSize: limit ? 37 : 40 }}
+                    sharedAnswer
                     text={a?.title || labels.noVotes}
                   />
                 </div>
               )}
-              {result && (
-                <div className="sb-result">
-                  <span style={{ width: percent[i] + "%" }} />
+              {!winner && !limit && !tie && (
+                <div
+                  className="sb-result"
+                  aria-hidden={!result}
+                  style={{ visibility: result ? "visible" : "hidden" }}
+                >
+                  {result && <span style={{ width: percent[i] + "%" }} />}
                   {Math.round(percent[i])}%
                 </div>
               )}

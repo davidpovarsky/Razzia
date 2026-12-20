@@ -122,6 +122,7 @@ function text(
         className="sb-copy"
         style={{ fontSize, color: light ? "#fff6dc" : "#291708" }}
         text={value}
+        sharedAnswer={element.startsWith("answer:") || undefined}
       />
     </div>
   ) : null
@@ -252,6 +253,9 @@ export function StoryBook({
     answers = d.answers ?? [],
     count = d.answerCount ?? answers.length
   const pct = percentagesFor(d, answers.length)
+  const answerFontSize = answers.some((item) => item.imageUrl && item.display !== "text")
+    ? 45
+    : 57
   const bestLabel = d.mode === "quiz" ? t.correctAnswer : t.audienceFavourite
   const top =
     typeof d.topIndex === "number"
@@ -311,6 +315,7 @@ export function StoryBook({
   return (
     <div
       className="sb-book"
+      data-stage-answer-group=""
       data-photo-edition={photoEdition}
       data-phase={scene}
       data-dynamic={custom}
@@ -415,14 +420,14 @@ export function StoryBook({
                 {picture(a, box(14, 3, 84, 74))}
                 {a.display !== "image" &&
                   (photo && has
-                    ? text(a.title, 15, 79, 70, 21, 45, false, `answer:${i}`)
+                    ? text(a.title, 15, 79, 70, 21, answerFontSize, false, `answer:${i}`)
                     : text(
                         a.title,
                         photo ? 16 : 20,
                         6,
                         photo ? 79 : 76,
                         88,
-                        photo ? 57 : 70,
+                        answerFontSize,
                         !photo || custom,
                         `answer:${i}`,
                       ))}
@@ -498,7 +503,7 @@ export function StoryBook({
                   0,
                   a.imageUrl ? 59 : 70,
                   100,
-                  57,
+                  answerFontSize,
                   false,
                   `answer:${i}`,
                 )}

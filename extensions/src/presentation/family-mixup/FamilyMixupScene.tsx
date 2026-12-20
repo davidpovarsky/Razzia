@@ -208,6 +208,7 @@ function FamilyAnswers({
     <div
       className={`fm-answers answers ${data.questionImage ? "photo-options" : ""}`}
       data-v4="answer-cards"
+      data-stage-answer-group=""
       data-studio-element={recap ? "results" : "answers"}
       data-count={answers.length}
       data-images={hasImages ? "true" : "false"}
@@ -273,6 +274,7 @@ function FamilyAnswers({
                   as="span"
                   className="fm-answer-title answer-title"
                   text={label}
+                  sharedAnswer
                   minFontSize={data.questionImage && !hasImages ? 24 : 12}
                 />
               )}

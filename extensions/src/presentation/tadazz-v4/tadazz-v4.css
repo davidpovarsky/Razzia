@@ -2601,18 +2601,9 @@
   aspect-ratio: auto;
 }
 .tzv4-stage:not([data-original-family])
-  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .choice-slot[data-answer-layout="image"]
   .answer-title {
   flex: 0 0 90px;
-}
-.tzv4-stage:not([data-original-family])
-  .photo-options[data-result="true"][data-answer-layout="text"] {
-  gap: 26px;
-}
-.tzv4-stage:not([data-original-family])
-  .photo-options[data-result="true"][data-answer-layout="text"]
-  .photo-option {
-  padding-top: 26px !important;
 }
 .tzv4-stage:not([data-original-family])
   .photo-options[data-answer-layout="image"]

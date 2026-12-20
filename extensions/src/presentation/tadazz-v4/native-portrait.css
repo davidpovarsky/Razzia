@@ -444,7 +444,7 @@
 .tzv4-stage[data-native-layout="portrait"][data-theme-palette]:not(
     [data-original-family]
   )
-  .choice-slot[data-answer-layout="image"][data-result="true"]
+  .choice-slot[data-answer-layout="image"]
   .answer-title {
   height: auto;
   flex: none;

@@ -308,17 +308,14 @@ export function AnswerSlotV4({
               data-has-caption="true"
               dir="auto"
             >
-              {portrait ? (
-                <span className="answer-text-fit native-answer-text">
-                  {displayTitle}
-                </span>
-              ) : (
-                <StageFitText
-                  className="answer-text-fit"
-                  text={displayTitle}
-                  minFontSize={12}
-                />
-              )}
+              <StageFitText
+                className={
+                  portrait ? "answer-text-fit native-answer-text" : "answer-text-fit"
+                }
+                text={displayTitle}
+                sharedAnswer={portrait ? "flow" : true}
+                minFontSize={12}
+              />
             </figcaption>
           )}
         </figure>
@@ -422,6 +419,7 @@ export function FivePictureAnswersV4({
       data-answer-layout={hasImages ? "image" : "text"}
       data-count={answers.length}
       data-v4="answer-cards"
+      data-stage-answer-group=""
       data-studio-element={recap ? "results" : "answers"}
       role={canSelect || portrait ? "group" : undefined}
       tabIndex={portrait ? 0 : undefined}
@@ -697,6 +695,7 @@ export function QuestionImageV4({
         data-result={result ? "true" : "false"}
         data-studio-element="answers"
         data-v4="answer-cards"
+        data-stage-answer-group=""
         data-count={options.length}
         data-answer-layout={hasImages ? "image" : "text"}
         role={canSelect ? "group" : undefined}
@@ -758,19 +757,23 @@ export function QuestionImageV4({
                   as="span"
                   className="photo-option-label"
                   text={title}
+                  sharedAnswer
                   minFontSize={12}
                 />
               )}
-              {result && data.showPercentages !== false && (
-                <span
-                  className="photo-choice-result"
-                  data-target-percentage={Math.round(percentages[i])}
-                  dir="ltr"
-                  data-studio-element="results"
-                >
-                  {Math.round(percentages[i])}%
-                </span>
-              )}
+              <span
+                className="photo-choice-result"
+                aria-hidden={!result || data.showPercentages === false}
+                data-target-percentage={Math.round(percentages[i])}
+                dir="ltr"
+                data-studio-element="results"
+                style={{
+                  visibility:
+                    result && data.showPercentages !== false ? "visible" : "hidden",
+                }}
+              >
+                {Math.round(percentages[i])}%
+              </span>
               <ResultCardFill result={result} percentage={percentages[i]} />
               <AnswerResultBadge label={resultLabel} visible={winner} />
             </PlatformButton>
