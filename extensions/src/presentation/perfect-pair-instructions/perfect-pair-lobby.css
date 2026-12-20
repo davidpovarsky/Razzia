@@ -1,0 +1,259 @@
+@font-face {
+  font-family: "Heebo Perfect Pair";
+  src: url("/tadazz-show/celebrations/through-the-years/1.2.0/fonts/heebo-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Heebo Perfect Pair";
+  src: url("/tadazz-show/celebrations/through-the-years/1.2.0/fonts/heebo-hebrew-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+.tzv4-stage[data-theme-palette="perfect-pair"],
+[data-perfect-pair-lobby] {
+  --pp-font: "Heebo Perfect Pair", "Rubik Variable", Rubik, sans-serif;
+}
+
+.tzv4-stage [data-perfect-pair-lobby].tz-unified-lobby {
+  isolation: isolate;
+  overflow: hidden;
+  background: #103c2e
+    url("/tadazz-show/celebrations/perfect-pair/1.2.0/join-emerald.webp")
+    center / cover no-repeat;
+  font-family: var(--pp-font);
+  color: #fff7e2;
+}
+
+.tzv4-stage [data-perfect-pair-lobby][data-perfect-pair-custom-lobby] {
+  background: none;
+}
+.tzv4-stage [data-perfect-pair-lobby] [data-room-lock-state] {
+  position: absolute;
+  left: 7%;
+  bottom: 5%;
+  font-weight: 500;
+}
+
+.tzv4-stage [data-perfect-pair-lobby] .tz-x-eyebrow {
+  top: 8%;
+  width: auto;
+  inset-inline: 8%;
+  color: #fff3d3;
+  font-family: var(--pp-font);
+  font-size: 68px;
+  font-weight: 650;
+  line-height: 1.12;
+  text-shadow: 0 3px 12px #082c22;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.tzv4-stage [data-perfect-pair-lobby].tz-unified-lobby .tz-lobby-join {
+  box-sizing: border-box;
+  position: absolute;
+  top: 25%;
+  right: auto;
+  left: 6.5%;
+  width: 36%;
+  height: 64%;
+  padding: 28px 20px;
+  gap: 16px;
+  border: 4px solid #c7a46b;
+  border-radius: 30px 20px 30px 20px;
+  background: linear-gradient(152deg, #143b30f7, #071e19f0);
+  box-shadow:
+    inset 0 0 0 3px #e0c88955,
+    0 12px 24px #071e1977;
+  --join-phone-size: 78px;
+  --join-pin-size: 68px;
+  --join-label-size: 29px;
+  --join-label-color: #f4dca1;
+  --join-phone-color: #fff8e9;
+  --join-pin-color: #fff2cf;
+  --join-website-size: 26px;
+  --join-website-color: #fff2cf;
+  --join-stack-gap: 19px;
+}
+
+.tzv4-stage
+  [data-perfect-pair-lobby]:not([data-has-public-board="true"])
+  .tz-lobby-join {
+  width: min(63%, 940px);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.tzv4-stage
+  [data-perfect-pair-lobby]
+  .tdz-join-stack
+  :is(.tdz-join-phone, .tdz-join-pin, .tdz-join-label) {
+  font-family: var(--pp-font);
+  font-weight: 650;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+.tzv4-stage [data-perfect-pair-lobby] .tdz-join-phone,
+.tzv4-stage [data-perfect-pair-lobby] .tdz-join-pin {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.tzv4-stage [data-perfect-pair-lobby] [data-phone-unavailable] .tdz-join-phone {
+  font-size: 44px;
+}
+.tzv4-stage [data-perfect-pair-lobby] .tz-lobby-join .tz-lobby-qr {
+  width: 145px;
+  height: 145px;
+}
+
+.tzv4-stage
+  [data-perfect-pair-lobby].tz-unified-lobby[data-has-public-board="true"]
+  .tz-unified-lobby-details {
+  position: absolute;
+  top: 25%;
+  bottom: 11%;
+  left: 44%;
+  right: 6.5%;
+}
+.tzv4-stage [data-perfect-pair-lobby].tz-unified-lobby .tdz-live-lobby {
+  --lobby-card-height: 54px;
+  --lobby-card-size: 25px;
+  border: 3px solid #d8b877;
+  border-radius: 23px;
+  padding: 20px;
+  color: #fff4d6;
+  background: linear-gradient(142deg, #143d31f5, #102820ee);
+  box-shadow:
+    inset 0 0 0 2px #f5dba259,
+    0 15px 23px #041d16a0;
+}
+.tzv4-stage [data-perfect-pair-lobby] .tdz-live-lobby__summary {
+  color: #fff0ce;
+  font-family: var(--pp-font);
+  font-weight: 600;
+  justify-content: start;
+  gap: 20px;
+}
+.tzv4-stage
+  [data-perfect-pair-lobby]
+  .tdz-live-lobby:not([data-compact])
+  .tdz-live-lobby__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tzv4-stage [data-perfect-pair-lobby] .tdz-live-lobby__player {
+  position: relative;
+  border: 2px solid #aa9365;
+  border-radius: 12px 5px 12px 5px;
+  color: #183c34;
+  background: linear-gradient(135deg, #f1e7d0, #dac9a3);
+  font-family: var(--pp-font);
+  font-weight: 500;
+  box-shadow: 0 4px #675137;
+}
+.tzv4-stage
+  [data-perfect-pair-lobby]
+  .tdz-live-lobby__player[data-connected="true"] {
+  border-color: #f4d399;
+  background: linear-gradient(135deg, #fff7e3, #eddfbd);
+}
+.tzv4-stage
+  [data-perfect-pair-lobby]
+  .tdz-live-lobby__player[data-just-connected="true"]::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 20%,
+    #f5dc87bf 49%,
+    transparent 77%
+  );
+  background-size: 240% 100%;
+  animation: pp-lobby-ripple 1100ms ease-out both;
+  content: "";
+  pointer-events: none;
+}
+.pp-lobby-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 22% 13%, #eac07655, transparent 33%),
+    linear-gradient(110deg, transparent 30%, #d3a25520 53%, transparent 70%);
+  background-size:
+    160% 100%,
+    180% 100%;
+  animation: pp-lobby-ambient 14s ease-in-out infinite alternate;
+}
+.pp-lobby-light::after {
+  position: absolute;
+  width: 19px;
+  height: 10px;
+  border-radius: 100% 30% 100% 30%;
+  background: #f9ead6b2;
+  left: 2%;
+  top: 26%;
+  box-shadow:
+    1750px 66px 0 2px #f9ead687,
+    1794px 203px 0 3px #ffefc778;
+  animation: pp-lobby-petals 8s ease-in-out infinite;
+  content: "";
+}
+@keyframes pp-lobby-ambient {
+  to {
+    background-position:
+      93% 0,
+      82% 0;
+  }
+}
+@keyframes pp-lobby-petals {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  23%,
+  62% {
+    opacity: 0.8;
+  }
+  92% {
+    translate: 16px 340px;
+  }
+}
+@keyframes pp-lobby-ripple {
+  from {
+    background-position: 120% 0;
+    opacity: 0.7;
+  }
+  to {
+    background-position: -25% 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-lobby-light,
+  .pp-lobby-light::after,
+  [data-perfect-pair-lobby]
+    .tdz-live-lobby__player[data-just-connected]::after {
+    animation: none !important;
+  }
+}
+.tzv4-stage[data-reduced-motion="true"]
+  [data-perfect-pair-lobby]
+  :is(
+    .pp-lobby-light,
+    .pp-lobby-light::after,
+    .tdz-live-lobby__player[data-just-connected]::after
+  ) {
+  animation: none !important;
+}

@@ -526,11 +526,16 @@ export function TadazzSceneTitleScreen({
   }
 
   const perfectPair = perfectPairClip(theme?.definition, scene)
-  if (perfectPair && (perfectPair !== "opening" || cover)) {
+  if (perfectPair && !scene.background && !hasAuthoredCinematicContent(scene) && (perfectPair !== "opening" || cover)) {
+    if (perfectPair === "opening" && cover && paused && !elapsedMs) {
+      return <OpeningCover cover={cover} title={scene.title} subtitle={scene.subtitle ?? scene.description} />
+    }
     return (
       <PerfectPairScene
         key={scene.id}
         clip={perfectPair}
+        animate={scene.perfectPair?.kind !== "round" || scene.perfectPair.motion !== "static"}
+        repeat={perfectPair === "round" && scene.advance === "manual"}
         title={scene.title}
         subtitle={scene.subtitle ?? scene.description}
         names={scene.perfectPair?.kind === "tribute" ? scene.perfectPair.names : undefined}

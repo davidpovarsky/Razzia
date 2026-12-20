@@ -5,7 +5,13 @@
   overflow: hidden;
   color: #fff6dc;
   background: #103c2e;
-  font-family: var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+  font-family: var(
+    --pp-font,
+    "Heebo Perfect Pair",
+    "Rubik Variable",
+    Rubik,
+    sans-serif
+  );
   text-shadow: 0 2px 12px #071b12;
 }
 
@@ -30,7 +36,7 @@
   align-items: center;
   overflow: hidden;
   font: 650 88px/1.12
-    var(--show-theme-font, "Rubik Variable", Rubik, sans-serif);
+    var(--pp-font, "Heebo Perfect Pair", "Rubik Variable", Rubik, sans-serif);
 }
 
 .pp-motion__title {

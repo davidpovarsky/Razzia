@@ -22,6 +22,8 @@ type PerfectPairSceneConfig = {
   title?: string
   description?: string
   round?: number
+  id?: string
+  key?: string
   perfectPair?: PerfectPairTransition
 }
 
@@ -64,18 +66,24 @@ export function perfectPairClip(
   if (scene.perfectPair?.kind === "tribute") {
     return "tribute"
   }
-  return scene.round && scene.perfectPair?.motion !== "static"
+  const authoredRound = scene.round ?? legacyRoundFor(scene)
+  return authoredRound && (scene.title?.trim() || scene.description?.trim())
     ? "round"
     : undefined
 }
 
+function legacyRoundFor(scene: PerfectPairSceneConfig) {
+  const number = /^(?:round-)([1-4])$/u.exec(scene.id ?? scene.key ?? "")?.[1]
+  return number ? Number(number) : undefined
+}
+
 export function authoredPerfectPairRound(
-  scenes: Iterable<Pick<PerfectPairSceneConfig, "kind" | "round"> | undefined>,
+  scenes: Iterable<Pick<PerfectPairSceneConfig, "kind" | "round" | "id" | "key"> | undefined>,
 ): number | undefined {
   let round: number | undefined
   for (const scene of scenes) {
-    if (scene?.kind === "transition" && scene.round !== undefined) {
-      round = scene.round
+    if (scene?.kind === "transition") {
+      round = scene.round ?? legacyRoundFor(scene) ?? round
     }
   }
   return round

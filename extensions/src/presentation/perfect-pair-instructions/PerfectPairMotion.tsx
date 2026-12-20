@@ -21,11 +21,15 @@ type Timing = {
 
 export function PerfectPairMotion({
   clip,
+  animate = true,
+  repeat = false,
   onPosterUnavailable,
   onSweep,
   ...timing
 }: Timing & {
   clip: SceneClip
+  animate?: boolean
+  repeat?: boolean
   onPosterUnavailable?: () => void
   onSweep?: (active: boolean) => void
 }) {
@@ -35,7 +39,8 @@ export function PerfectPairMotion({
       className="pp-motion__media"
       videoUrl={`${url}.mp4`}
       posterUrl={`${url}.jpg`}
-      loop={clip === "winner"}
+      play={animate}
+      loop={clip === "winner" || repeat}
       closingPrelude={clip === "tribute"}
       holdPoster={clip === "tribute"}
       onPosterUnavailable={onPosterUnavailable}
@@ -51,6 +56,8 @@ export function PerfectPairScene({
   subtitle,
   names,
   imageUrl,
+  animate,
+  repeat,
   ...timing
 }: Timing & {
   clip: "opening" | "round" | "tribute"
@@ -58,6 +65,8 @@ export function PerfectPairScene({
   subtitle?: string
   names?: string
   imageUrl?: string
+  animate?: boolean
+  repeat?: boolean
 }) {
   return (
     <section
@@ -70,7 +79,7 @@ export function PerfectPairScene({
       }
       data-own-dissolve={clip === "tribute" ? "" : undefined}
     >
-      <PerfectPairMotion clip={clip} {...timing} />
+      <PerfectPairMotion clip={clip} animate={animate} repeat={repeat} {...timing} />
       {clip === "tribute" && (
         <div className="pp-motion__petals" aria-hidden="true">
           <i />
@@ -158,7 +167,7 @@ export function PerfectPairPodium({
         timing.reducedMotion || (timing.elapsedMs ?? 0) >= 4000 ? "" : undefined
       }
     >
-      <PerfectPairMotion clip="podium" {...timing} />
+      <PerfectPairMotion clip="podium" repeat {...timing} />
       <div className="pp-podium__heading" data-studio-element="title">
         <StageFitText
           className="pp-motion__fit"

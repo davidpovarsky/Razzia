@@ -153,7 +153,9 @@
   border-radius: 14px;
 }
 
-.tzv4-stage[data-perfect-pair-theme] .choice-slot .answer-card .answer-index,
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family])
+  .choice-slot[data-answer-layout]
+  .answer-index,
 .tzv4-stage[data-perfect-pair-theme] .photo-option .photo-choice-label {
   color: var(--pp-forest);
   background: linear-gradient(145deg, #fff5ce, #dcba78 55%, #c1984d);
@@ -236,4 +238,158 @@
     #ddbd6650 22%,
     transparent 65%
   );
+}
+
+.tzv4-stage[data-perfect-pair-theme]
+  :is(
+    .q-text,
+    .photo-question-head,
+    .q-note,
+    .interlude-title,
+    .interlude-sub,
+    .stage-round-pill,
+    .eyebrow,
+    .team-name,
+    .team-score,
+    .team-rank,
+    .pp-instructions
+  ) {
+  font-family: var(--pp-font);
+  font-weight: 600;
+}
+.tzv4-stage[data-perfect-pair-theme] :is(.answer-title, .photo-option-label) {
+  font-family: var(--pp-font);
+  font-weight: 500;
+}
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family])
+  .choice-slot[data-answer-layout][data-result]
+  .answer-index {
+  color: #183c34;
+  background: linear-gradient(145deg, #fff3ce 14%, #e7c481 57%, #c39a55);
+  border: 3px solid #b28c4e;
+  box-shadow:
+    inset 0 0 0 2px #fff4d5,
+    0 4px 7px #10201777;
+  font-family: var(--pp-font);
+  font-weight: 650;
+  text-shadow: none;
+}
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family])
+  .countdown-floater {
+  background: url("/tadazz-show/celebrations/perfect-pair/1.2.0/timer-clock.webp")
+    center / contain no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family])
+  .countdown-floater
+  .countdown-value {
+  top: 53%;
+  translate: 0 -50%;
+  margin: 0;
+  font-family: var(--pp-font);
+  font-weight: 650;
+  color: #fff6d7;
+  padding: 0;
+}
+.tzv4-stage[data-perfect-pair-theme]:not([data-original-family])
+  .countdown-floater
+  .countdown-value.timer-low {
+  color: #ff9186;
+}
+.tzv4-stage[data-perfect-pair-theme]:has([data-v4="question-frame"])
+  :is(.rail, .ambient, .veil),
+.tzv4-stage[data-perfect-pair-theme] .choice-slot.tz-card::before {
+  display: none;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  .answers[data-answer-layout="image"]
+  [data-full-card-result-fill] {
+  z-index: 1 !important;
+  opacity: 0.52 !important;
+  mix-blend-mode: multiply;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  .answers[data-answer-layout="image"]
+  .answer-title {
+  position: relative;
+  z-index: 2;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .pp-scoreboard-trophy {
+  position: absolute;
+  left: 5%;
+  top: 28%;
+  width: 33%;
+  height: 64%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px #061d17);
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .leader-head {
+  top: 9%;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .leader-head
+  h2 {
+  font-family: var(--pp-font);
+  color: #fff2ce;
+  font-size: 82px;
+  font-weight: 650;
+  text-shadow: 0 4px 14px #071f19;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .leader-board {
+  inset: 24% 7% auto 41%;
+  width: auto;
+  gap: 16px;
+}
+.tzv4-stage[data-perfect-pair-theme] [data-perfect-pair-scoreboard] .team-row {
+  display: grid;
+  grid-template-columns: 93px minmax(0, 1fr) max-content;
+  gap: 20px;
+  height: 120px;
+  border-color: #c7a46b;
+  background: linear-gradient(143deg, #f9efd8, #ded0af);
+  color: #183c34;
+  box-shadow:
+    inset 0 0 0 2px #fff2cf,
+    0 7px #9a7847,
+    0 15px 25px #06231977;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .team-row[data-place="1"] {
+  background: linear-gradient(141deg, #fff3cf, #edd298);
+}
+.tzv4-stage[data-perfect-pair-theme] [data-perfect-pair-scoreboard] .team-icon {
+  display: none;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  :is(.team-name, .team-score) {
+  color: #183c34;
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+.tzv4-stage[data-perfect-pair-theme]
+  [data-perfect-pair-scoreboard]
+  .team-score {
+  direction: ltr;
+  text-align: right;
+}
+.tzv4-stage[data-perfect-pair-theme][data-native-layout="portrait"]
+  [data-perfect-pair-scoreboard]
+  .pp-scoreboard-trophy {
+  display: none;
+}
+.tzv4-stage[data-perfect-pair-theme][data-native-layout="portrait"]
+  [data-perfect-pair-scoreboard]
+  .leader-board {
+  inset: auto;
 }
