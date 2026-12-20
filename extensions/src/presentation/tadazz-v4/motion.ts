@@ -520,7 +520,10 @@ export class TadazzV4Motion {
       ".countdown-floater, [data-question-entrance-clock]",
     )
 
-    if (this.stage.hasAttribute("data-through-the-years")) {
+    if (
+      this.stage.hasAttribute("data-through-the-years") ||
+      this.stage.getAttribute("data-theme-palette") === "the-big-12"
+    ) {
       this.anniversaryEntrance(question, 1.04, delay)
       this.anniversaryEntrance(clock, 1.7, delay + 60)
       return

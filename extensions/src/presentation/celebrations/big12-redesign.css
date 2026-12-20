@@ -100,11 +100,17 @@
   border: 2px solid #e7bbd1;
   box-shadow: none;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater {
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .countdown-floater {
   background: transparent;
   border: 0;
   box-shadow: none;
   border-radius: 0;
+  padding: 0 !important;
+}
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater::before,
+.tzv4-stage[data-theme-palette="the-big-12"] .countdown-floater::after {
+  content: none;
 }
 .tzv4-stage[data-theme-palette="the-big-12"]:not(
     [data-native-layout="portrait"]
@@ -129,21 +135,34 @@
   stroke-width: 3;
   filter: none;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring .timer-track {
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .countdown-ring
+  .timer-track {
   stroke: #c8afc1;
+  stroke-width: 3;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-ring .timer-progress {
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .countdown-ring
+  .timer-progress {
   stroke: #9c385e;
+  stroke-width: 3;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-value {
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .countdown-floater
+  .countdown-value {
   top: 57%;
+  padding: 0;
+  color: var(--big12-plum);
+  font-weight: 650;
   width: 100%;
   transform: translateY(-50%);
   font-size: 54px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
-.tzv4-stage[data-theme-palette="the-big-12"] .countdown-value.timer-low {
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .countdown-floater
+  .countdown-value.timer-low {
   color: #a44743;
   text-shadow: none;
 }
@@ -693,4 +712,93 @@
     .tdz-live-lobby::after {
     display: none;
   }
+}
+
+.tzv4-stage[data-theme-palette="the-big-12"]:not(
+    [data-native-layout="portrait"]
+  )
+  .stage-round-pill {
+  right: 347px;
+  padding: 8px 19px;
+  border: 2px solid #e7bbd1;
+  background: var(--big12-paper);
+  color: var(--big12-plum);
+  box-shadow: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:has([data-v4="question-frame"])
+  :is(.rail, .ambient, .veil) {
+  display: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout][data-result]
+  .answer-index:has(.big12-choice-mark) {
+  inset: -29px auto auto 11px;
+  width: 105px;
+  height: 125px;
+  transform: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot.is-text-answer[data-result]
+  .answer-index:has(.big12-choice-mark) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-card {
+  display: flex;
+  flex-direction: column;
+  height: 512px;
+  background:
+    var(--big12-card-art) center / 100% 100% no-repeat,
+    #fff4e2;
+  padding: 14px 17px 56px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-figure
+  .tz-photo-frame {
+  border: 3px solid #fffdf8;
+  border-radius: 18px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-figure
+  .answer-title {
+  color: var(--big12-plum);
+  background: #fff4e2;
+  font-weight: 600;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  [data-v4-choice]
+  :is(.result-percentage, .photo-choice-result) {
+  inset: auto 19px 11px auto;
+  translate: none;
+  color: #482a54;
+  background: #fff9f1;
+  min-width: 82px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"]:not([data-original-family])
+  .choice-slot.is-correct
+  .result-percentage {
+  color: #244c35;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout="image"][data-result]
+  .answer-card {
+  height: auto;
+  min-height: 350px;
+}
+.tzv4-stage[data-theme-palette="the-big-12"][data-native-layout="portrait"]:not(
+    [data-original-family]
+  )
+  .choice-slot[data-answer-layout][data-result]
+  .answer-index:has(.big12-choice-mark) {
+  width: 82px;
+  height: 103px;
 }

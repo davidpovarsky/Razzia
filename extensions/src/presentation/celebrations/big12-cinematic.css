@@ -92,10 +92,19 @@
   );
 }
 .tdz-scored-winner[data-big12-motion-winner] .tdz-scored-winner-copy {
+  position: absolute;
   inset: 19% 9% 25% 56%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  padding: 22px;
-  gap: 24px;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(14px, 2cqi, 34px);
+  gap: clamp(6px, 0.7cqi, 14px);
   background: rgb(65 31 73 / 86%);
   border-radius: 28px;
   font-family: inherit;
@@ -110,8 +119,11 @@
   text-shadow: none;
 }
 .tdz-scored-winner[data-big12-motion-winner] .tdz-scored-winner-copy h1 {
-  font-size: clamp(46px, 5cqi, 100px);
+  max-width: 100%;
+  font-size: clamp(44px, 4.8cqi, 96px);
   overflow-wrap: anywhere;
+  text-wrap: balance;
+  white-space: normal;
 }
 .tdz-scored-winner[data-big12-motion-winner] .tdz-scored-winner-copy strong {
   font-variant-numeric: tabular-nums;
