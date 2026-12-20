@@ -80,8 +80,8 @@
 
 .tzv4-stage[data-theme-palette][data-through-the-years] .q-frame .eyebrow {
   color: var(--years-ink);
-  background: var(--years-parchment);
-  border: 1px solid var(--years-brass);
+  background: none;
+  border: 0;
   box-shadow: none;
   font-weight: 500;
 }
@@ -91,8 +91,8 @@
   .answer-card {
   --answer-caption-ink: var(--years-ink);
   color: var(--years-ink);
-  border-color: #ece1c5;
-  background: var(--years-parchment)
+  border: 0;
+  background: transparent
     url("/tadazz-show/celebrations/through-the-years/1.2.0/art/paper-card.png")
     center / 100% 100% no-repeat;
 }
@@ -111,9 +111,9 @@
   align-items: end;
   justify-items: center;
   box-sizing: border-box;
-  width: 70px;
-  height: 106px;
-  padding: 0 0 12px;
+  width: 98px;
+  height: 140px;
+  padding: 0 0 17px;
   border: 0;
   color: var(--years-ink);
   background: transparent
@@ -130,25 +130,22 @@
   width: calc(25px / var(--scale));
   height: calc(38px / var(--scale));
   padding-block-end: calc(4.5px / var(--scale));
-  font-size: calc(15px / var(--scale));
+  font-size: calc(18px / var(--scale));
 }
 
 .tzv4-stage[data-through-the-years] [data-v4-choice] {
   --result-card-accent: #b99a64;
-  --result-card-strength: 46%;
-  --result-card-verdict-strength: 51%;
+  --result-card-fill: #d9b977;
   --result-label-surface: #fff6e5;
   --result-label-ink: #342126;
 }
 
 .tzv4-stage[data-through-the-years] [data-v4-choice].is-correct {
-  --result-card-accent: #36734d;
-  --result-card-strength: var(--result-card-verdict-strength);
+  --result-card-fill: #75c58a;
 }
 
 .tzv4-stage[data-through-the-years] [data-v4-choice].is-incorrect {
-  --result-card-accent: #a44743;
-  --result-card-strength: var(--result-card-verdict-strength);
+  --result-card-fill: #eb8a87;
 }
 
 .tzv4-stage[data-through-the-years]
@@ -174,6 +171,19 @@
     center / contain no-repeat;
   border: 0;
   box-shadow: none;
+  right: 64px;
+  top: 62px;
+  width: 250px;
+  height: 276px;
+  container-type: inline-size;
+}
+
+.tzv4-stage[data-native-layout="portrait"][data-through-the-years]
+  .countdown-floater {
+  top: 23px;
+  right: 24px;
+  width: 200px;
+  height: 220px;
 }
 
 .tzv4-stage[data-through-the-years] .countdown-floater::before,
@@ -184,7 +194,7 @@
 
 .tzv4-stage[data-through-the-years] .countdown-floater .countdown-ring {
   position: absolute;
-  inset: 31% 23% 11%;
+  inset: 33% 25% 17%;
   width: auto;
   height: auto;
 }
@@ -204,16 +214,19 @@
   )
   .countdown-floater
   .countdown-value {
-  top: 60%;
-  inset-inline: 0;
+  top: 58%;
+  inset-inline: 23%;
+  width: auto;
   margin: 0;
   padding: 0;
   color: var(--years-ink);
-  font-size: 40px;
+  font-size: 12.5cqw;
   font-weight: 650;
   line-height: 1;
   text-shadow: none;
   transform: translateY(-50%);
+  text-align: center;
+  white-space: nowrap;
   direction: ltr;
 }
 
@@ -309,7 +322,7 @@
   gap: 18px;
   padding: 24px;
   color: #fff2de;
-  background: linear-gradient(90deg, transparent, #342126c9);
+  background: none;
   text-shadow: none;
   text-align: center;
 }
@@ -362,7 +375,9 @@
 
 .tdz-scored-winner[data-through-years-winner] .tdz-scored-winner-copy strong {
   justify-self: center;
-  background: #642b3b;
+  background: none;
+  border: 0;
+  box-shadow: none;
   font-variant-numeric: tabular-nums;
   direction: ltr;
 }
@@ -436,5 +451,160 @@
   )
   .choice-slot[data-answer-layout]
   .answer-index {
-  font-size: calc(15px / var(--scale));
+  font-size: calc(18px / var(--scale));
+}
+
+/* Theme artwork is the surface. Keep every label within its own safe inset. */
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .q-frame {
+  left: 98px;
+  right: 352px;
+  width: auto;
+}
+
+.tzv4-stage[data-through-the-years] .q-frame .eyebrow::before,
+.tzv4-stage[data-through-the-years] .q-frame .eyebrow::after,
+.tzv4-stage[data-through-the-years] .spotlight-top::after {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout]::before,
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout]::after {
+  display: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] .answer-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  overflow: hidden;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] .answer-figure {
+  box-sizing: border-box;
+  padding: 6% 12% 12%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="text"] .answer-figure {
+  padding-inline: 16%;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] .answer-title {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"] .tz-photo-frame {
+  border-width: 4px;
+  outline-color: #8b6a3c;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout="image"] .tz-photo-frame::after {
+  inset: -3px;
+  background-size: 20px 20px;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] .answer-index {
+  position: absolute;
+  inset: 4px auto auto 8px;
+  max-width: 27%;
+  min-width: 0;
+  margin: 0;
+  z-index: 5;
+  filter: none;
+  text-shadow: none;
+  transform: none;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  .choice-slot[data-answer-layout] .result-percentage {
+  inset: auto 10% 9% auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--years-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-weight: 750;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .answers[data-count="4"]:not(.recap-answers) {
+  inset: 327px 98px 147px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question .photo-options[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]:not(
+    [data-native-layout="portrait"]
+  )
+  .photo-question[data-years-no-main-photo] .photo-options {
+  inset: 285px 98px 110px;
+  width: auto;
+  height: auto;
+  gap: 18px 24px;
+}
+
+.tzv4-stage[data-theme-palette][data-through-the-years]
+  :is(.spotlight-top, .interlude-mini, .q-frame .eyebrow) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--years-ink);
+  text-shadow: none;
+}
+
+.through-years-results-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.through-years-scene[data-through-years-clip="results"]
+  .through-years-scene-copy {
+  inset: 22% 9% 24% 51%;
 }

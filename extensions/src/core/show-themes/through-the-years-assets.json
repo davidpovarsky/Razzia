@@ -145,5 +145,19 @@
     "kind": "image",
     "sha256": "567e5795535275d9d651bbdaa19870f40bdeccd5ace9fb7eed4271e560490f6a",
     "bytes": 89653
+  },
+  {
+    "id": "through-the-years.anniversary.lobby-delta",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/join-20261220.png",
+    "kind": "image",
+    "sha256": "681ee26f4bf3b237bdf36ba5ba57f53cee95b8dfb79508b04aacdd19eec86d23",
+    "bytes": 1995426
+  },
+  {
+    "id": "through-the-years.anniversary.results-delta",
+    "url": "/tadazz-show/celebrations/through-the-years/1.2.0/art/results-20261220.png",
+    "kind": "image",
+    "sha256": "38a33302a97f1a631342836199cdc72cdacfa765955311ee1503a90077fb4d42",
+    "bytes": 1923923
   }
 ]

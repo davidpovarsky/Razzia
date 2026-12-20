@@ -78,7 +78,7 @@ export function isThroughTheYearsSceneEnabled(
 export function throughTheYearsClip(
   theme: { id: string; version: string } | undefined,
   scene: ThroughTheYearsAuthoredScene,
-): "opening" | "round" | "tribute" | undefined {
+): "opening" | "round" | "results" | "tribute" | undefined {
   if (
     !isThroughTheYearsTheme(theme) ||
     scene.mediaUrl ||
@@ -95,6 +95,14 @@ export function throughTheYearsClip(
 
   if (scene.kind !== "transition") {
     return
+  }
+
+  // The built-in title remains recognizable after a catalogue copy gets a UUID.
+  if (
+    scene.id === "results-are-in" ||
+    scene.title?.trim() === "The Results Are In…"
+  ) {
+    return "results"
   }
 
   // Installed copies have generated UUIDs. Recognize the original catalogue

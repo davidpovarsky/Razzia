@@ -699,7 +699,7 @@ const celebrationCoverThemes = legacyCelebrations.map((previous) => {
       })),
     )
     const backgrounds = {
-      lobby: "lobby",
+      lobby: "lobby-delta",
       question: "gameplay",
       answerCards: "gameplay",
       voting: "gameplay",
