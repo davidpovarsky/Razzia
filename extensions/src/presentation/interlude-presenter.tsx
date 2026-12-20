@@ -189,6 +189,7 @@ export const InterludePresenter = ({
               ref={videoRef}
               src={interlude.url}
               autoPlay={!paused}
+              loop={interlude.advance !== "onMediaEnd"}
               onEnded={() => {
                 if (
                   !paused &&

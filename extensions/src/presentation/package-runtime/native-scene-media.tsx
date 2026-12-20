@@ -54,6 +54,12 @@ export function PackageNativeSceneMedia({
       showControls={descriptor?.showControls}
       muted={!soundEnabled || descriptor?.muted}
       endBehavior={descriptor?.endBehavior}
+      advanceOnMediaEnd={
+        descriptor
+          ? descriptor.advance === "onMediaEnd" ||
+            (descriptor.advance !== "manual" && descriptor.endBehavior === "advanceNext")
+          : interlude?.advance === "onMediaEnd"
+      }
       lottieUrl={descriptor?.lottieUrl}
       lottieFit={descriptor?.lottieFit}
       lottieLoop={descriptor?.lottieLoop}

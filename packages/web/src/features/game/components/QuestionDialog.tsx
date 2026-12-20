@@ -57,6 +57,7 @@ const QuestionDialog = ({
               className={clsx(mediaHeight, "w-full rounded-md object-contain")}
               src={media.url}
               autoPlay
+              loop
               controls
             />
           )}

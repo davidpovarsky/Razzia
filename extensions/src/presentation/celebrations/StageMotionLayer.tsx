@@ -243,7 +243,7 @@ export function StageMotionLayer({
             setReady(true)
             onSweep?.(true)
           }}
-          onEnded={holdPoster || holdPosterUrl
+          onEnded={!loop && (holdPoster || holdPosterUrl)
             ? () => {
                 setEnded(true)
                 setReady(false)
