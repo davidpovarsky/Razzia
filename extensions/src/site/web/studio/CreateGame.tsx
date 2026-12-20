@@ -4,6 +4,7 @@ import Loader from "@razzia/web/components/Loader"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { MyGames } from "./MyGames"
+import { GameExperienceLinks } from "../marketing/GameExperienceLinks"
 
 export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
   const t = useSiteText()
@@ -66,6 +67,7 @@ export function CreateGame({ refresh }: { refresh: () => Promise<unknown> }) {
           <SiteLink primary className="btn" href="/studio/explore">
             {t("Browse ready-made games")}
           </SiteLink>
+          <GameExperienceLinks destination="studio" />
         </article>
         <article className="editor-panel">
           <h2>{t("Create your own game")}</h2>

@@ -1,3 +1,4 @@
+import experienceStyles from "./game-experience.css?inline"
 import { useEffect, useId, useRef, useState } from "react"
 import { SlidersHorizontal } from "lucide-react"
 import {
@@ -20,10 +21,18 @@ import {
   staffPartyTemplate,
 } from "./staff-party-template"
 import { staffTemplateCopy } from "./staff-party-template-copy"
+import {
+  gameExperience,
+  gameExperienceFilters,
+  gameExperienceLabels,
+  matchesGameExperience,
+  type GameExperienceFilter,
+} from "./game-experience"
 
 export interface ReadyMadeFilters extends ExtraFilters {
   occasion: string
   query: string
+  experience: GameExperienceFilter
 }
 
 const key = "tadazz-gallery-filters-v1"
@@ -32,6 +41,7 @@ const key = "tadazz-gallery-filters-v1"
 export function ReadyMadeGames({
   search = "",
   occasion,
+  initialExperience = "all",
   open,
   preview,
   useGame,
@@ -41,6 +51,7 @@ export function ReadyMadeGames({
 }: {
   search?: string
   occasion?: string | null
+  initialExperience?: GameExperienceFilter
   open: (game: Game) => void
   preview: (game: Game) => void
   useGame: (game: Game) => void
@@ -64,6 +75,7 @@ export function ReadyMadeGames({
         ...defaultExtraFilters,
         occasion: getOccasion(occasion)?.id ?? "",
         query: "",
+        experience: initialExperience,
       },
   )
   useEffect(() => {
@@ -100,6 +112,7 @@ export function ReadyMadeGames({
   const games = prioritiseCatalogue(
     galleryCatalogue.filter(
       (game) =>
+        matchesGameExperience(game, filters.experience) &&
         (!filters.occasion || matchesOccasion(game.id, filters.occasion)) &&
         matchesExtraFilters(game, filters) &&
         matchesCatalogueSearch(
@@ -107,7 +120,11 @@ export function ReadyMadeGames({
             t(game.title),
             t(game.desc),
             t(game.category),
+            t(gameExperienceLabels[gameExperience(game)]),
             t(game.themeName),
+            ...gameOccasions
+              .filter((collection) => collection.games.includes(game.id))
+              .map((collection) => t(collection.title)),
             ...(game.id === "classroom" ? ["Class Files"] : []),
             ...game.audience.map((a) => t(a)),
           ].join(" "),
@@ -119,11 +136,13 @@ export function ReadyMadeGames({
   )
   const staffCopy = staffTemplateCopy(i18n.resolvedLanguage ?? i18n.language)
   const includeStaffTemplate =
+    matchesGameExperience(staffGame, filters.experience) &&
     matchesStaffTemplateFilters(filters) &&
     matchesCatalogueSearch(
       [
         staffPartyTemplate.title,
         t(staffGame.desc),
+        t(gameExperienceLabels[gameExperience(staffGame)]),
         staffCopy.summary,
         staffCopy.badge,
         t("Staff Parties"),
@@ -147,6 +166,26 @@ export function ReadyMadeGames({
       aria-label={t("Ready-made games")}
       dir={i18n.dir()}
     >
+      <style>{experienceStyles}</style>
+      <div
+        className="catalogue-experience-options"
+        role="group"
+        aria-label={t("Game type")}
+      >
+        {gameExperienceFilters.map((experience) => (
+          <SiteButton
+            key={experience}
+            type="button"
+            className="catalogue-experience-chip"
+            variant={filters.experience === experience ? "primary" : "secondary"}
+            aria-pressed={filters.experience === experience}
+            data-gallery-experience={experience}
+            onClick={() => setFilters((current) => ({ ...current, experience }))}
+          >
+            {t(gameExperienceLabels[experience])}
+          </SiteButton>
+        ))}
+      </div>
       <div
         className="store-tools"
         onKeyDown={(event) => {
@@ -181,7 +220,7 @@ export function ReadyMadeGames({
               }))
             }
           >
-            <option value="">{t("All games")}</option>
+            <option value="">{t("All occasions")}</option>
             {gameOccasions
               .filter(
                 (entryOccasion) =>
@@ -300,12 +339,17 @@ export function ReadyMadeGames({
         ))}
       </div>
       {!entries.length && (
-        <div className="empty-results">
+        <div className="empty-results" role="status">
           <p>{t("No games found")}</p>
           <SiteButton
             className="btn ghost"
             onClick={() =>
-              setFilters({ ...defaultExtraFilters, occasion: "", query: "" })
+              setFilters({
+                ...defaultExtraFilters,
+                occasion: "",
+                query: "",
+                experience: "all",
+              })
             }
           >
             {t("Clear filters")}

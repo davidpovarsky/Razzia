@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react"
+import { useRouterState } from "@tanstack/react-router"
 import { ReadyMadeGames } from "../marketing/ReadyMadeGames"
+import { gameExperienceFilter } from "../marketing/game-experience"
 import { createPublicPreviewProvider } from "../../components/game-preview/public-provider"
 import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
 import catalogueStyles from "../marketing/catalogue.css?inline"
@@ -8,6 +10,12 @@ import { useSiteText } from "../../locales"
 
 export function StudioPublicGallery({ search }: { search: string }) {
   const t = useSiteText()
+  const experience = useRouterState({
+    select: (state) =>
+      gameExperienceFilter(
+        new URLSearchParams(state.location.searchStr).get("experience"),
+      ),
+  })
   const provider = useMemo(createPublicPreviewProvider, [])
   const [installing, setInstalling] = useState<string | null>(null)
   const [error, setError] = useState("")
@@ -56,7 +64,9 @@ export function StudioPublicGallery({ search }: { search: string }) {
         </p>
       )}
       <ReadyMadeGames
+        key={experience}
         search={search}
+        initialExperience={experience}
         installing={installing}
         open={(game) =>
           window.location.assign(

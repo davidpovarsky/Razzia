@@ -26,6 +26,7 @@ import {
 import { useState, type CSSProperties } from "react"
 import { gamePreviewCover } from "./game-preview-covers"
 import { gameOccasions } from "./game-occasions"
+import { gameExperience, gameExperienceLabels } from "./game-experience"
 import { isOriginalThemeId } from "../../../core/show-themes/original-theme-families"
 import { GamePreviewSurface } from "../../components/game-preview/game-preview-surface"
 import {
@@ -179,7 +180,9 @@ export function GameCard({
             </p>
           </div>
           <div className="game-meta">
-            <span>{t(game.category)}</span>
+            <span data-game-experience={gameExperience(game)}>
+              {t(gameExperienceLabels[gameExperience(game)])}
+            </span>
             <span>{catalogueCountLabel(game)}</span>
             <span>
               {t("{{range}} min", { range: game.time.replace(" min", "") })}

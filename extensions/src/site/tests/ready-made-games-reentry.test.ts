@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { galleryCatalogue } from "../web/marketing/Catalogue"
 import { ReadyMadeGames } from "../web/marketing/ReadyMadeGames"
 import { matchesOccasion } from "../web/marketing/game-occasions"
+import type { GameExperienceFilter } from "../web/marketing/game-experience"
 
 const testLocale = vi.hoisted(() => ({ language: "en" as "en" | "he" }))
 
@@ -47,13 +48,18 @@ vi.mock("../web/shared/SiteButton", () => ({
 const filterKey = "tadazz-gallery-filters-v1"
 const storage = new Map<string, string>()
 
-function enterGallery(occasion?: string | null, search = "") {
+function enterGallery(
+  occasion?: string | null,
+  search = "",
+  initialExperience?: GameExperienceFilter,
+) {
   // MarketingSite unmounts the gallery outside view=store and supplies null
   // for a normal entry. Studio mounts the same component without occasion.
   return renderToStaticMarkup(
     createElement(ReadyMadeGames, {
       occasion,
       search,
+      initialExperience,
       open: vi.fn(),
       preview: vi.fn(),
       useGame: vi.fn(),
@@ -83,6 +89,40 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+describe("game experience filters", () => {
+  it("partitions the existing public inventory while keeping both actions", () => {
+    const all = enterGallery()
+    const quiz = enterGallery(null, "", "quiz-party")
+    const story = enterGallery(null, "", "story")
+
+    expect(all).toContain('aria-pressed="true" data-gallery-experience="all"')
+    expect(visibleIds(story)).toEqual(["office-plot-twist", "story"])
+    expect(visibleIds(quiz)).toContain("birthday-spotlight")
+    expect(visibleIds(quiz)).toContain("staff-party")
+    expect([...visibleIds(quiz), ...visibleIds(story)].sort()).toEqual(fullCatalogueIds)
+    expect(story).toContain('data-game-experience="story"')
+    expect(story).toContain('data-catalogue-preview="office-plot-twist"')
+    expect(story).toContain('data-catalogue-open="office-plot-twist"')
+  })
+
+  it("intersects experience, the existing occasion, and search", () => {
+    expect(visibleIds(enterGallery("staff", "", "story"))).toEqual(["office-plot-twist"])
+    expect(visibleIds(enterGallery("staff", "", "quiz-party"))).toEqual(["staff-party"])
+    expect(visibleIds(enterGallery(null, "Family Events", "story"))).toEqual(["story"])
+    expect(enterGallery("birthday", "", "story")).toContain("No games found")
+  })
+
+  it("renders localized filters and card labels in Hebrew", () => {
+    testLocale.language = "he"
+    const html = enterGallery(null, "", "story")
+
+    expect(html).toContain('dir="rtl"')
+    expect(html).toContain("חידונים ומשחקי מסיבה")
+    expect(html).toContain("משחקי יצירת סיפורים")
+    expect(html).toContain('aria-pressed="true" data-gallery-experience="story"')
+  })
+})
+
 describe("ready-made gallery re-entry", () => {
   it("shows the full catalogue after a previous visit searched for School", () => {
     storage.set(
@@ -94,7 +134,7 @@ describe("ready-made gallery re-entry", () => {
 
     expect(visibleIds(html)).toEqual(fullCatalogueIds)
     expect(searchValue(html)).toBe("")
-    expect(html).toContain('<option value="" selected="">All games</option>')
+    expect(html).toContain('<option value="" selected="">All occasions</option>')
   })
 
   it.each([{ duration: "long" }, { audience: "Schools" }, { format: "Story" }])(

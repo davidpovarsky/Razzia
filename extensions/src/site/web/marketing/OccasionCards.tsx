@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react"
 import { useSiteText } from "../../locales"
 import { SiteLink } from "../shared/SiteLink"
 import { galleryCatalogue, Cover } from "./Catalogue"
+import { GameExperienceLinks } from "./GameExperienceLinks"
 import { occasionHref } from "./game-occasions"
 import { featuredOccasions, occasionCover } from "./occasion-cover"
 import { staffPartyTemplate } from "./staff-party-template"
@@ -24,6 +25,7 @@ export function OccasionCards() {
             <p>{t("Choose an occasion, pick a game and make it your own.")}</p>
           </div>
         </div>
+        <GameExperienceLinks destination="public" />
         <div className="featured-grid occasion-cards">
           {featuredOccasions.map((occasion) => {
             const staff = occasion.templates?.includes(staffPartyTemplate.id)

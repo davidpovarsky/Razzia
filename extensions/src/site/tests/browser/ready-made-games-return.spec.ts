@@ -5,6 +5,9 @@ async function expectReturnedFilters(page: Page) {
   await expect(gallery).toBeVisible()
   await expect(gallery.getByLabel("Occasion")).toHaveValue("family")
   await expect(
+    gallery.getByRole("button", { name: "Quiz & Party Games" }),
+  ).toHaveAttribute("aria-pressed", "true")
+  await expect(
     gallery.getByRole("searchbox", { name: "Search games" }),
   ).toHaveValue("Guess")
   const trigger = gallery.locator(".catalogue-filter-trigger")
@@ -32,6 +35,7 @@ test("public catalogue preserves same-visit filters on product and preview retur
   await page.goto("/?view=store&occasion=family&lng=en")
   const gallery = page.getByRole("region", { name: "Ready-made games" })
   await expect(gallery).toBeVisible()
+  await gallery.getByRole("button", { name: "Quiz & Party Games" }).click()
   await gallery.getByRole("searchbox", { name: "Search games" }).fill("Guess")
   await gallery.locator(".catalogue-filter-trigger").click()
   await gallery.getByLabel("Duration", { exact: true }).selectOption("short")
@@ -66,6 +70,9 @@ test("public catalogue preserves same-visit filters on product and preview retur
   await expect(gallery).toBeVisible()
   await expect(gallery.getByLabel("Occasion")).toHaveValue("")
   await expect(
+    gallery.getByRole("button", { name: "All games", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true")
+  await expect(
     gallery.getByRole("searchbox", { name: "Search games" }),
   ).toHaveValue("")
   await expect(gallery.locator(".filter-count")).toHaveCount(0)
@@ -75,3 +82,32 @@ test("public catalogue preserves same-visit filters on product and preview retur
   await expect(gallery.getByLabel("Game format")).toHaveValue("")
   expect(errors).toEqual([])
 })
+
+
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 820, height: 1180 },
+]) {
+  test(`experience filters remain visible and operable at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    await page.goto("/?view=store&lng=en")
+    const gallery = page.getByRole("region", { name: "Ready-made games" })
+    const stories = gallery.getByRole("button", { name: "Story-Building Games" })
+    await expect(stories).toBeVisible()
+    await stories.focus()
+    await page.keyboard.press("Enter")
+    await expect(stories).toHaveAttribute("aria-pressed", "true")
+    await expect(gallery.locator("[data-catalogue-card]")).toHaveCount(2)
+    await gallery.getByLabel("Occasion").selectOption("staff")
+    const office = gallery.locator('[data-catalogue-card="office-plot-twist"]')
+    await expect(office).toBeVisible()
+    await expect(office.getByRole("button", { name: "Preview" })).toBeVisible()
+    await expect(office.getByRole("button", { name: "Use this game" })).toBeVisible()
+    await expect(gallery.locator("[data-catalogue-card]")).toHaveCount(1)
+    await gallery.getByRole("button", { name: "Quiz & Party Games" }).click()
+    await expect(gallery.locator('[data-catalogue-card="staff-party"]')).toBeVisible()
+    await expect(gallery.locator("[data-catalogue-card]")).toHaveCount(1)
+  })
+}

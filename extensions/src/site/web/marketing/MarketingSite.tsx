@@ -38,6 +38,12 @@ import { useRouter, useRouterState } from "@tanstack/react-router"
 import { siteText as t } from "../../locales"
 import { useTranslation } from "react-i18next"
 import { ReadyMadeGames, type ReadyMadeFilters } from "./ReadyMadeGames"
+import {
+  gameExperience,
+  gameExperienceFilter,
+  gameExperienceLabels,
+  type GameExperienceFilter,
+} from "./game-experience"
 import { HowToPlay } from "./HowToPlay"
 import { OccasionCards } from "./OccasionCards"
 import { InlineGamePreviewBoundary } from "../../components/game-preview/boundary"
@@ -80,7 +86,9 @@ export function MarketingSite() {
   const searchString = useRouterState({
     select: (state) => state.location.searchStr,
   })
-  const galleryOccasion = new URLSearchParams(searchString).get("occasion")
+  const galleryParams = new URLSearchParams(searchString)
+  const galleryOccasion = galleryParams.get("occasion")
+  const galleryExperience = gameExperienceFilter(galleryParams.get("experience"))
   const [view, setView] = useState(() => {
     const requested = new URLSearchParams(window.location.search).get("view")
 
@@ -115,6 +123,7 @@ export function MarketingSite() {
   const [menu, setMenu] = useState(false)
   const [galleryReturn, setGalleryReturn] = useState<{
     occasion: string | null
+    initialExperience: GameExperienceFilter
     filters: ReadyMadeFilters
   }>()
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
@@ -128,7 +137,9 @@ export function MarketingSite() {
 
       if (requested === "store") {
         setGalleryReturn((previous) =>
-          previous?.occasion === parameters.get("occasion")
+          previous?.occasion === parameters.get("occasion") &&
+          previous.initialExperience ===
+            gameExperienceFilter(parameters.get("experience"))
             ? previous
             : undefined,
         )
@@ -173,9 +184,15 @@ export function MarketingSite() {
     const storeSearch =
       page === "store" &&
       ["product", "preview", "demo"].includes(view) &&
-      galleryReturn &&
-      galleryReturn.occasion !== null
-        ? { occasion: galleryReturn.occasion }
+      galleryReturn
+        ? {
+            ...(galleryReturn.occasion === null
+              ? {}
+              : { occasion: galleryReturn.occasion }),
+            ...(galleryReturn.initialExperience === "all"
+              ? {}
+              : { experience: galleryReturn.initialExperience }),
+          }
         : {}
 
     setView(page)
@@ -521,13 +538,19 @@ export function MarketingSite() {
               <ReadyMadeGames
                 key={searchString}
                 occasion={galleryOccasion}
+                initialExperience={galleryExperience}
                 initialFilters={
-                  galleryReturn && galleryReturn.occasion === galleryOccasion
+                  galleryReturn?.occasion === galleryOccasion &&
+                  galleryReturn.initialExperience === galleryExperience
                     ? galleryReturn.filters
                     : undefined
                 }
                 rememberFilters={(filters) =>
-                  setGalleryReturn({ occasion: galleryOccasion, filters })
+                  setGalleryReturn({
+                    occasion: galleryOccasion,
+                    initialExperience: galleryExperience,
+                    filters,
+                  })
                 }
                 open={open}
                 preview={openPreview}
@@ -555,7 +578,7 @@ export function MarketingSite() {
                         range: selected.time.replace(" min", ""),
                       })}
                     </span>
-                    <span>{t(selected.category)}</span>
+                    <span>{t(gameExperienceLabels[gameExperience(selected)])}</span>
                     <span>{catalogueCountLabel(selected)}</span>
                     <span dir="auto">{t(selected.themeName)}</span>
                   </div>

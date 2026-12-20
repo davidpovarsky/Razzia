@@ -1,0 +1,15 @@
+.catalogue-experience-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tds-space-2, 8px);
+  margin-block: var(--tds-space-3, 12px);
+  min-inline-size: 0;
+}
+
+.catalogue-experience-options .catalogue-experience-chip {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border-radius: 999px;
+  white-space: normal;
+}
