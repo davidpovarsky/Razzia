@@ -144,3 +144,19 @@
     }
   }
 }
+
+.tdz-join-phone-group[data-phone-unavailable] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+}
+.tdz-join-phone-group[data-phone-unavailable] .tdz-join-label:empty {
+  display: none;
+}
+.tdz-join-phone-group[data-phone-unavailable] .tdz-join-phone {
+  font-size: var(--join-label-size, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}

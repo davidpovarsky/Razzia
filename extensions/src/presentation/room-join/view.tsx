@@ -124,9 +124,15 @@ export function RoomJoinStack({
   return (
     <div className="tdz-join-stack" data-room-join-stack>
       {join.showPhone && (
-        <div className="tdz-join-phone-group">
+        <div
+          className="tdz-join-phone-group"
+          data-phone-unavailable={!join.dialNumber || undefined}
+        >
           <div className="tdz-join-label">
-            {phoneLabel ?? t("extensions:roster.phoneLabel", "CALL TO JOIN")}
+            {join.dialNumber
+              ? (phoneLabel ??
+                t("extensions:roster.phoneLabel", "CALL TO JOIN"))
+              : phoneLabel}
           </div>
           <div
             className="tdz-join-phone"
