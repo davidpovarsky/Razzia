@@ -1338,13 +1338,30 @@ body:has(.sp-stage[data-sp-motion]),
   top: var(--sp-podium-y);
   width: 25%;
   min-height: 0;
-  padding: 0.35em 0.39em;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.14em 0.45em;
+  padding: 0.34em 0.46em;
   translate: -50% -50%;
   background: var(--sp-paper);
   color: var(--sp-ink);
   box-shadow: 3px 5px 10px #1329384d;
   animation: sp-paper-enter 450ms calc(var(--sp-motion-delay) + var(--sp-podium-delay)) ease-out backwards;
   font-size: clamp(17px, 2.3cqw, 40px);
+}
+.sp-stage[data-sp-motion="leaderboard"] [data-staff-podium="true"] .sp-rank {
+  grid-row: span 2;
+}
+.sp-stage[data-sp-motion="leaderboard"] [data-staff-podium="true"] .sp-leader-name {
+  min-width: 0;
+  text-wrap: balance;
+}
+.sp-stage[data-sp-motion="leaderboard"] [data-staff-podium="true"] .sp-score {
+  grid-column: 2;
+  text-align: start;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: clamp(15px, 1.58cqw, 30px);
 }
 .sp-stage[data-sp-motion="leaderboard"] [data-staff-podium="true"] .sp-leaderboard li:nth-child(1) {
   --sp-podium-x: 50%;
