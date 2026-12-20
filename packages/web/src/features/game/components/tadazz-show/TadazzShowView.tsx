@@ -1021,11 +1021,11 @@ function TadazzShowContent(props: TadazzShowViewProps) {
       case "lobby":
         return (
           <TadazzLobbyScreen
-            hideRoster={role === "player"}
             inviteCode={
               scene.inviteCode ?? managerState.inviteCode ?? undefined
             }
             isManager={manager}
+            hideRoster={role === "player"}
             fullShowData={extensionState?.extras.lobbyFullShow}
             connectedCount={(extensionState?.extras.participation as { connected?: number } | undefined)?.connected}
             text={scene.text}
