@@ -13,7 +13,6 @@ import {
   createDefaultShowTheme,
   resolveSequenceTheme,
   type ThemeElementStyle,
-  type SceneConfig,
   type QuizExtrasV2,
   type SceneConfig,
 } from "@razzia/extensions/core"

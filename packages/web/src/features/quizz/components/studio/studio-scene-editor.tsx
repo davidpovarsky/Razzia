@@ -656,7 +656,6 @@ export const StudioSceneEditor = () => {
       ),
     },
   ]
-  const subtitleLimit = scene.kind === "answerRecap" ? 300 : 200
   let subtitleOrDesc = ""
 
   if ("subtitle" in scene && typeof scene.subtitle === "string") {
@@ -1220,7 +1219,7 @@ export const StudioSceneEditor = () => {
       {!usesNativeOpeningPreset &&
         (supportsSceneSubtitle(scene) ||
           scene.kind === "transition" ||
-          birthdayOpening || scene.kind === "opening") && (
+          birthdayOpening) && (
           <div
             className="flex flex-col gap-1.5"
             data-studio-edit-target="subtitle"
@@ -1266,7 +1265,7 @@ export const StudioSceneEditor = () => {
               }
               value={subtitleOrDesc}
               onChange={(e) => {
-                if (supportsSceneSubtitle(scene) || scene.kind === "opening") {
+                if (supportsSceneSubtitle(scene)) {
                   updateSceneConfig(sceneId, {
                     subtitle: e.target.value,
                   })
