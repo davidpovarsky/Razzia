@@ -5,6 +5,10 @@ import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import type { AudioExtras } from "../core/quiz-extras"
 import { PLATFORM_CLOSING_DURATION_MS } from "../core/platform-opening"
+import {
+  createPlatformAudioExtras,
+  PLATFORM_AUDIO_URLS,
+} from "../core/platform-audio-defaults"
 import { PlatformClosingBoundary } from "./platform-closing"
 import {
   AudioCuePlayer,
@@ -19,13 +23,21 @@ import {
 } from "./tadazz-audio-policy"
 
 describe("P0 Tadazz soundtrack policy", () => {
-  it("retains only the finale loop after the platform curtain closes", () => {
-    const at = (elapsedMs: number, soundtrackSlot: "finale" | "lobby") => {
+  it("uses the original finale recording at the platform curtain without interrupting a themed finale", () => {
+    const at = (
+      elapsedMs: number,
+      soundtrackSlot: "finale" | "lobby",
+      audioExtras?: AudioExtras,
+    ) => {
       const markup = renderToString(
         createElement(
           PlatformClosingBoundary,
           { elapsedMs },
-          createElement(AudioCuePlayer, { soundtrackSlot, autoPlay: false }),
+          createElement(AudioCuePlayer, {
+            soundtrackSlot,
+            audioExtras,
+            autoPlay: false,
+          }),
         ),
       )
 
@@ -38,7 +50,30 @@ describe("P0 Tadazz soundtrack policy", () => {
     expect(before.identity).toContain("soundtrack:finale")
     expect(before.loop).toBe(true)
     expect(at(PLATFORM_CLOSING_DURATION_MS, "finale")).toEqual(before)
-    expect(at(PLATFORM_CLOSING_DURATION_MS, "lobby").identity).toBe("")
+    expect(at(PLATFORM_CLOSING_DURATION_MS, "lobby").identity).toContain(
+      "platform-signature:closing",
+    )
+
+    const original = createPlatformAudioExtras()
+    expect(before.identity).toContain(PLATFORM_AUDIO_URLS.finale)
+    const custom: AudioExtras = {
+      ...original,
+      soundtrack: {
+        ...original.soundtrack,
+        finale: {
+          mode: "media",
+          url: "/media/custom-finale.mp3",
+          volume: 0.7,
+          fadeMs: 350,
+          startOffsetSeconds: 0,
+          loop: true,
+        },
+      },
+    }
+    expect(at(0, "finale", custom).identity).toContain("/media/custom-finale.mp3")
+    expect(at(PLATFORM_CLOSING_DURATION_MS, "finale", custom).identity).toContain(
+      "platform-signature:closing",
+    )
   })
 
   it("retains the finale bed across separately delivered closing and native status snapshots", () => {

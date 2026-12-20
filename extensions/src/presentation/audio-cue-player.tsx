@@ -712,7 +712,17 @@ export const AudioCuePlayer = ({
     // The original Creating Worlds recording belongs to the signature curtain.
     // The game keeps its selected music through its own finale or blessing.
     const signatureBed = PLATFORM_SOUNDTRACK_DEFAULTS.finale
-    if (signatureClosing && signatureBed?.url) {
+    if (
+      signatureClosing &&
+      signatureBed?.url &&
+      (selectedSoundtrackSlot !== "finale" ||
+        soundtrack?.url !== signatureBed.url ||
+        soundtrack.volume !== signatureBed.volume ||
+        soundtrack.loop !== signatureBed.loop ||
+        soundtrack.startOffsetSeconds !== signatureBed.startOffsetSeconds ||
+        sceneAudio?.mode === "custom" ||
+        showTrack !== undefined)
+    ) {
       return {
         identity: `${gameId ?? "g"}:platform-signature:closing`,
         url: signatureBed.url,
