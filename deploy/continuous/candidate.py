@@ -63,6 +63,13 @@ def environment(lines):
     return result
 
 
+def production_phone_lines(raw):
+    lines = json.loads(raw)
+    require(isinstance(lines, dict) and lines.get("il") == "+972772263533",
+            "unexpected Israeli phone configuration")
+    return json.dumps({**lines, "uk": "+443331124923"}, separators=(",", ":"))
+
+
 def run(args, timeout=20):
     result = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=timeout)
     if result.returncode:
@@ -166,6 +173,8 @@ def checked_manifest(state, receipt, manifest, state_path):
     env = environment(env_bytes.decode("utf-8").splitlines())
     require(not any(key.startswith("TADAZZ_RELEASE_") for key in env),
             "per-generation release settings belong to the provisioning manifest")
+    if host == "tadazz-quiz-server":
+        provisioned["TADA_SHARED_PHONE_LINES"] = production_phone_lines(env.get("TADA_SHARED_PHONE_LINES", "{}"))
     spec = {
         "slot": name, "revision": slot["revision"], "image": image, "port": slot["port"],
         "config": str(config), "runtime": str(runtime), "reservations": str(reservations),
@@ -204,6 +213,9 @@ def execute(plan, wait_seconds):
         container = anchor if name == plan["anchorSlot"] else inspect("container", "tadazz-generation-" + name)
         verify_generation_storage(container, name, slot, plan)
     anchor_env = environment(anchor["Config"]["Env"])
+    if "TADA_SHARED_PHONE_LINES" in plan["provisioned"]:
+        require(production_phone_lines(anchor_env.get("TADA_SHARED_PHONE_LINES", "{}"))
+                == plan["provisioned"]["TADA_SHARED_PHONE_LINES"], "non-UK phone configuration changed")
     ignore = {"PATH", *plan["provisioned"]}
     require(all(plan["env"].get(name) == value for name, value in anchor_env.items() if name not in ignore),
             "candidate runtime environment differs from active site settings")
@@ -232,6 +244,9 @@ def execute(plan, wait_seconds):
     verify_generation_storage(staged, plan["id"], plan["slot"], plan)
     require(environment(staged["Config"]["Env"]).get("TADAZZ_RELEASE_MAINTENANCE_ROLE") == "follower",
             "candidate must serve as a maintenance follower during overlap")
+    if "TADA_SHARED_PHONE_LINES" in plan["provisioned"]:
+        require(environment(staged["Config"]["Env"]).get("TADA_SHARED_PHONE_LINES")
+                == plan["provisioned"]["TADA_SHARED_PHONE_LINES"], "UK phone routing mismatch")
     deadline = time.monotonic() + wait_seconds
     while True:
         try:

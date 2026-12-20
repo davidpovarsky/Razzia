@@ -146,3 +146,35 @@ describe("dual regional joining", () => {
     expect(result.dialNumbers).toEqual({ il: lines.il, uk: undefined })
   })
 })
+
+it.each([
+  "+44 330 613 1984",
+  "03306131984",
+  "0044 (0)330 6131984",
+  "443306131984",
+])("routes saved UK line %s to A&A", (old) => {
+  const policy = {
+    joinMode: "both",
+    phoneRegion: "uk",
+    showPin: false,
+    showBothPhoneRegions: true,
+    dialNumbers: { uk: old, il: lines.il },
+  } as const
+  const expected = {
+    dialNumber: "+443331124923",
+    showPin: true,
+    pinRequired: true,
+  }
+  expect(projectLobbyJoin(policy)).toMatchObject({
+    ...expected,
+    dialNumbers: { il: lines.il, uk: expected.dialNumber },
+  })
+  expect(projectLobbyJoin(undefined, old)).toMatchObject(expected)
+  expect(projectLobbyJoin(undefined, undefined, () => old)).toMatchObject(
+    expected,
+  )
+  expect(
+    projectLobbyJoin(undefined, undefined, undefined, () => old),
+  ).toMatchObject(expected)
+  expect(policy.dialNumbers.uk).toBe(old)
+})

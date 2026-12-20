@@ -1,5 +1,8 @@
 import { inviteCodeValidator } from "@razzia/common/validators/auth"
-import { shouldShowLobbyPin } from "../../core/studio-timeline-schema"
+import {
+  publicLobbyLine,
+  shouldShowLobbyPin,
+} from "../../core/studio-timeline-schema"
 
 export type JoinRole = "manager" | "player" | "spectator"
 
@@ -78,7 +81,7 @@ function regionalDialParts(number: string, country?: "il" | "uk") {
 }
 
 export function formatLobbyDialNumber(number: string, country?: "il" | "uk") {
-  const parts = regionalDialParts(number, country)
+  const parts = regionalDialParts(publicLobbyLine(number) ?? number, country)
 
   if (!parts) {
     return number
