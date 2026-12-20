@@ -187,7 +187,7 @@ test("public topic selection covers both languages and only sends reviewed facts
   const f = fixture(t)
   const staff = await f.handle("Looking for a staff party game", "staff")
   assert.match(staff.text, /https:\/\/tadazz\.com\/\?view=store&occasion=staff/u)
-  assert.equal(f.calls.at(-1).options.evidence.length, 22)
+  assert.equal(f.calls.at(-1).options.evidence.length, 23)
 
   const join = await f.handle("איך מצטרפים למשחק בטלפון כשר? קוד 12345", "join", "he")
   assert.match(join.text, /פתחו.*https:\/\/tadazz\.com\/game/su)
@@ -400,7 +400,7 @@ test("free-form questions and follow-ups reach the model with reviewed facts and
 test("unrelated structured results never display generated content", async (t) => {
   const respond = withIntent({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
     const payload = JSON.parse(init.body)
-    assert.equal(JSON.parse(payload.input).evidence.length, 22)
+    assert.equal(JSON.parse(payload.input).evidence.length, 23)
     return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",text:JSON.stringify({route:"unrelated",text:"UNRELATED"})}]}]})
   })
   const f = fixture(t,{respond})
@@ -413,7 +413,7 @@ test("validated multi-topic answers survive repeated citations and ungrounded op
   const respond = withIntent({enabled:true,key:"synthetic",model:"gpt-5.4-nano"}, async (_, init) => {
     const body = JSON.parse(init.body)
     const { evidence, conversation } = JSON.parse(body.input)
-    assert.equal(evidence.length,22)
+    assert.equal(evidence.length, 23)
     assert.equal(conversation.length,2)
     const sourceIds = evidence.slice(0,6).map(e => e.id)
     const value = { ...modelAnswer(evidence[0],"Choose a game."), sourceIds:[...sourceIds,...sourceIds], route:"answer",navigationTargetIds:["staff","forgot"] }
@@ -453,4 +453,41 @@ test("unrelated intent sends neither catalog nor generation request", async t =>
   assert.equal(sent.length,1)
   assert.equal(sent[0].max_output_tokens,32)
   assert.equal(JSON.parse(sent[0].input).evidence,undefined)
+})
+
+test("OpenUI links render in a Crisp picker, with safe rejection fallback and no timeout replay", async t => {
+  const f=fixture(t)
+  const answer=await f.handle("Excel")
+  assert.match(answer.openUi,/SupportCard.*Navigate\("excel"\)/)
+  const sent=[]
+  const send=crispReply({enabled:true,websiteId,key:"test",identifier:"test"},async (_,init)=>{
+    sent.push(JSON.parse(init.body))
+    if(sent.length===1) return new Response("",{status:400})
+    if(sent.length===3) throw Error("timeout")
+    return Response.json({error:false})
+  })
+  assert.equal(await send(actor,answer.text,answer),true)
+  assert.deepEqual(sent.map(m=>m.type),["picker","text"])
+  assert.equal(sent[0].content.choices[0].action.target,"https://tadazz.com/studio/create?import=1")
+  assert.equal(sent[1].content,answer.text)
+  assert.equal(await send(actor,answer.text,answer),false)
+  assert.equal(sent.length,3)
+})
+
+test("OpenUI games convert to a localized carousel with only approved art and previews", async t => {
+  const f=fixture(t,{respond:(_,opts)=>({
+    ...modelAnswer(opts.evidence.find(e=>e.id==="game-cards"),"שני משחקים"),
+    navigationTargetIds:["show-birthday-spotlight","show-story"],
+  })})
+  const a=await f.handle("יש משחקים?","cards","he")
+  const send=crispReply({enabled:true,websiteId,key:"test",identifier:"test"},async (_,init)=>{
+    const {type,content}=JSON.parse(init.body)
+    assert.equal(type,"carousel")
+    assert.equal(content.targets.length,2)
+    assert.equal(content.targets[0].actions[0].label,"תצוגה מקדימה")
+    assert.equal(content.targets[1].actions[0].url,"https://tadazz.com/?view=preview&game=story")
+    assert.match(content.targets[1].image,/opening-cover.png$/)
+    return Response.json({error:false})
+  })
+  assert.equal(await send(actor,a.text,a),true)
 })

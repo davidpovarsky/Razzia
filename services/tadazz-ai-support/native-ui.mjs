@@ -18,6 +18,10 @@ const safeText = (value, max = 240) =>
   !value.includes("\0")
 
 export function validNativeUi(source, navigationIds = [], factIds = []) {
+  return Boolean(parseNativeUi(source, navigationIds, factIds))
+}
+
+export function parseNativeUi(source, navigationIds = [], factIds = []) {
   if (typeof source !== "string" || source.length > 6000 || !source.trim()) {
     return false
   }
@@ -199,7 +203,7 @@ export function validNativeUi(source, navigationIds = [], factIds = []) {
       items.length <= max &&
       items.every((item) => safeText(item))
 
-    return root.args[1].every((node) => {
+    const valid = root.args[1].every((node) => {
       if (!node || typeof node !== "object" || !Array.isArray(node.args)) {
         return false
       }
@@ -241,6 +245,7 @@ export function validNativeUi(source, navigationIds = [], factIds = []) {
           return false
       }
     })
+    return valid ? root : false
   } catch {
     return false
   }

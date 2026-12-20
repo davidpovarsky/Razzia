@@ -1,3 +1,4 @@
+import { parseNativeUi } from "./native-ui.mjs"
 import { validSupportAnswer } from "./answers.mjs"
 import { redact } from "./model.mjs"
 
@@ -218,6 +219,37 @@ guide("timers", ["games"], "Host Settings: voting normally ends when everyone co
 guide("profile", ["account","login","signup","forgot","integrations"], "Account shows language, support phone, licenses and capacity. Password reset uses an emailed code entered on the site only. Connected services explains Google and Apple sign-in and ChatGPT and Claude connections.", "בחשבון מוצגים שפה, טלפון לתמיכה, רישיונות וקיבולת. באיפוס סיסמה מזינים באתר בלבד קוד שנשלח בדוא״ל. בשירותים מחוברים מוסברת כניסה בגוגל ובאפל וחיבור ל־ChatGPT ול־Claude.")
 guide("policies", ["pricing","support","privacy","terms","refunds"], "Compare participants, validity or monthly billing on Pricing. Link to public support, privacy, terms or refund policy as appropriate. Refer personal cases to staff.", "במחירים משווים מספר משתתפים, תוקף או חיוב חודשי. אפשר להפנות לתמיכה, פרטיות, תנאי שימוש או מדיניות החזרים. מקרים אישיים עוברים לנציג.")
 
+const games = [
+  ["great-guessoff","The Great Guess-off","Survey and trivia","סקר וטריוויה","catalogue-previews/great-guessoff.webp"],
+  ["family-mixup","Family Mix-Up","Family game","משחק משפחתי","family-mixup/poster-jewish-20261203.webp"],
+  ["story","Story Builder","Create a story together","יצירת סיפור משותף","story-20261213/01-opening-cover.png"],
+  ["classroom","School Files","Classroom quiz","חידון לכיתה","school-files/poster.png"],
+  ["number-quest","Number Quest","Maths","מתמטיקה","number-quest/1.1.0/poster.png"],
+  ["time-travellers","Time Travellers","History","היסטוריה","gallery/time-travellers-original.webp"],
+  ["around-the-world","Around the World","Geography","גאוגרפיה","gallery/around-the-world-original.png"],
+  ["royal-quiz","The Crown Challenge","Trivia and puzzles","טריוויה וחידות","originals/royal-quiz/1.1.0/poster.webp"],
+  ["mystery-noir","The Midnight Case","General knowledge","ידע כללי","originals/mystery-noir/1.1.0/poster.webp"],
+  ["perfect-pair","The Perfect Pair","Sheva Brachos","שבע ברכות"],
+  ["birthday-spotlight","Birthday Spotlight","Birthday","יום הולדת"],
+  ["through-the-years","Through the Years","Anniversary or reunion","יום נישואין או מפגש משפחתי"],
+  ["the-big-12","The Big 12!","Bas Mitzvah","בת מצווה"],
+  ["staff-party","Staff Party — Out of Office!","Customizable staff template","תבנית למסיבת צוות","templates/staff-party/1.0.0/cover-aa2c6b6b.webp"],
+]
+const previews = new Map()
+for (const [game,title,en,he,cover] of games) {
+  const id = "show-" + game
+  const path = game === "staff-party" ? links.staff.path : "/?view=preview&game=" + game
+  const image = "https://tadazz.com/tadazz-show/" + (cover ?? "celebrations/" + game + "/1.1.0/poster.webp")
+  links[id] = { label:{en:title,he:title}, path }
+  previews.set(id,{title,description:{en,he},image})
+}
+const showIds = [...previews.keys()]
+guide("game-cards", showIds, ...["en","he"].map(lang => showIds.map(id => {
+  const item = previews.get(id)
+  return id + ": " + item.title + " (" + item.description[lang] + ")"
+}).join("; ")))
+
+
 const messages = {
   scope: {
     en: "I can help with questions about Tadazz games, Excel import, or joining a game.",
@@ -276,7 +308,39 @@ function formatAnswer(answer, evidence, lang) {
     return `[${link.label[lang]}](https://tadazz.com${link.path})`
   })
 
-  return [text, ...destinations].join("\n")
+  const ids = targets.slice(0, 2)
+  const title = lang === "he" ? "תמיכת Tadazz" : "Tadazz support"
+  // Build the OpenUI card from already validated text and navigation. No
+  // second generation, model-authored URLs or executable UI in the chat.
+  const children = ["Text(" + JSON.stringify(text) + ")",
+    ...ids.map(id => "Navigate(" + JSON.stringify(id) + ")")]
+  const openUi = "root = SupportCard(" + JSON.stringify(title) + ", [" + children.join(", ") + "])"
+  const card = parseNativeUi(openUi, ids)
+  const fallback = [text, ...destinations].join("\n")
+  if (!card || !ids.length) return { text: fallback }
+  const [body, ...buttons] = card.args[1]
+  const rich = { text:fallback, openUi }
+  if (buttons.every(node => previews.has(node.args[0]))) {
+    return { ...rich, carousel: {
+      text: body.args[0],
+      targets: buttons.map(({args:[id]}) => {
+        const item = previews.get(id)
+        const label = id === "show-staff-party" ? links.staff.label[lang] : lang === "he" ? "תצוגה מקדימה" : "Preview"
+        return { title:item.title, description:item.description[lang], image:item.image,
+          actions:[{ label, url:"https://tadazz.com" + links[id].path }] }
+      }),
+    }}
+  }
+  return {
+    ...rich,
+    picker: {
+      text: body.args[0],
+      choices: buttons.map(({args: [id]}) => ({
+        value: id, label: links[id].label[lang], selected: false,
+        action: { type: "link", target: "https://tadazz.com" + links[id].path },
+      })),
+    },
+  }
 }
 
 export class PublicCrisp {
@@ -493,6 +557,6 @@ export class PublicCrisp {
     if (this.context.size > 64) {
       this.context.delete(this.context.keys().next().value)
     }
-    return { text: rendered, topic: "knowledge", publicCrisp: true }
+    return { ...rendered, topic: "knowledge", publicCrisp: true }
   }
 }
