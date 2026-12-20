@@ -224,7 +224,7 @@ test("external Google mailbox guidance is localized and preserves MCP consent th
     "תחילה חשבון Tadazz באמצעות אימייל",
   )
   await expect(page.getByRole("alert")).toContainText("לאמת את הכתובת")
-  await page.getByRole("button", { name: "יצירת חשבון", exact: true }).click()
+  await page.getByRole("button", { name: "הרשמה בחינם", exact: true }).click()
   await expect(page).toHaveURL(/\/signup\?/u)
   expect(new URL(page.url()).searchParams.get("returnTo")).toBe(CONSENT_PATH)
   expect(
