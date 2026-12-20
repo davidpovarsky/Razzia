@@ -15,6 +15,7 @@ import {
 import {
   assertPublishedPackagePreview,
   publicPackagePublicationSchema,
+  RELEASED_OFFICE_PUBLICATION_DIGEST,
   readPublicPackageRuntimeOrigin,
   publishedPackagePreviewContextSchema,
   type PublishedPackagePreviewContext,
@@ -259,8 +260,15 @@ function materialize(input: {
   buildReceipt: unknown
   qaEvidence: Buffer
   runtimeOrigin: string
+  readPublicationDigest?: string
+  releasedShow?: unknown
 }) {
-  const target = PUBLIC_PACKAGE_TARGETS[input.catalogueId]
+  const currentTarget = PUBLIC_PACKAGE_TARGETS[input.catalogueId]
+  const target =
+    input.catalogueId === "office-plot-twist" &&
+    input.readPublicationDigest === RELEASED_OFFICE_PUBLICATION_DIGEST
+      ? { ...currentTarget, version: "1.0.0" }
+      : currentTarget
   const { pkg } = input
   const runtimeOrigin = readPublicPackageRuntimeOrigin(input.runtimeOrigin)
   const receipt = buildReceiptSchema.parse(input.buildReceipt)
@@ -339,7 +347,17 @@ function materialize(input: {
       ]),
     ).values(),
   ].sort((a, b) => a.url.localeCompare(b.url))
-  const { catalogueShowDigest, show } = bindPublicPackageShow(input.catalogueId)
+  // The reviewed historical show is part of the immutable publication record.
+  // Current catalogue edits must not invalidate an already released publication.
+  const bound =
+    input.readPublicationDigest === RELEASED_OFFICE_PUBLICATION_DIGEST &&
+    input.catalogueId === "office-plot-twist"
+      ? (() => {
+          const show = tadaShowV1Schema.parse(input.releasedShow)
+          return { show, catalogueShowDigest: digestJson(show) }
+        })()
+      : bindPublicPackageShow(input.catalogueId)
+  const { catalogueShowDigest, show } = bound
   const definitions = [definition]
   const publication = publicPackagePublicationSchema.parse({
     formatVersion: 1,
@@ -426,9 +444,17 @@ export function readPublicPackagePublication(input: {
       readPublicationFile(path.join(root, "review.json"), 32_768).toString(),
     ),
   )
+  const declaration = JSON.parse(
+    readPublicationFile(
+      path.join(root, "publication.json"),
+      2_000_000,
+    ).toString(),
+  ) as { show?: unknown }
   const record = materialize({
     catalogueId: entry.catalogueId,
+    releasedShow: declaration.show,
     runtimeOrigin: input.runtimeOrigin,
+    readPublicationDigest: entry.publicationDigest,
     pkg: unpackPackage(source),
     build,
     buildReceipt: JSON.parse(
@@ -439,13 +465,6 @@ export function readPublicPackagePublication(input: {
     ),
     qaEvidence: readPublicationFile(path.join(root, "qa-evidence"), 2_000_000),
   })
-  const declaration = JSON.parse(
-    readPublicationFile(
-      path.join(root, "publication.json"),
-      2_000_000,
-    ).toString(),
-  ) as unknown
-
   if (
     digestJson(record.publication) !== entry.publicationDigest ||
     canonicalJson(record.publication) !== canonicalJson(review.publication) ||

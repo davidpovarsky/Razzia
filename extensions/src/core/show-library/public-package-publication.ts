@@ -28,6 +28,10 @@ export function readPublicPackageRuntimeOrigin(value: string): string | null {
   }
 }
 
+/** Immutable, previously reviewed Office publication. Read-only compatibility. */
+export const RELEASED_OFFICE_PUBLICATION_DIGEST =
+  "cd993d45b4786804cb8ccacb96388ae3f1e2e3b38d5cba51e6843d9e8e99703d"
+
 export const publicPackagePublicationSchema = z
   .strictObject({
     formatVersion: z.literal(1),
@@ -56,12 +60,21 @@ export const publicPackagePublicationSchema = z
   .superRefine((value, ctx) => {
     const target = publicPackageTarget(value.catalogueId)
 
+    const releasedOffice =
+      value.catalogueId === "office-plot-twist" &&
+      value.packageId === "office-plot-twist-original" &&
+      value.themeId === "office-plot-twist-atelier" &&
+      value.packageVersion === "1.0.0" &&
+      value.themeVersion === "1.0.0" &&
+      sha256(canonicalJson(value)) === RELEASED_OFFICE_PUBLICATION_DIGEST
+
     if (
-      !target ||
-      value.packageId !== target.packageId ||
-      value.packageVersion !== target.version ||
-      value.themeId !== target.themeId ||
-      value.themeVersion !== target.version
+      !releasedOffice &&
+      (!target ||
+        value.packageId !== target.packageId ||
+        value.packageVersion !== target.version ||
+        value.themeId !== target.themeId ||
+        value.themeVersion !== target.version)
     ) {
       ctx.addIssue({
         code: "custom",
