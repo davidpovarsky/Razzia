@@ -6,7 +6,10 @@ import { SESSION_ROLES } from "@razzia/common/constants"
 import { app } from "@razzia/socket/app"
 import { getPath, saveQuizz } from "@razzia/socket/services/config"
 import { withAccount } from "@razzia/socket/services/account-scope"
-import { closeAccountDb } from "@razzia/socket/services/account-db"
+import {
+  closeAccountDb,
+  getAccountDb,
+} from "@razzia/socket/services/account-db"
 import { createQuestion, createQuizz } from "@razzia/socket/test/fixtures"
 import { setIo } from "@razzia/socket/services/io"
 import { createFakeIo } from "@razzia/socket/test/fake-io"
@@ -33,6 +36,7 @@ const credentials = [
 let tokenA = ""
 let tokenB = ""
 let quizId = ""
+const displayNamePath = "/accounts/me/display-name"
 /* oxlint-disable require-await, typescript/require-await -- Retain promise-returning API and rejection semantics for synchronous implementations. */
 /* oxlint-disable max-params -- Preserve the existing positional protocol/animation API; changing callers is outside this lint repair. */
 const req = async (
@@ -186,6 +190,114 @@ describe("Tadazz HTTP tenant separation", () => {
       }
     ).token
   }, 60_000)
+  it("persists only the verified owner's display name and allows clearing it", async () => {
+    const profile = (token: string) =>
+      req("/accounts/me", "GET", undefined, token)
+    const displayName = "שרה כהן"
+    expect(await (await profile(tokenA)).json()).toMatchObject({
+      email: credentials[0].email,
+      displayName: null,
+    })
+    expect((await req(displayNamePath, "PATCH", { displayName })).status).toBe(
+      401,
+    )
+    const changed = await req(
+      displayNamePath,
+      "PATCH",
+      { displayName: `  ${displayName}  ` },
+      tokenA,
+    )
+    expect(changed.status).toBe(200)
+    expect(await changed.json()).toEqual({ displayName })
+
+    closeAccountDb()
+    const owner = (await (await profile(tokenA)).json()) as {
+      id: string
+      displayName: string
+    }
+    expect(owner.displayName).toBe(displayName)
+    expect(await (await profile(tokenB)).json()).toMatchObject({
+      email: credentials[1].email,
+      displayName: null,
+    })
+    const denied = await req(
+      displayNamePath,
+      "PATCH",
+      { displayName: "Impersonated by B", accountId: owner.id },
+      tokenB,
+    )
+    expect(denied.status).toBe(400)
+
+    for (const invalid of [
+      "",
+      "   ",
+      "A".repeat(61),
+      "alice@example.invalid",
+      "Name\n",
+      "A\u0000 B",
+      "A\u202e B",
+      "<b>Alice</b>",
+    ]) {
+      const rejected = await req(
+        displayNamePath,
+        "PATCH",
+        { displayName: invalid },
+        tokenA,
+      )
+      expect(rejected.status).toBe(400)
+      expect(await rejected.json()).toEqual({ error: "invalid-display-name" })
+    }
+    expect(await (await profile(tokenA)).json()).toMatchObject({ displayName })
+    const cleared = await req(
+      displayNamePath,
+      "PATCH",
+      { displayName: null },
+      tokenA,
+    )
+    expect(cleared.status).toBe(200)
+    expect(await cleared.json()).toEqual({ displayName: null })
+    expect(await (await profile(tokenA)).json()).toMatchObject({
+      displayName: null,
+    })
+  })
+
+  it("keeps profile reads available on an unmodified shared account schema", async () => {
+    getAccountDb().exec("DROP TABLE account_display_names")
+    closeAccountDb()
+    vi.stubEnv("TADAZZ_RELEASE_GENERATION", "local-profile-fixture")
+    vi.stubEnv("TADAZZ_RELEASE_MAINTENANCE_ROLE", "follower")
+
+    try {
+      const legacy = await req("/accounts/me", "GET", undefined, tokenA)
+      expect(legacy.status).toBe(200)
+      expect(await legacy.json()).toMatchObject({
+        email: credentials[0].email,
+        displayName: null,
+      })
+      const unavailable = await req(
+        displayNamePath,
+        "PATCH",
+        { displayName: "Local fixture name" },
+        tokenA,
+      )
+      expect(unavailable.status).toBe(503)
+      expect(unavailable.headers.get("Retry-After")).toBe("5")
+      expect(await unavailable.json()).toEqual({
+        error: "display-name-unavailable",
+      })
+      expect(
+        getAccountDb()
+          .prepare(
+            "SELECT 1 FROM sqlite_schema WHERE name='account_display_names'",
+          )
+          .get(),
+      ).toBeUndefined()
+    } finally {
+      closeAccountDb()
+      vi.unstubAllEnvs()
+    }
+  })
+
   it("A can read their quiz, but B cannot list, fetch, export or delete it", async () => {
     const identity = await req("/accounts/me", "GET", undefined, tokenA)
     expect(identity.status).toBe(200)

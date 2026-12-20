@@ -1,11 +1,13 @@
 import { mkdirSync } from "node:fs"
 import { join } from "node:path"
+import type { DatabaseSync } from "node:sqlite"
 import { getAccountDb } from "./account-db"
 import { getPath } from "./config"
 
 export interface AccountProfile {
   id: string
   email: string
+  displayName: string | null
   verified: boolean
   supportPhoneE164: string | null
 }
@@ -23,8 +25,19 @@ function isUniqueConstraintError(error: unknown): boolean {
   )
 }
 
+function hasDisplayNames(db: DatabaseSync): boolean {
+  return Boolean(
+    db
+      .prepare(
+        "SELECT 1 FROM sqlite_schema WHERE type='table' AND name='account_display_names'",
+      )
+      .get(),
+  )
+}
+
 export function getAccount(id: string): AccountProfile | null {
-  const record = getAccountDb()
+  const db = getAccountDb()
+  const record = db
     .prepare(
       `SELECT a.id,a.email,a.verified_at,a.disabled,p.support_phone_e164
        FROM accounts a
@@ -45,12 +58,59 @@ export function getAccount(id: string): AccountProfile | null {
     return null
   }
 
+  const name = hasDisplayNames(db)
+    ? (db
+        .prepare(
+          "SELECT display_name FROM account_display_names WHERE user_id=?",
+        )
+        .get(id) as { display_name: string } | undefined)
+    : undefined
+
   return {
     id: record.id,
     email: record.email,
+    displayName: name?.display_name ?? null,
     verified: true,
     supportPhoneE164: record.support_phone_e164 ?? null,
   }
+}
+
+export function updateAccountDisplayName(
+  accountId: string,
+  displayName: string | null,
+): "updated" | "not_found" | "unavailable" {
+  const db = getAccountDb()
+  const active = db
+    .prepare(
+      "SELECT 1 FROM accounts WHERE id=? AND verified_at IS NOT NULL AND disabled=0",
+    )
+    .get(accountId)
+
+  if (!active) {
+    return "not_found"
+  }
+
+  if (!hasDisplayNames(db)) {
+    return "unavailable"
+  }
+
+  if (displayName === null) {
+    db.prepare("DELETE FROM account_display_names WHERE user_id=?").run(
+      accountId,
+    )
+
+    return "updated"
+  }
+
+  const result = db
+    .prepare(
+      `INSERT INTO account_display_names(user_id,display_name)
+     SELECT id,? FROM accounts WHERE id=? AND verified_at IS NOT NULL AND disabled=0
+     ON CONFLICT(user_id) DO UPDATE SET display_name=excluded.display_name`,
+    )
+    .run(displayName, accountId)
+
+  return result.changes ? "updated" : "not_found"
 }
 
 export function updateAccountSupportPhone(

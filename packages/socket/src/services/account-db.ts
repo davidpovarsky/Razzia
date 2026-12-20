@@ -597,6 +597,15 @@ const accountSchema = `
     );
   `
 
+// Profile names are optional for serving generations running before the
+// maintenance owner has initialized the additive schema.
+const accountDisplayNameSchema = `
+  CREATE TABLE IF NOT EXISTS account_display_names (
+    user_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+    display_name TEXT NOT NULL
+  );
+`
+
 let db: DatabaseSync | undefined = undefined
 
 export function getAccountDb(): DatabaseSync {
@@ -651,6 +660,7 @@ export function getAccountDb(): DatabaseSync {
       }
 
       connection.exec(accountSchema)
+      connection.exec(accountDisplayNameSchema)
       // Older handoffs have no proof of provider mailbox authority.
       if (
         !connection

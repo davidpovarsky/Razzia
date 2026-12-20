@@ -22,6 +22,7 @@ import { requireManager } from "@razzia/socket/api/middleware"
 import {
   getAccount,
   ensureAccountStorage,
+  updateAccountDisplayName,
   updateAccountSupportPhone,
 } from "@razzia/socket/services/account-directory"
 import { normalizeSupportPhone } from "@razzia/socket/services/support-phone"
@@ -48,6 +49,17 @@ const emailOnly = credentials.pick({ email: true })
 const codeBody = emailOnly.extend({ code: z.string().regex(/^\d{6}$/u) })
 const verifyBody = credentials.extend({ code: z.string().regex(/^\d{6}$/u) })
 const passwordReset = codeBody.extend({ password: z.string().min(12).max(128) })
+const displayNameBody = z.strictObject({
+  displayName: z
+    .string()
+    .refine(
+      (name) => !/[@<>\p{Cc}\p{Cs}\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(name),
+    )
+    .trim()
+    .min(1)
+    .max(60)
+    .nullable(),
+})
 const supportPhoneBody = z.object({
   phone: z.union([z.string(), z.null()]),
 })
@@ -212,6 +224,31 @@ export const accounts = new Hono()
 
     return c.json(account)
   })
+  .patch(
+    "/me/display-name",
+    requireManager,
+    zValidator("json", displayNameBody, (result, c) => {
+      if (!result.success) {
+        return c.json({ error: "invalid-display-name" }, 400)
+      }
+    }),
+    (c) => {
+      const { displayName } = c.req.valid("json")
+      const result = updateAccountDisplayName(c.get("claims").sub, displayName)
+
+      if (result === "not_found") {
+        return c.json({ error: "unauthorized" }, 401)
+      }
+
+      if (result === "unavailable") {
+        c.header("Retry-After", "5")
+
+        return c.json({ error: "display-name-unavailable" }, 503)
+      }
+
+      return c.json({ displayName })
+    },
+  )
   .patch(
     "/me/support-phone",
     requireManager,
